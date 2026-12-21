@@ -1,0 +1,849 @@
+{
+  "schema": "hugr-omni/npm-content-lock@1",
+  "status": "locked",
+  "version": "0.1.0",
+  "source_repository": "gustavomhss/hugr-orchestra",
+  "candidate_source": "ef5533bcfb4c0a15173c9c3b22c74644dec793ae",
+  "omni_tree": "07ef0c02c06982986e3bbc26efb6502a0f698328",
+  "canonical_commit": null,
+  "mirror_commit": null,
+  "previous_lock": {
+    "sha256": "510f9ca02d1d28567868df15909f04637dffe673ecc1036f62a79e23e906b017",
+    "canonical_commit": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+    "mirror_commit": "233f0622089b87a4aeb744db6b96a9bb9dfdd9f4",
+    "omni_tree": "272d85fd77225bb2c231a1bbf944a0dc906afbc6"
+  },
+  "windows_x64_k9": {
+    "target": "win32-x64-msvc",
+    "result": "success",
+    "run_id": 47434268544,
+    "attempt": 1,
+    "job_id": 145395280341,
+    "ci_head": "d6a099b282c1775a992bc395ed9f0580e1beae97",
+    "artifact_id": 15893806309,
+    "archive_sha256": "da8383feecd3dc2d6648aa1968dd8bb26228e59b51acf6d3dd00cbc8b2f57815",
+    "artifact_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47434268544/artifacts/15893806309",
+    "package_inputs_sha256": "41c4205f3a28b18337edcfeff6c4de44a648b42feffae6a75fa6dad7846bca58",
+    "receipts": [
+      {
+        "runtime": "node",
+        "version": "22.23.5",
+        "artifact_member": "proofs/win32-x64-msvc-node.json",
+        "sha256": "af350c8510b0f4d6c64a17c1012739540727ec02624a91649eb677e61579ad9d"
+      },
+      {
+        "runtime": "bun",
+        "version": "1.4.5",
+        "artifact_member": "proofs/win32-x64-msvc-bun.json",
+        "sha256": "3aa45cb02e87ec3b53d3ca336da1efa348bd1f68eda93ed6656829121dfcec96"
+      },
+      {
+        "runtime": "deno",
+        "version": "2.9.6",
+        "artifact_member": "proofs/win32-x64-msvc-deno.json",
+        "sha256": "e6b4fb472294bd82f3d2becfcb4651d49befe005cfe2614615a87b51987bbcfd"
+      }
+    ],
+    "reused_windows_build": {
+      "headSHA": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a",
+      "treeHash": "36b3132448476dab53ab02495023f88539db65a5",
+      "omniTreeHash": "272d85fd77225bb2c231a1bbf944a0dc906afbc6"
+    },
+    "earlier_harness_attempt": {
+      "run_id": 47433553848,
+      "result": "failure",
+      "cause": "CLI path assertion lacked its realpathSync import"
+    }
+  },
+  "coverage": {
+    "new_main_install_verified_on": [
+      "win32-x64-msvc"
+    ],
+    "other_platforms": "Each unchanged native archive has an exact archive receipt paired with the previous main tarball. Those runs are historical evidence for the native archive and do not measure the new main archive.",
+    "pid_exceptions_approved": [
+      "darwin-x64",
+      "darwin-arm64",
+      "win32-x64-msvc Rust"
+    ]
+  },
+  "packages": [
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "filename": "hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "bytes": 2024300,
+      "sha256": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1354168,
+          "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+        },
+        {
+          "path": "hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1068328,
+          "sha256": "36069d3c25d2cc5a90f5631454e2ecf3192181180ad101a9d1c46c99fc8c899f"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2304496,
+          "sha256": "8e79915243a448489af51e2ef37b7bf402fb79096ffdef41ccc4ea3d22b2b20f"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 772,
+          "sha256": "1d0ff1b1e078ed45400aee1f75c31fb305b7d4b040dcb5f8d6cc612356252be8"
+        }
+      ],
+      "run_id": 47391829931,
+      "artifact_id": 15871366601,
+      "archive_sha256": "b4ea12ea548626c4e351bcb36c35d763b4f6e109d3c031096d296a26cecab587",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-linux-x64-gnu-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931/artifacts/15871366601"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "linux-x64-gnu",
+            "artifact_member": "dist/npm/proofs/linux-x64-gnu-bun.json",
+            "sha256": "5765e9c3bbd5dcbbc970f533b1bb62eb49eda95e33298cf99a5b33c6170b26f8"
+          },
+          {
+            "runtime": "deno",
+            "version": "2.9.6",
+            "target": "linux-x64-gnu",
+            "artifact_member": "dist/npm/proofs/linux-x64-gnu-deno.json",
+            "sha256": "8cb62d27d35c83c6cedcda951016db89f19297127359503f568dd894d8ff6d24"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "linux-x64-gnu",
+            "artifact_member": "dist/npm/proofs/linux-x64-gnu-node.json",
+            "sha256": "fe2e112ff3fd95193e4e8682d2552fa3220058c63e4021ccbb5ffaecc87b164a"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hugr-omni-linux-arm64-gnu",
+      "filename": "hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+      "bytes": 1978135,
+      "sha256": "8be01d014334788369ec7a58cdf119783905fb1fb8cef0d65212617f9b86585d",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1383408,
+          "sha256": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+        },
+        {
+          "path": "hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1121864,
+          "sha256": "4c0758ced47b05f3182c3c0ac31e713b1845b20b65662c82763b270bf644a6e9"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2152424,
+          "sha256": "dfaabea9297a0f32702a22509d17d593c41ffb143d93339ea3eadbcbb4aefe6a"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 778,
+          "sha256": "dffe68b31a78372850c3e9450be65b723e7b5ed35e123900e76c9ff354719fdb"
+        }
+      ],
+      "run_id": 47391829931,
+      "artifact_id": 15869994854,
+      "archive_sha256": "b0f0e77b7c9b23ca90bfea3603f09c315b0b686756149bd11b6e1d1a6b06d014",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931/artifacts/15869994854"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "linux-arm64-gnu",
+            "artifact_member": "dist/npm/proofs/linux-arm64-gnu-bun.json",
+            "sha256": "04e4186fbd8f5df13877578a630fe73bb72902a990657768eafcd4bc5da55646"
+          },
+          {
+            "runtime": "deno",
+            "version": "2.9.6",
+            "target": "linux-arm64-gnu",
+            "artifact_member": "dist/npm/proofs/linux-arm64-gnu-deno.json",
+            "sha256": "5f7528e5978ce670f29ab80b655869fd6e535762e401fe2385a98a551b7dc4c4"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "linux-arm64-gnu",
+            "artifact_member": "dist/npm/proofs/linux-arm64-gnu-node.json",
+            "sha256": "4d283ddd8fcfb0cd079864818be00d611c7bd1155929c1704811b0a3ac1f4c61"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hugr-omni-linux-x64-musl",
+      "filename": "hugr-omni-linux-x64-musl-0.1.0.tgz",
+      "bytes": 2159574,
+      "sha256": "57a03cb02896f07ac7327d2483fe9e0fad26453c0b2f95478137b26d8f411644",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1354016,
+          "sha256": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+        },
+        {
+          "path": "hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1068256,
+          "sha256": "91bfd0597445d88cc7e536acaa6de9423a55472473c6a66e5d7e4967a47f2fce"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0755",
+          "bytes": 3069144,
+          "sha256": "53a82bf5424f8c5bbbae461f31a150602a53b3f2c7db928801e8391ff19a66e3"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 773,
+          "sha256": "6f2c1e744de8a0c1a5bc3cc8bcfb4114712bba4ae1368615bd319d5e8a200a96"
+        }
+      ],
+      "run_id": 47391829931,
+      "artifact_id": 15870966800,
+      "archive_sha256": "f4db1d0f71c5a573d13bdcb1efe7c7b3074b3b5f59cd14b24ea86f309eb33ecc",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-linux-x64-musl-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931/artifacts/15870966800"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "linux-x64-musl",
+            "artifact_member": "dist/npm/proofs/linux-x64-musl-bun.json",
+            "sha256": "f15894693d55f5e7945305173fd70d9865d4536fec129099f13cdc86474cace9"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "linux-x64-musl",
+            "artifact_member": "dist/npm/proofs/linux-x64-musl-node.json",
+            "sha256": "e4e1d5e812779cf8fb1ec52662988d7be81f81671b1aaec7b0be78e0fdfa6114"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hugr-omni-linux-arm64-musl",
+      "filename": "hugr-omni-linux-arm64-musl-0.1.0.tgz",
+      "bytes": 2139403,
+      "sha256": "b2197df2559115400af8de41b56a1ca8603ca78650e9ac3cfc19e6d2bf7dca33",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1383520,
+          "sha256": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+        },
+        {
+          "path": "hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1121816,
+          "sha256": "2b9dcdf8e7eeb2f2680f3590422b1d34cca187ef4ec89e37161e55d677855f9b"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0755",
+          "bytes": 3202472,
+          "sha256": "2a84888d857466514ca399d564f9f7ebc6616f979e2efcb5d213b3ec418873cd"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 779,
+          "sha256": "e3d192c07a7d861b78dec23a6581b64c38b779695217b66a8030ccb5a544aa64"
+        }
+      ],
+      "run_id": 47391829931,
+      "artifact_id": 15871731109,
+      "archive_sha256": "c04cd5c9cd1f8abedbd336c152afd4cc9641d8f6ea2542b221f2a8a604ccf371",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-linux-arm64-musl-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931/artifacts/15871731109"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "linux-arm64-musl",
+            "artifact_member": "dist/npm/proofs/linux-arm64-musl-bun.json",
+            "sha256": "d45d15b0f8388eacac3539e130bc2adcb92fb10ec6504741d82cb5b762d00a3c"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "linux-arm64-musl",
+            "artifact_member": "dist/npm/proofs/linux-arm64-musl-node.json",
+            "sha256": "1f62d3e3dbc56fd7282c4bae238b195c960668c73219929a9cbc4e4324ee3fa8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hugr-omni-darwin-x64",
+      "filename": "hugr-omni-darwin-x64-0.1.0.tgz",
+      "bytes": 1580053,
+      "sha256": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "hugr-omni-service",
+          "mode": "0755",
+          "bytes": 754480,
+          "sha256": "0f4cc7636e9c7a70665122655985df1cc873723034b62a72420a580de1830eb5"
+        },
+        {
+          "path": "hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 777864,
+          "sha256": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2541776,
+          "sha256": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 738,
+          "sha256": "d17c932d4e6ec6c0dc51ce8f2f38633ca78e243f2756c8bdd7f4dfa45317c7b9"
+        }
+      ],
+      "run_id": 47387055585,
+      "artifact_id": 15870926214,
+      "archive_sha256": "59ff4723359580972fe87a7c93727c18932a08bfb94085829c8fcd1121990e0b",
+      "qualified_source": "c842cff525a05426d6a938fa86fb4d5065f1b110",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-darwin-x64-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47387055585/artifacts/15870926214"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "darwin-x64",
+            "artifact_member": "dist/npm/proofs/darwin-x64-bun.json",
+            "sha256": "c8067c3477ae2edb0917675640979c4c1d6d5ae82ef4497a98be41df79443393"
+          },
+          {
+            "runtime": "deno",
+            "version": "2.9.6",
+            "target": "darwin-x64",
+            "artifact_member": "dist/npm/proofs/darwin-x64-deno.json",
+            "sha256": "78d80271daf361280af35add22c2f410c6f29b74ee2624a1c8538f88b3b291f0"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "darwin-x64",
+            "artifact_member": "dist/npm/proofs/darwin-x64-node.json",
+            "sha256": "11b9dc45f4484baf8170e6b6e8f08f349e144aa805793c2235667d5e89d48f6a"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hugr-omni-darwin-arm64",
+      "filename": "hugr-omni-darwin-arm64-0.1.0.tgz",
+      "bytes": 1545165,
+      "sha256": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "hugr-omni-service",
+          "mode": "0755",
+          "bytes": 771504,
+          "sha256": "4ee8ad03b1f5446ccc6f2f7ce20b554554f6b48fc5e7a2d54b211d7394ecfaf6"
+        },
+        {
+          "path": "hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 792720,
+          "sha256": "b09b6a8085daa6c777671a8e9c992609795afd680107a3861c815fc013b7ab8d"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2538496,
+          "sha256": "ff8ac7be15410913a2e84b3cab7827272873ff01ea65d214b146cf1f91ad054f"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 744,
+          "sha256": "3e0719f27cd61651759b434db25717c71ca8bea8120c914c4828e295b505389d"
+        }
+      ],
+      "run_id": 47384051954,
+      "artifact_id": 15866629821,
+      "archive_sha256": "7d1ce628521b98ef17923dfcd73f2f611060389bcaf402b3bd9f28b9cd105e7e",
+      "qualified_source": "721b8df9660734ec2e1cf05439acc939053d3389",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-darwin-arm64-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47384051954/artifacts/15866629821"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "darwin-arm64",
+            "artifact_member": "dist/npm/proofs/darwin-arm64-bun.json",
+            "sha256": "03d9adb964dcafac886348c4ef98073d374417434b0cf1c048ccf2e44fa9d600"
+          },
+          {
+            "runtime": "deno",
+            "version": "2.9.6",
+            "target": "darwin-arm64",
+            "artifact_member": "dist/npm/proofs/darwin-arm64-deno.json",
+            "sha256": "21b99597a9ad3b78b306886ab71d1afa237d09eeda2ac2654d07fe5446fd8a28"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "darwin-arm64",
+            "artifact_member": "dist/npm/proofs/darwin-arm64-node.json",
+            "sha256": "fbc16c31e605c3bc7b7c6ac3a8f00d4e33117d3a6a855d8ecd087e765942b25a"
+          }
+        ]
+      }
+    },
+    {
+      "name": "@gmhs/hugr-omni-win32-x64-msvc",
+      "filename": "gmhs-hugr-omni-win32-x64-msvc-0.1.0.tgz",
+      "bytes": 2102926,
+      "sha256": "b9519590e63c0b22791d1a158fcae85c0453d7261ce2eee0f3678d01bf858b00",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11560,
+          "sha256": "47b2b7375318c574ef44d0def1e28d296e8bac5940d24d2694f5d99e7053b780"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1102,
+          "sha256": "ae5566f8c2ced40e90764995b2d59079711d6c27e014b58b311cc62fcc183cc2"
+        },
+        {
+          "path": "LICENSE-Microsoft-ConPTY.txt",
+          "mode": "0644",
+          "bytes": 1116,
+          "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+        },
+        {
+          "path": "OpenConsole.exe",
+          "mode": "0644",
+          "bytes": 1089336,
+          "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+        },
+        {
+          "path": "conpty.dll",
+          "mode": "0644",
+          "bytes": 119608,
+          "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+        },
+        {
+          "path": "hugr-omni-service.exe",
+          "mode": "0644",
+          "bytes": 360448,
+          "sha256": "ba0893d7328da92749200650d247ca31586bde22bde9a512259d0e469e796ca7"
+        },
+        {
+          "path": "hugr-omni-supervisor.exe",
+          "mode": "0644",
+          "bytes": 788480,
+          "sha256": "b05286cfe30f97272241d247f423dda0c675c460a7ff8c30362e402e1a9edea7"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0644",
+          "bytes": 2422272,
+          "sha256": "c0a5891fb2b0fe056fa2d6092ac4a9017ef8784eff89910a3e6db38e04d5bc04"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 836,
+          "sha256": "2143f5cd6c40ed1a0d43e3945f5c9459bdce6e8e460b7a204b0c602fde2c2b01"
+        }
+      ],
+      "origin": {
+        "kind": "reconstructed_exact_bytes",
+        "run_id": 47434268544,
+        "artifact_id": 15893806309,
+        "receipt_artifact_contains_tarballs": false,
+        "previous_package": "hugr-omni-win32-x64-msvc-0.1.0.tgz",
+        "previous_sha256": "50c1e2f6f0a4bf837bbc8d97b9d35ec369fc7a62ccb8c901b7458f4aaf51d68a",
+        "reconstruction": {
+          "input_artifact_id": 15875863177,
+          "input_run_id": 47392221602,
+          "input_archive_sha256": "f122c04fa00086431072761949ebc7633671cd93f2e671200c5ea32e2d11e92a",
+          "recipe_sha256": "dd0461066a2318dcf1992e1510761474ff0dac7b12f33d6a8be9e0c46c13831e",
+          "recipe_url": "https://github.com/gustavomhss/hugr-orchestra/blob/d6a099b282c1775a992bc395ed9f0580e1beae97/.github/omni-scoped-k9/package-inputs.json"
+        }
+      },
+      "changed_members": [
+        "package.json"
+      ],
+      "qualification": "windows_x64_k9"
+    },
+    {
+      "name": "hugr-omni-win32-arm64-msvc",
+      "filename": "hugr-omni-win32-arm64-msvc-0.1.0.tgz",
+      "bytes": 1974854,
+      "sha256": "faf384e520d892e448f096e5dda2468607522753c83489cf891bdc603d35c796",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11560,
+          "sha256": "47b2b7375318c574ef44d0def1e28d296e8bac5940d24d2694f5d99e7053b780"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1102,
+          "sha256": "ae5566f8c2ced40e90764995b2d59079711d6c27e014b58b311cc62fcc183cc2"
+        },
+        {
+          "path": "LICENSE-Microsoft-ConPTY.txt",
+          "mode": "0644",
+          "bytes": 1116,
+          "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+        },
+        {
+          "path": "OpenConsole.exe",
+          "mode": "0644",
+          "bytes": 1151288,
+          "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+        },
+        {
+          "path": "conpty.dll",
+          "mode": "0644",
+          "bytes": 116024,
+          "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+        },
+        {
+          "path": "hugr-omni-service.exe",
+          "mode": "0644",
+          "bytes": 346112,
+          "sha256": "e98a5d2f79021aa614040c74a3177baaa47e8479fb99c75c98614d14a58f66ce"
+        },
+        {
+          "path": "hugr-omni-supervisor.exe",
+          "mode": "0644",
+          "bytes": 732672,
+          "sha256": "76dc91dc7997724e71fa22284be6efc1f9f2768719ba8c560eb2eee2ec227b32"
+        },
+        {
+          "path": "hugr-omni.node",
+          "mode": "0644",
+          "bytes": 2151936,
+          "sha256": "cb983cffa3ddebbe3e3466461ec6beb36b5bcaa6ae01ab686840e30a6721af17"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 836,
+          "sha256": "3036ba4a48bee388e0ccbb1423de470755a41df666e502f4adf2a914777ec48a"
+        }
+      ],
+      "run_id": 47392221602,
+      "artifact_id": 15876728542,
+      "archive_sha256": "86a0275225bf5a3651709f85767c22bd31808df05490cff0ecc0229aede9f787",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a",
+      "origin": {
+        "kind": "retained_unchanged",
+        "archive_member": "dist/npm/tarballs/hugr-omni-win32-arm64-msvc-0.1.0.tgz",
+        "archive_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602/artifacts/15876728542"
+      },
+      "qualification": {
+        "scope": "native_archive_with_previous_main",
+        "main_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "receipts": [
+          {
+            "runtime": "bun",
+            "version": "1.4.5",
+            "target": "win32-arm64-msvc",
+            "artifact_member": "dist/npm/proofs/win32-arm64-msvc-bun.json",
+            "sha256": "199d1382a0ca16338e440ce01ff1927dded707e295ddf7013e3b4912e2a53555"
+          },
+          {
+            "runtime": "deno",
+            "version": "2.9.6",
+            "target": "win32-arm64-msvc",
+            "artifact_member": "dist/npm/proofs/win32-arm64-msvc-deno.json",
+            "sha256": "0acd068f5c8d3348c28234167d96e860768cebc41951fe9863944d9f20396066"
+          },
+          {
+            "runtime": "node",
+            "version": "22.23.5",
+            "target": "win32-arm64-msvc",
+            "artifact_member": "dist/npm/proofs/win32-arm64-msvc-node.json",
+            "sha256": "96af9f746ed6cfcdb8a95ef8c8a794c797c801f93de2a39a200de25af1b5fc10"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hugr-omni",
+      "filename": "hugr-omni-0.1.0.tgz",
+      "bytes": 34124,
+      "sha256": "be88dc829af07065457ad514c1491ac31bfd7f180cd803eb8eedfa7acf01aee4",
+      "files": [
+        {
+          "path": "LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "README.md",
+          "mode": "0644",
+          "bytes": 4687,
+          "sha256": "bb37c53dc476395258b62e4fa80ab508162655691f745858be3c885d8ca11a3c"
+        },
+        {
+          "path": "cli/client.cjs",
+          "mode": "0644",
+          "bytes": 3659,
+          "sha256": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235"
+        },
+        {
+          "path": "cli/install.cjs",
+          "mode": "0644",
+          "bytes": 14474,
+          "sha256": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a"
+        },
+        {
+          "path": "cli/main.cjs",
+          "mode": "0755",
+          "bytes": 13570,
+          "sha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d"
+        },
+        {
+          "path": "cli/paths.cjs",
+          "mode": "0644",
+          "bytes": 1405,
+          "sha256": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816"
+        },
+        {
+          "path": "cli/resolve.cjs",
+          "mode": "0644",
+          "bytes": 2154,
+          "sha256": "560a0926181725fbab20aa0138abd71263c064b505c53467d7d5102b971793e9"
+        },
+        {
+          "path": "cli/sessions.cjs",
+          "mode": "0644",
+          "bytes": 6575,
+          "sha256": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b"
+        },
+        {
+          "path": "cli/shell-files.cjs",
+          "mode": "0644",
+          "bytes": 7283,
+          "sha256": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0"
+        },
+        {
+          "path": "cli/shell.cjs",
+          "mode": "0644",
+          "bytes": 12580,
+          "sha256": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201"
+        },
+        {
+          "path": "cli/units.cjs",
+          "mode": "0644",
+          "bytes": 2246,
+          "sha256": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+        },
+        {
+          "path": "index.d.ts",
+          "mode": "0644",
+          "bytes": 10695,
+          "sha256": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc"
+        },
+        {
+          "path": "index.js",
+          "mode": "0644",
+          "bytes": 19854,
+          "sha256": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d"
+        },
+        {
+          "path": "npm-names.cjs",
+          "mode": "0644",
+          "bytes": 376,
+          "sha256": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164"
+        },
+        {
+          "path": "package.json",
+          "mode": "0644",
+          "bytes": 1437,
+          "sha256": "a85fbd2f778007c1d4e9e05458e4652b656800a9b3131d12739a9656a67ec18f"
+        }
+      ],
+      "origin": {
+        "kind": "reconstructed_exact_bytes",
+        "run_id": 47434268544,
+        "artifact_id": 15893806309,
+        "receipt_artifact_contains_tarballs": false,
+        "previous_package": "hugr-omni-0.1.0.tgz",
+        "previous_sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+        "reconstruction": {
+          "input_artifact_id": 15875863177,
+          "input_run_id": 47392221602,
+          "input_archive_sha256": "f122c04fa00086431072761949ebc7633671cd93f2e671200c5ea32e2d11e92a",
+          "recipe_sha256": "dd0461066a2318dcf1992e1510761474ff0dac7b12f33d6a8be9e0c46c13831e",
+          "recipe_url": "https://github.com/gustavomhss/hugr-orchestra/blob/d6a099b282c1775a992bc395ed9f0580e1beae97/.github/omni-scoped-k9/package-inputs.json"
+        }
+      },
+      "changed_members": [
+        "cli/resolve.cjs",
+        "index.js",
+        "npm-names.cjs",
+        "package.json"
+      ],
+      "qualification": "windows_x64_k9"
+    }
+  ],
+  "registry_observation": {
+    "account": "gmhs",
+    "registered_names": 9,
+    "public_placeholder": "0.0.0-stage",
+    "release_version_status": "unpublished",
+    "source": "npm_public_registry"
+  }
+}

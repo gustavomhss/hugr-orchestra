@@ -1,0 +1,70 @@
+{
+  "kind": "recorded-resource-diagnostic",
+  "stats": {
+    "snapshotStartMs": {
+      "count": 102,
+      "minimum": 533.3999999999069,
+      "p50NearestRank": 609,
+      "p95NearestRank": 682.1000000000931,
+      "maximum": 798.9000000000233
+    },
+    "snapshotRequestStartMs": {
+      "count": 102,
+      "minimum": 585.9000000000233,
+      "p50NearestRank": 632.2000000000698,
+      "p95NearestRank": 686.9000000000233,
+      "maximum": 807.6000000000931
+    },
+    "snapshotTTFBms": {
+      "count": 102,
+      "minimum": 1253.8999999999069,
+      "p50NearestRank": 1342.2000000001863,
+      "p95NearestRank": 1485.6999999999534,
+      "maximum": 1561.6000000000931
+    },
+    "snapshotDurationMs": {
+      "count": 102,
+      "minimum": 1357.1999999999534,
+      "p50NearestRank": 1440.0999999999767,
+      "p95NearestRank": 1580.1000000000931,
+      "maximum": 1662.6999999999534
+    },
+    "snapshotResponseEndMs": {
+      "count": 102,
+      "minimum": 1939.0999999998603,
+      "p50NearestRank": 2052.899999999907,
+      "p95NearestRank": 2271.3000000000466,
+      "maximum": 2344.8000000000466
+    },
+    "snapshotBodyTransferMs": {
+      "count": 102,
+      "minimum": 49.0,
+      "p50NearestRank": 74.0,
+      "p95NearestRank": 110.59999999997672,
+      "maximum": 124.80000000004657
+    },
+    "responseEndToDomObservationMs": {
+      "count": 102,
+      "minimum": 922.1999999999534,
+      "p50NearestRank": 1051.3000000000466,
+      "p95NearestRank": 1343.0,
+      "maximum": 1357.7000000001863
+    }
+  },
+  "snapshotEntriesPerNavigation": {
+    "1": 102
+  },
+  "decodedSnapshotBodyBytes": {
+    "21250701": 102
+  },
+  "recordedResourceCounts": {
+    "46": 99,
+    "53": 3
+  },
+  "limitations": [
+    "Bounded entries recorded only; buffer completeness was not measured.",
+    "Resource completion and DOM observation are not paint.",
+    "No Server-Timing or browser CPU profile was collected by this run.",
+    "TTFB includes all delay before first response bytes; the later gap also includes browser scheduling, assertions and instrumentation. It is not pure parse or model time."
+  ]
+}

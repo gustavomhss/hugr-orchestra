@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "kind": "r28-official-ci-log-archive-preservation",
+  "base": {
+    "commit": "e7b11eb6916182ed8f2ddc144af77b61ff354d74",
+    "tree": "8130a621bd8ea7bb7c12396f6811ffbf2f516b3c"
+  },
+  "originalPublishedCommit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+  "purpose": "Preserve four official CI evidence logs as explicit, verifiable archives instead of loose tool-output files. The gzip files are actual compressed binary archives, not text files renamed to avoid a rule.",
+  "guardFinding": {
+    "runId": 46936665304,
+    "jobId": 143660017558,
+    "candidate": "e7b11eb6916182ed8f2ddc144af77b61ff354d74",
+    "rule": "agent-scratch",
+    "findings": 4,
+    "correction": "Remove the four loose .log paths and keep their exact content in declared gzip archives with immutable provenance.",
+    "approvalOrIgnoreAdded": false,
+    "guardConfigurationChanged": false,
+    "newGuardResultClaimed": false
+  },
+  "representation": {
+    "format": "gzip",
+    "compressionLevel": 9,
+    "mtime": 0,
+    "filenameHeader": "absent",
+    "operatingSystemByte": 255,
+    "encoder": "Python gzip.GzipFile",
+    "pythonVersion": "3.12.16",
+    "zlibRuntimeVersion": "1.3.2",
+    "determinism": "Two encodings of every complete original/recovered byte stream are exactly equal under the recorded encoder; header metadata is fixed."
+  },
+  "archives": [
+    {
+      "kind": "OFFICIAL_ACTIONS_TERMINAL_LOG_PRESERVED_FROM_PUBLISHED_COMMIT",
+      "runId": 46907535052,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46907535052",
+      "sourceEvidence": "r28-recovery-checkpoint.json#/preservedLogs/normal",
+      "original": {
+        "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log",
+        "gitBlob": "04322d05fb2bf262a57e9e0db3faa2d6551721ab",
+        "bytes": 324192,
+        "sha256": "7b422af189730988f84cc92f281002a2327d8bb0a9289ba21349d438dae206ac",
+        "immutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log"
+      },
+      "archive": {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log.gz",
+        "file": "r28-recovery-normal-terminal.log.gz",
+        "format": "gzip",
+        "gitBlob": "6492ecefed9b147a157279923ef8e95b0b1d2947",
+        "bytes": 36555,
+        "sha256": "99cf56bc4ccb4e326ebeef9e916507cbd75bf552ee0905fb722a18c4745a34df",
+        "mtime": 0,
+        "embeddedFilename": null,
+        "headerHex": "1f8b08000000000002ff",
+        "crc32": "29048027"
+      },
+      "verification": {
+        "originalGitBlobMatched": true,
+        "fullRoundtripByteEqual": true,
+        "roundtripSha256": "7b422af189730988f84cc92f281002a2327d8bb0a9289ba21349d438dae206ac",
+        "reencodingByteEqual": true,
+        "singleGzipMember": true,
+        "noTrailingData": true,
+        "footerCrc32AndSizeMatched": true,
+        "noTextNormalization": true
+      },
+      "restoreCommand": "gzip -dc docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log.gz > docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log",
+      "restoreScope": "Run only in an evidence extraction/work directory when the raw representation is needed; the repository preserves the gzip archive and immutable original pointer."
+    },
+    {
+      "kind": "OFFICIAL_ACTIONS_TERMINAL_LOG_PRESERVED_FROM_PUBLISHED_COMMIT",
+      "runId": 46926471479,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46926471479",
+      "sourceEvidence": "r28-recovery-checkpoint.json#/preservedLogs/nativeCache",
+      "original": {
+        "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log",
+        "gitBlob": "a53cfc25031ef3680c88ef6c65855f29b73b032d",
+        "bytes": 113307,
+        "sha256": "c93393387ea5745fd6a72bd2e2a15e08a1c4ac49647046c7ba51b889c455c96c",
+        "immutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log"
+      },
+      "archive": {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log.gz",
+        "file": "r28-recovery-cache-terminal.log.gz",
+        "format": "gzip",
+        "gitBlob": "f6712be7457e73a90a3e37fadd0b929f587327d3",
+        "bytes": 26283,
+        "sha256": "c7bea86c50f6f5c33787a43a571d5ca47ee717d6def5f8130c64710376278a2f",
+        "mtime": 0,
+        "embeddedFilename": null,
+        "headerHex": "1f8b08000000000002ff",
+        "crc32": "b081e374"
+      },
+      "verification": {
+        "originalGitBlobMatched": true,
+        "fullRoundtripByteEqual": true,
+        "roundtripSha256": "c93393387ea5745fd6a72bd2e2a15e08a1c4ac49647046c7ba51b889c455c96c",
+        "reencodingByteEqual": true,
+        "singleGzipMember": true,
+        "noTrailingData": true,
+        "footerCrc32AndSizeMatched": true,
+        "noTextNormalization": true
+      },
+      "restoreCommand": "gzip -dc docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log.gz > docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log",
+      "restoreScope": "Run only in an evidence extraction/work directory when the raw representation is needed; the repository preserves the gzip archive and immutable original pointer."
+    },
+    {
+      "kind": "OFFICIAL_ACTIONS_TERMINAL_LOG_PRESERVED_FROM_PUBLISHED_COMMIT",
+      "runId": 46926461239,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46926461239",
+      "sourceEvidence": "r28-recovery-checkpoint.json#/preservedLogs/initialCacheTypes",
+      "original": {
+        "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log",
+        "gitBlob": "3fc4ec22e49cd86e646ef32275a8b5838b6fd09f",
+        "bytes": 70335,
+        "sha256": "18cff561b59af0b639320967fb04db123cd2467278f8a599179b2f8a355533c3",
+        "immutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log"
+      },
+      "archive": {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log.gz",
+        "file": "r28-recovery-cache-types-initial.log.gz",
+        "format": "gzip",
+        "gitBlob": "181b635d7df0b96aa8ff3b6abeb5b06f37fe4ca7",
+        "bytes": 17866,
+        "sha256": "7bb90595b0c499e2b967440e210ae42ae2b672deff7a647f9a901a35b2b7ddba",
+        "mtime": 0,
+        "embeddedFilename": null,
+        "headerHex": "1f8b08000000000002ff",
+        "crc32": "2ac582e5"
+      },
+      "verification": {
+        "originalGitBlobMatched": true,
+        "fullRoundtripByteEqual": true,
+        "roundtripSha256": "18cff561b59af0b639320967fb04db123cd2467278f8a599179b2f8a355533c3",
+        "reencodingByteEqual": true,
+        "singleGzipMember": true,
+        "noTrailingData": true,
+        "footerCrc32AndSizeMatched": true,
+        "noTextNormalization": true
+      },
+      "restoreCommand": "gzip -dc docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log.gz > docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log",
+      "restoreScope": "Run only in an evidence extraction/work directory when the raw representation is needed; the repository preserves the gzip archive and immutable original pointer."
+    },
+    {
+      "kind": "OFFICIAL_ACTIONS_TERMINAL_LOG_PRESERVED_FROM_PUBLISHED_COMMIT",
+      "runId": 46927996446,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46927996446",
+      "sourceEvidence": "r28-recovery-checkpoint.json#/preservedLogs/correctedCacheTypes",
+      "original": {
+        "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log",
+        "gitBlob": "25d540082e83b13d6df7fa47c825b99379959641",
+        "bytes": 69452,
+        "sha256": "7dd436fc20a65ced59b1f5e8e3b28a428e8b2c847f743b2c45c68bfcf27b7525",
+        "immutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log"
+      },
+      "archive": {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log.gz",
+        "file": "r28-recovery-cache-types-terminal.log.gz",
+        "format": "gzip",
+        "gitBlob": "10de594ad6d858ad42e8016078cd23fcc11befee",
+        "bytes": 17448,
+        "sha256": "34e176d620c169c70edf9c6e2d39f296ae7cbebff5789923252bd5d987e040ea",
+        "mtime": 0,
+        "embeddedFilename": null,
+        "headerHex": "1f8b08000000000002ff",
+        "crc32": "c456337c"
+      },
+      "verification": {
+        "originalGitBlobMatched": true,
+        "fullRoundtripByteEqual": true,
+        "roundtripSha256": "7dd436fc20a65ced59b1f5e8e3b28a428e8b2c847f743b2c45c68bfcf27b7525",
+        "reencodingByteEqual": true,
+        "singleGzipMember": true,
+        "noTrailingData": true,
+        "footerCrc32AndSizeMatched": true,
+        "noTextNormalization": true
+      },
+      "restoreCommand": "gzip -dc docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log.gz > docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log",
+      "restoreScope": "Run only in an evidence extraction/work directory when the raw representation is needed; the repository preserves the gzip archive and immutable original pointer."
+    }
+  ],
+  "membership": {
+    "expectedOfficialLogs": [
+      "r28-recovery-cache-terminal.log",
+      "r28-recovery-cache-types-initial.log",
+      "r28-recovery-cache-types-terminal.log",
+      "r28-recovery-normal-terminal.log"
+    ],
+    "preservedLogCount": 4,
+    "extraArchiveMembers": 0,
+    "selection": "Exactly the four original .log paths reported by agent-scratch; no other working file or output is included."
+  },
+  "historicalReferenceResolution": [
+    {
+      "frozenRecord": "r28-recovery-checkpoint.json",
+      "frozenRecordCommit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "jsonPointer": "/preservedLogs/normal",
+      "recordedFilename": "r28-recovery-normal-terminal.log",
+      "resolution": "The original raw filename is interpreted at the frozen record's commit07561, not as a raw file in the corrected tree.",
+      "originalImmutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log",
+      "currentArchive": "r28-recovery-normal-terminal.log.gz"
+    },
+    {
+      "frozenRecord": "r28-recovery-checkpoint.json",
+      "frozenRecordCommit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "jsonPointer": "/preservedLogs/nativeCache",
+      "recordedFilename": "r28-recovery-cache-terminal.log",
+      "resolution": "The original raw filename is interpreted at the frozen record's commit07561, not as a raw file in the corrected tree.",
+      "originalImmutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log",
+      "currentArchive": "r28-recovery-cache-terminal.log.gz"
+    },
+    {
+      "frozenRecord": "r28-recovery-checkpoint.json",
+      "frozenRecordCommit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "jsonPointer": "/preservedLogs/initialCacheTypes",
+      "recordedFilename": "r28-recovery-cache-types-initial.log",
+      "resolution": "The original raw filename is interpreted at the frozen record's commit07561, not as a raw file in the corrected tree.",
+      "originalImmutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log",
+      "currentArchive": "r28-recovery-cache-types-initial.log.gz"
+    },
+    {
+      "frozenRecord": "r28-recovery-checkpoint.json",
+      "frozenRecordCommit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "jsonPointer": "/preservedLogs/correctedCacheTypes",
+      "recordedFilename": "r28-recovery-cache-types-terminal.log",
+      "resolution": "The original raw filename is interpreted at the frozen record's commit07561, not as a raw file in the corrected tree.",
+      "originalImmutableUrl": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log",
+      "currentArchive": "r28-recovery-cache-types-terminal.log.gz"
+    }
+  ],
+  "referenceAudit": {
+    "rawFilenameReferencesFound": 4,
+    "referringFiles": [
+      "r28-recovery-checkpoint.json"
+    ],
+    "frozenRecordEdited": false,
+    "allFourReferencesExplicitlyMapped": true,
+    "newReferencesUse": "Current gzip filenames or full commit-pinned original URLs; old raw paths are never presented as files still present in the corrected tree."
+  },
+  "existingRepresentationExamples": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r20-performance-job.log.gz",
+      "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "gitBlob": "c75cf685a66e592794b4114149df13e94f451c2c"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r26-performance-job.log.gz",
+      "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "gitBlob": "3387053dd5e0a3c75d1558fd01b5fd18d219fd76"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-performance-job.log.gz",
+      "commit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+      "gitBlob": "453df4c8c17298dd2ffebfb07bfdab5fc9681c7f"
+    }
+  ],
+  "limits": [
+    "This record changes evidence representation only; it does not alter or recompute any runtime result, qualification, failed initial attempt, source identity or frozen checkpoint/index.",
+    "The original raw blobs remain addressable at07561. Decompression restores all bytes including BOM and line endings.",
+    "The repository's agent-scratch rule has no explicit official-log exception. This is a declared documentary archive consistent with existing R20-R27 evidence representation, not an approval, ignore or a claim that the next guard run has passed."
+  ]
+}

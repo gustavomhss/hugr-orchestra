@@ -1,0 +1,476 @@
+{
+  "schema": "atlas-r34-ui-diagnosis-v1",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_A_PERFORMANCE_OR_ACCEPTANCE_VERDICT",
+  "runId": 47120442714,
+  "snapshotRevision": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+  "productBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "originalArchive": {
+    "file": "atlas-r34-navigation.zip",
+    "bytes": 22530727,
+    "sha256": "046a28c8aba588e5f30dd03b68fae996ddc6261b607d10f08c284c6af15c3dfa"
+  },
+  "method": [
+    "Read original raw profiles/traces from fixed CI ZIP. No product/test/build/typecheck/generator run locally.",
+    "Reuse source-map locations from original offline analysis; independently aggregate original raw node samples by exact callFrame and verify each reported target.",
+    "Independently count original complete ParseHTML events at generated Icon innerHTML site (D.e, line2 column13114, atlas-BDwj5FDs.js). Distinguish this site from all chips.tsx frames.",
+    "Durations use complete ph=X events, original paired browser mark origin, and clipping to the same navigation. No CPU delta sums or sample-to-ms conversions."
+  ],
+  "repeats": [
+    {
+      "repeatIndex": 0,
+      "receipt": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-navigation-receipt.json",
+      "receiptSha256": "7691c81db48cdcb08a613bb105d83e378b684e6d328973ded1c28e08db8d4271",
+      "cpuSamples": 4035,
+      "negativeTimeDeltas": 95,
+      "leafSampleTargets": [
+        {
+          "source": "../../../../packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+          "line": 122,
+          "function": "_p$",
+          "leafSamples": 273,
+          "sourceSha256": "929ba023f3ec27bda742625624d6d622103c976ed2f5d1b84045233ab022d97b",
+          "generatedFrame": {
+            "functionName": "D.e",
+            "scriptId": "33",
+            "url": "http://127.0.0.1:34415/assets/atlas-BDwj5FDs.js",
+            "lineNumber": 1,
+            "columnNumber": 12999
+          }
+        },
+        {
+          "source": "../../../../node_modules/.bun/solid-js@1.9.10/node_modules/solid-js/web/dist/web.js",
+          "line": 206,
+          "function": null,
+          "leafSamples": 173,
+          "sourceSha256": "e7493ea760279b2aa51b310c5f39b374853adaf41973f4f67ae90d8375997f68",
+          "generatedFrame": {
+            "functionName": "s",
+            "scriptId": "13",
+            "url": "http://127.0.0.1:34415/assets/index-BhSn2LM9.js",
+            "lineNumber": 1,
+            "columnNumber": 22005
+          }
+        },
+        {
+          "source": "../../../../node_modules/.bun/solid-js@1.9.10/node_modules/solid-js/store/dist/store.js",
+          "line": 33,
+          "function": "unwrap",
+          "leafSamples": 94,
+          "sourceSha256": "6a977d721a540df50ce4aeeec1d15f441e0799cd54397a78d8c56fd417e43089",
+          "generatedFrame": {
+            "functionName": "Yo",
+            "scriptId": "13",
+            "url": "http://127.0.0.1:34415/assets/index-BhSn2LM9.js",
+            "lineNumber": 1,
+            "columnNumber": 85872
+          }
+        },
+        {
+          "source": "../../../../packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+          "line": 262,
+          "function": "text",
+          "leafSamples": 80,
+          "sourceSha256": "5e178261f4829a13816a197a0d33874fd3dcb8fb154cf331c9d1cc46b83a6639",
+          "generatedFrame": {
+            "functionName": "_r",
+            "scriptId": "33",
+            "url": "http://127.0.0.1:34415/assets/atlas-BDwj5FDs.js",
+            "lineNumber": 2,
+            "columnNumber": 30411
+          }
+        }
+      ],
+      "snapshotResponseEndMs": 2476,
+      "domObservationMs": 3166.6999999999534,
+      "usefulBitmapReceiptMs": 3306.0999999999767,
+      "snapshotEndToDomObservationMs": 690.6999999999534,
+      "workspaceResponseEndMinusSnapshotEndMs": -66.19999999995343,
+      "workspaceCompileParseWithExplicitURL": [
+        {
+          "eventIndex": 21982,
+          "name": "v8.parseOnBackground",
+          "pid": 4308,
+          "tid": 4330,
+          "tsUs": 614337501,
+          "durationUs": 10052,
+          "urls": [
+            "http://127.0.0.1:34415/assets/workspace-CW7CkPd4.js"
+          ],
+          "frameIds": [],
+          "groups": [],
+          "mainThread": false,
+          "startMs": 2408.563,
+          "endMs": 2418.615,
+          "startRelativeToSnapshotEndMs": -67.4369999999999,
+          "endRelativeToSnapshotEndMs": -57.38500000000022
+        },
+        {
+          "eventIndex": 23782,
+          "name": "v8.compileModule",
+          "pid": 4308,
+          "tid": 4308,
+          "tsUs": 614449046,
+          "durationUs": 468,
+          "urls": [
+            "http://127.0.0.1:34415/assets/workspace-CW7CkPd4.js"
+          ],
+          "frameIds": [],
+          "groups": [],
+          "mainThread": true,
+          "startMs": 2520.108,
+          "endMs": 2520.576,
+          "startRelativeToSnapshotEndMs": 44.108000000000175,
+          "endRelativeToSnapshotEndMs": 44.57600000000002
+        }
+      ],
+      "completeTracePostSnapshot": {
+        "EvaluateScript": {
+          "4308:4308": 93605
+        },
+        "ParseHTML": {
+          "4308:4308": 36343
+        },
+        "RunMicrotasks": {
+          "4308:4308": 387212.0
+        },
+        "FunctionCall": {
+          "4308:4308": 21757
+        },
+        "UpdateLayoutTree": {
+          "4308:4308": 12522
+        },
+        "Layout": {
+          "4308:4308": 15983
+        },
+        "MinorGC": {
+          "4308:4308": 24953
+        },
+        "FireAnimationFrame": {
+          "4308:4308": 21667
+        }
+      },
+      "iconParseHTML": {
+        "exactSiteCountWholeTrace": 240,
+        "exactSiteDurationWholeTraceMs": 31.404,
+        "exactSiteCountStartingBetweenSnapshotEndAndDOM": 216,
+        "allChipsSourceCountWholeTrace": 242,
+        "interpretation": "240 exact innerHTML parse operations; 242 with any chips.tsx stack. These are operations, not live icon count, and CPU sample counts are not milliseconds."
+      },
+      "originalAnalysisSha256": "3dfd790d4e4cf0734abc66940fae1459053ccfdb87677ee8d57bc84e3f84f9a4"
+    },
+    {
+      "repeatIndex": 1,
+      "receipt": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-navigation-receipt.json",
+      "receiptSha256": "c6a2905b7d3f666d384163bf67c28fcb91519b0e35b832a0b79e8867c4a0f863",
+      "cpuSamples": 3863,
+      "negativeTimeDeltas": 82,
+      "leafSampleTargets": [
+        {
+          "source": "../../../../packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+          "line": 122,
+          "function": "_p$",
+          "leafSamples": 271,
+          "sourceSha256": "929ba023f3ec27bda742625624d6d622103c976ed2f5d1b84045233ab022d97b",
+          "generatedFrame": {
+            "functionName": "D.e",
+            "scriptId": "33",
+            "url": "http://127.0.0.1:37957/assets/atlas-BDwj5FDs.js",
+            "lineNumber": 1,
+            "columnNumber": 12999
+          }
+        },
+        {
+          "source": "../../../../node_modules/.bun/solid-js@1.9.10/node_modules/solid-js/web/dist/web.js",
+          "line": 206,
+          "function": null,
+          "leafSamples": 161,
+          "sourceSha256": "e7493ea760279b2aa51b310c5f39b374853adaf41973f4f67ae90d8375997f68",
+          "generatedFrame": {
+            "functionName": "s",
+            "scriptId": "13",
+            "url": "http://127.0.0.1:37957/assets/index-BhSn2LM9.js",
+            "lineNumber": 1,
+            "columnNumber": 22005
+          }
+        },
+        {
+          "source": "../../../../node_modules/.bun/solid-js@1.9.10/node_modules/solid-js/store/dist/store.js",
+          "line": 33,
+          "function": "unwrap",
+          "leafSamples": 90,
+          "sourceSha256": "6a977d721a540df50ce4aeeec1d15f441e0799cd54397a78d8c56fd417e43089",
+          "generatedFrame": {
+            "functionName": "Yo",
+            "scriptId": "13",
+            "url": "http://127.0.0.1:37957/assets/index-BhSn2LM9.js",
+            "lineNumber": 1,
+            "columnNumber": 85872
+          }
+        },
+        {
+          "source": "../../../../packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+          "line": 262,
+          "function": "text",
+          "leafSamples": 80,
+          "sourceSha256": "5e178261f4829a13816a197a0d33874fd3dcb8fb154cf331c9d1cc46b83a6639",
+          "generatedFrame": {
+            "functionName": "_r",
+            "scriptId": "33",
+            "url": "http://127.0.0.1:37957/assets/atlas-BDwj5FDs.js",
+            "lineNumber": 2,
+            "columnNumber": 30411
+          }
+        }
+      ],
+      "snapshotResponseEndMs": 2365.5999999999767,
+      "domObservationMs": 3030.899999999907,
+      "usefulBitmapReceiptMs": 3170.6999999999534,
+      "snapshotEndToDomObservationMs": 665.2999999999302,
+      "workspaceResponseEndMinusSnapshotEndMs": -1588.4000000000233,
+      "workspaceCompileParseWithExplicitURL": [
+        {
+          "eventIndex": 18927,
+          "name": "v8.parseOnBackground",
+          "pid": 4716,
+          "tid": 4722,
+          "tsUs": 1045006860,
+          "durationUs": 7986,
+          "urls": [
+            "http://127.0.0.1:37957/assets/workspace-CW7CkPd4.js"
+          ],
+          "frameIds": [],
+          "groups": [],
+          "mainThread": false,
+          "startMs": 776.508,
+          "endMs": 784.494,
+          "startRelativeToSnapshotEndMs": -1589.0919999999767,
+          "endRelativeToSnapshotEndMs": -1581.1059999999766
+        },
+        {
+          "eventIndex": 19179,
+          "name": "v8.compileModule",
+          "pid": 4716,
+          "tid": 4716,
+          "tsUs": 1045015442,
+          "durationUs": 513,
+          "urls": [
+            "http://127.0.0.1:37957/assets/workspace-CW7CkPd4.js"
+          ],
+          "frameIds": [],
+          "groups": [],
+          "mainThread": true,
+          "startMs": 785.09,
+          "endMs": 785.603,
+          "startRelativeToSnapshotEndMs": -1580.5099999999766,
+          "endRelativeToSnapshotEndMs": -1579.9969999999767
+        }
+      ],
+      "completeTracePostSnapshot": {
+        "EvaluateScript": {
+          "4716:4716": 94169
+        },
+        "ParseHTML": {
+          "4716:4716": 35769
+        },
+        "RunMicrotasks": {
+          "4716:4716": 373159.9999998808
+        },
+        "FunctionCall": {
+          "4716:4716": 21085
+        },
+        "UpdateLayoutTree": {
+          "4716:4716": 12196
+        },
+        "Layout": {
+          "4716:4716": 14282
+        },
+        "MinorGC": {
+          "4716:4716": 23079
+        },
+        "FireAnimationFrame": {
+          "4716:4716": 21057
+        }
+      },
+      "iconParseHTML": {
+        "exactSiteCountWholeTrace": 240,
+        "exactSiteDurationWholeTraceMs": 30.736,
+        "exactSiteCountStartingBetweenSnapshotEndAndDOM": 216,
+        "allChipsSourceCountWholeTrace": 242,
+        "interpretation": "240 exact innerHTML parse operations; 242 with any chips.tsx stack. These are operations, not live icon count, and CPU sample counts are not milliseconds."
+      },
+      "originalAnalysisSha256": "5324675d706bdf6114a336208f3530059926b3d3490961e9eb001be11e3f78b3"
+    },
+    {
+      "repeatIndex": 2,
+      "receipt": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-navigation-receipt.json",
+      "receiptSha256": "71fafeb1d06c2b9b75f17bf4916d717bf1a06fb3594de081ce0dfa61da1062be",
+      "cpuSamples": 3974,
+      "negativeTimeDeltas": 90,
+      "leafSampleTargets": [
+        {
+          "source": "../../../../packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+          "line": 122,
+          "function": "_p$",
+          "leafSamples": 267,
+          "sourceSha256": "929ba023f3ec27bda742625624d6d622103c976ed2f5d1b84045233ab022d97b",
+          "generatedFrame": {
+            "functionName": "D.e",
+            "scriptId": "33",
+            "url": "http://127.0.0.1:45599/assets/atlas-BDwj5FDs.js",
+            "lineNumber": 1,
+            "columnNumber": 12999
+          }
+        },
+        {
+          "source": "../../../../node_modules/.bun/solid-js@1.9.10/node_modules/solid-js/web/dist/web.js",
+          "line": 206,
+          "function": null,
+          "leafSamples": 165,
+          "sourceSha256": "e7493ea760279b2aa51b310c5f39b374853adaf41973f4f67ae90d8375997f68",
+          "generatedFrame": {
+            "functionName": "s",
+            "scriptId": "13",
+            "url": "http://127.0.0.1:45599/assets/index-BhSn2LM9.js",
+            "lineNumber": 1,
+            "columnNumber": 22005
+          }
+        },
+        {
+          "source": "../../../../node_modules/.bun/solid-js@1.9.10/node_modules/solid-js/store/dist/store.js",
+          "line": 33,
+          "function": "unwrap",
+          "leafSamples": 91,
+          "sourceSha256": "6a977d721a540df50ce4aeeec1d15f441e0799cd54397a78d8c56fd417e43089",
+          "generatedFrame": {
+            "functionName": "Yo",
+            "scriptId": "13",
+            "url": "http://127.0.0.1:45599/assets/index-BhSn2LM9.js",
+            "lineNumber": 1,
+            "columnNumber": 85872
+          }
+        },
+        {
+          "source": "../../../../packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+          "line": 262,
+          "function": "text",
+          "leafSamples": 79,
+          "sourceSha256": "5e178261f4829a13816a197a0d33874fd3dcb8fb154cf331c9d1cc46b83a6639",
+          "generatedFrame": {
+            "functionName": "_r",
+            "scriptId": "33",
+            "url": "http://127.0.0.1:45599/assets/atlas-BDwj5FDs.js",
+            "lineNumber": 2,
+            "columnNumber": 30411
+          }
+        }
+      ],
+      "snapshotResponseEndMs": 2445.5,
+      "domObservationMs": 3114.5,
+      "usefulBitmapReceiptMs": 3251.5999999998603,
+      "snapshotEndToDomObservationMs": 669.0,
+      "workspaceResponseEndMinusSnapshotEndMs": -1611.4000000001397,
+      "workspaceCompileParseWithExplicitURL": [
+        {
+          "eventIndex": 20414,
+          "name": "v8.parseOnBackground",
+          "pid": 5059,
+          "tid": 5082,
+          "tsUs": 1489930983,
+          "durationUs": 9488,
+          "urls": [
+            "http://127.0.0.1:45599/assets/workspace-CW7CkPd4.js"
+          ],
+          "frameIds": [],
+          "groups": [],
+          "mainThread": false,
+          "startMs": 832.408,
+          "endMs": 841.896,
+          "startRelativeToSnapshotEndMs": -1613.092,
+          "endRelativeToSnapshotEndMs": -1603.604
+        },
+        {
+          "eventIndex": 20750,
+          "name": "v8.compileModule",
+          "pid": 5059,
+          "tid": 5059,
+          "tsUs": 1489941185,
+          "durationUs": 534,
+          "urls": [
+            "http://127.0.0.1:45599/assets/workspace-CW7CkPd4.js"
+          ],
+          "frameIds": [],
+          "groups": [],
+          "mainThread": true,
+          "startMs": 842.61,
+          "endMs": 843.144,
+          "startRelativeToSnapshotEndMs": -1602.8899999999999,
+          "endRelativeToSnapshotEndMs": -1602.356
+        }
+      ],
+      "completeTracePostSnapshot": {
+        "EvaluateScript": {
+          "5059:5059": 92917
+        },
+        "ParseHTML": {
+          "5059:5059": 38092
+        },
+        "RunMicrotasks": {
+          "5059:5059": 386925.0
+        },
+        "FunctionCall": {
+          "5059:5059": 25400
+        },
+        "UpdateLayoutTree": {
+          "5059:5059": 12657
+        },
+        "Layout": {
+          "5059:5059": 14693
+        },
+        "MinorGC": {
+          "5059:5059": 27285
+        },
+        "FireAnimationFrame": {
+          "5059:5059": 25291
+        }
+      },
+      "iconParseHTML": {
+        "exactSiteCountWholeTrace": 240,
+        "exactSiteDurationWholeTraceMs": 31.841,
+        "exactSiteCountStartingBetweenSnapshotEndAndDOM": 216,
+        "allChipsSourceCountWholeTrace": 242,
+        "interpretation": "240 exact innerHTML parse operations; 242 with any chips.tsx stack. These are operations, not live icon count, and CPU sample counts are not milliseconds."
+      },
+      "originalAnalysisSha256": "097d801b6ff4a91a7ba6ed91ce26df53f20070ee6cc88821d60e268e91e31ac2"
+    }
+  ],
+  "findings": [
+    "Workspace delivery/compile is not the sole remaining cause. In repeats1/2 compile ends roughly1.58/1.60s before snapshot responseEnd while the665-669ms residual persists.",
+    "Identified product leaf-sample targets include Icon innerHTML, Solid template cloning, deep store unwrap, and controller comparison serialization. Sample counts identify candidate paths only.",
+    "same(undefined,data) serializes the new snapshot even though equality with absence is false. A short-circuit removes initial serialization while preserving complete content comparison when both readings exist.",
+    "Exact Icon innerHTML site has240 ParseHTML operations per navigation, total31.404/30.736/31.841ms; all chips.tsx has242. Do not treat267-273 CPU leaf samples as milliseconds.",
+    "RunMicrotasks373-387ms is an inclusive browser category, not exclusive cost of one function. EvaluateScript93-94ms is partly unattributed and is not exclusive product time."
+  ],
+  "candidate": {
+    "branch": "atlas-first-map",
+    "commit": "3cacd3d8c31f15797de957a522f9f14e84f7e30d",
+    "changes": [
+      "Initial undefined equality short-circuit.",
+      "WeakMap per Document of finite SVG templates; independent cloned children, reactive name/class, isServer fallback preserves original markup.",
+      "Production page synthetic refresh regression extended for exact glyph innerHTML, namespace, class/viewBox/aria, repeated independent glyphs, and coverage warning-to-info replacement."
+    ],
+    "qualificationAtReport": "Linux gates started; results not asserted here.",
+    "gates": {
+      "regressions": 47130026918,
+      "types": 47130035870,
+      "productionPageRefresh": 47130046718
+    },
+    "tradeoff": "First subsequent comparison may serialize both previous and new readings. No refresh speed claim."
+  },
+  "limits": [
+    "Three instrumented navigations are not p95, physical display, human acceptance, or the306-observation collector.",
+    "No improvement claim before representative measurement of actual candidate.",
+    "Inclusive trace categories overlap and must not be summed.",
+    "R34 corpus differs from R33; differences are descriptive, not causal.",
+    "Prior integrity-audit original_diff_empty findings are handled separately by documented workflow .ci-run.json baseline rewrite; this report does not alter that audit."
+  ]
+}

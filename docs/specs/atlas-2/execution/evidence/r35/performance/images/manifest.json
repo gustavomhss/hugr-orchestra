@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-03T15:36:40.083761+00:00",
+  "runId": 47133493251,
+  "scope": "Offline image inventory and pending review queue; manifest excludes itself and later human/visual review files.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1913,
+      "sha256": "23ff611122488d9ecd8cfb74707a7548a0d8926e7ff79abe343912ca40bfd21b"
+    },
+    {
+      "path": "image-inventory.json",
+      "bytes": 914461,
+      "sha256": "83869c7e8a017513eefb3156ab1172e0c81cacc0689b6fefcd181aab0c2ad8a6"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1207,
+      "sha256": "22b6329ca0e7594ddafa2e289811c8e33a63c79ff3ad897c44644ef132b63a43"
+    },
+    {
+      "path": "representative-plan.json",
+      "bytes": 23830,
+      "sha256": "9248eea18a7d77559ebef2f835526183789306765a24380d646a27abdb3427b5"
+    }
+  ]
+}

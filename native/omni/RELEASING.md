@@ -1,20 +1,27 @@
 # Preparing a hugr-omni release
 
-The current source version is **`0.1.0`, a candidate**. This runbook prepares a reviewable release; it does not
-publish packages, reserve npm names or create tags. All nine packages retain the same version and the main
-manifest retains its eight native optional dependencies.
+**0.1.0 was published on 2026-12-04.** The [release record](docs/evidence/releases/0.1.0/current.md)
+takes precedence over historical candidate notes. On 2026-12-16 the owner made product K4
+advisory for the nine locked 0.1.0 tarballs only. Its verdict remains inconclusive. Keep every
+other requirement and the existing measurement thresholds. Do not restage, retag or republish.
+For other versions follow the full procedure below.
 
-The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-omni` repository is its read-only
-mirror. Follow [the mirror procedure](skills/omni-release/references/mirror.md); change and review source in
-Orchestra, then use the existing mirror workflow. [HANDOFF.md](HANDOFF.md) records current state, while
-[CHANGELOG.md](CHANGELOG.md) describes candidate behavior for users.
+Use [Fabric main](https://github.com/gustavomhss/hugr-fabric) for source, review, CI, package
+artifacts and release tags. Orchestra consumes a [pinned copy](skills/omni-release/references/mirror.md).
+Its sync schedule and consumer builds have no role in release approval.
+[HANDOFF.md](HANDOFF.md) records current state, while
+[CHANGELOG.md](CHANGELOG.md) describes released behavior for users.
+The [publisher procedure](docs/release-publisher.md) fixes the intended publishing repository and the evidence
+needed for npm authority. Confirm publisher identity again before a future release.
 
 ## 1. Establish the candidate and registry state
 
-Record the canonical commit SHA, the `native/omni` tree SHA and the intended version. Check consistency across
-`Cargo.toml`, workspace crate entries in `Cargo.lock`, `bindings/node/package.json` and its eight
-`optionalDependencies`, and `.claude-plugin/plugin.json`. Keep `0.1.0` until a version change is needed; if it
-changes, rebuild the candidate and collect matching receipts.
+Record the canonical commit SHA, the Fabric root tree SHA and the intended version. Check consistency across
+`Cargo.toml`, workspace crate entries in `Cargo.lock`, the private `bindings/node/package.json`, the public
+`bindings/node/npm/package.json` and its eight `optionalDependencies`, and `.claude-plugin/plugin.json`.
+The packer requires the two manifests' metadata to agree apart from private/source and public dependencies.
+For a new release choose an unpublished version across all nine packages, rebuild the candidate
+and collect matching receipts. The published 0.1.0 archives are immutable.
 
 The inventory is fixed:
 
@@ -27,7 +34,7 @@ The inventory is fixed:
 | `hugr-omni-linux-arm64-musl` | Linux arm64, musl | Node, Bun; Deno N/A |
 | `hugr-omni-darwin-arm64` | macOS arm64 | Node, Bun, Deno |
 | `hugr-omni-darwin-x64` | macOS x64 | Node, Bun, Deno |
-| `hugr-omni-win32-x64-msvc` | Windows x64 | Node, Bun, Deno |
+| `@gmhs/hugr-omni-win32-x64-msvc` | Windows x64 | Node, Bun, Deno |
 | `hugr-omni-win32-arm64-msvc` | Windows arm64 | Node, Bun, Deno |
 
 This is the distribution contract, not a table of newly passing targets. Python and crates.io distribution remain
@@ -46,16 +53,37 @@ even after unpublish. See the official [npm publish rules](https://docs.npmjs.co
 
 ## 2. Qualify the permitted Linux work
 
-The candidate lane is Orchestra
-[`.github/workflows/omni-release-linux.yml`](https://github.com/gustavomhss/hugr-orchestra/blob/dev/.github/workflows/omni-release-linux.yml).
+Run [Fabric Linux qualification](.github/workflows/qualification.yml) manually on the candidate.
+Use [Fabric packaging](.github/workflows/release.yml) at that same revision for all eight platforms.
 Use its exact checkout SHA and record the run/job URLs. Its presence, dispatch or pending status does not qualify
-the candidate. Completed assertions and retained receipts establish what passed. The
-[release qualification report](docs/evidence/release-2026-12-03/README.md) tracks observed results and remaining gates.
+the candidate. Completed assertions and retained receipts establish what passed. The current
+[Linux contracts/full-workload report](docs/evidence/qualification-2026-12-03/README.md) tracks source suites,
+installed consumers, original K4 and full QA against exact candidate receipts. The
+[previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
-The current campaign permits execution only in **Linux GitHub Actions**. No local build, test, formatter or
-product execution is part of it. It does not authorize macOS/Windows runners, registry uploads, release tags or
-activation on the user's machine. The existing multi-OS `omni-artifacts.yml` and mirror `release.yml` must not be
-dispatched under this scope. Their unqualified rows remain open unless applicable existing receipts are recovered.
+**Corrected Linux candidate ef927b0 PASS.** The [candidate report](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
+retains the six Linux gate results and the exact nine-tarball K9 matrix. Native product qualification and merge
+were blocked on that revision. [Native recovery controls](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
+record the causes and scoped evidence. r23 below retains its historical verdict.
+
+**Final-head r23 K4 FAIL:** [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) measured Rust time to PID at
+492.515 µs against the original 467.452 µs limit. The subsequent x64 glibc packaging,
+installed SDK and executed documentation were NOT_RUN. That result blocked the r23 revision.
+
+**Linux candidate r22 PASS:** source `eaef44988c90092278da85c0a33ea86c9eb4946c` passed all six jobs in
+[run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799). Its original 51-stage release gate covered codec and GNU/musl signal controls, K4,
+pack, installed SDK and executed documentation. The [qualification report](docs/evidence/qualification-2026-12-03/README.md)
+retains the raw receipts, hashes and five Linux tarball file manifests. It also preserves r19 PASS,
+r20 Rust PID K4 FAIL and r21 rustfmt FAIL with K4 NOT_RUN, each on its original source.
+
+A documentation/evidence head requires its own applicable Linux checks. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+records canonical integration and exact mirror identity separately from runtime receipts.
+
+The owner authorized GitHub Actions for Linux, macOS arm64/x64 and Windows arm64/x64. Keep gates and runtime
+receipts tied to the exact source and runner. The native `omni-artifacts.yml` qualification opt-in includes K9,
+the source contracts, WP-H checks and the original QA and K4 workloads. It uses one main tarball packed on POSIX
+and verifies those same bytes on all native runners. Product execution remains in hosted CI. Publication,
+staging, tags and activation are separate operations.
 
 Reuse the existing build and package path on the native Linux OS/CPU/ABI:
 
@@ -72,6 +100,11 @@ Reuse the existing build and package path on the native Linux OS/CPU/ABI:
    timeout, streaming/tree stop and PTY behavior from that installed package. Common cases apply to Node/Bun/Deno;
    literal standalone-guide blocks run on Node 22 and are N/A for Bun/Deno. Retain the independent process-identity
    observations used to prove tree absence.
+
+The additional source-contract lanes use `scripts/contracts-ci.mjs` on native arm64 glibc and x64/arm64 musl.
+Retain each runtime receipt, aggregate, exact source-input hashes and raw suite output. Their Rust tests link
+the recorded core build; their JavaScript runners use the staged release addon and supervisor. Node 24
+source-contract coverage is separate from installed Node 22 acceptance; Deno remains N/A on musl.
 
 Cross compilation or emulation does not qualify a native release row. Metadata stubs for other platforms in the
 localhost fixture registry are not their binary receipts. Selecting a subset of IDs for a Linux run does not
@@ -94,6 +127,13 @@ at most **1.25 times the standard library or 0.3 ms extra**, applied to both tim
 is a transport measurement and does not close this requirement. The historical loaded-macOS measurement does
 not replace a quiet Linux release measurement. A failing K4 value requires an owner decision; do not invent a waiver.
 
+Full Linux x64 glibc workloads use the existing `scripts/qa-ci.mjs` wrapper. Qualification requires all 20
+full invocations and all 20 negative-control invocations, the five applicable interactive programs, QA-A..E
+and K6's 1,000-task soaks. Retain full and negative outputs separately and apply the unchanged judge,
+thresholds and coverage checks. The negative phase must fail specifically because it detected the ten
+deliberately injected Omni orphans; unrelated failures cannot satisfy it. Full QA does not replace original
+K4, K8 Windows parity, other CPU/libc workload evidence or native macOS/Windows qualification.
+
 The observer and automatic Bash sessions have separate installed acceptance:
 
 | Path | Boundary | Receipt scope |
@@ -106,6 +146,8 @@ These paths do not substitute for one another or for K4. The existing
 [observer receipt](docs/evidence/service-2026-12-02/README.md) and
 [automatic-session receipt](docs/evidence/session-2026-12-02/README.md) identify prior qualified sources and
 artifacts. Reusing one requires an explicit match to the candidate's relevant artifact hashes and tested promise.
+The 14 installed Bash-session scenarios retain source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510` and its
+artifact identity. The current SDK/release lane does not set `HUGR_SESSION_PROOF=1`; it does not rerun that receipt.
 No Linux result qualifies macOS/Windows service activation or the rest of the eight-package release by implication.
 
 Update [GUARANTEES.md](GUARANTEES.md), the consumer README in `bindings/node/README.md` and user-facing guides to
@@ -121,9 +163,10 @@ At minimum the release record contains:
 - Source commit/tree, version, canonical run/job URLs and exact target/OS/CPU/libc/runtime identities.
 - Nine tarball filenames, SHA-256 hashes, file manifests and executable modes, plus hashes for shipped binaries.
 - Results and raw evidence for required contract/release checks, installed SDK, applicable service/session claims,
-  WP-H and product K4. Mark N/A with the contractual reason; missing or failed checks remain open.
+  WP-H and product K4. Record any owner disposition separately from the measurement. For 0.1.0 only,
+  keep K4 as advisory evidence. Other missing or failed checks remain open.
 - Registry observations and separately established publisher authority, with no credentials recorded.
-- Canonical-to-mirror equality: canonical Omni tree, mirror commit/tree, `Orchestra-Commit` trailer and mirror run.
+- Fabric build commit, root tree and approved release commit containing the exact content lock.
 - User-facing changelog and the exact qualified support/limitations presented for approval.
 
 A candidate with only Linux evidence remains a partial release candidate for the current eight-platform
@@ -140,18 +183,23 @@ The publishing path must meet W21's trusted-publishing/no-long-lived-token requi
 publisher. The current qualification workflows establish neither that identity nor a publishing job. Keep that
 step open until its actual configuration and authority have been established.
 
+The published 0.1.0 manifests identify `gustavomhss/hugr-omni`. Future builds identify
+`gustavomhss/hugr-fabric`. Confirm npm trusted publishing for all nine packages under that
+identity before using [publish.yml](.github/workflows/publish.yml). Follow the
+[publisher procedure](docs/release-publisher.md).
+Staging is also a registry write: for an absent package, npm staging creates a public placeholder. It is not a
+preparation dry-run and requires the separately authorized publication step.
+
 After the exact release is approved:
 
 1. Publish the eight reviewed native tarballs first. Confirm every required native name/version is available.
 2. Publish the reviewed `hugr-omni` tarball last. Its optional-dependency contract still lists all eight packages;
    Deno resolves their packuments even when only one platform's binaries will be used.
 3. Retain publication results and run the authorized clean post-publication smoke against the registry versions.
-4. Tag the approved canonical release source on Orchestra `dev` as `omni-v<version>` through the documented mirror
-   route. The existing workflow creates `v<version>` in the mirror. Tags are never created directly on the mirror
-   or moved. This tag starts multi-OS CI, so it requires the appropriate execution scope as well as publication approval.
-5. After confirmed first publication, remove `PRE_RELEASE_INSTALL` from `scripts/readme-check/blocks.mjs` and
-   update pre-release install notices in a normal canonical change. Do not retroactively change the source or
-   artifact identities recorded for the published release.
+4. With explicit tag approval, create `v<version>` on the approved Fabric source commit. Never move an
+   existing tag. The new tag triggers multi-OS CI and requires the appropriate execution scope.
+5. Keep the install examples executable in isolated projects. Pin each example to the published version
+   and retain separate artifact evidence. Preserve the original source and artifact identities.
 
 If publication is interrupted, inspect which exact versions reached the registry before resuming. Preserve the
 approved tarballs; do not rebuild different content under an already published name/version.

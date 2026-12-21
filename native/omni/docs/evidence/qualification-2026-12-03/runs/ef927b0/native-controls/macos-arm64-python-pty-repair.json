@@ -1,0 +1,104 @@
+{
+  "qualifying": false,
+  "scope": "Existing QA-C Python workload on two PTY transports",
+  "probes": [
+    {
+      "transport": "os-pty",
+      "cleaned": true,
+      "exit": {
+        "rawWaitStatus": 0,
+        "exitCode": 0,
+        "signalNumber": null,
+        "signal": null
+      },
+      "outcome": "conversation-observed",
+      "transcriptBytes": 251
+    },
+    {
+      "transport": "omni-pty",
+      "cleaned": true,
+      "exit": {
+        "exitCode": 0,
+        "signal": null,
+        "reason": "exit",
+        "success": true,
+        "memoryLimit": null
+      },
+      "outcome": "conversation-observed",
+      "transcriptBytes": 251
+    }
+  ],
+  "target": "darwin-arm64",
+  "source": {
+    "head": "ffd77d0adf95f80faec3916b2b384a25432846b8",
+    "tree": "2a195e320f680f0bf5cb426b5bb475f66b95aa22",
+    "omniTree": "0612762da38013cf5ef11208544efe7a84180301",
+    "prefix": "native/omni"
+  },
+  "github": {
+    "job": "mac-terminal",
+    "runId": "47220564664",
+    "attempt": "2"
+  },
+  "files": {
+    "addon": {
+      "path": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr_omni.node",
+      "bytes": 2536864,
+      "sha256": "7460accd5e2e75798bbbd860434267a34b0d6794fc91eb66f70703d386d1fb97"
+    },
+    "supervisor": {
+      "path": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-supervisor",
+      "bytes": 792720,
+      "sha256": "d247cebfddcc2f2679e7dfa2eeed12ca48e7cc4dee29355b2c8b7690d962820f"
+    },
+    "service": {
+      "path": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-service",
+      "bytes": 771504,
+      "sha256": "ae32a9d7f076053b6d94f3e82ab5f9b7699f8844d894581a5b090e2af8746482"
+    },
+    "python": {
+      "path": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+      "bytes": 34640,
+      "sha256": "fe4fd6c475964c108a2f4b105dcb46f849f4fc2c84d1b46f37443b0eb492fc38"
+    },
+    "workload": {
+      "path": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/shells.json",
+      "bytes": 3368,
+      "sha256": "6951c0a4dc30586b1795e0c3bd8a163b5d43bef70825cdfaec2b0e50b11f9d1f"
+    },
+    "artifactProof": {
+      "path": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/proof.json",
+      "bytes": 869,
+      "sha256": "df1e1873cb8119309c0e9b3ac3ad7da99a7df88d29901b49d8e67253165ff440"
+    }
+  },
+  "python": "Python 3.15.2",
+  "node": "v22.23.5",
+  "system": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.2\nBuildVersion:\t\t24H232",
+  "environment": {
+    "pythonStartupSet": false
+  },
+  "shell": {
+    "name": "python-repl",
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "program": "python3",
+    "args": [
+      "-i",
+      "-q"
+    ],
+    "env": {
+      "PYTHON_BASIC_REPL": "1"
+    },
+    "prompt": ">>> ",
+    "say": "print('QA' + str(40 + 2))\r",
+    "said": "QA42",
+    "long": "exec(\"import time\\ntry:\\n print('LO' + 'NG', flush=True)\\n time.sleep(30)\\nexcept KeyboardInterrupt:\\n print('QA_PYTHON_' + 'INTERRUPTED', flush=True)\")\r",
+    "longing": "LONG",
+    "interrupted": "QA_PYTHON_INTERRUPTED",
+    "exit": "raise SystemExit(0)\r"
+  },
+  "outcome": "evidence-collected"
+}

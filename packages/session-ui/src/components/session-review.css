@@ -16,14 +16,14 @@
 
   [data-slot="session-review-container"] {
     flex: 1 1 auto;
-    padding-right: 0;
+    padding-inline-end: 0;
   }
 
   [data-slot="session-review-header"] {
     z-index: 120;
     background-color: var(--v2-background-bg-base);
     height: 40px;
-    padding-bottom: 8px;
+    padding-block-end: 8px;
     flex-shrink: 0;
     display: flex;
     justify-content: space-between;
@@ -138,7 +138,7 @@
     align-items: center;
     justify-content: center;
     padding: 2px;
-    margin-left: 8px;
+    margin-inline-start: 8px;
     border: none;
     background: transparent;
     color: var(--text-base);
@@ -155,7 +155,8 @@
     }
   }
 
-  [data-slot="accordion-trigger"]:hover [data-slot="session-review-view-button"] {
+  [data-slot="accordion-trigger"]:is(:hover, :focus-within) [data-slot="session-review-view-button"],
+  [data-slot="session-review-view-button"]:focus-visible {
     opacity: 1;
   }
 
@@ -188,6 +189,7 @@
     font-family: var(--font-family-sans);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
 
   [data-slot="session-review-change"][data-type="added"] {
@@ -221,7 +223,8 @@
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     color: var(--text-strong);
-    margin-bottom: 4px;
+    margin-block-end: 4px;
+    overflow-wrap: anywhere;
   }
 
   [data-slot="session-review-large-diff-meta"] {
@@ -245,5 +248,17 @@ body:not([data-new-layout]) [data-component="session-review"] {
 
   [data-slot="session-review-large-diff"] {
     background: var(--background-stronger);
+  }
+}
+
+@media (hover: none) {
+  [data-component="session-review"] [data-slot="session-review-view-button"] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="session-review"] :is([data-slot="session-review-view-button"], [data-slot="session-review-diff-chevron"]) {
+    transition: none;
   }
 }

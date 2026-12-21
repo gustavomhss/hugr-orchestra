@@ -29,6 +29,7 @@ export function AddPanel(props: {
   const [query, setQuery] = createSignal("")
   const [active, setActive] = createSignal(0)
   const prefix = createUniqueId()
+  const listID = `wf-add-list-${prefix}`
   let panel!: HTMLElement
   let input!: HTMLInputElement
   let list!: HTMLDivElement
@@ -42,9 +43,13 @@ export function AddPanel(props: {
   }
   const shown = createMemo(() => {
     const text = query().trim().toLowerCase()
-    return props.entries.filter((entry) => !text || `${entry.label} ${entry.description}`.toLowerCase().includes(text))
+    return props.entries.filter((entry) => !text || `${entry.label} ${entry.description} ${entry.group} ${entry.reason ?? ""}`.toLowerCase().includes(text))
   })
   const enabled = () => shown().filter((entry) => !entry.disabled)
+  createEffect(() => {
+    const last = Math.max(0, enabled().length - 1)
+    if (active() > last) setActive(last)
+  })
   onMount(() => input.focus())
   // Closing the panel hands focus back instead of dropping it on the page, unless it already went somewhere else.
   onCleanup(() => {
@@ -62,7 +67,12 @@ export function AddPanel(props: {
   createEffect(() => {
     const key = enabled()[active()]?.key
     if (!key) return
-    list.querySelector<HTMLElement>(`[data-entry="${key}"]`)?.scrollIntoView?.({ block: "nearest" })
+    const row = Array.from(list.querySelectorAll<HTMLElement>("[data-entry]")).find((element) => element.dataset.entry === key)
+    if (!row) return
+    const viewport = list.getBoundingClientRect()
+    const rect = row.getBoundingClientRect()
+    if (rect.top < viewport.top) list.scrollTop += rect.top - viewport.top
+    else if (rect.bottom > viewport.bottom) list.scrollTop += rect.bottom - viewport.bottom
   })
   return (
     <aside
@@ -84,13 +94,14 @@ export function AddPanel(props: {
       <input
         ref={input}
         class="mx-search"
-        type="text"
+        type="search"
+        dir="auto"
         role="combobox"
         aria-expanded="true"
         aria-autocomplete="list"
         placeholder={props.search}
         aria-label={props.search}
-        aria-controls="wf-add-list"
+        aria-controls={listID}
         aria-activedescendant={highlighted()}
         value={query()}
         onInput={(event) => {
@@ -98,9 +109,17 @@ export function AddPanel(props: {
           setActive(0)
         }}
         onKeyDown={(event) => {
+          if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
+          if (event.key === "Escape" && query()) {
+            event.preventDefault()
+            event.stopPropagation()
+            setQuery("")
+            setActive(0)
+            return
+          }
           if (event.key === "ArrowDown") {
             event.preventDefault()
-            setActive(Math.min(enabled().length - 1, active() + 1))
+            setActive(Math.min(Math.max(0, enabled().length - 1), active() + 1))
           }
           if (event.key === "ArrowUp") {
             event.preventDefault()
@@ -108,18 +127,20 @@ export function AddPanel(props: {
           }
           if (event.key === "Enter") {
             event.preventDefault()
+            event.stopPropagation()
+            if (event.repeat) return
             const entry = enabled()[active()]
             if (entry) pick(entry.key)
           }
         }}
       />
-      <div ref={list} class="wf-drawer-list" id="wf-add-list" role="listbox" aria-label={props.title}>
-        <Show when={shown().length} fallback={<p class="wf-col-empty">{props.empty(query())}</p>}>
+      <div ref={list} class="wf-drawer-list" id={listID} role="listbox" aria-label={props.title}>
+        <Show when={shown().length} fallback={<p class="wf-col-empty" role="status">{props.empty(query())}</p>}>
           <For each={shown()}>
             {(entry, index) => (
               <>
                 <Show when={index() === 0 || shown()[index() - 1].group !== entry.group}>
-                  <div class="wf-drawer-group">{entry.group}</div>
+                  <div class="wf-drawer-group" dir="auto">{entry.group}</div>
                 </Show>
                 <button
                   type="button"
@@ -129,6 +150,7 @@ export function AddPanel(props: {
                   data-entry={entry.key}
                   data-reason={entry.disabled && entry.reason ? "" : undefined}
                   aria-selected={!entry.disabled && enabled()[active()] === entry}
+                  aria-disabled={entry.disabled || undefined}
                   disabled={entry.disabled}
                   draggable={!entry.disabled}
                   onDragStart={(event) => event.dataTransfer?.setData("text/relay-kind", entry.key)}
@@ -138,8 +160,8 @@ export function AddPanel(props: {
                     <NodeGlyph name={entry.glyph} />
                   </span>
                   <span>
-                    <strong>{entry.label}</strong>
-                    <small>{entry.disabled && entry.reason ? entry.reason : entry.description}</small>
+                    <strong dir="auto">{entry.label}</strong>
+                    <small dir="auto">{entry.disabled && entry.reason ? entry.reason : entry.description}</small>
                   </span>
                 </button>
               </>

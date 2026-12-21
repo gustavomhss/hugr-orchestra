@@ -297,3 +297,34 @@ test("the shell fact rides beside the write roots and only there (SeatWork.proje
   expect(WorkResultV2.assemble({ ...base, writeRoots: ["src"], shell: fact })).toMatchObject({ writeRoots: ["src"], ...fact })
   expect(WorkResultV2.assemble({ ...base, shell: fact })).not.toHaveProperty("shellWrites")
 })
+
+test("specialist work cards settle as unverified claims and cannot stand in for governed review", () =>
+  run((directory) =>
+    Effect.gen(function* () {
+      const roles = { billy: "security", frankie: "audit", patty: "frontend", rosie: "documentation" }
+      for (const [id, role] of Object.entries(roles)) {
+        const advisory = id === "billy" || id === "frankie"
+        const card = advisory ? { ...backendCard, changes: [], checks: [], risks: ["Missing evidence at doc.md:7"] } : backendCard
+        const text = (value: unknown) => ["```" + role + "-result", JSON.stringify(value), "```"].join("\n")
+        const result = yield* settle(directory, id, text(card))
+        expect(result.structured?.workResult).toMatchObject({
+          schema: role + "-work-result-v1",
+          memberId: id,
+          card: { parsed: true },
+          acceptance: { state: "pending" },
+          verification: { state: "not-host-verified" },
+          changes: card.changes,
+          checks: card.checks,
+          risks: card.risks,
+        })
+        const blocked = yield* settle(directory, id, text({ ...card, outcome: "blocked", blockers: [{ kind: "packet", reason: "Missing scope" }] }))
+        expect(blocked.blocked).toBe(true)
+        const approval = yield* settle(directory, id, text({ ...card, verdict: "APPROVE" }))
+        expect(approval.structured?.workResult).toMatchObject({ card: { parsed: false } })
+        if (advisory) {
+          const invented = yield* settle(directory, id, text(backendCard))
+          expect(invented.structured?.workResult).toMatchObject({ card: { parsed: false }, changes: [], checks: [] })
+        }
+      }
+    }),
+  ))

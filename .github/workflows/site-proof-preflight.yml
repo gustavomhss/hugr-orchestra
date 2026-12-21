@@ -1,0 +1,204 @@
+name: Site proof 15 environment qualification
+
+on:
+  push:
+    branches: [codex/debit-fifteen]
+    paths:
+      - modules/maestro/coordination/src/v2/tools/review-pr-facts.ts
+      - modules/maestro/coordination/src/v2/tools/review-pr.ts
+      - modules/maestro/coordination/src/v2/workflow/review-card.ts
+      - modules/maestro/coordination/src/v2/workflow/review-fanout.ts
+      - modules/maestro/coordination/test/lucy-durable-fanout.test.ts
+      - modules/maestro/coordination/test/lucy-check-binding.test.ts
+      - modules/maestro/coordination/test/lucy-review-card.test.ts
+      - modules/maestro/coordination/test/v2-atlas.test.ts
+      - packages/core/src/session/runner/llm.ts
+      - packages/core/src/session/runner/max-steps.ts
+      - packages/core/src/session/scope.ts
+      - packages/core/src/session/store.ts
+      - packages/core/test/session-runner-review-budget.test.ts
+      - script/test_site_proof_commands.py
+      - .github/workflows/site-proof-preflight.yml
+      - script/site-proof-15-preflight.py
+      - script/site-task-proof-15.py
+      - script/site-task-proof-15.md
+permissions:
+  contents: read
+
+concurrency:
+  group: site-proof-preflight-15
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-fifteen'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      PROOF_BASE_SHA: aef5c1dbd707e9e8e68c704c896191cb860af71f
+      PROOF_CAPTURE_SHA: ${{ github.sha }}
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source and unchanged security policy without credentials
+        id: snapshot
+        run: python3 script/site-proof-15-preflight.py snapshot
+      - name: Qualify the unchanged frozen transaction checks
+        id: fixture
+        run: python3 script/site-debit-fixture.py
+      - name: Exercise the first-refusal monitor without a model
+        id: watch
+        run: |
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-15.py
+          python3 script/test_site_proof_watch.py -v
+          python3 script/test_site_proof_review.py -v
+          python3 script/test_site_proof_card.py -v
+      - name: Prepare the same Linux sandbox prerequisites
+        id: linux
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          command -v bwrap
+          command -v socat
+      - uses: ./.github/actions/setup-bun
+        id: bun
+      - uses: ./.github/actions/ripgrep
+        id: ripgrep
+      - uses: ./.github/actions/omni-binaries
+        id: omni
+      - name: Verify the change against repository guardrails
+        id: guards
+        run: |
+          set -euo pipefail
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-15-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-15-guardrails.log"
+      - name: Verify canonical card and numeric issue identity with the native board tools
+        id: board
+        working-directory: packages/core
+        run: |
+          set -euo pipefail
+          python3 ../../script/test_site_proof_commands.py -v 2>&1 | tee ../../site-task-evidence/commands.log
+          bun test --timeout 30000 ./test/board-tools.test.ts ./test/omni-control-isolate.test.ts 2>&1 | tee ../../site-task-evidence/board.log
+          grep -F 'reads the exact issue number returned by board_issue' ../../site-task-evidence/board.log
+          grep -F 'preserves board_read argument types across the OpenRouter chat stream and real registry' ../../site-task-evidence/board.log
+          grep -F 'refuses invalid or ambiguous card selectors' ../../site-task-evidence/board.log
+          grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/board.log
+          # Restore the old generic summary on the terminal turn. The entry contract must detect it.
+          source=src/session/runner/max-steps.ts
+          trap 'git show "HEAD:packages/core/$source" > "$source"' EXIT
+          sed -i '/export function limitPrompt/a\  return MAX_STEPS_PROMPT' "$source"
+          if bun test --timeout 30000 ./test/session-runner-review-budget.test.ts ./test/omni-control-isolate.test.ts -t 'quick PR intake reserves|isolated Omni preload' > ../../site-task-evidence/budget-before.log 2>&1; then
+            echo "The regression failed to detect a generic summary"
+            exit 1
+          fi
+          grep -F 'MAXIMUM STEPS REACHED' ../../site-task-evidence/budget-before.log
+          grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/budget-before.log
+          grep -F '1 fail' ../../site-task-evidence/budget-before.log
+          git show "HEAD:packages/core/$source" > "$source"
+          trap - EXIT
+          git diff --exit-code HEAD -- "$source"
+          bun test --timeout 30000 ./test/session-scope.test.ts ./test/session-runner-review-budget.test.ts ./test/omni-control-isolate.test.ts 2>&1 | tee ../../site-task-evidence/budget.log
+          grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/budget.log
+          grep -F 'quick PR intake reserves ten calls' ../../site-task-evidence/budget.log
+          cd ../../modules/maestro/coordination
+          logs="$GITHUB_WORKSPACE/site-task-evidence"
+          # Replay the failing pre-fix conductor on the hosted runner, then restore the exact candidate.
+          source_path=modules/maestro/coordination/src/v2/conductor.ts
+          trap 'git show "HEAD:$source_path" > src/v2/conductor.ts' EXIT
+          git show "c4ca60e2613c7162f953ae65a5e0d92376421882:$source_path" > src/v2/conductor.ts
+          regression='Maestro dispatches the canonical card immediately after reading it'
+          if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts -t "$regression" > "$logs/conductor-before.log" 2>&1; then
+            echo "The regression did not detect the original missing read"
+            exit 1
+          fi
+          grep -F "$regression" "$logs/conductor-before.log"
+          grep -F '1 fail' "$logs/conductor-before.log"
+          git show "HEAD:$source_path" > src/v2/conductor.ts
+          trap - EXIT
+          git diff --exit-code HEAD -- src/v2/conductor.ts
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts ./test/v2-conductor-concurrency.test.ts 2>&1 | tee "$logs/conductor.log"
+          grep -F "$regression" "$logs/conductor.log"
+          grep -F 'a card read begun during a write' "$logs/conductor.log"
+          # Mutation control: the original briefs fail both new stage-contract tests.
+          fanout=src/v2/workflow/review-fanout.ts
+          original="modules/maestro/coordination/$fanout"
+          trap 'git show "HEAD:$original" > "$fanout"' EXIT
+          git show "8dc675a17d721741b5394ef2e1e53834179eeea1:$original" > "$fanout"
+          if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > "$logs/lucy-before.log" 2>&1; then
+            echo "The old briefs unexpectedly met the new contract"
+            exit 1
+          fi
+          grep -F 'missing entry shape Eligible' "$logs/lucy-before.log"
+          grep -F '2 fail' "$logs/lucy-before.log"
+          git show "HEAD:$original" > "$fanout"
+          trap - EXIT
+          git diff --exit-code HEAD -- "$fanout"
+          # The host-binding test must fail when the PR draft loses its candidate checks.
+          result=src/v2/governance/review-result.ts
+          original="modules/maestro/coordination/$result"
+          trap 'git show "HEAD:$original" > "$result"' EXIT
+          sed -i 's/return decodeReply(text, checks)/return decodeReply(text)/' "$result"
+          if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-review-card.test.ts -t 'native PR drafts bind all host check fields' > "$logs/binding-before.log" 2>&1; then
+            echo "The binding regression did not detect missing host assembly"
+            exit 1
+          fi
+          grep -F 'malformed-card' "$logs/binding-before.log"
+          grep -F '1 fail' "$logs/binding-before.log"
+          git show "HEAD:$original" > "$result"
+          trap - EXIT
+          git diff --exit-code HEAD -- "$result"
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts ./test/lucy-review-result.test.ts ./test/lucy-review-card.test.ts ./test/v2-review-fanout.test.ts 2>&1 | tee "$logs/lucy.log"
+          grep -F 'Quick delivers decodable entry alternatives' "$logs/lucy.log"
+          grep -F 'an invalid entry requires a blocked card' "$logs/lucy.log"
+          grep -F 'rejects a null verdict' "$logs/lucy.log"
+          grep -F '(pass) native PR drafts bind all host check fields' "$logs/lucy.log"
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-check-policy.test.ts ./test/lucy-check-binding.test.ts ./test/lucy-pr-entry.test.ts ./test/lucy-durable-fanout.test.ts 2>&1 | tee "$logs/pr-binding.log"
+          cd "$GITHUB_WORKSPACE"
+          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-15-review"
+          for mode in prepare verify; do
+            bun --no-env-file --config=/dev/null packages/core/script/site-proof-review.ts "$mode" | tee "$logs/review-$mode.log"
+            grep -F '"version":"8.30.1","status":"ready"' "$logs/review-$mode.log"
+          done
+          cd apps/cli
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn.test.ts ./src/turn-ancestry.test.ts ./src/commands/handlers/run.test.ts 2>&1 | tee "$logs/turn.log"
+          BUN_CONFIG_HTTP_IDLE_TIMEOUT=2 ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn-transport.test.ts 2>&1 | tee "$logs/transport.log"
+          grep -F '(pass) a silent turn survives the Bun idle cutoff' "$logs/transport.log"
+          grep -F '(pass) a caller can still cancel a silent session wait' "$logs/transport.log"
+      - name: Typecheck core, Maestro and CLI
+        id: types
+        run: |
+          (cd packages/core && bun typecheck)
+          (cd modules/maestro/coordination && bun typecheck)
+          (cd apps/cli && bun typecheck)
+      - name: Launch the native sandbox once without a model credential
+        id: probe
+        run: python3 script/site-proof-15-preflight.py probe
+      - name: Record qualification and verify unchanged policies
+        if: always() && steps.snapshot.outcome == 'success'
+        env:
+          PREFLIGHT_FIXTURE_OUTCOME: ${{ steps.fixture.outcome }}
+          PREFLIGHT_WATCH_OUTCOME: ${{ steps.watch.outcome }}
+          PREFLIGHT_BOARD_OUTCOME: ${{ steps.board.outcome }}
+          PREFLIGHT_TYPES_OUTCOME: ${{ steps.types.outcome }}
+          PREFLIGHT_LINUX_OUTCOME: ${{ steps.linux.outcome }}
+          PREFLIGHT_BUN_OUTCOME: ${{ steps.bun.outcome }}
+          PREFLIGHT_RIPGREP_OUTCOME: ${{ steps.ripgrep.outcome }}
+          PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
+          PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
+          PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
+        run: python3 script/site-proof-15-preflight.py finalize
+      - name: Retain preparation evidence including any failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-proof-15-preflight-${{ github.run_id }}
+          path: site-task-evidence/
+          if-no-files-found: error
+          retention-days: 30

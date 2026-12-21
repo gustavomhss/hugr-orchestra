@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-server-immutable-leaf-functional-qualification",
+  "conclusion": "PASS",
+  "runId": 47131498375,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47131498375",
+  "executedSnapshot": "b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+  "source": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+  "sourceSnapshotDelta": "Only .ci-run.json; source is merge base and snapshot is one commit ahead.",
+  "combinedCandidateFileEquivalence": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "job": 144342117444,
+  "cleanupJob": 144345817407,
+  "jobsConclusion": "success",
+  "runner": "ubuntu-24.04",
+  "bun": "1.3.14 (0d9b296a)",
+  "results": {
+    "pass": 16,
+    "fail": 0,
+    "expectCalls": 521,
+    "files": 1,
+    "durationMs": 855.0
+  },
+  "omni": {
+    "status": "not applicable",
+    "spawnProof": false
+  },
+  "tests": [
+    "Atlas snapshot validated HTTP response > reuses frozen native leaves while observing mutable fields after context resolution [36.61ms]",
+    "Atlas snapshot validated HTTP response > never treats a shallow-frozen container as an immutable leaf [9.02ms]",
+    "Atlas snapshot validated HTTP response > preserves property order and Object.is semantics when replacing frozen leaves [8.41ms]",
+    "Atlas snapshot validated HTTP response > charges a cached frozen leaf at its current depth before invoking context [8.45ms]",
+    "Atlas snapshot validated HTTP response > charges every occurrence of a cached frozen leaf against member and weight budgets [438.95ms]",
+    "Atlas snapshot validated HTTP response > preserves canonical record property order before reusing response bytes [3.72ms]",
+    "Atlas snapshot validated HTTP response > reads for every request, reuses the validated encoding, and exposes independent response bytes [2.53ms]",
+    "Atlas snapshot validated HTTP response > copies admitted input before its caller mutates the same reference, including catalog fields outside the manifest [3.56ms]",
+    "Atlas snapshot validated HTTP response > isolates Location, source identities and access binding, retaining at most one entry [44.21ms]",
+    "Atlas snapshot validated HTTP response > does not equate NaN with null or an absent property with explicit undefined through JSON [9.65ms]",
+    "Atlas snapshot validated HTTP response > keeps custom prototypes, proxies and getters on the canonical fallback without admitting them [22.36ms]",
+    "Atlas snapshot validated HTTP response > never serves the old entry after read or encoding failure, and preserves empty and legacy fallbacks [11.49ms]",
+    "Atlas snapshot validated HTTP response > does not share an admitted response between handler instances [3.16ms]",
+    "Atlas snapshot validated HTTP response > does not retain oversized input properties that the wire schema omits [19.95ms]",
+    "Atlas snapshot validated HTTP response > captures an independent input before a yielding encoder and never freezes the reader's objects [4.33ms]",
+    "Atlas snapshot validated HTTP response > keeps concurrent responses attached to their own fresh read when encodes finish out of order [3.41ms]"
+  ],
+  "expectedWarnings": [
+    "Canonical NaN and invalid-kind schema rejection in negative cases; unchanged baseline fallback tests."
+  ],
+  "limits": [
+    "Focused functional HTTP suite only; no UI or performance qualification.",
+    "Combined candidate has identical source/test blobs; combined type and UI runs are tracked separately by root.",
+    "No local product/test/build/typecheck/generator execution or additional CI launch."
+  ],
+  "artifacts": [
+    {
+      "path": "cleanup-job.log.gz",
+      "bytes": 930,
+      "sha256": "a749388098bda736b44072f69c04a289379a5cc32420c6cbddc666fda4d389f2",
+      "gitBlob": "b941bdc49e59cafea1bfec4886a397001b601cf4",
+      "restoredBytes": 2295,
+      "restoredSha256": "1495752db2631cd543d10faad906bd6a65575fe4b3dabb111096d010e18c3be6"
+    },
+    {
+      "path": "github-metadata.json",
+      "bytes": 10349,
+      "sha256": "9a95e2dd156e92871455f8e0714d16182900fe30af92bd63df49a9690dea1ef3",
+      "gitBlob": "c6fd8b775fda0111e2045785e8f7fd3322888c97"
+    },
+    {
+      "path": "request.json",
+      "bytes": 181,
+      "sha256": "46597ec12118f1ba4a0b515096e49eba598af26b0000a71afeab47817e01ec6a",
+      "gitBlob": "bedc90b39876c11e3e91f8a620b315e014cd5135"
+    },
+    {
+      "path": "server-job.log.gz",
+      "bytes": 18527,
+      "sha256": "9bf5b6599c1479229fe640e4f811a9354ca03977e20687e72c4c3e781331fba3",
+      "gitBlob": "55927b9ffb1bb723250a08dbeee1eaa25ed7453e",
+      "restoredBytes": 73319,
+      "restoredSha256": "0d5a188142af68894f25f6b9a63257ed367ef9059c2adbbb7352c86ff964610b"
+    },
+    {
+      "path": "source-bindings.json",
+      "bytes": 1437,
+      "sha256": "6d77d646fdd662a5d171ee47cc3135d4bca65a1588cd17f467564193c494f6ca",
+      "gitBlob": "914e0ed8de3d90c83ebad22e462a4b60f95d4c90"
+    }
+  ]
+}

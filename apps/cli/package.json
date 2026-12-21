@@ -24,6 +24,7 @@
     "@orchestra/continuity": "workspace:*",
     "@orchestra/core": "workspace:*",
     "@orchestra/engine-claude-code": "workspace:*",
+    "@orchestra/engine-gemini": "workspace:*",
     "@orchestra/maestro": "workspace:*",
     "@orchestra/schema": "workspace:*",
     "@orchestra/server": "workspace:*",
@@ -34,7 +35,8 @@
     "@parcel/watcher": "2.5.1",
     "drizzle-orm": "catalog:",
     "effect": "catalog:",
-    "solid-js": "catalog:"
+    "solid-js": "catalog:",
+    "@orchestra/engine-glm": "workspace:*"
   },
   "devDependencies": {
     "@orchestra/omni-campaign": "workspace:*",
@@ -44,3 +46,4 @@
     "@typescript/native-preview": "catalog:"
   }
 }
+

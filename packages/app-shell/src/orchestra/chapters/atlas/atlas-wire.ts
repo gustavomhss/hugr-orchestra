@@ -20,7 +20,12 @@ export function ownPacks(units: readonly unknown[]): Record<string, AtlasOwnPack
         tier: tierOf(shape.tier),
         invariants: list(pack.invariants).map((row) => {
           const item = record(row)
-          return { nodeId: text(item.nodeId), tier: tierOf(item.tier), claim: text(item.claim), freshness: text(item.freshness) }
+          return {
+            nodeId: text(item.nodeId),
+            tier: tierOf(item.tier),
+            claim: text(item.claim),
+            freshness: text(item.freshness),
+          }
         }),
         advisory: list(pack.advisory).length,
         dependents: list(record(pack.edges).dependents).length,
@@ -36,6 +41,9 @@ export function taskOf(r: AtlasMemoryWire): AtlasMemoryTask {
   const entry = record(r.entry)
   return {
     taskId: text(entry.taskId),
+    eventId: r.eventId,
+    ...(typeof entry.attemptId === "string" ? { attemptId: entry.attemptId } : {}),
+    ...(typeof entry.previousSessionId === "string" ? { previousSessionId: entry.previousSessionId } : {}),
     attempted: strings(entry.attempted),
     failedWith: strings(entry.failedWith),
     stoppedAt: text(entry.stoppedAt),

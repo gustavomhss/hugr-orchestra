@@ -1,0 +1,823 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Historical execution slices required by frozen modularity contracts",
+  "attribution": "Each row retains its actual product parent and snapshot. Rows overlap; nested child suites are not added into a unique-test total. These are prior executions, not reruns on the final documentation tree.",
+  "scope": "Linux only",
+  "rows": [
+    {
+      "key": "plugin-k1",
+      "name": "Core plugin declarations and boot",
+      "run": 47716714211,
+      "job": 146294584278,
+      "passed": 284,
+      "failed": 0,
+      "files": 39,
+      "snapshot": {
+        "sha": "0c52e03996b65974ad38a368d0511a54a7ff5a69",
+        "tree": "6bbef27140733d5a0dc764adb13e1b3c0a6159b1",
+        "parent": "bfed25ffdf2af244b5d78d15def343b23330dafa",
+        "request": {
+          "package": "core",
+          "directory": "packages/core",
+          "runner": "bun",
+          "args": [
+            "./test/plugin-boot.test.ts",
+            "./test/plugin.test.ts",
+            "./test/plugin-ensure.test.ts",
+            "./test/config/plugin.test.ts",
+            "./test/config/plugin-file.test.ts",
+            "./test/plugin/command.test.ts",
+            "./test/plugin/models-dev.test.ts",
+            "./test/plugin/openai-oauth.test.ts",
+            "./test/plugin/promise.test.ts",
+            "./test/plugin/provider-amazon-bedrock.test.ts",
+            "./test/plugin/provider-anthropic.test.ts",
+            "./test/plugin/provider-azure-cognitive-services.test.ts",
+            "./test/plugin/provider-azure.test.ts",
+            "./test/plugin/provider-cerebras.test.ts",
+            "./test/plugin/provider-cloudflare-ai-gateway.test.ts",
+            "./test/plugin/provider-cloudflare-workers-ai.test.ts",
+            "./test/plugin/provider-cohere.test.ts",
+            "./test/plugin/provider-deepinfra.test.ts",
+            "./test/plugin/provider-dynamic.test.ts",
+            "./test/plugin/provider-gateway.test.ts",
+            "./test/plugin/provider-github-copilot.test.ts",
+            "./test/plugin/provider-gitlab.test.ts",
+            "./test/plugin/provider-google-vertex-anthropic.test.ts",
+            "./test/plugin/provider-google-vertex.test.ts",
+            "./test/plugin/provider-kilo.test.ts",
+            "./test/plugin/provider-llmgateway.test.ts",
+            "./test/plugin/provider-nvidia.test.ts",
+            "./test/plugin/provider-openai-compatible.test.ts",
+            "./test/plugin/provider-openai.test.ts",
+            "./test/plugin/provider-opencode.test.ts",
+            "./test/plugin/provider-openrouter.test.ts",
+            "./test/plugin/provider-sap-ai-core.test.ts",
+            "./test/plugin/provider-snowflake-cortex.test.ts",
+            "./test/plugin/provider-table.test.ts",
+            "./test/plugin/provider-vercel.test.ts",
+            "./test/plugin/provider-zenmux.test.ts",
+            "./test/plugin/sdk-authority.test.ts",
+            "./test/plugin/sdk-runtime.test.ts",
+            "./test/plugin/variant.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47716714211/job/146294584278",
+      "source": "Frozen contract receipt and immutable successful run/sole-parent one-request commit"
+    },
+    {
+      "key": "core-fixed",
+      "name": "Core K2/K3",
+      "run": 47718872794,
+      "job": 146301532905,
+      "passed": 398,
+      "skipped": 33,
+      "files": 45,
+      "omniSpawns": 596,
+      "snapshot": {
+        "sha": "59d8bf222ad746e3999cdac16b02c118f6f312cb",
+        "tree": "bd92d77686afb2de21de008b51358f3f463bdaa6",
+        "parent": "faa11009cd0ef42ab8371bd49fb924a6714bfa73",
+        "request": {
+          "package": "core",
+          "directory": "packages/core",
+          "runner": "bun",
+          "args": [
+            "./test/module-contract-identity.test.ts",
+            "./test/filesystem/filesystem.test.ts",
+            "./test/filesystem/search.test.ts",
+            "./test/filesystem/search-index-freshness.test.ts",
+            "./test/filesystem/search-fff.test.ts",
+            "./test/filesystem/search-ripgrep.test.ts",
+            "./test/plugin.test.ts",
+            "./test/system-context/index.test.ts",
+            "./test/system-context/registry.test.ts",
+            "./test/system-context/builtins.test.ts",
+            "./test/session-runner.test.ts",
+            "./test/prompt-context-compaction.test.ts",
+            "./test/project-copy.test.ts",
+            "./test/atlas-impact-dependencies.test.ts",
+            "./test/atlas-impact-history.test.ts",
+            "./test/atlas-generated-request.test.ts",
+            "./test/review-toolkit/analyze.test.ts",
+            "./test/review-toolkit/oxlint-analyze.test.ts",
+            "./test/agent-terminal-e2e.test.ts",
+            "./test/agent-terminal.test.ts",
+            "./test/sandbox-project-config.test.ts",
+            "./test/tcp-proxy-completion.test.ts",
+            "./test/tcp-proxy-startup.test.ts",
+            "./test/tcp-proxy.test.ts",
+            "./test/tool-safety-actions.test.ts",
+            "./test/tool-safety-appcontainer-runtimes.test.ts",
+            "./test/tool-safety-appcontainer.test.ts",
+            "./test/tool-safety-approval.test.ts",
+            "./test/tool-safety-binding.test.ts",
+            "./test/tool-safety-close.test.ts",
+            "./test/tool-safety-dependency-hardlink.test.ts",
+            "./test/tool-safety-git-host.test.ts",
+            "./test/tool-safety-hooks.test.ts",
+            "./test/tool-safety-hosted-result.test.ts",
+            "./test/tool-safety-jail-enforced.test.ts",
+            "./test/tool-safety-loopback.test.ts",
+            "./test/tool-safety-p1.test.ts",
+            "./test/tool-safety-relay.test.ts",
+            "./test/tool-safety-remediation.test.ts",
+            "./test/tool-safety-sandbox-repairs.test.ts",
+            "./test/tool-safety-sandbox-runtime.test.ts",
+            "./test/tool-safety-sandbox-workspace-code.test.ts",
+            "./test/tool-safety-sandbox.test.ts",
+            "./test/tool-safety-windows-read-policy.test.ts",
+            "./test/tool-safety.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modcore-fixed-59d8bf22"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47718872794/job/146301532905",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:55:59.3882583Z  398 pass",
+        "2026-12-06T23:55:59.3882740Z  33 skip",
+        "2026-12-06T23:55:59.3882884Z  0 fail",
+        "2026-12-06T23:55:59.3883425Z Ran 431 tests across 45 files. [63.14s]"
+      ]
+    },
+    {
+      "key": "server",
+      "name": "Server public readers",
+      "run": 47718211017,
+      "job": 146299419824,
+      "passed": 38,
+      "files": 4,
+      "snapshot": {
+        "sha": "3f6851d2e1a60fdccea2e9e33e475ff0361988e9",
+        "tree": "8a72e43bb422f8dd91d947c5a88f7aad80ebe9b2",
+        "parent": "47fb2b4fde699a38f3c93d4f0421a4329431af88",
+        "request": {
+          "package": "server",
+          "directory": "packages/server",
+          "runner": "bun",
+          "args": [
+            "./test/client-contract-identity.test.ts",
+            "./test/node-server.test.ts",
+            "./test/model-execution-http.test.ts",
+            "./test/session-move-http.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modserver-3f6851d2"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47718211017/job/146299419824",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:47:43.4527490Z  38 pass",
+        "2026-12-06T23:47:43.4527745Z  0 fail",
+        "2026-12-06T23:47:43.4528353Z Ran 38 tests across 4 files. [17.38s]"
+      ]
+    },
+    {
+      "key": "sdk-fixed",
+      "name": "SDK public readers",
+      "run": 47718869065,
+      "job": 146301521120,
+      "passed": 27,
+      "skipped": 1,
+      "files": 5,
+      "snapshot": {
+        "sha": "b9ce4e522cdd80d805705aa2429fd4e58a44f905",
+        "tree": "1b1052d385656e268b0918606c26adeb096cd80c",
+        "parent": "faa11009cd0ef42ab8371bd49fb924a6714bfa73",
+        "request": {
+          "package": "sdk-next",
+          "directory": "packages/sdk-next",
+          "runner": "bun",
+          "args": [
+            "./test/embedded.test.ts",
+            "./test/embedded-custody-options.test.ts",
+            "./test/embedded-custody-default.test.ts",
+            "./test/storage-custody.test.ts",
+            "./test/import-boundaries.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modsdk-fixed-b9ce4e52"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47718869065/job/146301521120",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:55:05.6735081Z  27 pass",
+        "2026-12-06T23:55:05.6735378Z  1 skip",
+        "2026-12-06T23:55:05.6735678Z  0 fail",
+        "2026-12-06T23:55:05.6736339Z Ran 28 tests across 5 files. [12.69s]"
+      ]
+    },
+    {
+      "key": "f4",
+      "name": "Session actions browser",
+      "run": 47718876994,
+      "job": 146301546087,
+      "passed": 34,
+      "files": 6,
+      "nestedPassingSuites": [
+        7
+      ],
+      "snapshot": {
+        "sha": "22d89fd84e1d14636b97c6d570a6b2bec76c77a8",
+        "tree": "5ae92d6e9d14d7f308e57c8b26c8ae22361e02b7",
+        "parent": "faa11009cd0ef42ab8371bd49fb924a6714bfa73",
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./test-browser/session-ownership.test.ts",
+            "./test-browser/followup-idle.test.ts",
+            "./test-browser/prompt-submission-state.test.ts",
+            "./test-browser/prompt-admission-owner.test.ts",
+            "./test-browser/session-recovery-fixes.test.ts",
+            "./test-browser/session-policy.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modf4-22d89fd8"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47718876994/job/146301546087",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:54:41.5595540Z  7 pass",
+        "2026-12-06T23:54:41.5595782Z  0 fail",
+        "2026-12-06T23:54:41.5596513Z Ran 7 tests across 1 file. [766.00ms]",
+        "2026-12-06T23:54:42.6305738Z  34 pass",
+        "2026-12-06T23:54:42.6306163Z  0 fail",
+        "2026-12-06T23:54:42.6306761Z Ran 34 tests across 6 files. [3.65s]"
+      ]
+    },
+    {
+      "key": "board-fixed",
+      "name": "Board browser",
+      "run": 47719173739,
+      "job": 146302515334,
+      "passed": 23,
+      "files": 6,
+      "nestedPassingSuites": [
+        26,
+        5,
+        6
+      ],
+      "snapshot": {
+        "sha": "b5ebbcbbe1643b9868029b36e02a80d9494fdf33",
+        "tree": "47e08cd8e2d2a32cb16341cb865a06d44a200d2a",
+        "parent": "33d18f2add7d1f1ed8f6b233c9d69cac313a3c2b",
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./test-browser/board.test.ts",
+            "./test-browser/board-reply-drafts.test.ts",
+            "./test-browser/board-discussion.test.ts",
+            "./test-browser/board-executions.test.ts",
+            "./test-browser/board-views.test.ts",
+            "./test-browser/board-money.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modboard-fixed-b5ebbcbb"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47719173739/job/146302515334",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:57:58.5720089Z  26 pass",
+        "2026-12-06T23:57:58.5720332Z  0 fail",
+        "2026-12-06T23:57:58.5720951Z Ran 26 tests across 1 file. [3.10s]",
+        "2026-12-06T23:58:01.3222969Z  5 pass",
+        "2026-12-06T23:58:01.3223186Z  0 fail",
+        "2026-12-06T23:58:01.3223737Z Ran 5 tests across 1 file. [1461.00ms]",
+        "2026-12-06T23:58:02.8451820Z  6 pass",
+        "2026-12-06T23:58:02.8452097Z  0 fail",
+        "2026-12-06T23:58:02.8452840Z Ran 6 tests across 1 file. [1417.00ms]",
+        "2026-12-06T23:58:02.8685775Z  23 pass",
+        "2026-12-06T23:58:02.8686091Z  0 fail",
+        "2026-12-06T23:58:02.8686911Z Ran 23 tests across 6 files. [7.54s]"
+      ]
+    },
+    {
+      "key": "rag",
+      "name": "Rag Studio",
+      "run": 47718524504,
+      "job": 146300427222,
+      "passed": 34,
+      "files": 6,
+      "snapshot": {
+        "sha": "5e466f79227e3137ca1e63482627d63b17bea87d",
+        "tree": "06aa4777a07ba91fb292281d5da4efff8cd384bc",
+        "parent": "faf6a4d427acdb821e71dee1cbc13b75dcdf07f0",
+        "branch": "ci-run-linux-modrag-5e466f79",
+        "request": {
+          "package": "rag-studio",
+          "directory": "modules/rag-studio",
+          "runner": "bun",
+          "args": [
+            "./test/acceptance.test.ts",
+            "./test/admit.test.ts",
+            "./test/embed.test.ts",
+            "./test/parse.test.ts",
+            "./test/proof.test.ts",
+            "./test/search.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47718524504/job/146300427222",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:51:08.3427813Z  34 pass",
+        "2026-12-06T23:51:08.3428219Z  0 fail",
+        "2026-12-06T23:51:08.3429136Z Ran 34 tests across 6 files. [72.00ms]"
+      ]
+    },
+    {
+      "key": "schema",
+      "name": "Schema contracts",
+      "run": 47719422861,
+      "job": 146303352120,
+      "passed": 11,
+      "files": 3,
+      "snapshot": {
+        "sha": "06f64822f89e618bad594d234406ed34dff6f6a4",
+        "tree": "d32cdfc24af72d27f72a60288f4b75e3c55c9696",
+        "parent": "e29bce67cee30e996e44f020485ff1eb95f8dab8",
+        "request": {
+          "package": "schema",
+          "directory": "packages/schema",
+          "runner": "bun",
+          "args": [
+            "./test/compatibility.test.ts",
+            "./test/board-execution.test.ts",
+            "./test/contract-hygiene.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modschema-06f64822"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47719422861/job/146303352120",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:00:28.8024058Z  11 pass",
+        "2026-12-07T00:00:28.8024368Z  0 fail",
+        "2026-12-07T00:00:28.8025134Z Ran 11 tests across 3 files. [214.00ms]"
+      ]
+    },
+    {
+      "key": "protocol",
+      "name": "Protocol contracts",
+      "run": 47719426855,
+      "job": 146303364731,
+      "passed": 31,
+      "files": 3,
+      "snapshot": {
+        "sha": "28ed690708a1cb79d677735026c4f625249d3a1e",
+        "tree": "5a43eaf57677276ff03cecdfe804959a4fb6cb28",
+        "parent": "e29bce67cee30e996e44f020485ff1eb95f8dab8",
+        "request": {
+          "package": "protocol",
+          "directory": "packages/protocol",
+          "runner": "bun",
+          "args": [
+            "./test/capability-artifacts.test.ts",
+            "./test/session-cursor.test.ts",
+            "./test/capability-connections.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modprotocol-28ed6907"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47719426855/job/146303364731",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:00:58.3298848Z  31 pass",
+        "2026-12-07T00:00:58.3331196Z  0 fail",
+        "2026-12-07T00:00:58.3341917Z Ran 31 tests across 3 files. [269.00ms]"
+      ]
+    },
+    {
+      "key": "admission-fixed",
+      "name": "Real task admission",
+      "run": 47719177693,
+      "job": 146302528821,
+      "passed": 4,
+      "files": 1,
+      "snapshot": {
+        "sha": "80e0f654b5eb172f3ddabbfac45ed5a806f89d51",
+        "tree": "0f5abdcf20254902c0ac07e86bdea200b6bf08eb",
+        "parent": "33d18f2add7d1f1ed8f6b233c9d69cac313a3c2b",
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/module-admission.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-modadmission-fixed-80e0f654"
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47719177693/job/146302528821",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-06T23:58:22.6292155Z  4 pass",
+        "2026-12-06T23:58:22.6292526Z  0 fail",
+        "2026-12-06T23:58:22.6293277Z Ran 4 tests across 1 file. [6.49s]"
+      ]
+    },
+    {
+      "key": "f5-unit",
+      "name": "Session projection and sync unit",
+      "run": 47720489212,
+      "job": 146306782052,
+      "passed": 84,
+      "files": 7,
+      "snapshot": {
+        "sha": "bc4ad89c2fb36428ef1f83d5f39aa52413332550",
+        "tree": "a15bde42ca11e5083bfecca2043fae3b9a2b51e7",
+        "parent": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+        "productTree": "3a265b6b816786354c9701f8254ded92e7939546",
+        "branch": "ci-run-linux-modular-f5-unit-bc4ad89c2f",
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./src/context/server-session.test.ts",
+            "./src/context/server-session-canonical.test.ts",
+            "./src/context/server-session-incremental.test.ts",
+            "./src/context/server-session-evict.test.ts",
+            "./src/context/server-session-order.test.ts",
+            "./src/context/server-session-reconnect.test.ts",
+            "./src/context/server-session-v2-reducer.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47720489212/job/146306782052",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:10:45.5473046Z  84 pass",
+        "2026-12-07T00:10:45.5473463Z  0 fail",
+        "2026-12-07T00:10:45.5473969Z Ran 84 tests across 7 files. [380.00ms]"
+      ]
+    },
+    {
+      "key": "f5-browser",
+      "name": "Session projection and sync browser",
+      "run": 47720493122,
+      "job": 146306795020,
+      "passed": 68,
+      "files": 8,
+      "nestedPassingSuites": [
+        7
+      ],
+      "snapshot": {
+        "sha": "1183d7bdabc62cac5941383632d69deb1dd45e53",
+        "tree": "56d9a25c90c131ea73b27013a47fe8dfdf867790",
+        "parent": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+        "productTree": "3a265b6b816786354c9701f8254ded92e7939546",
+        "branch": "ci-run-linux-modular-f5-browser-1183d7bdab",
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./test-browser/session-history-recovery.test.ts",
+            "./test-browser/server-sync-config.test.ts",
+            "./test-browser/server-resync.test.ts",
+            "./test-browser/session-list-regressions.test.ts",
+            "./test-browser/session-state-regressions.test.ts",
+            "./test-browser/peer-policy-projection.test.ts",
+            "./test-browser/session-archive.test.ts",
+            "./test-browser/session-recovery-fixes.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47720493122/job/146306795020",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:10:52.9455047Z  7 pass",
+        "2026-12-07T00:10:52.9455537Z  0 fail",
+        "2026-12-07T00:10:52.9456030Z Ran 7 tests across 1 file. [784.00ms]",
+        "2026-12-07T00:10:52.9682015Z  68 pass",
+        "2026-12-07T00:10:52.9682191Z  0 fail",
+        "2026-12-07T00:10:52.9682558Z Ran 68 tests across 8 files. [21.67s]"
+      ]
+    },
+    {
+      "key": "script-final",
+      "name": "Script composed implementation",
+      "run": 47720497384,
+      "job": 146306807690,
+      "passed": 91,
+      "files": 8,
+      "snapshot": {
+        "sha": "f795fb4a9c348a4147ee141eb8225c2a2cbea839",
+        "tree": "614629cd83b61560cdd26534cc21dc48fefcb7e4",
+        "parent": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+        "productTree": "3a265b6b816786354c9701f8254ded92e7939546",
+        "branch": "ci-run-linux-modular-script-final-f795fb4a9c",
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/module-boundaries.test.ts",
+            "./test/module-admission.test.ts",
+            "./test/module-tooling-cache.test.ts",
+            "./test/move-relink.test.ts",
+            "./test/test-plan.test.ts",
+            "./test/module-catalog.test.ts",
+            "./test/module-resolver.test.ts",
+            "./test/site-proof-sandbox.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47720497384/job/146306807690",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:11:40.2726675Z  91 pass",
+        "2026-12-07T00:11:40.2726888Z  0 fail",
+        "2026-12-07T00:11:40.2727419Z Ran 91 tests across 8 files. [15.26s]"
+      ]
+    },
+    {
+      "key": "desktop-a5",
+      "name": "Desktop complete changed selection",
+      "run": 47721985975,
+      "job": 146311498924,
+      "passed": 42,
+      "files": 8,
+      "omniSpawns": 43,
+      "snapshot": {
+        "sha": "5db30936e222026f2b3e95a42e102cfb7557a672",
+        "tree": "71f170ddcd3728ac83e6b826db6a5057aa549ec0",
+        "parent": "8ed955d71553cff60f3afbb02a93a60b0c10e54d",
+        "productTree": "e04c6f1d996122d7903f227f8fee68fbb3a9fc12",
+        "branch": "ci-run-linux-modular-desktop-a5-5db30936e2",
+        "request": {
+          "package": "desktop",
+          "directory": "apps/desktop",
+          "runner": "bun",
+          "args": [
+            "./src/renderer/initialization.test.ts",
+            "./src/main/owned-serve.test.ts",
+            "./src/main/owned-serve-omni.test.ts",
+            "./src/main/owned-serve-protected.test.ts",
+            "./src/main/activity-private-channel.test.ts",
+            "./src/main/activity-arm-ipc.test.ts",
+            "./src/main/activity-attestation-ipc.test.ts",
+            "./src/main/owned-activity.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47721985975/job/146311498924",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:30:03.9667527Z  42 pass",
+        "2026-12-07T00:30:03.9667644Z  0 fail",
+        "2026-12-07T00:30:03.9667949Z Ran 42 tests across 8 files. [382.76s]"
+      ]
+    },
+    {
+      "key": "script-a6",
+      "name": "Script A6 actual task graph",
+      "run": 47723210675,
+      "job": 146315417492,
+      "passed": 91,
+      "files": 8,
+      "snapshot": {
+        "sha": "f95df993b0d1957e5ae1d3ffe5bfaf4c9bb77b39",
+        "tree": "592cbac66979cdf6c65c0041cc6510bc50bc9631",
+        "parent": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+        "productTree": "7a532b1c35446547138a0f969aeac5edce3182b8",
+        "branch": "ci-run-linux-modular-script-a6-f95df993b0",
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/module-boundaries.test.ts",
+            "./test/module-admission.test.ts",
+            "./test/module-tooling-cache.test.ts",
+            "./test/move-relink.test.ts",
+            "./test/test-plan.test.ts",
+            "./test/module-catalog.test.ts",
+            "./test/module-resolver.test.ts",
+            "./test/site-proof-sandbox.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723210675/job/146315417492",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:36:03.1703070Z  91 pass",
+        "2026-12-07T00:36:03.1703279Z  0 fail",
+        "2026-12-07T00:36:03.1703722Z Ran 91 tests across 8 files. [13.28s]"
+      ]
+    },
+    {
+      "key": "abort-candidate",
+      "name": "Desktop public API cancellation",
+      "run": 47721991114,
+      "job": 146311514751,
+      "passed": 1,
+      "files": 1,
+      "omniSpawns": 1,
+      "snapshot": {
+        "sha": "ae38a8c3b5a8cee1cf8fd92ca5a260c7fcc7909d",
+        "tree": "4df6bfbb73082cadc35e7b8ec12fb32ae1525ae2",
+        "parent": "8ed955d71553cff60f3afbb02a93a60b0c10e54d",
+        "productTree": "e04c6f1d996122d7903f227f8fee68fbb3a9fc12",
+        "branch": "ci-run-linux-modular-abort-candidate-ae38a8c3b5",
+        "request": {
+          "package": "desktop",
+          "directory": "apps/desktop",
+          "runner": "bun",
+          "args": [
+            "--timeout",
+            "120000",
+            "--test-name-pattern",
+            "^diagnostic: extracted public",
+            "./src/main/owned-activity-abort-diagnostic.test.ts"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47721991114/job/146311514751",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:24:24.0335037Z  1 pass",
+        "2026-12-07T00:24:24.0335828Z  0 fail"
+      ]
+    },
+    {
+      "key": "types-final",
+      "name": "Nine owning package typechecks",
+      "run": 47720512987,
+      "job": 146306858293,
+      "wrapperTestsPassed": 1,
+      "actualTypechecks": 9,
+      "snapshot": {
+        "sha": "66cc121ec3378ee04d07b1691253287a8a46658f",
+        "tree": "0c66c244743d57b662fa85dcd16edca857e3b355",
+        "parent": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+        "productTree": "3a265b6b816786354c9701f8254ded92e7939546",
+        "branch": "ci-run-linux-modular-types-66cc121ec3",
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/modular-type-qualification.test.ts",
+            "--timeout",
+            "1740000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47720512987/job/146306858293",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:11:24.4742854Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/core\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":23501}",
+        "2026-12-07T00:11:52.8485076Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/server\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":28374}",
+        "2026-12-07T00:12:21.0990230Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/sdk-next\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":28250}",
+        "2026-12-07T00:12:35.4790652Z MODULAR_TYPE_RECEIPT {\"directory\":\"apps/desktop\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":14380}",
+        "2026-12-07T00:12:35.7643084Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/script\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":286}",
+        "2026-12-07T00:12:37.3752092Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/schema\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":1610}",
+        "2026-12-07T00:12:40.6427905Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/protocol\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":3268}",
+        "2026-12-07T00:12:40.7704194Z MODULAR_TYPE_RECEIPT {\"directory\":\"modules/rag-studio\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":128}",
+        "2026-12-07T00:13:04.9076945Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/app-shell\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":24137}",
+        "2026-12-07T00:13:04.9483570Z  1 pass",
+        "2026-12-07T00:13:04.9483704Z  0 fail"
+      ]
+    },
+    {
+      "key": "types-a5",
+      "name": "Desktop A5 typecheck",
+      "run": 47722012835,
+      "job": 146311587226,
+      "wrapperTestsPassed": 1,
+      "actualTypechecks": 1,
+      "snapshot": {
+        "sha": "0d3d450f3e11a75388b9ca42f8f6f6387021b4a9",
+        "tree": "2f22eb362a89e6bbdc74c91db30da8c317e973ee",
+        "parent": "8ed955d71553cff60f3afbb02a93a60b0c10e54d",
+        "productTree": "e04c6f1d996122d7903f227f8fee68fbb3a9fc12",
+        "branch": "ci-run-linux-modular-desktop-types-0d3d450f3e",
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/modular-type-qualification.test.ts",
+            "--timeout",
+            "1740000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47722012835/job/146311587226",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:25:08.9321136Z MODULAR_TYPE_RECEIPT {\"directory\":\"apps/desktop\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":14129}",
+        "2026-12-07T00:25:08.9480645Z  1 pass",
+        "2026-12-07T00:25:08.9480805Z  0 fail"
+      ]
+    },
+    {
+      "key": "types-a6",
+      "name": "Script and Desktop A6 typechecks",
+      "run": 47723215530,
+      "job": 146315431695,
+      "wrapperTestsPassed": 1,
+      "actualTypechecks": 2,
+      "snapshot": {
+        "sha": "ab1f56dffacf26cea39ece35ccf307993957e73c",
+        "tree": "c4e9ab90f8e53d3271a50af9c12858afd4494c1e",
+        "parent": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+        "productTree": "7a532b1c35446547138a0f969aeac5edce3182b8",
+        "branch": "ci-run-linux-modular-types-a6-ab1f56dffa",
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/modular-type-qualification.test.ts",
+            "--timeout",
+            "1740000"
+          ],
+          "env": {}
+        }
+      },
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723215530/job/146315431695",
+      "failed": 0,
+      "rootRetainedLogAvailable": true,
+      "logSummary": [
+        "2026-12-07T00:35:32.4772621Z MODULAR_TYPE_RECEIPT {\"directory\":\"packages/script\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":310}",
+        "2026-12-07T00:35:47.1275134Z MODULAR_TYPE_RECEIPT {\"directory\":\"apps/desktop\",\"argv\":[\"timeout\",\"--signal=TERM\",\"--kill-after=10s\",\"240s\",\"/home/runner/.bun/bin/bun\",\"typecheck\"],\"exitCode\":0,\"elapsedMs\":14650}",
+        "2026-12-07T00:35:47.1443724Z  1 pass",
+        "2026-12-07T00:35:47.1443937Z  0 fail"
+      ]
+    }
+  ]
+}

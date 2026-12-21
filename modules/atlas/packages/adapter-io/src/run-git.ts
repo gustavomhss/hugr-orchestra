@@ -20,6 +20,9 @@ import { execFileSync } from "node:child_process"
  *  stdin is closed. */
 export interface RunGitOptions {
   readonly input?: string
+  readonly env?: NodeJS.ProcessEnv
+  readonly timeout?: number
+  readonly maxBuffer?: number
 }
 
 /** The largest stdout one git call may return. Node's default `maxBuffer` (1 MiB) is smaller than `git ls-files -s -z`
@@ -36,7 +39,9 @@ export function runGit(repo: string, args: readonly string[], opts: RunGitOption
   return execFileSync("git", args as string[], {
     cwd: repo,
     encoding: "utf8",
-    maxBuffer: GIT_MAX_BUFFER,
+    maxBuffer: opts.maxBuffer ?? GIT_MAX_BUFFER,
+    ...(opts.env === undefined ? {} : { env: opts.env }),
+    ...(opts.timeout === undefined ? {} : { timeout: opts.timeout }),
     stdio: [hasInput ? "pipe" : "ignore", "pipe", "pipe"],
     ...(hasInput ? { input: opts.input } : {}),
   })

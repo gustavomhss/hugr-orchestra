@@ -155,6 +155,8 @@ Select **Arm quarantine…** on a verified **Ready** row. The Desktop opens a na
 
 ### Provision Linux custody
 
+If **Quarantine** reports a ledger read failure, check that the Linux custody service is running, then select **Refresh** in the affected section. In **IN/OUT → Move files**, use **Refresh files**.
+
 Use a trusted Wayland session with Chromium sandboxing enabled and without X11 or input-injection interfaces available to delegated commands. Launch the owned, packaged Desktop with `XDG_SESSION_TYPE=wayland` and `WAYLAND_DISPLAY` set and `DISPLAY` unset. The operating system must prevent other processes from tracing Desktop during its launch.
 
 Install the matching Orchestra CLI and Omni files in an administrator-owned location. Create a separate root-owned directory with mode `0700` on a supported local disk filesystem. Under that root, create private `repositories`, `worktrees` and `quarantine` directories. Add each managed Git worktree from a primary checkout in `repositories`. Keep the checkout, worktree, Git metadata and eligible cache directories under administrator control. Declare the registrations in `registrations.json` as entries such as `{"projectID":"example","repository":"repo","worktree":"copy"}`. The directory names are single components under their respective directories. Use a separate custody root for a different registration set once this ledger contains evidence.
@@ -222,6 +224,8 @@ logical bytes stay unread.
 ## Host CPU
 
 The reading above Trees shows the fraction of reported logical-CPU time spent outside idle between two samples, with source `node.os.cpus`, the actual sample window and reading age. It normalizes the summed time counters, not per-core percentages. The first sample, an empty CPU list, zero counter progress, topology changes and counter resets do not produce a new numeric reading. The server retains the last valid reading with its timestamp and enforces a minimum 250 ms sample window across concurrent readers.
+
+On macOS the bundled server takes an initial counter sample when it starts listening. If you open Monitor within five seconds, the first reading can use that sample once at least 250 ms have elapsed. If the sample is older, Monitor starts a fresh measurement and shows the number when it has enough data.
 
 These counters are the operating system values returned by [Node’s `os.cpus()` API](https://nodejs.org/api/os.html#oscpus). This is host activity, not per-process or per-session attribution, CPU pressure, a cgroup capacity estimate, or memory pressure. A stale reading remains visible with increasing age. Process reading ages compare server timestamps to each other and then advance using the client’s monotonic clock, avoiding clock offsets between remote servers and the app.
 

@@ -51,13 +51,11 @@ export function AgentProfile(props: {
           <div>
             <dt>{language.t("orchestra.agents.execution")}</dt>
             <dd>
-              {language.t(
-                props.agent.engine === "claude-code"
-                  ? "orchestra.agents.engine.claude"
-                  : props.agent.engine === "orchestra"
-                    ? "orchestra.agents.engine.orchestra"
-                    : "orchestra.agents.engine.inherited",
-              )}
+              {props.agent.engine === "claude-code"
+                ? language.t("orchestra.agents.engine.claude")
+                : props.agent.engine === "orchestra"
+                  ? language.t("orchestra.agents.engine.orchestra")
+                  : props.agent.engine ?? language.t("orchestra.agents.engine.inherited")}
             </dd>
           </div>
           <div class="agent-fact-mode">
@@ -90,7 +88,7 @@ export function AgentProfile(props: {
           </div>
         </dl>
         <Show when={props.modelIssue}>
-          <p class="agent-config-issue" role="status">
+          <p class="agent-config-issue" role="status" dir="auto">
             {props.modelIssue}
           </p>
         </Show>
@@ -154,7 +152,7 @@ export function AgentPromptEditor(props: {
         onInput={(event) => props.onChange(event.currentTarget.value)}
       />
       <div class="agent-prompt-foot">
-        <span class="mx-note">
+        <span class="mx-note agent-prompt-size">
           {language.t("orchestra.agents.prompt.size", {
             words: props.system.trim().split(/\s+/).filter(Boolean).length.toLocaleString(language.intl()),
             chars: props.system.length.toLocaleString(language.intl()),

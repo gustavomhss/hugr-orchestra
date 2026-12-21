@@ -38,9 +38,17 @@ export async function createPersistentEventStream<Payload extends EventPayload =
     }
     if (!pending.length) stopDelivery()
   }
+  // Playwright projects use different loopback preview ports. This synthetic stream never needs cookies.
+  const preview = process.env.PLAYWRIGHT_BASE_URL && new URL(process.env.PLAYWRIGHT_BASE_URL).origin
   const server = createServer((request, response) => {
-    response.setHeader("access-control-allow-origin", request.headers.origin ?? "*")
-    response.setHeader("access-control-allow-credentials", "true")
+    const origin = request.headers.origin
+    if (origin !== undefined) {
+      if (origin !== preview && !/^https?:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(origin)) {
+        response.writeHead(403).end()
+        return
+      }
+      response.setHeader("access-control-allow-origin", origin)
+    }
     response.setHeader("access-control-allow-methods", "GET, OPTIONS")
     response.setHeader("access-control-allow-headers", request.headers["access-control-request-headers"] ?? "*")
     response.setHeader("vary", "origin")

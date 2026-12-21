@@ -1,0 +1,729 @@
+﻿2026-12-03T12:20:43.7701491Z Current runner version: '2.338.2'
+2026-12-03T12:20:43.7722074Z ##[group]Runner Image Provisioner
+2026-12-03T12:20:43.7722775Z Hosted Compute Agent
+2026-12-03T12:20:43.7723216Z Version: 20261111.635
+2026-12-03T12:20:43.7723678Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T12:20:43.7724222Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T12:20:43.7724693Z Worker ID: {b9533b4b-fb74-4d85-8bdb-634b696e2ef6}
+2026-12-03T12:20:43.7725192Z Region: us-east-1
+2026-12-03T12:20:43.7725606Z Cloud: AWS
+2026-12-03T12:20:43.7725975Z ##[endgroup]
+2026-12-03T12:20:43.7726886Z ##[group]Operating System
+2026-12-03T12:20:43.7727313Z Ubuntu
+2026-12-03T12:20:43.7727712Z 24.04.5
+2026-12-03T12:20:43.7728093Z LTS
+2026-12-03T12:20:43.7728824Z ##[endgroup]
+2026-12-03T12:20:43.7729248Z ##[group]Runner Image
+2026-12-03T12:20:43.7729664Z Image: ubuntu-24.04
+2026-12-03T12:20:43.7730058Z Version: 20261122.23.1
+2026-12-03T12:20:43.7731003Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T12:20:43.7732105Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T12:20:43.7732785Z ##[endgroup]
+2026-12-03T12:20:43.7733612Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T12:20:43.7735422Z Contents: read
+2026-12-03T12:20:43.7735848Z Metadata: read
+2026-12-03T12:20:43.7736235Z ##[endgroup]
+2026-12-03T12:20:43.7737736Z Secret source: Actions
+2026-12-03T12:20:43.7738689Z Cache mode: write
+2026-12-03T12:20:43.7739176Z Prepare workflow directory
+2026-12-03T12:20:43.8109508Z Prepare all required actions
+2026-12-03T12:20:43.8164217Z Getting action download info
+2026-12-03T12:20:44.0934869Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-03T12:20:45.9121157Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T12:20:46.1287818Z Download action repository 'Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-03T12:20:46.2697878Z Download action repository 'mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29' (SHA:d1434d08867e3ee9daa34448df10607b98908d29)
+2026-12-03T12:20:46.9061418Z Download action repository 'taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a' (SHA:43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+2026-12-03T12:20:47.0274038Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T12:20:47.3970454Z Complete job name: Full workload KPIs and real orphan control (Linux x64)
+2026-12-03T12:20:47.4528099Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-03T12:20:47.4528917Z with:
+2026-12-03T12:20:47.4529194Z   ref: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:20:47.4529528Z   persist-credentials: false
+2026-12-03T12:20:47.4529819Z   repository: gustavomhss/hugr-orchestra
+2026-12-03T12:20:47.4531842Z   token: ***
+2026-12-03T12:20:47.4532072Z   ssh-strict: true
+2026-12-03T12:20:47.4532326Z   ssh-user: git
+2026-12-03T12:20:47.4532578Z   clean: true
+2026-12-03T12:20:47.4532810Z   sparse-checkout-cone-mode: true
+2026-12-03T12:20:47.4533057Z   fetch-depth: 1
+2026-12-03T12:20:47.4533276Z   fetch-tags: false
+2026-12-03T12:20:47.4533509Z   show-progress: true
+2026-12-03T12:20:47.4533742Z   lfs: false
+2026-12-03T12:20:47.4533942Z   submodules: false
+2026-12-03T12:20:47.4534149Z   set-safe-directory: true
+2026-12-03T12:20:47.4534511Z env:
+2026-12-03T12:20:47.4534791Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:20:47.4535141Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:20:47.4535389Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:20:47.4535633Z ##[endgroup]
+2026-12-03T12:20:50.4976292Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-03T12:20:50.4977494Z ##[group]Getting Git version info
+2026-12-03T12:20:50.4977901Z Working directory is '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T12:20:50.4979060Z [command]/usr/bin/git version
+2026-12-03T12:20:50.8204895Z git version 2.56.1
+2026-12-03T12:20:50.8220136Z ##[endgroup]
+2026-12-03T12:20:50.8229195Z Temporarily overriding HOME='/home/runner/work/_temp/298977ae-76da-4b31-9534-420d05b783c4' before making global git config changes
+2026-12-03T12:20:50.8229962Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T12:20:50.8233395Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T12:20:50.8701209Z Deleting the contents of '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T12:20:50.8704460Z ##[group]Initializing the repository
+2026-12-03T12:20:50.8708445Z [command]/usr/bin/git init /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T12:20:50.9237220Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T12:20:50.9237982Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T12:20:50.9238720Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T12:20:50.9239120Z hint: call:
+2026-12-03T12:20:50.9239345Z hint:
+2026-12-03T12:20:50.9239631Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T12:20:50.9239931Z hint:
+2026-12-03T12:20:50.9240224Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T12:20:50.9240620Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T12:20:50.9240954Z hint:
+2026-12-03T12:20:50.9241166Z hint: 	git branch -m <name>
+2026-12-03T12:20:50.9241437Z hint:
+2026-12-03T12:20:50.9241755Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T12:20:50.9245302Z Initialized empty Git repository in /home/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-03T12:20:50.9254439Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T12:20:50.9310689Z ##[endgroup]
+2026-12-03T12:20:50.9311450Z ##[group]Disabling automatic garbage collection
+2026-12-03T12:20:50.9313393Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T12:20:50.9336321Z ##[endgroup]
+2026-12-03T12:20:50.9336700Z ##[group]Setting up auth
+2026-12-03T12:20:50.9342607Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T12:20:50.9372794Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T12:20:51.3710699Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T12:20:51.3735626Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T12:20:51.3887168Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T12:20:51.3913450Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T12:20:51.4069375Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T12:20:51.4096059Z ##[endgroup]
+2026-12-03T12:20:51.4096816Z ##[group]Fetching the repository
+2026-12-03T12:20:51.4110145Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:20:55.3984471Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T12:20:55.3984949Z  * branch              32895b6ea4884316d8d775bd92c951f7c7d2a0e8 -> FETCH_HEAD
+2026-12-03T12:20:55.3989393Z ##[endgroup]
+2026-12-03T12:20:55.3989919Z ##[group]Determining the checkout info
+2026-12-03T12:20:55.3990924Z ##[endgroup]
+2026-12-03T12:20:55.3995757Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T12:20:55.4075445Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T12:20:55.4124844Z ##[group]Checking out the ref
+2026-12-03T12:20:55.4127878Z [command]/usr/bin/git checkout --progress --force 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:20:56.2781319Z Note: switching to '32895b6ea4884316d8d775bd92c951f7c7d2a0e8'.
+2026-12-03T12:20:56.2781871Z 
+2026-12-03T12:20:56.2782149Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T12:20:56.2782689Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T12:20:56.2783266Z state without impacting any branches by switching back to a branch.
+2026-12-03T12:20:56.2783556Z 
+2026-12-03T12:20:56.2783756Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T12:20:56.2784234Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T12:20:56.2784572Z 
+2026-12-03T12:20:56.2784736Z   git switch -c <new-branch-name>
+2026-12-03T12:20:56.2784919Z 
+2026-12-03T12:20:56.2785092Z Or undo this operation with:
+2026-12-03T12:20:56.2785260Z 
+2026-12-03T12:20:56.2785392Z   git switch -
+2026-12-03T12:20:56.2785538Z 
+2026-12-03T12:20:56.2785768Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T12:20:56.2786083Z 
+2026-12-03T12:20:56.2786272Z HEAD is now at 32895b6e test(omni): qualify Linux contracts and full workloads
+2026-12-03T12:20:56.2809085Z ##[endgroup]
+2026-12-03T12:20:56.2851896Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T12:20:56.2871728Z 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:20:56.2878113Z ##[group]Removing auth
+2026-12-03T12:20:56.2881199Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T12:20:56.2909082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T12:20:56.3083836Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T12:20:56.3106216Z http.https://github.com/.extraheader
+2026-12-03T12:20:56.3110511Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T12:20:56.3139862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T12:20:56.3301947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T12:20:56.3324140Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T12:20:56.3487213Z ##[endgroup]
+2026-12-03T12:20:56.3696804Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-03T12:20:56.3697183Z with:
+2026-12-03T12:20:56.3697425Z   node-version: 22
+2026-12-03T12:20:56.3697650Z   always-auth: false
+2026-12-03T12:20:56.3697883Z   check-latest: false
+2026-12-03T12:20:56.3699941Z   token: ***
+2026-12-03T12:20:56.3700189Z env:
+2026-12-03T12:20:56.3700437Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:20:56.3700781Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:20:56.3701170Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:20:56.3701435Z ##[endgroup]
+2026-12-03T12:20:56.6822658Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-03T12:20:56.6825419Z (node:2252) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T12:20:56.6825946Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T12:20:56.6827661Z ##[group]Environment details
+2026-12-03T12:21:01.5744290Z node: v22.23.5
+2026-12-03T12:21:01.5744617Z npm: 10.9.9
+2026-12-03T12:21:01.5745103Z yarn: 1.22.22
+2026-12-03T12:21:01.5745601Z ##[endgroup]
+2026-12-03T12:21:01.5875672Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-03T12:21:01.5876082Z with:
+2026-12-03T12:21:01.5876314Z   workspaces: native/omni -> target
+2026-12-03T12:21:01.5876643Z   key: full-qa-linux-x64
+2026-12-03T12:21:01.5876876Z   save-if: false
+2026-12-03T12:21:01.5877290Z   prefix-key: v0-rust
+2026-12-03T12:21:01.5877538Z   add-job-id-key: true
+2026-12-03T12:21:01.5877777Z   add-rust-environment-hash-key: true
+2026-12-03T12:21:01.5878055Z   cache-targets: true
+2026-12-03T12:21:01.5878462Z   cache-all-crates: false
+2026-12-03T12:21:01.5878733Z   cache-workspace-crates: false
+2026-12-03T12:21:01.5879005Z   cache-provider: github
+2026-12-03T12:21:01.5879228Z   cache-bin: true
+2026-12-03T12:21:01.5879458Z   lookup-only: false
+2026-12-03T12:21:01.5879683Z   cmd-format: {0}
+2026-12-03T12:21:01.5879889Z env:
+2026-12-03T12:21:01.5880143Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:21:01.5880443Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:21:01.5880789Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:21:01.5881023Z ##[endgroup]
+2026-12-03T12:21:13.6251869Z ##[group]Cache Configuration
+2026-12-03T12:21:13.6259789Z Cache Provider:
+2026-12-03T12:21:13.6260218Z     github
+2026-12-03T12:21:13.6260616Z Workspaces:
+2026-12-03T12:21:13.6261173Z     /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni
+2026-12-03T12:21:13.6261679Z Cache Paths:
+2026-12-03T12:21:13.6262108Z     /home/runner/.cargo/bin
+2026-12-03T12:21:13.6262485Z     /home/runner/.cargo/.crates.toml
+2026-12-03T12:21:13.6262877Z     /home/runner/.cargo/.crates2.json
+2026-12-03T12:21:13.6263252Z     /home/runner/.cargo/registry
+2026-12-03T12:21:13.6263574Z     /home/runner/.cargo/git
+2026-12-03T12:21:13.6264125Z     /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target
+2026-12-03T12:21:13.6264587Z Restore Key:
+2026-12-03T12:21:13.6264971Z     v0-rust-full-qa-linux-x64-full-qa-Linux-x64-8272a5e9
+2026-12-03T12:21:13.6265421Z Cache Key:
+2026-12-03T12:21:13.6265872Z     v0-rust-full-qa-linux-x64-full-qa-Linux-x64-8272a5e9-008eb10e
+2026-12-03T12:21:13.6266418Z .. Prefix:
+2026-12-03T12:21:13.6266786Z   - v0-rust-full-qa-linux-x64-full-qa-Linux-x64
+2026-12-03T12:21:13.6267244Z .. Environment considered:
+2026-12-03T12:21:13.6267573Z   - Rust Versions:
+2026-12-03T12:21:13.6268035Z     - 1.100.0 x86_64-unknown-linux-gnu 0ef1bc386059596dada8fb65b50425aab2ea637a
+2026-12-03T12:21:13.6268773Z   - CARGO_INCREMENTAL
+2026-12-03T12:21:13.6269088Z .. Lockfiles considered:
+2026-12-03T12:21:13.6269550Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/.cargo/config.toml
+2026-12-03T12:21:13.6270193Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/Cargo.toml
+2026-12-03T12:21:13.6270814Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.lock
+2026-12-03T12:21:13.6271550Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni/Cargo.toml
+2026-12-03T12:21:13.6272380Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture/Cargo.toml
+2026-12-03T12:21:13.6273175Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto/Cargo.toml
+2026-12-03T12:21:13.6273969Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service/Cargo.toml
+2026-12-03T12:21:13.6274820Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor/Cargo.toml
+2026-12-03T12:21:13.6275560Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml
+2026-12-03T12:21:13.6276289Z ##[endgroup]
+2026-12-03T12:21:13.6276476Z 
+2026-12-03T12:21:13.6276658Z ... Restoring cache ...
+2026-12-03T12:21:13.7043144Z No cache found.
+2026-12-03T12:21:13.7132244Z ##[group]Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+2026-12-03T12:21:13.7132581Z with:
+2026-12-03T12:21:13.7132802Z   use-cache: true
+2026-12-03T12:21:13.7133045Z   cache-size-limit: 2048
+2026-12-03T12:21:13.7133384Z env:
+2026-12-03T12:21:13.7133635Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:21:13.7133911Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:21:13.7134160Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:21:13.7134419Z   CACHE_ON_FAILURE: false
+2026-12-03T12:21:13.7134697Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:21:13.7134917Z ##[endgroup]
+2026-12-03T12:21:13.8617273Z Using tool-cache: false
+2026-12-03T12:21:13.8622235Z Failed to read build.zig.zon (using latest): Error: ENOENT: no such file or directory, open 'build.zig.zon'
+2026-12-03T12:21:14.3607573Z Fetching zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T12:21:14.4106003Z Cache miss. Fetching Zig 0.17.1
+2026-12-03T12:21:14.5110074Z Available mirrors: https://pkg.hexops.org/zig, https://zigmirror.hryx.net/zig, https://zig.linus.dev/zig, https://zig.squirl.dev, https://zig.mirror.mschae23.de/zig, https://ziglang.freetls.fastly.net, https://zig.tilok.dev, https://zig-mirror.tsimnet.eu/zig, https://pkg.earth/zig, https://fs.liujiacai.net/zigbuilds, https://zigmirror.com, https://zig.chainsafe.dev, https://zig.savalione.com, https://zig.bcr.ist, https://zig.vortan.dev/zig, https://pkg.alexrp.com/zig
+2026-12-03T12:21:14.5112104Z Attempting mirror: https://zig.bcr.ist
+2026-12-03T12:21:15.3874823Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --files-from manifest.txt --use-compress-program zstdmt
+2026-12-03T12:21:16.1272327Z Sent 57413921 of 57413921 (100.0%), 85.7 MBs/sec
+2026-12-03T12:21:16.2067599Z Fetch took 1846 ms
+2026-12-03T12:21:16.2068130Z Extracting tarball zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T12:21:16.2121701Z [command]/usr/bin/tar xJ --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/c8fddcd3-b1ca-4a88-96e2-0f1f0be036a0 -f /home/runner/work/_temp/zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T12:21:19.3521903Z Extract took 3145 ms
+2026-12-03T12:21:19.3534571Z [command]/home/runner/work/_temp/c8fddcd3-b1ca-4a88-96e2-0f1f0be036a0/zig-x86_64-linux-0.17.1/zig version
+2026-12-03T12:21:19.3588739Z 0.17.1
+2026-12-03T12:21:19.3595415Z Resolved Zig version 0.17.1
+2026-12-03T12:21:19.3601112Z Attempting restore of Zig cache with prefix 'setup-zig-cache-v2-full_qa-zig-x86_64-linux-0.17.1--'
+2026-12-03T12:21:19.4145872Z Cache miss: leaving Zig cache directory at /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache unpopulated
+2026-12-03T12:21:19.4299251Z ##[group]Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+2026-12-03T12:21:19.4299651Z with:
+2026-12-03T12:21:19.4299878Z   tool: cargo-zigbuild
+2026-12-03T12:21:19.4300100Z   checksum: true
+2026-12-03T12:21:19.4300388Z   fallback: cargo-binstall
+2026-12-03T12:21:19.4300639Z env:
+2026-12-03T12:21:19.4300887Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:21:19.4301191Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:21:19.4301413Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:21:19.4301704Z   CACHE_ON_FAILURE: false
+2026-12-03T12:21:19.4301933Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:21:19.4302264Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:19.4302827Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:19.4303211Z ##[endgroup]
+2026-12-03T12:21:19.4365524Z ##[start-action display=Run bail() {;id=__taiki-e_install-action.__run]
+2026-12-03T12:21:19.4398769Z ##[group]Run bail() {
+2026-12-03T12:21:19.4399149Z [36;1mbail() {[0m
+2026-12-03T12:21:19.4399425Z [36;1m  printf '::error::install-action: %s\n' "$*"[0m
+2026-12-03T12:21:19.4399747Z [36;1m  exit 1[0m
+2026-12-03T12:21:19.4399932Z [36;1m}[0m
+2026-12-03T12:21:19.4400403Z [36;1m# If /bin/sh is dash, environment variable containing % is not imported, but is fine[0m
+2026-12-03T12:21:19.4400886Z [36;1m# because it also means that it will not be exposed to subprocess.[0m
+2026-12-03T12:21:19.4401258Z [36;1mif /usr/bin/env | grep -Eq '^BASH_FUNC_'; then[0m
+2026-12-03T12:21:19.4401688Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-03T12:21:19.4402232Z [36;1mfi[0m
+2026-12-03T12:21:19.4402543Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-03T12:21:19.4402861Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-03T12:21:19.4403252Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-03T12:21:19.4403645Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-03T12:21:19.4403933Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-03T12:21:19.4404291Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-03T12:21:19.4404574Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-03T12:21:19.4404888Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-03T12:21:19.4405141Z [36;1m    else[0m
+2026-12-03T12:21:19.4405362Z [36;1m      apk --no-cache add bash[0m
+2026-12-03T12:21:19.4405638Z [36;1m    fi[0m
+2026-12-03T12:21:19.4405873Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-03T12:21:19.4406139Z [36;1m  else[0m
+2026-12-03T12:21:19.4406363Z [36;1m    bail 'this action requires bash'[0m
+2026-12-03T12:21:19.4406624Z [36;1m  fi[0m
+2026-12-03T12:21:19.4406875Z [36;1mfi[0m
+2026-12-03T12:21:19.4407129Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-03T12:21:19.4409634Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-03T12:21:19.4410067Z env:
+2026-12-03T12:21:19.4410323Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:21:19.4410602Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:21:19.4410875Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:21:19.4411114Z   CACHE_ON_FAILURE: false
+2026-12-03T12:21:19.4411365Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:21:19.4411679Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:19.4412122Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:19.4412467Z   INPUT_TOOL: cargo-zigbuild
+2026-12-03T12:21:19.4412707Z   INPUT_CHECKSUM: true
+2026-12-03T12:21:19.4412962Z   INPUT_FALLBACK: cargo-binstall
+2026-12-03T12:21:19.4414944Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-03T12:21:19.4415284Z   ACTION_USER_AGENT: taiki-e/install-action (43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+2026-12-03T12:21:19.4415668Z   RUNNER_OS: Linux
+2026-12-03T12:21:19.4415985Z   RUNNER_ARCH: X64
+2026-12-03T12:21:19.4416216Z ##[endgroup]
+2026-12-03T12:21:19.5017632Z info: host platform: x86_64_linux
+2026-12-03T12:21:19.5166872Z info: installing cargo-zigbuild@latest
+2026-12-03T12:21:19.5254603Z info: downloading https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz
+2026-12-03T12:21:19.6906252Z info: verifying sha256 checksum for cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz
+2026-12-03T12:21:19.7734520Z info: cargo-zigbuild installed at /home/runner/.cargo/bin/cargo-zigbuild
+2026-12-03T12:21:19.7735286Z + cargo-zigbuild --version
+2026-12-03T12:21:19.7745982Z cargo-zigbuild 0.24.1
+2026-12-03T12:21:19.7749226Z 
+2026-12-03T12:21:19.7774630Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=340]
+2026-12-03T12:21:19.7781197Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__taiki-e_install-action.__run_2]
+2026-12-03T12:21:19.7786411Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T12:21:19.7815036Z ##[group]Run rustup toolchain install --no-self-update
+2026-12-03T12:21:19.7815444Z [36;1mrustup toolchain install --no-self-update[0m
+2026-12-03T12:21:19.7815767Z [36;1mrustup target add x86_64-unknown-linux-musl[0m
+2026-12-03T12:21:19.7816094Z [36;1msudo apt-get update -qq[0m
+2026-12-03T12:21:19.7816393Z [36;1msudo apt-get install -y --no-install-recommends zsh[0m
+2026-12-03T12:21:19.7816812Z [36;1mfor omni_program in bash zsh pwsh node python3; do command -v "$omni_program" || exit 1; done[0m
+2026-12-03T12:21:19.7817278Z [36;1msudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-03T12:21:20.3605122Z shell: /usr/bin/bash -e {0}
+2026-12-03T12:21:20.3605431Z env:
+2026-12-03T12:21:20.3605955Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:21:20.3606305Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:21:20.3606592Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:21:20.3606871Z   CACHE_ON_FAILURE: false
+2026-12-03T12:21:20.3607272Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:21:20.3607608Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:20.3608084Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:20.3608645Z ##[endgroup]
+2026-12-03T12:21:20.3699221Z info: using existing install for 1.98.0-x86_64-unknown-linux-gnu
+2026-12-03T12:21:20.3842532Z info: the active toolchain `1.98.0-x86_64-unknown-linux-gnu` has been installed
+2026-12-03T12:21:20.3849811Z info: it's active because: overridden by '/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml'
+2026-12-03T12:21:20.4271864Z info: downloading component rust-std
+2026-12-03T12:21:35.8043384Z Reading package lists...
+2026-12-03T12:21:36.0461123Z Building dependency tree...
+2026-12-03T12:21:36.0464153Z Reading state information...
+2026-12-03T12:21:36.1990726Z The following additional packages will be installed:
+2026-12-03T12:21:36.1991555Z   zsh-common
+2026-12-03T12:21:36.1996621Z Suggested packages:
+2026-12-03T12:21:36.1996950Z   zsh-doc
+2026-12-03T12:21:36.2160782Z The following NEW packages will be installed:
+2026-12-03T12:21:36.2162084Z   zsh zsh-common
+2026-12-03T12:21:36.2318960Z 0 upgraded, 2 newly installed, 0 to remove and 84 not upgraded.
+2026-12-03T12:21:36.2319487Z Need to get 4985 kB of archives.
+2026-12-03T12:21:36.2319984Z After this operation, 19.1 MB of additional disk space will be used.
+2026-12-03T12:21:36.2320471Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T12:21:36.2601190Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 zsh-common all 5.9-6ubuntu2 [4173 kB]
+2026-12-03T12:21:36.3319850Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 zsh amd64 5.9-6ubuntu2 [812 kB]
+2026-12-03T12:21:37.5463596Z Fetched 4985 kB in 0s (40.2 MB/s)
+2026-12-03T12:21:37.6493350Z Selecting previously unselected package zsh-common.
+2026-12-03T12:21:37.9992239Z (Reading database ... 
+2026-12-03T12:21:37.9992685Z (Reading database ... 5%
+2026-12-03T12:21:37.9993294Z (Reading database ... 10%
+2026-12-03T12:21:37.9993582Z (Reading database ... 15%
+2026-12-03T12:21:37.9993845Z (Reading database ... 20%
+2026-12-03T12:21:37.9994085Z (Reading database ... 25%
+2026-12-03T12:21:37.9994356Z (Reading database ... 30%
+2026-12-03T12:21:37.9994625Z (Reading database ... 35%
+2026-12-03T12:21:37.9994881Z (Reading database ... 40%
+2026-12-03T12:21:37.9995160Z (Reading database ... 45%
+2026-12-03T12:21:37.9995404Z (Reading database ... 50%
+2026-12-03T12:21:38.0748029Z (Reading database ... 55%
+2026-12-03T12:21:38.6313687Z (Reading database ... 60%
+2026-12-03T12:21:38.7517578Z (Reading database ... 65%
+2026-12-03T12:21:38.9284412Z (Reading database ... 70%
+2026-12-03T12:21:39.0761329Z (Reading database ... 75%
+2026-12-03T12:21:39.7663447Z (Reading database ... 80%
+2026-12-03T12:21:40.9662627Z (Reading database ... 85%
+2026-12-03T12:21:42.4245863Z (Reading database ... 90%
+2026-12-03T12:21:44.1769303Z (Reading database ... 95%
+2026-12-03T12:21:44.1769954Z (Reading database ... 100%
+2026-12-03T12:21:44.1770572Z (Reading database ... 216824 files and directories currently installed.)
+2026-12-03T12:21:44.1812796Z Preparing to unpack .../zsh-common_5.9-6ubuntu2_all.deb ...
+2026-12-03T12:21:44.1891636Z Unpacking zsh-common (5.9-6ubuntu2) ...
+2026-12-03T12:21:44.3626157Z Selecting previously unselected package zsh.
+2026-12-03T12:21:44.3736067Z Preparing to unpack .../zsh_5.9-6ubuntu2_amd64.deb ...
+2026-12-03T12:21:44.3782940Z Unpacking zsh (5.9-6ubuntu2) ...
+2026-12-03T12:21:44.4152807Z Setting up zsh-common (5.9-6ubuntu2) ...
+2026-12-03T12:21:44.4269334Z Setting up zsh (5.9-6ubuntu2) ...
+2026-12-03T12:21:44.4333723Z Processing triggers for debianutils (5.17build1) ...
+2026-12-03T12:21:44.5959036Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T12:21:44.6341212Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T12:21:45.7667857Z 
+2026-12-03T12:21:45.7669315Z Running kernel seems to be up-to-date.
+2026-12-03T12:21:45.7669655Z 
+2026-12-03T12:21:45.7670190Z No services need to be restarted.
+2026-12-03T12:21:45.7670400Z 
+2026-12-03T12:21:45.7670598Z No containers need to be restarted.
+2026-12-03T12:21:45.7670829Z 
+2026-12-03T12:21:45.7671096Z No user sessions are running outdated binaries.
+2026-12-03T12:21:45.7671413Z 
+2026-12-03T12:21:45.7671725Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T12:21:46.6769115Z /usr/bin/bash
+2026-12-03T12:21:46.6769417Z /usr/bin/zsh
+2026-12-03T12:21:46.7977688Z /usr/bin/pwsh
+2026-12-03T12:21:46.7978105Z /opt/hostedtoolcache/node/22.23.5/x64/bin/node
+2026-12-03T12:21:46.7978775Z /usr/bin/python3
+2026-12-03T12:21:46.8032912Z kernel.apparmor_restrict_unprivileged_userns = 0
+2026-12-03T12:21:46.8066312Z ##[group]Run cargo build --locked --release --workspace --bins
+2026-12-03T12:21:46.8066723Z [36;1mcargo build --locked --release --workspace --bins[0m
+2026-12-03T12:21:46.8067085Z [36;1mcargo build --locked --release -p hugr-omni-node[0m
+2026-12-03T12:21:46.8067504Z [36;1mcargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target[0m
+2026-12-03T12:21:46.8089784Z shell: /usr/bin/bash -e {0}
+2026-12-03T12:21:46.8090140Z env:
+2026-12-03T12:21:46.8090440Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:21:46.8090761Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:21:46.8091003Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:21:46.8091237Z   CACHE_ON_FAILURE: false
+2026-12-03T12:21:46.8091538Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:21:46.8091869Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:46.8092328Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:21:46.8092831Z ##[endgroup]
+2026-12-03T12:21:46.8530533Z     Updating crates.io index
+2026-12-03T12:21:46.9762967Z  Downloading crates ...
+2026-12-03T12:21:46.9959345Z   Downloaded futures-sink v0.3.34
+2026-12-03T12:21:46.9959956Z   Downloaded futures-task v0.3.34
+2026-12-03T12:21:46.9993341Z   Downloaded futures-util v0.3.34
+2026-12-03T12:21:47.0055852Z   Downloaded bitflags v2.13.2
+2026-12-03T12:21:47.0075440Z   Downloaded sysinfo v0.39.6
+2026-12-03T12:21:47.0128810Z   Downloaded futures-core v0.3.34
+2026-12-03T12:21:47.0135606Z   Downloaded libc v0.2.189
+2026-12-03T12:21:47.0332121Z   Downloaded futures-channel v0.3.34
+2026-12-03T12:21:47.0340926Z   Downloaded pin-project-lite v0.2.17
+2026-12-03T12:21:47.0361015Z   Downloaded nohash-hasher v0.2.0
+2026-12-03T12:21:47.0364361Z   Downloaded futures-io v0.3.34
+2026-12-03T12:21:47.0368156Z   Downloaded tokio-macros v2.7.2
+2026-12-03T12:21:47.0373377Z   Downloaded convert_case v0.12.0
+2026-12-03T12:21:47.0382543Z   Downloaded slab v0.4.12
+2026-12-03T12:21:47.0388739Z   Downloaded futures-macro v0.3.34
+2026-12-03T12:21:47.0393466Z   Downloaded futures v0.3.34
+2026-12-03T12:21:47.0415162Z   Downloaded cfg-if v1.0.5
+2026-12-03T12:21:47.0420664Z   Downloaded napi-build v2.6.0
+2026-12-03T12:21:47.0425542Z   Downloaded libloading v0.9.0
+2026-12-03T12:21:47.0436351Z   Downloaded zmij v1.0.23
+2026-12-03T12:21:47.0444915Z   Downloaded napi-derive-backend v6.1.4
+2026-12-03T12:21:47.0454826Z   Downloaded unicode-ident v1.0.26
+2026-12-03T12:21:47.0467083Z   Downloaded serde v1.0.229
+2026-12-03T12:21:47.0485786Z   Downloaded itoa v1.0.18
+2026-12-03T12:21:47.0491772Z   Downloaded proc-macro2 v1.0.107
+2026-12-03T12:21:47.0505323Z   Downloaded napi-sys v3.4.0
+2026-12-03T12:21:47.0510063Z   Downloaded futures-executor v0.3.34
+2026-12-03T12:21:47.0515978Z   Downloaded rustc-hash v2.1.3
+2026-12-03T12:21:47.0520698Z   Downloaded memchr v2.8.3
+2026-12-03T12:21:47.0544515Z   Downloaded ctor v1.0.13
+2026-12-03T12:21:47.0556013Z   Downloaded napi-derive v3.6.10
+2026-12-03T12:21:47.0563347Z   Downloaded semver v1.0.28
+2026-12-03T12:21:47.0573511Z   Downloaded quote v1.0.47
+2026-12-03T12:21:47.0584806Z   Downloaded serde_core v1.0.229
+2026-12-03T12:21:47.0597788Z   Downloaded unicode-segmentation v1.13.3
+2026-12-03T12:21:47.0614096Z   Downloaded serde_derive v1.0.229
+2026-12-03T12:21:47.0627750Z   Downloaded socket2 v0.6.5
+2026-12-03T12:21:47.0637876Z   Downloaded bytes v1.12.1
+2026-12-03T12:21:47.0654614Z   Downloaded mio v1.2.3
+2026-12-03T12:21:47.0680826Z   Downloaded tokio-util v0.7.19
+2026-12-03T12:21:47.0716618Z   Downloaded serde_json v1.0.151
+2026-12-03T12:21:47.0749470Z   Downloaded napi v3.14.0
+2026-12-03T12:21:47.0789759Z   Downloaded syn v2.0.119
+2026-12-03T12:21:47.0842281Z   Downloaded syn v3.0.6
+2026-12-03T12:21:47.0895687Z   Downloaded tokio v1.53.1
+2026-12-03T12:21:47.1213730Z    Compiling proc-macro2 v1.0.107
+2026-12-03T12:21:47.1214274Z    Compiling libc v0.2.189
+2026-12-03T12:21:47.1215231Z    Compiling unicode-ident v1.0.26
+2026-12-03T12:21:47.1215813Z    Compiling quote v1.0.47
+2026-12-03T12:21:47.1673070Z    Compiling serde_core v1.0.229
+2026-12-03T12:21:47.4890061Z    Compiling zmij v1.0.23
+2026-12-03T12:21:47.5879761Z    Compiling serde_json v1.0.151
+2026-12-03T12:21:47.6540257Z    Compiling serde v1.0.229
+2026-12-03T12:21:47.7590492Z    Compiling memchr v2.8.3
+2026-12-03T12:21:48.1060135Z    Compiling syn v3.0.6
+2026-12-03T12:21:48.4480033Z    Compiling itoa v1.0.18
+2026-12-03T12:21:48.5850158Z    Compiling sysinfo v0.39.6
+2026-12-03T12:21:48.7604738Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T12:21:49.4094455Z    Compiling omni-supervisor v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor)
+2026-12-03T12:21:50.8436674Z    Compiling serde_derive v1.0.229
+2026-12-03T12:21:51.5368960Z    Compiling omni-fixture v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture)
+2026-12-03T12:21:53.3060950Z    Compiling omni-service v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service)
+2026-12-03T12:21:55.5743527Z     Finished `release` profile [optimized] target(s) in 8.74s
+2026-12-03T12:21:55.6518753Z    Compiling futures-sink v0.3.34
+2026-12-03T12:21:55.6519361Z    Compiling pin-project-lite v0.2.17
+2026-12-03T12:21:55.6520054Z    Compiling futures-core v0.3.34
+2026-12-03T12:21:55.6520484Z    Compiling napi-build v2.6.0
+2026-12-03T12:21:55.6795978Z    Compiling futures-macro v0.3.34
+2026-12-03T12:21:55.6889611Z    Compiling futures-task v0.3.34
+2026-12-03T12:21:55.7129774Z    Compiling futures-channel v0.3.34
+2026-12-03T12:21:55.7679642Z    Compiling slab v0.4.12
+2026-12-03T12:21:55.8271263Z    Compiling futures-io v0.3.34
+2026-12-03T12:21:55.8629650Z    Compiling mio v1.2.3
+2026-12-03T12:21:55.8679470Z    Compiling socket2 v0.6.5
+2026-12-03T12:21:55.9112183Z    Compiling cfg-if v1.0.5
+2026-12-03T12:21:55.9276153Z    Compiling bytes v1.12.1
+2026-12-03T12:21:56.1319953Z    Compiling futures-util v0.3.34
+2026-12-03T12:21:56.3757011Z    Compiling napi-sys v3.4.0
+2026-12-03T12:21:56.4457066Z    Compiling unicode-segmentation v1.13.3
+2026-12-03T12:21:56.6669714Z    Compiling tokio v1.53.1
+2026-12-03T12:21:56.6860785Z    Compiling convert_case v0.12.0
+2026-12-03T12:21:56.7101128Z    Compiling libloading v0.9.0
+2026-12-03T12:21:56.8527298Z    Compiling napi v3.14.0
+2026-12-03T12:21:56.8599947Z    Compiling syn v2.0.119
+2026-12-03T12:21:56.9289823Z    Compiling semver v1.0.28
+2026-12-03T12:21:57.1510247Z    Compiling hugr-omni-node v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node)
+2026-12-03T12:21:57.2114497Z    Compiling nohash-hasher v0.2.0
+2026-12-03T12:21:57.2550801Z    Compiling rustc-hash v2.1.3
+2026-12-03T12:21:57.2922917Z    Compiling ctor v1.0.13
+2026-12-03T12:21:57.3499186Z    Compiling bitflags v2.13.2
+2026-12-03T12:21:58.2915848Z    Compiling futures-executor v0.3.34
+2026-12-03T12:21:58.4867106Z    Compiling futures v0.3.34
+2026-12-03T12:21:58.8000510Z    Compiling napi-derive-backend v6.1.4
+2026-12-03T12:22:00.2380011Z    Compiling tokio-util v0.7.19
+2026-12-03T12:22:00.3710977Z    Compiling napi-derive v3.6.10
+2026-12-03T12:22:00.6570358Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T12:22:10.1409698Z     Finished `release` profile [optimized] target(s) in 14.52s
+2026-12-03T12:22:10.1795765Z  Downloading crates ...
+2026-12-03T12:22:10.2022710Z   Downloaded itoa v1.0.19
+2026-12-03T12:22:10.2039717Z   Downloaded unicode-ident v1.0.27
+2026-12-03T12:22:10.2055149Z   Downloaded pin-project-lite v0.2.19
+2026-12-03T12:22:10.2082807Z   Downloaded bytes v1.12.2
+2026-12-03T12:22:10.2100337Z   Downloaded mio v1.2.5
+2026-12-03T12:22:10.2126870Z   Downloaded serde_json v1.0.154
+2026-12-03T12:22:10.2159332Z   Downloaded tokio-util v0.7.20
+2026-12-03T12:22:10.2194393Z   Downloaded syn v3.0.10
+2026-12-03T12:22:10.2249688Z   Downloaded tokio v1.54.1
+2026-12-03T12:22:10.2454176Z   Downloaded libc v0.2.191
+2026-12-03T12:22:10.2722193Z    Compiling unicode-ident v1.0.27
+2026-12-03T12:22:10.2722785Z    Compiling libc v0.2.191
+2026-12-03T12:22:10.2723204Z    Compiling bytes v1.12.2
+2026-12-03T12:22:10.2723516Z    Compiling pin-project-lite v0.2.19
+2026-12-03T12:22:10.3087076Z    Compiling proc-macro2 v1.0.107
+2026-12-03T12:22:10.3139539Z    Compiling serde_json v1.0.154
+2026-12-03T12:22:10.3680029Z    Compiling itoa v1.0.19
+2026-12-03T12:22:10.5080008Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T12:22:10.7169982Z    Compiling quote v1.0.47
+2026-12-03T12:22:10.8504537Z    Compiling syn v3.0.10
+2026-12-03T12:22:11.2194542Z    Compiling socket2 v0.6.5
+2026-12-03T12:22:11.2621692Z    Compiling mio v1.2.5
+2026-12-03T12:22:11.7560191Z    Compiling sysinfo v0.39.6
+2026-12-03T12:22:13.3010198Z    Compiling tokio-macros v2.7.2
+2026-12-03T12:22:13.6570005Z    Compiling tokio v1.54.1
+2026-12-03T12:22:13.6809709Z    Compiling serde_derive v1.0.229
+2026-12-03T12:22:14.8835190Z    Compiling serde v1.0.229
+2026-12-03T12:22:16.1749922Z    Compiling tokio-util v0.7.20
+2026-12-03T12:22:16.4270174Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T12:22:21.0852088Z    Compiling omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T12:22:28.1299649Z     Finished `release` profile [optimized] target(s) in 17.96s
+2026-12-03T12:22:28.1375893Z ##[group]Run cargo fmt --manifest-path qa/Cargo.toml -- --check
+2026-12-03T12:22:28.1376337Z [36;1mcargo fmt --manifest-path qa/Cargo.toml -- --check[0m
+2026-12-03T12:22:28.1376843Z [36;1mcargo clippy --locked --manifest-path qa/Cargo.toml --target-dir target --all-targets -- -D warnings[0m
+2026-12-03T12:22:28.1377369Z [36;1mcargo test --locked --manifest-path qa/Cargo.toml --target-dir target[0m
+2026-12-03T12:22:28.1377790Z [36;1mnode --test qa/node/runner.test.mjs scripts/qa-ci.test.mjs[0m
+2026-12-03T12:22:28.1402923Z shell: /usr/bin/bash -e {0}
+2026-12-03T12:22:28.1403235Z env:
+2026-12-03T12:22:28.1403525Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:22:28.1403853Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:22:28.1404113Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:22:28.1404387Z   CACHE_ON_FAILURE: false
+2026-12-03T12:22:28.1404628Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:22:28.1405073Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:22:28.1405566Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:22:28.1405943Z ##[endgroup]
+2026-12-03T12:22:28.3151680Z    Compiling proc-macro2 v1.0.107
+2026-12-03T12:22:28.3158933Z    Compiling quote v1.0.47
+2026-12-03T12:22:28.3165713Z    Compiling unicode-ident v1.0.27
+2026-12-03T12:22:28.3166396Z    Compiling libc v0.2.191
+2026-12-03T12:22:28.3575449Z    Compiling serde_core v1.0.229
+2026-12-03T12:22:28.4291912Z     Checking bytes v1.12.2
+2026-12-03T12:22:28.5310476Z     Checking pin-project-lite v0.2.19
+2026-12-03T12:22:28.5530161Z    Compiling zmij v1.0.23
+2026-12-03T12:22:28.6593647Z     Checking memchr v2.8.3
+2026-12-03T12:22:28.9720903Z     Checking futures-core v0.3.34
+2026-12-03T12:22:29.0109476Z     Checking futures-sink v0.3.34
+2026-12-03T12:22:29.0349498Z    Compiling serde_json v1.0.154
+2026-12-03T12:22:29.1022002Z    Compiling syn v3.0.10
+2026-12-03T12:22:29.1139845Z    Compiling serde v1.0.229
+2026-12-03T12:22:29.2622305Z     Checking mio v1.2.5
+2026-12-03T12:22:29.4019722Z     Checking socket2 v0.6.5
+2026-12-03T12:22:29.4471594Z     Checking sysinfo v0.39.6
+2026-12-03T12:22:29.5749657Z     Checking itoa v1.0.19
+2026-12-03T12:22:29.6350251Z     Checking omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T12:22:30.7390016Z    Compiling tokio-macros v2.7.2
+2026-12-03T12:22:30.7390626Z    Compiling serde_derive v1.0.229
+2026-12-03T12:22:30.9483888Z     Checking tokio v1.54.1
+2026-12-03T12:22:32.7264487Z     Checking tokio-util v0.7.20
+2026-12-03T12:22:32.8186437Z     Checking hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T12:22:33.4108134Z     Checking omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T12:22:34.1865717Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.91s
+2026-12-03T12:22:34.2504895Z    Compiling pin-project-lite v0.2.19
+2026-12-03T12:22:34.2505447Z    Compiling libc v0.2.191
+2026-12-03T12:22:34.2505797Z    Compiling bytes v1.12.2
+2026-12-03T12:22:34.2506391Z    Compiling memchr v2.8.3
+2026-12-03T12:22:34.2840409Z    Compiling serde_core v1.0.229
+2026-12-03T12:22:34.7189815Z    Compiling futures-sink v0.3.34
+2026-12-03T12:22:34.7581436Z    Compiling futures-core v0.3.34
+2026-12-03T12:22:34.8015903Z    Compiling zmij v1.0.23
+2026-12-03T12:22:34.8190277Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T12:22:34.9961231Z    Compiling mio v1.2.5
+2026-12-03T12:22:34.9997031Z    Compiling socket2 v0.6.5
+2026-12-03T12:22:35.0710782Z    Compiling sysinfo v0.39.6
+2026-12-03T12:22:35.3399977Z    Compiling tokio v1.54.1
+2026-12-03T12:22:35.3691023Z    Compiling itoa v1.0.19
+2026-12-03T12:22:35.8254418Z    Compiling serde_json v1.0.154
+2026-12-03T12:22:35.8256864Z    Compiling serde v1.0.229
+2026-12-03T12:22:37.6770810Z    Compiling tokio-util v0.7.20
+2026-12-03T12:22:37.8110557Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T12:22:39.6286419Z    Compiling omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T12:22:41.6111080Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 7.40s
+2026-12-03T12:22:41.6134739Z      Running unittests src/main.rs (target/debug/deps/omni_qa-679ff8ba075e8cc3)
+2026-12-03T12:22:41.6143245Z 
+2026-12-03T12:22:41.6144424Z running 26 tests
+2026-12-03T12:22:41.6147358Z test control::tests::a_failed_identification_fails_the_control_and_leaves_nothing ... FAILED
+2026-12-03T12:22:41.6148231Z test control::tests::a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed ... FAILED
+2026-12-03T12:22:41.6149273Z test invoke::tests::a_blocked_runners_descendants_are_counted_and_killed_after_its_limit ... FAILED
+2026-12-03T12:22:41.6150222Z test control::tests::a_wrongly_identified_stranger_is_never_signalled ... FAILED
+2026-12-03T12:22:41.6152472Z test oracle::tests::a_parent_newer_than_its_child_never_adopts_it ... ok
+2026-12-03T12:22:41.6153476Z test oracle::tests::kill::a_same_second_replacement_without_the_marker_is_never_killed ... ok
+2026-12-03T12:22:41.6154384Z test oracle::tests::kill::only_strong_evidence_confirmed_at_the_kill_kills ... ok
+2026-12-03T12:22:41.6155237Z test oracle::tests::a_root_pid_reused_by_another_task_of_the_runner_is_never_the_first_task_s ... ok
+2026-12-03T12:22:41.6156282Z test oracle::tests::kill::an_expired_ask_kills_nothing ... FAILED
+2026-12-03T12:22:41.6156845Z test oracle::tests::kill::reap_kills_only_identities_confirmed_again ... ok
+2026-12-03T12:22:41.6157647Z test oracle::tests::leftovers_after_a_runner_ended_are_its_marked_processes_or_its_observed_descendants ... ok
+2026-12-03T12:22:41.6158513Z test oracle::tests::parse::windows_cim_lines ... ok
+2026-12-03T12:22:41.6159033Z test oracle::tests::parse::macos_ps_lines ... ok
+2026-12-03T12:22:41.6159553Z test oracle::tests::strangers_whose_parent_exited_are_never_counted ... ok
+2026-12-03T12:22:41.6160065Z test oracle::tests::parse::linux_stat_and_environ ... ok
+2026-12-03T12:22:41.6160653Z test oracle::tests::unix_proves_the_marker_the_groups_and_children_and_reports_an_exited_roots_group_as_incomplete ... ok
+2026-12-03T12:22:41.6161323Z test oracle::tests::windows_a_root_created_before_the_oracle_thread_started_is_still_the_task_s ... ok
+2026-12-03T12:22:41.6161911Z test oracle::tests::windows_a_process_reusing_the_runner_s_pid_is_never_its_anchor ... ok
+2026-12-03T12:22:41.6162475Z test oracle::tests::windows_proves_links_observed_while_alive_and_nothing_through_a_reused_pid ... ok
+2026-12-03T12:22:41.6163080Z test oracle::tests::windows_a_run_root_s_short_leftover_is_proven_when_its_own_task_returns ... ok
+2026-12-03T12:22:41.6163559Z test report::tests::a_clean_run_passes ... ok
+2026-12-03T12:22:41.6163976Z test report::tests::a_skipped_task_still_counts_for_k1_and_its_failures ... ok
+2026-12-03T12:22:41.6164519Z test report::tests::k6_without_the_supervisor_before_or_after_is_not_measured ... ok
+2026-12-03T12:22:41.6165030Z error: test failed, to rerun pass `--bin omni-qa`
+2026-12-03T12:22:41.6165577Z test report::tests::a_soak_whose_k1_was_not_observed_fails_k1_and_the_run ... ok
+2026-12-03T12:22:41.6166149Z test rust::tests::lost_counts_missing_altered_and_extra_bytes ... ok
+2026-12-03T12:22:41.6166847Z test report::tests::leftovers_after_the_runner_ended_count_and_a_failed_final_observation_fails ... ok
+2026-12-03T12:22:41.6167270Z 
+2026-12-03T12:22:41.6167405Z failures:
+2026-12-03T12:22:41.6167531Z 
+2026-12-03T12:22:41.6167936Z ---- control::tests::a_failed_identification_fails_the_control_and_leaves_nothing stdout ----
+2026-12-03T12:22:41.6168514Z 
+2026-12-03T12:22:41.6169052Z thread 'control::tests::a_failed_identification_fails_the_control_and_leaves_nothing' (5080) panicked at src/setup.rs:164:5:
+2026-12-03T12:22:41.6170201Z /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/omni-fixture is missing: cargo build --workspace --bins
+2026-12-03T12:22:41.6170832Z 
+2026-12-03T12:22:41.6171173Z ---- control::tests::a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed stdout ----
+2026-12-03T12:22:41.6171586Z 
+2026-12-03T12:22:41.6172148Z thread 'control::tests::a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed' (5081) panicked at src/setup.rs:164:5:
+2026-12-03T12:22:41.6173229Z /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/omni-fixture is missing: cargo build --workspace --bins
+2026-12-03T12:22:41.6174032Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-03T12:22:41.6174389Z 
+2026-12-03T12:22:41.6174858Z ---- invoke::tests::a_blocked_runners_descendants_are_counted_and_killed_after_its_limit stdout ----
+2026-12-03T12:22:41.6175245Z 
+2026-12-03T12:22:41.6175654Z thread 'invoke::tests::a_blocked_runners_descendants_are_counted_and_killed_after_its_limit' (5083) panicked at src/setup.rs:164:5:
+2026-12-03T12:22:41.6176400Z /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/omni-fixture is missing: cargo build --workspace --bins
+2026-12-03T12:22:41.6176761Z 
+2026-12-03T12:22:41.6177035Z ---- control::tests::a_wrongly_identified_stranger_is_never_signalled stdout ----
+2026-12-03T12:22:41.6177296Z 
+2026-12-03T12:22:41.6177916Z thread 'control::tests::a_wrongly_identified_stranger_is_never_signalled' (5082) panicked at src/setup.rs:164:5:
+2026-12-03T12:22:41.6179124Z /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/omni-fixture is missing: cargo build --workspace --bins
+2026-12-03T12:22:41.6179502Z 
+2026-12-03T12:22:41.6179736Z ---- oracle::tests::kill::an_expired_ask_kills_nothing stdout ----
+2026-12-03T12:22:41.6179952Z 
+2026-12-03T12:22:41.6180250Z thread 'oracle::tests::kill::an_expired_ask_kills_nothing' (5087) panicked at src/setup.rs:164:5:
+2026-12-03T12:22:41.6180892Z /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/omni-fixture is missing: cargo build --workspace --bins
+2026-12-03T12:22:41.6181294Z 
+2026-12-03T12:22:41.6181300Z 
+2026-12-03T12:22:41.6181423Z failures:
+2026-12-03T12:22:41.6181759Z     control::tests::a_failed_identification_fails_the_control_and_leaves_nothing
+2026-12-03T12:22:41.6182239Z     control::tests::a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed
+2026-12-03T12:22:41.6182647Z     control::tests::a_wrongly_identified_stranger_is_never_signalled
+2026-12-03T12:22:41.6183072Z     invoke::tests::a_blocked_runners_descendants_are_counted_and_killed_after_its_limit
+2026-12-03T12:22:41.6183611Z     oracle::tests::kill::an_expired_ask_kills_nothing
+2026-12-03T12:22:41.6183819Z 
+2026-12-03T12:22:41.6184126Z test result: FAILED. 21 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T12:22:41.6184423Z 
+2026-12-03T12:22:41.6193024Z ##[error]Process completed with exit code 101.
+2026-12-03T12:22:41.6254835Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T12:22:41.6255190Z with:
+2026-12-03T12:22:41.6255536Z   name: omni-full-qa-linux-x64-gnu-32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:22:41.6256118Z   path: native/omni/qa/out/qa-ci/
+native/omni/dist/omni/linux-x64-gnu/
+native/omni/target/release/omni-qa
+native/omni/target/release/omni-fixture
+
+2026-12-03T12:22:41.6256635Z   if-no-files-found: warn
+2026-12-03T12:22:41.6256884Z   retention-days: 30
+2026-12-03T12:22:41.6257145Z   compression-level: 6
+2026-12-03T12:22:41.6257374Z   overwrite: false
+2026-12-03T12:22:41.6257586Z   include-hidden-files: false
+2026-12-03T12:22:41.6257857Z env:
+2026-12-03T12:22:41.6258171Z   HUGR_PROOF_HEAD: 32895b6ea4884316d8d775bd92c951f7c7d2a0e8
+2026-12-03T12:22:41.6258835Z   HUGR_SDK_PROOF: 1
+2026-12-03T12:22:41.6259067Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T12:22:41.6259301Z   CACHE_ON_FAILURE: false
+2026-12-03T12:22:41.6259647Z   CARGO_INCREMENTAL: 0
+2026-12-03T12:22:41.6259998Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:22:41.6260444Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T12:22:41.6260778Z ##[endgroup]
+2026-12-03T12:22:41.7460197Z (node:5106) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T12:22:41.7460987Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T12:22:41.7540200Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T12:22:41.7544485Z The least common ancestor is /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni. This will be the root directory of the artifact
+2026-12-03T12:22:41.7545729Z With the provided path, there will be 2 files uploaded
+2026-12-03T12:22:41.7546647Z Artifact name is valid!
+2026-12-03T12:22:41.7547130Z Root directory input is valid!
+2026-12-03T12:22:42.0185626Z Beginning upload of artifact content to blob storage
+2026-12-03T12:22:42.1644471Z (node:5106) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T12:22:42.2502334Z Uploaded bytes 1767130
+2026-12-03T12:22:42.2684705Z Finished uploading artifact content to blob storage!
+2026-12-03T12:22:42.2685661Z SHA256 digest of uploaded artifact zip is 13f962fba2f8af8ff912913adc09bf10a1275d8e03b5c5d7b6fac6e333f6d42f
+2026-12-03T12:22:42.2686780Z Finalizing artifact upload
+2026-12-03T12:22:42.6134932Z Artifact omni-full-qa-linux-x64-gnu-32895b6ea4884316d8d775bd92c951f7c7d2a0e8.zip successfully finalized. Artifact ID 15716779869
+2026-12-03T12:22:42.6136169Z Artifact omni-full-qa-linux-x64-gnu-32895b6ea4884316d8d775bd92c951f7c7d2a0e8 has been successfully uploaded! Final size is 1767130 bytes. Artifact ID is 15716779869
+2026-12-03T12:22:42.6141697Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47104680562/artifacts/15716779869
+2026-12-03T12:22:42.6273204Z Post job cleanup.
+2026-12-03T12:22:42.7778857Z Zig cache directory is inaccessible; nothing to save
+2026-12-03T12:22:42.7951366Z Post job cleanup.
+2026-12-03T12:22:42.8671017Z [command]/usr/bin/git version
+2026-12-03T12:22:42.8702872Z git version 2.56.1
+2026-12-03T12:22:42.8727317Z Temporarily overriding HOME='/home/runner/work/_temp/a026de19-f0bb-48de-8450-33a6c63f4747' before making global git config changes
+2026-12-03T12:22:42.8728518Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T12:22:42.8731716Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T12:22:42.8763568Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T12:22:42.8788090Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T12:22:42.8970558Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T12:22:42.9001673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T12:22:42.9203878Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T12:22:42.9229126Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T12:22:42.9534198Z Cleaning up orphan processes
+2026-12-03T12:22:42.9769208Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

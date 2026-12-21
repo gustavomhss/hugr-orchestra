@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "result": "failed",
+  "admitted": false,
+  "executed": 2,
+  "skipped": 0,
+  "flaky": 0,
+  "retried": 0,
+  "attempts": 2,
+  "unapproved": [],
+  "cases": [
+    {
+      "id": "26dd29af45486992ef33-ba878f3dee4f63e18ca0",
+      "file": "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with absent URL origin @production-channel",
+      "critical": false,
+      "outcome": "unexpected",
+      "attempts": 1
+    },
+    {
+      "id": "26dd29af45486992ef33-02261d3b553ee039de0c",
+      "file": "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with stale URL origin @production-channel",
+      "critical": false,
+      "outcome": "unexpected",
+      "attempts": 1
+    }
+  ],
+  "sourceSha": "46b7f3edef1fd5fe88b25ae66fa9f6930f1c5c9e",
+  "runId": 47362950587,
+  "runAttempt": 1,
+  "shard": "local"
+}

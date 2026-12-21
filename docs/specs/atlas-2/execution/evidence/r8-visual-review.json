@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01T09:01:27.320981+00:00",
+  "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+  "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+  "snapshot": "1c827cd1c8ceb57159a019cae0d326801a8237c3",
+  "snapshotTree": "a6923989ccef329abe71f30cec913d0238b936bd",
+  "runId": 46609108148,
+  "jobId": 142509427648,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46609108148",
+  "status": "COMPLETED",
+  "conclusion": "FAILURE",
+  "sourceValidation": {
+    "result": "PASS",
+    "runHeadMatchesSnapshot": true,
+    "snapshotParentMatchesSource": true,
+    "sourceTreeConfirmed": true,
+    "snapshotDelta": [
+      ".ci-run.json"
+    ],
+    "validation": "Remote GitHub run, Git commit and comparison responses"
+  },
+  "artifact": {
+    "id": 15466959756,
+    "name": "playwright-ubuntu-24.04-1",
+    "remoteSizeBytes": 403097426,
+    "remoteSha256": "2842b14bcdf395cc6c9097e66696c1f9cd8040156cd90f7179135c091d01a7e7",
+    "localSha256": "2842b14bcdf395cc6c9097e66696c1f9cd8040156cd90f7179135c091d01a7e7",
+    "sizeMatches": true,
+    "digestMatches": true,
+    "zipCRC": "PASS",
+    "downloaded": true,
+    "originalDownloadEndpoint": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15466959756/zip",
+    "entryCount": 723,
+    "selectivelyExtractedEntries": 246,
+    "extraction": "test-ci-evidence and original e2e/test-results entries, excluding duplicate attachments and HTML report assets",
+    "inventory": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/archive-inventory.json",
+    "zipIntermediateRequiredForReview": false
+  },
+  "artifactDirectory": "/tmp/atlas-r8-visual",
+  "stableArtifactDirectory": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual",
+  "runtime": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/test-ci-evidence/playwright-runtime.json",
+    "sha256": "8705760c3351fecd4b22cfcd866cc37092501081e6232a3831b8145b35a9f60f",
+    "stats": {
+      "startTime": "2026-12-01T08:41:57.448Z",
+      "duration": 320041.692,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 6,
+      "flaky": 0
+    },
+    "snapshot": "1c827cd1c8ceb57159a019cae0d326801a8237c3",
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeatEach": 1
+      }
+    ],
+    "executions": [
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 32175,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1440/light",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "failed",
+        "retry": 0,
+        "durationMs": 49547,
+        "errors": [
+          {
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+              "column": 72,
+              "line": 262
+            },
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at orchestra/atlas-v2-capture.impact-host.ts:262\n\n  260 |   await intent.locator(\"details.ati-intent-declaration > summary\").click()\n  261 |   await intent.locator(\".ati-intent-packages > details > summary\").click()\n> 262 |   await expect(intent.locator('[data-impact-intent-kind=\"own-pack\"]')).toHaveCount(2)\n      |                                                                        ^\n  263 |   await expect(intent.locator('[data-impact-intent-kind=\"memory-record\"]')).toHaveCount(1)\n  264 |   await expect(intent.locator('[data-impact-intent-kind=\"session\"]')).toHaveCount(1)\n  265 |   const row = (id: string) => intent.locator(`[data-impact-intent-id=\"${id}\"]`)\n    at impactHistoricalIntent (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:262:72)\n    at impactHistoricalEvidence (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:209:3)\n    at impactWitnessDiffSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:70:3)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:462:11"
+          }
+        ]
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1440/dark",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "failed",
+        "retry": 0,
+        "durationMs": 43941,
+        "errors": [
+          {
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+              "column": 72,
+              "line": 262
+            },
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at orchestra/atlas-v2-capture.impact-host.ts:262\n\n  260 |   await intent.locator(\"details.ati-intent-declaration > summary\").click()\n  261 |   await intent.locator(\".ati-intent-packages > details > summary\").click()\n> 262 |   await expect(intent.locator('[data-impact-intent-kind=\"own-pack\"]')).toHaveCount(2)\n      |                                                                        ^\n  263 |   await expect(intent.locator('[data-impact-intent-kind=\"memory-record\"]')).toHaveCount(1)\n  264 |   await expect(intent.locator('[data-impact-intent-kind=\"session\"]')).toHaveCount(1)\n  265 |   const row = (id: string) => intent.locator(`[data-impact-intent-id=\"${id}\"]`)\n    at impactHistoricalIntent (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:262:72)\n    at impactHistoricalEvidence (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:209:3)\n    at impactWitnessDiffSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:70:3)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:462:11"
+          }
+        ]
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1024/light",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "failed",
+        "retry": 0,
+        "durationMs": 40143,
+        "errors": [
+          {
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+              "column": 72,
+              "line": 262
+            },
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at orchestra/atlas-v2-capture.impact-host.ts:262\n\n  260 |   await intent.locator(\"details.ati-intent-declaration > summary\").click()\n  261 |   await intent.locator(\".ati-intent-packages > details > summary\").click()\n> 262 |   await expect(intent.locator('[data-impact-intent-kind=\"own-pack\"]')).toHaveCount(2)\n      |                                                                        ^\n  263 |   await expect(intent.locator('[data-impact-intent-kind=\"memory-record\"]')).toHaveCount(1)\n  264 |   await expect(intent.locator('[data-impact-intent-kind=\"session\"]')).toHaveCount(1)\n  265 |   const row = (id: string) => intent.locator(`[data-impact-intent-id=\"${id}\"]`)\n    at impactHistoricalIntent (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:262:72)\n    at impactHistoricalEvidence (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:209:3)\n    at impactWitnessDiffSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:70:3)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:462:11"
+          }
+        ]
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1024/dark",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "failed",
+        "retry": 0,
+        "durationMs": 39429,
+        "errors": [
+          {
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+              "column": 72,
+              "line": 262
+            },
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at orchestra/atlas-v2-capture.impact-host.ts:262\n\n  260 |   await intent.locator(\"details.ati-intent-declaration > summary\").click()\n  261 |   await intent.locator(\".ati-intent-packages > details > summary\").click()\n> 262 |   await expect(intent.locator('[data-impact-intent-kind=\"own-pack\"]')).toHaveCount(2)\n      |                                                                        ^\n  263 |   await expect(intent.locator('[data-impact-intent-kind=\"memory-record\"]')).toHaveCount(1)\n  264 |   await expect(intent.locator('[data-impact-intent-kind=\"session\"]')).toHaveCount(1)\n  265 |   const row = (id: string) => intent.locator(`[data-impact-intent-id=\"${id}\"]`)\n    at impactHistoricalIntent (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:262:72)\n    at impactHistoricalEvidence (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:209:3)\n    at impactWitnessDiffSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:70:3)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:462:11"
+          }
+        ]
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 390/light",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "failed",
+        "retry": 0,
+        "durationMs": 28512,
+        "errors": [
+          {
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+              "column": 72,
+              "line": 262
+            },
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at orchestra/atlas-v2-capture.impact-host.ts:262\n\n  260 |   await intent.locator(\"details.ati-intent-declaration > summary\").click()\n  261 |   await intent.locator(\".ati-intent-packages > details > summary\").click()\n> 262 |   await expect(intent.locator('[data-impact-intent-kind=\"own-pack\"]')).toHaveCount(2)\n      |                                                                        ^\n  263 |   await expect(intent.locator('[data-impact-intent-kind=\"memory-record\"]')).toHaveCount(1)\n  264 |   await expect(intent.locator('[data-impact-intent-kind=\"session\"]')).toHaveCount(1)\n  265 |   const row = (id: string) => intent.locator(`[data-impact-intent-id=\"${id}\"]`)\n    at impactHistoricalIntent (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:262:72)\n    at impactHistoricalEvidence (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:209:3)\n    at impactWitnessDiffSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:70:3)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:462:11"
+          }
+        ]
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 390/dark",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "failed",
+        "retry": 0,
+        "durationMs": 28956,
+        "errors": [
+          {
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+              "column": 72,
+              "line": 262
+            },
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"impact-workspace\"]').locator('.ati-intent').locator('[data-impact-intent-kind=\"own-pack\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at orchestra/atlas-v2-capture.impact-host.ts:262\n\n  260 |   await intent.locator(\"details.ati-intent-declaration > summary\").click()\n  261 |   await intent.locator(\".ati-intent-packages > details > summary\").click()\n> 262 |   await expect(intent.locator('[data-impact-intent-kind=\"own-pack\"]')).toHaveCount(2)\n      |                                                                        ^\n  263 |   await expect(intent.locator('[data-impact-intent-kind=\"memory-record\"]')).toHaveCount(1)\n  264 |   await expect(intent.locator('[data-impact-intent-kind=\"session\"]')).toHaveCount(1)\n  265 |   const row = (id: string) => intent.locator(`[data-impact-intent-id=\"${id}\"]`)\n    at impactHistoricalIntent (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:262:72)\n    at impactHistoricalEvidence (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:209:3)\n    at impactWitnessDiffSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts:70:3)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:462:11"
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "integrity": {
+    "pngHashesChecked": 210,
+    "pngHashMismatches": [],
+    "navigationCapturesChecked": 103,
+    "navigationViolations": [],
+    "geometryViolations": [],
+    "unexpectedEndpoints": [],
+    "unexpectedBrowserErrors": [],
+    "expectedConsoleErrorsObserved": [
+      {
+        "manifest": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "type": "console",
+        "message": "Atlas investigation label update refused conflict"
+      }
+    ],
+    "expectedConsoleErrorCountMismatches": [],
+    "panelReadinessChecks": 78,
+    "panelReadinessViolations": []
+  },
+  "expectedCoverage": {
+    "tests": 7,
+    "historicalPngs": 48,
+    "historicalStates": [
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "impact-historical-intent"
+    ],
+    "variants": [
+      1440,
+      1024,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "technicalVisualReview": {
+    "status": "PARTIAL_REVIEW_COMPLETE_NO_BLOCKING_VISUAL_DEFECT_OBSERVED",
+    "actualPngsViewedThisRound": 24,
+    "reviewerCounts": {
+      "/root/atlas_ui_finish": 20,
+      "/root/atlas_native_finish": 4
+    },
+    "reviewedPngs": [
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1440-light.png",
+        "surface": "impact-history-unreported",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "9c0d3fc07ae7bd06e8457129b03f5af5940b3c053dcbaee8cfed67063cac4631",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Both unreported reading cards and their non-empty-history qualification are legible."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1440-light.png",
+        "surface": "impact-orientation",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "3a239507e384446b599880c52bbe4f631bcb51e485aa1bcc0fb9f166e4173d70",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Own identity, captured/native revisions, digest and artifact action are legible; long values wrap."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1440-light.png",
+        "surface": "impact-orientation-source",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "2ac7787b05fe000d6145c57588ba3d838faa83899264ee0a013b44fada0eae58",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Inspector heading and close are fully visible; registered artifact path/revision and explicit current-file action are legible."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1440-light.png",
+        "surface": "impact-delivery",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "699c61159e6e3a33a2c16334635c4be3f4d880ab4d403582353d430656434760",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Receipt qualification, requested start, operation identity and original/current read identities remain distinct and legible."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1440-dark.png",
+        "surface": "impact-history-unreported",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "9020619c96f4110327b0a29c58120e028f94e410a64d13034a0aaf3a9fbe3d29",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Both unreported reading cards retain readable copy and contrast in dark theme."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1440-dark.png",
+        "surface": "impact-orientation",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "57c3aa5fd8dc40fc1bb2a81188b86275295e5b8fb5670fba4850a14a322e3dfa",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Own identity/status, captured/native revisions and artifact action remain readable with wrapping and selection contrast."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1440-dark.png",
+        "surface": "impact-orientation-source",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "41d71a73fbf2f6c6971ad9ddecd87268630a4e596382d2105e6dae8c595ee153",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Dark inspector heading/close remain fully visible; artifact path and recorded revision wrap within the panel."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1440-dark.png",
+        "surface": "impact-delivery",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "4b6a18d200f8c3597b5ca2d6dd562c46ff91a494dbb5770c5b43c940e535fb9e",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Receipt and no-model-execution qualification remain legible; operation/read actions are contained in the detail column."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1024-light.png",
+        "surface": "impact-history-unreported",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "491f2bd0ab26415e3904b14b5dcc19fd98595338d0e71e38140eae18c0b6a315",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Comparison controls reflow into two rows and both unreported cards remain readable."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1024-light.png",
+        "surface": "impact-orientation",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "b52aadbb5ba84a1092d63a1e4a197f21ebfac7cc55b9361ca0cec72e28a53c05",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "The history detail uses the full content width; identity/digest/revisions are readable. Artifact action continues below the viewport through normal vertical scrolling."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1024-light.png",
+        "surface": "impact-orientation-source",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "a6870bc2d257edc1656b5e0e58609f31a129f7d9f63db934b466c7d333d60054",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Inspector heading and close remain visible at 1024; long source path/revision wrap inside the panel."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1024-light.png",
+        "surface": "impact-delivery",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "54d276b1dd418314930d33ff6ed378400d5fc77d630533eb4f4756010303716c",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Receipt identity and disclaimer fit the full-width detail; operation and source-reading controls remain visible."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1024-dark.png",
+        "surface": "impact-history-unreported",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "4073eadf3873f4fddc7ae42070eabcd8dd3f8cec9f07cb5608014f9182d009b1",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Dark comparison controls and both unreported reading cards are readable without horizontal overflow."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1024-dark.png",
+        "surface": "impact-orientation",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "4340346aaf71e84a4460fd8754ee9b100be5d09c178066c6c185abde9ef69680",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Full-width history detail remains legible in dark theme; continuation of the artifact action is ordinary vertical scrolling."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1024-dark.png",
+        "surface": "impact-orientation-source",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "8a40472ad733caf584ee4f84ede07db5999a7c0a4a0d4d3b2248a2b660f998de",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Dark inspector chrome is visible and contained; source revision wraps without crossing the panel boundary."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1024-dark.png",
+        "surface": "impact-delivery",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "2cc7737f273f204b13f00af3533039247a8bdfb24a1150d37dcb911149b16c63",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Delivery status/disclaimer, operation and source-reading controls remain legible in the full-width detail."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-light.png",
+        "surface": "impact-history-unreported",
+        "width": 390,
+        "theme": "light",
+        "sha256": "40fa19dc422cad7539086611ad035ead22be53fa961a860b054e027f65045877",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Both reading cards stack cleanly and preserve the unreported-history qualification within the mobile width."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-light.png",
+        "surface": "impact-orientation",
+        "width": 390,
+        "theme": "light",
+        "sha256": "9145a0d59251bad1dcd243e001b7b6aa2bdcdeee5229800b0f238ec09c3b6623",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Own title/status and historical identities are readable; digests and artifact path wrap within the mobile detail, with normal vertical continuation."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-light.png",
+        "surface": "impact-orientation-source",
+        "width": 390,
+        "theme": "light",
+        "sha256": "ccf3bfab74ad1d1cb0f4c4af1cf7c1830b1527afbdcf6b7103d024790771b80d",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Mobile inspector heading and close are fully visible; registered path/revision and current-file action fit the panel with wrapping."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-light.png",
+        "surface": "impact-delivery",
+        "width": 390,
+        "theme": "light",
+        "sha256": "86a6f5117878c1bec780db011fb1fe0498547ef895595af9fbb59dad650bb4db",
+        "historical": true,
+        "reviewer": "atlas_ui_finish",
+        "finding": "Receipt heading/status, no-execution qualification, IDs and start-request wording are readable; remaining source action continues through vertical scrolling."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-dark.png",
+        "surface": "impact-history-unreported",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "e7853ad5743785ff9c3b8aaa0f9de0965a863728b93d64e4c10fa68b3717430c",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Both historical read cards visibly state that absent fields do not establish an empty history. Text, dropdown, counts and export button fit the captured width. Lower content continues outside the screenshot.",
+        "actuallyViewedWith": "tools.view_image"
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-dark.png",
+        "surface": "impact-orientation",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "5495163761aaf73d663fcbc93debecd3f4e8c2f632f666e5c487fc6f40ba799d",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Own heading, Verified badge and the explicit limitation to the recorded revision are legible. Native identity, captured/origin revisions, manifest and artifact values wrap inside the panel without horizontal truncation. This screenshot is a scrolled evidence region; earlier witness content and later details are not fully visible.",
+        "actuallyViewedWith": "tools.view_image"
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-dark.png",
+        "surface": "impact-orientation-source",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "a63ce2639091728c85c89fbd8f42897e3e9dbf3c7641e6d9e8eadf583bc463fd",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "The source reference panel fits inside the viewport. Title SKILL.md, recorded source path/revision, close control, read-identity section and Read current file action are visible. The current-file action is explicitly distinguished by its label from the captured historical revision.",
+        "actuallyViewedWith": "tools.view_image"
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-dark.png",
+        "surface": "impact-delivery",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "0608176b1523512728884df25eef9a157fed5786c5f41388e82cc25c1d2cc245",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Recorded delivery heading and note explicitly distinguish admission/receipt from model execution. Operation, prepared digest, session/message IDs, timestamp, requested-start sentence and Open recorded operation action are legible. Source-read and original-delivery manifests appear as separate fields. A later inspect-reading control is partly below the bottom edge; its unseen remainder was not audited.",
+        "actuallyViewedWith": "tools.view_image"
+      }
+    ],
+    "findings": [
+      "The unreported-state cards explicitly say that absent fields do not establish an empty history.",
+      "Own identity, verification status, captured and native revisions, artifact digests and long paths remain readable within the captured widths.",
+      "All six historical source-inspector captures show the heading and close control inside the viewport and distinguish the registered historical source from the explicit current-file action.",
+      "Delivery captures distinguish receipt/admission from model execution and requested start from confirmed execution. Operation, session, message and reading identities are presented as separate fields.",
+      "No additional objective horizontal clipping, overlap or illegible label was observed in these 24 captured regions."
+    ],
+    "independentReviewReceipt": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/independent-history-390-dark-review.json",
+    "truncatedToolOutputExcluded": [
+      "atlas-v2-synthetic-incomplete.png at 1440/light",
+      "atlas-v2-synthetic-incomplete.png at 390/light"
+    ]
+  },
+  "humanFormativeAcceptance": "NOT_CONFERRED",
+  "codeChangesDuringReview": true,
+  "localTestsExecuted": false,
+  "limits": [
+    "R8 remains FAIL: one native test passed and all six synthetic journeys stopped at the Own association expectation. No full visual or journey qualification is granted.",
+    "Exactly 24 historical PNGs were actually viewed: four reached states in each of six variants. The 24 later historical captures were not produced. Other manifest-referenced PNGs were hash checked but are not counted as visually reviewed here.",
+    "Capture manifests were audited only up to each recorded failure. Zero unexpected errors, endpoint violations, geometry violations or panel-readiness violations applies to the recorded portion; the one deliberate label-conflict console error is preserved as expected.",
+    "At narrower widths some detail content continues below the screenshot through vertical scrolling; unseen content is outside this static visual review.",
+    "Image hash validation does not count as visual inspection. Two incomplete-screenshot outputs were truncated and excluded from all viewed counts.",
+    "Static synthetic images do not prove actual native historical data, keyboard behavior, model execution, or human formative acceptance.",
+    "R5 failure and archive access limitation, R1/R2/R4/C22 earlier reviews, and R9 post-source correction are separate evidence."
+  ],
+  "automation": "FAIL",
+  "manifests": [
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "5217b615acafb6445aa29b1ad4f9684684ab210f9c3aa6ee0a3accc4360d00f7",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "INCOMPLETE",
+      "captures": 32,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 13,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "849196131a181782ab8b532ade9cafaaaf68862cd54f557dc66bb580d61bbfa4",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "INCOMPLETE",
+      "captures": 36,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 13,
+      "journeys": [
+        "explore-fact-source-history",
+        "review-mixed-promotion-receipt",
+        "query-plan-result-save",
+        "query-label-conflict-linked-rerun-flow"
+      ],
+      "browserErrors": [
+        {
+          "type": "console",
+          "message": "Atlas investigation label update refused conflict"
+        }
+      ],
+      "expectedConsoleErrors": {
+        "Atlas investigation label update refused conflict": 1
+      }
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "4dbe273916344eb5114a5ff5ee985980832f50dfbb04a03338bf9924bb31638e",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "INCOMPLETE",
+      "captures": 32,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 13,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "cbf20db4aecb757e6ab7c860ccf26a92114050562153f8b81716305e44042493",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "INCOMPLETE",
+      "captures": 32,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 13,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "sha256": "06fb6648816baf4521176ac091107c94ac5139cc69b6b3657b15a1653e106c75",
+      "variant": null,
+      "automation": "PASS",
+      "captures": 12,
+      "panelCaptures": 2,
+      "panelReadinessChecks": 0,
+      "journeys": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "a76c3c29581f32c6f0148e9e2b95917789d5dc8be072423f96bf9ed8e0bdb0f9",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "INCOMPLETE",
+      "captures": 32,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 13,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "17c18c4540f4f06a033e17aeb2c0a628b20a9fa983f833efda2621f5df825fec",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "INCOMPLETE",
+      "captures": 32,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 13,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    }
+  ],
+  "resultCounts": {
+    "tests": 7,
+    "passed": 1,
+    "failed": 6,
+    "skipped": 0,
+    "flaky": 0,
+    "retries": 0
+  },
+  "failure": {
+    "file": "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+    "line": 262,
+    "assertion": "intent association own-pack count",
+    "expected": 2,
+    "received": 1,
+    "classification": "incorrect expectation in newly added E2E association coverage",
+    "cause": "The campaign scope is packages/app-shell/src/orchestra/chapters/atlas. The held Own on the base revision resolves via synthetic-consumer-base to packages/server/src/handlers/atlas.ts, outside that scope. The association correctly includes one in-scope Own; the comparison still retains the external Own and its evidence.",
+    "affectedVariants": "all six synthetic width/theme variants",
+    "filterAccessibleNameFix": "The prior exact-label selection and visible-nativeId search completed before this later failure.",
+    "postSourceCorrection": "R9 source 4905f01b3e535129894834ba5c9b7aad880d997d changes only the E2E expectation, explicitly rejects the external Own in the association, and checks its ID, kind, base revision, hold status and source evidence in the main comparison. That correction is not attributed to this R8 run."
+  },
+  "observedCoverage": {
+    "manifestReferencedPngs": 210,
+    "historicalPngs": 24,
+    "historicalPerVariant": {
+      "390/light": 4,
+      "1440/light": 4,
+      "1440/dark": 4,
+      "390/dark": 4,
+      "1024/dark": 4,
+      "1024/light": 4
+    },
+    "historicalStatesReached": [
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery"
+    ],
+    "historicalStatesNotReached": [
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched"
+    ],
+    "syntheticManifestsComplete": 0,
+    "syntheticManifestsIncomplete": 6,
+    "nativeManifestComplete": 1,
+    "fullMatrixQualified": false
+  },
+  "codeChangeScope": "One E2E file corrected after diagnosis and published separately as R9; evaluated R8 source and all assertions other than the incorrect scope expectation remain preserved.",
+  "logs": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/job.log",
+    "sha256": "2f3ec380c8a60dfb5951bfb4a170636c9cfaa26b9d9767a6c74bf33e2b085dfc"
+  },
+  "audit": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r8-visual/artifact-audit.json",
+    "sha256": "c2f1eb977b9356892e71a6972c9e53c33c85b5a4395ef63745ade932977130e2"
+  }
+}

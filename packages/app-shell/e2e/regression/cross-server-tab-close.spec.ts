@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
 import { base64Encode } from "@orchestra/core/util/encode"
+import { createPersistentEventStream } from "../performance/timeline/persistent-event-stream"
 import { currentSession, mockOrchestraServer } from "../utils/mock-server"
 
 const serverA = "http://127.0.0.1:4096"
@@ -41,15 +42,35 @@ test("a failed review summary offers retry instead of a clean-worktree claim", a
     status: failed ? 500 : 200,
     data: failed ? [] : [reviewDiff("recovered.ts")],
   }))
-  await installReviewTabs(page)
-  await page.goto(`/server/${base64Encode(serverA)}/session/${sessionA.id}`)
-  const panel = page.locator("#review-panel")
-  const error = panel.getByRole("alert")
-  await expect(error).toContainText("Request failed")
-  failed = false
-  await error.getByRole("button").click()
-  await expect(panel.getByRole("button", { name: "recovered.ts", exact: true })).toBeVisible()
-  await expect(error).toHaveCount(0)
+  // A fulfilled SSE route ends immediately and makes both servers continuously reconnect during the error state.
+  const streams: Awaited<ReturnType<typeof createPersistentEventStream>>[] = []
+  try {
+    for (const origin of [serverA, reviewServerB]) {
+      const stream = await createPersistentEventStream()
+      streams.push(stream)
+      await page.route(
+        (url) => url.origin === origin && url.pathname === "/api/event",
+        (route) => route.continue({ url: `${stream.origin}/api/event` }),
+      )
+    }
+    await installReviewTabs(page)
+    await page.goto(`/server/${base64Encode(serverA)}/session/${sessionA.id}`)
+    await expect(page.getByRole("heading", { name: sessionA.title, exact: true })).toBeVisible()
+    const panel = page.locator("#review-panel")
+    const error = panel.getByRole("alert")
+    await expect(error).toContainText("Request failed")
+    failed = false
+    await error.getByRole("button").click()
+    await expect(panel.getByRole("button", { name: "recovered.ts", exact: true })).toBeVisible()
+    await expect(error).toHaveCount(0)
+    for (const stream of streams) stream.assertSingleConnection()
+  } finally {
+    try {
+      await page.close()
+    } finally {
+      await Promise.all(streams.map((stream) => stream.close()))
+    }
+  }
 })
 
 function reviewDiff(file: string) {

@@ -1,0 +1,12 @@
+{
+  "sourceRun": 47106624728,
+  "sourceSnapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+  "file": "resource-waits.json.gz",
+  "contentEncoding": "gzip",
+  "bytes": 50750,
+  "sha256": "c14f6ca8d18a7cd9d1abf164724e24a9967801022a48a60aa3ab14b6442b954f",
+  "decodedFile": "resource-waits.json",
+  "decodedBytes": 1031180,
+  "decodedSha256": "1886a84598e8ebf6320d78307560ea6d6dfc767186a76a2bcdd4d3fdf76a94d1",
+  "interpretation": "102 paired R33 navigation resources; association only, not a new R34 measurement or causal attribution."
+}

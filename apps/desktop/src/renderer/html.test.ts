@@ -57,20 +57,46 @@ describe("electron renderer html", () => {
  * after the renderer root is accounted for.
  */
 describe("electron vite publicDir", () => {
-  test("configured publicDir resolves to a directory with oc-theme-preload.js", async () => {
+  test("the production build loads the theme from publicDir under the packaged script policy", async () => {
     const child = Bun.spawn(["node", "--input-type=module", "--eval", `
       import { loadConfigFromFile } from "electron-vite"
+      import { build } from "vite"
       import path from "node:path"
+      import webPlugins from "@orchestra/app/vite"
       const loaded = await loadConfigFromFile({ command: "build", mode: "production" }, "electron.vite.config.ts", process.cwd())
       if (!loaded.config.renderer || typeof loaded.config.renderer.root !== "string" || typeof loaded.config.renderer.publicDir !== "string")
         throw new Error("RENDERER_PUBLIC_DIRECTORY_MISSING")
-      console.log(JSON.stringify({ publicDir: path.resolve(process.cwd(), loaded.config.renderer.root, loaded.config.renderer.publicDir) }))
-    `], { cwd: root, env: { PATH: process.env.PATH, ORCHESTRA_CHANNEL: "dev" }, stdout: "pipe", stderr: "pipe" })
+      const renderer = loaded.config.renderer
+      const publicDir = path.resolve(renderer.root, renderer.publicDir)
+      const preload = (plugins) => plugins.flat(Infinity).find((plugin) => plugin?.name === "orchestra-desktop:theme-preload")
+      // Build the real HTML without bundling the full Solid app. The classic script must run before mount.
+      const result = await build({
+        configFile: false,
+        root: renderer.root,
+        publicDir,
+        plugins: [preload(renderer.plugins)],
+        base: "./",
+        logLevel: "silent",
+        build: { write: false, rollupOptions: { external: ["./boot.tsx"] } },
+      })
+      const desktop = result.output.find((asset) => asset.fileName === "index.html").source
+      const web = preload(webPlugins).transformIndexHtml('<script id="oc-theme-preload-script" src="/oc-theme-preload.js"></script>')
+      console.log(JSON.stringify({ publicDir, desktop, web }))
+    `], { cwd: root, env: { PATH: process.env.PATH, ORCHESTRA_CHANNEL: "prod" }, stdout: "pipe", stderr: "pipe" })
     const [output, error, status] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
     expect({ status, error }).toEqual({ status: 0, error: "" })
-    const configured = JSON.parse(output) as { publicDir: string }
+    const configured = JSON.parse(output) as { publicDir: string; desktop: string; web: string }
     expect(configured.publicDir).toBe(realpathSync(resolve(root, "../../packages/app-shell/public")))
     expect(lstatSync(configured.publicDir).isDirectory()).toBe(true)
-    expect(lstatSync(join(configured.publicDir, "oc-theme-preload.js")).isFile()).toBe(true)
+    const script = join(configured.publicDir, "oc-theme-preload.js")
+    expect(lstatSync(script).isFile()).toBe(true)
+    const tag = '<script id="oc-theme-preload-script" src="./oc-theme-preload.js"></script>'
+    expect(configured.desktop.split(tag)).toHaveLength(2)
+    const before = configured.desktop.slice(0, configured.desktop.indexOf(tag))
+    expect(before).toContain('<style id="oc-orchestra-background">')
+    expect(before).toContain('<style id="oc-orchestra-palettes">')
+    expect(before).not.toContain("</head>")
+    expect(configured.desktop).not.toMatch(/<script\b(?![^>]*\bsrc=)/i)
+    expect(configured.web).toContain(`<script id="oc-theme-preload-script">${await Bun.file(script).text()}</script>`)
   }, 15_000)
 })

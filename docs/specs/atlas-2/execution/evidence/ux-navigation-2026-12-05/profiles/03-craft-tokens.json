@@ -1,0 +1,91 @@
+{
+  "commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "files": [
+    {
+      "file": "packages/app-shell/src/orchestra/theme.css",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/theme.css",
+      "blob": "5f557ab4917ba9a7c850cce8b265ac0900ca373d"
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/chapters/kit.css",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/kit.css",
+      "blob": "d90cfcf2b4b5063931b663fe74bb7b8a4bec85fe"
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/chapters/atlas/atlas.css",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas.css",
+      "blob": "bb6cafbb6869450884e83f06f69026dbfa5948d1"
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/DESIGN.md",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/DESIGN.md",
+      "blob": "e3de0994b090e3a56fdd086a28f0443e95c2c35e"
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+      "blob": "4719aedd4b2413776b494075a48fff43af38d29b"
+    }
+  ],
+  "calculations": [
+    {
+      "theme": "dark",
+      "underlyingTokenOnly": true,
+      "stage": [
+        25.320000000000007,
+        33.32000000000001,
+        42.24000000000001
+      ],
+      "wire": [
+        116.84,
+        124.83999999999999,
+        132.88
+      ],
+      "line": [
+        58.6,
+        66.6,
+        75.2
+      ],
+      "titleOnNode": 14.431319832612633,
+      "dimOnNode": 10.5179994247991,
+      "blueOnNode": 9.541075762792957,
+      "wireOnStage": 3.8684481831494857,
+      "lineOnStage": 1.602920198273044,
+      "wire60OnStage": 5.387158449275053
+    },
+    {
+      "theme": "light",
+      "underlyingTokenOnly": true,
+      "stage": [
+        239.6,
+        242.04,
+        244.51999999999998
+      ],
+      "wire": [
+        147.20000000000002,
+        154.48,
+        162.23999999999998
+      ],
+      "line": [
+        206,
+        210.2,
+        214.60000000000002
+      ],
+      "titleOnNode": 12.29644984238775,
+      "dimOnNode": 10.524532069315947,
+      "blueOnNode": 10.388648923338037,
+      "wireOnStage": 2.5208830217042353,
+      "lineOnStage": 1.3518391753460839,
+      "wire60OnStage": 3.4454891984765763
+    }
+  ],
+  "calculationScope": "Source-derived sRGB mixes, assuming the inspected kit variables are the active cascade. These are not browser-computed measurements or a compliance verdict.",
+  "scaledGeometryAt065": {
+    "title": 10.4,
+    "purpose": 8.450000000000001,
+    "metadata": 7.800000000000001,
+    "action": 20.8,
+    "focusOutline": 1.3,
+    "relationHitDefault": 9.1
+  }
+}

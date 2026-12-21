@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-installed-integration-independent-source-binding",
+  "checkedAtUTC": "2026-12-03T03:47:46Z",
+  "repository": "gustavomhss/hugr-orchestra",
+  "dev": {
+    "ref": "dev",
+    "sha": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33"
+  },
+  "pullRequest": {
+    "number": 1836,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1836",
+    "head": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "base": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+    "draft": true,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "mergeableState": "clean",
+    "labels": [],
+    "syntheticMerge": "4c3e2cbff12e5c5c51210b18259f5d198c189d19",
+    "bodyAtFinalRead": "## Problema e alteração\n\nA stack Atlas 2.0 precisava ser composta com o `dev` vigente e qualificada no destino. Esta PR mantém essa composição em uma branch isolada, resolve os conflitos reais, adota o lock produzido oficialmente no Linux e incorpora a correção da derivação duplicada de hashes em Ownership.\n\n**Candidato atual: `aa86de4d203472da3dfe06d972c1925a54cdd77e`; base identificada: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.** Continua em draft; o aceite global não foi concedido.\n\nA correção deriva a visão de território a partir dos hashes espaciais criados na mesma chamada, mantendo estruturas independentes, identidade, ordem e frescor entre builds. Os dois bundles foram gerados pelo produtor oficial. O delta desde `705de24` contém exatamente o código de build, os três testes focados novos e dois bundles.\n\n## Qualificação da fonte instalada\n\n| Verificação Linux Actions | Resultado |\n| --- | --- |\n| [Qualidade Atlas 47026202566](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026202566) | Tipos + 13 guards; 4.602 testes pass, 17 skipped e 3 todo. |\n| [Produtor oficial 47026207763](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026207763) | Duas gerações idênticas; 24 outputs verificados, 22 sem alteração. |\n| [Consumidores 47027399774](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027399774) | 3 pass, 0 fail, 61 assertions; reprodução dos bytes instalados e leitura real da surface. |\n| [Tipos combinados 47027404734](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027404734) | 1 pass, 0 fail, 2 filtrados. |\n| [APIs Atlas 47027410022](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027410022) | 22 pass, 0 fail, 357 assertions. |\n| [Mutações semânticas 47028238950](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028238950) | Íntegro antes/depois passa; alias, hash errado e cache obsoleto falham nos testes esperados. Cópia temporária restaurada/removida e checkout preservado. |\n| [Guards de destino 47028713511](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028713511) | 78 regras, 749 caminhos, 0 gates, 100 warnings, 0 erros. |\n| [Atlas guard 47028713502](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028713502) | Detector passou; etapas funcionais foram **skipped**, pois não houve mudança em caminho Own ancorado. |\n\nA primeira tentativa de mutações permanece registrada como falha do harness: a mensagem do reporter abreviou o SHA. O teste do produto conservou o hash completo; a correção posterior alterou somente a verificação do formato da mensagem.\n\n## Integração e preparação já demonstradas\n\nOs cinco gates iniciais da composição `d7d488c` continuam vinculados a essa fonte: geração canônica do Client, runner de testes, tipos combinados, APIs e tipos E2E. O produtor do lock preservou os 58 manifests e passou uma reinstalação frozen; o Client reproduziu 74 outputs sem diferença. Esses resultados estão na [revisão de integração R32](https://github.com/gustavomhss/hugr-orchestra/blob/826b59ca903938d7b8733424d52e540f2a60bf99/docs/specs/atlas-2/execution/evidence/r32-integration-final-review.json).\n\nA [preparação nativa T1/T2 47024733630](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47024733630) passou em `705de24/06ab42b`, antes da correção de Ownership: 43 verificações, oito imagens revisadas, fontes HTTP exatas e estímulo T2 aceito apenas como imagem de referência. T1 retornou 5.908 resultados e usou 18 avanços de página até um objeto conhecido, sem finalidade declarada nesse store novo. Isso não comprova encontrabilidade humana.\n\n## Limites e trabalho restante\n\n- [Perfil Own posterior 47027414738](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027414738): resposta HTTP 200 com os mesmos 7.322 bytes e apenas um passe de hash no perfil. **Ganho total de latência não demonstrado**: aproximadamente 29,88 s no handler, contra 27,90 s na observação anterior; corpora diferentes, uma leitura por fonte.\n- [Coleta nativa 306 amostras 47023015198](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47023015198), fonte anterior `7a0c00f`: 204 vínculos Event Timing válidos. Seleção p95 188–196 ms para meta100; cache212–220 ms e bitmap462,2 ms para meta500; primeiro mapa bitmap3.574,9 ms para meta2.000. **Performance NOT_CERTIFIED**; o probe síncrono ainda compõe o custo da interação.\n- Um diagnóstico curto de CPU/trace da seleção está separado na fonte `21d883d`; nenhum patch de UI especulativo foi incorporado nesta PR.\n- **Humanos 0/5 e ambiente dos participantes não vinculado.** Preservados os critérios de duas tarefas, pelo menos4/5 por tarefa em até240s sem orientação.\n- Não houve merge em `dev` ou deploy. Nenhuma meta, população, allowlist, permissão ou label de aprovação foi alterada.\n\nA fonte feature `1f93dc4` contém o mesmo módulo Atlas completo (árvore `5a764da50094290cdf955e97ad2a296fe310c94f`). Equivalência do módulo não transfere automaticamente corpus, manifesto ou medições entre checkouts."
+  },
+  "candidate": {
+    "sha": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "tree": "569c542059d0564d54d0ccc720cc5460edb57cf1",
+    "parents": [
+      "3225dc243a44cfc52008a58000601f4ee1394cd6"
+    ],
+    "message": "build(atlas): adopt official hierarchy optimization bundles from Linux run 47026207763"
+  },
+  "feature": {
+    "sha": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+    "tree": "e8f880229c5a51110925298265877707cb518975",
+    "parents": [
+      "826b59ca903938d7b8733424d52e540f2a60bf99"
+    ],
+    "message": "fix(atlas): adopt qualified hierarchy sharing and official Linux-generated bundles"
+  },
+  "deltaFrom705": {
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "base": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+    "head": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "base_commit": {
+      "sha": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/705de24d9f89a6c77afaf0287b4ec8a1f8679bdb"
+    },
+    "merge_base_commit": {
+      "sha": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/705de24d9f89a6c77afaf0287b4ec8a1f8679bdb"
+    },
+    "files": [
+      {
+        "filename": "modules/atlas/boundary/src/generated/mine.js",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "modules/atlas/boundary/src/generated/surface.js",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "modules/atlas/packages/index/src/build.ts",
+        "status": "modified",
+        "additions": 18,
+        "deletions": 2,
+        "changes": 20,
+        "previous_filename": null
+      },
+      {
+        "filename": "modules/atlas/packages/index/test/build-hierarchies.test.ts",
+        "status": "added",
+        "additions": 109,
+        "deletions": 0,
+        "changes": 109,
+        "previous_filename": null
+      }
+    ]
+  },
+  "syntheticMerge": {
+    "sha": "4c3e2cbff12e5c5c51210b18259f5d198c189d19",
+    "tree": "569c542059d0564d54d0ccc720cc5460edb57cf1",
+    "parents": [
+      "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+      "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+    ],
+    "message": "Merge aa86de4d203472da3dfe06d972c1925a54cdd77e into dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33"
+  },
+  "moduleBindings": [
+    {
+      "name": "aaRoot",
+      "sha": "569c542059d0564d54d0ccc720cc5460edb57cf1",
+      "entries": [
+        {
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b2f3caaeaaa174493dac471350d627290a514297",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/b2f3caaeaaa174493dac471350d627290a514297"
+        }
+      ],
+      "truncated": false
+    },
+    {
+      "name": "featureRoot",
+      "sha": "e8f880229c5a51110925298265877707cb518975",
+      "entries": [
+        {
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "79717edc78bd4b9c2069e6b36ad97cde4ba2116e",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/79717edc78bd4b9c2069e6b36ad97cde4ba2116e"
+        }
+      ],
+      "truncated": false
+    },
+    {
+      "name": "aaModules",
+      "sha": "b2f3caaeaaa174493dac471350d627290a514297",
+      "entries": [
+        {
+          "path": "atlas",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5a764da50094290cdf955e97ad2a296fe310c94f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/5a764da50094290cdf955e97ad2a296fe310c94f"
+        }
+      ],
+      "truncated": false
+    },
+    {
+      "name": "featureModules",
+      "sha": "79717edc78bd4b9c2069e6b36ad97cde4ba2116e",
+      "entries": [
+        {
+          "path": "atlas",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5a764da50094290cdf955e97ad2a296fe310c94f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/5a764da50094290cdf955e97ad2a296fe310c94f"
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "sourceCommit": {
+    "sha": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+    "tree": "fac3954983842286f05c783ea8341bf7cc1ff1dc",
+    "parents": [
+      "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb"
+    ],
+    "message": "fix(atlas): reuse current spatial hashes when deriving the territory view"
+  },
+  "lanes": [
+    {
+      "runId": 47026202566,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026202566",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "52e8b119cf3823e07b4a2d5def8266703f81ef17",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "52e8b119cf3823e07b4a2d5def8266703f81ef17",
+        "tree": "bbfcb7cdb329102b3b103e44f6738e388e3eb680",
+        "parents": [
+          "3225dc243a44cfc52008a58000601f4ee1394cd6"
+        ]
+      },
+      "delta": {
+        "base": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+        "head": "52e8b119cf3823e07b4a2d5def8266703f81ef17",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143979620129,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143983009688,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47026207763,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026207763",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "954159c34e86f39b113534afaa922fa4f4eddaa1",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "954159c34e86f39b113534afaa922fa4f4eddaa1",
+        "tree": "6ff1e9dca1d114820ba23060dbe4c3d3c6c56f26",
+        "parents": [
+          "3225dc243a44cfc52008a58000601f4ee1394cd6"
+        ]
+      },
+      "delta": {
+        "base": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+        "head": "954159c34e86f39b113534afaa922fa4f4eddaa1",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143979635950,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143981029554,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47027399774,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027399774",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "62457f01515dcb7f7253235ee55dbdb4fd6fc217",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "62457f01515dcb7f7253235ee55dbdb4fd6fc217",
+        "tree": "a839ba39442c396eafccb6738d3f336c10c45ec3",
+        "parents": [
+          "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+        ]
+      },
+      "delta": {
+        "base": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "head": "62457f01515dcb7f7253235ee55dbdb4fd6fc217",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143983582943,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143984967904,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47027404734,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027404734",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "3431205beb754d53ba34f480a3937bdce4244e58",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "3431205beb754d53ba34f480a3937bdce4244e58",
+        "tree": "4427a57df139819a4af735dd653566b86147b681",
+        "parents": [
+          "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+        ]
+      },
+      "delta": {
+        "base": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "head": "3431205beb754d53ba34f480a3937bdce4244e58",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143983599850,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143985098718,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47027410022,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027410022",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "9f5a3197a95a28cfff9e28fa0fe453cb3d5f40b4",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "9f5a3197a95a28cfff9e28fa0fe453cb3d5f40b4",
+        "tree": "6e24356cf93ccccde90d653e407865c5cac482ae",
+        "parents": [
+          "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+        ]
+      },
+      "delta": {
+        "base": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "head": "9f5a3197a95a28cfff9e28fa0fe453cb3d5f40b4",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143983617615,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143984156134,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47028238950,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028238950",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "d082897f30d52232fc03861892ccca0d754688bb",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "d082897f30d52232fc03861892ccca0d754688bb",
+        "tree": "2ad34a2dc0669b05180e41d9b5ca55862feaf2fb",
+        "parents": [
+          "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+        ]
+      },
+      "delta": {
+        "base": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "head": "d082897f30d52232fc03861892ccca0d754688bb",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          },
+          {
+            "filename": "packages/core/test/atlas-hierarchy-mutation.test.ts",
+            "status": "added",
+            "additions": 236,
+            "deletions": 0,
+            "changes": 236,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143986394848,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143987222660,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47027414738,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027414738",
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "4fef0be8cbdbd30310a59fa314c3b1d0b561bbcc",
+      "event": "push",
+      "workflowPath": ".github/workflows/test-ci.yml",
+      "attempt": 1,
+      "commit": {
+        "sha": "4fef0be8cbdbd30310a59fa314c3b1d0b561bbcc",
+        "tree": "543f423a60d87d30a85b8407e2aec071b01b0f9c",
+        "parents": [
+          "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+        ]
+      },
+      "delta": {
+        "base": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "head": "4fef0be8cbdbd30310a59fa314c3b1d0b561bbcc",
+        "status": "ahead",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "files": [
+          {
+            "filename": ".ci-run.json",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "previous_filename": null
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": 143983635412,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143988576363,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    }
+  ],
+  "destinationGuards": [
+    {
+      "runId": 47028713511,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028713511",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "event": "pull_request",
+      "workflowPath": ".github/workflows/guards.yml",
+      "base": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+      "jobs": [
+        {
+          "id": 143987975735,
+          "name": "guards",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run guards",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47028713502,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028713502",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "event": "pull_request",
+      "workflowPath": ".github/workflows/atlas-guard.yml",
+      "base": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+      "jobs": [
+        {
+          "id": 143987975689,
+          "name": "atlas own-snapshot guard",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Detect Own-anchored changes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Atlas dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build the Own snapshot contract",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run the Own snapshot guard",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Read-only GitHub API metadata and source/tree comparisons. No remote mutation or local product execution.",
+  "previousPrBodyFinding": {
+    "status": "RESOLVED_BY_COORDINATOR",
+    "initialHead": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "staleBodyClaim": "Candidate 705de24 and current delta only finding spec",
+    "finalBodyNamesAaAndHierarchyGates": true
+  },
+  "fourChangedFileBlobs": {
+    "sha": "5a764da50094290cdf955e97ad2a296fe310c94f",
+    "truncated": false,
+    "selected": [
+      {
+        "path": "modules/atlas/boundary/src/generated/mine.js",
+        "sha": "0f9a1c26dded4a8ab0aaad4b53669babd409b469",
+        "type": "blob",
+        "mode": "100644",
+        "size": 389453
+      },
+      {
+        "path": "modules/atlas/boundary/src/generated/surface.js",
+        "sha": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db",
+        "type": "blob",
+        "mode": "100644",
+        "size": 637829
+      },
+      {
+        "path": "modules/atlas/packages/index/src/build.ts",
+        "sha": "0d6312f5dc90b4220c62fae2525c4c6d681a1b17",
+        "type": "blob",
+        "mode": "100644",
+        "size": 19569
+      },
+      {
+        "path": "modules/atlas/packages/index/test/build-hierarchies.test.ts",
+        "sha": "eb974ff3e3e5d6edc562efb2785d54a8ffda3add",
+        "type": "blob",
+        "mode": "100644",
+        "size": 5360
+      }
+    ],
+    "scope": "Only the four changed file identities were examined; other entries were not audited."
+  }
+}

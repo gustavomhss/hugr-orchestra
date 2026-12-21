@@ -5,7 +5,8 @@ import path from "path"
 import { Clock, Context, Deferred, Effect, Exit, Layer, Schema, Scope } from "effect"
 import { Fff } from "#fff"
 import fuzzysort from "fuzzysort"
-import { FileSystem } from "../filesystem"
+import type { FileSystem } from "../filesystem"
+import { Entry, Match } from "@orchestra/schema/filesystem"
 import { FSUtil } from "../fs-util"
 import { Location } from "../location"
 import { Ripgrep } from "../ripgrep"
@@ -18,9 +19,9 @@ export class SearchError extends Schema.TaggedErrorClass<SearchError>()("FileSys
 }) {}
 
 export interface Interface {
-  readonly find: (input: FileSystem.FindInput) => Effect.Effect<FileSystem.Entry[], SearchError>
-  readonly glob: (input: FileSystem.GlobInput) => Effect.Effect<readonly FileSystem.Entry[], SearchError>
-  readonly grep: (input: FileSystem.GrepInput) => Effect.Effect<readonly FileSystem.Match[], SearchError>
+  readonly find: (input: FileSystem.FindInput) => Effect.Effect<Entry[], SearchError>
+  readonly glob: (input: FileSystem.GlobInput) => Effect.Effect<readonly Entry[], SearchError>
+  readonly grep: (input: FileSystem.GrepInput) => Effect.Effect<readonly Match[], SearchError>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/FileSystem/Search") {}
@@ -111,7 +112,7 @@ export const ripgrepLayer = Layer.effect(
             .pipe(
               Effect.map((result) =>
                 result.map((entry) =>
-                  FileSystem.Entry.make({
+                  Entry.make({
                     ...entry,
                     path: RelativePath.make(path.relative(location.directory, path.resolve(cwd, entry.path))),
                   }),
@@ -136,9 +137,9 @@ export const ripgrepLayer = Layer.effect(
             .pipe(
               Effect.map((result) =>
                 result.map((match) =>
-                  FileSystem.Match.make({
+                  Match.make({
                     ...match,
-                    entry: FileSystem.Entry.make({
+                    entry: Entry.make({
                       ...match.entry,
                       path: RelativePath.make(path.relative(location.directory, path.resolve(cwd, match.entry.path))),
                     }),
@@ -160,7 +161,7 @@ export const ripgrepLayer = Layer.effect(
           return fuzzysort.go(input.query, items, { limit: input.limit ?? 50 }).map((item) => {
             const relative = item.target
             const type = relative.endsWith("/") ? ("directory" as const) : ("file" as const)
-            return FileSystem.Entry.make({
+            return Entry.make({
               path: RelativePath.make(relative),
               type,
             })
@@ -221,7 +222,7 @@ export const fffLayer = Layer.effect(
             })
             if (!found.ok) throw found.error
             return found.value.items.map((item) =>
-              FileSystem.Entry.make({
+              Entry.make({
                 path: RelativePath.make(item.relativePath.replaceAll("\\", "/")),
                 type: "file",
               }),
@@ -242,8 +243,8 @@ export const fffLayer = Layer.effect(
             if (!found.ok) throw found.error
             return found.value.items.map((match) => {
               const bytes = Buffer.from(match.lineContent)
-              return FileSystem.Match.make({
-                entry: FileSystem.Entry.make({
+              return Match.make({
+                entry: Entry.make({
                   path: RelativePath.make(match.relativePath.replaceAll("\\", "/")),
                   type: "file",
                 }),
@@ -295,7 +296,7 @@ export const fffLayer = Layer.effect(
               .sort((a, b) => b.score - a.score || a.path.length - b.path.length)
               .map((item) => {
                 const relative = item.path.replaceAll("\\", "/").replace(/\/$/, "")
-                return FileSystem.Entry.make({
+                return Entry.make({
                   path: RelativePath.make(relative + (item.type === "directory" ? "/" : "")),
                   type: item.type,
                 })

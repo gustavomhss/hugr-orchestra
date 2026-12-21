@@ -47,23 +47,24 @@ export function ActivityMoveView(props: { query: string; scope: () => string | u
     <h2>{props.language.t("orchestra.monitor.moveTitle")}</h2>
     <p class="mx-note">{props.language.t("orchestra.monitor.moveDescription")}</p>
     <Show when={supported() && scope()} fallback={<p role="status">{props.language.t("orchestra.monitor.moveUnavailable")}</p>}>
-      <button type="button" disabled={state.busy} onClick={() => void refresh()}>{props.language.t("orchestra.monitor.moveRefresh")}</button>
+      <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh()}>{props.language.t("orchestra.monitor.moveRefresh")}</button>
       <Show when={pages().length > 1}>
-        <button type="button" disabled={state.busy} onClick={() => void refresh(pages().slice(0, -1))}>{props.language.t("orchestra.monitor.movePrevious")}</button>
+        <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh(pages().slice(0, -1))}>{props.language.t("orchestra.monitor.movePrevious")}</button>
       </Show>
       <Show when={state.snapshot?.nextCursor}>{(cursor) =>
-        <button type="button" disabled={state.busy} onClick={() => void refresh([...pages(), cursor()])}>{props.language.t("orchestra.monitor.moveNext")}</button>
+        <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh([...pages(), cursor()])}>{props.language.t("orchestra.monitor.moveNext")}</button>
       }</Show>
       <Show when={state.failed}><p class="activity-error" role="alert">{props.language.t("orchestra.monitor.moveFailed")}</p></Show>
       <Show when={state.unconfirmed}><p role="status">{props.language.t("orchestra.monitor.moveUnconfirmed")}</p></Show>
       <Show when={state.receipt}>{(receipt) => <p role="status">{props.language.t("orchestra.monitor.moveReceipt", { id: receipt().item.id, bytes: receipt().reclaimedBytes })}</p>}</Show>
-      <Show when={state.snapshot} fallback={<p role="status">{props.language.t(state.busy ? "orchestra.monitor.moveLoading" : "orchestra.monitor.moveUnavailable")}</p>}>
+      <Show when={state.snapshot} fallback={state.failed ? undefined
+        : <p role="status">{props.language.t(state.busy ? "orchestra.monitor.moveLoading" : "orchestra.monitor.moveUnavailable")}</p>}>
         <Show when={items().length} fallback={<p>{props.language.t("orchestra.monitor.moveEmpty")}</p>}>
           <table class="mx-table"><thead><tr><th>{props.language.t("orchestra.monitor.id")}</th><th>{props.language.t("orchestra.monitor.state")}</th><th>{props.language.t("orchestra.monitor.moveAction")}</th></tr></thead>
             <tbody><For each={items()}>{(item) => <tr data-testid="activity-move-row">
               <td><span>{item.registrationID} · {item.bytes} bytes</span><br /><code title={item.hash}>{item.hash.slice(0, 16)}</code></td><td>{item.state}</td><td>
-                <Show when={item.state === "Original" || item.state === "Restored"}><button type="button" data-testid="activity-move" disabled={state.busy || state.failed} onClick={() => void act(item, "move")}>{props.language.t("orchestra.monitor.moveAction")}</button></Show>
-                <Show when={item.state === "Moved"}><button type="button" data-testid="activity-move-restore" disabled={state.busy || state.failed} onClick={() => void act(item, "restore")}>{props.language.t("orchestra.monitor.moveRestore")}</button></Show>
+                <Show when={item.state === "Original" || item.state === "Restored"}><button type="button" class="mx-btn" data-testid="activity-move" disabled={state.busy || state.failed} onClick={() => void act(item, "move")}>{props.language.t("orchestra.monitor.moveAction")}</button></Show>
+                <Show when={item.state === "Moved"}><button type="button" class="mx-btn" data-testid="activity-move-restore" disabled={state.busy || state.failed} onClick={() => void act(item, "restore")}>{props.language.t("orchestra.monitor.moveRestore")}</button></Show>
               </td></tr>}</For></tbody>
           </table>
         </Show>

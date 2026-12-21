@@ -1,0 +1,31 @@
+{
+  "status": "FINAL_FILES_READY",
+  "baseSource": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+  "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+  "baseBlob": "1269ac5faa46213792a991254b262312e828383f",
+  "baseSha256": "8b008e986f1157ddb23000c4679b76ea4d98792b1a533849d7ebad229ca781cc",
+  "gitBlob": "e8a8d84a222922673daf4d2308bc466ce2364acf",
+  "sha256": "7acfcb3d7aaf1dde5ea916ef95ce42b5c1b070c37a1951c787d0b85692e793be",
+  "bytes": 31068,
+  "changedFiles": 1,
+  "scope": "Only the final held-Own block in impactHistoricalIntent; no product or fixture changes",
+  "preserved": [
+    "exact held record ID",
+    "synthetic-consumer-base",
+    "full SYNTHETIC.consumer",
+    "kind/status/revision assertions",
+    "compact capture after details close",
+    "test count and request assertions"
+  ],
+  "componentInputsEqualC5": [
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-identity.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-history.tsx"
+  ],
+  "memoryJourneys": "Read-only: outer summary is direct-child scoped; full-value checks use toHaveText, with compact details retained. No contradiction found.",
+  "otherImpactChecks": "Editable head/captured revision use distinct state. Exact labels do not collide with Copy labels. Summary locators are direct-child scoped. Orientation/delivery identity checks open the corresponding disclosure.",
+  "localProductExecution": false,
+  "remoteWrites": false,
+  "t1t2Measured": false
+}

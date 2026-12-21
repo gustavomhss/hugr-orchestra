@@ -53,7 +53,7 @@ fn a_stalled_peer_fails_the_spawn_and_ends_the_generation() {
     let t0 = Instant::now();
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     assert!(matches!(peer.recv(), Msg::Spawn(_)));
     assert_io(caller.join().unwrap(), "did not answer a Spawn request within 1000 ms");
@@ -147,7 +147,7 @@ fn observation_refuses_an_older_supervisor_without_sending_a_request() {
     let sup = sup.expect("start");
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     peer.spawned(1);
     let spawned = caller.join().unwrap().unwrap();
@@ -248,7 +248,7 @@ fn death_mid_flight_fails_every_call_and_the_next_spawn_restarts() {
     let mut peer = first.take().unwrap();
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     peer.spawned(1);
     let tree = Arc::new(caller.join().unwrap().unwrap().tree);
@@ -264,7 +264,7 @@ fn death_mid_flight_fails_every_call_and_the_next_spawn_restarts() {
     let spawners: Vec<_> = (0..3)
         .map(|_| {
             let sup = sup.clone();
-            std::thread::spawn(move || spawn_on(&sup, &spec(false)).map(|_| ()))
+            std::thread::spawn(move || spawn_on(&sup, spec(false)).map(|_| ()))
         })
         .collect();
     let results = block(async {
@@ -299,7 +299,7 @@ fn death_mid_flight_fails_every_call_and_the_next_spawn_restarts() {
     let mut peer = second.take().unwrap();
     assert_io(block(tree.stop(Duration::ZERO)), "generation 1");
     assert_io(tree.resize(80, 24), "generation 1");
-    let caller = std::thread::spawn(move || spawn_on(&next, &spec(false)));
+    let caller = std::thread::spawn(move || spawn_on(&next, spec(false)));
     peer.spawned(7); // the first frame of generation 2 is this Spawn: nothing of the old tree reached it
     assert_eq!(caller.join().unwrap().unwrap().tree.id, 7);
 }
@@ -315,7 +315,7 @@ fn selective_stop_preserves_explicit_outcomes() {
     let sup = sup.expect("start");
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     peer.spawned(1);
     let spawned = caller.join().unwrap().unwrap();

@@ -23,7 +23,7 @@ test("release keeps existing Quick and Standard lenses and adds a specialized De
 test("release evidence options and shipped guidance remain bounded to their actual claims", async () => {
   for (const id of ["provenance", "signing", "updater", "sbom", "notes"])
     expect(catalog.options.find((entry) => entry.id === `tool:release-${id}`)).toMatchObject({ rung: "tool", cost: "low" })
-  const root = path.resolve(import.meta.dir, "../../../../packages/lucy-specialist/skills")
+  const root = path.resolve(import.meta.dir, "../../../../modules/specialists/lucy/skills")
   for (const node of ["lucy-review/release", "lucy-lens/security/release"]) {
     const text = await Bun.file(path.join(root, node, "SKILL.md")).text()
     expect(text).toContain("owner-permission")

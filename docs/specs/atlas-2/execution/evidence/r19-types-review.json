@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r19-types-review",
+  "reviewer": "/root",
+  "status": "FAIL",
+  "source": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "sourceTree": "8b1589081dd8db46246522681346e9baa765bda7",
+  "snapshot": "9a5c694300e4e13d54f077f6b098ed09757e065a",
+  "snapshotTree": "08eee4835b427fd032b0e226c5540eb507a607c9",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts"
+    ],
+    "env": {}
+  },
+  "runId": 46774070990,
+  "jobId": 143094830246,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46774070990",
+  "runHeadMatchesSnapshot": true,
+  "runStatus": "completed",
+  "runConclusion": "failure",
+  "jobConclusion": "failure",
+  "pass": 0,
+  "fail": 3,
+  "filtered": 0,
+  "programs": [
+    {
+      "name": "actual app and every Lean browser test file typecheck in one program",
+      "result": "FAIL",
+      "durationMs": 25354.53,
+      "line": "2026-12-01T23:56:11.1500307Z (fail) actual app and every Lean browser test file typecheck in one program [25354.53ms]"
+    },
+    {
+      "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "result": "FAIL",
+      "durationMs": 56919.9,
+      "line": "2026-12-01T23:57:08.0704413Z (fail) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [56919.90ms]"
+    },
+    {
+      "name": "app e2e types, including the Lean visual capture spec",
+      "result": "FAIL",
+      "durationMs": 1094.47,
+      "line": "2026-12-01T23:57:09.1643293Z (fail) app e2e types, including the Lean visual capture spec [1094.47ms]"
+    }
+  ],
+  "diagnostics": [
+    "2026-12-01T23:56:11.1490851Z ##[error]e2e/orchestra/atlas-v2-genesis.spec.ts(41,91): error TS2353: Object literal may only specify known properties, and 'reducedMotion' does not exist in type 'Fixtures<{}, {}, PlaywrightTestArgs & PlaywrightTestOptions, PlaywrightWorkerArgs & PlaywrightWorkerOptions>'.",
+    "2026-12-01T23:57:08.0697768Z ##[error]e2e/orchestra/atlas-v2-genesis.spec.ts(41,91): error TS2353: Object literal may only specify known properties, and 'reducedMotion' does not exist in type 'Fixtures<{}, {}, PlaywrightTestArgs & PlaywrightTestOptions, PlaywrightWorkerArgs & PlaywrightWorkerOptions>'.",
+    "2026-12-01T23:57:09.1639597Z ##[error]e2e/orchestra/atlas-v2-genesis.spec.ts(41,91): error TS2353: Object literal may only specify known properties, and 'reducedMotion' does not exist in type 'Fixtures<{}, {}, PlaywrightTestArgs & PlaywrightTestOptions, PlaywrightWorkerArgs & PlaywrightWorkerOptions>'."
+  ],
+  "cause": "The repository Playwright typing surface rejects reducedMotion in test.use. All three wrappers report the same new spec location.",
+  "qualification": "NOT_CERTIFIED",
+  "localTestsOrTypechecksExecuted": false,
+  "terminalCheckoutEvidence": [
+    "2026-12-01T23:54:22.6547082Z 9a5c694300e4e13d54f077f6b098ed09757e065a"
+  ],
+  "terminalLog": {
+    "characters": 74230,
+    "bytes": 74232,
+    "sha256": "c884d0e0a67751ba13c962abb134f6eed88049e7762c6c695866a6f63cca05ad"
+  },
+  "historyPreserved": true
+}

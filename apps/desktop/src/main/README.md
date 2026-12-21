@@ -7,11 +7,12 @@
 
 ## Public entry points and consumers
 
-- Entry `apps/desktop/src/main/index.ts`; preload `apps/desktop/src/preload`; renderer `apps/desktop/src/renderer`.
+- Entry `apps/desktop/src/main/index.ts` loads `desktop-main.ts`. On packaged macOS, the entry gives the verified owned child a bounded chance to spawn before native startup. Its handoff never grants renderer readiness. Preload `apps/desktop/src/preload` and renderer `apps/desktop/src/renderer`.
 
 ## Dependencies and boundaries
 
 - The main process may import core (a Node app); the renderer uses `@orchestra/app`.
+- `deep-links.ts` queues bounded admitted links until a trusted registered renderer is ready. Main retains one in-flight batch with a process-lifetime delivery ID; successful IPC submission alone does not clear it. Only an acknowledgement of the exact delivery ID by its owning trusted renderer clears the batch. An unavailable target, renderer death or cross-document navigation clears readiness and retains work for redelivery. Delivery is at-least-once after renderer failure within the main process lifetime, not cross-process exactly-once. Log arrival counts, not URL payloads.
 
 ## Assets, schemas and generated files
 

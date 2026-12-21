@@ -54,11 +54,12 @@ export function Timeline(props: {
       <Show
         when={list().length > 0}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{t("orchestra.board.timeline.none")}</strong>
           </div>
         }
       >
+        <div class="board-timeline-scroll" role="region" aria-label={t("orchestra.board.timeline.label")} tabIndex={0}>
         <div class="board-timeline-chart">
           <div class="board-timeline-lines" aria-hidden="true">
             <For each={view().weeks}>
@@ -119,12 +120,14 @@ export function Timeline(props: {
                         <button
                           type="button"
                           class="board-timeline-epic-name"
+                          dir="auto"
+                          title={bar.epic.title}
                           onClick={() => props.onEpic(bar.epic.number)}
                         >
                           {bar.epic.title}
                         </button>
                         <span class="board-quiet">
-                          <span class="board-id">{bar.epic.ref}</span>
+                          <bdi class="board-id" dir="ltr">{bar.epic.ref}</bdi>
                           {" · "}
                           {t("orchestra.board.timeline.of", { shipped: bar.shipped, total: bar.total })}
                         </span>
@@ -148,7 +151,7 @@ export function Timeline(props: {
                                 style={span(bar.shipped > 0 ? now : bar.start, dates().p50)}
                               />
                               <i class="board-timeline-bar" data-tone="cone" style={span(dates().p50, dates().p85)} />
-                              <span class="board-timeline-tag" style={{ "inset-inline-start": at(dates().p85) }}>
+                              <span class="board-timeline-tag" title={range(dates().p50, dates().p85, language.intl())} style={{ "inset-inline-start": at(dates().p85) }}>
                                 {range(dates().p50, dates().p85, language.intl())}
                                 <Show when={bar.setsDate && props.epic === undefined}>
                                   <em>{t("orchestra.board.timeline.setsDate")}</em>
@@ -177,7 +180,7 @@ export function Timeline(props: {
                               </span>
                             </i>
                           </Show>
-                          <span class="board-timeline-tag" data-tone="quiet" style={{ "inset-inline-start": at(now) }}>
+                          <span class="board-timeline-tag" data-tone="quiet" title={outlook(language, bar.forecast)} style={{ "inset-inline-start": at(now) }}>
                             {outlook(language, bar.forecast)}
                           </span>
                         </Match>
@@ -216,8 +219,8 @@ export function Timeline(props: {
                               onClick={() => props.onOpen(issue.ref)}
                             >
                               <Ring stage={issue.stage} />
-                              <span class="board-id">{issue.ref}</span>
-                              <span class="board-timeline-issue-title" title={issue.title}>{issue.title}</span>
+                              <bdi class="board-id" dir="ltr">{issue.ref}</bdi>
+                              <span class="board-timeline-issue-title" dir="auto" title={issue.title}>{issue.title}</span>
                             </button>
                             <div class="board-timeline-track">
                               <Show when={active()}>
@@ -248,6 +251,7 @@ export function Timeline(props: {
             }}
           </For>
         </div>
+        </div>
       </Show>
 
       <Show when={props.epic === undefined}>
@@ -265,7 +269,7 @@ export function Timeline(props: {
           </h3>
           <Show
             when={scope().length > 0}
-            fallback={<p class="board-quiet">{t("orchestra.board.timeline.scopeNone")}</p>}
+            fallback={<p class="board-quiet" role="status">{t("orchestra.board.timeline.scopeNone")}</p>}
           >
             <Burnup
               from={view().start}
@@ -288,7 +292,7 @@ export function Timeline(props: {
                           ? t("orchestra.board.timeline.grew", { count: change.delta })
                           : t("orchestra.board.timeline.shrank", { count: -change.delta })}
                       </b>
-                      <span>{change.reason}</span>
+                      <span dir="auto">{change.reason}</span>
                     </li>
                   )}
                 </For>

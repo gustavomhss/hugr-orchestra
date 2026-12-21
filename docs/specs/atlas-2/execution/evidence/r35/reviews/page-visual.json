@@ -1,0 +1,34 @@
+{
+  "schema": "atlas-r35-production-page-visual-review-v1",
+  "reviewer": "root",
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "snapshot": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+  "runId": 47132394330,
+  "artifactId": 15739180353,
+  "artifactSha256": "d9aafb8fd14c01690ab3c99eac51011e1c4ebbca9aed76bcffa97ead096b244e",
+  "directlyViewedPngs": 2,
+  "images": [
+    {
+      "name": "atlas-snapshot-refresh-before.png",
+      "sha256": "4484a19c1bb7ed6eecbb618dc6440dd943db9883e56aa3014cb7f9dcc754bec5",
+      "bytes": 307796
+    },
+    {
+      "name": "atlas-snapshot-refresh-after-identical-refresh.png",
+      "sha256": "b8f0b6469867c8b7eb01fa409ffc9bed9d44e2fba375731a3beb496a66796223",
+      "bytes": 308489
+    }
+  ],
+  "observed": [
+    "Both full-resolution 1440x900 images show the production Atlas map, selected object card, inspector and navigation without blank or broken glyphs.",
+    "Coverage changes from warning/partial to information/unknown, matching the focused regression.",
+    "The selected atlas-route.ts object displays its updated synthetic label in both map and inspector after refresh; the surrounding layout remains legible.",
+    "The earlier map indicates one additional object below through its visible overflow affordance; this is not treated as missing capture evidence."
+  ],
+  "result": "NO_VISUAL_REGRESSION_IDENTIFIED_IN_THE_TWO_CAPTURED_STATES",
+  "limits": [
+    "Synthetic HTTP/SSE scenario, not native store or representative performance.",
+    "Two states at one viewport/theme do not qualify all layouts or human findability.",
+    "Image review does not establish transient ordering, URL stability or exact SVG contents; those are assertions in the separately qualified E2E."
+  ]
+}

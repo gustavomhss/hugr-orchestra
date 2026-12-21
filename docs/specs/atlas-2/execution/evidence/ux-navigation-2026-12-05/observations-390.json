@@ -1,0 +1,2704 @@
+{
+  "purpose": "Navigation observation; no usability score, no human test and no compliance claim",
+  "productSource": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "completed": true,
+  "width": 390,
+  "height": 900,
+  "theme": "light",
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "localePreference": "br",
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+  },
+  "observations": [
+    {
+      "name": "01-map-entry",
+      "file": "atlas-ux-study-01-map-entry-390.png",
+      "sha256": "1274823ebf8f74af2e540fc0f01eb786144fca83e83ae246d497939411b6bddb",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": {
+          "k": 0.65,
+          "x": 22.4,
+          "y": 74.4
+        },
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "text": "You need to enable JavaScript to run this app.\n    Mapa de códigoVisão geralBibliotecaMemóriaFatosResponsabilidadesMapa de códigoFerramentasPor telaFluxosMudançasPropostasConsultasRevisão3AtividadeOperaçõesEntenda o AtlasComo funcionaArquit",
+          "className": "antialiased overscroll-none overflow-hidden bg-v2-background-bg-deep font-(family-name:--font-family-text) text-[13px] font-[440]",
+          "rect": {
+            "left": 0,
+            "right": 390,
+            "top": 0,
+            "bottom": 900,
+            "width": 390,
+            "height": 900
+          },
+          "fontSize": "13px",
+          "lineHeight": "24px",
+          "color": "rgb(26, 31, 38)",
+          "background": "rgb(223, 227, 232)",
+          "insideViewport": true,
+          "centerReceivesHit": true,
+          "insideInspector": false,
+          "inertAncestor": false
+        },
+        "inspector": null,
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 181.54998779296875,
+              "right": 202.34999084472656,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": 202.34999084472656,
+              "right": 223.14999389648438,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas-route.ts",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 659.9500122070312,
+              "right": 680.75,
+              "top": 393.6999816894531,
+              "bottom": 414.5,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas.tsx",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 431.1499938964844,
+              "right": 451.9499816894531,
+              "top": 412.54998779296875,
+              "bottom": 433.3500061035156,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 181.54998779296875,
+              "right": 202.34999084472656,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": 202.34999084472656,
+              "right": 223.14999389648438,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false
+          }
+        ],
+        "nodeText": [
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "v2",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": null,
+            "rect": {
+              "left": 104.8499984741211,
+              "right": 220.54998779296875,
+              "top": 321.6820373535156,
+              "bottom": 335.71795654296875,
+              "width": 115.69998931884766,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório4 arquivos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 81.44999694824219,
+              "right": 220.54998779296875,
+              "top": 341.70001220703125,
+              "bottom": 362.5,
+              "width": 139.09999084472656,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas-route.ts",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": null,
+            "rect": {
+              "left": 562.4500122070312,
+              "right": 678.1500244140625,
+              "top": 369.13201904296875,
+              "bottom": 383.16796875,
+              "width": 115.70001220703125,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo4 fatos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 539.0499877929688,
+              "right": 678.1500244140625,
+              "top": 389.1499938964844,
+              "bottom": 409.9499816894531,
+              "width": 139.10003662109375,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas.tsx",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": null,
+            "rect": {
+              "left": 333.6499938964844,
+              "right": 449.3499755859375,
+              "top": 348.00701904296875,
+              "bottom": 362.04296875,
+              "width": 115.69998168945312,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-purpose",
+            "rect": {
+              "left": 310.2499694824219,
+              "right": 449.3499755859375,
+              "top": 368.0249938964844,
+              "bottom": 406.04998779296875,
+              "width": 139.10000610351562,
+              "height": 38.024993896484375
+            },
+            "fontSize": "13px",
+            "lineHeight": "19.5px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo1 fato",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 310.2499694824219,
+              "right": 449.3499755859375,
+              "top": 409.9499816894531,
+              "bottom": 430.75,
+              "width": 139.10000610351562,
+              "height": 20.800018310546875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "server",
+            "nodeId": "packages/server",
+            "className": null,
+            "rect": {
+              "left": 104.8499984741211,
+              "right": 220.54998779296875,
+              "top": 416.58203125,
+              "bottom": 430.6179504394531,
+              "width": 115.69998931884766,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório1 arquivo",
+            "nodeId": "packages/server",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 81.44999694824219,
+              "right": 220.54998779296875,
+              "top": 436.6000061035156,
+              "bottom": 457.3999938964844,
+              "width": 139.09999084472656,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          }
+        ],
+        "canvasTabOrder": [
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de v2 com atlas.tsx",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de server com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar v2",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar v2",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em v2",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar server",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar server",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em server",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/server"
+          }
+        ],
+        "headerText": "atlasAtlas · cenário sintético de interfacepackagesapp-shellsrcorchestrachaptersatlasatlaspackages/app-shell/src/orchestra/chapters/atlasO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Cobertura parcial222222222222Leitura e evidênciasUma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.UniversoCompleta10 arquivos rastreados no repositório declarado.ExtraçãoParcial9 indexados; 1 não indexados; 3 referências não resolvidas.TravessiaCompletaLeitura do catálogo, sem cálculo de impacto transitivo.ApresentaçãoCompleta4 objetos apresentados neste escopo.A cobertura descreve esta operação e o universo declarado por ela.Manifesto da leiturasynthetic-ui-manifest-headRevisão da fonte2222222222222222222222222222222222222222Fontes coerentessynthetic-ui-manifest-headprojection.json.atlas2222222222Inspecionar atlasAtlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Preparar contextoPrévia para uma nova sessão"
+      }
+    },
+    {
+      "name": "02-search-match",
+      "file": "atlas-ux-study-02-search-match-390.png",
+      "sha256": "7e9641fae961c50b42ff2cd72dc9331dc7959e1f82ebaa8bb86223aa83bfa477",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapFilter=atlas-route",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": null,
+        "focus": {
+          "tag": "INPUT",
+          "role": null,
+          "label": "Encontrar dentro deste escopo",
+          "text": "",
+          "className": null,
+          "rect": {
+            "left": 189.53125,
+            "right": 325,
+            "top": 180,
+            "bottom": 216,
+            "width": 135.46875,
+            "height": 36
+          },
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "color": "rgb(38, 51, 65)",
+          "background": "rgba(0, 0, 0, 0)",
+          "insideViewport": true,
+          "centerReceivesHit": true,
+          "insideInspector": false,
+          "inertAncestor": false
+        },
+        "inspector": null,
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [],
+        "nodeText": [],
+        "canvasTabOrder": [],
+        "headerText": "atlasAtlas · cenário sintético de interfacepackagesapp-shellsrcorchestrachaptersatlasatlaspackages/app-shell/src/orchestra/chapters/atlasO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Cobertura parcial222222222222Leitura e evidênciasUma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.UniversoCompleta10 arquivos rastreados no repositório declarado.ExtraçãoParcial9 indexados; 1 não indexados; 3 referências não resolvidas.TravessiaCompletaLeitura do catálogo, sem cálculo de impacto transitivo.ApresentaçãoCompleta4 objetos apresentados neste escopo.A cobertura descreve esta operação e o universo declarado por ela.Manifesto da leiturasynthetic-ui-manifest-headRevisão da fonte2222222222222222222222222222222222222222Fontes coerentessynthetic-ui-manifest-headprojection.json.atlas2222222222Inspecionar atlasAtlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Preparar contextoPrévia para uma nova sessão"
+      }
+    },
+    {
+      "name": "03-search-no-match",
+      "file": "atlas-ux-study-03-search-no-match-390.png",
+      "sha256": "1306ab1fbf49faec27814dd9105abc58a6b50c575e785f3f360f62aa800a70e2",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapFilter=zz-no-such-atlas-object-zz",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": null,
+        "focus": {
+          "tag": "INPUT",
+          "role": null,
+          "label": "Encontrar dentro deste escopo",
+          "text": "",
+          "className": null,
+          "rect": {
+            "left": 189.53125,
+            "right": 325,
+            "top": 180,
+            "bottom": 216,
+            "width": 135.46875,
+            "height": 36
+          },
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "color": "rgb(38, 51, 65)",
+          "background": "rgba(0, 0, 0, 0)",
+          "insideViewport": true,
+          "centerReceivesHit": true,
+          "insideInspector": false,
+          "inertAncestor": false
+        },
+        "inspector": null,
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [],
+        "nodeText": [],
+        "canvasTabOrder": [],
+        "headerText": "atlasAtlas · cenário sintético de interfacepackagesapp-shellsrcorchestrachaptersatlasatlaspackages/app-shell/src/orchestra/chapters/atlasO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Cobertura parcial222222222222Leitura e evidênciasUma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.UniversoCompleta10 arquivos rastreados no repositório declarado.ExtraçãoParcial9 indexados; 1 não indexados; 3 referências não resolvidas.TravessiaCompletaLeitura do catálogo, sem cálculo de impacto transitivo.ApresentaçãoCompleta4 objetos apresentados neste escopo.A cobertura descreve esta operação e o universo declarado por ela.Manifesto da leiturasynthetic-ui-manifest-headRevisão da fonte2222222222222222222222222222222222222222Fontes coerentessynthetic-ui-manifest-headprojection.json.atlas2222222222Inspecionar atlasAtlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Preparar contextoPrévia para uma nova sessão"
+      }
+    },
+    {
+      "name": "04-keyboard-selected",
+      "file": "atlas-ux-study-04-keyboard-selected-390.png",
+      "sha256": "ffb2c9588b865ba02a6f996411539321f72e8a40c58ef41f128c9cd6b4d69835",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": {
+          "k": 0.65,
+          "x": -322.80000000000007,
+          "y": 74.4
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "role": null,
+          "label": "Selecionar atlas-route.ts",
+          "text": "atlas-route.tsArquivo4 fatos",
+          "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "className": "atv-node-select",
+          "rect": {
+            "left": 186.04998779296875,
+            "right": 340.75,
+            "top": 357.29998779296875,
+            "bottom": 419.6999816894531,
+            "width": 154.70001220703125,
+            "height": 62.399993896484375
+          },
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(38, 51, 65)",
+          "background": "rgba(0, 0, 0, 0)",
+          "insideViewport": true,
+          "centerReceivesHit": true,
+          "insideInspector": false,
+          "inertAncestor": false
+        },
+        "inspector": null,
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": -163.64999389648438,
+              "right": -142.84999084472656,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": -142.84999084472656,
+              "right": -122.04998779296875,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas-route.ts",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 314.75,
+              "right": 335.54998779296875,
+              "top": 393.6999816894531,
+              "bottom": 414.5,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas.tsx",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 85.95001220703125,
+              "right": 106.75,
+              "top": 412.54998779296875,
+              "bottom": 433.3500061035156,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": -163.64999389648438,
+              "right": -142.84999084472656,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": -142.84999084472656,
+              "right": -122.04998779296875,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          }
+        ],
+        "nodeText": [
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "v2",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": null,
+            "rect": {
+              "left": -240.34999084472656,
+              "right": -124.64999389648438,
+              "top": 321.6820373535156,
+              "bottom": 335.71795654296875,
+              "width": 115.69999694824219,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório4 arquivos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -263.75,
+              "right": -124.64999389648438,
+              "top": 341.70001220703125,
+              "bottom": 362.5,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas-route.ts",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": null,
+            "rect": {
+              "left": 217.25,
+              "right": 332.95001220703125,
+              "top": 369.13201904296875,
+              "bottom": 383.16796875,
+              "width": 115.70001220703125,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo4 fatos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 193.85000610351562,
+              "right": 332.95001220703125,
+              "top": 389.1499938964844,
+              "bottom": 409.9499816894531,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas.tsx",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": null,
+            "rect": {
+              "left": -11.54998779296875,
+              "right": 104.14999389648438,
+              "top": 348.00701904296875,
+              "bottom": 362.04296875,
+              "width": 115.69998168945312,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-purpose",
+            "rect": {
+              "left": -34.95001220703125,
+              "right": 104.14999389648438,
+              "top": 368.0249938964844,
+              "bottom": 406.04998779296875,
+              "width": 139.10000610351562,
+              "height": 38.024993896484375
+            },
+            "fontSize": "13px",
+            "lineHeight": "19.5px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo1 fato",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -34.95001220703125,
+              "right": 104.14999389648438,
+              "top": 409.9499816894531,
+              "bottom": 430.75,
+              "width": 139.10000610351562,
+              "height": 20.800018310546875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": true,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "server",
+            "nodeId": "packages/server",
+            "className": null,
+            "rect": {
+              "left": -240.34999084472656,
+              "right": -124.64999389648438,
+              "top": 416.58203125,
+              "bottom": 430.6179504394531,
+              "width": 115.69999694824219,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório1 arquivo",
+            "nodeId": "packages/server",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -263.75,
+              "right": -124.64999389648438,
+              "top": 436.6000061035156,
+              "bottom": 457.3999938964844,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          }
+        ],
+        "canvasTabOrder": [
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de server com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de v2 com atlas.tsx",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar v2",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar v2",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em v2",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar server",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar server",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em server",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/server"
+          }
+        ],
+        "headerText": "atlasAtlas · cenário sintético de interfacepackagesapp-shellsrcorchestrachaptersatlasatlaspackages/app-shell/src/orchestra/chapters/atlasO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Cobertura parcial222222222222Leitura e evidênciasUma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.UniversoCompleta10 arquivos rastreados no repositório declarado.ExtraçãoParcial9 indexados; 1 não indexados; 3 referências não resolvidas.TravessiaCompletaLeitura do catálogo, sem cálculo de impacto transitivo.ApresentaçãoCompleta4 objetos apresentados neste escopo.A cobertura descreve esta operação e o universo declarado por ela.Manifesto da leiturasynthetic-ui-manifest-headRevisão da fonte2222222222222222222222222222222222222222Fontes coerentessynthetic-ui-manifest-headprojection.json.atlas2222222222Inspecionar atlasAtlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Preparar contextoPrévia para uma nova sessão"
+      }
+    },
+    {
+      "name": "05-object-inspection",
+      "file": "atlas-ux-study-05-object-inspection-390.png",
+      "sha256": "9d18c76e578652811cdeaa758a49d574d60a725f7dd73cf18543c6ed4cb8946a",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": {
+          "k": 0.65,
+          "x": -322.80000000000007,
+          "y": 74.4
+        },
+        "focus": {
+          "tag": "H2",
+          "role": null,
+          "label": null,
+          "text": "atlas-route.ts",
+          "className": null,
+          "rect": {
+            "left": 34,
+            "right": 356,
+            "top": 183,
+            "bottom": 209,
+            "width": 322,
+            "height": 26
+          },
+          "fontSize": "20px",
+          "lineHeight": "26px",
+          "color": "rgb(38, 51, 65)",
+          "background": "rgba(0, 0, 0, 0)",
+          "insideViewport": true,
+          "centerReceivesHit": true,
+          "insideInspector": true,
+          "inertAncestor": false
+        },
+        "inspector": {
+          "rect": {
+            "left": 17,
+            "right": 373,
+            "top": 170,
+            "bottom": 883,
+            "width": 356,
+            "height": 713
+          },
+          "role": null,
+          "ariaModal": null
+        },
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": -163.64999389648438,
+              "right": -142.84999084472656,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": -142.84999084472656,
+              "right": -122.04998779296875,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas-route.ts",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 314.75,
+              "right": 335.54998779296875,
+              "top": 393.6999816894531,
+              "bottom": 414.5,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas.tsx",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 85.95001220703125,
+              "right": 106.75,
+              "top": 412.54998779296875,
+              "bottom": 433.3500061035156,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": -163.64999389648438,
+              "right": -142.84999084472656,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": -142.84999084472656,
+              "right": -122.04998779296875,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          }
+        ],
+        "nodeText": [
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "v2",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": null,
+            "rect": {
+              "left": -240.34999084472656,
+              "right": -124.64999389648438,
+              "top": 321.6820373535156,
+              "bottom": 335.71795654296875,
+              "width": 115.69999694824219,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório4 arquivos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -263.75,
+              "right": -124.64999389648438,
+              "top": 341.70001220703125,
+              "bottom": 362.5,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas-route.ts",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": null,
+            "rect": {
+              "left": 217.25,
+              "right": 332.95001220703125,
+              "top": 369.13201904296875,
+              "bottom": 383.16796875,
+              "width": 115.70001220703125,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo4 fatos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 193.85000610351562,
+              "right": 332.95001220703125,
+              "top": 389.1499938964844,
+              "bottom": 409.9499816894531,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas.tsx",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": null,
+            "rect": {
+              "left": -11.54998779296875,
+              "right": 104.14999389648438,
+              "top": 348.00701904296875,
+              "bottom": 362.04296875,
+              "width": 115.69998168945312,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-purpose",
+            "rect": {
+              "left": -34.95001220703125,
+              "right": 104.14999389648438,
+              "top": 368.0249938964844,
+              "bottom": 406.04998779296875,
+              "width": 139.10000610351562,
+              "height": 38.024993896484375
+            },
+            "fontSize": "13px",
+            "lineHeight": "19.5px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo1 fato",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -34.95001220703125,
+              "right": 104.14999389648438,
+              "top": 409.9499816894531,
+              "bottom": 430.75,
+              "width": 139.10000610351562,
+              "height": 20.800018310546875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "server",
+            "nodeId": "packages/server",
+            "className": null,
+            "rect": {
+              "left": -240.34999084472656,
+              "right": -124.64999389648438,
+              "top": 416.58203125,
+              "bottom": 430.6179504394531,
+              "width": 115.69999694824219,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório1 arquivo",
+            "nodeId": "packages/server",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -263.75,
+              "right": -124.64999389648438,
+              "top": 436.6000061035156,
+              "bottom": 457.3999938964844,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          }
+        ],
+        "canvasTabOrder": [
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de server com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de v2 com atlas.tsx",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar v2",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar v2",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em v2",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar server",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar server",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em server",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/server"
+          }
+        ],
+        "headerText": "atlasAtlas · cenário sintético de interfacepackagesapp-shellsrcorchestrachaptersatlasatlaspackages/app-shell/src/orchestra/chapters/atlasO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Cobertura parcial222222222222Leitura e evidênciasUma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.UniversoCompleta10 arquivos rastreados no repositório declarado.ExtraçãoParcial9 indexados; 1 não indexados; 3 referências não resolvidas.TravessiaCompletaLeitura do catálogo, sem cálculo de impacto transitivo.ApresentaçãoCompleta4 objetos apresentados neste escopo.A cobertura descreve esta operação e o universo declarado por ela.Manifesto da leiturasynthetic-ui-manifest-headRevisão da fonte2222222222222222222222222222222222222222Fontes coerentessynthetic-ui-manifest-headprojection.json.atlas2222222222Inspecionar atlasAtlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEm inspeçãopackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Em inspeçãopackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsPreparar contextoPrévia para uma nova sessão"
+      }
+    },
+    {
+      "name": "06-reverse-tab-from-inspector",
+      "file": "atlas-ux-study-06-reverse-tab-from-inspector-390.png",
+      "sha256": "5d64b0e4d45e01e07eedb1647c83f51594af46151b38b2ef72bf94f7e13773f0",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": {
+          "k": 0.65,
+          "x": -322.80000000000007,
+          "y": 74.4
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "role": null,
+          "label": "Mostrar seleção",
+          "text": "",
+          "className": null,
+          "rect": {
+            "left": 191,
+            "right": 223,
+            "top": 846,
+            "bottom": 878,
+            "width": 32,
+            "height": 32
+          },
+          "fontSize": "12px",
+          "lineHeight": "16.8px",
+          "color": "rgb(52, 61, 72)",
+          "background": "rgba(0, 0, 0, 0)",
+          "insideViewport": true,
+          "centerReceivesHit": false,
+          "insideInspector": false,
+          "inertAncestor": false
+        },
+        "inspector": {
+          "rect": {
+            "left": 17,
+            "right": 373,
+            "top": 170,
+            "bottom": 883,
+            "width": 356,
+            "height": 713
+          },
+          "role": null,
+          "ariaModal": null
+        },
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": -163.64999389648438,
+              "right": -142.84999084472656,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": -142.84999084472656,
+              "right": -122.04998779296875,
+              "top": 346.25,
+              "bottom": 367.04998779296875,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas-route.ts",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 314.75,
+              "right": 335.54998779296875,
+              "top": 393.6999816894531,
+              "bottom": 414.5,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar atlas.tsx",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": 85.95001220703125,
+              "right": 106.75,
+              "top": 412.54998779296875,
+              "bottom": 433.3500061035156,
+              "width": 20.79998779296875,
+              "height": 20.800018310546875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Inspecionar server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-inspect",
+            "rect": {
+              "left": -163.64999389648438,
+              "right": -142.84999084472656,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "16px",
+            "lineHeight": "25.6px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": -142.84999084472656,
+              "right": -122.04998779296875,
+              "top": 441.1499938964844,
+              "bottom": 461.9499816894531,
+              "width": 20.800003051757812,
+              "height": 20.79998779296875
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          }
+        ],
+        "nodeText": [
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "v2",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": null,
+            "rect": {
+              "left": -240.34999084472656,
+              "right": -124.64999389648438,
+              "top": 321.6820373535156,
+              "bottom": 335.71795654296875,
+              "width": 115.69999694824219,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório4 arquivos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -263.75,
+              "right": -124.64999389648438,
+              "top": 341.70001220703125,
+              "bottom": 362.5,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas-route.ts",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": null,
+            "rect": {
+              "left": 217.25,
+              "right": 332.95001220703125,
+              "top": 369.13201904296875,
+              "bottom": 383.16796875,
+              "width": 115.70001220703125,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo4 fatos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 193.85000610351562,
+              "right": 332.95001220703125,
+              "top": 389.1499938964844,
+              "bottom": 409.9499816894531,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": true,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas.tsx",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": null,
+            "rect": {
+              "left": -11.54998779296875,
+              "right": 104.14999389648438,
+              "top": 348.00701904296875,
+              "bottom": 362.04296875,
+              "width": 115.69998168945312,
+              "height": 14.03594970703125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-purpose",
+            "rect": {
+              "left": -34.95001220703125,
+              "right": 104.14999389648438,
+              "top": 368.0249938964844,
+              "bottom": 406.04998779296875,
+              "width": 139.10000610351562,
+              "height": 38.024993896484375
+            },
+            "fontSize": "13px",
+            "lineHeight": "19.5px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo1 fato",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -34.95001220703125,
+              "right": 104.14999389648438,
+              "top": 409.9499816894531,
+              "bottom": 430.75,
+              "width": 139.10000610351562,
+              "height": 20.800018310546875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "server",
+            "nodeId": "packages/server",
+            "className": null,
+            "rect": {
+              "left": -240.34999084472656,
+              "right": -124.64999389648438,
+              "top": 416.58203125,
+              "bottom": 430.6179504394531,
+              "width": 115.69999694824219,
+              "height": 14.035919189453125
+            },
+            "fontSize": "16px",
+            "lineHeight": "21.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 10.4
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório1 arquivo",
+            "nodeId": "packages/server",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": -263.75,
+              "right": -124.64999389648438,
+              "top": 436.6000061035156,
+              "bottom": 457.3999938964844,
+              "width": 139.10000610351562,
+              "height": 20.79998779296875
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          }
+        ],
+        "canvasTabOrder": [
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de server com atlas-route.ts",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "g",
+            "label": "Inspecionar a relação de v2 com atlas.tsx",
+            "role": "button",
+            "className": null
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar v2",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar v2",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em v2",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Selecionar server",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar server",
+            "role": null,
+            "className": "atv-node-inspect",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em server",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/server"
+          }
+        ],
+        "headerText": "atlasAtlas · cenário sintético de interfacepackagesapp-shellsrcorchestrachaptersatlasatlaspackages/app-shell/src/orchestra/chapters/atlasO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Cobertura parcial222222222222Leitura e evidênciasUma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.UniversoCompleta10 arquivos rastreados no repositório declarado.ExtraçãoParcial9 indexados; 1 não indexados; 3 referências não resolvidas.TravessiaCompletaLeitura do catálogo, sem cálculo de impacto transitivo.ApresentaçãoCompleta4 objetos apresentados neste escopo.A cobertura descreve esta operação e o universo declarado por ela.Manifesto da leiturasynthetic-ui-manifest-headRevisão da fonte2222222222222222222222222222222222222222Fontes coerentessynthetic-ui-manifest-headprojection.json.atlas2222222222Inspecionar atlasAtlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEm inspeçãopackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Em inspeçãopackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsPreparar contextoPrévia para uma nova sessão"
+      }
+    },
+    {
+      "name": "07-same-object-list-click",
+      "file": "atlas-ux-study-07-same-object-list-click-390.png",
+      "sha256": "c4a586f7d4b35d53011ffdc61783971fe1f3baa7f41efd247f673a8e5858978f",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapMode=list&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "cameraAdjustedByCapture": false,
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "documentWidth": 390
+        },
+        "camera": {
+          "k": 0.65,
+          "x": -322.80000000000007,
+          "y": 74.4
+        },
+        "focus": {
+          "tag": "H2",
+          "role": null,
+          "label": null,
+          "text": "atlas-route.ts",
+          "className": null,
+          "rect": {
+            "left": 42,
+            "right": 348,
+            "top": 287.359375,
+            "bottom": 313.359375,
+            "width": 306,
+            "height": 26
+          },
+          "fontSize": "20px",
+          "lineHeight": "26px",
+          "color": "rgb(38, 51, 65)",
+          "background": "rgba(0, 0, 0, 0)",
+          "insideViewport": true,
+          "centerReceivesHit": true,
+          "insideInspector": true,
+          "inertAncestor": false
+        },
+        "inspector": {
+          "rect": {
+            "left": 25,
+            "right": 365,
+            "top": 211.359375,
+            "bottom": 891.359375,
+            "width": 340,
+            "height": 680
+          },
+          "role": null,
+          "ariaModal": null
+        },
+        "tokens": {
+          "--orchestra-font-size-sm": "12px",
+          "--orchestra-font-size-md": "13px",
+          "--orchestra-font-size-xl": "16px",
+          "--mx-modal": "#f8fafc",
+          "--mx-strong": "#263341",
+          "--mx-dim": "#343d48",
+          "--mx-blue": "#003e72",
+          "--mx-rim": "rgba(65, 86, 107, .24)"
+        },
+        "nodeActions": [
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em server",
+            "text": "",
+            "nodeId": "packages/server",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": 310,
+              "right": 346,
+              "top": -58.78125,
+              "bottom": 55.359375,
+              "width": 36,
+              "height": 114.140625
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "label": "Entrar em v2",
+            "text": "",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-drill",
+            "rect": {
+              "left": 297,
+              "right": 333,
+              "top": -418.640625,
+              "bottom": -330.5,
+              "width": 36,
+              "height": 88.140625
+            },
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false
+          }
+        ],
+        "nodeText": [
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "server",
+            "nodeId": "packages/server",
+            "className": null,
+            "rect": {
+              "left": 78,
+              "right": 120.28125,
+              "top": -48.78125,
+              "bottom": -29.1875,
+              "width": 42.28125,
+              "height": 19.59375
+            },
+            "fontSize": "14px",
+            "lineHeight": "19.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 9.1
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Finalidade não registrada",
+            "nodeId": "packages/server",
+            "className": "atv-node-purpose atv-node-purpose-missing",
+            "rect": {
+              "left": 54,
+              "right": 300,
+              "top": -0.78125,
+              "bottom": 19.359375,
+              "width": 246,
+              "height": 20.140625
+            },
+            "fontSize": "13px",
+            "lineHeight": "20.15px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório1 arquivo",
+            "nodeId": "packages/server",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 249.625,
+              "right": 300,
+              "top": -48.78125,
+              "bottom": -8.78125,
+              "width": 50.375,
+              "height": 40
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "v2",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": null,
+            "rect": {
+              "left": 91,
+              "right": 107.53125,
+              "top": -408.640625,
+              "bottom": -389.046875,
+              "width": 16.53125,
+              "height": 19.59375
+            },
+            "fontSize": "14px",
+            "lineHeight": "19.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 9.1
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Finalidade não registrada",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-purpose atv-node-purpose-missing",
+            "rect": {
+              "left": 67,
+              "right": 287,
+              "top": -360.640625,
+              "bottom": -340.5,
+              "width": 220,
+              "height": 20.140625
+            },
+            "fontSize": "13px",
+            "lineHeight": "20.15px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Diretório4 arquivos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 227.421875,
+              "right": 287,
+              "top": -408.640625,
+              "bottom": -368.640625,
+              "width": 59.578125,
+              "height": 40
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas-route.ts",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": null,
+            "rect": {
+              "left": 91,
+              "right": 179.390625,
+              "top": -310.5,
+              "bottom": -290.90625,
+              "width": 88.390625,
+              "height": 19.59375
+            },
+            "fontSize": "14px",
+            "lineHeight": "19.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 9.1
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Finalidade não registrada",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-purpose atv-node-purpose-missing",
+            "rect": {
+              "left": 67,
+              "right": 323,
+              "top": -262.5,
+              "bottom": -242.359375,
+              "width": 256,
+              "height": 20.140625
+            },
+            "fontSize": "13px",
+            "lineHeight": "20.15px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo4 fatos",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 279.34375,
+              "right": 323,
+              "top": -310.5,
+              "bottom": -270.5,
+              "width": 43.65625,
+              "height": 40
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          },
+          {
+            "tag": "STRONG",
+            "role": null,
+            "label": null,
+            "text": "atlas.tsx",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": null,
+            "rect": {
+              "left": 91,
+              "right": 146.46875,
+              "top": -212.359375,
+              "bottom": -192.765625,
+              "width": 55.46875,
+              "height": 19.59375
+            },
+            "fontSize": "14px",
+            "lineHeight": "19.6px",
+            "color": "rgb(38, 51, 65)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 9.1
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-purpose",
+            "rect": {
+              "left": 67,
+              "right": 323,
+              "top": -164.359375,
+              "bottom": -124.078125,
+              "width": 256,
+              "height": 40.28125
+            },
+            "fontSize": "13px",
+            "lineHeight": "20.15px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 8.450000000000001
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "label": null,
+            "text": "Arquivo1 fato",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "className": "atv-node-meta",
+            "rect": {
+              "left": 279.34375,
+              "right": 323,
+              "top": -212.359375,
+              "bottom": -172.359375,
+              "width": 43.65625,
+              "height": 40
+            },
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(52, 61, 72)",
+            "background": "rgba(0, 0, 0, 0)",
+            "insideViewport": false,
+            "centerReceivesHit": false,
+            "insideInspector": false,
+            "inertAncestor": false,
+            "effectiveFontSize": 7.800000000000001
+          }
+        ],
+        "canvasTabOrder": [
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar server",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em server",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/server"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas",
+            "role": null,
+            "className": null
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar v2",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Entrar em v2",
+            "role": null,
+            "className": "atv-node-drill",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/v2"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas-route.ts",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Inspecionar atlas.tsx",
+            "role": null,
+            "className": "atv-node-select",
+            "nodeId": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          }
+        ],
+        "headerText": "Atlas · cenário sintético de interfaceRevisão da fonte22222222Alvo do contextoatlasEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasEm inspeçãopackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsEscolha do alvoSelecionar um objeto mantém este alvo de preparação. Use a ação de alvo para alterá-lo.Alvo do contextoatlasProjetoAtlas · cenário sintético de interfaceEscopopackages/app-shell/src/orchestra/chapters/atlasAlvo do contextopackages/app-shell/src/orchestra/chapters/atlasRevisão da fonte2222222222222222222222222222222222222222Em inspeçãopackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsPreparar contextoPrévia para uma nova sessão"
+      }
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "body": null,
+      "responseDigest": "f168f0515bd9633c72c6142b3710b22fe51ab5817ae91cbd27067ff9bbd603c5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/review",
+      "body": null,
+      "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/genesis/knowledge",
+      "body": null,
+      "responseDigest": "9be1456940b0be1031a68cc316303864fcc830e2ede2b5d2c69bafc44dca7524"
+    }
+  ]
+}

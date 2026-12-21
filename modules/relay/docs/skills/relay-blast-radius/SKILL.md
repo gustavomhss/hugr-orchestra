@@ -119,7 +119,7 @@ Read the current doc tooling before claiming coverage: the generator indexes aut
 
 ## Failure handling
 
-- Report source facts precisely: arm `human` kind is unsupported; unknown kinds, missing injections, and lost positions exit 0 without automatically parking.
+- Report source facts precisely: standalone ARM rejects `human`. Native Maestro workflows require an explicit permission reply (SPEC §7). In the standalone hook, unknown kinds, missing injections, and lost positions exit 0 without automatically parking.
 - Treat `complete` as a completed-state observation, not continuous artifact revalidation; later arm fires do not rerun completed gates.
 - Treat CLI `escalate` as an outcome without an arm-style persistent latch; the driver must decide whether to call again.
 - Treat ARM `len(work_packages)+1` as the implemented cap-warning estimate; the last passing gate emits no block, so this is not a proven block-count lower bound.

@@ -1,0 +1,4421 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-preserved-trace-review",
+  "traceZip": {
+    "path": "r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+    "bytes": 21243684,
+    "sha256": "0ca77f5ccadc25231c970225abad0f70fb9dd04aaaa9886175fe9c17e1e871fa"
+  },
+  "contexts": [
+    {
+      "traceContextIndex": 0,
+      "contextId": "browser-context@f1b51083baf53e27dfa19201a745601f",
+      "wallTime": 1796178541388,
+      "monotonicTime": 560945.105,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 561267.184,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 561299.565,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 561343.803,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 1,
+      "contextId": "browser-context@d6691cd056cb5ab6027b224ce3bd9e45",
+      "wallTime": 1796178549141,
+      "monotonicTime": 568699.878,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 568743.283,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 568753.315,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 568768.785,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 2,
+      "contextId": "browser-context@5b6c32059a37f3a88115fc498bbcb2d6",
+      "wallTime": 1796178554735,
+      "monotonicTime": 574292.876,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 574376.665,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 574385.334,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 574398.263,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 3,
+      "contextId": "browser-context@9c320a81a087d197f4a935cf93200b37",
+      "wallTime": 1796178562104,
+      "monotonicTime": 581661.938,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 581755.297,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 581767.045,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 581781.937,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 4,
+      "contextId": "browser-context@32654e70179cfd65634924050b76384b",
+      "wallTime": 1796178568529,
+      "monotonicTime": 588086.605,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 588157.408,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 588168.541,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 588178.931,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 5,
+      "contextId": "browser-context@bf5475b763a2ac3cf76f5d39eddfa560",
+      "wallTime": 1796178574932,
+      "monotonicTime": 594489.092,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 594544.381,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 594558.049,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 594570.922,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 6,
+      "contextId": "browser-context@bcb529958e67dbc3bb98915226192e19",
+      "wallTime": 1796178581282,
+      "monotonicTime": 600839.867,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 600906.635,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 600914.413,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 600925.755,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 7,
+      "contextId": "browser-context@43edcc94945a036d6c6f459d23c1723a",
+      "wallTime": 1796178587062,
+      "monotonicTime": 606619.509,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 606669.494,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 606679.625,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 606691.04,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 8,
+      "contextId": "browser-context@8c93471b824a1ff37017b0aac265ee12",
+      "wallTime": 1796178592797,
+      "monotonicTime": 612354.885,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 612397.858,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 612408.695,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 612419.48,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 9,
+      "contextId": "browser-context@eeec821939d3e7d80763bdec91c28516",
+      "wallTime": 1796178599298,
+      "monotonicTime": 618855.088,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 618914.544,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 618918.86,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 618926.083,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 10,
+      "contextId": "browser-context@fcfdd5fc059ca5b8ba78fc4f33abe4d0",
+      "wallTime": 1796178604963,
+      "monotonicTime": 624519.974,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 624572.815,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 624580.569,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 624591.039,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 11,
+      "contextId": "browser-context@a1659df8484cc0009f109efd11c65f66",
+      "wallTime": 1796178610765,
+      "monotonicTime": 630322.929,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 630367.665,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 630382.408,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 630393.445,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 12,
+      "contextId": "browser-context@7b81875554e84c08767b61d64cc91d66",
+      "wallTime": 1796178617039,
+      "monotonicTime": 636596.259,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 636650.856,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 636656.907,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 636665.309,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 13,
+      "contextId": "browser-context@fec33a1649441ea949a6ee8cc32dd8bd",
+      "wallTime": 1796178622826,
+      "monotonicTime": 642383.947,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 642434.937,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 642445.445,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 642453.71,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 14,
+      "contextId": "browser-context@63578a2486cd76e959f54e176c57857f",
+      "wallTime": 1796178628626,
+      "monotonicTime": 648183.782,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 648229.993,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 648239.931,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 648251.007,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 15,
+      "contextId": "browser-context@fb552ddf83fa7b72139bb424c016e0f9",
+      "wallTime": 1796178635000,
+      "monotonicTime": 654557.217,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 654605.737,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 654612.098,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 654619.697,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 16,
+      "contextId": "browser-context@be8cfdaf43d316bec26c9a79e263c2d3",
+      "wallTime": 1796178640637,
+      "monotonicTime": 660194.954,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 660241.852,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 660248.36,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 660256.429,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 17,
+      "contextId": "browser-context@4122651d1f83648baed9f6190916edc8",
+      "wallTime": 1796178646643,
+      "monotonicTime": 666200.916,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 666249.044,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 666257.503,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 666264.704,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 18,
+      "contextId": "browser-context@bcaf0a70188705c6f7b6c79fd36bffeb",
+      "wallTime": 1796178653067,
+      "monotonicTime": 672624.069,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 672681.476,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 672687.53,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 672694.023,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 19,
+      "contextId": "browser-context@0c0c46abb19eff82abdb45f56c1371c2",
+      "wallTime": 1796178658985,
+      "monotonicTime": 678542.345,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 678589.61,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 678599.299,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 678610.265,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 20,
+      "contextId": "browser-context@ff6b4ce9ee5e6d17492cb2e36a3f10f7",
+      "wallTime": 1796178665080,
+      "monotonicTime": 684637.93,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 684690.185,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 684697.421,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 684705.316,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 21,
+      "contextId": "browser-context@d60a5ac710198ac0859a2e77fed73a1e",
+      "wallTime": 1796178671457,
+      "monotonicTime": 691014.327,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 691057.902,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 691065.134,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 691079.854,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 22,
+      "contextId": "browser-context@2e20c41d3064d05248a5fb54228bf160",
+      "wallTime": 1796178677196,
+      "monotonicTime": 696753.347,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 696803.541,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 696812.204,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 696824.878,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 23,
+      "contextId": "browser-context@ac186a7f1809ede693a3991d3204f4cc",
+      "wallTime": 1796178682923,
+      "monotonicTime": 702480.311,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 702530.439,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 702560.933,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 702572.169,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 24,
+      "contextId": "browser-context@3c8c2fb5512eebf24ca2d7a9207fe5bd",
+      "wallTime": 1796178689408,
+      "monotonicTime": 708965.277,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 709008.075,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 709016.368,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 709032.886,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 25,
+      "contextId": "browser-context@aefc0209ab66a35f8ab4b8048d7a230e",
+      "wallTime": 1796178695034,
+      "monotonicTime": 714591.607,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 714643.082,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 714652.814,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 714663.376,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 26,
+      "contextId": "browser-context@14e4ebfd4bafcb60323c67c847c9e0f9",
+      "wallTime": 1796178700932,
+      "monotonicTime": 720489.718,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 720543.189,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 720551.571,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 720560.749,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 27,
+      "contextId": "browser-context@3298dfac285d5b68a0d6a3a92739937f",
+      "wallTime": 1796178707327,
+      "monotonicTime": 726884.735,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 726941.906,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 726948.026,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 726958.839,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 28,
+      "contextId": "browser-context@9e17b4302a9859275dbceb7169d9b1f0",
+      "wallTime": 1796178713338,
+      "monotonicTime": 732895.527,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 732955.824,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 732963.855,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 732972.427,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 29,
+      "contextId": "browser-context@201b49cb928018347cf785981740909d",
+      "wallTime": 1796178719433,
+      "monotonicTime": 738990.333,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 739039.511,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 739048.903,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 739059.889,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 30,
+      "contextId": "browser-context@47ae4fa844a5ff966d6c0d8da5b80a78",
+      "wallTime": 1796178725800,
+      "monotonicTime": 745357.47,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 745403.089,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 745411.992,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 745419.312,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 31,
+      "contextId": "browser-context@aa896c7040eb0bbde120850c876875b9",
+      "wallTime": 1796178731666,
+      "monotonicTime": 751223.539,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 751264.571,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 751275.98,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 751285.58,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 32,
+      "contextId": "browser-context@03665a3b6e18c5f4eda89150baf27527",
+      "wallTime": 1796178737423,
+      "monotonicTime": 756980.644,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 757032.643,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 757042.318,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 757050.297,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 33,
+      "contextId": "browser-context@ed86f0a0472000f03f5be5a0be065f91",
+      "wallTime": 1796178743721,
+      "monotonicTime": 763278.656,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 763333.035,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 763344.358,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 763357.581,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "traceContextIndex": 34,
+      "contextId": "browser-context@81e857520a5b2049df389d108aace8d9",
+      "wallTime": 1796178749387,
+      "monotonicTime": 768944.904,
+      "platform": "linux",
+      "browserName": "chromium",
+      "playwrightVersion": "1.59.1",
+      "initialContextOptions": {
+        "noDefaultViewport": false,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "ignoreHTTPSErrors": false,
+        "javaScriptEnabled": true,
+        "bypassCSP": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+        "locale": "en-US",
+        "offline": false,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "acceptDownloads": "accept",
+        "baseURL": "http://127.0.0.1:3000",
+        "serviceWorkers": "allow",
+        "selectorEngines": [],
+        "testIdAttributeName": "data-testid"
+      },
+      "viewportCalls": [
+        {
+          "startTime": 768991.766,
+          "method": "setViewportSize",
+          "params": {
+            "viewportSize": {
+              "width": 1440,
+              "height": 900
+            }
+          }
+        },
+        {
+          "startTime": 769003.99,
+          "method": "emulateMedia",
+          "params": {
+            "colorScheme": "light",
+            "reducedMotion": "no-preference"
+          }
+        }
+      ],
+      "navigationCalls": [
+        {
+          "startTime": 769021.577,
+          "method": "goto",
+          "params": {
+            "url": "http://127.0.0.1:34827/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+            "timeout": 0,
+            "waitUntil": "commit"
+          }
+        }
+      ]
+    }
+  ],
+  "contextCount": 35,
+  "traceEntries": [
+    {
+      "entry": "0-trace.trace",
+      "bytes": 222828,
+      "sha256": "f8a0dd67cae8e4d79a7e4a6bc2fdb8760f8c77bccea060c87a65248463c9ee90"
+    },
+    {
+      "entry": "0-trace.network",
+      "bytes": 100751,
+      "sha256": "58977ebc05ad49c0aefa505b7d3d660c87c50bb30467f575ca4dc8af0dbf5baf"
+    },
+    {
+      "entry": "1-trace.trace",
+      "bytes": 223059,
+      "sha256": "48eb901a96780fecedf4b4c40836b6f5e2d37e1ff8d8a92f9945a15e8462d2a8"
+    },
+    {
+      "entry": "1-trace.network",
+      "bytes": 100726,
+      "sha256": "84df6db9c5b7ccd090884b1a9abcd7f2e0ace8279ba7503fc3b5e3fb7d08d644"
+    },
+    {
+      "entry": "2-trace.trace",
+      "bytes": 223004,
+      "sha256": "87b6fb8e3e81ed6b615904468cc12b1490bb8281230b1f7d3cf6e388a3b01a21"
+    },
+    {
+      "entry": "2-trace.network",
+      "bytes": 100772,
+      "sha256": "5c55b3532261202f990c82fff8d08d2be2fa46119f8c85043d537dbf0dfc985f"
+    },
+    {
+      "entry": "3-trace.trace",
+      "bytes": 222973,
+      "sha256": "90ad43323c12682ae6b1c0d62c303c58526e4454b004c9fdf20fee6b741d9ea7"
+    },
+    {
+      "entry": "3-trace.network",
+      "bytes": 100748,
+      "sha256": "ee64e1038b2ae4467de28a33ff38258ee7e5212f503e84d68150817ee2363b74"
+    },
+    {
+      "entry": "4-trace.trace",
+      "bytes": 223123,
+      "sha256": "066fbbb414f19e1aa9f5f009fa90402ce538aef1b85f7a11d76fd5860db100dc"
+    },
+    {
+      "entry": "4-trace.network",
+      "bytes": 100751,
+      "sha256": "a870a6d1a8bf1c612461c5e9a7897762df9cf4017a26f7e1c3eefb69544587a9"
+    },
+    {
+      "entry": "5-trace.trace",
+      "bytes": 222783,
+      "sha256": "bfe44fef19e03814d33d21f03eb2047c146145229cb5ed41871b089ec26c03b6"
+    },
+    {
+      "entry": "5-trace.network",
+      "bytes": 100760,
+      "sha256": "6cd3fd273a2e06f2337a1105fda11bde2497c7f248ac057630b050f05b757d15"
+    },
+    {
+      "entry": "6-trace.trace",
+      "bytes": 222679,
+      "sha256": "c7966d4538c9a853166627b20d15d0efb4fc3fd88d911eb1a826a4950b720500"
+    },
+    {
+      "entry": "6-trace.network",
+      "bytes": 100749,
+      "sha256": "29f7cf1b44ce23b55c7eccdbfab58d55bcce22c45246be000c8dc893107989a8"
+    },
+    {
+      "entry": "7-trace.trace",
+      "bytes": 222987,
+      "sha256": "10bc36c8087c5f254f10b8e6e1df3ec3dd4c1a4936113547bf845e93f476adae"
+    },
+    {
+      "entry": "7-trace.network",
+      "bytes": 100738,
+      "sha256": "597ba8479afbf188ec72d2487dffa941cec021cd47c80125ff6d0084b1409265"
+    },
+    {
+      "entry": "8-trace.trace",
+      "bytes": 223119,
+      "sha256": "cd18854f256bed0e352c454515c4da9e4312b925405fbf802fdc235d29e52272"
+    },
+    {
+      "entry": "8-trace.network",
+      "bytes": 100679,
+      "sha256": "6697b391e2f0101c131889be8e6779c5758af41294ffdcaa791eff874523d8df"
+    },
+    {
+      "entry": "9-trace.trace",
+      "bytes": 222621,
+      "sha256": "1ade4cd850a9851f837f9f9637b5a0554a9cfee5306cd0652dba569d472f378e"
+    },
+    {
+      "entry": "9-trace.network",
+      "bytes": 100733,
+      "sha256": "fab8ecfb240c3e51a305cd183b77a003d0f5a856dde5ff887e18cf48dced4ff1"
+    },
+    {
+      "entry": "10-trace.trace",
+      "bytes": 222868,
+      "sha256": "115e13d48ee8de7f05f5fcae3867d5d0f0d8ec657b774a030480fa04fec67635"
+    },
+    {
+      "entry": "10-trace.network",
+      "bytes": 100745,
+      "sha256": "7879867369928c46c82912253b32660670ae1058a67a6e4f6107258a260d2cdf"
+    },
+    {
+      "entry": "11-trace.trace",
+      "bytes": 222709,
+      "sha256": "7fa27bd227730fc26e49f98f3f2631e22cf0ca2ecb4c1fb24f7254427880dea4"
+    },
+    {
+      "entry": "11-trace.network",
+      "bytes": 100711,
+      "sha256": "3555bb709f5a3e2dee3c2ce4cc2e4a568474b2e796f49642763e047006ef18dc"
+    },
+    {
+      "entry": "12-trace.trace",
+      "bytes": 223016,
+      "sha256": "fefc7cc5a4c797d40f46ac8fbbe560c27366961c91b4a2bd208de786c468e840"
+    },
+    {
+      "entry": "12-trace.network",
+      "bytes": 100775,
+      "sha256": "b4e1dfb965000c44e93f786c039576f37960db55e36c3bf48a2353c356a45005"
+    },
+    {
+      "entry": "13-trace.trace",
+      "bytes": 222680,
+      "sha256": "3d34cf8f580f4fe4cb3fd16a3f88574d1a7bc5cba3bdf73c7329bf6e12897e54"
+    },
+    {
+      "entry": "13-trace.network",
+      "bytes": 100841,
+      "sha256": "3e3f946a79e0376ac322cd5219193c962688e5dc57290086d9cbd987b8d4bf25"
+    },
+    {
+      "entry": "14-trace.trace",
+      "bytes": 222870,
+      "sha256": "bbcb0fd54157b8791e95da8f6b1207f443141aaf469e119727bd47b68a75b438"
+    },
+    {
+      "entry": "14-trace.network",
+      "bytes": 100758,
+      "sha256": "260cfdcb93a5968ad6c9bda82665b8fed51ea4bbc099aed5993e59a4111d65a4"
+    },
+    {
+      "entry": "15-trace.trace",
+      "bytes": 222564,
+      "sha256": "3cc3ee08f314fc185dbc539856a2e6578aa28ca35b1d82d961ba1b726328fccb"
+    },
+    {
+      "entry": "15-trace.network",
+      "bytes": 100717,
+      "sha256": "dfe8b2f381496f007f55a82b6ac74dcf35e4ad2f403136bcdd6186cc014eb45a"
+    },
+    {
+      "entry": "16-trace.trace",
+      "bytes": 222621,
+      "sha256": "d75592c9f5953217916bdb810d9c1d29ed9c116019c9b098556a8b87dba6136d"
+    },
+    {
+      "entry": "16-trace.network",
+      "bytes": 100815,
+      "sha256": "321410656408076a82f5d463bdd655ee7d2c6c279227f790f9eba6ff0a4d47b9"
+    },
+    {
+      "entry": "17-trace.trace",
+      "bytes": 222656,
+      "sha256": "96e52e4b03287f89b5ca2637aebc46083c036194a8fcca9cb04147e5c3034e4b"
+    },
+    {
+      "entry": "17-trace.network",
+      "bytes": 100729,
+      "sha256": "fe0c3642489d5049cc8fba47bb68f72a8b96cc92e42f00298b007c677022a5ee"
+    },
+    {
+      "entry": "18-trace.trace",
+      "bytes": 222662,
+      "sha256": "5092c03b7aeac2a0f0ca11b308935a5e068ec88c9d3c0417b792ee5bb992f3a4"
+    },
+    {
+      "entry": "18-trace.network",
+      "bytes": 100775,
+      "sha256": "b51a2ac47dc7cf8435ccdb88dc19c5cee1a9c7ce03e4625d5e32972ac1d1cf36"
+    },
+    {
+      "entry": "19-trace.trace",
+      "bytes": 222708,
+      "sha256": "683818e4110a4acad5724a098fd50f74e196fdb4d1ee415810a26c29c408fc28"
+    },
+    {
+      "entry": "19-trace.network",
+      "bytes": 100760,
+      "sha256": "876b08730a7910b4811775d9c3bc370ebe1750f7d7a10b5dc42429d8e2163954"
+    },
+    {
+      "entry": "20-trace.trace",
+      "bytes": 222262,
+      "sha256": "c46d89ed1f9f25016ba4ed6b8c324c580377c002adebd8e84dc2cc2ec63ead42"
+    },
+    {
+      "entry": "20-trace.network",
+      "bytes": 100826,
+      "sha256": "5944c5949b32c301980cd75f9587dcd65bf00b87242ee3b39350c308679bd73e"
+    },
+    {
+      "entry": "21-trace.trace",
+      "bytes": 223340,
+      "sha256": "e783eb2394819ef72ead846444aa1ef76255aa3bd3ce289ad925475a184b2fcf"
+    },
+    {
+      "entry": "21-trace.network",
+      "bytes": 100709,
+      "sha256": "9051b27e21ae5bbba07d3619d143a99c1c305257fb4b399580ccfc4c1a46ba44"
+    },
+    {
+      "entry": "22-trace.trace",
+      "bytes": 222973,
+      "sha256": "1bc5854e2eff49c628248f0439cfe1de3e739ab664e9176fb9864d757e88a72e"
+    },
+    {
+      "entry": "22-trace.network",
+      "bytes": 100743,
+      "sha256": "3a0e90694f5c709bd142bd681cf69c3358dab1d4b32e570c0bb2a78bbc30c88f"
+    },
+    {
+      "entry": "23-trace.trace",
+      "bytes": 223474,
+      "sha256": "2843229d9650cc24c37d85c7540c8a87d57cc4bdf4b5b233f97b09a9e4056eaf"
+    },
+    {
+      "entry": "23-trace.network",
+      "bytes": 100781,
+      "sha256": "38cbe47a00a885925e331b8f4efbdc5a3d7240f2638ba0ef84eba2fcb2e47ea1"
+    },
+    {
+      "entry": "24-trace.trace",
+      "bytes": 223112,
+      "sha256": "ef3970030b77cae03c2fa8f030bae4a7557d5418340146a9127fc9d5b4ae1de5"
+    },
+    {
+      "entry": "24-trace.network",
+      "bytes": 100683,
+      "sha256": "67a884e818b6a705fb4a13dea3e65cd78f948c2f9a06db48abe197b711f4bcbc"
+    },
+    {
+      "entry": "25-trace.trace",
+      "bytes": 222809,
+      "sha256": "b0959b0028894c07e1f3f776947bd882af42884a5d3c51f8620eac5a4792fad5"
+    },
+    {
+      "entry": "25-trace.network",
+      "bytes": 100771,
+      "sha256": "70559d4ca0864933363fa324170a11008762957e70c0c5102429a3076ee8c7d5"
+    },
+    {
+      "entry": "26-trace.trace",
+      "bytes": 222994,
+      "sha256": "803d85d3cc932825522703c9785d74319075d91bd55ead1bd52a9506efb0f5c0"
+    },
+    {
+      "entry": "26-trace.network",
+      "bytes": 100819,
+      "sha256": "81efa366e67dac607c39ff48bd4ebe2c2075c3e3c5eddfb21dd198dfd52e4b51"
+    },
+    {
+      "entry": "27-trace.trace",
+      "bytes": 222885,
+      "sha256": "2425faf7969f9e6d7a6a658dfb346d8f741b48c32e5f641b3ceae0b10fbf04a1"
+    },
+    {
+      "entry": "27-trace.network",
+      "bytes": 100710,
+      "sha256": "4a01c6c99f7f9b90acbf0318fc18f66cc721428c2ac8fefa9961de89920b802b"
+    },
+    {
+      "entry": "28-trace.trace",
+      "bytes": 223319,
+      "sha256": "7b3cd007a2f7a74eaaf7348cf1e854c68fcd69c18adcd86c21964c05be3c9cb1"
+    },
+    {
+      "entry": "28-trace.network",
+      "bytes": 100805,
+      "sha256": "46fb33c1e0a6b90e65d0b947fdffcf5e157410a1a361edc448a6925b032965a0"
+    },
+    {
+      "entry": "29-trace.trace",
+      "bytes": 222598,
+      "sha256": "026883db86d6c50251f66a24818b60c8994025b0b16d91c941a491999a5fdbef"
+    },
+    {
+      "entry": "29-trace.network",
+      "bytes": 100716,
+      "sha256": "0050e9f16fdcf5023d1c5ec2b382b691f061933a3efde031d8ad218ab19bb2a1"
+    },
+    {
+      "entry": "30-trace.trace",
+      "bytes": 222641,
+      "sha256": "a010a97703da0a6859c3fad428de2019ae914cbf9a87ab8cb8fb897d4f20b51b"
+    },
+    {
+      "entry": "30-trace.network",
+      "bytes": 100757,
+      "sha256": "64bd78e0957f0e487fadba41c04d5137e8863ccfd2dec3971a6d875cc6b97c28"
+    },
+    {
+      "entry": "31-trace.trace",
+      "bytes": 223089,
+      "sha256": "81443e952824144a5f92d049caa82109f6fafe4347a899e92599c0d174b778fb"
+    },
+    {
+      "entry": "31-trace.network",
+      "bytes": 100751,
+      "sha256": "e021070d3d44f3f0f9c1e536de4299804211ef1b165fc19e57d4ed929cfdc28a"
+    },
+    {
+      "entry": "32-trace.trace",
+      "bytes": 222968,
+      "sha256": "4e774d32a58141e8e902fb0049281784a3aa1ebbf24ce16aeb90e482e6a78402"
+    },
+    {
+      "entry": "32-trace.network",
+      "bytes": 100764,
+      "sha256": "54b555a314f882eaa17a12c5d2befabeb40e163435f1b7b49d426d196a61fd5f"
+    },
+    {
+      "entry": "33-trace.trace",
+      "bytes": 222585,
+      "sha256": "14c657c9923dbab4196b60ecee2c7406794c6744b78fdfcdcc70ce9e91bf3f37"
+    },
+    {
+      "entry": "33-trace.network",
+      "bytes": 100746,
+      "sha256": "b314d033ffcb84e65d33d36e1ac0a0133dd3aa6fd27383a6d37c81a1e517a639"
+    },
+    {
+      "entry": "34-trace.trace",
+      "bytes": 6495290,
+      "sha256": "34d8752e73c826406ef1718a8b932c6a49865505b0739135bc3ae528329ff9e8"
+    },
+    {
+      "entry": "34-trace.network",
+      "bytes": 102958,
+      "sha256": "09ccc367864e830a4cab7838708a08d21f58edfa028419338e6d3d4047e6fed5"
+    }
+  ],
+  "network": [
+    {
+      "traceContextIndex": 0,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:03.737Z",
+      "startMonotonicTime": 563294.895,
+      "durationMs": 3153.1980000000003,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 3145.592,
+        "receive": 7.606
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 0,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:03.737Z",
+      "startMonotonicTime": 563294.748,
+      "durationMs": 3219.519,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 3134.321,
+        "receive": 85.198
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 1,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:10.064Z",
+      "startMonotonicTime": 569621.729,
+      "durationMs": 2430.898,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2429.411,
+        "receive": 1.487
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 1,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:10.064Z",
+      "startMonotonicTime": 569621.562,
+      "durationMs": 2514.6730000000002,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2407.63,
+        "receive": 107.043
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 2,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:15.995Z",
+      "startMonotonicTime": 575552.674,
+      "durationMs": 2410.87,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2407.075,
+        "receive": 3.795
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 2,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:15.995Z",
+      "startMonotonicTime": 575552.535,
+      "durationMs": 2491.896,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2314.793,
+        "receive": 177.103
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 3,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:23.456Z",
+      "startMonotonicTime": 583013.101,
+      "durationMs": 15.765,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 13.57,
+        "receive": 2.195
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 3,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:23.456Z",
+      "startMonotonicTime": 583013.03,
+      "durationMs": 2808.8540000000003,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2665.621,
+        "receive": 143.233
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 4,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:29.751Z",
+      "startMonotonicTime": 589308.345,
+      "durationMs": 51.012,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 49.765,
+        "receive": 1.247
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 4,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:29.751Z",
+      "startMonotonicTime": 589308.279,
+      "durationMs": 2935.25,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2820.578,
+        "receive": 114.672
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 5,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:35.968Z",
+      "startMonotonicTime": 595525.451,
+      "durationMs": 2580.115,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2460.142,
+        "receive": 119.973
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 5,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:35.968Z",
+      "startMonotonicTime": 595525.535,
+      "durationMs": 23.977,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 22.578,
+        "receive": 1.399
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 6,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:42.305Z",
+      "startMonotonicTime": 601862.96,
+      "durationMs": 2459.558,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2457.747,
+        "receive": 1.811
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 6,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:42.305Z",
+      "startMonotonicTime": 601862.896,
+      "durationMs": 2571.82,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2447.148,
+        "receive": 124.672
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 7,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:48.020Z",
+      "startMonotonicTime": 607577.084,
+      "durationMs": 2373.1730000000002,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2371.701,
+        "receive": 1.472
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 7,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:48.020Z",
+      "startMonotonicTime": 607577.013,
+      "durationMs": 2467.5950000000003,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2381.762,
+        "receive": 85.833
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 8,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:29:53.823Z",
+      "startMonotonicTime": 613380.613,
+      "durationMs": 2661.972,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2543.759,
+        "receive": 118.213
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 8,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:29:53.826Z",
+      "startMonotonicTime": 613383.566,
+      "durationMs": 20.424,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 16.878,
+        "receive": 3.546
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 9,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:00.338Z",
+      "startMonotonicTime": 619895.437,
+      "durationMs": 2408.4500000000003,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2404.775,
+        "receive": 3.675
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 9,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:00.338Z",
+      "startMonotonicTime": 619895.352,
+      "durationMs": 2510.902,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2417.968,
+        "receive": 92.934
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 10,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:06.004Z",
+      "startMonotonicTime": 625561.194,
+      "durationMs": 2518.8889999999997,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2514.716,
+        "receive": 4.173
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 10,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:06.004Z",
+      "startMonotonicTime": 625561.127,
+      "durationMs": 2600.614,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2505.004,
+        "receive": 95.61
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 11,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:11.690Z",
+      "startMonotonicTime": 631247.615,
+      "durationMs": 2522.308,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2393.153,
+        "receive": 129.155
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 11,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:11.690Z",
+      "startMonotonicTime": 631247.679,
+      "durationMs": 2441.8689999999997,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2439.24,
+        "receive": 2.629
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 12,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:18.004Z",
+      "startMonotonicTime": 637561.123,
+      "durationMs": 2470.4640000000004,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2467.847,
+        "receive": 2.617
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 12,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:18.003Z",
+      "startMonotonicTime": 637560.952,
+      "durationMs": 2589.607,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2432.828,
+        "receive": 156.779
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 13,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:23.797Z",
+      "startMonotonicTime": 643354.756,
+      "durationMs": 2371.4820000000004,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2366.885,
+        "receive": 4.597
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 13,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:23.797Z",
+      "startMonotonicTime": 643354.682,
+      "durationMs": 2476.909,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2384.009,
+        "receive": 92.9
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 14,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:29.649Z",
+      "startMonotonicTime": 649206.165,
+      "durationMs": 2684.527,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2489.127,
+        "receive": 195.4
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 14,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:29.649Z",
+      "startMonotonicTime": 649206.228,
+      "durationMs": 34.705,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 30.398,
+        "receive": 4.307
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 15,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:35.950Z",
+      "startMonotonicTime": 655507.118,
+      "durationMs": 2441.656,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2440.036,
+        "receive": 1.62
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 15,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:35.950Z",
+      "startMonotonicTime": 655507.063,
+      "durationMs": 2515.252,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2407.044,
+        "receive": 108.208
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 16,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:41.706Z",
+      "startMonotonicTime": 661263.269,
+      "durationMs": 2742.683,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2621.914,
+        "receive": 120.769
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 16,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:41.706Z",
+      "startMonotonicTime": 661263.344,
+      "durationMs": 37.796,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 36.316,
+        "receive": 1.48
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 17,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:47.598Z",
+      "startMonotonicTime": 667154.993,
+      "durationMs": 48.614999999999995,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 45.873,
+        "receive": 2.742
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 17,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:47.597Z",
+      "startMonotonicTime": 667154.917,
+      "durationMs": 2594.33,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2476.586,
+        "receive": 117.744
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 18,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:54.050Z",
+      "startMonotonicTime": 673607.5,
+      "durationMs": 2599.558,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2595.917,
+        "receive": 3.641
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 18,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:54.050Z",
+      "startMonotonicTime": 673607.424,
+      "durationMs": 2664.779,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2585.892,
+        "receive": 78.887
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 19,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:30:59.940Z",
+      "startMonotonicTime": 679497.879,
+      "durationMs": 28.624000000000002,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 26.364,
+        "receive": 2.26
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 19,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:30:59.940Z",
+      "startMonotonicTime": 679497.839,
+      "durationMs": 2660.2780000000002,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2583.355,
+        "receive": 76.923
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 20,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:06.079Z",
+      "startMonotonicTime": 685636.329,
+      "durationMs": 2637.309,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2494.413,
+        "receive": 142.896
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 20,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:06.079Z",
+      "startMonotonicTime": 685636.386,
+      "durationMs": 42.265,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 39.829,
+        "receive": 2.436
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 21,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:12.485Z",
+      "startMonotonicTime": 692042.459,
+      "durationMs": 47.101000000000006,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 43.398,
+        "receive": 3.703
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 21,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:12.485Z",
+      "startMonotonicTime": 692042.391,
+      "durationMs": 2553.433,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2440.471,
+        "receive": 112.962
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 22,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:18.242Z",
+      "startMonotonicTime": 697799.692,
+      "durationMs": 2441.009,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2438.52,
+        "receive": 2.489
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 22,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:18.242Z",
+      "startMonotonicTime": 697799.555,
+      "durationMs": 2512.353,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2427.991,
+        "receive": 84.362
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 23,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:23.960Z",
+      "startMonotonicTime": 703517.446,
+      "durationMs": 2654.4700000000003,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2530.465,
+        "receive": 124.005
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 23,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:23.960Z",
+      "startMonotonicTime": 703517.492,
+      "durationMs": 24.486,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 22.71,
+        "receive": 1.776
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 24,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:30.394Z",
+      "startMonotonicTime": 709951.299,
+      "durationMs": 14.241,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 12.999,
+        "receive": 1.242
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 24,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:30.394Z",
+      "startMonotonicTime": 709951.244,
+      "durationMs": 2513.857,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2411.732,
+        "receive": 102.125
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 25,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:35.995Z",
+      "startMonotonicTime": 715552.158,
+      "durationMs": 2565.572,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2563.529,
+        "receive": 2.043
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 25,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:35.995Z",
+      "startMonotonicTime": 715552.077,
+      "durationMs": 2639.835,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2554.094,
+        "receive": 85.741
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 26,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:41.946Z",
+      "startMonotonicTime": 721503.919,
+      "durationMs": 2333.8650000000002,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2332.552,
+        "receive": 1.313
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 26,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:41.946Z",
+      "startMonotonicTime": 721503.853,
+      "durationMs": 2529.8280000000004,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2374.414,
+        "receive": 155.414
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 27,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:48.369Z",
+      "startMonotonicTime": 727926.917,
+      "durationMs": 2652.218,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2650.739,
+        "receive": 1.479
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 27,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:48.369Z",
+      "startMonotonicTime": 727926.75,
+      "durationMs": 2711.371,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2612.466,
+        "receive": 98.905
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 28,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:31:54.375Z",
+      "startMonotonicTime": 733932.364,
+      "durationMs": 2572.724,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2568.748,
+        "receive": 3.976
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 28,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:31:54.375Z",
+      "startMonotonicTime": 733932.311,
+      "durationMs": 2658.173,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2541.455,
+        "receive": 116.718
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 29,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:32:00.364Z",
+      "startMonotonicTime": 739921.461,
+      "durationMs": 2463.794,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2462.028,
+        "receive": 1.766
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 29,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:32:00.364Z",
+      "startMonotonicTime": 739921.407,
+      "durationMs": 2629.817,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2450.207,
+        "receive": 179.61
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 30,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:32:06.794Z",
+      "startMonotonicTime": 746350.967,
+      "durationMs": 39.579,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 38.274,
+        "receive": 1.305
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 30,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:32:06.793Z",
+      "startMonotonicTime": 746350.908,
+      "durationMs": 2647.909,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2536.016,
+        "receive": 111.893
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 31,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:32:12.628Z",
+      "startMonotonicTime": 752185.118,
+      "durationMs": 2450.46,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2447.571,
+        "receive": 2.889
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 31,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:32:12.628Z",
+      "startMonotonicTime": 752185.062,
+      "durationMs": 2573.063,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2449.578,
+        "receive": 123.485
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 32,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:32:18.409Z",
+      "startMonotonicTime": 757966.678,
+      "durationMs": 2527.614,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2403.835,
+        "receive": 123.779
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 32,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:32:18.409Z",
+      "startMonotonicTime": 757966.728,
+      "durationMs": 38.275,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 33.172,
+        "receive": 5.103
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 33,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:32:24.746Z",
+      "startMonotonicTime": 764303.823,
+      "durationMs": 2460.081,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2359.35,
+        "receive": 100.731
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    },
+    {
+      "traceContextIndex": 33,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:32:24.746Z",
+      "startMonotonicTime": 764303.91,
+      "durationMs": 40.291000000000004,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 36.688,
+        "receive": 3.603
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 34,
+      "path": "/api/atlas/review",
+      "startedDateTime": "2026-12-02T02:32:30.356Z",
+      "startMonotonicTime": 769913.736,
+      "durationMs": 2579.2180000000003,
+      "status": 200,
+      "bodyBytes": 323,
+      "transferBytes": 446,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2577.231,
+        "receive": 1.987
+      },
+      "recordedContent": {
+        "size": 323,
+        "mimeType": "application/json",
+        "compression": 0,
+        "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+      }
+    },
+    {
+      "traceContextIndex": 34,
+      "path": "/api/atlas/snapshot",
+      "startedDateTime": "2026-12-02T02:32:30.356Z",
+      "startMonotonicTime": 769913.501,
+      "durationMs": 2645.917,
+      "status": 200,
+      "bodyBytes": 21105009,
+      "transferBytes": 21105137,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 2554.419,
+        "receive": 91.498
+      },
+      "recordedContent": {
+        "size": -1,
+        "mimeType": "application/json",
+        "compression": 0
+      }
+    }
+  ],
+  "networkSummary": {
+    "/api/atlas/snapshot": {
+      "requests": 35,
+      "statuses": {
+        "200": 35
+      },
+      "minimumDurationMs": 2460.081,
+      "maximumDurationMs": 3219.519,
+      "bodySizesBytes": [
+        21105009
+      ],
+      "firstContext": {
+        "traceContextIndex": 0,
+        "path": "/api/atlas/snapshot",
+        "startedDateTime": "2026-12-02T02:29:03.737Z",
+        "startMonotonicTime": 563294.748,
+        "durationMs": 3219.519,
+        "status": 200,
+        "bodyBytes": 21105009,
+        "transferBytes": 21105137,
+        "timings": {
+          "dns": -1,
+          "connect": -1,
+          "ssl": -1,
+          "send": 0,
+          "wait": 3134.321,
+          "receive": 85.198
+        },
+        "recordedContent": {
+          "size": -1,
+          "mimeType": "application/json",
+          "compression": 0
+        }
+      },
+      "cachedInteractionContext": {
+        "traceContextIndex": 34,
+        "path": "/api/atlas/snapshot",
+        "startedDateTime": "2026-12-02T02:32:30.356Z",
+        "startMonotonicTime": 769913.501,
+        "durationMs": 2645.917,
+        "status": 200,
+        "bodyBytes": 21105009,
+        "transferBytes": 21105137,
+        "timings": {
+          "dns": -1,
+          "connect": -1,
+          "ssl": -1,
+          "send": 0,
+          "wait": 2554.419,
+          "receive": 91.498
+        },
+        "recordedContent": {
+          "size": -1,
+          "mimeType": "application/json",
+          "compression": 0
+        }
+      }
+    },
+    "/api/atlas/review": {
+      "requests": 35,
+      "statuses": {
+        "200": 35
+      },
+      "minimumDurationMs": 14.241,
+      "maximumDurationMs": 3153.1980000000003,
+      "bodySizesBytes": [
+        323
+      ],
+      "firstContext": {
+        "traceContextIndex": 0,
+        "path": "/api/atlas/review",
+        "startedDateTime": "2026-12-02T02:29:03.737Z",
+        "startMonotonicTime": 563294.895,
+        "durationMs": 3153.1980000000003,
+        "status": 200,
+        "bodyBytes": 323,
+        "transferBytes": 446,
+        "timings": {
+          "dns": -1,
+          "connect": -1,
+          "ssl": -1,
+          "send": 0,
+          "wait": 3145.592,
+          "receive": 7.606
+        },
+        "recordedContent": {
+          "size": 323,
+          "mimeType": "application/json",
+          "compression": 0,
+          "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+        }
+      },
+      "cachedInteractionContext": {
+        "traceContextIndex": 34,
+        "path": "/api/atlas/review",
+        "startedDateTime": "2026-12-02T02:32:30.356Z",
+        "startMonotonicTime": 769913.736,
+        "durationMs": 2579.2180000000003,
+        "status": 200,
+        "bodyBytes": 323,
+        "transferBytes": 446,
+        "timings": {
+          "dns": -1,
+          "connect": -1,
+          "ssl": -1,
+          "send": 0,
+          "wait": 2577.231,
+          "receive": 1.987
+        },
+        "recordedContent": {
+          "size": 323,
+          "mimeType": "application/json",
+          "compression": 0,
+          "_sha1": "b71b9eea0c43814c23a8f780e56910b3fdec8434.json"
+        }
+      }
+    }
+  },
+  "firstSelectionWarmupClick": {
+    "before": {
+      "type": "before",
+      "callId": "call@2841",
+      "startTime": 799859.498,
+      "class": "Frame",
+      "method": "click",
+      "params": {
+        "selector": "[data-atlas-v2=\"explorer\"] .atv-lane-inside >> article[data-node-id=\"packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts\"] >> .atv-node-select",
+        "strict": true,
+        "timeout": 0
+      },
+      "stepId": "pw:api@1194",
+      "pageId": "page@1d80e25c971ecae0e89335feeb3e2d5e",
+      "beforeSnapshot": "before@call@2841"
+    },
+    "after": {
+      "type": "after",
+      "callId": "call@2841",
+      "endTime": 800264.857,
+      "point": {
+        "x": 697,
+        "y": 824.34
+      },
+      "afterSnapshot": "after@call@2841"
+    }
+  },
+  "selectedCardViewportAssertion": {
+    "before": {
+      "type": "before",
+      "callId": "call@2849",
+      "startTime": 800331.546,
+      "title": "Expect \"toBeInViewport\"",
+      "class": "Frame",
+      "method": "expect",
+      "params": {
+        "selector": "[data-atlas-v2=\"explorer\"] .atv-lane-inside >> article[data-node-id=\"packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts\"]",
+        "expression": "to.be.in.viewport",
+        "expectedNumber": 0.5,
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 10000
+      },
+      "stepId": "expect@1198",
+      "pageId": "page@1d80e25c971ecae0e89335feeb3e2d5e",
+      "beforeSnapshot": "before@call@2849"
+    },
+    "after": {
+      "type": "after",
+      "callId": "call@2849",
+      "endTime": 800348.032,
+      "result": {
+        "matches": true,
+        "received": {
+          "s": "viewport ratio 0.9952256679534912"
+        }
+      },
+      "afterSnapshot": "after@call@2849"
+    }
+  },
+  "failedInspectorViewportAssertion": {
+    "before": {
+      "type": "before",
+      "callId": "call@2853",
+      "startTime": 800373.289,
+      "title": "Expect \"toBeInViewport\"",
+      "class": "Frame",
+      "method": "expect",
+      "params": {
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"explorer\"] >> [data-atlas-v2=\"inspector\"]",
+        "expression": "to.be.in.viewport",
+        "expectedNumber": 0.5,
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 10000
+      },
+      "stepId": "expect@1200",
+      "pageId": "page@1d80e25c971ecae0e89335feeb3e2d5e",
+      "beforeSnapshot": "before@call@2853"
+    },
+    "after": {
+      "type": "after",
+      "callId": "call@2853",
+      "endTime": 810379.284,
+      "error": {
+        "name": "Expect",
+        "message": "Expect failed"
+      },
+      "result": {
+        "matches": false,
+        "log": [
+          "  - Expect \"toBeInViewport\" with timeout 10000ms",
+          "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('[data-atlas-v2=\"inspector\"]')",
+          "    14 × locator resolved to <aside class=\"atv-inspector\" data-atlas-v2=\"inspector\" aria-labelledby=\"atlas-inspector-cl-31\" data-selected-id=\"packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts\">…</aside>",
+          "       - unexpected value \"viewport ratio 0.3390847146511078\""
+        ],
+        "received": {
+          "s": "viewport ratio 0.3390847146511078"
+        },
+        "timedOut": true
+      },
+      "afterSnapshot": "after@call@2853"
+    },
+    "durationMs": 10005.994999999995
+  },
+  "limits": [
+    "Context options start at the Desktop Chrome default; page.setViewportSize establishes1440x900 before navigation and all68 before/after records independently confirm it.",
+    "Network duration and wait/receive are browser-observed HTTP timings, not individual server function spans or renderer paint times.",
+    "Snapshot/review overlap in the browser trace does not identify which server component contributed to latency.",
+    "Native HTTP request receipts have statuses but no per-request timestamps; they cannot supply missing server span timing.",
+    "All35 contexts are preserved:34 fresh navigation contexts plus the cached interaction context. No other repeats executed."
+  ]
+}

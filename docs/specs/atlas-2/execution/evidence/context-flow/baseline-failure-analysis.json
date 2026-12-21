@@ -1,0 +1,402 @@
+{
+  "source": {
+    "sha": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+    "tree": "16c58937c6ed13e0979ac4763fb163364b2b645f",
+    "parent": "557a1e89a96f6f62232cf2e1d690380507e4783a",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/ab6f87c464d0d91849a03dadc180be34ac92a077",
+    "productChanges": false,
+    "testSpecsAdded": 4
+  },
+  "snapshot": {
+    "sha": "58e2b53f327fc62057286c3d55669271b541413d",
+    "tree": "1e145735574200448d2928a43506a1b3f474883e",
+    "parent": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+    "branch": "ci-run-linux-atlas-context-baseline-58e2b53f",
+    "requestBlob": "e527858db2e62694c776d039dc33694d8098b0f5",
+    "onlyAddedPath": ".ci-run.json"
+  },
+  "runId": 47262031311,
+  "outcome": {
+    "result": "failed",
+    "admitted": false,
+    "executed": 7,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 7,
+    "unapproved": [],
+    "passed": 0,
+    "failed": 7
+  },
+  "traceCorroboration": [
+    {
+      "spec": "orchestra/atlas-v2-fact-relations.spec.ts",
+      "case": "Atlas 2 related facts retain their originating read: retained @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-04e79-retained-production-channel-chromium/trace.zip",
+      "traceSha256": "7bb31c99363be26312da35779b3f7bc8d7db7ce75a706f4ff23fed9e56cc8eb3",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@106",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@107",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@108",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@111",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@112",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@115",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@116",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@117",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@118",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@121",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@122",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@123",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@124",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@105",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+          "result": null
+        }
+      ]
+    },
+    {
+      "spec": "orchestra/atlas-v2-fact-relations.spec.ts",
+      "case": "Atlas 2 related facts retain their originating read: unavailable @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-627a3-vailable-production-channel-chromium/trace.zip",
+      "traceSha256": "2b428389faf9ec9f82ba8d216bfa705b54d8dde429ee8ee12a624bd7cf03104e",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@106",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@107",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@108",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@111",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@112",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@115",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@116",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@117",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@118",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@121",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@122",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@123",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@124",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"",
+          "result": null
+        },
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@105",
+          "snapshot": null,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-relation-previous-read\"\nReceived: \"synthetic-ui-manifest-head\"\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+          "result": null
+        }
+      ]
+    },
+    {
+      "spec": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "case": "Atlas 2 memory search opens the checkpoint whose content matched @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--187cc--matched-production-channel-chromium/trace.zip",
+      "traceSha256": "c0bb6ffcb426fe2aa57be55f29b5698ce086d765beddf3a0879c80d6ddb668af",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@103",
+          "snapshot": null,
+          "message": "Error: expect(locator).toBeEnabled() failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"memory-workspace\"]').locator('[data-memory-task=\"synthetic-task-navigation\"]')\nExpected: enabled\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"memory-workspace\"]').locator('[data-memory-task=\"synthetic-task-navigation\"]')\n",
+          "result": null
+        },
+        {
+          "traceMember": "0-trace.trace",
+          "callId": "call@142",
+          "snapshot": "after@call@142",
+          "message": "Expect failed",
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toBeEnabled\" with timeout 10000ms",
+              "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"memory-workspace\"]').locator('[data-memory-task=\"synthetic-task-navigation\"]')"
+            ],
+            "errorMessage": "Error: element(s) not found",
+            "timedOut": true
+          }
+        }
+      ]
+    },
+    {
+      "spec": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "case": "Atlas 2 memory origin identifies its record without offering a directory as a file @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/trace.zip",
+      "traceSha256": "c29c84c4cdd1472a15a48f9ae45d83695aa76fac0abc1cc7463331a3df099919",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@101",
+          "snapshot": null,
+          "message": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"memory-workspace\"]').locator('.atk-memory-record').locator('.atk-record-origin').getByRole('button', { name: 'Abrir fonte', exact: true })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"memory-workspace\"]').locator('.atk-memory-record').locator('.atk-record-origin').getByRole('button', { name: 'Abrir fonte', exact: true })\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n",
+          "result": null
+        },
+        {
+          "traceMember": "0-trace.trace",
+          "callId": "call@138",
+          "snapshot": "after@call@138",
+          "message": "Expect failed",
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toHaveCount\" with timeout 10000ms",
+              "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"memory-workspace\"]').locator('.atk-memory-record').locator('.atk-record-origin').getByRole('button', { name: 'Abrir fonte', exact: true })",
+              "    14 × locator resolved to 1 element",
+              "       - unexpected value \"1\""
+            ],
+            "received": {
+              "n": 1
+            },
+            "timedOut": true
+          }
+        }
+      ]
+    },
+    {
+      "spec": "orchestra/atlas-v2-ownership-flow.spec.ts",
+      "case": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/trace.zip",
+      "traceSha256": "09edff048a589367889aaadcad79423a4e09e3c5dc833f65514bd3738e8edd77",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@110",
+          "snapshot": null,
+          "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Preparar publicação', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Preparar publicação', exact: true })\n",
+          "result": null
+        },
+        {
+          "traceMember": "0-trace.trace",
+          "callId": "call@146",
+          "snapshot": "after@call@146",
+          "message": "Expect failed",
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toBeVisible\" with timeout 10000ms",
+              "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Preparar publicação', exact: true })"
+            ],
+            "errorMessage": "Error: element(s) not found",
+            "timedOut": true
+          }
+        }
+      ]
+    },
+    {
+      "spec": "orchestra/atlas-v2-recovery-flow.spec.ts",
+      "case": "Atlas 2 closes recovery without discarding and clears its origin before new context @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-00184--context-production-channel-chromium/trace.zip",
+      "traceSha256": "f949617d63a00453e6a82ac8c5d39f903c6efbb73e6cc57bc32293d30107aa08",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@102",
+          "snapshot": null,
+          "message": "Error: URL identity: hostOperation\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"synthetic-confirmed-resume\"\nReceived: null",
+          "result": null
+        }
+      ]
+    },
+    {
+      "spec": "orchestra/atlas-v2-recovery-flow.spec.ts",
+      "case": "Atlas 2 returns keyboard focus after discarding a context preview @production-channel",
+      "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-a0410--preview-production-channel-chromium/trace.zip",
+      "traceSha256": "1d6e93d49189b3861d52a208d8d67b6e5a2790660f7297ecabb66a09a95146ac",
+      "assertions": [
+        {
+          "traceMember": "test.trace",
+          "callId": "expect@108",
+          "snapshot": null,
+          "message": "Error: expect(locator).toBeFocused() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('.atw-investigation-bar').getByRole('button', { name: 'Preparar contexto', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toBeFocused\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('.atw-investigation-bar').getByRole('button', { name: 'Preparar contexto', exact: true })\n    14 × locator resolved to <button type=\"button\" aria-label=\"Preparar contexto\" class=\"mx-btn primary atw-prepare\" title=\"Preparar contexto para packages/app-shell/src/orchestra/chapters/atlas\">…</button>\n       - unexpected value \"inactive\"\n",
+          "result": null
+        },
+        {
+          "traceMember": "0-trace.trace",
+          "callId": "call@154",
+          "snapshot": "after@call@154",
+          "message": "Expect failed",
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toBeFocused\" with timeout 10000ms",
+              "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('.atw-investigation-bar').getByRole('button', { name: 'Preparar contexto', exact: true })",
+              "    14 × locator resolved to <button type=\"button\" aria-label=\"Preparar contexto\" class=\"mx-btn primary atw-prepare\" title=\"Preparar contexto para packages/app-shell/src/orchestra/chapters/atlas\">…</button>",
+              "       - unexpected value \"inactive\""
+            ],
+            "received": {
+              "s": "inactive"
+            },
+            "timedOut": true
+          }
+        }
+      ]
+    }
+  ],
+  "interpretationLimits": [
+    "The baseline modifies tests only; product remains the published 557a1e89 source.",
+    "All seven cases stopped at their first failed assertion; later assertions are unexecuted.",
+    "No declared journey captures were reached; seven incomplete diagnostic PNGs and seven traces are retained.",
+    "Zero recorded geometry violations is not a completed geometry check.",
+    "The memory directory case proves the wrong action is offered, not a file-read response failure.",
+    "Ownership role locator finds no visible publication action; separate static CSS review identifies its display:none ancestor.",
+    "No new archive replay, live Atlas reading, human session or performance qualification."
+  ],
+  "derivation": {
+    "sourceReport": "baseline-failure-analysis.json",
+    "sourceReportSha256": "f318f6e9b8c6ccbe7fecaf5b6108bf5a3a1aae523e91ebf8809b6d562e4350e0",
+    "normalization": "Removed transient analysis locations and ANSI presentation codes; artifact-member and sanitized job-log hashes refer to their original evidence bytes, not this derived JSON."
+  }
+}

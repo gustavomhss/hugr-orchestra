@@ -45,7 +45,7 @@ export const Control = Schema.Struct({
 }).annotate({ identifier: "RelaySprint.Control", ...preserve })
 export interface Control extends Schema.Schema.Type<typeof Control> {}
 
-// `human` is accepted by the compiler and lint but unsupported by the arm: evaluating it records `unknown-kind`.
+// Only a bound native workflow can evaluate `human` after an explicit permission reply.
 export const Kind = Schema.Literals(["execute", "gate", "review", "inject", "human"])
 export type Kind = typeof Kind.Type
 

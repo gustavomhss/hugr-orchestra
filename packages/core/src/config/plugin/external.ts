@@ -11,7 +11,7 @@ import { Global } from "../../global"
 import { Location } from "../../location"
 import { Npm } from "../../npm"
 import { ConfigTrust } from "../trust"
-import { define } from "../../plugin/internal"
+import { define } from "../../plugin/definition"
 import { PluginPromise } from "../../plugin/promise"
 import { PluginSdkRuntime } from "../../plugin/sdk-runtime"
 

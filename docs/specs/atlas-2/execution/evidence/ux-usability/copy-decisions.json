@@ -1,0 +1,311 @@
+{
+  "source": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+  "scope": "U4 accepted finite visible-copy decisions; implemented in the qualifiedProductSource",
+  "entries": [
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.ownership",
+      "oldEn": "Ownership",
+      "oldBr": "Ownership",
+      "en": "Responsibilities",
+      "br": "Responsabilidades",
+      "rationale": "Use the user's purpose as the primary section name; keep technical route and file identities."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.ownership.open",
+      "oldEn": "Read ownership",
+      "oldBr": "Ler ownership",
+      "en": "Read responsibilities",
+      "br": "Ler responsabilidades",
+      "rationale": "Match the section's human-facing label."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.ownership.unavailable",
+      "oldEn": "No ownership document is available for this object.",
+      "oldBr": "Nenhum documento de ownership está disponível para este objeto.",
+      "en": "No responsibilities document is available for this object.",
+      "br": "Nenhum documento de responsabilidades está disponível para este objeto.",
+      "rationale": "Keep document absence explicit."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.document.title",
+      "oldEn": "Ownership document",
+      "oldBr": "Documento de ownership",
+      "en": "Responsibilities document",
+      "br": "Documento de responsabilidades",
+      "rationale": "Readable title, including article accessible name."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.document.invariants",
+      "oldEn": "Invariants",
+      "oldBr": "Invariantes",
+      "en": "Conditions that must stay true",
+      "br": "Condições que devem permanecer verdadeiras",
+      "rationale": "Explain invariant without weakening its meaning or conflating with preconditions."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.document.noInvariants",
+      "oldEn": "No invariants were returned.",
+      "oldBr": "Nenhum invariante foi retornado.",
+      "en": "No conditions to preserve were returned.",
+      "br": "Nenhuma condição a preservar foi retornada.",
+      "rationale": "Use the same concept in the empty state."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.document.advisory",
+      "oldEn": "Advisory knowledge",
+      "oldBr": "Conhecimento advisory",
+      "en": "Guidance",
+      "br": "Orientações",
+      "rationale": "Nonbinding advice, separate from authority and proof."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "key": "orchestra.atlas.v2.document.noAdvisory",
+      "oldEn": "No advisory statements were returned.",
+      "oldBr": "Nenhuma afirmação advisory foi retornada.",
+      "en": "No guidance statements were returned.",
+      "br": "Nenhuma orientação foi retornada.",
+      "rationale": "Keep the advisory section's empty state consistent."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.reconcile",
+      "oldEn": "Reconcile operation",
+      "oldBr": "Reconciliar operação",
+      "en": "Check and continue operation",
+      "br": "Verificar e continuar operação",
+      "rationale": "Action can read the recorded result or continue pending work; never label it read-only."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.readUnavailable",
+      "oldEn": "The current catalog is unavailable. This operation retains its original sources; the host checks the conditions needed for reconciliation.",
+      "oldBr": "O catálogo atual está indisponível. Esta operação conserva suas fontes de origem; o host verifica as condições necessárias para reconciliá-la.",
+      "en": "The current catalog is unavailable. This operation keeps its original sources. The host checks whether it can return the recorded result or continue the pending work.",
+      "br": "O catálogo atual está indisponível. Esta operação mantém suas fontes de origem. O host verifica se pode retornar o resultado registrado ou continuar o trabalho pendente.",
+      "rationale": "Explain reconciliation in terms of its actual conditional effects."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.ownershipReadingChanged",
+      "oldEn": "The current reading has changed. This operation retains its original files and sources. Reconcile the same operation to confirm the result.",
+      "oldBr": "A leitura atual mudou. Esta operação conserva seus arquivos e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
+      "en": "The current reading has changed. This operation retains its original files and sources. Check and continue this same operation to confirm its result.",
+      "br": "A leitura atual mudou. Esta operação conserva seus arquivos e fontes de origem. Verifique e continue esta mesma operação para confirmar o resultado.",
+      "rationale": "Use same action vocabulary, retaining original identity."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.operationReadingChanged",
+      "oldEn": "The current reading has changed. This operation retains its original content and sources. Reconcile the same operation to confirm the result.",
+      "oldBr": "A leitura atual mudou. Esta operação conserva seu conteúdo e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
+      "en": "The current reading has changed. This operation retains its original content and sources. Check and continue this same operation to confirm its result.",
+      "br": "A leitura atual mudou. Esta operação conserva seu conteúdo e fontes de origem. Verifique e continue esta mesma operação para confirmar o resultado.",
+      "rationale": "Use same action vocabulary, retaining original identity."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.uncertain",
+      "oldEn": "The result could not be confirmed. Reconcile this same operation before starting another one.",
+      "oldBr": "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
+      "en": "The result could not be confirmed. Check and continue this same operation before starting another one.",
+      "br": "Não foi possível confirmar o resultado. Verifique e continue esta mesma operação antes de iniciar outra.",
+      "rationale": "Preserve retry/idempotence guidance."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.ownershipPurpose",
+      "oldEn": "Review the Ownership files before writing them to this project.",
+      "oldBr": "Revise os arquivos de Ownership antes de gravá-los neste projeto.",
+      "en": "Review the responsibility files before writing them to this project.",
+      "br": "Revise os arquivos de responsabilidades antes de gravá-los neste projeto.",
+      "rationale": "Name content by purpose."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.ownershipDescription",
+      "oldEn": "Prepare the local Ownership files for this object. Review their content before writing them to the working tree.",
+      "oldBr": "Prepare os arquivos locais de Ownership para este objeto. Revise o conteúdo antes de gravá-los na árvore de trabalho.",
+      "en": "Prepare the local responsibility files for this object. Review their content before writing them to this project.",
+      "br": "Prepare os arquivos locais de responsabilidades para este objeto. Revise o conteúdo antes de gravá-los neste projeto.",
+      "rationale": "Reduce worktree jargon; project target and file paths remain explicit."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.ownershipContent",
+      "oldEn": "Ownership content",
+      "oldBr": "Conteúdo de Ownership",
+      "en": "Responsibilities and rules",
+      "br": "Responsabilidades e regras",
+      "rationale": "Describe the content the user reviews."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.filesEffect",
+      "oldEn": "The action below writes the listed files in the working tree.",
+      "oldBr": "A ação abaixo grava os arquivos listados na árvore de trabalho.",
+      "en": "The action below writes the listed files in this project.",
+      "br": "A ação abaixo grava os arquivos listados neste projeto.",
+      "rationale": "Replace worktree in primary action explanation; keep local/Git boundary note untouched."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "key": "orchestra.atlas.host.localFiles",
+      "oldEn": "The receipt confirms local materialization. Git publication remains a separate step.",
+      "oldBr": "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.",
+      "en": "The receipt confirms that the files were written in this project. Git publication remains a separate step.",
+      "br": "O comprovante confirma que os arquivos foram gravados neste projeto. A publicação no Git continua sendo uma etapa separada.",
+      "rationale": "Clarify materialization without implying Git publication."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+      "key": "orchestra.atlas.knowledge.operationOwnership",
+      "oldEn": "Local Ownership files",
+      "oldBr": "Arquivos locais de Ownership",
+      "en": "Local responsibility files",
+      "br": "Arquivos locais de responsabilidades",
+      "rationale": "Activity and preparation name the observable effect; request kind remains ownership."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+      "key": "orchestra.atlas.knowledge.receiptMaterialized",
+      "oldEn": "Files written to worktree",
+      "oldBr": "Arquivos gravados no worktree",
+      "en": "Files written to this project",
+      "br": "Arquivos gravados neste projeto",
+      "rationale": "Describe the user-visible result without requiring worktree vocabulary."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+      "key": "orchestra.atlas.knowledge.responsibilityNote",
+      "oldEn": "Ownership identifies who maintains this territory. It does not grant access by itself.",
+      "oldBr": "O ownership identifica quem mantém este território. A declaração, por si só, não concede acesso.",
+      "en": "Declared responsibility identifies who maintains this territory. It does not grant access by itself.",
+      "br": "A responsabilidade declarada identifica quem mantém este território. A declaração, por si só, não concede acesso.",
+      "rationale": "Preserve responsibility/permission separation."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "key": "orchestra.atlas.workspace.factAuthorityCore",
+      "oldEn": "T0 · Core fact",
+      "oldBr": "T0 · Fato central",
+      "en": "Core fact · T0",
+      "br": "Fato central · T0",
+      "rationale": "Place human meaning before source code."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "key": "orchestra.atlas.workspace.factAuthorityRule",
+      "oldEn": "T1 · Rule",
+      "oldBr": "T1 · Regra",
+      "en": "Rule · T1",
+      "br": "Regra · T1",
+      "rationale": "Place human meaning before source code."
+    },
+    {
+      "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "key": "orchestra.atlas.workspace.factAuthoritySuggestion",
+      "oldEn": "T2 · Suggestion",
+      "oldBr": "T2 · Sugestão",
+      "en": "Suggestion · T2",
+      "br": "Sugestão · T2",
+      "rationale": "Place human meaning before source code."
+    }
+  ],
+  "leaveUntouched": [
+    "Raw ADVISORY authoring code, already accompanied by a human description in FactConfidence.",
+    "Territory criticality codes: do not map them to fact-authority meaning.",
+    "Native request kind/destination, code paths, Git terminology and original evidence.",
+    "Legacy atlas-ownership.ts explanatory chapter and global product vocabulary."
+  ],
+  "preparationProposalReview": {
+    "file": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+    "result": "All four EN/PT pairs are coherent and can be integrated as proposed.",
+    "notes": [
+      "View next action / Ver próxima ação describes navigation to the existing action, not execution.",
+      "Discard notes correctly distinguish preview removal from file/session persistence; do not use 'desfazer' or 'reverter'.",
+      "This is a language/semantic review, not human acceptance."
+    ],
+    "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "pairs": [
+      {
+        "key": "orchestra.atlas.host.viewNextAction",
+        "en": "View next action",
+        "br": "Ver próxima ação"
+      },
+      {
+        "key": "orchestra.atlas.host.nextAction",
+        "en": "Next action",
+        "br": "Próxima ação"
+      },
+      {
+        "key": "orchestra.atlas.host.discardFilesNote",
+        "en": "Discarding removes only this preview. Files already written remain in the project.",
+        "br": "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto."
+      },
+      {
+        "key": "orchestra.atlas.host.discardSessionNote",
+        "en": "Discarding removes only this preview. It does not delete or stop the created session.",
+        "br": "Descartar remove apenas esta prévia. Isso não exclui nem interrompe a sessão criada."
+      }
+    ]
+  },
+  "corpora": [
+    {
+      "url": "https://github.com/microsoft/vscode-loc/blob/main/i18n/vscode-language-pack-pt-BR/translations/main.i18n.json",
+      "blobSha": "3e4c746290abe00635cb6564ffdcb2dac53f7c7c",
+      "sampleKeys": [
+        "agentHost.changeset.discardChanges",
+        "continueDebug",
+        "scheduledChat.preview"
+      ],
+      "verifiedTerms": [
+        "Descartar Alterações",
+        "Continuar",
+        "Prévia"
+      ]
+    },
+    {
+      "url": "https://github.com/mozilla-l10n/firefox-l10n/blob/main/pt-BR/browser/browser/browser.ftl",
+      "blobSha": "0b21944084532cf6320ab01271ec081f124dbc47",
+      "sampleKeys": [
+        "urlbar-result-menu-dismiss-suggestion2"
+      ],
+      "verifiedTerms": [
+        "Descartar esta sugestão"
+      ]
+    },
+    {
+      "url": "https://support.mozilla.org/pt-BR/kb/use-link-previews-firefox",
+      "verifiedUse": "Preview means inspection before opening; localized primary documentation uses preview wording."
+    },
+    {
+      "url": "https://learn.microsoft.com/pt-br/microsoft-edge/devtools/customize/shortcuts",
+      "verifiedUse": "Primary developer UI distinguishes confirming and discarding edits."
+    },
+    {
+      "url": "https://dicionario.priberam.org/responsabilidade",
+      "verifiedUse": "Responsibility concerns answering for entrusted things, not an ownership permission grant."
+    },
+    {
+      "url": "https://dicionario.priberam.org/invariante",
+      "verifiedUse": "Invariant remains unchanged under transformation; plain-language proposal preserves that persistence."
+    }
+  ],
+  "limitations": "Corpora validate established terminology and grammatical use. Proposed complete phrases are task-specific editorial decisions, not verbatim corpus translations or native-user test results.",
+  "qualifiedProductSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+  "additionalZeroState": {
+    "key": "orchestra.atlas.activity.filtersActive.none",
+    "en": "No active filters",
+    "br": "Nenhum filtro ativo",
+    "reason": "Explicit zero state; global locale pluralization unchanged."
+  },
+  "implementedSource": "02b894b825caf5f962f161528f79fc1a3831744a"
+}

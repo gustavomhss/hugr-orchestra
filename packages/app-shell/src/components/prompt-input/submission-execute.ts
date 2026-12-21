@@ -146,12 +146,15 @@ export function createSubmissionExecutor(environment: Environment) {
         (previousRequest.intentKey !== draftIntentKey || previousRequest.revision !== pendingSnapshot(rulesKey).revision)))
       admission.request = undefined
     const retained = captured.sessionID || confirmed || admission.request?.admissionAttempted ? admission.request?.selection : undefined
-    const currentModel = retained ? { id: retained.model.modelID, provider: { id: retained.model.providerID } } : captured.currentModel
-    const currentAgent = retained ? { id: retained.agent, name: retained.agent } : captured.currentAgent
+    const model = retained?.model ?? (captured.currentModel && {
+      modelID: captured.currentModel.id,
+      providerID: captured.currentModel.provider.id,
+    })
+    const agent = retained?.agent ?? (captured.currentAgent && agentKey(captured.currentAgent))
     const variant = retained ? retained.variant : captured.variant
     if (!confirmed && mode !== "shell" && !(admission.request?.kind === "prompt" && admission.request.admissionAttempted) && modelSelection.ready?.() === false)
       return false
-    if (!currentModel || !currentAgent) {
+    if (mode !== "shell" && (!model || !agent)) {
       // On a first run there is no model to choose yet; the toast leads to where one is connected.
       showToast({
         title: language.t("prompt.toast.modelRequired.title"),
@@ -222,8 +225,9 @@ export function createSubmissionExecutor(environment: Environment) {
     const shouldQueue = captured.shouldQueue
     const queued = delivery === "queue" && input.working()
     const worktreeSelection = admission.selection
-    const actionKey = JSON.stringify({ currentPrompt, context, images, mode, agent: agentKey(currentAgent),
-      model: { modelID: currentModel.id, providerID: currentModel.provider.id }, variant, intent: captured.intent, worktreeSelection })
+    const selection = agent && model ? { agent, model, variant, delivery, policyVersion: captured.policyVersion } : undefined
+    const actionKey = JSON.stringify({ currentPrompt, context, images, mode, agent, model, variant,
+      intent: captured.intent, worktreeSelection })
     if (isNewSession && admission.request && !admission.request.admitted &&
       (admission.request.key !== actionKey || admission.request.revision !== pendingSnapshot(rulesKey).revision))
       admission.request = undefined
@@ -318,12 +322,13 @@ export function createSubmissionExecutor(environment: Environment) {
         if (!signal.aborted && ownsSource()) showToast({ title: language.t("dialog.subagentModels.saveFailed") })
         return false
       }
+      if (!agent || !model) return false
       const draftRevision = pendingSnapshot(rulesKey).revision
       const draftPhase = isNewSession ? createRoot((dispose) => ({ dispose,
         ...createSubmissionOwner(() => ({ revision: pendingSnapshot(rulesKey).revision })).capture(),
       })) : undefined
       const ready = await assessModelExecution({ api, directory: sessionDirectory, workspaceID: session?.workspaceID, sessionID, command,
-        agent: agentKey(currentAgent), model: { providerID: currentModel.provider.id, modelID: currentModel.id }, variant,
+        agent, model, variant,
         signal: draftPhase ? AbortSignal.any([signal, draftPhase.signal]) : signal,
         current: () => ownsSource() && draftPhase?.current() !== false && captured.policyVersion === captured.readPolicyVersion(),
         onUnavailable: (reason) => showToast({ title: language.t(modelExecutionReasonKey(reason)) }),
@@ -339,8 +344,8 @@ export function createSubmissionExecutor(environment: Environment) {
     if (!session && isNewSession) {
       const created = await api
         .create({
-          agent: agentKey(currentAgent),
-          model: { id: currentModel.id, providerID: currentModel.provider.id, variant },
+          agent,
+          ...(model ? { model: { id: model.modelID, providerID: model.providerID, variant } } : {}),
           location: { directory: sessionDirectory },
         })
         .then(normalizeSessionInfo)
@@ -367,19 +372,15 @@ export function createSubmissionExecutor(environment: Environment) {
       return
     }
 
-    const model = admission.request?.selection?.model ?? {
-      modelID: currentModel.id,
-      providerID: currentModel.provider.id,
-    }
-    const agent = admission.request?.selection?.agent ?? agentKey(currentAgent)
-    const draft: FollowupDraft = {
+    const resolvedSessionID = session.id
+    const draft: FollowupDraft | undefined = selection && {
       sessionID: session.id,
       sessionDirectory,
       ...(session.workspaceID === undefined ? {} : { workspaceID: session.workspaceID }),
       prompt: currentPrompt,
       context,
-      agent,
-      model,
+      agent: selection.agent,
+      model: selection.model,
       variant,
       delivery,
     }
@@ -476,6 +477,7 @@ export function createSubmissionExecutor(environment: Environment) {
       captured.policyVersion === captured.readPolicyVersion()
     const ensurePolicyPhase = async () => {
       if (!isNewSession || mode === "shell") return ownsSource()
+      if (!agent || !model) return false
       if (phase.value) return phase.value.current() && phase.value.ready
       const child = createRoot((dispose) => ({ dispose,
         ...createSubmissionOwner(() => ({ sessionID: session.id,
@@ -546,7 +548,7 @@ export function createSubmissionExecutor(environment: Environment) {
           admitted: false,
           kind: mode === "normal" ? kind : undefined,
           intentKey: draftIntentKey,
-          selection: mode === "normal" && kind === "prompt" ? { agent, model, variant, delivery, policyVersion: captured.policyVersion } : undefined,
+          selection: mode === "normal" && kind === "prompt" ? selection : undefined,
           commandName: command,
           revision: receipt.revision,
         }
@@ -585,7 +587,7 @@ export function createSubmissionExecutor(environment: Environment) {
           request.admitted = true
           // The receipt owns the original editor snapshot until the draft hands off to its Session.
           admission.admittedSubmission = submission
-          request.selection = { agent, model, variant, delivery, policyVersion: captured.policyVersion }
+          request.selection = selection
         }
         return true
       }
@@ -650,6 +652,7 @@ export function createSubmissionExecutor(environment: Environment) {
     }
     if (!(await waitPolicy()) || !ownsSource()) return false
     if (shouldQueue) {
+      if (!draft) return false
       draft.source = queuedPromptSources.capture(runtime, queueOwner)
       input.onQueue?.(draft)
       clearInput("all")
@@ -693,6 +696,7 @@ export function createSubmissionExecutor(environment: Environment) {
       return sent
     }
 
+    if (!draft) return false
     const request = isNewSession ? selectRequest() : admission.request
     const isCommand = command !== undefined
     clearInput(isCommand ? "none" : "comments")
@@ -702,7 +706,7 @@ export function createSubmissionExecutor(environment: Environment) {
         scope: directorySDK.scope, directory: sessionDirectory, signal,
         current: ownsSource,
         onWaiting: () => {
-          if (sessionDirectory === projectDirectory) syncState.set("session_status", draft.sessionID, { type: "busy" })
+          if (sessionDirectory === projectDirectory) syncState.set("session_status", resolvedSessionID, { type: "busy" })
         },
         failedMessage: language.t("workspace.error.stillPreparing"),
       })

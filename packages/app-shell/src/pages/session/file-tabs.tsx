@@ -10,6 +10,8 @@ import { sampledChecksum } from "@orchestra/core/util/encode"
 import { LineCommentV2OverflowIcon } from "@orchestra/ui/v2/line-comment-v2"
 import { MenuV2 } from "@orchestra/ui/v2/menu-v2"
 import { ScrollView } from "@orchestra/ui/scroll-view"
+import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
+import { Spinner } from "@orchestra/ui/spinner"
 import { showToast } from "@/utils/toast"
 import { selectionFromLines, useFile, type FileSelection, type SelectedLineRange } from "@/context/file"
 import { useComments } from "@/context/comments"
@@ -442,14 +444,23 @@ export function SessionFileView(props: SessionFileViewProps) {
   )
 
   const content = () => (
-    <div class="mt-3 relative h-full min-h-0">
+    <div class="mt-3 relative h-full min-h-0 min-w-0" aria-busy={!!state()?.loading}>
       <ScrollView class="h-full" viewportRef={scrollSync.setViewport} onScroll={scrollSync.handleScroll as any}>
         <Switch>
           <Match when={state()?.loaded}>{renderFile(contents())}</Match>
           <Match when={state()?.loading}>
-            <div class="px-6 py-4 text-text-weak">{language.t("common.loading")}...</div>
+            <div role="status" class="flex min-w-0 items-center gap-2 px-4 py-4 text-text-weak">
+              <Spinner class="size-4 shrink-0" />
+              <span>{language.t("common.loading")}{language.t("common.loading.ellipsis")}</span>
+            </div>
           </Match>
-          <Match when={state()?.error}>{(err) => <div class="px-6 py-4 text-text-weak">{err()}</div>}</Match>
+          <Match when={state()?.error}>{(err) => (
+            <div role="alert" class="m-3 flex min-w-0 flex-col gap-3 rounded-md border border-border-weaker-base bg-surface-base p-4 text-text-weak">
+              <div class="font-medium text-text-strong">{language.t("toast.file.loadFailed.title")}</div>
+              <div dir="auto" class="whitespace-pre-wrap [overflow-wrap:anywhere]">{err()}</div>
+              <ButtonV2 size="normal" variant="neutral" class="self-start max-w-full whitespace-normal" onClick={() => { const p = path(); if (p) void file.load(p, { force: true }) }}>{language.t("common.retry")}</ButtonV2>
+            </div>
+          )}</Match>
         </Switch>
       </ScrollView>
     </div>

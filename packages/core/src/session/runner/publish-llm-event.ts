@@ -19,6 +19,21 @@ type Input = {
 
 const safe = (value: number | undefined) => Math.max(0, Number.isFinite(value) ? (value ?? 0) : 0)
 
+const count = (value: number | undefined): value is number =>
+  value !== undefined && Number.isSafeInteger(value) && value >= 0
+
+// Verify the provider totals before trusting any clamped differences for billing or diagnostics.
+function knownUsage(usage: Usage | undefined) {
+  if (!usage) return false
+  const { nonCachedInputTokens: fresh, cacheReadInputTokens: read, cacheWriteInputTokens: write,
+    outputTokens: output, reasoningTokens: reasoning } = usage
+  if (!count(fresh) || !count(read) || !count(write) || !count(output)) return false
+  const input = fresh + read + write
+  return count(input + output) && (usage.inputTokens === undefined || usage.inputTokens === input)
+    && (usage.totalTokens === undefined || usage.totalTokens === input + output)
+    && (reasoning === undefined || (count(reasoning) && reasoning <= output))
+}
+
 const tokens = (usage: Usage | undefined) => {
   const reasoning = safe(usage?.reasoningTokens)
   const read = safe(usage?.cacheReadInputTokens)
@@ -78,6 +93,7 @@ export const createLLMEventPublisher = (events: EventV2.Interface, input: Input)
         readonly finish: string
         readonly tokens: ReturnType<typeof tokens>
         readonly usageKnown: boolean
+        readonly attribution: Usage["attribution"]
         /** USD the provider or host reported; absent when the model's price list applies. */
         readonly cost: number | undefined
         readonly contextWindow: number | undefined
@@ -488,12 +504,14 @@ export const createLLMEventPublisher = (events: EventV2.Interface, input: Input)
         yield* flush()
         assistantActive = false
         if (stepSettlement) return yield* Effect.die("Duplicate step finish")
+        const usageKnown = knownUsage(event.usage)
         stepSettlement = {
           finish: event.reason,
           tokens: tokens(event.usage),
           cost: event.usage?.cost !== undefined && Number.isFinite(event.usage.cost) && event.usage.cost >= 0 ? event.usage.cost : undefined,
           contextWindow: event.usage?.contextWindow !== undefined && Number.isFinite(event.usage.contextWindow) && event.usage.contextWindow > 0 ? event.usage.contextWindow : undefined,
-          usageKnown: event.usage !== undefined && [event.usage.nonCachedInputTokens, event.usage.outputTokens, event.usage.cacheReadInputTokens, event.usage.cacheWriteInputTokens].every((value) => value !== undefined && Number.isSafeInteger(value) && value >= 0) && (event.usage.reasoningTokens === undefined || Number.isSafeInteger(event.usage.reasoningTokens) && event.usage.reasoningTokens >= 0 && event.usage.outputTokens !== undefined && event.usage.reasoningTokens <= event.usage.outputTokens),
+          usageKnown,
+          attribution: usageKnown ? event.usage?.attribution : undefined,
         }
         return
       case "finish":

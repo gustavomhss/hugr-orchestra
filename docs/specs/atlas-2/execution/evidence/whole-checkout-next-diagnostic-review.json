@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "review": "whole-checkout-next-diagnostic",
+  "createdAt": "2026-12-01T08:58:47.554686+00:00",
+  "scope": "Static source and existing CI receipts only; no new API calls, local tests, repository edits, cancellation, rerun or dispatch.",
+  "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+  "reviewedSources": [
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "gitBlob": "34f571b51869b039d0504605960549032bc84877",
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "sameBlobAsR4": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "gitBlob": "2d40ab2cd6a06a140119b572a151f9138e4a2ec6",
+      "sha256": "6213ca91ee10e5e72a2e92fafd66d3d351b6fba4b288452d242796c5ff97c981",
+      "sameBlobAsR4": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "gitBlob": "155dfeb67e0cbd4dcdd30503ceb605e4998d7e86",
+      "sha256": "b796c4e5ccfda5d3cdb56ea63addddb2cf8bd31ed81b132d955c6350e5eddb8e",
+      "sameBlobAsR4": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "gitBlob": "8ee6a02f17f36b3e09f5ebc5228e51c771e473f5",
+      "sha256": "c2be156555b19261048fc74f23cb014a05931a892234e4e21dab2ec52865f559",
+      "sameBlobAsR4": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "gitBlob": "ba30e95025e5b69e45c391b481bb1468bb482efd",
+      "sha256": "c5c020a656cb1fe63e989b08f1343a61e856924fee663bcf73522d6e1d236e6b",
+      "sameBlobAsR4": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "gitBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "sameBlobAsR4": true
+    }
+  ],
+  "existingReceipts": [
+    {
+      "path": "r2-native-host-results.json",
+      "sha256": "6c934e27ffc6f2d4b7f1ff55e477bdff1af57ca1702b343aa7ee1e438c12e6d2"
+    },
+    {
+      "path": "c22-whole-checkout-results.json",
+      "sha256": "8bd97dbedc521c2c16ee3dd5cccbb6e306fba4f8f679148e7d53f33bca997a89"
+    },
+    {
+      "path": "r4-whole-checkout-results.json",
+      "sha256": "75119fa52df3529f5afcbeab8c2ae25e8597b5f2c368042019b2e31d27f12508"
+    }
+  ],
+  "qualification": "INCOMPLETE",
+  "cancellationRootCause": "UNKNOWN",
+  "observations": [
+    {
+      "runId": 46587172624,
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "734abd371e2128ccddc617ae7a8951b915bc93ee",
+      "workflowConclusion": "failure",
+      "evidence": "Runner shutdown / SIGTERM / exit 143 observed during first announced repeat; upload skipped; no artifact or samples recovered.",
+      "rootCause": "UNKNOWN"
+    },
+    {
+      "runId": 46588673535,
+      "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "snapshot": "71d87a0ad444ee20ac28da589c82406c10cab128",
+      "workflowConclusion": "failure",
+      "evidence": "Runner shutdown / SIGTERM / exit 143 observed during first announced repeat; upload skipped; no artifact or samples recovered.",
+      "rootCause": "UNKNOWN"
+    },
+    {
+      "runId": 46592588222,
+      "jobId": 142453814769,
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "snapshot": "d263dc0bbbd610d9f58b4104fc5b93b72ab0b19f",
+      "workflowConclusion": "cancelled",
+      "evidence": "Test job ended at 07:37:57Z; Run tests remained in_progress and upload pending in final jobs data. Artifacts zero; completed-job log fetch returned 404 BlobNotFound twice.",
+      "jobElapsedSeconds": 3300,
+      "configuredJobDeadlineMinutes": 45,
+      "rootCause": "UNKNOWN",
+      "noInference": "Elapsed time and the configured deadline do not identify the cause. R4 signal and exit code were not recovered."
+    }
+  ],
+  "retentionReview": [
+    {
+      "finding": "Existing progress instrumentation is active and precedes measurement.",
+      "sources": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts"
+      ],
+      "detail": "Native runtime emits preparation/index/store/HTTP/snapshot/corpus/ready/cleanup phase markers. Fixture uses asynchronous spawn, appends stdout/stderr to atlas-native.log and forwards structured progress to parent stdout. Workflow inherits actual test stdout. There is no demonstrated swallowed-stdout or synchronous-child buffering defect."
+    },
+    {
+      "finding": "Preparation evidence already has a pre-sampling checkpoint.",
+      "sources": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts"
+      ],
+      "detail": "After native snapshot and corpus audit, runtime saves atlas-native-preparation-receipt.json before READY and samples, then emits its SHA-256 and compact C01-C06 observations. These are technical preparation only. C05 zero facts is valid only when the projection universe/CAS are fully enumerated. No receipt or marker from R4 was retrieved, so the reached phase is unknown."
+    },
+    {
+      "finding": "A partial performance receipt is delayed behind cleanup.",
+      "sources": [
+        "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts"
+      ],
+      "detail": "The spec awaits native.close() in finally before constructing/writing atlas-performance-receipt.json. close() first awaits child exit, then attaches native files. Therefore already-collected observations have no performance receipt while child cleanup remains unresolved. This ordering is statically demonstrated; no existing run proves it was the observed cancellation cause."
+    },
+    {
+      "finding": "Remote artifact retention depends on a later step on the same test runner.",
+      "sources": [
+        ".github/workflows/test-ci.yml",
+        "packages/app-shell/e2e/performance/playwright.config.ts"
+      ],
+      "detail": "Upload Playwright evidence has if: always() and correct test-ci-evidence/e2e/test-results/e2e/playwright-report paths, including native log and preparation receipt. It runs only after Run tests. Prior attempts never executed it. The separate cleanup job only deletes the snapshot branch and cannot retrieve the lost runner filesystem. No missing glob or missing always() correction is supported."
+    }
+  ],
+  "minimalProposedCorrection": {
+    "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED",
+    "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+    "change": "Write a separate atlas-performance-partial-receipt.json from the observations already collected, with protocol/selection/source binding, repeat index, sample counts, state=cleanup-pending and qualification=NOT_CERTIFIED, immediately before awaiting native.close(). Preserve the existing final receipt after cleanup. Emit a compact structured checkpoint containing its digest and counts outside all measured callbacks.",
+    "why": "This makes partial observations independent of completion of native cleanup and keeps their unfinished status explicit. It does not alter a sample, capture, clock, corpus, metric, threshold, repeat, deadline or guard.",
+    "limits": "A hard termination before reaching finally still prevents this checkpoint. A missing/skipped post-test uploader still prevents remote recovery. This change does not diagnose or fix the runner cancellation and does not by itself justify another whole-checkout attempt.",
+    "notProposed": [
+      "Changing deadlines, retries, guards or artifact retention duration",
+      "Reducing the checkout or sample/repetition count",
+      "Changing native index or snapshot/review behavior",
+      "Labeling corpus preparation as human UX or performance acceptance",
+      "Repeating R4 progress instrumentation that already exists"
+    ]
+  },
+  "nextAction": {
+    "recommendation": "Do not dispatch another full whole-checkout run solely on the current evidence. Review the narrow pre-cleanup checkpoint proposal separately; first obtain a usable runner termination or phase record through an actually available provider path before selecting a runtime correction or bounded diagnostic execution.",
+    "unavailableEvidence": [
+      {
+        "item": "R4 complete job stdout / atlas-native.log",
+        "obstruction": "Existing completed-job fetches returned 404 BlobNotFound. Without a new availability signal, repeating the same fetch is not justified.",
+        "wouldEstablish": "Last reached structured phase; whether imports, index, server, snapshot, corpus audit, samples or cleanup had begun/completed."
+      },
+      {
+        "item": "R4 atlas-native-receipt.json or atlas-native-preparation-receipt.json",
+        "obstruction": "Run artifacts count zero and upload step pending. No remote copy was retrieved.",
+        "wouldEstablish": "Actual source/index/store identity, cleanup status and whether enumerated C01-C06/C05 observations were computed."
+      },
+      {
+        "item": "Runner cancellation reason / check-run annotations",
+        "obstruction": "Exact check-run URL fetch was rejected by connector allowlist: HTTP 400 INVALID_ARGUMENT. Annotations were not read. No bypass or repeat was attempted.",
+        "wouldEstablish": "Whether provider recorded a timeout, cancellation request, runner loss or another cause. Existing duration and workflow conclusion cannot substitute."
+      }
+    ],
+    "boundedExecutionAssessment": "No demonstrated bounded CI action currently guarantees recovery from the observed loss of both log and same-runner artifacts. A preparation-only run could still die during the same native preparation and cannot certify performance; introducing one without locating the phase would remain an unqualified retry. No such run, workflow change or new approval requirement is asserted here."
+  },
+  "unchangedProtocol": {
+    "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+    "officialRepeats": 3,
+    "samplesPerOperationPerRepeat": 34,
+    "operations": 3,
+    "totalSamplesAcrossAllOperationsAndRepeats": 306,
+    "budgetsMs": {
+      "indexedFirstUsefulMap": 2000,
+      "localSelection": 100,
+      "cachedScope": 500
+    },
+    "deadlinePerRepeatMinutes": 25,
+    "jobDeadlineMinutes": 45,
+    "corpus": "entire unchanged CI checkout",
+    "metric": "conservative useful bitmap receipt bound; not pure Paint"
+  },
+  "claimsNotMade": [
+    "No whole-checkout p95 recovered",
+    "No performance PASS or threshold FAIL inferred",
+    "No C01-C06 or C05 zero-facts recovered",
+    "No human UX session inferred",
+    "No cause assigned to the R4 cancellation",
+    "No assertion that missing artifacts means preparation never completed"
+  ]
+}

@@ -1,4 +1,5 @@
 import { Component, Show, createEffect, createMemo, createResource, createSignal } from "solid-js"
+import { createStore } from "solid-js/store"
 import { createMediaQuery } from "@solid-primitives/media"
 import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { SelectV2 } from "@orchestra/ui/v2/select-v2"
@@ -239,6 +240,8 @@ const SoundSetting: Component<{
 
 const LanguageSetting = () => {
   const language = useLanguage()
+  // Claim Escape while open so the dialog provider leaves Settings mounted.
+  const [menu, setMenu] = createStore({ open: false })
   const options = createMemo(() =>
     language.locales.map((locale) => ({
       value: locale,
@@ -253,6 +256,9 @@ const LanguageSetting = () => {
       <SelectV2
         appearance="inline"
         data-action="settings-language"
+        data-dialog-escape-claim={menu.open ? "" : undefined}
+        modal={true}
+        onOpenChange={(open) => setMenu("open", open)}
         options={options()}
         placement="bottom-end"
         gutter={6}
@@ -545,7 +551,7 @@ export const SettingsGeneralV2: Component<{
             title={language.t("settings.general.row.pinchZoom.title")}
             description={language.t("settings.general.row.pinchZoom.description")}
           >
-            <div data-action="settings-pinch-zoom">
+            <div data-action="settings-pinch-zoom" aria-busy={pinchBusy()}>
               <Switch
                 hideLabel
                 checked={pinch() === true}
@@ -707,16 +713,18 @@ function LiveSeatSection(props: { seat: LiveSeatPlatform }) {
           description={language.t(keySaved() === true ? "settings.live.key.saved" : "settings.live.key.missing")}
         >
           <form
-            class="flex w-80 items-center gap-2"
+            class="flex w-full max-w-80 min-w-0 flex-wrap items-center gap-2"
+            aria-busy={busy()}
             data-action="settings-live-key"
             onSubmit={(event) => {
               event.preventDefault()
               if (key().trim()) saveKey(key().trim())
             }}
           >
-            <div class="min-w-0 flex-1">
+            <div class="min-w-0 flex-[1_1_10rem]">
               <TextInputV2
                 type="password"
+                dir="ltr"
                 appearance="base"
                 value={key()}
                 onInput={(event) => setKey(event.currentTarget.value)}

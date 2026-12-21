@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "root",
+  "status": "CONSOLIDATED_SOURCE_BOUND_RECORDS_NOT_GLOBAL_ACCEPTANCE",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "sourceCompositionSha256": "fc8e4b84cce18fe3123b3eb78bd3807ca57208da06a0795af153d12de9071f0d",
+  "draftIntegrityReview": {
+    "workPackages": 22,
+    "protectedFields": 574,
+    "evidenceRefsAppendOnly": 22,
+    "previousLatestAndR1Exact": 47,
+    "R24MappingsExact": 47
+  },
+  "activeDocuments": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "beforeSha256": "979c168c43b1da710a33ca14db26d22003f8ce4c39826f334785b37991f1ef2c",
+      "afterSha256": "04c23db1be3afb9011f889f365517e24fa30821e9ebb86e7dffe9c908bd1b9d8",
+      "bytes": 118945
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "beforeSha256": "52da161ce3a6fd54c3a10937d8841187245013afdd7abe44d1001dc9e7a404fd",
+      "afterSha256": "595982813af5c1660a99837485c0f2ae71405cf9016faffacb78685986755987",
+      "bytes": 52577
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "beforeSha256": "cce9cec03336069db752b4a329a77ec9409fddaaa0a52402bbdc6854638f3d6e",
+      "afterSha256": "e98541e1b9e31c907b45f210bd5076c60eddab9780ac43e5c2bc257b0ecd56f1",
+      "bytes": 87146
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "beforeSha256": "e9ddc72085781834aba71024461736f045b5a8c5cb7116b96a038d0743394916",
+      "afterSha256": "04e04876000a9a41c40b9f746f7a13ebc10234d70543b7cdda3a986f7ac756c1",
+      "bytes": 58575
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "beforeSha256": "15d79ee02c49dfb4093c1a021cf7bb136bb28f97a3b92ee06ef7c41240b70248",
+      "afterSha256": "bc90aad563a883ad4db02254ff8bbc4ad3c29f7f2307ae4b888ac5e36a5b35f0",
+      "bytes": 315624
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "beforeSha256": "4c9985ad66ed440227bf941313e01275fb6aa7f0d816bace833aa08d29015d25",
+      "afterSha256": "05aa50371957c7b34b6e4a57013dab860d8dfc2bf53217487102cc08b81b79cc",
+      "bytes": 207287
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "beforeSha256": "2f138247e15bd65b5a74792ab82e0c46bda73c6d807d1e34aee6f685a0c32ff6",
+      "afterSha256": "495512ee64581432b34fdf6a7862500d0b7be05434748490b5e98e726d62148c",
+      "bytes": 361279
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/campaign-status.json",
+      "beforeSha256": "8a379fd9858fe77878515d879d4efe03ffd48fa6e65afc864760e93b2ce285df",
+      "afterSha256": "ba4eb2373ff4206fdb0439a6942a4e605383a70a8cd643b16610dce9446077ec",
+      "bytes": 45858
+    }
+  ],
+  "historicalPreservation": "47 exact R24 records and all existing previousLatest/r1Checkpoint fields remain unchanged; contract/BASE/DoD/criteria stay frozen.",
+  "normalTerminal": "r25c-performance-terminal-independent-review.json",
+  "currentQualification": "r25c-final-qualification.json",
+  "localProductOrTestExecution": false,
+  "campaignAcceptanceGranted": false
+}

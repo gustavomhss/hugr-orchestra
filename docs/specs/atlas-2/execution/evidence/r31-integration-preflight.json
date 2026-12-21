@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r31-bounded-integration-preflight",
+  "observedAt": "2026-12-03T01:24:52Z",
+  "observedAtMeaning": "Preflight recording/completion timestamp. The referenced API responses were collected during this bounded preflight; individual request timestamps were not retained.",
+  "reviewer": "/root/atlas_perf_diagnosis",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "DESTINATION_INTEGRATION_PENDING",
+  "scope": "Read-only current PR/ref inspection and comparison with the already recorded isolated R28 integration. No broad audit or new integration execution.",
+  "refs": {
+    "dev": {
+      "ref": "dev",
+      "sha": "0d18723b77b4464705d8619dd71d2aebfa40d157",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/0d18723b77b4464705d8619dd71d2aebfa40d157",
+      "apiUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches/dev"
+    },
+    "feature": {
+      "ref": "atlas-foundation",
+      "sha": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/9d03be5b295e4b94b9617ec0dde8ff8bea92b54f"
+    },
+    "contract": {
+      "ref": "atlas-contract-r1",
+      "sha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+    },
+    "closeout": {
+      "ref": "atlas-closeout",
+      "sha": "277a2db3c2a66b94dc321f4f09a65ba69fb105a6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/277a2db3c2a66b94dc321f4f09a65ba69fb105a6"
+    }
+  },
+  "pullRequests": [
+    {
+      "number": 1783,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1783",
+      "apiUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls/1783",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": {
+        "ref": "atlas-contract-r1",
+        "sha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      "base": {
+        "ref": "dev",
+        "sha": "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+      },
+      "mergeable": true,
+      "rebaseable": true,
+      "mergeableState": "clean",
+      "apiMergeCommitSha": "b8f72fb0f8b247b1b0fe38be3453c42f3f187b4f",
+      "qualification": "API observation for the declared PR stack; not proof of final-source integration with the independently resolved current dev."
+    },
+    {
+      "number": 1784,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+      "apiUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls/1784",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": {
+        "ref": "atlas-foundation",
+        "sha": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f"
+      },
+      "base": {
+        "ref": "atlas-contract-r1",
+        "sha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      "mergeable": true,
+      "rebaseable": false,
+      "mergeableState": "clean",
+      "apiMergeCommitSha": "85e9b9b50f026ba13ebe64c79343dd4507aa081d",
+      "qualification": "API observation for the declared PR stack; not proof of final-source integration with the independently resolved current dev."
+    }
+  ],
+  "mergeabilityInterpretation": {
+    "pr1783FirstResponse": {
+      "mergeable": null,
+      "rebaseable": null,
+      "mergeableState": "unknown"
+    },
+    "pr1783SecondResponse": {
+      "mergeable": true,
+      "rebaseable": true,
+      "mergeableState": "clean"
+    },
+    "transientUnknownIsNotConflictEvidence": true,
+    "pr1783ReturnedBaseSha": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "independentlyResolvedCurrentDevSha": "0d18723b77b4464705d8619dd71d2aebfa40d157",
+    "returnedBaseShaMatchesCurrentDev": false,
+    "caveat": "PR #1783 returned the older base.sha b93b5163afa98296b3682cbdac7159d5cd2df70c while an independent branch read resolved dev to 0d18723b77b4464705d8619dd71d2aebfa40d157. PR #1784 targets atlas-contract-r1. Clean mergeability for this declared stack does not qualify integration of the final feature/closeout source with current dev.",
+    "currentFinalSourceVsDevConflictStatus": "NOT_PROBED",
+    "currentConflictClaim": "No new content conflict is asserted. This preflight performed no merge-tree or working-tree merge and did not resolve hypothetical conflicts."
+  },
+  "featureVsCurrentDev": {
+    "base": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+    "head": "0d18723b77b4464705d8619dd71d2aebfa40d157",
+    "status": "diverged",
+    "aheadBy": 33,
+    "behindBy": 76,
+    "aheadMeans": "Commits exclusive to head relative to base.",
+    "behindMeans": "Commits exclusive to base relative to head.",
+    "mergeBase": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/compare/9d03be5b295e4b94b9617ec0dde8ff8bea92b54f...0d18723b77b4464705d8619dd71d2aebfa40d157"
+  },
+  "closeoutDelta": {
+    "base": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+    "head": "277a2db3c2a66b94dc321f4f09a65ba69fb105a6",
+    "status": "ahead",
+    "aheadBy": 3,
+    "behindBy": 0,
+    "aheadMeans": "Commits exclusive to head relative to base.",
+    "behindMeans": "Commits exclusive to base relative to head.",
+    "mergeBase": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/compare/9d03be5b295e4b94b9617ec0dde8ff8bea92b54f...277a2db3c2a66b94dc321f4f09a65ba69fb105a6",
+    "files": [
+      "packages/app-shell/e2e/orchestra/atlas-event-timing.spec.ts",
+      "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+      "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "packages/app-shell/e2e/performance/atlas/atlas-new-store.fixture.ts",
+      "packages/script/test/atlas-c05-new-store.node-smoke.mjs"
+    ],
+    "scope": "Only the five listed test/helper files differ from feature 9d03be5b295e4b94b9617ec0dde8ff8bea92b54f. This does not transfer integration or product acceptance."
+  },
+  "historicalR28Integration": {
+    "record": "https://github.com/gustavomhss/hugr-orchestra/blob/9d03be5b295e4b94b9617ec0dde8ff8bea92b54f/docs/specs/atlas-2/execution/evidence/r28-recovery-checkpoint.json",
+    "commitUrl": "https://github.com/gustavomhss/hugr-orchestra/commit/5dc26004211423564f1c95012de39ca209654f6a",
+    "state": "ISOLATED_SCOPED_GATES_PASS_NOT_PROMOTED",
+    "source": "5dc26004211423564f1c95012de39ca209654f6a",
+    "tree": "b1a425bd1be82aadf80e1c994292d5b84ee4a8a8",
+    "parents": [
+      "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "d59098158cfdfaa44188fb6281691a42ebe73575"
+    ],
+    "branch": "atlas-r28-integration",
+    "gates": [
+      {
+        "kind": "canonicalClientGenerator",
+        "runId": 46910471103,
+        "passed": 1,
+        "assertions": 63,
+        "outputsCompared": 74,
+        "noGeneratedDelta": true,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46910471103"
+      },
+      {
+        "kind": "script",
+        "runId": 46910484124,
+        "passed": 28,
+        "assertions": 383,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46910484124"
+      },
+      {
+        "kind": "combinedTypes",
+        "runId": 46911719488,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46911719488"
+      },
+      {
+        "kind": "HTTP",
+        "runId": 46911729500,
+        "passed": 22,
+        "assertions": 357,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46911729500"
+      }
+    ],
+    "promotedToFeatureBranch": false,
+    "destinationMerge": false,
+    "deploy": false,
+    "destinationBaseGuards": "PENDING_AT_AUTHORIZED_LANDING",
+    "performanceQualificationTransferred": false,
+    "commitMessageReportsResolved": [
+      "Atlas inventory documentation.",
+      "Script test-plan expectations.",
+      "A single PermissionSaved export.",
+      "Merged Client output, retained provisionally in the merge commit and subsequently qualified by the canonical CI generator recorded above."
+    ],
+    "historicalResolutionLimit": "These resolutions and passing gates belong to isolated source 5dc26004211423564f1c95012de39ca209654f6a. They are not a claim of current unresolved conflicts or current destination acceptance.",
+    "devSinceIntegratedParent": {
+      "base": "d59098158cfdfaa44188fb6281691a42ebe73575",
+      "head": "0d18723b77b4464705d8619dd71d2aebfa40d157",
+      "status": "ahead",
+      "aheadBy": 15,
+      "behindBy": 0,
+      "aheadMeans": "Commits exclusive to head relative to base.",
+      "behindMeans": "Commits exclusive to base relative to head.",
+      "mergeBase": "d59098158cfdfaa44188fb6281691a42ebe73575",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/compare/d59098158cfdfaa44188fb6281691a42ebe73575...0d18723b77b4464705d8619dd71d2aebfa40d157"
+    },
+    "featureSinceIntegratedParent": {
+      "base": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "head": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+      "status": "ahead",
+      "aheadBy": 11,
+      "behindBy": 0,
+      "aheadMeans": "Commits exclusive to head relative to base.",
+      "behindMeans": "Commits exclusive to base relative to head.",
+      "mergeBase": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/compare/985cbc25c338fe754b4cf0c8fe891b91c5132237...9d03be5b295e4b94b9617ec0dde8ff8bea92b54f"
+    }
+  },
+  "remainingGate": {
+    "state": "PENDING",
+    "recordedGate": "destinationBaseGuards=PENDING_AT_AUTHORIZED_LANDING",
+    "required": "Reconcile the final accepted source and PR stack with the current destination revision; review any actual integration delta and qualify the resulting candidate, including guards against the destination base, before the authorized landing.",
+    "validationScope": "The affected checks must be bound to the resulting candidate and actual integration delta. The old isolated R28 checks do not certify the current source/destination pair.",
+    "destinationMergePerformed": false,
+    "deploymentPerformed": false,
+    "otherAcceptance": "Performance qualification and real human evaluation remain separate gates managed by the campaign; this preflight does not assess or grant them."
+  },
+  "limits": [
+    "GitHub mergeability is an API observation, not product, campaign or work-package acceptance.",
+    "The feature/current-dev comparison establishes divergence and ancestry, not whether a concrete merge would conflict.",
+    "R28 isolated gates used feature 985cbc25c338fe754b4cf0c8fe891b91c5132237 and dev d59098158cfdfaa44188fb6281691a42ebe73575. Both sides advanced afterward.",
+    "No current merged candidate was created, compiled, tested or inspected by this preflight.",
+    "No old stores were searched and no app or server was restarted.",
+    "No merge, branch/ref mutation, conflict resolution or deployment was performed."
+  ]
+}

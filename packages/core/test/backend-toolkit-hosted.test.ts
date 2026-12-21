@@ -207,8 +207,8 @@ posix("a runtime that cannot be fetched blocks every engine on it with runtime-<
     expect(yield* reason("orval")).toBe("toolkit-not-ready:failed:orval:runtime-download:404")
     const [state] = yield* BackendToolkit.status("openapi-generator").pipe(scoped)
     expect(state).toMatchObject({ engine: "openapi-generator", status: "failed", cause: "runtime-download:404" })
-    expect(yield* BackendToolkit.prepare("$BACKEND_TOOLKIT_BIN/orval --version").pipe(scoped)).toEqual({
-      env: { BACKEND_TOOLKIT_BIN: path.join(f.root, "bin") },
+    expect(yield* BackendToolkit.prepare("$BACKEND_TOOLKIT_BIN/orval --version", { PATH: "caller-path" }).pipe(scoped)).toEqual({
+      env: { BACKEND_TOOLKIT_BIN: path.join(f.root, "bin"), PATH: `${path.join(f.root, "bin")}${path.delimiter}caller-path` },
       blocked: "toolkit-not-ready:failed:orval:runtime-download:404",
     })
     // The runtime failure is remembered for both engines inside the retry window.
@@ -221,8 +221,8 @@ posix("prepare makes a hosted engine and its runtime ready before the command ru
     const f = yield* fixture
     const scoped = within(f.root, f.manifest([f.engine("openapi-generator", "java", f.jar, ["-jar", "{install}/fake.jar"])]), f.runtimes())
     const target = host()
-    expect(yield* BackendToolkit.prepare("$BACKEND_TOOLKIT_BIN/openapi-generator generate -i api.yaml").pipe(scoped)).toEqual({
-      env: { BACKEND_TOOLKIT_BIN: path.join(f.root, "bin") },
+    expect(yield* BackendToolkit.prepare("$BACKEND_TOOLKIT_BIN/openapi-generator generate -i api.yaml", { PATH: "caller-path" }).pipe(scoped)).toEqual({
+      env: { BACKEND_TOOLKIT_BIN: path.join(f.root, "bin"), PATH: `${path.join(f.root, "bin")}${path.delimiter}caller-path` },
     })
     expect(yield* exists(path.join(f.root, "runtimes", "java", `${VERSION}-${target}`, ".complete"))).toBe(true)
     expect(yield* exists(path.join(f.root, "engines", "openapi-generator", `${VERSION}-${target}`, ".complete"))).toBe(true)

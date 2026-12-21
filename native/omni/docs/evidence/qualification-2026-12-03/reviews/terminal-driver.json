@@ -1,0 +1,92 @@
+{
+  "schema": "hugr-omni-static-review-v1",
+  "date": "2026-12-03",
+  "review": "Independent static agent review, followed by lead integration review",
+  "scope": "Private Rust and TypeScript QA terminal drivers; no product API or protocol changes",
+  "decision": "ACCEPTED_FOR_LINUX_CI",
+  "p0": 0,
+  "p1": 0,
+  "runtimeVerification": "NOT_RUN at review; actual GitHub Actions results must qualify the committed candidate",
+  "localProductOrTestExecution": false,
+  "files": [
+    {
+      "path": "native/omni/qa/node/arm.mjs",
+      "bytes": 10163,
+      "lines": 302,
+      "sha256": "a5320a62e85deaa171a50e89157f12dbea852e4c8f4b6dad48e353012144b2d6"
+    },
+    {
+      "path": "native/omni/qa/node/terminal-stream.mjs",
+      "bytes": 3407,
+      "lines": 109,
+      "sha256": "d6d3e4fe1114b388c33c3b5cb3e69234780d1c866d07fe48950fd3db10ff6b8c"
+    },
+    {
+      "path": "native/omni/qa/node/terminal.mjs",
+      "bytes": 5150,
+      "lines": 127,
+      "sha256": "3b3ea859dda613107917b0a0cf99370dc6138f98f613c21aa539f888d80174fe"
+    },
+    {
+      "path": "native/omni/qa/node/terminal.test.mjs",
+      "bytes": 11285,
+      "lines": 273,
+      "sha256": "f7b58db20a1c48cef89d25452dd0ae3f6f9189759209fd3490123426c75ec05e"
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm.rs",
+      "bytes": 11009,
+      "lines": 377,
+      "sha256": "faf6b910150ddbc1726380ed8e7c454182fb679436235adbd4d70fe3cbed74cc"
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm/terminal.rs",
+      "bytes": 9881,
+      "lines": 267,
+      "sha256": "da54004b9ea5a9fe564d33df4bf1efd2baac8ee76df55228de6832924986c23b"
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm/terminal/pump.rs",
+      "bytes": 4228,
+      "lines": 136,
+      "sha256": "8be4d4746fb9e49b9d898177e8a2db5f2e8f7120b3bc8a7e5df0365fa4418821"
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm/terminal/pump/tests.rs",
+      "bytes": 7959,
+      "lines": 191,
+      "sha256": "de7f3c5f983546208d1633d61b0529edca09caa0ebc21039f3544280c0dbdf09"
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm/terminal/tests.rs",
+      "bytes": 5812,
+      "lines": 147,
+      "sha256": "db5b0c3412eb226b1d042c47af4bd3527d0323bd13bb454e8accb0e6a9e6f1c6"
+    }
+  ],
+  "controlsPlanned": {
+    "rust": 15,
+    "javascript": 21
+  },
+  "checked": [
+    "Actual r13 transcript replay and exact six cursor positions under fragmented reads",
+    "Cursor-only state; unknown width or controls never fabricate replies; explicit lost output fails immediately",
+    "Bounded incremental control sequences, string terminators and CAN/SUB; no queries accepted inside strings",
+    "Pending-wrap erase is conservatively unknown; unsaved restore and nondecimal cursor parameters are refused",
+    "One output reader; one original command operation; no command or response retry",
+    "An operation already settled wins before chunk acquisition; an acquired chunk finishes processing before the next operation race",
+    "Absolute existing expect/wait deadlines; command writes retain the existing outer workload bound",
+    "Root exit remains sufficient without EOF; EOF alone does not resolve the root wait",
+    "Pipe and runPty soak paths, Seen markers, frozen shell commands and thresholds preserved",
+    "All changed QA code files below400 lines; no dependencies added"
+  ],
+  "evidenceAudit": {
+    "head": "93e4c37fc05ca8456621738da76099919b83ebd5",
+    "originalCopies": 268,
+    "artifactCopies": 266,
+    "decodedJobLogs": 2,
+    "archives": 5,
+    "archiveOnlyTraces": 4,
+    "verdict": "Hashes and byte-preserving original copies verified; r13 remains FAIL, K4 and channel unit control NOT_RUN, diagnostics qualifying:false"
+  }
+}

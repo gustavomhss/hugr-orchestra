@@ -25,6 +25,11 @@ export default function EnvPage(props: ChapterPageProps) {
     dialog: "" as "" | "edit" | "view" | "remove",
     draft: blank(),
   })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("search", "")
+    searchInput?.focus()
+  }
   const entries = createMemo(() => envEntries(state.lines))
   const rows = createMemo(() => {
     const query = state.search.trim().toLowerCase()
@@ -184,6 +189,7 @@ export default function EnvPage(props: ChapterPageProps) {
         />
         <div class="mx-toolbar">
           <input
+            ref={searchInput}
             class="mx-search"
             placeholder={language.t("orchestra.env.search")}
             aria-label={language.t("orchestra.env.search")}
@@ -192,6 +198,11 @@ export default function EnvPage(props: ChapterPageProps) {
             autocomplete="off"
             onInput={(event) => setState("search", event.currentTarget.value)}
           />
+          <Show when={state.search}>
+            <button type="button" class="mx-btn env-clear-search" onClick={clearSearch}>
+              {language.t("common.clear")}
+            </button>
+          </Show>
           <MxBadge>
             <bdi>{profile()}</bdi>
           </MxBadge>
@@ -245,7 +256,7 @@ export default function EnvPage(props: ChapterPageProps) {
           when={rows().length}
           fallback={
             <Show when={!state.loading}>
-              <div class="mx-empty">
+              <div class="mx-empty" role="status">
                 <Show when={entries().rows.length} fallback={<strong>{language.t("orchestra.env.empty")}</strong>}>
                   {language.t("orchestra.env.noMatch")}
                 </Show>
@@ -254,13 +265,13 @@ export default function EnvPage(props: ChapterPageProps) {
             </Show>
           }
         >
-          <div class="mx-table">
+          <div class="mx-table env-table">
             <For each={rows()}>
               {(row) => (
                 <div class="mx-row env-row" data-env-key={row.assignment.key}>
                   <div class="mx-grow">
                     <strong>
-                      <code dir="ltr">{row.assignment.key}</code>
+                      <code dir="ltr" title={row.assignment.key}>{row.assignment.key}</code>
                     </strong>
                     <small>
                       <code dir="ltr">
@@ -393,7 +404,7 @@ export default function EnvPage(props: ChapterPageProps) {
                     </label>
                   </Show>
                   <Show when={state.dialog === "view"}>
-                    <pre class="mx-log env-file" dir="ltr">
+                    <pre class="mx-log env-file" dir="ltr" tabindex="0">
                       {state.lines
                         .map((line) =>
                           line.assignment

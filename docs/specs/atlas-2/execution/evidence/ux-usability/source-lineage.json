@@ -1,0 +1,128 @@
+{
+  "initialSource": "02b894b825caf5f962f161528f79fc1a3831744a",
+  "finalSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+  "finalTree": "74c2b38dafe46fe0966239018a8ab0fa9acb71ab",
+  "correction": {
+    "files": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+        "sha": "6c9a67b21bcdd66f9236224c4b3274f8e4ba0872",
+        "additions": 0,
+        "deletions": 1,
+        "patch": "@@ -1180,7 +1180,6 @@\n   .atw-layout.is-preparing > .atw-inspector {\n     margin-block-start: var(--atw-compact-padding);\n   }\n-  .atw-layout.is-preparing .atw-panel-body { max-block-size: none; }\n   .atw-investigation-bar {\n     gap: 8px 12px;\n     min-block-size: 60px;"
+      }
+    ],
+    "commits": 1
+  },
+  "initialSnapshots": [
+    {
+      "lane": "ui",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "snapshot": "bb2c6112d7873fb9339add09141c3a9f8b1c956a",
+      "status": "ahead",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "9cda7fa0d47e15de690ddc5ca44ae220adb3c166"
+        }
+      ]
+    },
+    {
+      "lane": "native",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "snapshot": "4e6f1b0bfd1ebe40089313285aa8e4c92a62ab73",
+      "status": "ahead",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "236c385348d259c86da3ef89007fbd65f0a08feb"
+        }
+      ]
+    },
+    {
+      "lane": "types",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "snapshot": "5b080d33933e366c9862fbb596eac2d63caeb261",
+      "status": "ahead",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "55b183056d7f9f481fb492faf49fad43d6a6aeff"
+        }
+      ]
+    },
+    {
+      "lane": "palette",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "snapshot": "f86e6a5667a7a104660be6ca875cb185cc0f001c",
+      "status": "ahead",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "3750e8a68fb37516966f47fcf0ccc3781853db6d"
+        }
+      ]
+    }
+  ],
+  "finalSnapshots": [
+    {
+      "lane": "ui",
+      "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "snapshot": "a513d6712b5e912aeffdb18e7f50bcb91c9e6e95",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "sha": "9cda7fa0d47e15de690ddc5ca44ae220adb3c166",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "lane": "palette",
+      "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "snapshot": "ea96168811767207305bdea347691afaf01f6852",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "sha": "3750e8a68fb37516966f47fcf0ccc3781853db6d",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "lane": "palette-generation",
+      "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "snapshot": "10a6bfd6b007705ac7971e8035088e82679ff5ec",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        {
+          "path": ".ci-run.json",
+          "sha": "e37e1313ccb9172c27236157da4307576f606d46",
+          "status": "added"
+        },
+        {
+          "path": "packages/app-shell/test-browser/atlas-usability-palettes.test.ts",
+          "sha": "40ddab42333449d6d472057774d060ffcda3f98e",
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

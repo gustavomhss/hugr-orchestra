@@ -29,6 +29,8 @@ export interface DecideInput {
   readonly reason: string
   readonly by: string
   readonly at: string
+  /** Optional for legacy CLI compatibility; workspace decisions bind their reviewed fact explicitly. */
+  readonly expectedHash?: string
 }
 
 export type DecideResult =
@@ -53,7 +55,8 @@ export function decideProposal(
   factOf: (nodeKey: string) => CurrentFact | undefined = (nodeKey) => currentFactOf(repoPath, nodeKey),
 ): DecideResult {
   const reason = input.reason.trim()
-  if (reason.length === 0) return { ok: false, refusal: "invalid", reason: "decide requires a reason after the verdict" }
+  if (reason.length === 0)
+    return { ok: false, refusal: "invalid", reason: "decide requires a reason after the verdict" }
   const read = foldReviewLog(repoPath)
   if ("refusal" in read) return read
   const open = read.fold.openProposals
@@ -69,6 +72,13 @@ export function decideProposal(
       reason: `decide: no open proposal matches '${input.proposalId}' — \`atlas proposals\` lists the open ones (a decided proposal is closed)`,
     }
   }
+  // The proposal names a stable node, whose current fact can change while a review is open. Both decisions
+  // must apply to the observed bytes when supplied, before any emit or decision-log write. Legacy calls without
+  // the precondition retain their existing "decide the current fact" behavior.
+  const current =
+    input.verdict === "ratified" || input.expectedHash !== undefined ? factOf(proposal.nodeKey) : undefined
+  if (input.expectedHash !== undefined && (!input.expectedHash || current?.node.contentHash !== input.expectedHash))
+    return { ok: false, refusal: "governed", reason: "reviewed-fact-changed" }
   const decided = (verdict: "ratified" | "rejected") =>
     appendReview(repoPath, {
       kind: "decision",
@@ -79,7 +89,6 @@ export function decideProposal(
       by: input.by,
     }) as ReviewOf<"decision">
   if (input.verdict === "rejected") return { ok: true, proposal, decision: decided("rejected") }
-  const current = factOf(proposal.nodeKey)
   if (current === undefined || isRetired(current.fact)) {
     return {
       ok: false,
@@ -104,6 +113,7 @@ export function decideProposal(
 export function emitOutcomeOf(v: Verdict): EmitOutcome {
   const data = v.data as { readonly emitted?: unknown; readonly id?: unknown; readonly rejected?: unknown } | undefined
   if (data?.emitted === true) return typeof data.id === "string" ? { emitted: true, id: data.id } : { emitted: true }
-  const rejected = typeof data?.rejected === "string" ? data.rejected : (v.rejected ?? "the emit door refused without a reason")
+  const rejected =
+    typeof data?.rejected === "string" ? data.rejected : (v.rejected ?? "the emit door refused without a reason")
   return { emitted: false, rejected }
 }

@@ -8,7 +8,7 @@
 // Usage: bun run script/explicit-exports.ts <alias> [--write|--check|--count|--verify-resolution <baseRef>]
 import { writeFileSync } from "node:fs"
 import path from "node:path"
-import { exportsObject, isTestFile, loadWorkspace, resolveExport, type Member, type Workspace } from "./module-architecture"
+import { exportsObject, fullSourceExports, loadWorkspace, resolveExport, type Member, type Workspace } from "./module-architecture"
 
 if (import.meta.main) {
   const root = path.resolve(import.meta.dir, "..")
@@ -48,7 +48,10 @@ export function explicitExports(workspace: Workspace, alias: string) {
     return hit && code.has(hit.key) && tracked.has(path.posix.join(member.path, hit.target)) ? hit : undefined
   }
   const demanded = literals(workspace, member).filter((subpath) => reaches(subpath))
-  const full = member.spec.exportsPolicy !== "full" ? [] : [...code].flatMap((key) => inverse(workspace, member.path, key, before[key]))
+  const full = (() => {
+    try { return fullSourceExports(workspace, member).map((entry) => entry.key) }
+    catch (error) { return fail(error instanceof Error ? error.message : String(error)) }
+  })()
   const derived = [...new Set([...demanded, ...full.filter((subpath) => reaches(subpath))])].filter((key) => !(key in old)).sort()
   const next = Object.fromEntries([
     ...Object.entries(old).filter(([key]) => !code.has(key)),
@@ -76,19 +79,6 @@ export function literals(workspace: Workspace, member: Member) {
     .filter((literal) => literal.length > 2 && literal[0] === literal[literal.length - 1])
     .map((literal) => `./${literal.slice(name.length + 2, -1)}`)
   return [...new Set([...found, ...(member.spec.entries ?? []).map((entry) => `./${entry}`)])]
-}
-
-function inverse(workspace: Workspace, packagePath: string, key: string, value: unknown) {
-  // A NUL placeholder for the wildcard shows where the matched text lands in the target.
-  const target = resolveExport({ [key]: value }, key.replace("*", "\0"))?.target
-  if (!target) return []
-  const head = target.slice(0, target.indexOf("\0"))
-  const tail = target.slice(target.indexOf("\0") + 1)
-  const prefix = path.posix.join(packagePath, head)
-  const star = key.indexOf("*")
-  return workspace.files
-    .filter((file) => file.startsWith(prefix) && file.endsWith(tail) && !file.endsWith(".d.ts") && !isTestFile(file.slice(packagePath.length + 1)))
-    .map((file) => `${key.slice(0, star)}${file.slice(prefix.length, file.length - tail.length)}${key.slice(star + 1)}`)
 }
 
 function verify(workspace: Workspace, alias: string, baseRef: string): never {

@@ -5,7 +5,6 @@ import { Effect, Layer, Schema } from "effect"
 import path from "path"
 import { makeLocationNode } from "../effect/app-node"
 import { FileSystem } from "../filesystem"
-import { FSUtil } from "../fs-util"
 import { Location } from "../location"
 import { LocationMutation } from "../location-mutation"
 import { PermissionV2 } from "../permission"
@@ -54,7 +53,6 @@ export const toModelOutput = (output: ModelOutput) => {
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     const tools = yield* Tools.Service
-    const fs = yield* FSUtil.Service
     const ripgrep = yield* Ripgrep.Service
     const location = yield* Location.Service
     const permission = yield* PermissionV2.Service
@@ -83,7 +81,9 @@ const layer = Layer.effectDiscard(
           execute: (input, context) =>
             Effect.gen(function* () {
               // Same boundary as read: a search root outside the Location needs external_directory approval first.
-              const external = (yield* mutation.resolve({ path: input.path ?? ".", kind: "directory" })).externalDirectory
+              const requestedPath = input.path ?? "."
+              const approved = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
+              const external = approved.externalDirectory
               if (external)
                 yield* permission.assert({
                   ...LocationMutation.externalDirectoryPermission(external),
@@ -105,13 +105,19 @@ const layer = Layer.effectDiscard(
                 agent: context.agent,
                 source: { type: "tool", messageID: context.assistantMessageID, callID: context.toolCallID },
               })
-              const target = path.resolve(location.directory, input.path ?? ".")
-              const info = yield* fs.stat(target).pipe(Effect.catch(() => Effect.succeed(undefined)))
+              // Consent can outlive a path alias or its filesystem identity. Refuse a changed target
+              // before handing a canonical path to the native search process.
+              const current = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
+              if (!LocationMutation.sameTarget(approved, current))
+                return yield* new ToolFailure({ message: "Search root changed during approval; repeat the search." })
+              const requested = path.resolve(location.directory, requestedPath)
+              const type = current.identity?.type
+              const target = current.canonical
               return yield* ripgrep
                 .grep({
-                  cwd: info?.type === "Directory" ? target : path.dirname(target),
+                  cwd: type === "Directory" ? target : path.dirname(target),
                   pattern: input.pattern,
-                  file: info?.type === "File" ? path.basename(target) : undefined,
+                  file: type === "File" ? path.basename(target) : undefined,
                   include: input.include,
                   limit: input.limit ?? Number.MAX_SAFE_INTEGER,
                 })
@@ -125,10 +131,8 @@ const layer = Layer.effectDiscard(
                           path: RelativePath.make(
                             path.relative(
                               location.directory,
-                              path.resolve(
-                                info?.type === "Directory" ? target : path.dirname(target),
-                                match.entry.path,
-                              ),
+                              type === "File" ? requested
+                                : path.resolve(type === "Directory" ? requested : path.dirname(requested), match.entry.path),
                             ),
                           ),
                         }),
@@ -140,7 +144,7 @@ const layer = Layer.effectDiscard(
               // Ripgrep's reason (missing, still downloading, an invalid pattern) is the actionable part.
               Effect.mapError(
                 (error) =>
-                  new ToolFailure({
+                  error instanceof ToolFailure ? error : new ToolFailure({
                     message:
                       error instanceof Ripgrep.Error || error instanceof Ripgrep.InvalidPatternError
                         ? `Unable to grep for ${input.pattern}: ${error.message}`
@@ -157,5 +161,5 @@ const layer = Layer.effectDiscard(
 export const node = makeLocationNode({
   name: "tool/grep",
   layer,
-  deps: [ToolRegistry.node, FSUtil.node, Ripgrep.node, Location.node, LocationMutation.node, PermissionV2.node],
+  deps: [ToolRegistry.node, Ripgrep.node, Location.node, LocationMutation.node, PermissionV2.node],
 })

@@ -18,7 +18,7 @@ import { Location } from "../location"
 import { ModelV2 } from "../model"
 import { PermissionV2 } from "../permission"
 import { Project } from "../project"
-import { ProviderV2 } from "../provider"
+import type { ProviderV2 } from "../provider"
 import { ProjectCopy } from "../project/copy"
 import { AbsolutePath } from "../schema"
 import { SessionV2 } from "../session"
@@ -32,6 +32,8 @@ import { SessionSchema } from "../session/schema"
 import { SessionStore } from "../session/store"
 import { SessionSubagentModels } from "../session/subagent-models"
 import { ToolRegistry } from "./registry"
+import { ReadReferences } from "./read-references"
+import { ReadSharing } from "./read-sharing"
 import { TaskBackground } from "./task-background"
 import { TaskGovernance } from "./task-governance"
 import { ToolText } from "./text"
@@ -87,6 +89,7 @@ const layer = Layer.effectDiscard(
     const permission = yield* PermissionV2.Service
     const sessions = yield* SessionV2.Service
     const store = yield* SessionStore.Service
+    const readReferences = yield* ReadReferences.Service
     const execution = yield* SessionExecution.Service
     const events = yield* EventV2.Service
     const policy = yield* SessionSubagentModels.Service
@@ -95,7 +98,12 @@ const layer = Layer.effectDiscard(
     const background = yield* TaskBackground.Service
     const projects = yield* Project.Service
     const copies = yield* ProjectCopy.Service
-    const engineOf = ExecutionHost.engineOf(agents, store)
+    const hosts = yield* ExecutionHost.Service
+    const engineOf = ExecutionHost.engineOf(agents, store, hosts)
+    const targetEngine = Effect.fnUntraced(function* (target: AgentV2.Info, parent: SessionSchema.Info) {
+      if (target.engine) return target.engine === "orchestra" ? undefined : target.engine
+      return yield* engineOf(parent).pipe(Effect.mapError((error) => new ToolFailure({ message: error.message })))
+    })
     // Governance fields are recorded with the call, so the recorded input decodes with this same schema.
     const taskInput = Schema.Struct({ ...Input.fields, ...governance.input })
     const decodeCalled = Schema.decodeUnknownOption(taskInput)
@@ -133,15 +141,15 @@ const layer = Layer.effectDiscard(
           const existing = yield* store.get(childID)
           if (input.task_id && !existing)
             return yield* new ToolFailure({ message: `Task child not found: ${input.task_id}` })
-          // As the runner decides: a seat that names no engine runs a Claude model on its lead's execution host.
-          const hosted = target.engine
-            ? target.engine !== "orchestra"
-            : (yield* engineOf(parent).pipe(Effect.mapError((error) => new ToolFailure({ message: error.message })))) !== undefined
-          const model = yield* resolveModel(catalog, policy, context, target, input.model, existing, hosted)
+          const engine = yield* targetEngine(target, parent)
+          const provider = ExecutionHost.providerFor(engine, hosts)
+          const model = yield* resolveModel(catalog, policy, context, target, input.model, existing, provider)
           const revalidateTarget = Effect.fnUntraced(function* (child: SessionSchema.Info | undefined) {
             const current = yield* requireTarget(agents, input.subagent_type)
-            const selected = yield* resolveModel(catalog, policy, context, current, input.model, child, hosted)
-            if (!sameModel(selected, model))
+            const currentParent = yield* requireParent(store, location, context, decodeCalled, called)
+            const currentEngine = yield* targetEngine(current, currentParent)
+            const selected = yield* resolveModel(catalog, policy, context, current, input.model, child, ExecutionHost.providerFor(currentEngine, hosts))
+            if (currentEngine !== engine || !sameModel(selected, model))
               return yield* new ToolFailure({ message: `Task target model changed after authorization: ${target.id}` })
           })
           if (existing) {
@@ -205,13 +213,32 @@ const layer = Layer.effectDiscard(
             const brief = yield* database.db.transaction((tx) => BoardThread.taskBrief(tx, {
               id: `bno_${promptID}`, sessionID: child.id, body: input.prompt,
             }), { behavior: "immediate" }).pipe(Effect.orDie)
-            const admitted = yield* sessions.prompt({
+            const promptInput = {
               id: promptID,
               sessionID: child.id,
               prompt: admission.prompt ?? { text: input.prompt },
               delivery: recordedInput?.delivery ?? "queue",
-              resume: false,
-            })
+              resume: false as const,
+            }
+            const admitted = yield* (ReadSharing.mentionsReference(promptInput.prompt.text)
+              ? Effect.gen(function* () {
+                  const handoff = ReadReferences.invocation({ sessionID: parent.id, callID: context.toolCallID }, "prompt-admission")
+                  const transfer = (text: string) => ReadSharing.transfer({
+                    references: readReferences, sessions: store, location, from: parent.id, to: child.id, text,
+                  }).pipe(Effect.provideService(ReadReferences.CurrentInvocation, handoff), Effect.asVoid)
+                  let staged = false
+                  // Register pending evidence inside the projection transaction. A listener can use the ref once this
+                  // call acknowledges the SQL commit, so observer delivery must not block that acknowledgement.
+                  return yield* EventV2.deferNotifications(sessions.prompt(promptInput, {
+                    beforeCommit: transfer(promptInput.prompt.text).pipe(Effect.tap(() => Effect.sync(() => { staged = true }))),
+                    afterCommit: (stored) => Effect.gen(function* () {
+                      // Exact retries can reconcile an existing input without the new-admission callback.
+                      if (!staged) yield* transfer(stored.prompt.text)
+                      yield* readReferences.finish(handoff, true)
+                    }),
+                  })).pipe(Effect.ensuring(readReferences.finish(handoff, false)))
+                })
+              : sessions.prompt(promptInput))
             const previous =
               admitted.promotedSeq === undefined
                 ? undefined
@@ -270,6 +297,10 @@ const layer = Layer.effectDiscard(
             if (reply.agent !== target.id)
               return yield* new ToolFailure({ message: `Task ${child.id} reply agent differs from the recorded child` })
             const settled = yield* governance.settle({ child, reply, admission, context })
+            yield* ReadSharing.transfer({
+              references: readReferences, sessions: store, location,
+              from: child.id, to: parent.id, text: settled.text,
+            })
             if (brief)
               yield* BoardThread.write(database.db, { id: `bno_${promptID}_r`, issue: brief.issue, kind: settled.blocked ? "question" : "return", author: target.id, body: settled.text, attempt: brief.attempt, sessionID: child.id }).pipe(Effect.orDie)
             return {
@@ -310,6 +341,7 @@ export const node: LayerNode.Node<never, never, typeof Node.tags.values.location
   layer,
   deps: [
     ToolRegistry.node,
+    ReadReferences.node,
     Location.node,
     AgentV2.node,
     Catalog.node,
@@ -317,6 +349,7 @@ export const node: LayerNode.Node<never, never, typeof Node.tags.values.location
     PermissionV2.node,
     globalSessions,
     SessionStore.node,
+    ExecutionHost.node,
     captureGlobal(SessionExecution.Service),
     EventV2.node,
     SessionSubagentModels.node,
@@ -354,24 +387,28 @@ const resolveModel = Effect.fn("TaskTool.resolveModel")(function* (
   target: AgentV2.Info,
   explicit: string | undefined,
   child: SessionSchema.Info | undefined,
-  hosted: boolean,
+  hostedProvider: ProviderV2.ID | undefined,
 ) {
   if (explicit !== undefined && (explicit.indexOf("/") <= 0 || explicit.endsWith("/")))
     return yield* new ToolFailure({ message: `Invalid task model identity: ${explicit}` })
   const parsed = explicit === undefined ? undefined : ModelV2.parse(explicit)
   const named = parsed ? { providerID: parsed.providerID, id: parsed.modelID } : target.model
   const listed = yield* catalog.model.available()
-  // An execution host holds its own sign-in, so a hosted child's Anthropic models need no API connection.
-  const anthropic = hosted ? yield* catalog.provider.get(ProviderV2.ID.anthropic) : undefined
-  const signedIn = anthropic && !anthropic.disabled
+  // A host holds its own sign-in; only its declared provider gets subscription-backed candidates.
+  const provider = hostedProvider ? yield* catalog.provider.get(hostedProvider) : undefined
+  const hosted = provider && !provider.disabled
     ? (yield* catalog.model.all()).filter(
         (model) =>
-          model.providerID === ProviderV2.ID.anthropic &&
+          model.providerID === hostedProvider &&
           model.enabled &&
           !listed.some((item) => item.providerID === model.providerID && item.id === model.id),
       )
     : []
-  const available = [...listed, ...signedIn].filter(SessionRunnerModel.supported)
+  // An explicit hosted seat cannot silently switch to a different provider's native API.
+  const explicitHost = target.engine !== undefined && target.engine !== "orchestra"
+  const available = [...listed, ...hosted].filter(
+    (model) => (!explicitHost || model.providerID === hostedProvider) && SessionRunnerModel.supported(model),
+  )
   const ceilings = yield* policy.forChild(context.sessionID)
   const candidate = child?.model ?? named
   if (child && !child.model)
@@ -416,9 +453,6 @@ const sameModel = (left: ModelV2.Ref | undefined, right: ModelV2.Ref | undefined
   left?.id === right?.id &&
   left?.variant === right?.variant
 
-const samePlacement = (session: SessionSchema.Info, location: Location.Info) =>
-  session.location.directory === location.directory && session.location.workspaceID === location.workspaceID
-
 const requireParent = Effect.fn("TaskTool.requireParent")(function* (
   store: SessionStore.Interface,
   location: Location.Interface,
@@ -428,7 +462,7 @@ const requireParent = Effect.fn("TaskTool.requireParent")(function* (
 ) {
   const parent = yield* store.get(context.sessionID)
   if (!parent) return yield* new ToolFailure({ message: `Task parent not found: ${context.sessionID}` })
-  if (!samePlacement(parent, location))
+  if (!SessionStore.matchesLocation(parent, location))
     return yield* new ToolFailure({ message: `Task parent placement mismatch: ${parent.id}` })
   const recorded = yield* store.message(context.assistantMessageID)
   if (
@@ -548,7 +582,7 @@ function requireChild(
   agent: AgentV2.ID,
   model: ModelV2.Ref,
 ) {
-  if (child.parentID !== context.sessionID || child.agent !== agent || !samePlacement(child, location))
+  if (child.parentID !== context.sessionID || child.agent !== agent || !SessionStore.matchesLocation(child, location))
     return new ToolFailure({
       message: `Task child parent, agent, or placement mismatch: ${child.id} runs in ${child.location.directory}; resume it with that directory`,
     })

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the application's ordinary shell commands, without importing a login or interactive profile.
+exec /bin/bash --noprofile --norc "$@"

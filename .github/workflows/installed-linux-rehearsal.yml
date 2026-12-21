@@ -1,0 +1,221 @@
+name: installed-linux-rehearsal
+
+# Explicit opt-in only. This workflow is never a release producer or a promotion gate.
+on:
+  workflow_dispatch:
+    inputs:
+      live_provider:
+        description: Authorize one synthetic Desktop task with up to three OpenRouter free model requests
+        type: boolean
+        default: false
+      expected_sha:
+        description: Exact reviewed commit required for the live task
+        type: string
+        default: ""
+  push:
+    branches: [rehearsal-linux]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installed-linux-rehearsal-${{ github.sha }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ORCHESTRA_RELEASE_VERSION: "0.0.0"
+  ORCHESTRA_RELEASE_SOURCE: ${{ github.sha }}
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      tree: ${{ steps.checkout.outputs.tree }}
+      catalog: ${{ steps.models.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - id: checkout
+        env:
+          LIVE: ${{ inputs.live_provider == true }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$LIVE" == true ]]; then
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$GITHUB_REPOSITORY" = gustavomhss/hugr-orchestra
+            test "$GITHUB_REF_TYPE" = branch
+            test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          fi
+          echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - uses: ./.github/actions/models-snapshot
+        id: models
+        with:
+          version: ${{ env.ORCHESTRA_RELEASE_VERSION }}
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+        with:
+          tool: cargo-zigbuild
+      - name: Build portable GNU Omni for the CLI and Desktop
+        working-directory: native/omni
+        env:
+          HUGR_PROOF_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/omni-artifacts"
+          rustup toolchain install --no-self-update
+          rustup target add x86_64-unknown-linux-musl
+          node scripts/build-artifacts.mjs linux-x64-gnu --out "$dir"
+          cp "$dir"/linux-x64-gnu/{hugr_omni.node,hugr-omni-supervisor} "$dir/"
+          echo "OMNI_ARTIFACTS=$dir" >> "$GITHUB_ENV"
+          echo "HUGR_OMNI_ADDON=$dir/hugr_omni.node" >> "$GITHUB_ENV"
+          echo "HUGR_OMNI_SUPERVISOR=$dir/hugr-omni-supervisor" >> "$GITHUB_ENV"
+      - name: Build only the unsigned production-channel DEB
+        working-directory: apps/desktop
+        env:
+          ORCHESTRA_RELEASE_BUILD: "1"
+          MODELS_DEV_API_JSON: ${{ runner.temp }}/models-dev/models-api.json
+          MODELS_DEV_API_SHA256: ${{ steps.models.outputs.sha256 }}
+          SIGN: "false"
+          ORCHESTRA_CHANNEL: prod
+          ORCHESTRA_VERSION: ${{ env.ORCHESTRA_RELEASE_VERSION }}
+          ORCHESTRA_MAC_SIGNED: "false"
+          ORCHESTRA_DESKTOP_UNSIGNED: "1"
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=no)"
+          bun scripts/prepare.ts
+          ORCHESTRA_FAST_BUILD=1 bun x electron-vite build
+          bun x electron-builder --linux deb --publish never --config electron-builder.config.ts
+      - name: Verify both packaged Omni copies and freeze the DEB checksum
+        working-directory: apps/desktop/dist
+        run: |
+          set -euo pipefail
+          deb=orchestra-desktop-linux-amd64.deb
+          dpkg-deb -x "$deb" "$RUNNER_TEMP/extracted"
+          resources="$RUNNER_TEMP/extracted/opt/HuGR Orchestra/resources"
+          for folder in "$resources/omni" "$resources/cli/omni-linux-x64-baseline"; do
+            cmp "$HUGR_OMNI_ADDON" "$folder/hugr_omni.node"
+            cmp "$HUGR_OMNI_SUPERVISOR" "$folder/hugr-omni-supervisor"
+            test -x "$folder/hugr-omni-supervisor"
+          done
+          sha256sum "$deb" > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-linux-x64
+          path: apps/desktop/dist/orchestra-desktop-linux-amd64.deb
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-desktop-feed
+          path: apps/desktop/dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 3
+
+  observe:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      ORCHESTRA_RELEASE_TREE: ${{ needs.build.outputs.tree }}
+      ORCHESTRA_RELEASE_RUN: ${{ github.run_id }}
+      ORCHESTRA_RELEASE_ATTEMPT: ${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      # Start the isolated relay before installing any project dependencies. The
+      # observer never inherits the credential and only receives a local URL.
+      # The relay reconstructs only the synthetic task, two tool schemas and
+      # validated results. No repository, profile, native prompt, local path,
+      # session ID or dynamic tool metadata is forwarded to OpenRouter.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: inputs.live_provider == true
+        with:
+          node-version: "24.15.0"
+      - name: Start the bounded free model relay
+        id: relay
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.live_provider == true &&
+          github.repository == 'gustavomhss/hugr-orchestra' && github.ref_type == 'branch' &&
+          inputs.expected_sha == github.sha && github.run_attempt == '1'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set +x
+          set -euo pipefail
+          credential="${OPENROUTER_API_KEY:?Missing OpenRouter credential}"
+          unset OPENROUTER_API_KEY
+          ulimit -c 0
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          relay=$(mktemp -d /tmp/installed-relay.XXXXXXXX)
+          for file in live-contract.ts live-relay.ts; do
+            git show "$GITHUB_SHA:apps/desktop/test/installed-release/$file" > "$relay/$file"
+          done
+          chmod 755 "$relay"
+          chmod 444 "$relay"/*.ts
+          cd "$relay"
+          umask 077
+          printf '%s' "$credential" | sudo -n -u nobody -- /usr/bin/env -i \
+            /usr/bin/timeout 1200 "$(command -v node)" live-relay.ts > endpoint 2>/dev/null &
+          unset credential
+          for attempt in {1..50}; do
+            if [[ -s endpoint ]]; then break; fi
+            sleep 0.1
+          done
+          read -r endpoint < endpoint
+          rm endpoint
+          [[ "$endpoint" =~ ^http://127[.]0[.]0[.]1:[1-9][0-9]{0,4}/[a-f0-9-]{36}$ ]]
+          echo "endpoint=$endpoint" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: desktop-linux-x64
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - uses: ./.github/actions/installed-linux-journey
+        with:
+          relay: ${{ steps.relay.outputs.endpoint }}
+          live: ${{ inputs.live_provider == true }}
+      - name: Retire the relay if the journey stopped early
+        if: always() && steps.relay.outputs.endpoint != ''
+        env:
+          ENDPOINT: ${{ steps.relay.outputs.endpoint }}
+        run: curl --noproxy '*' --silent --max-time 3 -X DELETE "$ENDPOINT" || true
+      - name: Record the standalone rehearsal boundary
+        if: always()
+        env:
+          CATALOG_SHA: ${{ needs.build.outputs.catalog }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          jq -n --arg sha "$GITHUB_SHA" --arg tree "$ORCHESTRA_RELEASE_TREE" --arg catalog "$CATALOG_SHA" \
+            --arg run "$GITHUB_RUN_ID" --arg version "$ORCHESTRA_RELEASE_VERSION" \
+            '{kind:"unsigned-linux-deb-rehearsal",releaseCandidate:false,source:$sha,tree:$tree,
+              modelsSnapshotSha256:$catalog,run:$run,version:$version}' > "$RUNNER_TEMP/evidence/rehearsal.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rehearsal-installed-linux-x64-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 7

@@ -54,6 +54,19 @@ pub fn before_spawn() -> u64 {
 /// How long an OS tool (`ps`, `lsof`, PowerShell, `kill`, `taskkill`) gets before its observation counts as failed.
 pub const TOOL_BOUND: Duration = Duration::from_secs(30);
 
+/// Max setup time for the pipe fixture and its verified supervisor console identity.
+pub const CONSOLE_SETUP_WITHIN: Duration = Duration::from_secs(45);
+
+/// The Windows Omni workload runners that begin with a pipe-only console identity handshake.
+pub fn prepares_console(workload: &str, arm: &str) -> bool {
+    cfg!(windows) && arm == "omni" && matches!(workload, "QA-A" | "QA-B" | "QA-C" | "QA-D" | "QA-E")
+}
+
+/// Windows K6 pins during its existing first pipe tree; QA-A–E pin before their workloads.
+pub fn requires_console(workload: &str, arm: &str) -> bool {
+    prepares_console(workload, arm) || (cfg!(windows) && workload == "K6" && arm == "omni")
+}
+
 /// One task to look for: its marker value, the roots it started, and when it started.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Probe {

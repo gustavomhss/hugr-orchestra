@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-ci-qualification",
+  "round": "resume-r9",
+  "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+  "sourceTree": "dce327e30990c145b800b435782299935efb7bca",
+  "status": "AUTOMATION_PASS_WITH_VISUAL_CAPTURE_COVERAGE_GAP",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "lanes": [
+    {
+      "name": "e2e-types",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "reason": "Only the E2E historical-association helper changes; run its complete E2E type program. R8 production/App/Lean/combined package types are reused only after exact production-byte comparison.",
+      "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+      "sourceTree": "dce327e30990c145b800b435782299935efb7bca",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test-browser/lean-types.test.ts\",\"-t\",\"^app e2e types, including the Lean visual capture spec$\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "4cb2fe068d13e066b587e21cd1389ce722f7bc66",
+      "snapshotTree": "43d8e4cd79065e128ddfca3cd6e83b27bed2cd7c",
+      "branch": "ci-run-linux-atlas-4905f01-e2e-types",
+      "state": "DISPATCHED",
+      "snapshot": "a9c40218de4a665dcd4869573e9faeebc0703aba",
+      "dispatchedAt": "2026-12-01T08:56:13.000Z",
+      "runId": 46611565425,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611565425",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r9-e2e-types-results.json",
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "testsFilteredOut": 2
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "reason": "Run all seven native/synthetic production visual journeys. Correct the new association expectation to the declared app-shell scope, assert the Server Own is excluded from association and retained in the primary impact report, without changing fixture/runtime or existing assertions.",
+      "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+      "sourceTree": "dce327e30990c145b800b435782299935efb7bca",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-capture.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "f3c433204d47495c5bd8120bd22645d3c114244e",
+      "branch": "ci-run-linux-atlas-4905f01-visual",
+      "state": "DISPATCHED",
+      "snapshot": "f8d86db2e2b1da621ac71676e17498384b5967ae",
+      "dispatchedAt": "2026-12-01T08:56:11.000Z",
+      "runId": 46611561490,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611561490",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "AUTOMATION_PASS_VISUAL_CAPTURE_COVERAGE_GAP",
+      "evidence": "r9-visual-review.json",
+      "testsPassed": 7,
+      "testsFailed": 0,
+      "pngHashesChecked": 257,
+      "navigationCapturesChecked": 149,
+      "panelReadinessChecks": 102,
+      "actualPngsViewed": 52
+    }
+  ],
+  "reusedQualification": [
+    {
+      "scope": "R8 full production/Lean/combined package types",
+      "evidence": "r8-types-results.json",
+      "proof": "r9-source-reuse.json"
+    },
+    {
+      "scope": "R8 declared-corpus budgets, all 137 source bytes and complete unchanged method",
+      "evidence": "r8-budgets-review.json",
+      "rawReceipt": "r8-budget-receipt.json",
+      "proof": "r9-source-reuse.json"
+    },
+    {
+      "scope": "Unchanged R5/R6/R7 producer, boundary, schema, Core, HTTP and Client proofs",
+      "evidence": "r8-qualification-scope-review.json",
+      "proof": "r9-source-reuse.json"
+    }
+  ],
+  "rationale": {
+    "delta": "Only the E2E historical-association helper changes. It follows the existing app-shell scope, keeps the Server Own out of association, and proves the same original object retains its ID/kind/base/status/evidence in the impact list. No fixture, runtime behavior, threshold or previous assertion is relaxed.",
+    "focusedTypes": "One selected existing test compiles the complete E2E program; two unchanged full package/Lean wrappers are filtered and retain their R8 evidence rather than being relabeled as R9 runs.",
+    "visual": "All seven journeys passed with no retry or flaky result. All 257 PNG hashes, 149 navigation states and 102 panel checks are valid. Reviewers actually viewed 48 historical PNGs plus 4 C23 samples. The six historical-intent frames show only the tail of association; the Own/Memory/Session labels are above the viewport. The functional assertions do not substitute for visual inspection of those labels. No new runtime defect was inferred; visual capture coverage remains open.",
+    "acceptance": "Even technical qualification in the declared profile does not complete whole-checkout measurement or five-person UX-FIND."
+  }
+}

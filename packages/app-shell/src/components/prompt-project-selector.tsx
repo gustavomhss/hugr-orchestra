@@ -292,17 +292,19 @@ export function PromptProjectSelector(props: {
         <DropdownMenu.Content
           ref={contentRef}
           id="prompt-project-menu"
-          class="w-[243px] overflow-hidden rounded-md border-0 bg-v2-background-bg-layer-01 p-0 shadow-[var(--v2-elevation-floating)] focus:outline-none [&[data-closed]]:!animate-none"
+          class="w-[243px] max-w-[calc(100vw-32px)] overflow-hidden rounded-md border-0 bg-v2-background-bg-layer-01 p-0 shadow-[var(--v2-elevation-floating)] focus:outline-none [&[data-closed]]:!animate-none"
           onOpenAutoFocus={(event) => event.preventDefault()}
           onPointerDownOutside={dismiss.preventTriggerRestore}
           onFocusOutside={dismiss.preventTriggerRestore}
           onCloseAutoFocus={dismiss.onCloseAutoFocus}
         >
           <div class="flex flex-col p-0.5">
-            <div class="flex h-7 items-center gap-2 rounded-sm pl-3 pr-2.5 text-v2-icon-icon-muted">
+            <div class="flex h-7 items-center gap-2 rounded-sm ps-3 pe-2.5 text-v2-icon-icon-muted focus-within:ring-1 focus-within:ring-inset focus-within:ring-v2-border-border-focus">
               <Icon name="magnifying-glass" size="small" class="shrink-0" />
               <input
                 ref={(el) => props.controller.setSearchRef(el)}
+                dir="auto"
+                aria-label={props.controller.labels.search()}
                 value={props.controller.search()}
                 placeholder={props.controller.labels.search()}
                 aria-autocomplete="list"
@@ -347,7 +349,7 @@ export function PromptProjectSelector(props: {
               <Show when={props.controller.search().trim()}>
                 <button
                   type="button"
-                  class="flex size-5 items-center justify-center rounded-sm text-v2-icon-icon-muted hover:bg-v2-overlay-simple-overlay-hover"
+                  class="flex size-5 items-center justify-center rounded-sm text-v2-icon-icon-muted hover:bg-v2-overlay-simple-overlay-hover focus-visible:outline-2 focus-visible:outline-v2-border-border-focus"
                   onPointerDown={(event) => event.preventDefault()}
                   onClick={() => props.controller.clearSearch()}
                   aria-label={props.controller.labels.clear()}
@@ -356,7 +358,7 @@ export function PromptProjectSelector(props: {
                 </button>
               </Show>
             </div>
-            <div class="max-h-[224px] overflow-y-auto">
+            <div class="max-h-[min(224px,50dvh)] overflow-y-auto overscroll-contain scroll-py-2 [scrollbar-width:thin]">
               <Show
                 when={props.controller.servers().length > 1}
                 fallback={
@@ -378,7 +380,7 @@ export function PromptProjectSelector(props: {
                 >
                   {(server) => (
                     <div>
-                      <div class="flex h-7 select-none items-center pl-1.5 pr-3 text-[11px] font-[530] leading-none tracking-[0.05px] text-v2-text-text-faint">
+                      <div class="flex min-h-7 select-none items-center ps-1.5 pe-3 text-[11px] font-[530] leading-4 tracking-[0.05px] text-v2-text-text-faint break-words" dir="auto">
                         {server!.name}
                       </div>
                       <DropdownMenu.RadioGroup value={selectedValue()}>
@@ -492,7 +494,7 @@ function ProjectTrigger(props: ComponentProps<"button"> & { controller: PromptPr
           />
         )}
       </Show>
-      <span class="min-w-0 truncate leading-5">
+      <span class="min-w-0 truncate leading-5" dir="auto" title={project() ? displayName(project()!) : local.controller.labels.new()}>
         {project() ? displayName(project()!) : local.controller.labels.new()}
       </span>
       <Icon name="chevron-down" size="small" class="shrink-0 text-v2-icon-icon-muted" />

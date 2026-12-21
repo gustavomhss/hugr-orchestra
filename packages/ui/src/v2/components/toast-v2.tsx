@@ -87,11 +87,11 @@ function ToastV2Content(props: ComponentProps<"div">) {
 }
 
 function ToastV2Title(props: ComponentProps<"div">) {
-  return <div data-slot="toast-v2-title" {...props} />
+  return <div data-slot="toast-v2-title" dir="auto" {...props} />
 }
 
 function ToastV2Description(props: ComponentProps<"div">) {
-  return <div data-slot="toast-v2-description" {...props} />
+  return <div data-slot="toast-v2-description" dir="auto" {...props} />
 }
 
 function ToastV2Actions(props: ComponentProps<"div">) {

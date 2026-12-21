@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-final-native-ci-evidence-review",
+  "result": "PASS_WITH_EXPLICIT_SCOPE",
+  "method": "Read-only review of completed GitHub Actions job logs and downloaded artifact receipts; this materialization uses only evidence already collected.",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "snapshot": "9de648a563e035bcd78160aacfdff95cc655f83f",
+    "snapshotTree": "8e716e28197601fd805bfa2fe5cb06858933a6ec",
+    "snapshotBinding": "Matched workflow run head_sha, request.json sha, runtime metadata, stability sourceSha and primary native receipts.",
+    "coordinatorProvidedParent": {
+      "sourceCommit": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "localEquivalentCommitPrefix": "e727742b",
+      "relationship": "Snapshot is a direct child of source; only .ci-run.json differs. Source tree is identical to the coordinator local equivalent.",
+      "verification": "Reported by coordinating agent; parent/tree relationship was not independently recollected in this review."
+    }
+  },
+  "ci": {
+    "runId": 47364927756,
+    "runAttempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47364927756",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-04T15:26:54Z",
+    "updatedAt": "2026-12-04T15:30:24Z",
+    "testJob": {
+      "id": 145152018776,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47364927756/job/145152018776"
+    },
+    "cleanupJob": {
+      "id": 145154164499,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "bundle": "production",
+      "browserProject": "chromium",
+      "workers": 1,
+      "retries": 0,
+      "repeatEach": 1
+    },
+    "selection": [
+      "e2e/orchestra/atlas-ownership-native.spec.ts",
+      "e2e/orchestra/atlas-native-project-switch.spec.ts"
+    ],
+    "selectionArtifact": "native-final/extracted/test-ci-evidence/playwright-selection.json",
+    "requestArtifact": "native-final/extracted/test-ci-evidence/request.json",
+    "runtimeArtifact": "native-final/extracted/test-ci-evidence/playwright-runtime.json",
+    "runtimeStats": {
+      "startTime": "2026-12-04T15:29:17.124Z",
+      "duration": 50162.717,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "stability": {
+      "result": "clean",
+      "admitted": true,
+      "executed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 2,
+      "unapproved": []
+    },
+    "stabilityArtifact": "native-final/extracted/packages/app-shell/e2e/test-results/stability.json",
+    "jobLog": {
+      "path": "native-final/job-145152018776.log",
+      "bytes": 104080,
+      "sha256": "07ae8e94eb6267daa1bd04a837dbd66a242bd3ed0bb052d4e9dca2efc1ef568c"
+    }
+  },
+  "artifact": {
+    "id": 15855608756,
+    "name": "playwright-ubuntu-24.04-1",
+    "bytes": 7086083,
+    "sha256": "d381455ecae1f8b58c2df9391903d2d1179eff8e4b92db4a935aed85db5a478e",
+    "downloadIntegrity": "EXACT_BYTE_COUNT_AND_SHA256_MATCH",
+    "zipPath": "native-final/atlas-native-final-47364927756.zip",
+    "extractedPath": "native-final/extracted",
+    "entryCount": 76,
+    "createdAt": "2026-12-04T15:30:09Z",
+    "expiresAt": "2026-12-11T15:30:07Z"
+  },
+  "journeys": {
+    "gracefulHostRestart": {
+      "spec": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+      "result": "PASS",
+      "receiptState": "COMPLETED",
+      "qualification": "GRACEFUL_RESTART_QUALIFIED",
+      "sourceKind": "native-httpapi-on-derived-source-corpus",
+      "syntheticResponses": false,
+      "productionStore": false,
+      "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "initialIdentity": {
+        "processId": 4316,
+        "origin": "http://127.0.0.1:41519",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+        "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+        "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+        "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+        "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a"
+      },
+      "restartedIdentity": {
+        "processId": 4572,
+        "origin": "http://127.0.0.1:41519",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+        "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+        "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+        "manifestId": "76e9d26c5e63f67fa82805d34def0277796403996fa1a3cc7e5329091510572b",
+        "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a"
+      },
+      "initialCounts": {
+        "prepare": 1,
+        "execute": 1,
+        "operationReads": 2,
+        "activityReads": 2,
+        "sessionMutations": 0
+      },
+      "restartedCounts": {
+        "prepare": 0,
+        "execute": 0,
+        "operationReads": 1,
+        "activityReads": 1,
+        "sessionMutations": 0
+      },
+      "restartSeedActions": [],
+      "restartMode": "graceful-isolated-process-restart",
+      "invariants": {
+        "differentProcessId": true,
+        "sameOriginDirectoryHistoryProjectAccessContextAndCorpusRevision": true,
+        "sameOriginalOperationId": true,
+        "requestAndPreviewAndReceiptUnchanged": true,
+        "reseeded": false,
+        "journalEntriesBytesAndHashesUnchanged": true,
+        "previousReceiptHashMatchesRestartBinding": true,
+        "browserRecoveryFileBytesHashInodeMtimeUnchanged": true,
+        "restartRecoveryFileBytesHashInodeMtimeUnchanged": true,
+        "generatedFileCount": 3,
+        "newPrepareRequests": 0,
+        "newExecuteRequests": 0,
+        "corpusHeadUnchanged": true
+      },
+      "currentManifestNote": "Current manifest changed after materialization; the persisted original request, preview and receipt were recovered unchanged.",
+      "pageErrors": [],
+      "receipts": [
+        {
+          "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+          "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+          "bytes": 68199,
+          "sha256": "2838902524928e33316102c3316657cb5173253d3e490350deac42f6cb103047"
+        },
+        {
+          "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+          "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+          "bytes": 30728,
+          "sha256": "989dcaed953b65b7362d479c546ef891ac86ad0f0861e0e8ca0bd80a3f5427f0"
+        },
+        {
+          "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.json",
+          "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.json",
+          "bytes": 16818,
+          "sha256": "011c6b5cdb6b08acb7bf330a7e972586ef3647f8a4934c2c4685be14b3167cca"
+        }
+      ],
+      "limits": [
+        "Automation on an isolated source corpus; not installed Desktop or live owner data",
+        "The later file edit is a test control, not a human session",
+        "Host recovery covers one graceful isolated process restart; crash and power-loss recovery are not covered",
+        "Captures have no geometry audit or human visual acceptance",
+        "Local materialization does not qualify Git publication or agent delivery"
+      ]
+    },
+    "nativeProjectServerSwitch": {
+      "spec": "packages/app-shell/e2e/orchestra/atlas-native-project-switch.spec.ts",
+      "result": "PASS",
+      "receiptState": "COMPLETED",
+      "sourceKind": "native-httpapi-on-two-derived-source-corpora",
+      "syntheticApiResponses": false,
+      "productionStore": false,
+      "projectA": {
+        "identity": {
+          "processId": 4040,
+          "origin": "http://127.0.0.1:45325",
+          "directory": "/tmp/atlas-ownership-native-ZaB0iz/project-a",
+          "historyDirectory": "/tmp/atlas-ownership-native-ZaB0iz/data/orchestra/projects/b8d3ad37027b02b34bf4d96563a04309078ba0e7d02e1d5b0b97986a88f051cb/atlas-ui/v1",
+          "projectId": "04d490315675681b66b372cf7137b2d571137ad7",
+          "accessContextId": "project:04d490315675681b66b372cf7137b2d571137ad7:local-project-read",
+          "manifestId": "5b634f14798d5d5b8663a3afe75096ebfad8ca665f8133364c7958f4c636cce0",
+          "corpusRevision": "3f7a32c326257896e00eed16aa90ccb1d1096db5"
+        },
+        "counts": {
+          "prepare": 1,
+          "execute": 1,
+          "operationReads": 1,
+          "activityReads": 0,
+          "sessionMutations": 0
+        },
+        "preparedJournalEntries": 1,
+        "operationJournalEntries": 0
+      },
+      "projectB": {
+        "identity": {
+          "processId": 4121,
+          "origin": "http://127.0.0.1:43637",
+          "directory": "/tmp/atlas-ownership-native-xAhVnE/project-b",
+          "historyDirectory": "/tmp/atlas-ownership-native-xAhVnE/data/orchestra/projects/062cf3d7e45743894d609172eaca88e9dcd41c71466a51e2498ff090a3b60079/atlas-ui/v1",
+          "projectId": "7bda05d9a8e666942f106ca1076f2df24a17969a",
+          "accessContextId": "project:7bda05d9a8e666942f106ca1076f2df24a17969a:local-project-read",
+          "manifestId": "2c345346f3c75bfed832b57ec01e36230905a34c3c1dc9ce7f87350a322b5b4e",
+          "corpusRevision": "a364e011b62c205f0a939f640361b9483e1fdcc8"
+        },
+        "counts": {
+          "prepare": 1,
+          "execute": 0,
+          "operationReads": 2,
+          "activityReads": 0,
+          "sessionMutations": 0
+        },
+        "preparedJournalEntries": 1,
+        "operationJournalEntries": 0
+      },
+      "control": {
+        "kind": "temporary-removal-of-isolated-preparation",
+        "preparedDigest": "4c614866a204ff95a2194a0f01a9716880a8fbcd8d7faff06b7ee410db107978",
+        "originalSha256": "15ce4e93d72736de2e1908eb385a9ec5ab43337c692d01395684093ba2806c54",
+        "restored": true
+      },
+      "previousIntent": {
+        "operationId": "1ab668d7-6ba6-4fb5-9201-11ba41ce875d",
+        "preparedDigest": "4c614866a204ff95a2194a0f01a9716880a8fbcd8d7faff06b7ee410db107978",
+        "destination": "worktree",
+        "start": false
+      },
+      "nativeRefusal": {
+        "location": {
+          "directory": "/tmp/atlas-ownership-native-ZaB0iz/project-a",
+          "project": {
+            "id": "04d490315675681b66b372cf7137b2d571137ad7",
+            "directory": "/tmp/atlas-ownership-native-ZaB0iz/project-a"
+          }
+        },
+        "data": {
+          "state": "blocked",
+          "reason": "preparation-unavailable",
+          "details": []
+        }
+      },
+      "nativeResponseSha256": "ddd3c74aea5caea33d6557b4955e50b95614202858b59079eb34ba872fc2ffcb",
+      "resultEvidence": {
+        "selectedProjectId": "7bda05d9a8e666942f106ca1076f2df24a17969a",
+        "selectedManifestId": "2c345346f3c75bfed832b57ec01e36230905a34c3c1dc9ce7f87350a322b5b4e",
+        "selectedPreparedDigest": "f6f2194c672b6a5cde90fb9d3599b5e057ed0e5805a9554e504ffa1dc0a8661f",
+        "selectedUrl": "http://127.0.0.1:45325/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=2c345346f3c75bfed832b57ec01e36230905a34c3c1dc9ce7f87350a322b5b4e&preparationOpen=1",
+        "navigationPreserved": true,
+        "secondProjectExecuteRequests": 0,
+        "noGeneratedFiles": true
+      },
+      "invariants": {
+        "distinctProcessOriginDirectoryProjectAccessContextManifestCorpusRevision": true,
+        "realNativeResponseRelayedUnchanged": true,
+        "responseHashMatchesNativeHostReceipt": true,
+        "removedPreparationRestoredWithOriginalHash": true,
+        "selectedProjectAndPreparationPreserved": true,
+        "noOperationsPersistedInEitherProject": true,
+        "noSessionMutationsInEitherProject": true,
+        "bothCorpusHeadsUnchanged": true
+      },
+      "pageErrors": [],
+      "documentNavigationsAfterSwitch": [],
+      "receipts": [
+        {
+          "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-journey.json",
+          "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-journey.json",
+          "bytes": 55309,
+          "sha256": "9a93f09cebdbf338baffdeac854e04b47aa6095ef659b56b46ebcf92756cfda4"
+        },
+        {
+          "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.json",
+          "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.json",
+          "bytes": 22386,
+          "sha256": "c275ed8c557eb230375cbdd4376487ebac54cfec7b90742c81025fe8421e7a1a"
+        },
+        {
+          "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.json",
+          "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.json",
+          "bytes": 21163,
+          "sha256": "df0ee7aa7b1be9e3d32673de4186b244cdba75b128fc33a07050a96096978f70"
+        }
+      ],
+      "limits": [
+        "Two isolated native hosts; not the installed Desktop or live owner data",
+        "Test control temporarily removes only the original isolated preparation file",
+        "The response gate relays the real native refusal unchanged after project/server selection",
+        "The native corpora contain declared test territories; they do not confer production authority",
+        "No geometry audit, human acceptance, crash recovery, Git publication or agent delivery is claimed"
+      ]
+    }
+  },
+  "cleanup": {
+    "processCount": 4,
+    "processes": [
+      {
+        "schemaVersion": 1,
+        "phase": "initial",
+        "processId": 4316,
+        "deadlineExpired": false,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "restart",
+        "processId": 4572,
+        "deadlineExpired": false,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "initial",
+        "processId": 4040,
+        "deadlineExpired": false,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "initial",
+        "processId": 4121,
+        "deadlineExpired": false,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ],
+    "allExitedCodeZero": true,
+    "allDeadlineExpiredFalse": true,
+    "allServersClosed": true,
+    "temporaryDirectoryCount": 3,
+    "temporaryDirectories": [
+      {
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l",
+        "processes": [
+          {
+            "phase": "initial",
+            "processId": 4316
+          },
+          {
+            "phase": "restart",
+            "processId": 4572
+          }
+        ],
+        "temporaryRemoved": true
+      },
+      {
+        "directory": "/tmp/atlas-ownership-native-ZaB0iz",
+        "processes": [
+          {
+            "phase": "initial",
+            "processId": 4040
+          }
+        ],
+        "temporaryRemoved": true
+      },
+      {
+        "directory": "/tmp/atlas-ownership-native-xAhVnE",
+        "processes": [
+          {
+            "phase": "initial",
+            "processId": 4121
+          }
+        ],
+        "temporaryRemoved": true
+      }
+    ],
+    "allTemporaryDirectoriesRemoved": true,
+    "sessionsBeforeAndAfterZeroForAllHosts": true,
+    "hostObservationErrors": [],
+    "processReceipts": [
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-initial.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-initial.json",
+        "bytes": 147,
+        "sha256": "791bbdec6f0673104802f15dec212e7c57c6baa5425a4a2d3b5d0e80de64dc04"
+      },
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-restart.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-restart.json",
+        "bytes": 147,
+        "sha256": "6d122e202f78a4d2a88e85cb41681082c7b7ff047545cfb78799de28f414d2e3"
+      },
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-a.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-a.json",
+        "bytes": 147,
+        "sha256": "bd70abffe47082a7fdbf509ea1bda89e8a5893cc54a732c7c9e3947414ab0010"
+      },
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-b.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-b.json",
+        "bytes": 147,
+        "sha256": "99f2dd4e81d8db20130a89f2b3d55654e16c5880e4f473f07f2b0175ee51bcd2"
+      }
+    ],
+    "lifecycleReceipts": [
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+        "bytes": 200,
+        "sha256": "01e55140f12cd17ea6badc351be45d2ced43db1adf890e2617b4ce08f3020de1"
+      },
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-a.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-a.json",
+        "bytes": 137,
+        "sha256": "d870d6408ddbf0dea4470eb19581b75f170e7c09cc99d88330f4036fd659739a"
+      },
+      {
+        "path": "native-final/extracted/packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-b.json",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-b.json",
+        "bytes": 137,
+        "sha256": "1e3abaa7500e621d5482ce4e2d0ff8f691351c36b0d27a71d2bdb40744ef50d5"
+      }
+    ]
+  },
+  "limits": [
+    "Two automated scenarios on native HTTP APIs and derived source corpora in isolated Linux CI hosts.",
+    "Restart evidence covers one graceful process replacement; crash and power-loss recovery remain outside this proof.",
+    "No installed Desktop, live owner data or production store was exercised.",
+    "Human sessions: 0; human acceptance NOT_GRANTED.",
+    "The project-switch test controls timing of a real unchanged native refusal and temporarily removes/restores only an isolated preparation file.",
+    "Explicit test territories and advisory facts do not confer human or production authority.",
+    "No geometry audit, human visual acceptance, authentication qualification, Git publication or agent delivery is claimed.",
+    "Test runtime duration is not a product performance measurement; no performance scope was reopened.",
+    "The local-only first refused draft persistence limitation was not changed or qualified by these scenarios."
+  ],
+  "pathConvention": {
+    "relativeTo": "/workspace/scratch/3edaaddc4df3/atlas-evidence",
+    "receiptArtifactPathRelativeTo": "Root of artifact 15855608756 ZIP",
+    "reviewPath": "final-native-review.json"
+  },
+  "reviewOperations": {
+    "sourceModified": false,
+    "localApplicationTestsBuildOrTypecheckRun": false,
+    "workflowDispatched": false,
+    "githubWrites": false,
+    "installedDesktopTouched": false,
+    "newEvidenceCollectedDuringMaterialization": false
+  }
+}

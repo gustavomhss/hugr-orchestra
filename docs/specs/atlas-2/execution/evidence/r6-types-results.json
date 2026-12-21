@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "name": "types",
+  "status": "FAIL",
+  "source": "db94622239185da85b1edf32bc2379ee6d793138",
+  "sourceTree": "08074fc07307432d6a63e5b500d22d2206052f8b",
+  "snapshot": "9300472d592f59e4a75540bfa58e007a19e65a08",
+  "snapshotTree": "42d9f8c99b1ddfcb1c57371a874ffa5ef1ab116d",
+  "runId": 46605341302,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605341302",
+  "jobId": 142496575170,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "testsPassed": 1,
+  "testsFailed": 2,
+  "assertions": 1,
+  "durationSeconds": 102.44,
+  "actualResults": [
+    "2026-12-01T08:18:00.3296756Z (fail) actual app and every Lean browser test file typecheck in one program [33278.96ms]",
+    "2026-12-01T08:19:08.1148991Z (fail) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [67784.34ms]",
+    "2026-12-01T08:19:09.2738532Z (pass) app e2e types, including the Lean visual capture spec [1162.13ms]"
+  ],
+  "diagnostics": [
+    "2026-12-01T08:18:00.3268799Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(163,11): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3276531Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(164,92): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3278221Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(165,20): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3279689Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(165,37): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'AtlasImpactReport'.",
+    "2026-12-01T08:18:00.3281461Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(167,9): error TS2322: Type 'unknown' is not assignable to type 'AtlasImpactReport | undefined'.",
+    "2026-12-01T08:18:00.3282689Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(176,20): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3283888Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(177,20): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3285061Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(178,11): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3286656Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(178,45): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3288101Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(179,98): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:18:00.3290427Z ##[error]src/orchestra/chapters/atlas/v2/workspace-api.ts(104,21): error TS2322: Type 'Promise<Json>' is not assignable to type 'Promise<{ data?: unknown; }>'.",
+    "2026-12-01T08:19:08.1121735Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(163,11): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1124870Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(164,92): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1126312Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(165,20): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1128154Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(165,37): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'AtlasImpactReport'.",
+    "2026-12-01T08:19:08.1131270Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(167,9): error TS2322: Type 'unknown' is not assignable to type 'AtlasImpactReport | undefined'.",
+    "2026-12-01T08:19:08.1133261Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(176,20): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1134851Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(177,20): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1136517Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(178,11): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1138169Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(178,45): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1140123Z ##[error]src/orchestra/chapters/atlas/v2/impact-workspace.tsx(179,98): error TS18046: 'result' is of type 'unknown'.",
+    "2026-12-01T08:19:08.1142605Z ##[error]src/orchestra/chapters/atlas/v2/workspace-api.ts(104,21): error TS2322: Type 'Promise<Json>' is not assignable to type 'Promise<{ data?: unknown; }>'."
+  ],
+  "scope": "The Json-widened Client result still breaks App consumers. Core test and change-intent narrowing errors from R5 are absent; aggregate compilation remains failed.",
+  "log": {
+    "path": "r6-types.log",
+    "sha256": "047ddd7ff622b04ff6e75381fb0ee3c58dfbad25ef9bcc8b5a8b4eda44b2d4ae",
+    "bytes": 75401
+  },
+  "noLocalTests": true
+}

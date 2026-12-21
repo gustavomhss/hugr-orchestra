@@ -1,0 +1,29 @@
+[
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/atlas-v2-synthetic-lifecycle-reopened-chapter-operation-before-late-rejection-1440-light.png",
+    "bytes": 319410,
+    "sha256": "e4d5a90e9ac346b8afa70bb41aea04ec36e6984eaab52c88d78df0a0e0465bbf",
+    "source": "workflow-artifact member",
+    "surface": "lifecycle-reopened-chapter-operation-before-late-rejection",
+    "declaredSha256": "e4d5a90e9ac346b8afa70bb41aea04ec36e6984eaab52c88d78df0a0e0465bbf",
+    "digestMatched": true,
+    "variant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "group": "execution-lifecycle",
+    "caseId": "ad713359dee72ffed1fe-338848a7c91402e83960",
+    "spec": "orchestra/atlas-v2-execution-lifecycle.spec.ts",
+    "caseTitle": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+    "automation": "INCOMPLETE",
+    "testActualStatuses": [
+      "failed"
+    ],
+    "journeyComplete": false,
+    "geometryCollection": "WORKSPACE_LAYOUT_RECORDED",
+    "geometryNote": null,
+    "layoutPresent": true,
+    "geometryLimit": "Recorded layout and assertions apply only to this capture; missing layout is not a geometry pass."
+  }
+]

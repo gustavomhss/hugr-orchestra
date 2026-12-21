@@ -1,0 +1,324 @@
+{
+  "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+  "sampleCount": 5,
+  "warmCallCount": 25,
+  "medians": {
+    "ordinaryMs": 32.94248900000002,
+    "coldToolMs": 256.60629900000004,
+    "coldParserMs": 219.81364199999985,
+    "warmToolMs": 19.935867000000144,
+    "warmParserMs": 4.948035000000118
+  },
+  "samples": [
+    {
+      "sample": "0",
+      "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+      "setupMs": 96.61276600000008,
+      "ordinaryMs": 36.69649699999991,
+      "coldToolMs": 235.77505399999995,
+      "warmToolMs": [
+        48.946629999999914,
+        44.25031200000012,
+        20.03411600000004,
+        16.735062999999855,
+        17.954827000000023
+      ],
+      "parser": [
+        {
+          "path": "/tmp/orchestra-core-test-6bZCWB/timing.ts",
+          "milliseconds": 203.5116210000001,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-6bZCWB/timing.ts",
+          "milliseconds": 27.62842999999998,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-6bZCWB/timing.ts",
+          "milliseconds": 24.572226999999884,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-6bZCWB/timing.ts",
+          "milliseconds": 4.948035000000118,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-6bZCWB/timing.ts",
+          "milliseconds": 4.545335999999907,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-6bZCWB/timing.ts",
+          "milliseconds": 5.5925949999998466,
+          "basis": "tree-sitter",
+          "complete": true
+        }
+      ],
+      "sourceBytes": 8380,
+      "parserColdMs": 203.5116210000001,
+      "parserWarmMs": [
+        27.62842999999998,
+        24.572226999999884,
+        4.948035000000118,
+        4.545335999999907,
+        5.5925949999998466
+      ],
+      "condition": "Fresh process, actual registry read and tree-sitter fallback; no active LSP snapshot and no server start"
+    },
+    {
+      "sample": "1",
+      "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+      "setupMs": 94.87154699999996,
+      "ordinaryMs": 33.97726700000021,
+      "coldToolMs": 228.89038000000005,
+      "warmToolMs": [
+        47.506505999999945,
+        53.40632900000014,
+        18.693542999999863,
+        14.557493999999906,
+        16.08350500000006
+      ],
+      "parser": [
+        {
+          "path": "/tmp/orchestra-core-test-vVwY0O/timing.ts",
+          "milliseconds": 206.988026,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-vVwY0O/timing.ts",
+          "milliseconds": 15.707284000000072,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-vVwY0O/timing.ts",
+          "milliseconds": 4.517879999999877,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-vVwY0O/timing.ts",
+          "milliseconds": 4.001535999999987,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-vVwY0O/timing.ts",
+          "milliseconds": 4.2456670000001395,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-vVwY0O/timing.ts",
+          "milliseconds": 4.674160999999913,
+          "basis": "tree-sitter",
+          "complete": true
+        }
+      ],
+      "sourceBytes": 8380,
+      "parserColdMs": 206.988026,
+      "parserWarmMs": [
+        15.707284000000072,
+        4.517879999999877,
+        4.001535999999987,
+        4.2456670000001395,
+        4.674160999999913
+      ],
+      "condition": "Fresh process, actual registry read and tree-sitter fallback; no active LSP snapshot and no server start"
+    },
+    {
+      "sample": "2",
+      "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+      "setupMs": 83.23971400000005,
+      "ordinaryMs": 31.786313000000064,
+      "coldToolMs": 269.96715399999994,
+      "warmToolMs": [
+        44.9411869999999,
+        59.452583000000004,
+        14.541630000000168,
+        23.76266899999996,
+        19.935867000000144
+      ],
+      "parser": [
+        {
+          "path": "/tmp/orchestra-core-test-3D7yyg/timing.ts",
+          "milliseconds": 232.03319599999986,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-3D7yyg/timing.ts",
+          "milliseconds": 15.97317699999985,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-3D7yyg/timing.ts",
+          "milliseconds": 17.256079,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-3D7yyg/timing.ts",
+          "milliseconds": 4.508766000000151,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-3D7yyg/timing.ts",
+          "milliseconds": 5.191716999999926,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-3D7yyg/timing.ts",
+          "milliseconds": 6.0613069999999425,
+          "basis": "tree-sitter",
+          "complete": true
+        }
+      ],
+      "sourceBytes": 8380,
+      "parserColdMs": 232.03319599999986,
+      "parserWarmMs": [
+        15.97317699999985,
+        17.256079,
+        4.508766000000151,
+        5.191716999999926,
+        6.0613069999999425
+      ],
+      "condition": "Fresh process, actual registry read and tree-sitter fallback; no active LSP snapshot and no server start"
+    },
+    {
+      "sample": "3",
+      "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+      "setupMs": 96.39687200000003,
+      "ordinaryMs": 31.62276299999985,
+      "coldToolMs": 271.5225230000001,
+      "warmToolMs": [
+        53.34252599999991,
+        75.53181800000016,
+        26.270285000000058,
+        16.36971799999992,
+        16.098523999999998
+      ],
+      "parser": [
+        {
+          "path": "/tmp/orchestra-core-test-W3rgiq/timing.ts",
+          "milliseconds": 248.612842,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-W3rgiq/timing.ts",
+          "milliseconds": 16.60827200000017,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-W3rgiq/timing.ts",
+          "milliseconds": 54.89975800000002,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-W3rgiq/timing.ts",
+          "milliseconds": 5.734126999999944,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-W3rgiq/timing.ts",
+          "milliseconds": 4.56513300000006,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-W3rgiq/timing.ts",
+          "milliseconds": 4.771803999999975,
+          "basis": "tree-sitter",
+          "complete": true
+        }
+      ],
+      "sourceBytes": 8380,
+      "parserColdMs": 248.612842,
+      "parserWarmMs": [
+        16.60827200000017,
+        54.89975800000002,
+        5.734126999999944,
+        4.56513300000006,
+        4.771803999999975
+      ],
+      "condition": "Fresh process, actual registry read and tree-sitter fallback; no active LSP snapshot and no server start"
+    },
+    {
+      "sample": "4",
+      "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+      "setupMs": 86.67301700000007,
+      "ordinaryMs": 32.94248900000002,
+      "coldToolMs": 256.60629900000004,
+      "warmToolMs": [
+        89.63763000000017,
+        8.965053000000125,
+        8.855700999999954,
+        15.223985999999968,
+        12.477104000000054
+      ],
+      "parser": [
+        {
+          "path": "/tmp/orchestra-core-test-a3O7GD/timing.ts",
+          "milliseconds": 219.81364199999985,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-a3O7GD/timing.ts",
+          "milliseconds": 42.947528999999804,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-a3O7GD/timing.ts",
+          "milliseconds": 3.855630000000019,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-a3O7GD/timing.ts",
+          "milliseconds": 3.6591389999998682,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-a3O7GD/timing.ts",
+          "milliseconds": 3.8296909999999116,
+          "basis": "tree-sitter",
+          "complete": true
+        },
+        {
+          "path": "/tmp/orchestra-core-test-a3O7GD/timing.ts",
+          "milliseconds": 3.5122630000000754,
+          "basis": "tree-sitter",
+          "complete": true
+        }
+      ],
+      "sourceBytes": 8380,
+      "parserColdMs": 219.81364199999985,
+      "parserWarmMs": [
+        42.947528999999804,
+        3.855630000000019,
+        3.6591389999998682,
+        3.8296909999999116,
+        3.5122630000000754
+      ],
+      "condition": "Fresh process, actual registry read and tree-sitter fallback; no active LSP snapshot and no server start"
+    }
+  ]
+}

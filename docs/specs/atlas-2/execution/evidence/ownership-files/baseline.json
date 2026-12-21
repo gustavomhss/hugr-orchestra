@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": "Local Ownership operation baseline: three new regression cases on unchanged Atlas 740 product",
+  "source": {
+    "sha": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "tree": "e3305c2b34950df10cb1e9f8db4a9d6a64b4d0e9",
+    "parent": "740bcf88449c46bbc2eabfc8697460000afa8c43",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "productChanges": false,
+    "testSpecsAdded": 1
+  },
+  "snapshot": {
+    "sha": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+    "tree": "c8a865bade491973745e3b51cbe9846a266a6a1d",
+    "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "branch": "ci-run-linux-atlas-own-baseline-619e27a8",
+    "requestBlob": "96a46283ff9e5cbe06170e03285a63017702e033",
+    "onlyAddedPath": ".ci-run.json"
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-ownership-write.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "619e27a89fbc19f0475b1a50498f4beee4a2fd62"
+  },
+  "run": {
+    "id": 47270831713,
+    "name": "test-ci",
+    "head_branch": "ci-run-linux-atlas-own-baseline-619e27a8",
+    "head_sha": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+    "path": ".github/workflows/test-ci.yml",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47270831713",
+    "created_at": "2026-12-04T05:01:53Z",
+    "updated_at": "2026-12-04T05:06:08Z",
+    "run_started_at": "2026-12-04T05:01:53Z"
+  },
+  "jobs": [
+    {
+      "id": 144832730161,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47270831713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Setup Go for the Lean native CLI proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 22
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 51
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 53
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55
+        }
+      ]
+    },
+    {
+      "id": 144834350034,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47270831713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "artifactId": 15811462704,
+    "name": "playwright-ubuntu-24.04-1",
+    "runId": 47270831713,
+    "headSha": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+    "archiveFile": "atlas-own-baseline-47270831713.zip",
+    "archiveBytes": 17763819,
+    "sha256": "c4cf60a95995679668029274805aa3c1f5a40536990795e71cc9659ffed717d5",
+    "githubDigest": "sha256:c4cf60a95995679668029274805aa3c1f5a40536990795e71cc9659ffed717d5",
+    "sizeMatched": true,
+    "digestMatched": true,
+    "zipEntries": 57,
+    "createdAt": "2026-12-04T05:05:53Z",
+    "expiresAt": "2026-12-11T05:05:52Z",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/artifacts/15811462704",
+    "downloadRequestsMadeByThisAgent": 1,
+    "transferMetadataApplied": true
+  },
+  "outcome": {
+    "result": "failed",
+    "admitted": false,
+    "executed": 3,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 3,
+    "unapproved": [],
+    "passed": 0,
+    "failed": 3
+  },
+  "cases": [
+    {
+      "id": "4014e33b4550ce9bd40d-8db7aeb516f2e8ca0870",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication @production-channel",
+      "group": "ownership-write",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "timedOut"
+      ]
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-c0dd404cef0d9efef3c9",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation @production-channel",
+      "group": "ownership-write",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "failed"
+      ]
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+      "group": "ownership-write",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "failed"
+      ]
+    }
+  ],
+  "caseGroups": {
+    "ownership-write": 3
+  },
+  "failures": [
+    {
+      "id": "4014e33b4550ce9bd40d-8db7aeb516f2e8ca0870",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication @production-channel",
+      "group": "ownership-write",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "timedOut"
+      ],
+      "retry": 0,
+      "errors": [
+        {
+          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+        },
+        {
+          "location": {
+            "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+            "column": 91,
+            "line": 30
+          },
+          "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Preparar arquivos locais', exact: true })\u001b[22m\n\n\n  28 |     await expect(document.locator(\".atv-evidence-row\")).toHaveCount(2)\n  29 |     await expect(document.locator('.atv-evidence-row[data-state=\"unknown\"]')).toHaveCount(2)\n> 30 |     await document.getByRole(\"button\", { name: \"Preparar arquivos locais\", exact: true }).click()\n     |                                                                                           ^\n  31 |     const preparation = h.surface(\"host-preparation\")\n  32 |     await expect(h.workspace.locator(\".atw-panel-head\")).toContainText(\"Arquivos locais de Ownership\")\n  33 |     await assertStages(preparation, [false, false, false], \"Preparar\")\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts:30:91"
+        }
+      ],
+      "steps": [],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/test-failed-1.png"
+        },
+        {
+          "name": "Atlas synthetic UI capture provenance",
+          "contentType": "application/json",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-87b971883f06e72a167b1dcc6fdbfe2492f0d9b2.json"
+        },
+        {
+          "name": "video",
+          "contentType": "video/webm",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/video.webm"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/trace.zip"
+        }
+      ]
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-c0dd404cef0d9efef3c9",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation @production-channel",
+      "group": "ownership-write",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "failed"
+      ],
+      "retry": 0,
+      "errors": [
+        {
+          "location": {
+            "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+            "column": 40,
+            "line": 128
+          },
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"unknown\"]').locator('p')\nExpected: \u001b[32m\"\u001b[7mNão foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outr\u001b[27ma.\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mO recibo confirma a materialização local. A publicação em Git permanece uma etapa separad\u001b[27ma.\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"unknown\"]').locator('p')\u001b[22m\n\u001b[2m    14 × locator resolved to <p>O recibo confirma a materialização local. A publi…</p>\u001b[22m\n\u001b[2m       - unexpected value \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\"\u001b[22m\n\n\n  126 |     const receipt = preparation.locator('.ath-receipt[data-state=\"unknown\"]')\n  127 |     await expect(receipt).toContainText(own.operationId)\n> 128 |     await expect(receipt.locator(\"p\")).toHaveText(\n      |                                        ^\n  129 |       \"Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.\",\n  130 |     )\n  131 |     await expect(receipt.getByRole(\"heading\", { name: \"Resultado ainda não confirmado\", exact: true })).toBeVisible()\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts:128:40"
+        }
+      ],
+      "steps": [],
+      "attachments": [
+        {
+          "name": "Atlas synthetic UI capture provenance",
+          "contentType": "application/json",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-7e4bd1dc987be6ba3afd7547affc40420567f2da.json"
+        },
+        {
+          "name": "Atlas incomplete synthetic journey",
+          "contentType": "image/png",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-1bc171e36735d06baf8fd9aa71d52f91b5821046.png"
+        },
+        {
+          "name": "video",
+          "contentType": "video/webm",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/video.webm"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/trace.zip"
+        }
+      ]
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+      "group": "ownership-write",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "failed"
+      ],
+      "retry": 0,
+      "errors": [
+        {
+          "location": {
+            "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+            "column": 40,
+            "line": 193
+          },
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-atlas-v2=\"operation-recovery\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"blocked\"]').locator('p')\nExpected: \u001b[32m\"\u001b[7mEste\u001b[27m recibo \u001b[7mregistra uma oper\u001b[27mação \u001b[7mb\u001b[27mlo\u001b[7mqueada. Ele não confirma nenhuma alteração\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mO\u001b[27m recibo \u001b[7mconfirma a materializ\u001b[27mação lo\u001b[7mcal. A publicação em Git permanece uma etapa separada\u001b[27m.\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-atlas-v2=\"operation-recovery\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"blocked\"]').locator('p')\u001b[22m\n\u001b[2m    14 × locator resolved to <p>O recibo confirma a materialização local. A publi…</p>\u001b[22m\n\u001b[2m       - unexpected value \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\"\u001b[22m\n\n\n  191 |     const receipt = preparation.locator('.ath-receipt[data-state=\"blocked\"]')\n  192 |     await expect(receipt).toContainText(own.operationId)\n> 193 |     await expect(receipt.locator(\"p\")).toHaveText(\n      |                                        ^\n  194 |       \"Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração.\",\n  195 |     )\n  196 |     await expect(receipt.getByRole(\"heading\", { name: \"Operação bloqueada\", exact: true })).toBeVisible()\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts:193:40"
+        }
+      ],
+      "steps": [],
+      "attachments": [
+        {
+          "name": "Atlas synthetic UI capture provenance",
+          "contentType": "application/json",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-fc595565cfd7910c0750513bd1816f568fc53972.json"
+        },
+        {
+          "name": "Atlas incomplete synthetic journey",
+          "contentType": "image/png",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-3229907ba2d319088c567c5a6159b21ac79434ec.png"
+        },
+        {
+          "name": "video",
+          "contentType": "video/webm",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/video.webm"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/trace.zip"
+        }
+      ]
+    }
+  ],
+  "syntheticEvidence": {
+    "manifestCount": 3,
+    "captureCount": 0,
+    "automationCounts": {
+      "INCOMPLETE": 3
+    },
+    "browserErrorCount": 0,
+    "expectedConsoleErrorCount": 0,
+    "expectedConsoleCountsMatch": true,
+    "unexpectedBrowserErrorCount": 0,
+    "unexpectedEndpointCount": 0,
+    "recordedGeometryViolationCount": 0,
+    "captureGeometryCollection": {},
+    "geometryNotCollectedCaptures": [],
+    "geometryLimit": "Zero recorded violations does not qualify a capture without collected layout, or an incomplete baseline journey.",
+    "prepareRequestCount": 0,
+    "executeRequestCount": 0,
+    "manifests": [
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "bytes": 2026,
+        "sha256": "85a175f2c4a15a29d97a2d38eeefdeb9eddd2ffae476d28502ae66c805e17182",
+        "source": "workflow-artifact member",
+        "caseId": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+        "spec": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "group": "ownership-write",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "automation": "INCOMPLETE",
+        "captures": 0,
+        "surfaces": [],
+        "journeys": [],
+        "browserErrors": [],
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": [],
+        "unexpectedEndpoints": [],
+        "geometryViolations": [],
+        "requestCount": 4,
+        "prepareRequests": [],
+        "executeRequests": [],
+        "sourceFileReads": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "bytes": 2220,
+        "sha256": "db0e2260f93edb1c5f63ab9e6712ebfa57281e86a857c541b9677b0971c5aad1",
+        "source": "workflow-artifact member",
+        "caseId": "4014e33b4550ce9bd40d-c0dd404cef0d9efef3c9",
+        "spec": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "group": "ownership-write",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "automation": "INCOMPLETE",
+        "captures": 0,
+        "surfaces": [],
+        "journeys": [],
+        "browserErrors": [],
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": [],
+        "unexpectedEndpoints": [],
+        "geometryViolations": [],
+        "requestCount": 5,
+        "prepareRequests": [],
+        "executeRequests": [],
+        "sourceFileReads": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "bytes": 1987,
+        "sha256": "8ee22a2430e2108c9aba14ecbb6b8ce93d64076aa96a2a8f9b0b3fe10e04b979",
+        "source": "workflow-artifact member",
+        "caseId": "4014e33b4550ce9bd40d-8db7aeb516f2e8ca0870",
+        "spec": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "group": "ownership-write",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "automation": "INCOMPLETE",
+        "captures": 0,
+        "surfaces": [],
+        "journeys": [],
+        "browserErrors": [],
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": [],
+        "unexpectedEndpoints": [],
+        "geometryViolations": [],
+        "requestCount": 4,
+        "prepareRequests": [],
+        "executeRequests": [],
+        "sourceFileReads": []
+      }
+    ],
+    "limits": "Synthetic API responses and automated UI assertions; no live Atlas, native export, publication, agent delivery, human-use or visual acceptance is inferred."
+  },
+  "nativeEvidence": [],
+  "genesisEvidence": [],
+  "captures": {
+    "declaredCount": 0,
+    "allHashesMatch": true,
+    "groups": {},
+    "inventory": "capture-inventory.json"
+  },
+  "failureTraces": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/trace.zip",
+      "bytes": 1536966,
+      "sha256": "bc2002778f4e11af702bd121e1905c75a41732799bfe5b0f6e786201ad2b86b0",
+      "source": "workflow-artifact member",
+      "case": {
+        "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+        "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+        "group": "ownership-write",
+        "expectedStatus": "passed",
+        "outcome": "unexpected",
+        "attempts": 1,
+        "actualStatuses": [
+          "failed"
+        ]
+      },
+      "entries": 50,
+      "traceFiles": [
+        "test.trace",
+        "0-trace.trace"
+      ],
+      "networkFiles": [
+        "0-trace.network"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/trace.zip",
+      "bytes": 1984396,
+      "sha256": "da6192b29757a1bda438d20bdb1d0d185ec03e46029d952f58f0b6c57429529f",
+      "source": "workflow-artifact member",
+      "case": {
+        "id": "4014e33b4550ce9bd40d-c0dd404cef0d9efef3c9",
+        "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation @production-channel",
+        "group": "ownership-write",
+        "expectedStatus": "passed",
+        "outcome": "unexpected",
+        "attempts": 1,
+        "actualStatuses": [
+          "failed"
+        ]
+      },
+      "entries": 55,
+      "traceFiles": [
+        "test.trace",
+        "0-trace.trace"
+      ],
+      "networkFiles": [
+        "0-trace.network"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/trace.zip",
+      "bytes": 2264451,
+      "sha256": "d567f3422158002e784cd721c62163a0c45bc0b0450b960bf7a280e909b4449c",
+      "source": "workflow-artifact member",
+      "case": {
+        "id": "4014e33b4550ce9bd40d-8db7aeb516f2e8ca0870",
+        "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication @production-channel",
+        "group": "ownership-write",
+        "expectedStatus": "passed",
+        "outcome": "unexpected",
+        "attempts": 1,
+        "actualStatuses": [
+          "timedOut"
+        ]
+      },
+      "entries": 48,
+      "traceFiles": [
+        "test.trace",
+        "0-trace.trace"
+      ],
+      "networkFiles": [
+        "0-trace.network"
+      ]
+    }
+  ],
+  "diagnosticScreenshots": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "bytes": 270848,
+      "sha256": "7da6702dd04d7936446318130056f2db7d8c32dfd6bacdcd57d49d9d30783cc6",
+      "source": "workflow-artifact member",
+      "kind": "harness-incomplete"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "bytes": 333567,
+      "sha256": "cecbedd1d4baab84f5c207dd01937a4f9d56b1c8b38f2d0e7d2bec8e4a117b2a",
+      "source": "workflow-artifact member",
+      "kind": "harness-incomplete"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/test-failed-1.png",
+      "bytes": 283461,
+      "sha256": "f9b123a94fa5e4ab09bff5b4807ad32e13b8b8bc4c9a635e69213f8d56f60a89",
+      "source": "workflow-artifact member",
+      "kind": "playwright-failure"
+    }
+  ],
+  "execution": {
+    "platform": "linux",
+    "arch": "x64",
+    "bundle": "production",
+    "ciCommitHash": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+    "workers": 1,
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeatEach": 1
+      }
+    ],
+    "webServer": {
+      "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "VITE_ORCHESTRA_SERVER_HOST": "127.0.0.1",
+        "VITE_ORCHESTRA_SERVER_PORT": "4096"
+      }
+    },
+    "runtimeStats": {
+      "startTime": "2026-12-04T05:03:33.866Z",
+      "duration": 137887.40600000002,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "desktopPackageBuild": false,
+    "installedDesktopSession": false
+  },
+  "omni": {
+    "environmentScope": "suite",
+    "nonceObserved": true,
+    "positiveControlResultLines": [],
+    "spawnCertification": false,
+    "limits": "Instrumentation, binaries and nonce are not proof of application spawn or delegation."
+  },
+  "evidenceFiles": [
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 338,
+      "sha256": "004bf41412e880f369dda3228a0462ee6d11e755f9cef5aca66bf2b0a78de6e3",
+      "source": "workflow-artifact member"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 29047,
+      "sha256": "decbe3d9033c7e014b1cebbf28b0882068d45867d4b3aa06f00cf7e832fad1bb",
+      "source": "workflow-artifact member"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 4414,
+      "sha256": "be4fa1d066a58ce4ddd5b44f15700e12ff6aa2dd58047b3d71edb473d530440e",
+      "source": "workflow-artifact member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 1347,
+      "sha256": "b9eb168cf638862b4172fe030615e0ce6bddd4b2654cab5adbe40426d0018481",
+      "source": "workflow-artifact member"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 540580,
+      "sha256": "472d96f842263f95f040cf61f4e13c2dd403caffbed1d4b318e620e11e1ab879",
+      "source": "workflow-artifact member"
+    },
+    {
+      "path": "job-144832730161.log",
+      "bytes": 122489,
+      "sha256": "576d92a6dbca58c61d2c0329b96b236ecd6bac4bd79cd436164d950320dc0703",
+      "source": "GitHub Actions job logs, decoded connector response; not a ZIP member",
+      "transform": "Omni nonce redacted if present",
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47270831713/job/144832730161"
+    }
+  ],
+  "limits": {
+    "visualInspectionByThisScript": false,
+    "humanSessionsPerformed": 0,
+    "newArchivedReplay": false,
+    "newLiveDesktopEvidence": false,
+    "localTestsBuildsTypechecks": false,
+    "C05": "CLOSED",
+    "performanceWork": "CLOSED",
+    "performanceAcceptance": "NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE"
+  },
+  "previousFailedRun": null,
+  "analysisDirectory": "/workspace/scratch/a906f763ad4c/atlas-own-artifacts-47270831713"
+}

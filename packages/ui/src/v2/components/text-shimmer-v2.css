@@ -114,6 +114,7 @@
 
   [data-component="text-shimmer-v2"] [data-slot="text-shimmer-v2-shimmer"] {
     animation: none !important;
+    opacity: 0 !important;
     color: inherit;
     -webkit-text-fill-color: currentColor;
     background-image: none;
@@ -121,5 +122,16 @@
 
   [data-component="text-shimmer-v2"] [data-slot="text-shimmer-v2-base"] {
     opacity: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-component="text-shimmer-v2"] [data-slot="text-shimmer-v2-base"] {
+    opacity: 1 !important;
+    transition: none;
+  }
+  [data-component="text-shimmer-v2"] [data-slot="text-shimmer-v2-shimmer"] {
+    opacity: 0 !important;
+    animation: none !important;
   }
 }

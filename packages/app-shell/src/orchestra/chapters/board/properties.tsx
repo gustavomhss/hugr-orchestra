@@ -39,13 +39,13 @@ export function IssueProperties(props: {
         <Show when={props.epic}>
           <div class="board-property-row">
             <dt>{t("orchestra.board.prop.epic")}</dt>
-            <dd>{props.epic}</dd>
+            <dd dir="auto">{props.epic}</dd>
           </div>
         </Show>
         <Show when={issue().seat}>
           <div class="board-property-row">
             <dt>{t("orchestra.board.prop.seat")}</dt>
-            <dd>{issue().seat}</dd>
+            <dd dir="auto">{issue().seat}</dd>
           </div>
         </Show>
         <Show when={issue().estimate}>
@@ -66,9 +66,9 @@ export function IssueProperties(props: {
           <details class="board-issue-property-group board-issue-branch-details">
             <summary>
               <span>{t("orchestra.board.workspace.branch")}</span>
-              <code class="board-mono board-issue-branch-preview" aria-hidden="true">{branch()}</code>
+              <code class="board-mono board-issue-branch-preview" dir="ltr" title={branch()} aria-hidden="true">{branch()}</code>
             </summary>
-            <code class="board-mono board-issue-branch">{branch()}</code>
+            <code class="board-mono board-issue-branch" dir="ltr">{branch()}</code>
           </details>
         )}
       </Show>
@@ -81,7 +81,7 @@ export function IssueProperties(props: {
                 <dt>{t("orchestra.board.prop.dependsOn")}</dt>
                 <dd>
                   <ul class="board-property-refs">
-                    <For each={props.page.dependencies.dependsOn}>{(ref) => <li class="board-mono">{ref}</li>}</For>
+                    <For each={props.page.dependencies.dependsOn}>{(ref) => <li class="board-mono" dir="ltr">{ref}</li>}</For>
                   </ul>
                 </dd>
               </div>
@@ -91,7 +91,7 @@ export function IssueProperties(props: {
                 <dt>{t("orchestra.board.prop.blocks")}</dt>
                 <dd>
                   <ul class="board-property-refs">
-                    <For each={props.page.dependencies.blocks}>{(ref) => <li class="board-mono">{ref}</li>}</For>
+                    <For each={props.page.dependencies.blocks}>{(ref) => <li class="board-mono" dir="ltr">{ref}</li>}</For>
                   </ul>
                 </dd>
               </div>
@@ -112,7 +112,7 @@ export function IssueProperties(props: {
           </div>
           <div class="board-property-row">
             <dt>{t("orchestra.board.workspace.creationSession")}</dt>
-            <dd class="board-mono">{creator()?.writer.sessionID ?? provenance()}</dd>
+            <dd class="board-mono"><bdi dir={creator()?.writer.sessionID ? "ltr" : "auto"}>{creator()?.writer.sessionID ?? provenance()}</bdi></dd>
           </div>
           <div class="board-property-row">
             <dt>{t("orchestra.board.workspace.executionModels")}</dt>

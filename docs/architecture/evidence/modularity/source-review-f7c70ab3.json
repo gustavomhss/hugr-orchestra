@@ -1,0 +1,341 @@
+{
+  "verdict": "STATIC_PASS",
+  "product": {
+    "sha": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+    "tree": "7a532b1c35446547138a0f969aeac5edce3182b8"
+  },
+  "baseline": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+  "incomingDev": "e1490d9c0f2a6244ee10677322253d672d43861c",
+  "driver": {
+    "sha": "a91661e90281c35132b0bb8d59cd51e5c12be0bd",
+    "tree": "cc01c97e194cb78602c1c559a5e722d79d8a1289",
+    "parents": [
+      "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+    ],
+    "delta": [
+      ".github/workflows/modularity-linux-epic.yml"
+    ],
+    "templateSha256": "cc13233ec2249419c1c09bffb1c9e19f53808b9bd932f85b92f61a218bbca908",
+    "sha256": "3ba1e2c39ac163bbe11a4a56be7ff08dbf908ab3e0d3cfec9c37cb0556a04a99",
+    "bytes": 58069,
+    "exactThreePlaceholders": true,
+    "canonicalTestWorkflowBlob": "36fa86c450ebaf42a5cf615be2a8c22f704f01e8"
+  },
+  "reviewedCutPaths": 138,
+  "rootDocumentationPaths": [
+    "docs/architecture/evidence/modularity/baseline-receipt.json",
+    "docs/architecture/evidence/modularity/navigation-baseline.ndjson",
+    "docs/architecture/evidence/modularity/timeline-baseline.ndjson",
+    "docs/architecture/modularity-contracts.md",
+    "docs/architecture/restructure-plan.md"
+  ],
+  "compositionMismatches": [],
+  "preservationGroups": [
+    {
+      "label": "Core/Server/SDK public manifests",
+      "baselineMembers": 3,
+      "finalMembers": 3,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "Schema and Protocol source",
+      "baselineMembers": 194,
+      "finalMembers": 194,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "Client including generated source",
+      "baselineMembers": 99,
+      "finalMembers": 99,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "native entire subtree",
+      "baselineMembers": 3719,
+      "finalMembers": 3719,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "database/storage/migrations/SQL",
+      "baselineMembers": 118,
+      "finalMembers": 118,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "existing dependency manifests except three reviewed owners",
+      "baselineMembers": 56,
+      "finalMembers": 56,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "lockfiles",
+      "baselineMembers": 5,
+      "finalMembers": 5,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "all authored SKILL bodies except two approved maintenance locators",
+      "baselineMembers": 394,
+      "finalMembers": 394,
+      "equal": true,
+      "differences": []
+    },
+    {
+      "label": "all shipped specialist and Maestro payload files",
+      "baselineMembers": 251,
+      "finalMembers": 251,
+      "equal": true,
+      "differences": []
+    }
+  ],
+  "publicExportAdditions": [
+    {
+      "path": "packages/schema/package.json",
+      "baselineExportKeys": 132,
+      "added": {
+        "./board-execution": "./src/board-execution.ts",
+        "./formatter": "./src/formatter.ts",
+        "./maestro-review": "./src/maestro-review.ts"
+      },
+      "expected": {
+        "./board-execution": "./src/board-execution.ts",
+        "./formatter": "./src/formatter.ts",
+        "./maestro-review": "./src/maestro-review.ts"
+      },
+      "exact": true
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "baselineExportKeys": 58,
+      "added": {
+        "./groups/formatter": "./src/groups/formatter.ts",
+        "./groups/rag-studio": "./src/groups/rag-studio.ts"
+      },
+      "expected": {
+        "./groups/formatter": "./src/groups/formatter.ts",
+        "./groups/rag-studio": "./src/groups/rag-studio.ts"
+      },
+      "exact": true
+    }
+  ],
+  "canonicalOwnership": {
+    "references": [
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "ShellReport",
+        "tag": "@orchestra/ToolSafety/ShellReport",
+        "line": 50
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "RuntimeProfile",
+        "tag": "@orchestra/ToolSafety/Profile",
+        "line": 64
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "NativeContext",
+        "tag": "@orchestra/ToolSafety/NativeContext",
+        "line": 69
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "NativeHost",
+        "tag": "@orchestra/ToolSafety/NativeHost",
+        "line": 88
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "ProfileInvocation",
+        "tag": "@orchestra/ToolSafety/ProfileInvocation",
+        "line": 96
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "RuntimeProfileLoader",
+        "tag": "@orchestra/ToolSafety/ProfileLoader",
+        "line": 98
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "HookedCall",
+        "tag": "@orchestra/ToolSafety/HookedCall",
+        "line": 125
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "HostedHooks",
+        "tag": "@orchestra/ToolSafety/HostedHooks",
+        "line": 137
+      }
+    ],
+    "errors": [
+      {
+        "file": "packages/core/src/atlas-error.ts",
+        "name": "Unavailable",
+        "tag": "AtlasSurface.Unavailable",
+        "line": 3
+      },
+      {
+        "file": "packages/core/src/project/copy-error.ts",
+        "name": "DirectoryUnavailableError",
+        "tag": "ProjectCopy.DirectoryUnavailableError",
+        "line": 4
+      },
+      {
+        "file": "packages/core/src/review-toolkit/analyze-contract.ts",
+        "name": "Failed",
+        "tag": "ReviewAnalyze.Failed",
+        "line": 19
+      },
+      {
+        "file": "packages/core/src/tool-safety-contract.ts",
+        "name": "Denied",
+        "tag": "ToolSafety.Denied",
+        "line": 103
+      }
+    ],
+    "orchestrationCells": [
+      {
+        "file": "packages/core/src/tool-safety.ts",
+        "name": "hookCarriers",
+        "initializer": "new WeakSet<Profile>()",
+        "line": 57
+      },
+      {
+        "file": "packages/core/src/tool-safety.ts",
+        "name": "shells",
+        "initializer": "new Map<string, ShellFact>()",
+        "line": 80
+      }
+    ]
+  },
+  "removedImports": {
+    "filesWithRemovedBindings": 22,
+    "remainingIdentifierReferences": [],
+    "knownRestorations": [
+      {
+        "file": "packages/core/src/atlas.ts",
+        "name": "Schema",
+        "stillImported": true
+      },
+      {
+        "file": "apps/desktop/src/main/owned-serve.ts",
+        "name": "request",
+        "stillImported": true
+      }
+    ],
+    "limit": "Read-only TypeScript AST occurrence inventory; not a typecheck or executed identity test. Remaining identifiers require lexical/source review, so they are reported rather than assumed unbound."
+  },
+  "staticGraph": {
+    "registeredPackages": 34,
+    "parsedFiles": 6861,
+    "parserErrors": 0,
+    "packageSccBefore": [],
+    "packageSccAfter": [],
+    "coreFileSccSizesBefore": [
+      41,
+      13,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "coreFileSccSizesAfter": [],
+    "coreDomainSccSizesBefore": [
+      27,
+      2
+    ],
+    "coreDomainSccSizesAfter": [
+      27,
+      2
+    ],
+    "unresolvedCoreSourceTargets": [],
+    "resolvedNonCodeCoreTargetsOutsideGraph": 24,
+    "rulesByOwner": {
+      "app": 4,
+      "core": 16,
+      "desktop": 1
+    },
+    "governedIndeterminateLoads": [
+      {
+        "file": "packages/core/src/config/plugin/external.ts",
+        "owner": "core",
+        "dev": false,
+        "declaration": false,
+        "kind": "dynamic",
+        "start": 1508,
+        "text": "entrypoint"
+      },
+      {
+        "file": "packages/core/src/plugin/provider/dynamic.ts",
+        "owner": "core",
+        "dev": false,
+        "declaration": false,
+        "kind": "dynamic",
+        "start": 730,
+        "text": "installedPath.startsWith(\"file://\") ? installedPath : pathToFileURL(installedPath).href"
+      },
+      {
+        "file": "packages/core/src/plugin/provider/sap-ai-core.ts",
+        "owner": "core",
+        "dev": false,
+        "declaration": false,
+        "kind": "dynamic",
+        "start": 1080,
+        "text": "installedPath.startsWith(\"file://\") ? installedPath : pathToFileURL(installedPath).href"
+      }
+    ],
+    "limits": "Static value-capable imports, reexports and import-equals only; explicit erased type edges, runtime calls, dynamic imports and require calls are excluded from static SCCs. Support/tests and declaration files are excluded by the existing package classifier. Mixed imports count as value-capable syntax; this is not a compiler typecheck, execution trace, lazy-load proof or arbitrary JavaScript analysis. Domain SCCs aggregate distinct files and are not file SCCs. R18 separately checks direct literal dynamic/require/type edges and diagnoses indeterminate loads. Self file/owner edges ignored in SCC."
+  },
+  "analysisTools": {
+    "parser": "TypeScript 5.8.2 from pre-existing root installation",
+    "runner": "Bun 1.3.14, read-only inventory; no product entrypoint",
+    "candidateHelperSha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+    "scratchHelperSha256": "e14ca710a42d07cc2f87ebf018058712f680aa7707776040d53c8bf2f6fd6de9",
+    "scratchHelperDelta": "Only TypeScript import is resolved to the existing root parser. Candidate helper algorithms unchanged. Candidate worktree has no TypeScript installation.",
+    "scriptSha256": "63058e10c15028500edf8928c41a45b8f6c62046fba2628c4817db63c0247091"
+  },
+  "sourceStateAfter": {
+    "headAndTree": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618 7a532b1c35446547138a0f969aeac5edce3182b8",
+    "trackedChanges": 0
+  },
+  "evidence": [
+    {
+      "file": "/workspace/scratch/6f6d7255f462/modular-final-preservation-f7c70ab3.json",
+      "bytes": 53776,
+      "sha256": "49041aecdfd694f5ca73b81329d390c58a401f6f8267f0845bd64514f012c4f4"
+    },
+    {
+      "file": "/workspace/scratch/6f6d7255f462/modular-final-graph-summary-f7c70ab3.json",
+      "bytes": 16835,
+      "sha256": "a2d51f40dabd497dd7d1548c7773a84774930cbac635926115308d1f18388574"
+    },
+    {
+      "file": "/workspace/scratch/6f6d7255f462/modular-final-import-audit-f7c70ab3.json",
+      "bytes": 8476,
+      "sha256": "e73c32bc0ecc398a86798dc126b444b4da147328aa9f053f0a7a00de21b261fa"
+    },
+    {
+      "file": "/workspace/scratch/6f6d7255f462/modular-final-static-graph-f7c70ab3.json",
+      "bytes": 20785233,
+      "sha256": "b489d523beb82f7bba90b085d518f073edd4bd65fb24438dba2968b4e2bbdd71"
+    }
+  ],
+  "notClaimed": [
+    "No local test, typecheck, build, install, formatter, planner or product gate was executed.",
+    "Static SCCs do not prove acyclicity of computed or lazy runtime loading.",
+    "Aggregated domain SCCs do not identify cycles between the same files.",
+    "Source identity comparisons are not a substitute for the CI runtime identity, authority, lifetime and negative-control assertions.",
+    "No full-suite or policy approval verdict is inferred from this static review."
+  ]
+}

@@ -2,7 +2,7 @@
 
 New to Orchestra? Start with [Getting started](getting-started.md).
 
-A workflow is a plan that Maestro follows step by step. An agent does each step, and the checks you define decide when a step passes and the next one may start. You author workflows in the **Workflows** page. Maestro starts and runs them.
+A workflow is a plan that Maestro follows step by step. Agents do the work. You can require checks and pause for decisions before the next step starts. You author workflows in the **Workflows** page. Maestro starts and runs them.
 
 ## Maestro runs workflows
 
@@ -14,7 +14,7 @@ The app never starts a run itself. Run and Use in chat open a Maestro chat with 
 ## Your first workflow
 
 1. Open **Workflows** and choose **New workflow**. Pick a template, or start from scratch.
-2. Edit the steps in the editor. It first opens in **Canvas**, with the steps connected in order and their phases around them. Double-click a node, or select it and press **Enter**, to edit it. Use **+** to add an agent step, a review, a checkpoint or context. The **List** view offers the same workflow as an ordered plan. Autosave keeps your draft.
+2. Edit the steps in the editor. It first opens in **Canvas**, with the steps connected in order and their phases around them. Double-click a node, or select it and press **Enter**, to edit it. Use **+** to add an agent step, a review, a checkpoint, a human approval or context. The **List** view offers the same workflow as an ordered plan. Autosave keeps your draft.
 3. Fix anything listed under the issues count in the editor head. Publish when the count is clear.
 4. Click **Run** in the editor head or on the row. A chat opens with "Run workflow …" filled in. Add the goal after "for:" and send it.
 5. Follow Maestro's progress in the chat.
@@ -70,9 +70,17 @@ A template that cannot run shows its reason on the card ("This profile checks it
 
 Saving your own workflow as a template is not available yet. Your workflows stay in the library, and you can duplicate them.
 
+## Require a human decision
+
+Add **Human approval** where you want the workflow to pause. Give it a name and write what to review. Include at least one work step in the workflow. For example, ask an agent to prepare a patch, pause for your approval and then ask the agent to update the documentation.
+
+When Maestro reaches the approval step, open the permission request in the Maestro chat that started the task. Check the workflow version, step, task and instructions before allowing it once. Saved permissions cannot approve this request. The step still has to pass its checks, including any required final review.
+
+Rejecting the request, stopping the task or letting the 15-minute request expire leaves the decision pending. Ask Maestro to resume the same task when you're ready. It needs a fresh reply. If the workflow was unpublished or the task changed, Maestro checks the binding again before it can continue.
+
 ## When a run is waiting for you
 
-A run that stops at a step where its checks failed, or that needs a decision from you, shows **Waiting for you at <step>** in its receipt. Only Maestro can release it. Click **Release in chat** to open the session of the paused step, then tell Maestro in that chat what to do.
+A run that exhausts its retries shows **Waiting for you at <step>** in its receipt. Only Maestro can release it. Click **Release in chat** to open the session of the paused step, then tell Maestro in that chat what to do.
 
 If the receipt shows no **Release in chat** button, the step has no recorded session. The status is still correct. Ask Maestro about the run in a new chat, and give it the run's name.
 
@@ -80,14 +88,15 @@ A failed run shows the step that stopped it and the reason. Open the step in the
 
 ## Terms
 
-- **Step**: one unit of work that an agent does.
+- **Step**: one unit of work or a decision you make.
 - **Check**: a command or review that must pass before the step is done. The check output is kept in the run's receipt.
 - **Phase**: a run of neighbouring steps that share instructions. The list draws it as a box around them, and the receipt groups them.
 - **Retry budget**: how many times a failed step may be tried again before the run waits for you. A failed command check does not stop the agent: it works the same step again and sees the end of the failing output (at most 4 KiB per check, with parameter values of 8 or more characters hidden). A failed code review is held for Maestro.
 
 ## Limits
 
-- Human approval steps cannot run yet. Remove them before you publish.
+- Human approval requires a workflow task run by Maestro. Standalone Relay drivers cannot collect your reply.
+- When Maestro binds a published workflow to a Task, the host adds package-verification and cold-review checks to its last step. An authored criterion with the same ID is preserved, and the host gives its own check a deterministic unused ID. A criterion from an earlier step does not replace the required final check.
 - To run a task for Maestro at a set time, use [Schedule](schedule.md). It is separate from a workflow. For repository automation such as GitHub Actions, see [Actions](actions.md).
 - Hooks are a different feature. A hook records what happens in a session and can ask before a command. A workflow is what gates a run. See [Hooks](hooks.md).
 - Runs are read in the app. Release, rerun and cancel happen in Maestro's chat.

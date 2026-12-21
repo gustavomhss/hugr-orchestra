@@ -106,9 +106,25 @@ export function validateBody(model: ModelV2.Info): Effect.Effect<void, ModelUnav
       )
 }
 
+/** Canonical structural model validation shared by admission and hosted catalog discovery. */
+export const resolve = (model: ModelV2.Info, ref: ModelV2.Ref) =>
+  selectVariant(model, ref.variant).pipe(
+    Effect.tap((selected) => options(selected.model, selected.variant)),
+    Effect.tap((selected) => validateBody(selected.model)),
+    Effect.map((selected) => ({
+      model: selected.model,
+      ref: ModelV2.Ref.make({
+        providerID: ref.providerID,
+        id: ref.id,
+        ...(selected.variant ? { variant: selected.variant.id } : {}),
+      }),
+    })),
+  )
+
 export const supported = (model: ModelV2.Info) =>
   openAICompatible(model) ||
-  (model.api.type === "aisdk" && (model.api.package === "@ai-sdk/openai" || model.api.package === "@ai-sdk/anthropic"))
+  (model.api.type === "aisdk" &&
+    (model.api.package === "@ai-sdk/openai" || model.api.package === "@ai-sdk/anthropic" || model.api.package === "@ai-sdk/google"))
 
 export const openAICompatible = (model: ModelV2.Info) =>
   model.api.url !== undefined &&

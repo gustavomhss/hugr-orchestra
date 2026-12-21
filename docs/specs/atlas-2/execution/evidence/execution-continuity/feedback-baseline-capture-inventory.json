@@ -1,0 +1,56 @@
+[
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-before-admission-1440-light.png",
+    "bytes": 337995,
+    "sha256": "157bb46dfb8d89398322ca40181de450774b0524d63fed429f4db012a6b9a904",
+    "source": "workflow-artifact member",
+    "surface": "execution-feedback-before-admission",
+    "declaredSha256": "157bb46dfb8d89398322ca40181de450774b0524d63fed429f4db012a6b9a904",
+    "digestMatched": true,
+    "variant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "group": "execution-feedback",
+    "caseId": "54a33da79ce44cffc125-9778c3a8696d5480938d",
+    "spec": "orchestra/atlas-v2-execution-feedback.spec.ts",
+    "caseTitle": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+    "automation": "INCOMPLETE",
+    "testActualStatuses": [
+      "failed"
+    ],
+    "journeyComplete": false,
+    "geometryCollection": "WORKSPACE_LAYOUT_RECORDED",
+    "geometryNote": null,
+    "layoutPresent": true,
+    "geometryLimit": "Recorded layout and assertions apply only to this capture; missing layout is not a geometry pass."
+  },
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-blocked-at-action-1440-light.png",
+    "bytes": 338507,
+    "sha256": "734d7249a7cfb124e7f96696a31749a806a3473e0e732bb8ec25e966c2ee81a6",
+    "source": "workflow-artifact member",
+    "surface": "execution-feedback-blocked-at-action",
+    "declaredSha256": "734d7249a7cfb124e7f96696a31749a806a3473e0e732bb8ec25e966c2ee81a6",
+    "digestMatched": true,
+    "variant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "group": "execution-feedback",
+    "caseId": "54a33da79ce44cffc125-9778c3a8696d5480938d",
+    "spec": "orchestra/atlas-v2-execution-feedback.spec.ts",
+    "caseTitle": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+    "automation": "INCOMPLETE",
+    "testActualStatuses": [
+      "failed"
+    ],
+    "journeyComplete": false,
+    "geometryCollection": "WORKSPACE_LAYOUT_RECORDED",
+    "geometryNote": null,
+    "layoutPresent": true,
+    "geometryLimit": "Recorded layout and assertions apply only to this capture; missing layout is not a geometry pass."
+  }
+]

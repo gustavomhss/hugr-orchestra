@@ -1,0 +1,7 @@
+{
+  "content": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./src/orchestra/palette/palette.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}",
+  "encoding": "utf-8",
+  "sha": "4f33df7c9b368c3c939b48eccd78487740ed03f5",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/22759bcd857283f04915463650634c0ad3e83277/.ci-run.json",
+  "display_title": ".ci-run.json"
+}

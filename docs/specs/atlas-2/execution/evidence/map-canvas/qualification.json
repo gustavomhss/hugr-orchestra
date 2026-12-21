@@ -1,0 +1,2119 @@
+{
+  "schemaVersion": 2,
+  "productSource": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+  "ui": {
+    "status": "PASS_COMPOSED",
+    "coverageBasis": "45 outside affected specs from V6 +28 passing affected cases from V7 +one native case from V8. V8 passed all seven capture cases; six overlap the V7 passes and are not counted twice.",
+    "selectedUniqueCases": 74,
+    "passedUniqueCases": 74,
+    "pendingUniqueCases": 0,
+    "singleSnapshot74Of74": false,
+    "affectedFiles": [
+      "orchestra/atlas-v2-canvas.spec.ts",
+      "orchestra/atlas-v2-capture.spec.ts",
+      "orchestra/atlas-v2-first-use.spec.ts",
+      "orchestra/atlas-v2-inspector.spec.ts",
+      "orchestra/atlas-v2-map-refinement.spec.ts"
+    ],
+    "v6AffectedIdsEqualV7": true,
+    "retryPolicy": 0,
+    "groups": [
+      {
+        "name": "V6_OUTSIDE_AFFECTED",
+        "runId": 47540509744,
+        "source": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+        "snapshot": "b16cc74dd16499553b19f8873b036e37d29c688f",
+        "counts": {
+          "selected": 45,
+          "passed": 45,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "report": {
+          "localPath": "v6/test-ci-evidence/playwright-runtime.json",
+          "artifactPath": "test-ci-evidence/playwright-runtime.json",
+          "sha256": "0332a731c65c10e1502c485196095d847941e86f794906ed0bb3525765791f95",
+          "basis": "RAW_PLAYWRIGHT_JSON"
+        },
+        "cases": [
+          {
+            "id": "334b202d7884efa02e29-50bc20301b6b00908ea2",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-activity-intent.spec.ts",
+            "title": "Atlas 2 preserves a requested start when Activity cannot confirm its outcome @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "334b202d7884efa02e29-775e0665388de8951d2e",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-activity-intent.spec.ts",
+            "title": "Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "3f0464bd77256a2e9614-03c3d600a7d782f0f2db",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-admission-read.spec.ts",
+            "title": "Atlas 2 does not turn a pre-admission lookup into a restoration failure after an uncertain receipt @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ae8ef72cd6c7a7b12816-9a5f92d4ae96f8a8c349",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-coherence.spec.ts",
+            "title": "Atlas 2 fact link keeps its reading identity: current @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ae8ef72cd6c7a7b12816-a4ca04619de55d00332b",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-coherence.spec.ts",
+            "title": "Atlas 2 fact link keeps its reading identity: unavailable-read @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ae8ef72cd6c7a7b12816-8e5b7f5d5dd22e2d6af4",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-coherence.spec.ts",
+            "title": "Atlas 2 fact link keeps its reading identity: missing-key @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ae8ef72cd6c7a7b12816-772cd7b1c75bea89882c",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-coherence.spec.ts",
+            "title": "Atlas 2 refreshes the delivery log and host receipts together @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-english.spec.ts",
+            "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "c0a261b364f359508d95-9b7a19c0fd1a736334e9",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+            "title": "Atlas 2 keeps the same preparation in place while recording and rejecting a first execution @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "c0a261b364f359508d95-866ef777b65cbf18bb0c",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+            "title": "Atlas 2 reopens a locally retained preview after its first admission was rejected while closed @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "c0a261b364f359508d95-1787400aefea7f432d9e",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+            "title": "Atlas 2 reconciles uncertain context against its original intent after the reading changed @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "c0a261b364f359508d95-becd71394074a6ff4936",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+            "title": "Atlas 2 reconciles uncertain resume against its original intent after the reading changed @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "54a33da79ce44cffc125-9778c3a8696d5480938d",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-feedback.spec.ts",
+            "title": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ad713359dee72ffed1fe-338848a7c91402e83960",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-lifecycle.spec.ts",
+            "title": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0128f088e3062dd36ab4-faf631a49b7cf4caca28",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-execution-race.spec.ts",
+            "title": "Atlas 2 keeps the historical operation open when another first admission is rejected late @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "6206a3651fc4308be1fe-c732b69892dc02b31977",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-fact-relations.spec.ts",
+            "title": "Atlas 2 related facts retain their originating read: retained @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "6206a3651fc4308be1fe-aaf215fd99e749b85f26",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-fact-relations.spec.ts",
+            "title": "Atlas 2 related facts retain their originating read: unavailable @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ec0125db72492b5683bb-38410acbbbcbc3234130",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-genesis.spec.ts",
+            "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ec0125db72492b5683bb-07760dc89f1cdbabc6d0",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-genesis.spec.ts",
+            "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ec0125db72492b5683bb-e5e194e59e7286313365",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-genesis.spec.ts",
+            "title": "Atlas 2 reads Genesis independently of projection HTTP 503 @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "ec0125db72492b5683bb-0f9a03d9315eebd09cbf",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-genesis.spec.ts",
+            "title": "Atlas 2 reads Genesis independently of projection HTTP 501 @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "26dd29af45486992ef33-ba878f3dee4f63e18ca0",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-historical-resume.spec.ts",
+            "title": "Atlas 2 releases a historical resume before opening another checkpoint with absent URL origin @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "26dd29af45486992ef33-02261d3b553ee039de0c",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-historical-resume.spec.ts",
+            "title": "Atlas 2 releases a historical resume before opening another checkpoint with stale URL origin @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "3a400157b3fd9e8d9a02-1edcfdb962493809523f",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-keyboard-review.spec.ts",
+            "title": "Atlas 2 supports keyboard review and focus return at 1440px @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "3a400157b3fd9e8d9a02-0cb983563f9202997144",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-keyboard-review.spec.ts",
+            "title": "Atlas 2 supports keyboard review and focus return at 390px @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4466ec74b6fd6b231d23-539cb7b0bb1ea890eaea",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+            "title": "Atlas 2 memory search opens the checkpoint whose content matched @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4466ec74b6fd6b231d23-94d3a68bbcc199d2337c",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+            "title": "Atlas 2 memory origin identifies its record without offering a directory as a file @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4466ec74b6fd6b231d23-18fd50aabfd49d2054a5",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+            "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 1440px @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4466ec74b6fd6b231d23-491f69a66d447391cebc",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+            "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 390px @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "6afb000081446adac45c-8415402e2a4a6cafb339",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-memory-navigation.spec.ts",
+            "title": "Atlas 2 opens an Activity checkpoint without retaining another checkpoint's resume @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "6afb000081446adac45c-6b47959b357d507ecc51",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-memory-navigation.spec.ts",
+            "title": "Atlas 2 preserves memory search through Activity and browser history @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "790eb02234e910a1f0d4-a0823928d3f5fae288f0",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-ownership-flow.spec.ts",
+            "title": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4014e33b4550ce9bd40d-ba2736bee753d761c1a1",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+            "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 1440px @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4014e33b4550ce9bd40d-68167e407bfe6fc6c0de",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+            "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 390px @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4014e33b4550ce9bd40d-b642b80d09b79d09e872",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+            "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with two preview files @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4014e33b4550ce9bd40d-6d1d65344fe356e892a7",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+            "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+            "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0c5f7439a1acf3b76f9b-178ca070597f869d6cc1",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-receipt-refresh.spec.ts",
+            "title": "Atlas 2 reports a failed operation lookup without losing its uncertain local intent @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0c5f7439a1acf3b76f9b-6b7fa4097b01e1b05a6b",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-receipt-refresh.spec.ts",
+            "title": "Atlas 2 refreshes an uncertain operation from its host record after Activity reports delivery @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0b5d9df47da4349cf5b2-9a9ebac654ab214cb4e8",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-recovery-flow.spec.ts",
+            "title": "Atlas 2 closes recovery without discarding and clears its origin before new context @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0b5d9df47da4349cf5b2-6a47cdda6f0adb554579",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-recovery-flow.spec.ts",
+            "title": "Atlas 2 returns keyboard focus after discarding a context preview @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "bd5e910ff75b7b8f82cb-b46c542e3d2df6b829ee",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-screen-route.spec.ts",
+            "title": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0b2d2786529a4513120a-4fa2542f36d393d6aed9",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-translation.spec.ts",
+            "title": "Atlas 2 translates only after explicit model and language selection and preserves original identity @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0b2d2786529a4513120a-a0b795fa0a6e828136a0",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-translation.spec.ts",
+            "title": "Atlas 2 cancels translation and rejects a late output after changing the recorded origin @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "0b2d2786529a4513120a-198364fec3b543f29aef",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-translation.spec.ts",
+            "title": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "V7_AFFECTED_PASSES",
+        "runId": 47542214607,
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "snapshot": "a79ee69d232610a71ddc3c9a05cc508ab609903a",
+        "counts": {
+          "selected": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "report": {
+          "localPath": "v7/test-ci-evidence/playwright-runtime.json",
+          "artifactPath": "test-ci-evidence/playwright-runtime.json",
+          "sha256": "d47eb29836d92dd3ec6ca878bdf3729c9f2fc204531a5e777c86e65f66008f81",
+          "basis": "RAW_PLAYWRIGHT_JSON"
+        },
+        "cases": [
+          {
+            "id": "4c3959dc0a3b7ca6816b-78a3eef33fc518e881cc",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas gives its initial dependency map usable space at 1440 light @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4c3959dc0a3b7ca6816b-3d924b3d008a02761733",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas gives its initial dependency map usable space at 1024 dark @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4c3959dc0a3b7ca6816b-587620263d6a568fa869",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas pans and zooms around the pointer without scrolling the page, then fits the graph exactly @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4c3959dc0a3b7ca6816b-108f7d9ad6438cab3162",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas keeps world coordinates stable through selection, inspection and resize @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4c3959dc0a3b7ca6816b-49ef3347cc25ee5e2ebc",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas restores dense-scope camera, page and detail after entering a directory @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4c3959dc0a3b7ca6816b-00d1149a8e5c6516e532",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas opens details only on the explicit keyboard action and returns focus on a phone @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "4c3959dc0a3b7ca6816b-50a118266526455b9524",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-canvas.spec.ts",
+            "title": "Atlas canvas frames a selected dependency and preserves its port alignment @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "29293f73aac3a65f2e93-add0c9a6525d2ce0ac95",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "captures every workspace and critical journeys @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "29293f73aac3a65f2e93-299b0d76f8f1f26644a8",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "captures every workspace and critical journeys @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "29293f73aac3a65f2e93-568fbddc8a01d52a5e26",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "captures every workspace and critical journeys @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "29293f73aac3a65f2e93-c62e193902a204966c15",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "captures every workspace and critical journeys @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "29293f73aac3a65f2e93-61a1a8b28ff57e1740b0",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "captures every workspace and critical journeys @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "29293f73aac3a65f2e93-5f5eb6116ecea4adb7be",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "captures every workspace and critical journeys @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "fcdc9f1b0e071f230528-2e6e610a3965481cad67",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-first-use.spec.ts",
+            "title": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "fcdc9f1b0e071f230528-f37def17221590823b71",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-first-use.spec.ts",
+            "title": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "30cc5e22400e7aec6d4c-73bc77789b495f9b72cc",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-inspector.spec.ts",
+            "title": "Atlas keeps a long object inspector readable over a desktop canvas @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "30cc5e22400e7aec6d4c-4776f84bc3605ac7de3a",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-inspector.spec.ts",
+            "title": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "30cc5e22400e7aec6d4c-31d752df7f7272c66e47",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-inspector.spec.ts",
+            "title": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-b5912b54d6308ab1b9ee",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map exposes its actual first reading with an inspector at 1440 light @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-eeeeb351822a50340bd1",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map exposes its actual first reading with an inspector at 1440 dark @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-67985c5e5c4bd92d4df9",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map exposes its actual first reading with an inspector at 1024 light @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-0ca40e421e54a9eba369",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map exposes its actual first reading with an inspector at 390 light @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-9a0c41304f20516e9c6b",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map exposes its actual first reading with an inspector at 390 dark @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-514b00fc9903e3a8bee0",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-b711ae03e46506f98b03",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map retains keyboard, search, list and semantic-detail identities @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-7b1243b53d7d6b9e5974",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map returns to its reading location and page after entering a dense child scope @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-751111df3a3129f5c6f4",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map keeps a mobile keyboard inspection and its return in the reading viewport @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          },
+          {
+            "id": "80a72655eefed2c55571-b4e8c579f67177621432",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+            "title": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "V8_NATIVE_PASS",
+        "runId": 47543453022,
+        "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+        "snapshot": "ec2115713ac0ba9a14593fb7ba14e0d306b6cba7",
+        "counts": {
+          "selected": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "evidence": {
+          "basis": "ROOT_GITHUB_COMPLETION_RECEIPT_AND_INDEPENDENT_LOCAL_JOB_LOG_READ",
+          "receipt": {
+            "path": "v8/receipt.json",
+            "sha256": "b872609197d0d1671166532ad319ac30e9696db40e30a61baf772bea4eea3843"
+          },
+          "jobLog": {
+            "path": "v8/job.log",
+            "sha256": "91eab3a52c82ab676091b9edf1da9f3a08bea965e6d1875d61c076cd056795e6"
+          },
+          "observedCommand": {
+            "workers": 1,
+            "retries": 0,
+            "repeatEach": 1
+          },
+          "observedSummary": "7 passed (4.4m)",
+          "artifact": {
+            "id": 15943130687,
+            "bytes": 163008168,
+            "sha256": "dca98ad482962793eee7404aef4feeb724c188367537bba49911a5adb86b8f9a",
+            "digestProvenance": "GITHUB_REPORTED_DIGEST_AND_UPLOAD_LOG",
+            "downloaded": false,
+            "zipVerified": false,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022/artifacts/15943130687"
+          },
+          "rawPlaywrightReportInspected": false,
+          "limit": "The V8 artifact digest is reported by GitHub/upload logs; its ZIP was not downloaded or independently hashed locally."
+        },
+        "cases": [
+          {
+            "id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+            "project": "chromium",
+            "file": "orchestra/atlas-v2-capture.spec.ts",
+            "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "retry": 0
+              }
+            ],
+            "resultBasis": "V8 job log and completion receipt",
+            "caseIdBasis": "Stable V7 file/title/project identity; V8 source changes only the final expectation count and comment."
+          }
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "round": "V6",
+        "source": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+        "snapshot": "b16cc74dd16499553b19f8873b036e37d29c688f",
+        "runId": 47540509744,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47540509744",
+        "result": "FAILED",
+        "counts": {
+          "selected": 74,
+          "passed": 71,
+          "failed": 3,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "evidence": {
+          "report": {
+            "localPath": "v6/test-ci-evidence/playwright-runtime.json",
+            "artifactPath": "test-ci-evidence/playwright-runtime.json",
+            "sha256": "0332a731c65c10e1502c485196095d847941e86f794906ed0bb3525765791f95",
+            "basis": "RAW_PLAYWRIGHT_JSON"
+          },
+          "artifact": {
+            "id": 15941790952,
+            "bytes": 231147265,
+            "sha256": "1b327cde2ae674a2c33045c768144455cb9fd745ba71a40ac65b21a79a7158a4",
+            "zipVerified": true
+          }
+        },
+        "outsideAffectedSubset": {
+          "selected": 45,
+          "passed": 45,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "affectedSubset": {
+          "selected": 29,
+          "passed": 26,
+          "failed": 3,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "failures": [
+          {
+            "cause": "test_native_focus_expected_old_card_instead_of_restored_inspector",
+            "classification": "TEST_CONTRACT_ADAPTATION",
+            "cases": 1,
+            "testId": "29293f73aac3a65f2e93-06cc109745782f1ed2d8"
+          },
+          {
+            "cause": "test_transformed_primary_exact_intersection_ratio",
+            "classification": "TEST_ORACLE_PRECISION",
+            "cases": 2,
+            "observedRatio": 0.9999998807907104
+          }
+        ],
+        "visualFinding": {
+          "classification": "PRODUCT_DEFECT_NOT_CAUGHT_BY_V6_ASSERTIONS",
+          "scenario": "object-first-reading-1024-light",
+          "observed": "URL entry centered the selected object at 100%, clipping a neighboring name and leaving avoidable blank space. Explicit inspection already had the correct contextual framing.",
+          "correction": "Use the same real object-and-consumer framing during initialization; preserve cache, manual zoom and Focus selection.",
+          "correctionSource": "cda1f22f9cac2e16f551a5a12a841e668805d8ac"
+        },
+        "resolvedSinceV5": [
+          "Mobile fact-panel height and visible focus return.",
+          "Contextual framing and 264 px intermediate inspector keep the native external consumer complete.",
+          "Manual zoom and viewport height survive opening and closing the same fact."
+        ]
+      },
+      {
+        "round": "V7",
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "snapshot": "a79ee69d232610a71ddc3c9a05cc508ab609903a",
+        "runId": 47542214607,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47542214607",
+        "result": "FAILED",
+        "counts": {
+          "selected": 29,
+          "passed": 28,
+          "failed": 1,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "evidence": {
+          "report": {
+            "localPath": "v7/test-ci-evidence/playwright-runtime.json",
+            "artifactPath": "test-ci-evidence/playwright-runtime.json",
+            "sha256": "d47eb29836d92dd3ec6ca878bdf3729c9f2fc204531a5e777c86e65f66008f81",
+            "basis": "RAW_PLAYWRIGHT_JSON"
+          },
+          "artifact": {
+            "id": 15942700092,
+            "sha256": "505de578fa19c63ec157d04cc46b36af3df49ff5ce0d77d9a2f2ed279892aded",
+            "zipVerified": true,
+            "digestProvenance": "ROOT_VERIFIED_LOCAL_ZIP",
+            "bytes": 237343718
+          },
+          "reviewSummary": {
+            "path": "v7/review-summary.json",
+            "sha256": "2fdfc1c999ed9abedb1fa2ad62ddf514d7ee68303d687072c2969df6b57a4851",
+            "rawArtifact": {
+              "path": "v7/artifact.zip",
+              "bytes": 237343718,
+              "sha256": "505de578fa19c63ec157d04cc46b36af3df49ff5ce0d77d9a2f2ed279892aded",
+              "matchesProvidedDigest": true,
+              "verification": "Bytes e SHA256 conferidos localmente nesta extração; conteúdo original preservado."
+            },
+            "report": {
+              "path": "v7/report.json",
+              "sha256": "9ffe4d9689f28335b0e1c89ad6521fa1644ab646e72e53686a138e6c23edd905"
+            },
+            "caseInventory": {
+              "path": "v7/case-inventory.json",
+              "sha256": "7965b7f7d9deae590bd0330bf46808ffefc540c40b8f4ae06d05f7f13f03fe41"
+            },
+            "inlineAttachments": {
+              "count": 65,
+              "contentType": "application/json",
+              "index": {
+                "path": "v7/inline-evidence/index.json",
+                "sha256": "abefd7a10b91bac5e02dce65dc6d7fe59f141eb794ff731027703e67bd1abb56"
+              }
+            },
+            "coverageComparison": {
+              "path": "v7/inline-evidence/coverage-comparison.json",
+              "sha256": "d287740fa3cc4273c4ca14226221e63f82d096251256474cae5d7b21424ab956"
+            }
+          }
+        },
+        "caseSetMatchesV6Affected": true,
+        "failures": [
+          {
+            "cause": "test_native_final_interaction_inventory_count",
+            "classification": "TEST_BOOKKEEPING",
+            "cases": 1,
+            "testId": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+            "expected": 40,
+            "observed": 44,
+            "observedBeforeFailure": "All four native viewport/theme journeys completed their reading, clipping, focus and identity assertions. The final interaction inventory retained the old count before explicit inspection added one action per variant.",
+            "correction": "Expect 44 interactions, documenting eleven actions per variant. No product change or removed observation.",
+            "correctionSource": "3aeb32b463e58a236a5016bc35cb2966367bc976"
+          }
+        ],
+        "visualReview": {
+          "result": "PASS_REVIEWED_SCOPES",
+          "ownerAcceptance": false,
+          "basis": "ROOT_AND_VISUAL_AGENT_REVIEW_OF_V7_PRODUCT_PNGS",
+          "scopes": [
+            "Direct object entry at 1024/light: all four contextual cards and names complete at approximately 65%.",
+            "Native 1024/light and dark: agents, views, atlas-context and atlas-route complete; the prior 59 px external-card cut is gone.",
+            "Intermediate 264 px inspector: title, tabs, counts and actions complete.",
+            "Mobile: search, cards, inspector and external fact panel complete.",
+            "Initial 1440 reviewed by root."
+          ],
+          "limits": [
+            "Metadata is smaller at 65%.",
+            "More distant native branches can remain behind the inspector; contextual readability does not mean the entire graph is visible."
+          ]
+        },
+        "postCountGuards": {
+          "automatedAssertionsReached": false,
+          "evidenceAudit": {
+            "kind": "Auditoria de arrays preservados no finally, sem execução do produto ou dos testes",
+            "automatedAssertionsReachedInV7": false,
+            "reason": "A contagem interactions esperava40 e recebeu44 antes destes quatro guards finais.",
+            "observedChecks": {
+              "hasSnapshot200": true,
+              "hasSelectedOwn200": true,
+              "unexpectedHttpResponses": [],
+              "browserPageErrors": []
+            },
+            "httpCount": 20,
+            "httpGroups": [
+              {
+                "method": "GET",
+                "path": "/api/atlas/snapshot",
+                "status": 200,
+                "count": 4
+              },
+              {
+                "method": "GET",
+                "path": "/api/atlas/review",
+                "status": 200,
+                "count": 4
+              },
+              {
+                "method": "GET",
+                "path": "/api/atlas/genesis/knowledge",
+                "status": 501,
+                "count": 4
+              },
+              {
+                "method": "GET",
+                "path": "/api/atlas/own",
+                "status": 200,
+                "count": 4
+              },
+              {
+                "method": "POST",
+                "path": "/api/atlas/workspace/query",
+                "status": 200,
+                "count": 4
+              }
+            ],
+            "errorScope": "browserErrors recebe eventos pageerror. Não comprova ausência de toda mensagem console.error.",
+            "manifest": {
+              "path": "v7/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+              "sha256": "f4f10dd48288172dfc9e8becaecd63949c920e8a81b610bbbf2f296f8aadb88d"
+            }
+          },
+          "guardResultNotInferred": true
+        }
+      },
+      {
+        "round": "V8_REQUEST_REJECTED",
+        "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+        "snapshot": "d3d6b72c7667cc04104df9b82402b66b7a05606c",
+        "runId": 47543117204,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543117204",
+        "result": "REQUEST_REJECTED_BEFORE_EXECUTION",
+        "executedTests": 0,
+        "reason": "The test-ci request validator does not accept --grep for this Playwright request. No product test executed.",
+        "correctedRequest": {
+          "runId": 47543453022,
+          "args": [
+            "e2e/orchestra/atlas-v2-capture.spec.ts"
+          ]
+        }
+      },
+      {
+        "round": "V8",
+        "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+        "productEquivalentTo": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "snapshot": "ec2115713ac0ba9a14593fb7ba14e0d306b6cba7",
+        "runId": 47543453022,
+        "jobId": 145746681208,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022",
+        "result": "PASS",
+        "requestedSpec": "orchestra/atlas-v2-capture.spec.ts",
+        "expectedCases": 7,
+        "newUniqueCoverage": 1,
+        "overlapWithV7Passes": 6,
+        "deltaFromV7": [
+          {
+            "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+            "additions": 2,
+            "deletions": 1,
+            "purpose": "Final native interaction count 40→44 plus explanatory comment."
+          }
+        ],
+        "deltaBasis": "ROOT_RECEIPT_AND_INDEPENDENT_GITHUB_COMPARE",
+        "artifact": {
+          "id": 15943130687,
+          "bytes": 163008168,
+          "sha256": "dca98ad482962793eee7404aef4feeb724c188367537bba49911a5adb86b8f9a",
+          "digestProvenance": "GITHUB_REPORTED_DIGEST_AND_UPLOAD_LOG",
+          "downloaded": false,
+          "zipVerified": false,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022/artifacts/15943130687"
+        },
+        "sourceTree": "b8c85f7584a15065862d5c7c1bd3a0a86d0d2a0e",
+        "snapshotTree": "1d1ed4b0cf48d1b25944dea3fd151ae1085ef445",
+        "snapshotDelta": [
+          {
+            "path": ".ci-run.json",
+            "status": "added",
+            "additions": 13
+          }
+        ],
+        "snapshotDeltaBasis": "ROOT_VERIFIED_GITHUB_COMPARE",
+        "counts": {
+          "selected": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retryAttempts": 0
+        },
+        "evidence": {
+          "basis": "ROOT_GITHUB_COMPLETION_RECEIPT_AND_INDEPENDENT_LOCAL_JOB_LOG_READ",
+          "receipt": {
+            "path": "v8/receipt.json",
+            "sha256": "b872609197d0d1671166532ad319ac30e9696db40e30a61baf772bea4eea3843"
+          },
+          "jobLog": {
+            "path": "v8/job.log",
+            "sha256": "91eab3a52c82ab676091b9edf1da9f3a08bea965e6d1875d61c076cd056795e6"
+          },
+          "observedCommand": {
+            "workers": 1,
+            "retries": 0,
+            "repeatEach": 1
+          },
+          "observedSummary": "7 passed (4.4m)",
+          "artifact": {
+            "id": 15943130687,
+            "bytes": 163008168,
+            "sha256": "dca98ad482962793eee7404aef4feeb724c188367537bba49911a5adb86b8f9a",
+            "digestProvenance": "GITHUB_REPORTED_DIGEST_AND_UPLOAD_LOG",
+            "downloaded": false,
+            "zipVerified": false,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022/artifacts/15943130687"
+          },
+          "rawPlaywrightReportInspected": false,
+          "limit": "The V8 artifact digest is reported by GitHub/upload logs; its ZIP was not downloaded or independently hashed locally."
+        },
+        "allRequestedCasesCompleted": true,
+        "nativePostCountGuardsReached": true
+      }
+    ],
+    "reuseRationale": {
+      "v6ToV7ChangedPaths": [
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+      ],
+      "v7ToV8ChangedPaths": [
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts"
+      ],
+      "basis": "Independent GitHub compare for both source pairs, raw report identity comparison and coordinator review.",
+      "productScope": "The V7 product delta is the Map initialization/context-camera reuse. Shared panel-focus code, other Atlas workspace code, pure layout/data modules, i18n and styles remain identical to V6. V8 changes only the final native test inventory count/comment.",
+      "limitation": "Composed evidence is not a full 74-case run at one final SHA; cross-surface regression coverage is reused only with this stated delta."
+    }
+  },
+  "types": {
+    "status": "PASS",
+    "run": 47542217764,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47542217764",
+    "snapshot": "fa46549acb09c67cb59ed7a8c70b188a48aca92f",
+    "packages": [
+      "Schema",
+      "Core",
+      "Client",
+      "Server",
+      "app",
+      "session-ui",
+      "ui"
+    ],
+    "basis": "ROOT_GITHUB_RESULT_RECEIPT",
+    "reuseForV8": "V8 changes only an E2E inventory expectation and its comment; product source is identical to V7."
+  },
+  "units": {
+    "status": "PASS",
+    "run": 47540518859,
+    "snapshot": "4ac93442b215e9df04cadabac2df82c56e2be055",
+    "job": 145737516693,
+    "tests": 67,
+    "failed": 0,
+    "generatorCollectorTests": 1,
+    "expectCalls": 1572,
+    "productDelta": [
+      ".ci-run.json",
+      "packages/app-shell/test-browser/atlas-usability-palettes.test.ts"
+    ],
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47540518859",
+    "reuse": "The V6→V7 product delta changes only the Map controller initialization/context-camera reuse; V7→V8 changes only a native E2E inventory expectation. Pure layout/data modules, i18n, palette tests, stylesheet inputs and generated outputs remain identical to the passing V6 run."
+  },
+  "palettes": {
+    "inputSha256": {
+      "atlas-v2.css": "639c9934671b52f74acbbb8194418c64917515c57af2215507f731e6f2e64312",
+      "exploration.css": "386b463bc23ffbbafb8c09b0f8753629a6a58269962252546fe62164a856db25",
+      "explorer-map.css": "846f2c743ab81d8e043c24028d9837c401dcdd3476c6e71c6fc111da02c52868",
+      "host-preparation.css": "371d0d27570d17a01774388317915e9369f1d1c7b863e0241199c48cde68d1db",
+      "impact.css": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+      "knowledge-detail.css": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c",
+      "knowledge-memory.css": "1268a25382beef154ec46f2768fa4d6c97c622a266a83eabb1125a22e2837b87",
+      "knowledge-operations.css": "bbc3996127fcaad7f35c53303bdddc82d19f5fba92e28cc67e16b136bb90a35f",
+      "knowledge.css": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+      "ownership.css": "be77851868ff1f76753a0ddb1ff31d906bb10c1cede229825273470c56ddd6ff",
+      "query-workspace.css": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87",
+      "screen-workspace.css": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8",
+      "workspace.css": "d0f3ead992d091cc8fae9ea90c57d555c2a21b9547c182885d8f35f6e52565ca"
+    },
+    "outputSha256": {
+      "first-paint.css": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+      "palette-amoled.css": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+      "palette-github.css": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+      "palette-graphite.css": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+      "palette-gruvbox.css": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+      "palette-nord.css": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+      "swatches.css": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18"
+    },
+    "unchangedGeneratedOutputs": 7,
+    "handEdited": false
+  },
+  "checks": {
+    "guards": {
+      "run": 47543121487,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543121487",
+      "status": "PASS",
+      "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+      "basis": "ROOT_GITHUB_RESULT_RECEIPT"
+    },
+    "atlasGuard": {
+      "run": 47543121438,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543121438",
+      "status": "PASS",
+      "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+      "basis": "ROOT_GITHUB_RESULT_RECEIPT"
+    }
+  },
+  "visualReview": {
+    "ownerAcceptance": false,
+    "basis": "ROOT_AND_VISUAL_AGENT_REVIEW_OF_V7_PRODUCT_PNGS",
+    "scopes": [
+      "Direct object entry at 1024/light: all four contextual cards and names complete at approximately 65%.",
+      "Native 1024/light and dark: agents, views, atlas-context and atlas-route complete; the prior 59 px external-card cut is gone.",
+      "Intermediate 264 px inspector: title, tabs, counts and actions complete.",
+      "Mobile: search, cards, inspector and external fact panel complete.",
+      "Initial 1440 reviewed by root."
+    ],
+    "limits": [
+      "Metadata is smaller at 65%.",
+      "More distant native branches can remain behind the inspector; contextual readability does not mean the entire graph is visible."
+    ],
+    "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+    "artifact": {
+      "id": 15942700092,
+      "sha256": "505de578fa19c63ec157d04cc46b36af3df49ff5ce0d77d9a2f2ed279892aded",
+      "zipVerified": true,
+      "digestProvenance": "ROOT_VERIFIED_LOCAL_ZIP"
+    },
+    "reviewSummary": {
+      "path": "v7/review-summary.json",
+      "sha256": "2fdfc1c999ed9abedb1fa2ad62ddf514d7ee68303d687072c2969df6b57a4851"
+    },
+    "status": "PASS_REVIEWED_SCOPES",
+    "captureProtocol": "Each scene records its declared product state and actions. Initial native captures have no camera corrections; inspection/navigation/dense-return/mobile Focus selection scenes include declared user actions. Capture helpers do not reposition content solely to improve an image.",
+    "galleryManifest": "gallery.json",
+    "gallery": {
+      "manifest": "gallery.json",
+      "scenes": 12,
+      "originalPngImages": 16,
+      "originalPngBytesVerified": true,
+      "productSource": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+      "html": {
+        "bytes": 5063937,
+        "sha256": "c0d6eaf750d4a4fb7d307fd4995790f1affee382b3f6439a1d3476940f28c474"
+      },
+      "basis": "ROOT_GALLERY_GENERATION_RECEIPT",
+      "ownerAcceptance": false
+    }
+  },
+  "executionBoundary": "Product execution, tests, types and generation ran in GitHub Actions Linux. No local product runtime, Desktop restart, release or production deployment.",
+  "priorProductSource": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+  "broaderUi": {
+    "run": 47540509744,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47540509744",
+    "source": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+    "snapshot": "b16cc74dd16499553b19f8873b036e37d29c688f",
+    "passed": 71,
+    "failed": 3,
+    "skipped": 0,
+    "flaky": 0,
+    "outsideAffectedSet": {
+      "selected": 45,
+      "passed": 45,
+      "failed": 0
+    },
+    "artifact": {
+      "id": 15941790952,
+      "bytes": 231147265,
+      "sha256": "1b327cde2ae674a2c33045c768144455cb9fd745ba71a40ac65b21a79a7158a4",
+      "zipVerified": true
+    },
+    "note": "The 29 affected Map cases are rerun after the initialization correction and stronger geometry/focus oracles. The remaining 45 results are from this broader run, not a claim of 74 cases on the final commit."
+  },
+  "title": "Atlas Map — composed qualification",
+  "generatedAtUtc": "2026-12-05T16:49:40.719712+00:00",
+  "status": "QUALIFIED_COMPOSED_OWNER_ACCEPTANCE_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1884,
+  "qualificationSource": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+  "ownerAcceptance": false,
+  "integration": {
+    "status": "QUALIFIED_BY_COMPOSED_EVIDENCE",
+    "technicalQualification": true,
+    "approvedByOwner": false,
+    "productionRelease": false,
+    "basis": "45 outside-affected V6 passes +28 V7 passes +the native V8 pass, reviewed source deltas, passing types/units/palettes/guards and scoped agent visual review."
+  },
+  "evidenceRoot": "/workspace/scratch/79696ea3bf92/map-canvas-rethink",
+  "limits": [
+    "The canvas lays out the loaded page, up to 36 objects per lane before deduplication, rather than the entire repository.",
+    "Only present depends-on endpoints receive wires; selected relations have priority and at most 64 wires are painted. Containment remains navigable in Relations.",
+    "The 71-object fixture qualifies pagination and scope/camera return, not simultaneous readability of all 142 relations.",
+    "Explicit Fit may reduce scale for an overview. Dense regions need pan/zoom or focused inspection; automatic large/context framing uses a 65% readability floor.",
+    "An intermediate 264 px overlay reserves useful context space but can cover more distant branches. Metadata at 65% is smaller.",
+    "World coordinates remain stable for resize and inspector opening. Page, content and detail/height changes can legitimately change layout.",
+    "Viewport memory lasts for the mounted workspace, not across reloads.",
+    "Agent visual review and CI qualification do not constitute owner visual acceptance or a production release."
+  ],
+  "testContractAdjustments": [
+    "Primary file actions select; explicit eye/I opens inspection. Return from an external fact focuses the restored visible object inspector.",
+    "Transformed card/primary/name completeness uses 0.01 CSS px geometry tolerance plus clipping and occlusion checks instead of exact IntersectionObserver ratio 1. This does not permit visible truncation.",
+    "The native interaction inventory now expects 44 observations: eleven actions for each of four viewport/theme variants.",
+    "No scenario ID was removed from the affected 29-case set. Skips and retries are zero in the observed V6/V7 reports."
+  ],
+  "reviewEvidence": {
+    "path": "v7/review-summary.json",
+    "sha256": "2fdfc1c999ed9abedb1fa2ad62ddf514d7ee68303d687072c2969df6b57a4851",
+    "rawArtifact": {
+      "path": "v7/artifact.zip",
+      "bytes": 237343718,
+      "sha256": "505de578fa19c63ec157d04cc46b36af3df49ff5ce0d77d9a2f2ed279892aded",
+      "matchesProvidedDigest": true,
+      "verification": "Bytes e SHA256 conferidos localmente nesta extração; conteúdo original preservado."
+    },
+    "report": {
+      "path": "v7/report.json",
+      "sha256": "9ffe4d9689f28335b0e1c89ad6521fa1644ab646e72e53686a138e6c23edd905"
+    },
+    "caseInventory": {
+      "path": "v7/case-inventory.json",
+      "sha256": "7965b7f7d9deae590bd0330bf46808ffefc540c40b8f4ae06d05f7f13f03fe41"
+    },
+    "inlineAttachments": {
+      "count": 65,
+      "contentType": "application/json",
+      "index": {
+        "path": "v7/inline-evidence/index.json",
+        "sha256": "abefd7a10b91bac5e02dce65dc6d7fe59f141eb794ff731027703e67bd1abb56"
+      }
+    },
+    "coverageComparison": {
+      "path": "v7/inline-evidence/coverage-comparison.json",
+      "sha256": "d287740fa3cc4273c4ca14226221e63f82d096251256474cae5d7b21424ab956"
+    }
+  },
+  "inspectionMetrics": {
+    "qualification": "Geometria observada nas capturas V7 e guards do CI; não é aceitação estética nem medição de desempenho.",
+    "toleranceCssPixels": 0.01,
+    "native1024AfterExternalToLocalInspection": [
+      {
+        "width": 1024,
+        "theme": "light",
+        "camera": {
+          "x": -23.400000000000013,
+          "y": 152.1875,
+          "k": 0.65,
+          "ready": "true"
+        },
+        "nativeScroll": {
+          "top": 0,
+          "left": 0
+        },
+        "reading": {
+          "localReading": {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "name": "atlas-route.ts",
+            "card": {
+              "left": 557.7999877929688,
+              "right": 713.7999267578125,
+              "top": 526.0875244140625,
+              "bottom": 615.137451171875,
+              "width": 155.99993896484375,
+              "height": 89.0499267578125
+            },
+            "primary": {
+              "left": 558.449951171875,
+              "right": 713.1499633789062,
+              "top": 526.7374877929688,
+              "bottom": 614.4874877929688,
+              "width": 154.70001220703125,
+              "height": 87.75
+            },
+            "paintedNameRects": [
+              {
+                "left": 589.6500244140625,
+                "right": 654.7921142578125,
+                "top": 536.6195068359375,
+                "bottom": 549.6195068359375,
+                "width": 65.14208984375,
+                "height": 13
+              }
+            ],
+            "checks": {
+              "completeCard": true,
+              "completePrimary": true,
+              "completeName": true,
+              "unobstructed": true
+            },
+            "cardClippingCssPixels": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "leftViewportClearanceCssPixels": 475.79998779296875,
+            "inspectorLeftClearanceCssPixels": 14.2000732421875,
+            "occluderIntersectionsAboveTolerance": []
+          },
+          "externalReading": {
+            "id": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+            "name": "agents.tsx",
+            "card": {
+              "left": 100.19999694824219,
+              "right": 256.20001220703125,
+              "top": 443.86248779296875,
+              "bottom": 507.5625,
+              "width": 156.00001525878906,
+              "height": 63.70001220703125
+            },
+            "primary": {
+              "left": 100.8499984741211,
+              "right": 255.55001068115234,
+              "top": 444.51251220703125,
+              "bottom": 506.9124755859375,
+              "width": 154.70001220703125,
+              "height": 62.39996337890625
+            },
+            "paintedNameRects": [
+              {
+                "left": 132.04998779296875,
+                "right": 182.88201904296875,
+                "top": 456.34454345703125,
+                "bottom": 469.34454345703125,
+                "width": 50.83203125,
+                "height": 13
+              }
+            ],
+            "checks": {
+              "completeCard": true,
+              "completePrimary": true,
+              "completeName": true,
+              "unobstructed": true
+            },
+            "cardClippingCssPixels": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "leftViewportClearanceCssPixels": 18.199996948242188,
+            "inspectorLeftClearanceCssPixels": 471.79998779296875,
+            "occluderIntersectionsAboveTolerance": []
+          }
+        },
+        "source": {
+          "path": "v7/inline-evidence/atlas-explorer-viewport-1024-light.json",
+          "sha256": "108d7198261d38488a281fe9848fac175497c4232023c4cc4a52ea9b5fad92d3"
+        }
+      },
+      {
+        "width": 1024,
+        "theme": "dark",
+        "camera": {
+          "x": -23.400000000000013,
+          "y": 152.1875,
+          "k": 0.65,
+          "ready": "true"
+        },
+        "nativeScroll": {
+          "top": 0,
+          "left": 0
+        },
+        "reading": {
+          "localReading": {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "name": "atlas-route.ts",
+            "card": {
+              "left": 557.7999877929688,
+              "right": 713.7999267578125,
+              "top": 526.0875244140625,
+              "bottom": 615.137451171875,
+              "width": 155.99993896484375,
+              "height": 89.0499267578125
+            },
+            "primary": {
+              "left": 558.449951171875,
+              "right": 713.1499633789062,
+              "top": 526.7374877929688,
+              "bottom": 614.4874877929688,
+              "width": 154.70001220703125,
+              "height": 87.75
+            },
+            "paintedNameRects": [
+              {
+                "left": 589.6500244140625,
+                "right": 654.7921142578125,
+                "top": 536.6195068359375,
+                "bottom": 549.6195068359375,
+                "width": 65.14208984375,
+                "height": 13
+              }
+            ],
+            "checks": {
+              "completeCard": true,
+              "completePrimary": true,
+              "completeName": true,
+              "unobstructed": true
+            },
+            "cardClippingCssPixels": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "leftViewportClearanceCssPixels": 475.79998779296875,
+            "inspectorLeftClearanceCssPixels": 14.2000732421875,
+            "occluderIntersectionsAboveTolerance": []
+          },
+          "externalReading": {
+            "id": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+            "name": "agents.tsx",
+            "card": {
+              "left": 100.19999694824219,
+              "right": 256.20001220703125,
+              "top": 443.86248779296875,
+              "bottom": 507.5625,
+              "width": 156.00001525878906,
+              "height": 63.70001220703125
+            },
+            "primary": {
+              "left": 100.8499984741211,
+              "right": 255.55001068115234,
+              "top": 444.51251220703125,
+              "bottom": 506.9124755859375,
+              "width": 154.70001220703125,
+              "height": 62.39996337890625
+            },
+            "paintedNameRects": [
+              {
+                "left": 132.04998779296875,
+                "right": 182.88201904296875,
+                "top": 456.34454345703125,
+                "bottom": 469.34454345703125,
+                "width": 50.83203125,
+                "height": 13
+              }
+            ],
+            "checks": {
+              "completeCard": true,
+              "completePrimary": true,
+              "completeName": true,
+              "unobstructed": true
+            },
+            "cardClippingCssPixels": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "leftViewportClearanceCssPixels": 18.199996948242188,
+            "inspectorLeftClearanceCssPixels": 471.79998779296875,
+            "occluderIntersectionsAboveTolerance": []
+          }
+        },
+        "source": {
+          "path": "v7/inline-evidence/atlas-explorer-viewport-1024-dark.json",
+          "sha256": "2834da35b4535dd401a27075cc81b73335779719a0ca247dd7afe6f2cb10c12c"
+        }
+      }
+    ],
+    "firstUseFactPanel": [
+      {
+        "variant": {
+          "width": 390,
+          "height": 900,
+          "theme": "dark"
+        },
+        "testId": "fcdc9f1b0e071f230528-f37def17221590823b71",
+        "testOutcome": "expected",
+        "phases": {
+          "initial": {
+            "height": 729,
+            "k": 0.65
+          },
+          "beforeFact": {
+            "height": 729,
+            "k": 0.65
+          },
+          "openedImmediately": {
+            "height": 729,
+            "k": 0.65
+          },
+          "opened": {
+            "height": 729,
+            "k": 0.65
+          },
+          "returnedImmediately": {
+            "height": 729,
+            "k": 0.65
+          },
+          "returned": {
+            "height": 729,
+            "k": 0.65
+          }
+        },
+        "canvasHeightChangeCssPixels": 0,
+        "manualZoomExercised": false,
+        "zoomChangeByControl": 0.0,
+        "zoomDifferenceAfterFactReturn": 0.0,
+        "source": {
+          "path": "v7/inline-evidence/atlas-first-use-fact-canvas-390.json",
+          "sha256": "60f7af9d94a52f69e7cd7d810845ac0cd9e3e192b39e38bf6c7af50c88ffd0ca"
+        }
+      },
+      {
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "testId": "fcdc9f1b0e071f230528-2e6e610a3965481cad67",
+        "testOutcome": "expected",
+        "phases": {
+          "initial": {
+            "height": 705,
+            "k": 0.7350746268656716
+          },
+          "beforeFact": {
+            "height": 705,
+            "k": 0.8820895522388059
+          },
+          "openedImmediately": {
+            "height": 705,
+            "k": 0.8820895522388059
+          },
+          "opened": {
+            "height": 705,
+            "k": 0.8820895522388059
+          },
+          "returnedImmediately": {
+            "height": 705,
+            "k": 0.8820895522388059
+          },
+          "returned": {
+            "height": 705,
+            "k": 0.8820895522388059
+          }
+        },
+        "canvasHeightChangeCssPixels": 0,
+        "manualZoomExercised": true,
+        "zoomChangeByControl": 0.14701492537313432,
+        "zoomDifferenceAfterFactReturn": 0.0,
+        "source": {
+          "path": "v7/inline-evidence/atlas-first-use-fact-canvas-1440.json",
+          "sha256": "c0e4627f77c1f1ce7855ee8ed1851cd9ff72acabeb6ba0f735da4db63aa2a8c9"
+        }
+      }
+    ],
+    "directObjectUrl1024": {
+      "camera": {
+        "x": -25.898305084745765,
+        "y": 187.0704449152542,
+        "k": 0.6546610169491526
+      },
+      "correctiveInput": false,
+      "geometryToleranceCssPixels": 0.01,
+      "cards": [
+        {
+          "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "completeCard": true,
+          "completeName": true,
+          "rect": {
+            "left": 558.88134765625,
+            "right": 716,
+            "top": 483.1827392578125,
+            "bottom": 547.3394775390625,
+            "width": 157.11865234375,
+            "height": 64.15673828125
+          }
+        },
+        {
+          "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "completeCard": true,
+          "completeName": true,
+          "rect": {
+            "left": 328.440673828125,
+            "right": 485.5592956542969,
+            "top": 463.8702392578125,
+            "bottom": 566.32470703125,
+            "width": 157.11862182617188,
+            "height": 102.4544677734375
+          }
+        },
+        {
+          "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+          "completeCard": true,
+          "completeName": true,
+          "rect": {
+            "left": 98,
+            "right": 255.11863708496094,
+            "top": 435.3924865722656,
+            "bottom": 499.54925537109375,
+            "width": 157.11863708496094,
+            "height": 64.15676879882812
+          }
+        },
+        {
+          "id": "packages/server",
+          "completeCard": true,
+          "completeName": true,
+          "rect": {
+            "left": 98,
+            "right": 255.11863708496094,
+            "top": 530.9730224609375,
+            "bottom": 595.1297607421875,
+            "width": 157.11863708496094,
+            "height": 64.15673828125
+          }
+        }
+      ],
+      "source": {
+        "path": "v7/inline-evidence/atlas-v2-map-refinement-object-first-reading-1024-light.json",
+        "sha256": "54e5809c5c0689d71e5eb77b5f99096c472c865d55778f24c54185ceb6693756"
+      }
+    }
+  },
+  "postCountGuardsV7": {
+    "kind": "Auditoria de arrays preservados no finally, sem execução do produto ou dos testes",
+    "automatedAssertionsReachedInV7": false,
+    "reason": "A contagem interactions esperava40 e recebeu44 antes destes quatro guards finais.",
+    "observedChecks": {
+      "hasSnapshot200": true,
+      "hasSelectedOwn200": true,
+      "unexpectedHttpResponses": [],
+      "browserPageErrors": []
+    },
+    "httpCount": 20,
+    "httpGroups": [
+      {
+        "method": "GET",
+        "path": "/api/atlas/snapshot",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/review",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/genesis/knowledge",
+        "status": 501,
+        "count": 4
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/own",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "method": "POST",
+        "path": "/api/atlas/workspace/query",
+        "status": 200,
+        "count": 4
+      }
+    ],
+    "errorScope": "browserErrors recebe eventos pageerror. Não comprova ausência de toda mensagem console.error.",
+    "manifest": {
+      "path": "v7/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "sha256": "f4f10dd48288172dfc9e8becaecd63949c920e8a81b610bbbf2f296f8aadb88d"
+    }
+  },
+  "nativeCompletionBeforeV7Failure": {
+    "variantCount": 4,
+    "commonCompletedActions": [
+      "initial-map-ready",
+      "local-node-selection",
+      "explicit-node-inspection",
+      "map-to-list",
+      "list-to-map",
+      "open-fact-detail",
+      "open-fact-source-reference",
+      "close-source-reference",
+      "open-native-ownership",
+      "return-to-exploration",
+      "execute-facts-query"
+    ],
+    "variants": [
+      {
+        "variant": "1440/light",
+        "samples": 11,
+        "actionsMatch": true,
+        "uniqueActionIds": 11
+      },
+      {
+        "variant": "1440/dark",
+        "samples": 11,
+        "actionsMatch": true,
+        "uniqueActionIds": 11
+      },
+      {
+        "variant": "1024/light",
+        "samples": 11,
+        "actionsMatch": true,
+        "uniqueActionIds": 11
+      },
+      {
+        "variant": "1024/dark",
+        "samples": 11,
+        "actionsMatch": true,
+        "uniqueActionIds": 11
+      }
+    ],
+    "samplesTotal": 44,
+    "samplesRecordedAfterActionAndAssertions": "observeInteraction faz await run() antes de registrar a amostra.",
+    "captures": 12,
+    "layoutCycles": 4,
+    "completedSourceReturnVariants": [
+      {
+        "width": 1440,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "theme": "dark"
+      },
+      {
+        "width": 1024,
+        "theme": "light"
+      },
+      {
+        "width": 1024,
+        "theme": "dark"
+      }
+    ],
+    "allFourVariantsReachedFinalReadAnswerCapture": true,
+    "preCountLengthAssertions": {
+      "captures12": "passed",
+      "layouts4": "passed",
+      "interactions40": "failed, received 44"
+    },
+    "manifest": {
+      "path": "v7/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "sha256": "f4f10dd48288172dfc9e8becaecd63949c920e8a81b610bbbf2f296f8aadb88d"
+    },
+    "measurementLimit": "Descriptive samples on an isolated corpus; not pure render/paint time, p95, a production budget or B06 acceptance"
+  },
+  "postCountGuardsV8": {
+    "automatedAssertionsReached": true,
+    "result": "PASS",
+    "basis": "The unchanged post-count guards completed in the passing V8 native case; receipt and job log confirm all seven selected cases passed."
+  }
+}

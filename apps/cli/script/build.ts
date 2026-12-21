@@ -115,7 +115,7 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
       "process.arch": JSON.stringify(item.arch),
       ORCHESTRA_VERSION: JSON.stringify(Script.version),
       ORCHESTRA_CLI_NAME: JSON.stringify(binary),
-      ORCHESTRA_MODELS_DEV: modelsData,
+      ORCHESTRA_MODELS_DEV_JSON: JSON.stringify(modelsData),
       ORCHESTRA_PACKAGED_SKILLS: JSON.stringify(skillTrees),
       ORCHESTRA_CHANNEL: `'${Script.channel}'`,
       OMNI_ENABLED: JSON.stringify(omni.enabled),

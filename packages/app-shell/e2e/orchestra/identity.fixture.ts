@@ -18,6 +18,7 @@ export async function setupIdentity(
     viewport: { width: number; height: number }
     locale?: "en" | "ar"
     running?: boolean
+    projectIcon?: { override?: string; url?: string; color?: string }
   },
 ) {
   const server = `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
@@ -58,6 +59,7 @@ export async function setupIdentity(
     locale: input.locale ?? "en",
     settings: { shouldDisplayTabsToast: false },
     viewport: input.viewport,
+    projectIcon: input.projectIcon,
   })
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", input.scheme)
   await expect(page.locator("html")).toHaveAttribute("dir", input.locale === "ar" ? "rtl" : "ltr")

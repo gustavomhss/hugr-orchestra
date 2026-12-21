@@ -1,0 +1,114 @@
+{
+  "schema": "hugr-omni-windows-arm64-cim-control-v1",
+  "qualifying": false,
+  "productionSource": "1593adc8bd78a35ade5bbb5f54f1df63f985bb59",
+  "github": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "run": "47219383716",
+    "attempt": "1",
+    "job": "arm-oracle"
+  },
+  "image": {
+    "os": "win11-vs2026-arm64",
+    "version": "20261123.225.2",
+    "windows": "10.0.26200"
+  },
+  "fixture": {
+    "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+    "machine": "0xaa64",
+    "sha256": "91a128a27190025117fbf70fcdc21d9237a19bc0515801b19d2a90bf7f6cd713"
+  },
+  "queryBoundMs": 30000,
+  "sentinelLifeMs": 15000,
+  "concurrency": "sequential, a freshly started sentinel for each shell; only the first probe could start with cold WMI",
+  "probes": [
+    {
+      "kind": "windows-powershell",
+      "shell": {
+        "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "machine": "0xaa64",
+        "sha256": "6a5b945e4c27a4eb819988018d219a48ff9bb1bcbdadc56a45539ff26875c617"
+      },
+      "observation": {
+        "status": "timeout",
+        "phaseMarks": [
+          {
+            "phase": "boot",
+            "elapsedMs": 5189
+          },
+          {
+            "phase": "module-import-start",
+            "elapsedMs": 5191
+          }
+        ],
+        "rows": 0,
+        "sentinel": null,
+        "runtime": {
+          "version": "5.1.26100.9974",
+          "reportedArchitecture": "ARM64"
+        },
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "elapsedMs": 30066
+      },
+      "sentinelVerified": false,
+      "usable": false
+    },
+    {
+      "kind": "powershell-7",
+      "shell": {
+        "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "machine": "0xaa64",
+        "sha256": "c2193bc39598eb7d4762e72163f88ef029b6ef1176f21f4a1d66ff1b66997b73"
+      },
+      "observation": {
+        "status": "exited",
+        "phaseMarks": [
+          {
+            "phase": "boot",
+            "elapsedMs": 378
+          },
+          {
+            "phase": "module-import-start",
+            "elapsedMs": 380
+          },
+          {
+            "phase": "module-import-end",
+            "elapsedMs": 445
+          },
+          {
+            "phase": "query-start",
+            "elapsedMs": 446
+          },
+          {
+            "phase": "first-row",
+            "elapsedMs": 525
+          },
+          {
+            "phase": "query-and-format-end",
+            "elapsedMs": 578
+          }
+        ],
+        "rows": 155,
+        "sentinel": {
+          "pid": 5988,
+          "parentPid": 3368,
+          "created": "134408111611362420",
+          "executableMatches": true,
+          "creationTimeMatches": true,
+          "ageMs": 577,
+          "alive": true
+        },
+        "runtime": {
+          "version": "7.6.10",
+          "reportedArchitecture": "ARM64"
+        },
+        "exitCode": 0,
+        "signal": null,
+        "elapsedMs": 633
+      },
+      "sentinelVerified": true,
+      "usable": true
+    }
+  ]
+}

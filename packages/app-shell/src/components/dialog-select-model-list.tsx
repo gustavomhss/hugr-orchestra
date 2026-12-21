@@ -143,7 +143,7 @@ export function ModelList(props: {
     >
       <Show when={!model.current() && model.intent().model}>{(key) =>
         <div class="px-3 py-2">
-          <div class="break-all">{key().providerID}/{key().modelID}</div>
+          <div class="break-all" dir="ltr">{key().providerID}/{key().modelID}</div>
           <div class="text-12-regular text-text-weak">{language.t(modelExecutionReasonKey(model.execution.reason(key())))}</div>
         </div>
       }</Show>
@@ -263,9 +263,9 @@ export function ModelList(props: {
                                       }}
                                     >
                                       <div class="w-full flex items-center gap-x-2 text-13-regular">
-                                        <span class="min-w-0 truncate">{item().name}</span>
+                                        <span class="min-w-0 truncate" dir="auto" title={item().name}>{item().name}</span>
                                         <Show when={refusal(item())}>
-                                          {(reason) => <span class="ml-auto min-w-0 max-w-[55%] truncate text-12-regular" aria-hidden="true">{reason()}</span>}
+                                          {(reason) => <span class="ms-auto min-w-0 max-w-[55%] truncate text-12-regular" aria-hidden="true" title={reason()}>{reason()}</span>}
                                         </Show>
                                         <Show when={isFree(item().provider.id, item().cost)}>
                                           <Tag>{language.t("model.tag.free")}</Tag>

@@ -6,13 +6,18 @@ import type { AtlasModel } from "./atlas-model"
 import type { AtlasQueryPatch, AtlasRoute } from "./atlas-route"
 import type { AtlasIconName } from "./kit/icons"
 
+export type AtlasGenesisKnowledgeState =
+  | AtlasOutput<"genesisKnowledge">
+  | { kind: "unsupported" }
+  | { kind: "unavailable"; message: string }
+
 // What the chapter frame (atlas.tsx) hands every view, sheet and kit part.
 export type AtlasContextValue = {
   route: () => AtlasRoute
   // Undefined until a snapshot is loaded, and while the store is empty or Atlas is unavailable.
   model: () => AtlasModel | undefined
   controller: AtlasController
-  genesisKnowledge: Resource<AtlasOutput<"genesisKnowledge"> | { kind: "unavailable" }>
+  genesisKnowledge: Resource<AtlasGenesisKnowledgeState>
   refresh: () => void
   // Navigates to an app path (from atlasHref or withQuery).
   go: (href: string, replace?: boolean) => void

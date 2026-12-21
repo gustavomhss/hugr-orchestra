@@ -14,6 +14,8 @@ export interface MockServerConfig {
   // Orchestra opens the review rail once per app storage. Mocked pages start after that default unless a
   // spec asks for a fresh profile, so specs that toggle the rail keep exact open/closed oracles.
   freshRail?: boolean
+  // Cross-origin fixtures can keep Vite modules out of the test client's request handlers.
+  serverOrigins?: readonly string[]
   provider: unknown | (() => unknown)
   modelExecution?: (input: ModelsExecutionInput) => ModelsExecutionOutput | Promise<ModelsExecutionOutput>
   integrationMethods?: Record<string, unknown[]>
@@ -51,6 +53,11 @@ export interface MockServerConfig {
 
 export type PullRequestReply = { status: number; body: unknown }
 
+export async function routeServers(page: Page, origins: readonly string[], handler: (route: Route) => Promise<void>) {
+  // Function matchers would make Playwright forward every request to this process.
+  for (const origin of new Set(origins)) await page.route(`${new URL(origin).origin}/**`, handler)
+}
+
 export async function mockOrchestraServer(page: Page, config: MockServerConfig) {
   if (!config.freshRail) await page.addInitScript(railDefaulted)
   const cursors = new Map<string, string>()
@@ -71,7 +78,7 @@ export async function mockOrchestraServer(page: Page, config: MockServerConfig) 
     "/session": config.sessions,
   }
 
-  await page.route("**/*", async (route) => {
+  const handle = async (route: Route) => {
     const url = new URL(route.request().url())
     const targetPort = process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"
     const appPort = new URL(
@@ -498,7 +505,9 @@ export async function mockOrchestraServer(page: Page, config: MockServerConfig) 
 
     if (url.port === targetPort && targetPort !== appPort) return json(route, {})
     return route.fallback()
-  })
+  }
+  if (config.serverOrigins) return routeServers(page, config.serverOrigins, handle)
+  await page.route("**/*", handle)
 }
 
 // Every root session has one user message on the last day of the period, in UTC days.

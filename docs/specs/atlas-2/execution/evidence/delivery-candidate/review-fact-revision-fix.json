@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T23:16:11.781514+00:00",
+  "scope": "Independent review of the native fact revision representation, exact per-row revision binding, SourceReader assertions and reopened-store verification. Production code and the D1-D7 acceptance boundary remain unchanged.",
+  "sourceBeforeCorrection": "8bf52a53d97a92adb8347b82e925b5a67d141a71",
+  "priorReview": {
+    "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-setup-route-fix.json",
+    "bytes": 11184,
+    "sha256": "3fea095fa47156c4b46b39d5e108f61c860c3053a4886d281ff80ce571824acf"
+  },
+  "observedAttempt09": {
+    "runId": 47713955540,
+    "source": "8bf52a53d97a92adb8347b82e925b5a67d141a71",
+    "tree": "cfaf9399434080ffd4ad94c8ecfd0875e09f677f",
+    "conclusion": "failure",
+    "progress": "Real UI setup/install/index and indexed catalog checks, declared territory, draft/emit admission and post-admission reload completed before the fact revision assertion failed.",
+    "nativeIndex": {
+      "state": "ok",
+      "ran": true,
+      "tool": "scip-typescript",
+      "exitCode": 0,
+      "documents": 8,
+      "message": null
+    },
+    "failure": {
+      "phase": "Compare abbreviated AtlasFact.derivedAt with the full corpus commit",
+      "actual": "c15b8378",
+      "expected": "c15b83788461b108ea1f51d555ab58f291893553"
+    },
+    "persistedFactEvidence": {
+      "key": "1439b71f03443d933be8501b4282309281ee3f716a36cfdb77939fa95e43355d",
+      "contentHash": "f1f9c473eade38da91c5b5aa94f964639116988a68933e7722b7012d03aae8ca",
+      "emitId": "f1f9c473eade38da91c5b5aa94f964639116988a68933e7722b7012d03aae8ca",
+      "emitted": true,
+      "emitOk": true,
+      "draftRevision": "c15b83788461b108ea1f51d555ab58f291893553",
+      "codeRevision": "c15b83788461b108ea1f51d555ab58f291893553",
+      "knowledgeProjectionRevision": "c15b83788461b108ea1f51d555ab58f291893553",
+      "casAudit": {
+        "objects": 1,
+        "referenced": 1,
+        "missing": 0,
+        "orphan": 0
+      }
+    },
+    "limit": "The original attempt09 package did not retain projection.json itself. Its full per-row watermark will be required and retained by the new instrument; it is not claimed already observed from raw bytes in attempt09.",
+    "originalEvidence": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/journey.json",
+        "bytes": 16303,
+        "sha256": "c993688d2632f573fbcff0d3d89d288d44272178bca8198f88ff17c5bfbe7dc7"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-ui-install.response",
+        "bytes": 668,
+        "sha256": "f593630f248694fc5d5766434340725cbd92732ffb117d1258d17a3827002965"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-ui-index.response",
+        "bytes": 360,
+        "sha256": "302fcb4669dd83a7d6590128243ba050c95e432ad53a272b79fb2772022714e2"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-advisory-draft.response",
+        "bytes": 1804,
+        "sha256": "39eafe9fdb24311dcd569a9d2eba6491e8536f9cccba322f963446103e779865"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-advisory-emit.request.json",
+        "bytes": 1120,
+        "sha256": "5a94a9d162ac0c01f8bbd9b974d7073c16cb686b0ff6bc3bd8af02dddf2d120e"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-advisory-emit.response",
+        "bytes": 693,
+        "sha256": "25f9007fde53e74c227d7ac16d8d6238d3b48ac297e716d180338d1efb66adb8"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-admitted-snapshot.response",
+        "bytes": 12174,
+        "sha256": "b3e4970dcfda2e33b75650a1561f157c258802fc673a10ba2293374bbeaf9140"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-09/extracted/_temp/atlas-delivery-evidence/1-knowledge-admission.json",
+        "bytes": 5792,
+        "sha256": "0f7d92e791b16c1c3e7eeecf11eaf5b7f2374db8a94733e61026b86ace4a443c"
+      }
+    ]
+  },
+  "producerAndReaderContract": {
+    "producer": "surface/read-store.ts pendingFacts chooses row.derivedAt, then projection builtAt only as a legacy fallback. factRow deliberately emits derivedAt=rev.slice(0,8); its internal PendingFact.rev remains full.",
+    "perRowMeaning": "freshness-watermark.ts preserves an existing row stamp when its key still addresses identical content. A newer projection builtAt alone does not establish the revision of each historical fact.",
+    "reader": "FactDetail and workspace factSource pass AtlasFact.derivedAt to the source reference; SourceReader displays that value without expanding it. The UI cannot satisfy the old full-commit assertion.",
+    "identityBoundary": "The complete native revision must be established from the uniquely identified persisted fact row. Only then may its exact eight-character representation be checked in the snapshot and UI. Prefix membership alone is not accepted."
+  },
+  "validatedDelta": [
+    "Only journey.ts changes. The new helper reads and retains the original .atlas/projection.json bytes before validation, without modifying the store.",
+    "The helper requires exactly one current row with the fact key, row.contentHash equal to fact.hash, and row.derivedAt equal to the complete corpus revision. prepare already binds fact.hash to emit.id and the fact to the emitted nodeKey, anchor, claim and T2 tier.",
+    "The helper additionally requires the content hash in projection.cas, an available knowledge projection, full builtAt equal to the corpus revision, matching manifest sourceRevision, positive integral generation and matching manifest generation and byte count.",
+    "Only after the full row revision is proven does the helper require the native fact representation to equal exactly row.derivedAt.slice(0,8). It does not merely accept an arbitrary prefix.",
+    "SourceReader now requires the exact four displayed code values in order: source path, validated displayed revision, complete manifest ID and complete fact key. Its existing source-path, current-file-byte and return-focus assertions remain.",
+    "Reading receipts distinguish nativeRevision from displayedSourceRevision. Original file SHA256 is explicitly a byte fingerprint; projection.digest remains the separate native canonical identity and is not incorrectly compared to SHA256.",
+    "On reopen, the original deep equality of manifest, catalog and fact remains. The helper repeats the full per-row proof, retains generation-two projection bytes and requires the entire Buffer to equal the first-generation capture.",
+    "The existing storeFiles comparison after both normal closes remains unchanged and covers all Atlas store files, including projection and CAS, plus the territory catalog.",
+    "No new import, dependency, CAS path, backend call, mutation, route injection, timeout adjustment, policy bypass or production change is introduced."
+  ],
+  "knownGuidanceIssue": {
+    "observedNext": "a rejected write did not re-derive at source@sha — fix the citation and re-emit",
+    "diagnosis": "modules/atlas/packages/tools/src/handler.ts defines this text statically for atlas-emit and attaches guidanceFor(tool) to both successful and rejected verdicts. It is not a signal that a successful write was rolled back.",
+    "evidence": "This attempt reports ok=true and emitted=true, followed by a native snapshot containing the same node key/content hash and an available CAS artifact. The contradictory wording is retained in the original response and admission receipt.",
+    "scope": "The wording is a known product guidance inconsistency outside this evaluation correction. No guidance code or original response is changed. A reading/admission qualification must disclose it and must not claim this message is correct or describe the persisted emit as failed."
+  },
+  "reviewedFiles": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "bytes": 24698,
+      "sha256": "b9cf0f1f0c84d2675465e5091c648de86ea4db8a109a007cc493393fa7233998"
+    }
+  ],
+  "sourceReferences": [
+    "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+    "modules/atlas/packages/adapter-io/src/freshness-watermark.ts",
+    "modules/atlas/packages/adapter-io/src/sidecar.ts",
+    "modules/atlas/packages/adapter-io/src/governed-emit.ts",
+    "modules/atlas/packages/adapter-io/src/store.ts",
+    "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+    "modules/atlas/packages/tools/src/handler.ts",
+    "packages/schema/src/atlas-screen.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-identity.tsx",
+    "apps/desktop/test/atlas-delivery/corpus.ts",
+    "apps/desktop/test/atlas-delivery/run.ts"
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved for the next authorized CI attempt only. Attempt09 and earlier originals remain failed and preserved. Complete Map/List/fact/source interaction, the new raw per-row proof and persistent reopen still require exact-source runtime evidence. Final D1-D7 qualification, if successful, must be external and bound to the tested archive/source/run; it must not alter tested source or CANDIDATE metadata. No Mac Intel or official-release qualification is asserted."
+}

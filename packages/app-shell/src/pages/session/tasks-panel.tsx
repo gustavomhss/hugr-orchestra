@@ -133,7 +133,7 @@ function TaskRow(props: {
       <div data-slot="task-main" class="min-w-0 flex-1">
         <div
           data-slot="task-title"
-          class="truncate text-strong"
+          class="break-words text-strong"
           style={{ "font-size": "13px", "font-weight": "400", "line-height": "130%", "letter-spacing": "-0.04px" }}
         >
           <bdi dir="auto">{item().headline || language.t("session.tasks.subagent")}</bdi>
@@ -144,7 +144,7 @@ function TaskRow(props: {
             </bdi>
           </Show>
         </div>
-        <div data-slot="task-meta" class="text-12-regular text-text-weak mt-[3px] truncate tabular-nums">
+        <div data-slot="task-meta" class="text-12-regular text-text-weak mt-[3px] break-words tabular-nums">
           {item().kind === "agent" ? language.t("session.tasks.kind.agent") : language.t("session.tasks.kind.shell")}
           {" · "}
           <span
@@ -182,7 +182,7 @@ function TaskRow(props: {
               data-slot="task-stop-status"
               data-status={stop()}
               role={stop() === "failed" ? "alert" : "status"}
-              class="text-12-regular mt-2 flex items-center gap-2"
+              class="text-12-regular mt-2 flex flex-wrap items-center gap-2 break-words"
               style={{ color: stop() === "failed" ? "var(--v2-state-fg-danger)" : "var(--text-weak)" }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -199,7 +199,7 @@ function TaskRow(props: {
           {(stats) => (
             <div
               data-slot="task-stats"
-              class="text-12-regular text-text-weak mt-3 flex flex-wrap gap-4 border-t border-border-weaker-base pt-3"
+              class="text-12-regular text-text-weak mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(128px,100%),1fr))] gap-2 border-t border-border-weaker-base pt-3 [&>div]:min-w-0 [&>div]:flex-wrap [&>div]:break-words [&>div]:rounded-md [&>div]:bg-background-base [&>div]:p-2"
             >
               <Show when={stats().model}>
                 <div class="flex items-center gap-1">
@@ -479,9 +479,9 @@ export function TasksPanel(
             <Show
               when={props.summary}
               fallback={
-                <div class="flex h-full flex-col items-center justify-center gap-6 px-6 pb-42 text-center">
+                <div class="flex h-full min-h-0 flex-col items-center justify-center-safe gap-4 px-4 py-6 text-center" role="status" aria-busy={!data.ready()}>
                   <HugrMark class="w-14 opacity-10" />
-                  <div class="text-14-regular text-text-weak max-w-56">{language.t("session.tasks.empty")}</div>
+                  <div class="text-14-regular text-text-weak max-w-56 break-words">{language.t(data.ready() ? "session.tasks.empty" : "common.loading")}</div>
                 </div>
               }
             >

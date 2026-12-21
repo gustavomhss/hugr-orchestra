@@ -1,0 +1,313 @@
+{
+  "schema": "atlas-r35-final-performance-review-v1",
+  "sourceRevision": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "runId": 47133493251,
+  "collection": "COMPLETE_SOURCE_BOUND_EVIDENCE",
+  "population": {
+    "planned": 306,
+    "attempted": 306,
+    "observed": 306,
+    "eventTimingPlanned": 204,
+    "eventTimingRecords": 204,
+    "eventTimingQualified": 204,
+    "eventTimingInconclusive": 0,
+    "bitmapReferences": 306,
+    "uniquePngs": 11
+  },
+  "checks": {
+    "total": 4181,
+    "passed": 4181,
+    "byCategory": {
+      "bitmap": 918,
+      "cleanup": 9,
+      "collection": 332,
+      "event-binding": 204,
+      "event-record": 816,
+      "frozen-contract": 3,
+      "protocol-attachment": 4,
+      "receipt-attachment": 4,
+      "runner": 19,
+      "sample-clock": 924,
+      "sample-semantics": 918,
+      "source": 21,
+      "summary": 9
+    },
+    "failed": []
+  },
+  "operations": {
+    "localSelection": {
+      "samples": 102,
+      "budgetP95ms": 100,
+      "bitmapP95ms": 428.60000000009313,
+      "domP95ms": 194.9000000001397,
+      "primaryNumericalState": "NOT_CERTIFIED",
+      "supplementalEventTimingP95": {
+        "lowerMs": 92,
+        "upperMs": 100,
+        "numericalState": "COMPLETE_BROWSER_INTERVAL_WITHIN_TARGET"
+      }
+    },
+    "cachedScope": {
+      "samples": 102,
+      "budgetP95ms": 500,
+      "bitmapP95ms": 402.69999999995343,
+      "domP95ms": 156.5,
+      "primaryNumericalState": "COMPLETE_UPPER_BOUND_WITHIN_TARGET",
+      "supplementalEventTimingP95": {
+        "lowerMs": 124,
+        "upperMs": 132,
+        "numericalState": "COMPLETE_BROWSER_INTERVAL_WITHIN_TARGET"
+      }
+    },
+    "indexedFirstUsefulMap": {
+      "samples": 102,
+      "budgetP95ms": 2000,
+      "bitmapP95ms": 3446.4000000001397,
+      "domP95ms": 3307.3000000000466,
+      "primaryNumericalState": "NOT_CERTIFIED",
+      "supplementalEventTimingP95": null
+    }
+  },
+  "bitmapReview": {
+    "result": "ALL_RECORDED_BITMAPS_LINKED_TO_REVIEWED_USEFUL_STATES",
+    "path": "images/final-review.json",
+    "sha256": "4976eacd5b64640a4a0a07b140b0814835e5bec7b7c3646b03188b0db069284d",
+    "directFiles": 13,
+    "distinctClasses": 11,
+    "equivalentOtherFiles": 293
+  },
+  "corpus": {
+    "sameAcrossRepeats": true,
+    "sameFullReadManifest": true,
+    "sameOriginalStore": true,
+    "sameIndexArtifact": true,
+    "recorded": [
+      {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "catalogObjects": 21693,
+        "catalogEdges": 71120,
+        "indexedDocuments": 8871,
+        "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+        "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selections": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ]
+      },
+      {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "catalogObjects": 21693,
+        "catalogEdges": 71120,
+        "indexedDocuments": 8871,
+        "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+        "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selections": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ]
+      },
+      {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "catalogObjects": 21693,
+        "catalogEdges": 71120,
+        "indexedDocuments": 8871,
+        "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+        "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selections": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ]
+      }
+    ],
+    "consistency": [
+      {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-source-revision-unavailable",
+          "own-snapshot-missing",
+          "missing:.atlas/policy.json",
+          "missing:.atlas/projection.json",
+          "missing:.atlas/staging.json",
+          "missing:OWN-SNAPSHOT.json",
+          "missing:TERRITORY-CATALOG.json"
+        ]
+      },
+      {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-source-revision-unavailable",
+          "own-snapshot-missing",
+          "missing:.atlas/policy.json",
+          "missing:.atlas/projection.json",
+          "missing:.atlas/staging.json",
+          "missing:OWN-SNAPSHOT.json",
+          "missing:TERRITORY-CATALOG.json"
+        ]
+      },
+      {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-source-revision-unavailable",
+          "own-snapshot-missing",
+          "missing:.atlas/policy.json",
+          "missing:.atlas/projection.json",
+          "missing:.atlas/staging.json",
+          "missing:OWN-SNAPSHOT.json",
+          "missing:TERRITORY-CATALOG.json"
+        ]
+      }
+    ],
+    "note": "Current values are retained. Historical R32 corpus counts are not requirements; mixed and missing sources are not relabeled coherent."
+  },
+  "firstMapResourceDiagnostics": {
+    "snapshotStartMs": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 585.3000000000466,
+      "maximum": 761,
+      "p50NearestRank": 648.6999999999534,
+      "p95NearestRank": 708.0999999999767,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    },
+    "snapshotRequestStartMs": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 616.9000000000233,
+      "maximum": 923.5,
+      "p50NearestRank": 688,
+      "p95NearestRank": 750.5999999999767,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    },
+    "snapshotTTFBms": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 1248.9000000000233,
+      "maximum": 1671.8999999999069,
+      "p50NearestRank": 1317.6000000000931,
+      "p95NearestRank": 1500.3000000000466,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    },
+    "snapshotDurationMs": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 1332.9000000001397,
+      "maximum": 1801.6999999999534,
+      "p50NearestRank": 1441.6999999999534,
+      "p95NearestRank": 1676.0999999999767,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    },
+    "snapshotResponseEndMs": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 1955.2000000000698,
+      "maximum": 2479.100000000093,
+      "p50NearestRank": 2087.899999999907,
+      "p95NearestRank": 2366.20000000007,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    },
+    "snapshotBodyTransferMs": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 55.200000000186265,
+      "maximum": 129.19999999995343,
+      "p50NearestRank": 80.0,
+      "p95NearestRank": 110.19999999995343,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    },
+    "responseEndToDomObservationMs": {
+      "planned": 102,
+      "records": 102,
+      "finiteValues": 102,
+      "completePopulation": true,
+      "minimum": 296.0,
+      "maximum": 1091.5,
+      "p50NearestRank": 336.60000000009313,
+      "p95NearestRank": 1028.0999999998603,
+      "p95OneBasedRank": 97,
+      "percentile": "nearest-rank; no interpolation or average of repeat percentiles",
+      "missingValues": "retained as incomplete; never zero or replaced"
+    }
+  },
+  "numericalAudit": {
+    "path": "review.initial.json",
+    "sha256": "6b14185b90a65db35758d2ffb9f182c44cd7d2206488a03b897e9dee223fdbca",
+    "originalUnmodified": true
+  },
+  "auditReproducer": {
+    "path": "audit-reproducer.tar.xz",
+    "bytes": 97148,
+    "sha256": "a33ea37be5194e52fab280846f5bc259a3d22b729144535fdcbe2fbb5a7dbe59",
+    "membersVerified": 49
+  },
+  "qualification": "NOT_CERTIFIED",
+  "res05": "OPEN",
+  "campaignAcceptance": "NOT_GRANTED",
+  "humanSessions": "0/5",
+  "limits": [
+    "Bitmap receipt, DOM observation and Event Timing remain distinct; no overhead is subtracted.",
+    "The first-map primary bound exceeds 2000 ms. Cached-scope primary bound is within 500 ms. Local-selection primary bound exceeds 100 ms; its supplemental interval reaches 100 ms without margin.",
+    "Observed differences from R33 do not isolate causality: source, native-host branches, corpus and independent preparation differ.",
+    "Matching product files in later documentation compositions does not transfer the measured corpus, manifest or timing values."
+  ]
+}

@@ -40,8 +40,8 @@ const AgentSchema = Schema.StructWithRest(
     }),
     maxSteps: Schema.optional(PositiveInt).annotate({ description: "@deprecated Use 'steps' field instead." }),
     permission: Schema.optional(ConfigUpgradePermission.Info),
-    engine: Schema.optional(Schema.Literals(["orchestra", "claude-code"])).annotate({
-      description: "Harness that runs the agent's turns: Orchestra's own loop (default) or Claude Code",
+    engine: Schema.optional(Agent.EngineID).annotate({
+      description: "Harness that runs the agent's turns: Orchestra native loop or a registered external host",
     }),
   }),
   [Schema.Record(Schema.String, Schema.Any)],

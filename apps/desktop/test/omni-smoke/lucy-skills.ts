@@ -23,7 +23,7 @@ const expected = [
   ...["cyber", "ai-act", "accessibility-law", "licensing", "evidence", "privacy"].map((leaf) => [`lucy-audit-compliance-${leaf}`, `compliance/${leaf}`]),
   ["lucy-audit-controls", "controls"],
 ] as const
-const source = "packages/lucy-specialist/skills"
+const source = "modules/specialists/lucy/skills"
 const authored = path.join(ROOT, source)
 const hidden = `${authored}.lucy-proof-${randomUUID()}`
 const stagedOmni = path.join(directory, `omni-${target}`)

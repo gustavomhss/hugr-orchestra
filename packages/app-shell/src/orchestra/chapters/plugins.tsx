@@ -38,6 +38,11 @@ export default function PluginsPage(props: ChapterPageProps) {
   const directory = createMemo(() => behaviorProfileDirectory(serverSync().data.project, props.directory))
   const store = createMemo(() => llmBehaviors(platform, serverSDK().scope, directory()))
   const [state, setState] = createStore({ query: "" })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("query", "")
+    searchInput?.focus()
+  }
   // The server keeps the profile's active set and applies it to every turn of the profile's sessions; until it accepts the set this page shows, enabled behaviors are saved, not active.
   const [server, setServer] = createSignal<"supported" | "unsupported" | "failed">()
   const applied = () => server() === "supported"
@@ -59,6 +64,7 @@ export default function PluginsPage(props: ChapterPageProps) {
       behaviors: behaviorInstructions(store().behaviors()),
     }
     const id = ++push.latest
+    setServer(undefined)
     push.queue = push.queue.then(async () => {
       const status = await serverSDK()
         .orchestra.behaviors.set(input)
@@ -146,12 +152,26 @@ export default function PluginsPage(props: ChapterPageProps) {
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
+          type="text"
+          dir="auto"
           placeholder={language.t("orchestra.plugins.search")}
           aria-label={language.t("orchestra.plugins.searchLabel")}
           value={state.query}
           onInput={(event) => setState("query", event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !state.query) return
+            event.preventDefault()
+            event.stopPropagation()
+            clearSearch()
+          }}
         />
+        <Show when={state.query}>
+          <button type="button" class="mx-btn plugins-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         <MxBadge>
           <bdi>{profile()}</bdi>
         </MxBadge>
@@ -168,7 +188,7 @@ export default function PluginsPage(props: ChapterPageProps) {
           </p>
         </Match>
         <Match when={!store().behaviors().length}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{language.t("orchestra.plugins.empty")}</strong>
             {language.t("orchestra.plugins.emptyHint")}
           </div>
@@ -182,20 +202,20 @@ export default function PluginsPage(props: ChapterPageProps) {
           <div class="mx-grid">
             <For each={visible()}>
               {(behavior) => (
-                <article class="mx-card" data-mx-card data-behavior={behavior.id}>
+                <article class="mx-card" data-mx-card data-behavior={behavior.id} aria-busy={server() === undefined}>
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <PluginIcon />
                     </span>
                     <h3>
-                      <bdi>{labels.name(behavior)}</bdi>
+                      <bdi title={labels.name(behavior)}>{labels.name(behavior)}</bdi>
                     </h3>
                   </div>
-                  <p>{labels.description(behavior)}</p>
+                  <p class="plugins-card-description" dir="auto" tabIndex={0}>{labels.description(behavior)}</p>
                   <div class="mx-meta">
                     <MxBadge>{labels.kind}</MxBadge>
                     <MxBadge>{behavior.intensity ? labels.intensity(behavior.intensity) : labels.custom}</MxBadge>
-                    <MxBadge tone={behavior.enabled && sendsInstructions(behavior) ? "good" : undefined}>
+                    <MxBadge tone={applied() && behavior.enabled && sendsInstructions(behavior) ? "good" : undefined}>
                       {labels.status(behavior)}
                     </MxBadge>
                   </div>
@@ -218,7 +238,7 @@ export default function PluginsPage(props: ChapterPageProps) {
       <Show when={note()}>
         {(key) => (
           <p class="mx-note" data-slot="plugins-application">
-            {language.t(key())}
+            <span aria-live="polite">{language.t(key())}</span>
             <Show when={server() === "failed"}>
               <button type="button" class="mx-btn" data-slot="plugins-sync-retry" onClick={() => setAttempt((count) => count + 1)}>
                 {language.t("orchestra.plugins.syncRetry")}

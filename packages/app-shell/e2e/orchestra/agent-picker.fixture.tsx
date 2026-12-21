@@ -194,11 +194,15 @@ function Fixture() {
       </button>
       <Show when={state.roster}>
         <section class="orchestra-agents">
-          <AgentsRoster
-            agents={agents}
-            availability={() => ({ ok: true })}
-            onOpen={(agent) => setState("opened", agent.id)}
-          />
+          <div class="agents-inner">
+            <div class="agents-workspace">
+              <AgentsRoster
+                agents={agents}
+                availability={() => ({ ok: true })}
+                onOpen={(agent) => setState("opened", agent.id)}
+              />
+            </div>
+          </div>
         </section>
       </Show>
       <Show when={state.editing} keyed>

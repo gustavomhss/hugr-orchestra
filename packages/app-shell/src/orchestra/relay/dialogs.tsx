@@ -65,6 +65,7 @@ function Foot(props: {
         type="submit"
         class={props.danger ? "mx-btn danger" : "mx-btn primary"}
         disabled={props.busy || props.disabled}
+        aria-busy={props.busy}
       >
         {props.submit}
       </button>
@@ -122,7 +123,7 @@ export function PublishDialog(props: {
     >
       <dl class="wf-kv">
         <dt>{copy.t("orchestra.workflows.publish.name")}</dt>
-        <dd>{props.document.name}</dd>
+        <dd dir="auto">{props.document.name}</dd>
         <dt>{copy.t("orchestra.workflows.publish.live")}</dt>
         <dd>
           {props.document.activeVersionId
@@ -173,7 +174,7 @@ export function PublishDialog(props: {
         </label>
       </Show>
       <Show when={action.error()}>
-        <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
+        <p class="mx-error" role="alert" dir="auto" style={{ margin: "14px 0 0" }}>
           {action.error()}
         </p>
       </Show>
@@ -215,7 +216,7 @@ export function ConfirmDialog(props: {
         {props.body}
       </p>
       <Show when={action.error()}>
-        <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
+        <p class="mx-error" role="alert" dir="auto" style={{ margin: "14px 0 0" }}>
           {action.error()}
         </p>
       </Show>
@@ -260,7 +261,7 @@ export function DeleteDialog(props: {
         {copy.t("orchestra.workflows.delete.undo")}
       </p>
       <Show when={action.error()}>
-        <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
+        <p class="mx-error" role="alert" dir="auto" style={{ margin: "14px 0 0" }}>
           {action.error()}
         </p>
       </Show>
@@ -346,7 +347,7 @@ export function ShortcutsDialog(props: { onClose: () => void }) {
             <div class="mx-row">
               <span>{copy.t(`orchestra.workflows.keys.${key}`)}</span>
               <span>
-                <kbd>
+                <kbd dir="ltr">
                   {combo(key)
                     ? formatKeybind(COMBOS[key], copy.t)
                     : copy.t(`orchestra.workflows.keys.${key}.key`, { mod: formatKeybind("mod", copy.t) })}

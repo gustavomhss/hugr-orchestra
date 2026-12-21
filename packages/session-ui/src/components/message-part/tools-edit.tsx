@@ -54,12 +54,12 @@ ToolRegistry.register({
                     <TextShimmer text={i18n.t("ui.messagePart.title.write")} active={pending()} />
                   </span>
                   <Show when={!pending()}>
-                    <span data-slot="message-part-title-filename">{filename()}</span>
+                    <span data-slot="message-part-title-filename" dir="ltr" title={path()}>{filename()}</span>
                   </Show>
                 </div>
                 <Show when={!pending() && props.input.filePath?.includes("/")}>
                   <div data-slot="message-part-path">
-                    <span data-slot="message-part-directory">{getDirectory(props.input.filePath!)}</span>
+                    <span data-slot="message-part-directory" title={getDirectory(props.input.filePath!)}><bdi dir="ltr">{getDirectory(props.input.filePath!)}</bdi></span>
                   </div>
                 </Show>
               </div>
@@ -168,9 +168,9 @@ ToolRegistry.register({
                                   <FileIcon node={{ path: file.relativePath, type: "file" }} />
                                   <div data-slot="apply-patch-file-name-container">
                                     <Show when={file.relativePath.includes("/")}>
-                                      <span data-slot="apply-patch-directory">{`\u202A${getDirectory(file.relativePath)}\u202C`}</span>
+                                      <span data-slot="apply-patch-directory" title={getDirectory(file.relativePath)}><bdi dir="ltr">{getDirectory(file.relativePath)}</bdi></span>
                                     </Show>
-                                    <span data-slot="apply-patch-filename">{getFilename(file.relativePath)}</span>
+                                    <span data-slot="apply-patch-filename" dir="ltr" title={file.relativePath}>{getFilename(file.relativePath)}</span>
                                   </div>
                                 </div>
                                 <div data-slot="apply-patch-trigger-actions">
@@ -236,12 +236,12 @@ ToolRegistry.register({
                       <TextShimmer text={i18n.t("ui.tool.patch")} active={pending()} />
                     </span>
                     <Show when={!pending()}>
-                      <span data-slot="message-part-title-filename">{getFilename(single()!.relativePath)}</span>
+                      <span data-slot="message-part-title-filename" dir="ltr" title={single()!.relativePath}>{getFilename(single()!.relativePath)}</span>
                     </Show>
                   </div>
                   <Show when={!pending() && single()!.relativePath.includes("/")}>
                     <div data-slot="message-part-path">
-                      <span data-slot="message-part-directory">{getDirectory(single()!.relativePath)}</span>
+                      <span data-slot="message-part-directory" title={getDirectory(single()!.relativePath)}><bdi dir="ltr">{getDirectory(single()!.relativePath)}</bdi></span>
                     </div>
                   </Show>
                 </div>
@@ -332,8 +332,8 @@ ToolRegistry.register({
                 const answer = () => answers()[i()] ?? []
                 return (
                   <div data-slot="question-answer-item">
-                    <div data-slot="question-text">{q.question}</div>
-                    <div data-slot="answer-text">{answer().join(", ") || i18n.t("ui.question.answer.none")}</div>
+                    <div data-slot="question-text" dir="auto">{q.question}</div>
+                    <div data-slot="answer-text" dir="auto">{answer().join(", ") || i18n.t("ui.question.answer.none")}</div>
                   </div>
                 )
               }}

@@ -71,7 +71,7 @@ export function ActivityRows(props: {
               <option value="">{copy.t("orchestra.hooks.activity.allHooks")}</option>
               <For each={hooks()}>
                 {(install) => (
-                  <option value={install}>
+                  <option value={install} dir="auto">
                     {props.hookName?.(install) ?? copy.t("orchestra.hooks.activity.unnamedHook")}
                   </option>
                 )}
@@ -133,7 +133,7 @@ export function ActivityRows(props: {
                   <NodeGlyph name={operationGlyph(operation(decision.trigger))} />
                 </span>
                 <div class="mx-grow">
-                  <strong class="hk-activity-subject">{title(decision)}</strong>
+                  <strong class="hk-activity-subject" dir="auto">{title(decision)}</strong>
                   <small>
                     {triggerName(copy, operation(decision.trigger), timing(decision.trigger))}
                     <Show when={decision.tool}>
@@ -144,7 +144,7 @@ export function ActivityRows(props: {
                         </>
                       )}
                     </Show>
-                    <Show when={props.hookName?.(decision.install)}>{(name) => ` · ${name()}`}</Show>
+                    <Show when={props.hookName?.(decision.install)}>{(name) => <> · <bdi>{name()}</bdi></>}</Show>
                   </small>
                 </div>
                 <div>
@@ -357,6 +357,7 @@ export function TestDialog(props: {
       <span>{copy.t(labels[key])}</span>
       <input
         class="hk-test-input"
+        dir="ltr"
         value={sample[key]}
         spellcheck={false}
         autocomplete="off"
@@ -444,7 +445,7 @@ export function TestDialog(props: {
                   <For each={result().steps}>
                     {(step, index) => (
                       <li data-node={step.id}>
-                        <span class="hk-test-node">{nodeOf(props.flow, step.id)?.name}</span>
+                        <span class="hk-test-node" dir="auto">{nodeOf(props.flow, step.id)?.name}</span>
                         <Show when={step.branch}>
                           {(branch) => (
                             <span class="hk-test-branch" data-port={branch()}>
@@ -462,8 +463,8 @@ export function TestDialog(props: {
                 <For each={result().messages}>
                   {(message) => (
                     <div class="hk-test-message" data-slot="hook-test-message" data-node={message.node}>
-                      <h3>{message.name}</h3>
-                      <p>{message.text}</p>
+                      <h3 dir="auto">{message.name}</h3>
+                      <p dir="auto">{message.text}</p>
                     </div>
                   )}
                 </For>

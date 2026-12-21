@@ -27,7 +27,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import ts from "typescript"
-import { preloadsControl } from "../../../script/test-ci-request"
+import { preloadsControl } from "@orchestra/script/test-ci-request"
 
 const root = path.resolve(import.meta.dir, "../../..")
 

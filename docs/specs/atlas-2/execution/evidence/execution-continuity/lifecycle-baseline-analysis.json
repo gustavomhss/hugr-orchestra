@@ -1,0 +1,77 @@
+{
+  "runId": 47281496265,
+  "source": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+  "snapshot": "343bb4e62b1d5c41fc2336c884f68418ee97faaf",
+  "caseId": "ad713359dee72ffed1fe-338848a7c91402e83960",
+  "classification": "reproduced-product-navigation-regression",
+  "failureLine": 111,
+  "expectedUrl": "http://127.0.0.1:3000/orchestra/atlas/activity?experience=2&surface=knowledge&scope=.&hostOperation=synthetic-recorded-operation-b&prepare=operation%3Asynthetic-recorded-operation-b&preparationOpen=1",
+  "receivedUrl": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+  "beforeResponseCaptureUrl": "/orchestra/atlas/activity?experience=2&surface=knowledge&scope=.&hostOperation=synthetic-recorded-operation-b&prepare=operation%3Asynthetic-recorded-operation-b&preparationOpen=1",
+  "automation": "INCOMPLETE",
+  "snapshotGets": 2,
+  "operationGetPaths": [
+    "/api/atlas/workspace/operations/9caafa6a-e27e-429d-91bf-5925c0e76597",
+    "/api/atlas/workspace/operations/synthetic-recorded-operation-b"
+  ],
+  "prepareRequests": 1,
+  "executeRequests": 1,
+  "browserErrors": [],
+  "unexpectedEndpoints": [],
+  "trace": {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/trace.zip",
+    "bytes": 5760040,
+    "sha256": "0e4d00c665cd42b5c201665b632f81ba4a837c37b64732e0e88a4a39a8509548",
+    "source": "workflow-artifact member",
+    "case": {
+      "id": "ad713359dee72ffed1fe-338848a7c91402e83960",
+      "file": "orchestra/atlas-v2-execution-lifecycle.spec.ts",
+      "title": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+      "group": "execution-lifecycle",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "failed"
+      ]
+    },
+    "entries": 132,
+    "traceFiles": [
+      "test.trace",
+      "0-trace.trace"
+    ],
+    "networkFiles": [
+      "0-trace.network"
+    ]
+  },
+  "interactionBasis": {
+    "traceEntry": "0-trace.trace",
+    "lateRefusalFulfill": {
+      "callId": "call@371",
+      "startTime": 37111.009
+    },
+    "urlAssertion": {
+      "callId": "call@376",
+      "startTime": 37117.611
+    },
+    "explicitLocatorInteractionsAfterRefusal": []
+  },
+  "diagnosticScreenshots": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "bytes": 338169,
+      "sha256": "87c4d048f9e2888eddca70820358c8c51df4d8c1136eca069e96b1ba177260e8",
+      "source": "workflow-artifact member",
+      "kind": "harness-incomplete"
+    }
+  ],
+  "scopeLimits": {
+    "sameProject": true,
+    "sameServer": true,
+    "sameDocument": true,
+    "realChapterNavigation": true,
+    "crossDirectorySwitchQualified": false,
+    "crossServerSwitchQualified": false
+  },
+  "limits": "Automated fixture and read-only trace analysis. The test reached a confirmed B through GET and a before-response capture, then failed immediately on URL after A response. This script did not inspect pixels and does not grant human acceptance."
+}

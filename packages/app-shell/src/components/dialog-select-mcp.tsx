@@ -62,18 +62,18 @@ export const DialogSelectMcp: Component = () => {
           const enabled = () => status() === "connected"
           return (
             <div class="w-full flex items-center justify-between gap-x-3">
-              <div class="flex flex-col gap-0.5 min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="truncate">{i.name}</span>
+              <div class="flex flex-1 flex-col gap-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                  <span class="min-w-0 truncate" dir="auto" title={i.name}>{i.name}</span>
                   <Show when={statusLabel()}>
                     <span class="text-11-regular text-text-weaker">{statusLabel()}</span>
                   </Show>
                 </div>
                 <Show when={error()}>
-                  <span class="text-11-regular text-text-weaker truncate">{error()}</span>
+                  <span class="text-11-regular text-text-weaker truncate" dir="auto" title={error()}>{error()}</span>
                 </Show>
               </div>
-              <div onClick={(e) => e.stopPropagation()}>
+              <div class="shrink-0" onClick={(e) => e.stopPropagation()}>
                 <Switch
                   aria-label={i.name}
                   checked={enabled()}

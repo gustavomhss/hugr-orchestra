@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "gate": "Seven-package combined types on native journey source B",
+  "evidenceKind": "linux-typecheck",
+  "result": "FAILURE",
+  "admitted": false,
+  "sourceB": {
+    "sha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+    "tree": "c42c329bf46553e8c8340ee350a8e66216836b39",
+    "parents": [
+      "dc9baa3271410f917fecc7cd3417c1612caaf736"
+    ]
+  },
+  "snapshot": {
+    "sha": "5fa8d1b2a1b252cf7edf0cbdb1ba43e968a946c9",
+    "tree": "45bd470f8386e672bbc81af11251e3711582d1fd",
+    "parents": [
+      "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4"
+    ],
+    "checkedOutSha": "5fa8d1b2a1b252cf7edf0cbdb1ba43e968a946c9",
+    "onlyDeltaFromSourceB": [
+      ".ci-run.json"
+    ]
+  },
+  "request": {
+    "package": "app",
+    "packageSelector": "packages/app",
+    "directory": "packages/app-shell",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "--timeout",
+      "600000",
+      "-t",
+      "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+    ],
+    "env": {}
+  },
+  "requestSourceBytes": {
+    "bytes": 248,
+    "sha256": "9c7590b72a4e2dec8656b0b50427ba4e7057c368dc71fb34369832562f5c846c",
+    "gitBlob": "0fd4b79430e23c9629aad4ebca9633ddf02b1320"
+  },
+  "run": {
+    "id": 47276487394,
+    "head_sha": "5fa8d1b2a1b252cf7edf0cbdb1ba43e968a946c9",
+    "head_branch": "ci-run-linux-atlas-continuity-types-1b5b4a1b",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_number": 9777,
+    "run_attempt": 1,
+    "created_at": "2026-12-04T05:47:46Z",
+    "updated_at": "2026-12-04T05:51:33Z",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47276487394",
+    "jobId": 144851374226,
+    "jobConclusion": "failure",
+    "cleanupJobId": 144852806593,
+    "cleanupConclusion": "success",
+    "cleanupLimit": "Cleanup success alone does not prove snapshot ref absence; cleanup tolerates deletion errors."
+  },
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "os": "Ubuntu 24.04.5",
+    "runnerImage": "20261129.29.1",
+    "bun": "1.3.14 (0d9b296a)"
+  },
+  "counts": {
+    "selected": 1,
+    "executed": 1,
+    "passed": 0,
+    "failed": 1,
+    "filteredOut": 2,
+    "testDurationMs": 135676.5,
+    "suiteDurationSeconds": 136.0
+  },
+  "packageCoverage": {
+    "requested": [
+      "schema",
+      "core",
+      "client",
+      "server",
+      "app-shell",
+      "session-ui",
+      "ui"
+    ],
+    "completedBeforeFailure": [
+      "schema",
+      "core",
+      "client",
+      "server"
+    ],
+    "failedAt": "app-shell typecheck:e2e",
+    "notReached": [
+      "app-shell main tsgo -b",
+      "session-ui",
+      "ui"
+    ],
+    "basis": "The existing combined type test invokes these package commands sequentially. Failure reports app: typecheck exited 2/null while its typecheck:e2e phase is running. Prior completion and later non-execution follow from that loop; this is not a seven-package pass."
+  },
+  "diagnostics": [
+    {
+      "at": "2026-12-04T05:51:20.5145443Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 203,
+      "column": 18,
+      "code": "TS18048",
+      "message": "'snapshot.readManifest' is possibly 'undefined'."
+    },
+    {
+      "at": "2026-12-04T05:51:20.5212751Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 204,
+      "column": 18,
+      "code": "TS18048",
+      "message": "'snapshot.readManifest' is possibly 'undefined'."
+    },
+    {
+      "at": "2026-12-04T05:51:20.5216052Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 205,
+      "column": 18,
+      "code": "TS18048",
+      "message": "'snapshot.readManifest' is possibly 'undefined'."
+    },
+    {
+      "at": "2026-12-04T05:51:20.5218998Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 206,
+      "column": 15,
+      "code": "TS18048",
+      "message": "'snapshot.catalog' is possibly 'undefined'."
+    },
+    {
+      "at": "2026-12-04T05:51:20.5222168Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 209,
+      "column": 58,
+      "code": "TS18048",
+      "message": "'snapshot.readManifest' is possibly 'undefined'."
+    },
+    {
+      "at": "2026-12-04T05:51:20.5224916Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 214,
+      "column": 24,
+      "code": "TS18048",
+      "message": "'snapshot.catalog' is possibly 'undefined'."
+    },
+    {
+      "at": "2026-12-04T05:51:20.5228619Z",
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 219,
+      "column": 45,
+      "code": "TS2307",
+      "message": "Cannot find module '@orchestra/core/atlas-workspace' or its corresponding type declarations."
+    }
+  ],
+  "diagnosis": "The new native fixture reads optional snapshot fields without a readiness guard and imports a Core subpath that is not exported. All seven diagnostics are in the test runtime, not the corrected UX components. The missing import is also a cleanup runtime defect; it is not merely a type annotation issue.",
+  "omni": {
+    "nonceCount": 1,
+    "envOccurrences": 1,
+    "verdictCount": 1,
+    "nonceMatches": true,
+    "environmentMatches": true,
+    "verdict": [
+      {
+        "at": "2026-12-04T05:51:20.6708868Z",
+        "value": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni."
+      }
+    ],
+    "redactedOccurrences": 3,
+    "declaringTests": 0,
+    "spawns": 0,
+    "delegations": 0,
+    "applicable": false,
+    "nativeProof": false
+  },
+  "artifacts": [],
+  "sidecarsOutsideZip": [
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b-144851374226.log",
+      "bytes": 71122,
+      "sha256": "b468a01e4cf3e06e19e635e18cb71790b8b95627ca7abbff4d791181c88c4baf"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b-cleanup-144852806593.log",
+      "bytes": 2301,
+      "sha256": "17910a43bec55db1eb58de42d5fbd1b2619dc28595ab06381a82f868e159aa53"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b-metadata.json",
+      "bytes": 8997,
+      "sha256": "f6ed7f936c7343383096247b57ceac7363bdb74356b452b1096eed48284fb023"
+    }
+  ],
+  "limits": [
+    "Negative evidence belongs to exact source B 1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4; do not substitute a later corrected source.",
+    "Omni N/A with zero spawns is not a native positive-control pass.",
+    "No retries or additional dispatches were performed by this reviewer.",
+    "No local tests, builds or product servers were run.",
+    "This receipt supplies no UI, native materialization, live project, visual acceptance or human usage claim."
+  ]
+}

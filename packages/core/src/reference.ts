@@ -47,7 +47,7 @@ const layer = Layer.effect(
     const events = yield* EventV2.Service
     const cache = yield* RepositoryCache.Service
     const scope = yield* Scope.Scope
-    const materialized = new Map<string, Info>()
+    const materialized = new Map<string, { info: Info; visible: boolean }>()
     const state = State.create<Data, Draft>({
       initial: () => ({ sources: new Map() }),
       draft: (draft) => ({
@@ -60,16 +60,14 @@ const layer = Layer.effect(
           materialized.clear()
           for (const [name, source] of draft.list()) {
             if (source.type === "local") {
-              materialized.set(
+              const info = new Info({
                 name,
-                new Info({
-                  name,
-                  path: source.path,
-                  ...(source.description === undefined ? {} : { description: source.description }),
-                  ...(source.hidden === undefined ? {} : { hidden: source.hidden }),
-                  source,
-                }),
-              )
+                path: source.path,
+                ...(source.description === undefined ? {} : { description: source.description }),
+                ...(source.hidden === undefined ? {} : { hidden: source.hidden }),
+                source,
+              })
+              materialized.set(name, { info, visible: true })
               continue
             }
             const repository = Repository.parse(source.repository)
@@ -81,24 +79,49 @@ const layer = Layer.effect(
                 continue
               }
             }
-            materialized.set(
-              name,
-              new Info({
-                name,
-                path: AbsolutePath.make(Repository.cachePath(global.repos, repository, source.branch)),
-                ...(source.description === undefined ? {} : { description: source.description }),
-                ...(source.hidden === undefined ? {} : { hidden: source.hidden }),
-                source,
-              }),
+            const target = yield* RepositoryCache.configuredPath(global.repos, repository, source.branch).pipe(
+              Effect.catch((error) =>
+                Effect.logWarning("Cannot use reference cache", { name, reason: error.message }).pipe(
+                  Effect.as(undefined),
+                ),
+              ),
             )
+            if (!target) continue
+            const info = new Info({
+              name,
+              path: AbsolutePath.make(target.directory),
+              ...(source.description === undefined ? {} : { description: source.description }),
+              ...(source.hidden === undefined ? {} : { hidden: source.hidden }),
+              source,
+            })
+            // Keep the configured path for a first-time clone. Existing directories must
+            // pass the origin and checkout checks before they enter model guidance.
+            const entry = { info, visible: !target.existing }
+            materialized.set(name, entry)
+            const show = Effect.fnUntraced(function* (visible: boolean) {
+              if (materialized.get(name) !== entry || entry.visible === visible) return
+              entry.visible = visible
+              yield* events.publish(Event.Updated, {})
+            })
             const unavailable = (error: RepositoryCache.CloneFailedError | RepositoryCache.FetchFailedError) =>
               Effect.logDebug("reference unavailable", { name, repository: source.repository, reason: error.message })
             yield* cache.ensure({ reference: repository, branch: source.branch, refresh: true }).pipe(
-              // A clone or fetch that fails is the network or the remote being unavailable (offline, private, renamed): expected,
-              // and the reference stays listed at its cache path. Any other cache error or defect keeps its warning.
+              Effect.tap((result) =>
+                result.preservedPath
+                  ? Effect.logWarning("Replaced reference cache and preserved the previous checkout", {
+                      name,
+                      preservedPath: result.preservedPath,
+                    })
+                  : Effect.void,
+              ),
+              Effect.tap(() => show(true)),
+              Effect.tapError((error) =>
+                error instanceof RepositoryCache.CacheOperationError ? show(false) : Effect.void,
+              ),
               Effect.catchTags({
                 RepositoryCacheCloneFailedError: unavailable,
-                RepositoryCacheFetchFailedError: unavailable,
+                // The cache returns FetchFailedError only after checking the retained copy.
+                RepositoryCacheFetchFailedError: (error) => show(true).pipe(Effect.andThen(unavailable(error))),
               }),
               Effect.catchCause((cause) =>
                 Effect.logWarning("failed to materialize reference", {
@@ -119,6 +142,8 @@ const layer = Layer.effect(
       reload: state.reload,
       list: Effect.fn("Reference.list")(function* () {
         return Array.from(materialized.values())
+          .filter((entry) => entry.visible)
+          .map((entry) => entry.info)
       }),
     })
   }),

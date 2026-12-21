@@ -19,6 +19,16 @@ type DatabaseService = Database.Interface["db"]
 
 export { Admitted, Delivery }
 
+/** Internal admission checkpoint, separate from Session execution and its serialized input. */
+export interface CommitOptions {
+  readonly beforeCommit?: Effect.Effect<void>
+}
+
+export interface PromptCommitOptions extends CommitOptions {
+  /** Confirm in-process admission state after commit or exact reconciliation, before returning or waking execution. */
+  readonly afterCommit?: (admitted: Admitted) => Effect.Effect<void>
+}
+
 const decodePrompt = Schema.decodeUnknownSync(Prompt)
 const encodePrompt = Schema.encodeSync(Prompt)
 

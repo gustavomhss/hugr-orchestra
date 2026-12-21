@@ -88,7 +88,7 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
                       {(leading) => <span class="maestro-record-list-leading">{leading()(record())}</span>}
                     </Show>
                     <span class="maestro-record-list-content">
-                      <span class="maestro-record-list-title" dir="auto">
+                      <span class="maestro-record-list-title" dir="auto" title={props.title(record())}>
                         {props.title(record())}
                       </span>
                       <span class="maestro-record-list-meta">{props.meta(record())}</span>

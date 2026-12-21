@@ -1,0 +1,1 @@
+{"package":"app","directory":"packages/app-shell","runner":"playwright","args":["e2e/orchestra/atlas-snapshot-refresh.spec.ts"],"env":{"ORCHESTRA_CHANNEL":"prod"},"config":"e2e/playwright.production.config.ts"}

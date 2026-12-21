@@ -1,0 +1,83 @@
+name: Installed Linux Desktop journey
+description: Check the original DEB against its manifest, install it in a clean runner and exercise the packaged application
+inputs:
+  live:
+    description: Require authenticated free model decisions in the standalone rehearsal
+    default: "false"
+  relay:
+    description: Private loopback URL of the separate free model relay
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Reserve Linux delivery evidence path
+      shell: bash
+      run: echo "ORCHESTRA_DELIVERY_EVIDENCE=$RUNNER_TEMP/evidence" >> "$GITHUB_ENV"
+    - name: Install the verified DEB and the isolated display dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -qq
+        bun --no-env-file apps/desktop/test/installed-release/prepare-linux.ts
+        sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11
+    - name: Observe the installed renderer, Atlas Code map and Maestro task
+      working-directory: apps/desktop
+      env:
+        ORCHESTRA_INSTALLED_RELAY: ${{ inputs.relay }}
+        LIVE: ${{ inputs.live }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [[ "$LIVE" == true ]]; then
+          test -n "$ORCHESTRA_INSTALLED_RELAY"
+        else
+          test -z "$ORCHESTRA_INSTALLED_RELAY"
+        fi
+        driver="$PWD/test/atlas-delivery/installed-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
+        trap 'rm -f -- "$driver"' EXIT
+        bun test/atlas-delivery/build-installed-driver.ts "$driver"
+        cp "$driver" "$ORCHESTRA_DELIVERY_EVIDENCE/driver.node.mjs"
+        xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- node "$driver"
+    - name: Require the installed Maestro task and MCP delivery receipt
+      env:
+        LIVE: ${{ inputs.live }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$ORCHESTRA_DELIVERY_EVIDENCE"
+        test -s maestro-delivery.png
+        jq -e --arg live "$LIVE" --arg sha "$ORCHESTRA_RELEASE_SOURCE" --arg tree "$ORCHESTRA_RELEASE_TREE" '
+          .status == "passed" and .step == "completed" and
+          .observations.installation.source == $sha and .observations.installation.tree == $tree and
+          .observations.renderer.backendPID == .observations.delivery.backendPID and
+          .observations.exit.code == 0 and
+          (.observations.delivery |
+            .agent == "maestro" and .providerTurns == 3 and
+            (if $live == "true" then
+               .provider == "openrouter-free-relay" and .upstream.requests == 3 and
+               (.upstream.turns | length == 3 and (map(.responseIdSha256) | unique | length == 3) and
+                 all(.[]; .model == "nvidia/nemotron-3-ultra-550b-a55b:free" and .cost == 0 and
+                   (.totalTokens | type == "number" and . > 0 and floor == .) and
+                   (.responseIdSha256 | test("^[0-9a-f]{64}$"))))
+             else .provider == "scripted-loopback" and .upstream == null end) and
+            .mcp.calls == 1 and .mcp.name == "issue_receipt" and
+            .rendererReload == "same-backend-same-history" and
+            .output.file == "delivery.txt" and (.output.sha256 | test("^[0-9a-f]{64}$")))' journey.json
+        if [[ "$GITHUB_WORKFLOW" == installed-linux-rehearsal && "$LIVE" == false ]]; then
+          test -s interrupted-profile-recovered.png
+          jq -e '
+            .observations as $o |
+            $o.recovery.exit.code == 0 and
+            $o.recovery.sessionRules == "unchanged" and $o.recovery.isolatedHistory == "unchanged" and
+            $o.recovery.backendBoundary.unauthenticatedRead == 401 and
+            $o.recovery.backendBoundary.unauthenticatedWrite == 401 and
+            ($o.interruption |
+              .crash.mainExit.signal == "SIGKILL" and .crash.allObservedIdentitiesTerminated == true and
+              .reopenedMainPID != .crash.mainPID and .reopenedBackendPID != .crash.backendPID and
+              .durable.pendingInput == "unchanged-unpromoted" and
+              .durable.repeatedAdmission == "same-receipt-no-new-event" and .durable.sessionRules == "unchanged" and
+              .durable.contextMessages == 1 and
+              .original.sessionRules == "unchanged" and .original.isolatedHistory == "unchanged" and
+              .profilePreference == "dark" and .databaseQuickCheck == "ok" and .exit.code == 0)
+          ' journey.json
+        fi

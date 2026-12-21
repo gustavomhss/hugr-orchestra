@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r22-final-qualification",
+  "recordedAt": "2026-12-02T01:25:13.358675+00:00",
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "sourceTree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+  "status": "TYPES_BOUNDARY_MEASUREMENT_PASS_WHOLE_CHECKOUT_INCOMPLETE",
+  "campaignAcceptance": "NOT_GRANTED",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "nativeQuality": {
+    "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+    "runId": 46781689424,
+    "passed": 4593,
+    "failed": 0,
+    "skipped": 17,
+    "todo": 3,
+    "nativeTypes": "PASS",
+    "guardsPassed": 13,
+    "reuse": "R21 and R22 native source scopes are identical; see the independent source reuse audit.",
+    "receipt": "r21-native-quality-review.json"
+  },
+  "boundary": {
+    "status": "PASS",
+    "runId": 46783369994,
+    "passed": 6,
+    "failed": 0,
+    "assertions": 203,
+    "receipt": "r22-boundary-review.json"
+  },
+  "types": {
+    "status": "PASS",
+    "runId": 46783378877,
+    "passed": 3,
+    "failed": 0,
+    "filtered": 0,
+    "receipt": "r22-types-review.json"
+  },
+  "measurement": {
+    "status": "PASS_INSTRUMENTATION_ONLY",
+    "runId": 46783388474,
+    "passed": 1,
+    "failed": 0,
+    "retries": 0,
+    "nativeEvidence": false,
+    "productionStore": false,
+    "receipt": "r22-measurement-review.json",
+    "rootReview": "r22-measurement-root-review.json",
+    "actualPngsReviewed": 2,
+    "performanceQualification": false
+  },
+  "wholeCheckout": {
+    "runId": 46784224253,
+    "snapshot": "6e69eb3f5c502902a525f4ccdd2de2fff73961d9",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46784224253",
+    "result": "INCOMPLETE",
+    "qualification": "NOT_CERTIFIED",
+    "formalTests": {
+      "failed": 1,
+      "didNotRun": 2
+    },
+    "samples": {
+      "planned": 306,
+      "attempted": 1,
+      "observed": 0,
+      "failed": 1,
+      "notAttempted": 305
+    },
+    "firstFailure": "The useful workspace was absent for the unchanged 10000 ms readiness assertion; the failure PNG shows Carregando o Atlas...",
+    "browserObservation": "Snapshot and review requests were initiated and remained without a response in the captured browser trace.",
+    "nativeResponseLimit": "Final native records include snapshot/review 200 without per-request clocks. They cannot assign a duration or internal cause, or prove browser delivery before context closure.",
+    "internalCause": "NOT_LOCALIZED_BY_RUNTIME_EVIDENCE",
+    "nativePreparation": {
+      "indexedDocuments": 8737,
+      "catalogObjects": 20978,
+      "catalogEdges": 69488,
+      "snapshotEnvelopeMs": 45423.84354899998
+    },
+    "nativeCleanup": {
+      "completedRepeats": [
+        0
+      ],
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true,
+      "code": 0,
+      "signal": null
+    },
+    "receipt": "r22-performance-review.json",
+    "traceReview": "r22-performance-trace-review.json",
+    "protocolChanged": false,
+    "p95": null
+  },
+  "reuse": {
+    "audit": "r22-source-reuse-audit.json",
+    "proof": "r22-source-scope-proof.json",
+    "scope": "Bound to R22; not a claim that a future native product change is already qualified."
+  },
+  "external": {
+    "C05": "NOT_VERIFIABLE",
+    "humanSessions": {
+      "completed": 0,
+      "required": 5
+    },
+    "mergeOrDeployPerformed": false
+  },
+  "nextCandidate": "r23-read-path-candidate.json",
+  "preservedEvidence": [
+    {
+      "path": "r21-native-quality-review.json",
+      "bytes": 19995,
+      "sha256": "3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da"
+    },
+    {
+      "path": "r22-boundary-review.json",
+      "bytes": 8991,
+      "sha256": "93943b284207d5cee53d24a1da9ebdfbde0eb273c2b7d078378923c835ff1fe9"
+    },
+    {
+      "path": "r22-types-review.json",
+      "bytes": 6001,
+      "sha256": "f44956c0c1c9e101e3008c184989661ec5e0faea64a667b0e85a36e37cdeeec4"
+    },
+    {
+      "path": "r22-measurement-review.json",
+      "bytes": 16583,
+      "sha256": "048987c47bd31ab32ad9c3c4535b117adfaf597f249199cda1ef70f7fb62b00a"
+    },
+    {
+      "path": "r22-measurement-root-review.json",
+      "bytes": 1763,
+      "sha256": "1abc756b241d2b3216175330d1af76099c6e2aa5b50e0a2ba9e3575acc868e6c"
+    },
+    {
+      "path": "r22-measurement-source-bindings.json",
+      "bytes": 2108,
+      "sha256": "03a55cf7cd7c5355899f6d5fbede48d7aadfe801961c7f81d008809ebb9e15f7"
+    },
+    {
+      "path": "r22-performance-review.json",
+      "bytes": 33053,
+      "sha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7"
+    },
+    {
+      "path": "r22-performance-trace-review.json",
+      "bytes": 10214,
+      "sha256": "82e04949fa85315a5bd439082c08c204e1a7047464f46f3aff3260a43786bb36"
+    },
+    {
+      "path": "r22-performance-progress.json",
+      "bytes": 16794,
+      "sha256": "506a895630adfbad96c7ba13199df9f35d4b82ace4c184a75de2a837bff42ffc"
+    },
+    {
+      "path": "r22-source-reuse-audit.json",
+      "bytes": 45024,
+      "sha256": "7b7ba8a6e9132a323f229042108d162dec19985e316b6db75c2fa1ba876b9681"
+    },
+    {
+      "path": "r22-source-scope-proof.json",
+      "bytes": 76225,
+      "sha256": "8655ab80f4a5859b1ca701cfabc46edf1b365278248eae865d768bedb023461d"
+    },
+    {
+      "path": "r22-integrated-guards-review.json",
+      "bytes": 579,
+      "sha256": "ac9afe7b548ac42ab279b146cf1d3cd3887796717b10a1a17a0282a0d96fc155"
+    },
+    {
+      "path": "r22-performance-native-receipt.json",
+      "bytes": 18652,
+      "sha256": "75fed2d8eca7869bbb477dcf2baba7991b245a6bde7ef729b9be2436189a7426"
+    },
+    {
+      "path": "r22-performance-receipt.json",
+      "bytes": 27372,
+      "sha256": "2bff3622ce25d19e263eb368252599f57a4d07794588b462cce57236307e96f7"
+    },
+    {
+      "path": "r22-performance-native-exit.json",
+      "bytes": 779,
+      "sha256": "dc720b71189283b70ad359250cedf8ead0826806f3a22a81bdead2216c0f7ab4"
+    },
+    {
+      "path": "r22-performance-job.log.gz",
+      "bytes": 28046,
+      "sha256": "4cd95a291ebdce5a05656751f08a1a79a64c91e43037f2c1b4466d4f98a4f426"
+    }
+  ],
+  "losslessJobLog": {
+    "compressed": {
+      "path": "r22-performance-job.log.gz",
+      "bytes": 28046,
+      "sha256": "4cd95a291ebdce5a05656751f08a1a79a64c91e43037f2c1b4466d4f98a4f426"
+    },
+    "uncompressedBytes": 121367,
+    "uncompressedSha256": "eb2dcaedba889f297a4d459906dc7500b992ce2adf64f2810db911d5b2bc6938"
+  },
+  "localTestsTypechecksOrProductBuilds": false
+}

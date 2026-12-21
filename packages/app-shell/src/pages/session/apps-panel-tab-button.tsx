@@ -55,7 +55,7 @@ export function TabButton(props: {
       event.preventDefault()
       const rect = current.getBoundingClientRect()
       openMenu(getComputedStyle(current).direction === "rtl" ? rect.right - 8 : rect.left + 8, rect.bottom + 4, current)
-    } else if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+    } else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
       const tabs = [...(current.parentElement?.querySelectorAll<HTMLButtonElement>("[role='tab']") ?? [])]
       const index = tabs.indexOf(current)
       if (index < 0) return
@@ -66,7 +66,7 @@ export function TabButton(props: {
             ? tabs.at(-1)
             : tabs[
                 (index +
-                  (event.key === (getComputedStyle(current).direction === "rtl" ? "ArrowLeft" : "ArrowRight")
+                  (event.key === "ArrowDown" || event.key === (getComputedStyle(current).direction === "rtl" ? "ArrowLeft" : "ArrowRight")
                     ? 1
                     : -1) +
                   tabs.length) %
@@ -83,6 +83,9 @@ export function TabButton(props: {
       type="button"
       id={tabButtonID(props.tab)}
       role="tab"
+      aria-label={`${tabLabel(props.tab)}${props.tab.pinned ? ` · ${t("appDock.browser.pinned")}` : ""}`}
+      title={tabLabel(props.tab)}
+      aria-busy={props.tab.loading}
       aria-haspopup="menu"
       aria-controls={tabPanelID}
       tabindex={sameTab(props.active(), props.tab) ? 0 : -1}

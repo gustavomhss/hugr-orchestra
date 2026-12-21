@@ -1,0 +1,1679 @@
+{
+  "schema_version": 1,
+  "report": "Atlas-UX-Estudo-2026-12-05.html",
+  "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "study_status": "Concluído",
+  "implementation_status": "A–F propostos; não implementados nesta rodada",
+  "review_method": "Cinco agentes distintos; sem testes humanos e sem nova medição de tempo de tarefa",
+  "image_policy": "PNGs originais incorporados sem alteração de bytes; miniaturas apenas escaladas pelo CSS",
+  "documents": [
+    {
+      "id": "estudo",
+      "label": "Estudo de navegação",
+      "filename": "UX-NAVIGATION-STUDY.md",
+      "sha256": "7cc94c38a58bd69ca7f850c8eff3cc972a6c9bdd2d70162a0c2b393775fed110",
+      "bytes": 37103,
+      "counts": {
+        "headings": 25,
+        "tables": 7,
+        "paragraphs": 75,
+        "list_items": 13
+      }
+    },
+    {
+      "id": "plano",
+      "label": "Plano de implementação",
+      "filename": "UX-NAVIGATION-PLAN.md",
+      "sha256": "ea7d85751a39bebda8ed9baf118af1257d7d593685fa4b4c3893b7714359519c",
+      "bytes": 13303,
+      "counts": {
+        "headings": 11,
+        "tables": 1,
+        "paragraphs": 24,
+        "list_items": 41
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "title": "Home — entrada escolhida",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "filename": "atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "sha256": "9a88f254c1a9d8106c847165d33f8b5e4bafe2ff5da65df27b18a754bf39262f",
+      "bytes": 314227,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": null,
+      "captured_url": "/orchestra/atlas/overview?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=knowledge",
+      "note": "Entrada explícita na Visão geral do cenário sintético. Não representa o destino automático de todo acesso ao Atlas.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E02",
+      "title": "Mapa — leitura nativa inicial",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "filename": "atlas-v2-map-native-initial-1440-light.png",
+      "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+      "bytes": 279065,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "native-integration-on-derived-source-corpus",
+      "fixture_provenance": {
+        "kind": "native-integration-on-derived-source-corpus",
+        "profile": "base-eleven-sources",
+        "uiWrites": [],
+        "productionStore": false,
+        "sourceRepository": "gustavomhss/hugr-orchestra",
+        "contractRevision": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "sourceRevision": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+        "sourceTree": "699352efa8fc8f3c4116a6277c94f5fe8ff7cc38",
+        "sourceFiles": [
+          {
+            "path": "packages/server/src/handlers/atlas.ts",
+            "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+            "bytes": 10123,
+            "gitBlob": "c6b8ad0ac890460cd348736264dcc1f4b384940d"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+            "sha256": "6c8ba0994e84a8e8ba21cbf0e6fbba8f5a3a21027057d9ae46252e4e215611ac",
+            "bytes": 22476,
+            "gitBlob": "dafb6b2b96419625a861f96a3f3233b0da5ba5ce"
+          },
+          {
+            "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+            "sha256": "2b23f72154c2ac899c332aaeda862a801372f9fdbc3726a2db9f3021d7bf18c6",
+            "bytes": 15894,
+            "gitBlob": "d26683785f39cd4953f0ab7d2bc1d151bed2ca71"
+          },
+          {
+            "path": "modules/atlas/packages/index/src/index.ts",
+            "sha256": "86fcd852463d5d3d009d4c3219056609e6c337ac943083c29d9a4d30ac6eae03",
+            "bytes": 2748,
+            "gitBlob": "7f0675dda08ea7ae1f69a6f8e22fc02979dbd747"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+            "sha256": "1127a643bed9ff128a424a0b71a916bda9b035fc5758bc1d3458b54bc7957932",
+            "bytes": 6543,
+            "gitBlob": "71b6cf367c15ce2c8ce9745d9a401ed5d7ed861d"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "sha256": "efb72b87c764f8d6e3cea4603f963d1730a8d9a6d9b819b0025a07c3ad1b01d2",
+            "bytes": 2343,
+            "gitBlob": "cf0cb4d188c91949dcef1d79b514828669ccc010"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+            "sha256": "a2278342540e4c437280f977ab749ef13c85da23bb1510e7e046d6e92f328003",
+            "bytes": 10717,
+            "gitBlob": "890a1df308f74226e7c62f0e4e327931b791c42d"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "sha256": "9421341f8a0f8e7dae22a2b96b3f6710e3aebab3c0acef5f820556264ff6b934",
+            "bytes": 4021,
+            "gitBlob": "fed6ca262d1f832dd43ca12f0b5e4705763baa86"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+            "sha256": "f1404e66f83d2ee3ed93b2cf91047161efdf6a78940fef5ed0eb209c8f930c15",
+            "bytes": 11842,
+            "gitBlob": "1cba29fad81f2cba9d0ff1efe5bbfbd0d34bf290"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+            "sha256": "d4909707cedf06d5a996a5c80db2dc42e4998e9a97856eaec0ada7461def6d84",
+            "bytes": 1921,
+            "gitBlob": "38aa053d0e7e0d50f393772bc28010152108fd41"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-types.ts",
+            "sha256": "e28a770c9cfaa6c6fd1e0bfe9d5a613466f1548171cb0172b9cbe4a05aeccd6f",
+            "bytes": 2174,
+            "gitBlob": "b05ed0025d3b4f086147a7f724e5a837ef84d9ce"
+          }
+        ],
+        "sourceWorkingTreeChanges": [],
+        "corpusRevision": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+        "corpusTree": "b2b7abb103e94f9f6ad6af2b42bf94506d71aabe",
+        "projectId": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+        "declaredTestAuthority": {
+          "actor": "atlas-ci@example.invalid",
+          "owner": "atlas-integration-reviewer",
+          "tier": "T2",
+          "productionAuthority": false
+        },
+        "ports": [
+          "openSurface.install",
+          "Atlas.open.index",
+          "openSurface.territory",
+          "openSurface.draft",
+          "openSurface.emit",
+          "openSurface.snapshot",
+          "openSurface.own",
+          "AtlasQuery.run over openSurface.snapshot/verifyRead"
+        ],
+        "indexProfile": {
+          "kind": "declared-integration-compiler-profile",
+          "productionConfiguration": false,
+          "configuration": {
+            "compilerOptions": {
+              "target": "ES2022",
+              "module": "ESNext",
+              "moduleResolution": "Bundler",
+              "jsx": "preserve",
+              "skipLibCheck": true,
+              "noEmit": true,
+              "strict": false,
+              "types": [],
+              "baseUrl": ".",
+              "paths": {
+                "@/*": [
+                  "packages/app-shell/src/*"
+                ]
+              }
+            },
+            "files": [
+              "modules/atlas/packages/adapter-io/src/surface/index.ts",
+              "modules/atlas/packages/index/src/index.ts",
+              "packages/app-shell/src/orchestra/chapters/agents.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas-types.ts",
+              "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+              "packages/server/src/handlers/atlas.ts"
+            ]
+          },
+          "artifacts": [
+            {
+              "path": "package.json",
+              "bytes": 102,
+              "sha256": "8b2237b791d4da1717574f7797097b6b7f4c93ca755935e861dbfb8066187ffb"
+            },
+            {
+              "path": "tsconfig.json",
+              "bytes": 1053,
+              "sha256": "ac909909bca6027eef26be9cb0c6ce30b2914855d39bd56f67e705968801b014"
+            }
+          ]
+        },
+        "indexing": {
+          "kind": "native-scip-indexing-on-derived-corpus",
+          "port": "Atlas.open.index",
+          "runtime": {
+            "engine": "bun",
+            "version": "1.3.14",
+            "node": "24.3.0",
+            "executable": "/home/runner/.bun/bin/bun",
+            "entry": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-index.runtime.ts"
+          },
+          "binding": {
+            "directory": "/tmp/atlas-v2-Ku0Oyz/atlas-integration-corpus",
+            "projectId": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+            "consumer": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+            "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          "planned": {
+            "lang": "ts",
+            "tool": "scip-typescript",
+            "args": [
+              "index",
+              "--output",
+              ".atlas/index.scip"
+            ],
+            "version": "0.4.0"
+          },
+          "result": {
+            "state": "ok",
+            "ran": true,
+            "tool": "scip-typescript",
+            "exitCode": 0,
+            "documents": 11,
+            "message": null
+          },
+          "inputs": [
+            {
+              "path": "package.json",
+              "bytes": 102,
+              "sha256": "8b2237b791d4da1717574f7797097b6b7f4c93ca755935e861dbfb8066187ffb"
+            },
+            {
+              "path": "tsconfig.json",
+              "bytes": 1053,
+              "sha256": "ac909909bca6027eef26be9cb0c6ce30b2914855d39bd56f67e705968801b014"
+            },
+            {
+              "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+              "bytes": 15894,
+              "sha256": "2b23f72154c2ac899c332aaeda862a801372f9fdbc3726a2db9f3021d7bf18c6"
+            },
+            {
+              "path": "modules/atlas/packages/index/src/index.ts",
+              "bytes": 2748,
+              "sha256": "86fcd852463d5d3d009d4c3219056609e6c337ac943083c29d9a4d30ac6eae03"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+              "bytes": 22476,
+              "sha256": "6c8ba0994e84a8e8ba21cbf0e6fbba8f5a3a21027057d9ae46252e4e215611ac"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+              "bytes": 4021,
+              "sha256": "9421341f8a0f8e7dae22a2b96b3f6710e3aebab3c0acef5f820556264ff6b934"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+              "bytes": 1921,
+              "sha256": "d4909707cedf06d5a996a5c80db2dc42e4998e9a97856eaec0ada7461def6d84"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+              "bytes": 11842,
+              "sha256": "f1404e66f83d2ee3ed93b2cf91047161efdf6a78940fef5ed0eb209c8f930c15"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "bytes": 2343,
+              "sha256": "efb72b87c764f8d6e3cea4603f963d1730a8d9a6d9b819b0025a07c3ad1b01d2"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-types.ts",
+              "bytes": 2174,
+              "sha256": "e28a770c9cfaa6c6fd1e0bfe9d5a613466f1548171cb0172b9cbe4a05aeccd6f"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+              "bytes": 6543,
+              "sha256": "1127a643bed9ff128a424a0b71a916bda9b035fc5758bc1d3458b54bc7957932"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+              "bytes": 10717,
+              "sha256": "a2278342540e4c437280f977ab749ef13c85da23bb1510e7e046d6e92f328003"
+            },
+            {
+              "path": "packages/server/src/handlers/atlas.ts",
+              "bytes": 10123,
+              "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b"
+            }
+          ],
+          "artifact": {
+            "path": ".atlas/index.scip",
+            "bytes": 362733,
+            "sha256": "908189a081a8599beca9187a24521cd447dd64d12adef7d72df5a117cfee9921"
+          },
+          "manifestId": "0b903dd0ceb65b3ddc50862969505705cb83722c7821896ff1f6c1d0f3417587",
+          "operationDigest": "fa38609f99ff1124989ff0ceef37604132d6ea644d2a41963c2e73c8fe70107f",
+          "readManifest": {
+            "schemaVersion": 1,
+            "canonicalization": "atlas-read-tuples-v1",
+            "projectId": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+            "code": {
+              "revision": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+              "tree": "f989879970447fa46332e3f7c14d545c646a2e08",
+              "trackedDigest": "7dd0ac2c95800850f57830303c61c59f92268c61e1ca3fb3b3b2175a1eb44827",
+              "mode": "git-index",
+              "enumeration": "complete",
+              "workingTreeConsumed": false
+            },
+            "index": {
+              "state": "available",
+              "digest": "c89acaeb5665c8b06d08aaeb2f2258bc6800fcf42b43e0204e40a16a7a2c6da9",
+              "sourceRevision": null,
+              "artifacts": [
+                {
+                  "path": ".atlas/index.scip",
+                  "state": "available",
+                  "digest": "cfb54889602305776d8d67a8b1db82883c39947a5641b02180584b84c5586f25",
+                  "bytes": 362733
+                }
+              ],
+              "extractors": [
+                {
+                  "artifact": ".atlas/index.scip",
+                  "name": "scip-typescript",
+                  "version": "0.4.0",
+                  "arguments": [],
+                  "root": ""
+                }
+              ]
+            },
+            "knowledge": {
+              "projection": {
+                "path": ".atlas/projection.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null,
+                "generation": null,
+                "sourceRevision": null
+              },
+              "staging": {
+                "path": ".atlas/staging.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null,
+                "generation": null,
+                "sourceRevision": null
+              },
+              "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+              "casArtifacts": [],
+              "readMode": "inspection"
+            },
+            "ownership": {
+              "catalogVersion": null,
+              "catalogProjectId": null,
+              "snapshot": null,
+              "sourceRevision": null,
+              "artifacts": [
+                {
+                  "path": "OWN-SNAPSHOT.json",
+                  "state": "missing",
+                  "digest": null,
+                  "bytes": null
+                },
+                {
+                  "path": "TERRITORY-CATALOG.json",
+                  "state": "missing",
+                  "digest": null,
+                  "bytes": null
+                }
+              ],
+              "verification": "not-performed"
+            },
+            "memory": {
+              "digest": "94b32726cc45c44396982bc10e2cc986dadb90bdf8443c73a9ce59185a3f87bf",
+              "eventIds": [],
+              "orientationEventIds": [],
+              "rejected": 0,
+              "unreadable": false
+            },
+            "policy": {
+              "digest": "342d5ccd1ed3bd8b19c5f5f16072b03b4e3bdc114f2c642409597194c4166a2a",
+              "artifact": {
+                "path": ".atlas/policy.json",
+                "state": "available",
+                "digest": "41fe22c13bd084cd95201adcd615a2931471e79aad70d1b6f10e29e6890315d3",
+                "bytes": 416
+              },
+              "accessContextId": "project:041fcb69cac4c377aef82f99f547f2afb0c0d7cc:local-project-read"
+            },
+            "observationDigest": "8d20be8b23ef1b0cb01a16481d090e8ab3920cf958550892bb944251dac16016",
+            "consistency": {
+              "state": "mixed",
+              "sources": [
+                "code",
+                "index",
+                "knowledge",
+                "ownership",
+                "memory",
+                "policy"
+              ],
+              "limitations": [
+                "independent-domain-reads-not-a-single-revision-proof",
+                "code-index-source-revision-unavailable",
+                "own-snapshot-missing",
+                "missing:.atlas/projection.json",
+                "missing:.atlas/staging.json",
+                "missing:OWN-SNAPSHOT.json",
+                "missing:TERRITORY-CATALOG.json"
+              ]
+            },
+            "manifestId": "0b903dd0ceb65b3ddc50862969505705cb83722c7821896ff1f6c1d0f3417587"
+          },
+          "readOperation": {
+            "operation": {
+              "kind": "snapshot",
+              "scope": ".",
+              "granularity": "file",
+              "relations": [
+                "contains",
+                "depends-on"
+              ],
+              "direction": "none",
+              "maxDepth": null,
+              "quantifier": null,
+              "predicates": null,
+              "policy": {
+                "readMode": "inspection",
+                "accessContextId": "project:041fcb69cac4c377aef82f99f547f2afb0c0d7cc:local-project-read",
+                "sources": [
+                  "code",
+                  "index",
+                  "knowledge",
+                  "ownership",
+                  "memory",
+                  "policy"
+                ]
+              }
+            },
+            "operationDigest": "fa38609f99ff1124989ff0ceef37604132d6ea644d2a41963c2e73c8fe70107f",
+            "manifestId": "0b903dd0ceb65b3ddc50862969505705cb83722c7821896ff1f6c1d0f3417587",
+            "cacheKey": "bf87340d9f8accb16321fc16897d189a7e569a421d2448affb7e7c2eade265dd"
+          },
+          "extractorMetadata": [
+            {
+              "artifact": ".atlas/index.scip",
+              "name": "scip-typescript",
+              "version": "0.4.0",
+              "arguments": [],
+              "root": ""
+            }
+          ],
+          "observedExternalEdge": {
+            "from": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+            "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "relation": "depends-on",
+            "source": "code-index"
+          },
+          "sourceRevisionAttestation": null,
+          "limits": [
+            "Only the copied corpus is indexed",
+            "Uncopied imports and third-party declarations are unresolved",
+            "A successful index run is not a whole-project coverage or source-revision attestation"
+          ]
+        },
+        "install": {
+          "state": "ok",
+          "installed": true,
+          "refusal": null,
+          "actor": "atlas-ci@example.invalid",
+          "scopes": [
+            "atlas:mined",
+            "modules",
+            "package.json",
+            "packages",
+            "tsconfig.json"
+          ],
+          "gitignore": "installed",
+          "index": {
+            "scipRel": ".atlas/index.scip",
+            "scip": {
+              "kind": "absent"
+            },
+            "dumps": [],
+            "siteRules": {
+              "defaults": [
+                "**/test/**",
+                "**/tests/**",
+                "**/e2e*/**",
+                "**/fixture*/**",
+                "**/__*__/**",
+                "*.test.*",
+                "*.spec.*",
+                "test_*.py",
+                "*_test.py",
+                "**/benches/**",
+                "**/generated*/**",
+                "bun.lock",
+                "package-lock.json",
+                "yarn.lock",
+                "pnpm-lock.yaml",
+                "Cargo.lock",
+                "uv.lock",
+                "poetry.lock",
+                "*.md",
+                "*.json",
+                "docs/**",
+                ".atlas/**",
+                "*.stories.*",
+                "modules/atlas/**",
+                "native/omni/qa/**"
+              ],
+              "operator": []
+            },
+            "configured": [
+              {
+                "plan": {
+                  "lang": "ts",
+                  "tool": "scip-typescript",
+                  "args": [
+                    "index",
+                    "--output",
+                    ".atlas/index.scip"
+                  ],
+                  "version": "0.4.0"
+                },
+                "files": 11
+              }
+            ],
+            "holes": []
+          }
+        },
+        "territory": {
+          "state": "ok",
+          "ok": true,
+          "data": {
+            "id": "/tmp/atlas-v2-Ku0Oyz/atlas-integration-corpus/TERRITORY-CATALOG.json"
+          },
+          "guidance": {
+            "next": "'Atlas integration corpus' is declared in TERRITORY-CATALOG.json; commit the file — Orchestra reads the committed catalog",
+            "invariant": "TERRITORY (D22): a territory's tier is human-ratified — the catalog is written only through publishTerritoryCatalog with ATLAS_RATIFY_TOKEN naming a ratifier (billy for T0), and its version is the hash of its content"
+          }
+        },
+        "admissions": [
+          {
+            "input": {
+              "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "slot": "definition",
+              "claim": "parseAtlasRoute devolve a visão, o parâmetro e a consulta da URL.",
+              "check": "parseAtlasRoute decodes a unit and preserves scope/read query"
+            },
+            "draft": {
+              "draft": {
+                "fact": {
+                  "kind": "advisory",
+                  "id": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6",
+                  "tier": "T2",
+                  "claimNorm": "parseAtlasRoute devolve a visão, o parâmetro e a consulta da URL.",
+                  "grounding": {
+                    "entries": [
+                      {
+                        "anchor": {
+                          "kind": "file",
+                          "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                          "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                        },
+                        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                      }
+                    ]
+                  },
+                  "freshness": "FRESH",
+                  "claims": [],
+                  "authoring": "ADVISORY",
+                  "scope": "packages",
+                  "predicateSlot": "definition"
+                },
+                "rev": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+                "operation": "CREATE",
+                "route": "full-ratify",
+                "requires": "ATLAS_RATIFY_TOKEN"
+              },
+              "check": {
+                "wouldEmit": true,
+                "gates": [
+                  {
+                    "gate": "shape",
+                    "pass": true
+                  },
+                  {
+                    "gate": "truth",
+                    "pass": true
+                  },
+                  {
+                    "gate": "authz",
+                    "pass": true
+                  },
+                  {
+                    "gate": "ratify",
+                    "pass": true
+                  }
+                ]
+              }
+            },
+            "emitted": {
+              "emitted": true,
+              "id": "9d9191fa61983415854b8cfef55662dafe29d28f2b9f0d46a07b71aecd2c0e4f",
+              "nodeKey": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6"
+            }
+          },
+          {
+            "input": {
+              "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "slot": "invariant",
+              "claim": "atlasHref omite parâmetros de consulta com valor vazio.",
+              "check": "atlasHref omits empty and undefined values"
+            },
+            "draft": {
+              "draft": {
+                "fact": {
+                  "kind": "advisory",
+                  "id": "98f388b328480e15b8023b192b0c314b7e8577e40785bc251bdedc84b15d80dc",
+                  "tier": "T2",
+                  "claimNorm": "atlasHref omite parâmetros de consulta com valor vazio.",
+                  "grounding": {
+                    "entries": [
+                      {
+                        "anchor": {
+                          "kind": "file",
+                          "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                          "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                        },
+                        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                      }
+                    ]
+                  },
+                  "freshness": "FRESH",
+                  "claims": [],
+                  "authoring": "ADVISORY",
+                  "scope": "packages",
+                  "predicateSlot": "invariant"
+                },
+                "rev": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+                "operation": "CREATE",
+                "route": "full-ratify",
+                "requires": "ATLAS_RATIFY_TOKEN"
+              },
+              "check": {
+                "wouldEmit": true,
+                "gates": [
+                  {
+                    "gate": "shape",
+                    "pass": true
+                  },
+                  {
+                    "gate": "truth",
+                    "pass": true
+                  },
+                  {
+                    "gate": "authz",
+                    "pass": true
+                  },
+                  {
+                    "gate": "ratify",
+                    "pass": true
+                  }
+                ]
+              }
+            },
+            "emitted": {
+              "emitted": true,
+              "id": "ae77cbdf1e8bed5b26e2c6ad94c94e8aa7d087005c000e9beaa2cec8458b6b37",
+              "nodeKey": "98f388b328480e15b8023b192b0c314b7e8577e40785bc251bdedc84b15d80dc"
+            }
+          },
+          {
+            "input": {
+              "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "slot": "gotcha",
+              "claim": "Um segmento com escape URI inválido é preservado sem lançar erro.",
+              "check": "parseAtlasRoute retains an invalid URI segment"
+            },
+            "draft": {
+              "draft": {
+                "fact": {
+                  "kind": "advisory",
+                  "id": "7ec2bbbef9af6e6364f44e86636818b696b2a45e6bec01edf65592c3e2f29949",
+                  "tier": "T2",
+                  "claimNorm": "Um segmento com escape URI inválido é preservado sem lançar erro.",
+                  "grounding": {
+                    "entries": [
+                      {
+                        "anchor": {
+                          "kind": "file",
+                          "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                          "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                        },
+                        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                      }
+                    ]
+                  },
+                  "freshness": "FRESH",
+                  "claims": [],
+                  "authoring": "ADVISORY",
+                  "scope": "packages",
+                  "predicateSlot": "gotcha"
+                },
+                "rev": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+                "operation": "CREATE",
+                "route": "full-ratify",
+                "requires": "ATLAS_RATIFY_TOKEN"
+              },
+              "check": {
+                "wouldEmit": true,
+                "gates": [
+                  {
+                    "gate": "shape",
+                    "pass": true
+                  },
+                  {
+                    "gate": "truth",
+                    "pass": true
+                  },
+                  {
+                    "gate": "authz",
+                    "pass": true
+                  },
+                  {
+                    "gate": "ratify",
+                    "pass": true
+                  }
+                ]
+              }
+            },
+            "emitted": {
+              "emitted": true,
+              "id": "82fb86b00001f9c55fae6f4e60c814e4d1aa64d19deb97c74d485f4eb7b6c5db",
+              "nodeKey": "7ec2bbbef9af6e6364f44e86636818b696b2a45e6bec01edf65592c3e2f29949"
+            }
+          }
+        ],
+        "atlasTransport": "real HTTP bridge over the generated native adapter; snapshots and Own pass through unchanged, workspace queries use the shipped Core projection over those native reads",
+        "shellScaffold": "existing mockOrchestraServer for unrelated shell services only",
+        "limits": [
+          "No live owner store",
+          "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested",
+          "No publication verification",
+          "No agent delivery",
+          "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge"
+        ]
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "captured_url": null,
+      "note": "Registro inicial do Mapa sobre corpus isolado derivado de fontes e indexado pelo produto. Não utiliza o armazenamento de produção do usuário.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E03",
+      "title": "Entrada no Mapa · 1024 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-01-map-entry-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-01-map-entry-1024.png",
+      "filename": "atlas-ux-study-01-map-entry-1024.png",
+      "sha256": "2e3bb9956f42b66a61ddecc702e0cb050ed0ae7790b6a48d32627a0d9838f42c",
+      "bytes": 181841,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map",
+      "note": "Entrada instrumentada no Mapa do cenário sintético. O manifesto complementar registra a geometria e declara que a captura não ajustou a câmera.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E04",
+      "title": "Inspeção do objeto · 1024 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-05-object-inspection-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-05-object-inspection-1024.png",
+      "filename": "atlas-ux-study-05-object-inspection-1024.png",
+      "sha256": "10605d935e3ccd71ec1748f3b7118a6873b74c2e96e418c9dc11d33bc7f0b2fd",
+      "bytes": 232795,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "note": "Estado após abrir a inspeção do objeto no percurso complementar; a geometria do painel e da câmera foi registrada.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E05",
+      "title": "Entrada no Mapa · 390 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-01-map-entry-390.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-01-map-entry-390.png",
+      "filename": "atlas-ux-study-01-map-entry-390.png",
+      "sha256": "1274823ebf8f74af2e540fc0f01eb786144fca83e83ae246d497939411b6bddb",
+      "bytes": 51676,
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-390.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map",
+      "note": "Entrada instrumentada em largura estreita. O manifesto registra escala 0,65 neste estado; não é teste de zoom real do navegador.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E06",
+      "title": "Foco reverso com leitor aberto",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-06-reverse-tab-from-inspector-390.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-06-reverse-tab-from-inspector-390.png",
+      "filename": "atlas-ux-study-06-reverse-tab-from-inspector-390.png",
+      "sha256": "5d64b0e4d45e01e07eedb1647c83f51594af46151b38b2ef72bf94f7e13773f0",
+      "bytes": 64102,
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-390.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "note": "Estado após Shift+Tab a partir do fechamento do inspetor em 390 px. O percurso registra foco no controle do mapa encoberto pelo painel.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E07",
+      "title": "Mapa após seleção do objeto",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-after-selection-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-after-selection-1440-light.png",
+      "filename": "atlas-v2-map-refinement-after-selection-1440-light.png",
+      "sha256": "07c5c751c5b74248a89fbe4b512d17df75a3d6a2f857b0a093aa8999c6f9f3ea",
+      "bytes": 282764,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "captured_url": null,
+      "note": "Objeto e relações destacados sem abertura do resumo. É um estado posterior à seleção, não uma entrada inicial.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E08",
+      "title": "Mesmo objeto na Lista",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "filename": "atlas-ux-study-07-same-object-list-click-1024.png",
+      "sha256": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+      "bytes": 196619,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapMode=list&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "note": "Estado após ativar o mesmo objeto na apresentação Lista, dentro do percurso complementar.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E09",
+      "title": "Busca sem correspondências · 1024 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-03-search-no-match-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-03-search-no-match-1024.png",
+      "filename": "atlas-ux-study-03-search-no-match-1024.png",
+      "sha256": "d6856b7105b6021e303307b3fe6bedff6e0ae355f80414670f101c64d79c3ade",
+      "bytes": 142655,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapFilter=zz-no-such-atlas-object-zz",
+      "note": "Consulta deliberadamente sem correspondência no escopo atlas. Mostra a explicação da busca e o estado vazio sem ação local de ampliação.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E10",
+      "title": "Busca sem correspondências · 390 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-03-search-no-match-390.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-03-search-no-match-390.png",
+      "filename": "atlas-ux-study-03-search-no-match-390.png",
+      "sha256": "1306ab1fbf49faec27814dd9105abc58a6b50c575e785f3f360f62aa800a70e2",
+      "bytes": 41606,
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-390.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapFilter=zz-no-such-atlas-object-zz",
+      "note": "A mesma classe de estado sem correspondências em largura estreita. Não representa falha de carregamento.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E11",
+      "title": "Afirmação e dimensões de evidência",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "filename": "atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "sha256": "808e1ccbfc8f8b1148f5d6288aa3996ee34e5fcd5cb63eb268fef0c6c45e6d4d",
+      "bytes": 330960,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": null,
+      "captured_url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+      "note": "Leitor de afirmação no cenário sintético, com autoridade, autoria, atualização da fonte e prova apresentadas separadamente.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E12",
+      "title": "Referência e arquivo atual",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "filename": "atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "sha256": "5c29708af2b83548693ace3070681ff4d2331123ce63f02d86daababdc7a2445",
+      "bytes": 306226,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": null,
+      "captured_url": null,
+      "note": "Leitor após abrir conteúdo atual sintético. A mensagem distingue esse conteúdo da revisão registrada; o nome do arquivo de captura não implica primeira chegada ao Atlas.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E13",
+      "title": "Responsabilidades do objeto",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "filename": "atlas-v2-synthetic-ownership-1440-light.png",
+      "sha256": "ff47f8d1be4bbbbd83015d690f5c656ccab628f6e3db7a597e00c1f6c71a82de",
+      "bytes": 315550,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": null,
+      "captured_url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+      "note": "Página de responsabilidades no cenário sintético, com documento, responsável declarado e ações de preparação/implementação da interface.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E14",
+      "title": "Novo alvo B com prévia A preservada",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "filename": "atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "sha256": "e74d388b289e31a1164e92a8dc5e821700237aa988b69276f46f803f3d756b75",
+      "bytes": 233797,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head",
+      "note": "O alvo atlas.tsx aparece junto de Reabrir prévia depois da preparação de atlas-route.ts. A identidade da prévia permanece preservada.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E15",
+      "title": "Prévia A reaberta",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "filename": "atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "sha256": "30f52d180722029f84acdbae8f781a75512d40abd0293b686aee2757d6be150d",
+      "bytes": 218945,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+      "note": "A prévia de atlas-route.ts é reaberta enquanto o cabeçalho continua mostrando atlas.tsx como alvo. O achado é de clareza da ação, não de corrupção da prévia.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E16",
+      "title": "Opções de Mapa e Lista nos comandos",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-14-palette-map-and-list-options-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-14-palette-map-and-list-options-1024.png",
+      "filename": "atlas-ux-study-14-palette-map-and-list-options-1024.png",
+      "sha256": "7f4bd546cd96427ea5b72da91f33feecd06224870cf72169a31a998babf6a7f9",
+      "bytes": 206804,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map",
+      "note": "Busca de comandos com as opções de explorar Mapa e Lista antes da escolha do destino.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E17",
+      "title": "Destino após comando de Lista",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-15-palette-list-destination-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-15-palette-list-destination-1024.png",
+      "filename": "atlas-ux-study-15-palette-list-destination-1024.png",
+      "sha256": "b72c9212a8c582631ea8b5dfdaf267cccd7c3789130f2aad66cee80c0856c67b",
+      "bytes": 181852,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&view=list",
+      "note": "Estado observado após escolher o comando de Lista a partir do Mapa; a apresentação visível permanece Mapa.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E18",
+      "title": "Destino após comando de Mapa",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-16-palette-map-from-library-destination-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-16-palette-map-from-library-destination-1024.png",
+      "filename": "atlas-ux-study-16-palette-map-from-library-destination-1024.png",
+      "sha256": "5ee81102d2b7bf61da0391d825c6ae19975eeda5230769bfd1f4d6feaeaad48e",
+      "bytes": 131398,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=knowledge&view=map",
+      "note": "Estado observado após escolher Mapa a partir da Biblioteca; a superfície visível permanece Biblioteca.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E19",
+      "title": "Biblioteca indisponível",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-12-library-unavailable-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-12-library-unavailable-1024.png",
+      "filename": "atlas-ux-study-12-library-unavailable-1024.png",
+      "sha256": "1289ac3d4d009a1ddaa8e14bca7204eb32bd44e431de54919bb35d77cbc28ef0",
+      "bytes": 132625,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=knowledge&corpus=genesis",
+      "note": "Falha sintética de leitura da Biblioteca com ação Tentar novamente. É um estado de erro, separado do vazio seguinte.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E20",
+      "title": "Biblioteca vazia após nova tentativa",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-13-library-empty-after-retry-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-13-library-empty-after-retry-1024.png",
+      "filename": "atlas-ux-study-13-library-empty-after-retry-1024.png",
+      "sha256": "d3e450b54f3ba4454195f104e2bf08b03a072d689b9aceee9c3a9af0bc18df12",
+      "bytes": 131400,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=knowledge&corpus=genesis",
+      "note": "Leitura sintética recuperada sem conteúdo após Tentar novamente. Não deve ser confundida com a indisponibilidade anterior.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E21",
+      "title": "Leitura do objeto · tema escuro · 1440 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "filename": "atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "sha256": "4989445985bc57b402c85197f71b8fe9ed0bada2a6520ab4c3156dd3f1f0e596",
+      "bytes": 302423,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "captured_url": null,
+      "note": "Estado do teste de refinamento com leitura de atlas-route.ts no tema escuro. A imagem mostra 74% de zoom; o manifesto não fornece uma medição individual de câmera para este PNG.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E22",
+      "title": "Leitura do objeto · tema escuro · 390 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "filename": "atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "sha256": "9ff07d9a3a4c41a60f598df283e8754ce74d515f3ed7a1d7375ecc19614a72f1",
+      "bytes": 60588,
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "theme": "dark",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "captured_url": null,
+      "note": "Leitura de atlas-route.ts cobrindo grande parte da área do mapa no tema escuro. A câmera não está visível; não se transfere a escala do suplemento claro para esta imagem.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E23",
+      "title": "Preparação em andamento",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-08-preview-pending-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-08-preview-pending-1024.png",
+      "filename": "atlas-ux-study-08-preview-pending-1024.png",
+      "sha256": "0505c5c25ec0a7196bb9db94f5fbec423dfd0757fd118f38b39ee1ec48935173",
+      "bytes": 217342,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+      "note": "Estado de preparação pendente registrado no cenário sintético complementar, antes da prévia disponível.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    },
+    {
+      "id": "E24",
+      "title": "Prévia do objeto A",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-09-preview-object-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-09-preview-object-A-1024.png",
+      "filename": "atlas-ux-study-09-preview-object-A-1024.png",
+      "sha256": "3b1881aff0187f0c2d58818edb29615bbc3eb840ddae0787803f862018b8c070",
+      "bytes": 217851,
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "fixture_provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+      },
+      "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+      "note": "Prévia de atlas-route.ts disponível antes da mudança de alvo para atlas.tsx. Nenhuma entrega real foi executada no percurso complementar.",
+      "aceite": {
+        "study": "Evidência integrante do estudo concluído",
+        "implementation": "Proposta; não implementada nesta rodada",
+        "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+      }
+    }
+  ],
+  "static_validation": {
+    "unique_ids": 111,
+    "internal_links_valid": true,
+    "remote_assets": 0,
+    "embedded_pngs_hash_verified": 24,
+    "original_markdown_embedded": true,
+    "browser_runtime_validation": "Não executada; validação estática apenas"
+  }
+}

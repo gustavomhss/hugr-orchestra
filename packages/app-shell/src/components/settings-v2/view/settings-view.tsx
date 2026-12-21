@@ -305,7 +305,7 @@ function ModelsSection(props: { directory: string; onConnect: () => void }) {
       <Show
         when={all().length > 0}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             {language.t(
               serverSync().child(props.directory)[0].provider_ready
                 ? "orchestra.settings.models.empty"
@@ -324,6 +324,7 @@ function ModelsSection(props: { directory: string; onConnect: () => void }) {
           <input
             class="mx-search"
             type="search"
+            dir="auto"
             value={query()}
             placeholder={language.t("orchestra.settings.models.search")}
             aria-label={language.t("orchestra.settings.models.search")}
@@ -334,7 +335,7 @@ function ModelsSection(props: { directory: string; onConnect: () => void }) {
         </div>
         <Show
           when={rows().length > 0}
-          fallback={<div class="mx-empty">{language.t("orchestra.settings.models.noMatches")}</div>}
+          fallback={<div class="mx-empty" role="status">{language.t("orchestra.settings.models.noMatches")}</div>}
         >
           <div class="mx-table">
             <For each={rows()}>
@@ -343,12 +344,12 @@ function ModelsSection(props: { directory: string; onConnect: () => void }) {
                 const logo = resolveModelLogo({ id: item.id, providerID: item.provider.id }).logo
                 const context = contextLabel(item.limit?.context)
                 return (
-                  <div class="mx-row" data-mx-card data-model={`${item.provider.id}/${item.id}`}>
+                  <div class="mx-row settings-model-row" data-mx-card data-model={`${item.provider.id}/${item.id}`}>
                     <Show when={logo !== "neutral"} fallback={<NeutralMark />}>
                       <ProviderIcon id={logo} width={22} height={22} class="mx-brand" aria-hidden="true" />
                     </Show>
                     <div class="mx-grow">
-                      <strong>{item.name}</strong>
+                      <strong dir="auto" title={item.name}>{item.name}</strong>
                       <small>
                         {context
                           ? language.t("orchestra.settings.models.meta", { provider: item.provider.name, context })

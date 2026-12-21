@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r32-ux-preparation-summary",
+  "scope": "Technical preparation of the existing AT2-UX-FIND gate; no human or global acceptance.",
+  "documentationBaseCommit": "e4701ac62504294d2515bfb17df8112aa031186c",
+  "sourceCommit": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+  "snapshotCommit": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+  "sourceTree": "8600a8758d5e455952abb16957eff0209b18f8a5",
+  "snapshotTree": "a3ca20eaee462d7a6e80cefb5c6939f7015d7d95",
+  "snapshotOnlyChangedPaths": [
+    ".ci-run.json"
+  ],
+  "nativeRun": {
+    "id": 47024733630,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47024733630",
+    "mainJobId": 143974748073,
+    "workflowCleanupJobId": 143979463117,
+    "mainJobConclusion": "success",
+    "workflowCleanupConclusion": "success"
+  },
+  "typesRunId": 47024272583,
+  "typesConclusion": "success",
+  "result": "TECHNICAL_T1_T2_PROOF_COLLECTED_STIMULUS_VISUALLY_ACCEPTABLE",
+  "integrity": {
+    "checks": 43,
+    "passed": 43,
+    "originalOfflineChecks": 38,
+    "additionalArchiveSourceTerminalChecks": 5,
+    "evidenceRef": "r32-native-integrated-evidence-review.json"
+  },
+  "images": {
+    "count": 8,
+    "allDimensions": [
+      1440,
+      900
+    ],
+    "t1": 2,
+    "t2Facilitator": 5,
+    "t2Stimulus": 1,
+    "details": [
+      {
+        "file": "atlas-t1-clean-start.png",
+        "bytes": 268099,
+        "sha256": "c53c74cea4f0bacf1f58d25d9f84d36daa2c260f37b8582333d5af29965d73ee",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t1-c01-purpose-fallback.png",
+        "bytes": 301793,
+        "sha256": "78bd623d2433ee0dacef8b574b79281f5f93dff001f2895d20511fb5a7632af9",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t2-ownership-rendered-evaluation.png",
+        "bytes": 295185,
+        "sha256": "91194b9badfafbdb720b6b2d953bfd95459a01623bc1761c5143fe4fdb3bb684",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t2-screen-registration.png",
+        "bytes": 299340,
+        "sha256": "8143ab3621bcd9b032b7d618e53203dcfdb6cc10a68ac474e3755cc460f90267",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t2-ownership-route-source.png",
+        "bytes": 345519,
+        "sha256": "4631c0c8e8ac8121e717b40be069352141482a114a1d6ee6b0bf601ee264d4eb",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t2-ownership-native-relation.png",
+        "bytes": 337623,
+        "sha256": "9bb5fb0349f62816cf0069c20e3bf479faa387fb8c1e018e4d81dbb7becc1fb6",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t2-ownership-implementation-source.png",
+        "bytes": 346095,
+        "sha256": "9c9c73973232c190394d233db972ae5f8abfca3abbc36b4373bf9ade1da68ad6",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      {
+        "file": "atlas-t2-stimulus-candidate.png",
+        "bytes": 258385,
+        "sha256": "5fbe75862cd8e6f6b1f4c026f20375d746496171a9a9d321505501811c24ae26",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    ],
+    "archivePrefix": "images/"
+  },
+  "binding": {
+    "manifestId": "34d49c0dd9988547c0b8a818e65889412e4754251da40c717162218ae2c6e971",
+    "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "codeRevision": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+    "catalogObjects": 23391,
+    "catalogEdges": 85435,
+    "participantEnvironmentBound": false,
+    "sourceHashesRef": "r32-native-integrated-evidence.tar.xz:metadata/r32-native-integrated-source-hashes.json"
+  },
+  "newProjection": {
+    "kind": "NEW_EVALUATION_STORE",
+    "profile": "NEW_EMPTY_EVALUATION_STORE",
+    "producerOperation": "createDiskStore.commitProjection",
+    "bytes": 123,
+    "rawSha256": "343c421d1649b00b494186bcb209679717a0b2c738adf2d33988449b7b5c5958",
+    "manifestProjectionDigest": "8fbf5aad9f2443f25e1f7638c268c996a4f047b167e5bca64d9094461ffea1b9",
+    "generation": 1,
+    "sourceRevision": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7"
+  },
+  "c05": {
+    "qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+    "factCountInNewStore": 0,
+    "historicalFactCount": null,
+    "historicalStoreRecovered": false
+  },
+  "t1": {
+    "query": "Atlas",
+    "initialScope": ".",
+    "initialStateClean": true,
+    "resultCount": 5908,
+    "pageAdvances": 18,
+    "selectedResultPage": "217–228 de 5908",
+    "purposeDeclaration": "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE",
+    "fallback": "Esta leitura não retornou uma declaração de finalidade para o objeto.",
+    "factsInvented": false,
+    "selectionMethod": "Facilitator oracle; no human discovery or time-to-success claim",
+    "humanPurposeFindability": "NOT_DEMONSTRATED",
+    "sourceBytes": 10123,
+    "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+    "sourceMatchesCurrentGitHub": true,
+    "humanSessions": 0,
+    "within240Seconds": null
+  },
+  "t2": {
+    "sources": 5,
+    "relations": 3,
+    "stimulusStatus": "PASS_FOR_T2_REFERENCE_IMAGE_ONLY",
+    "stimulusRef": "evidence/r32-native-integrated/atlas-t2-stimulus-candidate.png",
+    "stimulusSha256": "5fbe75862cd8e6f6b1f4c026f20375d746496171a9a9d321505501811c24ae26",
+    "facilitatorImagesAreParticipantStimuli": false,
+    "sourceBytesMatchCurrentGitHub": true,
+    "finalSelection": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+    "visualLimits": [
+      "Large body masks obscure some document text and part of the lower policy paragraph; they do not cover the visible primary navigation or return controls needed to recognize the screen.",
+      "The viewport naturally ends before all lower content; this is a static reference image, not evidence of every document section.",
+      "Visual acceptance of this image does not bind a participant environment or qualify a human session."
+    ],
+    "sourceImageLimit": "Route-source and implementation-source PNGs primarily show source identity/revision/manifest. Full code is below the visible fold. Exact full HTTP bytes and DOM assertions support the code claims; these PNGs do not show the full source text.",
+    "rawReceiptStimulusStatusUnchanged": "PENDING_VISUAL_REVIEW"
+  },
+  "ownershipRead": {
+    "httpStatus": 200,
+    "requestToResponseEndMs": 34731.653,
+    "bodyBytes": 7322,
+    "bodySha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16",
+    "ownProfilerEnabled": false,
+    "interpretation": "One cold native preparation request on integrated 705/06ab. Not p95, causal attribution, speedup comparison, or budget acceptance. The later proposed Own hierarchy fix is outside this source binding."
+  },
+  "cleanup": {
+    "native": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "newStore": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyNewProjectionRemoved": true
+    },
+    "exit": {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+      "repeatEachIndex": 0,
+      "at": "2026-12-03T03:14:46.664Z",
+      "elapsedMs": 510759.405114,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 0,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:14:46.032Z\",\"elapsedMs\":509972.923439,\"rssBytes\":4884828160,\"heapUsedBytes\":4139675277,\"availableMemoryBytes\":9171038208,\"state\":\"completed\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    }
+  },
+  "cleanupEvidenceLimit": "Bound receipts and inventory consistency; no independent post-cleanup filesystem archive.",
+  "consistency": {
+    "state": "mixed",
+    "sources": [
+      "code",
+      "index",
+      "knowledge",
+      "ownership",
+      "memory",
+      "policy"
+    ],
+    "limitations": [
+      "independent-domain-reads-not-a-single-revision-proof",
+      "code-index-source-revision-unavailable",
+      "own-snapshot-missing",
+      "missing:.atlas/policy.json",
+      "missing:.atlas/staging.json",
+      "missing:OWN-SNAPSHOT.json",
+      "missing:TERRITORY-CATALOG.json"
+    ]
+  },
+  "humanRound": {
+    "sessionsCompleted": 0,
+    "plannedParticipants": 5,
+    "tasksPerParticipant": 2,
+    "minimumSuccessesPerTask": 4,
+    "denominatorPerTask": 5,
+    "maximumSecondsInclusive": 240,
+    "required": [
+      "Correct object",
+      "Correct evidence",
+      "No navigation or solution guidance"
+    ],
+    "participantEnvironmentBound": false,
+    "humanEvaluationReady": false,
+    "acceptance": "NOT_GRANTED",
+    "invitesSent": false,
+    "remaining": [
+      "Bind an accessible actual participant environment and its candidate/read manifest/projection/corpus.",
+      "Preserve and record actual purpose declarations or honest absence fallback; do not invent C01 purpose.",
+      "Bind/freeze reviewed T2 reference, wording, order, facilitator/reviewer and evidence method.",
+      "Conduct and independently review the five real sessions, two tasks each."
+    ],
+    "additionalExternalApprovalGate": false
+  },
+  "performanceAcceptance": "NOT_GRANTED",
+  "artifactFiles": [
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/r32-native-integrated-evidence.tar.xz",
+      "bytes": 3821220,
+      "sha256": "e7c297ef4d12030af2148c9c637d6ad44c2bff69a0acc3dd539466eece0b1ba4",
+      "gitBlob": "67d116ca8cf4a962cfd80ade1c7b693c8dfcaf8d",
+      "role": "required-primary-archive"
+    },
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/r32-native-integrated-evidence-review.json",
+      "bytes": 35656,
+      "sha256": "745d53d7485bf0571972749e4f4659a2fe2e6ccf75b33ac006d519453b3f4ac3",
+      "gitBlob": "b22709d69a4225f39f751f7188a9d4b827a81f4e",
+      "role": "required-independent-review"
+    },
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/r32-native-integrated-ui-receipt-canonical.json",
+      "bytes": 28556,
+      "sha256": "e9ee6e80f0e57bcc03fefb30da12b4685057fa55032fe66573c38ba055cb2855",
+      "gitBlob": "a7d95d1ada70edcc0f4ffa59168da3fe9299362d",
+      "role": "required-original-receipt"
+    },
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/r32-native-integrated/atlas-t2-stimulus-candidate.png",
+      "bytes": 258385,
+      "sha256": "5fbe75862cd8e6f6b1f4c026f20375d746496171a9a9d321505501811c24ae26",
+      "gitBlob": "0bc4fafc950d788ba1d6e881f6d46dbdd7054a2c",
+      "archiveMember": "images/atlas-t2-stimulus-candidate.png",
+      "role": "required-standalone-approved-t2-reference"
+    }
+  ],
+  "earlierR32": {
+    "runId": 47020476943,
+    "sourceCommit": "913672cd103d9667a55565236fc87d37ce1f2582",
+    "snapshotCommit": "d12679ac6ed3e79f69dc55207701bae8b6d6c55b",
+    "technicalCollection": "PASS",
+    "stimulusVisualReview": "REJECTED",
+    "imageSize": [
+      1164,
+      2853
+    ],
+    "reviewRef": "r32-native-evidence-review.json",
+    "archiveRef": "r32-native-evidence.tar.xz",
+    "reclassifiedByIntegratedRun": false
+  },
+  "subsequentSourcePolicy": "All proof above belongs to 705de24d/06ab42b5. A later optimized source receives no automatic manifest, corpus, environment or performance equivalence."
+}

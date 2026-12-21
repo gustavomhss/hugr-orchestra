@@ -22,6 +22,10 @@ const delimiter = Schema.Literals([",", ";", "\t", "|"])
 export const Read = Schema.Struct({ format: Schema.Literals(["xlsx", "csv"]), artifact: Capability.ArtifactRef,
   sheet: Schema.optional(name), range: Schema.optional(Range), delimiter: Schema.optional(delimiter),
   header: Schema.optional(Schema.Boolean) }).annotate(strict)
+/** Private byte-worker request from the authorized filesystem reader; never an artifact capability. */
+export const SourceRead = Schema.Struct({ format: Schema.Literal("xlsx"), source: Schema.Literal(true),
+  sheet: Schema.optional(name), range: Schema.optional(Range),
+  outline: Schema.optional(Schema.Literal(true)) }).annotate(strict)
 export const Edit = Schema.Union([
   Schema.Struct({ format: Schema.Literal("xlsx"), operation: Schema.Literal("create"),
     worksheets: Schema.Array(Schema.Struct({ name, cells }).annotate(strict)).check(Schema.isMinLength(1), Schema.isMaxLength(20)),

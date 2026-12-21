@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-v2-genesis-consumer-static-review",
+  "reviewedAt": "2026-12-01T23:53:24.861888+00:00",
+  "sourceBaseline": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+  "reviewer": "/root/atlas_genesis_route/genesis_contract",
+  "coordinatorReview": "/root",
+  "decision": "PASS_STATIC_ONLY",
+  "blockers": [],
+  "scope": [
+    "Navigation through Operations and Discovery with a v2 project catalog.",
+    "Reuse of the existing Genesis resource and reader, preserving generation and document provenance.",
+    "Separate documents/search from project facts and candidates.",
+    "Loading removes previous reading; unavailable exposes alert and retry; not-configured omits section.",
+    "Positive UI case and controlled generation/HTTP503/retry case in a dedicated production spec.",
+    "Existing fixture default, workflow, retries, timeouts and performance protocol preserved."
+  ],
+  "bindingsComputedBy": "/root after author and reviewer completion",
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery-workspace.tsx",
+      "sha256": "35d93ad8f7f603f295f3833b2e31bf99bfd6ba16a4d4a1f62b3fb47bec3f7388"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "sha256": "14a59e2fb7a8e9fa4b719ee49faa67924a3eedc10b24819c3b1b001ce69ca89d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+      "sha256": "ae380fe11506962472d1cf2207ffcd2914fc5a7908f1de09a68eaefbb6eaf015"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "sha256": "5268ae4cf25d8d2240b3e936f4f7d7ef7b657d8d675c8de93ca1854a963ac4f7"
+    },
+    {
+      "path": "docs/guides/atlas-exploration.md",
+      "sha256": "a03dd86b2274216f0ae2f3ac94a6bfc42f28d5ff5e44617c18aae5f607e9acde"
+    }
+  ],
+  "testsExecutedLocally": false,
+  "runtimeResult": "PENDING_ACTIONS",
+  "visualResult": "PENDING_1440_AND_390_PNG_REVIEW",
+  "limits": [
+    "Synthetic UI inputs do not attest the installed Mac app or all 190 recovered documents.",
+    "Element screenshots in a scroll container must be inspected before asserting framing quality.",
+    "The fixed C05 project-projection criterion is unchanged."
+  ]
+}

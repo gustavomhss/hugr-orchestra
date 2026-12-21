@@ -29,20 +29,22 @@
 
   [data-slot="tool-error-card-content"] {
     position: relative;
-    padding-left: 24px;
-    margin-bottom: 8px;
+    padding-inline-start: 24px;
+    margin-block-end: 8px;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     -webkit-user-select: text;
     user-select: text;
   }
 
   > [data-component="collapsible"].tool-collapsible[data-open="true"] [data-slot="tool-error-card-content"] {
-    padding-right: 40px;
+    padding-inline-end: 40px;
   }
 
   [data-slot="tool-error-card-copy"] {
     position: absolute;
-    top: 0;
-    right: 0;
+    inset-block-start: 0;
+    inset-inline-end: 0;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s ease;
@@ -87,5 +89,18 @@ body:not([data-new-layout]) [data-component="card"][data-kind="tool-error-card"]
   [data-slot="tool-error-card-content"] :where(*)::-moz-selection {
     background: var(--surface-critical-base);
     color: var(--text-on-critical-base);
+  }
+}
+
+@media (hover: none) {
+  [data-component="card"][data-kind="tool-error-card"] [data-slot="tool-error-card-copy"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="card"][data-kind="tool-error-card"] [data-slot="tool-error-card-copy"] {
+    transition: none;
   }
 }

@@ -1,0 +1,111 @@
+{
+  "kind": "atlas-r33-index-fingerprint-review",
+  "status": "NO_DUPLICATE_FOUND_NO_PRODUCT_CHANGE",
+  "productSourceRevision": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+  "profileSourceRevision": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+  "runId": 47101549099,
+  "sources": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "gitBlob": "f00dc7637a4bdb34ec86874f0a58628649da71eb",
+      "anchors": {
+        "createReadSources": 24,
+        "readArtifact": 43,
+        "artifactDigest": 56,
+        "readDigest": 80
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "gitBlob": "19ed77008e13fa7f3ced93479c52c9132193b808",
+      "anchors": {
+        "initialRead": 48,
+        "capturedReads": 55,
+        "summaryCacheKey": 58,
+        "summaryHit": 64,
+        "indexArtifacts": 153
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "sequence": 1,
+      "path": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "sha256": "1021658134adbf6c3039ac8d0a3844186c2ecbc5469c10cc5be1178325a09dff",
+      "rawStackCount": 198,
+      "counts": {
+        "readCatalogIndex": 40,
+        "readFileSync": 1,
+        "nativeSha256Update": 39
+      }
+    },
+    {
+      "sequence": 2,
+      "path": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "sha256": "cb73ef33b79869028854fbeb8780a7c480e97fe8882e47e56f917b0f4eabf881",
+      "rawStackCount": 221,
+      "counts": {
+        "readCatalogIndex": 45,
+        "readFileSync": 1,
+        "nativeSha256Update": 44
+      }
+    },
+    {
+      "sequence": 3,
+      "path": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "sha256": "f32f68486495650e5752a678d9ced1414f7b3b0c11fc6d140cd8ed0d981b414b",
+      "rawStackCount": 201,
+      "counts": {
+        "readCatalogIndex": 40,
+        "readFileSync": 1,
+        "nativeSha256Update": 39
+      }
+    }
+  ],
+  "totalRawStacks": 620,
+  "chains": [
+    {
+      "frames": [
+        "update",
+        "artifactDigest",
+        "readArtifact",
+        "read",
+        "readCatalogIndex",
+        "capturedSnapshot"
+      ],
+      "count": 122
+    },
+    {
+      "frames": [
+        "readFileSync",
+        "readFileSync",
+        "readArtifact",
+        "read",
+        "readCatalogIndex",
+        "capturedSnapshot"
+      ],
+      "count": 3
+    }
+  ],
+  "indexArtifacts": [
+    {
+      "path": ".atlas/index.scip",
+      "state": "available",
+      "bytes": 431556135
+    }
+  ],
+  "findings": [
+    "readCatalogIndex has no createHash call; its SHA256 samples are inclusive attribution to read-source.ts artifactDigest.",
+    "createReadSources caches AtlasArtifactRead by the exact path within one fresh capture, before subsequent consumers can request it again.",
+    "The initial single-index read and captured dump read therefore reuse the same Buffer and digest inside the capture without rereading or rehashing.",
+    "artifactDigest fingerprints the freshly read Buffer once, then reuses only the prior canonical digest when both SHA256 fingerprint and byte length match.",
+    "readDigest calls in readCatalogIndex identify artifact metadata and dump membership/root ordering. They do not perform a second SHA256 of raw index bytes.",
+    "Fresh captures intentionally reread and fingerprint the index to detect replacements, including unchanged size and mtime."
+  ],
+  "recommendation": "No duplicate-hash reuse patch is justified. Existing call-local memoization already supplies the safe reuse. Keep fresh byte fingerprint and canonical kernel identity unchanged.",
+  "limitations": [
+    "Sampling establishes observed stacks, not invocation counts or elapsed-time fractions.",
+    "Three warm profiles are diagnostic, not a p95 benchmark.",
+    "No product, tests, build or typecheck was executed locally."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "kind": "independent-source-review",
+  "reviewer": "/root/frangonildo_github",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewedAtUTC": "2026-12-07T14:53:38.461905+00:00",
+  "freeze": {
+    "commit": "a48c76de59baac9c854e93c29c4c875378be3bd6",
+    "tree": "1162ec545a91205327176b00d71b269a6e5bbe0b",
+    "parent": "d7faf0c8f69a13691c105ff01006896fee21e588",
+    "contractPath": "docs/architecture/modularity-contracts.md",
+    "contractBlob": "a1a06286e537b920035b011f40140d9d267ed052"
+  },
+  "method": {
+    "originals": "Independently fetched through GitHub MCP at the frozen commit; UTF-8 contents recomputed to the returned Git blob SHA.",
+    "candidate": "Read local author mirrors as bytes; expected edits and source comparisons computed independently, without invoking author code or project code.",
+    "scope": "Static source review of the enumerated mirror write-set. Publication must preserve these candidate blob identities and exclude support files."
+  },
+  "verdict": "approved-source-only",
+  "blockingFindings": [],
+  "execution": {
+    "projectCodeExecuted": false,
+    "testsRun": false,
+    "buildsRun": false,
+    "typechecksRun": false,
+    "repositoryGatesRun": false,
+    "runtimePassClaimed": false
+  },
+  "publication": {
+    "performedByReviewer": false,
+    "candidateCommitReviewed": null,
+    "requiredReadback": "Match all published candidate blobs to this receipt before treating source approval as commit-bound."
+  },
+  "slice": "A19",
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board/money.tsx",
+      "original": {
+        "gitBlob": "9e5e72791db78f008e788f80e6c3fa8c90195eba",
+        "sha256": "d23c7afcaf639ba924249f006c5ac392d97cb344ac8bd8dd02735bbad16e30a7",
+        "bytes": 26348,
+        "physicalLines": 651,
+        "nonblankLines": 637,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "0d0c655e9ceb50966eb56a76ee3b8dfb112fdf57",
+        "sha256": "51b3c3d8cab5f61b47c0e02b35ef62657d0124e0ad68e5a167b2edd0d990b5f1",
+        "bytes": 17268,
+        "physicalLines": 447,
+        "nonblankLines": 434,
+        "finalLFCount": 1
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board/decision-panel.tsx",
+      "original": null,
+      "candidate": {
+        "gitBlob": "9402a3634d54febda6e7b7cdfc1ee1b91ed22583",
+        "sha256": "146fd55338e507f0cbc5462ce77986dc8dd705f894114e15337957ccad684093",
+        "bytes": 8319,
+        "physicalLines": 179,
+        "nonblankLines": 178,
+        "finalLFCount": 1
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board/sheet.tsx",
+      "original": null,
+      "candidate": {
+        "gitBlob": "872c404bb30ea19b67ecf28c90af3a026cf8cce3",
+        "sha256": "b516adee0260a6ea63523b58c332c01b985bed5f281d1e83cae68d9f0d446485",
+        "bytes": 1101,
+        "physicalLines": 32,
+        "nonblankLines": 31,
+        "finalLFCount": 1
+      }
+    }
+  ],
+  "counts": {
+    "productPaths": 3,
+    "existingFilesModified": 1,
+    "privateSiblingFilesAdded": 2
+  },
+  "sourceMapping": {
+    "DecisionsPanel": {
+      "originalLines": [
+        304,
+        476
+      ],
+      "destinationPath": "packages/app-shell/src/orchestra/chapters/board/decision-panel.tsx",
+      "destinationLines": [
+        7,
+        179
+      ],
+      "literalDeclarationBytes": 8065,
+      "sha256": "030e1fd5e9695b7c889f8af1d18e6bdfcd098db2ad3cb8eb578bcfcadde084bd",
+      "byteIdentical": true,
+      "signals": 4,
+      "existingCreateEffectCalls": 1
+    },
+    "Sheet": {
+      "originalLines": [
+        63,
+        91
+      ],
+      "destinationPath": "packages/app-shell/src/orchestra/chapters/board/sheet.tsx",
+      "destinationLines": [
+        4,
+        32
+      ],
+      "literalSliceBytes": 999,
+      "originalSliceSha256": "2a44e804abb58fc042a5c2ccd1be681212c757d95a906d245e5c2ee4cf5b70e0",
+      "exactAfterRemovingInternalExport": true
+    },
+    "money": {
+      "onlyChanges": "Remove the two frozen slices, remove their unused imports, import private Sheet, and reexport DecisionsPanel directly from the private sibling.",
+      "exactExpectedByteTransformation": true,
+      "allRemainingBodiesPreserved": true,
+      "cssImportPreserved": true
+    }
+  },
+  "identityLifetimeReview": [
+    "money.tsx explicitly reexports the original DecisionsPanel function from decision-panel.tsx, without wrapper or new public package export.",
+    "The private decision leaf imports only existing Solid primitives, language, model contracts/functions, decidedKey and Sheet. Decision remains type-only.",
+    "The Sheet leaf imports only onMount/type JSX and language, with no reverse runtime edge to money, extras, Board, controller or router.",
+    "All moved function signatures/bodies are byte-identical (Sheet adds only internal export). Four decision signals, the existing effect and requestAnimationFrame capture/selector/scroll options remain at the same component setup positions.",
+    "Sheet retains the same local DOM ref and onMount focus, markup, ARIA, scrim and close callbacks. The same Sheet function is shared by financial/settings and decision components.",
+    "Existing extras.tsx import and Match remain untouched; composition, Solid owner and disposal lifetime are preserved. MoneyPanel, SettingsPanel, ProofPanel, SpendChip and Amount bodies remain exact."
+  ],
+  "remainingCIRequirements": {
+    "runtime": [
+      "packages/app-shell/test-browser/board-money.test.ts",
+      "packages/app-shell/test-browser/board.test.ts"
+    ],
+    "types": "Canonical App typecheck",
+    "scopeLimit": "Board money test has one outer wrapper and six child cases; data-focus assertion does not prove actual scrolling or Sheet activeElement. No Desktop/installed/runtime/performance pass is inferred.",
+    "composedGates": "Unchanged gates required on exact composed tree; no execution performed during this source review."
+  }
+}

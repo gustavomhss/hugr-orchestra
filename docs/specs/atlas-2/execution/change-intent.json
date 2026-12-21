@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-intent",
+  "campaignId": "atlas-2",
+  "title": "Atlas 2.0",
+  "authority": "declared-campaign-intent",
+  "contractRevision": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "purpose": "Reorganizar a interface do Atlas com hierarquia, navegação legível e evidências acessíveis, preservando identidades, autoridade e contexto de cada operação.",
+  "references": [
+    {
+      "id": "AT2-R1:PLAN",
+      "label": "Plano aprovado · AT2-R1",
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "revision": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+    },
+    {
+      "id": "AT2-R1:CONTRACTS",
+      "label": "Contratos de execução · AT2-R1",
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "revision": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+    },
+    {
+      "id": "AT2-R1:ACCEPTANCE",
+      "label": "Critérios e gates · AT2-R1",
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "revision": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+    },
+    {
+      "id": "atlas-2:execution",
+      "label": "Estado da execução",
+      "path": "docs/specs/atlas-2/execution/campaign-status.json",
+      "revision": null
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "AT2-EXP-CATALOG",
+      "title": "Explorar a estrutura e encontrar sua finalidade",
+      "intent": "Conectar catálogo real, IDs e finalidade sem depender da existência de fatos.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css"
+      ],
+      "references": [
+        {
+          "id": "AT2-EXP-CATALOG:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-INV-QUERY",
+      "title": "Consultar mecanismos nativos com referências verificáveis",
+      "intent": "Conectar operações determinísticas e explicação com referências verificadas.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/query-data.ts",
+        "packages/core/src/atlas-query.ts",
+        "packages/schema/src/atlas-query.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-INV-QUERY:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/product.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-INV-IMPACT",
+      "title": "Explicar cada inclusão sem misturar revisões",
+      "intent": "Expor impacto com cobertura multidimensional e testemunhos por revisão.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+        "packages/core/src/atlas-impact.ts",
+        "packages/core/src/atlas-impact-dependencies.ts",
+        "packages/schema/src/atlas-impact.ts",
+        "modules/atlas/packages/adapter-io/src/surface/workspace-impact.ts",
+        "modules/atlas/packages/adapter-io/src/surface/impact-revision.ts",
+        "modules/atlas/packages/adapter-io/src/surface/impact-index.ts",
+        "modules/atlas/packages/adapter-io/src/surface/impact-report.ts",
+        "modules/atlas/packages/adapter-io/src/surface/impact-diff.ts",
+        "modules/atlas/packages/adapter-io/src/surface/types-impact.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-INV-IMPACT:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/impact.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-INV-ARTIFACT",
+      "title": "Preservar investigações e suas fontes",
+      "intent": "Persistir e exportar investigações imutáveis no armazenamento local definido.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-api.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative-storage.ts",
+        "packages/core/src/atlas-workspace.ts",
+        "packages/schema/src/atlas-workspace.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-INV-ARTIFACT:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/product.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-NAR-FLOW",
+      "title": "Transformar uma investigação em percurso explícito",
+      "intent": "Salvar e percorrer narrativas sobre investigações e fontes reais.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-data.ts",
+        "packages/schema/src/atlas-narrative.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-NAR-FLOW:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/product.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-NAR-SCREEN",
+      "title": "Partir de uma tela reconhecível até sua implementação",
+      "intent": "Mapear telas do Orchestra e demonstrar entrada por tela reconhecível.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-registry.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-detail.tsx",
+        "packages/schema/src/atlas-screen-map.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-NAR-SCREEN:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/product.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-NAR-PLAN",
+      "title": "Distinguir proposta, correspondência e implementação",
+      "intent": "Versionar proposta e correspondências explícitas com implementação.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-data.ts",
+        "packages/schema/src/atlas-narrative.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-NAR-PLAN:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/product.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-NAR-CHANGE",
+      "title": "Relacionar intenção declarada a delta e evidências",
+      "intent": "Relacionar intenção autorizada à mudança e ao conhecimento afetado.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.css",
+        "docs/specs/atlas-2/execution/change-intent.json"
+      ],
+      "references": [
+        {
+          "id": "AT2-NAR-CHANGE:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-ORQ-CONTEXT",
+      "title": "Conferir alvo e conteúdo antes de entregar contexto",
+      "intent": "Preparar e entregar contexto com alvo explícito e investigação preservada.",
+      "scopePrefixes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/core/src/atlas-host.ts",
+        "packages/schema/src/atlas-host.ts"
+      ],
+      "references": [
+        {
+          "id": "AT2-ORQ-CONTEXT:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/integration.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-ORQ-PUBLISH",
+      "title": "Separar preparação de publicação autorizada",
+      "intent": "Conectar preparação Own à publicação autorizada e verificável.",
+      "scopePrefixes": [
+        "packages/core/src/atlas-host-files.ts",
+        "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx"
+      ],
+      "references": [
+        {
+          "id": "AT2-ORQ-PUBLISH:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/integration.json",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "AT2-ORQ-RESUME",
+      "title": "Retomar com memória e recibos da origem escolhida",
+      "intent": "Implementar retomada vinculada à origem e alternativa explícita de memória atual.",
+      "scopePrefixes": [
+        "packages/core/src/atlas-host-memory.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-restore.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx"
+      ],
+      "references": [
+        {
+          "id": "AT2-ORQ-RESUME:execution",
+          "label": "Registro de execução",
+          "path": "docs/specs/atlas-2/execution/work-packages/integration.json",
+          "revision": null
+        }
+      ]
+    }
+  ]
+}

@@ -122,11 +122,11 @@ fn descriptors() {
         // Pipes created, frame never sent: over the 1 MiB frame limit.
         let mut huge = spec(false);
         huge.env = vec![("K".into(), "x".repeat(2 << 20).into())];
-        assert_io(spawn_on(&sup, &huge), "over the 1 MiB limit");
+        assert_io(spawn_on(&sup, huge), "over the 1 MiB limit");
         // Frame sent with its three ends, then refused by the supervisor.
         let caller = {
             let sup = sup.clone();
-            thread::spawn(move || spawn_on(&sup, &spec(false)))
+            thread::spawn(move || spawn_on(&sup, spec(false)))
         };
         let Msg::Spawn(s) = peer.recv() else {
             panic!("expected Spawn")
@@ -146,7 +146,7 @@ fn descriptors() {
     for _ in 0..20 {
         // Frame sent, then the supervisor died.
         let (sup, mut peer) = pair(BOUND);
-        let caller = thread::spawn(move || spawn_on(&sup, &spec(false)));
+        let caller = thread::spawn(move || spawn_on(&sup, spec(false)));
         assert!(matches!(peer.recv(), Msg::Spawn(_)));
         drop(peer);
         assert_io(caller.join().unwrap(), "it closed the channel");

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r13-independent-attached-runner-archive-review",
+  "reviewer": "/root/r13_diagnostic_review",
+  "reviewedAt": "2026-12-01T20:23:50.937801+00:00",
+  "status": "VALID_EMPTY_ZIP_NO_DIAGNOSTICS",
+  "input": {
+    "uploadedName": "logs_126263201817.zip",
+    "bytes": 22,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "zipIntegrity": {
+    "isZipFile": true,
+    "parseSucceeded": true,
+    "entryCount": 0,
+    "fileCount": 0,
+    "centralDirectoryEntryNames": [],
+    "crcFailureEntry": null,
+    "crcInterpretation": "There are no entries to CRC-check. A null failure is not proof that any diagnostic log was retained."
+  },
+  "endOfCentralDirectory": {
+    "hex": "504b0506000000000000000000000000000000000000",
+    "recordBytes": 22,
+    "signatureHex": "504b0506",
+    "diskNumber": 0,
+    "centralDirectoryStartDisk": 0,
+    "entriesOnDisk": 0,
+    "totalEntries": 0,
+    "centralDirectoryBytes": 0,
+    "centralDirectoryOffset": 0,
+    "commentBytes": 0,
+    "onlyRecordInInput": true
+  },
+  "expectedContextFromParent": {
+    "runId": 46684565340,
+    "attempt": 2,
+    "jobId": 142783736996,
+    "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+    "source": "915147eca83465d7168913b249b9e9298235fc9b",
+    "origin": "Parent task context, not verified from this archive."
+  },
+  "archiveBinding": {
+    "runVerified": false,
+    "attemptVerified": false,
+    "jobVerified": false,
+    "snapshotVerified": false,
+    "sourceVerified": false,
+    "reason": "The archive has no members or embedded metadata. Its filename alone cannot establish those identities."
+  },
+  "diagnosticContent": {
+    "nestedArchives": 0,
+    "runnerLogs": 0,
+    "workerLogs": 0,
+    "jobLogs": 0,
+    "shutdownChainRecovered": false,
+    "providerReasonRecovered": false,
+    "nativeErrorRecovered": false,
+    "nativeProcessResultRecovered": false
+  },
+  "conclusion": "The uploaded object is an empty ZIP consisting solely of a zero-entry end-of-central-directory record. It supplies no diagnostic bytes for the requested run. It is not a truncated nonempty ZIP according to the structure actually present, and no truncation or download-cause inference is made.",
+  "rootCause": "UNKNOWN",
+  "qualification": "NO_DIAGNOSTIC_EVIDENCE_RECOVERED",
+  "nextEvidenceNeeded": "Recover a nonempty archive containing the actual runner/worker diagnostics or the corresponding retained diagnostic log files. Inspect the existing run before deciding any additional CI attempt.",
+  "limits": [
+    "No reason for the empty server/download artifact is established.",
+    "No attribution to OOM, quota, timeout, human action or a specific infrastructure event.",
+    "The prior UI report of diagnostic-upload completion and browser download-path return do not establish contents; the actual attachment is now inspected and contains no entries."
+  ],
+  "actions": {
+    "fileRead": true,
+    "zipStructureAndHashesChecked": true,
+    "archiveScriptsExecuted": false,
+    "archiveExtracted": false,
+    "localProductTestsExecuted": false,
+    "ciDispatched": false,
+    "browserUsed": false,
+    "githubApiCalls": false,
+    "repositoryEdited": false,
+    "desktopCommanderUsed": false
+  }
+}

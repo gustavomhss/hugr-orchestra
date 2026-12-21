@@ -26,20 +26,20 @@ export function IssueHistory(props: {
         {t("orchestra.board.sec.activity")}
         <span class="board-count">{props.activity.length}</span>
       </h3>
-      <Show when={activity().length > 0} fallback={<p class="board-quiet">{t("orchestra.board.activity.none")}</p>}>
+      <Show when={activity().length > 0} fallback={<p class="board-quiet" role="status">{t("orchestra.board.activity.none")}</p>}>
         <ol class="board-activity">
           <For each={activity()}>
             {(entry) => (
               <li>
                 <span>
-                  <b>{entry.actor === "seat" ? activitySeat(entry.after?.writer) ?? t(actorKey.seat) : t(actorKey[entry.actor])}</b> {t(actionKey[entry.action])}
+                  <b><bdi>{entry.actor === "seat" ? activitySeat(entry.after?.writer) ?? t(actorKey.seat) : t(actorKey[entry.actor])}</bdi></b> {t(actionKey[entry.action])}
                    <Show when={entry.action === "issue.move.request"}>
                     <span class="board-why"> · {stageLabel(entry.after?.requestedStage)}</span>
                    </Show>
                    <Show when={entry.before?.stage !== entry.after?.stage && entry.before?.stage != null && entry.after?.stage != null}>
                      <span class="board-why"> · {stageLabel(entry.before?.stage)} → {stageLabel(entry.after?.stage)}</span>
                    </Show>
-                  <Show when={entry.reason}>{(reason) => <span class="board-why"> · {reason()}</span>}</Show>
+                  <Show when={entry.reason}>{(reason) => <span class="board-why"> · <bdi>{reason()}</bdi></span>}</Show>
                 </span>
                 <span class="board-activity-end">
                   <Show when={entry.undoneBy !== null}>

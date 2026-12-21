@@ -49,6 +49,7 @@ test("native metadata card has empty latest run, lazy Source footer and bound ac
   expect(control(view.host, ".collection-last").textContent).toContain("orchestra.actions.noRecentRun")
   expect(control(view.host, ".collection-last").textContent).not.toContain("orchestra.actions.unknown")
   expect(control(view.host, ".collection-triggers").textContent).toContain("push")
+  expect(control(view.host, ".collection-path").getAttribute("title")).toBe(view.workflow.path)
   control<HTMLButtonElement>(view.host, ".mx-card-foot > div button:last-child").click()
   expect(view.routes.at(-1)).toEqual({ view: "source", workflowID: view.workflow.id, path: view.workflow.path, ref: "release/native" })
   control<HTMLButtonElement>(view.host, ".collection-reference").click()

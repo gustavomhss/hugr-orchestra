@@ -9,6 +9,7 @@ The default includes the current session and authorized descendants in the same 
 | Result | Interpretation |
 | --- | --- |
 | `accounting.tokens` | Sums for turns with known, valid usage. Read `knownUsageTurns` and `unknownUsageTurns` beside the totals. Recorded input, output, reasoning and cache categories are kept separate. |
+| `accounting.attribution` | Optional provider breakdown by component, also available per model and on individual completed steps. Input includes cache reads and writes. Output includes reasoning. Add only input and output to obtain the total. |
 | `accounting.costUSD.provider` | Provider-reported USD. This is not invoice reconciliation. |
 | `accounting.costUSD.catalog` | Estimated USD from model prices and known usage. A missing price/source or unavailable host accounting is counted in `unknownTurns`. |
 | `completedTurnDurationMs` | Sum of recorded completed provider-turn durations. Overlapping work must not be presented as elapsed task time. |
@@ -17,6 +18,10 @@ The default includes the current session and authorized descendants in the same 
 | `coverage` | Whether bounds or omitted history prevent complete accounting. Legacy transcript messages are excluded and flagged. |
 
 One call reads up to 32 sessions, the latest 256 assistant turns per session and 512 tools within those turns. Each session lists its eight largest model/tool groups with omitted-group counts. Truncation and unknown measurements stay explicit; zero is a known measured zero only when the accompanying coverage supports it. A running session can change while the report is read.
+
+For example, 10 input tokens including 3 reads and 1 write, plus 5 output tokens including 2 reasoning tokens, represent 15 tokens. The session counters store 6 fresh input, 3 reads, 1 write, 3 other output and 2 reasoning tokens. The corresponding trace reports 10 input and 5 output.
+
+OpenAI Responses can break usage down into instructions, tool definitions, messages, function items, reasoning and other fields. Function items can include both calls and results. These categories cannot identify individual tools or distinguish all prompt sources. The breakdown excludes nested content subtotals and item IDs. When the selected turns include detail, `unattributed` covers any remaining known tokens, including turns without usable detail. A missing cache write count leaves the turn unknown. An explicit zero counts as reported. New settlements update session totals without recalculating old sessions.
 
 New turns label cost unavailable when usage or an applicable catalog rate is missing; an explicit provider zero or a valid free catalog rate stays known. Historical rows retain their recorded provenance. Older versions could record a catalog zero without verifying a price; diagnostics do not reconstruct or reprice those old turns.
 

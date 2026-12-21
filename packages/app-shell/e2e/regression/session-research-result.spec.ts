@@ -54,7 +54,10 @@ for (const verification of [{ checked: false }, { parsed: false }]) {
     await expect(result.getByRole("heading", { name: "Qualified answer", exact: true })).toHaveCount(0)
     await result.getByRole("button", { name: document.receipt.title, exact: true }).click()
     await expect(result.getByRole("heading", { name: "Retained evidence", exact: true })).toBeVisible()
-    await expect(result.getByRole("status")).toBeEmpty()
+    await expect(result.getByRole("status")).toHaveText([
+      "Final research card or references could not be verified. Try reopening retained documents.",
+      "",
+    ])
     expect(requests.map((request) => request.cursor)).toEqual([null, "research-page-1"])
   })
 }
@@ -210,10 +213,17 @@ for (const replacement of ["selection", "envelope"] as const) {
       held.resolve()
       // A later selection must not rescue a missing envelope cleanup.
       await expect(result.getByRole("status")).toBeEmpty()
-      await expect(result.locator("[aria-busy]")).toHaveAttribute("aria-busy", "false")
-      await expect(result.getByRole("button", { name: fresh.receipt.title, exact: true })).toHaveAttribute("aria-pressed", "false")
+      const freshButton = result.getByRole("button", { name: fresh.receipt.title, exact: true })
+      const controlledID = await freshButton.getAttribute("aria-controls")
+      expect(controlledID).toBeTruthy()
+      const panel = result.locator(`[id="${controlledID}"]`)
+      await expect(panel).toHaveAttribute("aria-busy", "false")
+      await expect(panel).toBeEmpty()
+      await expect(freshButton).toHaveAttribute("aria-busy", "false")
+      await expect(freshButton).toBeEnabled()
+      await expect(freshButton).toHaveAttribute("aria-pressed", "false")
       expect(requests.filter((request) => request.artifactID === old.receipt.artifact.id).map((request) => request.cursor)).toEqual([null])
-      await result.getByRole("button", { name: fresh.receipt.title, exact: true }).click()
+      await freshButton.click()
     }
     if (replacement === "selection") {
       await result.getByRole("button", { name: fresh.receipt.title, exact: true }).click()

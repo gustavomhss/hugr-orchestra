@@ -3,7 +3,7 @@ export * as ToolSafetySrtReadAlias from "./tool-safety-srt-read-alias"
 import path from "path"
 import { createHash } from "crypto"
 import { Effect } from "effect"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 
 export const REVISION = "read-alias-2"
 
@@ -44,7 +44,7 @@ export const apply = Effect.fn("ToolSafetySrtReadAlias.apply")(function* (direct
   const file = path.join(directory, "node_modules", "@anthropic-ai", "sandbox-runtime", "dist", "sandbox", "linux-sandbox-utils.js")
   yield* Effect.tryPromise({
     try: async () => Bun.write(file, transform(await Bun.file(file).text())),
-    catch: (error) => new ToolSafety.Denied({ reason: error instanceof Error && error.message.startsWith("sandbox-runtime-read-alias-")
+    catch: (error) => new ToolSafetyContract.Denied({ reason: error instanceof Error && error.message.startsWith("sandbox-runtime-read-alias-")
       ? error.message : "sandbox-runtime-read-alias-acquisition" }),
   })
 })

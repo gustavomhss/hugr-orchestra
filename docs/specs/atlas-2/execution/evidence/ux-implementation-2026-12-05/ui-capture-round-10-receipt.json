@@ -1,0 +1,16 @@
+{
+  "label": "ui-capture-round-10",
+  "artifact": 15953235506,
+  "run": 47567075838,
+  "snapshot": "fd492a9cbe0f0e19be0f4fe1f1b0bd4d4aff35cc",
+  "source": "255fbe129b7bb2d42b3861f805210ea00866fde0",
+  "sha256": "be9f630a00dd164afcc05afa98fe6a0c8e675aca767f6fb2ef81db1e26ea010e",
+  "status": "12 passed / 0 failed",
+  "archive_sha256": "be9f630a00dd164afcc05afa98fe6a0c8e675aca767f6fb2ef81db1e26ea010e",
+  "archive_bytes": 172989135,
+  "images": 316,
+  "manifests": 12,
+  "summary": [
+    "12 passed (4.2m)"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": 15563842333,
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 75825532,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15563842333",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15563842333/zip",
+      "expired": false,
+      "created_at": "2026-12-02T02:33:18Z",
+      "expires_at": "2026-12-09T02:33:15Z",
+      "updated_at": "2026-12-02T02:33:18Z",
+      "digest": "sha256:17acc316065c246b4b4036a1cd6e17fccbe34735f3c5a87188e103a7061189ea",
+      "workflow_run": {
+        "id": 46793990336,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "ci-run-linux-atlasr24perf-mx5hxsea",
+        "head_sha": "e48e713dc14d37a2117e22294d578e6f0358db68"
+      }
+    }
+  ],
+  "download": {
+    "artifact_id": 15563842333,
+    "file_name": "atlas-r24-performance.zip",
+    "file_id": "file_000000000c5c820eb1aeefe774cf7a97"
+  }
+}

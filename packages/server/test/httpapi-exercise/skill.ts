@@ -12,7 +12,7 @@ function created(name: string) {
     object(value)
     check(value.name === name, "skill save should return the saved skill")
     check(
-      String(value.location).endsWith(`/.orchestra/skills/${name}/SKILL.md`),
+      String(value.location).replaceAll("\\", "/").endsWith(`/.orchestra/skills/${name}/SKILL.md`),
       "skill save should create a project skill file",
     )
   }

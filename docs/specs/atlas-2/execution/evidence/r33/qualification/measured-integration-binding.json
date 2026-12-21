@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "measuredSource": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+  "integrationSource": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "binding": [
+    {
+      "ref": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+      "path": "modules",
+      "entries": [
+        {
+          "path": "modules/atlas",
+          "sha": "2ce9884e6a5c5b474871bfd35401641dc15c903a"
+        }
+      ]
+    },
+    {
+      "ref": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+      "path": "modules",
+      "entries": [
+        {
+          "path": "modules/atlas",
+          "sha": "2ce9884e6a5c5b474871bfd35401641dc15c903a"
+        }
+      ]
+    },
+    {
+      "ref": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+      "path": "packages/app-shell",
+      "entries": [
+        {
+          "path": "packages/app-shell/package.json",
+          "sha": "5da1c15d60f305e0257c228cf360737a458a5531"
+        },
+        {
+          "path": "packages/app-shell/src",
+          "sha": "cf5c18dcb1eec90f71507d2f1c08cf8fcd82d7af"
+        },
+        {
+          "path": "packages/app-shell/tsconfig.json",
+          "sha": "8604188dee0f1ce9978cae39366d1850f5e97e7f"
+        }
+      ]
+    },
+    {
+      "ref": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+      "path": "packages/app-shell",
+      "entries": [
+        {
+          "path": "packages/app-shell/package.json",
+          "sha": "5da1c15d60f305e0257c228cf360737a458a5531"
+        },
+        {
+          "path": "packages/app-shell/src",
+          "sha": "cf5c18dcb1eec90f71507d2f1c08cf8fcd82d7af"
+        },
+        {
+          "path": "packages/app-shell/tsconfig.json",
+          "sha": "8604188dee0f1ce9978cae39366d1850f5e97e7f"
+        }
+      ]
+    }
+  ],
+  "interpretation": "The entire Atlas module and app source subtrees are identical. Diagnostic E2E helpers are retained on the isolated measured source and are not added to the integration. This equivalence does not transfer corpus identities, manifest IDs or timings to a different checkout.",
+  "comparisonCaution": "GitHub compare on diverged branches is a merge-base comparison; it is not used as proof of direct tree equality."
+}

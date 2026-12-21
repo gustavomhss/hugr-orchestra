@@ -130,7 +130,7 @@ const directory = await fixture()
 
 // The fan-out delivers these nodes into the brief. The chain fixture is not the repo, so the list points at the real trees.
 function reviewSkills() {
-  const root = path.resolve(import.meta.dir, "../../../../packages/lucy-specialist/skills")
+  const root = path.resolve(import.meta.dir, "../../../../modules/specialists/lucy/skills")
   const skill = (name: string, file: string) => ({
     name,
     location: AbsolutePath.make(path.join(root, file)),

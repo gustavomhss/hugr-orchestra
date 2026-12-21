@@ -100,10 +100,10 @@ export function Dialog(props: DialogProps) {
           }}
           onOpenAutoFocus={(e) => {
             const target = e.currentTarget as HTMLElement | null
-            const autofocusEl = target?.querySelector("[autofocus]") as HTMLElement | null
+            const autofocusEl = target?.querySelector<HTMLElement>("[autofocus]:not(:disabled):not([aria-disabled=\"true\"])")
             if (autofocusEl) {
               e.preventDefault()
-              autofocusEl.focus({ preventScroll: true })
+              autofocusEl.focus()
             }
           }}
         >

@@ -3,6 +3,7 @@ import { areFilesEqual, areOptionsEqual, type DiffLineAnnotation, type FileConte
 import { createMediaQuery } from "@solid-primitives/media"
 import { createEffect, createMemo, onCleanup, splitProps } from "solid-js"
 import { createDefaultOptions } from "../../pierre"
+import { preserveDiffCommentGutter } from "../../pierre/comment-hover"
 import { markCommentedDiffLines } from "../../pierre/commented-lines"
 import { fixDiffSelection, type DiffSelectionSide } from "../../pierre/diff-selection"
 import { findDiffLineNumber, readShadowLineSelection } from "../../pierre/file-selection"
@@ -193,9 +194,10 @@ export function DiffViewer<T>(props: DiffFileProps<T>) {
     const after = local.after
       ? { ...local.after, contents: afterContents, cacheKey: cacheKey(afterContents) }
       : undefined
+    const fileDiff = local.fileDiff
     const targetChanged =
-      local.fileDiff !== undefined
-        ? instanceFileDiff !== local.fileDiff
+      fileDiff !== undefined
+        ? instanceFileDiff !== fileDiff
         : instanceFileDiff !== undefined ||
           before === undefined ||
           after === undefined ||
@@ -216,40 +218,38 @@ export function DiffViewer<T>(props: DiffFileProps<T>) {
       viewer,
       current: instance,
       reset,
-      create: () =>
-        virtualizer
+      create: () => {
+        const value: FileDiff<T> = virtualizer
           ? new VirtualizedFileDiff<T>(opts, virtualizer, virtualMetrics, workerPool)
-          : new FileDiff<T>(opts, workerPool),
+          : new FileDiff<T>(opts, workerPool)
+        const render = value.render.bind(value)
+        value.render = (input) => {
+          if (!value.options.renderGutterUtility || input?.fileDiff || input?.newFile || input?.oldFile) return render(input)
+          return preserveDiffCommentGutter(viewer.getHost(), () => render(input))
+        }
+        return value
+      },
       update: (value) => value.setOptions(opts),
       assign: (value) => {
         instance = value
         instanceVirtualizer = virtualizer
         instanceWorkerPool = workerPool
         instanceVirtualHunkSeparators = virtualizer ? opts.hunkSeparators : undefined
-        instanceFileDiff = local.fileDiff
-        instanceBefore = before
-        instanceAfter = after
       },
       draw: (value) => {
-        if (local.fileDiff) {
-          value.render({
-            fileDiff: local.fileDiff,
-            forceRender,
-            lineAnnotations: [],
-            containerWrapper: viewer.container,
-          })
-          return
-        }
-
-        if (!before || !after) return
-
-        value.render({
-          oldFile: before,
-          newFile: after,
+        const target = fileDiff ? { fileDiff } : before && after ? { oldFile: before, newFile: after } : undefined
+        if (!target) return
+        const draw = () => value.render({
+          ...target,
           forceRender,
           lineAnnotations: [],
           containerWrapper: viewer.container,
         })
+        const host = !targetChanged && opts.renderGutterUtility ? viewer.getHost() : undefined
+        preserveDiffCommentGutter(host, draw)
+        instanceFileDiff = fileDiff
+        instanceBefore = before
+        instanceAfter = after
       },
       onReady: () => notify(done),
     })

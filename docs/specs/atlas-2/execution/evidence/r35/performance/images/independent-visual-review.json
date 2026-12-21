@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r35-independent-full-resolution-bitmap-review",
+  "reviewer": "r33_recovery_review",
+  "runId": 47133493251,
+  "sourceRevision": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "executedSnapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "scope": "Assigned plan indices 0,1,3,4,5,6,7,8 only; independent visual assessment of useful rendered state.",
+  "status": "ASSIGNED_IMAGES_VISUALLY_REVIEWED",
+  "directlyViewedFiles": 8,
+  "directlyViewedDistinctByteClasses": 8,
+  "assignedPlanIndices": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "verdict": "ALL_EIGHT_ASSIGNED_BITMAPS_SHOW_USEFUL_EXPECTED_STATE",
+  "failedImages": 0,
+  "entries": [
+    {
+      "planIndex": 0,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-008.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-008.png",
+      "sha256": "95217a3caa54f43336be397dc88c1f15e64ee944e145e91b45f546b727cc93a2",
+      "bytes": 312778,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "5614376e79e116c2233f7859984586cd6640318530991b3a09cb6bdb77886eb5",
+      "repeat": 1,
+      "operation": "cachedScope",
+      "sampleIndex": 8,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selection": null
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The scope breadcrumb ends in atlas / v2 and the large heading is v2; the page displays Cobertura parcial.",
+        "A populated three-column map is visible with Consumidores, Diretório v2 (92 objetos), and Dependências; activity-history.tsx is clearly readable in the central map.",
+        "No selection inspector is visible. Map cards, file/directory icons and relation lines are rendered; no blank view, loading skeleton, blocking overlay or error replaces the expected map."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 1,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 1,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-014.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-014.png",
+      "sha256": "b5e4fdc0f7a38c4b2b0f9ad4b770647709d84410303471fd0c4d66fd63105caf",
+      "bytes": 356893,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "fec41221a361ed00f4701a7249bf8a5498fa0b4c35afbb3869a6b16176ee95a9",
+      "repeat": 2,
+      "operation": "localSelection",
+      "sampleIndex": 14,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-api.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-api.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 1,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 3,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-023.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-023.png",
+      "sha256": "c5e572940fdc5dce8ab78c500c0310e370275c6544b8d778578ad04dbc7376f3",
+      "bytes": 358980,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "d0ffd88a2e5c86ded6449c569d285cc0db3908d425b86c39c8ed51e4d927255d",
+      "repeat": 1,
+      "operation": "localSelection",
+      "sampleIndex": 23,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-context.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-context.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 1,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 4,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-002.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-002.png",
+      "sha256": "5561ceed05ed8e5473847dd4854a7111582df87a7eeca8d21e9cab887b3f44b9",
+      "bytes": 356892,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "425727628749933a0dcf5824fab49fa777c832ccd2e92b49c822f69d260c3c4a",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 2,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-api.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-api.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 2,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 5,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-031.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-031.png",
+      "sha256": "63d90dafa674c8f89c74b947af91344052f566b25df6b2e5b80bb171ad95cebc",
+      "bytes": 359046,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "6e2c4f4daedaa47e08cf78e9f1efee990ba465c8c1a93322e6767ee55063916c",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 31,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-context.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-context.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 2,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 6,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "sha256": "ca7b1711a9b0b338f0970b56e086c89b52cbb0c5eecc7510f75e60814ba1e41b",
+      "bytes": 359049,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "f0bb020546cceec43f55159f74caa9659cf8a57dc6eeba371308e25ef30ede95",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 1,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-context.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-context.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 2,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 7,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-005.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-005.png",
+      "sha256": "de44b1579284320272fb480861b24bdedb9693172275cd8e715169399f6379c1",
+      "bytes": 359049,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "b1dee4488e3c13515a5c80a20c551ae4e06902793952ede42fe8874d37c7584e",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 5,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-context.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-context.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 46,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    },
+    {
+      "planIndex": 8,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "sha256": "670bae3a41e9a0a9e2ccf095760cca423b8f8e4cc897a958fde8917b63314ff2",
+      "bytes": 356891,
+      "width": 1440,
+      "height": 900,
+      "decodedRGBSHA256": "45510844df680262e7206b9787afb44b167dfc442d229391189a74e9fbcb4c00",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "directlyViewed": true,
+      "method": "tools.view_image on the original 1440x900 PNG, without crop, resize, montage or regeneration",
+      "observed": [
+        "The atlas-api.ts card is visible in the central map with a blue selection outline/fill and highlighted relations.",
+        "The right-hand Detalhes do objeto inspector is open, names atlas-api.ts, and visibly shows the corresponding full packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts path wrapped across lines.",
+        "The upper context target displays the Atlas scope. The map remains populated behind the inspector with readable neighboring cards.",
+        "The inspector explicitly displays missing purpose/owner/policy information for this reading. This is a visible absence declaration, not a fabricated owner or a loading/error substitute.",
+        "The selected title, path and inspector controls are readable. No blank view, loading skeleton or blocking overlay replaces the selected-file state."
+      ],
+      "visibleRevisionPrefix": "0bcf20c1",
+      "manifestIdVisuallyVerified": false,
+      "manifestBinding": "The complete manifest is bound by audited receipts, not readable as a full identifier from this screenshot.",
+      "verdict": "PASS_USEFUL_BITMAP_FOR_RECORDED_STATE",
+      "issues": [],
+      "byteClassMemberCount": 48,
+      "limits": [
+        "Only the visible viewport is assessed; some graph content lies outside it.",
+        "This observation does not establish paint timing, full-corpus visibility, interaction usability or human acceptance."
+      ]
+    }
+  ],
+  "coverage": {
+    "byteClassReferencesMappedByExistingInventory": 103,
+    "directViewCountIsNotExpandedByEquality": true,
+    "remainingClasses": "Coordinator independently reviews the other three byte classes and additional operation/repeat representatives, and cross-reviews index 8.",
+    "global306BitmapQualification": "NOT_DECIDED_BY_THIS_PARTIAL_REVIEW"
+  },
+  "limits": [
+    "The eight original files were visually opened in full resolution. Equality mappings describe byte-identical members; those members are not counted as individually viewed.",
+    "All seven selected-file representatives show a visible matching card and inspector. Their underlying source facts or Ownership completeness are not certified by this visual assessment.",
+    "The rare cached-scope representative shows the expected v2 map and activity-history.tsx card, with partial coverage declared.",
+    "Complete manifest identity comes from receipt binding; it is not inferred from the screenshot's abbreviated revision label.",
+    "No physical display, pure paint, INP, performance budget, human acceptance, release or deployment conclusion follows.",
+    "Inventory, representative plan, original PNGs/receipts and numeric review.initial.json were not rewritten."
+  ],
+  "humanAcceptance": "NOT_PERFORMED",
+  "productRuns": 0,
+  "githubMutations": 0
+}

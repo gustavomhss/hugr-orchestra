@@ -1,0 +1,16 @@
+[
+  {
+    "job": 145493090713,
+    "file": "job-145493090713.log",
+    "bytes": 73954,
+    "sha256": "33de6ac309d1763a6e04a02fd5d99c24c3713381d4b471b421e4b5a58026142e",
+    "decodedUtf8Exact": true
+  },
+  {
+    "job": 145493467756,
+    "file": "job-145493467756.log",
+    "bytes": 2300,
+    "sha256": "27886c4998b2cb8bfa7490945683ea0a283d82ec49e8a8402544b62aaf2c56d1",
+    "decodedUtf8Exact": true
+  }
+]

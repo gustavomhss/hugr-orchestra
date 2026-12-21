@@ -52,7 +52,8 @@
 .agent-activity {
   margin-block-start: 3px;
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-2xs);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
 }
 .agent-activity[data-active] {
   color: var(--mx-blue);
@@ -64,6 +65,8 @@
   max-inline-size: 100%;
   margin-block: 0 24px;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 4px;
   border-block-end: 1px solid var(--mx-line);
   scrollbar-width: thin;
 }
@@ -83,14 +86,19 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.agent-tabs button:hover,
-.agent-capability-tabs button:hover {
+.agent-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])),
+.agent-capability-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
 }
 .agent-tabs button[aria-selected="true"],
 .agent-capability-tabs button[aria-selected="true"] {
   border-block-end-color: var(--mx-blue);
   color: var(--mx-strong);
+  font-weight: 600;
+}
+.agent-tabs button:active:where(:not(:disabled, [aria-disabled="true"])),
+.agent-capability-tabs button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .agent-screen .agent-tabs button:focus-visible,
 .agent-screen .agent-capability-tabs button:focus-visible {
@@ -183,8 +191,10 @@
   gap: 6px;
 }
 .agent-facts dt {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.45;
 }
 .agent-facts dd {
   margin: 0;
@@ -198,6 +208,7 @@
   color: var(--mx-bad);
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .agent-capability-links {
   display: grid;
@@ -212,6 +223,7 @@
   min-inline-size: 0;
   padding: 16px 0;
   border: 0;
+  border-radius: var(--orchestra-radius-xs);
   border-block-start: 1px solid var(--mx-line);
   background: transparent;
   color: var(--mx-dim);
@@ -234,7 +246,10 @@
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.5;
 }
-.agent-capability-links button:hover strong {
+.agent-capability-links button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.agent-capability-links button:hover:where(:not(:disabled, [aria-disabled="true"])) strong {
   color: var(--mx-blue);
 }
 .agent-fields-3 {
@@ -277,6 +292,8 @@
   justify-content: space-between;
   gap: 12px;
   min-block-size: 32px;
+  border-radius: var(--orchestra-radius-xs);
+  overflow-wrap: anywhere;
   list-style: none;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
@@ -308,6 +325,8 @@
 }
 textarea.agent-prompt {
   inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
   min-block-size: 280px;
   padding: 12px 14px;
   border: 1px solid var(--mx-line);
@@ -315,6 +334,7 @@ textarea.agent-prompt {
   background: var(--agent-surface);
   color: var(--mx-strong);
   font: var(--orchestra-font-size-xs) / 1.65 var(--mx-mono);
+  scrollbar-width: thin;
   resize: vertical;
 }
 textarea.agent-prompt:focus-visible {
@@ -360,6 +380,9 @@ textarea.agent-prompt:focus-visible {
 }
 .agent-list-tag {
   justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   padding: 1px 5px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
@@ -435,6 +458,9 @@ textarea.agent-prompt:focus-visible {
 }
 .agent-stats > div {
   display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   align-items: baseline;
   gap: 8px;
 }
@@ -445,6 +471,7 @@ textarea.agent-prompt:focus-visible {
 .agent-stats dd {
   margin: 0;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-sm);
   font-variant-numeric: tabular-nums;
 }
@@ -481,6 +508,8 @@ textarea.agent-prompt:focus-visible {
   box-shadow: var(--mx-pop-shadow);
 }
 .agent-savebar > :first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-end: auto;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
@@ -496,6 +525,8 @@ textarea.agent-prompt:focus-visible {
   justify-content: flex-start;
 }
 .agent-leave p {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: var(--orchestra-font-size-sm);
 }
@@ -617,7 +648,13 @@ textarea.agent-prompt:focus-visible {
   }
   .agent-tabs {
     gap: 20px;
-    margin-block-end: 20px;
+    margin-block-end: 16px;
+  }
+  .agent-panel:has(> .agent-capability-tabs) {
+    gap: 16px;
+  }
+  .agent-capability-tabs {
+    margin-block-end: 0;
   }
   .agent-tabs button {
     min-block-size: 40px;
@@ -699,5 +736,81 @@ textarea.agent-prompt:focus-visible {
   .agent-capability-links button {
     min-block-size: 56px;
     padding-block: 10px;
+  }
+}
+
+.agent-group-head > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.agent-group-head > .mx-link,
+.agent-prompt-foot > .mx-btn,
+.agent-group-actions > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.agent-group-head > .mx-link > .agents-ic,
+.agent-disclosure > summary .agents-ic {
+  flex: none;
+}
+.agent-disclosure > summary:focus-visible {
+  outline-offset: -2px;
+}
+.agent-prompt-size {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+textarea.agent-prompt {
+  max-block-size: max(280px, 65dvh);
+  overscroll-behavior: contain;
+}
+.agent-memory-meta {
+  min-inline-size: 0;
+}
+.agent-memory-meta > time {
+  font-variant-numeric: tabular-nums;
+}
+@container agent-profile (max-width: 420px) {
+  .agent-savebar > :first-child {
+    flex-basis: 100%;
+  }
+  .agent-savebar > .mx-btn,
+  .agent-leave > div > .mx-btn,
+  .agent-group-actions > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .agent-leave > div {
+    inline-size: 100%;
+  }
+  .agent-prompt-foot > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .agent-stats-wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(90px, 100%), 1fr));
+    gap: 12px;
+  }
+  .agent-stats-wide > div {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 10px;
+    border: 1px solid var(--mx-line);
+    border-radius: var(--orchestra-radius-sm);
+    background: var(--agent-soft);
+  }
+  .agent-memory-meta {
+    gap: 4px 8px;
+  }
+}
+@media (max-height: 440px) {
+  .agent-savebar,
+  .agent-leave {
+    position: static;
   }
 }

@@ -8,8 +8,8 @@ export async function submitShellCommand(input: {
   api: DirectorySDK["api"]["session"]
   sessionID: string
   command: string
-  agent: string
-  model: { providerID: string; modelID: string }
+  agent?: string
+  model?: { providerID: string; modelID: string }
   signal?: AbortSignal
   admissionSignal?: AbortSignal
   before?: () => Promise<boolean> | boolean
@@ -24,8 +24,8 @@ export async function submitShellCommand(input: {
       sessionID: input.sessionID,
       id: request ? Event.ID.make(request.id) : Event.ID.create(),
       command: input.command,
-      agent: input.agent,
-      model: input.model,
+      ...(input.agent === undefined ? {} : { agent: input.agent }),
+      ...(input.model === undefined ? {} : { model: input.model }),
     }
     if (request) request.shell = shell
     const signal = input.admissionSignal ?? input.signal

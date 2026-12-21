@@ -8,6 +8,8 @@ import { promisify } from "node:util"
 import { pathToFileURL } from "node:url"
 import { omniTargets } from "@orchestra/script/omni"
 import { nativeCliTarget, verifyCliArtifact } from "../src/main/cli-artifacts"
+import { installCliArtifact } from "../src/main/cli-install"
+import { verifyGenesisArtifact } from "../src/main/genesis-artifact"
 import { installElectron } from "./install-electron"
 
 test("owned native CLI authenticates through Electron without changing workspace dependency paths", async () => {
@@ -90,6 +92,16 @@ test("owned native CLI authenticates through Electron without changing workspace
       expect(artifact.version).toBe(version)
       // The owned CLI prints the exact version, without the formatter's name prefix (apps/cli/src/index.ts).
       expect((await run(artifact.path, ["--version"], { env })).stdout.trim()).toBe(version)
+      // The cached CLI dispatches to the shipped companion without any standalone CLI on PATH.
+      const cached = await installCliArtifact(directory, target, join(home, "cli-cache"))
+      await verifyGenesisArtifact(dirname(cached.path), target, version)
+      const carrier = join(home, "genesis-carrier")
+      const query = join(carrier, "status.json")
+      await mkdir(join(carrier, ".atlas", "cas"), { recursive: true })
+      await writeFile(join(carrier, ".atlas", "genesis-generation"), "orchestra-atlas-genesis-generation/v1\n")
+      await writeFile(query, "{}")
+      const genesis = await run(cached.path, ["genesis", "generation-status", carrier, query], { env, timeout: 60_000 })
+      expect(JSON.parse(genesis.stdout)).toEqual({ kind: "status", generation: null })
       await installElectron()
       const built = await Bun.build({
         entrypoints: [join(desktop, "src/main/background-cli.ts")],

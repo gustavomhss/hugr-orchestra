@@ -63,6 +63,7 @@ export function AgentSkillsPanel(props: {
             <input
               ref={(element) => { input = element }}
               type="search"
+              dir="auto"
               value={state.search}
               aria-label={language.t("orchestra.agents.skillsBrowser.search")}
               placeholder={language.t("orchestra.agents.skillsBrowser.search")}
@@ -108,7 +109,7 @@ export function AgentSkillsPanel(props: {
         </p>
       </Show>
       <Show when={skills().length && !visible().length}>
-        <div class="mx-empty agent-skill-notice">
+        <div class="mx-empty agent-skill-notice" role="status">
           <p>{language.t("orchestra.agents.noCapabilities")}</p>
         </div>
       </Show>
@@ -154,7 +155,7 @@ export function AgentSkillsPanel(props: {
       </For>
 
       <Show when={props.detail && !props.detailFailed && !skills().length}>
-        <p class="mx-empty agent-skill-notice">{language.t("orchestra.agents.skills.empty")}</p>
+        <p class="mx-empty agent-skill-notice" role="status">{language.t("orchestra.agents.skills.empty")}</p>
       </Show>
     </section>
   )
@@ -228,7 +229,7 @@ function SkillNode(props: {
             {(location) => (
               <dl class="agent-skill-location">
                 <dt>{language.t("orchestra.agents.skillsBrowser.source")}</dt>
-                <dd><code><bdi>{location()}</bdi></code></dd>
+                <dd><code dir="ltr" title={location()}>{location()}</code></dd>
               </dl>
             )}
           </Show>

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r22-snapshot-review-static-diagnosis",
+  "status": "CONCRETE_UNNECESSARY_WORK_IDENTIFIED_TIMING_CONTRIBUTIONS_UNMEASURED",
+  "observedAt": "2026-12-02T01:29:27.907854+00:00",
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "snapshot": "6e69eb3f5c502902a525f4ccdd2de2fff73961d9",
+  "runId": 46784224253,
+  "evidence": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-performance-review.json",
+      "bytes": 33053,
+      "sha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-performance-trace-review.json",
+      "bytes": 10214,
+      "sha256": "82e04949fa85315a5bd439082c08c204e1a7047464f46f3aff3260a43786bb36"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-performance-job.log",
+      "bytes": 121367,
+      "sha256": "eb2dcaedba889f297a4d459906dc7500b992ce2adf64f2810db911d5b2bc6938"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 18652,
+      "sha256": "75fed2d8eca7869bbb477dcf2baba7991b245a6bde7ef729b9be2436189a7426"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 779,
+      "sha256": "dc720b71189283b70ad359250cedf8ead0826806f3a22a81bdead2216c0f7ab4"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-performance-trace-evidence/0-trace.network",
+      "bytes": 93956,
+      "sha256": "eddb0886c58a646d74edc9526e8934b501605ecf3d9b9680cd2547fdf2700e79"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 10836,
+      "sha256": "5e178261f4829a13816a197a0d33874fd3dcb8fb154cf331c9d1cc46b83a6639"
+    },
+    {
+      "path": "packages/server/src/handlers/atlas.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 9817,
+      "sha256": "0caa45dc5a7ea9c15764f13290c88b0e13291c5bbaa928c12b68e6828fcca90f"
+    },
+    {
+      "path": "packages/core/src/atlas.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 19480,
+      "sha256": "2dc1f5d5d39917abed65f2f904c7d78fe4c675fdcbd82f8328aaf6b9d985572f"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 21996,
+      "sha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 15896,
+      "sha256": "fba04e59eed1bb608cf3571f97bf09a676bd5024f9998108add3936557ccb1f4"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 6370,
+      "sha256": "9d53386a8bc88daabccacb2d7191465c04b5b30e5b616746c65266e3353ed35d"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 9150,
+      "sha256": "a1efe4627a38f95bf9fe04958f8f8ece14a1d3579eb36792881b0e77f3a03128"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 7599,
+      "sha256": "17ff25295716435a56f10e286bee45b1e1436709745b5547c696be499d475d9d"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 13088,
+      "sha256": "1d32ee194beff381b22eb9759e82157b520889c3aee6cbfd205d6871c162cc4f"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 5122,
+      "sha256": "081fdb3cc9961b5224ce306247a2777d395b389bd2f05afa79ba46b00cec6368"
+    },
+    {
+      "path": "modules/atlas/packages/genesis/src/open-questions.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 7524,
+      "sha256": "346a9504ceddccb89eb27ba21b75f51cb91e7e15ee0501faf25becfe885de20b"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/scip.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 24514,
+      "sha256": "dbd0afe1618939160bc70cf1aba5b29deccbdb4b48cbd4004a226a16a4157ce0"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/fs.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 10567,
+      "sha256": "4dab28f9ab15c38a31230d3d9c9eb44ed6a617a3375aea0560360ae6bda71fbe"
+    },
+    {
+      "path": "modules/atlas/packages/index/src/build.ts",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "bytes": 18883,
+      "sha256": "aa62bef2e9c4714ef122ce7f8ad6d844a50c6a995d4174425bbc3109a59dca9c"
+    }
+  ],
+  "observed": {
+    "collection": {
+      "planned": 306,
+      "attempted": 1,
+      "observed": 0,
+      "failed": 1,
+      "notAttempted": 305
+    },
+    "failure": "The manifest-bearing workspace was absent at the unchanged 10-second readiness deadline while snapshot and review were pending in the browser trace.",
+    "indexBytes": 424132439,
+    "indexDocuments": 8737,
+    "facts": 0,
+    "snapshotPreparationEnvelopeMs": 45423.84354899998,
+    "snapshotEnvelopeIncludes": [
+      "fixture fetch",
+      "HTTP handling",
+      "response JSON parse",
+      "Atlas schema decode",
+      "identity assertions"
+    ],
+    "nativeExit": {
+      "code": 0,
+      "signal": null,
+      "cleanup": "completed",
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true
+    },
+    "requestTimelineReference": "atlas-r22-performance-review.json/requestTimeline",
+    "browserRequests": [
+      {
+        "url": "http://127.0.0.1:46259/api/atlas/snapshot?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+        "sameNativeOrigin": true,
+        "status": -1,
+        "time": -1
+      },
+      {
+        "url": "http://127.0.0.1:46259/api/atlas/review?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+        "sameNativeOrigin": true,
+        "status": -1,
+        "time": -1
+      }
+    ],
+    "lateNativeCompletions": "Both browser snapshot and review are recorded as status200 in final native completion order, without timestamps; browser receipt before teardown is not established.",
+    "memory": {
+      "maximumLoggedRssBytes": 14750724096,
+      "minimumLoggedAvailableMemoryBytes": 1006444544,
+      "interpretation": "Discrete phase observations, not isolated allocations or proof of OOM."
+    }
+  },
+  "findings": [
+    {
+      "id": "SAME-SERVER-PROCESS",
+      "classification": "SOURCE_AND_TRACE_CONFIRMED",
+      "finding": "The preparatory snapshot and browser snapshot use the same Bun HTTP listener and route. Core imports openSurface statically and invokes synchronous surface work inside Effect.try. Reopening the surface per request does not reload the module or reset module-global compact/digest caches.",
+      "source": [
+        "atlas-native.runtime.ts:239-279",
+        "packages/server/src/handlers/atlas.ts:32-43,121,141",
+        "packages/core/src/atlas.ts:11,116-138"
+      ],
+      "conclusion": "A distinct preparation process or per-request cache instance is not supported as this failure mechanism."
+    },
+    {
+      "id": "UI-JOINS-BOTH-READS",
+      "classification": "SOURCE_CONFIRMED",
+      "finding": "The UI refresh publishes the snapshot/review pair only after Promise.all resolves. Either delayed read can leave the model/workspace absent. Both server callbacks perform synchronous work in the shared process.",
+      "source": [
+        "atlas-controller.ts:112-143"
+      ],
+      "conclusion": "The loading screenshot and pending pair are consistent with delayed server read work; no UI change or weaker readiness requirement is justified."
+    },
+    {
+      "id": "REVIEW-EAGER-GRAPH",
+      "classification": "SOURCE_PROVEN_UNNECESSARY_WORK_FOR_OBSERVED_ZERO_FACTS",
+      "finding": "review calls interviewOf then openQuestionsOf. The latter unconditionally walks tracked file contents, projects SCIP documents/occurrences, builds all three index axes and creates the depgraph before question derivation. With facts=[], deriveOpenQuestions has no unit/tier/contested/intent entries and never calls blast.",
+      "source": [
+        "surface/review.ts:52-55",
+        "open-questions-source.ts:41-69",
+        "genesis/open-questions.ts:67-122",
+        "index/build.ts:286-292",
+        "adapter-io/fs.ts:83-115"
+      ],
+      "precision": "readScipOrEmpty does not necessarily deserialize again: scipRawMemo retains raw protobuf by path/mtime/size. A raw hit still remaps all documents/occurrences in readSingleScip, and the working-tree walk/build/depgraph remain unconditional.",
+      "minimalCorrection": "Create one depgraph lazily in the blast callback, scoped to one openQuestionsOf invocation. Preserve the exact constructor, reverseClosure, rules, IDs and ranking."
+    },
+    {
+      "id": "PRIVATE-FINGERPRINT-BEFORE-HIT",
+      "classification": "SOURCE_PROVEN_FULL_BYTE_PASS_WITHOUT_ISOLATED_COST_MEASUREMENT",
+      "finding": "Every readArtifact captures current bytes then computes defaultEncoder.hash(bytes) before artifact-digest memo lookup; summary-cache lookup occurs only after those captures. The default encoder uses the JavaScript BLAKE3 implementation. Thus even an eligible warm summary read traverses the 424132439-byte index for a private fingerprint.",
+      "source": [
+        "surface/read-source.ts:55-68",
+        "surface/read-catalog-index.ts:55-64"
+      ],
+      "canonicalMissCost": "The miss still computes id({bytes:bytes.toString(\"hex\")}); replacing the private fingerprint does not remove cold canonical hashing, initial decode/derivation, serialization or schema decode.",
+      "minimalCorrection": "Use native node:crypto SHA-256 only for the private discriminator while preserving the canonical public id expression, fresh byte capture, 32-entry limit and compact-generation/document rules.",
+      "notClaimed": "No isolated hash time or predicted p95; no assertion that fingerprint alone caused the readiness timeout."
+    },
+    {
+      "id": "COMPACT-CACHE-ELIGIBILITY",
+      "classification": "SUPPORTED_BY_RECEIPT_AND_SOURCE_GUARDS_NOT_AN_OBSERVED_HIT",
+      "finding": "R22 index.state is available; failedArtifacts and unmappedReferences are zero, with no discarded-document or ambiguous-root reasons. The rules would emit those reasons for discardedDocuments or identityConflicts; the observed capture therefore meets the compact-cache eligibility conditions.",
+      "source": [
+        "surface/read-catalog-index.ts:147-150",
+        "surface/read-catalog.ts",
+        "native receipt readManifest/index and coverage"
+      ],
+      "limit": "No cache-hit/key/invalidation event was recorded for the later browser request, so actual hit is not claimed."
+    }
+  ],
+  "conclusions": {
+    "confirmed": "Two narrow source mechanisms perform avoidable work: eager review graph with zero eligible facts, and a JavaScript fingerprint pass before every digest/summary hit.",
+    "unresolved": "The exact server latency breakdown among hashing, graph projection/build, JSON/schema handling, GC and other work is not measured. The official response-delay cause remains unlocalized quantitatively.",
+    "recommendation": "Apply the two narrow changes already authorized, preserve protocol/readiness/corpus and qualify source plus generated consumer through existing CI lanes before reviewing normal performance.",
+    "bufferEquals": "Not selected: it would require retaining a private copy near 424 MB plus ownership/eviction rules. Native private SHA preserves the current no-buffer-retention design.",
+    "noTimeoutIncrease": true,
+    "noUiOrProtocolChange": true,
+    "noOomOrSignalCauseClaim": true
+  },
+  "actions": {
+    "localProductOrTestsExecuted": false,
+    "ciDispatched": false,
+    "benchmarkModified": false,
+    "diagnosticInstrumentationAdded": false
+  },
+  "coordination": {
+    "timingReviewer": "/root/atlas_r18_review",
+    "cacheAndInvariantReviewer": "/root/atlas_genesis_route/genesis_contract",
+    "independentVerdict": "Both narrow changes acceptable; no p95 or isolated timing claim."
+  }
+}

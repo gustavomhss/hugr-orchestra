@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "lane": "c4-unit",
+  "source": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+  "snapshot": "707788c01bb9d908c54c7d8146b957993846dbf1",
+  "tree": "40e2388b22e17794fad9d5196b6396dd1a542ac4",
+  "sourceComparison": {
+    "base": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+    "totalCommits": 1,
+    "changedPaths": [
+      ".ci-run.json"
+    ],
+    "productDelta": false
+  },
+  "run": {
+    "id": 47463078115,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47463078115",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "event": "push"
+  },
+  "checkout": {
+    "fromLog": "707788c01bb9d908c54c7d8146b957993846dbf1",
+    "matchesSnapshot": true
+  },
+  "result": {
+    "pass": 43,
+    "fail": 0,
+    "expectCalls": 1408,
+    "files": 5,
+    "tests": 43,
+    "bunDuration": "741.00ms",
+    "byFile": {
+      "model.test.ts": 6,
+      "exploration.test.ts": 15,
+      "screen-data.test.ts": 7,
+      "original-content-translation-data.test.ts": 8,
+      "parity.test.ts": 7
+    }
+  },
+  "selection": {
+    "timeoutMs": 30000,
+    "testNameFilter": null,
+    "filesRequested": 5
+  },
+  "stability": {
+    "testProcessStarts": 1,
+    "failRecords": 0,
+    "skipRecords": 0,
+    "runAttempt": 1,
+    "testRetryEvidence": false
+  },
+  "omni": {
+    "mode": "declared",
+    "binariesStep": "success",
+    "nonceStep": "success",
+    "positiveControlLines": [],
+    "spawnAttested": false,
+    "note": "This pure unit selection has no positive-control verdict line. No spawn validation is inferred."
+  },
+  "jobs": [
+    {
+      "id": 145493090713,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": {
+        "success": 16,
+        "skipped": 15
+      }
+    },
+    {
+      "id": 145493467756,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": {
+        "success": 3
+      }
+    }
+  ],
+  "artifactCount": 0,
+  "diagnosis": {
+    "proof": "../../translation-bun-matcher-deadlock.json",
+    "correction": "../../translation-test-provider-order.json",
+    "scope": "Only the provider-failure unit harness changed from C3; no product change.",
+    "providerFailureCasePassed": true,
+    "providerFailureCaseDurationMs": 0.37,
+    "oldRunsUsedForQualification": false
+  },
+  "logIntegrity": [
+    {
+      "job": 145493090713,
+      "file": "job-145493090713.log",
+      "bytes": 73954,
+      "sha256": "33de6ac309d1763a6e04a02fd5d99c24c3713381d4b471b421e4b5a58026142e",
+      "decodedUtf8Exact": true
+    },
+    {
+      "job": 145493467756,
+      "file": "job-145493467756.log",
+      "bytes": 2300,
+      "sha256": "27886c4998b2cb8bfa7490945683ea0a283d82ec49e8a8402544b62aaf2c56d1",
+      "decodedUtf8Exact": true
+    }
+  ],
+  "readOnlyMonitoring": true,
+  "localProductExecution": false
+}

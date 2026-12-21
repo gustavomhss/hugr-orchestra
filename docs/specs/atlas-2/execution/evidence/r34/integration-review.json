@@ -1,0 +1,5180 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r34-independent-integration-readiness-review",
+  "observedAtUTC": "2026-12-03T13:41:55Z",
+  "reviewer": "r34_closure_review",
+  "result": "NO_CONCRETE_MERGE_COMPOSITION_DEFECT_FOUND",
+  "scope": "Read-only exact Git tree and overlap review of R33 plus new dev; no new full product review, execution, merge, deployment, acceptance or performance certification.",
+  "sources": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "previousBase": "0802dd57fc8fa8d1cb087591f833c24be07bc5e9",
+    "r33Head": "57a18d59fdee108850c6b80fa0ed8a51e7c8072d",
+    "currentDev": "528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+    "currentDevTree": "8c6cb30c32931743984d898de202b28bf07b4af6",
+    "githubSyntheticMerge": "18d0540e99dd787f99d3adc2ee3fd71cb9cf23a9",
+    "composition": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+    "compositionTree": "d9c777d6563917c870307b7b593bd1021d4a4b95",
+    "compositionParents": [
+      "57a18d59fdee108850c6b80fa0ed8a51e7c8072d",
+      "528d34c0873a1286f9d7b18ca2bebe6dd16982bb"
+    ],
+    "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1836"
+  },
+  "discovery": {
+    "pullRequestBaseSHA": "0802dd57fc8fa8d1cb087591f833c24be07bc5e9",
+    "directBranchAndGitRefSHA": "528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+    "meaning": "PR base_sha was stale relative to direct dev branch/ref. The synthetic merge parents and composed source fix the actual base.",
+    "newDevCommitCount": 15,
+    "incomingPathCount": 148,
+    "incomingNativeAtlasOrAppSourcePaths": 0,
+    "actualAtlasToCompositionPathCount": 148,
+    "extraPaths": [],
+    "missingPaths": [],
+    "method": "Resolve all 148 incoming paths through non-truncated Git tree objects at base, R33 and synthetic merge; independently recurse unequal R33/merge subtrees to enumerate the complete actual delta. Compare exact blob SHAs and modes. No local product execution."
+  },
+  "history": [
+    {
+      "sha": "eb5f5dd64983229b7f3bd57e9c76a7d2ebae6cc2",
+      "message": "docs(core): define read evolution and model usability gates (#1838)\n\n* docs(core): define read evolution and model usability gates\n\n* docs(core): close read design review findings"
+    },
+    {
+      "sha": "50ed6f05d6448e724e457eaf15e8901bd971e046",
+      "message": "Qualify standalone Omni packages, installed SDK and real K4 on Linux"
+    },
+    {
+      "sha": "10d238d4ce8a50dab91b5e941e65565a3fcc3c62",
+      "message": "Repair Linux QA lockfile and bind service docs to acceptance context"
+    },
+    {
+      "sha": "10fb60af9ef1e9c3dde8f061d4af9611639a9724",
+      "message": "Declare installed SDK QA switch in skill identifier ledger"
+    },
+    {
+      "sha": "ba7962dd79f41943dcf739aeb699f56c1893d865",
+      "message": "fix(qa): preserve memory termination and scope Linux service recipes"
+    },
+    {
+      "sha": "4d154c544cd60d38456a1c0b9fb0917250ba82a1",
+      "message": "fix(core): preserve read observations and recover complete text (#1839)\n\nConfirm acquired-byte observations only after successful canonical settlement. Preserve long-line content through bounded recovery, project native text, and retain actionable errors without adding public input fields.\n\nQualified with 136 targeted tests, a final 26-test presentation gate, core typechecks, independent code review and green PR guards. Record exact source and CI evidence in docs/specs/read/wp01-evidence.md. Advanced read capabilities remain subsequent work packages."
+    },
+    {
+      "sha": "7e90f8440a7b9e09e452fa8d2916165a3a78d8d8",
+      "message": "fix(ci): verify removed cgroups and reuse installed packaging tools"
+    },
+    {
+      "sha": "ff6b5db4fbf99c6f9b3735bc04217efe15c691b3",
+      "message": "fix(qa): synchronize PTY proofs and retain K4 diagnostics\n\nWait for the real resize signal, handle only vanished procfs identities, and prepare pinned installed runtimes before acceptance. Preserve the failed Rust K4 result and trace the same staged inputs separately without relaxing the release criterion."
+    },
+    {
+      "sha": "bdadcdcf82b004fe5e7c70632da3453107a7e2b1",
+      "message": "fix(qa): retain release evidence in accepted data formats\n\nClassify JSON Lines measurement records as data while preserving the 400-line code limit. Keep the two empty stderr logs in the original Actions artifact, with their hashes in provenance, instead of committing prohibited log output."
+    },
+    {
+      "sha": "20fe2d7946aa17834735f0419e49b9c1a1532cd8",
+      "message": "fix(omni): reuse idle output readers for spawn latency"
+    },
+    {
+      "sha": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+      "message": "chore(omni): apply CI formatting to reader cache controls"
+    },
+    {
+      "sha": "598258d6ea1d5032131901a79a1dd74620a99d99",
+      "message": "docs(omni): retain qualified Linux candidate evidence"
+    },
+    {
+      "sha": "38ea5b85143e318f1a8009f2d178190070989a00",
+      "message": "fix(omni): qualify standalone release candidates on Linux (#1840)\n\nIntegrate the qualified Linux standalone candidate, retained source-pinned evidence, installed SDK validation and private reader reuse. All applicable Linux checks passed on the final head. Full cross-platform qualification and registry publication remain separate."
+    },
+    {
+      "sha": "160384072067efaee0299f5ad930b533093a4f21",
+      "message": "feat(core): bind read references to source revisions and delivered coverage (#1842)\n\nAdd source-bound continuations, exact retained-rendering replay and final delivered coverage through the canonical read settlement path. Preserve ordinary path reads and expose one optional ref form.\n\nQualify 178 tests across 16 files, full core typecheck and independent review. Keep source and CI receipts, corrected failure history and remaining campaign scope in docs/specs/read/wp02-evidence.md."
+    },
+    {
+      "sha": "528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+      "message": "chore(core): pin HuGR Lean 0.6.0 (#1841)\n\n* chore(core): pin HuGR Lean 0.6.0\n\n* test(app): preserve hosted toolchain in native Lean proof\n\n* test(app): verify native failure status with global Lean\n\n* test(app): require Git diagnostic and exit code in Lean proof\n\n---------\n\nCo-authored-by: Gustavo Schneiter <gmhschn@gmail.com>"
+    }
+  ],
+  "compositionReview": {
+    "overlappingPathCount": 2,
+    "allOtherIncomingPathsMatchCurrentDev": 146,
+    "overlaps": [
+      {
+        "path": "bun.lock",
+        "status": "modified",
+        "base": {
+          "sha": "43b45cd60c4606d4be70695073168aa4f7a2c174",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "atlas": {
+          "sha": "58ae871db6410d49c4daa4209fa5d975b47c039e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "dev": {
+          "sha": "7f8554d7072c73ef74c24a91e667d292e272ec93"
+        },
+        "merged": {
+          "sha": "332b43acfdf827350e522d3ac273a2b7e7c6c492",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "packages/core/package.json",
+        "status": "modified",
+        "base": {
+          "sha": "8bd5630bb75d2d386ac62e330cc6da1ec083974e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "atlas": {
+          "sha": "6a4e0716db46abc31b8479d6518084193b122ebe",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "dev": {
+          "sha": "6026486f67edf6c96f3b66fd2e1c9c52e4715482"
+        },
+        "merged": {
+          "sha": "c54948851f2d2faa9637252a90dac376d42b10d3",
+          "mode": "100644",
+          "type": "blob"
+        }
+      }
+    ],
+    "corePackage": {
+      "atlasAdditionPreserved": {
+        "exports./atlas-query": "./src/atlas-query.ts"
+      },
+      "incomingChangeOnly": {
+        "dependencies.hugr-lean": "file:./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz"
+      },
+      "exactAtlasToMergeLineChanges": [
+        {
+          "line": 661,
+          "old": "    \"hugr-lean\": \"file:./vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz\",",
+          "new": "    \"hugr-lean\": \"file:./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz\","
+        }
+      ],
+      "conclusion": "Independent edits compose without losing the Atlas export or reverting the qualified Lean pin."
+    },
+    "bunLock": {
+      "lineCountBefore": 4894,
+      "lineCountAfter": 4894,
+      "bytesBefore": 498428,
+      "bytesAfter": 498428,
+      "exactAtlasToMergeLineChanges": [
+        {
+          "line": 529,
+          "old": "        \"hugr-lean\": \"file:./vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz\",",
+          "new": "        \"hugr-lean\": \"file:./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz\","
+        },
+        {
+          "line": 2944,
+          "old": "    \"hugr-lean\": [\"hugr-lean@./vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz\", { \"bin\": { \"hugr-lean\": \"dist/cli/index.js\", \"hugr-lean-shell\": \"dist/cli/shell.js\" } }, \"sha512-tYh3TWov001vQnqHYVIeONkaWyhctzeG0GWEkfnBD+kc7hAdAu/xbRryqDKDoyeOxh5zliaxwsporpq2tcNGcA==\"],",
+          "new": "    \"hugr-lean\": [\"hugr-lean@./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz\", { \"bin\": { \"hugr-lean\": \"dist/cli/index.js\", \"hugr-lean-shell\": \"dist/cli/shell.js\" } }, \"sha512-z9RepgeFAhSJOXKKopDNVHeMGlViweEA0+hLVX9FXNH6nIXxMPJkmqSD4iNTazv7XjJvU2pkjoR/XQt8wEK9Mw==\"],"
+        }
+      ],
+      "allOtherLinesIdentical": true,
+      "conclusion": "Only the two upstream Lean pin/integrity lines changed from R33; all Atlas workspace records and every other lock line remain identical."
+    },
+    "subtreeBinding": [
+      {
+        "path": "modules/atlas",
+        "base": "d95b1292ae3ae13efcb78b234bc9bc3bdae9f9f7",
+        "atlas": "2ce9884e6a5c5b474871bfd35401641dc15c903a",
+        "merged": "2ce9884e6a5c5b474871bfd35401641dc15c903a"
+      },
+      {
+        "path": "packages/app-shell/src",
+        "base": "df8862733720c2d9c5296ee223c5514aa4def470",
+        "atlas": "cf5c18dcb1eec90f71507d2f1c08cf8fcd82d7af",
+        "merged": "cf5c18dcb1eec90f71507d2f1c08cf8fcd82d7af"
+      },
+      {
+        "path": "packages/client",
+        "base": "08bb03c20e8e6695cf8a020d291a0c14bfa78443",
+        "atlas": "bcfcf193735dd13a68ec958dfee1f2f1f6273d07",
+        "merged": "bcfcf193735dd13a68ec958dfee1f2f1f6273d07"
+      },
+      {
+        "path": "packages/protocol",
+        "base": "5064b9f171dfd47327dec8dad7added8c6298fc6",
+        "atlas": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+        "merged": "7dc23547373c7efe23eda3300812c8d2b2d5eac8"
+      },
+      {
+        "path": "packages/server",
+        "base": "073a7e4be47de6fe0ba69c66c7db6a0d900dfb15",
+        "atlas": "178351dc9fc1124d93863698b7ab2e9bbfdbb106",
+        "merged": "178351dc9fc1124d93863698b7ab2e9bbfdbb106"
+      },
+      {
+        "path": "packages/server/test",
+        "base": "2ab8257c6e9bf752e0e79f5e4ebf9987d95fad24",
+        "atlas": "9ce51f6d273da67c26edd78556b464605cafa08c",
+        "merged": "9ce51f6d273da67c26edd78556b464605cafa08c"
+      },
+      {
+        "path": "modules/atlas/boundary/test",
+        "base": "e7e80c00545fb67ae7848fe58982631bd29f1136",
+        "atlas": "e10c7ae26ad53cd4f9950a44014c260ed7245154",
+        "merged": "e10c7ae26ad53cd4f9950a44014c260ed7245154"
+      },
+      {
+        "path": "packages/core/test/atlas-host-execution.test.ts",
+        "base": null,
+        "atlas": "5a8d0e91dfd98b112783b6f5c0e21bb1c87eed2b",
+        "merged": "5a8d0e91dfd98b112783b6f5c0e21bb1c87eed2b"
+      },
+      {
+        "path": "packages/core/test/atlas-host-publication.test.ts",
+        "base": null,
+        "atlas": "cd675a28362ab788101d5d2ca21a59496747ee9b",
+        "merged": "cd675a28362ab788101d5d2ca21a59496747ee9b"
+      }
+    ],
+    "generatedClient": "Entire packages/client tree is identical between R33 and composition, as are packages/protocol and packages/server. No public API change or new Client generation is introduced by this merge.",
+    "nativeAtlas": "Entire modules/atlas tree is identical to qualified R33. Native producer and 4602-test run need no repetition merely for this merge.",
+    "frontend": "Entire packages/app-shell/src tree is identical to qualified R33. A later first-map product change needs its own scoped review and tests."
+  },
+  "incomingPathBindings": [
+    {
+      "path": ".github/workflows/omni-mirror.yml",
+      "status": "modified",
+      "base": {
+        "sha": "b224f2ff544394bf914495b7efcfd27a7869af3e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "b224f2ff544394bf914495b7efcfd27a7869af3e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "a5f49902f668f8722b56b695687bfcc6eba34e78"
+      },
+      "merged": {
+        "sha": "a5f49902f668f8722b56b695687bfcc6eba34e78",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": ".github/workflows/omni-release-linux.yml",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "c141a8e00327b19e2084fd824481af4186c321d4"
+      },
+      "merged": {
+        "sha": "c141a8e00327b19e2084fd824481af4186c321d4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/cli/README.md",
+      "status": "modified",
+      "base": {
+        "sha": "c9b0a4860f390a2608d246a9381a2d8f27fd683a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "c9b0a4860f390a2608d246a9381a2d8f27fd683a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "d82cfe34ddabc380656c55075ec3548935037d2b"
+      },
+      "merged": {
+        "sha": "d82cfe34ddabc380656c55075ec3548935037d2b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/cli/script/lean-notices.ts",
+      "status": "modified",
+      "base": {
+        "sha": "a477d253f14d7138d76a1fde541e2b640ebfb140",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "a477d253f14d7138d76a1fde541e2b640ebfb140",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "ce57d9d54472aa1a88c5363a449b8dee3fb4b32a"
+      },
+      "merged": {
+        "sha": "ce57d9d54472aa1a88c5363a449b8dee3fb4b32a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "bun.lock",
+      "status": "modified",
+      "base": {
+        "sha": "43b45cd60c4606d4be70695073168aa4f7a2c174",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "58ae871db6410d49c4daa4209fa5d975b47c039e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "7f8554d7072c73ef74c24a91e667d292e272ec93"
+      },
+      "merged": {
+        "sha": "332b43acfdf827350e522d3ac273a2b7e7c6c492",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/guides/omni-standalone.md",
+      "status": "modified",
+      "base": {
+        "sha": "fd8ee882b59af376e0cbd223b95c7a0a9fb2c71c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "fd8ee882b59af376e0cbd223b95c7a0a9fb2c71c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "dab40e2610985308305a0a00dd87a5e457f6f667"
+      },
+      "merged": {
+        "sha": "dab40e2610985308305a0a00dd87a5e457f6f667",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/guides/tools.md",
+      "status": "modified",
+      "base": {
+        "sha": "e40776968854a618b55252a8a547648a0131d4c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "e40776968854a618b55252a8a547648a0131d4c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "e3775a33a2fb0b12f7b4499a4a89f54082256ee5"
+      },
+      "merged": {
+        "sha": "e3775a33a2fb0b12f7b4499a4a89f54082256ee5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/README.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "cb7c85d17a2cbb3f24eaa26419ba623c32c0db6c"
+      },
+      "merged": {
+        "sha": "cb7c85d17a2cbb3f24eaa26419ba623c32c0db6c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/design.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "f1e474cbd922c6f738ef4a26ddd6ee2ab3939c8d"
+      },
+      "merged": {
+        "sha": "f1e474cbd922c6f738ef4a26ddd6ee2ab3939c8d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/model-evaluation.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "2441a0d2186a1acf0671ddf366d06a757f7e9de4"
+      },
+      "merged": {
+        "sha": "2441a0d2186a1acf0671ddf366d06a757f7e9de4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/review.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "69033d9a7cdeec405c05bbc0f32cd5f5a97e9e82"
+      },
+      "merged": {
+        "sha": "69033d9a7cdeec405c05bbc0f32cd5f5a97e9e82",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/work-packages.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "39332de81688c395cbf2911301dd3d14498c1c61"
+      },
+      "merged": {
+        "sha": "39332de81688c395cbf2911301dd3d14498c1c61",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/wp01-evidence.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "bea570bb49a4a74b882c4d7ad0b8f2105203369d"
+      },
+      "merged": {
+        "sha": "bea570bb49a4a74b882c4d7ad0b8f2105203369d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/wp02-evidence.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "ccc2bc058e4ac22f1fcb4720bccaa89c20f903b4"
+      },
+      "merged": {
+        "sha": "ccc2bc058e4ac22f1fcb4720bccaa89c20f903b4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/standalone/omni.md",
+      "status": "modified",
+      "base": {
+        "sha": "da973ef4dd24dda4ac583c5d4a56041cbb3cadca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "da973ef4dd24dda4ac583c5d4a56041cbb3cadca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "6795fe62c712164f9b940c6990ada59ae869314b"
+      },
+      "merged": {
+        "sha": "6795fe62c712164f9b940c6990ada59ae869314b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/.github/workflows/ci.yml",
+      "status": "modified",
+      "base": {
+        "sha": "bf3f2d38a3eeb79bd3d48990e8ed87b4e2745662",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "bf3f2d38a3eeb79bd3d48990e8ed87b4e2745662",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "a0b04d43ddf7b88e66f63aa3d8d8c7803e739e7a"
+      },
+      "merged": {
+        "sha": "a0b04d43ddf7b88e66f63aa3d8d8c7803e739e7a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/.github/workflows/release.yml",
+      "status": "modified",
+      "base": {
+        "sha": "edbfb28f9f152247e35e9650b37b2fa4172aef88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "edbfb28f9f152247e35e9650b37b2fa4172aef88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "dab5739023efe55ed33468871d43fdbeb57392ac"
+      },
+      "merged": {
+        "sha": "dab5739023efe55ed33468871d43fdbeb57392ac",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/AGENTS.md",
+      "status": "modified",
+      "base": {
+        "sha": "81348044513778d30da447ff17f510d55d818541",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "81348044513778d30da447ff17f510d55d818541",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "8b67fc76052b5f373145916887f298d456ee06cd"
+      },
+      "merged": {
+        "sha": "8b67fc76052b5f373145916887f298d456ee06cd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/CHANGELOG.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "cb571a9573256014f6b42677a76af80e91413bf6"
+      },
+      "merged": {
+        "sha": "cb571a9573256014f6b42677a76af80e91413bf6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/GUARANTEES.md",
+      "status": "modified",
+      "base": {
+        "sha": "f51a3796266b532865e59e1b1f8147ff2ff23573",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "f51a3796266b532865e59e1b1f8147ff2ff23573",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "f9578f4b4d37c4bdb93a9877af7d298c1b4cf6a7"
+      },
+      "merged": {
+        "sha": "f9578f4b4d37c4bdb93a9877af7d298c1b4cf6a7",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/HANDOFF.md",
+      "status": "modified",
+      "base": {
+        "sha": "99832d7179bbc66139680336b53383288f71d9ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "99832d7179bbc66139680336b53383288f71d9ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "3307d41cdad4ce32877aaef99dccc2795e17c8ea"
+      },
+      "merged": {
+        "sha": "3307d41cdad4ce32877aaef99dccc2795e17c8ea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/PLAN.md",
+      "status": "modified",
+      "base": {
+        "sha": "9437615933a95744bad519d7f7232bcd2abfb886",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "9437615933a95744bad519d7f7232bcd2abfb886",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "1afedde9238ea6c5d5eb4a7b5936ac921c841cdc"
+      },
+      "merged": {
+        "sha": "1afedde9238ea6c5d5eb4a7b5936ac921c841cdc",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/README.md",
+      "status": "modified",
+      "base": {
+        "sha": "c4d36fe28cdc61f73c50bea5cfa3dbed43374671",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "c4d36fe28cdc61f73c50bea5cfa3dbed43374671",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "6b579342326eb931b9145b84c032031615d793b8"
+      },
+      "merged": {
+        "sha": "6b579342326eb931b9145b84c032031615d793b8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/RELEASING.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "b919829d393d2b59022ccec2a8e9b3eb139e68f5"
+      },
+      "merged": {
+        "sha": "b919829d393d2b59022ccec2a8e9b3eb139e68f5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/README.md",
+      "status": "modified",
+      "base": {
+        "sha": "6218737cc76444b1c4f494b1abe95af1804b0d79",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "6218737cc76444b1c4f494b1abe95af1804b0d79",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "8efb4f621ecd4f7a4b9588a9295ecd3d8fdc9c28"
+      },
+      "merged": {
+        "sha": "8efb4f621ecd4f7a4b9588a9295ecd3d8fdc9c28",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/index.js",
+      "status": "modified",
+      "base": {
+        "sha": "1a6fb6d9ae3711c02eeaae38e9eee4e26c7f6530",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "1a6fb6d9ae3711c02eeaae38e9eee4e26c7f6530",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "7ffb6868bed4ec1e86fb0a0541863b30a6046ded"
+      },
+      "merged": {
+        "sha": "7ffb6868bed4ec1e86fb0a0541863b30a6046ded",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/npm/README.md",
+      "status": "modified",
+      "base": {
+        "sha": "bda1ed6b39b01b2ff79a7e8e9ea5d4030f4b62cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "bda1ed6b39b01b2ff79a7e8e9ea5d4030f4b62cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "b07462bb2a1dfdcc0a4ef7fb907b24317ecf29ff"
+      },
+      "merged": {
+        "sha": "b07462bb2a1dfdcc0a4ef7fb907b24317ecf29ff",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/npm/verify.mjs",
+      "status": "modified",
+      "base": {
+        "sha": "e225e84f6015a5c285f0649d0f49605554e0f36b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "e225e84f6015a5c285f0649d0f49605554e0f36b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "d427ef883ba6ef48f5a533ba4c517729bd081270"
+      },
+      "merged": {
+        "sha": "d427ef883ba6ef48f5a533ba4c517729bd081270",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/src/error.rs",
+      "status": "modified",
+      "base": {
+        "sha": "a3f90fc0b728d5ce9a345b0a05aaf2d68faa8d18",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "a3f90fc0b728d5ce9a345b0a05aaf2d68faa8d18",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "5a1adefecec566b3fabc81482db6282a62b8e050"
+      },
+      "merged": {
+        "sha": "5a1adefecec566b3fabc81482db6282a62b8e050",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/test/loader-policy.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "72eaf41eec847f173a5a05ac2d0339892620ad06"
+      },
+      "merged": {
+        "sha": "72eaf41eec847f173a5a05ac2d0339892620ad06",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/binding.rs",
+      "status": "modified",
+      "base": {
+        "sha": "c8aae86ce9dc6b3db1d866175f273b7d38b6a7e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "c8aae86ce9dc6b3db1d866175f273b7d38b6a7e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "e8ea90bac480363317ad4056e7ca4042ac193aa6"
+      },
+      "merged": {
+        "sha": "e8ea90bac480363317ad4056e7ca4042ac193aa6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/client/mod.rs",
+      "status": "modified",
+      "base": {
+        "sha": "e57e73706e93a06f3298729c053e6f5cf6a59bd2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "e57e73706e93a06f3298729c053e6f5cf6a59bd2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "9ed2c6aec12268ae92b2cea8a791ca9ecb3fb859"
+      },
+      "merged": {
+        "sha": "9ed2c6aec12268ae92b2cea8a791ca9ecb3fb859",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/client/start.rs",
+      "status": "modified",
+      "base": {
+        "sha": "e2183b63187db2578e60c44b24718d0771d1903b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "e2183b63187db2578e60c44b24718d0771d1903b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "dd3da922d0c3874c7464c7d7f24ee585dd45f283"
+      },
+      "merged": {
+        "sha": "dd3da922d0c3874c7464c7d7f24ee585dd45f283",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/client/tests/lookup.rs",
+      "status": "modified",
+      "base": {
+        "sha": "9e6a9c0c652feb940deb1573679129ece6008a46",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "9e6a9c0c652feb940deb1573679129ece6008a46",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "c37c44fbf8209a7bdee4f034820c0f7475ac6b53"
+      },
+      "merged": {
+        "sha": "c37c44fbf8209a7bdee4f034820c0f7475ac6b53",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader.rs",
+      "status": "modified",
+      "base": {
+        "sha": "e24b5810b2ad9fcb345decc39302ed641b3d7a6b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "e24b5810b2ad9fcb345decc39302ed641b3d7a6b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "28576511824b5f13e5c0d33bac5b055797cf01f6"
+      },
+      "merged": {
+        "sha": "28576511824b5f13e5c0d33bac5b055797cf01f6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader/cache.rs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "0a7ca6ac192b4714c048046bcbc38f3822b4e51f"
+      },
+      "merged": {
+        "sha": "0a7ca6ac192b4714c048046bcbc38f3822b4e51f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader/cache/tests.rs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "492015b36f5d4b5fdab32af938e24e48aacfc0f9"
+      },
+      "merged": {
+        "sha": "492015b36f5d4b5fdab32af938e24e48aacfc0f9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/common/os.rs",
+      "status": "modified",
+      "base": {
+        "sha": "efea0beb267e336b302ef53d357708d49f5b8ace",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "efea0beb267e336b302ef53d357708d49f5b8ace",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "dbfa35f36f6c2c5a7fe5ce8dcd11018b35def21d"
+      },
+      "merged": {
+        "sha": "dbfa35f36f6c2c5a7fe5ce8dcd11018b35def21d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/acceptance.md",
+      "status": "modified",
+      "base": {
+        "sha": "7bbbca24f87d379a7487fa1c3043d620e291aaad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "7bbbca24f87d379a7487fa1c3043d620e291aaad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "0297518d08581a09cebe63c0f0a2711daae511fe"
+      },
+      "merged": {
+        "sha": "0297518d08581a09cebe63c0f0a2711daae511fe",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/api-contract.md",
+      "status": "modified",
+      "base": {
+        "sha": "4c68957f4eef8ebd11f171cdd6123a65d50b5c5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "4c68957f4eef8ebd11f171cdd6123a65d50b5c5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "f3971caec2fe2703622c1860e734846e00c7da55"
+      },
+      "merged": {
+        "sha": "f3971caec2fe2703622c1860e734846e00c7da55",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/README.md",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "3f1fe65d4747dc4935b16457186ffc4409e0a1dd"
+      },
+      "merged": {
+        "sha": "3f1fe65d4747dc4935b16457186ffc4409e0a1dd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/node.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "03a96ad2ac1f570e32134dc8bcf8f14ec01d3412"
+      },
+      "merged": {
+        "sha": "03a96ad2ac1f570e32134dc8bcf8f14ec01d3412",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/provenance.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "14e0085ed1a01128557ad9cd8a941de8bec2eb07"
+      },
+      "merged": {
+        "sha": "14e0085ed1a01128557ad9cd8a941de8bec2eb07",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/receipt.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "e339838056d66ac67773f341e292dc0a095ecb6f"
+      },
+      "merged": {
+        "sha": "e339838056d66ac67773f341e292dc0a095ecb6f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/rust.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "8b5e277aa669dadcc1b86cc49c16acd30be9ccb6"
+      },
+      "merged": {
+        "sha": "8b5e277aa669dadcc1b86cc49c16acd30be9ccb6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/diagnostic/receipt.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "99f04905805a3ead28f28a6dd382e6613f203f10"
+      },
+      "merged": {
+        "sha": "99f04905805a3ead28f28a6dd382e6613f203f10",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/diagnostic/rust.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "e40cd989355e798fc00670057ebde7650c022795"
+      },
+      "merged": {
+        "sha": "e40cd989355e798fc00670057ebde7650c022795",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/node.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "0dae42be8df5f3e4e40d9b89b57cdb400cbea459"
+      },
+      "merged": {
+        "sha": "0dae42be8df5f3e4e40d9b89b57cdb400cbea459",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/provenance.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "d2dbc7863b31cb807a0c388c83691f85083466d6"
+      },
+      "merged": {
+        "sha": "d2dbc7863b31cb807a0c388c83691f85083466d6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/reader-cache-decision.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "fb123b8b30ce5e3e8c78e86d742f9c8e49a951d6"
+      },
+      "merged": {
+        "sha": "fb123b8b30ce5e3e8c78e86d742f9c8e49a951d6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/receipt.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "961cc3c8092197c36c167fb39e256936d6cfff6a"
+      },
+      "merged": {
+        "sha": "961cc3c8092197c36c167fb39e256936d6cfff6a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/rust.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "d561759e93b28ef88e4507477ecae6fda933473c"
+      },
+      "merged": {
+        "sha": "d561759e93b28ef88e4507477ecae6fda933473c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/gates/native-log-review.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "ca1a0bf4a8bbbfbcb1ceea3a4b6f7ea527d2cd63"
+      },
+      "merged": {
+        "sha": "ca1a0bf4a8bbbfbcb1ceea3a4b6f7ea527d2cd63",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/gates/release-log-review.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "6214a1231b4ef7b611b07aa2894c6a59deee176b"
+      },
+      "merged": {
+        "sha": "6214a1231b4ef7b611b07aa2894c6a59deee176b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/gates/workflows.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "ecc0ba1780b7181f9ed147760a151d9063f7ee4e"
+      },
+      "merged": {
+        "sha": "ecc0ba1780b7181f9ed147760a151d9063f7ee4e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/diagnostic/receipt.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "913eeb8c53fa49b1065967cb6565c5500fce279f"
+      },
+      "merged": {
+        "sha": "913eeb8c53fa49b1065967cb6565c5500fce279f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/diagnostic/rust.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "5d0875119c6d23e17239d1391a8b50bcf0abfe6c"
+      },
+      "merged": {
+        "sha": "5d0875119c6d23e17239d1391a8b50bcf0abfe6c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/node.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "41282b405239f6d2f200cf9f58326b0717224d3a"
+      },
+      "merged": {
+        "sha": "41282b405239f6d2f200cf9f58326b0717224d3a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/provenance.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "a6cf36a6ff4ee9434423162ee7b9b8bdafaebb50"
+      },
+      "merged": {
+        "sha": "a6cf36a6ff4ee9434423162ee7b9b8bdafaebb50",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/receipt.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "ea7e051aa603d2bb4f843215cc7e2aa0f8f90676"
+      },
+      "merged": {
+        "sha": "ea7e051aa603d2bb4f843215cc7e2aa0f8f90676",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/rust.stdout.jsonl",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "550e46c8e5c480c217f457daf81f66331c4775cf"
+      },
+      "merged": {
+        "sha": "550e46c8e5c480c217f457daf81f66331c4775cf",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/registry/provenance.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "0f505b73543e3afe060d61f3b7947b362e85820a"
+      },
+      "merged": {
+        "sha": "0f505b73543e3afe060d61f3b7947b362e85820a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/registry/receipt.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "f918a9c5cf3398c2025e29c219b004320d1278de"
+      },
+      "merged": {
+        "sha": "f918a9c5cf3398c2025e29c219b004320d1278de",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/build.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "dd82cdf731aa0c2cb1a7ba1d0e683b76a33262d2"
+      },
+      "merged": {
+        "sha": "dd82cdf731aa0c2cb1a7ba1d0e683b76a33262d2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/bun-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "34e6157a2fd637e7517c4700f6a45408436fc7c4"
+      },
+      "merged": {
+        "sha": "34e6157a2fd637e7517c4700f6a45408436fc7c4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/bun-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "23e690e4f1a3098d685c6c5ea0dee44d8e9c0ebb"
+      },
+      "merged": {
+        "sha": "23e690e4f1a3098d685c6c5ea0dee44d8e9c0ebb",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/deno-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "e87cdc349e319b2e4b6601aa64e11dc77a520f80"
+      },
+      "merged": {
+        "sha": "e87cdc349e319b2e4b6601aa64e11dc77a520f80",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/deno-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "39052ff34f1ae7cdb5a85cd7695e6f7f6769400e"
+      },
+      "merged": {
+        "sha": "39052ff34f1ae7cdb5a85cd7695e6f7f6769400e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/node-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "75ca721431e978f7a2f79e6b8c3bba50c3458262"
+      },
+      "merged": {
+        "sha": "75ca721431e978f7a2f79e6b8c3bba50c3458262",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/node-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "452637ba287509e11f3fda5bf6c6a88de0e43cf0"
+      },
+      "merged": {
+        "sha": "452637ba287509e11f3fda5bf6c6a88de0e43cf0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/build.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "df2a91792159bbdcb7e117917ce63a2d71b72376"
+      },
+      "merged": {
+        "sha": "df2a91792159bbdcb7e117917ce63a2d71b72376",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/bun-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "2eb8341a6d987d50967bfa63bf5d11b2fdbc5fb9"
+      },
+      "merged": {
+        "sha": "2eb8341a6d987d50967bfa63bf5d11b2fdbc5fb9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/bun-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "7f72d0a3f37e2fe3437fdb2136213481e331fb27"
+      },
+      "merged": {
+        "sha": "7f72d0a3f37e2fe3437fdb2136213481e331fb27",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/node-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "b73eb34eaea91850381da7944f14f604ec4b1299"
+      },
+      "merged": {
+        "sha": "b73eb34eaea91850381da7944f14f604ec4b1299",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/node-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "33193deddea2189131928a4929c6278b0b028853"
+      },
+      "merged": {
+        "sha": "33193deddea2189131928a4929c6278b0b028853",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/build.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "9fd9bbe172560643da7c819786bf90ae9b6c5ff0"
+      },
+      "merged": {
+        "sha": "9fd9bbe172560643da7c819786bf90ae9b6c5ff0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/bun-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "f1403f5639cda04f553964f2c6b5209a75c1e672"
+      },
+      "merged": {
+        "sha": "f1403f5639cda04f553964f2c6b5209a75c1e672",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/bun-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "80df48703930b7a20ef80eafa4f50b330184a405"
+      },
+      "merged": {
+        "sha": "80df48703930b7a20ef80eafa4f50b330184a405",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/deno-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "ba163eb682152d556cef65ab0c24e34f09574be4"
+      },
+      "merged": {
+        "sha": "ba163eb682152d556cef65ab0c24e34f09574be4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/deno-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "08c71a45795c403496b936a481be71c4e6e65bca"
+      },
+      "merged": {
+        "sha": "08c71a45795c403496b936a481be71c4e6e65bca",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/node-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "89db0f4855caa1fdbe2a646d47ddac228bcf9eb8"
+      },
+      "merged": {
+        "sha": "89db0f4855caa1fdbe2a646d47ddac228bcf9eb8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/node-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "88c41ce244bf1876d7b579ac8bde00b1c87f4925"
+      },
+      "merged": {
+        "sha": "88c41ce244bf1876d7b579ac8bde00b1c87f4925",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/build.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "9d3b3405633e970cb08bd65142d1565364e6ce33"
+      },
+      "merged": {
+        "sha": "9d3b3405633e970cb08bd65142d1565364e6ce33",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/bun-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "8c1e6c8110c9c86be2db22b1888d42900d33c6fa"
+      },
+      "merged": {
+        "sha": "8c1e6c8110c9c86be2db22b1888d42900d33c6fa",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/bun-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "1dda70996c66cb9e629c2b157fd5e493146aa268"
+      },
+      "merged": {
+        "sha": "1dda70996c66cb9e629c2b157fd5e493146aa268",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/node-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "342aeeea8b18354943079dd50f344b65125f1975"
+      },
+      "merged": {
+        "sha": "342aeeea8b18354943079dd50f344b65125f1975",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/node-sdk.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "77a2e99c52dc7be9127a2b58fd9ce525ed03994f"
+      },
+      "merged": {
+        "sha": "77a2e99c52dc7be9127a2b58fd9ce525ed03994f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "6a0e066b57e9c179d5c488a7bc976d98bf7b4af8"
+      },
+      "merged": {
+        "sha": "6a0e066b57e9c179d5c488a7bc976d98bf7b4af8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/build.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "9fd9bbe172560643da7c819786bf90ae9b6c5ff0"
+      },
+      "merged": {
+        "sha": "9fd9bbe172560643da7c819786bf90ae9b6c5ff0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/docs-node-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "89db0f4855caa1fdbe2a646d47ddac228bcf9eb8"
+      },
+      "merged": {
+        "sha": "89db0f4855caa1fdbe2a646d47ddac228bcf9eb8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/docs-service-envelope.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "312a1f1ef9d74a3ba86753ac8af7cf323b130958"
+      },
+      "merged": {
+        "sha": "312a1f1ef9d74a3ba86753ac8af7cf323b130958",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/docs.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "5797c1684e8da615a9478eed9a803d742b4802a9"
+      },
+      "merged": {
+        "sha": "5797c1684e8da615a9478eed9a803d742b4802a9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/provenance.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "1b1313a970381ce396418a12c984067a54e5b9df"
+      },
+      "merged": {
+        "sha": "1b1313a970381ce396418a12c984067a54e5b9df",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/service-node-k9.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "19d478be16899a08d47d21796dc7f8b90c7f9b84"
+      },
+      "merged": {
+        "sha": "19d478be16899a08d47d21796dc7f8b90c7f9b84",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/service.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "2f64156d65023fe25caa215d4f28c47c7b69206c"
+      },
+      "merged": {
+        "sha": "2f64156d65023fe25caa215d4f28c47c7b69206c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/session.json",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "f03f3bac1c9e35cb38152b3cd9524923007c858a"
+      },
+      "merged": {
+        "sha": "f03f3bac1c9e35cb38152b3cd9524923007c858a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/Cargo.lock",
+      "status": "modified",
+      "base": {
+        "sha": "43e1e75563e1a7c2375a70d0718129aaa3703b05",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "43e1e75563e1a7c2375a70d0718129aaa3703b05",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "8723919be140fef07c686e1c60048b35b71630ed"
+      },
+      "merged": {
+        "sha": "8723919be140fef07c686e1c60048b35b71630ed",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/README.md",
+      "status": "modified",
+      "base": {
+        "sha": "95ff3153f8f814158c75f272bb72a807160eeb27",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "95ff3153f8f814158c75f272bb72a807160eeb27",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "c763a8c65a766b11cba48f6e41f74a511c122b53"
+      },
+      "merged": {
+        "sha": "c763a8c65a766b11cba48f6e41f74a511c122b53",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/acceptance.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "0a55aa9c3a2daf380a153fac9d7d47260edb3c3a"
+      },
+      "merged": {
+        "sha": "0a55aa9c3a2daf380a153fac9d7d47260edb3c3a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/fixture.py",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "707041c7741d78029a7bf116529102efda994de6"
+      },
+      "merged": {
+        "sha": "707041c7741d78029a7bf116529102efda994de6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/identity.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "3ba61eb16fe69dc0580dcc7bb7b75a0d21a2f87d"
+      },
+      "merged": {
+        "sha": "3ba61eb16fe69dc0580dcc7bb7b75a0d21a2f87d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/worker-policy.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "10873b28fb25169af0fd5d3840648769ba7ca060"
+      },
+      "merged": {
+        "sha": "10873b28fb25169af0fd5d3840648769ba7ca060",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/node/arm.mjs",
+      "status": "modified",
+      "base": {
+        "sha": "8fc5cb2347d7439b407094b82b443036600d7010",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "8fc5cb2347d7439b407094b82b443036600d7010",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "91a30381c4581ebefb3257dbb99617c2d8955a5a"
+      },
+      "merged": {
+        "sha": "91a30381c4581ebefb3257dbb99617c2d8955a5a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/node/perf.mjs",
+      "status": "modified",
+      "base": {
+        "sha": "d81bbf7d0db7471cfbe6e4edf462c7439a7b5e9f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "d81bbf7d0db7471cfbe6e4edf462c7439a7b5e9f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "ff87845f782540aca56afcd75c5547ce9528fb03"
+      },
+      "merged": {
+        "sha": "ff87845f782540aca56afcd75c5547ce9528fb03",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/session-proof/support.py",
+      "status": "modified",
+      "base": {
+        "sha": "056942d62b53ceccefe90d14fe77f7c63fd46838",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "056942d62b53ceccefe90d14fe77f7c63fd46838",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "0e3f2f644c48bf65264c5c56d6461cf7207cdbf9"
+      },
+      "merged": {
+        "sha": "0e3f2f644c48bf65264c5c56d6461cf7207cdbf9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/session-proof/support_test.py",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "734bdac4aa1c51548de6e0e69e7d993d88a86ac9"
+      },
+      "merged": {
+        "sha": "734bdac4aa1c51548de6e0e69e7d993d88a86ac9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm.rs",
+      "status": "modified",
+      "base": {
+        "sha": "95fbee1aa1ca2ceed508a2ea4e03478187e0d905",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "95fbee1aa1ca2ceed508a2ea4e03478187e0d905",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "cbcc023070c2ba649b6a21ce1689a57e4ecb8dba"
+      },
+      "merged": {
+        "sha": "cbcc023070c2ba649b6a21ce1689a57e4ecb8dba",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/src/rust/perf.rs",
+      "status": "modified",
+      "base": {
+        "sha": "20fe0a5da1e8088f7c478fc8aaf0b2754342738f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "20fe0a5da1e8088f7c478fc8aaf0b2754342738f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "2610de2989ed7401c51e843de986a6c3ecb2c38b"
+      },
+      "merged": {
+        "sha": "2610de2989ed7401c51e843de986a6c3ecb2c38b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/ci.mjs",
+      "status": "modified",
+      "base": {
+        "sha": "79e956744dff695129070fe24e5e0a4a30a23211",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "79e956744dff695129070fe24e5e0a4a30a23211",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "8836df063694ecb759b7fce29cdf56808a5ec076"
+      },
+      "merged": {
+        "sha": "8836df063694ecb759b7fce29cdf56808a5ec076",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/file-size-guard.py",
+      "status": "modified",
+      "base": {
+        "sha": "5c1b41d44a73e0f3bf095efc2cb5d8850e9f604d",
+        "mode": "100755",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "5c1b41d44a73e0f3bf095efc2cb5d8850e9f604d",
+        "mode": "100755",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "d3f5f1b3f9b353bd50aaf0173152310c64ec59c2"
+      },
+      "merged": {
+        "sha": "d3f5f1b3f9b353bd50aaf0173152310c64ec59c2",
+        "mode": "100755",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/k4-ci.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "cc4922960c68f93c4a2c0d09aaf145d71d6a2170"
+      },
+      "merged": {
+        "sha": "cc4922960c68f93c4a2c0d09aaf145d71d6a2170",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/k4-ci.test.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "37376311ea40b005dfc41e705d7bb22b6016d9b2"
+      },
+      "merged": {
+        "sha": "37376311ea40b005dfc41e705d7bb22b6016d9b2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/k4-diagnose.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "09cbdc1fe611aa6c84c0fbb98326053f6905c172"
+      },
+      "merged": {
+        "sha": "09cbdc1fe611aa6c84c0fbb98326053f6905c172",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/readme-check/check.mjs",
+      "status": "modified",
+      "base": {
+        "sha": "aa839479c29ab604f4ccda6278c345e6300bfbaa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "aa839479c29ab604f4ccda6278c345e6300bfbaa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "a0cc53ff7b0d336670e0fc2aef64aeda22d32aea"
+      },
+      "merged": {
+        "sha": "a0cc53ff7b0d336670e0fc2aef64aeda22d32aea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/readme-check/service.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "3591b017cc2703a26cda8fa91be782a78150be3e"
+      },
+      "merged": {
+        "sha": "3591b017cc2703a26cda8fa91be782a78150be3e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/readme-check/service.test.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "72465386cb7127409458a23d19b1f1474b6ad130"
+      },
+      "merged": {
+        "sha": "72465386cb7127409458a23d19b1f1474b6ad130",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/registry-preflight.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "029d06fcecd48b67340369b3b7735286c2ec7f5d"
+      },
+      "merged": {
+        "sha": "029d06fcecd48b67340369b3b7735286c2ec7f5d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/sdk-ci.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "6e4056c315d6ad23a590965bb3ab9bbf6ce53136"
+      },
+      "merged": {
+        "sha": "6e4056c315d6ad23a590965bb3ab9bbf6ce53136",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/service-ci.mjs",
+      "status": "modified",
+      "base": {
+        "sha": "b55eaa58b5eb11b73c2673b87e0de0c474a9ce9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "b55eaa58b5eb11b73c2673b87e0de0c474a9ce9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "557f242e3d61c4cea9aee2e54a850941c9ba4a75"
+      },
+      "merged": {
+        "sha": "557f242e3d61c4cea9aee2e54a850941c9ba4a75",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/service-docs-ci.mjs",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "590ccd537f0c5b975b0af69c5cc75fd4fba0ba75"
+      },
+      "merged": {
+        "sha": "590ccd537f0c5b975b0af69c5cc75fd4fba0ba75",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/skill-check/foreign.txt",
+      "status": "modified",
+      "base": {
+        "sha": "32b39c797414add5e90a45986319d35b4cddd28d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "32b39c797414add5e90a45986319d35b4cddd28d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "8298d1d59813b896b9be76afdf9d90b13db42fd5"
+      },
+      "merged": {
+        "sha": "8298d1d59813b896b9be76afdf9d90b13db42fd5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/skills/omni-release/SKILL.md",
+      "status": "modified",
+      "base": {
+        "sha": "f7e39c191cf939b581ecea8aee75a784b512e7cd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "f7e39c191cf939b581ecea8aee75a784b512e7cd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "32ca7932f392576f66165a0d8bac43410a6d55ea"
+      },
+      "merged": {
+        "sha": "32ca7932f392576f66165a0d8bac43410a6d55ea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/skills/omni-release/references/mirror.md",
+      "status": "modified",
+      "base": {
+        "sha": "a523ceb67aba1d1ae8d60994273f770c2fef593f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "a523ceb67aba1d1ae8d60994273f770c2fef593f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "c392d4a3a55065550c8e7149b01609c7cf174fce"
+      },
+      "merged": {
+        "sha": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/test-browser/lean-native-product.test.ts",
+      "status": "modified",
+      "base": {
+        "sha": "5f641c2bc44e0d5ca2df4df3573c54fcf3977577",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "5f641c2bc44e0d5ca2df4df3573c54fcf3977577",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "5966e2a7177753c3be406d2de884bde07f172977"
+      },
+      "merged": {
+        "sha": "5966e2a7177753c3be406d2de884bde07f172977",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/package.json",
+      "status": "modified",
+      "base": {
+        "sha": "8bd5630bb75d2d386ac62e330cc6da1ec083974e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "6a4e0716db46abc31b8479d6518084193b122ebe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "6026486f67edf6c96f3b66fd2e1c9c52e4715482"
+      },
+      "merged": {
+        "sha": "c54948851f2d2faa9637252a90dac376d42b10d3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool-output-store.ts",
+      "status": "modified",
+      "base": {
+        "sha": "605a99e72e0482a998e2521a26f025589f81da68",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "605a99e72e0482a998e2521a26f025589f81da68",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "3f0d500388c57fa4f091d9cc2fb6f0b22fe78681"
+      },
+      "merged": {
+        "sha": "3f0d500388c57fa4f091d9cc2fb6f0b22fe78681",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool-safety-output.ts",
+      "status": "modified",
+      "base": {
+        "sha": "d66f78155c9050974fe3094dfd21889f65507ade",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "d66f78155c9050974fe3094dfd21889f65507ade",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "4f5b53939e9bcc621260e8025ad71cdd79dbdf91"
+      },
+      "merged": {
+        "sha": "4f5b53939e9bcc621260e8025ad71cdd79dbdf91",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/file-reads.ts",
+      "status": "modified",
+      "base": {
+        "sha": "97217e88f3f726e4df2a7ac3efde57af3a0b4d41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "97217e88f3f726e4df2a7ac3efde57af3a0b4d41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "1d95fe519988bfaa31afbcc329d78d37346e7ba5"
+      },
+      "merged": {
+        "sha": "1d95fe519988bfaa31afbcc329d78d37346e7ba5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read-evidence.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "5524d3114a2869b752ccf3c925d8a42a6f4f5407"
+      },
+      "merged": {
+        "sha": "5524d3114a2869b752ccf3c925d8a42a6f4f5407",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read-filesystem.ts",
+      "status": "modified",
+      "base": {
+        "sha": "651e3b5f8852ed7a135763e0a32a12c897ef2da7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "651e3b5f8852ed7a135763e0a32a12c897ef2da7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "dba766155fa70f90ac871e54626404287b00fd60"
+      },
+      "merged": {
+        "sha": "dba766155fa70f90ac871e54626404287b00fd60",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read-references.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "c8b9e6c1cfe8feaf2a484bf614719e4b85fdd598"
+      },
+      "merged": {
+        "sha": "c8b9e6c1cfe8feaf2a484bf614719e4b85fdd598",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read.ts",
+      "status": "modified",
+      "base": {
+        "sha": "9c89a848777532c0d65652984359621937c38157",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "9c89a848777532c0d65652984359621937c38157",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "f3e949dfd56c72057adbdaf544f5df1990148c4e"
+      },
+      "merged": {
+        "sha": "f3e949dfd56c72057adbdaf544f5df1990148c4e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/registry.ts",
+      "status": "modified",
+      "base": {
+        "sha": "b0c6149ee3474b369d7e5ffd13a1941789292ee1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "b0c6149ee3474b369d7e5ffd13a1941789292ee1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "114c78c674792cfca6ce06ddc3528015afc9f19a"
+      },
+      "merged": {
+        "sha": "114c78c674792cfca6ce06ddc3528015afc9f19a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/text-projection.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "0148b002616e8351263238d9be4f04344314c7c6"
+      },
+      "merged": {
+        "sha": "0148b002616e8351263238d9be4f04344314c7c6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/lean-processor.test.ts",
+      "status": "modified",
+      "base": {
+        "sha": "d62d64aacdc61a31da1a982709a3aff0c6e86ac2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "d62d64aacdc61a31da1a982709a3aff0c6e86ac2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "7c5710a01e4cdcbbc9d5337e526cb07785eb037d"
+      },
+      "merged": {
+        "sha": "7c5710a01e4cdcbbc9d5337e526cb07785eb037d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-acquisition.test.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "74651a0ebcbf0c09e5badc1823ceb32288f28554"
+      },
+      "merged": {
+        "sha": "74651a0ebcbf0c09e5badc1823ceb32288f28554",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-filesystem.test.ts",
+      "status": "modified",
+      "base": {
+        "sha": "19eaee09d328a51c8c2f632a1816a0e2ddd57998",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "19eaee09d328a51c8c2f632a1816a0e2ddd57998",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "d70600de9201b73aba54c086f3febbcdb07b7f0f"
+      },
+      "merged": {
+        "sha": "d70600de9201b73aba54c086f3febbcdb07b7f0f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-observation.test.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "b98469c641662fea840fd435d900d4dd21757cf3"
+      },
+      "merged": {
+        "sha": "b98469c641662fea840fd435d900d4dd21757cf3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-output.test.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "a016141c508add2973bbb009d7bb70a0b68016a7"
+      },
+      "merged": {
+        "sha": "a016141c508add2973bbb009d7bb70a0b68016a7",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-reference-store.test.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "5a825e6a5b57e206994c2eeb7d0373631bc3d0a5"
+      },
+      "merged": {
+        "sha": "5a825e6a5b57e206994c2eeb7d0373631bc3d0a5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-references.test.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "bac55d0e9fe3c88d9fb1e1b2055b1c90e5c0bebe"
+      },
+      "merged": {
+        "sha": "bac55d0e9fe3c88d9fb1e1b2055b1c90e5c0bebe",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read.test.ts",
+      "status": "modified",
+      "base": {
+        "sha": "23ec25d8a4eb496cfc7e6372e72c9428c41c7b97",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "23ec25d8a4eb496cfc7e6372e72c9428c41c7b97",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "c96bdc796077f1065a65fb92ab244070c91710a3"
+      },
+      "merged": {
+        "sha": "c96bdc796077f1065a65fb92ab244070c91710a3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-text-projection.test.ts",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "f042d55c78fd36ca82d29776a45a5e283f2abf0b"
+      },
+      "merged": {
+        "sha": "f042d55c78fd36ca82d29776a45a5e283f2abf0b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/vendor/README.md",
+      "status": "modified",
+      "base": {
+        "sha": "0d5629d9063d8433dff3cc4ce758065b08b18d6c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "0d5629d9063d8433dff3cc4ce758065b08b18d6c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "ee3e8515694a7a5588f7aed14ce39096a186b410"
+      },
+      "merged": {
+        "sha": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz",
+      "status": "removed",
+      "base": {
+        "sha": "c99bdff6e67c7d83af88d51a8ebf15e89548ba13",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "c99bdff6e67c7d83af88d51a8ebf15e89548ba13",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": null
+      },
+      "merged": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      }
+    },
+    {
+      "path": "packages/core/vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
+      "status": "added",
+      "base": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "atlas": {
+        "sha": null,
+        "mode": null,
+        "type": null
+      },
+      "dev": {
+        "sha": "034bf2b76923a86dbb55dbeb67fc59c00598c9e5"
+      },
+      "merged": {
+        "sha": "034bf2b76923a86dbb55dbeb67fc59c00598c9e5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/schema/src/lean-engine.ts",
+      "status": "modified",
+      "base": {
+        "sha": "40cc3d51d1eef3d2f0980ae612503ce577b24ac5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "40cc3d51d1eef3d2f0980ae612503ce577b24ac5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "96a38c7cf2b44642ab4495cca7fc6850055fc3ab"
+      },
+      "merged": {
+        "sha": "96a38c7cf2b44642ab4495cca7fc6850055fc3ab",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/schema/test/lean-items.test.ts",
+      "status": "modified",
+      "base": {
+        "sha": "3db58713c70af86bdfd4399226869f887e1f48f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "atlas": {
+        "sha": "3db58713c70af86bdfd4399226869f887e1f48f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "dev": {
+        "sha": "3760fae7f58aa8f393af9a2d81077f371ea6453a"
+      },
+      "merged": {
+        "sha": "3760fae7f58aa8f393af9a2d81077f371ea6453a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "completeAtlasToCompositionDelta": [
+    {
+      "path": ".github/workflows/omni-mirror.yml",
+      "from": {
+        "sha": "b224f2ff544394bf914495b7efcfd27a7869af3e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "a5f49902f668f8722b56b695687bfcc6eba34e78",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": ".github/workflows/omni-release-linux.yml",
+      "from": null,
+      "to": {
+        "sha": "c141a8e00327b19e2084fd824481af4186c321d4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/cli/README.md",
+      "from": {
+        "sha": "c9b0a4860f390a2608d246a9381a2d8f27fd683a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "d82cfe34ddabc380656c55075ec3548935037d2b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/cli/script/lean-notices.ts",
+      "from": {
+        "sha": "a477d253f14d7138d76a1fde541e2b640ebfb140",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "ce57d9d54472aa1a88c5363a449b8dee3fb4b32a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "bun.lock",
+      "from": {
+        "sha": "58ae871db6410d49c4daa4209fa5d975b47c039e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "332b43acfdf827350e522d3ac273a2b7e7c6c492",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/guides/omni-standalone.md",
+      "from": {
+        "sha": "fd8ee882b59af376e0cbd223b95c7a0a9fb2c71c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "dab40e2610985308305a0a00dd87a5e457f6f667",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/guides/tools.md",
+      "from": {
+        "sha": "e40776968854a618b55252a8a547648a0131d4c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "e3775a33a2fb0b12f7b4499a4a89f54082256ee5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/README.md",
+      "from": null,
+      "to": {
+        "sha": "cb7c85d17a2cbb3f24eaa26419ba623c32c0db6c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/design.md",
+      "from": null,
+      "to": {
+        "sha": "f1e474cbd922c6f738ef4a26ddd6ee2ab3939c8d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/model-evaluation.md",
+      "from": null,
+      "to": {
+        "sha": "2441a0d2186a1acf0671ddf366d06a757f7e9de4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/review.md",
+      "from": null,
+      "to": {
+        "sha": "69033d9a7cdeec405c05bbc0f32cd5f5a97e9e82",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/work-packages.md",
+      "from": null,
+      "to": {
+        "sha": "39332de81688c395cbf2911301dd3d14498c1c61",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/wp01-evidence.md",
+      "from": null,
+      "to": {
+        "sha": "bea570bb49a4a74b882c4d7ad0b8f2105203369d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/read/wp02-evidence.md",
+      "from": null,
+      "to": {
+        "sha": "ccc2bc058e4ac22f1fcb4720bccaa89c20f903b4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/specs/standalone/omni.md",
+      "from": {
+        "sha": "da973ef4dd24dda4ac583c5d4a56041cbb3cadca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "6795fe62c712164f9b940c6990ada59ae869314b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/.github/workflows/ci.yml",
+      "from": {
+        "sha": "bf3f2d38a3eeb79bd3d48990e8ed87b4e2745662",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "a0b04d43ddf7b88e66f63aa3d8d8c7803e739e7a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/.github/workflows/release.yml",
+      "from": {
+        "sha": "edbfb28f9f152247e35e9650b37b2fa4172aef88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "dab5739023efe55ed33468871d43fdbeb57392ac",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/AGENTS.md",
+      "from": {
+        "sha": "81348044513778d30da447ff17f510d55d818541",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "8b67fc76052b5f373145916887f298d456ee06cd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/CHANGELOG.md",
+      "from": null,
+      "to": {
+        "sha": "cb571a9573256014f6b42677a76af80e91413bf6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/GUARANTEES.md",
+      "from": {
+        "sha": "f51a3796266b532865e59e1b1f8147ff2ff23573",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "f9578f4b4d37c4bdb93a9877af7d298c1b4cf6a7",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/HANDOFF.md",
+      "from": {
+        "sha": "99832d7179bbc66139680336b53383288f71d9ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "3307d41cdad4ce32877aaef99dccc2795e17c8ea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/PLAN.md",
+      "from": {
+        "sha": "9437615933a95744bad519d7f7232bcd2abfb886",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "1afedde9238ea6c5d5eb4a7b5936ac921c841cdc",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/README.md",
+      "from": {
+        "sha": "c4d36fe28cdc61f73c50bea5cfa3dbed43374671",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "6b579342326eb931b9145b84c032031615d793b8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/RELEASING.md",
+      "from": null,
+      "to": {
+        "sha": "b919829d393d2b59022ccec2a8e9b3eb139e68f5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/README.md",
+      "from": {
+        "sha": "6218737cc76444b1c4f494b1abe95af1804b0d79",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "8efb4f621ecd4f7a4b9588a9295ecd3d8fdc9c28",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/index.js",
+      "from": {
+        "sha": "1a6fb6d9ae3711c02eeaae38e9eee4e26c7f6530",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "7ffb6868bed4ec1e86fb0a0541863b30a6046ded",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/npm/README.md",
+      "from": {
+        "sha": "bda1ed6b39b01b2ff79a7e8e9ea5d4030f4b62cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "b07462bb2a1dfdcc0a4ef7fb907b24317ecf29ff",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/npm/verify.mjs",
+      "from": {
+        "sha": "e225e84f6015a5c285f0649d0f49605554e0f36b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "d427ef883ba6ef48f5a533ba4c517729bd081270",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/src/error.rs",
+      "from": {
+        "sha": "a3f90fc0b728d5ce9a345b0a05aaf2d68faa8d18",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "5a1adefecec566b3fabc81482db6282a62b8e050",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/bindings/node/test/loader-policy.mjs",
+      "from": null,
+      "to": {
+        "sha": "72eaf41eec847f173a5a05ac2d0339892620ad06",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/binding.rs",
+      "from": {
+        "sha": "c8aae86ce9dc6b3db1d866175f273b7d38b6a7e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "e8ea90bac480363317ad4056e7ca4042ac193aa6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/client/mod.rs",
+      "from": {
+        "sha": "e57e73706e93a06f3298729c053e6f5cf6a59bd2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "9ed2c6aec12268ae92b2cea8a791ca9ecb3fb859",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/client/start.rs",
+      "from": {
+        "sha": "e2183b63187db2578e60c44b24718d0771d1903b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "dd3da922d0c3874c7464c7d7f24ee585dd45f283",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/client/tests/lookup.rs",
+      "from": {
+        "sha": "9e6a9c0c652feb940deb1573679129ece6008a46",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "c37c44fbf8209a7bdee4f034820c0f7475ac6b53",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader/cache/tests.rs",
+      "from": null,
+      "to": {
+        "sha": "492015b36f5d4b5fdab32af938e24e48aacfc0f9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader/cache.rs",
+      "from": null,
+      "to": {
+        "sha": "0a7ca6ac192b4714c048046bcbc38f3822b4e51f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader.rs",
+      "from": {
+        "sha": "e24b5810b2ad9fcb345decc39302ed641b3d7a6b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "28576511824b5f13e5c0d33bac5b055797cf01f6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/common/os.rs",
+      "from": {
+        "sha": "efea0beb267e336b302ef53d357708d49f5b8ace",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "dbfa35f36f6c2c5a7fe5ce8dcd11018b35def21d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/acceptance.md",
+      "from": {
+        "sha": "7bbbca24f87d379a7487fa1c3043d620e291aaad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "0297518d08581a09cebe63c0f0a2711daae511fe",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/api-contract.md",
+      "from": {
+        "sha": "4c68957f4eef8ebd11f171cdd6123a65d50b5c5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "f3971caec2fe2703622c1860e734846e00c7da55",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/README.md",
+      "from": null,
+      "to": {
+        "sha": "3f1fe65d4747dc4935b16457186ffc4409e0a1dd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/node.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "03a96ad2ac1f570e32134dc8bcf8f14ec01d3412",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/provenance.json",
+      "from": null,
+      "to": {
+        "sha": "14e0085ed1a01128557ad9cd8a941de8bec2eb07",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/receipt.json",
+      "from": null,
+      "to": {
+        "sha": "e339838056d66ac67773f341e292dc0a095ecb6f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/7e90f844-k4/rust.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "8b5e277aa669dadcc1b86cc49c16acd30be9ccb6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/diagnostic/receipt.json",
+      "from": null,
+      "to": {
+        "sha": "99f04905805a3ead28f28a6dd382e6613f203f10",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/diagnostic/rust.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "e40cd989355e798fc00670057ebde7650c022795",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/node.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "0dae42be8df5f3e4e40d9b89b57cdb400cbea459",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/provenance.json",
+      "from": null,
+      "to": {
+        "sha": "d2dbc7863b31cb807a0c388c83691f85083466d6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/reader-cache-decision.json",
+      "from": null,
+      "to": {
+        "sha": "fb123b8b30ce5e3e8c78e86d742f9c8e49a951d6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/receipt.json",
+      "from": null,
+      "to": {
+        "sha": "961cc3c8092197c36c167fb39e256936d6cfff6a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/attempts/bdadcdcf-k4/rust.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "d561759e93b28ef88e4507477ecae6fda933473c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/gates/native-log-review.json",
+      "from": null,
+      "to": {
+        "sha": "ca1a0bf4a8bbbfbcb1ceea3a4b6f7ea527d2cd63",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/gates/release-log-review.json",
+      "from": null,
+      "to": {
+        "sha": "6214a1231b4ef7b611b07aa2894c6a59deee176b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/gates/workflows.json",
+      "from": null,
+      "to": {
+        "sha": "ecc0ba1780b7181f9ed147760a151d9063f7ee4e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/diagnostic/receipt.json",
+      "from": null,
+      "to": {
+        "sha": "913eeb8c53fa49b1065967cb6565c5500fce279f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/diagnostic/rust.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "5d0875119c6d23e17239d1391a8b50bcf0abfe6c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/node.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "41282b405239f6d2f200cf9f58326b0717224d3a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/provenance.json",
+      "from": null,
+      "to": {
+        "sha": "a6cf36a6ff4ee9434423162ee7b9b8bdafaebb50",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/receipt.json",
+      "from": null,
+      "to": {
+        "sha": "ea7e051aa603d2bb4f843215cc7e2aa0f8f90676",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/k4/rust.stdout.jsonl",
+      "from": null,
+      "to": {
+        "sha": "550e46c8e5c480c217f457daf81f66331c4775cf",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/registry/provenance.json",
+      "from": null,
+      "to": {
+        "sha": "0f505b73543e3afe060d61f3b7947b362e85820a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/registry/receipt.json",
+      "from": null,
+      "to": {
+        "sha": "f918a9c5cf3398c2025e29c219b004320d1278de",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/build.json",
+      "from": null,
+      "to": {
+        "sha": "dd82cdf731aa0c2cb1a7ba1d0e683b76a33262d2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/bun-k9.json",
+      "from": null,
+      "to": {
+        "sha": "34e6157a2fd637e7517c4700f6a45408436fc7c4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/bun-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "23e690e4f1a3098d685c6c5ea0dee44d8e9c0ebb",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/deno-k9.json",
+      "from": null,
+      "to": {
+        "sha": "e87cdc349e319b2e4b6601aa64e11dc77a520f80",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/deno-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "39052ff34f1ae7cdb5a85cd7695e6f7f6769400e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/node-k9.json",
+      "from": null,
+      "to": {
+        "sha": "75ca721431e978f7a2f79e6b8c3bba50c3458262",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-gnu/node-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "452637ba287509e11f3fda5bf6c6a88de0e43cf0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/build.json",
+      "from": null,
+      "to": {
+        "sha": "df2a91792159bbdcb7e117917ce63a2d71b72376",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/bun-k9.json",
+      "from": null,
+      "to": {
+        "sha": "2eb8341a6d987d50967bfa63bf5d11b2fdbc5fb9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/bun-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "7f72d0a3f37e2fe3437fdb2136213481e331fb27",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/node-k9.json",
+      "from": null,
+      "to": {
+        "sha": "b73eb34eaea91850381da7944f14f604ec4b1299",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-arm64-musl/node-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "33193deddea2189131928a4929c6278b0b028853",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/build.json",
+      "from": null,
+      "to": {
+        "sha": "9fd9bbe172560643da7c819786bf90ae9b6c5ff0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/bun-k9.json",
+      "from": null,
+      "to": {
+        "sha": "f1403f5639cda04f553964f2c6b5209a75c1e672",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/bun-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "80df48703930b7a20ef80eafa4f50b330184a405",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/deno-k9.json",
+      "from": null,
+      "to": {
+        "sha": "ba163eb682152d556cef65ab0c24e34f09574be4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/deno-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "08c71a45795c403496b936a481be71c4e6e65bca",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/node-k9.json",
+      "from": null,
+      "to": {
+        "sha": "89db0f4855caa1fdbe2a646d47ddac228bcf9eb8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-gnu/node-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "88c41ce244bf1876d7b579ac8bde00b1c87f4925",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/build.json",
+      "from": null,
+      "to": {
+        "sha": "9d3b3405633e970cb08bd65142d1565364e6ce33",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/bun-k9.json",
+      "from": null,
+      "to": {
+        "sha": "8c1e6c8110c9c86be2db22b1888d42900d33c6fa",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/bun-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "1dda70996c66cb9e629c2b157fd5e493146aa268",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/node-k9.json",
+      "from": null,
+      "to": {
+        "sha": "342aeeea8b18354943079dd50f344b65125f1975",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/linux-x64-musl/node-sdk.json",
+      "from": null,
+      "to": {
+        "sha": "77a2e99c52dc7be9127a2b58fd9ce525ed03994f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json",
+      "from": null,
+      "to": {
+        "sha": "6a0e066b57e9c179d5c488a7bc976d98bf7b4af8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/build.json",
+      "from": null,
+      "to": {
+        "sha": "9fd9bbe172560643da7c819786bf90ae9b6c5ff0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/docs-node-k9.json",
+      "from": null,
+      "to": {
+        "sha": "89db0f4855caa1fdbe2a646d47ddac228bcf9eb8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/docs-service-envelope.json",
+      "from": null,
+      "to": {
+        "sha": "312a1f1ef9d74a3ba86753ac8af7cf323b130958",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/docs.json",
+      "from": null,
+      "to": {
+        "sha": "5797c1684e8da615a9478eed9a803d742b4802a9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/provenance.json",
+      "from": null,
+      "to": {
+        "sha": "1b1313a970381ce396418a12c984067a54e5b9df",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/service-node-k9.json",
+      "from": null,
+      "to": {
+        "sha": "19d478be16899a08d47d21796dc7f8b90c7f9b84",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/service.json",
+      "from": null,
+      "to": {
+        "sha": "2f64156d65023fe25caa215d4f28c47c7b69206c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/service/session.json",
+      "from": null,
+      "to": {
+        "sha": "f03f3bac1c9e35cb38152b3cd9524923007c858a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/Cargo.lock",
+      "from": {
+        "sha": "43e1e75563e1a7c2375a70d0718129aaa3703b05",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "8723919be140fef07c686e1c60048b35b71630ed",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/README.md",
+      "from": {
+        "sha": "95ff3153f8f814158c75f272bb72a807160eeb27",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "c763a8c65a766b11cba48f6e41f74a511c122b53",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/acceptance.mjs",
+      "from": null,
+      "to": {
+        "sha": "0a55aa9c3a2daf380a153fac9d7d47260edb3c3a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/fixture.py",
+      "from": null,
+      "to": {
+        "sha": "707041c7741d78029a7bf116529102efda994de6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/identity.mjs",
+      "from": null,
+      "to": {
+        "sha": "3ba61eb16fe69dc0580dcc7bb7b75a0d21a2f87d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/installed-sdk/worker-policy.mjs",
+      "from": null,
+      "to": {
+        "sha": "10873b28fb25169af0fd5d3840648769ba7ca060",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/node/arm.mjs",
+      "from": {
+        "sha": "8fc5cb2347d7439b407094b82b443036600d7010",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "91a30381c4581ebefb3257dbb99617c2d8955a5a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/node/perf.mjs",
+      "from": {
+        "sha": "d81bbf7d0db7471cfbe6e4edf462c7439a7b5e9f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "ff87845f782540aca56afcd75c5547ce9528fb03",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/session-proof/support.py",
+      "from": {
+        "sha": "056942d62b53ceccefe90d14fe77f7c63fd46838",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "0e3f2f644c48bf65264c5c56d6461cf7207cdbf9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/session-proof/support_test.py",
+      "from": null,
+      "to": {
+        "sha": "734bdac4aa1c51548de6e0e69e7d993d88a86ac9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/src/rust/arm.rs",
+      "from": {
+        "sha": "95fbee1aa1ca2ceed508a2ea4e03478187e0d905",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "cbcc023070c2ba649b6a21ce1689a57e4ecb8dba",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/qa/src/rust/perf.rs",
+      "from": {
+        "sha": "20fe0a5da1e8088f7c478fc8aaf0b2754342738f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "2610de2989ed7401c51e843de986a6c3ecb2c38b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/ci.mjs",
+      "from": {
+        "sha": "79e956744dff695129070fe24e5e0a4a30a23211",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "8836df063694ecb759b7fce29cdf56808a5ec076",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/file-size-guard.py",
+      "from": {
+        "sha": "5c1b41d44a73e0f3bf095efc2cb5d8850e9f604d",
+        "mode": "100755",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "d3f5f1b3f9b353bd50aaf0173152310c64ec59c2",
+        "mode": "100755",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/k4-ci.mjs",
+      "from": null,
+      "to": {
+        "sha": "cc4922960c68f93c4a2c0d09aaf145d71d6a2170",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/k4-ci.test.mjs",
+      "from": null,
+      "to": {
+        "sha": "37376311ea40b005dfc41e705d7bb22b6016d9b2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/k4-diagnose.mjs",
+      "from": null,
+      "to": {
+        "sha": "09cbdc1fe611aa6c84c0fbb98326053f6905c172",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/readme-check/check.mjs",
+      "from": {
+        "sha": "aa839479c29ab604f4ccda6278c345e6300bfbaa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "a0cc53ff7b0d336670e0fc2aef64aeda22d32aea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/readme-check/service.mjs",
+      "from": null,
+      "to": {
+        "sha": "3591b017cc2703a26cda8fa91be782a78150be3e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/readme-check/service.test.mjs",
+      "from": null,
+      "to": {
+        "sha": "72465386cb7127409458a23d19b1f1474b6ad130",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/registry-preflight.mjs",
+      "from": null,
+      "to": {
+        "sha": "029d06fcecd48b67340369b3b7735286c2ec7f5d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/sdk-ci.mjs",
+      "from": null,
+      "to": {
+        "sha": "6e4056c315d6ad23a590965bb3ab9bbf6ce53136",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/service-ci.mjs",
+      "from": {
+        "sha": "b55eaa58b5eb11b73c2673b87e0de0c474a9ce9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "557f242e3d61c4cea9aee2e54a850941c9ba4a75",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/service-docs-ci.mjs",
+      "from": null,
+      "to": {
+        "sha": "590ccd537f0c5b975b0af69c5cc75fd4fba0ba75",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/scripts/skill-check/foreign.txt",
+      "from": {
+        "sha": "32b39c797414add5e90a45986319d35b4cddd28d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "8298d1d59813b896b9be76afdf9d90b13db42fd5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/skills/omni-release/SKILL.md",
+      "from": {
+        "sha": "f7e39c191cf939b581ecea8aee75a784b512e7cd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "32ca7932f392576f66165a0d8bac43410a6d55ea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "native/omni/skills/omni-release/references/mirror.md",
+      "from": {
+        "sha": "a523ceb67aba1d1ae8d60994273f770c2fef593f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/test-browser/lean-native-product.test.ts",
+      "from": {
+        "sha": "5f641c2bc44e0d5ca2df4df3573c54fcf3977577",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "5966e2a7177753c3be406d2de884bde07f172977",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/package.json",
+      "from": {
+        "sha": "6a4e0716db46abc31b8479d6518084193b122ebe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "c54948851f2d2faa9637252a90dac376d42b10d3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/file-reads.ts",
+      "from": {
+        "sha": "97217e88f3f726e4df2a7ac3efde57af3a0b4d41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "1d95fe519988bfaa31afbcc329d78d37346e7ba5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read-evidence.ts",
+      "from": null,
+      "to": {
+        "sha": "5524d3114a2869b752ccf3c925d8a42a6f4f5407",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read-filesystem.ts",
+      "from": {
+        "sha": "651e3b5f8852ed7a135763e0a32a12c897ef2da7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "dba766155fa70f90ac871e54626404287b00fd60",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read-references.ts",
+      "from": null,
+      "to": {
+        "sha": "c8b9e6c1cfe8feaf2a484bf614719e4b85fdd598",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/read.ts",
+      "from": {
+        "sha": "9c89a848777532c0d65652984359621937c38157",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "f3e949dfd56c72057adbdaf544f5df1990148c4e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/registry.ts",
+      "from": {
+        "sha": "b0c6149ee3474b369d7e5ffd13a1941789292ee1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "114c78c674792cfca6ce06ddc3528015afc9f19a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool/text-projection.ts",
+      "from": null,
+      "to": {
+        "sha": "0148b002616e8351263238d9be4f04344314c7c6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool-output-store.ts",
+      "from": {
+        "sha": "605a99e72e0482a998e2521a26f025589f81da68",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "3f0d500388c57fa4f091d9cc2fb6f0b22fe78681",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/src/tool-safety-output.ts",
+      "from": {
+        "sha": "d66f78155c9050974fe3094dfd21889f65507ade",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "4f5b53939e9bcc621260e8025ad71cdd79dbdf91",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/lean-processor.test.ts",
+      "from": {
+        "sha": "d62d64aacdc61a31da1a982709a3aff0c6e86ac2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "7c5710a01e4cdcbbc9d5337e526cb07785eb037d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-acquisition.test.ts",
+      "from": null,
+      "to": {
+        "sha": "74651a0ebcbf0c09e5badc1823ceb32288f28554",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-filesystem.test.ts",
+      "from": {
+        "sha": "19eaee09d328a51c8c2f632a1816a0e2ddd57998",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "d70600de9201b73aba54c086f3febbcdb07b7f0f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-observation.test.ts",
+      "from": null,
+      "to": {
+        "sha": "b98469c641662fea840fd435d900d4dd21757cf3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-output.test.ts",
+      "from": null,
+      "to": {
+        "sha": "a016141c508add2973bbb009d7bb70a0b68016a7",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-reference-store.test.ts",
+      "from": null,
+      "to": {
+        "sha": "5a825e6a5b57e206994c2eeb7d0373631bc3d0a5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read-references.test.ts",
+      "from": null,
+      "to": {
+        "sha": "bac55d0e9fe3c88d9fb1e1b2055b1c90e5c0bebe",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-read.test.ts",
+      "from": {
+        "sha": "23ec25d8a4eb496cfc7e6372e72c9428c41c7b97",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "c96bdc796077f1065a65fb92ab244070c91710a3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/test/tool-text-projection.test.ts",
+      "from": null,
+      "to": {
+        "sha": "f042d55c78fd36ca82d29776a45a5e283f2abf0b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/vendor/README.md",
+      "from": {
+        "sha": "0d5629d9063d8433dff3cc4ce758065b08b18d6c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/core/vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz",
+      "from": {
+        "sha": "c99bdff6e67c7d83af88d51a8ebf15e89548ba13",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": null
+    },
+    {
+      "path": "packages/core/vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
+      "from": null,
+      "to": {
+        "sha": "034bf2b76923a86dbb55dbeb67fc59c00598c9e5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/schema/src/lean-engine.ts",
+      "from": {
+        "sha": "40cc3d51d1eef3d2f0980ae612503ce577b24ac5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "96a38c7cf2b44642ab4495cca7fc6850055fc3ab",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/schema/test/lean-items.test.ts",
+      "from": {
+        "sha": "3db58713c70af86bdfd4399226869f887e1f48f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "to": {
+        "sha": "3760fae7f58aa8f393af9a2d81077f371ea6453a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "recommendedGates": [
+    {
+      "gate": "Linux frozen install",
+      "reason": "Merged core package and lock pin Lean 0.6.0 while preserving Atlas additions.",
+      "reuse": "Use the mandatory setup of the scoped Actions run; no separate redundant installation workflow."
+    },
+    {
+      "gate": "Existing combined typecheck",
+      "reason": "Core read/output/registry and schema/Lean changed on dev; validate the composed package imports. Existing combined harness includes E2E through the app script."
+    },
+    {
+      "gate": "Core native host integration",
+      "args": [
+        "test/atlas-host-execution.test.ts",
+        "test/atlas-host-publication.test.ts"
+      ],
+      "reason": "Both exercise real Git through AppProcess/ChildProcess and Omni. They compose native snapshots/ownership with Session/SQLite idempotent admission and publication/readback/durable receipts."
+    },
+    {
+      "gate": "Existing boundary consumers",
+      "args": [
+        "test/build.test.ts",
+        "test/surface.test.ts"
+      ],
+      "reason": "Targeted verification of installed generated surface and reproduction under the composed host/toolchain; no new official producer artifact is required without source/output change."
+    },
+    {
+      "gate": "Repository guards and applicable Own detector",
+      "reason": "Run on the final reviewable integration head. Distinguish skipped Own functional checks from a native Own proof."
+    }
+  ],
+  "intentionallyNotRepeated": [
+    {
+      "gate": "Native Atlas full quality / producer",
+      "reason": "Whole native Atlas subtree and its direct dependency records are unchanged."
+    },
+    {
+      "gate": "Client generation",
+      "reason": "Entire Protocol, Server and Client subtrees unchanged; no new public API delta."
+    },
+    {
+      "gate": "Host files/memory/query/workspace/impact tests",
+      "reason": "No concrete composition delta or direct new read-helper dependency justifies expanding the focused host integration test selection."
+    },
+    {
+      "gate": "306 benchmark observations for documentation or base-only claim",
+      "reason": "R33 observations remain source-bound. New performance candidate qualification is separate; this merge itself neither transfers those metrics nor claims a new certification."
+    }
+  ],
+  "closureBoundary": {
+    "engineeringOpen": [
+      "First useful map p95 3497.3 ms against 2000 ms",
+      "Performance certification NOT_CERTIFIED; local selection supplemental upper p95 exactly100 ms without margin, primary bitmap still above100ms",
+      "Cold Ownership latency remains a separately recorded issue",
+      "Scoped compatibility gates and final review of the actual integrated candidate"
+    ],
+    "humanExternal": {
+      "state": "PENDING_EXTERNAL_SESSIONS",
+      "completed": 0,
+      "required": 5,
+      "environment": "Not yet bound; closed CI localhost is unavailable",
+      "blocks": "Integral campaign acceptance",
+      "doesNotBlock": "Executable technical corrections, measurement, review, documentation and preparation of integration."
+    },
+    "incrementalMerge": "No separate blanket text forbids an authorized incremental merge solely because the campaign remains NOT_CERTIFIED. This audit grants no authorization and performs none.",
+    "finalTechnicalClosure": "RES-05 remains a required technical residue. RESUME orders measuring/correcting observed violations before consolidating and concluding RES-07; PLAN19 requires calibrated budgets. A merge with RES-05 open cannot be described as completed technical closure of all seven residues or Atlas2.0 ready.",
+    "CIInterpretation": "Green test wrappers establish functional/integrity execution only; the benchmark criterion can remain unmet despite a successful run.",
+    "C05": "Historical store search CLOSED; not reopened.",
+    "contractUnchanged": true
+  },
+  "githubReadiness": {
+    "prDraft": true,
+    "prOpen": true,
+    "prMerged": false,
+    "lastPRMergeability": "true/clean, with the stale base_sha limitation stated above",
+    "submittedReviews": 0,
+    "reviewThreads": 0,
+    "priorIndependentReviewPreserved": "evidence/r33/qualification/final-static-review.json covers exactly the four R33 files. Empty GitHub review lists do not erase that scoped review, and it is not approval of a new final candidate.",
+    "activeRuleset": {
+      "id": 25919324,
+      "name": "dev-safety",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/dev"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "deletion"
+        }
+      ],
+      "current_user_can_bypass": "never"
+    },
+    "rulesInterpretation": "Remote ruleset only forbids non-fast-forward and deletion. This does not waive repository AGENTS gates or campaign criteria.",
+    "priorHeadRuns": [
+      {
+        "id": 47114777126,
+        "name": "guards",
+        "conclusion": "success"
+      },
+      {
+        "id": 47114777264,
+        "name": "atlas-guard",
+        "conclusion": "success",
+        "limit": "Detector only; Own build/functional stages skipped"
+      }
+    ]
+  },
+  "evidenceURLs": [
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/ref/heads/dev",
+    "https://github.com/gustavomhss/hugr-orchestra/compare/0802dd57fc8fa8d1cb087591f833c24be07bc5e9...528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+    "https://github.com/gustavomhss/hugr-orchestra/commit/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+    "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/RESUME.md",
+    "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/PLAN.md",
+    "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/CONTRACTS.md",
+    "https://github.com/gustavomhss/hugr-orchestra/rules/25919324",
+    "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/qualification/final-static-review.json"
+  ],
+  "localOperations": "Read-only remote/source inspection and deterministic JSON/text/Git-tree comparisons; writing this review only. No product tests/builds/typechecks/generators, GitHub mutations, permission changes or messages to third parties."
+}

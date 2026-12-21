@@ -4,6 +4,7 @@ import { types } from "node:util"
 import { app, BrowserWindow, clipboard, dialog, ipcMain, shell } from "electron"
 import type { IpcMainEvent, IpcMainInvokeEvent } from "electron"
 import type { DesktopMenuAction } from "@orchestra/app/desktop-menu"
+import { DEEP_LINK_DELIVERY_ID, type DeepLinkDelivery } from "@orchestra/app/deep-link-admission"
 import { parseDesktopNativeBundle, type DesktopNativeBundle } from "@orchestra/app/i18n/desktop-native"
 
 import type { FatalRendererError, ServerReadyData, TitlebarTheme } from "../preload/types"
@@ -54,7 +55,8 @@ type Deps = {
   killSidecar: () => Promise<void> | void
   relaunch: () => void
   awaitInitialization: () => Promise<ServerReadyData>
-  consumeInitialDeepLinks: (target: number) => Promise<string[]> | string[]
+  consumeInitialDeepLinks: (target: number) => Promise<DeepLinkDelivery | undefined> | DeepLinkDelivery | undefined
+  acknowledgeDeepLinks: (target: number, id: string) => Promise<boolean> | boolean
   getDefaultServerUrl: () => Promise<string | null> | string | null
   setDefaultServerUrl: (url: string | null) => Promise<void> | void
   isFirstLaunchOnboardingPending: () => Promise<boolean> | boolean
@@ -132,11 +134,19 @@ export function registerIpcHandlers(deps: Deps) {
 
   handle("kill-sidecar", () => deps.killSidecar())
   handle("await-initialization", () => deps.awaitInitialization())
-  handle("consume-initial-deep-links", (event) => {
+  const requireDeepLinkReceiver = (event: IpcMainInvokeEvent) => {
     const win = BrowserWindow.fromWebContents(event.sender)
     if (!win || !getWindowID(win) || win.webContents !== event.sender || event.senderFrame !== event.sender.mainFrame)
       throw new Error("Invalid deep link receiver")
-    return deps.consumeInitialDeepLinks(event.sender.id)
+    return event.sender.id
+  }
+  handle("consume-initial-deep-links", (event) =>
+    deps.consumeInitialDeepLinks(requireDeepLinkReceiver(event)))
+  handle("acknowledge-deep-links", (event, value: unknown) => {
+    const target = requireDeepLinkReceiver(event)
+    if (typeof value !== "string" || value.length > 64 || !DEEP_LINK_DELIVERY_ID.test(value))
+      throw new Error("Invalid deep link acknowledgement")
+    return deps.acknowledgeDeepLinks(target, value)
   })
   handle("get-default-server-url", () => deps.getDefaultServerUrl())
   handle("set-default-server-url", (_event: IpcMainInvokeEvent, url: unknown) =>

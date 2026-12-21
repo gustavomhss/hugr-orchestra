@@ -146,6 +146,8 @@ function ServerForm(props: ServerFormProps) {
         <div class="flex-1 min-w-0 [&_[data-slot=input-wrapper]]:relative">
           <TextField
             type="text"
+            dir="ltr"
+            spellcheck={false}
             label={language.t("dialog.server.add.url")}
             placeholder={props.placeholder}
             value={props.value}
@@ -159,6 +161,7 @@ function ServerForm(props: ServerFormProps) {
         </div>
         <TextField
           type="text"
+          dir="auto"
           label={language.t("dialog.server.add.name")}
           placeholder={language.t("dialog.server.add.namePlaceholder")}
           defaultValue={props.name}
@@ -166,9 +169,10 @@ function ServerForm(props: ServerFormProps) {
           onChange={props.onNameChange}
           onKeyDown={keyDown}
         />
-        <div class="grid grid-cols-2 gap-2 min-w-0">
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3 min-w-0">
           <TextField
             type="text"
+            dir="auto"
             label={language.t("dialog.server.add.username")}
             placeholder={language.t("dialog.server.add.usernamePlaceholder")}
             defaultValue={props.username}
@@ -653,7 +657,7 @@ export function ServerConnectionList(props: { controller: ReturnType<typeof useS
                 }
                 showCredentials
               />
-              <div class="flex items-center justify-center gap-4 pl-4">
+              <div class="flex shrink-0 items-center justify-center gap-2 ps-2">
                 <Show when={i.type === "http"}>
                   <DropdownMenu>
                     <DropdownMenu.Trigger

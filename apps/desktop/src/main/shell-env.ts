@@ -15,10 +15,11 @@ export function resolveUserShell(envShell: string | undefined, loginShell: strin
 }
 
 export function getUserShell() {
+  if (process.env.SHELL) return process.env.SHELL
   try {
-    return resolveUserShell(process.env.SHELL, userInfo().shell)
+    return resolveUserShell(undefined, userInfo().shell)
   } catch {
-    return resolveUserShell(process.env.SHELL, undefined)
+    return "/bin/sh"
   }
 }
 

@@ -216,6 +216,7 @@ if (process.env.BOARD_VIEWS_DOM !== "1") {
       expect(text(table.querySelector('[data-ref="LCH-8"] .board-table-asked'))).toBe("asked you")
       expect(table.querySelector<HTMLSpanElement>('[data-ref="LCH-7"] .board-table-name')?.title).toBe(fullTitle)
       expect(table.querySelector('[data-ref="LCH-7"] .board-table-name')?.textContent).toBe(fullTitle)
+      expect(table.querySelector('[data-ref="LCH-7"] .board-table-name')?.getAttribute("dir")).toBe("auto")
 
       const fold = groups()[0].querySelector<HTMLButtonElement>(".board-table-fold")!
       expect(text(fold)).toBe("4 shipped")
@@ -303,6 +304,7 @@ if (process.env.BOARD_VIEWS_DOM !== "1") {
         .toEqual(["LCH-7", "LCH-8", "LCH-9"])
       expect(chart.querySelector<HTMLSpanElement>('.board-timeline-issue[data-stage="building"] .board-timeline-issue-title')?.title).toBe(fullTitle)
       expect(chart.querySelector('.board-timeline-issue[data-stage="building"] .board-timeline-issue-title')?.textContent).toBe(fullTitle)
+      expect(chart.querySelector('.board-timeline-issue[data-stage="building"] .board-timeline-issue-title')?.getAttribute("dir")).toBe("auto")
 
       const scope = chart.querySelector(".board-timeline-scope")!
       expect(text(scope.querySelector("h3 .board-count"))).toBe("3 of 12 shipped")

@@ -1,0 +1,71 @@
+{
+  "schema": "hugr-omni-static-review-v1",
+  "date": "2026-12-03",
+  "decision": "ACCEPTED_FOR_LINUX_CI",
+  "runtimeVerification": "NOT_RUN; next candidate must execute all original gates",
+  "sourceOfCorrection": {
+    "head": "504b59493798e0a21a0db0dcf74e3949967a58d8",
+    "runId": 47122885534,
+    "releaseJob": 144311287742,
+    "qaJob": 144311287605
+  },
+  "formatting": {
+    "scope": "Exactly 21 literal rustfmt hunks emitted by CI; no local formatter or semantic change",
+    "files": [
+      {
+        "file": "native/omni/qa/src/rust/arm.rs",
+        "beforeSha256": "faf6b910150ddbc1726380ed8e7c454182fb679436235adbd4d70fe3cbed74cc",
+        "afterSha256": "6067e36e8f3ac109bbc2822f8a69ac6aa4bf0800a78284b96009b6392056bd42",
+        "lines": 391
+      },
+      {
+        "file": "native/omni/qa/src/rust/arm/terminal.rs",
+        "beforeSha256": "da54004b9ea5a9fe564d33df4bf1efd2baac8ee76df55228de6832924986c23b",
+        "afterSha256": "d36439abf6cda48b52ac692ffe863b1354947347785627c7e1d875657432c354",
+        "lines": 288
+      },
+      {
+        "file": "native/omni/qa/src/rust/arm/terminal/pump.rs",
+        "beforeSha256": "8be4d4746fb9e49b9d898177e8a2db5f2e8f7120b3bc8a7e5df0365fa4418821",
+        "afterSha256": "eab7335c0437e5b2e212f254b19409ff8750a04ed6577ca184084aab7d396c12",
+        "lines": 140
+      },
+      {
+        "file": "native/omni/qa/src/rust/arm/terminal/tests.rs",
+        "beforeSha256": "db5b0c3412eb226b1d042c47af4bd3527d0323bd13bb454e8accb0e6a9e6f1c6",
+        "afterSha256": "aa3940a4662d83132facfa2ecde81d7d3375611bd0a1f7d62d1110d8fcd97188",
+        "lines": 160
+      },
+      {
+        "file": "native/omni/qa/src/rust/arm/terminal/pump/tests.rs",
+        "beforeSha256": "de7f3c5f983546208d1633d61b0529edca09caa0ebc21039f3544280c0dbdf09",
+        "afterSha256": "31cf2a10e44ec487af9fff6995e009ba9f773ca790037c8e73902380fe3e6f08",
+        "lines": 242
+      }
+    ],
+    "unitTestCompilation": "NOT_RUN in r14; release QA host compilation passed"
+  },
+  "classification": {
+    "file": "native/omni/scripts/file-size-guard.py",
+    "sha256": "f75b47b13567e1fcdc5c61c5f703be2cef5a7c49af3155d1ab238d1be30db08f",
+    "lines": 121,
+    "change": "Add only .bin and .stderr to the explicit non-code data extensions",
+    "review": "Independent static agent review found no P0/P1 and no need for a source-size waiver",
+    "observedFiles": {
+      "rawByteCaptures": 8,
+      "emptyDiagnosticStderr": 4,
+      "mode": "100644",
+      "executable": false
+    },
+    "preserved": [
+      "MAX=400",
+      "CODE_EXT",
+      "line-count algorithm",
+      "failure on unknown extension",
+      "failure with zero source files",
+      "no per-path exception",
+      "11 existing guard controls in CI"
+    ]
+  },
+  "localProductOrTestExecution": false
+}

@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { probeOwnedServeHealth, sidecarMode, startOwnedServe } from "./owned-serve"
+import { createMacLaunchHandoff } from "./desktop-startup"
+import { probeOwnedServeHealth, SessionOwnerLiveError, sidecarMode, startOwnedServe } from "./owned-serve"
 
 test("the desktop runs its owned serve child unless the shared daemon is asked for", () => {
   expect(sidecarMode(undefined)).toBe("owned")
@@ -53,6 +54,30 @@ test("the version-pinned health probe requires a complete authenticated loopback
 })
 
 
+test("an active session owner stops restarts even when its diagnostic falls outside the tail", async () => {
+  expectSpawn(import.meta.path)
+  const restarts: string[] = []
+  const serve = await startOwnedServe({
+    logger: {
+      log(message) { if (message === "owned serve restarting") restarts.push(message) },
+      error() {},
+    },
+    command: [process.execPath, "-e", `
+      console.error("SessionExecution.OwnershipError: Session execution ownership is unavailable (owner-live)")
+      for (let index = 0; index < 24; index++) console.error("frame " + index)
+      process.exitCode = 1
+    `],
+    cwd: process.cwd(), env: { ...process.env }, write: () => {},
+  })
+  try {
+    await expect(serve.health.wait).rejects.toBeInstanceOf(SessionOwnerLiveError)
+    expect(restarts).toEqual([])
+    expect(serve.health.initialChildCurrent()).toBe(false)
+  } finally {
+    await serve.listener.stop()
+  }
+}, 15_000)
+
 const serveScript = `
 const server = Bun.serve({
   hostname: "127.0.0.1", port: Number(process.argv.at(-1)),
@@ -88,6 +113,33 @@ test("a crash after stability starts again at the first backoff attempt, and sto
   await Bun.sleep(1200)
   expect(spawned.length).toBe(1)
 }, 90_000)
+
+test("a real owned child releases Electron before its authenticated health succeeds", async () => {
+  expectSpawn(import.meta.path)
+  const handoff = createMacLaunchHandoff(30_000)
+  const spawned: (number | undefined)[] = []
+  const serve = await startOwnedServe({
+    logger: { log: () => {}, error: () => {} },
+    command: [process.execPath, "-e", serveScript], cwd: process.cwd(),
+    env: { ...process.env, OWNED_TEST_STATUS: "503" },
+    write: () => {},
+    onSpawn: (pid) => {
+      spawned.push(pid)
+      handoff.release()
+    },
+  })
+  const health = serve.health.wait.then(() => "ready", () => "failed")
+  try {
+    const first = await Promise.race([handoff.released.then(() => "spawn"), health, Bun.sleep(5_000).then(() => "timeout")])
+    expect(first).toBe("spawn")
+    expect(spawned).toHaveLength(1)
+    expect(spawned[0]).toBeGreaterThan(0)
+  } finally {
+    handoff.release()
+    await serve.listener.stop()
+  }
+  expect(await health).toBe("failed")
+}, 15_000)
 
 test("startup polling ends on stop and does not contact a replacement listener", async () => {
   expectSpawn(import.meta.path)

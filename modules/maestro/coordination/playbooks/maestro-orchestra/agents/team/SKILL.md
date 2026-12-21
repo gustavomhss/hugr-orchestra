@@ -4,7 +4,7 @@ description: The native seats, their roles, which are staffed, how Maestro learn
 internal: true
 when: The owner asks who is on the team, what a seat does, how independent review evidence works, why a seat cannot be dispatched, how a seat is renamed, or how areas and worktrees route code work.
 not-when: The question is about adding a custom agent or a skill; open custom or skills.
-covers: [modules/maestro/coordination, modules/specialists/archie, modules/specialists/backend, modules/specialists/team, packages/jimmy-specialist, packages/lucy-specialist/skills]
+covers: [modules/maestro/coordination, modules/specialists/archie, modules/specialists/backend, modules/specialists/team, modules/specialists/jimmy, modules/specialists/lucy, modules/specialists/patty, modules/specialists/rosie, modules/specialists/billy, modules/specialists/frankie]
 ---
 
 # The team of seats
@@ -21,10 +21,10 @@ The catalog is the `seats/` directory of `modules/maestro/coordination/src` (one
 | `archie` | product, architecture, specification, planning | staffed, the planner |
 | `jimmy` | codebase exploration and research | staffed, the research seat |
 | `lucy` | cold review and independent repository reports; records governed reviews | staffed, the approver; scoped review skills |
-| `patty` | frontend | not staffed |
-| `billy` | security review | not staffed |
-| `rosie` | documentation | not staffed |
-| `frankie` | process audit | not staffed |
+| `patty` | frontend | staffed, scoped writer |
+| `billy` | security review | staffed, advisory reader |
+| `rosie` | documentation | staffed, scoped writer |
+| `frankie` | process audit | staffed, advisory reader |
 | `live` | meeting copilot | primary, never dispatched |
 
 `general` (full-brief work, edits and shell, no questions to the owner) and `explore` (read-only search) are built-in
@@ -57,12 +57,10 @@ default with a warning. Maestro's own name is fixed. Say a seat by id or role in
   resumes in an existing worktree.
 - `backend` and `archie` have write roots, `strictResume` and Atlas Memory; `backend` also has a toolkit and the
   `hugr-composer` MCP and returns a `backend-work-result-v1` result.
-- Seat trees are loaded with the skill tool; a seat cannot edit its own tree and cannot read another seat's.
-
-## Not matching the guide
-
-The guide groups frontend, review, security, documentation and audit as one "not built" row. In code `lucy` is staffed
-and dispatchable; `patty`, `billy`, `rosie` and `frankie` are `staffed: false`.
+- Seat trees are loaded with the skill tool; a seat cannot edit its own tree and cannot load another seat's.
+- For a new frontend or documentation task, name its board card and set `writePaths` to the files the change requires. With no roots, the delegated seat stays read-only.
+- For a security review or process audit, include the evidence paths in the brief. The seat can read and search project files. Its findings are advisory and do not fulfill a governed review.
+- For each of these four seats, use foreground dispatch to collect a structured work card. Treat its contents as worker claims. Resume only the matching child task.
 
 ## `modules/maestro/coordination`
 
@@ -112,13 +110,29 @@ Asset module for the `backend` seat: `backend-implement`, `backend-api`, `backen
 Shared seat skill trees that several seats use, each root named `team-<topic>`. Today it holds `team-stack`, the
 language and framework tree that `backend` lists. `Seats.sharedSource()` resolves its `skills/` directory.
 
-## `packages/jimmy-specialist`
+## `modules/specialists/jimmy`
 
 Assets and evidence for the `jimmy` seat. Its shipped skill trees are `jimmy-calibration` and `jimmy-web-research`; the
 other files are charter, benchmark and qualification records kept in the repository, not shipped.
 
-## `packages/lucy-specialist/skills`
+## `modules/specialists/lucy`
 
 Shipped skill trees for `lucy`: `lucy-review` holds the review procedure, `lucy-lens` the defect lenses, and
 `lucy-audit` the audit techniques and scoped compliance branches. The seat also lists the shared `team-stack`.
 These trees are embedded with the other seat assets by `seat-skills-module.ts`; they do not grant additional tools.
+
+## `modules/specialists/patty`
+
+The `patty-interface` skill guides changes to interface states, keyboard access and visual evidence.
+
+## `modules/specialists/rosie`
+
+The `rosie-document` skill ties documentation changes and examples to evidence of established behavior.
+
+## `modules/specialists/billy`
+
+The `billy-controls` skill compares documented safeguards with project evidence without probing live systems.
+
+## `modules/specialists/frankie`
+
+The `frankie-evidence` skill traces decisions to the matching revisions, approvals and receipts.

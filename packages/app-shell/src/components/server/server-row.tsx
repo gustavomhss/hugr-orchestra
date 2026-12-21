@@ -52,10 +52,10 @@ export function ServerRow(props: ServerRowProps) {
   })
 
   const tooltipValue = () => (
-    <span class="flex items-center gap-2">
-      <span>{serverName(props.conn, true)}</span>
+    <span class="flex min-w-0 flex-wrap items-baseline gap-2">
+      <span dir="auto" class="min-w-0 [overflow-wrap:anywhere]">{serverName(props.conn, true)}</span>
       <Show when={props.status?.version}>
-        <span class="text-text-invert-weak">v{props.status?.version}</span>
+        <span dir="ltr" class="text-text-invert-weak">v{props.status?.version}</span>
       </Show>
     </span>
   )
@@ -66,14 +66,14 @@ export function ServerRow(props: ServerRowProps) {
     <Tooltip
       class="flex-1 min-w-0"
       value={tooltipValue()}
-      contentStyle={{ "max-width": "none", "white-space": "nowrap" }}
+      contentStyle={{ "max-width": "min(420px, calc(100vw - 32px))", "white-space": "normal", "overflow-wrap": "anywhere" }}
       placement="top-start"
       inactive={!truncated() && !props.conn.displayName}
     >
       <div class={props.class} classList={{ "opacity-50": props.dimmed }}>
         <div class="flex flex-col items-start min-w-0 w-full">
           <div class="flex flex-row items-center gap-2 min-w-0 w-full">
-            <span ref={nameRef} class={`${props.nameClass ?? "truncate"} min-w-0`}>
+            <span ref={nameRef} dir="auto" class={`${props.nameClass ?? "truncate"} min-w-0`}>
               {name()}
             </span>
             <Show
@@ -82,6 +82,7 @@ export function ServerRow(props: ServerRowProps) {
                 <Show when={props.status?.version}>
                   <span
                     ref={versionRef}
+                    dir="ltr"
                     class={`${props.versionClass ?? "text-text-weak text-14-regular truncate"} min-w-0`}
                   >
                     v{props.status?.version}
@@ -94,10 +95,10 @@ export function ServerRow(props: ServerRowProps) {
           </div>
           <Show when={props.showCredentials && props.conn.type === "http" && props.conn}>
             {(conn) => (
-              <div class="flex flex-row gap-3">
+              <div class="flex min-w-0 max-w-full flex-row flex-wrap gap-3">
                 <span>
                   {conn().http.username ? (
-                    <span class="text-text-weak">{conn().http.username}</span>
+                    <span class="text-text-weak [overflow-wrap:anywhere]" dir="auto">{conn().http.username}</span>
                   ) : (
                     <span class="text-text-weaker">{language.t("server.row.noUsername")}</span>
                   )}

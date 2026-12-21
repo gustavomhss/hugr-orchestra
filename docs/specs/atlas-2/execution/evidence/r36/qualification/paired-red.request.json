@@ -1,0 +1,1 @@
+{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"bun","args":["src/orchestra/chapters/atlas/atlas-controller.test.ts","-t","an unsupported review prevents a settled snapshot|disposal aborts a pending review","--timeout","120000"],"env":{}}

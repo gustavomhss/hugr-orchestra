@@ -1,0 +1,134 @@
+{
+  "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "snapshot": "1d8117894f6ac9ee70231b9242bc2168575456a7",
+  "run": 47462744977,
+  "job": 145492005554,
+  "attempt": 1,
+  "runner": "ubuntu-24.04",
+  "conclusion": "success",
+  "sourceDelta": [
+    ".ci-run.json",
+    "packages/app-shell/test-browser/atlas-usability-palettes.test.ts"
+  ],
+  "runtimeSummary": [
+    "2026-12-05T01:40:47.6168586Z  1 pass",
+    "2026-12-05T01:40:47.6168760Z  0 fail",
+    "2026-12-05T01:40:47.6168930Z  1 expect() calls",
+    "2026-12-05T01:40:47.6169159Z Ran 1 test across 1 file. [256.00ms]"
+  ],
+  "artifactCount": 0,
+  "logSha256": "7dc23dd5539e94c8a2ab38d5baecf52804af80742499cb53ae25a819e00f7fb7",
+  "requestMatches": true,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "expects": 1
+  },
+  "cleanup": {
+    "id": 145492478938,
+    "conclusion": "success"
+  },
+  "omniControl": {
+    "status": "NOT_APPLICABLE_FOCUSED_TEST",
+    "bootstrapDeclared": true,
+    "positiveSpawnClaimed": false
+  },
+  "inputHashCount": 12,
+  "allInputHashesMatch": true,
+  "inputs": [
+    {
+      "file": "atlas-v2.css",
+      "sha256": "686a3ac92c654b7d19114f58563dedc3a56fa620db04758e1e3725ef57f905c1"
+    },
+    {
+      "file": "exploration.css",
+      "sha256": "02ff289c236fac3127439eda703097db700fd36624311143259973643f45b2e3"
+    },
+    {
+      "file": "host-preparation.css",
+      "sha256": "83a394b94701bcce79ea8bbca596986cadb2ea3f2b01434554fc8fc2f39dc741"
+    },
+    {
+      "file": "impact.css",
+      "sha256": "365bb635c5a2f5af987a5dfa2372f5dde75564783a8a6b76b1de90cd7cd6132f"
+    },
+    {
+      "file": "knowledge-detail.css",
+      "sha256": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c"
+    },
+    {
+      "file": "knowledge-memory.css",
+      "sha256": "113991d2ce42008e0b830918552dd0a027b83526d00c5dd88cead94db526a9ac"
+    },
+    {
+      "file": "knowledge-operations.css",
+      "sha256": "02b01f0090e4cd6c88fddf3359e588f5ef47115f7f3c9806e1469511c6872d9b"
+    },
+    {
+      "file": "knowledge.css",
+      "sha256": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80"
+    },
+    {
+      "file": "ownership.css",
+      "sha256": "fa0e424d2d1171a1857e5eba89cf066c4f473deb3ecc8d1cbedeef9fa7f38d23"
+    },
+    {
+      "file": "query-workspace.css",
+      "sha256": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87"
+    },
+    {
+      "file": "screen-workspace.css",
+      "sha256": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8"
+    },
+    {
+      "file": "workspace.css",
+      "sha256": "d0f3ead992d091cc8fae9ea90c57d555c2a21b9547c182885d8f35f6e52565ca"
+    }
+  ],
+  "generatedOutputCount": 7,
+  "outputs": [
+    {
+      "file": "first-paint.css",
+      "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+      "bytes": 4410
+    },
+    {
+      "file": "palette-amoled.css",
+      "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+      "bytes": 193122
+    },
+    {
+      "file": "palette-github.css",
+      "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+      "bytes": 194907
+    },
+    {
+      "file": "palette-graphite.css",
+      "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+      "bytes": 195794
+    },
+    {
+      "file": "palette-gruvbox.css",
+      "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+      "bytes": 194595
+    },
+    {
+      "file": "palette-nord.css",
+      "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+      "bytes": 190461
+    },
+    {
+      "file": "swatches.css",
+      "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+      "bytes": 2492
+    }
+  ],
+  "changedFromC2GeneratedOutputs": [],
+  "previousInfrastructureFailure": {
+    "run": 47462575130,
+    "job": 145491438457,
+    "testExecutionReached": false,
+    "reason": "apt could not locate bubblewrap and socat",
+    "sameSnapshotRepeated": true
+  }
+}

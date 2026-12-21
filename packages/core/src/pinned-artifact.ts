@@ -4,7 +4,7 @@ import path from "path"
 import { createHash } from "crypto"
 import { access, chmod, mkdir, mkdtemp, rename, rm, writeFile } from "fs/promises"
 import which from "which"
-import { Effect, Schema } from "effect"
+import { Effect, Schedule, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { LayerNode } from "./effect/layer-node"
 import { AppProcess } from "./process"
@@ -55,6 +55,7 @@ export const install = Effect.fn("PinnedArtifact.install")(function* (
   directory: string,
   artifacts: ReadonlyArray<Artifact>,
   populate?: (staging: string) => Effect.Effect<void, Failed>,
+  notices: ReadonlyArray<Artifact> = [],
 ) {
   if (yield* installed(directory)) return directory
   const parent = path.dirname(directory)
@@ -62,7 +63,16 @@ export const install = Effect.fn("PinnedArtifact.install")(function* (
   const staging = yield* step("filesystem", () => mkdtemp(path.join(parent, ".staging-")))
   const archives: PendingArchive[] = []
   yield* Effect.gen(function* () {
-    yield* Effect.forEach(artifacts, (artifact) => unpack(staging, artifact, archives), { discard: true })
+    for (const artifact of artifacts) {
+      const verified = yield* download(artifact)
+      yield* unpack(staging, verified, archives)
+    }
+    // Cargo's license inventory spans over a hundred downloads. Bound buffered files and keep extraction serial.
+    const batch = 4
+    for (let index = 0; index < notices.length; index += batch) {
+      const verified = yield* Effect.forEach(notices.slice(index, index + batch), download, { concurrency: batch })
+      for (const notice of verified) yield* unpack(staging, notice, archives)
+    }
     if (populate) yield* populate(staging)
     yield* step("filesystem", () => writeFile(path.join(staging, ".complete"), ""))
     // A concurrent install may have renamed its staging dir first; its complete install wins.
@@ -93,7 +103,7 @@ export const installed = (directory: string) =>
     ),
   )
 
-const unpack = Effect.fnUntraced(function* (staging: string, artifact: Artifact, archives: PendingArchive[]) {
+const download = Effect.fnUntraced(function* (artifact: Artifact) {
   const separator = artifact.integrity.indexOf("-")
   const algorithm = artifact.integrity.slice(0, separator)
   if (algorithm !== "sha256" && algorithm !== "sha512") return yield* new Failed({ cause: "integrity-unsupported" })
@@ -103,16 +113,33 @@ const unpack = Effect.fnUntraced(function* (staging: string, artifact: Artifact,
   if (extractor && !(yield* Effect.promise(() => which(extractor[0], { nothrow: true }))))
     return yield* new Failed({ cause: `extractor-missing:${extractor[0]}` })
 
-  const response = yield* Effect.tryPromise({
-    try: () => fetch(artifact.url, { redirect: "follow", signal: AbortSignal.timeout(DOWNLOAD_MS) }),
-    catch: () => new Failed({ cause: "download:network" }),
-  })
-  if (!response.ok) return yield* new Failed({ cause: `download:${response.status}` })
-  const bytes = yield* step("download:network", async () => new Uint8Array(await response.arrayBuffer()))
+  // A dropped connection can interrupt one of many notice downloads. Only repeat the read, within its original deadline.
+  const deadline = AbortSignal.timeout(DOWNLOAD_MS)
+  const bytes = yield* Effect.tryPromise({
+    try: async (signal) => {
+      const response = await fetch(artifact.url, { redirect: "follow", signal: AbortSignal.any([deadline, signal]) })
+      if (!response.ok) throw new Failed({ cause: `download:${response.status}` })
+      return new Uint8Array(await response.arrayBuffer())
+    },
+    catch: (error) => error instanceof Failed ? error : new Failed({ cause: "download:network" }),
+  }).pipe(Effect.retry({
+    times: 1,
+    schedule: Schedule.spaced("500 millis"),
+    while: (error) => error.cause === "download:network" && !deadline.aborted,
+  }))
   // Nothing from the download reaches the disk before its digest matches the pin.
   if (createHash(algorithm).update(bytes).digest("base64") !== artifact.integrity.slice(separator + 1))
     return yield* new Failed({ cause: "integrity-mismatch" })
 
+  return { artifact, extractor, bytes }
+})
+
+const unpack = Effect.fnUntraced(function* (
+  staging: string,
+  verified: Effect.Success<ReturnType<typeof download>>,
+  archives: PendingArchive[],
+) {
+  const { artifact, extractor, bytes } = verified
   const allowCustody = !!extractor && ActivityQuarantineArchive.eligible(bytes.length)
   const directory = yield* step("filesystem", () => mkdtemp(path.join(allowCustody ? path.dirname(staging) : staging, ".unpack-")))
   let handoffPending = false

@@ -1,0 +1,212 @@
+{
+  "schema": "atlas-integration-guard-preflight-v1",
+  "state": "READ_ONLY_SOURCE_PREFLIGHT_NOT_A_GUARD_RUN",
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "checkpoint": "5e7d18488aa77a89840e800289779b3925cc71bb",
+  "scope": {
+    "productPaths": 7,
+    "checkpointDocsPaths": 47,
+    "incrementalPaths": 54,
+    "allCheckpointPathsUnderDocs": true,
+    "limitations": "This checks the seven new candidate paths and 47 checkpoint paths. It is not a full re-evaluation of the historical PR diff."
+  },
+  "baseRules": {
+    "directCandidateMergeBase": "528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+    "observedDev": "b2437db1424a31351863ceda6c2920119cd4ab83",
+    "ruleCount": 78,
+    "ruleBlobVerification": "All 78 local rule-file Git hashes matched the GitHub directory listing at 528d34c.",
+    "upstreamDelta": {
+      "commits": 5,
+      "paths": 33,
+      "guardFilesChanged": 0
+    },
+    "actualWorkflowSemantics": "guards.yml archives the engine from origin/dev and invokes it with --cwd checkout --base origin/dev. The runner loads config/rules from merge-base(origin/dev,HEAD). On the normal PR synthetic-merge checkout, HEAD already includes the target tip, so the resolved base is that target tip; on a direct b96 checkout it is 528d34c. Do not report 528d34c as the final CI base without inspecting the run.",
+    "relevantHashes": [
+      {
+        "path": "script/guards/config.toml",
+        "gitBlob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f"
+      },
+      {
+        "path": "script/guards/run.ts",
+        "gitBlob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3"
+      },
+      {
+        "path": "script/guards/engine.ts",
+        "gitBlob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f"
+      },
+      {
+        "path": "script/godfile.ts",
+        "gitBlob": "92440d0025dcf51d0459418dbce1954264fce3da"
+      },
+      {
+        "path": ".github/workflows/guards.yml",
+        "gitBlob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f"
+      }
+    ],
+    "conclusion": "Rules and relevant runner/engine/config/godfile bytes are unchanged between 528d34c and observed dev b2437db; no product recomposition needed solely for guard semantics."
+  },
+  "sizeRules": {
+    "godfile": {
+      "source": "script/godfile.ts",
+      "targetNonblankLOC": 500,
+      "hardNonblankLOC": 750,
+      "extensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs"
+      ],
+      "vendorException": "modules/atlas/ excluded except modules/atlas/boundary/",
+      "pythonExcluded": true,
+      "scriptOfConcern": {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit_navigation.py",
+        "physicalLines": 628,
+        "nonblankLines": 572,
+        "result": "OUTSIDE_GODFILE_EXTENSION_SCOPE"
+      },
+      "candidateSourceSizes": [
+        {
+          "path": "packages/app-shell/e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+          "sha": "0f9ba982014c728bc6c8748c822d3f4bece00f09",
+          "physicalLines": 234,
+          "nonblank": 231,
+          "chars": 11836
+        },
+        {
+          "path": "packages/app-shell/e2e/tsconfig.json",
+          "sha": "65890bb46b146c2cbecf187e50ba3b0fb063b2a4",
+          "physicalLines": 73,
+          "nonblank": 72,
+          "chars": 3112
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+          "sha": "d2700fced12935478a7137c38ca1efb91c5d4625",
+          "physicalLines": 285,
+          "nonblank": 273,
+          "chars": 11470
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+          "sha": "26266f36b98a2a8027e9e592ccf3f980b57866c1",
+          "physicalLines": 282,
+          "nonblank": 264,
+          "chars": 11902
+        },
+        {
+          "path": "packages/app-shell/test-browser/atlas-snapshot-model.test.ts",
+          "sha": "edc7b272c76722086fb0fbf0ecd08ad9b68d7ca4",
+          "physicalLines": 229,
+          "nonblank": 214,
+          "chars": 10077
+        },
+        {
+          "path": "packages/server/src/atlas-snapshot-response.ts",
+          "sha": "6b9d250c58d58b113df93567db7c3a746702b3b0",
+          "physicalLines": 227,
+          "nonblank": 216,
+          "chars": 12004
+        },
+        {
+          "path": "packages/server/test/atlas-snapshot-response.test.ts",
+          "sha": "127f3bf4e67a2e95b78c50cfa858324b60237fa2",
+          "physicalLines": 670,
+          "nonblank": 645,
+          "chars": 30668
+        }
+      ],
+      "expectedWarning": "packages/server/test/atlas-snapshot-response.test.ts is 645 nonblank LOC: above target500, below hard750. No size gate is expected for the seven candidate paths."
+    },
+    "largeFile": {
+      "rule": "large-file",
+      "severity": "warn",
+      "thresholdBytes": 1000000,
+      "expectedPath": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part01",
+      "bytes": 8388606
+    },
+    "binaryAdded": {
+      "rule": "binary-added",
+      "severity": "warn",
+      "expected": "Added gzip/tar.xz parts outside media/fixture locations may warn; PNG is in the media extension exclusion. These are archived evidence with byte-preservation receipts."
+    }
+  },
+  "pathRules": {
+    "hardGates": [
+      "agent-scratch",
+      "build-output",
+      "merge-artifacts",
+      "env-file",
+      "protected-paths",
+      "submodule-added"
+    ],
+    "observation": "The 54 incremental paths are ordinary source/test or docs evidence. Checkpoint modes are100644. No raw .log, scratch directory, build output, backup/reject file, env file, guard config, allowlist, waiver or rule path is added/modified in this incremental set. Existing .log.gz evidence does not match the *.log scratch path rule.",
+    "changesToDependenciesOrProtocols": false,
+    "implication": "No new lock update or generated Client/Atlas producer is required by this incremental delta."
+  },
+  "lineRules": {
+    "relevantGates": [
+      "conflict-markers",
+      "secret-token",
+      "private-key",
+      "client-env-secret",
+      "js-debugger",
+      "js-test-focused",
+      "js-test-skipped",
+      "ts-ignore",
+      "ts-strict-relaxed",
+      "py-bare-except",
+      "py-breakpoint",
+      "py-noqa-blanket",
+      "py-type-ignore",
+      "wip-marker"
+    ],
+    "observation": "Source inspection found no new skip/focus/ignore directive or tsconfig strictness relaxation in the candidate; E2E tsconfig adds its file. Text inspection of the four Python evidence scripts found no bare except, breakpoint, blanket noqa/type-ignore or WIP gate marker. This is source preflight only, not executing the rule engine.",
+    "testPolicy": "Existing tests retained and additions qualify real code. No scope-bypass comment, approval label or guard edit is needed."
+  },
+  "automaticChecks": {
+    "guards": {
+      "workflow": ".github/workflows/guards.yml",
+      "events": [
+        "opened",
+        "synchronize",
+        "reopened",
+        "labeled",
+        "unlabeled"
+      ],
+      "runner": "ubuntu-latest",
+      "timeLimitMinutes": 10,
+      "next": "Observe a fresh SUCCESS on the actual final PR/merge SHA, preserving warnings and actual base/rule count; no local guard run performed."
+    },
+    "atlasOwn": {
+      "workflow": ".github/workflows/atlas-guard.yml",
+      "events": [
+        "opened",
+        "synchronize",
+        "reopened"
+      ],
+      "watchedAnchors": [
+        "modules/atlas/packages/genesis/src/extract.ts",
+        "modules/atlas/packages/genesis/src/index.ts",
+        "modules/atlas/packages/genesis/src/types.ts",
+        "modules/atlas/OWN-SNAPSHOT.json"
+      ],
+      "additionalWatchedPrefix": "modules/atlas/.orchestra/skills/own/",
+      "incrementalMatches": [],
+      "next": "The seven source changes and47docs do not add an Own trigger. Still read the actual whole-PR detector outcome. Detector-only success with functional build/guard skipped is not a new functional Own proof."
+    },
+    "fullSuiteAndTypes": "test.yml and typecheck.yml run on epic label or workflow_dispatch. AGENTS calls for focused CI per change and full suite once per epic. Publication of docs alone does not require repeating previously qualified product suites or performance collection.",
+    "branchProtection": "GET branches/dev/protection returned403 Resource not accessible by integration. Required branch-protection check names cannot be asserted from this app; automatic workflow definitions above are verified independently."
+  },
+  "recommendation": "Publish the reviewed product/docs composition, then verify its automatically triggered guards and Atlas detector at the final SHA. No guard/audit-navigation edit, waiver, label or additional CI launch is indicated by this preflight. Keep performance and human acceptance statuses separate.",
+  "actions": {
+    "localGuardExecutions": 0,
+    "productTestsBuildsTypechecks": 0,
+    "ciLaunched": 0,
+    "githubWrites": 0,
+    "filesWritten": [
+      "execution/integration-guard-preflight.json"
+    ]
+  }
+}

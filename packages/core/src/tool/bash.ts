@@ -4,6 +4,7 @@ import path from "path"
 import { ToolFailure } from "@orchestra/llm"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
+import { AgentV2 } from "../agent"
 import { Config } from "../config"
 import { makeLocationNode } from "../effect/app-node"
 import { FSUtil } from "../fs-util"
@@ -31,7 +32,7 @@ import { ToolPermissionFailure } from "./permission-failure"
 
 export const name = "bash"
 export const DEFAULT_TIMEOUT_MS = 2 * 60 * 1_000
-export const MAX_TIMEOUT_MS = 10 * 60 * 1_000
+export const MAX_TIMEOUT_MS = SessionProcess.MAX_EXECUTION_TIMEOUT_MS
 export const MAX_CAPTURE_BYTES = 1024 * 1024
 
 export const Input = Schema.Struct({
@@ -45,7 +46,7 @@ export const Input = Schema.Struct({
   timeout: PositiveInt.check(Schema.isLessThanOrEqualTo(MAX_TIMEOUT_MS))
     .pipe(Schema.optional)
     .annotate({
-      description: `Timeout in milliseconds. Defaults to ${DEFAULT_TIMEOUT_MS} and may not exceed ${MAX_TIMEOUT_MS}.`,
+      description: `Execution timeout in milliseconds, at most ${MAX_TIMEOUT_MS}. Defaults to ${DEFAULT_TIMEOUT_MS} for foreground; background jobs have no deadline unless supplied.`,
     }),
 })
 
@@ -83,7 +84,7 @@ const modelOutput = (output: Output) => {
   return `${warnings.trimStart()}${warnings ? "\n\n" : ""}Command exited with code ${output.exit}.`
 }
 
-type TimedOut = { readonly timedOut: true; readonly output: string }
+type TimedOut = { readonly timedOut: true; readonly output: string; readonly truncated: boolean }
 
 const isTimeout = (error: AppProcess.AppProcessError) =>
   error.cause instanceof Error && error.cause.message === "Timed out"
@@ -133,6 +134,7 @@ const layer = Layer.effectDiscard(
     const sessionProcess = yield* Effect.serviceOption(SessionProcess.Service)
     const pty = yield* Pty.Service
     const config = yield* Config.Service
+    const agents = yield* AgentV2.Service
     const permission = yield* PermissionV2.Service
     const location = yield* Location.Service
 
@@ -144,7 +146,7 @@ const layer = Layer.effectDiscard(
 - \`cd\`, variables and other shell state do not carry over between calls. Commands run in the working directory; to run one elsewhere, set \`workdir\` rather than starting with \`cd\`. A \`workdir\` outside the working directory asks the owner first.
 - ${AgentTerminal.stdinNote()} Credential-like variables such as \`GH_TOKEN\` and the SSH agent are removed.
 - Read files and edit their contents with the file tools rather than shell commands.
-- \`timeout\` is in milliseconds: ${DEFAULT_TIMEOUT_MS} by default, ${MAX_TIMEOUT_MS} at most.
+- \`timeout\` is in milliseconds: ${DEFAULT_TIMEOUT_MS} by default in foreground, ${MAX_TIMEOUT_MS} at most. Background jobs have no deadline unless explicitly supplied.
 
 # Results
 - The result is the combined stdout and stderr, then the exit code, or a note that the command timed out; a timed-out command still returns the output it printed, its start and its end.
@@ -225,6 +227,8 @@ const layer = Layer.effectDiscard(
               // A background process outlives the call, so a profile that confines shells refuses it.
               if (input.background && (profile?.requireSandbox || profile?.sandbox?.enabled || profile?.sandbox?.readRoots))
                 return yield* new ToolSafety.Denied({ reason: "background-process-sandbox-unbound" })
+              if (input.background && Option.isNone(sessionProcess))
+                return yield* new ToolFailure({ message: "Session process registry is unavailable" })
               const projectDirectory = Project.isRoot(location.project.directory) ? location.directory : location.project.directory
               const environment = ToolSafetySandbox.environment()
               const useHostShell = process.platform !== "win32" && !input.background && !profile?.requireSandbox && !profile?.sandbox
@@ -245,16 +249,23 @@ const layer = Layer.effectDiscard(
                 neverTouch: profile?.neverTouch,
               }).pipe(Effect.provideService(FSUtil.Service, fs), Effect.provideService(AppProcess.Service, appProcess))
 
-              if (input.background) {
-                if (Option.isNone(sessionProcess))
-                  return yield* new ToolFailure({ message: "Session process registry is unavailable" })
+              const toolkit = (yield* agents.get(context.agent))?.toolkit === "backend"
+                ? yield* Effect.gen(function* () {
+                    const { BackendToolkit } = yield* Effect.promise(() => import("../backend-toolkit"))
+                    return yield* BackendToolkit.prepare(input.command, environment)
+                  })
+                : undefined
+              if (toolkit?.blocked) return yield* new ToolFailure({ message: toolkit.blocked })
+
+              if (input.background && Option.isSome(sessionProcess)) {
                 // The same confinement and environment scrub as a foreground call, kept open for the process's life.
                 const launched = yield* sessionProcess.value.launch({
                   sessionID: context.sessionID,
                   command,
                   title: input.command,
+                  timeoutMs: input.timeout,
                   prepare: (command) =>
-                    ToolSafetySandbox.wrap(command, { prepareParents: true }).pipe(
+                    ToolSafetySandbox.wrap(command, { prepareParents: true, commandEnvironment: toolkit?.env }).pipe(
                       Effect.provideService(FSUtil.Service, fs),
                       Effect.provideService(ToolSafety.RuntimeProfile, profile),
                     ),
@@ -270,9 +281,9 @@ const layer = Layer.effectDiscard(
               // Kept outside the scope so a timeout can still hand back what the command printed.
               const window = OutputWindow.make(MAX_CAPTURE_BYTES)
               const decoder = new TextDecoder()
+              const inspector = OutputInspector.make()
               const result = yield* Effect.scoped(Effect.gen(function* () {
-                const inspector = OutputInspector.make()
-                const wrapped = yield* ToolSafetySandbox.wrap(command, { prepareParents: true }).pipe(
+                const wrapped = yield* ToolSafetySandbox.wrap(command, { prepareParents: true, commandEnvironment: toolkit?.env }).pipe(
                   Effect.provideService(FSUtil.Service, fs),
                   Effect.provideService(ToolSafety.RuntimeProfile, profile),
                 )
@@ -284,7 +295,7 @@ const layer = Layer.effectDiscard(
                     timeout,
                     maxChars: MAX_CAPTURE_BYTES,
                   })
-                  if ("timedOut" in ran) return { timedOut: true as const, output: ran.output }
+                  if (ran.timedOut === true) return { timedOut: true as const, output: ran.output, truncated: ran.truncated } satisfies TimedOut
                   const output = Buffer.from(ran.output)
                   return {
                     command: input.command,
@@ -313,15 +324,22 @@ const layer = Layer.effectDiscard(
                 return captured
               })).pipe(
                   Effect.catchTag("AppProcessError", (error): Effect.Effect<AppProcess.RunResult | TimedOut, AppProcess.AppProcessError | ToolSafety.Denied> =>
-                    error.cause instanceof ToolSafety.Denied ? Effect.fail(error.cause)
-                      : isTimeout(error) ? Effect.succeed({ timedOut: true, output: window.text() }) : Effect.fail(error),
+                    Effect.suspend((): Effect.Effect<TimedOut, AppProcess.AppProcessError | ToolSafety.Denied> => {
+                      if (error.cause instanceof ToolSafety.Denied) return Effect.fail(error.cause)
+                      if (!isTimeout(error)) return Effect.fail(error)
+                      const reason = inspector.finish()
+                      if (reason) return Effect.fail(new ToolSafety.Denied({ reason }))
+                      window.push(decoder.decode())
+                      return Effect.succeed({ timedOut: true, output: window.text(), truncated: window.dropped > 0 ||
+                        (error.cause instanceof AppProcess.TimedOut && error.cause.truncation.outputTruncated === true) })
+                    }),
                   ),
                 )
               if ("timedOut" in result) {
                 const notice = `Command exceeded timeout of ${timeout} ms. Retry with a larger timeout if the command is expected to take longer.`
                 return {
                   output: result.output ? `${result.output}\n\n${notice}` : notice,
-                  truncated: false,
+                  truncated: result.truncated,
                   timeout: true,
                   ...(warnings.length ? { warnings } : {}),
                 }
@@ -352,5 +370,5 @@ const layer = Layer.effectDiscard(
 export const node = makeLocationNode({
   name: "tool/bash",
   layer,
-  deps: [ToolRegistry.node, LocationMutation.node, Location.node, FSUtil.node, AppProcess.node, Config.node, PermissionV2.node, Pty.node],
+  deps: [ToolRegistry.node, LocationMutation.node, Location.node, FSUtil.node, AppProcess.node, Config.node, AgentV2.node, PermissionV2.node, Pty.node],
 })

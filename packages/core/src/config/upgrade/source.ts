@@ -48,6 +48,9 @@ export const Info = Schema.Struct({
     description:
       "Automatically update to the latest version. Set to true to auto-update, false to disable, or 'notify' to show update notifications",
   }),
+  autoshare: Schema.optional(Schema.Boolean).annotate({
+    description: "@deprecated Legacy automatic sharing flag; accepted only so old configuration files can load",
+  }),
   disabled_providers: Schema.optional(Schema.mutable(Schema.Array(Schema.String))).annotate({
     description: "Disable providers that are loaded automatically",
   }),
@@ -86,6 +89,10 @@ export const Info = Schema.Struct({
   mcp: Schema.optional(
     Schema.Record(Schema.String, Schema.Union([ConfigUpgradeMCP.Info, Schema.Struct({ enabled: Schema.Boolean })])),
   ).annotate({ description: "MCP (Model Context Protocol) server configurations" }),
+  trusted_projects: Schema.optional(Schema.mutable(Schema.Array(Schema.String))).annotate({
+    description:
+      "Absolute project paths whose own configuration may start local MCP servers; effective only in the global document.",
+  }),
   formatter: Schema.optional(ConfigUpgradeFormatter.Info).annotate({
     description:
       "Enable or configure formatters. Omit or set to false to disable, true to enable built-ins, or an object to enable built-ins with overrides.",

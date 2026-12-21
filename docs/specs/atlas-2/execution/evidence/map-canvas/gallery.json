@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "file": "Atlas-Map-Canvas-2026-12-05.html",
+  "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+  "run": 47542214607,
+  "sha256": "c0d6eaf750d4a4fb7d307fd4995790f1affee382b3f6439a1d3476940f28c474",
+  "bytes": 5063937,
+  "scenes": [
+    {
+      "id": "inicio",
+      "title": "Mapa · visão inicial",
+      "caption": "Abertura em 1440 px, antes de selecionar um objeto. Cenário sintético declarado: dependências orientadas, nomes e finalidade completos, área de navegação e controles da câmera.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--5be71-40-light-production-channel-chromium/atlas-v2-canvas-initial-1440-light.png",
+        "sha256": "b4d56c04dce90f8429da50762a8fc15540cfa39ca47276d8d6a2e1281b1dc34a",
+        "bytes": 257641,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "inspecao-clara",
+      "title": "Inspeção · antes e depois",
+      "caption": "Mesmo cenário sintético, tema claro e objeto inspecionado. O painel se sobrepõe à área de navegação; as posições dos objetos permanecem estáveis.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-4ee35-40-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-light.png",
+        "sha256": "932276e74355041434295a02ed7e284e18ee4663c58e158075e187e28abf52a4",
+        "bytes": 325056,
+        "width": 1440,
+        "height": 900
+      },
+      "before": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "attachment": "Atlas-Map-Retrabalho-2026-12-05.html",
+        "image": "1440-light-after.png",
+        "sha256": "a01dc43cf045efc867384a29e20211ac5aa38a470cf035d31ba7945f3faa9482",
+        "bytes": 334028,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "inspecao-escura",
+      "title": "Inspeção · tema escuro",
+      "caption": "A mesma inspeção em 1440 px no tema escuro. As conexões do objeto selecionado recebem destaque e o painel preserva as ações de leitura.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+        "sha256": "4989445985bc57b402c85197f71b8fe9ed0bada2a6520ab4c3156dd3f1f0e596",
+        "bytes": 302423,
+        "width": 1440,
+        "height": 900
+      },
+      "before": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "attachment": "Atlas-Map-Retrabalho-2026-12-05.html",
+        "image": "1440-dark-after.png",
+        "sha256": "efacd09d8a1dcb924f4ee10baf65e6509f08fa2cb978bb579b10b68fd4e41c5f",
+        "bytes": 316758,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "entrada-direta-1024",
+      "title": "Abertura direta · 1024 px",
+      "caption": "Entrada por um link com o objeto já selecionado. O enquadramento inicial preserva o objeto e o contexto próximo com o mesmo comportamento da inspeção feita dentro do mapa.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-6893a-24-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1024-light.png",
+        "sha256": "6a65de79588bd89c9b09afb99f083985096114f9b59bb29a520f99d6b7dc3e2c",
+        "bytes": 232447,
+        "width": 1024,
+        "height": 900
+      },
+      "before": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "attachment": "Atlas-Map-Retrabalho-2026-12-05.html",
+        "image": "1024-light-after.png",
+        "sha256": "bf0f11d641486efc3fe0b8e2c3429b4449752954a817e336d683260bdd89aa67",
+        "bytes": 232329,
+        "width": 1024,
+        "height": 900
+      }
+    },
+    {
+      "id": "relacao-1024",
+      "title": "Relação · janela de 1024 px",
+      "caption": "Origem e destino da relação selecionada ao lado do painel, em 1024 px. Outros ramos podem continuar fora da área visível; a câmera permite percorrê-los.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-1024-light.png",
+        "sha256": "a3e06f463acaee12c5fafd2ee50b11747cb6f405fe339c63582aafa074b077a8",
+        "bytes": 226222,
+        "width": 1024,
+        "height": 900
+      },
+      "before": {
+        "source": "95691fc0c89f370867216d4e6385aa28cb69f7e5",
+        "run": 47492823103,
+        "attachment": "Atlas-Map-Retrabalho-2026-12-05.html",
+        "image": "relation-1024-after.png",
+        "sha256": "90585761b694f2dcfc4f613f9fadcc771d5e17cb63c1f601fe9357219676d381",
+        "bytes": 235855,
+        "width": 1024,
+        "height": 900
+      }
+    },
+    {
+      "id": "codigo-indexado",
+      "title": "Código indexado · abertura",
+      "caption": "Corpus de código isolado e indexado para validação. Captura da abertura real, sem seleção ou reenquadramento para a imagem. A visão geral reduz a escala; ampliar permite leitura fina.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Corpus de código isolado e indexado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+        "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+        "bytes": 279065,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "codigo-1024",
+      "title": "Código indexado · inspeção 1024",
+      "caption": "Objeto inspecionado e consumidor externo no corpus indexado em 1024 px. O painel compacto preserva o contexto próximo da seleção; outros ramos ficam acessíveis pelo movimento da câmera.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Corpus de código isolado e indexado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-explorer-1024-light.png",
+        "sha256": "7b5c6627c133cdc3b05a6776aafa1865d34080f6606e683df1f2790372ffbd18",
+        "bytes": 242685,
+        "width": 1024,
+        "height": 900
+      }
+    },
+    {
+      "id": "mobile-mapa",
+      "title": "Celular · seleção",
+      "caption": "Selecionar destaca o objeto e suas conexões. Mostrar seleção aproxima o objeto para leitura; a inspeção tem uma ação própria.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--2731e--a-phone-production-channel-chromium/atlas-v2-canvas-mobile-selected-390-light.png",
+        "sha256": "1e84e490eab706a9ed3022b772ca5782558aba4bf790735d3adbd3f805568542",
+        "bytes": 31681,
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "id": "mobile-inspecao",
+      "title": "Celular · detalhes",
+      "caption": "Inspeção explícita por teclado em 390 px. O painel ocupa a área útil do mapa e mantém título, fechamento e ações acessíveis.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--2731e--a-phone-production-channel-chromium/atlas-v2-canvas-mobile-inspected-390-light.png",
+        "sha256": "c776fe4f2d4306264dc835cf670b77e4573d472eeb0c237514a91ddfa7c52b0e",
+        "bytes": 63151,
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "id": "mobile-fato",
+      "title": "Celular · leitura de fato",
+      "caption": "Um fato aberto a partir da inspeção. O painel de leitura recebe a área visível sem fazer o mapa crescer e empurrá-lo para fora da tela.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-390-dark.png",
+        "sha256": "ac726137d03afede4d4f56374914ff485126acada0223fe421f4e72a51091809",
+        "bytes": 64363,
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "id": "muitos-objetos",
+      "title": "71 objetos · entrada",
+      "caption": "Escopo com 71 objetos, distribuídos em páginas. A câmera mantém os nomes em uma escala de leitura e permite percorrer a região carregada; as linhas conectam objetos presentes nessa página.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--bf091-irectory-production-channel-chromium/atlas-v2-canvas-dense-initial-1440-light.png",
+        "sha256": "83323cea5a7db81197424e3b2904de4d60ecd186c7f9bb3fb6393689d712071a",
+        "bytes": 354796,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "retorno",
+      "title": "71 objetos · retorno",
+      "caption": "Retorno de um escopo filho com página, detalhe, seleção e câmera recuperados. O foco está no ponto de navegação salvo; parte do contexto pode permanecer fora da tela.",
+      "after": {
+        "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+        "run": 47542214607,
+        "kind": "Cenário sintético declarado",
+        "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--bf091-irectory-production-channel-chromium/atlas-v2-canvas-dense-return-1440-light.png",
+        "sha256": "5265e356cd44338cc8da3ce8bd167b9f7b5d1009bcdbf1d2c5686b9d542c3c34",
+        "bytes": 281180,
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ],
+  "embeddedImages": 16,
+  "originalPngBytesVerified": true,
+  "imageEditing": false,
+  "externalDependencies": false
+}

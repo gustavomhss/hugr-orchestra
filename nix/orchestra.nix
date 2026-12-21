@@ -155,6 +155,9 @@ stdenv.mkDerivation (finalAttrs: {
     bun --bun apps/cli/script/export-artifacts.ts \
       --dist apps/cli/dist --out "$out/share/orchestra/cli" \
       --version "${finalAttrs.version}" --target ${target}
+    bun --bun apps/cli/script/attach-genesis-artifacts.ts \
+      --dist apps/cli/dist --out "$out/share/orchestra/cli" \
+      --version "${finalAttrs.version}"
     # Omni is on by default: core/src/omni.ts resolves both files next to
     # realpath(process.execPath), the real leaf below, never the bin/ wrapper.
     install -Dm755 apps/cli/dist/cli-${target}/bin/orchestra-genesis "$out/share/orchestra/cli/orchestra-genesis"
@@ -196,9 +199,11 @@ stdenv.mkDerivation (finalAttrs: {
     diff -r apps/cli/dist/cli-${target}/bin/tree-sitter $out/share/orchestra/cli/tree-sitter-${target}
     bun --bun --eval '
       const { cliTreeSitterTarget, verifyCliArtifact } = await import("./apps/desktop/src/main/cli-artifacts.ts")
+      const { verifyGenesisArtifact } = await import("./packages/script/src/cli-artifact-integrity.ts")
       const { requireTreeSitterBundle } = await import("./packages/script/src/tree-sitter-prebuilds.ts")
       const artifact = await verifyCliArtifact(process.env.out + "/share/orchestra/cli", "${target}")
       if (artifact.version !== "${finalAttrs.version}") throw new Error("NIX_CLI_ARTIFACT_VERSION_MISMATCH")
+      await verifyGenesisArtifact(process.env.out + "/share/orchestra/cli", "${target}", "${finalAttrs.version}")
       for (const name of ["tree-sitter", "tree-sitter-${target}"])
         requireTreeSitterBundle(process.env.out + "/share/orchestra/cli/" + name, cliTreeSitterTarget("${target}"))
     '

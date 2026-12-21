@@ -14,6 +14,27 @@ import { agentHost, host } from "./plugin/host"
 const it = testEffect(AppNodeBuilder.build(AgentV2.node))
 
 describe("AgentV2", () => {
+  it.effect("binds guidance to the installed native prompt and drops it on override and removal", () =>
+    Effect.gen(function* () {
+      const agents = yield* AgentV2.Service
+      const id = AgentV2.ID.make("worker")
+      const value = { original: "original", working: "working" }
+      yield* agents.transform((draft) => {
+        draft.update(id, (item) => { item.native = true; item.system = value.original })
+        draft.seatInstructions(id, value)
+      })
+      expect((yield* agents.select(id)).instructions).toEqual(value)
+      const override = yield* agents.transform((draft) => draft.update(id, (item) => { item.system = "personal" }))
+      expect((yield* agents.select(id)).instructions).toBeUndefined()
+      yield* override.dispose
+      expect((yield* agents.select(id)).instructions).toEqual(value)
+      yield* agents.transform((draft) => {
+        draft.remove(id)
+        draft.update(id, (item) => { item.native = true; item.system = value.original })
+      })
+      expect((yield* agents.select(id)).instructions).toBeUndefined()
+    }))
+
   it.effect("starts without agents", () =>
     Effect.gen(function* () {
       const agent = yield* AgentV2.Service

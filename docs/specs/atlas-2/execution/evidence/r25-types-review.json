@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "round": "R25",
+  "lane": "types",
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "sourceTree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742",
+  "snapshot": "6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+  "binding": "r25-types-binding.json",
+  "runId": 46802249780,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802249780",
+  "jobId": 143191343448,
+  "cleanupJobId": 143192881681,
+  "status": "PASS",
+  "passed": 3,
+  "failed": 0,
+  "assertions": 1,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts"
+    ],
+    "env": {}
+  },
+  "log": {
+    "file": "r25-types-job.log",
+    "bytes": 72179,
+    "sha256": "06e402a708500b9cc4a3b9d67298ea1d4953199a34e995d619717cd23f99f128"
+  },
+  "scope": [
+    "Actual App/Lean complete program",
+    "Combined Schema/Core/Client/Server/App/session-ui/UI",
+    "Complete E2E program"
+  ],
+  "omni": "not applicable; exact nonce d1f59259fa734e4636d7f75a61d554c0 confirmed, zero spawn/delegation explicitly reported",
+  "runtime": "GITHUB_ACTIONS_LINUX",
+  "localExecution": false,
+  "performanceQualification": false
+}

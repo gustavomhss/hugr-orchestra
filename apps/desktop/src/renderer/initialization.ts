@@ -1,4 +1,4 @@
-import type { ServerConnection } from "../../../../packages/app-shell/src/context/server"
+import type { ServerConnection } from "@orchestra/app"
 
 export function initializationData<A>(state: (() => A | undefined) & { error: unknown }, remoteHealthy = false) {
   if (state.error !== undefined) {

@@ -1,0 +1,8 @@
+{
+  "id": "C-ENV-01.windows-clean-x64",
+  "os": ["windows"],
+  "arch": ["x64"],
+  "steps": [
+    {"run": ["${FIXTURE}", "env"], "options": {"inheritEnv": false, "env": {"OMNI_ONLY": "1"}}, "expect": {"exitCode": 0, "stdout": {"regex": "^\\{\"OMNI_ONLY\":\"1\",\"SystemRoot\":\"[^\"]+\"\\}\\n$"}}}
+  ]
+}

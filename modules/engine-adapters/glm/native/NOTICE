@@ -1,0 +1,13 @@
+Orchestra ZCode native composition
+
+This launcher links and bundles unchanged source modules from Z.AI ZCode,
+commit 82a618d43999f50b22115cfba5d602ec2c6b9e8b.
+ZCode: Copyright 2026 Z.AI Co., Ltd. Licensed under Apache License 2.0.
+The complete original license is distributed as ZCODE-LICENSE.txt beside the
+launcher. Retain the original CLI THIRD-PARTY-NOTICES.md and runtime notices.
+
+Orchestra authors the composition, the Coding Plan registry subset and the
+non-secret observation projection. It does not replace ZCode's V4 dispatcher,
+transport, native app, inference loop, credential owner or session store.
+The wrapper is an Orchestra package of pinned ZCode source, not a vendor-issued
+ZCode executable or an assurance of live account entitlement or model behavior.

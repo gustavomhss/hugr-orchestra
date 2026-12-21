@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15910695748,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkxMDY5NTc0OA==",
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 148103287,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910695748",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910695748/zip",
+      "expired": false,
+      "digest": "sha256:6f71cdd9efda05e379d59b99e11a4521e51f904398bced18667c82fe50b83894",
+      "created_at": "2026-12-05T02:35:57Z",
+      "updated_at": "2026-12-05T02:35:57Z",
+      "expires_at": "2026-12-12T02:35:53Z",
+      "workflow_run": {
+        "id": 47467879136,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "ci-run-linux-atlas-review-c5-ui",
+        "head_sha": "994b780f48312539087014d8cad137b6104120f6"
+      }
+    }
+  ]
+}

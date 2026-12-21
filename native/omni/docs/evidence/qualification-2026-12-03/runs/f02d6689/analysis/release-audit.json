@@ -1,0 +1,401 @@
+{
+  "schema": "hugr-omni-derived-release-k4-audit-v1",
+  "qualifying": false,
+  "runId": "47134843235",
+  "jobId": "144354002265",
+  "source": {
+    "head": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+    "tree": "8b0613c1ceb6b7d06abdf989d90c1ef395bf2579",
+    "omniTree": "60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f",
+    "prefix": "native/omni"
+  },
+  "artifact": {
+    "id": "15740009142",
+    "zip": "15740009142.zip",
+    "bytes": 4172237,
+    "sha256": "97d687591f115d0e2b3972e125ffc4b8301acbf94f78fb1095154d2dd6193cd0",
+    "officialDigestMatched": true,
+    "extracted": "15740009142"
+  },
+  "fileHashes": {
+    "release-job.txt": "1442dd5b918cd8ea871a88f7807911a5344963074d1cc5e2a1f94e223cfd9876",
+    "qa/out/k4-ci/receipt.json": "64c15663c13d90aad6ff5b1e8399ca684711f06de5407327493d80e82f9c3b40",
+    "qa/out/k4-ci/diagnostic/receipt.json": "2ad331bc0b05986c8dae2c47b15de567dd528ba8598b22df65b3b220ce5a4056",
+    "dist/omni/linux-x64-gnu/proof.json": "d18bbcab84d4d529b2ab248a4554eb370f90a24eddad711b21c28adc6ac48087"
+  },
+  "validations": {
+    "officialIdentitiesBeforeAfter": true,
+    "diagnosticIdentitiesBeforeAfter": true,
+    "sourceStable": true,
+    "diagnosticLinksOriginalReceipt": true,
+    "stagedArtifactSourceMatches": true,
+    "binary:hugr_omni.node": true,
+    "binary:hugr-omni-supervisor": true,
+    "binary:hugr-omni-service": true,
+    "officialRecords:rust": true,
+    "officialRecords:node": true,
+    "diagnosticOutput:rust.stdout.jsonl": true,
+    "diagnosticOutput:rust.stderr.log": true,
+    "diagnosticOutput:strace.version.txt": true,
+    "diagnosticOutput:strace.help.txt": true
+  },
+  "originalQualification": {
+    "status": "fail",
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    },
+    "samplesPerArm": 1000,
+    "warmupPerArm": 30,
+    "retries": 0,
+    "metrics": [
+      {
+        "runner": "rust",
+        "result": {
+          "pass": false,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 455.935,
+              "stdUs": 139.384,
+              "limitUs": 439.384,
+              "additionalUs": 316.55100000000004,
+              "ratio": 3.271071285082937,
+              "pass": false
+            },
+            "rt_p50_us": {
+              "omniUs": 904.427,
+              "stdUs": 610.961,
+              "limitUs": 910.961,
+              "additionalUs": 293.466,
+              "ratio": 1.4803350786711427,
+              "pass": true
+            }
+          }
+        }
+      },
+      {
+        "runner": "node",
+        "result": {
+          "pass": true,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 1052.8529999999137,
+              "stdUs": 1300.7089999999835,
+              "limitUs": 1625.8862499999793,
+              "additionalUs": -247.8560000000698,
+              "ratio": 0.8094454639738228,
+              "pass": true
+            },
+            "rt_p50_us": {
+              "omniUs": 1525.242000000162,
+              "stdUs": 1719.9359999999615,
+              "limitUs": 2149.919999999952,
+              "additionalUs": -194.69399999979942,
+              "ratio": 0.8868016019201855,
+              "pass": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "measurementSourcesUnchangedSinceR15": {
+    "scripts/k4-ci.mjs": true,
+    "qa/src/rust/perf.rs": true,
+    "qa/src/setup.rs": true,
+    "qa/src/record.rs": true,
+    "qa/src/report/kpis.rs": true,
+    "qa/node/perf.mjs": true,
+    "qa/node/qa.mjs": true,
+    "qa/node/runner.mjs": true
+  },
+  "releaseGate": {
+    "passedCanonicalSteps": [
+      "file-size guard",
+      "file-size guard (own tests)",
+      "plan sections",
+      "rustfmt",
+      "surface checks (own tests)",
+      "K4 receipt controls",
+      "service docs receipt controls",
+      "session cgroup oracle controls",
+      "installed loader policy controls (simulated platforms)",
+      "surface parity",
+      "binding surface",
+      "guarantees ledger",
+      "docs blocks (static)",
+      "skills",
+      "skill blocks (static)",
+      "tsc",
+      "tsc (tests)",
+      "service CLI",
+      "K4 existing QA runner",
+      "clippy",
+      "build",
+      "build addon",
+      "readme-check teeth",
+      "cargo test",
+      "TS runner teeth",
+      "TS contract (node 22)",
+      "TS idioms (node 22)",
+      "TS hardening (node 22)",
+      "TS contract (bun)",
+      "TS hardening (bun)",
+      "tree identity (bun)",
+      "musl executables",
+      "musl supervisor is static",
+      "supervisor suite (musl)",
+      "TS contract (node 24)",
+      "TS contract (deno)",
+      "TS idioms (node 24)",
+      "TS idioms (bun)",
+      "TS idioms (deno)",
+      "release workspace binaries",
+      "transport latency regression (echo supervisor)",
+      "K9 zig",
+      "K9 build and ABI receipt"
+    ],
+    "failedCanonicalStep": "K4 real spawn and exit with shipped binaries (Rust and Node)",
+    "notReached": [
+      "K9 artifact mutation controls",
+      "K9 pack",
+      "K9 verify node",
+      "K9 verify bun",
+      "K9 verify deno",
+      "executed docs blocks",
+      "executed skill blocks"
+    ],
+    "installedSdkQualified": false,
+    "reason": "ci.mjs stops at first nonzero result; the official K4 gate precedes clean-install verification."
+  },
+  "artifactProof": {
+    "id": "linux-x64-gnu",
+    "source": {
+      "headSHA": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+      "treeHash": "8b0613c1ceb6b7d06abdf989d90c1ef395bf2579",
+      "omniTreeHash": "60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f"
+    },
+    "host": {
+      "os": "linux",
+      "cpu": "x64"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": false,
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libpthread.so.0",
+          "libdl.so.2"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      }
+    },
+    "checks": {
+      "glibcFloor": "GLIBC_2.17"
+    },
+    "sha256": {
+      "hugr_omni.node": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c",
+      "hugr-omni-supervisor": "1ab04c9d109277d2bb692a962b94a53bef8de901d9e3c0c54eff4dc84ec0fa98",
+      "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+    },
+    "deno": "required clean-install proof"
+  },
+  "diagnostic": {
+    "outcome": "completed",
+    "errors": [],
+    "qualifying": false,
+    "sampleMode": {
+      "mode": "quick",
+      "samplesPerArm": 200,
+      "warmupPerArm": 30,
+      "basis": "qa/src/setup.rs Mode::Quick.samples() and K4_WARM; HUGR_QA_SIZES is not consumed by Rust"
+    }
+  },
+  "method": "Read retained traces as data only. Identify supervisor by its execve path and count initiated calls by PID (including unfinished calls once). Match fixture children through clone returns, including resumed returns. Count pre-clone bursts beginning with supervisor recvmsg returning 0x1dXX bytes, stopping at next clone; exclude unmatched/coalesced requests from burst distributions only, not from total counts. Mapping sizes include all mmap calls. No environment or payload text is exported.",
+  "traceComparison": [
+    {
+      "run": "r15",
+      "compressedSha256": "436b73072223c6bb0ecfdb8ef2b1905392651bcd1fc3f0e9627e71dd21bbd5bd",
+      "uncompressedSha256": "6bd79edc4181aad91b162504fac288fae05c18a1199942eff728442b838efee6",
+      "uncompressedBytes": 15587612,
+      "supervisorPid": 22556,
+      "supervisorCalls": {
+        "rt_sigprocmask": 464,
+        "rt_sigaction": 11,
+        "setpgid": 1,
+        "dup2": 3,
+        "execve": 1,
+        "mmap": 3082,
+        "poll": 935,
+        "mprotect": 1,
+        "munmap": 3077,
+        "pidfd_open": 2,
+        "pipe2": 231,
+        "getpid": 2,
+        "pidfd_send_signal": 1,
+        "close": 1848,
+        "sendmsg": 919,
+        "recvmsg": 236,
+        "clone": 230,
+        "read": 2990,
+        "write": 230,
+        "waitid": 230,
+        "getdents64": 1840,
+        "getsid": 73433,
+        "wait4": 230,
+        "kill": 27,
+        "exit_group": 1
+      },
+      "supervisorMmapSizeCounts": {
+        "368": 1,
+        "12288": 1,
+        "4096": 2349,
+        "69632": 1,
+        "8192": 526,
+        "16384": 204
+      },
+      "cloneThreadCalls": 13,
+      "preSpawnBursts": {
+        "matched": 220,
+        "outOfSpawns": 230,
+        "mmapCounts": {
+          "11": 1,
+          "10": 92,
+          "9": 5,
+          "8": 97,
+          "7": 25
+        },
+        "munmapCounts": {
+          "4": 1,
+          "3": 96,
+          "2": 123
+        }
+      },
+      "fixtureSignalActionDistributions": {
+        "omni": {
+          "66": 230
+        },
+        "std": {
+          "6": 230
+        }
+      },
+      "fixtureCount": 460
+    },
+    {
+      "run": "r17",
+      "compressedSha256": "65e549227e542f7846bf82b09c404cfd1723c774bc5ae6cde621414f4cbb2002",
+      "uncompressedSha256": "e97ec047bd7503afaf45fc1e65971c00f0a2937dd84a8fad36205a4230200093",
+      "uncompressedBytes": 15579349,
+      "supervisorPid": 22716,
+      "supervisorCalls": {
+        "rt_sigprocmask": 464,
+        "rt_sigaction": 11,
+        "setpgid": 1,
+        "dup2": 3,
+        "execve": 1,
+        "mmap": 1411,
+        "poll": 951,
+        "mprotect": 1,
+        "munmap": 1405,
+        "pidfd_open": 2,
+        "pipe2": 231,
+        "getpid": 2,
+        "pidfd_send_signal": 1,
+        "close": 1848,
+        "sendmsg": 919,
+        "recvmsg": 244,
+        "clone": 230,
+        "read": 2990,
+        "write": 230,
+        "waitid": 230,
+        "getdents64": 1840,
+        "getsid": 77227,
+        "wait4": 230,
+        "kill": 97,
+        "exit_group": 1
+      },
+      "supervisorMmapSizeCounts": {
+        "368": 1,
+        "12288": 1,
+        "4096": 1101,
+        "69632": 1,
+        "8192": 306,
+        "16384": 1
+      },
+      "cloneThreadCalls": 13,
+      "preSpawnBursts": {
+        "matched": 215,
+        "outOfSpawns": 230,
+        "mmapCounts": {
+          "9": 1,
+          "8": 7,
+          "7": 26,
+          "6": 13,
+          "5": 91,
+          "4": 77
+        },
+        "munmapCounts": {
+          "3": 1,
+          "2": 34,
+          "1": 102,
+          "0": 78
+        }
+      },
+      "fixtureSignalActionDistributions": {
+        "omni": {
+          "66": 230
+        },
+        "std": {
+          "6": 230
+        }
+      },
+      "fixtureCount": 460
+    }
+  ],
+  "findings": [
+    "Owned request/preallocation change has a directly observable allocation effect: supervisor mmap 3082 to 1411 and munmap 3077 to 1405 for 230 fixture spawns per trace; 16KiB mmap falls 204 to 1.",
+    "Most matched pre-clone bursts move from 8-10 mmap and 2-3 munmap to 4-5 mmap and 0-1 munmap.",
+    "Reader pool stays at 13 CLONE_THREAD calls total and the reused 69632-byte receive mapping occurs once in each trace.",
+    "Containment scans remain: getdents64 count is 1840 in both; getsid counts differ with host process population.",
+    "Every Omni fixture still issues 66 rt_sigaction calls, versus 6 in the standard arm; 230 fixtures per arm in both traces.",
+    "Original r17 Rust PID fails by 16.551 microseconds, while RTT passes by 6.534 microseconds. Node passes both."
+  ],
+  "nextCandidatesNotApproved": [
+    {
+      "scope": "Prepared::ptrs private allocation",
+      "proposal": "Allocate each pointer Vec with len+1 capacity before extending and pushing NULL. Existing collect then push can grow and copy both vectors.",
+      "risk": "Low semantic risk; no pointer ordering, lifetimes or contents change. Trace does not identify exact allocation stack or promise sufficient K4 improvement."
+    },
+    {
+      "scope": "Linux pipe spawn signal initialization",
+      "proposal": "Independent auditor is checking whether a minimal reset set can preserve the all-default child signal contract while removing redundant resets.",
+      "risk": "Needs lead write-set decision and rigorous inherited ignored/caught signal and empty-mask controls; no implementation approved yet."
+    }
+  ],
+  "limits": [
+    "Trace timings are affected by ptrace and never qualify K4.",
+    "Official r15/r17 measurements run on separate CI hosts and cannot establish an exact causal latency saving.",
+    "The original untraced 1000-sample gate remains failed; no retries or thresholds were changed.",
+    "This artifact does not prove the clean-installed x64 glibc SDK because execution stopped before that step."
+  ]
+}

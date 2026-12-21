@@ -5,8 +5,8 @@ lifecycle. Enable automatic Linux Bash work sessions for ordinary commands and a
 requires no Orchestra installation. Platform and runtime qualification follows the identified artifact receipts
 in [RELEASING.md](RELEASING.md).
 
-> **Status: pre-release.** v0.1 (TypeScript) is not published yet. The Rust core is usable from this repository;
-> Python and the crates.io package come in v0.2.
+The TypeScript package [hugr-omni 0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0) is available on npm.
+The Rust core is available from this repository. Python and crates.io packages are planned for v0.2.
 
 - `run` / `spawn` resolve `npm` the same way everywhere, never use a shell, and stop the **whole process tree** on
   stop, timeout, cancel or scope exit.
@@ -15,7 +15,8 @@ in [RELEASING.md](RELEASING.md).
 
 ## Standalone service and work sessions (preview)
 
-The package also includes `omni`. Activate the process observer and the Linux Bash integration once:
+The [installation](#install) includes the `omni` CLI. For optional Linux Bash sessions, make sure the
+installed CLI is on your PATH. A local npm install puts it in `node_modules/.bin`. Run these commands once.
 
 ```sh
 omni install
@@ -36,21 +37,21 @@ disconnect is distinct from root exit and does not guarantee cleanup by itself.
 The existing SDK below retains its own managed-child guarantees. macOS discovery and LaunchAgent installation
 are experimental. Managed sessions currently require Linux; Windows service activation is unavailable. See the
 [service guide](docs/guide/service.md) for installation, disable, privacy, platform evidence and precise limits.
-This is pre-release source: the change does not publish a package or activate anything on your machine.
 
 ## Install
 
+Choose the command for your runtime from your project directory.
+
 ```sh
-npm install hugr-omni     # Node
-bun add hugr-omni         # Bun
-deno add npm:hugr-omni    # Deno
+npm install --save-exact hugr-omni@0.1.0  # Node
+bun add --exact hugr-omni@0.1.0           # Bun
+deno add npm:hugr-omni@0.1.0              # Deno
 ```
 
 The distribution declares Node 22+, Bun and Deno on Windows (x64, arm64), macOS (arm64, x64) and Linux
-(x64, arm64; glibc, plus musl for Node and Bun on Alpine). Candidate qualification is tracked per artifact and
-runtime; Linux evidence does not qualify another OS. There is no lifecycle install script that compiles code or
-downloads executables outside the package manager. Before publication, use the identified main/native tarballs
-in the release runbook; the registry commands above describe the intended published installation.
+(x64 and arm64 with glibc, plus musl for Node and Bun on Alpine). Keep optional dependencies enabled so
+the package manager can install the native package for your platform. Installing the package leaves
+the observer and automatic sessions disabled. K4 performance qualification remains inconclusive for 0.1.0.
 
 ## Quickstart
 
@@ -86,7 +87,7 @@ with git, plus `tokio` with the features `#[tokio::main]` needs:
 
 ```toml
 [dependencies]
-hugr-omni = { git = "https://github.com/gustavomhss/hugr-omni" }
+hugr-omni = { git = "https://github.com/gustavomhss/hugr-fabric" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -119,21 +120,19 @@ CI, not from this file.
 
 ## Working on it
 
-The gate is `node scripts/ci.mjs`; it drives `cargo` itself. The `omni` workflow (`.github/workflows/omni.yml`
-in the Orchestra repository) runs it on Linux, Windows and macOS when dispatched manually or for epic-labeled
-pull requests that touch `native/omni`. The separate `omni-release-linux` workflow prepares candidate packages
-and installed-consumer evidence on Linux; its [release report](docs/evidence/release-2026-12-03/README.md) and
-[runbook](RELEASING.md) distinguish observed results from remaining publication requirements. Start from
+[HuGR Fabric](https://github.com/gustavomhss/hugr-fabric) is the source repository for `hugr-omni`.
+Send pull requests to its `main` branch. [Fabric CI](.github/workflows/ci.yml) checks each PR and runs
+`node scripts/ci.mjs` on Linux, Windows and macOS for product changes. Fabric also owns
+[Linux qualification](.github/workflows/qualification.yml), [packaging](.github/workflows/release.yml)
+and [release approvals](RELEASING.md). See the [roadmap](docs/campaigns.md) for proposed work. Start from
 [AGENTS.md](AGENTS.md) and [PLAN.md](PLAN.md). `scripts/readme-check` runs every quickstart in this file, so keep
 exactly one `ts quickstart` and one `rust quickstart` block.
 
 ## In Orchestra
 
-Orchestra starts child processes through `packages/core/src/omni.ts`, the only file that imports `hugr-omni`; it is
-behind the `ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER` flag (`0`, `1` or `strict`). The desktop app ships the addon and the
-supervisor as resources, and `script/omni-mirror.sh` publishes this folder to a read-only mirror. The user guide is
-[docs/guides/omni.md](../../docs/guides/omni.md); the integration notes are in
-[docs/orchestra-integration.md](docs/orchestra-integration.md).
+Orchestra consumes a copy of Fabric in `native/omni`. Its `fabric-sync.yml` workflow checks the copy
+against the Fabric commit and tree recorded in `native/omni-source.json`. Updates go through a separate
+Orchestra pull request. See the [integration notes](docs/orchestra-integration.md).
 
 ## Read on
 

@@ -4,6 +4,7 @@ import { Effect, Schema } from "effect"
 import { NonNegativeInt, optional } from "./schema"
 import { Hex64, Id } from "./relay-sprint"
 import { ProjectID } from "./project-id"
+import { Permission } from "./permission"
 import { SessionID } from "./session-id"
 import { SessionMessage } from "./session-message"
 import { Event } from "./event"
@@ -228,11 +229,18 @@ export const Evaluation = Schema.Struct({
 }).annotate({ identifier: "RelayArm.Evaluation" })
 export interface Evaluation extends Schema.Schema.Type<typeof Evaluation> {}
 
+// Owner decisions are identified by the live permission request. They are never synthetic provider turns.
+export const WorkflowApproval = Schema.Struct({
+  permissionRequestID: Permission.ID,
+  expected: WorkflowPosition,
+})
+export interface WorkflowApproval extends Schema.Schema.Type<typeof WorkflowApproval> {}
+
 // A pending checkpoint is a fence: interrupted evaluation cannot be retried against a provider turn. The same-lock
 // evaluator adapter reconciles a durable disposition before completing it; missing evidence is a named HOLD.
 export const WorkflowCheckpoint = Schema.Struct({
   binding: WorkflowBinding,
-  settlement: WorkflowSettlement,
+  settlement: Schema.Union([WorkflowSettlement, WorkflowApproval]),
   phase: Schema.Literals(["pending", "settled"]),
   evaluation: optional(Evaluation),
 }).annotate({ identifier: "RelayArm.WorkflowCheckpoint" })

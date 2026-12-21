@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-own-semantics-source-b-types",
+  "capturedAtUtc": "2026-12-04 05:12:36 UTC",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+    "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "base": "740bcf88449c46bbc2eabfc8697460000afa8c43"
+  },
+  "snapshot": {
+    "sha": "4fabb7edb821ff727a5b535afc6fd2abb6d9b972",
+    "tree": "3bbd3e55a6dca8217d024bd1c576fbdcdb7395f7",
+    "parent": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "ref": "ci-run-linux-atlas-own-types-4fabb7ed",
+    "requestBlob": "c4f7c9edcae9d36bf0c41ee42415a200504360d3",
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "githubCommitParentAndTreeMatch": true,
+    "githubCompare": {
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        ".ci-run.json"
+      ]
+    },
+    "publishedRequestMatchesSelection": true,
+    "productDiffFromSource": []
+  },
+  "run": {
+    "id": 47271376581,
+    "number": 9772,
+    "attempt": 1,
+    "event": "push",
+    "headSha": "4fabb7edb821ff727a5b535afc6fd2abb6d9b972",
+    "branch": "ci-run-linux-atlas-own-types-4fabb7ed",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47271376581",
+    "jobId": 144834526669,
+    "jobName": "test (ubuntu-24.04)",
+    "jobConclusion": "success",
+    "runTestsConclusion": "success",
+    "checkoutObserved": "4fabb7edb821ff727a5b535afc6fd2abb6d9b972",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "runnerImage": "ubuntu-24.04",
+    "runnerImageVersion": "20261129.29.1",
+    "bun": "1.3.14 (0d9b296a)",
+    "startedAt": "2026-12-04T05:06:22Z",
+    "updatedAt": "2026-12-04T05:10:17Z"
+  },
+  "tests": {
+    "selection": [
+      "test-browser/lean-types.test.ts"
+    ],
+    "namePattern": "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$",
+    "testName": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "filtered": 2,
+    "files": 1,
+    "testDurationMs": 98037.13,
+    "suiteDurationMs": 98250,
+    "passTimestamp": "2026-12-04T05:10:01.5881282Z",
+    "packages": [
+      "schema",
+      "core",
+      "client",
+      "server",
+      "app-shell",
+      "session-ui",
+      "ui"
+    ],
+    "packageTypechecks": 7,
+    "appE2ETypecheckIncluded": true,
+    "appE2EObservedCommand": "tsgo -p e2e/tsconfig.json",
+    "appE2EObservedTimestamp": "2026-12-04T05:09:59.5312760Z"
+  },
+  "omni": {
+    "scope": "declared",
+    "nonceEmissions": 1,
+    "envNonces": 1,
+    "nonceBoundVerdicts": 1,
+    "totalVerdicts": 1,
+    "envMatchesEmission": true,
+    "verdict": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+    "nonceRedacted": true,
+    "status": "not applicable",
+    "declaredTests": 0,
+    "spawns": 0,
+    "delegations": 0,
+    "verdictTimestamp": "2026-12-04T05:10:01.6938421Z",
+    "nativeSpawnProof": false,
+    "note": "Expected for this focused typecheck. The independent Core native gate, not this N/A result, proves actual Omni spawning."
+  },
+  "cleanup": {
+    "jobId": 144836036741,
+    "conclusion": "success",
+    "step": "Delete the snapshot branch",
+    "stepConclusion": "success",
+    "logHasDeletionCommand": true,
+    "logHasReportedDeletionError": false,
+    "note": "The workflow cleanup uses || true; step success alone is not asserted as independent proof that a remote ref is absent.",
+    "logSidecar": {
+      "path": "atlas-own-types-cleanup-144836036741.log",
+      "bytes": 2293,
+      "sha256": "ee8ca852df4e5a9c0748ac5f55b0345e53e261e620079e6c38b0ad4743482712",
+      "zipMember": false,
+      "ansiRemoved": true
+    }
+  },
+  "artifacts": {
+    "githubArtifactCount": 0,
+    "downloadedZip": false,
+    "logSidecar": {
+      "path": "atlas-own-types-144834526669.log",
+      "bytes": 67637,
+      "sha256": "cda3b82ba7106c36c44366dc493f0983419fa06489e9cc255888f8e09844a818",
+      "zipMember": false,
+      "omniNonceRedacted": true,
+      "ansiRemoved": true
+    }
+  },
+  "limits": {
+    "runtimeJourneyProof": false,
+    "nativeMaterializationProof": "Separate Core receipt atlas-own-native-evidence.json.",
+    "fixtureUiProof": "Separate E2E receipt, not inferred from typecheck.",
+    "archivedCorpus": "Not exercised by this gate.",
+    "liveData": "Not exercised by this gate.",
+    "humanUse": "Not exercised; human 0/5 remains NOT_GRANTED.",
+    "installedDesktop": "Untouched and not validated.",
+    "visualAcceptance": "Unchanged: NOT_ACCEPTED.",
+    "performance": "Unchanged: CLOSED / NOT_CERTIFIED; 2 s PENDING_ACCEPTANCE.",
+    "C05": "CLOSED"
+  },
+  "reviewerActions": {
+    "newDispatches": 0,
+    "refMutations": 0,
+    "localTestsBuildsServers": 0
+  }
+}

@@ -195,6 +195,7 @@ export function Params(props: Props) {
             <span id={`${instructions}-label`}>{copy.t("orchestra.workflows.details.instructions")}</span>
             <textarea
               class="wf-instructions"
+              dir="auto"
               aria-labelledby={`${instructions}-label`}
               aria-describedby={emptyInstructions() ? `${instructions}-hint` : undefined}
               placeholder={copy.t("orchestra.workflows.details.instructionsHint")}
@@ -245,7 +246,7 @@ export function Params(props: Props) {
                   {copy.t("orchestra.workflows.details.skillMissingHint", { skill: skill() })}
                 </span>
               </Show>
-              <Show when={chosen()?.description}>{(description) => <span class="mx-hint">{description()}</span>}</Show>
+              <Show when={chosen()?.description}>{(description) => <span class="mx-hint" dir="auto">{description()}</span>}</Show>
               <Show when={skill() && !skillGone()}>
                 <span class="mx-hint">{copy.t("orchestra.workflows.details.skillLive")}</span>
               </Show>
@@ -318,7 +319,7 @@ export function Params(props: Props) {
                                 })
                               }
                             />
-                            <code>{server}</code>
+                            <code dir="ltr">{server}</code>
                             <Show when={props.servers && !props.servers.includes(server)}>
                               <span class="mx-meta" style={{ color: "var(--mx-bad)" }}>
                                 {copy.t("orchestra.workflows.details.mcpMissing")}
@@ -372,6 +373,7 @@ export function Params(props: Props) {
                   <>
                     <textarea
                       spellcheck={false}
+                      dir="ltr"
                       style={{ "min-block-size": "84px" }}
                       aria-label={copy.t("orchestra.workflows.details.bash")}
                       placeholder={copy.t("orchestra.workflows.details.bashPlaceholder")}
@@ -416,7 +418,7 @@ export function Params(props: Props) {
           </span>
         </div>
         <Show when={checklist().invalid}>
-          <p class="mx-error">{copy.t("orchestra.workflows.issue.checklist-invalid", { name: props.node.name })}</p>
+          <p class="mx-error" role="alert">{copy.t("orchestra.workflows.issue.checklist-invalid", { name: props.node.name })}</p>
         </Show>
         <Show when={unchecked()}>
           <p class="wf-note">{copy.t("orchestra.workflows.details.noChecksHint")}</p>

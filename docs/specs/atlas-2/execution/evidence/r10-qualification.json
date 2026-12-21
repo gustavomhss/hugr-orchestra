@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-ci-qualification",
+  "round": "resume-r10",
+  "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "sourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+  "status": "ALL_DISPATCHED_PASS_VISUAL_PROFILE_ACCEPTED",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "lanes": [
+    {
+      "name": "e2e-types",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "reason": "Compile the complete E2E program after the capture-only helper addition. All existing product, fixture and assertions remain unchanged.",
+      "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+      "sourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test-browser/lean-types.test.ts\",\"-t\",\"^app e2e types, including the Lean visual capture spec$\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "4cb2fe068d13e066b587e21cd1389ce722f7bc66",
+      "snapshotTree": "98d720679a1c24ef586d72bea8e479f435867cdb",
+      "branch": "ci-run-linux-atlas-1a19ab4-e2e-types",
+      "state": "DISPATCHED",
+      "snapshot": "f700080d76bc804fda61fa1b3248af09ae8b175c",
+      "dispatchedAt": "2026-12-01T09:25:03.000Z",
+      "runId": 46616233634,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616233634",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r10-e2e-types-results.json",
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "testsFilteredOut": 2
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "reason": "Preserve all seven journeys and 257 prior captures, adding 18 explicit Own/Memory/Session association-row images after actual evidence clicks. Center only ordinary content outside inspector panels and assert rendered names, IDs and actions are fully visible and unobstructed.",
+      "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+      "sourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-capture.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "26d24a333921529b19c3dc391c84ed529128f1d7",
+      "branch": "ci-run-linux-atlas-1a19ab4-visual",
+      "state": "DISPATCHED",
+      "snapshot": "1c6a799dd50a72eecf6b10cc92c9384e7c55a8fd",
+      "dispatchedAt": "2026-12-01T09:25:01.000Z",
+      "runId": 46616228606,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616228606",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS_FOR_REQUESTED_SCOPE",
+      "evidence": "r10-visual-review.json",
+      "testsPassed": 7,
+      "testsFailed": 0,
+      "pngHashesChecked": 275,
+      "navigationCapturesChecked": 167,
+      "panelReadinessChecks": 102,
+      "actualPngsViewed": 36,
+      "previouslyViewedIdenticalHashesReused": 34
+    }
+  ],
+  "reusedQualification": [
+    {
+      "scope": "R8 full production/Lean/combined package types",
+      "evidence": "r8-types-results.json",
+      "proof": "r10-source-reuse.json"
+    },
+    {
+      "scope": "R8 budgets with 137 reverified source files and complete unchanged method",
+      "evidence": "r8-budgets-review.json",
+      "rawReceipt": "r8-budget-receipt.json",
+      "proof": "r10-source-reuse.json"
+    },
+    {
+      "scope": "R5/R6/R7 producer/boundary/schema/Core/HTTP/Client proofs, with all declared limits",
+      "evidence": "r8-qualification-scope-review.json",
+      "proof": "r10-source-reuse.json"
+    }
+  ],
+  "rationale": {
+    "delta": "Only the historical association E2E helper gains three supplementary images per variant. Each row is centered outside inspector panels, then name/ID/Evidence action must be fully visible and unobstructed. Product, fixtures, shared harness, existing assertions and all 257 existing capture names remain unchanged.",
+    "whyNeeded": "R9 automated 7/7 and 52 viewed images revealed six association frames with labels above the viewport. A bounded inspection of existing R8 traces did not provide the missing label/identity evidence; the supplementary images address this specific visual review gap.",
+    "focusedTypes": "One selected existing test compiles the complete E2E program. Two unchanged wrappers are filtered and retain their R8 proof through exact source identity.",
+    "visual": "All seven journeys pass without skip/retry/flaky result. All 275 PNG hashes, 167 navigation states and 102 panel checks pass. Reviewers actually viewed 18 new association-row images and 18 changed previously reviewed images; 34 earlier actual reviews are reused only by exact image hash. All 18 new images show type/icon/native identity/Evidence action and close the six-frame R9 gap. The six older aggregate intent frames keep their original framing limits.",
+    "acceptance": "Technical profile qualification does not grant whole-checkout performance or five-person UX-FIND acceptance."
+  },
+  "priorVisualCaptureGap": "r9-qualification.json",
+  "supplementalFrameSearch": [
+    "r8-intent-frame-search-review.json",
+    "r8-intent-1024-dark-frame-review.json"
+  ],
+  "technicalVisualAccepted": true,
+  "visualComparison": "r10-visual-comparison.json",
+  "independentImageReviews": [
+    "r10-labels-mobile-and-1440-dark-review.json",
+    "r10-labels-1024-review.json"
+  ],
+  "finalStaticVerification": "r10-final-static-review.json"
+}

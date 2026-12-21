@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "kind": "derived-a14-a17-qualification-receipt",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": "A14-A17 next internal-modularity cuts; independent source reviews and focused Linux qualification.",
+  "frozenContract": "52c8b19a3bd516458d41414ba5fd02260cd4ca42",
+  "base": "7ed64a97bcb93fb3b8120e280f39a5f231745514",
+  "executedProduct": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+  "reviewedComposition": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+  "reviewedCompositionTree": "9dbeacfaaf0c9b86e01e150d033cb3e67acaef49",
+  "compositionDelta": "Only the independently reviewed A16 README sentence. Existing test and type receipts retain their original product and snapshot identities.",
+  "pullRequests": [
+    1908,
+    1909,
+    1910,
+    1911
+  ],
+  "sourceReviews": [
+    "source-review-a14-a16.json",
+    "source-review-a15.json",
+    "source-review-a17.json"
+  ],
+  "sourceVerdicts": {
+    "A14": "approve",
+    "A15": "approve",
+    "A16": "approve after one-sentence clarification",
+    "A17": "approve"
+  },
+  "tests": [
+    {
+      "scope": "HTTP witnesses and existing native controls",
+      "run": 47829206873,
+      "job": 146663339574,
+      "snapshot": "0a6d947d0d6a788b06131268b6fe5c9c5cdec794",
+      "product": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+      "pass": 25,
+      "fail": 0,
+      "files": 4,
+      "native": {
+        "declared": 4,
+        "spawns": 94,
+        "delegated": 0
+      }
+    },
+    {
+      "scope": "Board six-file browser selection",
+      "run": 47829209786,
+      "job": 146663348358,
+      "snapshot": "3f59478d306cb9428b60dbba54aa74c98c468e5f",
+      "product": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+      "outer": {
+        "pass": 23,
+        "fail": 0,
+        "files": 6
+      },
+      "inner": [
+        {
+          "pass": 26,
+          "fail": 0
+        },
+        {
+          "pass": 5,
+          "fail": 0
+        },
+        {
+          "pass": 6,
+          "fail": 0
+        }
+      ],
+      "aggregateNotCalculated": true,
+      "native": "not applicable"
+    },
+    {
+      "scope": "Core, Server and App package typechecks",
+      "run": 47830303798,
+      "job": 146667133897,
+      "snapshot": "c0469154e0b4afb2fe232b7a3b106fd1b3493633",
+      "product": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+      "exitCodes": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "failedQualification": {
+    "run": 47831192671,
+    "job": 146670253071,
+    "snapshot": "4d2b24501487225866910ff4ae395ef1170eb3c6",
+    "result": "failure",
+    "reason": "A15 reference inventory contained three unclassified historical occurrences in two unchanged documents; discovery stopped before producing its pass event.",
+    "preserved": true
+  },
+  "qualification": {
+    "run": 47838369749,
+    "job": 146695200035,
+    "snapshot": "f57e2ef9e9a767182973a918f90823382d8ca469",
+    "product": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+    "productTree": "9dbeacfaaf0c9b86e01e150d033cb3e67acaef49",
+    "snapshotTree": "728fc0970b04d28a3144637aca13f6dc13c7d83a",
+    "wrapperSha256": "e95872c0f7edd50678403b6155f4cdafef955f781decaa6252c5fba86fcd1156",
+    "deltaSha256": "2a532ecd80b53a6eb1a79b894a1cb933bbbff6f90d45bf52092dcfe5b6dd4743",
+    "result": "success",
+    "checks": [
+      {
+        "id": "fetch-target",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "a15-discovery",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "0ae60717e72ec53f4be1d0445be18202ce1f5bec9a8196fa173485894a3c958d",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "module-boundaries",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "cc69c18c4ada7ace3db1a3465297a760c365c3850bd915847636cfb7ea3f15cb",
+        "stderrSha256": "30516ad050e4a99a025a85d27dce8bef4d613beba4b6acb7a7d792991a2ee94c",
+        "metrics": {
+          "parsed": 6892,
+          "edges": 6947,
+          "violations": 68,
+          "ledgered": 68,
+          "added": 0,
+          "stale": 0,
+          "limits": [
+            {
+              "path": "packages/core/src/config/plugin/external.ts",
+              "offset": 1508
+            },
+            {
+              "path": "packages/core/src/plugin/provider/dynamic.ts",
+              "offset": 730
+            },
+            {
+              "path": "packages/core/src/plugin/provider/sap-ai-core.ts",
+              "offset": 1080
+            }
+          ],
+          "dynamicCyclesQualified": false
+        }
+      },
+      {
+        "id": "godfile",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "14412d8f53cf7932c5fc623669098979623c30ffd9bd7f021b934b1de8c27000",
+        "stderrSha256": "424f03d06fca59b2d8420b24857fe83b16dfa136faab7e642522974921c050be",
+        "metrics": {
+          "sources": 7028,
+          "warnings": 380,
+          "errors": 0,
+          "targetLoc": 500,
+          "hardLimitLoc": 750
+        }
+      },
+      {
+        "id": "spawn-imports",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "64408ce450e8331f7e3e19170f0d20f79e580dbd852bacee3f365624b6f7271b",
+        "stderrSha256": "93c3a6a51327618e53365784a68fa69d7a36625a7ddee4c6c3c685f33e9ef66f",
+        "metrics": {
+          "files": 4651,
+          "allowlistedSites": 66
+        }
+      },
+      {
+        "id": "skill-inventory",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "b22e45fcf83695173c85d553c4923c72c4c1e74fbcfcc7c90a673d7aa7890e8d",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metrics": {
+          "files": 396,
+          "sourceGroups": 16
+        }
+      },
+      {
+        "id": "exports-schema",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "c863b70d2906585acd17f56ea7e66d2f1804426e74fec4871d8b2400818f53c2",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metrics": {
+          "alias": "schema",
+          "explicit": true,
+          "writes": false
+        }
+      },
+      {
+        "id": "exports-protocol",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "0fa65bfb662f283123466422326ca1c21d7bd194c9455cb87bf2d3c1b81e5d4f",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metrics": {
+          "alias": "protocol",
+          "explicit": true,
+          "writes": false
+        }
+      },
+      {
+        "id": "guards",
+        "exitCode": 0,
+        "status": "pass",
+        "stdoutSha256": "22a804a217f4bb146dafbb51c239aa2ae43790d722285db4687e21218b017052",
+        "stderrSha256": "32aa5cf5061a7908ccfbeb5ede8e9092d9c98fd6b745c5c0983525000968002b",
+        "metrics": {
+          "base": "7ed64a97bcb93fb3b8120e280f39a5f231745514",
+          "bootstrap": false,
+          "rules": 78,
+          "files": 12,
+          "findings": [],
+          "errors": [],
+          "approved": [],
+          "touchesGuards": false
+        }
+      }
+    ],
+    "discovery": {
+      "coreBins": 17,
+      "coreFiles": 814,
+      "coreFileListSha256": "5dda4017bff4b4a5d47bd39b5af5bd90dbc603abeb528642431ff6166ae24857",
+      "oldPathsAbsentAndNotSelected": true,
+      "serverFiles": 71,
+      "serverFileListSha256": "01239bd4c92d7700490ed27a988b0ccdf77df01f15c06440cc3e5338e2a90b8d",
+      "newPathsPresentAndSelectedOnce": true,
+      "canonicalServerLane": {
+        "name": "linux",
+        "host": "ubuntu-24.04",
+        "part": "packages-cli",
+        "label": "cli, server, clients",
+        "turbo": true,
+        "filters": "--filter=@orchestra/cli --filter=@orchestra/server --filter=@orchestra/sdk-next --filter=@orchestra/client --filter=@orchestra/tui --filter=@orchestra/session-ui",
+        "electron": true
+      },
+      "preloads": {
+        "packages/core": [
+          "script/test-guard.ts",
+          "script/test-omni-control.ts",
+          "packages/core/test/preload.ts"
+        ],
+        "packages/server": [
+          "script/test-guard.ts",
+          "script/test-omni-control.ts",
+          "packages/core/test/preload.ts"
+        ]
+      },
+      "historicalDocumentCount": 2,
+      "historicalOccurrenceCount": 3,
+      "referenceCount": 9,
+      "operationalReaderRoots": [
+        ".github",
+        ".orchestra",
+        "apps",
+        "modules",
+        "native",
+        "nix",
+        "packages",
+        "script",
+        "tooling"
+      ],
+      "operationalReaders": [],
+      "plannerObject": "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+      "timingsObject": "f93912c79aacda72f1d0d9d7d75daacb52967725",
+      "scope": "Current Linux discovery and package-lane selection only; historical Core measurements are not Server measurements"
+    },
+    "sourceAndArtifacts": {
+      "trackedDiffBytes": 0,
+      "artifactCount": 22,
+      "artifactsChanged": []
+    },
+    "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47838369749/job/146695200035"
+  },
+  "limits": [
+    "This is focused Linux qualification, not a full repository-suite result.",
+    "The earlier 50-success/four-failure full run, nine legacy Atlas E2E cases and installed-platform campaign remain separately recorded.",
+    "Static imports and explicit reference readers are inspected; global dynamic acyclicity or absence of all computed readers is not claimed.",
+    "The wrapper and request exist only in CI snapshots; product commits do not carry them.",
+    "No new policy waiver, approval label, test suppression, dependency update or installed-runtime change."
+  ],
+  "integration": "At packet publication, final documentation-head qualification and ordered merges are pending. The four pull requests will record subsequent checks and merge readbacks. This receipt retains the actual executed sources and does not anticipate integration results.",
+  "integrationStateAtPacketPublication": "pending"
+}

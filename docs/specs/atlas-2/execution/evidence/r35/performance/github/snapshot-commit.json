@@ -1,0 +1,35 @@
+{
+  "sha": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "node_id": "C_kwDOU78kOtoAKDBiY2YyMGMxNWZiNTIxMWRhMDlmZDA2NDM2NjI5NDM4ODFhYjZjMjI",
+  "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "author": {
+    "name": "gustavomhss",
+    "email": "gmhelmold@gmail.com",
+    "date": "2026-12-03T15:01:14Z"
+  },
+  "committer": {
+    "name": "gustavomhss",
+    "email": "gmhelmold@gmail.com",
+    "date": "2026-12-03T15:01:14Z"
+  },
+  "tree": {
+    "sha": "ceeacfceee5b6e6f07c800783613d02407f4cba1",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/ceeacfceee5b6e6f07c800783613d02407f4cba1"
+  },
+  "message": "test(atlas): measure first map candidate with unchanged 306-sample protocol",
+  "parents": [
+    {
+      "sha": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/b96c055f5f416b246773cc05c07f6239d888f9e0"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

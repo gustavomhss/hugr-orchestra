@@ -1,0 +1,106 @@
+{
+  "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "snapshot": "ff3440019ed4076d72e2ff171b073a749ad7ad76",
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "packageSelector": "packages/core",
+    "runner": "bun",
+    "args": [
+      "./test/client-generated-artifact.test.ts",
+      "--timeout",
+      "900000"
+    ],
+    "env": {}
+  },
+  "qualified": true,
+  "cleanupJoined": true,
+  "artifactID": 15463764199,
+  "archiveSha256": "f2f90771698cc1ae9320be65b0d3018dd456e8952088cc24553064a6203e5f6f",
+  "artifactFiles": 74,
+  "beforeEqualsFirst": true,
+  "firstEqualsSecond": true,
+  "secondEqualsArtifact": true,
+  "secondEqualsInstalled": true,
+  "sourceFilesChecked": 283,
+  "sourcesUnchanged": true,
+  "beforeFilesChecked": 74,
+  "allMatchCommittedSource": true,
+  "mismatches": [],
+  "realIndexUnchanged": true,
+  "temporaryIndexUnchanged": false,
+  "runtimes": {
+    "bunRuntime": "1.3.14",
+    "bunNodeCompatibility": "24.3.0",
+    "bunCLI": "1.3.14"
+  },
+  "elapsedMsBeforeQualification": 46040.241630000004,
+  "commands": [
+    {
+      "stage": "snapshot",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "bun-runtime",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "real-index-path",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "source-manifest",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "generate-first",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "generate-second",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "client-promise-effect",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "codegen-tests",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "temporary-index-seed",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "temporary-index-produced-outputs",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    },
+    {
+      "stage": "check-generated",
+      "exitCode": 0,
+      "status": "completed",
+      "outputTruncated": false
+    }
+  ]
+}

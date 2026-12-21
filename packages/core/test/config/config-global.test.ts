@@ -61,6 +61,40 @@ describe("Config.updateGlobal", () => {
     ),
   )
 
+  it.live("C10/C11: global settings preserve a prospective engine ID without discarding existing Claude selections", () =>
+    Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    ).pipe(
+      Effect.flatMap((tmp) => {
+        const globalDirectory = path.join(tmp.path, "global")
+        const file = path.join(globalDirectory, "orchestra.json")
+        return Effect.gen(function* () {
+          yield* Effect.promise(async () => {
+            await fs.mkdir(globalDirectory, { recursive: true })
+            await fs.writeFile(file, JSON.stringify({
+              agents: { maestro: { engine: "fixture-d" }, legacy: { engine: "claude-code" } },
+            }))
+          })
+          const config = yield* Config.Service
+          expect((yield* Config.readGlobal()).agents).toEqual({
+            maestro: { engine: "fixture-d" }, legacy: { engine: "claude-code" },
+          })
+          expect(Config.latest(yield* config.entries(), "agents")?.maestro?.engine).toBe("fixture-d")
+          yield* Config.updateGlobal({ shell: "/bin/sh" })
+          expect((yield* Config.readGlobal()).agents).toEqual({
+            maestro: { engine: "fixture-d" }, legacy: { engine: "claude-code" },
+          })
+        }).pipe(Effect.provide(
+          AppNodeBuilder.build(LayerNode.group([Config.node, Policy.node, FSUtil.node, Global.node]), [
+            [Location.node, Layer.succeed(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make(tmp.path) })))],
+            [Global.node, Global.layerWith({ config: globalDirectory })],
+          ]),
+        ))
+      }),
+    ),
+  )
+
   it.live("keeps disabled providers as exact provider.use denials that the next entries read enforces", () =>
     Effect.acquireRelease(
       Effect.promise(() => tmpdir()),

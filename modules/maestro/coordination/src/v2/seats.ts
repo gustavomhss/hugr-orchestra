@@ -28,6 +28,19 @@ import { MaestroAtlasToolV2 } from "./tools/atlas"
 import { MaestroResearchTools } from "./tools/research"
 import { MaestroWorkflowHostV2 } from "./workflow/host"
 
+// Only the two shipped examples have shorter working forms. Keep every rule
+// and the complete original for reporting, explicit expansion and fixed surfaces.
+export function workingPrompt(id: string, original: string) {
+  if (id === "backend") return original.replace(
+    /^`{3}backend-result\n[\s\S]*?^`{3}$/m,
+    "JSON fields: outcome, changes[{path, change}], checks[{checkId, command, cwd, status, exitCode}], blockers[], risks[], nextActions[].",
+  )
+  if (id === "lucy") return original.replace(
+    /^`{3}review-result\n[\s\S]*?^`{3}$/m,
+    "Use the host's entry card for this stage. The full review-result example follows at finish.",
+  )
+}
+
 export const pluginID = PluginV2.ID.make("maestro/seats")
 
 /**
@@ -99,7 +112,13 @@ const layer = Layer.effectDiscard(
                   : undefined
                 agent.name = resolved.label
                 agent.native = true
-                agent.system ??= roster?.renderPrompt(member, resolved.label)
+                if (agent.system === undefined) {
+                  const original = roster?.renderPrompt(member, resolved.label)
+                  if (original) {
+                    agent.system = original
+                    draft.seatInstructions(id, { original, working: workingPrompt(id, original) })
+                  }
+                }
                 agent.description ??= Seats.all[member.memberId].description
                 agent.mode = Seats.all[member.memberId].direct ? "primary" : "subagent"
                 agent.skills = carried.get(member.memberId)

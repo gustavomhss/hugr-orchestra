@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-first-use-refinement",
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "state": "INITIAL_UI_FAILED_FIXES_READY",
+  "source": {
+    "sha": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+    "tree": "0e3c0e50aa41d973d909fe7123879eab38d410c0",
+    "localSha": "ff656b7492862223170e2bbe5deed0adad884d72",
+    "publication": "Verified identical Git trees before publication; no forced ref update"
+  },
+  "pullRequest": 1877,
+  "base": "a95594df5bf64622c873348ba9b71f038f0d888f",
+  "snapshots": [
+    {
+      "kind": "ui",
+      "sha": "8774991a4b99ae4a439119cf5d4805fcdb9eece8",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "e2e/orchestra/atlas-v2-coherence.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+          "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+          "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+          "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+          "e2e/orchestra/atlas-v2-admission-read.spec.ts",
+          "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+          "e2e/orchestra/atlas-v2-english.spec.ts",
+          "e2e/orchestra/atlas-v2-first-use.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "runId": 47387060469,
+      "parent": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+      "delta": [
+        ".ci-run.json"
+      ]
+    },
+    {
+      "kind": "native",
+      "sha": "af8238af7a67da22d5bf1ae1612d8800300ab02f",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-ownership-native.spec.ts",
+          "e2e/orchestra/atlas-native-project-switch.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "runId": 47387071455,
+      "parent": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+      "delta": [
+        ".ci-run.json"
+      ]
+    },
+    {
+      "kind": "types",
+      "sha": "57cc5d7a35eb6728dc71dccce08161d0851f8734",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "runId": 47387081984,
+      "parent": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+      "delta": [
+        ".ci-run.json"
+      ]
+    },
+    {
+      "kind": "palettes",
+      "sha": "474631104b3408264dbd39ba389be9b469e931a9",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./src/orchestra/palette/palette.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "runId": 47387088915,
+      "parent": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+      "delta": [
+        ".ci-run.json"
+      ]
+    }
+  ],
+  "results": {
+    "palettes": {
+      "state": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "assertions": 100,
+      "job": 145230201264,
+      "note": "The existing parity test reran generatePalettes and compared every generated stylesheet; no generated output change."
+    },
+    "ui": {
+      "state": "FAIL",
+      "passed": 34,
+      "failed": 11,
+      "skipped": 0,
+      "flaky": 0,
+      "total": 45,
+      "job": 145230102844,
+      "artifact": 15868962902,
+      "artifactSha256": "8ea6af1fcd026179818382b47501eb7b630790acefccfe9cae7ca3cfb2da2578"
+    },
+    "native": {
+      "state": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "job": 145230138536,
+      "artifact": 15869062966,
+      "artifactSha256": "d3aa26537281681c8042810f4ed1d04191ee4f57891cc462d91a0a3a4c259fae"
+    },
+    "types": {
+      "state": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "job": 145230174340,
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app",
+        "session-ui",
+        "ui"
+      ],
+      "includes": "E2E type surface"
+    }
+  },
+  "limits": {
+    "installedDesktop": "Not operated; qualification uses production UI on Linux Actions.",
+    "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+    "humanSessions": 0,
+    "humanTarget": 5,
+    "globalAcceptance": "NOT_GRANTED",
+    "historicalC05": "CLOSED",
+    "performanceEngineering": "CLOSED",
+    "performanceResult": "NOT_CERTIFIED",
+    "mapTarget": "PENDING_ACCEPTANCE",
+    "release": "NOT_AUTHORIZED",
+    "deploy": "NOT_AUTHORIZED"
+  },
+  "reviews": {
+    "adversarialCode": "Two independent agents reviewed implementation; checkpoint origin and focus regressions corrected before CI.",
+    "visual": "Initial executed native screenshots reviewed; stage emphasis, primary-action competition, filename hierarchy and source-limits presentation corrected afterward.",
+    "firstUse": "Independent cold review of 20 original initial UI PNGs; report preserved in NOVICE-REVIEW-INITIAL.md. P1 orientation, preparation purpose and authoring terminology corrected afterward; final evidence pending."
+  },
+  "initialFailures": [
+    "5 prompt-identity assertions read text while the intentional disclosure was closed",
+    "2 narrow captures used Memory controls while the preparation owned the content area",
+    "1 Memory restore used a global button absent on the Memory surface",
+    "1 first-use navigation abandoned a pending screen registry request",
+    "1 Genesis inserted overview search did not restore its previous scope",
+    "1 receipt outer border met the scrollport at a fractional pixel; meaningful content requires ratio=1"
+  ]
+}

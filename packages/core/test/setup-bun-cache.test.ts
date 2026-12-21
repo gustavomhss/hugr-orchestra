@@ -19,6 +19,7 @@ const Step = Schema.Struct({
   if: Schema.optional(Schema.String),
   run: Schema.optional(Schema.String),
   uses: Schema.optional(Schema.String),
+  env: Schema.optional(Schema.Record(Schema.String, Schema.String)),
   with: Schema.optional(Schema.Record(Schema.String, Schema.String)),
 })
 const Action = Schema.Struct({
@@ -29,6 +30,58 @@ const hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 const runners = ["Linux", "macOS", "Windows"].flatMap((os) => ["X64", "ARM64"].map((arch) => ({ os, arch })))
 
 describe("setup-bun cache architecture repair", () => {
+  test("shared cache publication belongs only to cache-warm and release seeding stays test-only", async () => {
+    const steps = await loadSteps()
+    const inputs = requireStep(steps, "id", "inputs")
+    expect(inputs.env?.WARM_DEV_CACHE).toBe("${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.workflow_ref == format('{0}/.github/workflows/cache-warm.yml@refs/heads/dev', github.repository) }}")
+    expect(inputs.env?.RELEASE_TESTS).toBe("${{ runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && github.workflow_ref == format('{0}/.github/workflows/test.yml@{1}', github.repository, github.ref) && startsWith(github.ref, 'refs/heads/release-') }}")
+    expect(inputs.run).toContain("process.env.RELEASE_TESTS === 'true' ? 'test-only-' : ''")
+    expect(inputs.run).toContain("warm-dev-cache=${process.env.WARM_DEV_CACHE}")
+    expect(inputs.run).toContain("release-test=${process.env.RELEASE_TESTS}")
+    const saves = steps.filter((step) => step.uses?.startsWith("actions/cache/save@"))
+    expect(saves.map((step) => step.name)).toEqual(["Save Bun dependencies", "Save node_modules"])
+    expect(saves[0]!.if).toBe("runner.os != 'Windows' && steps.modules-cache.outputs.cache-hit != 'true' && steps.bun-cache.outputs.cache-hit != 'true' && steps.inputs.outputs.warm-dev-cache == 'true'")
+    expect(saves[1]!.if).toBe([
+      "inputs.allow-lockfile-update != 'true'",
+      "(inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile')",
+      "steps.modules-cache.outputs.cache-hit != 'true'",
+      "(steps.inputs.outputs.warm-dev-cache == 'true' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni'))",
+    ].join(" && "))
+  })
+
+  it.live("Omni checks dispatch expectations before checkout and accepts only the event head for PR proofs", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const app = yield* AppProcess.Service
+      const sha = "a".repeat(40)
+      for (const file of ["omni", "omni-artifacts"]) {
+        const source = yield* Effect.promise(() => Bun.file(new URL(`../../../.github/workflows/${file}.yml`, import.meta.url)).text())
+        const workflow = YAML.parse(source) as { jobs: Record<string, { steps: { name: string; run?: string }[] }> }
+        for (const job of Object.values(workflow.jobs)) {
+          const guard = job.steps[0]!
+          const script = text(guard.run, "SOURCE_CHECK_MISSING")
+          const native = guard.name === "Require an immutable native qualification source"
+          const run = (ref: string, pull = false) => app.run(ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-c", script], {
+            env: {
+              ...process.env, REQUESTED_REF: ref, HUGR_PROOF_HEAD: ref, PACK: "true",
+              SOURCE_SHA: sha, GITHUB_SHA: pull ? "c".repeat(40) : sha,
+              GITHUB_REF: "refs/heads/dev", GITHUB_REF_NAME: "dev", GITHUB_EVENT_NAME: pull ? "pull_request" : "workflow_dispatch",
+            },
+          }))
+          expect((yield* run(sha)).exitCode).toBe(0)
+          expect((yield* run("b".repeat(40))).exitCode).not.toBe(0)
+          expect((yield* run("dev")).exitCode === 0).toBe(!native)
+          expect((yield* run("")).exitCode === 0).toBe(!native)
+          if (!native && file === "omni-artifacts") {
+            expect((yield* run(sha, true)).exitCode).toBe(0)
+            expect((yield* run("c".repeat(40), true)).exitCode).not.toBe(0)
+          }
+        }
+      }
+    }),
+    30_000,
+  )
+
   it.live("real YAML Bash outputs isolate architectures and restore/save share those outputs", () =>
     Effect.gen(function* () {
       expectSpawn(import.meta.path)

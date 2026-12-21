@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "runId": 46814607912,
+  "source": "82135595c8695df22dc422cc26e79ab479f4e9de",
+  "snapshot": "df2a6af558473f57ddf01acf6965ffdd3832cbc3",
+  "archive": {
+    "path": "atlas-r26-performance.zip",
+    "bytes": 3790785,
+    "sha256": "4e70132cef2fca1a21d8c2ce102b1915e20c7ea73c674832048d6501f68bebdb"
+  },
+  "files": [
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 106,
+      "sha256": "2b495e846eb9c36d34b829fdb8d5346033f833bd33ca87ee433f28fd6a1be027"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 42560,
+      "sha256": "b2772de7da5e439650a207a7bcd0d0b69c52cb7697362b971b6a2ae0b497c616"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 4238,
+      "sha256": "240fe0c56456121873c890aea65ed4387f14a62ddfd45227feee025e4a7b54b7"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 370,
+      "sha256": "06f4e0e71ebfd1056f0bfd73dc10200e4c140354d21fa23386ec299532431073"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "bytes": 14155,
+      "sha256": "de667bda81e401ae7763ab27cca982a9c547e25e0e89d3d72db17e89ebd4f8fe"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 779,
+      "sha256": "8b9cd5379fbed5fc387be01b114910b20e61fe9b22cde0dd9def967daf53261f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 18836,
+      "sha256": "4bff176b5642aaa347621a939b75e28258592589ba68edda4927d5ccb2b000b5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native.log",
+      "bytes": 8672,
+      "sha256": "f9407c32c71096d27e2d7b3c114bc67510a4670dda2899828c5712a76505679e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "bytes": 7697,
+      "sha256": "d0148fa0d3f88dcc126cd4ce14cf383e579005b2e5f04e8dbe9cdcc50292c038"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "bytes": 28070,
+      "sha256": "f78bcbe0e6eb1a54b89b883e6fd7cd3ad59899fb41e8941ff25d6f416fdc43be"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-native-log-1ceb3816eeb526306406f185f5f58cda5e467572.log",
+      "bytes": 8672,
+      "sha256": "f9407c32c71096d27e2d7b3c114bc67510a4670dda2899828c5712a76505679e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-native-process-exit-7497ee39ee1e51963f688816bc9b875bb1df1929.json",
+      "bytes": 779,
+      "sha256": "8b9cd5379fbed5fc387be01b114910b20e61fe9b22cde0dd9def967daf53261f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-native-receipt-1518397feb20cefc316280882be39691218b2e2f.json",
+      "bytes": 18836,
+      "sha256": "4bff176b5642aaa347621a939b75e28258592589ba68edda4927d5ccb2b000b5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-performance-receipt-8892b01a98d1f7e0362c90a893cd6b5ec2444090.json",
+      "bytes": 28070,
+      "sha256": "f78bcbe0e6eb1a54b89b883e6fd7cd3ad59899fb41e8941ff25d6f416fdc43be"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/error-context.md",
+      "bytes": 8284,
+      "sha256": "769f09985e5bdb266757e257e77f8ddc6db634c5c7d9ada67201959d48351fcd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/test-failed-1.png",
+      "bytes": 315190,
+      "sha256": "92b06215e85e47a9a2434fde783182f276448b584865feca26aae44e5caefd4c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+      "bytes": 1238324,
+      "sha256": "509d98ee2243b826c30fe2b71f92cbc8093c28d025cf4d21694c88110cada9f4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 1246,
+      "sha256": "936c8770a5853a28f78b91dc443cd8cecd5999202d5ed26eb5836a755b82ae52"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/0d4a8f96a39ea6fdfcd6bab11ae1664e20de6680.md",
+      "bytes": 8284,
+      "sha256": "769f09985e5bdb266757e257e77f8ddc6db634c5c7d9ada67201959d48351fcd"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/268f39c5fb9e904eac15967b24751af40649218b.log",
+      "bytes": 8672,
+      "sha256": "f9407c32c71096d27e2d7b3c114bc67510a4670dda2899828c5712a76505679e"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/5e5a7ec4458223b0ee979c05adaa2a944c4bc384.json",
+      "bytes": 18836,
+      "sha256": "4bff176b5642aaa347621a939b75e28258592589ba68edda4927d5ccb2b000b5"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/6c74fd4b98744e370903c8151a77b886e5e27f2e.png",
+      "bytes": 315190,
+      "sha256": "92b06215e85e47a9a2434fde783182f276448b584865feca26aae44e5caefd4c"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/892a10efc869b6d0e2ac9578232aafa91dcaf9b5.json",
+      "bytes": 779,
+      "sha256": "8b9cd5379fbed5fc387be01b114910b20e61fe9b22cde0dd9def967daf53261f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/ad5c30b8857d82a679d4e126a250cb7037f74fa4.json",
+      "bytes": 28070,
+      "sha256": "f78bcbe0e6eb1a54b89b883e6fd7cd3ad59899fb41e8941ff25d6f416fdc43be"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/df62d4e27a79c91aa8d6d055f37817914c883e27.zip",
+      "bytes": 1238324,
+      "sha256": "509d98ee2243b826c30fe2b71f92cbc8093c28d025cf4d21694c88110cada9f4"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 540628,
+      "sha256": "3938d2792d03700aff5afa367bc2d198e5d70ed132dd4810151d10cf89540a8c"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/assets/codeMirrorModule-DS0FLvoc.js",
+      "bytes": 313023,
+      "sha256": "dd5360bef14066001507518e8c2f6b3e525ac1cc41fa7fdf23c34e96f4efadb1"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/assets/defaultSettingsView-GTWI-W_B.js",
+      "bytes": 643623,
+      "sha256": "9c48649a4dfc1ba799a687c4ac96a6a9ada57696116044c227c67c51ebbfdce7"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/codeMirrorModule.DYBRYzYX.css",
+      "bytes": 6421,
+      "sha256": "70bf421a13e87857ca684bfa2cc55f06d7c5a50f71253a3ff1d74769b14a957e"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/codicon.DCmgc-ay.ttf",
+      "bytes": 80340,
+      "sha256": "0f1d5219934e96e83b8db162d60b4d8c09b5de1e7d38031cbafe4a3c0f2889c9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/defaultSettingsView.B4dS75f0.css",
+      "bytes": 110544,
+      "sha256": "844a328b121a95937eec1893b391d5a3473194568dc585ba927f16c8ed0f90c8"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/index.C5466mMT.js",
+      "bytes": 6509,
+      "sha256": "452eab81f93a4001fee058fa2cd1d4e245eed3d28bfe10f7296a6c099ce8d64f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/index.CzXZzn5A.css",
+      "bytes": 2111,
+      "sha256": "4ec2a3d49db259ce9025cb4fa48d73b1afd58215e567eef3b4a4cbf76c1674d9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/index.html",
+      "bytes": 2283,
+      "sha256": "4c31886e6b746d02ab0ee0f5f5b8524d855573d6fdc99bf1a280db90a51e0987"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/manifest.webmanifest",
+      "bytes": 429,
+      "sha256": "d8540500603a32a39fe7e5a0375dc0f9ebafd11118e06a846db7efc608223ab9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/playwright-logo.svg",
+      "bytes": 5033,
+      "sha256": "6b0a4367bdeab10995bc239278f04c68c10e48adbec15e799e01909a0d66dcb9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/snapshot.html",
+      "bytes": 935,
+      "sha256": "e192546675329f804bb9d4afbd96f7a1368e53cc42a05f0cc4a57949df7bc245"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/sw.bundle.js",
+      "bytes": 95084,
+      "sha256": "c76aa023df69a0835d12bfae95dddf91c5c90e4e87791d64f41aa051f394d678"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/uiMode.Btcz36p_.css",
+      "bytes": 60239,
+      "sha256": "bfe8330cc78eeb1b1c4d8983aab7068d725526e407903ee19e515996250cb221"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/uiMode.Vipi55dB.js",
+      "bytes": 38156,
+      "sha256": "fb1005d82811458ffd6ae041d79cc7ebabcb6073f7fe03b5f7694c093433ba7b"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/uiMode.html",
+      "bytes": 647,
+      "sha256": "6cb988cb543334e85350fea36b4ccecae80e76294e0f6c326d7067a1cfa7aaaa"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/xtermModule.DYP7pi_n.css",
+      "bytes": 4150,
+      "sha256": "7c5a01f382f76539fc9b4db6b18e18a7035741845fd14968c5cdc0a7e373d817"
+    }
+  ],
+  "fileCount": 42,
+  "extractedBytes": 5273194,
+  "localProductOrTestExecution": false
+}

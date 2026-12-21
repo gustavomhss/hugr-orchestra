@@ -1,7 +1,12 @@
 export * as Atlas from "./atlas"
+export * as AtlasWorkspace from "./atlas-workspace"
+export * as AtlasQuery from "./atlas-query"
+export * as AtlasHost from "./atlas-host"
+export * as AtlasImpact from "./atlas-impact"
 
+import { Unavailable } from "./atlas-error"
 import { existsSync } from "node:fs"
-import { join } from "node:path"
+import { join, resolve } from "node:path"
 import { mineSites, mineWith } from "@orchestra/atlas-boundary/mine"
 import type { MineResult, MineSites } from "@orchestra/atlas-boundary/mine"
 import { openSurface } from "@orchestra/atlas-boundary/surface"
@@ -30,6 +35,7 @@ import type {
   AtlasSnapshotResult,
   AtlasTerritoryInput,
   AtlasVerifyInput,
+  AtlasVerifyReadResult,
   AtlasVerifyResult,
 } from "@orchestra/atlas-boundary/surface"
 import { Effect, Option, Schema } from "effect"
@@ -47,9 +53,7 @@ import { Project } from "./project"
 // boundary's `./mine` entry; `delegate` (D33) drafts interview answers. Both take the model call from the host, which
 // owns provider resolution.
 
-export class Unavailable extends Schema.TaggedErrorClass<Unavailable>()("AtlasSurface.Unavailable", {
-  message: Schema.String,
-}) {}
+export { Unavailable } from "./atlas-error"
 
 type Empty = { readonly state: "empty" }
 export type MineSitesResult = Empty | ({ readonly state: "ok" } & MineSites)
@@ -81,6 +85,7 @@ export interface Interface {
   readonly draft: (input: AtlasDraftInput) => Effect.Effect<AtlasDraftResult, Unavailable>
   readonly emit: (input: AtlasEmitInput) => Effect.Effect<AtlasEmitResult, Unavailable>
   readonly link: (input: AtlasLinkInput) => Effect.Effect<AtlasLinkResult, Unavailable>
+  readonly verifyRead: (input: AtlasVerifyInput) => Effect.Effect<AtlasVerifyReadResult, Unavailable>
   readonly verify: (input: AtlasVerifyInput) => Effect.Effect<AtlasVerifyResult, Unavailable>
   readonly review: () => Effect.Effect<AtlasReviewResult, Unavailable>
   readonly hold: (input: AtlasHoldInput) => Effect.Effect<AtlasReviewWriteResult, Unavailable>
@@ -113,7 +118,13 @@ export const open = (dependencies: Dependencies, root: string, projectID: string
       Effect.withSpan(`AtlasSurface.${name}`),
     )
   const run = <A>(name: string, call: (surface: ReturnType<typeof openSurface>) => A) =>
-    runAt(name, () => call(openSurface(root)))
+    runAt(name, () =>
+      call(openSurface(root, {
+        projectId: projectID,
+        accessContextId: `project:${projectID}:local-project-read`,
+        structuralWhenAbsent: true,
+      })),
+    )
   const stored = () => existsSync(join(root, ".atlas"))
   const health = () => run("health", (surface) => surface.health())
   return {
@@ -126,6 +137,7 @@ export const open = (dependencies: Dependencies, root: string, projectID: string
     emit: (input) => run("emit", (surface) => surface.emit(input)),
     link: (input) => run("link", (surface) => surface.link(input)),
     verify: (input) => run("verify", (surface) => surface.verify(input)),
+    verifyRead: (input) => run("verifyRead", (surface) => surface.verifyRead(input)),
     review: () => run("review", (surface) => surface.review()),
     hold: (input) => run("hold", (surface) => surface.hold(input)),
     release: (input) => run("release", (surface) => surface.release(input)),
@@ -151,8 +163,9 @@ const EMPTY: Empty = { state: "empty" }
 
 // D38: Orchestra runs the indexer the store's plan names, from the repository root, so Genesis has the code graph it
 // ranks sites by. TypeScript first, else Python, else nothing: both tools write the one `.atlas/index.scip` the readers
-// open. The package comes from Orchestra's package cache at the version Atlas pins (adapter-io/src/scip.ts) and runs with
-// Orchestra's own Bun, so the machine needs no Node. A failed run reports the tail of its stderr.
+// open. The package comes from Orchestra's package cache at the version Atlas pins (adapter-io/src/scip.ts). TypeScript
+// uses Orchestra's managed Node runtime; Python uses Orchestra's bundled Bun. Neither needs Node installed separately.
+// A failed run reports the tail of its stderr.
 const PACKAGES = [
   ["scip-typescript", "@sourcegraph/scip-typescript"],
   ["scip-python", "@sourcegraph/scip-python"],
@@ -165,11 +178,41 @@ const index = Effect.fn("AtlasIndex.index")(function* (
 ) {
   const before = yield* health()
   if (before.state === "empty") return EMPTY
+  if (existsSync(join(root, ".atlas", "file-index.json"))) {
+    const tool = "orchestra-file-index"
+    const listing = yield* dependencies.processes.run(
+      ChildProcess.make("git", ["--no-optional-locks", "-c", "core.fsmonitor=false", "ls-files", "--full-name", "-z"], {
+        cwd: root, stdin: "ignore",
+      }),
+      { timeout: "30 seconds", maxOutputBytes: 32 * 1024 * 1024, maxErrorBytes: 64_000 },
+    ).pipe(Effect.catch(() => Effect.succeed(null)))
+    if (!listing || listing.exitCode !== 0 || listing.stdoutTruncated) {
+      return indexed(false, tool, null, null, "Cannot enumerate tracked files")
+    }
+    return yield* Effect.tryPromise(async () => {
+      const { updateFileIndex } = await import("./atlas-file-index")
+      return updateFileIndex(root, new TextDecoder("utf-8", { fatal: true }).decode(listing.stdout))
+    }).pipe(Effect.match({
+      onSuccess: (count) => indexed(true, tool, 0, count, null),
+      onFailure: (error) => indexed(true, tool, 1, null, firstLine(error.cause)),
+    }))
+  }
   const planned = PACKAGES.flatMap(([tool, pkg]) =>
     before.index.configured.filter((lang) => lang.plan.tool === tool).map((lang) => ({ ...lang.plan, pkg })),
   )[0]
   if (!planned) return indexed(false, null, null, null, "no indexer is configured for this repository's languages")
-  const bin = yield* dependencies.npm.which(`${planned.pkg}@${planned.version}`, planned.tool)
+  const runtime = yield* (planned.tool === "scip-typescript" ? managedNode() : Effect.succeed(process.execPath)).pipe(
+    Effect.match({
+      onSuccess: (executable) => ({ executable, message: null }),
+      onFailure: (error) => ({ executable: null, message: error.message }),
+    }),
+  )
+  if (!runtime.executable) return indexed(false, planned.tool, null, null, runtime.message)
+  const bin = yield* dependencies.npm.which(
+    `${planned.pkg}@${planned.version}`,
+    planned.tool,
+    planned.tool === "scip-typescript" ? { entrypoint: true } : undefined,
+  )
   if (!bin) return indexed(false, planned.tool, null, null, `could not install ${planned.pkg}@${planned.version}`)
   const args = [
     ...planned.args,
@@ -177,12 +220,17 @@ const index = Effect.fn("AtlasIndex.index")(function* (
   ]
   const ran = yield* dependencies.processes
     .run(
-      ChildProcess.make(process.execPath, [bin, ...args], {
-        cwd: root,
-        env: { BUN_BE_BUN: "1" },
-        extendEnv: true,
-        stdin: "ignore",
-      }),
+      // Budget old space from Node's detected capacity, not free RAM; this does not cap resident memory.
+      ChildProcess.make(
+        runtime.executable,
+        [...(planned.tool === "scip-typescript" ? ["--max-old-space-size-percentage=75"] : []), bin, ...args],
+        {
+          cwd: root,
+          env: planned.tool === "scip-typescript" ? {} : { BUN_BE_BUN: "1" },
+          extendEnv: true,
+          stdin: "ignore",
+        },
+      ),
       { timeout: "10 minutes", maxOutputBytes: 1_000_000, maxErrorBytes: 64_000 },
     )
     .pipe(
@@ -193,6 +241,30 @@ const index = Effect.fn("AtlasIndex.index")(function* (
   const documents = after.state === "ok" && after.index.scip.kind === "present" ? after.index.scip.documents : null
   const failure = ran.stderr.trim().slice(-300) || `${planned.tool} exited with ${ran.exitCode}`
   return indexed(true, planned.tool, ran.exitCode, documents, ran.exitCode === 0 ? null : failure)
+})
+
+// Acquire only the interpreter: the Atlas plan still owns the indexer package, arguments and repository scope.
+const managedNode = Effect.fn("AtlasIndex.managedNode")(function* () {
+  const [{ BackendToolkit }, { BackendToolkitTarget }, { ToolkitRuntime }, { AtlasNodeRuntime }] = yield* Effect.tryPromise({
+    try: () => Promise.all([
+      import("./backend-toolkit"), import("./backend-toolkit/target"), import("./toolkit/runtime"), import("./atlas-node-runtime"),
+    ]),
+    catch: (cause) => new Unavailable({ message: `indexer runtime unavailable: ${firstLine(cause)}` }),
+  })
+  const machine = yield* BackendToolkit.Machine
+  const backend = yield* BackendToolkit.Target
+  const host = AtlasNodeRuntime.target(machine, backend)
+  if ("unsupported" in host)
+    return yield* new Unavailable({ message: `indexer runtime unavailable: unsupported-target:${host.unsupported}` })
+  const runtimes = yield* BackendToolkit.Runtimes
+  const runtime = runtimes.node
+  const floor = BackendToolkitTarget.below(machine, host.target, runtime.floor?.[host.target])
+  if (floor) return yield* new Unavailable({ message: `indexer runtime unavailable: unsupported-target:node:${floor}` })
+  const root = yield* BackendToolkit.Root
+  const ready = yield* ToolkitRuntime.ensure({ root: resolve(root), runtime, target: host.target }).pipe(
+    Effect.mapError((error) => new Unavailable({ message: `indexer runtime unavailable: node:${error.cause}` })),
+  )
+  return ready.executable
 })
 
 function indexed(

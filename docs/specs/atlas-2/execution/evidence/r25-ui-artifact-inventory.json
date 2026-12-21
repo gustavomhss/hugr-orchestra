@@ -1,0 +1,181 @@
+{
+  "artifactId": 15566863200,
+  "runId": 46802266411,
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+  "zipBytes": 6351202,
+  "zipSha256": "dce01bc01708a2fed98a3b86d6bae47f2582843c2edce41e4ff1af203259123e",
+  "files": [
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 3782,
+      "sha256": "a17b37456d3fd75eb2a1ebb100245319d9056c7318b2ea6ebd73026329888ad4"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 180173,
+      "sha256": "ea2e2444700fa17cf1257e2c749f3b78903e7530a42d12337cea53e135c80dab"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 374,
+      "sha256": "65d97ab5d3b61421de8adf28b029742956c15d49e1950c7df223a5c8636b2061"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/attachments/indexedFirstUsefulMap-png-b6ba22609c4a6ea46a2635446170a9a924753265.png",
+      "bytes": 282937,
+      "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/attachments/localSelection-png-06c7944b7f6dd8d74171ba18d677c62b712e4822.png",
+      "bytes": 310614,
+      "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 282937,
+      "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+      "bytes": 310614,
+      "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/error-context.md",
+      "bytes": 11243,
+      "sha256": "8015a9f279d0a5b755fc32a7ed656257d2d4dbd4a3d0287e14d390459fab4e59"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/trace.zip",
+      "bytes": 1613934,
+      "sha256": "54d7b71e728c6f577441d7cf894b335680c2bd8b59f819ae4a7532dac0a4f2a1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/video.webm",
+      "bytes": 430030,
+      "sha256": "75b637fdf80813eec08b0fb11c73616942dab0d21949a2ac1202390d43659c88"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 931,
+      "sha256": "a2995c962a6350fdc9bc64f3daa82020c7f0ae96bb0087ab17a07085a91fecf0"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/0308cc9d8772bab2703f80ec11dd8fd144aee795.md",
+      "bytes": 11243,
+      "sha256": "8015a9f279d0a5b755fc32a7ed656257d2d4dbd4a3d0287e14d390459fab4e59"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/094da68fdc125fec6803465713817a38b28e2217.png",
+      "bytes": 282937,
+      "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/26f9956ee2b14ae05514efb0ad0176717a97d16a.png",
+      "bytes": 310614,
+      "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/f2d44eb1a1b7687cde3fe422434a84f6f5994b70.zip",
+      "bytes": 1613934,
+      "sha256": "54d7b71e728c6f577441d7cf894b335680c2bd8b59f819ae4a7532dac0a4f2a1"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/fa3b4eaa87140bf2320e4a9117c51c39961bcf9a.webm",
+      "bytes": 430030,
+      "sha256": "75b637fdf80813eec08b0fb11c73616942dab0d21949a2ac1202390d43659c88"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 574992,
+      "sha256": "db96fc3ed8cecf4cea46217cbf6ed2cc850a558aad98c09cf68fdee2517fe6f0"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/assets/codeMirrorModule-DS0FLvoc.js",
+      "bytes": 313023,
+      "sha256": "dd5360bef14066001507518e8c2f6b3e525ac1cc41fa7fdf23c34e96f4efadb1"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/assets/defaultSettingsView-GTWI-W_B.js",
+      "bytes": 643623,
+      "sha256": "9c48649a4dfc1ba799a687c4ac96a6a9ada57696116044c227c67c51ebbfdce7"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/codicon.DCmgc-ay.ttf",
+      "bytes": 80340,
+      "sha256": "0f1d5219934e96e83b8db162d60b4d8c09b5de1e7d38031cbafe4a3c0f2889c9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/codeMirrorModule.DYBRYzYX.css",
+      "bytes": 6421,
+      "sha256": "70bf421a13e87857ca684bfa2cc55f06d7c5a50f71253a3ff1d74769b14a957e"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/defaultSettingsView.B4dS75f0.css",
+      "bytes": 110544,
+      "sha256": "844a328b121a95937eec1893b391d5a3473194568dc585ba927f16c8ed0f90c8"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/index.C5466mMT.js",
+      "bytes": 6509,
+      "sha256": "452eab81f93a4001fee058fa2cd1d4e245eed3d28bfe10f7296a6c099ce8d64f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/index.CzXZzn5A.css",
+      "bytes": 2111,
+      "sha256": "4ec2a3d49db259ce9025cb4fa48d73b1afd58215e567eef3b4a4cbf76c1674d9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/manifest.webmanifest",
+      "bytes": 429,
+      "sha256": "d8540500603a32a39fe7e5a0375dc0f9ebafd11118e06a846db7efc608223ab9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/index.html",
+      "bytes": 2283,
+      "sha256": "4c31886e6b746d02ab0ee0f5f5b8524d855573d6fdc99bf1a280db90a51e0987"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/playwright-logo.svg",
+      "bytes": 5033,
+      "sha256": "6b0a4367bdeab10995bc239278f04c68c10e48adbec15e799e01909a0d66dcb9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/snapshot.html",
+      "bytes": 935,
+      "sha256": "e192546675329f804bb9d4afbd96f7a1368e53cc42a05f0cc4a57949df7bc245"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/sw.bundle.js",
+      "bytes": 95084,
+      "sha256": "c76aa023df69a0835d12bfae95dddf91c5c90e4e87791d64f41aa051f394d678"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/uiMode.Btcz36p_.css",
+      "bytes": 60239,
+      "sha256": "bfe8330cc78eeb1b1c4d8983aab7068d725526e407903ee19e515996250cb221"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/uiMode.Vipi55dB.js",
+      "bytes": 38156,
+      "sha256": "fb1005d82811458ffd6ae041d79cc7ebabcb6073f7fe03b5f7694c093433ba7b"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/uiMode.html",
+      "bytes": 647,
+      "sha256": "6cb988cb543334e85350fea36b4ccecae80e76294e0f6c326d7067a1cfa7aaaa"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/trace/xtermModule.DYP7pi_n.css",
+      "bytes": 4150,
+      "sha256": "7c5a01f382f76539fc9b4db6b18e18a7035741845fd14968c5cdc0a7e373d817"
+    }
+  ],
+  "pathsAndSymlinksChecked": true
+}

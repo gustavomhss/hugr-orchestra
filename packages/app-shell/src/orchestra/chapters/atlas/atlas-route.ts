@@ -18,12 +18,21 @@ export const ATLAS_VIEWS = [
   "ownership",
   "how",
   "memory",
+  "facts",
+  "queries",
 ] as const
 export type AtlasViewId = (typeof ATLAS_VIEWS)[number]
 export type AtlasRoute = { view: AtlasViewId; param: string; query: Record<string, string> }
 export type AtlasQueryPatch = Record<string, string | undefined>
 
 export const ATLAS_BASE = "/orchestra/atlas"
+
+// One destination contract for navigation, palette commands and legacy links.
+export function atlasExploreQuery(destination: "map" | "list" | "knowledge"): AtlasQueryPatch {
+  return destination === "knowledge"
+    ? { surface: "knowledge", corpus: "genesis", view: undefined }
+    : { surface: "map", mapMode: destination, corpus: undefined, view: undefined }
+}
 
 export function parseAtlasRoute(pathname: string, search: string): AtlasRoute {
   const rest = pathname.startsWith(ATLAS_BASE) ? pathname.slice(ATLAS_BASE.length) : ""

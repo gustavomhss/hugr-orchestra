@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { validateRequest } from "../../../script/test-ci-request.ts"
+import { validateRequest } from "../src/test-ci-request.ts"
 
 const production = "e2e/playwright.production.config.ts"
 const performance = "e2e/performance/playwright.config.ts"

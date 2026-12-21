@@ -122,6 +122,9 @@ export interface AtlasCasAudit {
 
 export interface AtlasSnapshot {
   readonly state: "ok"
+  readonly readManifest: import("./types-read.js").AtlasReadManifest
+  readonly readOperation: import("./types-read.js").AtlasReadOperationIdentity
+  readonly catalog: import("./types-read.js").AtlasCatalog
   /** The repository directory's base name. */
   readonly project: string
   /** HEAD, first 8 characters; "" outside git. */
@@ -356,6 +359,11 @@ export type AtlasDraftResult = AtlasEmpty | AtlasVerdict<AtlasDraftData>
 export type AtlasEmitResult = AtlasEmpty | AtlasVerdict<AtlasEmitOut>
 export type AtlasLinkResult = AtlasEmpty | AtlasVerdict<AtlasLinkOut>
 export type AtlasVerifyResult = AtlasEmpty | AtlasVerdict<AtlasVerifyOut>
+export type AtlasVerifyReadResult = AtlasEmpty | {
+  readonly state: "ok"
+  readonly snapshot: AtlasSnapshot
+  readonly verification: AtlasVerifyResult
+}
 export type AtlasReviewResult = AtlasEmpty | AtlasReview
 export type AtlasReviewWriteResult = AtlasEmpty | AtlasVerdict<AtlasReviewWriteOut>
 export type AtlasDelegateResult = AtlasEmpty | AtlasDelegateOut
@@ -430,6 +438,7 @@ export interface AtlasSurface {
   readonly emit: (input: AtlasEmitInput) => AtlasEmitResult
   readonly link: (input: AtlasLinkInput) => AtlasLinkResult
   readonly verify: (input: AtlasVerifyInput) => AtlasVerifyResult
+  readonly verifyRead: (input: AtlasVerifyInput) => AtlasVerifyReadResult
   readonly review: () => AtlasReviewResult
     readonly hold: (input: AtlasHoldInput) => AtlasReviewWriteResult
     readonly release: (input: AtlasReleaseInput) => AtlasReviewWriteResult

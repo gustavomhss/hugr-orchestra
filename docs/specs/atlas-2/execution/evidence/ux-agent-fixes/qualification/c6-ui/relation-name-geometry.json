@@ -1,0 +1,800 @@
+[
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/033-atlas-map-relation-names-1440-light.json",
+    "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "contained": "true",
+    "method": "After relation focus and readiness; before capture; no corrective scrolling",
+    "cards": [
+      {
+        "id": "packages/server",
+        "name": "server",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 531.0625,
+          "bottom": 690.75,
+          "left": 310,
+          "right": 509.03125
+        },
+        "title": {
+          "top": 543.0625,
+          "bottom": 565.453125,
+          "left": 347,
+          "right": 394.90625
+        },
+        "viewport": {
+          "top": 529.0625,
+          "bottom": 693.75,
+          "left": 307,
+          "right": 512.03125
+        },
+        "scrollTop": 0,
+        "scrollHeight": 165,
+        "clientHeight": 165
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "name": "v2",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 386.953125,
+          "bottom": 521.640625,
+          "left": 552.03125,
+          "right": 775.015625
+        },
+        "title": {
+          "top": 398.953125,
+          "bottom": 421.34375,
+          "left": 589.03125,
+          "right": 607.78125
+        },
+        "viewport": {
+          "top": 529.953125,
+          "bottom": 687,
+          "left": 549.03125,
+          "right": 1021
+        },
+        "scrollTop": 145,
+        "scrollHeight": 302,
+        "clientHeight": 157
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "name": "atlas-route.ts",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 386.953125,
+          "bottom": 521.640625,
+          "left": 785.015625,
+          "right": 1008
+        },
+        "title": {
+          "top": 398.953125,
+          "bottom": 421.34375,
+          "left": 822.015625,
+          "right": 922.234375
+        },
+        "viewport": {
+          "top": 529.953125,
+          "bottom": 687,
+          "left": 549.03125,
+          "right": 1021
+        },
+        "scrollTop": 145,
+        "scrollHeight": 302,
+        "clientHeight": 157
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "name": "atlas.tsx",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 531.640625,
+          "bottom": 654.015625,
+          "left": 552.03125,
+          "right": 775.015625
+        },
+        "title": {
+          "top": 543.640625,
+          "bottom": 566.03125,
+          "left": 589.03125,
+          "right": 651.828125
+        },
+        "viewport": {
+          "top": 529.953125,
+          "bottom": 687,
+          "left": 549.03125,
+          "right": 1021
+        },
+        "scrollTop": 145,
+        "scrollHeight": 302,
+        "clientHeight": 157
+      }
+    ],
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "object": null,
+    "endpoints": {
+      "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    "target": "packages/app-shell/src/orchestra/chapters/atlas",
+    "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/090-atlas-map-relation-names-1440-dark.json",
+    "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    "contained": "true",
+    "method": "After relation focus and readiness; before capture; no corrective scrolling",
+    "cards": [
+      {
+        "id": "packages/server",
+        "name": "server",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 531.0625,
+          "bottom": 690.75,
+          "left": 310,
+          "right": 509.03125
+        },
+        "title": {
+          "top": 543.0625,
+          "bottom": 565.453125,
+          "left": 347,
+          "right": 394.90625
+        },
+        "viewport": {
+          "top": 529.0625,
+          "bottom": 693.75,
+          "left": 307,
+          "right": 512.03125
+        },
+        "scrollTop": 0,
+        "scrollHeight": 165,
+        "clientHeight": 165
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "name": "v2",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 386.953125,
+          "bottom": 521.640625,
+          "left": 552.03125,
+          "right": 775.015625
+        },
+        "title": {
+          "top": 398.953125,
+          "bottom": 421.34375,
+          "left": 589.03125,
+          "right": 607.78125
+        },
+        "viewport": {
+          "top": 529.953125,
+          "bottom": 687,
+          "left": 549.03125,
+          "right": 1021
+        },
+        "scrollTop": 145,
+        "scrollHeight": 302,
+        "clientHeight": 157
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "name": "atlas-route.ts",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 386.953125,
+          "bottom": 521.640625,
+          "left": 785.015625,
+          "right": 1008
+        },
+        "title": {
+          "top": 398.953125,
+          "bottom": 421.34375,
+          "left": 822.015625,
+          "right": 922.234375
+        },
+        "viewport": {
+          "top": 529.953125,
+          "bottom": 687,
+          "left": 549.03125,
+          "right": 1021
+        },
+        "scrollTop": 145,
+        "scrollHeight": 302,
+        "clientHeight": 157
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "name": "atlas.tsx",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 531.640625,
+          "bottom": 654.015625,
+          "left": 552.03125,
+          "right": 775.015625
+        },
+        "title": {
+          "top": 543.640625,
+          "bottom": 566.03125,
+          "left": 589.03125,
+          "right": 651.828125
+        },
+        "viewport": {
+          "top": 529.953125,
+          "bottom": 687,
+          "left": 549.03125,
+          "right": 1021
+        },
+        "scrollTop": 145,
+        "scrollHeight": 302,
+        "clientHeight": 157
+      }
+    ],
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "object": null,
+    "endpoints": {
+      "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    "target": "packages/app-shell/src/orchestra/chapters/atlas",
+    "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/138-atlas-map-relation-names-1024-light.json",
+    "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "contained": "true",
+    "method": "After relation focus and readiness; before capture; no corrective scrolling",
+    "cards": [
+      {
+        "id": "packages/server",
+        "name": "server",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 494.0625,
+          "bottom": 714.4375,
+          "left": 123.65625,
+          "right": 268.34375
+        },
+        "title": {
+          "top": 506.0625,
+          "bottom": 528.453125,
+          "left": 160.65625,
+          "right": 208.5625
+        },
+        "viewport": {
+          "top": 492.0625,
+          "bottom": 717.4375,
+          "left": 120.65625,
+          "right": 271.34375
+        },
+        "scrollTop": 0,
+        "scrollHeight": 225,
+        "clientHeight": 225
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "name": "v2",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 260.953125,
+          "bottom": 395.640625,
+          "left": 301.34375,
+          "right": 629.34375
+        },
+        "title": {
+          "top": 272.953125,
+          "bottom": 295.34375,
+          "left": 338.34375,
+          "right": 357.09375
+        },
+        "viewport": {
+          "top": 513.953125,
+          "bottom": 677,
+          "left": 298.34375,
+          "right": 642.34375
+        },
+        "scrollTop": 255,
+        "scrollHeight": 418,
+        "clientHeight": 163
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "name": "atlas-route.ts",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 405.640625,
+          "bottom": 506.328125,
+          "left": 301.34375,
+          "right": 629.34375
+        },
+        "title": {
+          "top": 417.640625,
+          "bottom": 440.03125,
+          "left": 338.34375,
+          "right": 438.5625
+        },
+        "viewport": {
+          "top": 513.953125,
+          "bottom": 677,
+          "left": 298.34375,
+          "right": 642.34375
+        },
+        "scrollTop": 255,
+        "scrollHeight": 418,
+        "clientHeight": 163
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "name": "atlas.tsx",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 516.328125,
+          "bottom": 638.703125,
+          "left": 301.34375,
+          "right": 629.34375
+        },
+        "title": {
+          "top": 528.328125,
+          "bottom": 550.71875,
+          "left": 338.34375,
+          "right": 401.140625
+        },
+        "viewport": {
+          "top": 513.953125,
+          "bottom": 677,
+          "left": 298.34375,
+          "right": 642.34375
+        },
+        "scrollTop": 255,
+        "scrollHeight": 418,
+        "clientHeight": 163
+      }
+    ],
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "object": null,
+    "endpoints": {
+      "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    "target": "packages/app-shell/src/orchestra/chapters/atlas",
+    "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/186-atlas-map-relation-names-1024-dark.json",
+    "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "contained": "true",
+    "method": "After relation focus and readiness; before capture; no corrective scrolling",
+    "cards": [
+      {
+        "id": "packages/server",
+        "name": "server",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 494.0625,
+          "bottom": 714.4375,
+          "left": 123.65625,
+          "right": 268.34375
+        },
+        "title": {
+          "top": 506.0625,
+          "bottom": 528.453125,
+          "left": 160.65625,
+          "right": 208.5625
+        },
+        "viewport": {
+          "top": 492.0625,
+          "bottom": 717.4375,
+          "left": 120.65625,
+          "right": 271.34375
+        },
+        "scrollTop": 0,
+        "scrollHeight": 225,
+        "clientHeight": 225
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "name": "v2",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 260.953125,
+          "bottom": 395.640625,
+          "left": 301.34375,
+          "right": 629.34375
+        },
+        "title": {
+          "top": 272.953125,
+          "bottom": 295.34375,
+          "left": 338.34375,
+          "right": 357.09375
+        },
+        "viewport": {
+          "top": 513.953125,
+          "bottom": 677,
+          "left": 298.34375,
+          "right": 642.34375
+        },
+        "scrollTop": 255,
+        "scrollHeight": 418,
+        "clientHeight": 163
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "name": "atlas-route.ts",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": 405.640625,
+          "bottom": 506.328125,
+          "left": 301.34375,
+          "right": 629.34375
+        },
+        "title": {
+          "top": 417.640625,
+          "bottom": 440.03125,
+          "left": 338.34375,
+          "right": 438.5625
+        },
+        "viewport": {
+          "top": 513.953125,
+          "bottom": 677,
+          "left": 298.34375,
+          "right": 642.34375
+        },
+        "scrollTop": 255,
+        "scrollHeight": 418,
+        "clientHeight": 163
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "name": "atlas.tsx",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 516.328125,
+          "bottom": 638.703125,
+          "left": 301.34375,
+          "right": 629.34375
+        },
+        "title": {
+          "top": 528.328125,
+          "bottom": 550.71875,
+          "left": 338.34375,
+          "right": 401.140625
+        },
+        "viewport": {
+          "top": 513.953125,
+          "bottom": 677,
+          "left": 298.34375,
+          "right": 642.34375
+        },
+        "scrollTop": 255,
+        "scrollHeight": 418,
+        "clientHeight": 163
+      }
+    ],
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "object": null,
+    "endpoints": {
+      "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    "target": "packages/app-shell/src/orchestra/chapters/atlas",
+    "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/234-atlas-map-relation-names-390-light.json",
+    "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+    "viewport": {
+      "width": 390,
+      "height": 900,
+      "theme": "light"
+    },
+    "contained": "false",
+    "method": "After relation focus and readiness; before capture; no corrective scrolling",
+    "cards": [
+      {
+        "id": "packages/server",
+        "name": "server",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": -7.15625,
+          "bottom": 121.53125,
+          "left": 43,
+          "right": 347
+        },
+        "title": {
+          "top": 4.84375,
+          "bottom": 27.234375,
+          "left": 80,
+          "right": 127.90625
+        },
+        "viewport": {
+          "top": 179,
+          "bottom": 108.546875,
+          "left": 40,
+          "right": 350
+        },
+        "scrollTop": 0,
+        "scrollHeight": 131,
+        "clientHeight": 118
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "name": "v2",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 181.734375,
+          "bottom": 316.421875,
+          "left": 56,
+          "right": 334
+        },
+        "title": {
+          "top": 193.734375,
+          "bottom": 216.125,
+          "left": 93,
+          "right": 111.75
+        },
+        "viewport": {
+          "top": 179.734375,
+          "bottom": 562.484375,
+          "left": 53,
+          "right": 337
+        },
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "name": "atlas-route.ts",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 326.421875,
+          "bottom": 427.109375,
+          "left": 56,
+          "right": 334
+        },
+        "title": {
+          "top": 338.421875,
+          "bottom": 360.8125,
+          "left": 93,
+          "right": 193.21875
+        },
+        "viewport": {
+          "top": 179.734375,
+          "bottom": 562.484375,
+          "left": 53,
+          "right": 337
+        },
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "name": "atlas.tsx",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 437.109375,
+          "bottom": 559.484375,
+          "left": 56,
+          "right": 334
+        },
+        "title": {
+          "top": 449.109375,
+          "bottom": 471.5,
+          "left": 93,
+          "right": 155.796875
+        },
+        "viewport": {
+          "top": 179.734375,
+          "bottom": 562.484375,
+          "left": 53,
+          "right": 337
+        },
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      }
+    ],
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "object": null,
+    "endpoints": {
+      "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    "target": "packages/app-shell/src/orchestra/chapters/atlas",
+    "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/284-atlas-map-relation-names-390-dark.json",
+    "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+    "viewport": {
+      "width": 390,
+      "height": 900,
+      "theme": "dark"
+    },
+    "contained": "false",
+    "method": "After relation focus and readiness; before capture; no corrective scrolling",
+    "cards": [
+      {
+        "id": "packages/server",
+        "name": "server",
+        "visible": false,
+        "nameVisible": false,
+        "clippedAbove": false,
+        "card": {
+          "top": -7.15625,
+          "bottom": 121.53125,
+          "left": 43,
+          "right": 347
+        },
+        "title": {
+          "top": 4.84375,
+          "bottom": 27.234375,
+          "left": 80,
+          "right": 127.90625
+        },
+        "viewport": {
+          "top": 179,
+          "bottom": 108.546875,
+          "left": 40,
+          "right": 350
+        },
+        "scrollTop": 0,
+        "scrollHeight": 131,
+        "clientHeight": 118
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "name": "v2",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 181.734375,
+          "bottom": 316.421875,
+          "left": 56,
+          "right": 334
+        },
+        "title": {
+          "top": 193.734375,
+          "bottom": 216.125,
+          "left": 93,
+          "right": 111.75
+        },
+        "viewport": {
+          "top": 179.734375,
+          "bottom": 562.484375,
+          "left": 53,
+          "right": 337
+        },
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "name": "atlas-route.ts",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 326.421875,
+          "bottom": 427.109375,
+          "left": 56,
+          "right": 334
+        },
+        "title": {
+          "top": 338.421875,
+          "bottom": 360.8125,
+          "left": 93,
+          "right": 193.21875
+        },
+        "viewport": {
+          "top": 179.734375,
+          "bottom": 562.484375,
+          "left": 53,
+          "right": 337
+        },
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      },
+      {
+        "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "name": "atlas.tsx",
+        "visible": true,
+        "nameVisible": true,
+        "clippedAbove": false,
+        "card": {
+          "top": 437.109375,
+          "bottom": 559.484375,
+          "left": 56,
+          "right": 334
+        },
+        "title": {
+          "top": 449.109375,
+          "bottom": 471.5,
+          "left": 93,
+          "right": 155.796875
+        },
+        "viewport": {
+          "top": 179.734375,
+          "bottom": 562.484375,
+          "left": 53,
+          "right": 337
+        },
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      }
+    ],
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "object": null,
+    "endpoints": {
+      "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    "target": "packages/app-shell/src/orchestra/chapters/atlas",
+    "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+  }
+]

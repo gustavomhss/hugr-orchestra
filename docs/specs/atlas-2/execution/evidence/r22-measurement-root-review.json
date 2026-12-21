@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r22-measurement-root-review",
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "snapshot": "bbc3fca3566b930efa488750f1d192f343131215",
+  "runId": 46783388474,
+  "status": "PASS_INSTRUMENTATION_REGRESSION_ONLY",
+  "observedAt": "2026-12-02T01:03:40.911248+00:00",
+  "receiptSha256": "ce14d5e1d13c507d6b7da105e4bb40a279e1bbc3896a7a59b9bdbb21db62d9ae",
+  "receiptBytes": 19596,
+  "images": [
+    {
+      "file": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00",
+      "bytes": 282937,
+      "rootVisualReview": "PASS_FOCUSED_TARGET_AND_SELECTION"
+    },
+    {
+      "file": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+      "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+      "bytes": 310614,
+      "rootVisualReview": "PASS_FOCUSED_TARGET_AND_SELECTION"
+    }
+  ],
+  "rootVisualFindings": [
+    "Initial map: atlas-route.ts card legible, no selection and no inspector.",
+    "Selected state: same card visibly highlighted, inspector identifies the matching name/path and actions.",
+    "Secondary content below the fold is signposted; expected target and inspector remain visible."
+  ],
+  "limits": [
+    "Synthetic production UI, not native corpus evidence.",
+    "One navigation and one click observation do not certify a p95 or performance budget.",
+    "Raw receipts and their original PENDING bitmap field remain unchanged; this separate record supplies the focal review."
+  ],
+  "localProductTestsExecuted": false
+}

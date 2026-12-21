@@ -1,0 +1,51 @@
+{
+  "console_pin_enabled": true,
+  "console_pin_passed": true,
+  "diagnostic_complete": true,
+  "left_running": [],
+  "leftovers": {
+    "Ok": []
+  },
+  "oracle_control": "counted the 2 descendants a killed std root left ([5224, 6452]) and killed those its evidence allows (left running, link unconfirmable: [6452, 5224]); neither counted nor killed the sentinel (6468), a stranger whose parent had exited (7584), nor a decoy with the marker only in argv and under another name (3028) and its unmarked group-mate (7896)",
+  "qualifying": false,
+  "records": [
+    {
+      "arm": "omni",
+      "hung": false,
+      "incomplete": 0,
+      "kind": "task",
+      "lost": 0,
+      "ms": 36,
+      "name": "git-status",
+      "orphans": 0,
+      "unobserved": false,
+      "workload": "QA-E"
+    },
+    {
+      "arm": "omni",
+      "hung": false,
+      "incomplete": 0,
+      "kind": "task",
+      "lost": 0,
+      "ms": 27,
+      "name": "git-log",
+      "orphans": 0,
+      "unobserved": false,
+      "workload": "QA-E"
+    },
+    {
+      "arm": "",
+      "hung": false,
+      "incomplete": 0,
+      "kind": "end",
+      "lost": 0,
+      "ms": 0,
+      "name": "",
+      "orphans": 0,
+      "unobserved": false,
+      "workload": ""
+    }
+  ],
+  "runner_log": "\\\\?\\D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\windows-oracle-control\\runner.log",
+  "supervisor": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe"
+}

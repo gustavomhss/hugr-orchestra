@@ -1,0 +1,47 @@
+[
+  {
+    "id": "A",
+    "name": "Cartografia com leitor",
+    "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-509c36a0-90c3-4fc9-9c7d-cb3b54ed6148.png",
+    "caption": "Conceito ilustrativo com mapa principal e leitor lateral de atlas.tsx. Finalidade declarada existente, sem prévia ativa. A especificação posterior aproxima a fonte da finalidade, recua responsabilidade e reduz divisórias.",
+    "tradeoff": "Preserva exploração e leitura em continuidade; exige espaço útil suficiente e expansão contextual para fontes longas.",
+    "recommendation": "Hipótese principal do estudo; escolha e aceite do responsável ainda abertos.",
+    "limits": [
+      "Grade e CTA ainda dominantes.",
+      "Pin geográfico no caminho e marca gerada precisam voltar aos assets reais.",
+      "Fonte genérica do render perde informação já existente no produto.",
+      "Grafo ilustrativo; não é prova de dependências ou interação."
+    ],
+    "sha256": "baaba0cbab8fbd95501154fa55dc951fb01a2bd96ba70918d2d4a7883fce1846"
+  },
+  {
+    "id": "B",
+    "name": "Ficha de investigação",
+    "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-6fb53f6a-7e1f-463c-898b-20f2b7d978be.png",
+    "caption": "Conceito ilustrativo com objeto em leitura editorial e mapa de contexto à direita. Mesma tarefa proposta; o render omite contagens e finalidade dos nós presentes em A/C.",
+    "tradeoff": "Melhor área para leitura; o mapa se torna apoio e a coluna contextual reserva espaço demais para pouco conteúdo.",
+    "recommendation": "Referência para anatomia editorial; não acrescentar como um novo modo por padrão.",
+    "limits": [
+      "Voltar ao mapa e Mostrar no mapa precisam ter efeitos distintos.",
+      "Marca duplicada e assets diferentes.",
+      "Dados dos cartões não são equivalentes aos de A/C.",
+      "Não demonstra proveniência suficiente, retorno ou leitura longa."
+    ],
+    "sha256": "9d181da39ecc508c1d2bb49390af909dc088c06096acc71b7e28e0740503eeea"
+  },
+  {
+    "id": "C",
+    "name": "Panorama com leitura inferior",
+    "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-33765b0e-9d64-4337-b445-2165a68a4ab0.png",
+    "caption": "Conceito ilustrativo com mapa largo e leitor inferior integrado. O render acrescentou uma relação superior em U ausente em A/B; ela não representa evidência do repositório.",
+    "tradeoff": "Libera largura para topologia horizontal, mas reduz altura e pressiona fontes ou textos longos.",
+    "recommendation": "Alternativa com custo vertical; não é um terceiro modo proposto para o produto.",
+    "limits": [
+      "Topologia ilustrada difere das outras alternativas.",
+      "Grade e arco alto competem com a leitura.",
+      "Conteúdo curto não demonstra que várias fontes ou textos longos cabem.",
+      "A posição de Cobertura parcial pode sugerir uma população diferente."
+    ],
+    "sha256": "5550c75f08b64827a64001d59bd7149c24df4b3d1ec0f2b7d03b26def4fa3ed1"
+  }
+]

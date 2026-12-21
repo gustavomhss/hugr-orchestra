@@ -1,9 +1,10 @@
 import { Effect, Schema } from "effect"
+import { responseAttribution } from "./utils/response-attribution"
 import { Route } from "../route/client"
 import { Auth } from "../route/auth"
 import { Endpoint } from "../route/endpoint"
 import { HttpTransport, WebSocketTransport } from "../route/transport"
-import { Protocol } from "../route/protocol"
+import { Protocol, type StreamDiagnostics } from "../route/protocol"
 import {
   LLMEvent,
   Usage,
@@ -84,6 +85,7 @@ const OpenAIResponsesInputItem = Schema.Union([
   OpenAIResponsesItemReference,
   Schema.Struct({
     type: Schema.tag("function_call"),
+    namespace: Schema.optionalKey(Schema.String),
     call_id: Schema.String,
     name: Schema.String,
     arguments: Schema.String,
@@ -164,7 +166,12 @@ const encodeWebSocketMessage = Schema.encodeSync(Schema.fromJsonString(OpenAIRes
 
 const OpenAIResponsesUsage = Schema.Struct({
   input_tokens: Schema.optional(Schema.Number),
-  input_tokens_details: optionalNull(Schema.Struct({ cached_tokens: Schema.optional(Schema.Number) })),
+  input_tokens_details: optionalNull(Schema.Struct({
+    cached_tokens: Schema.optional(Schema.Number),
+    cache_write_tokens: optionalNull(Schema.Number),
+  })),
+  // Decode optional detail separately so malformed telemetry cannot fail an otherwise valid response.
+  attribution: Schema.optional(Schema.Unknown),
   output_tokens: Schema.optional(Schema.Number),
   output_tokens_details: optionalNull(Schema.Struct({ reasoning_tokens: Schema.optional(Schema.Number) })),
   total_tokens: Schema.optional(Schema.Number),
@@ -195,16 +202,14 @@ const OpenAIResponsesStreamItem = Schema.Struct({
 })
 type OpenAIResponsesStreamItem = Schema.Schema.Type<typeof OpenAIResponsesStreamItem>
 
-// OpenAI Responses surfaces provider failures in two related shapes. The
-// streaming `error` event carries the details at the top level
-// (`{ type: "error", code, message, param, sequence_number }`), while
-// `response.failed` carries them under `response.error`. We capture both so
-// the parser can surface a useful provider-error message in either path.
-const OpenAIResponsesErrorPayload = Schema.Struct({
-  code: optionalNull(Schema.String),
-  message: optionalNull(Schema.String),
-  param: optionalNull(Schema.String),
-})
+// Decode error fields independently. A malformed optional field must not mask
+// a useful code elsewhere or cause the entire raw frame to enter a parse error.
+const errorFields = {
+  code: Schema.optional(Schema.Unknown),
+  message: Schema.optional(Schema.Unknown),
+  param: Schema.optional(Schema.Unknown),
+  request_id: Schema.optional(Schema.Unknown),
+}
 
 const OpenAIResponsesEvent = Schema.Struct({
   type: Schema.String,
@@ -219,14 +224,13 @@ const OpenAIResponsesEvent = Schema.Struct({
         service_tier: optionalNull(Schema.String),
         incomplete_details: optionalNull(Schema.Struct({ reason: Schema.String })),
         usage: optionalNull(OpenAIResponsesUsage),
-        error: optionalNull(OpenAIResponsesErrorPayload),
+        error: Schema.optional(Schema.Unknown),
       }),
       [Schema.Record(Schema.String, Schema.Unknown)],
     ),
   ),
-  code: Schema.optional(Schema.String),
-  message: Schema.optional(Schema.String),
-  param: Schema.optional(Schema.String),
+  ...errorFields,
+  error: Schema.optional(Schema.Unknown),
 })
 type OpenAIResponsesEvent = Schema.Schema.Type<typeof OpenAIResponsesEvent>
 
@@ -506,15 +510,20 @@ const mapUsage = (usage: OpenAIResponsesUsage | null | undefined) => {
   if (!usage) return undefined
   const cached = usage.input_tokens_details?.cached_tokens
   const reasoning = usage.output_tokens_details?.reasoning_tokens
-  const nonCached = ProviderShared.subtractTokens(usage.input_tokens, cached)
+  const written = usage.input_tokens_details?.cache_write_tokens ?? undefined
+  const nonCached = ProviderShared.subtractTokens(usage.input_tokens, (cached ?? 0) + (written ?? 0))
+  const { attribution, ...counters } = usage
+  const components = responseAttribution(attribution, usage.input_tokens, usage.output_tokens, cached, written)
   return new Usage({
     inputTokens: usage.input_tokens,
     outputTokens: usage.output_tokens,
     nonCachedInputTokens: nonCached,
     cacheReadInputTokens: cached,
+    ...(written !== undefined && { cacheWriteInputTokens: written }),
+    ...(components && { attribution: components }),
     reasoningTokens: reasoning,
     totalTokens: ProviderShared.totalTokens(usage.input_tokens, usage.output_tokens, usage.total_tokens),
-    providerMetadata: { openai: usage },
+    providerMetadata: { openai: counters },
   })
 }
 
@@ -888,31 +897,47 @@ const onResponseFinish = (state: ParserState, event: OpenAIResponsesEvent): Step
   return [{ ...state, lifecycle }, events]
 }
 
-// Build a single human-readable message from whatever the provider supplied.
-// When both code and message are present, prefix the code so consumers see
-// the failure mode (e.g. `rate_limit_exceeded: Slow down`) instead of just
-// the bare message — production rate limits and context-length failures used
-// to be indistinguishable from generic stream drops.
-const providerErrorMessage = (event: OpenAIResponsesEvent, fallback: string): string => {
-  const nested = event.response?.error ?? undefined
-  const message = event.message || nested?.message || undefined
-  const code = event.code || nested?.code || undefined
-  if (message && code) return `${code}: ${message}`
-  return message || code || fallback
+const diagnosticText = (value: unknown, diagnostics?: StreamDiagnostics) => {
+  if (typeof value !== "string") return
+  const text = (diagnostics ? diagnostics.redact(value) : value)
+    .replace(/\b(?:Bearer|Basic)\s+\S+|\bsk-[\w-]+|\beyJ[\w-]+\.[\w-]+\.[\w-]+/gi, "<redacted>")
+    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .trim()
+  return text.slice(0, 512) || undefined
 }
 
-const providerError = (event: OpenAIResponsesEvent, fallback: string) => {
-  const code = event.code || event.response?.error?.code || undefined
-  const message = providerErrorMessage(event, fallback)
+const providerError = (event: OpenAIResponsesEvent, fallback: string, diagnostics?: StreamDiagnostics) => {
+  // Preserve the established field precedence. Some plan streams instead
+  // wrap their details directly in error, alongside the event type.
+  const sources = [event, event.response?.error, event.error].filter(ProviderShared.isRecord)
+  const field = (name: keyof typeof errorFields) =>
+    sources.map((value) => diagnosticText(value[name], diagnostics)).find((value) => value !== undefined)
+  const code = field("code")
+  const detail = field("message") ?? diagnosticText(event.error, diagnostics)
+  const param = field("param")
+  const requestId = diagnosticText(diagnostics?.requestId, diagnostics) ?? field("request_id")
+  const reason = code && detail ? `${code}: ${detail}` : detail ?? code ?? fallback
+  // The session journal stores the message. Keep the correlation fields there too.
+  const context = [
+    param && `param=${param}`,
+    requestId && `request_id=${requestId}`,
+    requestId && diagnostics && `http=${diagnostics.httpStatus}`,
+  ].filter(Boolean)
   return LLMEvent.providerError({
-    message,
-    classification: code === "context_length_exceeded" || isContextOverflow(message) ? "context-overflow" : undefined,
+    message: context.length ? `${reason} [${context.join(", ")}]` : reason,
+    classification: code === "context_length_exceeded" || isContextOverflow(reason) ? "context-overflow" : undefined,
+    providerMetadata: openaiMetadata({
+      ...(code && { code }),
+      ...(param && { param }),
+      ...(requestId && { requestId }),
+      ...(diagnostics && { httpStatus: diagnostics.httpStatus }),
+    }),
   })
 }
 
 const onProviderError = (state: ParserState, error: LLMEvent): StepResult => [state, [error]]
 
-const step = (state: ParserState, event: OpenAIResponsesEvent) => {
+const step = (state: ParserState, event: OpenAIResponsesEvent, diagnostics?: StreamDiagnostics) => {
   // JSON-only refusals invalidate structured output without exposing provider text.
   if (state.json && (event.type === "response.refusal.delta" || event.type === "response.refusal.done"))
     return Effect.succeed(
@@ -938,9 +963,9 @@ const step = (state: ParserState, event: OpenAIResponsesEvent) => {
   if (event.type === "response.completed" || event.type === "response.incomplete")
     return Effect.succeed(onResponseFinish(state, event))
   if (event.type === "response.failed")
-    return Effect.succeed(onProviderError(state, providerError(event, "OpenAI Responses response failed")))
+    return Effect.succeed(onProviderError(state, providerError(event, "OpenAI Responses response failed", diagnostics)))
   if (event.type === "error")
-    return Effect.succeed(onProviderError(state, providerError(event, "OpenAI Responses stream error")))
+    return Effect.succeed(onProviderError(state, providerError(event, "OpenAI Responses stream error", diagnostics)))
   return Effect.succeed<StepResult>([state, NO_EVENTS])
 }
 
@@ -985,6 +1010,58 @@ export const route = Route.make({
   endpoint,
   auth,
   transport: httpTransport,
+  defaults: { providerOptions: { openai: { store: false } } },
+})
+
+// Sign in with ChatGPT has a narrower HTTP contract than project API keys.
+// Keep its restrictions out of the normal OpenAI and Azure routes.
+const ChatGPTBody = Schema.Struct({
+  ...OpenAIResponsesCoreFields,
+  tools: optionalArray(Schema.Struct({
+    type: Schema.tag("namespace"),
+    name: Schema.String,
+    description: Schema.String,
+    tools: Schema.Array(OpenAIResponsesTool),
+  })),
+  store: Schema.Literal(false),
+  stream: Schema.Literal(true),
+})
+type ChatGPTBody = Schema.Schema.Type<typeof ChatGPTBody>
+
+const fromChatGPT = Effect.fn("OpenAIResponses.fromChatGPT")(function* (request: LLMRequest) {
+  if (request.generation?.maxTokens !== undefined)
+    return yield* invalid("ChatGPT plan usage cannot enforce maxTokens. Use a provider that supports output limits.")
+  if (Object.keys(request.http?.body ?? {}).length)
+    return yield* invalid("ChatGPT plan usage does not support custom request fields")
+  const body = yield* fromRequest(request)
+  if (body.store !== false || body.temperature !== undefined || body.top_p !== undefined)
+    return yield* invalid("ChatGPT plan usage requires store=false and default sampling")
+  const input: OpenAIResponsesInputItem[] = []
+  const instructions = []
+  for (const item of body.input) {
+    if ("role" in item && item.role === "system") instructions.push(item.content)
+    else if ("type" in item && item.type === "function_call") input.push({ ...item, namespace: "orchestra" })
+    else input.push(item)
+  }
+  if (body.instructions) instructions.push(body.instructions)
+  const selected = typeof body.tool_choice === "object" ? body.tool_choice.name : undefined
+  const tools = selected ? body.tools?.filter((tool) => tool.name === selected) : body.tools
+  if (selected && !tools?.length) return yield* invalid("Missing selected ChatGPT tool")
+  return {
+    ...body, input, store: false as const,
+    instructions: instructions.join("\n\n") || undefined,
+    tool_choice: selected ? "required" as const : body.tool_choice,
+    tools: tools?.length ? [{ type: "namespace" as const, name: "orchestra", description: "Orchestra tools", tools }] : undefined,
+  } satisfies ChatGPTBody
+})
+
+export const chatGPTRoute = Route.make({
+  id: "openai-chatgpt-plan",
+  provider: "openai",
+  protocol: Protocol.make({ ...protocol, body: { schema: ChatGPTBody, from: fromChatGPT } }),
+  endpoint: Endpoint.path<ChatGPTBody>(PATH, { baseURL: DEFAULT_BASE_URL }),
+  auth,
+  transport: HttpTransport.sseJson.with<ChatGPTBody>(),
   defaults: { providerOptions: { openai: { store: false } } },
 })
 

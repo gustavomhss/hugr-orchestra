@@ -97,8 +97,10 @@ Exit / RunResult · OmniError.
     or contain `=`.
 - On Windows a drive-relative path (`C:dir`, relative to a per-drive current directory) is rejected:
   `INVALID_ARGUMENT` for `command`, `INVALID_CWD` for `cwd`, each saying to write the full path.
-- `inheritEnv: false` on Windows still passes `SystemRoot` from the host unless `env` sets or removes it (many
-  programs cannot start without it); nothing is added elsewhere.
+- `inheritEnv: false` passes only `env`. On Windows, Omni also passes `SystemRoot` from the host unless `env` sets
+  or removes it. On native Windows ARM64, the OS may additionally supply `PROCESSOR_ARCHITECTURE=ARM64` during
+  process creation. The owner-approved C-ENV-01 amendment is limited to that name and value on native Windows
+  ARM64, as observed in the [direct Win32 control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47224414629).
 
 ## 4. Output
 
@@ -254,7 +256,7 @@ glossary keeps its 15 concepts: `configure` is placed under *spawn* and `backpre
 - **`inheritEnv: true` inherits the environment the language sees.** In TS that is `process.env` at the call, on Node,
   Bun and Deno alike (Bun's `process.env` writes reach no C environment). `env` is merged over it; on Windows names
   compare ignoring case, so one spelling of each variable reaches the child (`Path` or `PATH`, never both: `env`'s
-  spelling wins). `inheritEnv: false` and the Windows `SystemRoot` rule (§3) are unchanged.
+  spelling wins). Section 3 defines the separate `inheritEnv: false` contract.
 - **`backpressure: true`** (`spawn()` with pipes; Rust `Command::backpressure(true)`; ignored by `run()` and by a
   terminal). While a consumer is attached and 16 MiB of a stream wait for it, the library stops reading that stream:
   the pipe fills and the child blocks on its writes. Nothing is dropped, no `lostBefore` appears. With no consumer

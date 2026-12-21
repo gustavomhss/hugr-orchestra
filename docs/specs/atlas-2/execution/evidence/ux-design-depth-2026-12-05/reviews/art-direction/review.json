@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0",
+  "report": "Atlas art direction R2",
+  "author_role": "art_direction_r2 independent visual reviewer",
+  "language": "pt-BR",
+  "date": "2026-12-05",
+  "product_baseline": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "document_only_merge": "95bfa44dd23ae88c73e32f0d4668734ddde99b1a",
+  "status": {
+    "study": "Art direction and composition proposal complete",
+    "product_implementation": "Not performed",
+    "new_app_execution": false,
+    "new_tests": false,
+    "new_browser_capture": false,
+    "human_usability_test": false,
+    "visual_owner_approval": false
+  },
+  "judgment_policy": {
+    "observed": "Original PNG or source declaration",
+    "derived": "Explicit calculation with stated limits",
+    "proposed": "Expert design hypothesis, not universal aesthetic rule or measured result"
+  },
+  "main_conclusion": "Redistribute attention from chrome and controls to legible objects and deliberate reading. Existing material tokens can support a substantial visual improvement; additional decoration cannot repair transformed microtext.",
+  "recommendation": "A_cartography_with_reader",
+  "sources": [
+    {
+      "id": "design",
+      "path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/DESIGN.md",
+      "repository_path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "source_revision": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/DESIGN.md",
+      "sha256": "c567846572777197b79b45c695965b2af8a91311baf749c1215118ef0fb2b608",
+      "git_blob_declared": "e3de0994b090e3a56fdd086a28f0443e95c2c35e",
+      "git_blob_local": "e3de0994b090e3a56fdd086a28f0443e95c2c35e",
+      "git_blob_matches_declared": true,
+      "inspection_coverage": "read in full"
+    },
+    {
+      "id": "theme",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/art-direction/source/theme.css",
+      "repository_path": "packages/app-shell/src/orchestra/theme.css",
+      "source_revision": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/theme.css",
+      "sha256": "91a0c5a23b1f6d2553265399a1f30f563351af6d019517b0c2ef2ae25bcfcaaf",
+      "git_blob_declared": "5f557ab4917ba9a7c850cce8b265ac0900ca373d",
+      "git_blob_local": "5f557ab4917ba9a7c850cce8b265ac0900ca373d",
+      "git_blob_matches_declared": true,
+      "inspection_coverage": "scales and material tokens inspected"
+    },
+    {
+      "id": "kit",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/art-direction/source/kit.css",
+      "repository_path": "packages/app-shell/src/orchestra/chapters/kit.css",
+      "source_revision": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/kit.css",
+      "sha256": "fae5ef4beedfe85f2943def22328566c008a5009e850652bedb91f93fa0ee0fe",
+      "git_blob_declared": "d90cfcf2b4b5063931b663fe74bb7b8a4bec85fe",
+      "git_blob_local": "d90cfcf2b4b5063931b663fe74bb7b8a4bec85fe",
+      "git_blob_matches_declared": true,
+      "inspection_coverage": "shared material, type and card rules inspected"
+    },
+    {
+      "id": "map_css",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/first-contact/source/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "repository_path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "source_revision": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "sha256": "846f2c743ab81d8e043c24028d9837c401dcdd3476c6e71c6fc111da02c52868",
+      "git_blob_declared": null,
+      "git_blob_local": "07f87e7697505ef75cfb35f9a3fef571b27826e4",
+      "git_blob_matches_declared": null,
+      "inspection_coverage": "local geometry, node/edge/reader/material rules inspected"
+    },
+    {
+      "id": "study_r1",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/UX-NAVIGATION-STUDY.md",
+      "repository_path": null,
+      "source_revision": null,
+      "url": null,
+      "sha256": "7cc94c38a58bd69ca7f850c8eff3cc972a6c9bdd2d70162a0c2b393775fed110",
+      "git_blob_declared": null,
+      "git_blob_local": null,
+      "git_blob_matches_declared": null,
+      "inspection_coverage": "read"
+    },
+    {
+      "id": "plan_r1",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/UX-NAVIGATION-PLAN.md",
+      "repository_path": null,
+      "source_revision": null,
+      "url": null,
+      "sha256": "ea7d85751a39bebda8ed9baf118af1257d7d593685fa4b4c3893b7714359519c",
+      "git_blob_declared": null,
+      "git_blob_local": null,
+      "git_blob_matches_declared": null,
+      "inspection_coverage": "read"
+    },
+    {
+      "id": "token_evidence_r1",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/craft/token-evidence.json",
+      "repository_path": null,
+      "source_revision": null,
+      "url": null,
+      "sha256": "449ba3488ca10669ecbd6d0778dfb36270b8b97806bbc123fd1814d214e15394",
+      "git_blob_declared": null,
+      "git_blob_local": null,
+      "git_blob_matches_declared": null,
+      "inspection_coverage": "read; derived contrast and transformed geometry, not browser compliance"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E02",
+      "title": "Mapa — leitura nativa inicial",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "native-integration-on-derived-source-corpus",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "note": "Registro inicial do Mapa sobre corpus isolado derivado de fontes e indexado pelo produto. Não utiliza o armazenamento de produção do usuário.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Oito objetos pequenos em campo amplo, com relações longas e grande espaço vazio.",
+        "Moldura e sistema visual têm coerência; a prioridade visual do conteúdo fica abaixo de barras e ações.",
+        "Finalidade ausente em dados nativos não pode ser preenchida artificialmente no redesign."
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Inspeção do objeto · 1024 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-05-object-inspection-1024.png",
+      "sha256": "10605d935e3ccd71ec1748f3b7118a6873b74c2e96e418c9dc11d33bc7f0b2fd",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "note": "Estado após abrir a inspeção do objeto no percurso complementar; a geometria do painel e da câmera foi registrada.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "10605d935e3ccd71ec1748f3b7118a6873b74c2e96e418c9dc11d33bc7f0b2fd",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Leitor estreito ao lado de quatro objetos pequenos; zoom de 65% visível.",
+        "Título, tabs e explicações competem na largura disponível.",
+        "Campos de responsável e política podem repetir valor sem representar a mesma semântica."
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Mesmo objeto na Lista",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "sha256": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "note": "Estado após ativar o mesmo objeto na apresentação Lista, dentro do percurso complementar.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Lista preserva coluna estreita de cartões e grande espaço vazio à direita.",
+        "Consumidor e caminho ficam cortados na região inferior da captura.",
+        "A apresentação documental precisa de composição própria de linhas, mantendo o leitor comum."
+      ]
+    },
+    {
+      "id": "E11",
+      "title": "Afirmação e dimensões de evidência",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "sha256": "808e1ccbfc8f8b1148f5d6288aa3996ee34e5fcd5cb63eb268fef0c6c45e6d4d",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": null,
+      "note": "Leitor de afirmação no cenário sintético, com autoridade, autoria, atualização da fonte e prova apresentadas separadamente.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "808e1ccbfc8f8b1148f5d6288aa3996ee34e5fcd5cb63eb268fef0c6c45e6d4d",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Afirmação tem hierarquia clara e quatro dimensões distintas de evidência.",
+        "Trajeto selecionado é visível; parte do objeto à direita fica sob o painel.",
+        "Atualização em dia e ausência de prova coexistem; não podem virar um selo único de confiança."
+      ]
+    },
+    {
+      "id": "E13",
+      "title": "Responsabilidades do objeto",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "sha256": "ff47f8d1be4bbbbd83015d690f5c656ccab628f6e3db7a597e00c1f6c71a82de",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": null,
+      "note": "Página de responsabilidades no cenário sintético, com documento, responsável declarado e ações de preparação/implementação da interface.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "ff47f8d1be4bbbbd83015d690f5c656ccab628f6e3db7a597e00c1f6c71a82de",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Documento principal e contexto lateral constituem composição mais convincente.",
+        "Abertura longa empurra o documento abaixo do conjunto de contexto, título, identidade e seletor.",
+        "Responsabilidade declarada e acesso pela política permanecem distintos."
+      ]
+    },
+    {
+      "id": "E21",
+      "title": "Leitura do objeto · tema escuro · 1440 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "sha256": "4989445985bc57b402c85197f71b8fe9ed0bada2a6520ab4c3156dd3f1f0e596",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "note": "Estado do teste de refinamento com leitura de atlas-route.ts no tema escuro. A imagem mostra 74% de zoom; o manifesto não fornece uma medição individual de câmera para este PNG.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "4989445985bc57b402c85197f71b8fe9ed0bada2a6520ab4c3156dd3f1f0e596",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Tema escuro coerente com superfícies densas; conteúdo do mapa permanece pequeno.",
+        "Grande área pontilhada compete com poucos objetos.",
+        "PNG mostra 74% arredondados, sem escala individual exata no manifesto."
+      ]
+    },
+    {
+      "id": "E22",
+      "title": "Leitura do objeto · tema escuro · 390 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "sha256": "9ff07d9a3a4c41a60f598df283e8754ce74d515f3ed7a1d7375ecc19614a72f1",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "theme": "dark",
+      "run": 47545637532,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "camera_adjusted_by_capture": null,
+      "note": "Leitura de atlas-route.ts cobrindo grande parte da área do mapa no tema escuro. A câmera não está visível; não se transfere a escala do suplemento claro para esta imagem.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "9ff07d9a3a4c41a60f598df283e8754ce74d515f3ed7a1d7375ecc19614a72f1",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Leitor oferece corpo mais legível, mas o mapa permanece insinuado atrás dele.",
+        "Alvo atlas.tsx e objeto lido atlas-route.ts são identidades distintas; o rótulo do alvo está pouco explícito.",
+        "Fechamento por X não comunica sozinho a origem de retorno."
+      ]
+    },
+    {
+      "id": "E24",
+      "title": "Prévia do objeto A",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-09-preview-object-A-1024.png",
+      "sha256": "3b1881aff0187f0c2d58818edb29615bbc3eb840ddae0787803f862018b8c070",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "run": 47546185469,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+      "fixture": "synthetic-ui-fixture",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "camera_adjusted_by_capture": false,
+      "note": "Prévia de atlas-route.ts disponível antes da mudança de alvo para atlas.tsx. Nenhuma entrega real foi executada no percurso complementar.",
+      "personally_visually_inspected": true,
+      "review_round": "R2 reinspection of original R1 PNG",
+      "sha256_rechecked": "3b1881aff0187f0c2d58818edb29615bbc3eb840ddae0787803f862018b8c070",
+      "sha256_matches_original_manifest": true,
+      "observations": [
+        "Escopo da prévia e destinatário são explícitos.",
+        "Conteúdo a revisar aparece tarde, sob estado e etapa com hierarquia dispersa.",
+        "A captura antecede troca de alvo e não comprova por si só preservação de prévia após essa mudança."
+      ]
+    }
+  ],
+  "material_contracts": [
+    {
+      "id": "MC01",
+      "claim": "Quiet glass rules apply to global chrome; do not flatten every content surface as a consequence.",
+      "basis": [
+        "design",
+        "theme",
+        "kit"
+      ],
+      "proposal": "Keep chrome glass; use dense Atlas content and token contact/ambient shadows."
+    },
+    {
+      "id": "MC02",
+      "claim": "Inbox and Relay establish local depth precedents, not permission to transplant their geometry wholesale.",
+      "basis": [
+        "design"
+      ],
+      "proposal": "Borrow purposeful weight and tonal structure, not metallic texture or colored workflow tiles."
+    },
+    {
+      "id": "MC03",
+      "claim": "Cards remain still on hover; selection and focus are independent.",
+      "basis": [
+        "design",
+        "kit",
+        "map_css"
+      ],
+      "proposal": "Border/shadow feedback, no upward displacement, no luminous halo."
+    },
+    {
+      "id": "MC04",
+      "claim": "One saturated primary action per active task.",
+      "basis": [
+        "design"
+      ],
+      "proposal": "Reconsider preparation primary emphasis while exploring; preserve access and action identity."
+    },
+    {
+      "id": "MC05",
+      "claim": "World geometry remains stable when reader opens.",
+      "basis": [
+        "design",
+        "map_css",
+        "study_r1"
+      ],
+      "proposal": "Reader is a known camera obstacle; bounded reveal must not become automatic fit or rearrangement."
+    },
+    {
+      "id": "MC06",
+      "claim": "No fabricated content for visual completeness.",
+      "basis": [
+        "E02",
+        "E04",
+        "E11",
+        "E22",
+        "E24"
+      ],
+      "proposal": "Keep absent purpose, partial coverage, evidence dimensions and distinct scope/read/target/draft identities."
+    }
+  ],
+  "region_findings": [
+    {
+      "region": "chrome_and_toolbar",
+      "evidence": [
+        "E02",
+        "E04",
+        "E21"
+      ],
+      "issue": "Visual emphasis on horizontal bars and preparation action exceeds emphasis on inspected knowledge.",
+      "proposal": "Keep recognizable shell; organize scope/target/action and local tool groups; adjust task priority."
+    },
+    {
+      "region": "map_field",
+      "evidence": [
+        "E02",
+        "E04",
+        "E21"
+      ],
+      "issue": "Large field coexists with small objects and long relation routes.",
+      "proposal": "Initial useful legible region, explicit coverage, stable world, no full fit requirement."
+    },
+    {
+      "region": "node",
+      "evidence": [
+        "E02",
+        "E04",
+        "E21"
+      ],
+      "issue": "Transformation compresses title/purpose/metadata/action hierarchy.",
+      "proposal": "Name, available purpose, one metadata line; explicit directory entry; review redundant inspect eye."
+    },
+    {
+      "region": "edge",
+      "evidence": [
+        "E02",
+        "E11"
+      ],
+      "issue": "Long routes compete with objects; interaction stroke shrinks with world.",
+      "proposal": "Stable ports, neutral rounded lines, explicit direction, screen-space hit area."
+    },
+    {
+      "region": "reader",
+      "evidence": [
+        "E04",
+        "E21",
+        "E22"
+      ],
+      "issue": "Narrow text, repeated explanation, footer/content competition, ambiguous narrow return.",
+      "proposal": "Purpose after identity; 360px broad reader hypothesis; one reading surface when needed; named contextual return."
+    },
+    {
+      "region": "list",
+      "evidence": [
+        "E08"
+      ],
+      "issue": "Narrow card column wastes available width; consumer content is cut in capture.",
+      "proposal": "Full-width reading rows and common reader, not graph miniatures."
+    },
+    {
+      "region": "fact_evidence",
+      "evidence": [
+        "E11"
+      ],
+      "issue": "Useful evidence distinctions need preservation while reducing explanatory weight.",
+      "proposal": "Assertion, interpretation fields, anchor and source; recessed evidence well."
+    },
+    {
+      "region": "ownership",
+      "evidence": [
+        "E13"
+      ],
+      "issue": "Good document/context split, but extensive opening delays main reading.",
+      "proposal": "Compress top hierarchy; preserve responsibility versus permission."
+    },
+    {
+      "region": "preparation",
+      "evidence": [
+        "E24"
+      ],
+      "issue": "Review content appears late; stage and next-action emphasis fragmented.",
+      "proposal": "Object/destination/content lead; explicit current step and concrete next action; preserve draft identity."
+    }
+  ],
+  "geometry_proposals": {
+    "policy": "Initial screen-space CSS design dimensions, not acceptance proof; existing global type and radius scales retained.",
+    "context_row_height_px": 56,
+    "local_toolbar_height_px": [
+      44,
+      48
+    ],
+    "control_desktop_px": 36,
+    "coarse_pointer_quality_target_px": 44,
+    "workspace_inset_px": [
+      16,
+      24
+    ],
+    "reader_visual_gap_px": 16,
+    "node_width_px": [
+      204,
+      224
+    ],
+    "node_padding_px": 16,
+    "node_name_font_px": 16,
+    "node_purpose_font_px": 14,
+    "node_metadata_font_px": 12,
+    "node_mark_px": [
+      28,
+      32
+    ],
+    "node_glyph_px": [
+      16,
+      20
+    ],
+    "reader_width_px": 360,
+    "reader_restricted_variant_px": 320,
+    "reader_padding_px": 20,
+    "reader_title_font_px": 20,
+    "reader_body_font_px": 14,
+    "list_row_initial_height_px": [
+      64,
+      76
+    ],
+    "focus_screen_space_width_px": 2,
+    "edge_initial_screen_space_hit_target_px": [
+      20,
+      24
+    ],
+    "bottom_reader_height_px": [
+      240,
+      280
+    ],
+    "global_spacing_policy": "Retain existing 2px-grid family including 6, 10, 14, 20; do not invent exclusive 8px rule.",
+    "camera_policy": "Do not shrink these values to force whole graph fit; choose useful region, deliberate pan or single reading surface."
+  },
+  "compositions": [
+    {
+      "id": "A_cartography_with_reader",
+      "name": "Cartografia com leitor",
+      "structural_difference": "Primary spatial map with dense lateral object reader; stable world and reader obstacle.",
+      "strengths": [
+        "Explore dependencies",
+        "Read successive objects while oriented",
+        "Smallest conceptual rupture from R1"
+      ],
+      "limits": [
+        "Occlusion/camera/focus must be solved together",
+        "Long sources need contextual reading expansion",
+        "Small widths cannot preserve legibility by shrinking all objects"
+      ],
+      "recommendation": "Develop first",
+      "imagegen_brief": "1440x900 Orchestra shell, quiet theme, legible 204–224px object nodes in a four-object illustrative scene, selected atlas.tsx, solid 360px reader on right, subtle contact/ambient depth, no neon or invented statistics."
+    },
+    {
+      "id": "B_investigation_sheet",
+      "name": "Ficha de investigação",
+      "structural_difference": "Object-first broad editorial reading, contextual map smaller and secondary.",
+      "strengths": [
+        "Read assertions and sources",
+        "Understand responsibilities",
+        "Prepare grounded context"
+      ],
+      "limits": [
+        "Changes experience hierarchy",
+        "Secondary map cannot promise complete topological readability",
+        "Greater architecture change than visual skin"
+      ],
+      "recommendation": "Strategic comparison; do not present as mere map polish",
+      "imagegen_brief": "Same shell/theme/content, atlas.tsx title24, purpose and evidence as wide editorial working document, small contextual map at side, recessed evidence, no KPI tiles, no new facts."
+    },
+    {
+      "id": "C_panorama_bottom_reader",
+      "name": "Panorama com leitura inferior",
+      "structural_difference": "Full-width map with common reader in a 240–280px bottom band.",
+      "strengths": [
+        "Horizontal relationship paths",
+        "Keeps map width through object changes"
+      ],
+      "limits": [
+        "Less vertical graph area",
+        "Long reading requires expansion",
+        "No fragmented independent scroll columns or mandatory tiny drag handle"
+      ],
+      "recommendation": "Alternative for horizontally extended topology",
+      "imagegen_brief": "Same shell/theme/content, full-width spatial map, 240–280px dense bottom reading band with identity/purpose left and evidence right, one reading flow, controls outside band, no overlapping panels."
+    }
+  ],
+  "image_comparison_contract": {
+    "common_scene": "atlas.tsx read, existing declared purpose from synthetic fixture, no active preview",
+    "same_theme_viewport_content": true,
+    "not_equivalent_before_after_for": "E21",
+    "not_exercised": [
+      "Missing purpose",
+      "Draft A while target B",
+      "Historical source",
+      "Keyboard continuity",
+      "Actual graph correctness",
+      "Production data"
+    ],
+    "generated_image_role": "Art-direction comparison only; not product screenshot, accessibility validation or implemented behavior"
+  },
+  "state_requirements": [
+    "Rest: objects lead toolbar and grid",
+    "Hover: border/shadow change, no object translation",
+    "Focus: distinct from selection and not obscured",
+    "Selection plus focus: both comprehensible",
+    "Absent purpose: honest absence with source investigation",
+    "Partial coverage: visible interpretive limit",
+    "Historical source: exact source identity and current/recorded distinction",
+    "Loading: not silently rendered as empty result",
+    "Recoverable error: local message and concrete action",
+    "Draft A / target B: both identities and action subjects explicit",
+    "Long content: wrap/disclosure/expansion without lost essential text",
+    "Narrow width and enlargement: one reading surface with contextual return"
+  ],
+  "mock_failure_traps": [
+    "Artwork labels 16px but implementation scales world to65%",
+    "Invented purpose, ownership, proof or relations",
+    "Partial graph presented as complete repository",
+    "Scope, read object, context target and draft merged",
+    "Current source or declared responsibility presented as verification or permission",
+    "Static images conceal automatic recenter/reflow",
+    "List retains graph-card geometry",
+    "Back loses query, camera, scroll or focus",
+    "Short dummy copy avoids actual Portuguese/path difficulty",
+    "Footer or panel hides interactive content",
+    "Unimplementable glow or texture replaces token materials",
+    "Three comparative concepts become three new product modes"
+  ],
+  "approval_gates": [
+    "Objects, current reading and action subjects identifiable in real tasks; no fabricated timing target",
+    "Legibility evaluated at actual zoom and real viewport, not enlarged screenshot",
+    "Consistent alignment/radius/spacing across map/list/reader/source",
+    "Dense material and essential contrast verified in both actual themes",
+    "Focus, selection, read, target and draft continuity demonstrated later in implementation",
+    "Long, absent, partial and historical states receive same craft as ideal scene"
+  ],
+  "static_validation": {
+    "checked": "JSON parse, local file existence, SHA-256 of eight original PNGs, source-copy digests",
+    "evidence_count": 8,
+    "all_evidence_hashes_match": true,
+    "product_runtime_or_test_execution": false,
+    "source_copies_match_declared_blobs": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "commit": {
+    "sha": "ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+    "message": "test(atlas): qualify combined-types first-map candidate on Linux",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+    "diff": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./test-browser/lean-types.test.ts\",\"-t\",\"^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$\"],\"env\":{}}\n\\ No newline at end of file",
+    "files": [
+      {
+        "filename": ".ci-run.json",
+        "patch": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./test-browser/lean-types.test.ts\",\"-t\",\"^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$\"],\"env\":{}}\n\\ No newline at end of file"
+      }
+    ],
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "comments": null,
+    "author": {
+      "login": "gustavomhss",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "id": 228147811
+    },
+    "committer": {
+      "login": "gustavomhss",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "id": 228147811
+    },
+    "created_at": "2026-12-03T14:55:40Z",
+    "git_author_email": null,
+    "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+    "display_title": "test(atlas): qualify combined-types first-map candidate on Linux"
+  },
+  "url": "https://github.com/gustavomhss/hugr-orchestra/commit/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+  "title": "test(atlas): qualify combined-types first-map candidate on Linux",
+  "diff": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./test-browser/lean-types.test.ts\",\"-t\",\"^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$\"],\"env\":{}}\n\\ No newline at end of file",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+  "display_title": "test(atlas): qualify combined-types first-map candidate on Linux"
+}

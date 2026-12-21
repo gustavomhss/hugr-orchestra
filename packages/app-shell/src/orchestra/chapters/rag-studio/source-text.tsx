@@ -12,9 +12,9 @@ export function pathDir(path: string) {
   return path.slice(0, cut)
 }
 
-export function SourceText(props: { text: string; cuts: ReadonlyArray<{ start: number; end: number }> }) {
+export function SourceText(props: { text: string; cuts: ReadonlyArray<{ start: number; end: number }>; label?: string }) {
   return (
-    <pre class="mx-log rag-source" dir="ltr" tabindex="0">
+    <pre class="mx-log rag-source" dir="ltr" tabindex="0" role={props.label ? "group" : undefined} aria-label={props.label}>
       <For each={cutPieces(props.text, props.cuts)}>
         {(piece) => (
           <Show when={piece.mark} fallback={piece.text}>

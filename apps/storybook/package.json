@@ -8,6 +8,7 @@
     "build": "storybook build"
   },
   "devDependencies": {
+    "@orchestra/app": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@orchestra/session-ui": "workspace:*",
     "@orchestra/ui": "workspace:*",

@@ -19,7 +19,9 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { conptyMode, readConptyArtifact, verifyConptyFiles } from "./vendor-conpty.mjs";
 import { inspect, validateBinaries, validateRuntimeIdentity } from "./pack.mjs";
+import { nativePackageName, npmTarballName } from "../npm-names.cjs";
 
 /** The platform packages by id, with the `os`, `cpu` and (Linux) `libc` each declares. */
 const PLATFORMS = {
@@ -42,6 +44,7 @@ const id = Object.keys(PLATFORMS).find((k) => {
 });
 assert(id, `${process.platform}-${process.arch}${libc ? `-${libc}` : ""} is not a hugr-omni platform`);
 if (process.env.HUGR_PROOF_ID) assert.equal(id, process.env.HUGR_PROOF_ID, "verification host does not match requested target");
+const vendorStage = conptyMode(id) ? readConptyArtifact(id) : undefined;
 assert(!(runtime === "deno" && libc === "musl"), "Deno has no musl build: on musl, verify with node and bun only");
 const quickstart = join(dirname(fileURLToPath(import.meta.url)), "..", "examples", "quickstart.ts");
 
@@ -54,9 +57,10 @@ const entries = readdirSync(tarballs)
     return { file, json: JSON.parse(execFileSync("tar", ["-xzOf", f, "package/package.json"], { cwd: tarballs, encoding: "utf8" })) };
   });
 const names = entries.map((e) => e.json.name);
-assert(names.includes("hugr-omni") && names.includes(`hugr-omni-${id}`), `${tarballs} needs hugr-omni and hugr-omni-${id}`);
+const nativeName = nativePackageName(id);
+assert(names.includes("hugr-omni") && names.includes(nativeName), `${tarballs} needs hugr-omni and ${nativeName}`);
 const version = entries.find((e) => e.json.name === "hugr-omni").json.version;
-const absent = Object.keys(PLATFORMS).filter((other) => !names.includes(`hugr-omni-${other}`));
+const absent = Object.keys(PLATFORMS).filter((other) => !names.includes(nativePackageName(other)));
 const tmp = mkdtempSync(join(tmpdir(), "hugr-omni-k9-"));
 
 // A package that only its `libc` keeps off this machine (the other libc's package, same os and cpu) gets a stub tarball
@@ -68,7 +72,7 @@ for (const other of libcOnly) {
   const { os, cpu, libc: lib } = PLATFORMS[other];
   const dir = join(tmp, "stubs", other);
   mkdirSync(join(dir, "package"), { recursive: true });
-  const json = { name: `hugr-omni-${other}`, version, os: [os], cpu: [cpu], libc: [lib], main: "hugr-omni.node" };
+  const json = { name: nativePackageName(other), version, os: [os], cpu: [cpu], libc: [lib], main: "hugr-omni.node" };
   writeFileSync(join(dir, "package", "package.json"), JSON.stringify(json));
   execFileSync("tar", ["-czf", "stub.tgz", "package"], { cwd: dir });
   entries.push({ file: join(dir, "stub.tgz"), json });
@@ -77,14 +81,14 @@ for (const other of libcOnly) {
 const registry = http.createServer((req, res) => {
   const base = `http://${req.headers.host}`;
   const path = decodeURIComponent(new URL(req.url, base).pathname).slice(1);
-  const tarball = (e) => `-/${e.json.name}-${e.json.version}.tgz`;
+  const tarball = (e) => `-/${npmTarballName(e.json.name, e.json.version)}`;
   const entry = entries.find((e) => e.json.name === path || tarball(e) === path);
-  const bare = absent.find((other) => !libcOnly.includes(other) && `hugr-omni-${other}` === path);
+  const bare = absent.find((other) => !libcOnly.includes(other) && nativePackageName(other) === path);
   const packument = (json, dist) => JSON.stringify({ name: json.name, "dist-tags": { latest: version }, versions: { [version]: { ...json, dist } } });
   if (req.method !== "GET" || (!entry && !bare)) return void res.writeHead(404).end("{}");
   if (bare) {
     const { os, cpu, libc: lib } = PLATFORMS[bare];
-    const json = { name: `hugr-omni-${bare}`, version, os: [os], cpu: [cpu], ...(lib && { libc: [lib] }) };
+    const json = { name: nativePackageName(bare), version, os: [os], cpu: [cpu], ...(lib && { libc: [lib] }) };
     return void res.writeHead(200, { "content-type": "application/json" }).end(packument(json, { tarball: `${base}/-/never-fetched.tgz` }));
   }
   const bytes = readFileSync(entry.file);
@@ -181,15 +185,26 @@ try {
 
   // Installed: the main package and only this platform's, no lifecycle script, nothing compiled, supervisor next to the addon.
   const main = createRequire(join(project, "package.json")).resolve("hugr-omni");
-  const addon = createRequire(main).resolve(`hugr-omni-${id}`);
+  const addon = createRequire(main).resolve(nativeName);
   for (const other of Object.keys(PLATFORMS).filter((o) => o !== id)) {
     if (runtime !== "node" && libcOnly.includes(other)) continue; // declared: Bun and Deno do not read `libc`
-    assert.throws(() => createRequire(main).resolve(`hugr-omni-${other}/package.json`), `hugr-omni-${other} must not be installed on ${id}`);
+    const otherName = nativePackageName(other);
+    assert.throws(() => createRequire(main).resolve(`${otherName}/package.json`), `${otherName} must not be installed on ${id}`);
   }
   const supervisor = join(dirname(addon), process.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor");
   const service = join(dirname(addon), process.platform === "win32" ? "hugr-omni-service.exe" : "hugr-omni-service");
   assert(existsSync(supervisor), "the supervisor is not next to the addon");
   assert(existsSync(service), "the service is not next to the addon");
+  const measuredBinaries = [["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]];
+  const sha256 = {
+    ...Object.fromEntries(measuredBinaries.map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
+    ...(vendorStage && verifyConptyFiles(dirname(addon), id)),
+  };
+  if (vendorStage) {
+    for (const [name, digest] of Object.entries(sha256)) {
+      assert.equal(digest, vendorStage.proof.sha256[name], `installed ${name} differs from the Windows build`);
+    }
+  }
   const binaries = validateBinaries(id, addon, supervisor, service);
   const crtImports = {};
   if (process.platform === "win32") {
@@ -228,8 +243,9 @@ try {
   mkdirSync(proofs, { recursive: true });
   writeFileSync(join(proofs, `${id}-${runtime}.json`), JSON.stringify({
     id, identity, runtimeBinary, runtimeSha256: createHash("sha256").update(readFileSync(execPath)).digest("hex"), binaries, crtImports,
-    mainFiles: Object.fromEntries(["index.js", "index.d.ts", "package.json"].map((name) => [name, createHash("sha256").update(readFileSync(join(dirname(main), name))).digest("hex")])),
-    sha256: Object.fromEntries([["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]].map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
+    mainFiles: Object.fromEntries(["index.js", "index.d.ts", "package.json", "npm-names.cjs"].map((name) => [name, createHash("sha256").update(readFileSync(join(dirname(main), name))).digest("hex")])),
+    sha256,
+    ...(vendorStage && { source: vendorStage.proof.source, vendorConpty: vendorStage.proof.checks.vendorConpty }),
     tarballs: entries.filter((e) => names.includes(e.json.name)).map((e) => ({ name: e.json.name, sha256: createHash("sha256").update(readFileSync(e.file)).digest("hex") })),
     installSeconds: installed.seconds, quickstartSeconds: hello.seconds, quickstart: hello.out,
   }, null, 2));
@@ -295,7 +311,7 @@ try {
     const unsupported = probe("freebsd");
     for (const supported of Object.keys(PLATFORMS)) assert(unsupported.includes(supported), `the unsupported-platform message does not list ${supported}: ${unsupported}`);
     assert(unsupported.includes(`freebsd-${process.arch}`), `the unsupported-platform message does not name the platform: ${unsupported}`);
-    assert.match(probe(), new RegExp(`hugr-omni-${id} .* is not installed`), "the missing-package message does not name the package");
+    assert.match(probe(), new RegExp(`${nativeName} .* is not installed`), "the missing-package message does not name the package");
   }
 } finally {
   registry.close();

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "kind": "independent-source-review",
+  "reviewer": "/root/frangonildo_github",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": [
+    "A14",
+    "A16"
+  ],
+  "verdict": "approve",
+  "source": {
+    "contractCommit": "52c8b19a3bd516458d41414ba5fd02260cd4ca42",
+    "contractBlobAtOriginalComposition": "6c2cf34e09398af651b9efde29d14929c8d20e2f",
+    "originalBase": "7ed64a97bcb93fb3b8120e280f39a5f231745514",
+    "originalComposition": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+    "originalCompositionTree": "613b96e0236f7d51ae335844f0b7dacd45e72627",
+    "finalComposition": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+    "finalCompositionTree": "9dbeacfaaf0c9b86e01e150d033cb3e67acaef49",
+    "finalOrderedParents": [
+      "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+      "70f975a95deb473893cd00a3718e4c39c3718260"
+    ]
+  },
+  "a14": {
+    "verdict": "approve",
+    "pullRequest": 1908,
+    "head": "4ed4eeafdc362f630d4568de2226c0fdbf8a6544",
+    "path": "packages/core/test/test-omni-control.test.ts",
+    "baselineBlob": "1c1dbd2dcc9f6f4efd35c03986306e9e63e885de",
+    "reviewedBlob": "8751b0fb2be81df8b6b0c8dbe7a2946bad93bb9f",
+    "workflowBlob": "db07ce5de17d9b1309bce8b09534c60dfdb9b977",
+    "reverseMapping": "Removing the two added mutation-table rows and reverting only the reviewed-source comment and expected digest recovers the baseline bytes exactly.",
+    "testDeclarationsBefore": 15,
+    "testDeclarationsAfter": 15,
+    "digestReview": {
+      "method": "Independent parsing of the complete YAML run scalar, CRLF normalization, and SHA-256 over UTF-8 bytes.",
+      "scalarBytes": 1040,
+      "actual": "5d841f7d17e2ffc880577c457d5860e9a848a5fecd670000791f74fcc7424024",
+      "withoutOnlyAddedSigningSelection": "d7f2c601e9dc2cfd2a6a1fce02e9f4287e65cdfbf7f4e536586745ad580e6d47",
+      "matchesFrozenContract": true
+    },
+    "mutationReview": "The existing loop requires one exact occurrence of each mutation target; deletion and substitution of the added selection must both fail with the existing exact command-contract error.",
+    "preserved": [
+      "All previous test declarations, assertions and mutation rows",
+      "Closed operational source set and historical receipt checks",
+      "Complete command matching, nonce binding, pipefail and failure checks",
+      "Workflow and production code"
+    ]
+  },
+  "a16": {
+    "verdict": "approve",
+    "pullRequest": 1910,
+    "initialHead": "e85f40559f953102862a39561f146f652d88fccf",
+    "correctionCommit": "70f975a95deb473893cd00a3718e4c39c3718260",
+    "files": [
+      {
+        "path": "docs/architecture/source-paths.md",
+        "baselineBlob": "05df9477104a620fc1abf5e81922b48ad3d1af53",
+        "reviewedBlob": "741b975c81e27684404caca417c78862a5ea9304"
+      },
+      {
+        "path": "script/README.md",
+        "baselineBlob": "e0a15ac7811a400aeb67564e844a7c42c43d63b5",
+        "initialReviewedBlob": "a9589bc4f07348ecbafc22481f88322e5ee2114a",
+        "finalReviewedBlob": "951383859a60bafab8e3177e1ecf4eb92aedb8dd"
+      }
+    ],
+    "finding": {
+      "status": "resolved",
+      "issue": "The initial generic tooling guidance imposed CI-only package typechecks while the linked general cadence still allowed local package typechecks; the campaign's narrower contract was not a global policy.",
+      "previousText": "Tests and package typechecks run in GitHub Actions; the historical qualification instructions below retain their original scope.",
+      "acceptedText": "Tests run in GitHub Actions; follow the linked CI cadence and the active change contract for package typechecks. The historical qualification instructions below retain their original scope."
+    },
+    "preservation": {
+      "originalHunksReverseExactlyToBaseline": true,
+      "correctionReverseExactlyToInitialReview": true,
+      "correctionChangedFiles": [
+        "script/README.md"
+      ],
+      "correctionChangedLines": 1,
+      "finalCompositionDeltaFromFirstParent": "Only the same reviewed README sentence",
+      "productCodeTestsPoliciesAndHistoricalEvidenceUnchangedByCorrection": true
+    },
+    "sourceChecks": [
+      "Exactly the two contracted documentation paths in the A16 PR",
+      "Existing repository command names and argument syntax checked against their implementations",
+      "New relative links and contribution/CI anchors resolve",
+      "Generated blocks and existing navigation tables preserved",
+      "Current debt authority points to the live ledger",
+      "Historical qualification link pins the reviewed PR 1900 revision"
+    ],
+    "historicalQualification": {
+      "commit": "87ab0f0db5214102d1ad29cd30026d63caee0142",
+      "blob": "cb1fce6e4f77b28efd887377aaf25859408a0ac4",
+      "path": "docs/architecture/evidence/modularity/qualification.md"
+    }
+  },
+  "executionEvidence": {
+    "productCandidate": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+    "controlsAndServerWitnesses": {
+      "run": 47829206873,
+      "job": 146663339574,
+      "snapshot": "0a6d947d0d6a788b06131268b6fe5c9c5cdec794",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47829206873/job/146663339574",
+      "observedResult": {
+        "pass": 25,
+        "fail": 0,
+        "files": 4,
+        "expectations": 217
+      },
+      "relevantA14Cases": 15,
+      "scope": "Original Linux execution contains all fifteen existing A14 control cases; the total includes separate Server witness and declaration-guard coverage.",
+      "nativeControlForMovedWitnesses": {
+        "verdict": "pass",
+        "declaredCases": 4,
+        "spawns": 94,
+        "delegated": 0
+      }
+    },
+    "packageTypes": {
+      "run": 47830303798,
+      "job": 146667133897,
+      "snapshot": "c0469154e0b4afb2fe232b7a3b106fd1b3493633",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47830303798/job/146667133897",
+      "observed": [
+        {
+          "package": "packages/core",
+          "exitCode": 0
+        },
+        {
+          "package": "packages/server",
+          "exitCode": 0
+        },
+        {
+          "package": "packages/app-shell",
+          "exitCode": 0
+        }
+      ]
+    },
+    "originalComposedGate": {
+      "run": 47831192671,
+      "job": 146670253071,
+      "snapshot": "4d2b24501487225866910ff4ae395ef1170eb3c6",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47831192671/job/146670253071",
+      "overall": "failure",
+      "failedStage": "A15 discovery reference classification",
+      "remainingCommandsPassed": true,
+      "scope": "Historical failed run remains failed. This A14/A16 source review does not qualify the later A15 discovery repair."
+    },
+    "noRelabeling": "Execution receipts retain their original snapshots and product candidate. The one-line documentary correction is supported by exact source-preservation review, not a claimed fresh product execution.",
+    "localProductExecution": "None. Only static text comparison, YAML parsing and hashing were performed.",
+    "additionalSuiteForDocumentation": "None"
+  },
+  "rulesAndProtectionAtReadback": {
+    "repositoryRules": {
+      "file": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "applicableNestedAgentsFilesFound": false,
+      "nestedPathsChecked": [
+        "packages/AGENTS.md",
+        "packages/core/AGENTS.md",
+        "packages/core/test/AGENTS.md",
+        "docs/AGENTS.md",
+        "docs/architecture/AGENTS.md",
+        "script/AGENTS.md"
+      ],
+      "campaignContract": "A14-A17 requires Linux Actions for tests, builds, package types and repository gates; no new full-suite label or policy relaxation."
+    },
+    "activeRuleset": {
+      "id": 25919324,
+      "name": "dev-safety",
+      "ref": "refs/heads/dev",
+      "rules": [
+        "non_fast_forward",
+        "deletion"
+      ],
+      "bypassActors": [],
+      "currentUserCanBypass": "never",
+      "source": "https://api.github.com/repos/gustavomhss/hugr-orchestra/rulesets/25919324"
+    },
+    "classicBranchProtection": {
+      "readStatus": "forbidden",
+      "httpStatus": 403,
+      "reason": "Resource not accessible by integration",
+      "additionalRequirementsAbsentNotClaimed": true
+    },
+    "formalGitHubReviewsAtReadback": {
+      "1908": 0,
+      "1909": 0,
+      "1910": 0,
+      "1911": 0,
+      "scope": "These are prior readbacks, not a claim about subsequent review activity."
+    },
+    "workflowTriggerReview": {
+      "candidate": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+      "workflowFilesRead": 48,
+      "readyForReviewSubscriptions": 0,
+      "guardsPullRequestTypes": [
+        "opened",
+        "synchronize",
+        "reopened",
+        "labeled",
+        "unlabeled"
+      ],
+      "atlasGuardPullRequestTypes": [
+        "opened",
+        "synchronize",
+        "reopened"
+      ],
+      "conclusion": "Neither ready-for-review nor base-retarget activity independently supplies a fresh guard run under these definitions. Preserve previous run identities and establish the applicable head/base equivalence.",
+      "defaultEventDocumentation": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request"
+    }
+  },
+  "limits": [
+    "Independent source review is not a formal GitHub review submission.",
+    "No merge, label, PR-state change, workflow dispatch or external publication performed by this reviewer.",
+    "No additional polling after the lead requested this receipt.",
+    "No claim about the result of the lead's subsequent discovery qualification run."
+  ]
+}

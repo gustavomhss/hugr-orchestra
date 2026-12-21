@@ -66,6 +66,7 @@ export function LinuxToolbar(props: Props) {
       </strong>
       <select
         class="zen-window-picker"
+        title={props.dock.state.windows.find((window) => window.focused)?.title}
         aria-label={language.t("appDock.linux.windows")}
         disabled={props.dock.state.focusing || props.dock.state.windows.length === 0}
         value={props.dock.state.windows.find((window) => window.focused)?.id ?? ""}
@@ -75,7 +76,7 @@ export function LinuxToolbar(props: Props) {
           <option value="">{language.t(props.menu.store.busy ? "common.loading" : "appDock.linux.noWindows")}</option>
         )}
         {props.dock.state.windows.map((window) => (
-          <option value={window.id}>{window.title}</option>
+          <option value={window.id} dir="auto">{window.title}</option>
         ))}
       </select>
       <button

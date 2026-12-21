@@ -34,6 +34,21 @@ const layer = AppNodeBuilder.build(LayerNode.group([Catalog.node, Integration.no
 const it = testEffect(layer)
 
 describe("ModelsDev public schema", () => {
+  test("the compiled offline catalog preserves the exact snapshot data", async () => {
+    const json = await Bun.file(snapshotPath).text()
+    const result = await Bun.build({
+      entrypoints: [path.resolve(import.meta.dirname, "../../src/models-dev-embedded.ts")],
+      target: "bun",
+      minify: true,
+      define: { ORCHESTRA_MODELS_DEV_JSON: JSON.stringify(json) },
+    })
+    expect(result.success, JSON.stringify(result.logs)).toBe(true)
+    expect(result.outputs).toHaveLength(1)
+    const module = Buffer.from(await result.outputs[0].arrayBuffer()).toString("base64")
+    const compiled: typeof import("../../src/models-dev-embedded") = await import(`data:text/javascript;base64,${module}`)
+    expect<unknown>(compiled.packagedSnapshot()).toEqual(snapshot)
+  })
+
   test("preserves known true/false temperature and absent pricing", () => {
     expect(Schema.decodeUnknownSync(ModelsDev.Model)(snapshot.deepinfra.models["tencent/Hy3"]).temperature).toBe(true)
     const unknown = Schema.decodeUnknownSync(ModelsDev.Model)(snapshot.poe.models["cerebras/qwen3-32b-cs"])

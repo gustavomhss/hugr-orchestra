@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2",
+  "status": "PASS_STATIC_ONLY",
+  "createdAtUtc": "2026-12-02T03:58:15.948163+00:00",
+  "reviewer": "atlas_r18_review",
+  "baseline": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "spec": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "beforeSha256": "6fb5583f26940b4367a41af00909ed46a7ee6974e720d6e9460c4fc8159dbcc1",
+    "afterSha256": "7241426c3dd02480403354a37b54e30a1ba33c4879946ecfac69f514997d1e02",
+    "bytes": 11316
+  },
+  "exactChanges": [
+    {
+      "before": "const scrolled = await capture(\"scrolled-body\")",
+      "after": "await capture(\"scrolled-body\")"
+    },
+    {
+      "before": "// Cross the existing responsive investigation-bar breakpoint while retaining this reading.",
+      "after": "// Resize the desktop viewport while retaining the selected object's reading controls."
+    },
+    {
+      "before": "await expect.poll(async () => (await readInspector(page)).bar.height).toBeGreaterThan(scrolled.bar.height)",
+      "after": "await expect.poll(async () => (await readInspector(page)).viewport).toEqual({ width: 1024, height: 800 })"
+    }
+  ],
+  "noOtherBytesChanged": true,
+  "scopeJudgment": "The prior case failed a test-only assumption that the bar must grow after a 1024x800 viewport resize. The revised assertion establishes the requested viewport; the original capture still checks actual inspector/control visibility against the current bar geometry.",
+  "preserved": [
+    "Viewport dimensions remain 1440x800 initially and 1024x800 after resize.",
+    "Natural data-contained=false assertions and exact native manifesto/object binding.",
+    "Original readyView and inspector >=0.5 viewport ratio.",
+    "Full close-control visibility, heading/tabs/actions within main/window and below actual bar, positive reading space.",
+    "Outer before-pin/after-pin geometry and internal scrolling with unchanged main.scrollTop.",
+    "All four capture calls, real PNG hashes/geometry, close/switch actions, HTTP/pageerror checks and awaited cleanup.",
+    "Normal measurement helper, benchmark/protocol/corpus/config/driver/workflow and six product/CSS files unchanged."
+  ],
+  "supportPathsIdenticalToBaseline": [
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+    "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+    "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+    "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+    "packages/app-shell/e2e/performance/playwright.config.ts",
+    "packages/app-shell/e2e/playwright.production.config.ts",
+    "packages/app-shell/playwright.config.ts",
+    "script/test-ci-request.ts",
+    ".github/workflows/test-ci.yml"
+  ],
+  "evidence": {
+    "terminalReceipt": "r25b-ui-terminal-independent-review.json",
+    "terminalReceiptSha256": "9c32c9b736a1f4e183946dc7493927acaf19a4e2edc3e7584eef69c6a9ff011f",
+    "originalOutcome": "R25.1 remains FAIL at line127; three prior captures are partial evidence only.",
+    "css": "workspace.css flex/minimum62 and container-width responsive rules do not require bar growth merely because browser viewport becomes1024x800."
+  },
+  "runtimeStatus": "PENDING_NOMINAL_CI",
+  "limits": [
+    "The revised scenario qualifies reading controls at the narrower desktop viewport; it does not prove a change in investigation-bar height.",
+    "No passing fourth capture or close/switch result is claimed before CI.",
+    "No product edit, protocol change, local execution, CI dispatch or publication by this reviewer.",
+    "No future source SHA, benchmark/BASE/human/C05 or merge qualification is introduced."
+  ]
+}

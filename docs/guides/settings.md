@@ -1,6 +1,6 @@
 # Settings
 
-Settings is at `/orchestra/settings`. It has a section list on the left and one section on the right. `?section=<id>` opens a section directly.
+Settings is at `/orchestra/settings`. It has a section list on the left and one section on the right. `?section=<id>` opens a section directly. The selected section has a distinct inset outline, and permission descriptions and server metadata wrap within their reading surfaces.
 
 ## With no project open
 

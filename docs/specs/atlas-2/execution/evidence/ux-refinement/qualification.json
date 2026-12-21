@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "kind": "atlas-ux-refinement-qualification-index",
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "state": "TECHNICALLY_QUALIFIED_FOR_INTEGRATION",
+  "productSource": {
+    "sha": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+    "tree": "82a14d5c062c8d7cf6852014567212be6fda0519"
+  },
+  "composition": {
+    "sha": "aded2449d02785077eaac7a2505d7930157dc853",
+    "tree": "d559aaeff22760655b232a6fec4a77c60ef36e6b",
+    "dev": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+    "receipt": "integration-composition.json",
+    "nativeRun": 47436592298,
+    "nativePassed": 2
+  },
+  "qualification": {
+    "receipt": "qualification-final-round.json",
+    "ui": {
+      "passed": 45,
+      "run": 47394354839
+    },
+    "native": {
+      "passed": 2,
+      "run": 47394363073
+    },
+    "types": {
+      "passed": 1,
+      "run": 47394369742
+    },
+    "palettes": {
+      "passed": 16,
+      "run": 47394378689
+    },
+    "wholeMonorepoSuite": "NOT_CLAIMED"
+  },
+  "history": {
+    "initialReceipt": "qualification.initial.json",
+    "initialSource": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+    "initialUi": {
+      "state": "FAIL",
+      "passed": 34,
+      "failed": 11,
+      "skipped": 0,
+      "flaky": 0,
+      "total": 45,
+      "job": 145230102844,
+      "artifact": 15868962902,
+      "artifactSha256": "8ea6af1fcd026179818382b47501eb7b630790acefccfe9cae7ca3cfb2da2578"
+    },
+    "originalReceiptGitBlob": "960f3ee667dccf8bc592367ff526ce93eac2f9bd",
+    "preservation": "Original initial receipt retained byte for byte; final source and composition have separate receipts."
+  },
+  "reviews": {
+    "adversarialCode": {
+      "path": "PR-1877-ADVERSARIAL-REVIEW.md",
+      "source": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+      "finding": "No concrete blocker identified in reviewed interaction contracts."
+    },
+    "visualResume": {
+      "path": "NOVICE-REVIEW-RESUME.md",
+      "kind": "NEW_STATIC_REVIEW_AFTER_RESUMPTION",
+      "imagesOpened": 40,
+      "distinctImageHashes": 39,
+      "selectedOriginalsRetained": 12,
+      "inventory": "final-review/03-imagens-inspecionadas-2026-12-04.json",
+      "originalReport": "final-review/02-nova-revisao-visual-2026-12-04.md",
+      "finding": "No unambiguous visual blocker in shown regions; five usability refinements remain observations for evaluation.",
+      "missingHistoricalReview": "Not reconstructed or relabeled as recovered.",
+      "blindingLimit": "Another agent summary became visible after all 40 image inspections; disclosed in the review.",
+      "humanAcceptance": false
+    }
+  },
+  "integration": {
+    "pullRequest": "https://github.com/gustavomhss/hugr-orchestra/pull/1877",
+    "checkpoint": "Prepared before merge; the live PR and its integration receipt identify the resulting merge SHA and final checks.",
+    "authorization": "Owner requested continuation after recovery identified documentation, final review and integration as the next steps.",
+    "finalDocumentCommitGuards": "Recorded in PR checks; not inherited from an earlier commit.",
+    "postMerge": "Recorded in PR integration receipt when executed."
+  },
+  "limits": {
+    "installedDesktop": "Not operated; qualification uses production UI on Linux Actions.",
+    "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+    "humanSessions": 0,
+    "humanTarget": 5,
+    "globalAcceptance": "NOT_GRANTED",
+    "historicalC05": "CLOSED",
+    "performanceEngineering": "CLOSED",
+    "performanceResult": "NOT_CERTIFIED",
+    "mapTarget": "PENDING_ACCEPTANCE",
+    "release": "NOT_AUTHORIZED",
+    "deploy": "NOT_AUTHORIZED"
+  }
+}

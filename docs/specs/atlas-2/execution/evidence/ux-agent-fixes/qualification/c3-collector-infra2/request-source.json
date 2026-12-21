@@ -1,0 +1,7 @@
+{
+  "content": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./test-browser/atlas-usability-palettes.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}",
+  "encoding": "utf-8",
+  "sha": "58c8d8d0f1c826026fdea9923e480c11ebdfcf42",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1d8117894f6ac9ee70231b9242bc2168575456a7/.ci-run.json",
+  "display_title": ".ci-run.json"
+}

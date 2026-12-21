@@ -1,0 +1,12 @@
+{
+  "run": 47546185469,
+  "job": 145755219397,
+  "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+  "artifact": 15944310009,
+  "bytes": 10159056,
+  "sha256": "055e4322fd1ad8e369da8656de54f73cef0a2aeb23ca8581917c0c7dc5a97895",
+  "zipVerified": true,
+  "completedJourneys": 2,
+  "claim": "Observation collection completed; not a usability or accessibility pass"
+}

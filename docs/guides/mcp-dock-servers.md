@@ -28,6 +28,18 @@ called.
 
 Each server also lists one resource, `dock://<server>/outline`, which holds the same outline `look` returns.
 
+## Native browser screenshots
+
+The Desktop also exposes `dock_screenshot`, separately from the per-interface tools above. It asks for the existing
+`dock` screenshot permission and captures the active browser tab. The V2 adapter keeps the normal text response and
+delivers the PNG as typed file content for the model; it does not put the base64 image into the text response. Session
+history retains that file content for subsequent provider turns.
+
+The selected model and engine must support image tool results. Existing media limits still apply: Claude mode refuses
+an image larger than 5 MiB instead of returning an empty successful result. A failed capture, refused permission or
+invalid attachment does not produce a successful image response. The per-interface `look`, `find`, `act`, `wait` and
+`navigate` tools continue to use the accessibility tree without taking a screenshot.
+
 ## Permissions
 
 These are MCP tools, so the usual permission rules apply. By default an agent is asked before each use. To let an

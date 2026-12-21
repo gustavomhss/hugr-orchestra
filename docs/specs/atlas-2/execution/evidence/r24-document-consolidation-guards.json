@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-document-consolidation-guards",
+  "status": "PASS",
+  "productSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "checkedAt": "2026-12-02T03:06:23.132231+00:00",
+  "command": "bun run script/guards/run.ts --base origin/dev",
+  "rules": 78,
+  "changedPaths": 545,
+  "gateFindings": 0,
+  "warnings": 25,
+  "errors": 0,
+  "warningReview": {
+    "newWarnings": 6,
+    "newKind": "binary-added",
+    "reason": "Six additional lossless gzip evidence archives preserve native, boundary and benchmark logs/receipts; content and decompressed hashes were checked. No executable binary or product artifact is added.",
+    "otherWarnings": "Eight earlier evidence archives and eleven unchanged dependency/timeout notices.",
+    "suppressionsAdded": false,
+    "approvalLabelsAdded": false
+  },
+  "log": {
+    "bytes": 4566,
+    "sha256": "a51ac61559ae0f1faac9b2aa35e449af223f0f98b232b04b378fa0db43d740a8"
+  },
+  "productTestsTypechecksBuildsExecutedLocally": false
+}

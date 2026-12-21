@@ -1,0 +1,100 @@
+{
+  "version": "0.1.0",
+  "source_repository": "gustavomhss/hugr-orchestra",
+  "canonical_commit": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+  "omni_tree": "272d85fd77225bb2c231a1bbf944a0dc906afbc6",
+  "mirror_commit": "233f0622089b87a4aeb744db6b96a9bb9dfdd9f4",
+  "mirror_run": 47401433333,
+  "packages": [
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "filename": "hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "bytes": 2024300,
+      "sha256": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+      "run_id": 47391829931,
+      "artifact_id": 15871366601,
+      "archive_sha256": "b4ea12ea548626c4e351bcb36c35d763b4f6e109d3c031096d296a26cecab587",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    },
+    {
+      "name": "hugr-omni-linux-arm64-gnu",
+      "filename": "hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+      "bytes": 1978135,
+      "sha256": "8be01d014334788369ec7a58cdf119783905fb1fb8cef0d65212617f9b86585d",
+      "run_id": 47391829931,
+      "artifact_id": 15869994854,
+      "archive_sha256": "b0f0e77b7c9b23ca90bfea3603f09c315b0b686756149bd11b6e1d1a6b06d014",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    },
+    {
+      "name": "hugr-omni-linux-x64-musl",
+      "filename": "hugr-omni-linux-x64-musl-0.1.0.tgz",
+      "bytes": 2159574,
+      "sha256": "57a03cb02896f07ac7327d2483fe9e0fad26453c0b2f95478137b26d8f411644",
+      "run_id": 47391829931,
+      "artifact_id": 15870966800,
+      "archive_sha256": "f4db1d0f71c5a573d13bdcb1efe7c7b3074b3b5f59cd14b24ea86f309eb33ecc",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    },
+    {
+      "name": "hugr-omni-linux-arm64-musl",
+      "filename": "hugr-omni-linux-arm64-musl-0.1.0.tgz",
+      "bytes": 2139403,
+      "sha256": "b2197df2559115400af8de41b56a1ca8603ca78650e9ac3cfc19e6d2bf7dca33",
+      "run_id": 47391829931,
+      "artifact_id": 15871731109,
+      "archive_sha256": "c04cd5c9cd1f8abedbd336c152afd4cc9641d8f6ea2542b221f2a8a604ccf371",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    },
+    {
+      "name": "hugr-omni-darwin-x64",
+      "filename": "hugr-omni-darwin-x64-0.1.0.tgz",
+      "bytes": 1580053,
+      "sha256": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+      "run_id": 47387055585,
+      "artifact_id": 15870926214,
+      "archive_sha256": "59ff4723359580972fe87a7c93727c18932a08bfb94085829c8fcd1121990e0b",
+      "qualified_source": "c842cff525a05426d6a938fa86fb4d5065f1b110"
+    },
+    {
+      "name": "hugr-omni-darwin-arm64",
+      "filename": "hugr-omni-darwin-arm64-0.1.0.tgz",
+      "bytes": 1545165,
+      "sha256": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+      "run_id": 47384051954,
+      "artifact_id": 15866629821,
+      "archive_sha256": "7d1ce628521b98ef17923dfcd73f2f611060389bcaf402b3bd9f28b9cd105e7e",
+      "qualified_source": "721b8df9660734ec2e1cf05439acc939053d3389"
+    },
+    {
+      "name": "hugr-omni-win32-x64-msvc",
+      "filename": "hugr-omni-win32-x64-msvc-0.1.0.tgz",
+      "bytes": 2102924,
+      "sha256": "50c1e2f6f0a4bf837bbc8d97b9d35ec369fc7a62ccb8c901b7458f4aaf51d68a",
+      "run_id": 47392221602,
+      "artifact_id": 15875863177,
+      "archive_sha256": "f122c04fa00086431072761949ebc7633671cd93f2e671200c5ea32e2d11e92a",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    },
+    {
+      "name": "hugr-omni-win32-arm64-msvc",
+      "filename": "hugr-omni-win32-arm64-msvc-0.1.0.tgz",
+      "bytes": 1974854,
+      "sha256": "faf384e520d892e448f096e5dda2468607522753c83489cf891bdc603d35c796",
+      "run_id": 47392221602,
+      "artifact_id": 15876728542,
+      "archive_sha256": "86a0275225bf5a3651709f85767c22bd31808df05490cff0ecc0229aede9f787",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    },
+    {
+      "name": "hugr-omni",
+      "filename": "hugr-omni-0.1.0.tgz",
+      "bytes": 33881,
+      "sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12",
+      "run_id": 47391829931,
+      "artifact_id": 15871366601,
+      "archive_sha256": "b4ea12ea548626c4e351bcb36c35d763b4f6e109d3c031096d296a26cecab587",
+      "qualified_source": "e281b41242a3ee2fa2d6617b0534ae4795e21e8a"
+    }
+  ]
+}

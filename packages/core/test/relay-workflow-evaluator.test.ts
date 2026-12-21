@@ -10,18 +10,18 @@ import { RelayWorkflowBinding } from "../src/relay-workflow-binding"
 import { RelayWorkflowCurrentStep } from "../src/relay-workflow-currentstep"
 import { RelayWorkflowTransition } from "../src/relay-workflow-transition"
 import { RelayWorkflowEvaluator } from "../src/relay-workflow-evaluator"
-import { cleanup, entries, read, repo, run, scratch, write, type Env, type Requirements } from "../../../modules/relay/test/arm-harness"
+import { cleanup, entries, read, repo, run, scratch, write, type Env, type Requirements } from "@orchestra/relay/test/arm-harness"
 
 // Prepared for the combined validation batch. Actual shell/git ports, HMAC ledger, filesystem faults; no mock grader.
 afterAll(cleanup)
 const key = "workflow-adapter-test-key"
 
-async function fixture(fail = false, second = false, cmd?: string) {
+async function fixture(fail = false, second = false, cmd?: string, human = false) {
   const env = await scratch()
   await repo(env, [{ "tracked.txt": "initial" }])
   const sprint = JSON.stringify({ gen: 1, retry_budget: 3, macros: [{ id: "next", instructions: "Next macro" }],
     work_packages: [
-      { id: "first", checklist: [{ id: "real-check", cmd: `printf 'grade\\n' >> grades; ${cmd ?? (fail ? "false" : "true")}` }] },
+      { id: "first", ...(human ? { kind: "human" } : {}), checklist: [{ id: "real-check", cmd: `printf 'grade\\n' >> grades; ${cmd ?? (fail ? "false" : "true")}` }] },
       ...(second ? [{ id: "second", macro: "next", instructions: "Next work", checklist: [] }] : []),
     ] })
   const binding = Schema.decodeUnknownSync(RelayArm.WorkflowBinding)({
@@ -61,6 +61,18 @@ function held(result: Awaited<ReturnType<typeof transition>>, reason: string) {
 }
 
 describe("native workflow settlement", () => {
+  test("neither an assistant nor an arbitrary permission ID can satisfy a human step", async () => {
+    const item = await fixture(false, true, undefined, true)
+    held(await transition(item.env, item.input), "WORKFLOW_APPROVAL_REQUIRED")
+    const settlement = Schema.decodeUnknownSync(RelayArm.WorkflowApproval)({
+      permissionRequestID: "per_forged", expected: item.input.settlement.expected,
+    })
+    held(await transition(item.env, { ...item.input, settlement }), "WORKFLOW_APPROVAL_REQUIRED")
+    expect(await read(path.join(item.env.arm, "position"))).toBe("first")
+    expect(await Bun.file(path.join(item.env.arm, "workflow_pending.json")).exists()).toBe(false)
+    expect(await Bun.file(path.join(item.env.work, "grades")).exists()).toBe(false)
+  })
+
   test("duplicate assistant/position replays full result without grading or retry charge", async () => {
     const item = await fixture(true)
     const first = await transition(item.env, item.input)

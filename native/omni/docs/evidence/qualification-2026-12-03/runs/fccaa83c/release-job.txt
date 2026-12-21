@@ -1,0 +1,1958 @@
+﻿2026-12-03T15:38:30.9693016Z Current runner version: '2.338.2'
+2026-12-03T15:38:30.9735703Z ##[group]Runner Image Provisioner
+2026-12-03T15:38:30.9736447Z Hosted Compute Agent
+2026-12-03T15:38:30.9737064Z Version: 20261111.635
+2026-12-03T15:38:30.9737594Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T15:38:30.9738227Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T15:38:30.9738840Z Worker ID: {66e3264d-2ff4-4fc3-a051-e18b9373c408}
+2026-12-03T15:38:30.9739427Z Region: westus2
+2026-12-03T15:38:30.9739931Z Cloud: Azure
+2026-12-03T15:38:30.9740396Z ##[endgroup]
+2026-12-03T15:38:30.9741750Z ##[group]Operating System
+2026-12-03T15:38:30.9742399Z Ubuntu
+2026-12-03T15:38:30.9742906Z 24.04.5
+2026-12-03T15:38:30.9743434Z LTS
+2026-12-03T15:38:30.9743879Z ##[endgroup]
+2026-12-03T15:38:30.9744342Z ##[group]Runner Image
+2026-12-03T15:38:30.9744932Z Image: ubuntu-24.04
+2026-12-03T15:38:30.9745418Z Version: 20261129.29.1
+2026-12-03T15:38:30.9746596Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T15:38:30.9747828Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T15:38:30.9748698Z ##[endgroup]
+2026-12-03T15:38:30.9749682Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T15:38:30.9751843Z Contents: read
+2026-12-03T15:38:30.9752356Z Metadata: read
+2026-12-03T15:38:30.9752875Z ##[endgroup]
+2026-12-03T15:38:30.9754720Z Secret source: Actions
+2026-12-03T15:38:30.9755577Z Cache mode: write
+2026-12-03T15:38:30.9756469Z Prepare workflow directory
+2026-12-03T15:38:31.0218612Z Prepare all required actions
+2026-12-03T15:38:31.0278109Z Getting action download info
+2026-12-03T15:38:31.5364526Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-03T15:38:32.0140487Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T15:38:32.1986960Z Download action repository 'Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-03T15:38:32.4674875Z Download action repository 'mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29' (SHA:d1434d08867e3ee9daa34448df10607b98908d29)
+2026-12-03T15:38:34.1756440Z Download action repository 'taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a' (SHA:43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+2026-12-03T15:38:34.4389444Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T15:38:34.8626648Z Complete job name: Linux release gate and installed SDK (x64 glibc)
+2026-12-03T15:38:34.9293546Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-03T15:38:34.9294069Z with:
+2026-12-03T15:38:34.9294265Z   ref: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:34.9294512Z   persist-credentials: false
+2026-12-03T15:38:34.9294742Z   repository: gustavomhss/hugr-orchestra
+2026-12-03T15:38:34.9297063Z   token: ***
+2026-12-03T15:38:34.9297250Z   ssh-strict: true
+2026-12-03T15:38:34.9297430Z   ssh-user: git
+2026-12-03T15:38:34.9297603Z   clean: true
+2026-12-03T15:38:34.9297780Z   sparse-checkout-cone-mode: true
+2026-12-03T15:38:34.9298000Z   fetch-depth: 1
+2026-12-03T15:38:34.9298168Z   fetch-tags: false
+2026-12-03T15:38:34.9298336Z   show-progress: true
+2026-12-03T15:38:34.9298507Z   lfs: false
+2026-12-03T15:38:34.9298660Z   submodules: false
+2026-12-03T15:38:34.9298826Z   set-safe-directory: true
+2026-12-03T15:38:34.9299170Z env:
+2026-12-03T15:38:34.9299380Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:34.9299683Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:38:34.9299863Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:38:34.9300053Z ##[endgroup]
+2026-12-03T15:38:35.2347231Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-03T15:38:35.2348402Z ##[group]Getting Git version info
+2026-12-03T15:38:35.2348789Z Working directory is '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T15:38:35.2349595Z [command]/usr/bin/git version
+2026-12-03T15:38:35.2438525Z git version 2.56.1
+2026-12-03T15:38:35.2457270Z ##[endgroup]
+2026-12-03T15:38:35.2470295Z Temporarily overriding HOME='/home/runner/work/_temp/62780d71-681f-4fc4-8848-73e6c5cffb26' before making global git config changes
+2026-12-03T15:38:35.2471375Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T15:38:35.2475140Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T15:38:35.2522642Z Deleting the contents of '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T15:38:35.2527402Z ##[group]Initializing the repository
+2026-12-03T15:38:35.2530270Z [command]/usr/bin/git init /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T15:38:35.2627466Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T15:38:35.2628294Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T15:38:35.2628794Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T15:38:35.2629439Z hint: call:
+2026-12-03T15:38:35.2629757Z hint:
+2026-12-03T15:38:35.2630138Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T15:38:35.2630547Z hint:
+2026-12-03T15:38:35.2631130Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T15:38:35.2631785Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T15:38:35.2632267Z hint:
+2026-12-03T15:38:35.2632517Z hint: 	git branch -m <name>
+2026-12-03T15:38:35.2632801Z hint:
+2026-12-03T15:38:35.2633224Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T15:38:35.2634192Z Initialized empty Git repository in /home/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-03T15:38:35.2643743Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T15:38:35.2696688Z ##[endgroup]
+2026-12-03T15:38:35.2697208Z ##[group]Disabling automatic garbage collection
+2026-12-03T15:38:35.2700041Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T15:38:35.2737834Z ##[endgroup]
+2026-12-03T15:38:35.2738292Z ##[group]Setting up auth
+2026-12-03T15:38:35.2744969Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T15:38:35.2783871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T15:38:35.3201816Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T15:38:35.3239639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T15:38:35.3453500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T15:38:35.3491079Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T15:38:35.3694350Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T15:38:35.3736608Z ##[endgroup]
+2026-12-03T15:38:35.3737095Z ##[group]Fetching the repository
+2026-12-03T15:38:35.3747423Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:40.6668434Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T15:38:40.6669071Z  * branch              fccaa83c516526669962e574e12685ad684574e6 -> FETCH_HEAD
+2026-12-03T15:38:40.6672167Z ##[endgroup]
+2026-12-03T15:38:40.6672643Z ##[group]Determining the checkout info
+2026-12-03T15:38:40.6674839Z ##[endgroup]
+2026-12-03T15:38:40.6681340Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T15:38:40.6748327Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T15:38:40.6782818Z ##[group]Checking out the ref
+2026-12-03T15:38:40.6787032Z [command]/usr/bin/git checkout --progress --force fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:41.7017996Z Updating files:  91% (17055/18736)
+2026-12-03T15:38:41.7079262Z Updating files:  92% (17238/18736)
+2026-12-03T15:38:41.7142232Z Updating files:  93% (17425/18736)
+2026-12-03T15:38:41.7208727Z Updating files:  94% (17612/18736)
+2026-12-03T15:38:41.7279370Z Updating files:  95% (17800/18736)
+2026-12-03T15:38:41.7398018Z Updating files:  96% (17987/18736)
+2026-12-03T15:38:41.7479356Z Updating files:  97% (18174/18736)
+2026-12-03T15:38:41.7575641Z Updating files:  98% (18362/18736)
+2026-12-03T15:38:41.7789238Z Updating files:  99% (18549/18736)
+2026-12-03T15:38:41.7789524Z Updating files: 100% (18736/18736)
+2026-12-03T15:38:41.7789775Z Updating files: 100% (18736/18736), done.
+2026-12-03T15:38:41.7940167Z Note: switching to 'fccaa83c516526669962e574e12685ad684574e6'.
+2026-12-03T15:38:41.7940526Z 
+2026-12-03T15:38:41.7940773Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T15:38:41.7941713Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T15:38:41.7942310Z state without impacting any branches by switching back to a branch.
+2026-12-03T15:38:41.7942638Z 
+2026-12-03T15:38:41.7942836Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T15:38:41.7943350Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T15:38:41.7943685Z 
+2026-12-03T15:38:41.7943850Z   git switch -c <new-branch-name>
+2026-12-03T15:38:41.7944082Z 
+2026-12-03T15:38:41.7944215Z Or undo this operation with:
+2026-12-03T15:38:41.7944409Z 
+2026-12-03T15:38:41.7944568Z   git switch -
+2026-12-03T15:38:41.7944718Z 
+2026-12-03T15:38:41.7944977Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T15:38:41.7945398Z 
+2026-12-03T15:38:41.7945639Z HEAD is now at fccaa83c fix(omni): avoid repeated Linux spawn preparation
+2026-12-03T15:38:41.7979120Z ##[endgroup]
+2026-12-03T15:38:41.8030058Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T15:38:41.8064811Z fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:41.8074177Z ##[group]Removing auth
+2026-12-03T15:38:41.8077551Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T15:38:41.8114291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T15:38:41.8345632Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T15:38:41.8377460Z http.https://github.com/.extraheader
+2026-12-03T15:38:41.8384006Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T15:38:41.8418406Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T15:38:41.8646071Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T15:38:41.8678085Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T15:38:41.8899156Z ##[endgroup]
+2026-12-03T15:38:41.9117806Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-03T15:38:41.9118117Z with:
+2026-12-03T15:38:41.9118281Z   node-version: 22
+2026-12-03T15:38:41.9118452Z   always-auth: false
+2026-12-03T15:38:41.9118627Z   check-latest: false
+2026-12-03T15:38:41.9121087Z   token: ***
+2026-12-03T15:38:41.9121253Z env:
+2026-12-03T15:38:41.9121456Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:41.9121874Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:38:41.9122054Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:38:41.9122243Z ##[endgroup]
+2026-12-03T15:38:42.0293974Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-03T15:38:42.0297347Z (node:2777) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T15:38:42.0298225Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T15:38:42.0299713Z ##[group]Environment details
+2026-12-03T15:38:47.0951365Z node: v22.23.5
+2026-12-03T15:38:47.0951684Z npm: 10.9.9
+2026-12-03T15:38:47.0951912Z yarn: 1.22.22
+2026-12-03T15:38:47.0952973Z ##[endgroup]
+2026-12-03T15:38:47.1087196Z ##[group]Run omni_runtime_root="$(mktemp -d "$RUNNER_TEMP/omni-ci-runtimes.XXXXXX")"
+2026-12-03T15:38:47.1087730Z [36;1momni_runtime_root="$(mktemp -d "$RUNNER_TEMP/omni-ci-runtimes.XXXXXX")"[0m
+2026-12-03T15:38:47.1088217Z [36;1mnpm install --prefix "$omni_runtime_root" --no-save --no-package-lock --no-audit --no-fund \[0m
+2026-12-03T15:38:47.1088720Z [36;1m  --foreground-scripts --loglevel=verbose --fetch-retries=0 bun@1.4.5 deno@2.9.6[0m
+2026-12-03T15:38:47.1089196Z [36;1momni_bun="$("$omni_runtime_root/node_modules/.bin/bun" -e 'console.log(process.execPath)')"[0m
+2026-12-03T15:38:47.1089675Z [36;1momni_deno="$("$omni_runtime_root/node_modules/.bin/deno" eval 'console.log(Deno.execPath())')"[0m
+2026-12-03T15:38:47.1090036Z [36;1m"$omni_bun" --version[0m
+2026-12-03T15:38:47.1090243Z [36;1m"$omni_deno" --version[0m
+2026-12-03T15:38:47.1090476Z [36;1msha256sum "$omni_bun" "$omni_deno"[0m
+2026-12-03T15:38:47.1091032Z [36;1mprintf 'HUGR_BUN=%s\nHUGR_DENO=%s\n' "$omni_bun" "$omni_deno" >> "$GITHUB_ENV"[0m
+2026-12-03T15:38:47.1274703Z shell: /usr/bin/bash -e {0}
+2026-12-03T15:38:47.1274953Z env:
+2026-12-03T15:38:47.1275176Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:47.1275446Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:38:47.1275652Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:38:47.1275872Z ##[endgroup]
+2026-12-03T15:38:47.1981732Z npm verbose cli /opt/hostedtoolcache/node/22.23.5/x64/bin/node /opt/hostedtoolcache/node/22.23.5/x64/bin/npm
+2026-12-03T15:38:47.1982520Z npm info using npm@10.9.9
+2026-12-03T15:38:47.1982871Z npm info using node@v22.23.5
+2026-12-03T15:38:47.1992380Z npm verbose title npm install bun@1.4.5 deno@2.9.6
+2026-12-03T15:38:47.1994414Z npm verbose argv "install" "--prefix" "/home/runner/work/_temp/omni-ci-runtimes.txMj08" "--no-save" "--no-package-lock" "--no-audit" "--no-fund" "--foreground-scripts" "--loglevel" "verbose" "--fetch-retries" "0" "bun@1.4.5" "deno@2.9.6"
+2026-12-03T15:38:47.1996032Z npm verbose logfile logs-max:10 dir:/home/runner/.npm/_logs/2026-12-03T15_38_47_178Z-
+2026-12-03T15:38:47.2003491Z npm verbose logfile /home/runner/.npm/_logs/2026-12-03T15_38_47_178Z-debug-0.log
+2026-12-03T15:38:50.7640192Z npm http fetch GET 200 https://registry.npmjs.org/bun 215ms (cache miss)
+2026-12-03T15:38:50.8108402Z npm http fetch GET 200 https://registry.npmjs.org/deno 30ms (cache miss)
+2026-12-03T15:38:50.8852450Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-freebsd-x64 69ms (cache miss)
+2026-12-03T15:38:50.9061227Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-linux-x64 90ms (cache miss)
+2026-12-03T15:38:50.9618839Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-darwin-x64 146ms (cache miss)
+2026-12-03T15:38:50.9733787Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-windows-x64 87ms (cache miss)
+2026-12-03T15:38:51.0181591Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-linux-aarch64 101ms (cache miss)
+2026-12-03T15:38:51.0384650Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-linux-x64-musl 58ms (cache miss)
+2026-12-03T15:38:51.0595555Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-darwin-aarch64 89ms (cache miss)
+2026-12-03T15:38:51.0758844Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-freebsd-aarch64 48ms (cache miss)
+2026-12-03T15:38:51.0944880Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-windows-aarch64 52ms (cache miss)
+2026-12-03T15:38:51.1087527Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-linux-x64-android 37ms (cache miss)
+2026-12-03T15:38:51.1343474Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-linux-aarch64-musl 58ms (cache miss)
+2026-12-03T15:38:51.1408279Z npm http fetch GET 200 https://registry.npmjs.org/@oven%2fbun-linux-aarch64-android 45ms (cache miss)
+2026-12-03T15:38:51.2181832Z npm http fetch GET 200 https://registry.npmjs.org/@deno%2fwin32-x64 108ms (cache miss)
+2026-12-03T15:38:51.2257535Z npm http fetch GET 200 https://registry.npmjs.org/@deno%2fwin32-arm64 86ms (cache miss)
+2026-12-03T15:38:51.2370679Z npm http fetch GET 200 https://registry.npmjs.org/@deno%2fdarwin-x64 95ms (cache miss)
+2026-12-03T15:38:51.3091551Z npm http fetch GET 200 https://registry.npmjs.org/@deno%2flinux-x64-glibc 82ms (cache miss)
+2026-12-03T15:38:51.3249974Z npm http fetch GET 200 https://registry.npmjs.org/@deno%2flinux-arm64-glibc 86ms (cache miss)
+2026-12-03T15:38:51.3259003Z npm http fetch GET 200 https://registry.npmjs.org/@deno%2fdarwin-arm64 106ms (cache miss)
+2026-12-03T15:38:51.3426912Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@deno/win32-x64
+2026-12-03T15:38:51.3430120Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@deno/win32-arm64
+2026-12-03T15:38:51.3436651Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@deno/linux-arm64-glibc
+2026-12-03T15:38:51.3437885Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@deno/darwin-x64
+2026-12-03T15:38:51.3439062Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@deno/darwin-arm64
+2026-12-03T15:38:51.3440163Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-windows-x64
+2026-12-03T15:38:51.3441135Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-windows-aarch64
+2026-12-03T15:38:51.3442915Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-linux-x64-musl
+2026-12-03T15:38:51.3445423Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-linux-x64-android
+2026-12-03T15:38:51.3448047Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-linux-aarch64-musl
+2026-12-03T15:38:51.3453828Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-linux-aarch64-android
+2026-12-03T15:38:51.3455016Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-linux-aarch64
+2026-12-03T15:38:51.3456233Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-freebsd-x64
+2026-12-03T15:38:51.3457450Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-freebsd-aarch64
+2026-12-03T15:38:51.3458661Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-darwin-x64
+2026-12-03T15:38:51.3459845Z npm verbose reify failed optional dependency /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/@oven/bun-darwin-aarch64
+2026-12-03T15:38:51.3464876Z npm http cache @deno/linux-x64-glibc@https://registry.npmjs.org/@deno/linux-x64-glibc/-/linux-x64-glibc-2.9.6.tgz 0ms (cache hit)
+2026-12-03T15:38:51.3472651Z npm http cache @oven/bun-linux-x64@https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.5.tgz 0ms (cache hit)
+2026-12-03T15:38:51.3473944Z npm http cache deno@https://registry.npmjs.org/deno/-/deno-2.9.6.tgz 0ms (cache hit)
+2026-12-03T15:38:51.3475298Z npm http cache bun@https://registry.npmjs.org/bun/-/bun-1.4.5.tgz 0ms (cache hit)
+2026-12-03T15:38:51.3834053Z npm http fetch GET 200 https://registry.npmjs.org/deno/-/deno-2.9.6.tgz 35ms (cache miss)
+2026-12-03T15:38:51.5467315Z npm http fetch GET 200 https://registry.npmjs.org/bun/-/bun-1.4.5.tgz 198ms (cache miss)
+2026-12-03T15:38:52.6848517Z npm http fetch GET 200 https://registry.npmjs.org/@deno/linux-x64-glibc/-/linux-x64-glibc-2.9.6.tgz 1337ms (cache miss)
+2026-12-03T15:38:52.7517523Z npm http fetch GET 200 https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.5.tgz 1403ms (cache miss)
+2026-12-03T15:38:52.7616761Z npm info run bun@1.4.5 postinstall node_modules/bun node install.js
+2026-12-03T15:38:52.7620630Z 
+2026-12-03T15:38:52.7620970Z > bun@1.4.5 postinstall
+2026-12-03T15:38:52.7621323Z > node install.js
+2026-12-03T15:38:52.7621504Z 
+2026-12-03T15:38:53.4946013Z npm info run bun@1.4.5 postinstall { code: 0, signal: null }
+2026-12-03T15:38:53.4946701Z npm info run deno@2.9.6 postinstall node_modules/deno node ./install.cjs
+2026-12-03T15:38:53.4947187Z 
+2026-12-03T15:38:53.4947532Z > deno@2.9.6 postinstall
+2026-12-03T15:38:53.4947881Z > node ./install.cjs
+2026-12-03T15:38:53.4948091Z 
+2026-12-03T15:38:53.5318120Z npm info run deno@2.9.6 postinstall { code: 0, signal: null }
+2026-12-03T15:38:53.5370576Z 
+2026-12-03T15:38:53.5371134Z added 4 packages in 6s
+2026-12-03T15:38:53.5377662Z npm verbose cwd /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni
+2026-12-03T15:38:53.5378314Z npm verbose os Linux 7.0.0-1020-azure
+2026-12-03T15:38:53.5378706Z npm verbose node v22.23.5
+2026-12-03T15:38:53.5378935Z npm verbose npm  v10.9.9
+2026-12-03T15:38:53.5379134Z npm verbose exit 0
+2026-12-03T15:38:53.5379300Z npm info ok
+2026-12-03T15:38:53.6183661Z [0m[33mWarning[0m "overrides" field can only be specified in the workspace root package.json file.
+2026-12-03T15:38:53.6184625Z     at file:///home/runner/work/hugr-orchestra/hugr-orchestra/packages/core/package.json
+2026-12-03T15:38:53.7356988Z 1.4.5
+2026-12-03T15:38:53.7405455Z deno 2.9.6 (stable, release, x86_64-unknown-linux-gnu)
+2026-12-03T15:38:53.7405926Z v8 15.0.245.2-rusty
+2026-12-03T15:38:53.7406194Z typescript 6.0.3
+2026-12-03T15:38:53.8168261Z f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083  /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:38:53.8799988Z bceb5b6a6239b0b010418406d8c77a508f67cf4337d94288f1c19fe71304aab0  /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:38:53.8898271Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-03T15:38:53.8898577Z with:
+2026-12-03T15:38:53.8898753Z   workspaces: native/omni -> target
+2026-12-03T15:38:53.8898971Z   key: release-linux-x64
+2026-12-03T15:38:53.8899150Z   save-if: false
+2026-12-03T15:38:53.8899335Z   prefix-key: v0-rust
+2026-12-03T15:38:53.8899511Z   add-job-id-key: true
+2026-12-03T15:38:53.8899701Z   add-rust-environment-hash-key: true
+2026-12-03T15:38:53.8899913Z   cache-targets: true
+2026-12-03T15:38:53.8900080Z   cache-all-crates: false
+2026-12-03T15:38:53.8900268Z   cache-workspace-crates: false
+2026-12-03T15:38:53.8900465Z   cache-provider: github
+2026-12-03T15:38:53.8900635Z   cache-bin: true
+2026-12-03T15:38:53.8900796Z   lookup-only: false
+2026-12-03T15:38:53.8901185Z   cmd-format: {0}
+2026-12-03T15:38:53.8901342Z env:
+2026-12-03T15:38:53.8901542Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:38:53.8901800Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:38:53.8902005Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:38:53.8902312Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:38:53.8902735Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:38:53.8903036Z ##[endgroup]
+2026-12-03T15:39:02.0303404Z ##[group]Cache Configuration
+2026-12-03T15:39:02.0303897Z Cache Provider:
+2026-12-03T15:39:02.0304169Z     github
+2026-12-03T15:39:02.0304419Z Workspaces:
+2026-12-03T15:39:02.0304864Z     /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni
+2026-12-03T15:39:02.0305316Z Cache Paths:
+2026-12-03T15:39:02.0305584Z     /home/runner/.cargo/bin
+2026-12-03T15:39:02.0305924Z     /home/runner/.cargo/.crates.toml
+2026-12-03T15:39:02.0306277Z     /home/runner/.cargo/.crates2.json
+2026-12-03T15:39:02.0306643Z     /home/runner/.cargo/registry
+2026-12-03T15:39:02.0306962Z     /home/runner/.cargo/git
+2026-12-03T15:39:02.0307474Z     /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target
+2026-12-03T15:39:02.0307919Z Restore Key:
+2026-12-03T15:39:02.0308306Z     v0-rust-release-linux-x64-release-Linux-x64-55590f80
+2026-12-03T15:39:02.0308717Z Cache Key:
+2026-12-03T15:39:02.0309139Z     v0-rust-release-linux-x64-release-Linux-x64-55590f80-008eb10e
+2026-12-03T15:39:02.0309575Z .. Prefix:
+2026-12-03T15:39:02.0309901Z   - v0-rust-release-linux-x64-release-Linux-x64
+2026-12-03T15:39:02.0310353Z .. Environment considered:
+2026-12-03T15:39:02.0310649Z   - Rust Versions:
+2026-12-03T15:39:02.0311320Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-03T15:39:02.0311796Z   - CARGO_INCREMENTAL
+2026-12-03T15:39:02.0312113Z .. Lockfiles considered:
+2026-12-03T15:39:02.0312641Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/.cargo/config.toml
+2026-12-03T15:39:02.0313407Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/Cargo.toml
+2026-12-03T15:39:02.0314159Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.lock
+2026-12-03T15:39:02.0314882Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni/Cargo.toml
+2026-12-03T15:39:02.0315727Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture/Cargo.toml
+2026-12-03T15:39:02.0316569Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto/Cargo.toml
+2026-12-03T15:39:02.0317408Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service/Cargo.toml
+2026-12-03T15:39:02.0318244Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor/Cargo.toml
+2026-12-03T15:39:02.0319083Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml
+2026-12-03T15:39:02.0319835Z ##[endgroup]
+2026-12-03T15:39:02.0319995Z 
+2026-12-03T15:39:02.0320157Z ... Restoring cache ...
+2026-12-03T15:39:02.2677103Z No cache found.
+2026-12-03T15:39:02.2811461Z ##[group]Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+2026-12-03T15:39:02.2811775Z with:
+2026-12-03T15:39:02.2811939Z   use-cache: true
+2026-12-03T15:39:02.2812116Z   cache-size-limit: 2048
+2026-12-03T15:39:02.2812304Z env:
+2026-12-03T15:39:02.2812499Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:02.2812747Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:02.2812935Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:02.2813248Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:02.2813677Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:02.2813993Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:02.2814174Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:02.2814344Z ##[endgroup]
+2026-12-03T15:39:02.4614822Z Using tool-cache: false
+2026-12-03T15:39:02.4620553Z Failed to read build.zig.zon (using latest): Error: ENOENT: no such file or directory, open 'build.zig.zon'
+2026-12-03T15:39:03.2998141Z Fetching zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T15:39:03.5490128Z Cache hit for: setup-zig-tarball-zig-x86_64-linux-0.17.1
+2026-12-03T15:39:04.8426222Z Received 8388608 of 57413921 (14.6%), 8.0 MBs/sec
+2026-12-03T15:39:05.2232342Z Received 57413921 of 57413921 (100.0%), 39.6 MBs/sec
+2026-12-03T15:39:05.2234336Z Cache Size: ~55 MB (57413921 B)
+2026-12-03T15:39:05.2295013Z [command]/usr/bin/tar -xf /home/runner/work/_temp/eba3ddf3-e2e9-4524-8baf-d01f6496985d/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-03T15:39:05.2979310Z Cache restored successfully
+2026-12-03T15:39:05.3006425Z Fetch took 2001 ms
+2026-12-03T15:39:05.3006835Z Extracting tarball zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T15:39:05.3098174Z [command]/usr/bin/tar xJ --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/9230bd2a-ed1b-4142-b8cf-c2f72752432e -f /home/runner/work/_temp/zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T15:39:08.5626899Z Extract took 3262 ms
+2026-12-03T15:39:08.5641494Z [command]/home/runner/work/_temp/9230bd2a-ed1b-4142-b8cf-c2f72752432e/zig-x86_64-linux-0.17.1/zig version
+2026-12-03T15:39:08.5723093Z 0.17.1
+2026-12-03T15:39:08.5735536Z Resolved Zig version 0.17.1
+2026-12-03T15:39:08.5741826Z Attempting restore of Zig cache with prefix 'setup-zig-cache-v2-release-zig-x86_64-linux-0.17.1--'
+2026-12-03T15:39:08.8130996Z Cache hit for restore-key: setup-zig-cache-v2-release-zig-x86_64-linux-0.17.1--47134843235-1
+2026-12-03T15:39:10.1039172Z Received 6191142 of 18774054 (33.0%), 5.9 MBs/sec
+2026-12-03T15:39:10.3503805Z Received 18774054 of 18774054 (100.0%), 14.4 MBs/sec
+2026-12-03T15:39:10.3504345Z Cache Size: ~18 MB (18774054 B)
+2026-12-03T15:39:10.3518051Z [command]/usr/bin/tar -xf /home/runner/work/_temp/779a03b0-b4c3-4d54-81fd-448d506bbe15/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-03T15:39:10.4391739Z Cache restored successfully
+2026-12-03T15:39:10.4401649Z Cache hit (key 'setup-zig-cache-v2-release-zig-x86_64-linux-0.17.1--47134843235-1'): populating Zig cache directory at /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.4683828Z ##[group]Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+2026-12-03T15:39:10.4684330Z with:
+2026-12-03T15:39:10.4684578Z   tool: cargo-zigbuild
+2026-12-03T15:39:10.4684860Z   checksum: true
+2026-12-03T15:39:10.4685139Z   fallback: cargo-binstall
+2026-12-03T15:39:10.4685420Z env:
+2026-12-03T15:39:10.4685734Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:10.4686093Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:10.4686284Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:10.4686638Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:10.4687081Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:10.4687406Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:10.4687609Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:10.4687897Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.4688343Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.4688657Z ##[endgroup]
+2026-12-03T15:39:10.4758985Z ##[start-action display=Run bail() {;id=__taiki-e_install-action.__run]
+2026-12-03T15:39:10.4789519Z ##[group]Run bail() {
+2026-12-03T15:39:10.4789762Z [36;1mbail() {[0m
+2026-12-03T15:39:10.4789989Z [36;1m  printf '::error::install-action: %s\n' "$*"[0m
+2026-12-03T15:39:10.4790389Z [36;1m  exit 1[0m
+2026-12-03T15:39:10.4790633Z [36;1m}[0m
+2026-12-03T15:39:10.4791199Z [36;1m# If /bin/sh is dash, environment variable containing % is not imported, but is fine[0m
+2026-12-03T15:39:10.4791631Z [36;1m# because it also means that it will not be exposed to subprocess.[0m
+2026-12-03T15:39:10.4791981Z [36;1mif /usr/bin/env | grep -Eq '^BASH_FUNC_'; then[0m
+2026-12-03T15:39:10.4792421Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-03T15:39:10.4792830Z [36;1mfi[0m
+2026-12-03T15:39:10.4793044Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-03T15:39:10.4793340Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-03T15:39:10.4793696Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-03T15:39:10.4794251Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-03T15:39:10.4794520Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-03T15:39:10.4794766Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-03T15:39:10.4795032Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-03T15:39:10.4795278Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-03T15:39:10.4795498Z [36;1m    else[0m
+2026-12-03T15:39:10.4795688Z [36;1m      apk --no-cache add bash[0m
+2026-12-03T15:39:10.4795899Z [36;1m    fi[0m
+2026-12-03T15:39:10.4796084Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-03T15:39:10.4796293Z [36;1m  else[0m
+2026-12-03T15:39:10.4796481Z [36;1m    bail 'this action requires bash'[0m
+2026-12-03T15:39:10.4796716Z [36;1m  fi[0m
+2026-12-03T15:39:10.4796874Z [36;1mfi[0m
+2026-12-03T15:39:10.4797108Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-03T15:39:10.4799174Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-03T15:39:10.4799526Z env:
+2026-12-03T15:39:10.4799745Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:10.4800009Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:10.4800193Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:10.4800515Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:10.4801194Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:10.4801517Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:10.4801713Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:10.4802002Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.4802576Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.4802904Z   INPUT_TOOL: cargo-zigbuild
+2026-12-03T15:39:10.4803109Z   INPUT_CHECKSUM: true
+2026-12-03T15:39:10.4803308Z   INPUT_FALLBACK: cargo-binstall
+2026-12-03T15:39:10.4805757Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-03T15:39:10.4806106Z   ACTION_USER_AGENT: taiki-e/install-action (43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+2026-12-03T15:39:10.4806500Z   RUNNER_OS: Linux
+2026-12-03T15:39:10.4806704Z   RUNNER_ARCH: X64
+2026-12-03T15:39:10.4806876Z ##[endgroup]
+2026-12-03T15:39:10.5092367Z info: host platform: x86_64_linux
+2026-12-03T15:39:10.5279944Z info: installing cargo-zigbuild@latest
+2026-12-03T15:39:10.5394359Z info: downloading https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz
+2026-12-03T15:39:10.7439262Z info: verifying sha256 checksum for cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz
+2026-12-03T15:39:10.8176360Z info: cargo-zigbuild installed at /home/runner/.cargo/bin/cargo-zigbuild
+2026-12-03T15:39:10.8178491Z + cargo-zigbuild --version
+2026-12-03T15:39:10.8192210Z cargo-zigbuild 0.24.1
+2026-12-03T15:39:10.8194047Z 
+2026-12-03T15:39:10.8219714Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=345]
+2026-12-03T15:39:10.8226080Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__taiki-e_install-action.__run_2]
+2026-12-03T15:39:10.8247241Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T15:39:10.8351219Z ##[group]Run rustup toolchain install --no-self-update
+2026-12-03T15:39:10.8351730Z [36;1mrustup toolchain install --no-self-update[0m
+2026-12-03T15:39:10.8352163Z [36;1mrustup target add x86_64-unknown-linux-musl[0m
+2026-12-03T15:39:10.8352671Z [36;1msudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-03T15:39:10.8392705Z shell: /usr/bin/bash -e {0}
+2026-12-03T15:39:10.8392921Z env:
+2026-12-03T15:39:10.8393138Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:10.8393422Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:10.8393616Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:10.8393947Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:10.8394553Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:10.8394878Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:10.8395080Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:10.8395417Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.8395819Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:10.8396129Z ##[endgroup]
+2026-12-03T15:39:10.8509577Z info: using existing install for 1.98.0-x86_64-unknown-linux-gnu
+2026-12-03T15:39:10.8697160Z info: the active toolchain `1.98.0-x86_64-unknown-linux-gnu` has been installed
+2026-12-03T15:39:10.8697831Z info: it's active because: overridden by '/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml'
+2026-12-03T15:39:10.9206613Z info: downloading component rust-std
+2026-12-03T15:39:14.2671480Z kernel.apparmor_restrict_unprivileged_userns = 0
+2026-12-03T15:39:14.2761518Z ##[group]Run rustup target add x86_64-pc-windows-msvc
+2026-12-03T15:39:14.2762064Z [36;1mrustup target add x86_64-pc-windows-msvc[0m
+2026-12-03T15:39:14.2762592Z [36;1mcargo check -p hugr-omni --tests --target x86_64-pc-windows-msvc[0m
+2026-12-03T15:39:14.2801150Z shell: /usr/bin/bash -e {0}
+2026-12-03T15:39:14.2801375Z env:
+2026-12-03T15:39:14.2801605Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:14.2801878Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:14.2802069Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:14.2802408Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:14.2802841Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:14.2803165Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:14.2803355Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:14.2803647Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:14.2804107Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:14.2804414Z ##[endgroup]
+2026-12-03T15:39:14.3469545Z info: downloading component rust-std
+2026-12-03T15:39:16.3884521Z     Updating crates.io index
+2026-12-03T15:39:16.5708553Z  Downloading crates ...
+2026-12-03T15:39:16.6139246Z   Downloaded itoa v1.0.18
+2026-12-03T15:39:16.6172549Z   Downloaded bytes v1.12.1
+2026-12-03T15:39:16.6211712Z   Downloaded memchr v2.8.3
+2026-12-03T15:39:16.6256222Z   Downloaded windows-threading v0.2.1
+2026-12-03T15:39:16.6264107Z   Downloaded futures-core v0.3.34
+2026-12-03T15:39:16.6275955Z   Downloaded futures-sink v0.3.34
+2026-12-03T15:39:16.6283593Z   Downloaded tokio-macros v2.7.2
+2026-12-03T15:39:16.6297516Z   Downloaded windows-interface v0.59.3
+2026-12-03T15:39:16.6308185Z   Downloaded aho-corasick v1.1.5
+2026-12-03T15:39:16.6350552Z   Downloaded windows-core v0.62.2
+2026-12-03T15:39:16.6374374Z   Downloaded windows-collections v0.3.2
+2026-12-03T15:39:16.6384728Z   Downloaded quote v1.0.47
+2026-12-03T15:39:16.6406665Z   Downloaded unicode-ident v1.0.26
+2026-12-03T15:39:16.6429111Z   Downloaded windows-numerics v0.3.1
+2026-12-03T15:39:16.6442492Z   Downloaded windows-implement v0.60.2
+2026-12-03T15:39:16.6453728Z   Downloaded windows-link v0.2.1
+2026-12-03T15:39:16.6461887Z   Downloaded windows-strings v0.5.1
+2026-12-03T15:39:16.6478756Z   Downloaded windows-result v0.4.1
+2026-12-03T15:39:16.6493974Z   Downloaded windows-future v0.3.2
+2026-12-03T15:39:16.6509355Z   Downloaded zmij v1.0.23
+2026-12-03T15:39:16.6527752Z   Downloaded serde_core v1.0.229
+2026-12-03T15:39:16.6550391Z   Downloaded pin-project-lite v0.2.17
+2026-12-03T15:39:16.6596861Z   Downloaded serde_derive v1.0.229
+2026-12-03T15:39:16.6621356Z   Downloaded proc-macro2 v1.0.107
+2026-12-03T15:39:16.6645411Z   Downloaded serde v1.0.229
+2026-12-03T15:39:16.6673929Z   Downloaded regex v1.13.1
+2026-12-03T15:39:16.6716657Z   Downloaded socket2 v0.6.5
+2026-12-03T15:39:16.6731440Z   Downloaded mio v1.2.3
+2026-12-03T15:39:16.6781832Z   Downloaded tokio-util v0.7.19
+2026-12-03T15:39:16.6845259Z   Downloaded serde_json v1.0.151
+2026-12-03T15:39:16.6905972Z   Downloaded ntapi v0.4.3
+2026-12-03T15:39:16.6940089Z   Downloaded sysinfo v0.39.6
+2026-12-03T15:39:16.7036580Z   Downloaded syn v3.0.6
+2026-12-03T15:39:16.7120795Z   Downloaded syn v2.0.119
+2026-12-03T15:39:16.7204589Z   Downloaded regex-syntax v0.8.11
+2026-12-03T15:39:16.7259846Z   Downloaded libc v0.2.189
+2026-12-03T15:39:16.7598910Z   Downloaded regex-automata v0.4.18
+2026-12-03T15:39:16.7713276Z   Downloaded tokio v1.53.1
+2026-12-03T15:39:16.8077338Z   Downloaded winapi v0.3.9
+2026-12-03T15:39:16.8404879Z   Downloaded windows-sys v0.61.2
+2026-12-03T15:39:16.8922699Z   Downloaded windows v0.62.2
+2026-12-03T15:39:17.1285844Z    Compiling proc-macro2 v1.0.107
+2026-12-03T15:39:17.1286320Z    Compiling quote v1.0.47
+2026-12-03T15:39:17.1286689Z    Compiling unicode-ident v1.0.26
+2026-12-03T15:39:17.1299988Z     Checking windows-link v0.2.1
+2026-12-03T15:39:17.1533437Z     Checking windows-strings v0.5.1
+2026-12-03T15:39:17.1913616Z     Checking windows-result v0.4.1
+2026-12-03T15:39:17.2501198Z     Checking memchr v2.8.3
+2026-12-03T15:39:17.2621851Z     Checking windows-sys v0.61.2
+2026-12-03T15:39:17.3079680Z    Compiling winapi v0.3.9
+2026-12-03T15:39:17.5619202Z     Checking windows-threading v0.2.1
+2026-12-03T15:39:17.5991976Z    Compiling serde_core v1.0.229
+2026-12-03T15:39:17.6682058Z    Compiling libc v0.2.189
+2026-12-03T15:39:17.9367534Z    Compiling syn v2.0.119
+2026-12-03T15:39:17.9807297Z    Compiling syn v3.0.6
+2026-12-03T15:39:17.9892074Z    Compiling ntapi v0.4.3
+2026-12-03T15:39:19.2055053Z     Checking bytes v1.12.1
+2026-12-03T15:39:19.2712331Z     Checking socket2 v0.6.5
+2026-12-03T15:39:19.4402150Z     Checking mio v1.2.3
+2026-12-03T15:39:19.5317658Z     Checking pin-project-lite v0.2.17
+2026-12-03T15:39:19.5582164Z    Compiling zmij v1.0.23
+2026-12-03T15:39:20.8988375Z     Checking aho-corasick v1.1.5
+2026-12-03T15:39:21.3242118Z     Checking regex-syntax v0.8.11
+2026-12-03T15:39:21.4942217Z    Compiling serde_json v1.0.151
+2026-12-03T15:39:21.5792430Z     Checking futures-core v0.3.34
+2026-12-03T15:39:21.6315406Z     Checking futures-sink v0.3.34
+2026-12-03T15:39:21.6642248Z    Compiling serde v1.0.229
+2026-12-03T15:39:21.8858043Z    Compiling windows-interface v0.59.3
+2026-12-03T15:39:21.8881732Z    Compiling windows-implement v0.60.2
+2026-12-03T15:39:21.9056062Z    Compiling tokio-macros v2.7.2
+2026-12-03T15:39:22.4532792Z    Compiling serde_derive v1.0.229
+2026-12-03T15:39:22.5097413Z     Checking windows-core v0.62.2
+2026-12-03T15:39:22.5481971Z     Checking tokio v1.53.1
+2026-12-03T15:39:22.5722740Z     Checking regex-automata v0.4.18
+2026-12-03T15:39:22.7387069Z     Checking windows-future v0.3.2
+2026-12-03T15:39:23.1245155Z     Checking windows-numerics v0.3.1
+2026-12-03T15:39:23.2012234Z     Checking windows-collections v0.3.2
+2026-12-03T15:39:23.5283857Z     Checking windows v0.62.2
+2026-12-03T15:39:24.1252334Z     Checking itoa v1.0.18
+2026-12-03T15:39:24.1922438Z     Checking omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T15:39:24.8961820Z     Checking regex v1.13.1
+2026-12-03T15:39:25.0779220Z     Checking tokio-util v0.7.19
+2026-12-03T15:39:32.2188169Z     Checking sysinfo v0.39.6
+2026-12-03T15:39:32.4404386Z     Checking hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T15:39:33.6742105Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.31s
+2026-12-03T15:39:33.7630662Z ##[group]Run if ! cargo fetch --locked --manifest-path qa/Cargo.toml; then
+2026-12-03T15:39:33.7631497Z [36;1mif ! cargo fetch --locked --manifest-path qa/Cargo.toml; then[0m
+2026-12-03T15:39:33.7632036Z [36;1m  cargo generate-lockfile --manifest-path qa/Cargo.toml[0m
+2026-12-03T15:39:33.7632447Z [36;1m  mkdir -p qa/out/lockfile[0m
+2026-12-03T15:39:33.7632794Z [36;1m  cp qa/Cargo.lock qa/out/lockfile/Cargo.lock[0m
+2026-12-03T15:39:33.7633842Z [36;1m  git diff -- qa/Cargo.lock > qa/out/lockfile/repair.patch[0m
+2026-12-03T15:39:33.7634252Z [36;1m  cat qa/out/lockfile/repair.patch[0m
+2026-12-03T15:39:33.7634559Z [36;1m  exit 1[0m
+2026-12-03T15:39:33.7634816Z [36;1mfi[0m
+2026-12-03T15:39:33.7673781Z shell: /usr/bin/bash -e {0}
+2026-12-03T15:39:33.7674017Z env:
+2026-12-03T15:39:33.7674246Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:33.7674528Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:33.7674724Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:33.7675112Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:33.7675555Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:33.7675883Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:33.7676082Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:33.7676372Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:33.7676789Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:33.7677098Z ##[endgroup]
+2026-12-03T15:39:33.9299998Z  Downloading crates ...
+2026-12-03T15:39:33.9651371Z   Downloaded pin-project-lite v0.2.19
+2026-12-03T15:39:33.9713770Z   Downloaded unicode-ident v1.0.27
+2026-12-03T15:39:33.9769484Z   Downloaded itoa v1.0.19
+2026-12-03T15:39:33.9813514Z   Downloaded wasi v0.11.1+wasi-snapshot-preview1
+2026-12-03T15:39:33.9827177Z   Downloaded bitflags v2.13.2
+2026-12-03T15:39:33.9881973Z   Downloaded bytes v1.12.2
+2026-12-03T15:39:33.9932350Z   Downloaded mio v1.2.5
+2026-12-03T15:39:34.0040305Z   Downloaded serde_json v1.0.154
+2026-12-03T15:39:34.0109532Z   Downloaded tokio-util v0.7.20
+2026-12-03T15:39:34.0171758Z   Downloaded objc2-core-foundation v0.3.2
+2026-12-03T15:39:34.0229401Z   Downloaded objc2-io-kit v0.3.2
+2026-12-03T15:39:34.0281824Z   Downloaded syn v3.0.10
+2026-12-03T15:39:34.0372818Z   Downloaded libc v0.2.191
+2026-12-03T15:39:34.0765650Z   Downloaded tokio v1.54.1
+2026-12-03T15:39:34.1154738Z   Downloaded winapi-i686-pc-windows-gnu v0.4.0
+2026-12-03T15:39:34.2324534Z   Downloaded winapi-x86_64-pc-windows-gnu v0.4.0
+2026-12-03T15:39:34.4285556Z ##[group]Run node scripts/ci.mjs --release
+2026-12-03T15:39:34.4286002Z [36;1mnode scripts/ci.mjs --release[0m
+2026-12-03T15:39:34.4326105Z shell: /usr/bin/bash -e {0}
+2026-12-03T15:39:34.4326327Z env:
+2026-12-03T15:39:34.4326556Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:39:34.4326842Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:39:34.4327032Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:39:34.4327369Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:39:34.4327815Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:39:34.4328142Z   CACHE_ON_FAILURE: false
+2026-12-03T15:39:34.4328342Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:39:34.4328630Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:34.4329052Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:39:34.4329510Z ##[endgroup]
+2026-12-03T15:39:34.4641613Z ci: 51 steps on linux (release)
+2026-12-03T15:39:34.4642299Z 
+2026-12-03T15:39:34.4642470Z === file-size guard
+2026-12-03T15:39:34.5386267Z file-size-guard: 444 code files checked, 1649 non-code skipped · sweet 444 · ok 0 · warn 0 · fail 0 · largest crates/hugr-omni/src/binding/quarantine_windows.rs (400)
+2026-12-03T15:39:34.5429922Z 
+2026-12-03T15:39:34.5430343Z === file-size guard (own tests)
+2026-12-03T15:39:35.7824850Z ok   400 lines passes
+2026-12-03T15:39:35.7825296Z ok   401 lines fails and names the file
+2026-12-03T15:39:35.7825631Z ok   no trailing newline still counts the last line
+2026-12-03T15:39:35.7825941Z ok   documents are not checked
+2026-12-03T15:39:35.7826216Z ok   extensionless shebang script is code
+2026-12-03T15:39:35.7826529Z ok   unclassified extension is broken, named
+2026-12-03T15:39:35.7827168Z ok   empty repo is broken, not a pass
+2026-12-03T15:39:35.7827441Z ok   only documents is broken, not a pass
+2026-12-03T15:39:35.7827779Z ok   nested: a big file outside the omni root is not ours
+2026-12-03T15:39:35.7828172Z ok   nested: a big file inside the omni root fails, named from the root
+2026-12-03T15:39:35.7828575Z ok   nested: an empty omni root is broken, not a pass
+2026-12-03T15:39:35.7828862Z 11/11 teeth cases passed
+2026-12-03T15:39:35.7878313Z 
+2026-12-03T15:39:35.7878566Z === plan sections
+2026-12-03T15:39:35.8043979Z checked 39 WP cards
+2026-12-03T15:39:35.8044305Z PLAN-01 OK
+2026-12-03T15:39:35.8073897Z 
+2026-12-03T15:39:35.8074092Z === rustfmt
+2026-12-03T15:39:36.2747012Z 
+2026-12-03T15:39:36.2747622Z === surface checks (own tests)
+2026-12-03T15:39:36.3778724Z TAP version 13
+2026-12-03T15:39:37.8322687Z # Subtest: the clean tree passes, and a table outside the Promises section is not looked at
+2026-12-03T15:39:37.8324229Z ok 1 - the clean tree passes, and a table outside the Promises section is not looked at
+2026-12-03T15:39:37.8351835Z   ---
+2026-12-03T15:39:37.8374340Z   duration_ms: 42.059723
+2026-12-03T15:39:37.8374986Z   type: 'test'
+2026-12-03T15:39:37.8375612Z   ...
+2026-12-03T15:39:37.8376464Z # Subtest: a scenario link with no scenario file fails and names the item
+2026-12-03T15:39:37.8377439Z ok 2 - a scenario link with no scenario file fails and names the item
+2026-12-03T15:39:37.8378104Z   ---
+2026-12-03T15:39:37.8378578Z   duration_ms: 41.69653
+2026-12-03T15:39:37.8379065Z   type: 'test'
+2026-12-03T15:39:37.8379513Z   ...
+2026-12-03T15:39:37.8380032Z # Subtest: a range names every item in it
+2026-12-03T15:39:37.8380691Z ok 3 - a range names every item in it
+2026-12-03T15:39:37.8381374Z   ---
+2026-12-03T15:39:37.8381807Z   duration_ms: 41.258788
+2026-12-03T15:39:37.8382309Z   type: 'test'
+2026-12-03T15:39:37.8382753Z   ...
+2026-12-03T15:39:37.8383678Z # Subtest: a missing or unknown per-OS status fails and names the row and the OS
+2026-12-03T15:39:37.8385025Z ok 4 - a missing or unknown per-OS status fails and names the row and the OS
+2026-12-03T15:39:37.8385967Z   ---
+2026-12-03T15:39:37.8386617Z   duration_ms: 70.079587
+2026-12-03T15:39:37.8387842Z   type: 'test'
+2026-12-03T15:39:37.8407041Z   ...
+2026-12-03T15:39:37.8407800Z # Subtest: green needs a link to the run
+2026-12-03T15:39:37.8408430Z ok 5 - green needs a link to the run
+2026-12-03T15:39:37.8408937Z   ---
+2026-12-03T15:39:37.8409354Z   duration_ms: 76.490507
+2026-12-03T15:39:37.8409828Z   type: 'test'
+2026-12-03T15:39:37.8410243Z   ...
+2026-12-03T15:39:37.8411031Z # Subtest: an evidence word the check cannot resolve fails and names it
+2026-12-03T15:39:37.8411892Z ok 6 - an evidence word the check cannot resolve fails and names it
+2026-12-03T15:39:37.8412494Z   ---
+2026-12-03T15:39:37.8412901Z   duration_ms: 70.134661
+2026-12-03T15:39:37.8413350Z   type: 'test'
+2026-12-03T15:39:37.8413765Z   ...
+2026-12-03T15:39:37.8414419Z # Subtest: a KPI or work package that does not exist fails and names it
+2026-12-03T15:39:37.8415268Z ok 7 - a KPI or work package that does not exist fails and names it
+2026-12-03T15:39:37.8415852Z   ---
+2026-12-03T15:39:37.8416337Z   duration_ms: 81.943318
+2026-12-03T15:39:37.8416783Z   type: 'test'
+2026-12-03T15:39:37.8417194Z   ...
+2026-12-03T15:39:37.8417781Z # Subtest: an idiom-test link needs a test source that names the item
+2026-12-03T15:39:37.8418575Z ok 8 - an idiom-test link needs a test source that names the item
+2026-12-03T15:39:37.8419133Z   ---
+2026-12-03T15:39:37.8419544Z   duration_ms: 37.699535
+2026-12-03T15:39:37.8419975Z   type: 'test'
+2026-12-03T15:39:37.8420419Z   ...
+2026-12-03T15:39:37.8421185Z # Subtest: a scenario file whose item no row lists fails and names the file
+2026-12-03T15:39:37.8422067Z ok 9 - a scenario file whose item no row lists fails and names the file
+2026-12-03T15:39:37.8422770Z   ---
+2026-12-03T15:39:37.8423067Z   duration_ms: 70.726692
+2026-12-03T15:39:37.8423377Z   type: 'test'
+2026-12-03T15:39:37.8423638Z   ...
+2026-12-03T15:39:37.8424002Z # Subtest: a tier row without text for an OS fails
+2026-12-03T15:39:37.8424813Z ok 10 - a tier row without text for an OS fails
+2026-12-03T15:39:37.8425146Z   ---
+2026-12-03T15:39:37.8425378Z   duration_ms: 40.097269
+2026-12-03T15:39:37.8425730Z   type: 'test'
+2026-12-03T15:39:37.8425989Z   ...
+2026-12-03T15:39:37.8426487Z # Subtest: evidence kinds that name a scenario need a C- item in the row
+2026-12-03T15:39:37.8427177Z ok 11 - evidence kinds that name a scenario need a C- item in the row
+2026-12-03T15:39:37.8427646Z   ---
+2026-12-03T15:39:37.8427885Z   duration_ms: 36.502533
+2026-12-03T15:39:37.8428155Z   type: 'test'
+2026-12-03T15:39:37.8428407Z   ...
+2026-12-03T15:39:37.8428793Z # Subtest: an input that cannot be read exits 2 and names it
+2026-12-03T15:39:37.8429319Z ok 12 - an input that cannot be read exits 2 and names it
+2026-12-03T15:39:37.8429676Z   ---
+2026-12-03T15:39:37.8429933Z   duration_ms: 272.156232
+2026-12-03T15:39:37.8430216Z   type: 'test'
+2026-12-03T15:39:37.8430467Z   ...
+2026-12-03T15:39:37.8431121Z # Subtest: a row after a blank line is not silently dropped, in either table
+2026-12-03T15:39:37.8431843Z ok 13 - a row after a blank line is not silently dropped, in either table
+2026-12-03T15:39:37.8432290Z   ---
+2026-12-03T15:39:37.8432547Z   duration_ms: 66.910808
+2026-12-03T15:39:37.8432849Z   type: 'test'
+2026-12-03T15:39:37.8433096Z   ...
+2026-12-03T15:39:37.8433721Z # Subtest: a row GFM renders is checked like any other, with no leading pipe or with a space before it
+2026-12-03T15:39:37.8434729Z ok 14 - a row GFM renders is checked like any other, with no leading pipe or with a space before it
+2026-12-03T15:39:37.8435297Z   ---
+2026-12-03T15:39:37.8435555Z   duration_ms: 158.537796
+2026-12-03T15:39:37.8435851Z   type: 'test'
+2026-12-03T15:39:37.8436094Z   ...
+2026-12-03T15:39:37.8436668Z # Subtest: an item list in shorthand is refused: the items it hides would go unchecked
+2026-12-03T15:39:37.8437468Z ok 15 - an item list in shorthand is refused: the items it hides would go unchecked
+2026-12-03T15:39:37.8437973Z   ---
+2026-12-03T15:39:37.8438233Z   duration_ms: 103.46606
+2026-12-03T15:39:37.8438518Z   type: 'test'
+2026-12-03T15:39:37.8438778Z   ...
+2026-12-03T15:39:37.8439488Z # Subtest: a scenario file that is not .json is refused, not ignored
+2026-12-03T15:39:37.8440154Z ok 16 - a scenario file that is not .json is refused, not ignored
+2026-12-03T15:39:37.8440574Z   ---
+2026-12-03T15:39:37.8440987Z   duration_ms: 39.904476
+2026-12-03T15:39:37.8441286Z   type: 'test'
+2026-12-03T15:39:37.8441524Z   ...
+2026-12-03T15:39:37.8442062Z # Subtest: an argument the check does not know, or --root without a directory, exits 2
+2026-12-03T15:39:37.8442822Z ok 17 - an argument the check does not know, or --root without a directory, exits 2
+2026-12-03T15:39:37.8443316Z   ---
+2026-12-03T15:39:37.8443565Z   duration_ms: 128.279145
+2026-12-03T15:39:37.8443870Z   type: 'test'
+2026-12-03T15:39:37.8444126Z   ...
+2026-12-03T15:39:38.7169078Z # Subtest: the clean tree passes; fenced code, inline-code links, external links and plain words are not looked at
+2026-12-03T15:39:38.7170323Z ok 18 - the clean tree passes; fenced code, inline-code links, external links and plain words are not looked at
+2026-12-03T15:39:38.7171115Z   ---
+2026-12-03T15:39:38.7171402Z   duration_ms: 57.03954
+2026-12-03T15:39:38.7171698Z   type: 'test'
+2026-12-03T15:39:38.7171968Z   ...
+2026-12-03T15:39:38.7172504Z # Subtest: frontmatter: missing, unclosed, or a value YAML would read differently
+2026-12-03T15:39:38.7181972Z ok 19 - frontmatter: missing, unclosed, or a value YAML would read differently
+2026-12-03T15:39:38.7182481Z   ---
+2026-12-03T15:39:38.7182753Z   duration_ms: 243.262616
+2026-12-03T15:39:38.7183070Z   type: 'test'
+2026-12-03T15:39:38.7183343Z   ...
+2026-12-03T15:39:38.7183753Z # Subtest: name: equal to the folder, and [a-z0-9-]{1,64}
+2026-12-03T15:39:38.7184329Z ok 20 - name: equal to the folder, and [a-z0-9-]{1,64}
+2026-12-03T15:39:38.7184736Z   ---
+2026-12-03T15:39:38.7185007Z   duration_ms: 138.843025
+2026-12-03T15:39:38.7185307Z   type: 'test'
+2026-12-03T15:39:38.7185917Z   ...
+2026-12-03T15:39:38.7186523Z # Subtest: description: present, at most 1024 characters, says Use when, no angle brackets
+2026-12-03T15:39:38.7187377Z ok 21 - description: present, at most 1024 characters, says Use when, no angle brackets
+2026-12-03T15:39:38.7187903Z   ---
+2026-12-03T15:39:38.7188159Z   duration_ms: 203.166499
+2026-12-03T15:39:38.7188464Z   type: 'test'
+2026-12-03T15:39:38.7188714Z   ...
+2026-12-03T15:39:38.7189074Z # Subtest: an unknown frontmatter key is refused
+2026-12-03T15:39:38.7189537Z ok 22 - an unknown frontmatter key is refused
+2026-12-03T15:39:38.7189864Z   ---
+2026-12-03T15:39:38.7190102Z   duration_ms: 50.212103
+2026-12-03T15:39:38.7190387Z   type: 'test'
+2026-12-03T15:39:38.7190649Z   ...
+2026-12-03T15:39:38.7191303Z # Subtest: the body: at most 500 lines, with both When headings
+2026-12-03T15:39:38.7191902Z ok 23 - the body: at most 500 lines, with both When headings
+2026-12-03T15:39:38.7192301Z   ---
+2026-12-03T15:39:38.7192561Z   duration_ms: 101.566284
+2026-12-03T15:39:38.7192864Z   type: 'test'
+2026-12-03T15:39:38.7193110Z   ...
+2026-12-03T15:39:38.7193716Z # Subtest: a link to a missing file, a missing anchor, or outside the package fails and names it
+2026-12-03T15:39:38.7194580Z ok 24 - a link to a missing file, a missing anchor, or outside the package fails and names it
+2026-12-03T15:39:38.7195112Z   ---
+2026-12-03T15:39:38.7195361Z   duration_ms: 297.787296
+2026-12-03T15:39:38.7195652Z   type: 'test'
+2026-12-03T15:39:38.7195886Z   ...
+2026-12-03T15:39:38.7196383Z # Subtest: a fence never closed is reported (the rest of the file would be code)
+2026-12-03T15:39:38.7197131Z ok 25 - a fence never closed is reported (the rest of the file would be code)
+2026-12-03T15:39:38.7197597Z   ---
+2026-12-03T15:39:38.7197839Z   duration_ms: 57.51469
+2026-12-03T15:39:38.7198113Z   type: 'test'
+2026-12-03T15:39:38.7198354Z   ...
+2026-12-03T15:39:38.7198953Z # Subtest: an option-shaped or code-shaped identifier omni does not have fails, unless declared foreign
+2026-12-03T15:39:38.7199972Z ok 26 - an option-shaped or code-shaped identifier omni does not have fails, unless declared foreign
+2026-12-03T15:39:38.7200644Z   ---
+2026-12-03T15:39:38.7200996Z   duration_ms: 245.847995
+2026-12-03T15:39:38.7201276Z   type: 'test'
+2026-12-03T15:39:38.7201526Z   ...
+2026-12-03T15:39:38.7202140Z # Subtest: the foreign ledger cannot rot: omni's own name, unused, duplicate, unshaped, or without a reason
+2026-12-03T15:39:38.7203036Z ok 27 - the foreign ledger cannot rot: omni's own name, unused, duplicate, unshaped, or without a reason
+2026-12-03T15:39:38.7203387Z   ---
+2026-12-03T15:39:38.7203552Z   duration_ms: 205.201224
+2026-12-03T15:39:38.7203754Z   type: 'test'
+2026-12-03T15:39:38.7203921Z   ...
+2026-12-03T15:39:38.7204282Z # Subtest: the skill folder: SKILL.md and references/ of .md files only, each reference linked
+2026-12-03T15:39:38.7204919Z ok 28 - the skill folder: SKILL.md and references/ of .md files only, each reference linked
+2026-12-03T15:39:38.7205423Z   ---
+2026-12-03T15:39:38.7214535Z   duration_ms: 205.82865
+2026-12-03T15:39:38.7215087Z   type: 'test'
+2026-12-03T15:39:38.7215517Z   ...
+2026-12-03T15:39:38.7216336Z # Subtest: the plugin manifest: present, valid JSON, kebab-case name, existing skills paths
+2026-12-03T15:39:38.7217416Z ok 29 - the plugin manifest: present, valid JSON, kebab-case name, existing skills paths
+2026-12-03T15:39:38.7218122Z   ---
+2026-12-03T15:39:38.7218532Z   duration_ms: 197.38618
+2026-12-03T15:39:38.7219000Z   type: 'test'
+2026-12-03T15:39:38.7219398Z   ...
+2026-12-03T15:39:38.7219967Z # Subtest: an input that cannot be read exits 2 and names it
+2026-12-03T15:39:38.7220705Z ok 30 - an input that cannot be read exits 2 and names it
+2026-12-03T15:39:38.7221455Z   ---
+2026-12-03T15:39:38.7221846Z   duration_ms: 146.010792
+2026-12-03T15:39:38.7222274Z   type: 'test'
+2026-12-03T15:39:38.7222674Z   ...
+2026-12-03T15:39:38.7223353Z # Subtest: an argument the check does not know, or --root without a directory, exits 2
+2026-12-03T15:39:38.7224626Z ok 31 - an argument the check does not know, or --root without a directory, exits 2
+2026-12-03T15:39:38.7225277Z   ---
+2026-12-03T15:39:38.7225710Z   duration_ms: 111.794551
+2026-12-03T15:39:38.7226170Z   type: 'test'
+2026-12-03T15:39:38.7226579Z   ...
+2026-12-03T15:39:44.5286210Z # Subtest: parity: the clean tree passes (a check that fires on everything is not a check)
+2026-12-03T15:39:44.5287252Z ok 32 - parity: the clean tree passes (a check that fires on everything is not a check)
+2026-12-03T15:39:44.5287911Z   ---
+2026-12-03T15:39:44.5288292Z   duration_ms: 36.874211
+2026-12-03T15:39:44.5288687Z   type: 'test'
+2026-12-03T15:39:44.5289038Z   ...
+2026-12-03T15:39:44.5289636Z # Subtest: parity: a comment is not a declaration, and a pub(crate) fn is not public API
+2026-12-03T15:39:44.5342079Z ok 33 - parity: a comment is not a declaration, and a pub(crate) fn is not public API
+2026-12-03T15:39:44.5361629Z   ---
+2026-12-03T15:39:44.5362103Z   duration_ms: 40.654111
+2026-12-03T15:39:44.5362579Z   type: 'test'
+2026-12-03T15:39:44.5363267Z   ...
+2026-12-03T15:39:44.5363855Z # Subtest: parity: an option added to the TypeScript surface only fails and names it
+2026-12-03T15:39:44.5364696Z ok 34 - parity: an option added to the TypeScript surface only fails and names it
+2026-12-03T15:39:44.5365196Z   ---
+2026-12-03T15:39:44.5365464Z   duration_ms: 45.906951
+2026-12-03T15:39:44.5365767Z   type: 'test'
+2026-12-03T15:39:44.5366026Z   ...
+2026-12-03T15:39:44.5366514Z # Subtest: parity: a method added to the Rust API only fails and names it
+2026-12-03T15:39:44.5367236Z ok 35 - parity: a method added to the Rust API only fails and names it
+2026-12-03T15:39:44.5367716Z   ---
+2026-12-03T15:39:44.5367986Z   duration_ms: 43.300666
+2026-12-03T15:39:44.5368290Z   type: 'test'
+2026-12-03T15:39:44.5368541Z   ...
+2026-12-03T15:39:44.5369069Z # Subtest: parity: a field added to an exported Rust struct fails and names it
+2026-12-03T15:39:44.5369802Z ok 36 - parity: a field added to an exported Rust struct fails and names it
+2026-12-03T15:39:44.5370291Z   ---
+2026-12-03T15:39:44.5370546Z   duration_ms: 39.535328
+2026-12-03T15:39:44.5371047Z   type: 'test'
+2026-12-03T15:39:44.5371668Z   ...
+2026-12-03T15:39:44.5372239Z # Subtest: parity: a map entry for an item that does not exist fails and names it
+2026-12-03T15:39:44.5372997Z ok 37 - parity: a map entry for an item that does not exist fails and names it
+2026-12-03T15:39:44.5373457Z   ---
+2026-12-03T15:39:44.5373703Z   duration_ms: 39.950572
+2026-12-03T15:39:44.5374000Z   type: 'test'
+2026-12-03T15:39:44.5374244Z   ...
+2026-12-03T15:39:44.5374754Z # Subtest: parity: a concept with nothing in Rust fails and names the concept
+2026-12-03T15:39:44.5375489Z ok 38 - parity: a concept with nothing in Rust fails and names the concept
+2026-12-03T15:39:44.5375965Z   ---
+2026-12-03T15:39:44.5376215Z   duration_ms: 42.408131
+2026-12-03T15:39:44.5376513Z   type: 'test'
+2026-12-03T15:39:44.5376777Z   ...
+2026-12-03T15:39:44.5377239Z # Subtest: parity: a glossary concept without a row fails and names it
+2026-12-03T15:39:44.5377923Z ok 39 - parity: a glossary concept without a row fails and names it
+2026-12-03T15:39:44.5378353Z   ---
+2026-12-03T15:39:44.5378619Z   duration_ms: 44.965657
+2026-12-03T15:39:44.5378920Z   type: 'test'
+2026-12-03T15:39:44.5379186Z   ...
+2026-12-03T15:39:44.5379738Z # Subtest: parity: a row for something that is not a glossary concept fails and names it
+2026-12-03T15:39:44.5380558Z ok 40 - parity: a row for something that is not a glossary concept fails and names it
+2026-12-03T15:39:44.5381255Z   ---
+2026-12-03T15:39:44.5381527Z   duration_ms: 36.360728
+2026-12-03T15:39:44.5381821Z   type: 'test'
+2026-12-03T15:39:44.5382074Z   ...
+2026-12-03T15:39:44.5382452Z # Subtest: parity: a glossary of 16 concepts fails
+2026-12-03T15:39:44.5382951Z ok 41 - parity: a glossary of 16 concepts fails
+2026-12-03T15:39:44.5383305Z   ---
+2026-12-03T15:39:44.5383547Z   duration_ms: 44.707086
+2026-12-03T15:39:44.5383871Z   type: 'test'
+2026-12-03T15:39:44.5384119Z   ...
+2026-12-03T15:39:44.5384800Z # Subtest: parity: a heading that miscounts the glossary fails
+2026-12-03T15:39:44.5385398Z ok 42 - parity: a heading that miscounts the glossary fails
+2026-12-03T15:39:44.5385810Z   ---
+2026-12-03T15:39:44.5386072Z   duration_ms: 40.134359
+2026-12-03T15:39:44.5386365Z   type: 'test'
+2026-12-03T15:39:44.5386623Z   ...
+2026-12-03T15:39:44.5387160Z # Subtest: parity: a name the glossary cites but no item carries fails and names it
+2026-12-03T15:39:44.5387951Z ok 43 - parity: a name the glossary cites but no item carries fails and names it
+2026-12-03T15:39:44.5388431Z   ---
+2026-12-03T15:39:44.5388684Z   duration_ms: 42.639523
+2026-12-03T15:39:44.5388976Z   type: 'test'
+2026-12-03T15:39:44.5389222Z   ...
+2026-12-03T15:39:44.5389772Z # Subtest: parity: an excluded capability in either language fails and names the word
+2026-12-03T15:39:44.5390570Z ok 44 - parity: an excluded capability in either language fails and names the word
+2026-12-03T15:39:44.5391323Z   ---
+2026-12-03T15:39:44.5391506Z   duration_ms: 76.765041
+2026-12-03T15:39:44.5391711Z   type: 'test'
+2026-12-03T15:39:44.5391986Z   ...
+2026-12-03T15:39:44.5392456Z # Subtest: parity: an item placed in two concepts fails and names it
+2026-12-03T15:39:44.5392918Z ok 45 - parity: an item placed in two concepts fails and names it
+2026-12-03T15:39:44.5393192Z   ---
+2026-12-03T15:39:44.5393470Z   duration_ms: 41.263455
+2026-12-03T15:39:44.5393763Z   type: 'test'
+2026-12-03T15:39:44.5394022Z   ...
+2026-12-03T15:39:44.5394593Z # Subtest: parity: an input that cannot be read exits 2 and names the file or the construct
+2026-12-03T15:39:44.5395460Z ok 46 - parity: an input that cannot be read exits 2 and names the file or the construct
+2026-12-03T15:39:44.5395979Z   ---
+2026-12-03T15:39:44.5396242Z   duration_ms: 337.254837
+2026-12-03T15:39:44.5396539Z   type: 'test'
+2026-12-03T15:39:44.5396789Z   ...
+2026-12-03T15:39:44.5397532Z # Subtest: parity: a glob re-export other than `pub use api::*` is refused, so a type it would export cannot hide
+2026-12-03T15:39:44.5398584Z ok 47 - parity: a glob re-export other than `pub use api::*` is refused, so a type it would export cannot hide
+2026-12-03T15:39:44.5399165Z   ---
+2026-12-03T15:39:44.5399643Z   duration_ms: 114.791952
+2026-12-03T15:39:44.5399953Z   type: 'test'
+2026-12-03T15:39:44.5400207Z   ...
+2026-12-03T15:39:44.5400798Z # Subtest: parity: public syntax the Rust reader does not understand is refused, not skipped
+2026-12-03T15:39:44.5401834Z ok 48 - parity: public syntax the Rust reader does not understand is refused, not skipped
+2026-12-03T15:39:44.5402368Z   ---
+2026-12-03T15:39:44.5402623Z   duration_ms: 313.41268
+2026-12-03T15:39:44.5402916Z   type: 'test'
+2026-12-03T15:39:44.5403174Z   ...
+2026-12-03T15:39:44.5403844Z # Subtest: parity: a method added through a qualified impl is seen; one the reader cannot place is refused
+2026-12-03T15:39:44.5404852Z ok 49 - parity: a method added through a qualified impl is seen; one the reader cannot place is refused
+2026-12-03T15:39:44.5405435Z   ---
+2026-12-03T15:39:44.5405698Z   duration_ms: 353.063505
+2026-12-03T15:39:44.5406023Z   type: 'test'
+2026-12-03T15:39:44.5406285Z   ...
+2026-12-03T15:39:44.5407035Z # Subtest: parity: code pulled in by include!, \#[path] or a non-.rs file is refused, since the reader would not see it
+2026-12-03T15:39:44.5408112Z ok 50 - parity: code pulled in by include!, \#[path] or a non-.rs file is refused, since the reader would not see it
+2026-12-03T15:39:44.5408721Z   ---
+2026-12-03T15:39:44.5408979Z   duration_ms: 255.637135
+2026-12-03T15:39:44.5409279Z   type: 'test'
+2026-12-03T15:39:44.5409529Z   ...
+2026-12-03T15:39:44.5410267Z # Subtest: parity: a module named tests is skipped only under \#[cfg(test)]; otherwise it is library code and is read
+2026-12-03T15:39:44.5411535Z ok 51 - parity: a module named tests is skipped only under \#[cfg(test)]; otherwise it is library code and is read
+2026-12-03T15:39:44.5412152Z   ---
+2026-12-03T15:39:44.5412409Z   duration_ms: 191.786632
+2026-12-03T15:39:44.5412719Z   type: 'test'
+2026-12-03T15:39:44.5412961Z   ...
+2026-12-03T15:39:44.5414118Z # Subtest: parity: an impl header wrapped onto a where clause is still read, and an impl of another type that mentions an exported one is not mistaken for it
+2026-12-03T15:39:44.5415574Z ok 52 - parity: an impl header wrapped onto a where clause is still read, and an impl of another type that mentions an exported one is not mistaken for it
+2026-12-03T15:39:44.5416352Z   ---
+2026-12-03T15:39:44.5416603Z   duration_ms: 67.032556
+2026-12-03T15:39:44.5416899Z   type: 'test'
+2026-12-03T15:39:44.5417154Z   ...
+2026-12-03T15:39:44.5417481Z # Subtest: binding: the clean tree passes
+2026-12-03T15:39:44.5417933Z ok 53 - binding: the clean tree passes
+2026-12-03T15:39:44.5418273Z   ---
+2026-12-03T15:39:44.5418549Z   duration_ms: 1984.690209
+2026-12-03T15:39:44.5418863Z   type: 'test'
+2026-12-03T15:39:44.5419107Z   ...
+2026-12-03T15:39:44.5419738Z # Subtest: binding: child_process, process.kill and setTimeout in index.js fail and name the line
+2026-12-03T15:39:44.5420665Z ok 54 - binding: child_process, process.kill and setTimeout in index.js fail and name the line
+2026-12-03T15:39:44.5421422Z   ---
+2026-12-03T15:39:44.5421682Z   duration_ms: 140.281677
+2026-12-03T15:39:44.5421981Z   type: 'test'
+2026-12-03T15:39:44.5422246Z   ...
+2026-12-03T15:39:44.5422795Z # Subtest: binding: std::process in the Rust source fails and names the file
+2026-12-03T15:39:44.5423528Z ok 55 - binding: std::process in the Rust source fails and names the file
+2026-12-03T15:39:44.5423997Z   ---
+2026-12-03T15:39:44.5424255Z   duration_ms: 47.99364
+2026-12-03T15:39:44.5424542Z   type: 'test'
+2026-12-03T15:39:44.5424807Z   ...
+2026-12-03T15:39:44.5425467Z # Subtest: binding: every spelling of a std path reaching process fails, written out or through any use tree
+2026-12-03T15:39:44.5426480Z ok 56 - binding: every spelling of a std path reaching process fails, written out or through any use tree
+2026-12-03T15:39:44.5427074Z   ---
+2026-12-03T15:39:44.5427327Z   duration_ms: 1074.985227
+2026-12-03T15:39:44.5427635Z   type: 'test'
+2026-12-03T15:39:44.5427893Z   ...
+2026-12-03T15:39:44.5428884Z # Subtest: binding: the binding's own FFI is refused: an extern block declaring kill, \#[link], \#[no_mangle], inline assembly
+2026-12-03T15:39:44.5430076Z ok 57 - binding: the binding's own FFI is refused: an extern block declaring kill, \#[link], \#[no_mangle], inline assembly
+2026-12-03T15:39:44.5430734Z   ---
+2026-12-03T15:39:44.5431158Z   duration_ms: 642.814109
+2026-12-03T15:39:44.5431461Z   type: 'test'
+2026-12-03T15:39:44.5431709Z   ...
+2026-12-03T15:39:44.5432502Z # Subtest: binding: JavaScript run through Node-API is refused: run_script, and the JS ban list applies to Rust string literals
+2026-12-03T15:39:44.5433745Z ok 58 - binding: JavaScript run through Node-API is refused: run_script, and the JS ban list applies to Rust string literals
+2026-12-03T15:39:44.5434405Z   ---
+2026-12-03T15:39:44.5434661Z   duration_ms: 278.821719
+2026-12-03T15:39:44.5434951Z   type: 'test'
+2026-12-03T15:39:44.5435207Z   ...
+2026-12-03T15:39:44.5436036Z # Subtest: binding: more JavaScript process and timer APIs fail, and a require or import with a computed argument is refused
+2026-12-03T15:39:44.5437354Z ok 59 - binding: more JavaScript process and timer APIs fail, and a require or import with a computed argument is refused
+2026-12-03T15:39:44.5438081Z   ---
+2026-12-03T15:39:44.5438344Z   duration_ms: 408.298454
+2026-12-03T15:39:44.5438666Z   type: 'test'
+2026-12-03T15:39:44.5438950Z   ...
+2026-12-03T15:39:44.5439747Z # Subtest: binding: a source the check cannot read is refused: a non-Rust file in src, a local require in index.js
+2026-12-03T15:39:44.5441062Z ok 60 - binding: a source the check cannot read is refused: a non-Rust file in src, a local require in index.js
+2026-12-03T15:39:44.5441762Z   ---
+2026-12-03T15:39:44.5442014Z   duration_ms: 140.384443
+2026-12-03T15:39:44.5442354Z   type: 'test'
+2026-12-03T15:39:44.5442652Z   ...
+2026-12-03T15:39:44.5443307Z # Subtest: a check script refuses an argument it does not know, or --root without a directory
+2026-12-03T15:39:44.5444510Z ok 61 - a check script refuses an argument it does not know, or --root without a directory
+2026-12-03T15:39:44.5445110Z   ---
+2026-12-03T15:39:44.5445374Z   duration_ms: 232.138694
+2026-12-03T15:39:44.5445703Z   type: 'test'
+2026-12-03T15:39:44.5445983Z   ...
+2026-12-03T15:39:44.5446799Z # Subtest: parity: a glossary parenthetical that cites no backticked name is refused (nothing would be cross-checked)
+2026-12-03T15:39:44.5448066Z ok 62 - parity: a glossary parenthetical that cites no backticked name is refused (nothing would be cross-checked)
+2026-12-03T15:39:44.5448778Z   ---
+2026-12-03T15:39:44.5449060Z   duration_ms: 34.748874
+2026-12-03T15:39:44.5449393Z   type: 'test'
+2026-12-03T15:39:44.5449685Z   ...
+2026-12-03T15:39:44.5450469Z # Subtest: binding: a dependency outside the core and Node-API fails and names it, in every table form cargo accepts
+2026-12-03T15:39:44.5451816Z ok 63 - binding: a dependency outside the core and Node-API fails and names it, in every table form cargo accepts
+2026-12-03T15:39:44.5452437Z   ---
+2026-12-03T15:39:44.5452703Z   duration_ms: 374.100528
+2026-12-03T15:39:44.5452991Z   type: 'test'
+2026-12-03T15:39:44.5453243Z   ...
+2026-12-03T15:39:44.5453952Z # Subtest: binding: dev-dependencies are not looked at, and a core or Node-API dependency in any table form is fine
+2026-12-03T15:39:44.5455040Z ok 64 - binding: dev-dependencies are not looked at, and a core or Node-API dependency in any table form is fine
+2026-12-03T15:39:44.5455643Z   ---
+2026-12-03T15:39:44.5455890Z   duration_ms: 96.160899
+2026-12-03T15:39:44.5456195Z   type: 'test'
+2026-12-03T15:39:44.5456440Z   ...
+2026-12-03T15:39:44.5456841Z # Subtest: binding: a source that cannot be read exits 2
+2026-12-03T15:39:44.5457393Z ok 65 - binding: a source that cannot be read exits 2
+2026-12-03T15:39:44.5457787Z   ---
+2026-12-03T15:39:44.5458039Z   duration_ms: 312.314492
+2026-12-03T15:39:44.5458362Z   type: 'test'
+2026-12-03T15:39:44.5458617Z   ...
+2026-12-03T15:39:44.5511819Z 1..65
+2026-12-03T15:39:44.5512295Z # tests 65
+2026-12-03T15:39:44.5512759Z # suites 0
+2026-12-03T15:39:44.5513182Z # pass 65
+2026-12-03T15:39:44.5513424Z # fail 0
+2026-12-03T15:39:44.5513925Z # cancelled 0
+2026-12-03T15:39:44.5514198Z # skipped 0
+2026-12-03T15:39:44.5514429Z # todo 0
+2026-12-03T15:39:44.5514698Z # duration_ms 8211.659934
+2026-12-03T15:39:44.5560138Z 
+2026-12-03T15:39:44.5560370Z === K4 receipt controls
+2026-12-03T15:39:44.5918885Z TAP version 13
+2026-12-03T15:39:44.6332546Z # Subtest: the declared OR criterion admits either exact boundary and rejects a value above both
+2026-12-03T15:39:44.6335437Z ok 1 - the declared OR criterion admits either exact boundary and rejects a value above both
+2026-12-03T15:39:44.6336125Z   ---
+2026-12-03T15:39:44.6336397Z   duration_ms: 1.120816
+2026-12-03T15:39:44.6336710Z   type: 'test'
+2026-12-03T15:39:44.6337039Z   ...
+2026-12-03T15:39:44.6337494Z # Subtest: both time-to-PID and exit must meet their targets
+2026-12-03T15:39:44.6341527Z ok 2 - both time-to-PID and exit must meet their targets
+2026-12-03T15:39:44.6351804Z   ---
+2026-12-03T15:39:44.6352182Z   duration_ms: 0.185541
+2026-12-03T15:39:44.6352570Z   type: 'test'
+2026-12-03T15:39:44.6352858Z   ...
+2026-12-03T15:39:44.6353441Z # Subtest: the pair, full sample count and exactly one final end marker are mandatory
+2026-12-03T15:39:44.6354283Z ok 3 - the pair, full sample count and exactly one final end marker are mandatory
+2026-12-03T15:39:44.6354806Z   ---
+2026-12-03T15:39:44.6355067Z   duration_ms: 1.614544
+2026-12-03T15:39:44.6355382Z   type: 'test'
+2026-12-03T15:39:44.6355637Z   ...
+2026-12-03T15:39:44.6356187Z # Subtest: neither malformed data nor a failure or skipped measurement can qualify
+2026-12-03T15:39:44.6356996Z ok 4 - neither malformed data nor a failure or skipped measurement can qualify
+2026-12-03T15:39:44.6357481Z   ---
+2026-12-03T15:39:44.6357749Z   duration_ms: 1.92279
+2026-12-03T15:39:44.6358040Z   type: 'test'
+2026-12-03T15:39:44.6358300Z   ...
+2026-12-03T15:39:44.6358861Z # Subtest: the Rust default fields and the Node minimal records preserve the same result
+2026-12-03T15:39:44.6361832Z ok 5 - the Rust default fields and the Node minimal records preserve the same result
+2026-12-03T15:39:44.6362370Z   ---
+2026-12-03T15:39:44.6362636Z   duration_ms: 0.665708
+2026-12-03T15:39:44.6362945Z   type: 'test'
+2026-12-03T15:39:44.6363201Z   ...
+2026-12-03T15:39:44.6363838Z # Subtest: K4 refuses distribution artifacts from another source or with different binary bytes
+2026-12-03T15:39:44.6364771Z ok 6 - K4 refuses distribution artifacts from another source or with different binary bytes
+2026-12-03T15:39:44.6365309Z   ---
+2026-12-03T15:39:44.6365548Z   duration_ms: 1.397876
+2026-12-03T15:39:44.6365831Z   type: 'test'
+2026-12-03T15:39:44.6366053Z   ...
+2026-12-03T15:39:44.6421289Z 1..6
+2026-12-03T15:39:44.6421848Z # tests 6
+2026-12-03T15:39:44.6422435Z # suites 0
+2026-12-03T15:39:44.6422727Z # pass 6
+2026-12-03T15:39:44.6422985Z # fail 0
+2026-12-03T15:39:44.6423332Z # cancelled 0
+2026-12-03T15:39:44.6423669Z # skipped 0
+2026-12-03T15:39:44.6424007Z # todo 0
+2026-12-03T15:39:44.6424418Z # duration_ms 59.233123
+2026-12-03T15:39:44.6474380Z 
+2026-12-03T15:39:44.6474874Z === service docs receipt controls
+2026-12-03T15:39:44.6828945Z TAP version 13
+2026-12-03T15:39:44.8437956Z # Subtest: only the known service documents and closed command recipes delegate
+2026-12-03T15:39:44.8441279Z ok 1 - only the known service documents and closed command recipes delegate
+2026-12-03T15:39:44.8451703Z   ---
+2026-12-03T15:39:44.8488323Z   duration_ms: 3.001032
+2026-12-03T15:39:44.8501700Z   type: 'test'
+2026-12-03T15:39:44.8502199Z   ...
+2026-12-03T15:39:44.8503136Z # Subtest: closed service applicability on linux preserves every portable block
+2026-12-03T15:39:44.8504001Z ok 2 - closed service applicability on linux preserves every portable block
+2026-12-03T15:39:44.8504518Z   ---
+2026-12-03T15:39:44.8504789Z   duration_ms: 1.176791
+2026-12-03T15:39:44.8505091Z   type: 'test'
+2026-12-03T15:39:44.8505359Z   ...
+2026-12-03T15:39:44.8505916Z # Subtest: closed service applicability on darwin preserves every portable block
+2026-12-03T15:39:44.8507268Z ok 3 - closed service applicability on darwin preserves every portable block
+2026-12-03T15:39:44.8507779Z   ---
+2026-12-03T15:39:44.8508033Z   duration_ms: 0.280054
+2026-12-03T15:39:44.8508330Z   type: 'test'
+2026-12-03T15:39:44.8508582Z   ...
+2026-12-03T15:39:44.8509124Z # Subtest: closed service applicability on win32 preserves every portable block
+2026-12-03T15:39:44.8509910Z ok 4 - closed service applicability on win32 preserves every portable block
+2026-12-03T15:39:44.8510409Z   ---
+2026-12-03T15:39:44.8510661Z   duration_ms: 0.31735
+2026-12-03T15:39:44.8511228Z   type: 'test'
+2026-12-03T15:39:44.8511483Z   ...
+2026-12-03T15:39:44.8511973Z # Subtest: no other platform can obtain an N/A service classification
+2026-12-03T15:39:44.8512576Z ok 5 - no other platform can obtain an N/A service classification
+2026-12-03T15:39:44.8512850Z   ---
+2026-12-03T15:39:44.8513013Z   duration_ms: 0.241886
+2026-12-03T15:39:44.8513210Z   type: 'test'
+2026-12-03T15:39:44.8513387Z   ...
+2026-12-03T15:39:44.8513941Z # Subtest: an intact matching receipt passes the same validator that rejects mutations
+2026-12-03T15:39:44.8514624Z ok 6 - an intact matching receipt passes the same validator that rejects mutations
+2026-12-03T15:39:44.8514937Z   ---
+2026-12-03T15:39:44.8515156Z   duration_ms: 0.797908
+2026-12-03T15:39:44.8515391Z   type: 'test'
+2026-12-03T15:39:44.8515562Z   ...
+2026-12-03T15:39:44.8515774Z # Subtest: receipt rejects source head
+2026-12-03T15:39:44.8516044Z ok 7 - receipt rejects source head
+2026-12-03T15:39:44.8516261Z   ---
+2026-12-03T15:39:44.8516468Z   duration_ms: 0.783425
+2026-12-03T15:39:44.8516746Z   type: 'test'
+2026-12-03T15:39:44.8516989Z   ...
+2026-12-03T15:39:44.8517305Z # Subtest: receipt rejects document bytes
+2026-12-03T15:39:44.8517720Z ok 8 - receipt rejects document bytes
+2026-12-03T15:39:44.8518040Z   ---
+2026-12-03T15:39:44.8518266Z   duration_ms: 0.447858
+2026-12-03T15:39:44.8518536Z   type: 'test'
+2026-12-03T15:39:44.8518965Z   ...
+2026-12-03T15:39:44.8519166Z # Subtest: receipt rejects block bytes
+2026-12-03T15:39:44.8519445Z ok 9 - receipt rejects block bytes
+2026-12-03T15:39:44.8519654Z   ---
+2026-12-03T15:39:44.8519823Z   duration_ms: 0.58118
+2026-12-03T15:39:44.8520004Z   type: 'test'
+2026-12-03T15:39:44.8520164Z   ...
+2026-12-03T15:39:44.8520369Z # Subtest: receipt rejects block missing
+2026-12-03T15:39:44.8520625Z ok 10 - receipt rejects block missing
+2026-12-03T15:39:44.8520999Z   ---
+2026-12-03T15:39:44.8521237Z   duration_ms: 0.548521
+2026-12-03T15:39:44.8521425Z   type: 'test'
+2026-12-03T15:39:44.8521585Z   ...
+2026-12-03T15:39:44.8521809Z # Subtest: receipt rejects command missing
+2026-12-03T15:39:44.8522159Z ok 11 - receipt rejects command missing
+2026-12-03T15:39:44.8522383Z   ---
+2026-12-03T15:39:44.8522549Z   duration_ms: 0.301727
+2026-12-03T15:39:44.8522803Z   type: 'test'
+2026-12-03T15:39:44.8522963Z   ...
+2026-12-03T15:39:44.8523239Z # Subtest: receipt rejects command changed
+2026-12-03T15:39:44.8523518Z ok 12 - receipt rejects command changed
+2026-12-03T15:39:44.8523730Z   ---
+2026-12-03T15:39:44.8523882Z   duration_ms: 0.369209
+2026-12-03T15:39:44.8524145Z   type: 'test'
+2026-12-03T15:39:44.8524303Z   ...
+2026-12-03T15:39:44.8524549Z # Subtest: receipt rejects command failure
+2026-12-03T15:39:44.8524897Z ok 13 - receipt rejects command failure
+2026-12-03T15:39:44.8525153Z   ---
+2026-12-03T15:39:44.8525313Z   duration_ms: 0.717826
+2026-12-03T15:39:44.8525497Z   type: 'test'
+2026-12-03T15:39:44.8525654Z   ...
+2026-12-03T15:39:44.8525856Z # Subtest: receipt rejects command timeout
+2026-12-03T15:39:44.8526126Z ok 14 - receipt rejects command timeout
+2026-12-03T15:39:44.8526330Z   ---
+2026-12-03T15:39:44.8526490Z   duration_ms: 0.236057
+2026-12-03T15:39:44.8526686Z   type: 'test'
+2026-12-03T15:39:44.8526844Z   ...
+2026-12-03T15:39:44.8527049Z # Subtest: receipt rejects wrong executable
+2026-12-03T15:39:44.8527320Z ok 15 - receipt rejects wrong executable
+2026-12-03T15:39:44.8527539Z   ---
+2026-12-03T15:39:44.8527695Z   duration_ms: 0.403891
+2026-12-03T15:39:44.8527876Z   type: 'test'
+2026-12-03T15:39:44.8528030Z   ...
+2026-12-03T15:39:44.8528369Z # Subtest: receipt rejects installed cwd
+2026-12-03T15:39:44.8528622Z ok 16 - receipt rejects installed cwd
+2026-12-03T15:39:44.8528833Z   ---
+2026-12-03T15:39:44.8528987Z   duration_ms: 0.219482
+2026-12-03T15:39:44.8529161Z   type: 'test'
+2026-12-03T15:39:44.8529352Z   ...
+2026-12-03T15:39:44.8529642Z # Subtest: receipt rejects source cwd
+2026-12-03T15:39:44.8530036Z ok 17 - receipt rejects source cwd
+2026-12-03T15:39:44.8530355Z   ---
+2026-12-03T15:39:44.8530601Z   duration_ms: 0.193143
+2026-12-03T15:39:44.8531010Z   type: 'test'
+2026-12-03T15:39:44.8531255Z   ...
+2026-12-03T15:39:44.8531591Z # Subtest: receipt rejects executable path
+2026-12-03T15:39:44.8532021Z ok 18 - receipt rejects executable path
+2026-12-03T15:39:44.8532374Z   ---
+2026-12-03T15:39:44.8532628Z   duration_ms: 0.319464
+2026-12-03T15:39:44.8532920Z   type: 'test'
+2026-12-03T15:39:44.8533171Z   ...
+2026-12-03T15:39:44.8533489Z # Subtest: receipt rejects installed CLI
+2026-12-03T15:39:44.8533918Z ok 19 - receipt rejects installed CLI
+2026-12-03T15:39:44.8534239Z   ---
+2026-12-03T15:39:44.8534508Z   duration_ms: 0.2377
+2026-12-03T15:39:44.8534799Z   type: 'test'
+2026-12-03T15:39:44.8535060Z   ...
+2026-12-03T15:39:44.8535368Z # Subtest: receipt rejects K9 tarball
+2026-12-03T15:39:44.8535779Z ok 20 - receipt rejects K9 tarball
+2026-12-03T15:39:44.8536088Z   ---
+2026-12-03T15:39:44.8536322Z   duration_ms: 0.320926
+2026-12-03T15:39:44.8536601Z   type: 'test'
+2026-12-03T15:39:44.8536845Z   ...
+2026-12-03T15:39:44.8537202Z # Subtest: receipt rejects startup not restored
+2026-12-03T15:39:44.8537681Z ok 21 - receipt rejects startup not restored
+2026-12-03T15:39:44.8538039Z   ---
+2026-12-03T15:39:44.8538284Z   duration_ms: 0.177889
+2026-12-03T15:39:44.8538567Z   type: 'test'
+2026-12-03T15:39:44.8538825Z   ...
+2026-12-03T15:39:44.8539220Z # Subtest: receipt rejects contradictory startup identity
+2026-12-03T15:39:44.8540091Z ok 22 - receipt rejects contradictory startup identity
+2026-12-03T15:39:44.8540481Z   ---
+2026-12-03T15:39:44.8540745Z   duration_ms: 0.210248
+2026-12-03T15:39:44.8541205Z   type: 'test'
+2026-12-03T15:39:44.8541465Z   ...
+2026-12-03T15:39:44.8541844Z # Subtest: receipt rejects missing startup snapshots
+2026-12-03T15:39:44.8542393Z ok 23 - receipt rejects missing startup snapshots
+2026-12-03T15:39:44.8542756Z   ---
+2026-12-03T15:39:44.8543015Z   duration_ms: 0.21129
+2026-12-03T15:39:44.8543297Z   type: 'test'
+2026-12-03T15:39:44.8543554Z   ...
+2026-12-03T15:39:44.8543908Z # Subtest: receipt rejects unit not removed
+2026-12-03T15:39:44.8544354Z ok 24 - receipt rejects unit not removed
+2026-12-03T15:39:44.8544687Z   ---
+2026-12-03T15:39:44.8544937Z   duration_ms: 0.167784
+2026-12-03T15:39:44.8545229Z   type: 'test'
+2026-12-03T15:39:44.8545479Z   ...
+2026-12-03T15:39:44.8545862Z # Subtest: receipt rejects failed cleanup relabeled
+2026-12-03T15:39:44.8546308Z ok 25 - receipt rejects failed cleanup relabeled
+2026-12-03T15:39:44.8546556Z   ---
+2026-12-03T15:39:44.8546717Z   duration_ms: 0.172451
+2026-12-03T15:39:44.8546902Z   type: 'test'
+2026-12-03T15:39:44.8547064Z   ...
+2026-12-03T15:39:44.8547292Z # Subtest: receipt rejects source artifact missing
+2026-12-03T15:39:44.8547597Z ok 26 - receipt rejects source artifact missing
+2026-12-03T15:39:44.8562558Z   ---
+2026-12-03T15:39:44.8562872Z   duration_ms: 0.15808
+2026-12-03T15:39:44.8563167Z   type: 'test'
+2026-12-03T15:39:44.8563362Z   ...
+2026-12-03T15:39:44.8563785Z # Subtest: service execution requires an explicit receipt before reading any package context
+2026-12-03T15:39:44.8564396Z ok 27 - service execution requires an explicit receipt before reading any package context
+2026-12-03T15:39:44.8564750Z   ---
+2026-12-03T15:39:44.8564940Z   duration_ms: 0.25733
+2026-12-03T15:39:44.8565140Z   type: 'test'
+2026-12-03T15:39:44.8565334Z   ...
+2026-12-03T15:39:44.8565730Z # Subtest: static checking needs no receipt; execution without one fails before invoking omni
+2026-12-03T15:39:44.8566296Z ok 28 - static checking needs no receipt; execution without one fails before invoking omni
+2026-12-03T15:39:44.8566846Z   ---
+2026-12-03T15:39:44.8567038Z   duration_ms: 109.975993
+2026-12-03T15:39:44.8567242Z   type: 'test'
+2026-12-03T15:39:44.8567405Z   ...
+2026-12-03T15:39:44.8629144Z 1..28
+2026-12-03T15:39:44.8629400Z # tests 28
+2026-12-03T15:39:44.8629575Z # suites 0
+2026-12-03T15:39:44.8629816Z # pass 28
+2026-12-03T15:39:44.8630166Z # fail 0
+2026-12-03T15:39:44.8630513Z # cancelled 0
+2026-12-03T15:39:44.8631124Z # skipped 0
+2026-12-03T15:39:44.8631423Z # todo 0
+2026-12-03T15:39:44.8631782Z # duration_ms 189.659628
+2026-12-03T15:39:44.8678247Z 
+2026-12-03T15:39:44.8678556Z === session cgroup oracle controls
+2026-12-03T15:39:45.0302576Z test_enodev_with_present_group_is_not_empty (__main__.GroupOracleTests.test_enodev_with_present_group_is_not_empty) ... ok
+2026-12-03T15:39:45.0307333Z test_group_populated_requires_directory_absence_after_enodev (__main__.GroupOracleTests.test_group_populated_requires_directory_absence_after_enodev) ... ok
+2026-12-03T15:39:45.0314237Z test_inconclusive_directory_stat_is_rejected (__main__.GroupOracleTests.test_inconclusive_directory_stat_is_rejected) ... ok
+2026-12-03T15:39:45.0318659Z test_live_group_cannot_pass_the_existing_deadline (__main__.GroupOracleTests.test_live_group_cannot_pass_the_existing_deadline) ... ok
+2026-12-03T15:39:45.0345496Z test_malformed_events_are_never_empty (__main__.GroupOracleTests.test_malformed_events_are_never_empty) ... ok
+2026-12-03T15:39:45.0350274Z test_missing_events_in_present_group_is_not_empty (__main__.GroupOracleTests.test_missing_events_in_present_group_is_not_empty) ... ok
+2026-12-03T15:39:45.0369396Z test_other_io_error_is_rejected_even_after_removal (__main__.GroupOracleTests.test_other_io_error_is_rejected_even_after_removal) ... ok
+2026-12-03T15:39:45.0386700Z test_recreated_group_is_not_proof_of_removal (__main__.GroupOracleTests.test_recreated_group_is_not_proof_of_removal) ... ok
+2026-12-03T15:39:45.0394306Z test_removed_group_before_open_is_confirmed (__main__.GroupOracleTests.test_removed_group_before_open_is_confirmed) ... ok
+2026-12-03T15:39:45.0444534Z test_removed_group_during_seek_or_read_is_confirmed (__main__.GroupOracleTests.test_removed_group_during_seek_or_read_is_confirmed) ... ok
+2026-12-03T15:39:45.0453847Z test_valid_populated_values (__main__.GroupOracleTests.test_valid_populated_values) ... ok
+2026-12-03T15:39:45.0454311Z 
+2026-12-03T15:39:45.0454612Z ----------------------------------------------------------------------
+2026-12-03T15:39:45.0454982Z Ran 11 tests in 0.017s
+2026-12-03T15:39:45.0455120Z 
+2026-12-03T15:39:45.0455201Z OK
+2026-12-03T15:39:45.0568995Z 
+2026-12-03T15:39:45.0569748Z === installed loader policy controls (simulated platforms)
+2026-12-03T15:39:45.0977702Z TAP version 13
+2026-12-03T15:39:45.1562127Z # Subtest: H2 loader policy simulation: installed win32-x64-msvc selects its packaged supervisor
+2026-12-03T15:39:45.1572058Z ok 1 - H2 loader policy simulation: installed win32-x64-msvc selects its packaged supervisor
+2026-12-03T15:39:45.1572981Z   ---
+2026-12-03T15:39:45.1573933Z   duration_ms: 2.821531
+2026-12-03T15:39:45.1574273Z   type: 'test'
+2026-12-03T15:39:45.1574561Z   ...
+2026-12-03T15:39:45.1596297Z # Subtest: H2 loader policy simulation: installed win32-arm64-msvc selects its packaged supervisor
+2026-12-03T15:39:45.1601765Z ok 2 - H2 loader policy simulation: installed win32-arm64-msvc selects its packaged supervisor
+2026-12-03T15:39:45.1602633Z   ---
+2026-12-03T15:39:45.1603039Z   duration_ms: 0.816716
+2026-12-03T15:39:45.1603526Z   type: 'test'
+2026-12-03T15:39:45.1603985Z   ...
+2026-12-03T15:39:45.1604786Z # Subtest: H2 loader policy simulation: installed darwin-arm64 selects its packaged supervisor
+2026-12-03T15:39:45.1605919Z ok 3 - H2 loader policy simulation: installed darwin-arm64 selects its packaged supervisor
+2026-12-03T15:39:45.1607068Z   ---
+2026-12-03T15:39:45.1607503Z   duration_ms: 0.748894
+2026-12-03T15:39:45.1608132Z   type: 'test'
+2026-12-03T15:39:45.1608808Z   ...
+2026-12-03T15:39:45.1610334Z # Subtest: H2 loader policy simulation: installed darwin-x64 selects its packaged supervisor
+2026-12-03T15:39:45.1611423Z ok 4 - H2 loader policy simulation: installed darwin-x64 selects its packaged supervisor
+2026-12-03T15:39:45.1612904Z   ---
+2026-12-03T15:39:45.1613316Z   duration_ms: 0.643895
+2026-12-03T15:39:45.1613925Z   type: 'test'
+2026-12-03T15:39:45.1614424Z   ...
+2026-12-03T15:39:45.1615324Z # Subtest: H2 loader policy simulation: installed linux-x64-gnu selects its packaged supervisor
+2026-12-03T15:39:45.1616729Z ok 5 - H2 loader policy simulation: installed linux-x64-gnu selects its packaged supervisor
+2026-12-03T15:39:45.1617953Z   ---
+2026-12-03T15:39:45.1618631Z   duration_ms: 1.187477
+2026-12-03T15:39:45.1619077Z   type: 'test'
+2026-12-03T15:39:45.1620473Z   ...
+2026-12-03T15:39:45.1622330Z # Subtest: H2 loader policy simulation: installed linux-arm64-gnu selects its packaged supervisor
+2026-12-03T15:39:45.1624111Z ok 6 - H2 loader policy simulation: installed linux-arm64-gnu selects its packaged supervisor
+2026-12-03T15:39:45.1626060Z   ---
+2026-12-03T15:39:45.1626487Z   duration_ms: 1.616026
+2026-12-03T15:39:45.1626920Z   type: 'test'
+2026-12-03T15:39:45.1628527Z   ...
+2026-12-03T15:39:45.1629700Z # Subtest: H2 loader policy simulation: installed linux-x64-musl selects its packaged supervisor
+2026-12-03T15:39:45.1633508Z ok 7 - H2 loader policy simulation: installed linux-x64-musl selects its packaged supervisor
+2026-12-03T15:39:45.1634358Z   ---
+2026-12-03T15:39:45.1634802Z   duration_ms: 0.907343
+2026-12-03T15:39:45.1635223Z   type: 'test'
+2026-12-03T15:39:45.1635640Z   ...
+2026-12-03T15:39:45.1637109Z # Subtest: H2 loader policy simulation: installed linux-arm64-musl selects its packaged supervisor
+2026-12-03T15:39:45.1638271Z ok 8 - H2 loader policy simulation: installed linux-arm64-musl selects its packaged supervisor
+2026-12-03T15:39:45.1639013Z   ---
+2026-12-03T15:39:45.1639428Z   duration_ms: 1.445568
+2026-12-03T15:39:45.1640147Z   type: 'test'
+2026-12-03T15:39:45.1640554Z   ...
+2026-12-03T15:39:45.1646434Z # Subtest: H2 loader policy simulation: configured supervisor wins over environment and installed package
+2026-12-03T15:39:45.1647524Z ok 9 - H2 loader policy simulation: configured supervisor wins over environment and installed package
+2026-12-03T15:39:45.1648120Z   ---
+2026-12-03T15:39:45.1648400Z   duration_ms: 2.065166
+2026-12-03T15:39:45.1648711Z   type: 'test'
+2026-12-03T15:39:45.1648970Z   ...
+2026-12-03T15:39:45.1649569Z # Subtest: H2 loader policy simulation: environment supervisor wins over installed package
+2026-12-03T15:39:45.1650474Z ok 10 - H2 loader policy simulation: environment supervisor wins over installed package
+2026-12-03T15:39:45.1651177Z   ---
+2026-12-03T15:39:45.1651438Z   duration_ms: 1.90294
+2026-12-03T15:39:45.1651719Z   type: 'test'
+2026-12-03T15:39:45.1651982Z   ...
+2026-12-03T15:39:45.1652711Z # Subtest: H2 loader policy simulation: configure addon grants no automatic sibling or installed-package trust
+2026-12-03T15:39:45.1653820Z ok 11 - H2 loader policy simulation: configure addon grants no automatic sibling or installed-package trust
+2026-12-03T15:39:45.1654470Z   ---
+2026-12-03T15:39:45.1654745Z   duration_ms: 1.127397
+2026-12-03T15:39:45.1655046Z   type: 'test'
+2026-12-03T15:39:45.1655326Z   ...
+2026-12-03T15:39:45.1656112Z # Subtest: H2 loader policy simulation: environment addon grants no automatic sibling or installed-package trust
+2026-12-03T15:39:45.1657816Z ok 12 - H2 loader policy simulation: environment addon grants no automatic sibling or installed-package trust
+2026-12-03T15:39:45.1667611Z   ---
+2026-12-03T15:39:45.1667882Z   duration_ms: 1.418768
+2026-12-03T15:39:45.1668217Z   type: 'test'
+2026-12-03T15:39:45.1668473Z   ...
+2026-12-03T15:39:45.1668866Z # Subtest: H2 loader policy simulation: a custom addon still accepts an explicit supervisor
+2026-12-03T15:39:45.1669450Z ok 13 - H2 loader policy simulation: a custom addon still accepts an explicit supervisor
+2026-12-03T15:39:45.1669822Z   ---
+2026-12-03T15:39:45.1670017Z   duration_ms: 0.893843
+2026-12-03T15:39:45.1670234Z   type: 'test'
+2026-12-03T15:39:45.1670427Z   ...
+2026-12-03T15:39:45.1671233Z # Subtest: H2 loader policy simulation: a checkout addon is not an installed platform package
+2026-12-03T15:39:45.1671818Z ok 14 - H2 loader policy simulation: a checkout addon is not an installed platform package
+2026-12-03T15:39:45.1672161Z   ---
+2026-12-03T15:39:45.1672346Z   duration_ms: 1.521673
+2026-12-03T15:39:45.1672553Z   type: 'test'
+2026-12-03T15:39:45.1672719Z   ...
+2026-12-03T15:39:45.1673147Z # Subtest: H2 loader policy simulation: a failed package load cannot lend its supervisor to a later custom addon
+2026-12-03T15:39:45.1673773Z ok 15 - H2 loader policy simulation: a failed package load cannot lend its supervisor to a later custom addon
+2026-12-03T15:39:45.1674150Z   ---
+2026-12-03T15:39:45.1674308Z   duration_ms: 1.452618
+2026-12-03T15:39:45.1674495Z   type: 'test'
+2026-12-03T15:39:45.1674658Z   ...
+2026-12-03T15:39:45.1722547Z 1..15
+2026-12-03T15:39:45.1722844Z # tests 15
+2026-12-03T15:39:45.1723099Z # suites 0
+2026-12-03T15:39:45.1723470Z # pass 15
+2026-12-03T15:39:45.1723887Z # fail 0
+2026-12-03T15:39:45.1724158Z # cancelled 0
+2026-12-03T15:39:45.1724452Z # skipped 0
+2026-12-03T15:39:45.1724758Z # todo 0
+2026-12-03T15:39:45.1725149Z # duration_ms 89.683316
+2026-12-03T15:39:45.1775526Z 
+2026-12-03T15:39:45.1775737Z === surface parity
+2026-12-03T15:39:45.2323428Z surface-check: parity OK, glossary 15 concepts (limit 15) · TypeScript 90 items, Rust 95 items (4 re-exported from another crate: ControlMember, FreezeOutcome, SelectiveStopOutcome, CancellationToken) · excluded words: shell, kill, sandbox, label · Python: v0.2, not read
+2026-12-03T15:39:45.2365217Z 
+2026-12-03T15:39:45.2365587Z === binding surface
+2026-12-03T15:39:45.3056477Z surface-check: binding sources OK (no std path reaching process, no extern/FFI item, none of the listed JavaScript spellings; dependencies: the core and Node-API only)
+2026-12-03T15:39:45.3097338Z 
+2026-12-03T15:39:45.3097700Z === guarantees ledger
+2026-12-03T15:39:45.3424836Z guarantees-check: OK, 19 promise rows (26 items), 10 tier rows, 45 scenario files, 11 KPIs, 19 work packages
+2026-12-03T15:39:45.3459254Z 
+2026-12-03T15:39:45.3459608Z === docs blocks (static)
+2026-12-03T15:39:45.3848765Z readme-check: OK, 25 blocks in 5 files; ran: none (static rules only); service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 0, toml 1 (the rust blocks' dependencies), pre-release install lines 6
+2026-12-03T15:39:45.3850797Z readme-check: not run (pre-release install): npm install hugr-omni
+2026-12-03T15:39:45.3852192Z readme-check: not run (pre-release install): bun add hugr-omni
+2026-12-03T15:39:45.3853178Z readme-check: not run (pre-release install): deno add npm:hugr-omni
+2026-12-03T15:39:45.3853914Z readme-check: not run (pre-release install): npm install hugr-omni
+2026-12-03T15:39:45.3854584Z readme-check: not run (pre-release install): bun add hugr-omni
+2026-12-03T15:39:45.3855321Z readme-check: not run (pre-release install): deno add npm:hugr-omni
+2026-12-03T15:39:45.3910549Z 
+2026-12-03T15:39:45.3910801Z === skills
+2026-12-03T15:39:45.4517222Z skill-check: OK, 9 skills, 14 files, 71 links, 142 identifiers checked (31 declared foreign)
+2026-12-03T15:39:45.4563200Z 
+2026-12-03T15:39:45.4563873Z === skill blocks (static)
+2026-12-03T15:39:45.4904798Z readme-check: OK, 10 blocks in 14 files; ran: none (static rules only); service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 4, toml 0 (the rust blocks' dependencies), pre-release install lines 0
+2026-12-03T15:39:45.4954949Z 
+2026-12-03T15:39:45.4955371Z === tsc
+2026-12-03T15:39:47.7011686Z 
+2026-12-03T15:39:47.7012267Z === tsc (tests)
+2026-12-03T15:39:49.0661891Z 
+2026-12-03T15:39:49.0662487Z === service CLI
+2026-12-03T15:39:49.1092460Z TAP version 13
+2026-12-03T15:39:49.1502229Z # Subtest: an individual signal requires a birth identity and force cannot modify installation
+2026-12-03T15:39:49.1519387Z ok 1 - an individual signal requires a birth identity and force cannot modify installation
+2026-12-03T15:39:49.1521251Z   ---
+2026-12-03T15:39:49.1521817Z   duration_ms: 2.131426
+2026-12-03T15:39:49.1522395Z   type: 'test'
+2026-12-03T15:39:49.1522827Z   ...
+2026-12-03T15:39:49.1523644Z # Subtest: state paths honor explicit and XDG locations and reject relative or injected values
+2026-12-03T15:39:49.1524780Z ok 2 - state paths honor explicit and XDG locations and reject relative or injected values
+2026-12-03T15:39:49.1525528Z   ---
+2026-12-03T15:39:49.1525960Z   duration_ms: 0.710195
+2026-12-03T15:39:49.1526455Z   type: 'test'
+2026-12-03T15:39:49.1526895Z   ...
+2026-12-03T15:39:49.1527657Z # Subtest: health requires a complete fresh sample; an empty or stale report is not healthy
+2026-12-03T15:39:49.1528731Z ok 3 - health requires a complete fresh sample; an empty or stale report is not healthy
+2026-12-03T15:39:49.1529466Z   ---
+2026-12-03T15:39:49.1529864Z   duration_ms: 0.240524
+2026-12-03T15:39:49.1530298Z   type: 'test'
+2026-12-03T15:39:49.1530666Z   ...
+2026-12-03T15:39:49.1636379Z # Subtest: IPC client uses v2 and accepts a reply split across writes
+2026-12-03T15:39:49.1651833Z ok 4 - IPC client uses v2 and accepts a reply split across writes
+2026-12-03T15:39:49.1652362Z   ---
+2026-12-03T15:39:49.1654047Z   duration_ms: 9.998653
+2026-12-03T15:39:49.1654564Z   type: 'test'
+2026-12-03T15:39:49.1655008Z   ...
+2026-12-03T15:39:49.1655708Z # Subtest: IPC client surfaces refusal without converting it to an empty successful inventory
+2026-12-03T15:39:49.1656670Z ok 5 - IPC client surfaces refusal without converting it to an empty successful inventory
+2026-12-03T15:39:49.1657302Z   ---
+2026-12-03T15:39:49.1657688Z   duration_ms: 6.148515
+2026-12-03T15:39:49.1658094Z   type: 'test'
+2026-12-03T15:39:49.1658477Z   ...
+2026-12-03T15:39:49.1659256Z # Subtest: IPC client rejects incompatible versions, malformed JSON, multiple replies, and truncated replies
+2026-12-03T15:39:49.1660655Z ok 6 - IPC client rejects incompatible versions, malformed JSON, multiple replies, and truncated replies
+2026-12-03T15:39:49.1661640Z   ---
+2026-12-03T15:39:49.1662086Z   duration_ms: 10.23365
+2026-12-03T15:39:49.1662520Z   type: 'test'
+2026-12-03T15:39:49.1662914Z   ...
+2026-12-03T15:39:49.2664752Z # Subtest: IPC client bounds a silent connected peer with a total deadline
+2026-12-03T15:39:49.2669210Z ok 7 - IPC client bounds a silent connected peer with a total deadline
+2026-12-03T15:39:49.2669864Z   ---
+2026-12-03T15:39:49.2670356Z   duration_ms: 103.039976
+2026-12-03T15:39:49.2670700Z   type: 'test'
+2026-12-03T15:39:49.2671341Z   ...
+2026-12-03T15:39:49.2694945Z # Subtest: IPC client waits for EOF and rejects an additional reply written later
+2026-12-03T15:39:49.2696036Z ok 8 - IPC client waits for EOF and rejects an additional reply written later
+2026-12-03T15:39:49.2696750Z   ---
+2026-12-03T15:39:49.2699133Z   duration_ms: 2.893538
+2026-12-03T15:39:49.2715815Z   type: 'test'
+2026-12-03T15:39:49.2716139Z   ...
+2026-12-03T15:39:49.2827014Z # Subtest: IPC client rejects oversized replies and public socket permissions
+2026-12-03T15:39:49.2828234Z ok 9 - IPC client rejects oversized replies and public socket permissions
+2026-12-03T15:39:49.2829741Z   ---
+2026-12-03T15:39:49.2830380Z   duration_ms: 12.845513
+2026-12-03T15:39:49.2831130Z   type: 'test'
+2026-12-03T15:39:49.2831604Z   ...
+2026-12-03T15:39:49.3002399Z # Subtest: systemd renders literal paths and no shell or inherited environment
+2026-12-03T15:39:49.3003613Z ok 10 - systemd renders literal paths and no shell or inherited environment
+2026-12-03T15:39:49.3004238Z   ---
+2026-12-03T15:39:49.3004603Z   duration_ms: 2.338259
+2026-12-03T15:39:49.3004988Z   type: 'test'
+2026-12-03T15:39:49.3005325Z   ...
+2026-12-03T15:39:49.3005856Z # Subtest: launchd renders XML-safe argv and a user agent
+2026-12-03T15:39:49.3016891Z ok 11 - launchd renders XML-safe argv and a user agent
+2026-12-03T15:39:49.3017515Z   ---
+2026-12-03T15:39:49.3017926Z   duration_ms: 0.428018
+2026-12-03T15:39:49.3018367Z   type: 'test'
+2026-12-03T15:39:49.3018794Z   ...
+2026-12-03T15:39:49.3019686Z # Subtest: Linux install is idempotent and uninstall retains unrelated state
+2026-12-03T15:39:49.3020670Z ok 12 - Linux install is idempotent and uninstall retains unrelated state
+2026-12-03T15:39:49.3021475Z   ---
+2026-12-03T15:39:49.3021840Z   duration_ms: 24.521094
+2026-12-03T15:39:49.3022309Z   type: 'test'
+2026-12-03T15:39:49.3022668Z   ...
+2026-12-03T15:39:49.3023301Z # Subtest: foreign unit, including a copied signature, is preserved
+2026-12-03T15:39:49.3024084Z ok 13 - foreign unit, including a copied signature, is preserved
+2026-12-03T15:39:49.3024689Z   ---
+2026-12-03T15:39:49.3025021Z   duration_ms: 5.524632
+2026-12-03T15:39:49.3025434Z   type: 'test'
+2026-12-03T15:39:49.3025774Z   ...
+2026-12-03T15:39:49.3026419Z # Subtest: a loaded unit from another systemd search path is never replaced
+2026-12-03T15:39:49.3027155Z ok 14 - a loaded unit from another systemd search path is never replaced
+2026-12-03T15:39:49.3027730Z   ---
+2026-12-03T15:39:49.3028038Z   duration_ms: 3.147564
+2026-12-03T15:39:49.3028399Z   type: 'test'
+2026-12-03T15:39:49.3028911Z   ...
+2026-12-03T15:39:49.3029490Z # Subtest: a foreground listener blocks new service installation and remains reachable
+2026-12-03T15:39:49.3030201Z ok 15 - a foreground listener blocks new service installation and remains reachable
+2026-12-03T15:39:49.3030536Z   ---
+2026-12-03T15:39:49.3030708Z   duration_ms: 8.500446
+2026-12-03T15:39:49.3031112Z   type: 'test'
+2026-12-03T15:39:49.3031354Z   ...
+2026-12-03T15:39:49.3031921Z # Subtest: linux refuses an inactive owned service whose socket belongs to another session
+2026-12-03T15:39:49.3032459Z ok 16 - linux refuses an inactive owned service whose socket belongs to another session
+2026-12-03T15:39:49.3032778Z   ---
+2026-12-03T15:39:49.3032942Z   duration_ms: 11.888174
+2026-12-03T15:39:49.3033129Z   type: 'test'
+2026-12-03T15:39:49.3033292Z   ...
+2026-12-03T15:39:49.3033637Z # Subtest: darwin refuses an inactive owned service whose socket belongs to another session
+2026-12-03T15:39:49.3034414Z ok 17 - darwin refuses an inactive owned service whose socket belongs to another session
+2026-12-03T15:39:49.3034740Z   ---
+2026-12-03T15:39:49.3034917Z   duration_ms: 8.064376
+2026-12-03T15:39:49.3035108Z   type: 'test'
+2026-12-03T15:39:49.3035278Z   ...
+2026-12-03T15:39:49.3035620Z # Subtest: an active owned listener must match the manager PID before reinstalling
+2026-12-03T15:39:49.3036104Z ok 18 - an active owned listener must match the manager PID before reinstalling
+2026-12-03T15:39:49.3036411Z   ---
+2026-12-03T15:39:49.3036672Z   duration_ms: 10.265247
+2026-12-03T15:39:49.3036963Z   type: 'test'
+2026-12-03T15:39:49.3037204Z   ...
+2026-12-03T15:39:49.3037531Z # Subtest: an insecure listener is not treated as absent
+2026-12-03T15:39:49.3038038Z ok 19 - an insecure listener is not treated as absent
+2026-12-03T15:39:49.3038416Z   ---
+2026-12-03T15:39:49.3038664Z   duration_ms: 3.006791
+2026-12-03T15:39:49.3038994Z   type: 'test'
+2026-12-03T15:39:49.3039306Z   ...
+2026-12-03T15:39:49.3039713Z # Subtest: external systemd overrides block service mutation
+2026-12-03T15:39:49.3040271Z ok 20 - external systemd overrides block service mutation
+2026-12-03T15:39:49.3040655Z   ---
+2026-12-03T15:39:49.3041043Z   duration_ms: 5.06742
+2026-12-03T15:39:49.3041359Z   type: 'test'
+2026-12-03T15:39:49.3041607Z   ...
+2026-12-03T15:39:49.3042035Z # Subtest: edited owned unit blocks uninstall without stopping it
+2026-12-03T15:39:49.3042651Z ok 21 - edited owned unit blocks uninstall without stopping it
+2026-12-03T15:39:49.3043048Z   ---
+2026-12-03T15:39:49.3043296Z   duration_ms: 4.695917
+2026-12-03T15:39:49.3043539Z   type: 'test'
+2026-12-03T15:39:49.3043748Z   ...
+2026-12-03T15:39:49.3044319Z # Subtest: symlink artifacts and non-private state are refused without permission edits
+2026-12-03T15:39:49.3045132Z ok 22 - symlink artifacts and non-private state are refused without permission edits
+2026-12-03T15:39:49.3045638Z   ---
+2026-12-03T15:39:49.3045983Z   duration_ms: 3.223609
+2026-12-03T15:39:49.3046258Z   type: 'test'
+2026-12-03T15:39:49.3046483Z   ...
+2026-12-03T15:39:49.3047157Z # Subtest: failed fresh activation rolls back only owned service files
+2026-12-03T15:39:49.3047820Z ok 23 - failed fresh activation rolls back only owned service files
+2026-12-03T15:39:49.3048239Z   ---
+2026-12-03T15:39:49.3048467Z   duration_ms: 4.139576
+2026-12-03T15:39:49.3048736Z   type: 'test'
+2026-12-03T15:39:49.3048982Z   ...
+2026-12-03T15:39:49.3049457Z # Subtest: failed upgrade restores the exact receipt, unit, and active service
+2026-12-03T15:39:49.3050168Z ok 24 - failed upgrade restores the exact receipt, unit, and active service
+2026-12-03T15:39:49.3050611Z   ---
+2026-12-03T15:39:49.3051021Z   duration_ms: 8.729774
+2026-12-03T15:39:49.3051301Z   type: 'test'
+2026-12-03T15:39:49.3051539Z   ...
+2026-12-03T15:39:49.3052117Z # Subtest: linux reinstall reloads an in-place package upgrade without duplicate registration
+2026-12-03T15:39:49.3063753Z ok 25 - linux reinstall reloads an in-place package upgrade without duplicate registration
+2026-12-03T15:39:49.3078101Z   ---
+2026-12-03T15:39:49.3078626Z   duration_ms: 5.725975
+2026-12-03T15:39:49.3079073Z   type: 'test'
+2026-12-03T15:39:49.3079345Z   ...
+2026-12-03T15:39:49.3079950Z # Subtest: darwin reinstall reloads an in-place package upgrade without duplicate registration
+2026-12-03T15:39:49.3081026Z ok 26 - darwin reinstall reloads an in-place package upgrade without duplicate registration
+2026-12-03T15:39:49.3081542Z   ---
+2026-12-03T15:39:49.3081829Z   duration_ms: 6.213124
+2026-12-03T15:39:49.3082117Z   type: 'test'
+2026-12-03T15:39:49.3082414Z   ...
+2026-12-03T15:39:49.3082921Z # Subtest: failed uninstall keeps owned files and restores service state
+2026-12-03T15:39:49.3083567Z ok 27 - failed uninstall keeps owned files and restores service state
+2026-12-03T15:39:49.3083960Z   ---
+2026-12-03T15:39:49.3084182Z   duration_ms: 9.501483
+2026-12-03T15:39:49.3084442Z   type: 'test'
+2026-12-03T15:39:49.3084928Z   ...
+2026-12-03T15:39:49.3085352Z # Subtest: installation lock prevents concurrent service mutations
+2026-12-03T15:39:49.3086041Z ok 28 - installation lock prevents concurrent service mutations
+2026-12-03T15:39:49.3086409Z   ---
+2026-12-03T15:39:49.3086648Z   duration_ms: 2.944567
+2026-12-03T15:39:49.3086910Z   type: 'test'
+2026-12-03T15:39:49.3087141Z   ...
+2026-12-03T15:39:49.3087565Z # Subtest: unsupported Windows and missing binary make no service changes
+2026-12-03T15:39:49.3088181Z ok 29 - unsupported Windows and missing binary make no service changes
+2026-12-03T15:39:49.3088579Z   ---
+2026-12-03T15:39:49.3088797Z   duration_ms: 1.333468
+2026-12-03T15:39:49.3089056Z   type: 'test'
+2026-12-03T15:39:49.3089293Z   ...
+2026-12-03T15:39:49.3089827Z # Subtest: launchd protocol installs, repeats, and removes only its own user agent
+2026-12-03T15:39:49.3090614Z ok 30 - launchd protocol installs, repeats, and removes only its own user agent
+2026-12-03T15:39:49.3091257Z   ---
+2026-12-03T15:39:49.3091504Z   duration_ms: 11.124406
+2026-12-03T15:39:49.3091791Z   type: 'test'
+2026-12-03T15:39:49.3092031Z   ...
+2026-12-03T15:39:49.3092347Z # Subtest: failed launchd activation rolls back its files and registration
+2026-12-03T15:39:49.3092790Z ok 31 - failed launchd activation rolls back its files and registration
+2026-12-03T15:39:49.3093072Z   ---
+2026-12-03T15:39:49.3093240Z   duration_ms: 8.388577
+2026-12-03T15:39:49.3093420Z   type: 'test'
+2026-12-03T15:39:49.3093593Z   ...
+2026-12-03T15:39:49.3140295Z # Subtest: session CLI makes onboarding explicit and only accepts complete native session IDs
+2026-12-03T15:39:49.3142636Z ok 32 - session CLI makes onboarding explicit and only accepts complete native session IDs
+2026-12-03T15:39:49.3151800Z   ---
+2026-12-03T15:39:49.3152090Z   duration_ms: 1.886556
+2026-12-03T15:39:49.3152395Z   type: 'test'
+2026-12-03T15:39:49.3152648Z   ...
+2026-12-03T15:39:49.3153188Z # Subtest: probe keeps eligible, verified membership and uncertain outcomes distinct
+2026-12-03T15:39:49.3154013Z ok 33 - probe keeps eligible, verified membership and uncertain outcomes distinct
+2026-12-03T15:39:49.3154657Z   ---
+2026-12-03T15:39:49.3155135Z   duration_ms: 1.709618
+2026-12-03T15:39:49.3155426Z   type: 'test'
+2026-12-03T15:39:49.3155789Z   ...
+2026-12-03T15:39:49.3156263Z # Subtest: typed native errors on stderr survive the CLI boundary
+2026-12-03T15:39:49.3156892Z ok 34 - typed native errors on stderr survive the CLI boundary
+2026-12-03T15:39:49.3157284Z   ---
+2026-12-03T15:39:49.3157511Z   duration_ms: 0.58749
+2026-12-03T15:39:49.3157781Z   type: 'test'
+2026-12-03T15:39:49.3158018Z   ...
+2026-12-03T15:39:49.3158493Z # Subtest: unavailable native preflight leaves the home and state untouched
+2026-12-03T15:39:49.3159219Z ok 35 - unavailable native preflight leaves the home and state untouched
+2026-12-03T15:39:49.3159602Z   ---
+2026-12-03T15:39:49.3159837Z   duration_ms: 7.570779
+2026-12-03T15:39:49.3160093Z   type: 'test'
+2026-12-03T15:39:49.3160333Z   ...
+2026-12-03T15:39:49.3161168Z # Subtest: status reports configuration drift even when the native binary is unavailable
+2026-12-03T15:39:49.3162031Z ok 36 - status reports configuration drift even when the native binary is unavailable
+2026-12-03T15:39:49.3162581Z   ---
+2026-12-03T15:39:49.3162845Z   duration_ms: 4.800486
+2026-12-03T15:39:49.3163206Z   type: 'test'
+2026-12-03T15:39:49.3163528Z   ...
+2026-12-03T15:39:49.3164154Z # Subtest: list and stop route to bounded native commands and do not use process signals as session stop
+2026-12-03T15:39:49.3165145Z ok 37 - list and stop route to bounded native commands and do not use process signals as session stop
+2026-12-03T15:39:49.3165782Z   ---
+2026-12-03T15:39:49.3166095Z   duration_ms: 0.64788
+2026-12-03T15:39:49.3166439Z   type: 'test'
+2026-12-03T15:39:49.3166742Z   ...
+2026-12-03T15:39:49.3421835Z # Subtest: eligible interactive entry executes user startup once and preserves invocation options
+2026-12-03T15:39:49.3423514Z ok 38 - eligible interactive entry executes user startup once and preserves invocation options
+2026-12-03T15:39:49.3425061Z   ---
+2026-12-03T15:39:49.3425598Z   duration_ms: 77.131025
+2026-12-03T15:39:49.3426130Z   type: 'test'
+2026-12-03T15:39:49.3426778Z   ...
+2026-12-03T15:39:49.3955965Z # Subtest: an exported forged attempt marker with the same PID still performs native verification
+2026-12-03T15:39:49.3957316Z ok 39 - an exported forged attempt marker with the same PID still performs native verification
+2026-12-03T15:39:49.3958246Z   ---
+2026-12-03T15:39:49.3958505Z   duration_ms: 52.994721
+2026-12-03T15:39:49.3958808Z   type: 'test'
+2026-12-03T15:39:49.3959058Z   ...
+2026-12-03T15:39:49.4429578Z # Subtest: an unavailable probe falls through once across both startup files even with errexit and nounset
+2026-12-03T15:39:49.4441457Z ok 40 - an unavailable probe falls through once across both startup files even with errexit and nounset
+2026-12-03T15:39:49.4442249Z   ---
+2026-12-03T15:39:49.4442532Z   duration_ms: 47.554921
+2026-12-03T15:39:49.4442829Z   type: 'test'
+2026-12-03T15:39:49.4443117Z   ...
+2026-12-03T15:39:49.4895658Z # Subtest: verified membership continues the current shell without another launcher
+2026-12-03T15:39:49.4896650Z ok 41 - verified membership continues the current shell without another launcher
+2026-12-03T15:39:49.4897155Z   ---
+2026-12-03T15:39:49.4897447Z   duration_ms: 46.339962
+2026-12-03T15:39:49.4897750Z   type: 'test'
+2026-12-03T15:39:49.4898000Z   ...
+2026-12-03T15:39:49.6059904Z # Subtest: command strings, noninteractive shells and non-TTY startup never enter a session
+2026-12-03T15:39:49.6061010Z ok 42 - command strings, noninteractive shells and non-TTY startup never enter a session
+2026-12-03T15:39:49.6061533Z   ---
+2026-12-03T15:39:49.6061780Z   duration_ms: 111.39989
+2026-12-03T15:39:49.6062065Z   type: 'test'
+2026-12-03T15:39:49.6062310Z   ...
+2026-12-03T15:39:49.6767904Z # Subtest: a disappeared native binary continues startup, while failure after exec never reopens Bash
+2026-12-03T15:39:49.6768974Z ok 43 - a disappeared native binary continues startup, while failure after exec never reopens Bash
+2026-12-03T15:39:49.6769621Z   ---
+2026-12-03T15:39:49.6769892Z   duration_ms: 76.32715
+2026-12-03T15:39:49.6770521Z   type: 'test'
+2026-12-03T15:39:49.6770805Z   ...
+2026-12-03T15:39:49.6873574Z # Subtest: enable is idempotent, preserves startup bytes and modes, and disable preserves external edits
+2026-12-03T15:39:49.6874613Z ok 44 - enable is idempotent, preserves startup bytes and modes, and disable preserves external edits
+2026-12-03T15:39:49.6875201Z   ---
+2026-12-03T15:39:49.6875454Z   duration_ms: 70.915695
+2026-12-03T15:39:49.6875752Z   type: 'test'
+2026-12-03T15:39:49.6875996Z   ...
+2026-12-03T15:39:49.6876585Z # Subtest: new startup files are removed only when still owned and empty after removing the block
+2026-12-03T15:39:49.6877482Z ok 45 - new startup files are removed only when still owned and empty after removing the block
+2026-12-03T15:39:49.6878003Z   ---
+2026-12-03T15:39:49.6878248Z   duration_ms: 36.974094
+2026-12-03T15:39:49.6878533Z   type: 'test'
+2026-12-03T15:39:49.6878799Z   ...
+2026-12-03T15:39:49.6879455Z # Subtest: profile priority drift is diagnosed and disable leaves the new higher-priority profile intact
+2026-12-03T15:39:49.6880426Z ok 46 - profile priority drift is diagnosed and disable leaves the new higher-priority profile intact
+2026-12-03T15:39:49.6881112Z   ---
+2026-12-03T15:39:49.6881353Z   duration_ms: 26.2502
+2026-12-03T15:39:49.6881622Z   type: 'test'
+2026-12-03T15:39:49.6881860Z   ...
+2026-12-03T15:39:49.6882530Z # Subtest: moved intact blocks can be removed; edited and duplicated blocks are refused without partial removal
+2026-12-03T15:39:49.6883536Z ok 47 - moved intact blocks can be removed; edited and duplicated blocks are refused without partial removal
+2026-12-03T15:39:49.6884123Z   ---
+2026-12-03T15:39:49.6884360Z   duration_ms: 35.096611
+2026-12-03T15:39:49.6884639Z   type: 'test'
+2026-12-03T15:39:49.6884881Z   ...
+2026-12-03T15:39:49.6885383Z # Subtest: unsafe startup files, links and foreign blocks are never overwritten
+2026-12-03T15:39:49.6886416Z ok 48 - unsafe startup files, links and foreign blocks are never overwritten
+2026-12-03T15:39:49.6886891Z   ---
+2026-12-03T15:39:49.6887132Z   duration_ms: 18.396594
+2026-12-03T15:39:49.6887416Z   type: 'test'
+2026-12-03T15:39:49.6887658Z   ...
+2026-12-03T15:39:49.6888187Z # Subtest: an unavailable preflight does not create startup files or installation state
+2026-12-03T15:39:49.6889008Z ok 49 - an unavailable preflight does not create startup files or installation state
+2026-12-03T15:39:49.6889492Z   ---
+2026-12-03T15:39:49.6889738Z   duration_ms: 5.513945
+2026-12-03T15:39:49.6890012Z   type: 'test'
+2026-12-03T15:39:49.6890255Z   ...
+2026-12-03T15:39:49.6890943Z # Subtest: status diagnoses a removed configured binary and disable still restores startup
+2026-12-03T15:39:49.6891777Z ok 50 - status diagnoses a removed configured binary and disable still restores startup
+2026-12-03T15:39:49.6892285Z   ---
+2026-12-03T15:39:49.6892530Z   duration_ms: 15.629727
+2026-12-03T15:39:49.6892816Z   type: 'test'
+2026-12-03T15:39:49.6893053Z   ...
+2026-12-03T15:39:49.6893540Z # Subtest: a restrictive caller umask does not change existing startup modes or private receipt modes
+2026-12-03T15:39:49.6894119Z ok 51 - a restrictive caller umask does not change existing startup modes or private receipt modes
+2026-12-03T15:39:49.6894472Z   ---
+2026-12-03T15:39:49.6894636Z   duration_ms: 68.52845
+2026-12-03T15:39:49.6894828Z   type: 'test'
+2026-12-03T15:39:49.6894995Z   ...
+2026-12-03T15:39:49.6895457Z # Subtest: replacement and rollback preserve the original group, and a group-preservation failure leaves the file intact
+2026-12-03T15:39:49.6896141Z ok 52 - replacement and rollback preserve the original group, and a group-preservation failure leaves the file intact
+2026-12-03T15:39:49.6896531Z   ---
+2026-12-03T15:39:49.6896696Z   duration_ms: 9.519829
+2026-12-03T15:39:49.6896884Z   type: 'test'
+2026-12-03T15:39:49.6897050Z   ...
+2026-12-03T15:39:49.6897393Z # Subtest: special permission bits are refused without changing startup content or mode
+2026-12-03T15:39:49.6897911Z ok 53 - special permission bits are refused without changing startup content or mode
+2026-12-03T15:39:49.6898369Z   ---
+2026-12-03T15:39:49.6898536Z   duration_ms: 11.439424
+2026-12-03T15:39:49.6898727Z   type: 'test'
+2026-12-03T15:39:49.6898891Z   ...
+2026-12-03T15:39:49.6899275Z # Subtest: an existing private HOME below an unsafe ancestor is refused before startup or state writes
+2026-12-03T15:39:49.6899838Z ok 54 - an existing private HOME below an unsafe ancestor is refused before startup or state writes
+2026-12-03T15:39:49.6900181Z   ---
+2026-12-03T15:39:49.6900336Z   duration_ms: 2.860291
+2026-12-03T15:39:49.6900521Z   type: 'test'
+2026-12-03T15:39:49.6900713Z   ...
+2026-12-03T15:39:49.6901315Z # Subtest: a failed multi-file edit rolls back owned changes and never erases a concurrent user edit
+2026-12-03T15:39:49.6901899Z ok 55 - a failed multi-file edit rolls back owned changes and never erases a concurrent user edit
+2026-12-03T15:39:49.6902299Z   ---
+2026-12-03T15:39:49.6902477Z   duration_ms: 14.980694
+2026-12-03T15:39:49.6902673Z   type: 'test'
+2026-12-03T15:39:49.6902851Z   ...
+2026-12-03T15:39:49.6903004Z 1..55
+2026-12-03T15:39:49.6903187Z # tests 55
+2026-12-03T15:39:49.6903356Z # suites 0
+2026-12-03T15:39:49.6903529Z # pass 55
+2026-12-03T15:39:49.6903699Z # fail 0
+2026-12-03T15:39:49.6903865Z # cancelled 0
+2026-12-03T15:39:49.6904055Z # skipped 0
+2026-12-03T15:39:49.6904211Z # todo 0
+2026-12-03T15:39:49.6904413Z # duration_ms 595.75867
+2026-12-03T15:39:49.6939934Z 
+2026-12-03T15:39:49.6940205Z === K4 existing QA runner
+2026-12-03T15:39:49.7463908Z    Compiling proc-macro2 v1.0.107
+2026-12-03T15:39:49.7464367Z    Compiling quote v1.0.47
+2026-12-03T15:39:49.7466094Z    Compiling unicode-ident v1.0.27
+2026-12-03T15:39:49.7466357Z    Compiling libc v0.2.191
+2026-12-03T15:39:49.8026214Z    Compiling serde_core v1.0.229
+2026-12-03T15:39:49.8782860Z    Compiling memchr v2.8.3
+2026-12-03T15:39:49.9512166Z    Compiling zmij v1.0.23
+2026-12-03T15:39:50.0659868Z    Compiling bytes v1.12.2
+2026-12-03T15:39:50.5932253Z    Compiling syn v3.0.10
+2026-12-03T15:39:50.8131926Z    Compiling pin-project-lite v0.2.19
+2026-12-03T15:39:50.9023972Z    Compiling serde_json v1.0.154
+2026-12-03T15:39:50.9788382Z    Compiling mio v1.2.5
+2026-12-03T15:39:51.0026377Z    Compiling socket2 v0.6.5
+2026-12-03T15:39:51.5712252Z    Compiling futures-sink v0.3.34
+2026-12-03T15:39:51.6117150Z    Compiling futures-core v0.3.34
+2026-12-03T15:39:51.6982015Z    Compiling serde v1.0.229
+2026-12-03T15:39:51.8452606Z    Compiling sysinfo v0.39.6
+2026-12-03T15:39:52.1112481Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T15:39:52.8012155Z    Compiling itoa v1.0.19
+2026-12-03T15:39:53.6882033Z    Compiling tokio-macros v2.7.2
+2026-12-03T15:39:54.1362071Z    Compiling tokio v1.54.1
+2026-12-03T15:39:54.3573583Z    Compiling serde_derive v1.0.229
+2026-12-03T15:39:57.0542266Z    Compiling tokio-util v0.7.20
+2026-12-03T15:39:57.3092500Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T15:40:01.9510722Z    Compiling omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T15:40:09.6819596Z     Finished `release` profile [optimized] target(s) in 19.96s
+2026-12-03T15:40:09.6865724Z 
+2026-12-03T15:40:09.6865924Z === clippy
+2026-12-03T15:40:09.7646966Z  Downloading crates ...
+2026-12-03T15:40:09.8550541Z   Downloaded ctor v1.0.13
+2026-12-03T15:40:09.8572188Z   Downloaded futures-executor v0.3.34
+2026-12-03T15:40:09.8583690Z   Downloaded convert_case v0.12.0
+2026-12-03T15:40:09.8600577Z   Downloaded futures-io v0.3.34
+2026-12-03T15:40:09.8607446Z   Downloaded cfg-if v1.0.5
+2026-12-03T15:40:09.8621077Z   Downloaded futures-channel v0.3.34
+2026-12-03T15:40:09.8637628Z   Downloaded nohash-hasher v0.2.0
+2026-12-03T15:40:09.8645258Z   Downloaded semver v1.0.28
+2026-12-03T15:40:09.8665262Z   Downloaded futures-macro v0.3.34
+2026-12-03T15:40:09.8674111Z   Downloaded unicode-segmentation v1.13.3
+2026-12-03T15:40:09.8700495Z   Downloaded napi-derive-backend v6.1.4
+2026-12-03T15:40:09.8718944Z   Downloaded napi-sys v3.4.0
+2026-12-03T15:40:09.8727162Z   Downloaded napi-build v2.6.0
+2026-12-03T15:40:09.8735566Z   Downloaded futures-task v0.3.34
+2026-12-03T15:40:09.8750754Z   Downloaded rustc-hash v2.1.3
+2026-12-03T15:40:09.8756175Z   Downloaded futures-util v0.3.34
+2026-12-03T15:40:09.8858805Z   Downloaded futures v0.3.34
+2026-12-03T15:40:09.8898298Z   Downloaded libloading v0.9.0
+2026-12-03T15:40:09.8917249Z   Downloaded napi-derive v3.6.10
+2026-12-03T15:40:09.8931612Z   Downloaded slab v0.4.12
+2026-12-03T15:40:09.8941412Z   Downloaded napi v3.14.0
+2026-12-03T15:40:10.0427082Z    Compiling libc v0.2.189
+2026-12-03T15:40:10.0444334Z    Compiling proc-macro2 v1.0.107
+2026-12-03T15:40:10.0445056Z    Compiling quote v1.0.47
+2026-12-03T15:40:10.0445722Z    Compiling unicode-ident v1.0.26
+2026-12-03T15:40:10.1064205Z     Checking omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T15:40:10.1857452Z     Checking memchr v2.8.3
+2026-12-03T15:40:10.2873341Z     Checking futures-sink v0.3.34
+2026-12-03T15:40:10.3202032Z     Checking futures-core v0.3.34
+2026-12-03T15:40:10.3682039Z     Checking pin-project-lite v0.2.17
+2026-12-03T15:40:10.3983165Z    Compiling serde_core v1.0.229
+2026-12-03T15:40:10.5196174Z     Checking bytes v1.12.1
+2026-12-03T15:40:10.5832651Z    Compiling zmij v1.0.23
+2026-12-03T15:40:10.8862400Z    Compiling syn v3.0.6
+2026-12-03T15:40:10.8954439Z    Compiling napi-build v2.6.0
+2026-12-03T15:40:11.0902083Z    Compiling serde_json v1.0.151
+2026-12-03T15:40:11.1252297Z     Checking socket2 v0.6.5
+2026-12-03T15:40:11.1766335Z     Checking sysinfo v0.39.6
+2026-12-03T15:40:11.3265922Z     Checking mio v1.2.3
+2026-12-03T15:40:11.4955006Z    Compiling serde v1.0.229
+2026-12-03T15:40:11.6512215Z     Checking futures-channel v0.3.34
+2026-12-03T15:40:11.7172183Z     Checking itoa v1.0.18
+2026-12-03T15:40:11.7688921Z     Checking futures-io v0.3.34
+2026-12-03T15:40:11.7892332Z     Checking futures-task v0.3.34
+2026-12-03T15:40:11.8146650Z     Checking slab v0.4.12
+2026-12-03T15:40:11.8582429Z     Checking aho-corasick v1.1.5
+2026-12-03T15:40:11.9026827Z    Compiling napi-sys v3.4.0
+2026-12-03T15:40:11.9938267Z     Checking cfg-if v1.0.5
+2026-12-03T15:40:12.0178030Z    Compiling unicode-segmentation v1.13.3
+2026-12-03T15:40:12.3372172Z     Checking regex-syntax v0.8.11
+2026-12-03T15:40:12.5372268Z    Compiling convert_case v0.12.0
+2026-12-03T15:40:12.7652258Z     Checking libloading v0.9.0
+2026-12-03T15:40:12.8512306Z    Compiling napi v3.14.0
+2026-12-03T15:40:12.9362126Z    Compiling syn v2.0.119
+2026-12-03T15:40:13.0412179Z    Compiling semver v1.0.28
+2026-12-03T15:40:13.3123504Z    Compiling hugr-omni-node v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node)
+2026-12-03T15:40:13.4062562Z     Checking nohash-hasher v0.2.0
+2026-12-03T15:40:13.4432176Z    Compiling ctor v1.0.13
+2026-12-03T15:40:13.5092235Z     Checking bitflags v2.13.2
+2026-12-03T15:40:13.6102251Z     Checking regex-automata v0.4.18
+2026-12-03T15:40:13.6442288Z     Checking rustc-hash v2.1.3
+2026-12-03T15:40:13.6952616Z     Checking omni-supervisor v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor)
+2026-12-03T15:40:13.7502593Z     Checking omni-fixture v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture)
+2026-12-03T15:40:14.0342398Z    Compiling tokio-macros v2.7.2
+2026-12-03T15:40:14.1092018Z    Compiling serde_derive v1.0.229
+2026-12-03T15:40:14.4744517Z     Checking tokio v1.53.1
+2026-12-03T15:40:15.0792302Z    Compiling futures-macro v0.3.34
+2026-12-03T15:40:15.6012188Z     Checking futures-util v0.3.34
+2026-12-03T15:40:16.9632242Z    Compiling napi-derive-backend v6.1.4
+2026-12-03T15:40:16.9837593Z     Checking regex v1.13.1
+2026-12-03T15:40:17.1730725Z     Checking omni-service v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service)
+2026-12-03T15:40:17.2323396Z     Checking tokio-util v0.7.19
+2026-12-03T15:40:17.3692793Z     Checking hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T15:40:17.6092049Z     Checking futures-executor v0.3.34
+2026-12-03T15:40:17.6760321Z     Checking futures v0.3.34
+2026-12-03T15:40:19.1744529Z    Compiling napi-derive v3.6.10
+2026-12-03T15:40:20.2022060Z error[E0308]: mismatched types
+2026-12-03T15:40:20.2051838Z    --> crates/omni-supervisor/tests/unix_spawn_signals.rs:136:62
+2026-12-03T15:40:20.2081847Z     |
+2026-12-03T15:40:20.2082523Z 136 |             assert!(list.iter().any(|process| process.pid == held.pid));
+2026-12-03T15:40:20.2111808Z     |                                               -----------    ^^^^^^^^ expected `u32`, found `i32`
+2026-12-03T15:40:20.2141578Z     |                                               |
+2026-12-03T15:40:20.2171654Z     |                                               expected because this is `u32`
+2026-12-03T15:40:20.2201438Z     |
+2026-12-03T15:40:20.2231835Z help: you can convert an `i32` to a `u32` and panic if the converted value doesn't fit
+2026-12-03T15:40:20.2261408Z     |
+2026-12-03T15:40:20.2291810Z 136 |             assert!(list.iter().any(|process| process.pid == held.pid.try_into().unwrap()));
+2026-12-03T15:40:20.2321562Z     |                                                                      ++++++++++++++++++++
+2026-12-03T15:40:20.2351176Z 
+2026-12-03T15:40:20.2562177Z For more information about this error, try `rustc --explain E0308`.
+2026-12-03T15:40:20.2591898Z error: could not compile `omni-supervisor` (test "unix_spawn_signals") due to 1 previous error
+2026-12-03T15:40:20.2592443Z warning: build failed, waiting for other jobs to finish...
+2026-12-03T15:40:20.7890043Z 
+2026-12-03T15:40:20.7890498Z --- step times
+2026-12-03T15:40:20.7890778Z     0.1 s  file-size guard
+2026-12-03T15:40:20.7891397Z     1.2 s  file-size guard (own tests)
+2026-12-03T15:40:20.7892023Z     0.0 s  plan sections
+2026-12-03T15:40:20.7892315Z     0.5 s  rustfmt
+2026-12-03T15:40:20.7892637Z     8.3 s  surface checks (own tests)
+2026-12-03T15:40:20.7893007Z     0.1 s  K4 receipt controls
+2026-12-03T15:40:20.7893277Z     0.2 s  service docs receipt controls
+2026-12-03T15:40:20.7893535Z     0.2 s  session cgroup oracle controls
+2026-12-03T15:40:20.7893964Z     0.1 s  installed loader policy controls (simulated platforms)
+2026-12-03T15:40:20.7894257Z     0.1 s  surface parity
+2026-12-03T15:40:20.7894419Z 
+2026-12-03T15:40:20.7894615Z ci: FAILED at "clippy": exit 101
+2026-12-03T15:40:20.7894946Z     0.1 s  binding surface
+2026-12-03T15:40:20.7895262Z     0.0 s  guarantees ledger
+2026-12-03T15:40:20.7895655Z     0.0 s  docs blocks (static)
+2026-12-03T15:40:20.7896045Z     0.1 s  skills
+2026-12-03T15:40:20.7896297Z     0.0 s  skill blocks (static)
+2026-12-03T15:40:20.7896676Z     2.2 s  tsc
+2026-12-03T15:40:20.7896947Z     1.4 s  tsc (tests)
+2026-12-03T15:40:20.7897207Z     0.6 s  service CLI
+2026-12-03T15:40:20.7897570Z    20.0 s  K4 existing QA runner
+2026-12-03T15:40:20.7897846Z    11.1 s  clippy
+2026-12-03T15:40:20.7898093Z    46.3 s  total
+2026-12-03T15:40:20.7944529Z ##[error]Process completed with exit code 1.
+2026-12-03T15:40:20.8451391Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T15:40:20.8451736Z with:
+2026-12-03T15:40:20.8452043Z   name: omni-release-linux-x64-gnu-fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:40:20.8452697Z   path: native/omni/dist/omni/linux-x64-gnu/
+native/omni/dist/npm/tarballs/*.tgz
+native/omni/dist/npm/proofs/*.json
+native/omni/qa/out/k4-ci/
+native/omni/qa/out/lockfile/
+
+2026-12-03T15:40:20.8453259Z   if-no-files-found: warn
+2026-12-03T15:40:20.8453466Z   retention-days: 30
+2026-12-03T15:40:20.8453651Z   compression-level: 6
+2026-12-03T15:40:20.8453838Z   overwrite: false
+2026-12-03T15:40:20.8454021Z   include-hidden-files: false
+2026-12-03T15:40:20.8454225Z env:
+2026-12-03T15:40:20.8454435Z   HUGR_PROOF_HEAD: fccaa83c516526669962e574e12685ad684574e6
+2026-12-03T15:40:20.8454705Z   HUGR_SDK_PROOF: 1
+2026-12-03T15:40:20.8454894Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T15:40:20.8455255Z   HUGR_BUN: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/bun/bin/bun.exe
+2026-12-03T15:40:20.8455691Z   HUGR_DENO: /home/runner/work/_temp/omni-ci-runtimes.txMj08/node_modules/deno/deno
+2026-12-03T15:40:20.8456013Z   CACHE_ON_FAILURE: false
+2026-12-03T15:40:20.8456206Z   CARGO_INCREMENTAL: 0
+2026-12-03T15:40:20.8456489Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:40:20.8456892Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:40:20.8457190Z ##[endgroup]
+2026-12-03T15:40:20.9861689Z (node:7300) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T15:40:20.9862385Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T15:40:20.9907857Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T15:40:20.9910611Z The least common ancestor is /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni. This will be the root directory of the artifact
+2026-12-03T15:40:20.9928161Z ##[warning]No files were found with the provided path: native/omni/dist/omni/linux-x64-gnu/
+native/omni/dist/npm/tarballs/*.tgz
+native/omni/dist/npm/proofs/*.json
+native/omni/qa/out/k4-ci/
+native/omni/qa/out/lockfile/. No artifacts will be uploaded.
+2026-12-03T15:40:21.0082158Z Post job cleanup.
+2026-12-03T15:40:21.1937035Z Checking size of cache directory at /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T15:40:21.2427840Z Cache directory is 47073279 bytes, below limit of 2147483648 bytes; keeping intact
+2026-12-03T15:40:21.2432263Z Failed to read build.zig.zon (using latest): Error: ENOENT: no such file or directory, open 'build.zig.zon'
+2026-12-03T15:40:21.9983704Z Saving Zig cache with key 'setup-zig-cache-v2-release-zig-x86_64-linux-0.17.1--47140961132-1'
+2026-12-03T15:40:22.0131770Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --files-from manifest.txt --use-compress-program zstdmt
+2026-12-03T15:40:23.4317597Z Sent 18763801 of 18763801 (100.0%), 17.9 MBs/sec
+2026-12-03T15:40:23.8714159Z Post job cleanup.
+2026-12-03T15:40:23.9407831Z [command]/usr/bin/git version
+2026-12-03T15:40:23.9444812Z git version 2.56.1
+2026-12-03T15:40:23.9482798Z Temporarily overriding HOME='/home/runner/work/_temp/c7d608d2-89e6-4acf-bbe1-15aa413687cc' before making global git config changes
+2026-12-03T15:40:23.9483958Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T15:40:23.9487212Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T15:40:23.9523248Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T15:40:23.9556050Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T15:40:23.9827565Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T15:40:23.9868387Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T15:40:24.0137352Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T15:40:24.0181222Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T15:40:24.0562059Z Cleaning up orphan processes
+2026-12-03T15:40:24.0911384Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

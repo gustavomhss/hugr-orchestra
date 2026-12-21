@@ -42,7 +42,7 @@ export async function buildCliToResources(input: { targets?: readonly string[]; 
         await $`pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File ${paths.signWindows} ${path}`
       if (target.startsWith("darwin-") && process.platform === "darwin") {
         const identity = process.env.CSC_NAME ?? "-"
-        const entitlements = kind === "cli" ? ["--entitlements", join(paths.desktop, "resources/entitlements.plist")] : []
+        const entitlements = kind !== "ripgrep" ? ["--entitlements", join(paths.desktop, "resources/entitlements.plist")] : []
         const options = identity === "-" ? [] : ["--options", "runtime", "--timestamp", ...entitlements]
         await $`codesign --force --sign ${identity} ${options} ${path}`
         // hugr_omni.node and its supervisor need no JIT, so the staged pair is signed like the rg and the app's own

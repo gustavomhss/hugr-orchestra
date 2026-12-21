@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T22:41:07.470871+00:00",
+  "scope": "Independent review of the one-file main-renderer identity correction and bounded passive discovery receipts. No product, project journey or qualification change.",
+  "sourceBeforeCorrection": "2c6d23249c220c8286d356af730b9d5e49d2fb17",
+  "priorReview": {
+    "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-driver-build-fix.json",
+    "bytes": 6612,
+    "sha256": "067bcfd5e90703ea17e703cd7c9e564876f6fe015592a6e98cd1f67d71ad4593"
+  },
+  "observedAttempt06": {
+    "runId": 47710497913,
+    "jobId": 146274809791,
+    "source": "2c6d23249c220c8286d356af730b9d5e49d2fb17",
+    "tree": "27a25af8de5627b73334b7986e8beafb68ef5073",
+    "conclusion": "failure",
+    "driverBuild": {
+      "kind": "atlas-node-driver-build",
+      "entrypoint": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run.ts",
+      "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47710497913-1.node.mjs",
+      "bytes": 80435,
+      "target": "node",
+      "format": "esm",
+      "packages": "external",
+      "env": "disable",
+      "bun": "1.3.14"
+    },
+    "driverRuntime": {
+      "release": "node",
+      "node": "24.15.0",
+      "bun": null,
+      "executable": "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+      "pid": 4165,
+      "entry": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47710497913-1.node.mjs",
+      "driver": {
+        "file": "run-47710497913-1.node.mjs",
+        "bytes": 80435,
+        "sha256": "e9148d25856d916552b61b979a7e6b3fb30f781784b2a10874a517adefaaaa5d",
+        "kind": "original-node-journey-driver"
+      }
+    },
+    "transport": "connectOverCDP returned successfully under Node 24.15.0 and the one-existing-context assertion passed, as established by the subsequent failure in owned().length polling. This is positive transport evidence for this attempt, not full application qualification.",
+    "failure": {
+      "phase": "Main-renderer selection before connection/Atlas actions",
+      "expectedCount": 1,
+      "receivedCount": 0,
+      "timeoutMs": 120000
+    },
+    "uiActions": 0,
+    "observedAtlasRequests": 0,
+    "actualRendererURLRetained": false,
+    "secondaryCleanup": "The renderer Page was not selected; normal window.close was unavailable and normal-termination waiting timed out. Emergency cleanup is not a normal-close success.",
+    "originalEvidence": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-06/extracted/_temp/atlas-delivery-evidence/driver-build.log",
+        "bytes": 355,
+        "sha256": "c0972b80ebff4b2b4c86f209a2f36fcab31a6d9ec7d34885b13c37d2d2d03cb0"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-06/extracted/_temp/atlas-delivery-evidence/driver-runtime.json",
+        "bytes": 469,
+        "sha256": "e44014e374497475bf2fcf03bef6c5b70cd7f16a86f141ab9a5fce30c1bf8810"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-06/extracted/_temp/atlas-delivery-evidence/run-47710497913-1.node.mjs",
+        "bytes": 80435,
+        "sha256": "e9148d25856d916552b61b979a7e6b3fb30f781784b2a10874a517adefaaaa5d"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-06/extracted/_temp/atlas-delivery-evidence/journey.json",
+        "bytes": 5914,
+        "sha256": "ce954274934a0a10e6d7645098d7992caf28fde6dbb63aaed193362785ad9c83"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-06/extracted/_temp/atlas-delivery-evidence/launch-1.json",
+        "bytes": 787,
+        "sha256": "d3def1d5b8ec16015b125c49929cc9b40876dbecdeabaaa8fce9705322b377b6"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-06/job-146274809791.original.log",
+        "bytes": 490885,
+        "sha256": "2040d96db99bea554dcce3bc94d9a74a1b3644d888fec59908cc39b425ad7a25"
+      }
+    ]
+  },
+  "sourceSupportedDiagnosis": {
+    "status": "SELECTOR_INCOMPATIBILITY_CONFIRMED_IN_SOURCE; RUNTIME_URL_CONFIRMATION_PENDING",
+    "mainProcess": "restoreMainWindows passes splash=true on Linux. createMainWindow and loadWindow load oc://renderer/index.html?splash for those startup windows; main windows created later can use oc://renderer/index.html.",
+    "renderer": "CometSplash reads location.search but removes only its visual component. DesktopMemoryRouter maintains route state independently of the document URL. Neither inspected path clears ?splash.",
+    "priorSelector": "Required an empty query and therefore rejected the Linux startup document specified by production code.",
+    "evidenceLimit": "Attempt06 did not retain observed page URLs. The actual URL at the failure is not asserted; the new start/end receipts will distinguish it in the next attempt.",
+    "sourceFilesUnchanged": [
+      {
+        "path": "apps/desktop/src/main/windows.ts",
+        "bytes": 22660,
+        "sha256": "445984ce9ac8bb057f481bbce81b6ede1aff518d385133855a08401343085d0e"
+      },
+      {
+        "path": "apps/desktop/src/main/renderer-origin.ts",
+        "bytes": 3369,
+        "sha256": "2d26aadbf242e4afe5f60890e64b7f835c0b730750b38cb731472a9f17ea51d6"
+      },
+      {
+        "path": "apps/desktop/src/renderer/index.tsx",
+        "bytes": 20257,
+        "sha256": "36f38cf25451bebfd8b8928e82300045ed55f043281fec19ba9f68179e669442"
+      },
+      {
+        "path": "apps/desktop/src/renderer/splash/comet-splash.tsx",
+        "bytes": 2796,
+        "sha256": "2b096ed4f35374ded5e4196c0304e9d92c8593f5f48634d60ea63eb608d60a34"
+      }
+    ]
+  },
+  "validatedDelta": [
+    "Only run.ts changes. Main renderer selection uses equality with the two complete production URLs. Other documents, ports, userinfo, fragments, arbitrary queries, live/index.html and development pages do not qualify.",
+    "Exactly one existing persistent context and exactly one matching renderer remain mandatory; the 60000 ms CDP timeout and 120000 ms renderer polling timeout remain unchanged.",
+    "No first-page fallback, page creation, navigation, context creation, route setter, storage setter, preload change or backend hook is added.",
+    "Before selection, discovery records context/page counts and sanitized page identities. End discovery runs in finally, preserving observed identities even if the renderer count times out.",
+    "A read-only /json/list request uses the previously validated application-owned loopback CDP endpoint, rejects redirects and is bounded to 2000 ms. Diagnostic failure records only an error name and does not select or relax a target.",
+    "Canonical URLs can be retained. Noncanonical full URLs are omitted; query values, fragments, userinfo, titles and WebSocket endpoints are excluded. Remaining identity fields are a URL hash, protocol/host, renderer-only path and presence/classification flags.",
+    "The existing initialization/health/authenticated-backend binding remains after strict page selection. No credentials are read by the added identity diagnostics.",
+    "Production, packaging, runtime pins, bundling, fuses, isolated profile, normal close, UI assertions, source/fact admission and restart criteria are unchanged."
+  ],
+  "reviewedFiles": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "bytes": 12767,
+      "sha256": "e08ded410108f0237f2d0ecdff476de7af2bdaf63dfc9bedc2bc2c7232a1e364"
+    }
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved for the next authorized CI attempt only. Attempt06 remains failed; original evidence and earlier reviews are preserved. Node/CDP attachment is observed, but main renderer binding, UI setup/index, fact/source interaction and graceful restart have not passed. No usable-candidate, Mac Intel or official-release result is claimed."
+}

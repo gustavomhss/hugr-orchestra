@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { AgentV2 } from "@orchestra/core/agent"
 import { PermissionV2 } from "@orchestra/core/permission"
-import { nativeProfiles } from "../src/roster"
+import { nativeProfiles, roster, renderPrompt } from "../src/roster"
 import { MaestroSeatsV2 } from "../src/v2/seats"
 
 // A seat's native profile becomes its V2 permission floor: the profile's own order, so its `*` deny comes first and its
@@ -87,6 +87,21 @@ test("the review seat keeps its review_* tools and shares the code intelligence 
   expect(effect("billy", "skill", "lucy-review")).toBe("deny")
 })
 
+test("specialists keep access to their own guidance and only writers get execution tools", () => {
+  const roots = { billy: "billy-controls", frankie: "frankie-evidence", patty: "patty-interface", rosie: "rosie-document" }
+  for (const [id, root] of Object.entries(roots)) {
+    for (const other of Object.values(roots)) expect(effect(id, "skill", other)).toBe(root === other ? "allow" : "deny")
+    expect(effect(id, "read", "src/a.ts")).toBe("allow")
+    expect(effect(id, "read", "src/.env")).toBe("deny")
+    for (const tool of ["task", "maestro_record_review", "maestro_record_approval", "review_probe", "board_move", "atlas_memory_emit"])
+      expect(effect(id, tool)).toBe("deny")
+    const execution = id === "patty" || id === "rosie"
+    expect(effect(id, "edit", "docs/a.md")).toBe(execution ? "allow" : "deny")
+    expect(effect(id, "bash", "echo check")).toBe(execution ? "allow" : "deny")
+    expect(effect(id, "bash", "git push origin HEAD")).toBe("deny")
+  }
+})
+
 test("the backend seat keeps HuGR Composer's tools over a configured deny, and no other server's", () => {
   const denied = [...configured, { action: "hugr-composer_*", resource: "*", effect: "deny" as const }]
   const tool = "hugr-composer_fastapi_meta_compose"
@@ -144,4 +159,27 @@ test("a seat's label comes from its variable, then configuration, else the defau
   delete process.env.HUGR_UPSTREAM_NAME
   expect(fromVariable).toEqual({ label: "Upstream Ana" })
   expect(MaestroSeatsV2.label("archie", "Default", "Configured", others)).toEqual({ label: "Configured" })
+})
+
+test("catalog navigation survives the seat floor without granting cross-seat operations", () => {
+  for (const id of ["backend", "archie", "lucy", "live"]) expect(effect(id, "discover_tools")).toBe("allow")
+  expect(effect("backend", "maestro_request_review")).toBe("deny")
+  expect(effect("lucy", "edit")).toBe("deny")
+  expect(effect("live", "bash")).toBe("deny")
+})
+
+test("working cards defer only the shipped examples and retain the review and write boundaries", () => {
+  for (const id of ["backend", "lucy"]) {
+    const member = roster.find((item) => item.memberId === id)!
+    const original = renderPrompt(member, "Reviewer")!
+    const short = MaestroSeatsV2.workingPrompt(id, original)!
+    expect(short.length).toBeLessThan(original.length)
+    const [before, , after] = original.split("```")
+    expect(short.startsWith(before)).toBe(true)
+    expect(short.endsWith(after)).toBe(true)
+    expect(short).toContain("Forbidden:")
+    if (id === "lucy") expect(short).toContain("Never review work you produced")
+    else expect(short).toContain("checkId")
+  }
+  expect(MaestroSeatsV2.workingPrompt("other", "owner")).toBeUndefined()
 })

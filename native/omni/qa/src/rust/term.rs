@@ -2,7 +2,7 @@
 //! omni only: the stdlib has no terminal.
 
 use std::collections::BTreeMap;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde::Deserialize;
 
@@ -21,6 +21,7 @@ pub struct Shell {
     pub said: String,
     pub long: String,
     pub longing: String,
+    pub interrupted: Option<String>,
     pub exit: String,
 }
 
@@ -63,17 +64,29 @@ pub async fn shells(runner: &mut Runner) -> Result<(), String> {
                         ..Outcome::default()
                     });
                 };
-                sh.expect(&shell.prompt, STEP).await?;
+                if cfg!(windows) && shell.name == "node-repl" {
+                    sh.track_node_prompt()?;
+                }
+                let startup = sh.prompt_checkpoint();
+                sh.expect_prompt(&shell.prompt, startup, STEP).await?;
+                let after_say = sh.prompt_checkpoint();
                 sh.write(&shell.say).await?;
                 sh.expect(&shell.said, STEP).await?;
-                sh.expect(&shell.prompt, STEP).await?;
+                sh.expect_prompt(&shell.prompt, after_say, STEP).await?;
                 let fixture = ctx.setup.fixture.to_string_lossy();
                 sh.write(&shell.long.replace("${FIXTURE}", &fixture)).await?;
                 sh.expect(&shell.longing, STEP).await?;
+                let after_interrupt = sh.prompt_checkpoint();
                 sh.write("\u{3}").await?;
-                sh.expect(&shell.prompt, STEP)
-                    .await
-                    .map_err(|e| format!("Ctrl-C: {e}"))?;
+                let interrupt_deadline = Instant::now() + STEP;
+                let remaining = || interrupt_deadline.saturating_duration_since(Instant::now());
+                let restarted = async {
+                    if let Some(marker) = &shell.interrupted {
+                        sh.expect(marker, remaining()).await?;
+                    }
+                    sh.expect_prompt(&shell.prompt, after_interrupt, remaining()).await
+                };
+                restarted.await.map_err(|e| format!("Ctrl-C: {e}"))?;
                 sh.write(&shell.exit).await?;
                 let code = sh.wait(STEP).await?;
                 sh.stop(GRACE).await?;

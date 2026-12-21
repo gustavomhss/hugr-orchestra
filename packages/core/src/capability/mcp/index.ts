@@ -25,6 +25,10 @@ export type Options = Readonly<{
   requestBytes?: number
   timeoutMs?: number
   maxConcurrentSessions?: number
+  /** Bounds connecting and permit-waiting acquisitions, not open session lifetimes. */
+  maxPendingSessions?: number
+  /** Bounds active and serial-permit-waiting operations per session. */
+  maxPendingOperations?: number
   maxGenerations?: number
   maxMessages?: number
 }>
@@ -55,11 +59,13 @@ export function make(options: Options = {}): Interface {
     requestBytes: options.requestBytes ?? 256 * 1024, timeoutMs: options.timeoutMs ?? 30000,
     maxConcurrentSessions: options.maxConcurrentSessions ?? 4, maxGenerations: options.maxGenerations ?? 512,
     maxMessages: options.maxMessages ?? 64,
+    maxPendingSessions: options.maxPendingSessions ?? 32, maxPendingOperations: options.maxPendingOperations ?? 16,
   }
   if (Object.values(limits).some((value) => !Number.isSafeInteger(value) || value <= 0) || limits.timeoutMs > 2147483647 ||
     !fixtureOrigin(fixture))
     throw new RangeError("Invalid MCP transport options")
   const permits = Semaphore.makeUnsafe(limits.maxConcurrentSessions)
+  const admitSession = admission(limits.maxPendingSessions, "pending acquisitions")
   const generations = new Map<string, { hash: string; generation: number }>()
   const sequence = { generation: 0 }
   const generation = (key: string, raw: Schema.Json[]) => {
@@ -92,6 +98,7 @@ export function make(options: Options = {}): Interface {
     const initial: Budget = { bytes: 0, limit: limits.maxCatalogBytes, messages: 0 }
     const counter = { id: 0, firstList: true }
     const serial = Semaphore.makeUnsafe(1)
+    const admitOperation = admission(limits.maxPendingOperations, "pending operations")
     const rpc = (method: string, params: Schema.Json, budget: Budget) => Effect.suspend(() => {
       if (counter.id === Number.MAX_SAFE_INTEGER) return Effect.fail(failure("quota_exceeded", "request IDs"))
       counter.id++
@@ -114,7 +121,7 @@ export function make(options: Options = {}): Interface {
       connection.version = yield* Effect.try({ try: () => initialize(result), catch: expected })
       yield* request(connection, { jsonrpc: "2.0", method: "notifications/initialized" }, undefined, initial, limits)
     }), started)
-    const listTools = Effect.suspend(() => {
+    const listTools = admitOperation(Effect.suspend(() => {
       const start = counter.firstList ? started : Date.now()
       counter.firstList = false
       return bounded(serial.withPermit(Effect.gen(function* () {
@@ -144,8 +151,8 @@ export function make(options: Options = {}): Interface {
         const catalogGeneration = yield* Effect.try({ try: () => generation(selected.key, raw), catch: expected })
         return { tools, catalogGeneration, coverage: "complete" as const, byteLength: budget.bytes }
       })), start)
-    })
-    const callTool = Effect.fn("CapabilityMcp.callTool")(function* (name: string, input: Schema.Json) {
+    }))
+    const callTool = (name: string, input: Schema.Json) => admitOperation(Effect.gen(function* () {
       const start = Date.now()
       // Snapshot on every execution, before waiting for another operation's serial permit.
       const argumentsSnapshot = yield* Effect.try({ try: () => {
@@ -158,10 +165,10 @@ export function make(options: Options = {}): Interface {
         const result = yield* rpc("tools/call", { name, arguments: argumentsSnapshot }, { bytes: 0, limit: limits.maxResultBytes, messages: 0 })
         return yield* Effect.try({ try: () => callResult(result), catch: expected })
       })), start, true)
-    })
+    }))
     return { listTools, callTool } satisfies Session
   })
-  const open = Effect.fn("CapabilityMcp.open")(function* (selection: CapabilityDiscovery.Selection) {
+  const open = (selection: CapabilityDiscovery.Selection) => admitSession(Effect.gen(function* () {
     const parent = yield* Scope.Scope
     return yield* Effect.uninterruptibleMask((restore) => Effect.gen(function* () {
       const attachment = yield* Scope.fork(parent)
@@ -187,11 +194,25 @@ export function make(options: Options = {}): Interface {
       return yield* restore(connect(selection, dispose).pipe(Effect.provideService(Scope.Scope, scope))).pipe(
         Effect.onExit((exit) => Exit.isFailure(exit) ? dispose(exit) : Effect.void))
     }))
-  })
+  }))
   return { open, listTools: (selection) => Effect.scoped(Effect.gen(function* () {
     const session = yield* open(selection)
     return yield* session.listTools
   })) }
+}
+
+/** Acquire before snapshotting arguments or allocating connection scopes. A rejected admission owns no remote side effect. */
+function admission(limit: number, reason: string) {
+  let active = 0
+  return <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.acquireUseRelease(
+    Effect.suspend(() => {
+      if (active >= limit) return Effect.fail(failure("quota_exceeded", reason))
+      active++
+      return Effect.void
+    }),
+    () => effect,
+    () => Effect.sync(() => { active-- }),
+  )
 }
 
 function fixtureOrigin(value: string | undefined) {

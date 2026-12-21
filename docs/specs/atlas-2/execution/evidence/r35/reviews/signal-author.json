@@ -1,0 +1,64 @@
+{
+  "schema": "atlas-snapshot-signal-static-review-v1",
+  "sourceRef": "b96c055",
+  "scope": "Final static review of the single-signal snapshot adoption delta only",
+  "reviewerRole": "Patch-author static self-review; no independent-review or runtime-pass claim",
+  "verdict": "NO_STATIC_REGRESSION_FOUND_WITHIN_REVIEWED_DELTA",
+  "sources": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "gitBlob": "d2700fced12935478a7137c38ca1efb91c5d4625",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/b96c055/packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-snapshot-model.test.ts",
+      "gitBlob": "edc7b272c76722086fb0fbf0ecd08ad9b68d7ca4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/b96c055/packages/app-shell/test-browser/atlas-snapshot-model.test.ts"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Four atomic publications",
+      "result": "PASS_STATIC",
+      "detail": "Exactly four snapshot writes exist and each is inside a batch: unsupported-server clear; empty-result clear; accepted refresh replacement; owner selection/warm restoration. Review/flags/cache invalidation remain inside the same publication batch."
+    },
+    {
+      "name": "Public snapshot reads",
+      "result": "PASS_STATIC",
+      "detail": "State keeps the typed snapshot getter. It reads the single public createSignal; createStore still exposes its normal lazy proxy wrapper on access. unwrap(state.snapshot) resolves the same accepted raw snapshot, and normal value consumers retain their existing API."
+    },
+    {
+      "name": "Whole-reading equality and cache invalidation",
+      "result": "PASS_STATIC",
+      "detail": "Complete content comparison and the prior undefined shortcut remain unchanged by this delta. Identical replies do not call setSnapshot; changed replies increment readVersion and invalidate reasoning/Own/health in the same batch."
+    },
+    {
+      "name": "Warm owner memory",
+      "result": "PASS_STATIC",
+      "detail": "The shared capacity-eight warm cache, server/directory key, warm.write operations and warm.read selection remain unchanged. select restores the held raw snapshot with its paired review before awaiting the fresh read."
+    },
+    {
+      "name": "Stale response protection",
+      "result": "PRESERVED_STATIC",
+      "detail": "Cancellation, active-owner identity, disposed/aborted checks, sequence/accepted ordering and readVersion rejection for late reasoning/Own/health results are unchanged. No new asynchronous boundary is introduced in publication."
+    },
+    {
+      "name": "No implicit deep adoption",
+      "result": "PASS_STATIC",
+      "detail": "Snapshot payload now enters the signal directly. The store receives no snapshot field in update patches, avoiding its recursive input unwrap traversal; no manual proxy, hidden marker or special setter behavior is used."
+    },
+    {
+      "name": "Reactive regression coverage",
+      "result": "TEST_PRESENT_NOT_EXECUTED_BY_REVIEWER",
+      "detail": "The existing real Solid DOM harness still checks raw/proxy identity, identical refreshes, same-HEAD/manifest replacement, empty/unavailable transitions and input immutability. The added test observes selected label, paired review and empty state and rejects intermediate mismatched publications."
+    }
+  ],
+  "limits": [
+    "Static review only. The actual b96c055 source still requires its Linux real-DOM, unit, type and production-page gates; no test execution was initiated for this review.",
+    "No performance improvement, p95, human acceptance, merge or deploy approval is asserted.",
+    "snapshot is now a permanently present accessor whose value can be undefined; previously an absent snapshot could omit the data property. Ordinary value reads and JSON serialization are preserved, but key/descriptor reflection is observably different.",
+    "The 91 captured Atlas source files inspected earlier showed no consumer reflecting the presence/descriptor of controller.state.snapshot. That is not a complete repository-wide proof.",
+    "This review preserves existing stale-response behavior; it does not claim exhaustive verification of all pre-existing concurrent-request edge cases."
+  ],
+  "changesMadeDuringReview": "Only this review artifact was written; no published source, E2E, test request or runtime was changed."
+}

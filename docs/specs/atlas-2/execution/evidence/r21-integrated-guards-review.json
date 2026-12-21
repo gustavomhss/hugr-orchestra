@@ -1,0 +1,16 @@
+{
+  "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+  "tree": "efd6bc844bd46e34037a05b9e897d6036907d410",
+  "base": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+  "command": "bun run script/guards/run.ts --base origin/dev",
+  "status": "PASS",
+  "rules": 78,
+  "paths": 466,
+  "gates": 0,
+  "warnings": "Seven lossless evidence archives and previously documented dependencies and fixed historical timeouts. No suppression or approval label applied.",
+  "errors": 0,
+  "logSha256": "b6697139f03c76359797436718a153b1db05c988f89f8e61da8531689a1428c1",
+  "logBytes": 3319,
+  "observedAt": "2026-12-02T00:48:41.271878+00:00",
+  "scope": "Static repository guards only. No local product execution, tests, typechecks or build."
+}

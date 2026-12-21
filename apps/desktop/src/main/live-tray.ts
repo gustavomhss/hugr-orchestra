@@ -3,26 +3,17 @@ import { join } from "node:path"
 
 import { elapsed } from "./live-elapsed"
 import type { LiveLoop } from "./live-loop"
-import { getLastFocusedWindow, iconsDir, sendDeepLinks } from "./windows"
-import { revealWindow } from "./window-state"
+import { iconsDir } from "./windows"
 
 // The menu-bar item for meetings: elapsed time while one runs, and the few actions that matter without the window.
 
-export function registerLiveTray(options: { loop: LiveLoop }) {
+export function registerLiveTray(options: { loop: LiveLoop; open: (url: string) => void }) {
   if (process.platform !== "darwin") return { destroy: () => {} }
   // The "Template" suffix makes macOS tint the icon for the menu bar; the @2x file beside it is picked up on its own.
   const tray = new Tray(nativeImage.createFromPath(join(iconsDir(), "trayTemplate.png")))
   const state = {
     timer: undefined as ReturnType<typeof setInterval> | undefined,
     last: undefined as { id: string; title: string } | undefined,
-  }
-
-  // The renderer routes in memory, so main navigates through the deep-link ingress; the shell owns `orchestra://live`.
-  const open = (url: string) => {
-    const win = getLastFocusedWindow()
-    if (!win) return
-    revealWindow(win)
-    sendDeepLinks(win, [url])
   }
 
   const render = () => {
@@ -35,8 +26,8 @@ export function registerLiveTray(options: { loop: LiveLoop }) {
         run.running
           ? { label: "Stop meeting", click: () => void options.loop.stop().catch(() => console.warn("Could not stop the live meeting.")) }
           : { label: "Start meeting", click: () => void options.loop.start().catch(() => console.warn("Could not start the live meeting.")) },
-        { label: "Open", click: () => open("orchestra://live") },
-        ...(last ? [{ label: last.title, click: () => open(`orchestra://live?meeting=${encodeURIComponent(last.id)}`) }] : []),
+        { label: "Open", click: () => options.open("orchestra://live") },
+        ...(last ? [{ label: last.title, click: () => options.open(`orchestra://live?meeting=${encodeURIComponent(last.id)}`) }] : []),
       ]),
     )
   }

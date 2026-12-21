@@ -1,0 +1,137 @@
+name: atlas-platform-consumer
+
+on:
+  workflow_call:
+    inputs:
+      target: { type: string, required: true }
+      format: { type: string, required: true }
+      source: { type: string, required: true }
+      tree: { type: string, required: true }
+      models_sha256: { type: string, required: true }
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  consume:
+    name: Installed Atlas journey (${{ inputs.target }}-${{ inputs.format }})
+    runs-on: ${{ fromJSON('{"linux-x64":"ubuntu-24.04","darwin-x64":"macos-15-intel","darwin-arm64":"macos-15","win32-x64":"windows-2022","win32-arm64":"windows-11-arm"}')[inputs.target] }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      ATLAS_DELIVERY_SOURCE: ${{ inputs.source }}
+      ATLAS_NATIVE_TREE: ${{ inputs.tree }}
+      ATLAS_NATIVE_TARGET: ${{ inputs.target }}
+      ATLAS_NATIVE_CELL: ${{ inputs.target }}-${{ inputs.format }}
+      MODELS_DEV_API_SHA256: ${{ inputs.models_sha256 }}
+    steps:
+      - name: Preserve Git source LF on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reserve a fresh per-format native consumer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$ATLAS_DELIVERY_SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$ATLAS_NATIVE_TREE"
+          test "$GITHUB_SHA" = "$ATLAS_DELIVERY_SOURCE"
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const evidence=resolve(process.env.RUNNER_TEMP,'atlas-native-evidence')
+          mkdirSync(evidence,{recursive:false})
+          const values={ATLAS_DELIVERY_EVIDENCE:evidence,ATLAS_DELIVERY_PROFILE:resolve(process.env.RUNNER_TEMP,'atlas-native-profile'),ATLAS_NATIVE_PACKAGE:resolve(process.env.RUNNER_TEMP,'atlas-native-package'),ATLAS_NATIVE_DRIVER:resolve('apps/desktop/test/atlas-delivery',`run-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}.node.mjs`),ATLAS_DELIVERY_NATIVE_OBSERVER:resolve(process.env.RUNNER_TEMP,'atlas-native-observer')}
+          appendFileSync(process.env.GITHUB_ENV,Object.entries(values).map(([key,value])=>`${key}=${value}\n`).join(''))
+          writeFileSync(resolve(evidence,'consumer-start.json'),JSON.stringify({cellId:process.env.ATLAS_NATIVE_CELL,source:process.env.ATLAS_DELIVERY_SOURCE,tree:process.env.ATLAS_NATIVE_TREE,runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,freshFormatVM:true},null,2)+'\n')
+          NODE
+      - id: setup
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+          install-flags: --no-cache
+      - name: Require native Node 24.15 and retain environment identity
+        run: |
+          node -e 'const assert=require("node:assert/strict");const os=require("node:os");assert.equal(process.platform+"-"+process.arch,process.env.ATLAS_NATIVE_TARGET);assert.equal(process.version,"v24.15.0");console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,execPath:process.execPath,source:process.env.GITHUB_SHA,os:{type:os.type(),release:os.release(),version:os.version(),machine:os.machine()}}))' > "$ATLAS_DELIVERY_EVIDENCE/runtime.json"
+          bun --version > "$ATLAS_DELIVERY_EVIDENCE/bun-version.txt"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: atlas-native-candidate-${{ inputs.target }}-${{ inputs.format }}-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-package/
+      - name: Prepare sandbox-compatible Linux host
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          # Same Ubuntu 24.04 userns preparation as the existing packaged Activity Monitor proof.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          unshare -Ur true
+      - name: Install native display and FUSE dependencies
+        if: runner.os == 'Linux' && inputs.format != 'rpm'
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          bunx playwright install-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb dbus-x11 libfuse2t64
+          if [ '${{ inputs.format }}' = AppImage ]; then test -c /dev/fuse; fi
+      - name: Compile native macOS observation and normal Quit helper
+        if: runner.os == 'macOS'
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          xcrun clang -O2 -framework AppKit test/atlas-delivery/launch.macos.m -o "$ATLAS_DELIVERY_NATIVE_OBSERVER" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/native-observer-build.log"
+          cp test/atlas-delivery/launch.macos.m "$ATLAS_DELIVERY_EVIDENCE/"
+          cp "$ATLAS_DELIVERY_NATIVE_OBSERVER" "$ATLAS_DELIVERY_EVIDENCE/native-observer"
+          shasum -a 256 "$ATLAS_DELIVERY_NATIVE_OBSERVER" "$ATLAS_DELIVERY_EVIDENCE/launch.macos.m" > "$ATLAS_DELIVERY_EVIDENCE/native-observer.sha256"
+      - name: Bundle and retain the unchanged Node journey driver
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/atlas-delivery/build-driver.ts "$ATLAS_NATIVE_DRIVER" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/driver-build.log"
+          bun test/atlas-platform-delivery/package.consumer.ts driver
+      - name: Install the final native artifact and record trust
+        if: inputs.format != 'rpm'
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/atlas-platform-delivery/install.ts 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/install.log"
+      - name: Exercise native install, persistence and normal reopen
+        if: inputs.format != 'rpm'
+        timeout-minutes: 15
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = Linux ]; then
+            xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- node "$ATLAS_NATIVE_DRIVER" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/journey.log"
+          else
+            node "$ATLAS_NATIVE_DRIVER" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/journey.log"
+          fi
+      - name: Install RPM in its native distro and exercise as an ordinary user
+        if: inputs.format == 'rpm'
+        timeout-minutes: 25
+        working-directory: apps/desktop
+        run: bash test/atlas-platform-delivery/install.rpm.sh
+      - name: Retain functional and trust results separately
+        if: always() && steps.setup.outcome == 'success'
+        working-directory: apps/desktop
+        run: bun test/atlas-platform-delivery/package.consumer.ts result
+      - name: Remove only this generated driver
+        if: always()
+        run: |
+          if [ -n "${ATLAS_NATIVE_DRIVER:-}" ]; then rm -f -- "$ATLAS_NATIVE_DRIVER"; fi
+      - name: Retain original per-format evidence on every outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-evidence-${{ inputs.target }}-${{ inputs.format }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-evidence/
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 30

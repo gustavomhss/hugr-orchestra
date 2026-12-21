@@ -1,0 +1,138 @@
+{
+  "schema": "hugr-omni-derived-k4-allocation-analysis-v1",
+  "qualifying": false,
+  "sourceHead": "fd3daddc1cefd18674fba88500eea1b75322db5c",
+  "workflowRun": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47125009274",
+  "trace": {
+    "file": "release/qa/out/k4-ci/diagnostic/rust.strace.log.gz",
+    "compressedSha256": "436b73072223c6bb0ecfdb8ef2b1905392651bcd1fc3f0e9627e71dd21bbd5bd",
+    "uncompressedSha256": "6bd79edc4181aad91b162504fac288fae05c18a1199942eff728442b838efee6",
+    "uncompressedBytes": 15587612
+  },
+  "method": "Parse retained trace only; identify supervisor by executable name. Count calls by its PID. For pre-spawn bursts, start on recvmsg returning 0x1dXX bytes and stop at its next clone; 220 of 230 spawns match this finite pattern. Other calls/bursts are excluded from this phase distribution, not from the source trace.",
+  "supervisor": {
+    "fixtureSpawns": 230,
+    "syscallCounts": {
+      "rt_sigprocmask": 464,
+      "rt_sigaction": 11,
+      "setpgid": 1,
+      "dup2": 3,
+      "execve": 1,
+      "mmap": 3082,
+      "poll": 935,
+      "mprotect": 1,
+      "munmap": 3077,
+      "pidfd_open": 2,
+      "pipe2": 231,
+      "getpid": 2,
+      "pidfd_send_signal": 1,
+      "close": 1848,
+      "sendmsg": 919,
+      "recvmsg": 236,
+      "clone": 230,
+      "read": 2990,
+      "write": 230,
+      "waitid": 230,
+      "getdents64": 1840,
+      "getsid": 73433,
+      "wait4": 230,
+      "kill": 27,
+      "exit_group": 1
+    },
+    "anonymousMappingSizeCounts": {
+      "368": 1,
+      "4096": 2348,
+      "8192": 526,
+      "12288": 1,
+      "16384": 204,
+      "69632": 1
+    }
+  },
+  "preSpawnBursts": {
+    "count": 220,
+    "mmapCounts": {
+      "7": 25,
+      "8": 97,
+      "9": 5,
+      "10": 92,
+      "11": 1
+    },
+    "munmapCounts": {
+      "2": 123,
+      "3": 96,
+      "4": 1
+    },
+    "tracedMedianMs": 1.0573863983154297
+  },
+  "observations": [
+    "The current receive buffer maps 69632 bytes once; no recurrent mapping of that size appears.",
+    "There are 13 CLONE_THREAD invocations across the run, including only two output reader thread creations; the trace does not show per-child reader creation.",
+    "The supervisor still performs 8 to 10 mmap and 2 to 3 munmap calls before clone in most matched spawn bursts.",
+    "Decoded argv/environment vectors grow from empty and Prepared duplicates decoded strings; these are private allocation candidates."
+  ],
+  "officialMeasurements": [
+    {
+      "runner": "rust",
+      "result": {
+        "pass": false,
+        "metrics": {
+          "pid_p50_us": {
+            "omniUs": 578.077,
+            "stdUs": 148.169,
+            "limitUs": 448.169,
+            "additionalUs": 429.908,
+            "ratio": 3.9014706180105145,
+            "pass": false
+          },
+          "rt_p50_us": {
+            "omniUs": 1062.138,
+            "stdUs": 663.59,
+            "limitUs": 963.59,
+            "additionalUs": 398.5479999999999,
+            "ratio": 1.6005937401106103,
+            "pass": false
+          }
+        }
+      }
+    },
+    {
+      "runner": "node",
+      "result": {
+        "pass": true,
+        "metrics": {
+          "pid_p50_us": {
+            "omniUs": 1184.835000000021,
+            "stdUs": 1397.298999999748,
+            "limitUs": 1746.623749999685,
+            "additionalUs": -212.4639999997271,
+            "ratio": 0.8479466456357835,
+            "pass": true
+          },
+          "rt_p50_us": {
+            "omniUs": 1694.6100000000115,
+            "stdUs": 1852.4010000000999,
+            "limitUs": 2315.501250000125,
+            "additionalUs": -157.7910000000884,
+            "ratio": 0.9148181198347011,
+            "pass": true
+          }
+        }
+      }
+    }
+  ],
+  "approvedChange": {
+    "scope": [
+      "crates/omni-proto/src/codec/mod.rs",
+      "crates/omni-supervisor/src/unix/spawn.rs",
+      "crates/omni-supervisor/src/unix/start_child.rs",
+      "dedicated private unit controls"
+    ],
+    "decision": "Lead approved validated-count capacity and consuming already-owned spawn strings. No containment scan, signal disposition, API, protocol bytes, benchmark, threshold, sample count or retry change.",
+    "expectedEffect": "Remove vector growth and explicit intermediate environment/string copies. CString may still allocate or adjust capacity; no zero-allocation or latency improvement claim."
+  },
+  "limits": [
+    "Trace overhead prevents using traced timings as product K4 evidence.",
+    "The trace phase does not identify allocation stacks or quantify savings from a source change.",
+    "The change must pass the original untraced 1000-sample Rust and Node K4 gate and unchanged applicable suites."
+  ]
+}

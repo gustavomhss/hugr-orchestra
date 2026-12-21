@@ -1,0 +1,109 @@
+{"elapsedMs": 76.563, "step": "prompt", "type": "ready", "pid": 57638, "transport": "omni", "node": "v22.23.5"}
+{"elapsedMs": 737.709, "step": "prompt", "type": "output", "offset": 0, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 737.822, "step": "prompt", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 1, "responseHex": "1b5b313b3152", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 737.846, "step": "prompt", "type": "input-request", "id": 1, "cause": "cursor-response-intervention", "offset": 0, "hex": "1b5b313b3152"}
+{"elapsedMs": 741.093, "step": "prompt", "type": "ack", "id": 1, "bytes": 6}
+{"elapsedMs": 745.594, "step": "prompt", "type": "output", "offset": 4, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 745.659, "step": "say", "type": "input-request", "id": 2, "cause": "say", "offset": 6, "hex": "57726974652d4f7574707574202827514127202b202834302b3229290d"}
+{"elapsedMs": 746.017, "step": "say", "type": "output", "offset": 8, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 746.721, "step": "say", "type": "ack", "id": 2, "bytes": 29}
+{"elapsedMs": 822.408, "step": "said", "type": "output", "offset": 13, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 822.496, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": "1b5b313b3552", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 822.517, "step": "said", "type": "input-request", "id": 3, "cause": "cursor-response-intervention", "offset": 35, "hex": "1b5b313b3552"}
+{"elapsedMs": 823.312, "step": "said", "type": "ack", "id": 3, "bytes": 6}
+{"elapsedMs": 845.921, "step": "said", "type": "output", "offset": 17, "hex": "1b5b306d1b5b39336d57", "lostBefore": 0}
+{"elapsedMs": 847.061, "step": "said", "type": "output", "offset": 27, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 847.224, "step": "said", "type": "output", "offset": 35, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 856.418, "step": "said", "type": "output", "offset": 39, "hex": "1b5b39316d", "lostBefore": 0}
+{"elapsedMs": 856.596, "step": "said", "type": "output", "offset": 44, "hex": "3e201b5b306d", "lostBefore": 0}
+{"elapsedMs": 856.75, "step": "said", "type": "output", "offset": 50, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 856.954, "step": "said", "type": "output", "offset": 120, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 857.098, "step": "said", "type": "output", "offset": 128, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 857.459, "step": "said", "type": "output", "offset": 132, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 858.082, "step": "said", "type": "output", "offset": 224, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 858.294, "step": "said", "type": "output", "offset": 317, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 858.884, "step": "said", "type": "output", "offset": 329, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d28", "lostBefore": 0}
+{"elapsedMs": 859.069, "step": "said", "type": "output", "offset": 432, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 861.131, "step": "said", "type": "output", "offset": 444, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34", "lostBefore": 0}
+{"elapsedMs": 861.366, "step": "said", "type": "output", "offset": 557, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 861.834, "step": "said", "type": "output", "offset": 569, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d3430", "lostBefore": 0}
+{"elapsedMs": 862.052, "step": "said", "type": "output", "offset": 683, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 862.529, "step": "said", "type": "output", "offset": 695, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b", "lostBefore": 0}
+{"elapsedMs": 862.736, "step": "said", "type": "output", "offset": 819, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 863.21, "step": "said", "type": "output", "offset": 831, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b1b5b306d1b5b39376d32", "lostBefore": 0}
+{"elapsedMs": 863.426, "step": "said", "type": "output", "offset": 965, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 864.021, "step": "said", "type": "output", "offset": 977, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b1b5b306d1b5b39376d321b5b306d1b5b33376d29", "lostBefore": 0}
+{"elapsedMs": 864.234, "step": "said", "type": "output", "offset": 1121, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 864.942, "step": "said", "type": "output", "offset": 1133, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 865.086, "step": "said", "type": "output", "offset": 1141, "hex": "3e201b5b306d", "lostBefore": 0}
+{"elapsedMs": 865.212, "step": "said", "type": "output", "offset": 1147, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b1b5b306d1b5b39376d321b5b306d1b5b33376d2929", "lostBefore": 0}
+{"elapsedMs": 865.397, "step": "said", "type": "output", "offset": 1292, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 865.445, "step": "said", "type": "output", "offset": 1300, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 866.798, "step": "said", "type": "output", "offset": 1304, "hex": "0d0a", "lostBefore": 0}
+{"elapsedMs": 876.008, "step": "said", "type": "output", "offset": 1306, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 1969.184, "step": "said", "type": "output", "offset": 1311, "hex": "514134320d0a", "lostBefore": 0}
+{"elapsedMs": 1969.844, "step": "prompt-after-say", "type": "output", "offset": 1317, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 1969.907, "step": "prompt-after-say", "type": "cursor-query", "requestHex": "1b5b366e", "row": 5, "col": 1, "responseHex": "1b5b353b3152", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 1969.927, "step": "prompt-after-say", "type": "input-request", "id": 4, "cause": "cursor-response-intervention", "offset": 41, "hex": "1b5b353b3152"}
+{"elapsedMs": 1970.844, "step": "prompt-after-say", "type": "ack", "id": 4, "bytes": 6}
+{"elapsedMs": 1972.657, "step": "prompt-after-say", "type": "output", "offset": 1321, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 1972.708, "step": "long", "type": "input-request", "id": 5, "cause": "long", "offset": 47, "hex": "57726974652d4f75747075742028274c4f27202b20274e4727293b2053746172742d536c6565702033300d"}
+{"elapsedMs": 1972.895, "step": "long", "type": "output", "offset": 1325, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 1973.547, "step": "long", "type": "ack", "id": 5, "bytes": 43}
+{"elapsedMs": 1974.22, "step": "longing", "type": "output", "offset": 1330, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 1974.268, "step": "longing", "type": "cursor-query", "requestHex": "1b5b366e", "row": 5, "col": 5, "responseHex": "1b5b353b3552", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 1974.293, "step": "longing", "type": "input-request", "id": 6, "cause": "cursor-response-intervention", "offset": 90, "hex": "1b5b353b3552"}
+{"elapsedMs": 1974.974, "step": "longing", "type": "ack", "id": 6, "bytes": 6}
+{"elapsedMs": 1986.666, "step": "longing", "type": "output", "offset": 1334, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d5374617274", "lostBefore": 0}
+{"elapsedMs": 1986.95, "step": "longing", "type": "output", "offset": 1478, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1987.245, "step": "longing", "type": "output", "offset": 1490, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d", "lostBefore": 0}
+{"elapsedMs": 1987.441, "step": "longing", "type": "output", "offset": 1635, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 1987.732, "step": "longing", "type": "output", "offset": 1643, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1988.239, "step": "longing", "type": "output", "offset": 1647, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d531b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 1988.476, "step": "longing", "type": "output", "offset": 1801, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1988.777, "step": "longing", "type": "output", "offset": 1805, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c", "lostBefore": 0}
+{"elapsedMs": 1989.154, "step": "longing", "type": "output", "offset": 1952, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1989.737, "step": "longing", "type": "output", "offset": 1964, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c65", "lostBefore": 0}
+{"elapsedMs": 1989.972, "step": "longing", "type": "output", "offset": 2112, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1990.599, "step": "longing", "type": "output", "offset": 2124, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565", "lostBefore": 0}
+{"elapsedMs": 1990.837, "step": "longing", "type": "output", "offset": 2273, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1991.29, "step": "longing", "type": "output", "offset": 2285, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1991.983, "step": "longing", "type": "output", "offset": 2447, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 1992.214, "step": "longing", "type": "output", "offset": 2610, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1992.649, "step": "longing", "type": "output", "offset": 2622, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b306d1b5b33393b34396d201b5b306d1b5b39376d33", "lostBefore": 0}
+{"elapsedMs": 1992.913, "step": "longing", "type": "output", "offset": 2795, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1993.178, "step": "longing", "type": "output", "offset": 2807, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b306d1b5b33393b34396d201b5b306d1b5b39376d3330", "lostBefore": 0}
+{"elapsedMs": 1993.53, "step": "longing", "type": "output", "offset": 2981, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 1994.203, "step": "longing", "type": "output", "offset": 2993, "hex": "0d0a", "lostBefore": 0}
+{"elapsedMs": 1996.444, "step": "longing", "type": "output", "offset": 2995, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 1999.146, "step": "longing", "type": "output", "offset": 3000, "hex": "4c4f4e470d0a", "lostBefore": 0}
+{"elapsedMs": 1999.206, "step": "ctrl-c", "type": "input-request", "id": 7, "cause": "ctrl-c", "offset": 96, "hex": "03"}
+{"elapsedMs": 2000.109, "step": "ctrl-c", "type": "ack", "id": 7, "bytes": 1}
+{"elapsedMs": 2024.657, "step": "prompt-after-ctrl-c", "type": "output", "offset": 3006, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 2024.712, "step": "prompt-after-ctrl-c", "type": "cursor-query", "requestHex": "1b5b366e", "row": 10, "col": 1, "responseHex": "1b5b31303b3152", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 2024.732, "step": "prompt-after-ctrl-c", "type": "input-request", "id": 8, "cause": "cursor-response-intervention", "offset": 97, "hex": "1b5b31303b3152"}
+{"elapsedMs": 2025.595, "step": "prompt-after-ctrl-c", "type": "ack", "id": 8, "bytes": 7}
+{"elapsedMs": 2027.356, "step": "prompt-after-ctrl-c", "type": "output", "offset": 3010, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 2027.405, "step": "exit", "type": "input-request", "id": 9, "cause": "exit", "offset": 104, "hex": "6578697420300d"}
+{"elapsedMs": 2027.551, "step": "exit", "type": "output", "offset": 3014, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 2028.547, "step": "exit", "type": "ack", "id": 9, "bytes": 7}
+{"elapsedMs": 2029.05, "step": "exited", "type": "output", "offset": 3019, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 2029.094, "step": "exited", "type": "cursor-query", "requestHex": "1b5b366e", "row": 10, "col": 5, "responseHex": "1b5b31303b3552", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 2029.125, "step": "exited", "type": "input-request", "id": 10, "cause": "cursor-response-intervention", "offset": 111, "hex": "1b5b31303b3552"}
+{"elapsedMs": 2029.784, "step": "exited", "type": "ack", "id": 10, "bytes": 7}
+{"elapsedMs": 2031.178, "step": "exited", "type": "output", "offset": 3023, "hex": "1b5b306d1b5b39336d65", "lostBefore": 0}
+{"elapsedMs": 2031.344, "step": "exited", "type": "output", "offset": 3033, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2031.817, "step": "exited", "type": "output", "offset": 3045, "hex": "1b5b306d1b5b39336d6578", "lostBefore": 0}
+{"elapsedMs": 2031.99, "step": "exited", "type": "output", "offset": 3056, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2032.473, "step": "exited", "type": "output", "offset": 3068, "hex": "1b5b306d1b5b39336d657869", "lostBefore": 0}
+{"elapsedMs": 2032.637, "step": "exited", "type": "output", "offset": 3080, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2033.303, "step": "exited", "type": "output", "offset": 3092, "hex": "1b5b306d1b5b39326d65786974", "lostBefore": 0}
+{"elapsedMs": 2033.473, "step": "exited", "type": "output", "offset": 3105, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2034.09, "step": "exited", "type": "output", "offset": 3117, "hex": "1b5b306d1b5b39326d657869741b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 2034.209, "step": "exited", "type": "output", "offset": 3143, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2034.938, "step": "exited", "type": "output", "offset": 3155, "hex": "1b5b306d1b5b39326d657869741b5b306d1b5b33393b34396d201b5b306d1b5b39376d30", "lostBefore": 0}
+{"elapsedMs": 2035.12, "step": "exited", "type": "output", "offset": 3191, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2035.68, "step": "exited", "type": "output", "offset": 3203, "hex": "0d0a", "lostBefore": 0}
+{"elapsedMs": 2037.024, "step": "exited", "type": "output", "offset": 3205, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 3108.601, "step": "exited", "type": "eof"}
+{"elapsedMs": 3112.194, "step": "exited", "type": "exit", "code": 0, "signal": null, "result": {"exitCode": 0, "signal": null, "reason": "exit", "success": true, "memoryLimit": null}}

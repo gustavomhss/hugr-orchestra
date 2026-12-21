@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "file": "/workspace/scratch/e5f14cf0a24f/atlas-r32-browser/r32-browser-evidence.tar.xz",
+  "bytes": 2850412,
+  "sha256": "7ec971a8e3e34e3669bd6f5cb3311f69c845c334b341cf1aed4f027fc2ba9840",
+  "gitBlob": "2c3599eca7097fa09d9b0511700b7a54fe456b4c",
+  "members": 77,
+  "originalsRestorable": 354,
+  "bitmapReferences": 306,
+  "uniqueBitmaps": 12,
+  "reproducedTwice": true,
+  "reopenedAndComparedEveryMember": true,
+  "restorationVerification": {
+    "restoredFilesComparedToOriginalZip": 354,
+    "pngsCompared": 306,
+    "totalOriginalBytes": 162873884,
+    "everyByteEqual": true,
+    "noUnexpectedFiles": true
+  }
+}

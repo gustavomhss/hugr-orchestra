@@ -1,0 +1,395 @@
+{
+  "schema": "hugr-omni-service-docs-v1",
+  "status": "pass",
+  "started": "2026-12-03T17:33:07.542Z",
+  "platform": "linux",
+  "arch": "x64",
+  "blocks": [
+    {
+      "file": "README.md",
+      "line": 20,
+      "heading": "Standalone service and work sessions (preview)",
+      "mode": "installed",
+      "fileSha256": "ae59da61d06e07c6ccc1a83c8c3dba09985efbcd198491e3916b66f0fde97de9",
+      "blockSha256": "0cc48c469a11d61c92af179c0a36064b779dbfc2477e4c9a96b3d050a11d0849",
+      "status": "pass",
+      "commands": [
+        {
+          "argv": [
+            "omni",
+            "install"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "d6ec9b0720749f52f06d5192b68f848a1d9bdb12af82b373edf0e6ef4edf1334",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "omni",
+            "sessions",
+            "enable",
+            "--shell",
+            "bash"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "c1970801889019e7b191285087593bec97d5bc78babb6aca440b6e41c35090dd",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "file": "docs/guide/service.md",
+      "line": 15,
+      "heading": "Activate once",
+      "mode": "installed",
+      "fileSha256": "762ed3e2764aa011fa46613eece12a37418a9915a653c1792e59839d38c0785e",
+      "blockSha256": "0cc48c469a11d61c92af179c0a36064b779dbfc2477e4c9a96b3d050a11d0849",
+      "status": "pass",
+      "commands": [
+        {
+          "argv": [
+            "omni",
+            "install"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "d6ec9b0720749f52f06d5192b68f848a1d9bdb12af82b373edf0e6ef4edf1334",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "omni",
+            "sessions",
+            "enable",
+            "--shell",
+            "bash"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "c1970801889019e7b191285087593bec97d5bc78babb6aca440b6e41c35090dd",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "file": "docs/guide/service.md",
+      "line": 25,
+      "heading": "Activate once",
+      "mode": "installed",
+      "fileSha256": "762ed3e2764aa011fa46613eece12a37418a9915a653c1792e59839d38c0785e",
+      "blockSha256": "3fdcc3089ef752b917249d963a2fd435f8bae6c475be0456cfaa7685f09e1a23",
+      "status": "pass",
+      "commands": [
+        {
+          "argv": [
+            "omni",
+            "sessions",
+            "status"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "2645158c4fec3d642604002ab634bfb8a47364dcb676a0cb0dd14855504cee74",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "omni",
+            "sessions",
+            "list"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "28de43a1669ecfcb7fdba956f43af591c1105065727fd382249b9c4214e278c4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "omni",
+            "status"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "ff7528e74d694b97040256e6ca3503caa6fae1c4ba44a6e52514c3e23fff4aac",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "omni",
+            "ps"
+          ],
+          "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+          "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+          "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "3004b707f7d279a2c79adcc732f24e6a2f639dbb795c0dfd31d557ac25b324a6",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "file": "docs/guide/service.md",
+      "line": 190,
+      "heading": "Source checkout",
+      "mode": "source",
+      "fileSha256": "762ed3e2764aa011fa46613eece12a37418a9915a653c1792e59839d38c0785e",
+      "blockSha256": "9bbc886643b5ffcb4e276582e8478b4627fa19fbf0aa00ffe935d9e295485069",
+      "status": "pass",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "omni-service",
+            "-p",
+            "omni-supervisor",
+            "-p",
+            "hugr-omni-node"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+          "executable": "/home/runner/.cargo/bin/rustup",
+          "executableSha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrSha256": "b9f12378cc9bba9b12c311ec47a61ca5a9a2dedccb49a636e78a970ef7151ef1"
+        },
+        {
+          "argv": [
+            "node",
+            "bindings/node/cli/main.cjs",
+            "install"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+          "executable": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+          "executableSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "d6ec9b0720749f52f06d5192b68f848a1d9bdb12af82b373edf0e6ef4edf1334",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "node",
+            "bindings/node/cli/main.cjs",
+            "sessions",
+            "enable",
+            "--shell",
+            "bash"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+          "executable": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+          "executableSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutSha256": "199b58065fc8706f1e1030f027f9d055c0b50d694aad789546c7395147f981b8",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "pass": true,
+    "errors": [],
+    "commands": [
+      {
+        "argv": [
+          "omni",
+          "sessions",
+          "disable"
+        ],
+        "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+        "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+        "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutSha256": "475e04dfac48fe588aca008634d34775f7e5523f730dee5882a54810d9ab1c1e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "omni",
+          "uninstall"
+        ],
+        "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+        "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs",
+        "executableSha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutSha256": "c92fb86bdd50584aef9d133018e12e55c4e224e9c953d0df2949c12496249a71",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "node",
+          "bindings/node/cli/main.cjs",
+          "sessions",
+          "disable"
+        ],
+        "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+        "executable": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "executableSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutSha256": "475e04dfac48fe588aca008634d34775f7e5523f730dee5882a54810d9ab1c1e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "node",
+          "bindings/node/cli/main.cjs",
+          "uninstall"
+        ],
+        "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+        "executable": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "executableSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutSha256": "c92fb86bdd50584aef9d133018e12e55c4e224e9c953d0df2949c12496249a71",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "startupRestored": true,
+    "unitAbsent": true,
+    "managerActive": true
+  },
+  "source": {
+    "head": "eaef44988c90092278da85c0a33ea86c9eb4946c",
+    "omniTree": "0e2a5b0242c23e84725838a663503176a93fce81"
+  },
+  "execution": {
+    "sourceCwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+    "nodeExecutable": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+    "cargoExecutable": "/home/runner/.cargo/bin/rustup"
+  },
+  "documents": {
+    "README.md": "ae59da61d06e07c6ccc1a83c8c3dba09985efbcd198491e3916b66f0fde97de9",
+    "bindings/node/README.md": "bb37c53dc476395258b62e4fa80ab508162655691f745858be3c885d8ca11a3c",
+    "docs/guide/service.md": "762ed3e2764aa011fa46613eece12a37418a9915a653c1792e59839d38c0785e"
+  },
+  "package": {
+    "name": "hugr-omni",
+    "version": "0.1.0",
+    "manifestSha256": "5631782251b4af3d425d347d254b145bb5c19e1cfe60cd62e241f2440d94f664",
+    "k9ReceiptSha256": "11fff10a046a5dbd1ba9c4b35ce081a01bca29a275acd6f09e11cccab2500d75",
+    "tarballs": [
+      {
+        "name": "hugr-omni",
+        "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+      },
+      {
+        "name": "hugr-omni-linux-x64-gnu",
+        "sha256": "e20964595a45aa93b3052e6de3d1f5ec6b8e10b6fb6b7a0a3857ac3e4f4dabc6"
+      }
+    ],
+    "serviceSha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+  },
+  "loaderSha256": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+  "nodeSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+  "installedCli": {
+    "client.cjs": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235",
+    "install.cjs": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a",
+    "main.cjs": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+    "paths.cjs": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816",
+    "resolve.cjs": "3616b4511dea881f67ed93568015dcf3094820170985f1a3b4e1af5e60c7526f",
+    "sessions.cjs": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b",
+    "shell-files.cjs": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0",
+    "shell.cjs": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201",
+    "units.cjs": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+  },
+  "sourceCli": {
+    "client.cjs": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235",
+    "install.cjs": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a",
+    "main.cjs": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+    "paths.cjs": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816",
+    "resolve.cjs": "3616b4511dea881f67ed93568015dcf3094820170985f1a3b4e1af5e60c7526f",
+    "sessions.cjs": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b",
+    "shell-files.cjs": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0",
+    "shell.cjs": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201",
+    "units.cjs": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+  },
+  "installedContext": {
+    "cwd": "/home/runner/.omni-service-proof-FycahY/consumer $% with space",
+    "executable": "/home/runner/.omni-service-proof-FycahY/consumer $% with space/node_modules/hugr-omni/cli/main.cjs"
+  },
+  "startupBefore": {
+    ".bashrc": {
+      "sha256": "342099da4dd28c394d3f8782d90d7465cb2eaa611193f8f378d6918261cb9bb8",
+      "bytes": 3771,
+      "mode": 420,
+      "uid": 1001,
+      "gid": 1001
+    },
+    ".bash_profile": {
+      "sha256": "76f0dec93ebe1097fd8e052275139779e3f0ef8b15220d97eabf9a0084c0d9ca",
+      "bytes": 67,
+      "mode": 420,
+      "uid": 1001,
+      "gid": 1001
+    },
+    ".bash_login": null,
+    ".profile": {
+      "sha256": "28b4a453b68dde64f814e94bab14ee651f4f162e15dd9920490aa1d49f05d2a4",
+      "bytes": 807,
+      "mode": 420,
+      "uid": 1001,
+      "gid": 1001
+    }
+  },
+  "sourceArtifact": {
+    "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/hugr-omni-service",
+    "sha256": "21fcd62809a8bbad079a94a5b7ce6c51644299260d57de23424b8593ceae4d34",
+    "classification": "source locator; may prefer debug"
+  },
+  "startupAfter": {
+    ".bashrc": {
+      "sha256": "342099da4dd28c394d3f8782d90d7465cb2eaa611193f8f378d6918261cb9bb8",
+      "bytes": 3771,
+      "mode": 420,
+      "uid": 1001,
+      "gid": 1001
+    },
+    ".bash_profile": {
+      "sha256": "76f0dec93ebe1097fd8e052275139779e3f0ef8b15220d97eabf9a0084c0d9ca",
+      "bytes": 67,
+      "mode": 420,
+      "uid": 1001,
+      "gid": 1001
+    },
+    ".bash_login": null,
+    ".profile": {
+      "sha256": "28b4a453b68dde64f814e94bab14ee651f4f162e15dd9920490aa1d49f05d2a4",
+      "bytes": 807,
+      "mode": 420,
+      "uid": 1001,
+      "gid": 1001
+    }
+  },
+  "finished": "2026-12-03T17:33:21.499Z"
+}

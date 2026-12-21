@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "source": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+  "sourceKind": "R24_DOCUMENTATION_ONLY_CONSOLIDATION",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "atlas own-snapshot guard",
+      "status": "completed",
+      "conclusion": "success",
+      "runId": 46800437152,
+      "jobId": 143185190306,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46800437152/job/143185190306"
+    },
+    {
+      "name": "guards",
+      "status": "completed",
+      "conclusion": "success",
+      "runId": 46800437141,
+      "jobId": 143185190300,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46800437141/job/143185190300"
+    }
+  ],
+  "limit": "Automatic static/Own guards for this documentation commit; not product runtime or performance qualification."
+}

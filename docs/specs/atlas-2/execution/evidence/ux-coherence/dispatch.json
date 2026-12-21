@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "targetBranch": "atlas-ux-redesign",
+  "candidateBranch": "atlas-ux-coherence",
+  "baseCommit": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+  "sourceCommit": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+  "sourceTree": "fa59eb9a4485a694b4fb6b13658c5ed2308eb59d",
+  "preparedLocalCommit": "e3c2a2ee922f2ea4b427fee2853cd8697cc3e5d4",
+  "preparedTreeEqualsPublishedTree": true,
+  "pullRequest": {
+    "number": 1868,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1868",
+    "base": "atlas-ux-redesign"
+  },
+  "transport": {
+    "publishedVia": "GitHub connector",
+    "workflow": ".github/workflows/test-ci.yml",
+    "workflowModified": false,
+    "snapshotDelta": [
+      ".ci-run.json"
+    ],
+    "testsOS": "Linux only",
+    "queue": {
+      "decision": "Only two records older than the launcher's 30-minute queue bound; dispatch permitted",
+      "records": [
+        {
+          "id": 46929274959,
+          "name": "release-desktop",
+          "createdAtUTC": "2026-12-02T16:51:29Z",
+          "updatedAtUTC": "2026-12-02T17:27:50Z"
+        },
+        {
+          "id": 46562689300,
+          "name": "SOL native review recovery host",
+          "createdAtUTC": "2026-12-01T02:39:10Z",
+          "updatedAtUTC": "2026-12-01T02:47:14Z"
+        }
+      ]
+    }
+  },
+  "gates": [
+    {
+      "name": "journeys",
+      "sourceCommit": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "e2e/orchestra/atlas-v2-coherence.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "requestBlob": "f8504c51186abbc659c7f63dc9c96025d827f913",
+      "snapshotTree": "afb32541bf83d36ac792bbb51df0792192564621",
+      "snapshotCommit": "9ccea5ad6c74449e24a4feb27eee6c16c3109482",
+      "snapshotParent": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+      "ref": "ci-run-linux-atlas-coherence-journeys-9ccea5ad",
+      "status": "DISPATCHED"
+    },
+    {
+      "name": "types",
+      "sourceCommit": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "requestBlob": "0fd4b79430e23c9629aad4ebca9633ddf02b1320",
+      "snapshotTree": "adb963a612a6ecb7b52f57f983f937ccc060a0b2",
+      "snapshotCommit": "5b3fd2b3b0b626a8af847d058d823791497f9812",
+      "snapshotParent": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+      "ref": "ci-run-linux-atlas-coherence-types-5b3fd2b3",
+      "status": "DISPATCHED"
+    }
+  ],
+  "acceptance": {
+    "visual": "NOT_ACCEPTED",
+    "humanSessions": 0,
+    "requiredHumanSessions": 5,
+    "human": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performanceWork": "CLOSED",
+    "performance": "NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE"
+  },
+  "limits": {
+    "installedDesktop": "Untouched",
+    "archivedCorpus": "No new replay",
+    "liveDesktopData": "No new qualification",
+    "nativeCorpus": "Isolated fixture, not production store",
+    "build": "Fresh shared production web bundle in Linux; not an installed Desktop package build"
+  }
+}

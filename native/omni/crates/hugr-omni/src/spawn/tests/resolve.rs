@@ -154,6 +154,30 @@ fn windows_finds_npm_cmd_through_pathext() {
 }
 
 #[test]
+fn windows_tries_as_written_then_pathext_before_the_next_path_directory() {
+    let env = vars(&[("PATH", r"C:\first;D:\next"), ("PATHEXT", ".CMD;.EXE")]);
+    let first = PathBuf::from(r"C:\first\tool.exe");
+    let suffixed = PathBuf::from(r"C:\first\tool.exe.cmd");
+    let next = PathBuf::from(r"D:\next\tool.exe");
+    let files = fs(&[(suffixed.clone(), EXE), (next.clone(), EXE)]);
+    let asked = RefCell::new(Vec::new());
+    let probe = |path: &Path| {
+        asked.borrow_mut().push(path.to_path_buf());
+        files(path)
+    };
+    assert_eq!(windows("tool.exe", &env, probe).unwrap(), suffixed);
+    assert_eq!(*asked.borrow(), [first.clone(), suffixed.clone()]);
+
+    asked.borrow_mut().clear();
+    assert_eq!(windows(r"C:\first\tool.exe", &env, probe).unwrap(), suffixed);
+    assert_eq!(*asked.borrow(), [first, suffixed]);
+
+    asked.borrow_mut().clear();
+    assert_eq!(windows(r"D:\next\tool.exe", &env, probe).unwrap(), next);
+    assert_eq!(*asked.borrow(), [next]);
+}
+
+#[test]
 fn windows_starts_only_exe_com_bat_cmd() {
     let probe = fs(&[
         (PathBuf::from(r"C:\py\x.py"), EXE),

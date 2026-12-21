@@ -1,0 +1,493 @@
+﻿2026-12-03T23:47:43.3263171Z Current runner version: '2.338.2'
+2026-12-03T23:47:43.3322479Z ##[group]Runner Image Provisioner
+2026-12-03T23:47:43.3323056Z Hosted Compute Agent
+2026-12-03T23:47:43.3323415Z Version: 20261111.635
+2026-12-03T23:47:43.3323802Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T23:47:43.3324257Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T23:47:43.3324682Z Worker ID: {192b8320-7b7d-435e-9b80-0d97f9344f34}
+2026-12-03T23:47:43.3325123Z Region: westus3
+2026-12-03T23:47:43.3325457Z Cloud: Azure
+2026-12-03T23:47:43.3325791Z ##[endgroup]
+2026-12-03T23:47:43.3326619Z ##[group]Operating System
+2026-12-03T23:47:43.3327001Z Microsoft Windows 11
+2026-12-03T23:47:43.3327351Z 10.0.26200
+2026-12-03T23:47:43.3327670Z Enterprise
+2026-12-03T23:47:43.3327992Z ##[endgroup]
+2026-12-03T23:47:43.3328327Z ##[group]Runner Image
+2026-12-03T23:47:43.3328704Z Image: windows-11-vs2026-arm64
+2026-12-03T23:47:43.3329086Z Version: 20261123.225.2
+2026-12-03T23:47:43.3330139Z Included Software: https://github.com/actions/runner-images/blob/win11-vs2026-arm64/20261123.225/images/windows/Windows11-VS2026-Arm64-Readme.md
+2026-12-03T23:47:43.3331206Z Image Release: https://github.com/actions/runner-images/releases/tag/win11-vs2026-arm64%2F20261123.225
+2026-12-03T23:47:43.3331847Z ##[endgroup]
+2026-12-03T23:47:43.3332552Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T23:47:43.3333677Z Contents: read
+2026-12-03T23:47:43.3334024Z Metadata: read
+2026-12-03T23:47:43.3334356Z ##[endgroup]
+2026-12-03T23:47:43.3335781Z Secret source: Actions
+2026-12-03T23:47:43.3336317Z Cache mode: write
+2026-12-03T23:47:43.3336744Z Prepare workflow directory
+2026-12-03T23:47:43.3700810Z Prepare all required actions
+2026-12-03T23:47:43.3751825Z Getting action download info
+2026-12-03T23:47:43.7725845Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-03T23:47:43.8865387Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T23:47:44.0159008Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T23:47:44.3423298Z Complete job name: Original K4 (win32-arm64-msvc)
+2026-12-03T23:47:44.4981210Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-03T23:47:44.4982411Z with:
+2026-12-03T23:47:44.4982802Z   ref: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:44.4983279Z   persist-credentials: false
+2026-12-03T23:47:44.4983712Z   repository: gustavomhss/hugr-orchestra
+2026-12-03T23:47:44.4986830Z   token: ***
+2026-12-03T23:47:44.4987172Z   ssh-strict: true
+2026-12-03T23:47:44.4987524Z   ssh-user: git
+2026-12-03T23:47:44.4987881Z   clean: true
+2026-12-03T23:47:44.4996653Z   sparse-checkout-cone-mode: true
+2026-12-03T23:47:44.4997086Z   fetch-depth: 1
+2026-12-03T23:47:44.4997455Z   fetch-tags: false
+2026-12-03T23:47:44.4997857Z   show-progress: true
+2026-12-03T23:47:44.4998334Z   lfs: false
+2026-12-03T23:47:44.4998680Z   submodules: false
+2026-12-03T23:47:44.4999055Z   set-safe-directory: true
+2026-12-03T23:47:44.4999701Z env:
+2026-12-03T23:47:44.5000106Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:44.5000663Z   HUGR_PROOF_ID: win32-arm64-msvc
+2026-12-03T23:47:44.5001080Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:47:44.5001485Z   HUGR_RUST_HOST: aarch64-pc-windows-msvc
+2026-12-03T23:47:44.5001925Z ##[endgroup]
+2026-12-03T23:47:45.2320313Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-03T23:47:45.2322682Z ##[group]Getting Git version info
+2026-12-03T23:47:45.2323801Z Working directory is 'D:\a\hugr-orchestra\hugr-orchestra'
+2026-12-03T23:47:45.2851532Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T23:47:46.2566564Z git version 2.56.1.windows.1
+2026-12-03T23:47:46.2609334Z ##[endgroup]
+2026-12-03T23:47:46.2622935Z Temporarily overriding HOME='D:\a\_temp\b708581a-9dac-4345-bcdd-0b90f8ddb450' before making global git config changes
+2026-12-03T23:47:46.2624966Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T23:47:46.2630390Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hugr-orchestra\hugr-orchestra
+2026-12-03T23:47:46.3709521Z Deleting the contents of 'D:\a\hugr-orchestra\hugr-orchestra'
+2026-12-03T23:47:46.3713168Z ##[group]Initializing the repository
+2026-12-03T23:47:46.3720602Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\hugr-orchestra\hugr-orchestra
+2026-12-03T23:47:46.5413267Z Initialized empty Git repository in D:/a/hugr-orchestra/hugr-orchestra/.git/
+2026-12-03T23:47:46.5481926Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T23:47:46.6320424Z ##[endgroup]
+2026-12-03T23:47:46.6321688Z ##[group]Disabling automatic garbage collection
+2026-12-03T23:47:46.6335337Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-03T23:47:46.6898801Z ##[endgroup]
+2026-12-03T23:47:46.6899139Z ##[group]Setting up auth
+2026-12-03T23:47:46.6908463Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T23:47:46.7287223Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T23:47:50.3517131Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T23:47:50.3913579Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T23:47:51.4607480Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T23:47:51.5013768Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T23:47:52.3668072Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-03T23:47:52.4058694Z ##[endgroup]
+2026-12-03T23:47:52.4059104Z ##[group]Fetching the repository
+2026-12-03T23:47:52.4067208Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:56.2206610Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T23:47:56.2207062Z  * branch              2343d319927cfc3f1ab6a00ef71d476e338f0736 -> FETCH_HEAD
+2026-12-03T23:47:56.2250723Z ##[endgroup]
+2026-12-03T23:47:56.2251183Z ##[group]Determining the checkout info
+2026-12-03T23:47:56.2252743Z ##[endgroup]
+2026-12-03T23:47:56.2260631Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T23:47:56.3350360Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-03T23:47:56.3740479Z ##[group]Checking out the ref
+2026-12-03T23:47:56.3741140Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:57.5413463Z Updating files:  39% (8018/20281)
+2026-12-03T23:47:57.5557325Z Updating files:  40% (8113/20281)
+2026-12-03T23:47:57.5693808Z Updating files:  41% (8316/20281)
+2026-12-03T23:47:57.5827373Z Updating files:  42% (8519/20281)
+2026-12-03T23:47:57.6023569Z Updating files:  43% (8721/20281)
+2026-12-03T23:47:57.6226051Z Updating files:  44% (8924/20281)
+2026-12-03T23:47:57.6414056Z Updating files:  45% (9127/20281)
+2026-12-03T23:47:57.6637099Z Updating files:  46% (9330/20281)
+2026-12-03T23:47:57.6821975Z Updating files:  47% (9533/20281)
+2026-12-03T23:47:57.7038317Z Updating files:  48% (9735/20281)
+2026-12-03T23:47:57.7245675Z Updating files:  49% (9938/20281)
+2026-12-03T23:47:57.7434662Z Updating files:  50% (10141/20281)
+2026-12-03T23:47:57.7614791Z Updating files:  51% (10344/20281)
+2026-12-03T23:47:57.7797972Z Updating files:  52% (10547/20281)
+2026-12-03T23:47:57.7991059Z Updating files:  53% (10749/20281)
+2026-12-03T23:47:57.8176394Z Updating files:  54% (10952/20281)
+2026-12-03T23:47:57.8373977Z Updating files:  55% (11155/20281)
+2026-12-03T23:47:57.8550336Z Updating files:  56% (11358/20281)
+2026-12-03T23:47:57.8750757Z Updating files:  57% (11561/20281)
+2026-12-03T23:47:57.8941407Z Updating files:  58% (11763/20281)
+2026-12-03T23:47:57.9123273Z Updating files:  59% (11966/20281)
+2026-12-03T23:47:57.9287662Z Updating files:  60% (12169/20281)
+2026-12-03T23:47:57.9512429Z Updating files:  61% (12372/20281)
+2026-12-03T23:47:57.9724081Z Updating files:  62% (12575/20281)
+2026-12-03T23:47:58.1113433Z Updating files:  63% (12778/20281)
+2026-12-03T23:47:58.1294502Z Updating files:  64% (12980/20281)
+2026-12-03T23:47:58.1557659Z Updating files:  65% (13183/20281)
+2026-12-03T23:47:58.1839753Z Updating files:  66% (13386/20281)
+2026-12-03T23:47:58.2040016Z Updating files:  67% (13589/20281)
+2026-12-03T23:47:58.2238023Z Updating files:  68% (13792/20281)
+2026-12-03T23:47:58.2465042Z Updating files:  69% (13994/20281)
+2026-12-03T23:47:58.2643444Z Updating files:  70% (14197/20281)
+2026-12-03T23:47:58.2831208Z Updating files:  71% (14400/20281)
+2026-12-03T23:47:58.3059711Z Updating files:  72% (14603/20281)
+2026-12-03T23:47:58.3245880Z Updating files:  73% (14806/20281)
+2026-12-03T23:47:58.3452939Z Updating files:  74% (15008/20281)
+2026-12-03T23:47:58.3616786Z Updating files:  75% (15211/20281)
+2026-12-03T23:47:58.3807746Z Updating files:  76% (15414/20281)
+2026-12-03T23:47:58.3996624Z Updating files:  77% (15617/20281)
+2026-12-03T23:47:58.4194136Z Updating files:  78% (15820/20281)
+2026-12-03T23:47:58.4416884Z Updating files:  79% (16022/20281)
+2026-12-03T23:47:58.4607841Z Updating files:  80% (16225/20281)
+2026-12-03T23:47:58.4810872Z Updating files:  81% (16428/20281)
+2026-12-03T23:47:58.5020761Z Updating files:  82% (16631/20281)
+2026-12-03T23:47:58.5259637Z Updating files:  83% (16834/20281)
+2026-12-03T23:47:58.5471959Z Updating files:  84% (17037/20281)
+2026-12-03T23:47:58.5479097Z Updating files:  85% (17239/20281)
+2026-12-03T23:47:58.5625417Z Updating files:  85% (17246/20281)
+2026-12-03T23:47:58.5792035Z Updating files:  86% (17442/20281)
+2026-12-03T23:47:58.5970194Z Updating files:  87% (17645/20281)
+2026-12-03T23:47:58.7147563Z Updating files:  88% (17848/20281)
+2026-12-03T23:47:58.7324639Z Updating files:  89% (18051/20281)
+2026-12-03T23:47:58.7549095Z Updating files:  90% (18253/20281)
+2026-12-03T23:47:58.7668560Z Updating files:  91% (18456/20281)
+2026-12-03T23:47:58.7797875Z Updating files:  92% (18659/20281)
+2026-12-03T23:47:58.7921971Z Updating files:  93% (18862/20281)
+2026-12-03T23:47:58.8044164Z Updating files:  94% (19065/20281)
+2026-12-03T23:47:58.8172444Z Updating files:  95% (19267/20281)
+2026-12-03T23:47:58.8382131Z Updating files:  96% (19470/20281)
+2026-12-03T23:47:58.8563873Z Updating files:  97% (19673/20281)
+2026-12-03T23:47:58.8746557Z Updating files:  98% (19876/20281)
+2026-12-03T23:47:58.9073848Z Updating files:  99% (20079/20281)
+2026-12-03T23:47:58.9074084Z Updating files: 100% (20281/20281)
+2026-12-03T23:47:58.9074288Z Updating files: 100% (20281/20281), done.
+2026-12-03T23:47:58.9437868Z Note: switching to '2343d319927cfc3f1ab6a00ef71d476e338f0736'.
+2026-12-03T23:47:58.9438182Z 
+2026-12-03T23:47:58.9438363Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T23:47:58.9438708Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T23:47:58.9439046Z state without impacting any branches by switching back to a branch.
+2026-12-03T23:47:58.9439249Z 
+2026-12-03T23:47:58.9439394Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T23:47:58.9439970Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T23:47:58.9440153Z 
+2026-12-03T23:47:58.9440246Z   git switch -c <new-branch-name>
+2026-12-03T23:47:58.9440371Z 
+2026-12-03T23:47:58.9440451Z Or undo this operation with:
+2026-12-03T23:47:58.9455900Z 
+2026-12-03T23:47:58.9455976Z   git switch -
+2026-12-03T23:47:58.9456068Z 
+2026-12-03T23:47:58.9456220Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T23:47:58.9456441Z 
+2026-12-03T23:47:58.9456620Z HEAD is now at 2343d319 fix(omni-qa): pin the Windows supervisor console before workloads
+2026-12-03T23:47:58.9731437Z ##[endgroup]
+2026-12-03T23:47:59.0444345Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T23:47:59.0775505Z 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:59.0819340Z ##[group]Removing auth
+2026-12-03T23:47:59.0827049Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T23:47:59.1177414Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T23:47:59.9724827Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T23:48:00.0056320Z http.https://github.com/.extraheader
+2026-12-03T23:48:00.0141695Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T23:48:00.0546510Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T23:48:00.9228180Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T23:48:00.9577171Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T23:48:01.7616094Z ##[endgroup]
+2026-12-03T23:48:01.7949816Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-03T23:48:01.7950125Z with:
+2026-12-03T23:48:01.7950261Z   node-version: 22.23.5
+2026-12-03T23:48:01.7950413Z   architecture: arm64
+2026-12-03T23:48:01.7950555Z   always-auth: false
+2026-12-03T23:48:01.7950703Z   check-latest: false
+2026-12-03T23:48:01.7952661Z   token: ***
+2026-12-03T23:48:01.7952787Z env:
+2026-12-03T23:48:01.7952958Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:01.7953192Z   HUGR_PROOF_ID: win32-arm64-msvc
+2026-12-03T23:48:01.7953364Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:48:01.7953531Z   HUGR_RUST_HOST: aarch64-pc-windows-msvc
+2026-12-03T23:48:01.7953718Z ##[endgroup]
+2026-12-03T23:48:01.9834519Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.5\arm64
+2026-12-03T23:48:01.9842902Z (node:9784) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T23:48:01.9843454Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T23:48:01.9846205Z ##[group]Environment details
+2026-12-03T23:48:16.0193939Z node: v22.23.5
+2026-12-03T23:48:16.0194140Z npm: 10.9.9
+2026-12-03T23:48:16.0194590Z yarn: 1.22.22
+2026-12-03T23:48:16.0194975Z ##[endgroup]
+2026-12-03T23:48:16.0440311Z ##[group]Run if ! command -v rustup >/dev/null; then
+2026-12-03T23:48:16.0440676Z [36;1mif ! command -v rustup >/dev/null; then[0m
+2026-12-03T23:48:16.0441221Z [36;1m  curl --fail --silent --show-error --location -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$HUGR_RUST_HOST/rustup-init.exe"[0m
+2026-12-03T23:48:16.0441821Z [36;1m  "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal[0m
+2026-12-03T23:48:16.0442362Z [36;1m  printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"[0m
+2026-12-03T23:48:16.0442595Z [36;1mfi[0m
+2026-12-03T23:48:16.0456024Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T23:48:16.0456315Z env:
+2026-12-03T23:48:16.0456498Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:16.0456734Z   HUGR_PROOF_ID: win32-arm64-msvc
+2026-12-03T23:48:16.0456909Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:48:16.0457133Z   HUGR_RUST_HOST: aarch64-pc-windows-msvc
+2026-12-03T23:48:16.0457333Z ##[endgroup]
+2026-12-03T23:48:16.5704485Z ##[group]Run test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+2026-12-03T23:48:16.5704844Z [36;1mtest "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"[0m
+2026-12-03T23:48:16.5705121Z [36;1mtest "$(node -p process.arch)" = "$HUGR_NATIVE_CPU"[0m
+2026-12-03T23:48:16.5705376Z [36;1mrustup set default-host "$HUGR_RUST_HOST"[0m
+2026-12-03T23:48:16.5705640Z [36;1mrustup toolchain install --no-self-update[0m
+2026-12-03T23:48:16.5705915Z [36;1mtest "$(rustc -vV | sed -n 's/^host: //p')" = "$HUGR_RUST_HOST"[0m
+2026-12-03T23:48:16.5706212Z [36;1mnode scripts/build-artifacts.mjs "$HUGR_PROOF_ID"[0m
+2026-12-03T23:48:16.5706479Z [36;1mcargo build --locked --release -p omni-fixture[0m
+2026-12-03T23:48:16.5706879Z [36;1mcargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"[0m
+2026-12-03T23:48:16.5722594Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T23:48:16.5722884Z env:
+2026-12-03T23:48:16.5723105Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:16.5723347Z   HUGR_PROOF_ID: win32-arm64-msvc
+2026-12-03T23:48:16.5723525Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:48:16.5723696Z   HUGR_RUST_HOST: aarch64-pc-windows-msvc
+2026-12-03T23:48:16.5723882Z ##[endgroup]
+2026-12-03T23:48:18.7237130Z info: syncing channel updates for 1.98.0-aarch64-pc-windows-msvc
+2026-12-03T23:48:19.9472933Z info: latest update on 2026-08-20 for version 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-03T23:48:19.9598930Z info: downloading 5 components
+2026-12-03T23:48:31.4160432Z info: the active toolchain `1.98.0-aarch64-pc-windows-msvc` has been installed
+2026-12-03T23:48:31.4161026Z info: it's active because: overridden by 'D:\a\hugr-orchestra\hugr-orchestra\native\omni\rust-toolchain.toml'
+2026-12-03T23:48:35.5408622Z source proof {"headSHA":"2343d319927cfc3f1ab6a00ef71d476e338f0736","treeHash":"47c2649dbde778b7bba2854ed526d5a124f318c1","omniTreeHash":"9b99ae6bef89adc609067cbae946ca40d9b30b47"}
+2026-12-03T23:48:35.5412025Z $ rustup toolchain install --no-self-update
+2026-12-03T23:48:35.5580385Z info: using existing install for 1.98.0-aarch64-pc-windows-msvc
+2026-12-03T23:48:35.5689173Z info: the active toolchain `1.98.0-aarch64-pc-windows-msvc` has been installed
+2026-12-03T23:48:35.5690212Z info: it's active because: overridden by 'D:\a\hugr-orchestra\hugr-orchestra\native\omni\rust-toolchain.toml'
+2026-12-03T23:48:35.5726964Z $ rustup target add aarch64-pc-windows-msvc
+2026-12-03T23:48:35.6262292Z info: component rust-std is up to date
+2026-12-03T23:48:35.6309854Z $ cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-pc-windows-msvc
+2026-12-03T23:48:37.2024151Z     Updating crates.io index
+2026-12-03T23:48:37.6775762Z  Downloading crates ...
+2026-12-03T23:48:37.8475254Z   Downloaded serde_derive v1.0.229
+2026-12-03T23:48:37.8928657Z   Downloaded slab v0.4.12
+2026-12-03T23:48:37.9138311Z   Downloaded napi-sys v3.4.0
+2026-12-03T23:48:37.9265168Z   Downloaded napi-build v2.6.0
+2026-12-03T23:48:37.9493965Z   Downloaded futures-sink v0.3.34
+2026-12-03T23:48:37.9567439Z   Downloaded windows-strings v0.5.1
+2026-12-03T23:48:37.9797967Z   Downloaded windows-link v0.2.1
+2026-12-03T23:48:37.9952915Z   Downloaded rustc-hash v2.1.3
+2026-12-03T23:48:38.0047111Z   Downloaded nohash-hasher v0.2.0
+2026-12-03T23:48:38.0226518Z   Downloaded windows-implement v0.60.2
+2026-12-03T23:48:38.0286562Z   Downloaded futures-core v0.3.34
+2026-12-03T23:48:38.0471537Z   Downloaded windows-result v0.4.1
+2026-12-03T23:48:38.0688165Z   Downloaded itoa v1.0.18
+2026-12-03T23:48:38.0878671Z   Downloaded napi-derive v3.6.10
+2026-12-03T23:48:38.1102446Z   Downloaded quote v1.0.47
+2026-12-03T23:48:38.1519777Z   Downloaded futures-io v0.3.34
+2026-12-03T23:48:38.1571211Z   Downloaded futures-macro v0.3.34
+2026-12-03T23:48:38.1751851Z   Downloaded windows-interface v0.59.3
+2026-12-03T23:48:38.1964345Z   Downloaded windows-threading v0.2.1
+2026-12-03T23:48:38.2027223Z   Downloaded windows-numerics v0.3.1
+2026-12-03T23:48:38.2223339Z   Downloaded windows-collections v0.3.2
+2026-12-03T23:48:38.2400945Z   Downloaded futures-task v0.3.34
+2026-12-03T23:48:38.2596663Z   Downloaded pin-project-lite v0.2.17
+2026-12-03T23:48:38.8834601Z   Downloaded convert_case v0.12.0
+2026-12-03T23:48:38.9380144Z   Downloaded socket2 v0.6.5
+2026-12-03T23:48:39.0053954Z   Downloaded windows-future v0.3.2
+2026-12-03T23:48:39.0619935Z   Downloaded zmij v1.0.23
+2026-12-03T23:48:39.3312489Z   Downloaded futures-executor v0.3.34
+2026-12-03T23:48:39.4315734Z   Downloaded napi-derive-backend v6.1.4
+2026-12-03T23:48:39.5221441Z   Downloaded semver v1.0.28
+2026-12-03T23:48:39.5502010Z   Downloaded unicode-ident v1.0.26
+2026-12-03T23:48:39.5805698Z   Downloaded windows-core v0.62.2
+2026-12-03T23:48:39.6128277Z   Downloaded ctor v1.0.13
+2026-12-03T23:48:39.6303001Z   Downloaded futures v0.3.34
+2026-12-03T23:48:39.6729926Z   Downloaded bitflags v2.13.2
+2026-12-03T23:48:39.7153504Z   Downloaded libloading v0.9.0
+2026-12-03T23:48:39.7434512Z   Downloaded serde_core v1.0.229
+2026-12-03T23:48:39.7916771Z   Downloaded futures-channel v0.3.34
+2026-12-03T23:48:39.8018769Z   Downloaded proc-macro2 v1.0.107
+2026-12-03T23:48:39.8313174Z   Downloaded bytes v1.12.1
+2026-12-03T23:48:39.8541845Z   Downloaded serde v1.0.229
+2026-12-03T23:48:39.8825423Z   Downloaded memchr v2.8.3
+2026-12-03T23:48:39.9205276Z   Downloaded unicode-segmentation v1.13.3
+2026-12-03T23:48:39.9408217Z   Downloaded mio v1.2.3
+2026-12-03T23:48:39.9860318Z   Downloaded ntapi v0.4.3
+2026-12-03T23:48:40.0144204Z   Downloaded serde_json v1.0.151
+2026-12-03T23:48:40.0683587Z   Downloaded tokio-util v0.7.19
+2026-12-03T23:48:40.1386138Z   Downloaded futures-util v0.3.34
+2026-12-03T23:48:40.2877377Z   Downloaded napi v3.14.0
+2026-12-03T23:48:40.3409758Z   Downloaded sysinfo v0.39.6
+2026-12-03T23:48:40.7470924Z   Downloaded syn v2.0.119
+2026-12-03T23:48:40.8937070Z   Downloaded syn v3.0.6
+2026-12-03T23:48:41.0244700Z   Downloaded libc v0.2.189
+2026-12-03T23:48:41.5543478Z   Downloaded tokio v1.53.1
+2026-12-03T23:48:45.0746019Z   Downloaded winapi v0.3.9
+2026-12-03T23:48:45.5629610Z   Downloaded windows-sys v0.61.2
+2026-12-03T23:48:46.9224214Z   Downloaded windows v0.62.2
+2026-12-03T23:48:48.3405047Z    Compiling proc-macro2 v1.0.107
+2026-12-03T23:48:48.3405853Z    Compiling quote v1.0.47
+2026-12-03T23:48:48.3406353Z    Compiling unicode-ident v1.0.26
+2026-12-03T23:48:48.3406574Z    Compiling windows-link v0.2.1
+2026-12-03T23:48:48.4019501Z    Compiling windows-strings v0.5.1
+2026-12-03T23:48:48.4375544Z    Compiling windows-result v0.4.1
+2026-12-03T23:48:48.6872957Z    Compiling memchr v2.8.3
+2026-12-03T23:48:48.8289008Z    Compiling pin-project-lite v0.2.17
+2026-12-03T23:48:48.8744690Z    Compiling futures-core v0.3.34
+2026-12-03T23:48:48.9592799Z    Compiling futures-sink v0.3.34
+2026-12-03T23:48:49.0120831Z    Compiling windows-sys v0.61.2
+2026-12-03T23:48:49.2973624Z    Compiling winapi v0.3.9
+2026-12-03T23:48:50.9516394Z    Compiling windows-threading v0.2.1
+2026-12-03T23:48:51.0275248Z    Compiling libc v0.2.189
+2026-12-03T23:48:54.3874941Z    Compiling napi-build v2.6.0
+2026-12-03T23:48:54.4406916Z    Compiling ntapi v0.4.3
+2026-12-03T23:48:54.6858526Z    Compiling futures-channel v0.3.34
+2026-12-03T23:48:54.8715505Z    Compiling futures-io v0.3.34
+2026-12-03T23:48:55.0074864Z    Compiling syn v2.0.119
+2026-12-03T23:48:55.0479865Z    Compiling syn v3.0.6
+2026-12-03T23:48:55.0606526Z    Compiling serde_core v1.0.229
+2026-12-03T23:48:55.2866929Z    Compiling slab v0.4.12
+2026-12-03T23:48:55.4383126Z    Compiling futures-task v0.3.34
+2026-12-03T23:48:55.6863309Z    Compiling socket2 v0.6.5
+2026-12-03T23:48:56.3954716Z    Compiling mio v1.2.3
+2026-12-03T23:48:56.6349185Z    Compiling zmij v1.0.23
+2026-12-03T23:48:56.8265091Z    Compiling bytes v1.12.1
+2026-12-03T23:48:57.5205268Z    Compiling napi-sys v3.4.0
+2026-12-03T23:48:57.6923040Z    Compiling unicode-segmentation v1.13.3
+2026-12-03T23:48:57.7875054Z    Compiling tokio v1.53.1
+2026-12-03T23:48:58.0381481Z    Compiling convert_case v0.12.0
+2026-12-03T23:48:58.1433654Z    Compiling futures-macro v0.3.34
+2026-12-03T23:48:58.8189734Z    Compiling windows-implement v0.60.2
+2026-12-03T23:48:59.1939239Z    Compiling windows-interface v0.59.3
+2026-12-03T23:48:59.3389706Z    Compiling futures-util v0.3.34
+2026-12-03T23:49:00.0886978Z    Compiling napi v3.14.0
+2026-12-03T23:49:00.2582938Z    Compiling windows-core v0.62.2
+2026-12-03T23:49:00.8506679Z    Compiling windows-future v0.3.2
+2026-12-03T23:49:01.2838353Z    Compiling windows-numerics v0.3.1
+2026-12-03T23:49:01.4323432Z    Compiling windows-collections v0.3.2
+2026-12-03T23:49:01.4491652Z    Compiling futures-executor v0.3.34
+2026-12-03T23:49:01.4726167Z    Compiling libloading v0.9.0
+2026-12-03T23:49:01.6620410Z    Compiling serde v1.0.229
+2026-12-03T23:49:01.8167715Z    Compiling windows v0.62.2
+2026-12-03T23:49:01.8571528Z    Compiling serde_json v1.0.151
+2026-12-03T23:49:01.8577602Z    Compiling omni-proto v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\omni-proto)
+2026-12-03T23:49:01.9931581Z    Compiling semver v1.0.28
+2026-12-03T23:49:02.2012128Z    Compiling napi-derive-backend v6.1.4
+2026-12-03T23:49:03.1337590Z    Compiling futures v0.3.34
+2026-12-03T23:49:03.1992465Z    Compiling tokio-util v0.7.19
+2026-12-03T23:49:03.9046180Z    Compiling serde_derive v1.0.229
+2026-12-03T23:49:04.1830967Z    Compiling hugr-omni-node v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\bindings\node)
+2026-12-03T23:49:04.3375053Z    Compiling ctor v1.0.13
+2026-12-03T23:49:04.5080410Z    Compiling rustc-hash v2.1.3
+2026-12-03T23:49:04.5780238Z    Compiling nohash-hasher v0.2.0
+2026-12-03T23:49:04.6364188Z    Compiling bitflags v2.13.2
+2026-12-03T23:49:04.8914071Z    Compiling itoa v1.0.18
+2026-12-03T23:49:06.6893562Z    Compiling napi-derive v3.6.10
+2026-12-03T23:49:07.2047270Z    Compiling omni-supervisor v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\omni-supervisor)
+2026-12-03T23:49:12.6076398Z    Compiling sysinfo v0.39.6
+2026-12-03T23:49:13.0063984Z    Compiling hugr-omni v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\hugr-omni)
+2026-12-03T23:49:14.3749071Z    Compiling omni-service v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\omni-service)
+2026-12-03T23:49:21.3973737Z     Finished `release` profile [optimized] target(s) in 44.27s
+2026-12-03T23:49:21.4350810Z CRT proof D:\a\hugr-orchestra\hugr-orchestra\native\omni\target\aarch64-pc-windows-msvc\release\hugr_omni_node.dll: ["kernel32.dll","api-ms-win-core-synch-l1-2-0.dll","pdh.dll","powrprof.dll","advapi32.dll","ntdll.dll","psapi.dll","shell32.dll","oleaut32.dll","bcryptprimitives.dll","KERNEL32.dll"]
+2026-12-03T23:49:21.4375526Z CRT proof D:\a\hugr-orchestra\hugr-orchestra\native\omni\target\aarch64-pc-windows-msvc\release\hugr-omni-supervisor.exe: ["kernel32.dll","api-ms-win-core-synch-l1-2-0.dll","ws2_32.dll","advapi32.dll","userenv.dll","api-ms-win-security-base-l1-2-2.dll","bcryptprimitives.dll","KERNEL32.dll","ntdll.dll","WS2_32.dll"]
+2026-12-03T23:49:21.4379612Z CRT proof D:\a\hugr-orchestra\hugr-orchestra\native\omni\target\aarch64-pc-windows-msvc\release\hugr-omni-service.exe: ["pdh.dll","kernel32.dll","powrprof.dll","advapi32.dll","ntdll.dll","psapi.dll","shell32.dll","oleaut32.dll","api-ms-win-core-synch-l1-2-0.dll","bcryptprimitives.dll","KERNEL32.dll"]
+2026-12-03T23:49:21.4534141Z built win32-arm64-msvc: D:\a\hugr-orchestra\hugr-orchestra\native\omni\dist\omni\win32-arm64-msvc\hugr_omni.node D:\a\hugr-orchestra\hugr-orchestra\native\omni\dist\omni\win32-arm64-msvc\hugr-omni-supervisor.exe D:\a\hugr-orchestra\hugr-orchestra\native\omni\dist\omni\win32-arm64-msvc\hugr-omni-service.exe
+2026-12-03T23:49:21.5841240Z    Compiling windows-link v0.2.1
+2026-12-03T23:49:21.6097186Z    Compiling windows-sys v0.61.2
+2026-12-03T23:49:22.1377038Z    Compiling omni-fixture v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\omni-fixture)
+2026-12-03T23:49:23.1790892Z     Finished `release` profile [optimized] target(s) in 1.64s
+2026-12-03T23:49:23.2762280Z  Downloading crates ...
+2026-12-03T23:49:23.3497603Z   Downloaded bytes v1.12.2
+2026-12-03T23:49:23.3718933Z   Downloaded tokio-macros v2.7.2
+2026-12-03T23:49:23.3779563Z   Downloaded itoa v1.0.19
+2026-12-03T23:49:23.3854190Z   Downloaded unicode-ident v1.0.27
+2026-12-03T23:49:23.4003319Z   Downloaded pin-project-lite v0.2.19
+2026-12-03T23:49:23.4557200Z   Downloaded tokio-util v0.7.20
+2026-12-03T23:49:23.5002434Z   Downloaded mio v1.2.5
+2026-12-03T23:49:23.5376230Z   Downloaded serde_json v1.0.154
+2026-12-03T23:49:23.5809992Z   Downloaded syn v3.0.10
+2026-12-03T23:49:23.6343015Z   Downloaded libc v0.2.191
+2026-12-03T23:49:23.8302088Z   Downloaded tokio v1.54.1
+2026-12-03T23:49:24.2155551Z    Compiling proc-macro2 v1.0.107
+2026-12-03T23:49:24.2155994Z    Compiling unicode-ident v1.0.27
+2026-12-03T23:49:24.2156195Z    Compiling quote v1.0.47
+2026-12-03T23:49:24.2156955Z    Compiling windows-result v0.4.1
+2026-12-03T23:49:24.2983322Z    Compiling windows-strings v0.5.1
+2026-12-03T23:49:24.5261604Z    Compiling windows-sys v0.61.2
+2026-12-03T23:49:24.5641329Z    Compiling winapi v0.3.9
+2026-12-03T23:49:24.8227340Z    Compiling windows-threading v0.2.1
+2026-12-03T23:49:24.9260285Z    Compiling ntapi v0.4.3
+2026-12-03T23:49:24.9675949Z    Compiling libc v0.2.191
+2026-12-03T23:49:25.2419629Z    Compiling serde_core v1.0.229
+2026-12-03T23:49:25.3413543Z    Compiling syn v2.0.119
+2026-12-03T23:49:25.3658691Z    Compiling syn v3.0.10
+2026-12-03T23:49:26.3519139Z    Compiling mio v1.2.5
+2026-12-03T23:49:26.4866173Z    Compiling socket2 v0.6.5
+2026-12-03T23:49:27.1394294Z    Compiling memchr v2.8.3
+2026-12-03T23:49:27.7543024Z    Compiling bytes v1.12.2
+2026-12-03T23:49:27.7863621Z    Compiling pin-project-lite v0.2.19
+2026-12-03T23:49:27.8443000Z    Compiling zmij v1.0.23
+2026-12-03T23:49:28.2656822Z    Compiling windows-implement v0.60.2
+2026-12-03T23:49:28.3612252Z    Compiling windows-interface v0.59.3
+2026-12-03T23:49:28.4760871Z    Compiling tokio-macros v2.7.2
+2026-12-03T23:49:28.9758624Z    Compiling windows-core v0.62.2
+2026-12-03T23:49:29.0739905Z    Compiling tokio v1.54.1
+2026-12-03T23:49:29.1191167Z    Compiling futures-sink v0.3.34
+2026-12-03T23:49:29.1817735Z    Compiling serde v1.0.229
+2026-12-03T23:49:29.4545786Z    Compiling windows-collections v0.3.2
+2026-12-03T23:49:29.6082954Z    Compiling windows-future v0.3.2
+2026-12-03T23:49:29.8186797Z    Compiling windows-numerics v0.3.1
+2026-12-03T23:49:29.9662216Z    Compiling futures-core v0.3.34
+2026-12-03T23:49:30.0593547Z    Compiling windows v0.62.2
+2026-12-03T23:49:30.1961604Z    Compiling serde_json v1.0.154
+2026-12-03T23:49:30.4616953Z    Compiling serde_derive v1.0.229
+2026-12-03T23:49:31.0635805Z    Compiling omni-proto v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\omni-proto)
+2026-12-03T23:49:31.7626347Z    Compiling itoa v1.0.19
+2026-12-03T23:49:32.8047704Z    Compiling tokio-util v0.7.20
+2026-12-03T23:49:40.6717587Z    Compiling sysinfo v0.39.6
+2026-12-03T23:49:41.2796480Z    Compiling hugr-omni v0.1.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\crates\hugr-omni)
+2026-12-03T23:49:45.2691761Z    Compiling omni-qa v0.0.0 (D:\a\hugr-orchestra\hugr-orchestra\native\omni\qa)
+2026-12-03T23:49:53.9175663Z     Finished `release` profile [optimized] target(s) in 30.66s
+2026-12-03T23:49:53.9464243Z ##[group]Run node scripts/k4-ci.mjs
+2026-12-03T23:49:53.9464491Z [36;1mnode scripts/k4-ci.mjs[0m
+2026-12-03T23:49:53.9473302Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T23:49:53.9473585Z env:
+2026-12-03T23:49:53.9473765Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:49:53.9474010Z   HUGR_PROOF_ID: win32-arm64-msvc
+2026-12-03T23:49:53.9474188Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:49:53.9474358Z   HUGR_RUST_HOST: aarch64-pc-windows-msvc
+2026-12-03T23:49:53.9474543Z ##[endgroup]
+2026-12-03T23:50:16.9056331Z OMNI_K4_RECEIPT={"schema":"hugr-omni-k4-ci-v1","status":"fail","started":"2026-12-03T23:49:54.095Z","scope":"win32-arm64-msvc release SDK using the staged npm supervisor/addon; existing QA K4 measurement only","target":"win32-arm64-msvc","criterion":{"ratio":1.25,"additionalUs":300,"operator":"OR","metrics":["pid_p50_us","rt_p50_us"]},"hosts":{"rust":"QA executable with the core statically linked; staged npm supervisor","node":"staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately"},"samplesPerArm":1000,"warmupPerArm":30,"runnerBoundMs":540000,"scheduling":{"sequential":true,"retries":0,"quietness":"CPU/load recorded; no numerical quiet-load threshold is defined by the existing K4 contract"},"github":{"repository":"gustavomhss/hugr-orchestra","runId":"47230431805","runAttempt":"1","job":"original-k4","sha":"bb220089924e17399cc90e442016684eb88e85d8"},"runs":[{"name":"rust","command":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe","args":["runner","K4","omni"],"elapsedMs":9400.959,"before":{"time":"2026-12-03T23:49:56.344Z","loadAverage":[0,0,0]},"after":{"time":"2026-12-03T23:50:05.746Z","loadAverage":[0,0,0]},"status":0,"signal":null,"stdoutFile":"rust.stdout.jsonl","stderrFile":"rust.stderr.log","records":[{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"omni","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0,"pid_p50_us":1870.9,"rt_p50_us":4608.6,"samples":1000},{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"std","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0,"pid_p50_us":1487.3,"rt_p50_us":4218.2,"samples":1000},{"kind":"end","workload":"","name":"","arm":"","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0}],"result":{"pass":false,"metrics":{"pid_p50_us":{"omniUs":1870.9,"stdUs":1487.3,"limitUs":1859.125,"additionalUs":383.60000000000014,"ratio":1.2579170308612924,"pass":false},"rt_p50_us":{"omniUs":4608.6,"stdUs":4218.2,"limitUs":5272.75,"additionalUs":390.40000000000055,"ratio":1.0925513252098054,"pass":true}}}},{"name":"node","command":"C:\\hostedtoolcache\\windows\\node\\22.23.5\\arm64\\node.exe","args":["D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs","K4","omni"],"elapsedMs":10768.6308,"before":{"time":"2026-12-03T23:50:05.747Z","loadAverage":[0,0,0]},"after":{"time":"2026-12-03T23:50:16.515Z","loadAverage":[0,0,0]},"status":0,"signal":null,"stdoutFile":"node.stdout.jsonl","stderrFile":"node.stderr.log","records":[{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"omni","pid_p50_us":2420.700000000579,"rt_p50_us":5195.600000000013,"samples":1000},{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"std","pid_p50_us":2179.1000000002896,"rt_p50_us":4949.4000000004235,"samples":1000},{"kind":"end"}],"result":{"pass":true,"metrics":{"pid_p50_us":{"omniUs":2420.700000000579,"stdUs":2179.1000000002896,"limitUs":2723.875000000362,"additionalUs":241.60000000028958,"ratio":1.1108714606949004,"pass":true},"rt_p50_us":{"omniUs":5195.600000000013,"stdUs":4949.4000000004235,"limitUs":6186.750000000529,"additionalUs":246.19999999958964,"ratio":1.0497434032407098,"pass":true}}}}],"source":{"head":"2343d319927cfc3f1ab6a00ef71d476e338f0736","tree":"47c2649dbde778b7bba2854ed526d5a124f318c1","omniTree":"9b99ae6bef89adc609067cbae946ca40d9b30b47","prefix":"native/omni"},"host":{"platform":"win32","arch":"arm64","kernel":"10.0.26200","availableCpus":4,"cpus":[{"model":"Cobalt 200","speedMHz":3197},{"model":"Cobalt 200","speedMHz":3199},{"model":"Cobalt 200","speedMHz":3199},{"model":"Cobalt 200","speedMHz":3199}],"node":"v22.23.5","napi":"10","rustc":"rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: aarch64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8"},"identityBefore":{"qa":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe","bytes":3208192,"sha256":"3a2203d539fdcff0e86777f3525bf2bafe1bb2996603e7b0cd2452c4dca321b9"},"fixture":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe","bytes":425984,"sha256":"11fe58ebd943f0e344ef2cdbc1dff8883aa3dbf09ee583db974017b2250a6bd0"},"node":{"path":"C:\\hostedtoolcache\\windows\\node\\22.23.5\\arm64\\node.exe","bytes":77186376,"sha256":"c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0"},"artifactProof":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\proof.json","bytes":1824,"sha256":"0ffcc7175563f2fd9312823d8f55fb881e5cb4710719d20087a72512a6812ffc"},"addon":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr_omni.node","bytes":2147840,"sha256":"361f48d572b1fa14bcc70e9fec85733382e41dd5011174a3c58c6772fe038a96"},"supervisor":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr-omni-supervisor.exe","bytes":690688,"sha256":"68fac48a5b9281f772942f848f1a1707d8d7cca2b5878fd75ba8c0fe14e0bab8"},"service":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr-omni-service.exe","bytes":346112,"sha256":"10ab89555cc0b4eae7307681fb605f077dcdd16f6abbea38276e377a8f7da187"},"scripts/k4-ci.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\k4-ci.mjs","bytes":14206,"sha256":"b914bdc488e81dc775744486d248c27beab9e657b5657036c0515a906d9dd3b1"},"qa/Cargo.toml":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.toml","bytes":848,"sha256":"e72b50dc4e6a2405567821269badfe8c595ba9f64c1a9b53bccbf1ab3179a950"},"qa/Cargo.lock":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.lock","bytes":10998,"sha256":"2132d961324a795c787388935289913ee84bb677ba7b76b94d6f3fb733ba814f"},"qa/src/rust/perf.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\perf.rs","bytes":8088,"sha256":"6c76f12c6b1bdfdb9aa40aac008258922d8a547e0ea497bf00c491a616b7cdff"},"qa/src/setup.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\setup.rs","bytes":5947,"sha256":"52a0eeeb28eac66405c8651418f191db5808709868e7abbbad7e1cfe6ae6e774"},"qa/src/record.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\record.rs","bytes":2623,"sha256":"94e4c87a3e064bd2164506b160429c9477c220095674cda04ef5e583904fb05f"},"qa/src/report/kpis.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\kpis.rs","bytes":8779,"sha256":"87e02685f741a3d42f3e9266998770b13a93ffb297748f1027f78471e451051f"},"qa/node/perf.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\perf.mjs","bytes":5441,"sha256":"b01fa9c96c654f56c71aea917f1064ffff7ad8284793cea8f21c4c4ad8c51b82"},"qa/node/qa.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs","bytes":1558,"sha256":"e679d8811373beccacda163991b42b77c18e246c1eb4aea21e213a8ced5e1f68"},"qa/node/runner.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.mjs","bytes":9433,"sha256":"c2dfb47508bc9bdd2128a07ac2c25f69ca6a79be3dd90d3ae0e63c8980054b5e"},"bindings/node/index.js":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\bindings\\node\\index.js","bytes":20363,"sha256":"db7aed235daeafb28e7ba8e8ebe13271e7ebdcf1b51eb4b4a08deeee44906f5c"}},"artifact":{"id":"win32-arm64-msvc","source":{"headSHA":"2343d319927cfc3f1ab6a00ef71d476e338f0736","treeHash":"47c2649dbde778b7bba2854ed526d5a124f318c1","omniTreeHash":"9b99ae6bef89adc609067cbae946ca40d9b30b47"},"host":{"os":"win32","cpu":"arm64"},"binaries":{"addon":{"format":"pe","cpu":"arm64"},"supervisor":{"format":"pe","cpu":"arm64"},"service":{"format":"pe","cpu":"arm64"}},"checks":{"crtImports":{"addon":["kernel32.dll","api-ms-win-core-synch-l1-2-0.dll","pdh.dll","powrprof.dll","advapi32.dll","ntdll.dll","psapi.dll","shell32.dll","oleaut32.dll","bcryptprimitives.dll","KERNEL32.dll"],"supervisor":["kernel32.dll","api-ms-win-core-synch-l1-2-0.dll","ws2_32.dll","advapi32.dll","userenv.dll","api-ms-win-security-base-l1-2-2.dll","bcryptprimitives.dll","KERNEL32.dll","ntdll.dll","WS2_32.dll"],"service":["pdh.dll","kernel32.dll","powrprof.dll","advapi32.dll","ntdll.dll","psapi.dll","shell32.dll","oleaut32.dll","api-ms-win-core-synch-l1-2-0.dll","bcryptprimitives.dll","KERNEL32.dll"]}},"sha256":{"hugr_omni.node":"361f48d572b1fa14bcc70e9fec85733382e41dd5011174a3c58c6772fe038a96","hugr-omni-supervisor.exe":"68fac48a5b9281f772942f848f1a1707d8d7cca2b5878fd75ba8c0fe14e0bab8","hugr-omni-service.exe":"10ab89555cc0b4eae7307681fb605f077dcdd16f6abbea38276e377a8f7da187"},"deno":"required clean-install proof"},"runnerEnvironment":{"HUGR_OMNI_SUPERVISOR":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr-omni-supervisor.exe","HUGR_OMNI_ADDON":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr_omni.node","HUGR_QA_ROOT":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni","HUGR_QA_FIXTURE":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe","HUGR_QA_CACHE":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\k4-ci\\cache","HUGR_QA_MODE":"full","HUGR_QA_RUN":"k4-da813b655e9c4c84c36297cb24467c90","HUGR_QA_INJECT_ORPHAN":"0","HUGR_QA_TASK_ENV":"{}","HUGR_QA_SIZES":"{\"samples\":1000,\"k4Warm\":30}","HUGR_QA_BOUND_MS":"540000"},"identityAfter":{"qa":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe","bytes":3208192,"sha256":"3a2203d539fdcff0e86777f3525bf2bafe1bb2996603e7b0cd2452c4dca321b9"},"fixture":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe","bytes":425984,"sha256":"11fe58ebd943f0e344ef2cdbc1dff8883aa3dbf09ee583db974017b2250a6bd0"},"node":{"path":"C:\\hostedtoolcache\\windows\\node\\22.23.5\\arm64\\node.exe","bytes":77186376,"sha256":"c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0"},"artifactProof":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\proof.json","bytes":1824,"sha256":"0ffcc7175563f2fd9312823d8f55fb881e5cb4710719d20087a72512a6812ffc"},"addon":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr_omni.node","bytes":2147840,"sha256":"361f48d572b1fa14bcc70e9fec85733382e41dd5011174a3c58c6772fe038a96"},"supervisor":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr-omni-supervisor.exe","bytes":690688,"sha256":"68fac48a5b9281f772942f848f1a1707d8d7cca2b5878fd75ba8c0fe14e0bab8"},"service":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-arm64-msvc\\hugr-omni-service.exe","bytes":346112,"sha256":"10ab89555cc0b4eae7307681fb605f077dcdd16f6abbea38276e377a8f7da187"},"scripts/k4-ci.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\k4-ci.mjs","bytes":14206,"sha256":"b914bdc488e81dc775744486d248c27beab9e657b5657036c0515a906d9dd3b1"},"qa/Cargo.toml":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.toml","bytes":848,"sha256":"e72b50dc4e6a2405567821269badfe8c595ba9f64c1a9b53bccbf1ab3179a950"},"qa/Cargo.lock":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.lock","bytes":10998,"sha256":"2132d961324a795c787388935289913ee84bb677ba7b76b94d6f3fb733ba814f"},"qa/src/rust/perf.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\perf.rs","bytes":8088,"sha256":"6c76f12c6b1bdfdb9aa40aac008258922d8a547e0ea497bf00c491a616b7cdff"},"qa/src/setup.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\setup.rs","bytes":5947,"sha256":"52a0eeeb28eac66405c8651418f191db5808709868e7abbbad7e1cfe6ae6e774"},"qa/src/record.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\record.rs","bytes":2623,"sha256":"94e4c87a3e064bd2164506b160429c9477c220095674cda04ef5e583904fb05f"},"qa/src/report/kpis.rs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\kpis.rs","bytes":8779,"sha256":"87e02685f741a3d42f3e9266998770b13a93ffb297748f1027f78471e451051f"},"qa/node/perf.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\perf.mjs","bytes":5441,"sha256":"b01fa9c96c654f56c71aea917f1064ffff7ad8284793cea8f21c4c4ad8c51b82"},"qa/node/qa.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs","bytes":1558,"sha256":"e679d8811373beccacda163991b42b77c18e246c1eb4aea21e213a8ced5e1f68"},"qa/node/runner.mjs":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.mjs","bytes":9433,"sha256":"c2dfb47508bc9bdd2128a07ac2c25f69ca6a79be3dd90d3ae0e63c8980054b5e"},"bindings/node/index.js":{"path":"D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\bindings\\node\\index.js","bytes":20363,"sha256":"db7aed235daeafb28e7ba8e8ebe13271e7ebdcf1b51eb4b4a08deeee44906f5c"}},"finished":"2026-12-03T23:50:16.885Z"}
+2026-12-03T23:50:16.9167962Z ##[error]Process completed with exit code 1.
+2026-12-03T23:50:16.9327972Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T23:50:16.9328281Z with:
+2026-12-03T23:50:16.9328542Z   name: omni-original-k4-win32-arm64-msvc-2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:50:16.9329057Z   path: native/omni/dist/omni/win32-arm64-msvc/proof.json
+native/omni/qa/out/k4-ci/
+
+2026-12-03T23:50:16.9329363Z   if-no-files-found: warn
+2026-12-03T23:50:16.9329520Z   retention-days: 30
+2026-12-03T23:50:16.9329685Z   compression-level: 6
+2026-12-03T23:50:16.9329828Z   overwrite: false
+2026-12-03T23:50:16.9329971Z   include-hidden-files: false
+2026-12-03T23:50:16.9330124Z env:
+2026-12-03T23:50:16.9330288Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:50:16.9330514Z   HUGR_PROOF_ID: win32-arm64-msvc
+2026-12-03T23:50:16.9330683Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:50:16.9330845Z   HUGR_RUST_HOST: aarch64-pc-windows-msvc
+2026-12-03T23:50:16.9331028Z ##[endgroup]
+2026-12-03T23:50:17.1231874Z (node:936) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T23:50:17.1232462Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T23:50:17.1331770Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T23:50:17.1333113Z The least common ancestor is D:\a\hugr-orchestra\hugr-orchestra\native\omni. This will be the root directory of the artifact
+2026-12-03T23:50:17.1333620Z With the provided path, there will be 6 files uploaded
+2026-12-03T23:50:17.1336675Z Artifact name is valid!
+2026-12-03T23:50:17.1337343Z Root directory input is valid!
+2026-12-03T23:50:17.4812977Z Beginning upload of artifact content to blob storage
+2026-12-03T23:50:17.5010882Z (node:936) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T23:50:17.7243995Z Uploaded bytes 5426
+2026-12-03T23:50:17.7890025Z Finished uploading artifact content to blob storage!
+2026-12-03T23:50:17.7891822Z SHA256 digest of uploaded artifact zip is e035681ab6947eae19b91d3c69a1c74b6d99065bb335ed0599e918adc8d1a3ac
+2026-12-03T23:50:17.7892661Z Finalizing artifact upload
+2026-12-03T23:50:18.1707644Z Artifact omni-original-k4-win32-arm64-msvc-2343d319927cfc3f1ab6a00ef71d476e338f0736.zip successfully finalized. Artifact ID 15786053048
+2026-12-03T23:50:18.1709047Z Artifact omni-original-k4-win32-arm64-msvc-2343d319927cfc3f1ab6a00ef71d476e338f0736 has been successfully uploaded! Final size is 5426 bytes. Artifact ID is 15786053048
+2026-12-03T23:50:18.1715055Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47230431805/artifacts/15786053048
+2026-12-03T23:50:18.2030461Z Post job cleanup.
+2026-12-03T23:50:18.3682961Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T23:50:18.4021283Z git version 2.56.1.windows.1
+2026-12-03T23:50:18.4078393Z Temporarily overriding HOME='D:\a\_temp\0702cc6b-0f30-4470-870a-727d11766f8d' before making global git config changes
+2026-12-03T23:50:18.4078988Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T23:50:18.4085730Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hugr-orchestra\hugr-orchestra
+2026-12-03T23:50:18.4466025Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T23:50:18.4833585Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T23:50:19.3140834Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T23:50:19.3515964Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T23:50:20.1988395Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T23:50:20.2371418Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T23:50:21.0736842Z Cleaning up orphan processes
+2026-12-03T23:50:21.0912760Z Terminate orphan process: pid (7520) (vctip)
+2026-12-03T23:50:21.0960640Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

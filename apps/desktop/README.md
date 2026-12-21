@@ -54,7 +54,8 @@ database into V2 once.
 
 | Value | Server |
 | --- | --- |
-| unset or `owned` | the desktop-owned `orchestra serve` child (default) |
+| unset | owned first, with verified same-database CLI recovery on packaged macOS after `owner-live` |
+| `owned` | require the desktop-owned `orchestra serve` child |
 | `shared` | the shared background daemon managed through the CLI |
 
 ## Persistent data

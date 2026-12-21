@@ -1,0 +1,908 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/atlas_genesis_route",
+  "recordedAt": "2026-12-02T04:46:42.737009+00:00",
+  "status": "PASS_DOCUMENTARY_CONSOLIDATION_STATIC_ONLY",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "publicationScope": "Uncommitted documentary candidate reviewed by bytes; this review does not publish or replace any executed source/snapshot.",
+  "counts": {
+    "workPackages": 22,
+    "protectedWpFields": 521,
+    "appendOnlyArrays": 46,
+    "journeyMappingsExact": 22,
+    "gateDefinitionMappingsExact": 22,
+    "existingHistoricalFields": 61,
+    "previousLatest": 45,
+    "draftHistoricalSubtreesExact": 261,
+    "continuationFrozenFields": 11,
+    "campaignFrozenFields": 9,
+    "preservedR24Records": 47,
+    "terminalTargets": 114,
+    "normalObjectsVerified": 42,
+    "activeDocumentHashesMatched": 8
+  },
+  "historicalPreservation": "Original C59 previousLatest/r1Checkpoint/historical payloads, all appended R24 checkpoint payloads, contract/BASE/DoD/criteria/journeys/gate definitions remain unchanged. Existing arrays retain their original prefixes.",
+  "terminalTargets": [
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "pointer": "/currentHostedEvidence/wholeCheckout",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "pointer": "/currentHostedEvidence/wholeCheckoutStatus",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "pointer": "/currentHostedEvidence/wholeCheckoutRecordState",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/verification/normalPerformance",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/verification/normalPerformanceStatus",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/0/verification/normalPerformance",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/0/verification/normalPerformanceStatus",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/0/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/1/verification/normalPerformance",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/1/verification/normalPerformanceStatus",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/1/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/workPackages/0/verification/normalPerformance",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/workPackages/0/verification/normalPerformanceStatus",
+      "kind": "normal-result-link-or-status",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/workPackages/0/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/0/validation/currentTechnicalAcceptance/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/0/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/1/validation/currentTechnicalAcceptance/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/1/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/2/validation/currentTechnicalAcceptance/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/2/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/2/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/2/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/3/validation/currentTechnicalAcceptance/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/3/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/3/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/3/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/4/validation/currentTechnicalAcceptance/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/4/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/4/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/workPackages/4/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/0/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/1/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/2/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/2/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/2/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/3/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/3/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/3/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/4/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/4/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/4/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/5/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/5/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/workPackages/5/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/0/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/0/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/0/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/1/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/1/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/1/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/2/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/2/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/2/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/2/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/3/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/3/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/3/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/3/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/4/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/4/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/4/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/4/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/5/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/5/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/5/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/5/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/6/validation/normalPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/6/technicalAcceptance/currentPerformance",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/6/technicalAcceptance/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/workPackages/6/technicalAcceptance/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/latestTechnicalCheckpoint/finalQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "pointer": "/latestTechnicalCheckpoint/wholeCheckout",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/campaign-status.json",
+      "pointer": "/remainingWork/0",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/campaign-status.json",
+      "pointer": "/currentQualification",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/campaign-status.json",
+      "pointer": "/currentQualificationState",
+      "kind": "fill-final-record-and-publication-state",
+      "resolved": true
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/campaign-status.json",
+      "pointer": "/currentNormalBenchmark",
+      "kind": "replace-current-normal-record-or-summary-with-reviewed-terminal",
+      "resolved": true
+    }
+  ],
+  "currentOutcome": {
+    "scopedTypes": "One fresh complete E2E wrapper PASS, two filtered; unchanged non-E2E scopes compose with the executed R25 evidence.",
+    "scopedUI": "One focal inspector case PASS, four reviewed PNGs and 137 derived source tuples; no new full UI or migration matrix.",
+    "normal": {
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+      "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+      "runId": 46808206719,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+      "status": "FINAL_BLOCKED_PREPARATION_ENOBUFS",
+      "qualification": "NOT_CERTIFIED",
+      "runConclusion": "failure",
+      "plannedSamples": 306,
+      "attemptedSamples": 0,
+      "observedSamples": 0,
+      "failedSamples": 0,
+      "notAttemptedSamples": 306,
+      "completedSampleRepeats": 0,
+      "formalSummary": {
+        "passed": 0,
+        "failed": 1,
+        "didNotRun": 2,
+        "flaky": 0,
+        "retries": 0
+      },
+      "p95": null,
+      "terminalReviewCompleted": true,
+      "recordState": "TERMINAL_REVIEWED",
+      "workflowCleanup": "success",
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "limit": "The native snapshot completed, but git ls-files -z exceeded the preparatory pipe capture capacity before READY. No Atlas page, browser-clock sample or measurement bitmap was collected. The standalone native receipt proves cleanup; the final benchmark receipt only embeds receiptPath because setup rejected. No performance target or human acceptance is certified.",
+      "record": "r25c-performance-terminal-independent-review.json",
+      "rootReview": "r25c-performance-root-review.json",
+      "binding": "r25c-performance-binding.json",
+      "rawEvidence": "r25c-performance-evidence-index.json"
+    },
+    "RES06": "Only documentary consolidation closes in the containing publication; no runtime gate is promoted.",
+    "C05": {
+      "C05": "NOT_VERIFIABLE",
+      "currentRunFindabilityObservation": "NOT_EMITTED_BEFORE_SETUP_FAILURE",
+      "humanParticipants": 0,
+      "requiredParticipants": 5,
+      "sourceDiscovery": "mac-store-source-search.json",
+      "repeatDiscoveryUploadRequired": false
+    },
+    "globalAcceptance": "NOT_GRANTED",
+    "destinationMerge": "NOT_PERFORMED_NOT_AUTHORIZED",
+    "deploy": false
+  },
+  "documentInventory": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "bytes": 118945,
+      "sha256": "04c23db1be3afb9011f889f365517e24fa30821e9ebb86e7dffe9c908bd1b9d8"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "bytes": 52577,
+      "sha256": "595982813af5c1660a99837485c0f2ae71405cf9016faffacb78685986755987"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "bytes": 87146,
+      "sha256": "e98541e1b9e31c907b45f210bd5076c60eddab9780ac43e5c2bc257b0ecd56f1"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/work-packages/impact.json",
+      "bytes": 58575,
+      "sha256": "04e04876000a9a41c40b9f746f7a13ebc10234d70543b7cdda3a986f7ac756c1"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/work-packages/integration.json",
+      "bytes": 315624,
+      "sha256": "bc90aad563a883ad4db02254ff8bbc4ad3c29f7f2307ae4b888ac5e36a5b35f0"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "bytes": 207287,
+      "sha256": "05aa50371957c7b34b6e4a57013dab860d8dfc2bf53217487102cc08b81b79cc"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/work-packages/product.json",
+      "bytes": 361279,
+      "sha256": "495512ee64581432b34fdf6a7862500d0b7be05434748490b5e98e726d62148c"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/campaign-status.json",
+      "bytes": 45858,
+      "sha256": "ba4eb2373ff4206fdb0439a6942a4e605383a70a8cd643b16610dce9446077ec"
+    }
+  ],
+  "additionalRecords": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/evidence/r25c-final-qualification.json",
+      "bytes": 7832,
+      "sha256": "8b91b5951e214c6dd909fc6e5610e41e8aecb163fe2221b9e4c99651e0490176"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/evidence/r25c-document-consolidation-review.json",
+      "bytes": 3167,
+      "sha256": "bb832431f1d95f18114dfebd0e38baa1dbdfad27bea228553f1922891b866f3d"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/docs/specs/atlas-2/execution/evidence/r25c-source-composition-review.json",
+      "bytes": 23481,
+      "sha256": "fc8e4b84cce18fe3123b3eb78bd3807ca57208da06a0795af153d12de9071f0d"
+    }
+  ],
+  "frozenFiles": [
+    {
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "bytes": 71304,
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "bytes": 15497,
+      "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "bytes": 37882,
+      "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/README.md",
+      "bytes": 2085,
+      "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "bytes": 23900,
+      "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/BASE.md",
+      "bytes": 51144,
+      "sha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/base-status.json",
+      "bytes": 60946,
+      "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+      "matchesC59AndFrozenOrigin": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "matchesC59AndFrozenOrigin": true
+    }
+  ],
+  "linkReview": {
+    "status": "PASS_LINKS_AND_SOURCE_SCOPE",
+    "counts": {
+      "activeIntroducedReferences": 894,
+      "activeDistinctTargets": 17,
+      "activeFragments": 19,
+      "transitiveReferences": 52,
+      "indexedArtifactPaths": 24,
+      "errors": 0,
+      "literalSnapshotDeltaEntriesExcluded": 2
+    },
+    "receiptSha256": "e2de7efa0f758dad2f3c3ad96a6650c570554e69201edad8c4d7d01988c33f63",
+    "cutoffLimit": "Link checks were completed before the final no-Atlas-page wording precision. That change does not add or alter a reference. Final active document hashes are those in this receipt; the peer receipt is a prior link-only cutoff, not identical final file hashes."
+  },
+  "initialCorrections": "Root resolved the eight remaining terminal link/status targets, active draft qualifiers/prose and two conflicting final residue dispositions. The immutable composition proof retains its preterminal cutoff.",
+  "limits": [
+    "0/306 observed normal samples is preparation failure, not a performance pass. All p95 remain null.",
+    "The terminal trace contains browser launch but no Atlas page or measured browser interaction; copied original receipts are unchanged.",
+    "Seven residues and twelve journey definitions retain scoped/historical composition, not a freshly executed full matrix.",
+    "No test, product, build, typecheck, CI dispatch, repository edit, staging, commit or publication performed by this audit."
+  ],
+  "errors": [],
+  "actions": {
+    "repositoryEdited": false,
+    "draftsEdited": false,
+    "testsOrProductExecuted": false,
+    "CIDispatched": false,
+    "published": false
+  },
+  "finalWordingPrecision": {
+    "text": "No Atlas page, browser-clock sample or measurement bitmap was collected.",
+    "scope": "Clarifies that browser launch exists in trace; no Atlas page or measurement was reached.",
+    "metadataChangesSinceFirstPass": []
+  }
+}

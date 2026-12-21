@@ -10,9 +10,6 @@ import type { LeanDashboard } from "@orchestra/schema/lean-dashboard"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { prepareDistribution, verifyDistribution } from "../../../apps/cli/script/distribution-payload"
-import { prepareNpmDistribution } from "../../../apps/cli/script/distribution-npm"
-import { requireDistributionHost } from "../../../apps/cli/test/fixture/distribution-host"
 
 // The V2 CLI product end to end: apps/cli/script/build.ts builds the real binary, `serve` runs it with a password, a
 // loopback provider drives the npm-installed CLI through its native Bash process capture and Lean projection.
@@ -28,7 +25,6 @@ if (process.env.LEAN_NATIVE_PRODUCT_URL === undefined) {
   test("production V2 CLI Lean persistence reaches the dashboard route and real Solid consumers", async () => {
     expectSpawn(import.meta.path)
     if (!process.env.CI && !process.env.GITHUB_RUN_ID) throw new Error("Package builds require CI")
-    requireDistributionHost()
     if (!Bun.which("go")) throw new Error("The Lean native proof needs a Go toolchain")
     await Effect.runPromise(Effect.scoped(proof()).pipe(Effect.provide(LayerNode.compile(AppProcess.node))))
   }, 900_000)
@@ -41,12 +37,12 @@ function proof() {
     const app = yield* AppProcess.Service
     const run = (command: string, args: string[], cwd: string, env: Record<string, string>) =>
       app.run(ChildProcess.make(command, args, { cwd, env, extendEnv: false }), { timeout: 600_000 })
+    const hostEnv = { ...(process.env as Record<string, string>), ORCHESTRA_CHANNEL: "dev" }
+    const distribution = (args: string[]) =>
+      run(process.execPath, ["test/fixture/lean-native-distribution.ts", ...args], cli, hostEnv)
 
     // 1. Build the shipped CLI for this host, without the install step or the compile evidence.
-    const built = yield* run(process.execPath, ["script/build.ts", "--single", "--skip-install", "--no-compile-evidence"], cli, {
-      ...(process.env as Record<string, string>),
-      ORCHESTRA_CHANNEL: "dev",
-    })
+    const built = yield* run(process.execPath, ["script/build.ts", "--single", "--skip-install", "--no-compile-evidence"], cli, hostEnv)
     expect(built.exitCode, built.stdout.toString() + built.stderr.toString()).toBe(0)
     const targets = (yield* Effect.promise(() => Array.fromAsync(new Bun.Glob("cli-*").scan({ cwd: path.join(cli, "dist"), onlyFiles: false }))))
     expect(targets).toHaveLength(1)
@@ -125,13 +121,10 @@ function proof() {
     const goWarmup = yield* run("go", ["test", "-v", "."], project, env)
     expect(goWarmup.exitCode, goWarmup.stdout.toString() + goWarmup.stderr.toString()).toBe(0)
 
-    const payload = path.join(scratch, "payload")
     const npm = path.join(scratch, "npm")
     const { version } = yield* Effect.promise(() => Bun.file(path.join(dist, targets[0]!, "package.json")).json())
-    yield* Effect.promise(async () => {
-      await prepareDistribution({ dist, out: payload, target, version })
-      await prepareNpmDistribution({ payloads: [payload], out: npm })
-    })
+    const prepared = yield* distribution(["prepare", dist, target, version, scratch])
+    expect(prepared.exitCode, prepared.stdout.toString() + prepared.stderr.toString()).toBe(0)
     const pack = (name: string) => run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], path.join(npm, name), env)
     const packages = yield* Effect.all([pack("cli"), pack(targets[0]!)], { concurrency: 2 })
     const tarballs = packages.map((packed) => {
@@ -143,10 +136,9 @@ function proof() {
     expect(install.exitCode, install.stdout.toString() + install.stderr.toString()).toBe(0)
     const modules = path.join(scratch, "install/node_modules")
     const installedPlatform = path.join(modules, "@humanguardrail", targets[0]!)
-    yield* Effect.promise(async () => {
-      await verifyDistribution(installedPlatform, { version, target })
-      await verifyInstalledLean(path.join(installedPlatform, "bin"))
-    })
+    const verified = yield* distribution(["verify", installedPlatform, target, version])
+    expect(verified.exitCode, verified.stdout.toString() + verified.stderr.toString()).toBe(0)
+    yield* Effect.promise(() => verifyInstalledLean(path.join(installedPlatform, "bin")))
     console.log(`Installed native CLI payload verified for ${target}`)
     const launcher = path.join(modules, native ? ".bin/orchestra" : "@humanguardrail/cli/bin/orchestra.cjs")
     const serve = ["serve", "--port", "0", "--hostname", "127.0.0.1"]

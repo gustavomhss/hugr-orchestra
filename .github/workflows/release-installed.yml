@@ -1,0 +1,407 @@
+name: release-installed
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: Frozen stable version, type: string, required: true }
+      cli_run: { description: Successful release-cli run, type: string, required: true }
+      desktop_run: { description: Successful release-desktop run, type: string, required: true }
+      live_provider:
+        description: Authorize one OpenRouter free-model task from the packaged Linux CLI
+        type: boolean
+        default: false
+
+      live_mcp:
+        description: Check the public OpenAI documentation MCP catalog with the packaged Linux CLI
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: release-installed-${{ github.sha }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  ORCHESTRA_RELEASE_SOURCE: ${{ github.sha }}
+  ORCHESTRA_RELEASE_VERSION: ${{ inputs.version }}
+  ORCHESTRA_RELEASE_RUN: ${{ inputs.desktop_run }}
+  CLI_RUN: ${{ inputs.cli_run }}
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tree: ${{ steps.verify.outputs.tree }}
+      attempt: ${{ steps.verify.outputs.desktop_attempt }}
+      cli_attempt: ${{ steps.verify.outputs.cli_attempt }}
+    steps:
+      - name: Require the reviewed release commit and original successful producers
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ORCHESTRA_RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF" == "refs/heads/release-$ORCHESTRA_RELEASE_VERSION" ]]
+          api="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$api/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api "$api/compare/$GITHUB_SHA...dev" | jq -e '.status == "identical" or .status == "ahead"' >/dev/null
+          tree=$(gh api "$api/git/commits/$GITHUB_SHA" --jq .tree.sha)
+          [[ "$tree" =~ ^[0-9a-f]{40}$ ]]
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          for producer in cli desktop; do
+            id=$CLI_RUN
+            if [[ "$producer" == desktop ]]; then id=$ORCHESTRA_RELEASE_RUN; fi
+            [[ "$id" =~ ^[1-9][0-9]*$ ]]
+            attempt=$(gh api "$api/actions/runs/$id" | jq -er \
+              --arg repo "$GITHUB_REPOSITORY" --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
+              --arg path ".github/workflows/release-$producer.yml" '
+              select(.head_repository.full_name == $repo and .head_branch == $branch and .head_sha == $sha and
+                .path == $path and .event == "workflow_dispatch" and .status == "completed" and .conclusion == "success")
+              | .run_attempt')
+            # A partial rerun can leave artifacts from different attempts under the same run ID.
+            test "$attempt" = 1
+            echo "${producer}_attempt=$attempt" >> "$GITHUB_OUTPUT"
+          done
+          gh api "$api/actions/runs/$ORCHESTRA_RELEASE_RUN/jobs?per_page=100" | jq -e '
+            [.jobs[] | select(.conclusion == "success") | select(any(.steps[];
+              .name == "Verify the macOS signature, Gatekeeper assessment and notarization" and .conclusion == "success"))
+              | .name] | sort == ["build (mac-arm64)", "build (mac-x64)"]' >/dev/null
+
+  desktop:
+    needs: candidate
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: macos-15, os: mac, arch: arm64 }
+          - { host: macos-15-intel, os: mac, arch: x64 }
+          - { host: windows-2022, os: win, arch: x64 }
+          - { host: windows-11-arm, os: win, arch: arm64 }
+    env:
+      ORCHESTRA_RELEASE_TREE: ${{ needs.candidate.outputs.tree }}
+      ORCHESTRA_RELEASE_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+      ORCHESTRA_RELEASE_ARCH: ${{ matrix.arch }}
+    steps:
+      - name: Preserve source bytes on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: desktop-${{ matrix.os }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - name: Allocate isolated paths
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync } from "node:fs"
+          import { resolve } from "node:path"
+          const temp = process.env.RUNNER_TEMP
+          const paths = {
+            ORCHESTRA_DELIVERY_EVIDENCE: resolve(temp, "evidence"),
+            ORCHESTRA_DELIVERY_PROFILE: resolve(temp, "profile"),
+            ORCHESTRA_RELEASE_PACKAGE_DIR: resolve(temp, "installer"),
+            ORCHESTRA_RELEASE_FEED_DIR: resolve(temp, "feed"),
+            ATLAS_DELIVERY_NATIVE_OBSERVER: resolve(temp, "observer"),
+            DRIVER: resolve("apps/desktop/test/atlas-delivery", `installed-release-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}.node.mjs`),
+          }
+          mkdirSync(paths.ORCHESTRA_DELIVERY_EVIDENCE)
+          for (const [name, path] of Object.entries(paths)) appendFileSync(process.env.GITHUB_ENV, name + "=" + path + "\n")
+          NODE
+      - name: Compile native window observer
+        if: runner.os == 'macOS'
+        run: xcrun clang -O2 -framework AppKit apps/desktop/test/atlas-delivery/launch.macos.m -o "$ATLAS_DELIVERY_NATIVE_OBSERVER"
+      - name: Install the verified native artifact
+        run: bun apps/desktop/test/installed-release/prepare.ts
+      - name: Initialize the native process observer before launching the application
+        if: runner.os == 'Windows'
+        timeout-minutes: 2
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $started = [DateTime]::UtcNow
+          $table = pwsh.exe -NoLogo -NoProfile -NonInteractive -File apps/desktop/test/atlas-delivery/launch.windows.ps1 -Action snapshot | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $table.observer -ne 'Win32_Process' -or !$table.rows.Count) { throw 'Native observation unavailable' }
+          Write-Output "Observer ready in $(([DateTime]::UtcNow - $started).TotalSeconds) seconds"
+      - name: Observe the production renderer and onboarding
+        working-directory: apps/desktop
+        run: |
+          bun test/atlas-delivery/build-installed-driver.ts "$DRIVER"
+          node "$DRIVER"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: installed-${{ matrix.os }}-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  desktop-linux:
+    needs: candidate
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      ORCHESTRA_RELEASE_TREE: ${{ needs.candidate.outputs.tree }}
+      ORCHESTRA_RELEASE_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: desktop-linux-x64
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - uses: ./.github/actions/installed-linux-journey
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: installed-linux-x64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  packaged-cli:
+    needs: candidate
+    if: (inputs.live_provider || inputs.live_mcp) && github.run_attempt == '1'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.cli_run }}
+          name: release-archive-linux-x64-baseline
+          path: ${{ runner.temp }}/archive
+      - name: Install the original Linux CLI and record the archive digest
+        id: archive
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/evidence"
+          cd "$RUNNER_TEMP/archive"
+          archive="orchestra-$ORCHESTRA_RELEASE_VERSION-linux-x64-baseline.tar.gz"
+          sha256sum "$archive" > "$RUNNER_TEMP/evidence/SHA256SUMS"
+          echo "CLI_ARCHIVE_SHA256=$(cut -d ' ' -f1 "$RUNNER_TEMP/evidence/SHA256SUMS")" >> "$GITHUB_ENV"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          sha256sum --check --quiet checksums.sha256
+          jq -e --arg version "$ORCHESTRA_RELEASE_VERSION" '.version == $version and .target == "linux-x64-baseline"' distribution.json
+          jq -r '.files[] | select(.executable == true) | .path' distribution.json |
+            while IFS= read -r file; do
+              [[ "$file" =~ ^bin/[a-zA-Z0-9_./-]+$ && "$file" != *..* ]]
+              chmod +x "$file"
+            done
+      - name: Run one bounded live task
+        if: inputs.live_provider
+        env:
+          CLI_ATTEMPT: ${{ needs.candidate.outputs.cli_attempt }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ORCHESTRA_LIVE_PROVIDER_AUTHORIZED: "1"
+        run: |
+          bun --no-env-file apps/cli/test/release-live-provider.ts "$RUNNER_TEMP/consumer/bin/orchestra" \
+            "$ORCHESTRA_RELEASE_VERSION" "$RUNNER_TEMP/evidence/provider.json"
+      - name: Read the public documentation MCP catalog
+        if: "!cancelled() && inputs.live_mcp && steps.archive.outcome == 'success'"
+        env:
+          CLI_ATTEMPT: ${{ needs.candidate.outputs.cli_attempt }}
+          ORCHESTRA_LIVE_MCP_AUTHORIZED: "1"
+        run: |
+          bun --no-env-file apps/cli/test/release-live-mcp.ts "$RUNNER_TEMP/consumer/bin/orchestra" \
+            "$ORCHESTRA_RELEASE_VERSION" "$RUNNER_TEMP/evidence/live-mcp.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-cli-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  signed-update:
+    needs: candidate
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      SIGNED_LEAN_RUN: ${{ inputs.desktop_run }}
+      SIGNED_LEAN_SHA: ${{ github.sha }}
+      SIGNED_LEAN_VERSION: ${{ inputs.version }}
+      SIGNED_LEAN_TARGET: arm64
+      SIGNED_LEAN_PRODUCER_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+      DESKTOP_PR_HEAD: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - name: Verify and extract the original signed Desktop and feed archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN/artifacts?per_page=100")
+          while read -r name destination; do
+            item=$(jq -cer --arg name "$name" '
+              [.artifacts[] | select(.name == $name and .expired == false)]
+              | select(length == 1) | .[0]' <<< "$artifacts")
+            id=$(jq -er .id <<< "$item")
+            digest=$(jq -er .digest <<< "$item")
+            [[ "$id" =~ ^[1-9][0-9]*$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            archive="$RUNNER_TEMP/$name.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" </dev/null > "$archive"
+            actual=$(shasum -a 256 "$archive" | awk '{print $1}')
+            [[ "sha256:$actual" == "$digest" ]]
+            echo "$name id=$id digest=$digest"
+            unzip -q "$archive" -d "$RUNNER_TEMP/$destination"
+          done <<'EOF'
+          desktop-mac-arm64 lean-signed-desktop
+          release-desktop-feed lean-signed-feed
+          EOF
+      - name: Retrieve the pinned signed-update observers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=ef9a12c966995eead0f4efa7b2338c143e3bb7c9
+          cd "$RUNNER_TEMP"
+          for script in prepare-signed-lean lean-release-upgrade; do
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GITHUB_REPOSITORY/contents/apps/desktop/test/omni-smoke/$script.ts?ref=$ref" > "$script.ts"
+          done
+          shasum -a 256 --check <<'EOF'
+          be6cea98cea5b43d95b41c365df7e43464e5ce3c06e4b95921d9b8a53b727083  prepare-signed-lean.ts
+          45d6a0470e7146fce252086d1153f18f5ff8b0391e1ee4f51a913a345e60244f  lean-release-upgrade.ts
+          EOF
+      - name: Verify and install the original signed DMG on the runner
+        run: bun "$RUNNER_TEMP/prepare-signed-lean.ts"
+      - name: Run Lean on and off through the same signed Desktop
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/lean-global.ts
+      - name: Download the published signed 0.3.9 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download desktop-v0.3.9 --repo "$GITHUB_REPOSITORY" --pattern 'orchestra-desktop-mac-arm64.dmg' --dir "$RUNNER_TEMP/lean-upgrade-baseline"
+      - name: Rehearse the native macOS update with the original ZIP
+        env:
+          RELEASE_UPGRADE_VERSION: ${{ inputs.version }}
+          RELEASE_UPGRADE_BASELINE_DMG: ${{ runner.temp }}/lean-upgrade-baseline/orchestra-desktop-mac-arm64.dmg
+          RELEASE_UPGRADE_BASELINE_SHA256: 71865950ff0fcf36b867e9ac0fdc2e403ce872b2d8d87318a729399405f93a8d
+          RELEASE_UPGRADE_CANDIDATE_ZIP: ${{ runner.temp }}/lean-signed-desktop/orchestra-desktop-mac-arm64.zip
+          RELEASE_UPGRADE_FEED: ${{ runner.temp }}/lean-signed-feed/latest-mac.yml
+        run: |
+          cp "$RUNNER_TEMP/lean-release-upgrade.ts" apps/desktop/test/omni-smoke/
+          bun apps/desktop/test/omni-smoke/lean-release-upgrade.ts
+      - name: Preserve signed installer provenance, Lean and update receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-native-signed-desktop-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            apps/desktop/.omni-desktop-evidence/build.json
+            apps/desktop/.omni-desktop-evidence/lean-global.json
+            apps/desktop/.omni-desktop-evidence/lean-release-upgrade.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  inventory:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Record the digest of each original installer, update feed and CLI archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYTHON'
+          import base64,hashlib,json,os,pathlib,subprocess,tarfile,tempfile,zipfile
+          from pathlib import Path
+          source=os.environ['ORCHESTRA_RELEASE_SOURCE']
+          assert source == os.environ['GITHUB_SHA']
+          repo=os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/{path}']))
+          results=[]
+          for run,targets in [(int(os.environ['CLI_RUN']),{'release-assembled':'cli','models-dev-snapshot':'models-cli'}),(int(os.environ['ORCHESTRA_RELEASE_RUN']),{'release-desktop-feed':'feed','models-dev-snapshot':'models-desktop',**{'desktop-'+key:'desktop' for key in ['linux-x64','win-x64','win-arm64','mac-x64','mac-arm64']}})]:
+              batch=api(f'runs/{run}/artifacts?per_page=100')
+              assert batch['total_count']==len(batch['artifacts'])
+              for item in batch['artifacts']:
+                  name=item['name']
+                  if name not in targets:continue
+                  prefix=targets.pop(name)
+                  assert item['workflow_run']['head_sha']==source and item['workflow_run']['id']==run and not item['expired']
+                  print(run,name,flush=True)
+                  record=dict(id=item['id'],name=name,runId=run,sha256=item['digest'].removeprefix('sha256:'),size=item['size_in_bytes'],members=[])
+                  with tempfile.TemporaryDirectory() as tmp:
+                      path=Path(tmp)/'payload.zip'
+                      with path.open('wb') as out:
+                          subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{item['id']}/zip"],stdout=out,check=True)
+                      with path.open('rb') as inp:
+                          assert path.stat().st_size==record['size'] and hashlib.file_digest(inp,'sha256').hexdigest()==record['sha256']
+                      with zipfile.ZipFile(path) as z:
+                          for member in z.infolist():
+                              if member.is_dir():continue
+                              p=pathlib.PurePosixPath(member.filename)
+                              assert not p.is_absolute() and '..' not in p.parts and chr(92) not in member.filename
+                              a,b=hashlib.sha256(),hashlib.sha512()
+                              with z.open(member) as data:
+                                  for chunk in iter(lambda:data.read(1024**2),b''):
+                                      a.update(chunk)
+                                      b.update(chunk)
+                              ref=dict(path=prefix+'/'+member.filename,size=member.file_size,sha256=a.hexdigest(),sha512=base64.b64encode(b.digest()).decode())
+                              if prefix=='feed' or p.name=='SHA256SUMS':ref['content']=z.read(member).decode()
+                              if p.name.endswith('.tgz'):
+                                  with z.open(member) as stream,tarfile.open(fileobj=stream,mode='r|gz') as archive:
+                                      for entry in archive:
+                                          if entry.name!='package/package.json':continue
+                                          assert entry.isfile() and entry.size<200000
+                                          package=json.load(archive.extractfile(entry))
+                                          ref.update(name=package['name'],version=package['version'])
+                                          break
+                                      assert ref['name'].startswith('@humanguardrail/cli') and ref['version']==os.environ['ORCHESTRA_RELEASE_VERSION']
+                              record['members'].append(ref)
+                  results.append(record)
+              assert not targets
+          Path('archive-inventory.json').write_text(json.dumps(dict(source=source,observer=os.environ['GITHUB_SHA'],run=os.environ['GITHUB_RUN_ID'],archives=results),indent=2))
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: archive-inventory
+          path: archive-inventory.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.1.0 — candidate
+## 0.1.0 — 2026-12-04
 
-This entry describes the current source candidate. Preparation has not assigned a release tag or publication
-date, and the candidate version does not reserve an npm name. Use the identified candidate artifacts and their
-receipts until registry publication is verified. See [RELEASING.md](RELEASING.md) for qualification and publication.
+The [release record](docs/evidence/releases/0.1.0/current.md) identifies all nine published npm archives,
+their hashes, the release tags and the qualification history. K4 remains inconclusive and is advisory
+only for these archives.
 
 ### Process SDK
 
@@ -41,8 +41,7 @@ activation is unavailable. The SDK's platform claims follow their own receipts. 
 [Linux session baseline](docs/evidence/session-2026-12-02/README.md) names its qualified source and artifacts;
 it does not requalify a later candidate or the other native targets.
 
-The upcoming Linux candidate lane reuses the existing builder, packer and installer and adds installed SDK
-acceptance plus product K4 receipts. Those paths are described in [RELEASING.md](RELEASING.md). Until their
-completed evidence is retained, they remain qualification work rather than a PASS claim. Full release-matrix,
-registry/publisher and owner-publication requirements remain separate. Python and crates.io packages are planned
-for v0.2.
+The Linux candidate at `eaef4498` passed the release and original K4 gate, four installed SDK targets,
+and full x64 glibc workloads in [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799). See the
+[qualification report](docs/evidence/qualification-2026-12-03/README.md) for exact receipts and scope.
+Python and crates.io packages are planned for v0.2.

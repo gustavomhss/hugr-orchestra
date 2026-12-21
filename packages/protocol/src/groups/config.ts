@@ -1,3 +1,4 @@
+import { Agent } from "@orchestra/schema/agent"
 import { Permission } from "@orchestra/schema/permission"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
@@ -16,7 +17,7 @@ export const ConfigPatch = Schema.Struct({
   model: Schema.optional(Schema.String),
   shell: Schema.optional(Schema.String),
   agents: Schema.optional(
-    Schema.Record(Schema.String, Schema.Struct({ engine: Schema.optional(Schema.Literals(["orchestra", "claude-code"])) })),
+    Schema.Record(Schema.String, Schema.Struct({ engine: Schema.optional(Agent.EngineID) })),
   ),
   disabledProviders: Schema.optional(Schema.Array(Schema.String)).annotate({
     description: "The whole list of disabled providers, stored as `provider.use` deny policies. Replaces the previous list.",
@@ -33,7 +34,7 @@ export const ConfigPatch = Schema.Struct({
 export const ConfigSettings = Schema.Struct({
   model: Schema.optional(Schema.String),
   shell: Schema.optional(Schema.String),
-  agents: Schema.Record(Schema.String, Schema.Struct({ engine: Schema.Literals(["orchestra", "claude-code"]) })),
+  agents: Schema.Record(Schema.String, Schema.Struct({ engine: Agent.EngineID })),
   disabledProviders: Schema.Array(Schema.String),
   // In the user's order, since a later matching rule wins.
   permissions: Permission.Ruleset,

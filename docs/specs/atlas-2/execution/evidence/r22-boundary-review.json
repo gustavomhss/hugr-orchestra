@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r22-boundary-independent-review",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T01:05:45.197647+00:00",
+  "status": "PASS",
+  "qualified": true,
+  "qualification": "GENERATED_BUILD_AND_BUNDLED_READ_CONTRACT_ONLY",
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "sourceTree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+  "sourceParents": [
+    "07e703e7126dd068eef618360f0d9e2280cf28ee"
+  ],
+  "snapshot": "256e7e513aa1b2c789a7f4f87fe711126b5eaf67",
+  "snapshotTree": "72fb0afc59bfbd0fa90e960bfe31c099d946499d",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "request": {
+    "package": "atlas-boundary",
+    "directory": "modules/atlas/boundary",
+    "packageSelector": "atlas-boundary",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test/build.test.ts",
+      "./test/read-manifest.test.ts",
+      "--timeout",
+      "900000"
+    ]
+  },
+  "requestMatchesPublishedCheckpoint": true,
+  "runID": 46783369994,
+  "jobID": 143126999240,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783369994",
+  "runAttempt": 1,
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "testStepConclusion": "success",
+  "workflowCleanup": {
+    "jobID": 143128605358,
+    "status": "completed",
+    "conclusion": "success",
+    "purpose": "Delete the snapshot branch"
+  },
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "assertions": 203,
+    "tests": 6,
+    "files": 2
+  },
+  "nominalTests": [
+    {
+      "name": "real generator reproduces committed bytes and rejects every generated-file mismatch or absence",
+      "status": "PASS",
+      "durationMs": 127472.25,
+      "evidence": {
+        "line": 809,
+        "text": "2026-12-02T01:01:35.9456425Z (pass) real generator reproduces committed bytes and rejects every generated-file mismatch or absence [127472.25ms]",
+        "body": "(pass) real generator reproduces committed bytes and rejects every generated-file mismatch or absence [127472.25ms]"
+      }
+    },
+    {
+      "name": "bundled catalogue retains tracked files without facts and keeps a repeat read identity",
+      "status": "PASS",
+      "durationMs": 76.13,
+      "evidence": {
+        "line": 812,
+        "text": "2026-12-02T01:01:36.1567516Z (pass) bundled catalogue retains tracked files without facts and keeps a repeat read identity [76.13ms]",
+        "body": "(pass) bundled catalogue retains tracked files without facts and keeps a repeat read identity [76.13ms]"
+      }
+    },
+    {
+      "name": "knowledge, policy and native memory each invalidate the bundled read cache at the same HEAD",
+      "status": "PASS",
+      "durationMs": 153.94,
+      "evidence": {
+        "line": 813,
+        "text": "2026-12-02T01:01:36.3107480Z (pass) knowledge, policy and native memory each invalidate the bundled read cache at the same HEAD [153.94ms]",
+        "body": "(pass) knowledge, policy and native memory each invalidate the bundled read cache at the same HEAD [153.94ms]"
+      }
+    },
+    {
+      "name": "knowledge, Own bytes and then only a valid index change bundled identity at fixed HEAD without mutating prior reads",
+      "status": "PASS",
+      "durationMs": 201.52,
+      "evidence": {
+        "line": 814,
+        "text": "2026-12-02T01:01:36.5123126Z (pass) knowledge, Own bytes and then only a valid index change bundled identity at fixed HEAD without mutating prior reads [201.52ms]",
+        "body": "(pass) knowledge, Own bytes and then only a valid index change bundled identity at fixed HEAD without mutating prior reads [201.52ms]"
+      }
+    },
+    {
+      "name": "bundled operation identity separates analytical inputs while ignoring order, presentation and observation time",
+      "status": "PASS",
+      "durationMs": 41.93,
+      "evidence": {
+        "line": 815,
+        "text": "2026-12-02T01:01:36.5542049Z (pass) bundled operation identity separates analytical inputs while ignoring order, presentation and observation time [41.93ms]",
+        "body": "(pass) bundled operation identity separates analytical inputs while ignoring order, presentation and observation time [41.93ms]"
+      }
+    },
+    {
+      "name": "missing and unreadable bundled sources remain different gaps, never complete coverage",
+      "status": "PASS",
+      "durationMs": 57.7,
+      "evidence": {
+        "line": 816,
+        "text": "2026-12-02T01:01:36.6119100Z (pass) missing and unreadable bundled sources remain different gaps, never complete coverage [57.70ms]",
+        "body": "(pass) missing and unreadable bundled sources remain different gaps, never complete coverage [57.70ms]"
+      }
+    }
+  ],
+  "summaryEvidence": [
+    {
+      "line": 818,
+      "text": "2026-12-02T01:01:36.6143388Z  6 pass",
+      "body": "6 pass"
+    },
+    {
+      "line": 819,
+      "text": "2026-12-02T01:01:36.6143644Z  0 fail",
+      "body": "0 fail"
+    },
+    {
+      "line": 820,
+      "text": "2026-12-02T01:01:36.6143903Z  203 expect() calls",
+      "body": "203 expect() calls"
+    },
+    {
+      "line": 821,
+      "text": "2026-12-02T01:01:36.6144273Z Ran 6 tests across 2 files. [128.17s]",
+      "body": "Ran 6 tests across 2 files. [128.17s]"
+    }
+  ],
+  "log": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-boundary-job.log",
+    "bytes": 71714,
+    "sha256": "8d410285d7b266f32ca65cbc9583d20a3bcd124d512784361354d68894564db7",
+    "characters": 71712,
+    "capturedCompletelyAsReturned": true
+  },
+  "binding": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-boundary-binding.json",
+    "bytes": 6484,
+    "sha256": "8aa213fc6e62a61fabb3b99517990b142e3bff3a3290bad8130700fa3b517f92"
+  },
+  "terminalApi": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-boundary-api-terminal.json",
+    "bytes": 6175,
+    "sha256": "a72db50460a452789b41d72900db7e56a1d8003c7d9eb0574278bf56ab158181"
+  },
+  "reviewedTestSource": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-reviewed-test-source.json",
+    "bytes": 3852,
+    "sha256": "ba60be1daf670cc889b7067daa453834816b3b9ac48c24f0b002a8e9bb31289d"
+  },
+  "omni": {
+    "verdictLines": [],
+    "runtimeSpawnProofClaimed": false
+  },
+  "blockers": [],
+  "localProductOrTestsExecuted": false,
+  "localTypechecksExecuted": false,
+  "repositoryEditedByReviewer": false,
+  "runsDispatchedByReviewer": 0,
+  "publishedByReviewer": false,
+  "generatedBuild": {
+    "status": "PASS",
+    "outputCount": 24,
+    "outputInventory": [
+      "src/generated/boundary.d.ts",
+      "src/generated/boundary.js",
+      "src/generated/context.d.ts",
+      "src/generated/context.js",
+      "src/generated/genesis-knowledge.d.ts",
+      "src/generated/genesis-knowledge.js",
+      "src/generated/materialize.d.ts",
+      "src/generated/materialize.js",
+      "src/generated/mine.d.ts",
+      "src/generated/mine.js",
+      "src/generated/native-header.d.ts",
+      "src/generated/native-header.js",
+      "src/generated/native-memory.d.ts",
+      "src/generated/native-memory.js",
+      "src/generated/record-log.d.ts",
+      "src/generated/record-log.js",
+      "src/generated/record.d.ts",
+      "src/generated/record.js",
+      "src/generated/surface-host.d.ts",
+      "src/generated/surface-impact.d.ts",
+      "src/generated/surface-read.d.ts",
+      "src/generated/surface-workspace.d.ts",
+      "src/generated/surface.d.ts",
+      "src/generated/surface.js"
+    ],
+    "proof": [
+      "The exact immutable source's package exports plus four surface declaration fragments enumerate all 24 outputs.",
+      "The named build test removes outputs in an isolated fixture, runs the official producer and compares every generated byte against the committed source.",
+      "The test reruns the official --check and proves whitespace drift and absence are rejected for every output.",
+      "The subsequent five read-manifest tests import the committed generated surface consumed by the host."
+    ],
+    "freshnessGateExecutedAfterPromotion": true
+  },
+  "bundledReadCoverage": [
+    "Tracked file enumeration and stable repeat read identity.",
+    "Independent knowledge, policy and native memory invalidation at fixed HEAD.",
+    "Knowledge/Own bytes and same-size/mtime valid SCIP replacement alter identity and edges without mutating previous reads.",
+    "Operation identity preserves semantic inputs and disregards presentation/order/observation time.",
+    "Missing and unreadable sources remain distinct gaps and never become complete coverage."
+  ],
+  "limits": [
+    "This result qualifies the 24 committed generated outputs and these five actual bundled read-contract cases for the named Linux source.",
+    "Artifact-producer provenance and physical promotion are separate receipts; this run supplies the subsequent committed-byte reproduction gate.",
+    "This lane does not establish normal benchmark collection, p95 budgets, bitmap usefulness or whole-corpus memory headroom.",
+    "C05 and human UX acceptance remain separate."
+  ]
+}

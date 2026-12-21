@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "atlas-agent-usability-adjudication/1",
+  "reviewer": "/root/audit_plan",
+  "scope": [
+    "P01"
+  ],
+  "studyId": "atlas-usage-20261205-r1",
+  "criteriaChanged": false,
+  "laterReviewerCodeUsedToFillMissingEvidence": false,
+  "overallRoundResult": "NOT_ADJUDICATED_FIVE_PARTICIPANTS_NOT_IN_THIS_REVIEW",
+  "attempts": [
+    {
+      "participantId": "P01",
+      "taskId": "T1",
+      "taskOrder": 1,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "timeout",
+      "outcome": "timeout",
+      "objectCorrect": false,
+      "evidenceCorrectForExpectedTarget": false,
+      "evidenceCorrect": false,
+      "unaided": true,
+      "withinTime": false,
+      "objectFound": "modules/atlas/packages/tools/src/handler.ts",
+      "expectedTarget": "packages/server/src/handlers/atlas.ts",
+      "startedAt": "2026-12-05T23:00:53.814Z",
+      "deadlineAt": "2026-12-05T23:04:53.814Z",
+      "endedAt": "2026-12-05T23:04:53.814Z",
+      "elapsedMs": 240000,
+      "elapsedSeconds": 240.0,
+      "answerReceivedAt": null,
+      "finishCommandId": 20,
+      "lateAnswerReceivedAt": "2026-12-05T23:05:07.881Z",
+      "lateAnswerElapsedMs": 254066.5579619999,
+      "lateByMs": 14066.557961999904,
+      "originalAnswerRef": {
+        "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "9c804f6e13322ce28155ae89d52b464d94ad531455e9368ade43079ec3a93f66",
+        "jsonPointer": "/attempts/0/lateAnswer/answer"
+      },
+      "interventions": {
+        "navigationOrSolutionGuidance": false,
+        "basis": [
+          "CI command and observation records",
+          "Coordinator attestation: administrative admission and pre-START field clarification only"
+        ],
+        "limitation": "Full external coordination conversation is not contained in CI artifacts"
+      },
+      "transport": {
+        "includedInElapsed": true,
+        "deductedMs": 0,
+        "instrumentFaultObserved": true,
+        "pollingFaults": [
+          {
+            "at": "2026-12-05T23:04:47.375Z",
+            "taskElapsedSecondsApprox": 233.561,
+            "fractionalInputMs": 6439.556391000049
+          },
+          {
+            "at": "2026-12-05T23:04:52.377Z",
+            "taskElapsedSecondsApprox": 238.563,
+            "fractionalInputMs": 1437.233761999989
+          }
+        ],
+        "finalCommandAvailabilityAtGitHub": "not established by artifacts",
+        "counterfactualTimelyWithoutFault": "not established",
+        "causality": "Do not attribute the timeout only to product or participant; do not convert it to success."
+      },
+      "rawRefs": [
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-events.ndjson",
+          "sha256": "2d62c08ef68ef6d05d8ee6a5a8d40dc1be9c96c4bca32aa7f376ad46f0ef24f9"
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+          "sha256": "9c804f6e13322ce28155ae89d52b464d94ad531455e9368ade43079ec3a93f66"
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+          "sha256": "545bd86bd3a5b40ed3d4a8ecd34506bcba6a4caceadfbd7513ce49b39932982a"
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-lifecycle.json",
+          "sha256": "bd271d8aacb83e238d37f0b3c0719f717a90e0992e7e8c3632a9388a9ee4d803"
+        }
+      ],
+      "additionalCriterionFailure": "expected HTTP handler not identified",
+      "alternativeEvidenceSupportsClaim": true,
+      "alternativeInterpretation": "Atlas CLI/MCP handler backed by README and actual createHandler/handle implementation; public wording did not name HTTP. Preserve as a qualified functional alternative, not the fixed target.",
+      "evidenceRefs": [
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-14-observed.json",
+          "sha256": "add0d725ecb158fd72448b60cf772888fcc92ca68e4ed56d65c583967e8e2294",
+          "commandId": 14,
+          "observedAt": "2026-12-05T23:03:24.416Z",
+          "elapsedMs": 150634.13887699996,
+          "field": "visibleText",
+          "claim": "README relates CLI/MCP and points to tools handler",
+          "beforeDeadline": true
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-19-observed.json",
+          "sha256": "206c78dd42dceb144364a3d7969e48d69833aca6d20209ed1987bc4f988a2541",
+          "commandId": 19,
+          "observedAt": "2026-12-05T23:04:25.322Z",
+          "elapsedMs": 211619.0190959999,
+          "field": "visibleText",
+          "claim": "createHandler selects legs[tool], validates arguments, invokes leg(args) and returns Verdict",
+          "beforeDeadline": true
+        }
+      ],
+      "qualitative": [
+        "General calls wording admits a CLI/MCP interpretation.",
+        "README was outside the map camera before the semantic click; autoscroll/focus/camera interaction plausibly lost activation. The mechanism is a strong inference, not proof that an already visible card fails a human click; List enabled source inspection.",
+        "Late answer preserves uncertainty about Orchestra HTTP layer."
+      ],
+      "interactionFindingClassification": {
+        "classification": "instrument_camera_interaction",
+        "visibleCardProductDefectConfirmed": false,
+        "mechanismCertainty": "strong inference from trace states and code, not raw pointer event recording",
+        "diagnosticRef": {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/notes/usability-navigation-diagnostic-P01-P02-P03.md",
+          "sha256": "cd9676ee27d67ad658642944fe0fd23a8310f8a06b2bd0432bd5173517af7eb1"
+        }
+      }
+    },
+    {
+      "participantId": "P01",
+      "taskId": "T2",
+      "taskOrder": 2,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrectForExpectedTarget": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "objectFound": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "expectedTarget": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "startedAt": "2026-12-05T23:05:35.677Z",
+      "deadlineAt": "2026-12-05T23:09:35.677Z",
+      "endedAt": "2026-12-05T23:08:42.907Z",
+      "elapsedMs": 187229.98465700005,
+      "elapsedSeconds": 187.22998465700005,
+      "answerReceivedAt": "2026-12-05T23:08:42.907Z",
+      "finishCommandId": 32,
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "lateByMs": null,
+      "originalAnswerRef": {
+        "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "9c804f6e13322ce28155ae89d52b464d94ad531455e9368ade43079ec3a93f66",
+        "jsonPointer": "/attempts/1/answer"
+      },
+      "interventions": {
+        "navigationOrSolutionGuidance": false,
+        "basis": [
+          "CI command and observation records",
+          "Coordinator attestation: administrative admission and pre-START field clarification only"
+        ],
+        "limitation": "Full external coordination conversation is not contained in CI artifacts"
+      },
+      "transport": {
+        "includedInElapsed": true,
+        "deductedMs": 0,
+        "instrumentFaultObserved": false
+      },
+      "rawRefs": [
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-events.ndjson",
+          "sha256": "2d62c08ef68ef6d05d8ee6a5a8d40dc1be9c96c4bca32aa7f376ad46f0ef24f9"
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+          "sha256": "9c804f6e13322ce28155ae89d52b464d94ad531455e9368ade43079ec3a93f66"
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+          "sha256": "545bd86bd3a5b40ed3d4a8ecd34506bcba6a4caceadfbd7513ce49b39932982a"
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-lifecycle.json",
+          "sha256": "bd271d8aacb83e238d37f0b3c0719f717a90e0992e7e8c3632a9388a9ee4d803"
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-27-observed.json",
+          "sha256": "d9e38bc5ca0e0fb63ae1121d147c276a22e93553f5539a54cc7baa04b97768cf",
+          "commandId": 27,
+          "observedAt": "2026-12-05T23:07:05.992Z",
+          "elapsedMs": 90394.05691000004,
+          "field": "visibleText",
+          "claim": "Document adapter source read",
+          "beforeDeadline": true
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-28-observed.json",
+          "sha256": "3f93352163bb02b90fac06d68d2f63c5dbf4d6c14ae269f56060a4b51f0def3d",
+          "commandId": 28,
+          "observedAt": "2026-12-05T23:07:17.973Z",
+          "elapsedMs": 102359.1496009999,
+          "field": "visibleText",
+          "claim": "Import/use linkage observed",
+          "beforeDeadline": true
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-29-observed.json",
+          "sha256": "305f5bb1042e0a05df7989c6ece84cdf6b8709ae49f4fd04a74800957056251a",
+          "commandId": 29,
+          "observedAt": "2026-12-05T23:07:40.526Z",
+          "elapsedMs": 124983.93628799985,
+          "field": "visibleText",
+          "claim": "AtlasOwnershipDocument body renders the document",
+          "beforeDeadline": true
+        },
+        {
+          "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-30-observed.json",
+          "sha256": "c26ef945148f84d3d1a2863c33e6c69b09c7514cff13f4ba98797409daf15843",
+          "commandId": 30,
+          "observedAt": "2026-12-05T23:08:03.248Z",
+          "elapsedMs": 147640.86612199992,
+          "field": "visibleText",
+          "claim": "Ownership route instantiates component and passes currentDocument",
+          "beforeDeadline": true
+        }
+      ],
+      "excludedEvidence": [
+        {
+          "ref": {
+            "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-31-full.json",
+            "sha256": "2e3e2dfa04b529195263a321740107dc1c63983b326afdc82dbeec7addfba83a"
+          },
+          "reason": "Private facilitator artifact after public observation exceeded190KB; not evidence the participant saw this text"
+        },
+        {
+          "ref": {
+            "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-32-full.json",
+            "sha256": "2e3e2dfa04b529195263a321740107dc1c63983b326afdc82dbeec7addfba83a"
+          },
+          "reason": "Private facilitator artifact after public observation exceeded190KB; not evidence the participant saw this text"
+        }
+      ],
+      "qualitative": [
+        "Participant explicitly qualified conclusion if backend generation were required.",
+        "Original v2 component/linkage criterion is satisfied; do not add backend or runtime-byte requirement.",
+        "Public observations31/32 omitted text due190KB; successful proof uses earlier public observations."
+      ]
+    }
+  ],
+  "isolation": {
+    "nativeOrigin": "http://127.0.0.1:38759",
+    "traceContexts": [
+      {
+        "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-context-2.zip",
+        "sha256": "ce119c9d57ba4a3b678c329c985e34392081e4efa795253e16f8041d835b5d56",
+        "contextIds": [
+          "browser-context@4452f47b6937ace70c5345c85c4dc21d"
+        ]
+      },
+      {
+        "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-context-3.zip",
+        "sha256": "13e9bb6c6dbcce2062f0602f81ebf33e3b3cd59a4000d0684db6af798857cff0",
+        "contextIds": [
+          "browser-context@96fe28da4ca9aae456daddb8a829950c"
+        ]
+      },
+      {
+        "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-context-4.zip",
+        "sha256": "3d8a25ef5c5772c2268753e768a45fd1e35af9ef59f9beec4c1cab01c4a674ee",
+        "contextIds": [
+          "browser-context@fbeb68b627778718bec8c8705c25fd27"
+        ]
+      }
+    ],
+    "newContextPerTaskObserved": true,
+    "initialTaskState": "neutral map, no search or selection, null focus"
+  },
+  "artifactManifestRef": {
+    "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/evidence/usability-r1-47578175283/P01/artifact-manifest.json",
+    "sha256": "ec7b1f097b3c97d009df35a8c6b9ec6d8462dd60874c3a84529077bede79013c"
+  },
+  "artifactSha256VerifiedAgainstGitHubByCoordinator": "5408bde352190414340057cc6e2470a4d2b886f0eab76c667ed78108abae1d91",
+  "findingClassificationUpdate": {
+    "scope": "finding attribution and diagnostic references only; original decisions and times preserved",
+    "diagnosticRefs": [
+      {
+        "path": "/workspace/scratch/c7aa8aa9d694/atlas-implementation/notes/usability-navigation-diagnostic-P01-P02-P03.md",
+        "sha256": "cd9676ee27d67ad658642944fe0fd23a8310f8a06b2bd0432bd5173517af7eb1"
+      }
+    ]
+  }
+}

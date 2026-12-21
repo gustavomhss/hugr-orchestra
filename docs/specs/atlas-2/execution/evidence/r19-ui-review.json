@@ -1,0 +1,578 @@
+{
+  "round": "R19",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "sourceTree": "8b1589081dd8db46246522681346e9baa765bda7",
+  "snapshot": "f041f96eb662dc19407b70c5131ba7806b173562",
+  "snapshotTree": "66be349de4f29f931f2b2c115945269ef712a43c",
+  "snapshotParent": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "binding": {
+    "verified": true,
+    "changedFiles": [
+      ".ci-run.json"
+    ],
+    "requestSnapshotMatches": true,
+    "runtimeSnapshotMatches": true,
+    "stabilitySnapshotMatches": true,
+    "stabilityRunMatches": true
+  },
+  "run": {
+    "id": 46774081031,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46774081031",
+    "branch": "ci-run-linux-atlasr19ui-mx5csm46",
+    "headSha": "f041f96eb662dc19407b70c5131ba7806b173562",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-01T23:54:11Z",
+    "updatedAt": "2026-12-01T23:57:10Z"
+  },
+  "jobs": [
+    {
+      "id": 143094864393,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53
+        }
+      ]
+    },
+    {
+      "id": 143096343988,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 15553479349,
+    "name": "playwright-ubuntu-24.04-1",
+    "size_in_bytes": 516573,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15553479349",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15553479349/zip",
+    "expired": false,
+    "created_at": "2026-12-01T23:56:59Z",
+    "expires_at": "2026-12-08T23:56:59Z",
+    "updated_at": "2026-12-01T23:56:59Z",
+    "digest": "sha256:b6632e7adebe5d0fa8050f88ec9f5a1c21816afa766f7bcbe6f4e4ee30a7c213",
+    "workflow_run": {
+      "id": 46774081031,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "ci-run-linux-atlasr19ui-mx5csm46",
+      "head_sha": "f041f96eb662dc19407b70c5131ba7806b173562"
+    },
+    "localPath": "/workspace/scratch/2d1e0de37a31/atlas-r19-ui-playwright.zip",
+    "actualSha256": "b6632e7adebe5d0fa8050f88ec9f5a1c21816afa766f7bcbe6f4e4ee30a7c213",
+    "digestMatches": true
+  },
+  "logs": [
+    {
+      "job": 143094864393,
+      "path": "/workspace/scratch/2d1e0de37a31/r19-ui-job.log",
+      "bytes": 99795,
+      "sha256": "23c18472095531c5bcb667f766b00e6ea24528f0fa8c2189ff9a06c8baf8dbdf"
+    },
+    {
+      "job": 143096343988,
+      "path": "/workspace/scratch/2d1e0de37a31/r19-ui-cleanup-job.log",
+      "bytes": 2299,
+      "sha256": "52486554da39b0da55d478ed916c526c305795797e6dac54e3e5539ef3fe7b20"
+    }
+  ],
+  "review": {
+    "status": "RUNTIME_PASS_DESKTOP_VISUAL_PASS_MOBILE_CAPTURE_INCOMPLETE",
+    "runtimeReceiptPending": false,
+    "runtime": "2 passed, 0 failed, 0 skipped, 0 flaky, 0 retried; production bundle; exact snapshot/source binding verified",
+    "positive": "Existing catalog and project fact coexist with Genesis documents; body-only search, source identities and original review displayed; no unexpected endpoints or page errors",
+    "lifecycle": "Original generation 1 repeated 64 times replaced by generation 9 repeated 64 times under the same document key; loading removes old body/review; HTTP503 produces unavailable; retry recovers the updated generation",
+    "desktop": "1104x662 PNG shows full body, expanded review provenance, source versions and evidence limits without observed horizontal cropping",
+    "mobile": "340x1138 PNG is clipped after Receipt around y724, with gray remainder; body/review/source/limits are not in the captured area. This establishes incomplete capture, not a product defect",
+    "independentReviewer": "genesis_contract confirmed desktop visual PASS and mobile capture limitation; types correction static PASS",
+    "visualMobileApproved": false,
+    "nativeStoreEvidence": false,
+    "c05Satisfied": false
+  },
+  "followup": {
+    "cause": "Types run reported TS2353 for reducedMotion at test.use top level",
+    "changedFile": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+    "change": "Only atlas-v2-genesis.spec.ts: reducedMotion moved into contextOptions; scroll body via real UI, require body and review fully in viewport, screenshot actual page viewport, record scrollTop and SHA",
+    "published": false,
+    "locallyExecuted": false,
+    "runtimeVerification": "Pending next CI snapshot; R19 artifacts preserved unchanged",
+    "staticReview": "PASS by genesis_contract for the complete R20 spec-only adjustment: contextOptions reducedMotion, real body scroll, body/review ratio1, viewport screenshot and scrollTop evidence. API usage matches existing capture specs included in the same e2e tsconfig and Playwright 1.59.1."
+  },
+  "requestReceipt": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-genesis.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "f041f96eb662dc19407b70c5131ba7806b173562"
+  },
+  "execution": {
+    "stats": {
+      "startTime": "2026-12-01T23:56:20.258Z",
+      "duration": 38536.033,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 2270,
+        "errors": []
+      },
+      {
+        "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 1839,
+        "errors": []
+      }
+    ],
+    "stability": {
+      "schemaVersion": 1,
+      "result": "clean",
+      "admitted": true,
+      "executed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 2,
+      "unapproved": [],
+      "cases": [
+        {
+          "id": "ec0125db72492b5683bb-38410acbbbcbc3234130",
+          "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+          "critical": false,
+          "outcome": "expected",
+          "attempts": 1
+        },
+        {
+          "id": "ec0125db72492b5683bb-07760dc89f1cdbabc6d0",
+          "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+          "critical": false,
+          "outcome": "expected",
+          "attempts": 1
+        }
+      ],
+      "sourceSha": "f041f96eb662dc19407b70c5131ba7806b173562",
+      "runId": 46774081031,
+      "runAttempt": 1,
+      "shard": "local"
+    },
+    "bundle": "production",
+    "workers": 1,
+    "repeatEach": 1,
+    "retries": 0,
+    "timeoutMs": 60000,
+    "runtimeErrors": []
+  },
+  "receipts": [
+    {
+      "name": "atlas-v2-genesis-provenance.json",
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r19-ui-artifacts/decoded-receipts/atlas-v2-genesis-provenance.json",
+      "sha256": "8e2909c6dd5216d9eae7f886e099a65853703f654f7362e642a88b6e42c5b8d7",
+      "content": {
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+        },
+        "bundle": "production",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "genesis": {
+          "generation": "1111111111111111111111111111111111111111111111111111111111111111",
+          "responseDigest": "e4821333355356bbeccb80c67c993122d5e06835274c707d99126807bdfc1d12"
+        },
+        "captures": [
+          {
+            "viewport": 1440,
+            "file": "atlas-v2-genesis-expanded-1440.png",
+            "sha256": "64051aa068ded065904a012e3722e3819828f65b3e66a0ea6890cb0080d0f555",
+            "url": "http://127.0.0.1:3000/orchestra/atlas/genesis?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&operationTab=discovery&genesisSearch=++RECORDED+BODY++"
+          },
+          {
+            "viewport": 390,
+            "file": "atlas-v2-genesis-expanded-390.png",
+            "sha256": "8a7fed8d12ccacc441352632e479c55956cd9fd72353d17d60ea32a9f615684d",
+            "url": "http://127.0.0.1:3000/orchestra/atlas/genesis?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&operationTab=discovery&genesisSearch=++RECORDED+BODY++"
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/atlas/snapshot",
+            "body": null,
+            "responseDigest": "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/review",
+            "body": null,
+            "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/genesis/knowledge",
+            "body": null,
+            "responseDigest": "1bf75f1b28ba2a14262f8735ba3d75bce6ba4413c6f476fea09b998ed156847f"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/health",
+            "body": null,
+            "responseDigest": "2f0db9323a59fdc92a7321d3040c7f5531fe155673ab93d11d71330965f9fcbe"
+          }
+        ],
+        "unexpected": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "atlas-v2-genesis-refresh-provenance.json",
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r19-ui-artifacts/decoded-receipts/atlas-v2-genesis-refresh-provenance.json",
+      "sha256": "4f6d520a78aaa2884ca9e544beab2df13a87cfd7fcdc16a90b0100adfb4448e1",
+      "content": {
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+        },
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "originalGeneration": "1111111111111111111111111111111111111111111111111111111111111111",
+        "updatedGeneration": "9999999999999999999999999999999999999999999999999999999999999999",
+        "unavailableStatus": 503,
+        "recoveredGeneration": "9999999999999999999999999999999999999999999999999999999999999999",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/atlas/snapshot",
+            "body": null,
+            "responseDigest": "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/review",
+            "body": null,
+            "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/genesis/knowledge",
+            "body": null,
+            "responseDigest": "1bf75f1b28ba2a14262f8735ba3d75bce6ba4413c6f476fea09b998ed156847f"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/genesis/knowledge",
+            "body": null,
+            "responseDigest": "b978e810e556833a7215981a4e98f7a767a0d0462acc89ae2c79f4494d6cb178"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/snapshot",
+            "body": null,
+            "responseDigest": "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/review",
+            "body": null,
+            "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/genesis/knowledge",
+            "body": null,
+            "responseDigest": "32e8f2402764ef55badaa8345f2c28fd54b5e3015e3fb037aebc857496378372"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/snapshot",
+            "body": null,
+            "responseDigest": "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/review",
+            "body": null,
+            "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/genesis/knowledge",
+            "body": null,
+            "responseDigest": "b978e810e556833a7215981a4e98f7a767a0d0462acc89ae2c79f4494d6cb178"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/snapshot",
+            "body": null,
+            "responseDigest": "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba"
+          },
+          {
+            "method": "GET",
+            "path": "/api/atlas/review",
+            "body": null,
+            "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+          }
+        ],
+        "unexpected": [],
+        "pageErrors": []
+      }
+    }
+  ],
+  "captures": [
+    {
+      "viewport": 1440,
+      "file": "atlas-v2-genesis-expanded-1440.png",
+      "sha256": "64051aa068ded065904a012e3722e3819828f65b3e66a0ea6890cb0080d0f555",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/genesis?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&operationTab=discovery&genesisSearch=++RECORDED+BODY++",
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r19-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+      "pixelWidth": 1104,
+      "pixelHeight": 662,
+      "actualSha256": "64051aa068ded065904a012e3722e3819828f65b3e66a0ea6890cb0080d0f555",
+      "receiptHashMatches": true
+    },
+    {
+      "viewport": 390,
+      "file": "atlas-v2-genesis-expanded-390.png",
+      "sha256": "8a7fed8d12ccacc441352632e479c55956cd9fd72353d17d60ea32a9f615684d",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/genesis?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&operationTab=discovery&genesisSearch=++RECORDED+BODY++",
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r19-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+      "pixelWidth": 340,
+      "pixelHeight": 1138,
+      "actualSha256": "8a7fed8d12ccacc441352632e479c55956cd9fd72353d17d60ea32a9f615684d",
+      "receiptHashMatches": true
+    }
+  ]
+}

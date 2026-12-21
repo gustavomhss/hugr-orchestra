@@ -1,4 +1,5 @@
 import { Show } from "solid-js"
+import { isServer } from "solid-js/web"
 import { useLanguage } from "@/context/language"
 import type { AtlasFact, AtlasFactState, AtlasGate } from "../atlas-model"
 import { useAtlas } from "../atlas-context"
@@ -118,14 +119,34 @@ export function useAtlasWords() {
   }
 }
 
+// The finite glyph set is parsed once per name; each rendered icon owns independent SVG children.
+const iconTemplates = new WeakMap<Document, Map<AtlasIconName, SVGSVGElement>>()
+
 export function Icon(props: { name: AtlasIconName; class?: string }) {
+  const content = () => {
+    const name = props.name
+    const templates = iconTemplates.get(document) ?? new Map<AtlasIconName, SVGSVGElement>()
+    if (!iconTemplates.has(document)) iconTemplates.set(document, templates)
+    const template = templates.get(name) ?? document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    if (!templates.has(name)) {
+      template.innerHTML = ATLAS_ICONS[name]
+      templates.set(name, template)
+    }
+    return Array.from(template.childNodes, (node) => node.cloneNode(true))
+  }
+  if (isServer)
+    return (
+      <svg
+        class={props.class ? `wf-ic ${props.class}` : "wf-ic"}
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        innerHTML={ATLAS_ICONS[props.name]}
+      />
+    )
   return (
-    <svg
-      class={props.class ? `wf-ic ${props.class}` : "wf-ic"}
-      viewBox="0 0 16 16"
-      aria-hidden="true"
-      innerHTML={ATLAS_ICONS[props.name]}
-    />
+    <svg class={props.class ? `wf-ic ${props.class}` : "wf-ic"} viewBox="0 0 16 16" aria-hidden="true">
+      {content()}
+    </svg>
   )
 }
 

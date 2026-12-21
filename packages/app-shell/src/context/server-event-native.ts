@@ -61,6 +61,7 @@ export function createNativeEventAdapter() {
       case "session.next.shell.started":
         return translated("session.shell.started", {
           ...base,
+          messageID: data.messageID,
           shell: { id: data.callID, status: "running", command: data.command },
         })
       case "session.next.shell.ended": {

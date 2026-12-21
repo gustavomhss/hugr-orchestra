@@ -100,7 +100,12 @@ impl Life {
             self.commit(cause, None);
         }
         self.tree.stop(grace).await?;
-        self.wait().await
+        let exited = self.wait().await;
+        #[cfg(windows)]
+        if exited.is_ok() {
+            self.tree.release_stopped();
+        }
+        exited
     }
 
     /// Commits the exact sample with the memory cause before requesting the existing zero-grace stop.

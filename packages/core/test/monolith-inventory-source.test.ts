@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { rm } from "node:fs/promises"
-import { monolithInventory } from "../../../script/monolith-inventory"
+import { monolithInventory } from "@orchestra/script/monolith-inventory"
 import { inventoryFixture } from "./fixture/monolith-inventory"
 
 test("registry absence permits legacy capture but a directory never does in either source mode", async () => {

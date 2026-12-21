@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r20-types-independent-review",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T00:12:39.503Z",
+  "status": "PASS",
+  "source": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+  "sourceTree": "564e2c256e675eb52c571cea36278e57b7133e9e",
+  "snapshot": "e6339dc1a643ce3bf60586583bd712458ec5f6bb",
+  "snapshotTree": "328b879a078bd7ffd4a4ac82079e85637cbf68ec",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "runId": 46776168281,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776168281",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts"
+    ],
+    "env": {}
+  },
+  "runHeadMatchesSnapshot": true,
+  "jobs": [
+    {
+      "id": 143102109092,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "active": [],
+      "failed": []
+    },
+    {
+      "id": 143104139232,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "active": [],
+      "failed": []
+    }
+  ],
+  "programs": [
+    {
+      "name": "actual app and every Lean browser test file typecheck in one program",
+      "result": "PASS"
+    },
+    {
+      "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "result": "PASS"
+    },
+    {
+      "name": "app e2e types, including the Lean visual capture spec",
+      "result": "PASS"
+    }
+  ],
+  "pass": 3,
+  "fail": 0,
+  "localTestsOrTypechecksExecuted": false,
+  "repositoryMutated": false,
+  "benchmarkDispatchedByReviewer": false,
+  "runStatus": "completed",
+  "runConclusion": "success",
+  "filtered": 0,
+  "jobId": 143102109092,
+  "terminalEvidenceLines": [
+    "2026-12-02T00:10:08.2951926Z (pass) actual app and every Lean browser test file typecheck in one program [49732.13ms]",
+    "2026-12-02T00:11:50.3931077Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [102097.97ms]",
+    "2026-12-02T00:11:52.1020317Z (pass) app e2e types, including the Lean visual capture spec [1708.37ms]",
+    "2026-12-02T00:11:52.2444858Z  3 pass",
+    "2026-12-02T00:11:52.2445270Z  0 fail"
+  ],
+  "checkoutEvidenceLine": "2026-12-02T00:08:14.4856194Z e6339dc1a643ce3bf60586583bd712458ec5f6bb",
+  "terminalCheckoutSha": "e6339dc1a643ce3bf60586583bd712458ec5f6bb",
+  "terminalLogCharacters": 72270,
+  "terminalLogPath": "/workspace/scratch/2d1e0de37a31/r20-types-job.log",
+  "terminalLogBytes": 72273,
+  "terminalLogSha256": "12c056aa04c46f9e8d0d5d1c9bd9ceb97c9d987cfa6c72b0de82bd9b22258388"
+}

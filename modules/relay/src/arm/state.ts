@@ -1,9 +1,9 @@
 export * as ArmState from "./state"
 
 import path from "node:path"
-import { mkdirSync, rmdirSync } from "node:fs"
+import { mkdirSync, rmdirSync, statSync } from "node:fs"
 import { readFile, writeFile } from "node:fs/promises"
-import { Context, Effect, Option, Redacted, Schema } from "effect"
+import { Context, Effect, Option, Redacted, Result, Schema } from "effect"
 import { RelayArm } from "@orchestra/schema/relay-arm"
 import type { RelaySprint } from "@orchestra/schema/relay-sprint"
 
@@ -24,6 +24,24 @@ export class StateError extends Schema.TaggedErrorClass<StateError>()("ArmState.
   path: Schema.String,
   reason: Schema.String,
 }) {}
+
+export function io<A>(file: string, run: () => A) {
+  return Effect.try({
+    try: run,
+    catch: (error) =>
+      new StateError({ path: file, reason: (error as NodeJS.ErrnoException).code ?? String(error) }),
+  })
+}
+
+export function isFile(file: string) {
+  const info = Result.try(() => statSync(file, { throwIfNoEntry: false }))
+  return Result.isSuccess(info) && info.success?.isFile() === true
+}
+
+export function isDirectory(file: string) {
+  const info = Result.try(() => statSync(file, { throwIfNoEntry: false }))
+  return Result.isSuccess(info) && info.success?.isDirectory() === true
+}
 
 // Every UTF-8 byte outside `[A-Za-z0-9._-]` becomes `_` (`tr -c` works byte by byte).
 export const safe = (value: string): string =>

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-promoted-candidate",
+  "recordedAt": "2026-12-02T01:39:07.764664+00:00",
+  "status": "NATIVE_QUALITY_AND_PRODUCER_PASS_PROMOTED_BOUNDARY_PENDING",
+  "sourceParent": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+  "sourceParentTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+  "generatedSourceSnapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
+  "generatedRunId": 46787838274,
+  "generatedArtifactId": 15560268560,
+  "generatedArtifactZipSha256": "1621a210e15358f27168ffa6f9d1cac1a4dead7bb95e4d5467b52535321fe62d",
+  "provenance": "r23-generated-provenance.json",
+  "rootReview": "r23-generated-root-review.json",
+  "outputsVerifiedAndCopied": 24,
+  "changedGeneratedFiles": [
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "beforeBytes": 637182,
+      "afterBytes": 637260,
+      "beforeSha256": "d5a345d96a96cc1d2b464abf9b58b5adb44da56dc0e33e07f79e43ad19ecc955",
+      "afterSha256": "964ab2cd1b65545c8b9174a1e689ddd8e601584725af559d0b87cbd9738c7d17"
+    }
+  ],
+  "nativeQuality": {
+    "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+    "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+    "runId": 46787827795,
+    "statusAtPreparation": "PASS",
+    "requestUnchanged": true,
+    "passed": 4594,
+    "failed": 0,
+    "skipped": 17,
+    "todo": 3,
+    "typecheck": "PASS",
+    "guardsPassed": 13,
+    "receipt": "r23-native-quality-root-review.json"
+  },
+  "reusedConsumerEvidence": {
+    "proof": "r24-prepromotion-reuse-proof.json",
+    "R22Types": "3 PASS / 0 FAIL for identical consumer type inputs and all 14 public declarations",
+    "R22Measurement": "1 PASS / 0 FAIL for identical helper/UI/fixture; synthetic instrumentation only",
+    "nativeQualityReused": false
+  },
+  "nextRequests": {
+    "boundary": {
+      "package": "atlas-boundary",
+      "directory": "modules/atlas/boundary",
+      "packageSelector": "atlas-boundary",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/build.test.ts",
+        "./test/read-manifest.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "normalBenchmarkPreconditions": [
+    "R23 native quality PASS",
+    "R24 installed boundary build/read-manifest PASS"
+  ],
+  "protocolChanged": false,
+  "performanceQualification": "NOT_CERTIFIED",
+  "C05": "NOT_VERIFIABLE",
+  "humanSessionsCompleted": 0,
+  "humanSessionsRequired": 5,
+  "campaignAcceptance": "NOT_GRANTED",
+  "localTestsTypechecksOrProductBuilds": false,
+  "producerReview": "r23-generated-review.json",
+  "producerIndependentReview": "r23-generated-independent-review.json"
+}

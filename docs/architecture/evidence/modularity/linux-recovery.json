@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "verdict": "PARTIAL_EXECUTION_VERIFIED; receipt-upload failure preserved; A7 verified by a separate canonical current-lane run",
+  "run": 47729964943,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943",
+  "product": {
+    "sha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "tree": "84c648cd9f413601c8e50e348dc905044bff6a78"
+  },
+  "driver": {
+    "sha": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+    "tree": "49b2ad9ddc1dcb5097de34d3e749316dcd403afd",
+    "path": ".github/workflows/modularity-linux-epic.yml",
+    "blob": "5e029b587c5c8fd37abca85c75c0056c7f9ef73c",
+    "sha256": "222d98d7e1b16e6d1143eb6e96cf83ac294565fa97641eee25c531131cb61edf",
+    "soleParent": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "delta": [
+      ".github/workflows/modularity-linux-epic.yml"
+    ],
+    "productCheckoutHasDriver": false
+  },
+  "counts": {
+    "jobs": 8,
+    "success": 7,
+    "failure": 1
+  },
+  "jobs": [
+    {
+      "id": 146336835688,
+      "name": "omni test binaries (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146336835688"
+    },
+    {
+      "id": 146336835976,
+      "name": "plan",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146336835976"
+    },
+    {
+      "id": 146336836041,
+      "name": "atlas scope",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146336836041"
+    },
+    {
+      "id": 146337006674,
+      "name": "e2e remainder (linux; original shard 4/11)",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Retain remainder selection listing and execution receipts"
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146337006674"
+    },
+    {
+      "id": 146337006716,
+      "name": "unit (linux core 4/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146337006716"
+    },
+    {
+      "id": 146337006729,
+      "name": "unit (linux app browser 3/3)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146337006729"
+    },
+    {
+      "id": 146337006781,
+      "name": "unit (linux other packages)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146337006781"
+    },
+    {
+      "id": 146337023037,
+      "name": "atlas",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146337023037"
+    }
+  ],
+  "unit": {
+    "core": {
+      "job": 146337006716,
+      "cache": "MISS",
+      "taskHash": "52c8b80a7fd61534",
+      "passed": 485,
+      "skipped": 3,
+      "failed": 0,
+      "files": 52,
+      "seconds": 50.97,
+      "omniSpawns": 670,
+      "delegated": 0,
+      "sameRunOmniArtifact": 16020503391,
+      "downloadDigestObservedLine": 638,
+      "a7FileIncluded": false,
+      "limits": "Actual current core-4/4-17 execution, not execution of the A7 control file. The separate current affected-lane receipt below attributes A7 to Core 8/17; counts are not combined."
+    },
+    "browser": {
+      "job": 146337006729,
+      "testRunner": "direct canonical isolated browser runner; not a Turbo task-cache replay",
+      "passed": 307,
+      "failed": 0,
+      "files": 43,
+      "seconds": 97.25,
+      "nestedTestFooters": [
+        {
+          "passed": 5,
+          "files": 1
+        },
+        {
+          "passed": 26,
+          "files": 1
+        },
+        {
+          "passed": 1,
+          "files": 1
+        }
+      ],
+      "nestedCountsAddedToParent": false,
+      "omniSpawns": 5,
+      "delegated": 0,
+      "sameRunOmniArtifact": 16020503391,
+      "downloadDigestObservedLine": 2093,
+      "a9File": "test-browser/atlas-object-relations.test.ts",
+      "a9CasesPassed": 3,
+      "a9ActualCaseLines": [
+        2505,
+        2506,
+        2507
+      ]
+    },
+    "libs": {
+      "job": 146337006781,
+      "turboSuccessfulTasks": 17,
+      "turboTotalTasks": 17,
+      "turboCachedTasks": 0,
+      "taskRows": [
+        {
+          "task": "@orchestra/httpapi-codegen:test",
+          "cache": "miss",
+          "taskHash": "38656f1b54f86e61",
+          "passed": 142,
+          "skipped": 0,
+          "failed": 0,
+          "files": 8,
+          "footer": "Ran 142 tests across 8 files. [7.15s]"
+        },
+        {
+          "task": "@orchestra/http-recorder:test",
+          "cache": "miss",
+          "taskHash": "9f82415d6b094355",
+          "passed": 33,
+          "skipped": 0,
+          "failed": 0,
+          "files": 1,
+          "footer": "Ran 33 tests across 1 file. [340.00ms]"
+        },
+        {
+          "task": "@orchestra/codemode:test",
+          "cache": "miss",
+          "taskHash": "4fce3de4b8ef836f",
+          "passed": 419,
+          "skipped": 0,
+          "failed": 0,
+          "files": 12,
+          "footer": "Ran 419 tests across 12 files. [6.10s]"
+        },
+        {
+          "task": "@orchestra/schema:test",
+          "cache": "miss",
+          "taskHash": "84f703e7de053467",
+          "passed": 157,
+          "skipped": 0,
+          "failed": 0,
+          "files": 15,
+          "footer": "Ran 157 tests across 15 files. [298.00ms]"
+        },
+        {
+          "task": "@orchestra/ui:test",
+          "cache": "miss",
+          "taskHash": "27f31cffef5fc91b",
+          "passed": 27,
+          "skipped": 0,
+          "failed": 0,
+          "files": 4,
+          "footer": "Ran 27 tests across 4 files. [108.00ms]"
+        },
+        {
+          "task": "@orchestra/rag-studio:test",
+          "cache": "miss",
+          "taskHash": "38d751351aa64661",
+          "passed": 34,
+          "skipped": 0,
+          "failed": 0,
+          "files": 6,
+          "footer": "Ran 34 tests across 6 files. [57.00ms]"
+        },
+        {
+          "task": "@orchestra/capability-assets:test",
+          "cache": "miss",
+          "taskHash": "c5a101475e68f8f1",
+          "passed": 14,
+          "skipped": 0,
+          "failed": 0,
+          "files": 1,
+          "footer": "Ran 14 tests across 1 file. [23.00ms]"
+        },
+        {
+          "task": "@orchestra/effect-drizzle-sqlite:test",
+          "cache": "miss",
+          "taskHash": "12023d2891da4498",
+          "passed": 22,
+          "skipped": 0,
+          "failed": 0,
+          "files": 2,
+          "footer": "Ran 22 tests across 2 files. [272.00ms]"
+        },
+        {
+          "task": "@orchestra/script:test",
+          "cache": "miss",
+          "taskHash": "338851bdbad7c913",
+          "passed": 355,
+          "skipped": 0,
+          "failed": 0,
+          "files": 35,
+          "footer": "Ran 355 tests across 35 files. [41.85s]"
+        },
+        {
+          "task": "@orchestra/protocol:test",
+          "cache": "miss",
+          "taskHash": "2f3becb78d1dfea4",
+          "passed": 31,
+          "skipped": 0,
+          "failed": 0,
+          "files": 3,
+          "footer": "Ran 31 tests across 3 files. [289.00ms]"
+        },
+        {
+          "task": "@orchestra/maestro-arsenal:test",
+          "cache": "miss",
+          "taskHash": "fb0112cdb6e601d4",
+          "passed": 150,
+          "skipped": 1,
+          "failed": 0,
+          "files": 22,
+          "footer": "Ran 151 tests across 22 files. [22.75s]"
+        },
+        {
+          "task": "@orchestra/llm:test",
+          "cache": "miss",
+          "taskHash": "e0272994514eed95",
+          "passed": 382,
+          "skipped": 30,
+          "failed": 0,
+          "files": 38,
+          "footer": "Ran 412 tests across 38 files. [1343.00ms]"
+        },
+        {
+          "task": "@orchestra/janitor:test",
+          "cache": "miss",
+          "taskHash": "dcfb758d7fbc2239",
+          "passed": 19,
+          "skipped": 0,
+          "failed": 0,
+          "files": 4,
+          "footer": "Ran 19 tests across 4 files. [901.00ms]"
+        },
+        {
+          "task": "@orchestra/continuity:test",
+          "cache": "miss",
+          "taskHash": "317f41f46e15cd2c",
+          "passed": 23,
+          "skipped": 0,
+          "failed": 0,
+          "files": 3,
+          "footer": "Ran 23 tests across 3 files. [1.71s]"
+        },
+        {
+          "task": "@orchestra/engine-claude-code:test",
+          "cache": "miss",
+          "taskHash": "b92e426c1a17613a",
+          "passed": 218,
+          "skipped": 0,
+          "failed": 0,
+          "files": 21,
+          "footer": "Ran 218 tests across 21 files. [22.34s]"
+        },
+        {
+          "task": "@orchestra/omni-campaign:test",
+          "cache": "miss",
+          "taskHash": "97ad5fc9d3d7be66",
+          "passed": 13,
+          "skipped": 0,
+          "failed": 0,
+          "files": 3,
+          "footer": "Ran 13 tests across 3 files. [32.66s]"
+        },
+        {
+          "task": "@orchestra/app-dock:test",
+          "cache": "miss",
+          "taskHash": "f4834293c93db8ad",
+          "passed": 112,
+          "skipped": 0,
+          "failed": 0,
+          "files": 7,
+          "footer": "Ran 112 tests across 7 files. [10.29s]"
+        }
+      ],
+      "totals": {
+        "passed": 2151,
+        "skipped": 31,
+        "failed": 0,
+        "files": 185
+      },
+      "a8File": "test/omni-cache-scope.test.ts",
+      "a8ActualCasesPassed": 4,
+      "a8ActualCaseLines": [
+        3259,
+        3260,
+        3261,
+        3262
+      ],
+      "a6TasksAllMiss": true,
+      "a6Passed": 181,
+      "a6Files": 18,
+      "sameRunOmniArtifact": 16020503391,
+      "downloadDigestObservedLine": 2108,
+      "omniControls": [
+        {
+          "task": "@orchestra/maestro-arsenal:test",
+          "spawns": 2,
+          "delegated": 0,
+          "proof": "actual suite control"
+        },
+        {
+          "task": "@orchestra/omni-campaign:test",
+          "spawns": 0,
+          "delegated": 0,
+          "proof": "no native-enforcement proof"
+        }
+      ]
+    }
+  },
+  "atlas": {
+    "job": 146337023037,
+    "conclusion": "success",
+    "mainProductSuite": {
+      "passed": 4603,
+      "skipped": 17,
+      "todo": 3,
+      "total": 4623,
+      "passedFiles": 597,
+      "skippedFiles": 2,
+      "seconds": 314.85
+    },
+    "snapshotGate": {
+      "passed": 18,
+      "files": 1
+    },
+    "limits": "Actual counts remain separate from the three package lanes; no sum conflates different runner totals."
+  },
+  "coreSelectionChange": {
+    "previousRun": 47723152136,
+    "previousJob": 146315419924,
+    "previousFiles": [
+      "test/actions-resource-caches.test.ts",
+      "test/actions/config-variable-scopes.test.ts",
+      "test/actions/gitlab-read-http.test.ts",
+      "test/actions/source-gitlab.test.ts",
+      "test/activity-action-ledger.test.ts",
+      "test/activity-stop-peer.test.ts",
+      "test/activity-stop-query-authority.test.ts",
+      "test/atlas-generated-artifact.test.ts",
+      "test/backend-toolkit-cassandra.test.ts",
+      "test/backend-toolkit-notices.test.ts",
+      "test/backend-toolkit-source.test.ts",
+      "test/board-lanes.test.ts",
+      "test/capability-artifact-custody-channel.test.ts",
+      "test/capability-connection-setup-boundaries.test.ts",
+      "test/capability-media-helper.test.ts",
+      "test/capability-vendor-schema.test.ts",
+      "test/codemode-native-process.test.ts",
+      "test/config-provider-authority.test.ts",
+      "test/config/command.test.ts",
+      "test/credential.test.ts",
+      "test/database-migration-crash.test.ts",
+      "test/effect/cross-spawn-spawner.test.ts",
+      "test/file-mutation.test.ts",
+      "test/filesystem/search-index-freshness.test.ts",
+      "test/guarded-network-isolation.test.ts",
+      "test/knowledge-replay-vacuity.test.ts",
+      "test/mcp-debug.test.ts",
+      "test/model.test.ts",
+      "test/omni-memory-cap.test.ts",
+      "test/patched-dependencies.test.ts",
+      "test/plugin/provider-cloudflare-workers-ai.test.ts",
+      "test/plugin/provider-openrouter.test.ts",
+      "test/prompt-context.test.ts",
+      "test/relay-commands.test.ts",
+      "test/research-search.test.ts",
+      "test/review-code-binary.test.ts",
+      "test/review-toolkit/local-read-no-acquire.test.ts",
+      "test/review-toolkit/local-tools-conformance.test.ts",
+      "test/review-toolkit/local-tools.test.ts",
+      "test/review-toolkit/native-informational.test.ts",
+      "test/review-toolkit/scan-projection.test.ts",
+      "test/review/deep-activation.test.ts",
+      "test/session-archive.test.ts",
+      "test/session-runner-execution-host-mcp.test.ts",
+      "test/session-runner-snapshot-overlap.test.ts",
+      "test/session-tool-progress.test.ts",
+      "test/slash-command.test.ts",
+      "test/test-omni-control.test.ts",
+      "test/tool-meeting-recall.test.ts",
+      "test/tool-safety-hooks.test.ts",
+      "test/tool-safety-jail-enforced.test.ts",
+      "test/tool-text-projection.test.ts",
+      "test/tool-webfetch.test.ts"
+    ],
+    "currentJob": 146337006716,
+    "currentFiles": [
+      "test/actions/authoring-phases.test.ts",
+      "test/actions/github-read-null-ranges.test.ts",
+      "test/actions/operations-restart.test.ts",
+      "test/activity-monitor-publisher.test.ts",
+      "test/activity-stop-service.test.ts",
+      "test/atlas-generated-artifact.test.ts",
+      "test/atlas-generated-request.test.ts",
+      "test/backend-toolkit-cassandra.test.ts",
+      "test/backend-toolkit-notices.test.ts",
+      "test/board-lanes.test.ts",
+      "test/board-review-receipts.test.ts",
+      "test/capability-connection-binding.test.ts",
+      "test/capability-connection-verify.test.ts",
+      "test/capability-process-sweep.test.ts",
+      "test/client-generated-request.test.ts",
+      "test/codemode-native-process.test.ts",
+      "test/config/provider.test.ts",
+      "test/database-migration-crash.test.ts",
+      "test/distribution-bundle-deno.test.ts",
+      "test/effect/otlp-traces.test.ts",
+      "test/git.test.ts",
+      "test/inbox/jira.test.ts",
+      "test/inbox/location-migration.test.ts",
+      "test/location-mutation.test.ts",
+      "test/mcp/oauth-callback-authority.test.ts",
+      "test/omni-background.test.ts",
+      "test/plugin/promise.test.ts",
+      "test/plugin/provider-google-vertex.test.ts",
+      "test/process/process.test.ts",
+      "test/pty/shell-cwd.test.ts",
+      "test/repository.test.ts",
+      "test/research-toolkit/code-index-python.test.ts",
+      "test/review-toolkit/actionlint-conformance.test.ts",
+      "test/review-toolkit/ast-grep.test.ts",
+      "test/review-toolkit/cargo-audit-facts.test.ts",
+      "test/review-toolkit/kubeconform-artifacts.test.ts",
+      "test/review-toolkit/local-cargo-paths.test.ts",
+      "test/review-toolkit/native-files.test.ts",
+      "test/review-toolkit/scan-projection.test.ts",
+      "test/review-toolkit/snapshot-mutation.test.ts",
+      "test/review/phase6-slice.test.ts",
+      "test/scheduled-task.test.ts",
+      "test/session-process.test.ts",
+      "test/session-runner-recorded.test.ts",
+      "test/session-runner-snapshot-overlap.test.ts",
+      "test/shell.test.ts",
+      "test/tcp-proxy.test.ts",
+      "test/test-ci-upload.test.ts",
+      "test/tool-read-acquisition.test.ts",
+      "test/tool-read.test.ts",
+      "test/tool-safety-dependency-hardlink.test.ts",
+      "test/tool-skill.test.ts"
+    ],
+    "plannerBlob": "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+    "timingsBlob": "f93912c79aacda72f1d0d9d7d75daacb52967725",
+    "plannerAndTimingsUnchanged": true,
+    "onlyChangedCoreTest": "packages/core/test/test-omni-control.test.ts",
+    "oldBytes": 29199,
+    "newBytes": 32316,
+    "recordedSeconds": 2.4,
+    "explanation": "weigh() includes measured-file byte sizes in knownBytes; growth changes the shared seconds/byte estimate for untimed files, and the canonical balancing consequently selects a different core-4 set. The observed file lists are authoritative; the new A7 shard number is not guessed or locally recomputed."
+  },
+  "remainder": {
+    "job": 146337006674,
+    "jobConclusion": "failure",
+    "testStepConclusion": "success",
+    "validationStepConclusion": "success",
+    "retentionStepConclusion": "failure",
+    "listedCases": 60,
+    "executed": 60,
+    "passed": 60,
+    "skipped": 0,
+    "retried": 0,
+    "flaky": 0,
+    "attempts": 60,
+    "selectedPaths": 14,
+    "eligibleFiles": 10,
+    "legacyExcludedOnlyFromThisDiagnostic": true,
+    "previousPassRead": false,
+    "previousPassPublished": false,
+    "trackedDiffAfter": "",
+    "sourceAndDriverRolesVerified": true,
+    "legacyAndConfigBeforeAfterHashesVerified": true,
+    "inCIIdEqualityAssertionPassed": true,
+    "independentRetainedReportHas60UniquePassedRetry0Cases": true,
+    "retainedPlaywrightArtifact": 16021133372,
+    "missingOriginalFiles": [
+      "list.json",
+      "listing.json",
+      "selection.json",
+      "stability.json",
+      "original-files.txt",
+      "remaining-files.txt"
+    ],
+    "evidenceReconstruction": "Structured CI log events plus original retained HTML report/embedded JSON. Reconstruction is explicitly not the original missing runner files.",
+    "driverFault": {
+      "path": ".e2e-evidence/",
+      "includeHiddenFiles": false,
+      "reason": "Directory excluded by upload-artifact hidden-file policy; upload returned no files.",
+      "proposedOnly": "Set include-hidden-files: true on this narrowly scoped receipt-upload step; no source change, dispatch or rerun performed."
+    },
+    "limits": "No full E2E shard/full Linux green claim; original nine-case Atlas legacy remains admitted and open."
+  },
+  "process": {
+    "product": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "tree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+    "driver": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+    "driverTree": "49b2ad9ddc1dcb5097de34d3e749316dcd403afd",
+    "run": 47729964943,
+    "processNote": "Root reports exact driver verified; the shell completion was collected shortly after create_branch. This receipt does not claim shell completion was collected before the trigger.",
+    "previousDriver": {
+      "run": 47729104648,
+      "job": 146334094090,
+      "conclusion": "failure during plan before unit/E2E execution"
+    }
+  },
+  "localActions": "Read-only MCP logs/artifacts and static ZIP/JSON/source analysis. No local product execution, planner invocation, test, build, workflow dispatch, rerun, source/config/label change.",
+  "plan": {
+    "canonicalLinuxRows": 39,
+    "selectedUnits": [
+      {
+        "name": "linux",
+        "host": "ubuntu-24.04",
+        "part": "core-4",
+        "label": "core 4/17",
+        "shard": "4/17",
+        "turbo": true,
+        "filters": "--filter=@orchestra/core"
+      },
+      {
+        "name": "linux",
+        "host": "ubuntu-24.04",
+        "part": "packages-app-browser-3",
+        "label": "app browser 3/3",
+        "turbo": true,
+        "filters": "--filter=@orchestra/app",
+        "appMode": "browser",
+        "appBrowserShard": "3/3",
+        "electron": true
+      },
+      {
+        "name": "linux",
+        "host": "ubuntu-24.04",
+        "part": "packages-libs",
+        "label": "other packages",
+        "turbo": true,
+        "filters": "--filter=!@orchestra/core --filter=!@orchestra/cli --filter=!@orchestra/app --filter=!@orchestra/server --filter=!@orchestra/sdk-next --filter=!@orchestra/client --filter=!@orchestra/tui --filter=!@orchestra/session-ui --filter=!@orchestra/atlas-boundary --filter=!@orchestra/relay --filter=!@orchestra/desktop --filter=!@orchestra/maestro",
+        "electron": true
+      }
+    ],
+    "selectedE2e": [
+      4
+    ],
+    "expectedExecutionJobs": 8,
+    "scope": "unit-recovery-and-e2e-remainder",
+    "completeLinuxPlan": false,
+    "e2eScope": {
+      "originalShard": "4/11",
+      "selectedPaths": 14,
+      "expectedDefaultCases": 60,
+      "previousPassReuse": false,
+      "omittedLegacy": "e2e/orchestra/chapter-atlas.spec.ts",
+      "legacyRemainsAdmitted": true,
+      "previousFullRunRemainsFailed": true
+    },
+    "sourceWorkflowBlob": "36fa86c450ebaf42a5cf615be2a8c22f704f01e8",
+    "sourceWorkflowSha256": "b681369df8e4cb6b752a111ff39bda3187305690093ce74cd4ed30d5fe8129e0",
+    "artifact": {
+      "id": 16021596047,
+      "name": "test-scope",
+      "bytes": 3648,
+      "zipSha256AsUploaded": "dcdf8995a7cfb4da8ef0a65272b275c01a0e1535fe384e5b34b5eb9ccab8abd9"
+    }
+  },
+  "omniProducer": {
+    "host": "ubuntu-24.04",
+    "runnerOS": "Linux",
+    "runnerArch": "X64",
+    "observedCacheKey": "omni-bin-v3-Linux-X64-ubuntu24-glibc-2.39-d4192f2b324716493e2a124084134de599abf34f3ee813af7e946275edac81b6",
+    "observedABI": "ubuntu24-glibc-2.39",
+    "sourceHashFromAction": "d4192f2b324716493e2a124084134de599abf34f3ee813af7e946275edac81b6",
+    "cacheHit": true,
+    "cargoBuild": "skipped because exact cache hit",
+    "save": "skipped",
+    "binaryChecks": "existing nonempty files and supervisor executable mode succeeded",
+    "artifact": {
+      "id": 16020503391,
+      "name": "omni-test-Linux-X64",
+      "membersUploaded": 2,
+      "bytes": 1513136,
+      "zipSha256AsUploaded": "098bd079a29b3b2636dab43692e78ebb95c89aa388d5083bce5dec825ca421c8",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/artifacts/16020503391"
+    },
+    "nativeExecutionClaim": false,
+    "note": "Producer prepares and uploads the same-run binaries; actual spawning and consumer download evidence belong to the consuming lane reviews.",
+    "independentlyVerifiedBinaryMembers": [
+      {
+        "path": "hugr-omni-supervisor",
+        "bytes": 961208,
+        "sha256": "da2c5a26fc2ea1a9a9c306fe5988bf5d37371351f8ec741ac2e5905bbecb1ef1"
+      },
+      {
+        "path": "libhugr_omni_node.so",
+        "bytes": 3184272,
+        "sha256": "23a820537c003087d83752496348dd2d341e63d75b463106942f69bc5779a7ee"
+      }
+    ]
+  },
+  "chronology": {
+    "preflightEvidenceCollection": "Per lead execution record, the shell preflight conclusion was collected immediately after create_branch. This review does not claim that collection happened before the trigger.",
+    "previousFailedDriverRun": 47729104648,
+    "previousFilterReview": "The earlier wrong part identifiers and the associated review error remain preserved."
+  },
+  "artifacts": [
+    {
+      "id": 16020503391,
+      "file": "modular-recovery-omni-16020503391.zip",
+      "bytes": 1513136,
+      "sha256": "098bd079a29b3b2636dab43692e78ebb95c89aa388d5083bce5dec825ca421c8",
+      "downloadDigestVerified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/artifacts/16020503391"
+    },
+    {
+      "id": 16021596047,
+      "file": "modular-recovery-scope-16021596047.zip",
+      "bytes": 3648,
+      "sha256": "dcdf8995a7cfb4da8ef0a65272b275c01a0e1535fe384e5b34b5eb9ccab8abd9",
+      "downloadDigestVerified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/artifacts/16021596047"
+    },
+    {
+      "id": 16021133372,
+      "file": "modular-recovery-playwright-16021133372.zip",
+      "bytes": 85709683,
+      "sha256": "e5b789628bba2d17d300245b24e3cc9ecfa735a0e8be8f2586ff4b3cf2f9893c",
+      "downloadDigestVerified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/artifacts/16021133372"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "file": "modular-recovery-remainder-log-events.json",
+      "sha256": "fc9ff9340cdee78e7b795c72bced31a4b898cd8051936ac22f915d1c3071b44f"
+    },
+    {
+      "file": "modular-recovery-remainder-case-receipt.json",
+      "sha256": "124df0827bd0d881eb0eb69c38702d12ad052e48c768ffddeb94d676b12a5d0d"
+    },
+    {
+      "file": "modular-recovery-playwright-artifact-manifest.json",
+      "sha256": "80342de46dcd6807a8e31c7ce2039a79692909d7bbd3e3629864e91f67923145"
+    },
+    {
+      "file": "modular-recovery-playwright-report.json",
+      "sha256": "a4ed25d8921cccf700f63bc00a7429059727046cf9b516f1cb5848475b0d9d45"
+    },
+    {
+      "file": "modular-recovery-playwright-embedded.zip",
+      "sha256": "c6c9fe0e5d5beda8186a4f098875d2a0954c6230eb0dbb3b7d49cbae60af2b4d"
+    },
+    {
+      "file": "modular-recovery-9fc-plan-omni-review.json",
+      "sha256": "8476af66783599283084ad8d16513f91a8eb0ba2d466c2e0158eeeab2bd31a5c"
+    },
+    {
+      "file": "modular-a7-current-lane-receipt.json",
+      "sha256": "f74b45905eae6b7e531358d71cf0edfb115c289ce0ecdabe0a81a25749d603de"
+    }
+  ],
+  "a7Followup": {
+    "source": "Independent architecture audit; receipt read and hash verified for this inventory; no new log fetch or execution by this inventory step.",
+    "receipt": "modular-a7-current-lane-receipt.json",
+    "receiptSha256": "f74b45905eae6b7e531358d71cf0edfb115c289ce0ecdabe0a81a25749d603de",
+    "run": 47731469577,
+    "job": 146341724422,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47731469577/job/146341724422",
+    "product": {
+      "sha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+      "tree": "84c648cd9f413601c8e50e348dc905044bff6a78"
+    },
+    "driver": {
+      "sha": "f559ce31cd1dfa28b1951b305b4ad5f19f8f2ee7",
+      "tree": "6a5bc36b3325bdec690fd7e0a7ce02cfbace4811",
+      "soleParent": "9fc6c298021183992c82fbf7ee2af9572af5b9ab"
+    },
+    "part": "core-8",
+    "shard": "8/17",
+    "target": "test/test-omni-control.test.ts",
+    "targetOccurrences": 1,
+    "plannedAndEffectiveFiles": 55,
+    "taskCache": "MISS",
+    "taskHash": "89404f014230124c",
+    "passed": 424,
+    "skipped": 2,
+    "failed": 0,
+    "expectCalls": 4913,
+    "nativeSpawns": 346,
+    "delegated": 0,
+    "targetCaseAttribution": "The full target file was selected and loaded in a successful unfiltered invocation. Its pinned source declares 15 unconditional cases; --only-failures suppresses separate PASS lines, so no per-file footer is invented.",
+    "limits": "Separate partial run. Native spawning belongs to the entire containing Core invocation. No per-file footer or zero-skip assertion is invented. Overlapping counts are not summed; original full Linux and legacy Atlas failures remain preserved."
+  }
+}

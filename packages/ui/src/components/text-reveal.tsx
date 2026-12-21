@@ -134,7 +134,7 @@ export function TextReveal(props: {
         <span data-slot="text-reveal-entering" ref={inRef}>
           {cur() ?? "\u00A0"}
         </span>
-        <span data-slot="text-reveal-leaving" ref={outRef}>
+        <span data-slot="text-reveal-leaving" aria-hidden="true" ref={outRef}>
           {old() ?? "\u00A0"}
         </span>
       </span>

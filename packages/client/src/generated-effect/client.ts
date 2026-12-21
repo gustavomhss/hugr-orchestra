@@ -6,6 +6,7 @@ import { ClientApi } from "../contract"
 import { mapClientError } from "./client-error"
 import { adaptGroup4 } from "./research"
 import { adaptGroup6 } from "./models"
+import { adaptGroup27 } from "./atlas"
 import { adaptGroup35 } from "./schedules"
 import { adaptGroup36 } from "./actionsBindings"
 import { adaptGroup37 } from "./actionsOperations"
@@ -640,23 +641,95 @@ const Endpoint7_1 = (raw: RawClient["server.provider"]) => (input: Endpoint7_1In
     query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-const Endpoint7_2 = (raw: RawClient["server.provider"]) => () =>
+type Endpoint7_2Request = Parameters<RawClient["server.provider"]["provider.executionHosts.list"]>[0]
+type Endpoint7_2Input = { readonly location?: Endpoint7_2Request["query"]["location"] }
+const Endpoint7_2 = (raw: RawClient["server.provider"]) => (input?: Endpoint7_2Input) =>
+  raw["provider.executionHosts.list"]({
+    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint7_3Request = Parameters<RawClient["server.provider"]["provider.executionHosts.status"]>[0]
+type Endpoint7_3Input = {
+  readonly engine: Endpoint7_3Request["params"]["engine"]
+  readonly location?: Endpoint7_3Request["query"]["location"]
+}
+const Endpoint7_3 = (raw: RawClient["server.provider"]) => (input: Endpoint7_3Input) =>
+  raw["provider.executionHosts.status"]({
+    params: { engine: input["engine"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint7_4Request = Parameters<RawClient["server.provider"]["provider.executionHosts.login"]>[0]
+type Endpoint7_4Input = {
+  readonly engine: Endpoint7_4Request["params"]["engine"]
+  readonly location?: Endpoint7_4Request["query"]["location"]
+}
+const Endpoint7_4 = (raw: RawClient["server.provider"]) => (input: Endpoint7_4Input) =>
+  raw["provider.executionHosts.login"]({
+    params: { engine: input["engine"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint7_5Request = Parameters<RawClient["server.provider"]["provider.executionHosts.loginCode"]>[0]
+type Endpoint7_5Input = {
+  readonly engine: Endpoint7_5Request["params"]["engine"]
+  readonly location?: Endpoint7_5Request["query"]["location"]
+  readonly code: Endpoint7_5Request["payload"]["code"]
+}
+const Endpoint7_5 = (raw: RawClient["server.provider"]) => (input: Endpoint7_5Input) =>
+  raw["provider.executionHosts.loginCode"]({
+    params: { engine: input["engine"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: { code: input["code"] },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint7_6Request = Parameters<RawClient["server.provider"]["provider.executionHosts.loginStatus"]>[0]
+type Endpoint7_6Input = {
+  readonly engine: Endpoint7_6Request["params"]["engine"]
+  readonly attemptID: Endpoint7_6Request["params"]["attemptID"]
+  readonly location?: Endpoint7_6Request["query"]["location"]
+}
+const Endpoint7_6 = (raw: RawClient["server.provider"]) => (input: Endpoint7_6Input) =>
+  raw["provider.executionHosts.loginStatus"]({
+    params: { engine: input["engine"], attemptID: input["attemptID"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint7_7Request = Parameters<RawClient["server.provider"]["provider.executionHosts.loginCancel"]>[0]
+type Endpoint7_7Input = {
+  readonly engine: Endpoint7_7Request["params"]["engine"]
+  readonly attemptID: Endpoint7_7Request["params"]["attemptID"]
+  readonly location?: Endpoint7_7Request["query"]["location"]
+}
+const Endpoint7_7 = (raw: RawClient["server.provider"]) => (input: Endpoint7_7Input) =>
+  raw["provider.executionHosts.loginCancel"]({
+    params: { engine: input["engine"], attemptID: input["attemptID"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+const Endpoint7_8 = (raw: RawClient["server.provider"]) => () =>
   raw["provider.claudeCode.account"]({}).pipe(Effect.mapError(mapClientError))
 
-const Endpoint7_3 = (raw: RawClient["server.provider"]) => () =>
+const Endpoint7_9 = (raw: RawClient["server.provider"]) => () =>
   raw["provider.claudeCode.login"]({}).pipe(Effect.mapError(mapClientError))
 
-type Endpoint7_4Request = Parameters<RawClient["server.provider"]["provider.claudeCode.loginCode"]>[0]
-type Endpoint7_4Input = { readonly code: Endpoint7_4Request["payload"]["code"] }
-const Endpoint7_4 = (raw: RawClient["server.provider"]) => (input: Endpoint7_4Input) =>
+type Endpoint7_10Request = Parameters<RawClient["server.provider"]["provider.claudeCode.loginCode"]>[0]
+type Endpoint7_10Input = { readonly code: Endpoint7_10Request["payload"]["code"] }
+const Endpoint7_10 = (raw: RawClient["server.provider"]) => (input: Endpoint7_10Input) =>
   raw["provider.claudeCode.loginCode"]({ payload: { code: input["code"] } }).pipe(Effect.mapError(mapClientError))
 
 const adaptGroup7 = (raw: RawClient["server.provider"]) => ({
   list: Endpoint7_0(raw),
   get: Endpoint7_1(raw),
-  claudeCodeAccount: Endpoint7_2(raw),
-  claudeCodeLogin: Endpoint7_3(raw),
-  claudeCodeLoginCode: Endpoint7_4(raw),
+  executionHosts: Endpoint7_2(raw),
+  executionHostStatus: Endpoint7_3(raw),
+  executionHostLogin: Endpoint7_4(raw),
+  executionHostLoginCode: Endpoint7_5(raw),
+  executionHostLoginStatus: Endpoint7_6(raw),
+  executionHostLoginCancel: Endpoint7_7(raw),
+  claudeCodeAccount: Endpoint7_8(raw),
+  claudeCodeLogin: Endpoint7_9(raw),
+  claudeCodeLoginCode: Endpoint7_10(raw),
 })
 
 type Endpoint8_0Request = Parameters<RawClient["server.integration"]["integration.list"]>[0]
@@ -1779,326 +1852,6 @@ const adaptGroup26 = (raw: RawClient["server.ragStudio"]) => ({
   embedding: Endpoint26_15(raw),
   pass: Endpoint26_16(raw),
   passes: Endpoint26_17(raw),
-})
-
-type Endpoint27_0Request = Parameters<RawClient["server.atlas"]["atlas.snapshot"]>[0]
-type Endpoint27_0Input = { readonly location?: Endpoint27_0Request["query"]["location"] }
-const Endpoint27_0 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_0Input) =>
-  raw["atlas.snapshot"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_1Request = Parameters<RawClient["server.atlas"]["atlas.reasoning"]>[0]
-type Endpoint27_1Input = {
-  readonly id: Endpoint27_1Request["params"]["id"]
-  readonly location?: Endpoint27_1Request["query"]["location"]
-}
-const Endpoint27_1 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_1Input) =>
-  raw["atlas.reasoning"]({
-    params: { id: input["id"] },
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_2Request = Parameters<RawClient["server.atlas"]["atlas.own"]>[0]
-type Endpoint27_2Input = {
-  readonly location?: Endpoint27_2Request["query"]["location"]
-  readonly scope: Endpoint27_2Request["query"]["scope"]
-}
-const Endpoint27_2 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_2Input) =>
-  raw["atlas.own"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }), scope: input["scope"] },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_3Request = Parameters<RawClient["server.atlas"]["atlas.health"]>[0]
-type Endpoint27_3Input = { readonly location?: Endpoint27_3Request["query"]["location"] }
-const Endpoint27_3 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_3Input) =>
-  raw["atlas.health"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_4Request = Parameters<RawClient["server.atlas"]["atlas.promote"]>[0]
-type Endpoint27_4Input = {
-  readonly location?: Endpoint27_4Request["query"]["location"]
-  readonly token?: Endpoint27_4Request["payload"]["token"]
-  readonly nodeKeys?: Endpoint27_4Request["payload"]["nodeKeys"]
-}
-const Endpoint27_4 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_4Input) =>
-  raw["atlas.promote"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-    payload: {
-      ...(input?.["token"] === undefined ? {} : { token: input?.["token"] }),
-      ...(input?.["nodeKeys"] === undefined ? {} : { nodeKeys: input?.["nodeKeys"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_5Request = Parameters<RawClient["server.atlas"]["atlas.draft"]>[0]
-type Endpoint27_5Input = {
-  readonly location?: Endpoint27_5Request["query"]["location"]
-  readonly anchor: Endpoint27_5Request["payload"]["anchor"]
-  readonly slot: Endpoint27_5Request["payload"]["slot"]
-  readonly claim: Endpoint27_5Request["payload"]["claim"]
-  readonly supersede?: Endpoint27_5Request["payload"]["supersede"]
-  readonly token?: Endpoint27_5Request["payload"]["token"]
-}
-const Endpoint27_5 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_5Input) =>
-  raw["atlas.draft"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      anchor: input["anchor"],
-      slot: input["slot"],
-      claim: input["claim"],
-      ...(input["supersede"] === undefined ? {} : { supersede: input["supersede"] }),
-      ...(input["token"] === undefined ? {} : { token: input["token"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_6Request = Parameters<RawClient["server.atlas"]["atlas.emit"]>[0]
-type Endpoint27_6Input = {
-  readonly location?: Endpoint27_6Request["query"]["location"]
-  readonly fact: Endpoint27_6Request["payload"]["fact"]
-  readonly at: Endpoint27_6Request["payload"]["at"]
-  readonly token?: Endpoint27_6Request["payload"]["token"]
-}
-const Endpoint27_6 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_6Input) =>
-  raw["atlas.emit"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      fact: input["fact"],
-      at: input["at"],
-      ...(input["token"] === undefined ? {} : { token: input["token"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_7Request = Parameters<RawClient["server.atlas"]["atlas.link"]>[0]
-type Endpoint27_7Input = {
-  readonly location?: Endpoint27_7Request["query"]["location"]
-  readonly a: Endpoint27_7Request["payload"]["a"]
-  readonly b: Endpoint27_7Request["payload"]["b"]
-  readonly retract?: Endpoint27_7Request["payload"]["retract"]
-  readonly token?: Endpoint27_7Request["payload"]["token"]
-}
-const Endpoint27_7 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_7Input) =>
-  raw["atlas.link"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      a: input["a"],
-      b: input["b"],
-      ...(input["retract"] === undefined ? {} : { retract: input["retract"] }),
-      ...(input["token"] === undefined ? {} : { token: input["token"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_8Request = Parameters<RawClient["server.atlas"]["atlas.verify"]>[0]
-type Endpoint27_8Input = {
-  readonly location?: Endpoint27_8Request["query"]["location"]
-  readonly kind: Endpoint27_8Request["payload"]["kind"]
-  readonly target: Endpoint27_8Request["payload"]["target"]
-  readonly scope: Endpoint27_8Request["payload"]["scope"]
-  readonly world?: Endpoint27_8Request["payload"]["world"]
-  readonly min?: Endpoint27_8Request["payload"]["min"]
-  readonly exact?: Endpoint27_8Request["payload"]["exact"]
-}
-const Endpoint27_8 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_8Input) =>
-  raw["atlas.verify"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      kind: input["kind"],
-      target: input["target"],
-      scope: input["scope"],
-      ...(input["world"] === undefined ? {} : { world: input["world"] }),
-      ...(input["min"] === undefined ? {} : { min: input["min"] }),
-      ...(input["exact"] === undefined ? {} : { exact: input["exact"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_9Request = Parameters<RawClient["server.atlas"]["atlas.review"]>[0]
-type Endpoint27_9Input = { readonly location?: Endpoint27_9Request["query"]["location"] }
-const Endpoint27_9 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_9Input) =>
-  raw["atlas.review"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_10Request = Parameters<RawClient["server.atlas"]["atlas.hold"]>[0]
-type Endpoint27_10Input = {
-  readonly location?: Endpoint27_10Request["query"]["location"]
-  readonly nodeKey: Endpoint27_10Request["payload"]["nodeKey"]
-}
-const Endpoint27_10 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_10Input) =>
-  raw["atlas.hold"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: { nodeKey: input["nodeKey"] },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_11Request = Parameters<RawClient["server.atlas"]["atlas.release"]>[0]
-type Endpoint27_11Input = {
-  readonly location?: Endpoint27_11Request["query"]["location"]
-  readonly nodeKey: Endpoint27_11Request["payload"]["nodeKey"]
-}
-const Endpoint27_11 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_11Input) =>
-  raw["atlas.release"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: { nodeKey: input["nodeKey"] },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_12Request = Parameters<RawClient["server.atlas"]["atlas.propose"]>[0]
-type Endpoint27_12Input = {
-  readonly location?: Endpoint27_12Request["query"]["location"]
-  readonly nodeKey: Endpoint27_12Request["payload"]["nodeKey"]
-  readonly toTier: Endpoint27_12Request["payload"]["toTier"]
-  readonly reason: Endpoint27_12Request["payload"]["reason"]
-}
-const Endpoint27_12 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_12Input) =>
-  raw["atlas.propose"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: { nodeKey: input["nodeKey"], toTier: input["toTier"], reason: input["reason"] },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_13Request = Parameters<RawClient["server.atlas"]["atlas.decide"]>[0]
-type Endpoint27_13Input = {
-  readonly location?: Endpoint27_13Request["query"]["location"]
-  readonly proposalId: Endpoint27_13Request["payload"]["proposalId"]
-  readonly verdict: Endpoint27_13Request["payload"]["verdict"]
-  readonly reason: Endpoint27_13Request["payload"]["reason"]
-  readonly token?: Endpoint27_13Request["payload"]["token"]
-}
-const Endpoint27_13 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_13Input) =>
-  raw["atlas.decide"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      proposalId: input["proposalId"],
-      verdict: input["verdict"],
-      reason: input["reason"],
-      ...(input["token"] === undefined ? {} : { token: input["token"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_14Request = Parameters<RawClient["server.atlas"]["atlas.answer"]>[0]
-type Endpoint27_14Input = {
-  readonly location?: Endpoint27_14Request["query"]["location"]
-  readonly questionId: Endpoint27_14Request["payload"]["questionId"]
-  readonly answer: Endpoint27_14Request["payload"]["answer"]
-  readonly drafted?: Endpoint27_14Request["payload"]["drafted"]
-}
-const Endpoint27_14 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_14Input) =>
-  raw["atlas.answer"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      questionId: input["questionId"],
-      answer: input["answer"],
-      ...(input["drafted"] === undefined ? {} : { drafted: input["drafted"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_15Request = Parameters<RawClient["server.atlas"]["atlas.memoryDecide"]>[0]
-type Endpoint27_15Input = {
-  readonly location?: Endpoint27_15Request["query"]["location"]
-  readonly proposalId: Endpoint27_15Request["payload"]["proposalId"]
-  readonly verdict: Endpoint27_15Request["payload"]["verdict"]
-  readonly rule?: Endpoint27_15Request["payload"]["rule"]
-  readonly scope?: Endpoint27_15Request["payload"]["scope"]
-}
-const Endpoint27_15 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_15Input) =>
-  raw["atlas.memoryDecide"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      proposalId: input["proposalId"],
-      verdict: input["verdict"],
-      ...(input["rule"] === undefined ? {} : { rule: input["rule"] }),
-      ...(input["scope"] === undefined ? {} : { scope: input["scope"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_16Request = Parameters<RawClient["server.atlas"]["atlas.territory"]>[0]
-type Endpoint27_16Input = {
-  readonly location?: Endpoint27_16Request["query"]["location"]
-  readonly name: Endpoint27_16Request["payload"]["name"]
-  readonly owner: Endpoint27_16Request["payload"]["owner"]
-  readonly tier: Endpoint27_16Request["payload"]["tier"]
-  readonly globs: Endpoint27_16Request["payload"]["globs"]
-  readonly token?: Endpoint27_16Request["payload"]["token"]
-}
-const Endpoint27_16 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_16Input) =>
-  raw["atlas.territory"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      name: input["name"],
-      owner: input["owner"],
-      tier: input["tier"],
-      globs: input["globs"],
-      ...(input["token"] === undefined ? {} : { token: input["token"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_17Request = Parameters<RawClient["server.atlas"]["atlas.delegate"]>[0]
-type Endpoint27_17Input = {
-  readonly location?: Endpoint27_17Request["query"]["location"]
-  readonly questionIds: Endpoint27_17Request["payload"]["questionIds"]
-  readonly providerID: Endpoint27_17Request["payload"]["providerID"]
-  readonly modelID: Endpoint27_17Request["payload"]["modelID"]
-}
-const Endpoint27_17 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_17Input) =>
-  raw["atlas.delegate"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: { questionIds: input["questionIds"], providerID: input["providerID"], modelID: input["modelID"] },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_18Request = Parameters<RawClient["server.atlas"]["atlas.install"]>[0]
-type Endpoint27_18Input = { readonly location?: Endpoint27_18Request["query"]["location"] }
-const Endpoint27_18 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_18Input) =>
-  raw["atlas.install"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_19Request = Parameters<RawClient["server.atlas"]["atlas.index"]>[0]
-type Endpoint27_19Input = { readonly location?: Endpoint27_19Request["query"]["location"] }
-const Endpoint27_19 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_19Input) =>
-  raw["atlas.index"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_20Request = Parameters<RawClient["server.atlas"]["atlas.mine"]>[0]
-type Endpoint27_20Input = {
-  readonly location?: Endpoint27_20Request["query"]["location"]
-  readonly providerID: Endpoint27_20Request["payload"]["providerID"]
-  readonly modelID: Endpoint27_20Request["payload"]["modelID"]
-  readonly ceiling: Endpoint27_20Request["payload"]["ceiling"]
-}
-const Endpoint27_20 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_20Input) =>
-  raw["atlas.mine"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: { providerID: input["providerID"], modelID: input["modelID"], ceiling: input["ceiling"] },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint27_21Request = Parameters<RawClient["server.atlas"]["atlas.genesisKnowledge"]>[0]
-type Endpoint27_21Input = { readonly location?: Endpoint27_21Request["query"]["location"] }
-const Endpoint27_21 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_21Input) =>
-  raw["atlas.genesisKnowledge"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-const adaptGroup27 = (raw: RawClient["server.atlas"]) => ({
-  snapshot: Endpoint27_0(raw),
-  reasoning: Endpoint27_1(raw),
-  own: Endpoint27_2(raw),
-  health: Endpoint27_3(raw),
-  promote: Endpoint27_4(raw),
-  draft: Endpoint27_5(raw),
-  emit: Endpoint27_6(raw),
-  link: Endpoint27_7(raw),
-  verify: Endpoint27_8(raw),
-  review: Endpoint27_9(raw),
-  hold: Endpoint27_10(raw),
-  release: Endpoint27_11(raw),
-  propose: Endpoint27_12(raw),
-  decide: Endpoint27_13(raw),
-  answer: Endpoint27_14(raw),
-  memoryDecide: Endpoint27_15(raw),
-  territory: Endpoint27_16(raw),
-  delegate: Endpoint27_17(raw),
-  install: Endpoint27_18(raw),
-  index: Endpoint27_19(raw),
-  mine: Endpoint27_20(raw),
-  genesisKnowledge: Endpoint27_21(raw),
 })
 
 const Endpoint28_0 = (raw: RawClient["server.config"]) => () =>

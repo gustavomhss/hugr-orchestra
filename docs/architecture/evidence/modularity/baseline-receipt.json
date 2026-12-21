@@ -1,0 +1,99 @@
+{
+  "baselines": [
+    {
+      "name": "timeline",
+      "sourceParent": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "snapshot": "0e29e6ce9610f8486e479ef8a0f8217d85bd66fc",
+      "runId": 47715500901,
+      "jobId": 146290705004,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47715500901",
+      "artifactId": 16016250882,
+      "artifactSha256": "e2802170fdd1654d23cf329791efba72503470428d451b2d734a2762526b4d75",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts",
+          "e2e/performance/timeline/session-research-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "runtime": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "0e29e6ce9610f8486e479ef8a0f8217d85bd66fc"
+      },
+      "production": true,
+      "workers": 1,
+      "repeats": 3,
+      "retries": 0,
+      "passed": 15,
+      "failed": 0,
+      "scenarios": [
+        "performance: common streaming then retained research result",
+        "performance: review pane > loads v2 review diffs and switches active files",
+        "performance: session timeline streaming > streams assistant text in v2 with review diffs and pane closed",
+        "performance: session timeline streaming > streams assistant text in v2 with review pane closed",
+        "performance: session timeline streaming > streams assistant text in v2 with review pane open"
+      ],
+      "selectionNote": "Playwright --list is discovery only; pass counts come from completed job and BENCHMARK records, not list-only skipped statuses.",
+      "rawRecordsFile": "timeline-baseline.ndjson",
+      "rawRecordsSha256": "f7b07a02c140a7ac3552aaed7a80a179d906bc543557a1f7e1c5b38f7ab91243",
+      "recordCounts": {
+        "BENCHMARK": 15,
+        "BENCHMARK_PAGE": 15
+      }
+    },
+    {
+      "name": "navigation",
+      "sourceParent": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "snapshot": "9ff2ad5ca86de9d92c7d89a41d6624edce84fbe3",
+      "runId": 47715661023,
+      "jobId": 146291189583,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47715661023",
+      "artifactId": 16015232759,
+      "artifactSha256": "1b6d03a770103e9709ef9342d6c4b9334ee4c77563f450f68808b17d8eac6613",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-parent-hydration-benchmark.spec.ts",
+          "e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "runtime": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "9ff2ad5ca86de9d92c7d89a41d6624edce84fbe3"
+      },
+      "production": true,
+      "workers": 1,
+      "repeats": 3,
+      "retries": 0,
+      "passed": 18,
+      "failed": 0,
+      "scenarios": [
+        "benchmarks cold and hot session tab switching",
+        "benchmarks v2 session tab switching with and without the review pane",
+        "hydrates an orphaned latest turn after a cold session click",
+        "performance: home and tab navigation > closes the only session tab and paints home",
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab",
+        "performance: home and tab navigation > stages the review body after cold session content"
+      ],
+      "selectionNote": "Playwright --list is discovery only; pass counts come from completed job and BENCHMARK records, not list-only skipped statuses.",
+      "rawRecordsFile": "navigation-baseline.ndjson",
+      "rawRecordsSha256": "8d84da9c6cb3d1b1f9086f8aec5ac54d08fc8892a36366bf31c312e93009d92a",
+      "recordCounts": {
+        "BENCHMARK": 18,
+        "BENCHMARK_PAGE": 114
+      }
+    }
+  ],
+  "sessionImplementationReleased": true
+}

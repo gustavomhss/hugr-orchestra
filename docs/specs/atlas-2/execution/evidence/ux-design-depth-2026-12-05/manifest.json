@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "study": "ATLAS_UX_DESIGN_DEPTH_R2",
+  "status": "COMPLETE_WITH_FINDINGS",
+  "implementation": "NOT_IMPLEMENTED",
+  "visual_acceptance": "USER_REJECTED / OPEN",
+  "global_acceptance": "NOT_GRANTED",
+  "product_commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "base_docs_commit": "95bfa44dd23ae88c73e32f0d4668734ddde99b1a",
+  "base_tree": "1c129d3a1b5130f671bded7716ae60d800d49e13",
+  "review_method": {
+    "baseline_and_code_reviews": 3,
+    "concept_visual_reviews": 2,
+    "agents_total": 5,
+    "human_participants": 0,
+    "new_product_execution": false,
+    "new_product_captures": false,
+    "task_success": null,
+    "task_time": null
+  },
+  "recommendation": "A — Cartografia com leitor; recommendation only, not user selection or approval",
+  "concept_limitations": [
+    "Actual PNG dimensions1586×992 differ from requested1440×900; no CSS measurement inferred.",
+    "B omits map content shown in A/C; C adds an illustrative edge. This is not a controlled comparison.",
+    "Generated branding and icons vary and are not product assets.",
+    "Graphs are illustrative and are not evidence of repository dependencies.",
+    "Focus, camera, history, async, missing-purpose, old-source, draft-target and mobile states are not demonstrated by concepts."
+  ],
+  "baseline": {
+    "manifest": "../ux-navigation-2026-12-05/manifest.json",
+    "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+    "runs": [
+      47545637532,
+      47546185469
+    ],
+    "report_images": [
+      "E02",
+      "E08",
+      "E21",
+      "E22"
+    ],
+    "status": "REUSED_PRIOR_CAPTURES_WITH_HASHES"
+  },
+  "report": {
+    "filename": "Atlas-Design-Profundo-2026-12-05.html",
+    "library_file_id": "libfile_fde3_f-f8dcc913c6488191bd52d7bbcde0f7ad_3a07899f8a4481918837fffaac5a42fc",
+    "version": 0,
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f8dcc913c6488191bd52d7bbcde0f7ad_3a07899f8a4481918837fffaac5a42fc&account_id=personal",
+    "bytes": 8245699,
+    "sha256": "c42c3e37f4f90da4008b1ae44e7398ebb92dd05bbf7a4e070b25f5ee593e965f",
+    "complete_markdown_documents": 7,
+    "embedded_images": 7,
+    "embedded_attachments": 10,
+    "runtime_validation": "NOT_EXECUTED",
+    "static_validation": {
+      "browser_runtime": "Não executado; apenas estrutura e integridade do documento são verificadas",
+      "unique_html_ids": 181,
+      "internal_links_valid": true,
+      "remote_assets": 0,
+      "embedded_pngs_hash_verified": 7,
+      "original_markdown_embedded": 7,
+      "embedded_attachments_hash_verified": 10,
+      "rendered_tables": 29
+    }
+  },
+  "asset_retention": "Original concept PNG bytes and four selected baseline PNGs are embedded in the persistent report. Local paths in review/prompt records refer to collection provenance, not repository files. Baseline artifacts also remain in the R1 evidence.",
+  "decisions": [
+    "Keep current navigation and shared object identity; do not implement three new modes.",
+    "Wide activation retains focus only in the same visible explorer. Cross-surface navigation focuses the destination and preserves origin.",
+    "Coalesce object scanning within one explorer; retain semantic source/query/scope navigation steps.",
+    "Preserve explicit target before preparation; distinguish current object, next target and existing preview.",
+    "No promise of automatic inclusion of the read assertion or query in context; show actual preview content.",
+    "Preserve the existing SourceLink next to purpose; generated renders simplified it excessively.",
+    "Reuse existing design tokens; local material proposal is not approved by precedents in other chapters."
+  ],
+  "artifacts": [
+    {
+      "path": "CURRENT.md",
+      "bytes": 26427,
+      "sha256": "ed502e236865c171671f569ec3f02c642ab94847f926b2f17adedfad62d02d18"
+    },
+    {
+      "path": "UX-DESIGN-DEPTH.md",
+      "bytes": 24069,
+      "sha256": "6a37f15425625011e49a5278be5be6fcd63dfcd049c8d3d027568121f63edc44"
+    },
+    {
+      "path": "UX-VISUAL-SPEC.md",
+      "bytes": 19175,
+      "sha256": "8b17cec7a5e3a3b13a73c1702be031c58048564b56e3d6003acab97c1ab6825c"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/art-direction/review.md",
+      "bytes": 29013,
+      "sha256": "e446653c7398725f58822be5a0c06b7cf07e40f4d74fbf3af4b2f280aaeded14"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/art-direction/review.json",
+      "bytes": 30010,
+      "sha256": "16bff7fa103b8615c2b54583ef04c9ff98d7ad1e2d4bf0d958808e81f057a2c6"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/system/review.md",
+      "bytes": 34767,
+      "sha256": "652df75c78c59bff972694e6284652265e0a108fc28d4457b9fdc9c065bb6df2"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/system/review.json",
+      "bytes": 44899,
+      "sha256": "394ed0548a1b4a58a3618bf9b6a881b05e269629d385967fc12bf41fd3c15d15"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/experience/review.md",
+      "bytes": 36138,
+      "sha256": "4f892c01d64fc5af46c4f75b2603c108fae98aa61cc0b68c041b03321b235c46"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/experience/review.json",
+      "bytes": 93489,
+      "sha256": "e20ce0a51fd0980da035ffeb9e0851e068de1bf3badc2e0ba1ec3692d69b9416"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/visual-clarity/review.md",
+      "bytes": 15547,
+      "sha256": "9907c35a7882fb1ac14d4576433c79b9a155f2af34c3ca25df01e73d038fc9a3"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/visual-clarity/review.json",
+      "bytes": 9280,
+      "sha256": "869d7bd7e37c7473a2335af0b9b3313992a313218f437a20b13be3d1b020a773"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/visual-craft/review.md",
+      "bytes": 17254,
+      "sha256": "1ff8f4c13c1514924cf6f65ca4ef9248c66ae5195399494f17a65af132a3ded1"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/reviews/visual-craft/review.json",
+      "bytes": 14173,
+      "sha256": "e4a7534dee0754f17b870db2ea7e48c4f70831d4c9942691c531ad5005609532"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/token-map.json",
+      "bytes": 12520,
+      "sha256": "4aa3bcb0e5c09695ee90002072e7094b32045b4b934771a5889fd7ca2dc535c5"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/concept-prompts.json",
+      "bytes": 16676,
+      "sha256": "22624ca6d56cfc6ddc4a8886e3674f16ef9b476dfbff2fa52945abcf8cee91e6"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/concepts.json",
+      "bytes": 2994,
+      "sha256": "db857b5b913448e7259b77f4a642bc052ede2e8db07daa0c718092277a436ec4"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/report-metadata.json",
+      "bytes": 1398,
+      "sha256": "eee367611dcab74fc55b31381e65e708ec341cd0b0765e17f7cd2f23ae0d209b"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/report-build-receipt.json",
+      "bytes": 32887,
+      "sha256": "07004125a44a924edd9464f6ac9becc0fa142906c8139871827f517f588963c9"
+    },
+    {
+      "path": "evidence/ux-design-depth-2026-12-05/visual-brief.md",
+      "bytes": 2223,
+      "sha256": "9f2761d937bf2b22fec0f7859d010a943ae3576f1678e3968f1e4a45c48f707d"
+    }
+  ]
+}

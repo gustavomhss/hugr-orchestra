@@ -33,23 +33,22 @@ export function rendererDevFilter(devUrl: string | undefined) {
   return { urls: [`${url.protocol}//${url.hostname}/*`] }
 }
 
-/** The headers of a renderer HTML document, replacing any the response already set under another casing. */
+/** The headers of a dev renderer HTML document, replacing any the response already set under another casing. */
 export function withRendererDocumentHeaders(headers: Record<string, string[]>) {
-  const names = Object.keys(rendererDocumentHeaders).map((name) => name.toLowerCase())
+  const names = Object.keys(rendererDevDocumentHeaders).map((name) => name.toLowerCase())
   return {
     ...Object.fromEntries(Object.entries(headers).filter(([name]) => !names.includes(name.toLowerCase()))),
-    ...Object.fromEntries(Object.entries(rendererDocumentHeaders).map(([name, value]) => [name, [value]])),
+    ...Object.fromEntries(Object.entries(rendererDevDocumentHeaders).map(([name, value]) => [name, [value]])),
   }
 }
 
 /**
- * The enforced part of the policy is a subset that cannot break a page: no plugins and no <base> rewriting. The full
- * policy is report-only until it has been watched against the packaged app, because the renderer reaches remote
- * servers over http(s)/ws(s) at any host and uses blob workers, wasm and inline styles, none of which can be checked
- * without running it.
+ * The production renderer policy. Remote data and frames remain available to the product, while executable content is
+ * confined to the application origin. WebAssembly compilation is explicit; arbitrary JavaScript eval and plugins are
+ * not allowed. Blob workers, inline styles and the broad provider transport surface are declared rather than falling
+ * through a permissive default.
  */
-export const rendererCsp = "object-src 'none'; base-uri 'self'"
-export const rendererCspReportOnly = [
+export const rendererCsp = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
@@ -64,9 +63,20 @@ export const rendererCspReportOnly = [
   "form-action 'self'",
 ].join("; ")
 
-/** What every renderer HTML document carries: the oc:// handler sets it in a packaged app, a dev-only hook in dev. */
+// Development tooling may inject scripts the production bundle never uses. Keep the non-breaking minimum enforced in
+// dev and observe the exact production policy there; packaged oc:// documents enforce rendererCsp directly.
+export const rendererDevCsp = "object-src 'none'; base-uri 'self'"
+export const rendererCspReportOnly = rendererCsp
+
+/** What every packaged renderer HTML document carries through the oc:// protocol handler. */
 export const rendererDocumentHeaders = {
   "Document-Policy": "include-js-call-stacks-in-crash-reports",
   "Content-Security-Policy": rendererCsp,
+}
+
+/** What a dev-server renderer document carries through the tightly filtered webRequest hook. */
+export const rendererDevDocumentHeaders = {
+  "Document-Policy": "include-js-call-stacks-in-crash-reports",
+  "Content-Security-Policy": rendererDevCsp,
   "Content-Security-Policy-Report-Only": rendererCspReportOnly,
 }

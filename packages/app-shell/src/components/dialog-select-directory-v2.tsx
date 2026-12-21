@@ -245,6 +245,18 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
   function moveSuggestion(delta: -1 | 1) {
     setSuggestionsOpen(true)
     setActiveSuggestion((current) => nextSuggestionIndex(current, delta, currentSuggestions().length))
+    // The input keeps focus; scroll only the suggestions list to reveal the active option.
+    queueMicrotask(() => {
+      const list = pathArea?.querySelector<HTMLElement>(".directory-picker-v2-suggestions")
+      const option = list?.querySelector<HTMLElement>("[data-active]")
+      if (!list || !option) return
+      const bounds = list.getBoundingClientRect()
+      const row = option.getBoundingClientRect()
+      const top = bounds.top + list.clientTop
+      const bottom = top + list.clientHeight
+      if (row.top < top) list.scrollTop += row.top - top
+      else if (row.bottom > bottom) list.scrollTop += row.bottom - bottom
+    })
   }
 
   function activeSuggestionValue() {
@@ -300,8 +312,8 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
           background: var(--v2-overlay-simple-overlay-hover) !important;
         }
         button[data-type="item"]:focus-visible {
-          outline: none !important;
-          box-shadow: none !important;
+          outline: 2px solid var(--v2-border-border-focus) !important;
+          outline-offset: -2px !important;
         }
         [data-file-tree-virtualized-scroll] {
           overscroll-behavior: contain;
@@ -351,10 +363,12 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
             }}
             role="combobox"
             aria-autocomplete="list"
-            aria-expanded={suggestionsOpen()}
-            aria-controls="directory-picker-v2-suggestions"
+            aria-expanded={suggestionsOpen() && currentSuggestions().length > 0}
+            aria-controls={suggestionsOpen() && currentSuggestions().length > 0 ? "directory-picker-v2-suggestions" : undefined}
             aria-activedescendant={
-              activeSuggestion() >= 0 ? `directory-picker-v2-suggestion-${activeSuggestion()}` : undefined
+              suggestionsOpen() && activeSuggestion() >= 0 && activeSuggestion() < currentSuggestions().length
+                ? `directory-picker-v2-suggestion-${activeSuggestion()}`
+                : undefined
             }
             onKeyDown={handleInputKey}
           />
@@ -377,16 +391,20 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
               <For each={currentSuggestions()}>
                 {(suggestion, index) => (
                   <button
+                    type="button"
                     id={`directory-picker-v2-suggestion-${index()}`}
                     data-directory-path={suggestion.absolute}
+                    title={suggestion.absolute}
                     role="option"
                     aria-selected={index() === activeSuggestion()}
                     data-active={index() === activeSuggestion() ? "" : undefined}
                     onPointerMove={() => setActiveSuggestion(index())}
                     onClick={() => chooseSuggestion(suggestion)}
                   >
-                    {displayPickerPath(suggestion.absolute, input(), home())}
-                    {suggestion.type === "directory" ? "/" : ""}
+                    <bdi dir="ltr">
+                      {displayPickerPath(suggestion.absolute, input(), home())}
+                      {suggestion.type === "directory" ? "/" : ""}
+                    </bdi>
                   </button>
                 )}
               </For>
@@ -414,13 +432,15 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
           }}
         >
           <Show when={loading()}>
-            <div class="directory-picker-v2-state">{language.t("common.loading")}</div>
+            <div class="directory-picker-v2-state" role="status">{language.t("common.loading")}</div>
           </Show>
           <Show when={!loading() && error()}>
-            <div class="directory-picker-v2-state">{language.t("dialog.directory.readError")}</div>
+            <div class="directory-picker-v2-state" role="alert">{language.t("dialog.directory.readError")}</div>
           </Show>
         </div>
-        <div class="directory-picker-v2-selection">{policy.result(root(), selected(), rootValid())}</div>
+        <div class="directory-picker-v2-selection" title={policy.result(root(), selected(), rootValid())}>
+          <bdi dir="ltr">{policy.result(root(), selected(), rootValid())}</bdi>
+        </div>
       </DialogBody>
       <DialogFooter>
         <ButtonV2 variant="neutral" onClick={() => dialog.close()}>

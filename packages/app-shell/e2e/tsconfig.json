@@ -4,12 +4,19 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "rootDir": "../..",
-    "types": ["node", "bun", "vite/client"]
+    "types": [
+      "node",
+      "bun",
+      "vite/client"
+    ]
   },
   "include": [
+    "../src/janitor.ts",
     "../src/native-titlebar.ts",
     "../src/orchestra/palette/catalog.ts",
     "../src/orchestra/palette/context.tsx",
+    "../src/orchestra/chapters/atlas/atlas-route.ts",
+    "../src/orchestra/chapters/atlas/kit/icons.ts",
     "../src/client-events.ts",
     "../src/client-events/**/*.ts",
     "../src/session-types.ts",
@@ -31,6 +38,9 @@
     "../../core/src/flag/flag.ts",
     "../playwright.config.ts",
     "./playwright.production.config.ts",
+    "./playwright.assistive.config.ts",
+    "./playwright.usability.config.ts",
+    "./playwright.knowledge-usability.config.ts",
     "./orchestra/**/*.ts",
     "./orchestra-screenshots/**/*.ts",
     "./orchestra/theme-first-paint.fixture.tsx",
@@ -51,6 +61,7 @@
     "./smoke/session-timeline.fixture.ts",
     "./performance/timeline/session-research-benchmark.spec.ts",
     "./performance/benchmark.ts",
+    "./performance/atlas/**/*.ts",
     "./performance/chrome-trace.ts",
     "./performance/page-resources.ts",
     "./performance/timeline/persistent-event-stream.ts",
@@ -60,6 +71,7 @@
     "./performance/timeline/session-tab-switch-probe.ts",
     "./performance/timeline/session-timeline-stress.fixture.ts",
     "./performance/unit/persistent-event-stream.test.ts",
+    "./performance/unit/atlas-native-git.test.ts",
     "./performance/timeline/session-timeline-benchmark.fixture.ts",
     "./performance/timeline/session-timeline-profile.ts",
     "./performance/timeline/session-timeline-stream-probe.ts",

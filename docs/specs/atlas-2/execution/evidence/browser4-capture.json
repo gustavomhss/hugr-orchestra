@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "BROWSER4-CAPTURE",
+  "recordedAt": "2026-12-01T01:00:25.007285+00:00",
+  "contract": "AT2-R1",
+  "contractUnchanged": true,
+  "ci": {
+    "runId": 46547057355,
+    "jobId": 142300482424,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547057355/job/142300482424",
+    "productCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
+    "ciCommit": "0a60859def2f692e29e7ab96e5c84adec6e03cf0"
+  },
+  "artifact": {
+    "id": 15440165298,
+    "sha256": "07f3d4436ccd6797c545c9f266c5c7fc8205bf6cbcf5f56b105cd1dfa1691c07",
+    "manifestPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+    "manifestSha256": "6777efc545def7ed11c47b66c1f2482b69c6aa587efaa1cc30af688f6e6d73d5",
+    "integrity": "Archive, manifest and all 14 PNG digests verified against the recovered files."
+  },
+  "b08": {
+    "automatedJourney": "PASS",
+    "completedVariants": [
+      {
+        "width": 1440,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "theme": "dark"
+      },
+      {
+        "width": 1024,
+        "theme": "light"
+      },
+      {
+        "width": 1024,
+        "theme": "dark"
+      }
+    ],
+    "primaryCaptures": 12,
+    "supplementaryCaptures": 2,
+    "browserErrors": 0,
+    "interactionObservations": 40,
+    "readManifestId": "6f191aaa5c10fd2362c282cf507ad33e5942df7f1b1c6002d68bbb8baea6bb49",
+    "runtime": {
+      "node": "v24.15.0",
+      "browser": "147.0.7727.15",
+      "bundle": "production"
+    },
+    "visualReview": "CHANGES_REQUIRED",
+    "gate": "PENDING",
+    "reviewedImages": 14,
+    "reviewers": ["/root", "/root/atlas_experience"],
+    "acceptedSurfaces": [
+      "explorer in both widths and themes",
+      "ownership document in both widths and themes",
+      "fact detail and source reference in 1440 light"
+    ],
+    "blocker": "All four read-answer images show zero fact claims in the first 900px viewport: composer and result metadata consume the available height.",
+    "pendingPatch": "Result-first UI implemented: compact executed-query summary, Edit query, immutable prior-result identity, editor for changed input/loading/errors. Awaiting a new CI capture and independent pixel review."
+  },
+  "b06": {
+    "status": "PENDING",
+    "observation": "Three ELK calls completed before worker cleanup failed; the cleanup correction awaits CI. No completed comparison or layout decision is accepted."
+  },
+  "fullSuite": {
+    "runId": 46547155474,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547155474",
+    "statusAtRecord": "IN_PROGRESS",
+    "failuresUnderRequalification": [
+      "governed-key rename",
+      "artifact acquisition HTTP 618",
+      "baseline TypeScript narrowing comparison"
+    ],
+    "notAResult": "No full-suite or BASE PASS is inferred."
+  },
+  "limits": [
+    "Isolated native integration corpus derived from real checkout code; not a production store.",
+    "The Own briefing has no bound read manifest: unknown coverage and unverified publication/delivery remain explicit.",
+    "Forty Playwright observation envelopes are descriptive, include automation overhead and certify neither paint time nor p95.",
+    "Current-file content, host authentication, sessions, publication and delivery are not proved by this bridge."
+  ],
+  "captures": [
+    {
+      "file": "atlas-v2-explorer-1440-light.png",
+      "sha256": "32ec096c1463fd2a9457806203e1744d4e57517607847453b0b7d2a721f658b3"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1440-light.png",
+      "sha256": "47d4450ae2e1da224f8db1aca27a5428bfc7af3b9a6dc7c67ed9adc9837f38cc"
+    },
+    {
+      "file": "atlas-v2-read-answer-1440-light.png",
+      "sha256": "5a7088b6d408f77ac57ece83574ae3b3cfa244415dd1eee9fc80c8ae24f1cfb8"
+    },
+    {
+      "file": "atlas-v2-explorer-1440-dark.png",
+      "sha256": "bdb41aa75840a09404693bcfc1361161ef3e74930815b4f91b38971b467aad67"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1440-dark.png",
+      "sha256": "c63e79706b8853266c81d397addf1ac205cc523a5aff994e609c3ad083d63166"
+    },
+    {
+      "file": "atlas-v2-read-answer-1440-dark.png",
+      "sha256": "cb253b0b0fa828c325f82f49ec0c796662b4215c07b96328a0aa302e084a485f"
+    },
+    {
+      "file": "atlas-v2-explorer-1024-light.png",
+      "sha256": "d47ad6c921f13d815aba3f7b3d4e3c5a35fce184e424f3cf9c7696d62676bef1"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1024-light.png",
+      "sha256": "794f09dfad58a6e2845682d2566af97d848a5b6bff7e4696f1d4de96805cf45f"
+    },
+    {
+      "file": "atlas-v2-read-answer-1024-light.png",
+      "sha256": "7651e564c19fb028f368cc2382c0b18385cdfc3d0c3b934578a5cb7f014f95b8"
+    },
+    {
+      "file": "atlas-v2-explorer-1024-dark.png",
+      "sha256": "2d73f6e11dafc3df0b602764bac8b7912d4abe5023f56344e3f191304a36b1a3"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1024-dark.png",
+      "sha256": "c8d384b25fc9b68489e4da29237554e1fb74f5073bb2acb8a748a6bf2bc5db6c"
+    },
+    {
+      "file": "atlas-v2-read-answer-1024-dark.png",
+      "sha256": "40951ff8914f5d5e043cfbe820bab70e78309459ee2d2a6a4cddcf7ab588d7c5"
+    },
+    {
+      "file": "atlas-v2-fact-detail-1440-light.png",
+      "sha256": "224b98cf859a62a82f69cb1f00e9c8c078b13fae7505fa41f511416ab88e6cdb"
+    },
+    {
+      "file": "atlas-v2-source-reference-1440-light.png",
+      "sha256": "57117bc8d58502c060ff215edee29aec39c8782133f7963a14bf1d12cc8a0d46"
+    }
+  ],
+  "copyReferences": {
+    "scope": "Vocabulary cross-check reported by coordination; the complete Atlas phrases are contextual, not literal quotations.",
+    "sources": [
+      "https://learn.microsoft.com/pt-br/visualstudio/extensibility/ux-guidelines/visual-language-dictionary-for-visual-studio?view=visualstudio",
+      "https://github.com/mozilla-l10n/firefox-l10n/blob/main/pt-BR/devtools/client/webconsole.properties"
+    ]
+  }
+}

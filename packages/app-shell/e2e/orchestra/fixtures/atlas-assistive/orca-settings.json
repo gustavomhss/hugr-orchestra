@@ -1,0 +1,24 @@
+{
+  "general": {
+    "startingProfile": ["Default", "default"],
+    "activeProfile": ["Default", "default"],
+    "profile": ["Default", "default"],
+    "enableSpeech": true,
+    "enableBraille": false,
+    "enableKeyEcho": false,
+    "enableEchoByCharacter": false,
+    "enableEchoByWord": false,
+    "enableEchoBySentence": false,
+    "speechServerFactory": "speechdispatcherfactory",
+    "speechServerInfo": ["Default Synthesizer", "default"]
+  },
+  "profiles": {
+    "default": {
+      "profile": ["Default", "default"],
+      "pronunciations": {},
+      "keybindings": {}
+    }
+  },
+  "pronunciations": {},
+  "keybindings": {}
+}

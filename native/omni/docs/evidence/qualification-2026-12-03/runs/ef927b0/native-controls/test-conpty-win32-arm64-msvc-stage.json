@@ -1,0 +1,109 @@
+{
+  "id": "win32-arm64-msvc",
+  "source": {
+    "headSHA": "684aae1c75e4561465c33244b69009b96115ea8d",
+    "treeHash": "c03ec59203d46a0c142c678e5d31b53e4ee37fe3",
+    "omniTreeHash": "aea154980f3bc475930843abd5d4ea55abba6549"
+  },
+  "host": {
+    "os": "win32",
+    "cpu": "arm64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "pe",
+      "cpu": "arm64"
+    },
+    "supervisor": {
+      "format": "pe",
+      "cpu": "arm64"
+    },
+    "service": {
+      "format": "pe",
+      "cpu": "arm64"
+    }
+  },
+  "checks": {
+    "vendorConpty": {
+      "scope": "ci-only",
+      "package": "Microsoft.Windows.Console.ConPTY",
+      "version": "1.25.261109001",
+      "packageUri": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.console.conpty/1.25.261109001/microsoft.windows.console.conpty.1.25.261109001.nupkg",
+      "packageSha256": "3d77f535df848e44225c2a8912ac844fecb23f3057732b639f3034b587496f09",
+      "nugetSignature": "Valid",
+      "cpu": "arm64",
+      "license": {
+        "name": "LICENSE-Microsoft-ConPTY.txt",
+        "uri": "https://raw.githubusercontent.com/microsoft/terminal/f88b209f1e57e1d8ca35977260c3cddacccaeb31/LICENSE",
+        "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+      },
+      "files": {
+        "conpty.dll": {
+          "entry": "runtimes/win-arm64/native/conpty.dll",
+          "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959",
+          "machine": "0xaa64",
+          "signature": "Valid",
+          "signerSha256": "d33927e4dda9b91def9f8ed282549a49217ed8cacf54577a690963cbc5eff3ed",
+          "subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+        },
+        "OpenConsole.exe": {
+          "entry": "build/native/runtimes/arm64/OpenConsole.exe",
+          "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252",
+          "machine": "0xaa64",
+          "signature": "Valid",
+          "signerSha256": "d33927e4dda9b91def9f8ed282549a49217ed8cacf54577a690963cbc5eff3ed",
+          "subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+        }
+      }
+    },
+    "crtImports": {
+      "addon": [
+        "kernel32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "pdh.dll",
+        "powrprof.dll",
+        "advapi32.dll",
+        "ntdll.dll",
+        "psapi.dll",
+        "shell32.dll",
+        "oleaut32.dll",
+        "bcryptprimitives.dll",
+        "KERNEL32.dll"
+      ],
+      "supervisor": [
+        "kernel32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ws2_32.dll",
+        "advapi32.dll",
+        "userenv.dll",
+        "api-ms-win-security-base-l1-2-2.dll",
+        "bcryptprimitives.dll",
+        "KERNEL32.dll",
+        "ntdll.dll",
+        "WS2_32.dll"
+      ],
+      "service": [
+        "pdh.dll",
+        "kernel32.dll",
+        "powrprof.dll",
+        "advapi32.dll",
+        "ntdll.dll",
+        "psapi.dll",
+        "shell32.dll",
+        "oleaut32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "bcryptprimitives.dll",
+        "KERNEL32.dll"
+      ]
+    }
+  },
+  "sha256": {
+    "hugr_omni.node": "cc96e7aacbfbe2e8a68e597615ffd73bdff420ed04a407badc9bb3c3eeba123d",
+    "hugr-omni-supervisor.exe": "8df8eb56d33ef5930a6162bc14db3bcc267d67b588194d43dfe625b5dc1cf413",
+    "hugr-omni-service.exe": "a7789a0ee24fd7a15b2d473cfab19942449872354d541f214f20c6696136f2b2",
+    "conpty.dll": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959",
+    "OpenConsole.exe": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252",
+    "LICENSE-Microsoft-ConPTY.txt": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+  },
+  "deno": "required clean-install proof"
+}

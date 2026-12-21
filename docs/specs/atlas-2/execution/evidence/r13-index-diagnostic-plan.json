@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "round": "R13",
+  "kind": "atlas-index-process-resource-diagnostic",
+  "createdAt": "2026-12-01T21:16:16.752Z",
+  "statusAtCreation": "PREPARED_NOT_DISPATCHED",
+  "base": "c17929eb1b1c7d754aa8c9ecfd62902a380e3fed",
+  "priorProductAndTestSource": "915147eca83465d7168913b249b9e9298235fc9b",
+  "reason": "The post-completion attempt-2 archive is valid but contains only the separate cleanup job. The benchmark has no retrieved runner/worker archive; existing markers prove entry to AppProcess.run but not an OS child or subsequent resource state. Static reviews found no causal fix justified by current evidence.",
+  "archiveEvidence": "r12-debug-postcompletion-archive-review.json",
+  "questions": [
+    "Did the existing Omni ledger observe the actual index invocation with a PID and supervisor identity?",
+    "Which fixture-related processes and memory observations remain visible while the native index call is pending?",
+    "Did host or cgroup memory counters change before interruption? Such counters alone do not identify a killed process or the initiator.",
+    "Did the native fixture receive stdin EOF, SIGTERM or SIGINT before its existing stop path ran?"
+  ],
+  "scope": "Opt-in diagnostic preparation using the existing real native fixture, existing production web server and browser fixture on GitHub Actions/Linux. The ordinary whole-checkout measurement spec remains unchanged.",
+  "plannedImplementation": {
+    "optIn": "A separately selected atlas-index-diagnostic.spec.ts calls startAtlasNative with diagnostics true; the fixture forwards an explicit --diagnostics argument to its own runtime.",
+    "observations": [
+      "Existing ActivityMonitor ledger with allow-listed PID, supervisor identity, executable basename, state and timestamps",
+      "Restricted /proc process identities and RSS, host MemAvailable and oom_kill counter",
+      "Available cgroup v2 memory.current, memory.max and memory.events, with unavailable/racy observations explicit",
+      "Separate stdin EOF, SIGTERM and SIGINT receipt before the same existing stop behavior"
+    ],
+    "privacy": "No process command lines, process environments, credentials, tokens, raw runner diagnostics or signed URLs are published.",
+    "synchronization": "Periodic sampling is observational only and never controls readiness, retries or native lifetimes; stop sampling when indexing settles and clean up on exit.",
+    "source": "Existing production services and indexer execute once with unchanged arguments and limits. No new spawn surface, no signal to unrelated processes and no privileged operation."
+  },
+  "preserved": [
+    "AT2-R1 and accepted BASE bytes",
+    "AT2-PERF-ORCHESTRA-CHECKOUT-v1 protocol",
+    "Normal whole-checkout measurement spec, measurement callbacks and thresholds",
+    "Existing performance config, fixed request validator and workflow",
+    "Three repeats, one worker, zero retries, 25-minute fixture lifetime and 45-minute job maximum",
+    "Native TypeScript indexer version0.4.0, index arguments and10-minute native process limit",
+    "All real checkout files and compiler configuration, without manual exclusions or substitutions"
+  ],
+  "ciSequence": [
+    {
+      "lane": "e2e-types",
+      "requiredBeforeDiagnostic": true,
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$",
+          "--timeout",
+          "120000"
+        ]
+      }
+    },
+    {
+      "lane": "index-diagnostic",
+      "requiredPreviousGate": "e2e-types PASS",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/atlas/atlas-index-diagnostic.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      }
+    }
+  ],
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "limits": [
+    "A diagnostic preparation run is not a performance qualification and contributes zero qualified benchmark samples or repeats.",
+    "The diagnostic spec stops after preparation/cleanup; it does not exercise the later306 performance samples.",
+    "PID observations are time-scoped and may race with exit or reuse; ledger observations and /proc observations retain their sources.",
+    "Global/cgroup resource counters do not, alone, establish that memory pressure caused the observed earlier SIGTERM.",
+    "Hard runner loss can still prevent final log/artifact upload; no recovery guarantee is made.",
+    "The already completed R12 attempt retains its unknown earlier SIGTERM cause regardless of later diagnostic outcomes.",
+    "The human UX-FIND gate still requires five real people and remains unexecuted."
+  ],
+  "implementation": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "bytes": 9263,
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "gitBlob": "0d7d748ee91869e78c049af5c0a995df7ed9a67b"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "bytes": 21773,
+      "sha256": "bc364a2891ae0854cd6927564b0d84a7e25de07db95ca065677591ea62551c71",
+      "gitBlob": "1cf430ba976698081ab2e27f100510f37214299e"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts",
+      "bytes": 11154,
+      "sha256": "52ea33abeaeaa02adce9f2340c17b55c2c6ee1404212862dc1e5b8f45087b319",
+      "gitBlob": "ee09d8ede6196d9be4f511e124e20a711240617f"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+      "bytes": 4673,
+      "sha256": "de1e9c5d521014fbb176829f368b8476a93f95a1b94fb1baf09831e8de834faf",
+      "gitBlob": "ba770737376c0a2684454ec4da37146f69a7bca2"
+    }
+  ],
+  "guardrailWarningDisposition": {
+    "rule": "test-timeout-raised",
+    "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+    "reason": "The new diagnostic spec reuses the existing 1,500,000ms fixture/test bound. It does not increase any existing deadline or certify benchmark performance. Warning retained; no waiver or rule change."
+  },
+  "independentReview": "r13-index-diagnostic-independent-review.json",
+  "staticValidation": {
+    "localTestsExecuted": false,
+    "guards": {
+      "exitCode": 0,
+      "rules": 78,
+      "changedPaths": 409,
+      "gates": 0,
+      "warnings": 11,
+      "errors": 0,
+      "log": {
+        "file": "r13-guards.log",
+        "bytes": 2101,
+        "sha256": "458d26ab4e95da4faea162076b7b00ad0d847731bdc214597420a4e284319729"
+      },
+      "note": "Ten prior warnings plus the retained warning for the diagnostic spec using the same existing25-minute bound."
+    },
+    "godfile": {
+      "exitCode": 0,
+      "sourceFiles": 6700,
+      "warnings": 354,
+      "errors": 0,
+      "log": {
+        "file": "r13-godfile.log",
+        "bytes": 33185,
+        "sha256": "295e05f8c1cc596e09295c0b357493e9e2cb4ecb9aa5df29c8a47f5e396d2265"
+      }
+    },
+    "spawnImports": {
+      "exitCode": 0,
+      "files": 4554,
+      "allowListedSites": 66,
+      "log": {
+        "file": "r13-spawn-imports-retry.log",
+        "bytes": 97,
+        "sha256": "0b057bc75f6076db236c04397947250a05c0bfb346df20a12a8bb209aa0e89ed"
+      },
+      "initialEnvironmentFailure": {
+        "log": {
+          "file": "r13-spawn-imports.log",
+          "bytes": 271,
+          "sha256": "43fdaa8ad5306d2b8bf78b7871aa2d1f9fbb90c9c8824e84ff391670103200bc"
+        },
+        "reason": "Isolated checkout initially lacked workspace dependency links. Resolved using the existing @orchestra/script source and pinned TypeScript5.8.2; no tracked files or allowlist changed."
+      }
+    },
+    "frozenComparisons": [
+      {
+        "path": "docs/specs/atlas-2/PLAN.md",
+        "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/CONTRACTS.md",
+        "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/acceptance.json",
+        "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/README.md",
+        "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/REVIEW.md",
+        "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/BASE.md",
+        "referenceCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+        "sha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/base-status.json",
+        "referenceCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+        "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+        "unchanged": true
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+        "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+        "unchanged": true
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+        "unchanged": true
+      },
+      {
+        "path": "script/test-ci-request.ts",
+        "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+        "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+        "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+        "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sha256": "e7ed01d4491be532acc83b85dc7ebf63aa5042a8cd42673ea029973dccf2ec18",
+        "unchanged": true
+      }
+    ],
+    "syntaxParse": "Four implementation files passed Bun.Transpiler.transformSync; no project test executed.",
+    "independentReviewSha256": "eea8c27419c24b22b9437c8de34683221b4492dabed96a2455d8797e8c606a23"
+  },
+  "declaredTechnicalReuse": {
+    "reference": "r12-source-reuse.json",
+    "parent": "c17929eb1b1c7d754aa8c9ecfd62902a380e3fed",
+    "exactScopes": [
+      {
+        "path": "modules/atlas",
+        "r12Object": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+        "preparedParentObject": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+        "unchanged": true
+      },
+      {
+        "path": "packages/schema",
+        "r12Object": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+        "preparedParentObject": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+        "unchanged": true
+      },
+      {
+        "path": "packages/core",
+        "r12Object": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+        "preparedParentObject": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+        "unchanged": true
+      },
+      {
+        "path": "packages/client",
+        "r12Object": "c8b810abea6fc283c26c6815691da1292faa2578",
+        "preparedParentObject": "c8b810abea6fc283c26c6815691da1292faa2578",
+        "unchanged": true
+      },
+      {
+        "path": "packages/protocol",
+        "r12Object": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+        "preparedParentObject": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+        "unchanged": true
+      },
+      {
+        "path": "packages/server",
+        "r12Object": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+        "preparedParentObject": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/src",
+        "r12Object": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+        "preparedParentObject": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/test-browser",
+        "r12Object": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+        "preparedParentObject": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+        "unchanged": true
+      },
+      {
+        "path": "packages/session-ui",
+        "r12Object": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+        "preparedParentObject": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+        "unchanged": true
+      },
+      {
+        "path": "packages/ui",
+        "r12Object": "f2448a610dada0ef543f20b43abf4b1955167421",
+        "preparedParentObject": "f2448a610dada0ef543f20b43abf4b1955167421",
+        "unchanged": true
+      },
+      {
+        "path": "bun.lock",
+        "r12Object": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+        "preparedParentObject": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+        "r12Object": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+        "preparedParentObject": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
+        "r12Object": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+        "preparedParentObject": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+        "r12Object": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+        "preparedParentObject": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+        "r12Object": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+        "preparedParentObject": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/playwright.production.config.ts",
+        "r12Object": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+        "preparedParentObject": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.impact.ts",
+        "r12Object": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+        "preparedParentObject": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.workspace.ts",
+        "r12Object": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+        "preparedParentObject": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+        "unchanged": true
+      }
+    ],
+    "scope": "Previously qualified product and declared-corpus evidence remain attributed to their original executed revisions. This diagnostic adds no performance or UX acceptance."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lane": "client-conformance",
+  "reviewedAt": "2026-12-01T08:31:20.100638+00:00",
+  "status": "PASS",
+  "qualified": true,
+  "localTestsExecuted": false,
+  "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+  "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+  "snapshot": "f27427502982da18827449f905efd2400f32efd2",
+  "snapshotTree": "0e17e4a0c7d9825eb2c64b998ac162e1ea827498",
+  "runID": 46607104277,
+  "jobID": 142502553596,
+  "runAttempt": 1,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46607104277",
+  "jobURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46607104277/job/142502553596",
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "testStepConclusion": "success",
+  "snapshotIdentity": {
+    "singleExpectedParent": true,
+    "onlyRequestChanged": true
+  },
+  "log": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r7-client-conformance.log",
+    "sha256": "58f5b2452cb327c6a3f1818ff2b92be7f7b36768b929f16e019a7276370d7c0c",
+    "excerpt": [
+      "2026-12-01T08:28:47.1793676Z (pass) named Session and Atlas outputs preserve the endpoint's encoded types [2732.96ms]",
+      "2026-12-01T08:28:47.1794278Z  1 pass",
+      "2026-12-01T08:28:47.1794502Z  0 fail",
+      "2026-12-01T08:28:47.1794735Z  2 expect() calls",
+      "2026-12-01T08:28:47.1795038Z Ran 1 test across 1 file. [3.33s]"
+    ]
+  },
+  "counts": {
+    "pass": 1,
+    "fail": 0,
+    "assertions": 2,
+    "tests": 1,
+    "files": 1
+  },
+  "compilerExitCode": 0,
+  "testTimeoutMs": 30000,
+  "testIdentity": {
+    "path": "packages/client/test/type-conformance.test.ts",
+    "sha256": "86191cde20c21a05d00e6f429ba4e702a7972b91b38b5ba8b58f6db94e1a49f1",
+    "byteIdenticalToFailedR6": true,
+    "r6Source": "db94622239185da85b1edf32bc2379ee6d793138",
+    "r6FailedRunID": 46605662773
+  },
+  "proof": [
+    "The public Atlas alias is mutually assignable with structural encoded types emitted independently from the real endpoint without outputTypes override.",
+    "The successful report must be non-never; orientation kinds and delivery operation identifiers are checked in both directions.",
+    "Existing Session encoded-output and negative wire-shape checks remain in the same unchanged test."
+  ],
+  "priorFailure": {
+    "runID": 46605662773,
+    "receipt": "/workspace/scratch/3e440060a569/atlas-ci/r6-client-conformance.json",
+    "preserved": true,
+    "cause": "Post-transport Json<S> widened the encoded type; the R7 route and Client now share the same pre-transport response schema."
+  },
+  "limits": [
+    "This named conformance test compiles its proof project; it is separate from the full Client/Server package typecheck lane.",
+    "The two Bun expect calls wrap many TypeScript assertions; they are not a count of the compile-time assertions."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "round": "R20",
+  "kind": "atlas-genesis-ci-and-capture-correction",
+  "preparedAt": "2026-12-02T00:01:25.261157+00:00",
+  "baseline": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "qualification": "NOT_CERTIFIED",
+  "findings": [
+    {
+      "evidence": "r19-types-review.json",
+      "cause": "TS2353: reducedMotion is not accepted at the top level of test.use by the repository type surface.",
+      "correction": "Move reducedMotion into contextOptions, matching the existing Atlas migration spec."
+    },
+    {
+      "evidence": "r19-ui-review.json",
+      "cause": "The mobile element screenshot captures outside the scroll ancestor, omitting the expanded body/review and adding a gray area. Visibility assertions do not establish viewport inclusion.",
+      "correction": "Capture actual viewport positions after scrolling; require the recorded body and review to be in view."
+    }
+  ],
+  "productChanges": false,
+  "runtimeChanges": false,
+  "testFile": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+  "preserve": [
+    "Runtime indexer policy and protected performance protocol",
+    "Genesis product implementation and synthetic data",
+    "Production configuration, retries and timeouts",
+    "Accepted BASE, contract, C05 and human gates",
+    "Historical R19 failure and images"
+  ],
+  "validation": {
+    "independentReview": "PASS_STATIC_ONLY",
+    "types": "NOT_DISPATCHED",
+    "ui": "NOT_DISPATCHED",
+    "visual": "PENDING_NEW_CAPTURES",
+    "localTestsOrTypechecksExecuted": false,
+    "independentReviewReceipt": "r20-independent-review.json",
+    "guards": {
+      "rules": 78,
+      "changedPaths": 455,
+      "gates": 0,
+      "warnings": 17,
+      "errors": 0,
+      "note": "Six compressed evidence archives plus existing dependency and timeout warnings; no deadline changed."
+    }
+  },
+  "ordinaryBenchmark": {
+    "status": "PREPARE_NEW_FINAL_SOURCE_SNAPSHOT",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "oldR19Snapshot": "7b317ebd4cb1a8221ab231dd4f905da4db7fc40a",
+    "oldSnapshotDispatched": false,
+    "prerequisites": [
+      "R18 native diagnostic receipts verify completion and cleanup for all 3 repeats",
+      "R20 types pass",
+      "R20 UI and actual captures reviewed"
+    ],
+    "samplesRequired": 306
+  },
+  "nativePreparationSource": {
+    "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+    "runId": 46771710215,
+    "status": "DIAGNOSTIC_PASS_3_REPEATS_CLEANUP_VERIFIED",
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+  }
+}

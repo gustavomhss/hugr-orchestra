@@ -1,6 +1,9 @@
 {
   "extends": "../../tsconfig.json",
-  "compilerOptions": { "types": ["bun", "node", "electron"] },
+  "compilerOptions": {
+    "types": ["bun", "node", "electron"],
+    "paths": { "@playwright/test": ["../../../../packages/app-shell/node_modules/@playwright/test"] }
+  },
   "references": [],
   "include": ["*.ts", "../../src/main/omni-smoke.ts", "../../src/main/server.ts"],
   "exclude": []

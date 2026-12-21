@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reviewer": "atlas_review_first_contact",
+  "date": "2026-12-05",
+  "profile": "Primeiro contato e clareza para pessoa sem conhecimento prévio do Atlas",
+  "status": "APPROVED_WITHIN_REVIEWED_VISUAL_SCOPE",
+  "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+  "run": 47562972043,
+  "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+  "run_status": "18 passed / 3 failed; diagnostic sample",
+  "personal_visual_review_count_this_stage": 1,
+  "previous_reviews": [
+    {
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/reviews/first-contact/round-1-review.json",
+      "images_personally_reviewed": 18
+    },
+    {
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/reviews/first-contact/round-3-intermediate-review.json",
+      "images_personally_reviewed": 13
+    }
+  ],
+  "image": {
+    "name": "atlas-v2-synthetic-first-use-confidence-1440-light.png",
+    "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+    "sha256": "e33f42da683a8864074fbd052ef6370b19343c6c6b8193f617bc81b121950b4a",
+    "width": 1440,
+    "height": 900,
+    "test": "orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium",
+    "test_title": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+    "test_outcome": "expected",
+    "test_id": "fcdc9f1b0e071f230528-2e6e610a3965481cad67",
+    "hash_verified": true,
+    "personally_opened_with": "tools.view_image",
+    "personally_visually_reviewed": true,
+    "gallery": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4-gallery.json",
+    "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+    "run": 47562972043,
+    "map_zoom_percent_observed": 120,
+    "fact_panel_open_observed": true
+  },
+  "findings": [
+    {
+      "id": "FC-01",
+      "status": "CLOSED_VISUALLY_SOURCE5",
+      "observation": "Painel de fato aberto em1440x900 claro, zoom120%. Câmera e contagens/cobertura em linhas separadas; Ajustar mapa à tela inteiro.",
+      "click_priority_claim": null
+    },
+    {
+      "id": "FC-R1",
+      "status": "CLOSED_VISUALLY_SOURCE4",
+      "evidence_record": "/workspace/scratch/79696ea3bf92/atlas-implementation/reviews/first-contact/round-3-intermediate-review.json"
+    }
+  ],
+  "new_first_contact_visual_blockers": [],
+  "pending_images_for_this_profile": [],
+  "product_or_test_files_modified": false,
+  "product_runtime_executed_locally": false,
+  "tests_or_typecheck_executed_locally": false,
+  "human_task_metrics": {
+    "performed": false,
+    "success": null,
+    "duration_seconds": null,
+    "success_rate": null,
+    "participant_count": null
+  },
+  "source6_equivalence": "Coordinator reports test-only changes; not independently verified in this review.",
+  "global_final_acceptance": false,
+  "owner_visual_acceptance": "NOT_GRANTED",
+  "installed_desktop_validation": false,
+  "release_or_deploy_claim": false,
+  "qualification_limit": "Visual approval of reviewed first-contact samples only. Diagnostic run still has3 failures; other behavioral validation and ownership correction remain outside this closure."
+}

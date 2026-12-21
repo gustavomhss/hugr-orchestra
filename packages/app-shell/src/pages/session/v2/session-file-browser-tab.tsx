@@ -1,6 +1,7 @@
 import { createMemo, createSignal, createUniqueId, Show } from "solid-js"
-import { createQuery, keepPreviousData } from "@tanstack/solid-query"
+import { createQuery } from "@tanstack/solid-query"
 import { Icon } from "@orchestra/ui/icon"
+import { Button } from "@orchestra/ui/button"
 import { SessionFilePanelV2, SessionFilePanelV2Empty } from "@orchestra/session-ui/v2/session-file-panel-v2"
 import { SessionReviewV2Sidebar } from "@orchestra/session-ui/v2/session-review-v2"
 import FileTreeV2, { type Kind } from "@/components/file-tree-v2"
@@ -46,15 +47,17 @@ export function SessionFileBrowserTab(props: {
   const query = createMemo(() => filter().trim())
   const search = createQuery(() => {
     const value = query()
+    const workspace = workspaceKey()
     return {
-      queryKey: ["session-open-file", workspaceKey(), value] as const,
+      queryKey: ["session-open-file", workspace, value] as const,
       enabled: value.length > 0,
       queryFn: ({ signal }) => file.searchFiles(value, { limit: 200, signal }),
-      placeholderData: keepPreviousData,
+      placeholderData: (previous, previousQuery) =>
+        previousQuery?.queryKey[1] === workspace ? previous : undefined,
     }
   })
   const files = createMemo(() => {
-    if (!query() || search.isPending) return emptyFiles
+    if (!query() || search.isPending || search.isError) return emptyFiles
     return [...new Set(search.data ?? emptyFiles)]
   })
   const highlighted = createMemo(() => {
@@ -64,7 +67,8 @@ export function SessionFileBrowserTab(props: {
     if (explicit && values.includes(explicit)) return explicit
     return values[0]
   })
-  const loading = createMemo(() => query().length > 0 && search.isPending)
+  const loading = createMemo(() => query().length > 0 && (search.isPending || search.isPlaceholderData))
+  const failed = createMemo(() => query().length > 0 && search.isError)
   const project = createMemo(() => {
     const directory = pathKey(sdk().directory)
     return layout.projects
@@ -78,12 +82,12 @@ export function SessionFileBrowserTab(props: {
   const optionID = (path: string) => `${resultsID}-option-${files().indexOf(path)}`
 
   const onFilterKeyDown = (event: KeyboardEvent & { currentTarget: HTMLInputElement }) => {
-    if (event.key === "Escape" && query()) {
+    if (event.key === "Escape" && query() && !event.isComposing) {
       event.preventDefault()
       setFilter("")
       return
     }
-    if (!query()) return
+    if (!query() || loading() || failed()) return
     applyFileListKeyDown(event, files(), highlighted(), {
       onHighlight: setExplicitHighlight,
       onSelect: props.onSelectPermanent,
@@ -99,15 +103,15 @@ export function SessionFileBrowserTab(props: {
         <SessionReviewV2Sidebar
           open={sidebarOpened()}
           transition={props.state.sidebarTransition()}
-          title={<span class="truncate">{title()}</span>}
+          title={<span class="min-w-0 truncate" dir="auto" title={title()}>{title()}</span>}
           filter={filter()}
           onFilterChange={setFilter}
           onFilterKeyDown={onFilterKeyDown}
           filterAutofocus={props.placeholder}
           filterRef={props.filterRef}
           filterControls={resultsID}
-          filterActiveDescendant={highlighted() ? optionID(highlighted()!) : undefined}
-          filterExpanded={query().length > 0 && files().length > 0}
+          filterActiveDescendant={!loading() && !failed() && highlighted() ? optionID(highlighted()!) : undefined}
+          filterExpanded={!failed() && query().length > 0 && files().length > 0}
           width={props.state.sidebarWidth()}
           onWidthChange={props.state.resizeSidebar}
         >
@@ -122,26 +126,27 @@ export function SessionFileBrowserTab(props: {
               />
             }
           >
-            <Show
-              when={!loading()}
-              fallback={
-                <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
-                  {language.t("common.loading")}
-                  {language.t("common.loading.ellipsis")}
-                </div>
-              }
-            >
+            <Show when={loading()}>
+              <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
+                {language.t("common.loading")}
+                {language.t("common.loading.ellipsis")}
+              </div>
+            </Show>
+            <Show when={!failed()} fallback={<div role="alert" class="flex min-w-0 flex-col gap-2 px-2 py-3 text-12-regular text-text-weak [overflow-wrap:anywhere]"><span>{language.t("common.requestFailed")}</span><Button size="small" variant="secondary" onClick={() => void search.refetch()}>{language.t("common.retry")}</Button></div>}>
               <Show
                 when={files().length > 0}
                 fallback={
-                  <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
-                    {language.t("palette.empty")}
-                  </div>
+                  <Show when={!loading()}>
+                    <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
+                      {language.t("palette.empty")}
+                    </div>
+                  </Show>
                 }
               >
                 <SessionFileListV2
                   id={resultsID}
                   role="listbox"
+                  pending={loading()}
                   optionID={optionID}
                   files={files()}
                   kinds={props.kinds}
@@ -163,10 +168,10 @@ export function SessionFileBrowserTab(props: {
         when={!props.placeholder}
         fallback={
           <SessionFilePanelV2Empty>
-            <div class="flex flex-col items-center gap-3 text-center text-text-weak">
+            <div data-slot="session-file-browser-empty" role="status">
               <Icon name="file-tree" size="large" />
-              <div class="text-14-medium text-text-strong">{language.t("command.file.open")}</div>
-              <div class="text-13-regular">{language.t("session.files.selectToOpen")}</div>
+              <div data-slot="session-file-browser-empty-title" dir="auto">{language.t("command.file.open")}</div>
+              <div data-slot="session-file-browser-empty-description" dir="auto">{language.t("session.files.selectToOpen")}</div>
             </div>
           </SessionFilePanelV2Empty>
         }

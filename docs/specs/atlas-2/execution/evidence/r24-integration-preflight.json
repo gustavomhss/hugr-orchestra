@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-integration-preflight",
+  "observedAt": "2026-12-02T02:26:00.779452+00:00",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+  "status": "SOURCE_INTEGRATES_CURRENT_DEV_PRS_OPEN_NO_MERGE",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "devAtObservation": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+  "ancestorsVerified": [
+    "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+    "03b2c8e3ee52d21ba9867ed759a3928492c494c7"
+  ],
+  "pullRequests": [
+    {
+      "number": 1784,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "base": "atlas-contract-r1",
+      "base_sha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "head": "atlas-foundation",
+      "head_sha": "21dbef930d32b47d55321a6aa214c7702801953d"
+    },
+    {
+      "number": 1783,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1783",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "base": "dev",
+      "base_sha": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "head": "atlas-contract-r1",
+      "head_sha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+    }
+  ],
+  "sourceAutomaticChecks": [
+    {
+      "name": "atlas own-snapshot guard",
+      "head_sha": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46789341873/job/143147484408"
+    },
+    {
+      "name": "guards",
+      "head_sha": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46789341804/job/143147484261"
+    }
+  ],
+  "authorization": {
+    "authorized": [
+      "publish the necessary corrections to atlas-foundation and PR 1784",
+      "GitHub Actions/Linux qualification"
+    ],
+    "mergeOrDeployAuthorized": false,
+    "mergeOrDeployPerformed": false,
+    "resolutionReference": "continuation-qualification.json#/publicationBlocker/resolution"
+  },
+  "limitations": [
+    "Mergeability is the API observation for these exact heads, not campaign acceptance.",
+    "Current dev being an ancestor does not mean either PR was merged into its destination.",
+    "Whole-checkout performance, C05 and human UX acceptance retain their separate evidence requirements."
+  ]
+}

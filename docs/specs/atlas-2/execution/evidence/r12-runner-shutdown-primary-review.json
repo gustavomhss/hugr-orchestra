@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "review": "github-runner-shutdown-primary-source",
+  "status": "READ_ONLY_REVIEW_COMPLETE",
+  "runnerVersion": "2.338.2",
+  "runnerSourceCommit": "d1eb12d4b115c301201de27d667284e1a80f2ab5",
+  "sourceRepository": "actions/runner",
+  "sources": [
+    {
+      "path": "src/Runner.Worker/JobRunner.cs",
+      "blob": "3c4799a29e0223235b0128c2ceac2861c4d07f3d",
+      "url": "https://github.com/actions/runner/blob/d1eb12d4b115c301201de27d667284e1a80f2ab5/src/Runner.Worker/JobRunner.cs"
+    },
+    {
+      "path": "src/Runner.Worker/Worker.cs",
+      "blob": "5d808ee60feb0d5c389ccfb46b308025f82a3508",
+      "url": "https://github.com/actions/runner/blob/d1eb12d4b115c301201de27d667284e1a80f2ab5/src/Runner.Worker/Worker.cs"
+    },
+    {
+      "path": "src/Runner.Common/HostContext.cs",
+      "blob": "ffb08684a538c172be3da0a72d7a6dc4c9f622be",
+      "url": "https://github.com/actions/runner/blob/d1eb12d4b115c301201de27d667284e1a80f2ab5/src/Runner.Common/HostContext.cs"
+    },
+    {
+      "path": "src/Runner.Listener/Runner.cs",
+      "blob": "31c87130257f534a1a30f0cbcc37bc61e6406405",
+      "url": "https://github.com/actions/runner/blob/d1eb12d4b115c301201de27d667284e1a80f2ab5/src/Runner.Listener/Runner.cs"
+    },
+    {
+      "path": "src/Runner.Listener/JobDispatcher.cs",
+      "blob": "dcc896633aa7043bb0970210dd2e54082893e9d1",
+      "url": "https://github.com/actions/runner/blob/d1eb12d4b115c301201de27d667284e1a80f2ab5/src/Runner.Listener/JobDispatcher.cs"
+    }
+  ],
+  "officialDocs": [
+    "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging",
+    "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+    "https://docs.github.com/en/rest/actions/workflow-runs#re-run-a-job-from-a-workflow-run",
+    "https://docs.github.com/en/rest/actions/workflow-runs#download-workflow-run-attempt-logs"
+  ],
+  "mechanism": [
+    {
+      "source": "src/Runner.Worker/JobRunner.cs",
+      "lines": [
+        125,
+        143
+      ],
+      "finding": "The observed error is emitted by RunnerShutdownToken registration specifically for ShutdownReason.UserCancelled. OperatingSystemShutdown has a different branch/message."
+    },
+    {
+      "source": "src/Runner.Common/HostContext.cs",
+      "lines": [
+        607,
+        613
+      ],
+      "finding": "ShutdownRunner assigns RunnerShutdownReason, logs the enum, then cancels the host RunnerShutdownToken."
+    },
+    {
+      "source": "src/Runner.Worker/Worker.cs",
+      "lines": [
+        120,
+        132
+      ],
+      "finding": "CancelRequest only cancels the linked jobRequestCancellationToken; RunnerShutdown calls ShutdownRunner(UserCancelled)."
+    },
+    {
+      "source": "src/Runner.Worker/Worker.cs",
+      "lines": [
+        221,
+        227
+      ],
+      "finding": "Worker unloading also sets UserCancelled when the host shutdown token is not already cancelled."
+    },
+    {
+      "source": "src/Runner.Listener/JobDispatcher.cs",
+      "lines": [
+        625,
+        645
+      ],
+      "finding": "Listener normally sends CancelRequest; when its host shutdown token is already cancelled it sends RunnerShutdown or OperatingSystemShutdown according to the host reason."
+    },
+    {
+      "source": "src/Runner.Listener/Runner.cs",
+      "lines": [
+        350,
+        390
+      ],
+      "finding": "Listener unloading and Ctrl-C/service-stop paths can assign UserCancelled. This internal enum does not identify a human actor."
+    },
+    {
+      "source": "src/Runner.Listener/Runner.cs",
+      "lines": [
+        783,
+        789
+      ],
+      "finding": "A supported hosted-runner shutdown message logs its provider-supplied Reason in the runner process trace. This is a possible diagnostic record to inspect, not evidence that the observed run used that branch."
+    }
+  ],
+  "conclusion": "The text identifies the runner shutdown-token branch in this matching source version; it does not identify the external initiator or establish OOM, quota, human cancellation or job timeout.",
+  "proposedNextDiagnostic": {
+    "condition": "Only if R12 terminates with the same runner shutdown observation.",
+    "scope": "One targeted rerun of the failed whole-checkout job, with debug logging, preserving its source SHA and original workflow; diagnostic purpose only.",
+    "rest": {
+      "method": "POST",
+      "path": "/repos/gustavomhss/hugr-orchestra/actions/jobs/{job_id}/rerun",
+      "body": {
+        "enable_debug_logging": true
+      }
+    },
+    "cliTemplate": "gh run rerun --job JOB_ID --debug --repo gustavomhss/hugr-orchestra",
+    "ui": "Re-run the specific failed job and enable debug logging in the GitHub rerun dialog.",
+    "retain": "Download the log archive for the new attempt; inspect runner-diagnostic-logs, retaining raw ZIP, SHA256 and attempt/job/source identities.",
+    "logArchiveEndpoint": "GET /repos/gustavomhss/hugr-orchestra/actions/runs/{run_id}/attempts/{attempt_number}/logs",
+    "seek": [
+      "Runner shutdown reason and preceding listener trace",
+      "Actual CancelRequest versus RunnerShutdown/worker unloading path",
+      "HostedRunnerShutdownMessage.Reason if present",
+      "Timestamp correlation with process exit and the latest native phase"
+    ],
+    "limits": [
+      "Diagnostic files may still be unavailable after hard worker/runner loss.",
+      "Debug logging is for diagnosis and is not used to certify benchmark performance.",
+      "Do not change repository secrets or variables merely to enable this single rerun when rerun-specific debug is available."
+    ]
+  },
+  "toolCapability": {
+    "discovered": [
+      {
+        "name": "mcp__codex_apps__github_rerun_workflow_job",
+        "arguments": [
+          "repo_full_name",
+          "job_id"
+        ]
+      },
+      {
+        "name": "mcp__codex_apps__github_rerun_failed_workflow_run_jobs",
+        "arguments": [
+          "repo_full_name",
+          "run_id"
+        ]
+      },
+      {
+        "name": "mcp__codex_apps__github_fetch_workflow_job_logs",
+        "arguments": [
+          "repo_full_name",
+          "job_id"
+        ]
+      }
+    ],
+    "debugFlagExposed": false,
+    "workflowLogArchiveDownloadToolExposed": false,
+    "implication": "Current MCP rerun wrappers cannot request enable_debug_logging. Establish a supported authenticated CLI/API or UI route and archive retrieval before a diagnostic rerun; do not silently use the ordinary rerun wrapper."
+  },
+  "actions": {
+    "readOnly": true,
+    "rerun": false,
+    "dispatch": false,
+    "settingsChanged": false,
+    "browserOpened": false,
+    "localTests": false
+  },
+  "providerTimingCorrection": "No provider staleness or live-log support is claimed; earlier in-progress metadata preceded job completion.",
+  "observedRunnerVersion": {
+    "file": "r11-whole-live-initial.log",
+    "line": 1,
+    "text": "\ufeff2026-12-01T15:24:52.4291206Z Current runner version: '2.338.2'",
+    "bytes": 98243,
+    "sha256": "27b33021e44cca357ff7ca594487348791372bef950c52d2ac79ad9e20501ad9"
+  },
+  "reviewedAt": "2026-12-01T16:00:41.979521+00:00"
+}

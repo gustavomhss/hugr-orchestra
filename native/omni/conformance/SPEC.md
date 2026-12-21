@@ -26,9 +26,11 @@ C-HOST-01) are written per language beside the runner, not here.
 }
 ```
 
-- **`id`** starts with the Appendix A item it proves (`C-KILL-01.`). `os` defaults to all three OSes; `langs` (`rust`,
-  `ts`, `py`) defaults to all languages and is set only when an input cannot be expressed in a language's types (e.g.
-  a NaN duration in Rust). A runner never skips a scenario meant for it.
+- **`id`** starts with the Appendix A item it proves (`C-KILL-01.`). `os` defaults to all three OSes. The optional
+  `arch` is a non-empty list of `x64` and/or `arm64`. Omit it to apply on every architecture. Rust maps `x86_64`
+  and `aarch64` to these values, and TypeScript uses `process.arch`. `langs` (`rust`, `ts`, `py`) defaults to all
+  languages and is set only when an input cannot be expressed in a language's types (e.g. a NaN duration in Rust).
+  A scenario applies when all three selectors match. A runner executes every scenario meant for it.
 - **`files`** are created under `${TMP}` before the first step (`\n` is written as is; use `\r\n` where needed).
 - **Variables:**
   - `${FIXTURE}`: absolute path of `omni-fixture`;

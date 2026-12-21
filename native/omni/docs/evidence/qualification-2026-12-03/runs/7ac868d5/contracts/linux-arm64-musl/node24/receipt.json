@@ -1,0 +1,350 @@
+{
+  "schema": "hugr-omni-linux-contracts-v1",
+  "status": "pass",
+  "id": "linux-arm64-musl",
+  "mode": "node24",
+  "started": "2026-12-03T14:54:20.016Z",
+  "scope": "Unchanged checkout JS harness and binding, with exact staged release addon/supervisor; not a clean installed consumer",
+  "actions": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47130821987",
+    "attempt": "1",
+    "job": "packages"
+  },
+  "preparation": [
+    {
+      "name": "runtime-identity",
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/repo/native/omni/qa/out/contracts/linux-arm64-musl/node24/runtime-identity.cjs"
+      ],
+      "started": "2026-12-03T14:54:20.110Z",
+      "elapsedMs": 34.151058000000006,
+      "boundMs": 30000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "runtime-identity.stdout.log",
+        "sha256": "27608391e6877f14044bb0b3bdac49236521e798c244be50ffc1a2e3dcf26f3b"
+      },
+      "stderr": {
+        "file": "runtime-identity.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "suites": [
+    {
+      "name": "contract",
+      "execution": {
+        "command": "/usr/local/bin/node",
+        "args": [
+          "/repo/native/omni/bindings/node/test/contract.mjs"
+        ],
+        "started": "2026-12-03T14:54:20.318Z",
+        "elapsedMs": 16671.809462,
+        "boundMs": 300000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "contract.stdout.log",
+          "sha256": "45c9558a0c5c1f09c610aeb0db65ea8da3c25e04d1d56ce7a2d426345361df66"
+        },
+        "stderr": {
+          "file": "contract.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "result": {
+        "passed": 38,
+        "pending": 0,
+        "failed": 0,
+        "skipped": 0,
+        "scenarios": [
+          "C-ENV-01.clean",
+          "C-ENV-01.inherit",
+          "C-ERR-01.not-executable",
+          "C-ERR-01.outcomes",
+          "C-ERR-02.inputs",
+          "C-ERR-02.numbers",
+          "C-EXIT-01.codes",
+          "C-EXIT-01.precedence",
+          "C-EXIT-01.signal",
+          "C-IO-01.decode",
+          "C-IO-01.lines",
+          "C-IO-01.live",
+          "C-IO-01.merge",
+          "C-IO-02.no-consumer",
+          "C-IO-02.paused",
+          "C-IO-02.single-consumer",
+          "C-IO-03.stdin",
+          "C-IO-04.hold",
+          "C-IO-04.run",
+          "C-KILL-01.tree",
+          "C-KILL-02.forced",
+          "C-KILL-02.graceful",
+          "C-KILL-03.setsid",
+          "C-PROC-01.tree",
+          "C-PTY-01.size",
+          "C-PTY-02.interact",
+          "C-PTY-03.output",
+          "C-PTY-04.tree",
+          "C-RUN-01.output-limit",
+          "C-RUN-01.result",
+          "C-RUN-01.timeout-after-exit",
+          "C-SPAWN-01.child-path",
+          "C-SPAWN-01.no-path",
+          "C-SPAWN-02.args",
+          "C-SPAWN-02.verbatim-unix",
+          "C-SPAWN-03.relative",
+          "C-TMO-01.tree",
+          "C-TMO-02.abort"
+        ],
+        "files": 45,
+        "other": 7
+      }
+    },
+    {
+      "name": "idioms",
+      "execution": {
+        "command": "/usr/local/bin/node",
+        "args": [
+          "/repo/native/omni/bindings/node/test/idioms.mjs"
+        ],
+        "started": "2026-12-03T14:54:36.991Z",
+        "elapsedMs": 3847.113035000002,
+        "boundMs": 300000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "idioms.stdout.log",
+          "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+        },
+        "stderr": {
+          "file": "idioms.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "result": {
+        "passed": 19,
+        "pending": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "for await reads `output` chunk by chunk until the child ends",
+          "leaving a for await loop detaches the single consumer for good (lines() and output are one consumer)",
+          "await using: disposal is `stop()`, and the whole tree is gone when it resolves",
+          "AbortSignal: one already aborted throws or rejects ABORTED, and nothing runs",
+          "AbortSignal: aborting a launched child stops its tree and `wait()` reports `aborted`",
+          "AbortSignal: aborting a `run` rejects it with ABORTED",
+          "OmniError: an Error with a `code`, thrown synchronously by spawn and rejecting run",
+          "PipeChild and PtyChild: only a pipe child has closeStdin, only a terminal child has resize",
+          "a value index.d.ts does not allow is INVALID_ARGUMENT naming the field and the value: thrown by spawn, rejected by run and the methods",
+          "zero `any` in index.d.ts",
+          "host: when it ends normally, with nothing left to wait for, its whole tree is gone within 5000 ms",
+          "host: when it calls process.exit(), its whole tree is gone within 5000 ms",
+          "host: when it dies of an uncaught exception, its whole tree is gone within 5000 ms",
+          "host: when it is sent SIGINT, its whole tree is gone within 5000 ms",
+          "host: when it is sent SIGTERM, its whole tree is gone within 5000 ms",
+          "host: when it is hard killed (SIGKILL; TerminateProcess on Windows), its whole tree is gone within 5000 ms",
+          "a live Child keeps the event loop alive: a host that spawns and never awaits runs until the child ends, then ends by itself",
+          "GC never kills a child: every reference dropped and a collection forced, the child still runs, until the host dies",
+          "GC never kills a child after its root exited: the collected Child's live descendant still runs, until the host dies"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "head": "7ac868d5776c4549370bf59c36fb153fd05125c6",
+    "tree": "3853225b27d7ebf406787c13371eaf4b07bd01bd",
+    "omniTree": "06811afbc6dc74bcb5c91c18ee14a455f953bb1c",
+    "prefix": "native/omni"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "musl",
+    "kernel": "7.0.0-1020-azure",
+    "uid": 0,
+    "euid": 0
+  },
+  "artifact": {
+    "buildReceiptSha256": "9233eb923b205ee2bc84f42cda0a09c3b9142c02e381dbd84926c0b89b0c2536",
+    "sha256": {
+      "hugr_omni.node": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300",
+      "hugr-omni-supervisor": "3f844820d83c65a446a89aa2b7c3c4008b77c711849024ff182b07e6400c4421",
+      "hugr-omni-service": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": false,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.musl-aarch64.so.1"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": true,
+        "needed": []
+      }
+    }
+  },
+  "inventory": {
+    "rust": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    },
+    "ts": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-ERR-02.numbers",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    }
+  },
+  "inputs": {
+    "file": "inputs.json",
+    "sha256": "177f2dc3657d642ec9370b5abde52ade8f88f2877d33a3ec7b4f69f5d27570ea",
+    "count": 371
+  },
+  "selectedEnvironment": {
+    "CARGO_TARGET_DIR": "/tmp/omni-contracts-lBDcLi",
+    "HUGR_OMNI_ADDON": "/tmp/omni-contracts-lBDcLi/debug/libhugr_omni_node.so",
+    "HUGR_OMNI_SUPERVISOR": "/repo/native/omni/dist/omni/linux-arm64-musl/hugr-omni-supervisor",
+    "HUGR_OMNI_FIXTURE": "/repo/native/omni/target/aarch64-unknown-linux-musl/debug/omni-fixture"
+  },
+  "fixture": {
+    "path": "/repo/native/omni/target/aarch64-unknown-linux-musl/debug/omni-fixture",
+    "bytes": 6891840,
+    "sha256": "526cb7b159ff692030a589e43fe7fa96dfbbecd297e4000799b02a9ee8d56b93",
+    "mode": 493,
+    "binary": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "runtime": {
+    "name": "node",
+    "os": "linux",
+    "cpu": "arm64",
+    "version": "24.23.0",
+    "execPath": "/usr/local/bin/node",
+    "libc": "musl",
+    "path": "/usr/local/bin/node",
+    "bytes": 128380928,
+    "sha256": "73d17a3b1a8a0616411da9106e0d7c68c53ca6c42d446ffcdf5696c063bfd8e5",
+    "mode": 493,
+    "binary": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.musl-aarch64.so.1"
+      ]
+    },
+    "sha256After": "73d17a3b1a8a0616411da9106e0d7c68c53ca6c42d446ffcdf5696c063bfd8e5"
+  },
+  "addonAlias": {
+    "sha256": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300",
+    "purpose": "The unchanged H4 configure-host resolves CARGO_TARGET_DIR/debug; these are the staged release bytes.",
+    "sha256After": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300"
+  },
+  "sourceAfter": {
+    "head": "7ac868d5776c4549370bf59c36fb153fd05125c6",
+    "tree": "3853225b27d7ebf406787c13371eaf4b07bd01bd",
+    "omniTree": "06811afbc6dc74bcb5c91c18ee14a455f953bb1c",
+    "prefix": "native/omni"
+  },
+  "finished": "2026-12-03T14:54:41.203Z"
+}

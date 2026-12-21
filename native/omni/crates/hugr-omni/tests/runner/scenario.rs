@@ -21,8 +21,9 @@ const ACTIONS: [(&str, &[&str]); 10] = [
     ("os", &["pids", "withinMs"]),
 ];
 
-const OSES: [&str; 3] = ["linux", "macos", "windows"];
-const LANGS: [&str; 3] = ["rust", "ts", "py"];
+const OSES: &[&str] = &["linux", "macos", "windows"];
+const ARCHES: &[&str] = &["x64", "arm64"];
+const LANGS: &[&str] = &["rust", "ts", "py"];
 
 /// A parsed, validated scenario file.
 pub struct Scenario {
@@ -35,7 +36,7 @@ impl Scenario {
         let json: Map<String, Value> = serde_json::from_str(text).map_err(|e| format!("bad JSON: {e}"))?;
         if let Some(key) = json
             .keys()
-            .find(|k| !["id", "os", "langs", "files", "steps"].contains(&k.as_str()))
+            .find(|k| !["id", "os", "arch", "langs", "files", "steps"].contains(&k.as_str()))
         {
             return Err(format!("unknown key {key}"));
         }
@@ -43,7 +44,7 @@ impl Scenario {
         if id != stem || !pattern(r"^C-[A-Z]+-\d\d\.[a-z0-9-]+$")?.is_match(id) {
             return Err(format!("id {id:?} must be `<item>.<name>` and equal the file name"));
         }
-        for (key, allowed) in [("os", &OSES), ("langs", &LANGS)] {
+        for (key, allowed) in [("os", OSES), ("arch", ARCHES), ("langs", LANGS)] {
             if let Some(v) = json.get(key) {
                 let list = v.as_array().ok_or_else(|| format!("{key} must be a list"))?;
                 if list.is_empty() || !list.iter().all(|x| x.as_str().is_some_and(|x| allowed.contains(&x))) {
@@ -68,7 +69,7 @@ impl Scenario {
         Ok(Scenario { json })
     }
 
-    /// Whether this scenario is meant for this OS and for Rust.
+    /// Whether this scenario is meant for this OS, CPU architecture and Rust.
     pub fn applies(&self) -> bool {
         let has = |key: &str, me: &str| {
             self.json
@@ -76,7 +77,12 @@ impl Scenario {
                 .and_then(Value::as_array)
                 .is_none_or(|l| l.iter().any(|x| x.as_str() == Some(me)))
         };
-        has("os", os::OS) && has("langs", "rust")
+        let arch = match std::env::consts::ARCH {
+            "x86_64" => "x64",
+            "aarch64" => "arm64",
+            other => other,
+        };
+        has("os", os::OS) && has("arch", arch) && has("langs", "rust")
     }
 
     /// `files`: name → text, created under `${TMP}` before the first step.

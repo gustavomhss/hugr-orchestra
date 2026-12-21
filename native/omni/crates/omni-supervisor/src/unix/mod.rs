@@ -81,6 +81,8 @@ struct Sup {
     watch: HostWatch,
     sigchld: OwnedFd,
     _sigchld_w: OwnedFd,
+    #[cfg(target_os = "linux")]
+    spawn_signals: spawn::signals::Defaults,
     trees: Trees,
     #[cfg(target_os = "linux")]
     isolation: Option<isolated::Isolation>,
@@ -114,6 +116,8 @@ impl Sup {
         let watch = HostWatch::arm(i32::try_from(args.host_pid).map_err(std::io::Error::other)?);
         let chan = Chan::new(take_channel()?)?;
         let (sigchld, sigchld_w) = signals()?;
+        #[cfg(target_os = "linux")]
+        let spawn_signals = spawn::signals::Defaults::capture()?;
         let pidfd = watch::pidfd_available();
         #[cfg(target_os = "linux")]
         if isolation.is_some() && !pidfd {
@@ -127,6 +131,8 @@ impl Sup {
             watch,
             sigchld,
             _sigchld_w: sigchld_w,
+            #[cfg(target_os = "linux")]
+            spawn_signals,
             trees: Trees::new(pidfd),
             #[cfg(target_os = "linux")]
             isolation,

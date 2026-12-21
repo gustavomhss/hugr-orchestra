@@ -1,0 +1,407 @@
+.atlas-v2.atv-ownership-page {
+  --atv-body: var(--orchestra-font-size-lg);
+  --atv-control: var(--orchestra-font-size-lg);
+  --ato-hairline: 1px;
+  --ato-control-height: 36px;
+  --ato-small: 8px;
+  --ato-gap: 12px;
+  --ato-padding: 20px;
+  --ato-section: 24px;
+  --ato-document-padding: 28px;
+  --ato-action-width: 320px;
+  --ato-context-width: 280px;
+  --ato-paper: color-mix(in srgb, var(--mx-modal) 94%, var(--mx-raised));
+  --ato-context: color-mix(in srgb, var(--mx-modal) 68%, var(--mx-soft));
+  max-inline-size: var(--atw-page-width, 1240px);
+  margin-inline: auto;
+  padding: 28px var(--atw-gutter, 30px) 48px;
+}
+
+.atv-ownership-page > .atv-page-head {
+  align-items: flex-start;
+  gap: var(--ato-section);
+  margin-block-end: var(--ato-section);
+}
+
+.atv-ownership-page .atv-page-heading {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.atv-ownership-scope,
+.atv-ownership-identity {
+  display: grid;
+  gap: var(--ato-small);
+  min-inline-size: 0;
+}
+
+.atv-ownership-scope {
+  margin-block-start: var(--ato-gap);
+}
+
+.atv-ownership-reading-target {
+  margin: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.atv-ownership-context-detail {
+  display: grid;
+  gap: var(--ato-small);
+  margin-block: var(--ato-small);
+  overflow-wrap: anywhere;
+}
+
+.atv-ownership-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.atlas-v2 .atv-ownership-target h2 {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
+}
+
+.atv-ownership-path,
+.atv-document-unit {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  line-height: 1.6;
+  user-select: all;
+}
+
+.atv-ownership-scope-details,
+.atv-ownership-action-details {
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+
+.atv-ownership-scope-details > summary,
+.atv-ownership-action-details > summary {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  min-block-size: var(--ato-control-height);
+  padding-block: var(--ato-small);
+  border-radius: var(--orchestra-radius-sm);
+  line-height: 1.5;
+}
+
+.atv-ownership-scope-details[open] > :not(summary),
+.atv-ownership-action-details[open] > :not(summary) {
+  margin-block-start: var(--ato-small);
+}
+.atv-ownership-scope-details > summary:hover,
+.atv-ownership-action-details > summary:hover {
+  color: var(--mx-blue);
+}
+
+.atv-ownership-action-details {
+  flex-basis: 100%;
+}
+
+.atv-ownership-page .atv-rule-explanation {
+  margin-block: var(--ato-small) var(--ato-gap);
+  line-height: 1.65;
+}
+
+.atv-ownership-scope-details > summary:active,
+.atv-ownership-action-details > summary:active,
+.atv-document-origin > summary:active {
+  background: var(--orchestra-overlay-pressed);
+}
+.atv-ownership-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ato-gap);
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+
+.atv-ownership-scope select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding-inline: 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+  color: var(--mx-strong);
+  font-size: var(--atv-control);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.atv-ownership-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  flex: 0 1 var(--ato-action-width);
+  gap: 8px;
+  max-inline-size: 100%;
+  padding-block-start: calc(var(--atw-section-gap, 24px) + var(--atw-control-gap, 12px));
+  min-inline-size: 0;
+}
+
+.atlas-v2 .atv-ownership-intro {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.atv-ownership-overview {
+  display: grid;
+  gap: var(--ato-section);
+  min-inline-size: 0;
+}
+
+.atv-ownership-overview > .atv-margin-section + .atv-margin-section {
+  padding-block-start: var(--ato-section);
+  border-block-start: var(--ato-hairline) solid var(--atv-line);
+}
+
+.atv-ownership-overview > .atv-margin-section {
+  min-inline-size: 0;
+}
+
+.atlas-v2 .atv-ownership-overview h2 {
+  margin-block-end: 6px;
+  overflow-wrap: anywhere;
+}
+
+.atv-ownership-overview .atk-owner-declaration {
+  margin-block: var(--ato-gap) 0;
+}
+
+.atv-ownership-overview .atk-owner-declaration strong {
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 600;
+  line-height: 1.5;
+  font-family: var(--mx-emphasis);
+}
+
+.atv-ownership-page .atv-document-layout {
+  grid-template-columns: minmax(0, 1fr) var(--ato-context-width);
+  gap: var(--ato-section);
+}
+
+.atv-ownership-page .atv-document {
+  background: var(--ato-paper);
+  border-color: var(--atv-line);
+  box-shadow: var(--mx-card-shadow);
+}
+
+.atv-ownership-page .atv-document:focus-within {
+  border-color: var(--mx-rim);
+  box-shadow: var(--mx-pop-shadow);
+}
+
+.atv-ownership-page .atv-document-body {
+  min-inline-size: 0;
+  padding: var(--ato-document-padding);
+}
+
+.atv-ownership-page .atv-document-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ato-small);
+  padding-block-end: var(--ato-padding);
+  min-inline-size: 0;
+}
+
+.atlas-v2.atv-ownership-page .atv-document-title h2 {
+  margin: 0;
+  font: 600 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.atv-ownership-page .atv-document-title .atv-note {
+  font-size: var(--atv-meta);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.atlas-v2.atv-ownership-page .atv-document-lead {
+  overflow-wrap: anywhere;
+  margin-block: var(--ato-padding) var(--ato-gap);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-xl);
+  line-height: 1.75;
+}
+
+.atv-ownership-page .atv-document-source {
+  margin-block: var(--ato-gap) var(--ato-section);
+  padding: var(--ato-small) var(--ato-gap);
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.atv-document-origin {
+  margin-block: var(--ato-gap);
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+
+.atv-document-origin > summary {
+  inline-size: fit-content;
+  min-block-size: var(--ato-control-height);
+  padding-block: var(--ato-small);
+  cursor: pointer;
+  max-inline-size: 100%;
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.atv-document-origin > summary:hover {
+  color: var(--mx-blue);
+}
+.atv-document-origin[open] > :not(summary) {
+  margin-block-start: var(--ato-small);
+}
+
+.atv-ownership-page .atv-document-section {
+  margin-block-start: var(--ato-section);
+}
+
+.atv-ownership-page .atv-rule-tier {
+  font-family: var(--mx-sans);
+}
+
+.atv-ownership-page .atv-document-margin {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ato-section);
+  padding: var(--ato-padding);
+  border: var(--ato-hairline) solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--ato-context);
+}
+
+.atv-ownership-page .atv-document-margin > .atv-margin-section {
+  padding-block-start: var(--ato-section);
+  border-block-start: var(--ato-hairline) solid var(--atv-line);
+}
+
+.atv-ownership-status {
+  overflow-wrap: anywhere;
+  margin-block-start: 18px;
+  font-size: var(--atv-control);
+  line-height: 1.5;
+}
+
+.atv-ownership-evidence {
+  max-inline-size: 1240px;
+  margin: var(--ato-section) auto 0;
+  padding: var(--ato-padding);
+  border: var(--ato-hairline) solid var(--atv-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--ato-context);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The side panel must not squeeze the scope between its full path and both actions. */
+@container atlas-v2 (max-width: 940px) {
+  .atv-ownership-page > .atv-page-head {
+    flex-wrap: wrap;
+    gap: var(--atw-compact-padding, 16px);
+  }
+
+  .atv-ownership-page .atv-page-heading {
+    flex-basis: 100%;
+  }
+
+  .atv-ownership-actions {
+    flex-basis: 100%;
+    padding-block-start: 0;
+  }
+
+  .atv-ownership-page .atv-document-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atv-ownership-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
+    padding: 0;
+    border: 0;
+  }
+}
+
+@container atlas-v2 (max-width: 620px) {
+  .atlas-v2.atv-ownership-page {
+    padding-block-start: var(--ato-gap);
+    --ato-section: 16px;
+    --ato-padding: 16px;
+  }
+
+  .atv-ownership-page > .atv-page-head {
+    gap: var(--ato-gap);
+  }
+
+  .atv-ownership-actions > .mx-btn {
+    flex: 1 1 140px;
+  }
+  .atv-ownership-picker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ato-small);
+  }
+
+  .atv-ownership-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atv-ownership-page .atv-document-body {
+    padding: var(--ato-padding);
+  }
+
+  .atv-ownership-page .atv-document-title {
+    padding-block-end: var(--ato-small);
+  }
+
+  .atv-ownership-page .atv-document-origin {
+    margin-block: var(--ato-small);
+  }
+
+  .atv-ownership-page .atv-document-origin + .atv-document-section {
+    margin-block-start: var(--ato-gap);
+  }
+
+  .atlas-v2.atv-ownership-page .atv-document-title h2 {
+    font-size: var(--orchestra-font-size-xl);
+  }
+
+  .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
+    padding-block-start: var(--ato-section);
+    border-block-start: var(--ato-hairline) solid var(--atv-line);
+  }
+}
+
+@media (pointer: coarse) {
+  .atlas-v2.atv-ownership-page { --ato-control-height: 44px; }
+  .atv-ownership-scope select { min-block-size: var(--ato-control-height); }
+}

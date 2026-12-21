@@ -67,7 +67,7 @@ test("advanced class tuples preserve their named alternatives and language scope
 test("each advanced proof leaf ships offered-only guidance without shell commands", async () => {
   for (const row of cases) {
     const leaf = row.id.slice("probe:".length)
-    const text = await Bun.file(path.resolve(import.meta.dir, `../../../../packages/lucy-specialist/skills/lucy-review/prove/${leaf}/SKILL.md`)).text()
+    const text = await Bun.file(path.resolve(import.meta.dir, `../../../../modules/specialists/lucy/skills/lucy-review/prove/${leaf}/SKILL.md`)).text()
     expect(text).toContain(row.id)
     expect(text).toContain("offered")
     expect(text).toContain("not-run")

@@ -57,7 +57,7 @@ export type HostControls = {
   /** Git observation only. This is not candidate admission. */
   readonly onGit?: (args: readonly string[]) => Effect.Effect<void>
   /** Replaces the generated finish card. Not a durable prompt. */
-  readonly finishCard?: (card: string) => string
+  readonly finishCard?: (card: string, brief: string) => string
 }
 export type Ctx = {
   directory: string
@@ -71,7 +71,7 @@ export type Ctx = {
 
 const time = { created: DateTime.makeUnsafe(1_700_000_000_000) }
 const model = { id: ModelV2.ID.make("model"), providerID: ProviderV2.ID.make("provider") }
-const ROUTING = "Routing record (embed it verbatim as the card's routing):\n"
+const ROUTING = "Routing record (host reference only):\n"
 
 export async function authoredSkills() {
   const own = Seats.find("lucy")?.skills.filter((skill) => !skill.startsWith("team-")) ?? []
@@ -300,7 +300,7 @@ function stage(brief: string) {
   return "unexpected"
 }
 
-function reply(brief: string, prior: readonly string[], finishCard?: (card: string) => string) {
+function reply(brief: string, prior: readonly string[], finishCard?: (card: string, brief: string) => string) {
   const kind = stage(brief)
   if (kind === "entry") return fence(ReviewFanoutV2.TAGS.entry, {
     status: "eligible",
@@ -326,10 +326,10 @@ function reply(brief: string, prior: readonly string[], finishCard?: (card: stri
     findings: [], questions: [], checks: facts.checks, coverage: { examined: [], notExamined: [] },
     handoffs: [], blockers: facts.blockers, risks: [], nextActions: [],
   })
-  return finishCard ? finishCard(card) : card
+  return finishCard ? finishCard(card, brief) : card
 }
 
-const HOST_CHECK_FACTS = "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n"
+const HOST_CHECK_FACTS = 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
 
 function hostCheckFacts(brief: string) {
   const at = brief.indexOf(HOST_CHECK_FACTS)

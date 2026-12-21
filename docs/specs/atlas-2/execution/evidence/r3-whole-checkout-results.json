@@ -1,0 +1,91 @@
+{
+  "runId": 46588673535,
+  "runAttempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "snapshot": "71d87a0ad444ee20ac28da589c82406c10cab128",
+  "createdAt": "2026-12-01T06:12:36Z",
+  "updatedAt": "2026-12-01T06:17:25Z",
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588673535",
+  "jobs": [
+    {
+      "jobId": 142440763387,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "failure",
+      "artifactUpload": {
+        "name": "Upload Playwright evidence",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 26
+      }
+    },
+    {
+      "jobId": 142442749496,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [],
+  "logExcerpt": "c22-whole-checkout-log-excerpt.txt",
+  "logExcerptSha256": "b82a04565eeb1422de8d753d333af2534c4637bd6d36eb3089d328a0839f309e",
+  "schemaVersion": 1,
+  "round": "C22",
+  "name": "whole-checkout",
+  "observedAt": "2026-12-01T06:29:16.310Z",
+  "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+  "sourceTree": "71e6f8b97088db40080e7c1c31166a63c774f1c5",
+  "snapshotTree": "ab1cd8d3f5ec6b314ce842f622f54d46bd4ebe28",
+  "snapshotParent": "f6d98e09b589113ab4534feba07a364849d4637f",
+  "snapshotOnlyChangedPath": ".ci-run.json",
+  "qualification": "INCOMPLETE",
+  "failureClass": "runner-shutdown-observed",
+  "exitCode": 143,
+  "signal": "SIGTERM",
+  "observedExecution": {
+    "scheduledRepeats": 3,
+    "startedRepeatAnnouncements": 1,
+    "completedRepeatResultsObserved": 0,
+    "completedRepeatReceiptsRecovered": 0,
+    "samplesRecovered": 0,
+    "internalSampleCount": "UNKNOWN",
+    "p95ms": null,
+    "performanceAcceptance": "NOT_EVALUABLE",
+    "storePreservation": "NOT_OBSERVABLE_NO_RECEIPT",
+    "findabilityCorpusObservation": "NOT_OBSERVABLE_NO_RECEIPT",
+    "C01_C06": "NOT_OBSERVABLE_NO_RECEIPT",
+    "C05": "NOT_OBSERVABLE_NO_RECEIPT"
+  },
+  "cause": {
+    "observed": "Runner shutdown terminated Playwright during the first announced repeat; no artifact upload ran.",
+    "underlyingReason": "UNKNOWN",
+    "externalInfrastructureCauseEstablished": false,
+    "productOrInstrumentationDefectEstablished": false,
+    "thresholdFailureEstablished": false
+  },
+  "priorSameObservedInterruption": {
+    "runId": 46587172624,
+    "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+    "receipt": "r2-native-host-results.json"
+  },
+  "nextStep": "Investigate runner termination before another same-protocol official Linux execution; no code change or additional retry is supported solely by these logs.",
+  "noLocalTests": true,
+  "noDispatch": true,
+  "noCommitOrPush": true,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "logExcerptText": "2026-12-01T06:13:57.6115424Z $ playwright test --config \"e2e/performance/playwright.config.ts\" --workers \"1\" --retries \"0\" --repeat-each \"3\" \"(^|[\\\\\\\\/])e2e[\\\\\\\\/]performance[\\\\\\\\/]atlas[\\\\\\\\/]atlas-performance\\\\.spec\\\\.ts\\$\" --trace retain-on-failure \"--reporter=html,line,json,/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/flaky-reporter.ts\"\n2026-12-01T06:14:34.3372212Z Running 3 tests using 1 worker\n2026-12-01T06:14:34.7951375Z \u001b[1A\u001b[2K[1/3] [chromium] › e2e/performance/atlas/atlas-performance.spec.ts:29:1 › records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel\n2026-12-01T06:17:15.7049300Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)\n2026-12-01T06:17:15.8334287Z ##[error]Process completed with exit code 143.\n2026-12-01T06:17:15.8342340Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.\n2026-12-01T06:17:16.0300531Z Cleaning up orphan processes\n2026-12-01T06:17:16.1918630Z Terminate orphan process: pid (4017) (bun)\n2026-12-01T06:17:16.2111329Z Terminate orphan process: pid (4066) (hugr-omni-supervisor)\n"
+}

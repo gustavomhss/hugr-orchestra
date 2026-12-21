@@ -8,11 +8,13 @@ import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { GitCli } from "@orchestra/core/git-cli"
+import { Location } from "@orchestra/core/location"
 import { LocationServiceMap } from "@orchestra/core/location-services"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { AppProcess } from "@orchestra/core/process"
 import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { RelayWorkflowTransition } from "@orchestra/core/relay-workflow-transition"
 import { RelayWorkflowSession } from "@orchestra/core/relay-workflow-session"
 import { SessionStore, SessionV2 } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
@@ -82,6 +84,8 @@ const layer = Layer.effect(
       bound: Bound,
       use: (placement: {
         readonly relay: Relay.Interface
+        readonly permission: PermissionV2.Interface
+        readonly decision: Effect.Effect<void, RelayWorkflowBinding.Held>
         readonly revalidate: Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowBinding.revalidate>>, RelayWorkflowBinding.Held>
         readonly checks: ReadonlyMap<string, Effect.Effect<WorkflowSettlementV2.Outcome, unknown>>
         readonly host: Pick<WorkflowSettlementV2.Binding, "projectID" | "sessionID" | "directory">
@@ -96,6 +100,7 @@ const layer = Layer.effect(
         return yield* Effect.gen(function* () {
           const relay = yield* Relay.Service
           const permission = yield* PermissionV2.Service
+          const location = yield* Location.Service
           const config = yield* Config.Service
           const skills = yield* SkillV2.Service
           // A contributed Location node: present in every Maestro Location, though the map's type names only core services.
@@ -115,6 +120,23 @@ const layer = Layer.effect(
           }
           return yield* use({
             relay,
+            permission,
+            // The runner may have waited for consent. Reread durable lineage, Task, write roots and latest plan.
+            decision: Effect.gen(function* () {
+              const { WorkflowAdmissionV2 } = yield* Effect.promise(() => import("../governance/workflow-admission"))
+              const { canonicalMemberId } = yield* Effect.promise(() => import("../../roster"))
+              const owner = yield* store.get(bound.binding.authoritySessionID)
+              const child = yield* store.get(bound.executionSessionID)
+              if (!owner || owner.projectID !== authority.projectID || !isDeepStrictEqual(owner.location, authority.location) ||
+                !child || child.projectID !== authority.projectID || child.location.directory !== directory ||
+                child.location.workspaceID !== authority.location.workspaceID)
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOST_LINEAGE_MISMATCH" })
+              yield* WorkflowAdmissionV2.turn({
+                db: database.db, store, events, location, canonical: canonicalMemberId, atlas: { config, git, fs, skills },
+              }, child, bound).pipe(Effect.mapError((error) =>
+                new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_BINDING_MISMATCH", detail: error.message }),
+              ))
+            }),
             revalidate: RelayWorkflowBinding.revalidate(port, bound.binding.definition).pipe(
               Effect.mapError((error) =>
                 error instanceof RelayWorkflowBinding.Held
@@ -202,6 +224,42 @@ const layer = Layer.effect(
             : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_ACQUISITION" }),
         ),
       )
+
+    // Human steps have no provider message. Only the live owner request can authorize a new disposition.
+    // Reconcile a pending signed disposition without a second prompt, even if the cursor already moved.
+    const approve = (position: RelayWorkflowSession.Current, pending?: RelayArm.WorkflowApproval) =>
+      Effect.gen(function* () {
+        const bound = yield* WorkflowRecordsV2.read(database.db, position.binding.executionSessionID)
+        if (!bound || bound.token !== position.token || !isDeepStrictEqual(bound.binding, position.binding))
+          return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_TASK_BINDING_MISMATCH" })
+        const approval = pending ? undefined : yield* within(bound, (placement) =>
+          Effect.gen(function* () {
+            const plan = yield* placement.revalidate
+            yield* placement.decision
+            const view = yield* placement.relay.currentStep(bound.token, bound.binding)
+            if (!isDeepStrictEqual(view, position.view))
+              return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_POSITION_MISMATCH" })
+            const checks = plan.sprint.work_packages[view.index]?.checklist
+            if (checks?.some((control) => control.host_check === "cold-review")) {
+              const review = placement.checks.get("cold-review")
+              if (!review) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOST_CHECK_UNBOUND" })
+              yield* review
+            }
+            return yield* RelayWorkflowTransition.askOwner(placement.permission, bound.token, bound.binding, view)
+          }),
+        )
+        const settlement = pending ?? approval?.settlement
+        if (!settlement) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_REQUIRED" })
+        return yield* within(bound, (placement) =>
+          placement.relay.transition({
+            token: bound.token, binding: bound.binding, agentID: bound.executionSessionID, settlement, approval,
+            revalidate: () => placement.revalidate.pipe(Effect.andThen(placement.decision)),
+            hostChecks: new Map(
+              [...placement.checks].map(([name, check]) => [name, WorkflowSettlementV2.adapt(check, placement.host)]),
+            ),
+          }),
+        )
+      })
 
     const current = (bound: Bound) =>
       within(bound, (placement) =>
@@ -314,6 +372,7 @@ const layer = Layer.effect(
     const service: Interface = Service.of({
       admit,
       current,
+      approve,
       settle: (position, settlement) => settle(position, settlement, false),
       grade: (bound, settlement) =>
         within(bound, (placement) =>
@@ -348,7 +407,7 @@ const layer = Layer.effect(
           ),
         ),
     })
-    yield* sessions.register({ current: service.current, settle: service.settle })
+    yield* sessions.register({ current: service.current, settle: service.settle, approve })
     return service
   }),
 )

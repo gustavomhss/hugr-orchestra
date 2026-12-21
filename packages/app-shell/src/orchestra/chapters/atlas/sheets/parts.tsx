@@ -60,7 +60,7 @@ export function WritingAs(props: { core?: boolean; token: string; onToken: (valu
     return health && "actor" in health ? health.actor : (atlas.model()?.actor ?? "")
   }
   return (
-    <div class="mx-fields">
+    <div class="mx-fields atk-writing-as">
       <label class="mx-field">
         <span>{language.t("orchestra.atlas.sheets.writingAs")}</span>
         <input value={actor()} disabled />

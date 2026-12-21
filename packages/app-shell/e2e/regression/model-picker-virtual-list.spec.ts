@@ -102,7 +102,13 @@ test("composer model popover renders a bounded window and keeps keyboard selecti
   await expect(page.locator('[data-option-key="opencode:free-model"]')).toHaveAttribute("data-selected-model", "true")
   await expect(page.locator('[data-option-key="router:model-000"]')).toBeVisible()
   await expect.poll(() => options.count()).toBeLessThan(60)
+  // getBoundingClientRect includes the menu's opening scale even after the search field has focus.
+  const menu = page.locator('[data-component="menu-v2-content"]').filter({ has: search })
+  await expect(menu).toHaveCSS("transform", "none")
   await expectContiguous(options)
+  for (const height of await options.evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().height))) {
+    expect(Math.abs(height - 28)).toBeLessThan(0.5)
+  }
 
   // Up from the selected free model wraps to "Manage models" and "Connect provider", then to the last model,
   // far outside the window.

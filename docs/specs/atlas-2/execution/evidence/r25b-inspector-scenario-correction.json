@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r25b-inspector-scenario-correction",
+  "recordedAt": "2026-12-02T03:37:35.811895+00:00",
+  "status": "STATIC_ONLY_SCENARIO_REQUALIFICATION_PENDING",
+  "sourceParent": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "sourceParentTree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742",
+  "productCodeSourceUnchanged": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "sourceIdentity": "Containing publication commit; exact SHA and direct-child .ci-run.json binding follow in Actions evidence.",
+  "previousRun": {
+    "runId": 46802266411,
+    "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+    "status": "FAILED",
+    "passed": 1,
+    "failed": 1,
+    "retries": 0,
+    "review": "r25-ui-terminal-independent-review.json",
+    "failure": "Focal scenario expected data-contained=false but observedtrue in the native source-tree profile at1440x900. Original readyView completed, then the scenario precondition failed.",
+    "focalCaptures": 0,
+    "cleanupJoined": true
+  },
+  "testChange": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "beforeSha256": "908afbf398db98347cce403b22955e007e090bfea205ca7b0bf3d430334b16a0",
+    "sha256": "6fb5583f26940b4367a41af00909ed46a7ee6974e720d6e9460c4fc8159dbcc1",
+    "bytes": 11339,
+    "delta": "Exactly two height literals900 to800 plus one explanatory comment. Width1440 at entry, width1024 for responsive step; corpus, object, detail level, assertions and timeout unchanged.",
+    "reason": "Exercise the real desktop fallback with less available vertical reading space. This changes the separate focal regression window only. Natural fallback, positive body height, full control visibility, reading/scroll and four captured states must still pass in Actions.",
+    "geometryProposalNotObservation": {
+      "projectedViewportHeight": 528,
+      "projectedInitialInspectorCap": 375,
+      "unit": "px",
+      "runtimeConfirmed": false
+    },
+    "remainingPrecondition": "data-contained=false is still required and not forced or bypassed."
+  },
+  "unchangedScopes": [
+    {
+      "path": "packages/app-shell/src",
+      "tree": "3a5ff679276dbe1e0bbb74879980dcb5ff3f728d",
+      "workingTreeExact": true
+    },
+    {
+      "path": "packages/app-shell/test-browser",
+      "tree": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+      "workingTreeExact": true
+    },
+    {
+      "path": "modules/atlas",
+      "tree": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2",
+      "workingTreeExact": true
+    },
+    {
+      "path": "packages/core",
+      "tree": "ab0c5b146b205d517208d12733f97fdd1209429f",
+      "workingTreeExact": true
+    },
+    {
+      "path": "packages/schema",
+      "tree": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "workingTreeExact": true
+    },
+    {
+      "path": "packages/client",
+      "tree": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "workingTreeExact": true
+    },
+    {
+      "path": "packages/server",
+      "tree": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "workingTreeExact": true
+    }
+  ],
+  "retainedNormalControls": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "bun.lock",
+      "sha256": "d84b0d68df0cf38e233a3eb909141c6621bccece0480b6c29480b3973e0210e3",
+      "byteIdenticalToR24": true
+    }
+  ],
+  "reusedR25Proofs": {
+    "types": {
+      "runId": 46802249780,
+      "passed": 3,
+      "failed": 0,
+      "review": "r25-types-review.json",
+      "scope": "Prior complete source programs remain source-bound; the changed E2E spec receives a fresh full E2E type-program execution."
+    },
+    "appUnit": {
+      "runId": 46802258629,
+      "passed": 17,
+      "failed": 0,
+      "assertions": 58,
+      "review": "r25-appUnit-review.json",
+      "scope": "Exact unchanged App source, existing tests, package/lock/runner inputs."
+    },
+    "measurementHelper": {
+      "runId": 46802266411,
+      "passed": 1,
+      "failed": 0,
+      "review": "r25-ui-terminal-independent-review.json",
+      "scope": "Exact unchanged helper spec/fixtures/product; two actual synthetic PNGs reviewed and retained."
+    }
+  },
+  "nextRequests": {
+    "types": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "ui": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-inspector.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "normalPerformanceWindow": {
+    "width": 1440,
+    "height": 900,
+    "unchanged": true
+  },
+  "normalPerformanceRequestUnchanged": true,
+  "normalPreconditions": [
+    "Full E2E type program PASS for corrected spec",
+    "Corrected focal inspector production-UI case PASS",
+    "Four actual focal PNGs, geometry/identity and cleanup reviewed"
+  ],
+  "rootStaticReview": "PASS_MINIMAL_TWO_HEIGHT_LITERALS_AND_COMMENT",
+  "independentScenarioReviewPending": false,
+  "normalPerformanceQualification": "NOT_CERTIFIED",
+  "C05": "NOT_VERIFIABLE",
+  "humanSessions": {
+    "completed": 0,
+    "required": 5
+  },
+  "campaign": "IN_PROGRESS_NOT_GRANTED",
+  "mergeDeploy": false,
+  "localProductTestsTypesBuildGenerator": false,
+  "independentScenarioReview": {
+    "status": "PASS_STATIC_ONLY",
+    "file": "r25b-inspector-viewport-independent-review.json",
+    "sha256": "3fa5f11f04e58d62ea27c8e3b6be31245c98f82d9e682737c0f473235f30ddab"
+  },
+  "implementationAndGeometryReview": "r25b-inspector-window-adjustment-review.json"
+}

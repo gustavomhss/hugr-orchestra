@@ -1,0 +1,200 @@
+{
+  "schema": "hugr-omni-release-early-failure-audit-v1",
+  "recordedAt": "2026-12-03T17:09:52Z",
+  "auditStatus": "pass",
+  "qualificationStatus": "fail",
+  "qualifying": false,
+  "source": {
+    "head": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "tree": "56fb06f6837778af172495621d094fafcadc3efe",
+    "omniTree": "9f1cee7747b6af99b9628dcf1bb460835f803756"
+  },
+  "runId": 47155910657,
+  "jobId": 144429744521,
+  "officialJobConclusion": "failure",
+  "originalLog": {
+    "file": "release-job.txt",
+    "bytes": 58145,
+    "sha256": "0e6d0fc6e6064f7e3aba0af94a1ad055e01f2911f7e691f546a986faf5e0fb47"
+  },
+  "failure": {
+    "stage": "rustfmt",
+    "canonicalStageNumber": 4,
+    "canonicalStageTotal": 51,
+    "file": "native/omni/crates/omni-proto/src/codec/frame_tests.rs",
+    "lineReportedByCI": 120,
+    "hunkFile": "rustfmt-original-hunk.txt",
+    "hunkSha256": "3bda809d52a47ac7fb84e7e1b5f0cfb9d29c531aef6a09cae5f0ce37d7b53f13",
+    "hunk": "Diff in /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto/src/codec/frame_tests.rs:120:\n         id: 9,\n         result: Ack::Closed,\n     };\n-    let expected = hex(\n-        \"11 00 00 00 02 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00\n-         12 00 00 00 87 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 04\",\n-    );\n+    let expected = hex(\"11 00 00 00 02 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00\n+         12 00 00 00 87 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 04\");\n     for prefix in [Vec::new(), vec![0xa5, 0x5a, 0xff]] {\n         let mut out = prefix.clone();\n         encode(&go, &mut out)?;\n",
+    "sourceFileSha256": "937a1f333aa5d0551508c8084aba1e7bd0c0af671e97c6ce53a27b6839cf3f9e",
+    "proposedExactHunkOnlyFileSha256": "66ce8f87e5994126edda1c9f67ba49eeb0f48cb23632f65860def7f49ddaafaf",
+    "proposedLineCount": 230,
+    "expectedHexStringBytesUnchanged": true,
+    "implementedByThisAudit": false
+  },
+  "coverage": {
+    "completedCanonicalStages": [
+      "file-size guard",
+      "file-size guard (own tests)",
+      "plan sections"
+    ],
+    "failedCanonicalStage": "rustfmt",
+    "notReached": [
+      "surface checks (own tests)",
+      "K4 receipt controls",
+      "service docs receipt controls",
+      "session cgroup oracle controls",
+      "installed loader policy controls (simulated platforms)",
+      "surface parity",
+      "binding surface",
+      "guarantees ledger",
+      "docs blocks (static)",
+      "skills",
+      "skill blocks (static)",
+      "tsc",
+      "tsc (tests)",
+      "service CLI",
+      "K4 existing QA runner",
+      "clippy",
+      "build",
+      "build addon",
+      "readme-check teeth",
+      "cargo test",
+      "TS runner teeth",
+      "TS contract (node 22)",
+      "TS idioms (node 22)",
+      "TS hardening (node 22)",
+      "TS contract (bun)",
+      "TS hardening (bun)",
+      "tree identity (bun)",
+      "musl executables",
+      "musl supervisor is static",
+      "supervisor suite (musl)",
+      "TS contract (node 24)",
+      "TS contract (deno)",
+      "TS idioms (node 24)",
+      "TS idioms (bun)",
+      "TS idioms (deno)",
+      "release workspace binaries",
+      "transport latency regression (echo supervisor)",
+      "K9 zig",
+      "K9 build and ABI receipt",
+      "K4 real spawn and exit with shipped binaries (Rust and Node)",
+      "K9 artifact mutation controls",
+      "K9 pack",
+      "K9 verify (node)",
+      "K9 verify (bun)",
+      "K9 verify (deno)",
+      "docs blocks (run, service commands require their exact receipt)",
+      "skill blocks (run)"
+    ],
+    "newFiveCodecUnitTests": {
+      "status": "NOT_RUN",
+      "executed": 0,
+      "scope": "These tests belong to GNU workspace test, not the musl supervisor-only gate."
+    },
+    "existingSignalControlsGnuAndMusl": "NOT_RUN in release",
+    "clippy": "NOT_RUN in canonical release gate",
+    "originalK4": "NOT_RUN; no performance result for r21 release",
+    "k4Diagnostic": "SKIPPED",
+    "packAndInstalledSdkX64Glibc": "NOT_RUN",
+    "executedDocsX64Glibc": "NOT_RUN"
+  },
+  "releaseArtifact": {
+    "available": false,
+    "reason": "Upload step found no matching release files after the early formatting failure. No release ZIP is listed in the official artifact inventory.",
+    "uploadLogLines": [
+      "2026-12-03T17:05:52.1329683Z ##[warning]No files were found with the provided path: native/omni/dist/omni/linux-x64-gnu/",
+      "native/omni/qa/out/lockfile/. No artifacts will be uploaded."
+    ],
+    "officialInventoryFile": "release-artifacts-observed.json",
+    "officialInventorySha256": "de32243e67f6c8f229d05018feede3b25509429680bd3a0f0789b9c9486beb6d"
+  },
+  "comparisonScope": {
+    "r20Source": "d9df4447a6d07c7193a946df435b7216928590e0",
+    "measurementSources": [
+      {
+        "file": "native/omni/scripts/k4-ci.mjs",
+        "sha256": "f7d42df4b55ef9fb265c6775a083802bbfe1647a70bffff4b5e48ff7493c03a6",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/Cargo.toml",
+        "sha256": "9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/Cargo.lock",
+        "sha256": "324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/src/rust/perf.rs",
+        "sha256": "e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/src/setup.rs",
+        "sha256": "63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/src/record.rs",
+        "sha256": "37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/src/report/kpis.rs",
+        "sha256": "10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/node/perf.mjs",
+        "sha256": "3c6bcd5d3f4c1163076dbda0675ee7d587d3c0bad28e1f65963058561726e0d3",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/node/qa.mjs",
+        "sha256": "28867687b8e0299bc6f99afffbf8ebaa8c262af8cf3d1c53a205dbe256e092ca",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/qa/node/runner.mjs",
+        "sha256": "9efd689bceb0a7f04b3e549fe339d8c1cceac40c73403130d61b4aa78a1d9e6b",
+        "sameAsR20": true
+      },
+      {
+        "file": "native/omni/bindings/node/index.js",
+        "sha256": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+        "sameAsR20": true
+      }
+    ],
+    "productionBinaryComparison": "NOT_AVAILABLE for this release job: no staged release binaries were produced. Other lanes have separate receipts and are not inferred here."
+  },
+  "validations": {
+    "official job completed failure": true,
+    "exact source head": true,
+    "exact source tree": true,
+    "checkout log names exact source": true,
+    "canonical order ends at rustfmt": true,
+    "original formatting failure": true,
+    "one formatter hunk": true,
+    "formatter hunk applies exactly once to source": true,
+    "expected hex string bytes unchanged": true,
+    "no canonical success": true,
+    "diagnostic skipped": true,
+    "upload step completed": true,
+    "upload reports no matching files": true,
+    "no release artifact in official inventory": true,
+    "new codec tests not reported executed": true,
+    "original K4 not reached": true,
+    "original K4 inputs unchanged": true
+  },
+  "conclusion": "The original r21 release job failed rustfmt on the independent golden-frame test call layout. No wire.rs hunk was reported. The exact requested edit preserves the literal string bytes and is purely formatting. K4 and all later release stages were not reached, so r21 establishes no new latency gain or loss.",
+  "reviewLimitation": "The prior static review did not detect this formatting requirement. It never claimed a local formatter PASS; the original CI failure remains authoritative.",
+  "limits": [
+    "No local formatter/compiler/product/tests, job rerun, host selection, benchmark change or waiver.",
+    "Only deterministic log/source inspection and scratch evidence writes occurred in this audit; no source file was edited.",
+    "Job/step/receipt scope is authoritative. A stale aggregate workflow status was not used to infer other lanes or their outcomes."
+  ]
+}

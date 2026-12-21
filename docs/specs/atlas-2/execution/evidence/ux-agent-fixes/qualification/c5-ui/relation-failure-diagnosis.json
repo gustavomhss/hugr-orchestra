@@ -1,0 +1,118 @@
+{
+  "source": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+  "snapshot": "994b780f48312539087014d8cad137b6104120f6",
+  "method": "Trace DOM snapshots decoded as immutable JSON data; no replay or artifact code execution.",
+  "findings": [
+    {
+      "cases": 2,
+      "variants": [
+        "1440/light",
+        "1440/dark"
+      ],
+      "failure": "Relation inspector not opened after Enter",
+      "cause": "Geometry measurement replaces edge objects used as keyed For items, remounting the focused SVG connector. The1440light trace marker disappears while path y coordinates move by-111, matching lane scrollTop111; selected object URL remains and no relation is selected.",
+      "confidence": "Direct trace observation plus source mechanism; C6 repair remains unqualified until remote CI."
+    },
+    {
+      "cases": 4,
+      "variants": [
+        "1024/light",
+        "1024/dark",
+        "390/light",
+        "390/dark"
+      ],
+      "failure": "New expectation requires object=anchor after opening relation; actual is null",
+      "cause": "Existing C4/C5 onSelectRelation sets relation and clears object. This is an assertion mismatch; selection handler must remain unchanged."
+    }
+  ],
+  "observations": [
+    {
+      "file": "map1440-before-focus.json",
+      "sha256": "4226399f648de59f4ebe32f14942c94e225a7a8a8e5fdd9504e0e20a1a1462ca",
+      "snapshot": "before@call@3704",
+      "timestamp": 70659.88,
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map",
+      "relation": {
+        "__playwright_target__": "call@3702",
+        "role": "button",
+        "tabindex": "0",
+        "aria-label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+        "aria-pressed": "false",
+        "data-relation-id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]"
+      },
+      "paths": [
+        "M 374.5234375 215.875 C 374.5234375 213.375, 607.5078125 213.375, 607.5078125 210.875",
+        "M 374.5234375 215.875 C 374.5234375 213.375, 607.5078125 213.375, 607.5078125 210.875"
+      ],
+      "laneScrollTop": [
+        "111"
+      ]
+    },
+    {
+      "file": "map1440-after-focus.json",
+      "sha256": "0e708c4e889d64060e51a1b46faeb903a1e6e824789bd8b846df44e26a84cc09",
+      "snapshot": "after@call@3704",
+      "timestamp": 70668.102,
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map",
+      "relation": {
+        "__playwright_target__": "call@3704",
+        "role": "button",
+        "tabindex": "0",
+        "aria-label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+        "aria-pressed": "false",
+        "data-relation-id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]"
+      },
+      "paths": [
+        "M 374.5234375 215.875 C 374.5234375 213.375, 607.5078125 213.375, 607.5078125 210.875",
+        "M 374.5234375 215.875 C 374.5234375 213.375, 607.5078125 213.375, 607.5078125 210.875"
+      ],
+      "laneScrollTop": [
+        "111"
+      ]
+    },
+    {
+      "file": "map1440-input-enter.json",
+      "sha256": "9af231f5188271030d2be477047594a2500a27023ecc7c1711edbb98bb3906a3",
+      "snapshot": "input@call@3706",
+      "timestamp": 70671.799,
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map",
+      "relation": {
+        "__playwright_target__": "call@3704",
+        "role": "button",
+        "tabindex": "0",
+        "aria-label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+        "aria-pressed": "false",
+        "data-relation-id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]"
+      },
+      "paths": [
+        "M 374.5234375 215.875 C 374.5234375 213.375, 607.5078125 213.375, 607.5078125 210.875",
+        "M 374.5234375 215.875 C 374.5234375 213.375, 607.5078125 213.375, 607.5078125 210.875"
+      ],
+      "laneScrollTop": [
+        "111"
+      ]
+    },
+    {
+      "file": "map1440-after-enter.json",
+      "sha256": "ca6ca082a6be1c82c86e7d4a68dbed39aa01a413a2bfc2b7ba42f1835f5d62c5",
+      "snapshot": "after@call@3706",
+      "timestamp": 70679.774,
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map",
+      "relation": {
+        "role": "button",
+        "tabindex": "0",
+        "aria-label": "Inspecionar a relação de atlas.tsx com atlas-route.ts",
+        "aria-pressed": "false",
+        "data-relation-id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]"
+      },
+      "paths": [
+        "M 374.5234375 104.875 C 374.5234375 102.375, 607.5078125 102.375, 607.5078125 99.875",
+        "M 374.5234375 104.875 C 374.5234375 102.375, 607.5078125 102.375, 607.5078125 99.875"
+      ],
+      "laneScrollTop": [
+        "111"
+      ]
+    }
+  ],
+  "c6Patch": "../../c6-navigation.patch"
+}

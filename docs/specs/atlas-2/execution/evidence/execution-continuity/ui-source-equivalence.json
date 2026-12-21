@@ -1,0 +1,205 @@
+{
+  "sourceB1": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+  "sourceB1Tree": "c42c329bf46553e8c8340ee350a8e66216836b39",
+  "sourceB2": "f9d88654e1e2c50127d1d3b69835912b5f5c2ec3",
+  "sourceB2Tree": "e2dcce953fa0e984027c6406bff17d033087c127",
+  "ui30Snapshot": "ef088a7e4839342686d7e933377f990f345856f0",
+  "changedPaths": [
+    "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+    "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts"
+  ],
+  "uiSpecs": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+      "beforeBlob": "2837f97fa768e40b349e7616530ae23cd8001929",
+      "afterBlob": "2837f97fa768e40b349e7616530ae23cd8001929",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "beforeBlob": "d17d75ffca7ec2fefcde8fa808290109ba0cfef1",
+      "afterBlob": "d17d75ffca7ec2fefcde8fa808290109ba0cfef1",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "beforeBlob": "e0da1aebe993452f2d2e8910f0f8d6ab30bb3229",
+      "afterBlob": "e0da1aebe993452f2d2e8910f0f8d6ab30bb3229",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+      "beforeBlob": "f5b154d2f294870e7e7048f4301e32049203d76d",
+      "afterBlob": "f5b154d2f294870e7e7048f4301e32049203d76d",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "beforeBlob": "f04234b6eacdff736d8fc96a6fc94164d7e2ce0d",
+      "afterBlob": "f04234b6eacdff736d8fc96a6fc94164d7e2ce0d",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+      "beforeBlob": "95bad145ea11cebc9474f627480e489c3eb4fc6e",
+      "afterBlob": "95bad145ea11cebc9474f627480e489c3eb4fc6e",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+      "beforeBlob": "a3ecae160a579fcc1e95e265e863fade8b56316b",
+      "afterBlob": "a3ecae160a579fcc1e95e265e863fade8b56316b",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "beforeBlob": "0bb9fd62c04a279ae9ce616499474cc599e98b66",
+      "afterBlob": "0bb9fd62c04a279ae9ce616499474cc599e98b66",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "beforeBlob": "f8078c4d54429ca16e2f66464e86f658fdc776cc",
+      "afterBlob": "f8078c4d54429ca16e2f66464e86f658fdc776cc",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-race.spec.ts",
+      "beforeBlob": "32476effc16306a669ceb56623095c7570531b3d",
+      "afterBlob": "32476effc16306a669ceb56623095c7570531b3d",
+      "equal": true
+    }
+  ],
+  "productAndConfigObjects": [
+    {
+      "path": "packages/app-shell/src",
+      "beforeObject": "f537f6b18e1f0f64630d29ae238ebfcc79e5ff75",
+      "afterObject": "f537f6b18e1f0f64630d29ae238ebfcc79e5ff75",
+      "equal": true
+    },
+    {
+      "path": "packages/core/src",
+      "beforeObject": "0da975a10fe46deca263e0df6c01d98f04646e0f",
+      "afterObject": "0da975a10fe46deca263e0df6c01d98f04646e0f",
+      "equal": true
+    },
+    {
+      "path": "packages/server/src",
+      "beforeObject": "eb4b598eee20259747812f6ab9fde1a86e3af059",
+      "afterObject": "eb4b598eee20259747812f6ab9fde1a86e3af059",
+      "equal": true
+    },
+    {
+      "path": "packages/schema/src",
+      "beforeObject": "4271abfa67a1715d25b4d4c4a462d2c4825e54d3",
+      "afterObject": "4271abfa67a1715d25b4d4c4a462d2c4825e54d3",
+      "equal": true
+    },
+    {
+      "path": "packages/client/src",
+      "beforeObject": "4cf7447234808a912d308ec18d455eac3d04051e",
+      "afterObject": "4cf7447234808a912d308ec18d455eac3d04051e",
+      "equal": true
+    },
+    {
+      "path": "packages/ui/src",
+      "beforeObject": "5367c045725e901cf96b4b4e311d6e6fdde4e001",
+      "afterObject": "5367c045725e901cf96b4b4e311d6e6fdde4e001",
+      "equal": true
+    },
+    {
+      "path": "packages/session-ui/src",
+      "beforeObject": "22636e8471353057f8808688a28d05662ffaacb7",
+      "afterObject": "22636e8471353057f8808688a28d05662ffaacb7",
+      "equal": true
+    },
+    {
+      "path": "apps/web",
+      "beforeObject": "56623717d63cc1b68452c928661262111ab2ddb5",
+      "afterObject": "56623717d63cc1b68452c928661262111ab2ddb5",
+      "equal": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "beforeObject": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "afterObject": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "equal": true
+    }
+  ],
+  "schemaVersion": 1,
+  "kind": "source-equivalence-for-retained-ui30-run",
+  "remoteCompare": {
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "base": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+    "head": "f9d88654e1e2c50127d1d3b69835912b5f5c2ec3",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4"
+    },
+    "merge_base_commit": {
+      "sha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4"
+    },
+    "files": [
+      {
+        "filename": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "changes": 5,
+        "previous_filename": null
+      }
+    ]
+  },
+  "uiRequest": {
+    "package": "app",
+    "packageSelector": "packages/app",
+    "directory": "packages/app-shell",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+      "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+      "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+      "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "e2e/orchestra/atlas-v2-execution-race.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "uiRequestSource": "GitHub .ci-run.json at ef088a7e4839342686d7e933377f990f345856f0",
+  "confirmation": {
+    "allTenSpecBlobsIdentical": true,
+    "productAndConfigObjectsIdentical": true,
+    "onlyTwoNativeTestFilesChanged": true,
+    "nativeFilesOutsideUiSelection": true,
+    "dependencyScan": "Static rg over packages/app-shell/e2e found atlas-ownership-native references only inside its runtime/fixture/spec; the ten UI fixture specs do not import them.",
+    "rerunPerformed": false
+  },
+  "claim": "Retain the original UI30 result on source B1 and snapshot ef088a7e, with explicit product/test equivalence on B2. This comparison is not a new UI run and does not replace the separate native/type gates.",
+  "limits": [
+    "Static source equivalence; native case results and UI30 result counts are recorded separately.",
+    "No files in the repository were written and no tests/builds were executed locally."
+  ]
+}

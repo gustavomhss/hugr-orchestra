@@ -167,6 +167,7 @@ export function TerminalPanelV2(props: { stacked?: boolean } = {}) {
       role="region"
       aria-label={language.t("terminal.title")}
       aria-hidden={!opened()}
+      aria-busy={!terminal.ready()}
       inert={!opened()}
       class="relative shrink-0 overflow-hidden bg-v2-background-bg-base"
       classList={{
@@ -183,6 +184,27 @@ export function TerminalPanelV2(props: { stacked?: boolean } = {}) {
         <ResizeHandle
           class="-top-1"
           direction="vertical"
+          role="separator"
+          tabIndex={opened() ? 0 : -1}
+          aria-label={language.t("terminal.title")}
+          aria-orientation="horizontal"
+          aria-controls="terminal-panel"
+          aria-valuemin={Math.min(100, max())}
+          aria-valuemax={Math.round(max())}
+          aria-valuenow={Math.round(Math.max(Math.min(100, max()), Math.min(max(), pane())))}
+          onKeyDown={(event) => {
+            if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+            const step = event.shiftKey ? 40 : 10
+            const next = event.key === "Home" ? Math.min(100, max())
+              : event.key === "End" ? max()
+              : event.key === "ArrowUp" ? pane() + step
+              : event.key === "ArrowDown" ? pane() - step
+              : undefined
+            if (next === undefined) return
+            event.preventDefault()
+            event.stopPropagation()
+            layout.terminal.resize(Math.max(Math.min(100, max()), Math.min(max(), next)))
+          }}
           size={pane()}
           min={100}
           max={max()}
@@ -206,21 +228,21 @@ export function TerminalPanelV2(props: { stacked?: boolean } = {}) {
           when={terminal.ready()}
           fallback={
             <div class="flex flex-col h-full pointer-events-none">
-              <div class="h-10 flex items-center gap-2 px-2 border-b border-border-weaker-base bg-v2-background-bg-base overflow-hidden">
+              <div class="min-h-10 flex min-w-0 items-center gap-2 px-2 border-b border-border-weaker-base bg-v2-background-bg-base overflow-x-auto [scrollbar-width:thin] overscroll-contain">
                 <For each={handoff()}>
                   {(title) => (
-                    <div class="px-2 py-1 rounded-md bg-surface-base text-14-regular text-text-weak truncate max-w-40">
+                    <div class="shrink-0 px-2 py-1 rounded-md bg-surface-base text-14-regular text-text-weak truncate max-w-40" dir="auto" title={title}>
                       {title}
                     </div>
                   )}
                 </For>
                 <div class="flex-1" />
-                <div class="text-text-weak pr-2">
+                <div class="shrink-0 text-text-weak pe-2 whitespace-nowrap">
                   {language.t("common.loading")}
                   {language.t("common.loading.ellipsis")}
                 </div>
               </div>
-              <div class="flex-1 flex items-center justify-center text-text-weak">{language.t("terminal.loading")}</div>
+              <div role="status" class="flex-1 flex min-w-0 items-center justify-center p-3 text-center text-text-weak [overflow-wrap:anywhere]">{language.t("terminal.loading")}</div>
             </div>
           }
         >
@@ -265,7 +287,7 @@ export function TerminalPanelV2(props: { stacked?: boolean } = {}) {
                   <For each={all()}>
                     {(pty, index) => <SortableTerminalTabV2 terminal={pty} index={index} onClose={close} />}
                   </For>
-                  <div class="h-full flex items-center justify-center">
+                  <div class="h-full flex shrink-0 items-center justify-center">
                     <TooltipV2
                       value={
                         <>

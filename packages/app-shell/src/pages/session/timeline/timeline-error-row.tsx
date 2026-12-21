@@ -20,11 +20,11 @@ export function TimelineErrorCard(props: { text: string; providerID?: string }) 
 
   return (
     <Card variant="error" class="error-card">
-      {props.text}
+      <div dir="auto" class="whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">{props.text}</div>
       <Show when={props.providerID}>
         {(providerID) => (
           <div class="mt-2">
-            <Button size="small" variant="secondary" onClick={() => updateProviderKey(providerID())}>
+            <Button size="small" variant="secondary" class="max-w-full whitespace-normal" onClick={() => updateProviderKey(providerID())}>
               {language.t("orchestra.providers.connectDialog.updateKey")}
             </Button>
           </div>

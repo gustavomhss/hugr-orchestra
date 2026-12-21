@@ -19,3 +19,12 @@ Response must include:
 - Recommendations for what should be done next
 
 Any attempt to use tools is a critical violation. Respond with text ONLY.`
+
+/** Selected by persisted host scope, never by text in a diff or a user message. */
+export function limitPrompt(stage?: "entry" | "finish" | "limited") {
+  if (stage === "entry")
+    return 'Entry allowance reached. Tools are disabled for this response. Return only the fenced review-entry JSON specified in the entry brief. Use the supplied evidence. If entry cannot be established, return the blocked entry shape. No summary or verdict.'
+  if (stage === "finish" || stage === "limited")
+    return 'Review budget exhausted. Tools are disabled. Return only one fenced review-result JSON block with outcome "blocked", no verdict property, and "checks":"host". Preserve routing, scope, confirmed findings and blockers. Include a budget blocker and record outstanding review work in coverage.notExamined. Do not substitute a prose summary.'
+  return MAX_STEPS_PROMPT
+}

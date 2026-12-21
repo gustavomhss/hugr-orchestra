@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r32-installed-hierarchy-consumers",
+  "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+  "tree": "569c542059d0564d54d0ccc720cc5460edb57cf1",
+  "officialProducerRun": 47026207763,
+  "gates": [
+    {
+      "name": "boundaryConsumer",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "62457f01515dcb7f7253235ee55dbdb4fd6fc217",
+      "tree": "a839ba39442c396eafccb6738d3f336c10c45ec3",
+      "branch": "ci-run-linux-atlas-r32-optimized-boundaryconsumer-62457f0",
+      "request": {
+        "package": "atlas-boundary",
+        "directory": "modules/atlas/boundary",
+        "packageSelector": "atlas-boundary",
+        "runner": "bun",
+        "args": [
+          "./test/build.test.ts",
+          "./test/surface.test.ts",
+          "--timeout",
+          "900000"
+        ],
+        "env": {}
+      },
+      "run": 47027399774,
+      "main": 143983582943,
+      "cleanup": 143984967904,
+      "passed": 3,
+      "failed": 0,
+      "assertions": 61,
+      "changedFiles": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "64276693d119fdfbfdb3d5d1dd604396fdd7dae6"
+        }
+      ],
+      "mainConclusion": "success",
+      "cleanupConclusion": "success"
+    },
+    {
+      "name": "combinedTypes",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "3431205beb754d53ba34f480a3937bdce4244e58",
+      "tree": "4427a57df139819a4af735dd653566b86147b681",
+      "branch": "ci-run-linux-atlas-r32-optimized-combinedtypes-3431205",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "run": 47027404734,
+      "main": 143983599850,
+      "cleanup": 143985098718,
+      "passed": 1,
+      "failed": 0,
+      "filtered": 2,
+      "scope": "Combined Schema/Core/Client/Server/app/session-ui/ui types; no Omni execution claim.",
+      "changedFiles": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "64e4e4cf650a7b4e4c6f064e039ac1976ea222a7"
+        }
+      ],
+      "mainConclusion": "success",
+      "cleanupConclusion": "success"
+    },
+    {
+      "name": "atlasHttp",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "9f5a3197a95a28cfff9e28fa0fe453cb3d5f40b4",
+      "tree": "6e24356cf93ccccde90d653e407865c5cac482ae",
+      "branch": "ci-run-linux-atlas-r32-optimized-atlashttp-9f5a319",
+      "request": {
+        "package": "server",
+        "directory": "packages/server",
+        "packageSelector": "packages/server",
+        "runner": "bun",
+        "args": [
+          "./test/atlas-snapshot-response.test.ts",
+          "./test/atlas-workspace-httpapi.test.ts"
+        ],
+        "env": {}
+      },
+      "run": 47027410022,
+      "main": 143983617615,
+      "cleanup": 143984156134,
+      "passed": 22,
+      "failed": 0,
+      "assertions": 357,
+      "changedFiles": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "b3ce250878b7a2fda47127c1f26714f6bf8b554c"
+        }
+      ],
+      "mainConclusion": "success",
+      "cleanupConclusion": "success"
+    }
+  ],
+  "scope": "Source-scoped correctness and type qualification of the officially generated installed hierarchy optimization. No native performance, UX human acceptance, final destination merge or deployment is implied.",
+  "localProductExecution": false,
+  "logs": [
+    {
+      "path": "atlas-r32-own/installed-gates/atlasHttp.log",
+      "bytes": 94509,
+      "sha256": "dd04a353abbdea2f7c517079897097ec59d1625c406b1fa9b819a215e05c38c7",
+      "fidelity": "Exact UTF-8 encoding of decoded content returned by GitHub connector"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/boundaryConsumer.log",
+      "bytes": 69885,
+      "sha256": "8f0e98b03d3fbf05e3aa9b572e32a8073704f9d1458922d0fc276f30ca4136f6",
+      "fidelity": "Exact UTF-8 encoding of decoded content returned by GitHub connector"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/combinedTypes.log",
+      "bytes": 70342,
+      "sha256": "5498ec4a343a9a2b39e683fe3b85c2ff59bf6c44cd845be2be38bf0d8f213898",
+      "fidelity": "Exact UTF-8 encoding of decoded content returned by GitHub connector"
+    }
+  ]
+}

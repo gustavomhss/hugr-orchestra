@@ -185,6 +185,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
   const open = (path: string) => platform.openPath?.(`${props.directory}/${path}`)
 
   const listKeydown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (event) => {
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
     const key = event.target instanceof HTMLElement ? event.target.dataset.key : undefined
     if (!key) return
     if (event.key === "Enter" && platform.openPath) {
@@ -205,6 +206,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
   }
 
   const rootKeydown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (event) => {
+    if (event.defaultPrevented || event.isComposing) return
     if (event.key === "Escape") {
       if (store.view === "overview" && close()) return event.preventDefault()
       if (store.view === "rules" && store.rule) {
@@ -294,7 +296,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
         </div>
       </Match>
       <Match when={store.source === "idle"}>
-        <div class="mx-empty">
+        <div class="mx-empty" role="status">
           <strong>{t("orchestra.guardrails.idle.title")}</strong>
           <p>{t("orchestra.guardrails.idle.body")}</p>
           <div class="gr-empty-actions">
@@ -303,10 +305,10 @@ export default function Guardrails(props: { directory: string; scenario?: Source
         </div>
       </Match>
       <Match when={store.source === "disconnected"}>
-        <div class="mx-empty">
+        <div class="mx-empty" role="alert">
           <strong>{t("orchestra.guardrails.disconnected.title")}</strong>
           <p>{t("orchestra.guardrails.disconnected.body")}</p>
-          <Show when={store.failure}>{(message) => <pre class="gr-failure">{message()}</pre>}</Show>
+          <Show when={store.failure}>{(message) => <pre class="gr-failure" dir="auto" tabIndex={0} role="region" aria-label={t("orchestra.guardrails.disconnected.title")}>{message()}</pre>}</Show>
           <div class="gr-empty-actions">
             <Retry />
             <button type="button" class="mx-btn" onClick={() => setStore("view", "rules")}>
@@ -326,12 +328,12 @@ export default function Guardrails(props: { directory: string; scenario?: Source
                 <p>
                   {t(current().kind === "no-base" ? "orchestra.guardrails.noBase.body" : "orchestra.guardrails.noRepository.body")}
                 </p>
-                <Show when={current().failure?.message}>{(message) => <pre class="gr-failure">{message()}</pre>}</Show>
+                <Show when={current().failure?.message}>{(message) => <pre class="gr-failure" dir="auto" tabIndex={0} role="region" aria-label={t("orchestra.guardrails.disconnected.title")}>{message()}</pre>}</Show>
                 <Retry />
               </div>
             </Match>
             <Match when={current().kind === "unchecked"}>
-              <div class="mx-empty gr-unchecked">
+              <div class="mx-empty gr-unchecked" role="status">
                 <strong>{t("orchestra.guardrails.unchecked.title")}</strong>
                 <p>
                   {t(
@@ -342,7 +344,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
                   {". "}
                   {t("orchestra.guardrails.unchecked.body")}
                 </p>
-                <Show when={current().failure?.message}>{(message) => <pre class="gr-failure">{message()}</pre>}</Show>
+                <Show when={current().failure?.message}>{(message) => <pre class="gr-failure" dir="auto" tabIndex={0} role="region" aria-label={t("orchestra.guardrails.disconnected.title")}>{message()}</pre>}</Show>
                 <Retry />
               </div>
             </Match>
@@ -450,7 +452,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
           {(excerpt) => (
             <figure class="gr-excerpt">
               <figcaption>{t("orchestra.guardrails.inChange")}</figcaption>
-              <pre dir="ltr">
+              <pre dir="ltr" tabindex="0" role="region" aria-label={t("orchestra.guardrails.inChange")}>
                 <Show when={detail.finding.line !== null}>
                   <span class="gr-excerpt-line" aria-hidden="true">
                     {detail.finding.line}
@@ -465,7 +467,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
             </figure>
           )}
         </Show>
-        <p class="gr-message">{detail.finding.message}</p>
+        <p class="gr-message" dir="auto">{detail.finding.message}</p>
         <h4 class="gr-label">{t("orchestra.guardrails.way.title")}</h4>
         <ol class="gr-way">
           <li>
@@ -527,8 +529,8 @@ export default function Guardrails(props: { directory: string; scenario?: Source
               >
                 <span class="gr-fired-top">
                   <Chip severity={item.severity} />
-                  <span class="gr-name">{ruleName(item.rule)}</span>
-                  <code class="gr-id" dir="ltr">{item.rule}</code>
+                  <span class="gr-name" dir="auto" title={ruleName(item.rule)}>{ruleName(item.rule)}</span>
+                  <code class="gr-id" dir="ltr" title={item.rule}>{item.rule}</code>
                   <span class="wf-count">{item.count}</span>
                 </span>
                 <small>{rule(item.rule)?.summary || rule(item.rule)?.message}</small>
@@ -590,15 +592,15 @@ export default function Guardrails(props: { directory: string; scenario?: Source
                                   >
                                     <span class="gr-row-top">
                                       <Chip severity={finding().severity} />
-                                      <span class="gr-name">{ruleName(finding().rule)}</span>
-                                      <code class="gr-id" dir="ltr">{finding().rule}</code>
+                                      <span class="gr-name" dir="auto" title={ruleName(finding().rule)}>{ruleName(finding().rule)}</span>
+                                      <code class="gr-id" dir="ltr" title={finding().rule}>{finding().rule}</code>
                                       <span class="gr-row-line">
                                         {finding().line === null
                                           ? t("orchestra.guardrails.wholeFile")
                                           : t("orchestra.guardrails.line", { line: finding().line ?? 0 })}
                                       </span>
                                     </span>
-                                    <span class="gr-row-message">{finding().message}</span>
+                                    <span class="gr-row-message" dir="auto" title={finding().message}>{finding().message}</span>
                                   </button>
                                 )}
                               </Show>
@@ -625,7 +627,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
   const RulePanel = (panel: { rule: Rule }) => (
     <>
       <div class="gr-detail-top">
-        <button type="button" class="mx-link gr-back" onClick={() => setStore("rule", undefined)}>
+        <button type="button" class="mx-link gr-back" onClick={() => { setStore("rule", undefined); requestAnimationFrame(() => elements.search?.focus()) }}>
           {t("orchestra.guardrails.close")}
         </button>
         <Chip severity={panel.rule.severity} />
@@ -639,8 +641,8 @@ export default function Guardrails(props: { directory: string; scenario?: Source
         </p>
       </div>
       <h4 class="gr-label">{t("orchestra.guardrails.rules.message")}</h4>
-      <p class="gr-message">{panel.rule.message}</p>
-      <Show when={panel.rule.summary}>{(summary) => <p class="gr-summary">{summary()}</p>}</Show>
+      <p class="gr-message" dir="auto">{panel.rule.message}</p>
+      <Show when={panel.rule.summary}>{(summary) => <p class="gr-summary" dir="auto">{summary()}</p>}</Show>
       <h4 class="gr-label">{t("orchestra.guardrails.rules.clearedBy")}</h4>
       <p class="gr-summary">{t(`orchestra.guardrails.rules.clearedBy.${panel.rule.clearedBy}`)}</p>
       <Show when={panel.rule.positive.length || panel.rule.negative.length}>
@@ -648,13 +650,13 @@ export default function Guardrails(props: { directory: string; scenario?: Source
         <div class="gr-samples">
           <figure data-side="flagged">
             <figcaption>{t("orchestra.guardrails.rules.flagged")}</figcaption>
-            <pre dir="ltr">
+            <pre dir="ltr" tabIndex={0} role="region" aria-label={t("orchestra.guardrails.rules.flagged")}>
               <For each={panel.rule.positive}>{(sample) => <span>{sample}</span>}</For>
             </pre>
           </figure>
           <figure data-side="passes">
             <figcaption>{t("orchestra.guardrails.rules.passes")}</figcaption>
-            <pre dir="ltr">
+            <pre dir="ltr" tabIndex={0} role="region" aria-label={t("orchestra.guardrails.rules.passes")}>
               <For each={panel.rule.negative}>{(sample) => <span>{sample}</span>}</For>
             </pre>
           </figure>
@@ -692,11 +694,18 @@ export default function Guardrails(props: { directory: string; scenario?: Source
             ref={(element) => (elements.search = element)}
             class="mx-search"
             type="search"
+            dir="auto"
             value={store.filter.query}
             placeholder={t("orchestra.guardrails.rules.search")}
             aria-label={t("orchestra.guardrails.rules.search")}
             title={t("orchestra.guardrails.rules.searchHint")}
             onInput={(event) => setStore("filter", "query", event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || event.isComposing || !store.filter.query) return
+              event.preventDefault()
+              event.stopPropagation()
+              setStore("filter", "query", "")
+            }}
           />
         </label>
         <label class="gr-select-field">
@@ -730,6 +739,9 @@ export default function Guardrails(props: { directory: string; scenario?: Source
             <For each={groups}>{(group) => <option value={group}>{t(`orchestra.guardrails.group.${group}`)}</option>}</For>
           </select>
         </label>
+        <Show when={store.filter.query || store.filter.severity !== "all" || store.filter.kind !== "all" || store.filter.group !== "all"}>
+          <button type="button" class="mx-btn gr-clear-filters" onClick={() => { setStore("filter", { ...anyFilter }); elements.search?.focus() }}>{t("orchestra.guardrails.rules.clear")}</button>
+        </Show>
         <span class="gr-count" aria-live="polite">
           {language.plural("orchestra.guardrails.rules.count", ruleCount())}
         </span>
@@ -737,11 +749,11 @@ export default function Guardrails(props: { directory: string; scenario?: Source
       <Show
         when={ruleCount()}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{t(rules().length ? "orchestra.guardrails.rules.none" : "orchestra.guardrails.rules.nothing")}</strong>
             <p>{t(rules().length ? "orchestra.guardrails.rules.noneBody" : "orchestra.guardrails.rules.nothingBody")}</p>
             <Show when={rules().length}>
-              <button type="button" class="mx-btn" onClick={() => setStore("filter", { ...anyFilter })}>{t("orchestra.guardrails.rules.clear")}</button>
+              <button type="button" class="mx-btn" onClick={() => { setStore("filter", { ...anyFilter }); elements.search?.focus() }}>{t("orchestra.guardrails.rules.clear")}</button>
             </Show>
           </div>
         }
@@ -766,9 +778,9 @@ export default function Guardrails(props: { directory: string; scenario?: Source
                             onClick={() => setStore("rule", item.id)}
                           >
                             <Chip severity={item.severity} />
-                            <span class="gr-name">{ruleName(item.id)}</span>
-                            <code class="gr-id" dir="ltr">{item.id}</code>
-                            <span>{item.message}</span>
+                            <span class="gr-name" dir="auto" title={ruleName(item.id)}>{ruleName(item.id)}</span>
+                            <code class="gr-id" dir="ltr" title={item.id}>{item.id}</code>
+                            <span dir="auto" title={item.message}>{item.message}</span>
                           </button>
                         </li>
                       )}

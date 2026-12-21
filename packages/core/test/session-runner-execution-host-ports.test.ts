@@ -134,8 +134,9 @@ const it = Harness.make({
   ],
 })
 
-const answer = (text = "ok") => [
+const answer = (text = "ok", preceding: ReadonlyArray<LLMEvent> = []) => [
   LLMEvent.stepStart({ index: 0 }),
+  ...preceding,
   LLMEvent.textStart({ id: "t" }),
   LLMEvent.textDelta({ id: "t", text }),
   LLMEvent.textEnd({ id: "t" }),
@@ -229,7 +230,7 @@ describe("SessionRunner execution host ports", () => {
           seen.confined = yield* bash.pipe(Effect.exit)
           profile.current = undefined
           seen.open = yield* bash.pipe(Effect.exit)
-          return [...receipts([{ id: "w1", name: "write" }, { id: "p", name: "TodoWrite" }, { id: "sh", name: "bash" }]), ...answer()]
+          return answer("ok", receipts([{ id: "w1", name: "write" }, { id: "p", name: "TodoWrite" }, { id: "sh", name: "bash" }]))
         })
       yield* send(sessions, "go")
 
@@ -277,7 +278,7 @@ describe("SessionRunner execution host ports", () => {
           const guarded = yield* write("w3").pipe(Effect.exit)
           seen.guarded = guarded
           seen.blocked = Exit.isSuccess(guarded) ? yield* (guarded.value.after?.({ succeeded: true, response: { written: true } }) ?? Effect.void).pipe(Effect.exit) : undefined
-          return [...receipts([{ id: "w1", name: "write" }, { id: "w2", name: "write", failed: true }, { id: "w3", name: "write" }]), ...answer()]
+          return answer("ok", receipts([{ id: "w1", name: "write" }, { id: "w2", name: "write", failed: true }, { id: "w3", name: "write" }]))
         }).pipe(Effect.orDie)
       yield* send(sessions, "go")
 
@@ -317,7 +318,7 @@ describe("SessionRunner execution host ports", () => {
             if (!authorization.after) throw new Error("Missing hosted result callback")
             settled.push(await Effect.runPromiseExit(authorization.after({ succeeded: true, response: { text } }), { signal }))
           }
-          return [...receipts([{ id: "verify-alpha", name: "read" }, { id: "verify-beta", name: "read" }]), ...answer()]
+          return answer("ok", receipts([{ id: "verify-alpha", name: "read" }, { id: "verify-beta", name: "read" }]))
         })
       yield* send(sessions, "Verify results")
 

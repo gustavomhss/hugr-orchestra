@@ -1,0 +1,314 @@
+{
+  "run": {
+    "workflow_runs": [
+      {
+        "id": 47131498375,
+        "name": "test-ci",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 9632,
+        "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47131498375/jobs",
+        "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47131498375/logs",
+        "workflow_id": 375813162
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 144342117444,
+        "name": "test (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47131498375,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Assert Linux ARM64",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3
+          },
+          {
+            "name": "Assert macOS arm64",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4
+          },
+          {
+            "name": "Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Read request",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Setup Java for the ORT evaluator fixture",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Fetch source history for Script fixtures",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8
+          },
+          {
+            "name": "Setup Bun",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Setup Go for the Lean native CLI proof",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10
+          },
+          {
+            "name": "ripgrep",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Setup Playwright Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Install Chromium",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13
+          },
+          {
+            "name": "Linux sandbox dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15
+          },
+          {
+            "name": "Install Python test dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 16
+          },
+          {
+            "name": "Configure git identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Export requested environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "omni binaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Rust toolchain (rust-toolchain.toml)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 20
+          },
+          {
+            "name": "Omni control nonce",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Upload Client generation qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 23
+          },
+          {
+            "name": "Upload Atlas boundary qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24
+          },
+          {
+            "name": "Upload configuration schema qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25
+          },
+          {
+            "name": "Upload Lean dashboard previews (extension)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 26
+          },
+          {
+            "name": "Upload Playwright evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Post Setup Bun",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 52
+          },
+          {
+            "name": "Post Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 53
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 54
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 55
+          }
+        ]
+      },
+      {
+        "id": 144345817407,
+        "name": "cleanup",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47131498375,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Delete the snapshot branch",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ]
+      }
+    ]
+  },
+  "snapshotCommit": {
+    "commit": {
+      "sha": "b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+      "message": "test(server): qualify immutable Atlas leaf reuse on Linux",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+      "diff": "@@ -0,0 +1 @@\n+{\"package\":\"server\",\"directory\":\"packages/server\",\"packageSelector\":\"packages/server\",\"runner\":\"bun\",\"args\":[\"./test/atlas-snapshot-response.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file",
+      "files": [
+        {
+          "filename": ".ci-run.json",
+          "patch": "@@ -0,0 +1 @@\n+{\"package\":\"server\",\"directory\":\"packages/server\",\"packageSelector\":\"packages/server\",\"runner\":\"bun\",\"args\":[\"./test/atlas-snapshot-response.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file"
+        }
+      ],
+      "repository_full_name": "gustavomhss/hugr-orchestra",
+      "comments": null,
+      "author": {
+        "login": "gustavomhss",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "id": 228147811
+      },
+      "committer": {
+        "login": "gustavomhss",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "id": 228147811
+      },
+      "created_at": "2026-12-03T14:51:11Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+      "display_title": "test(server): qualify immutable Atlas leaf reuse on Linux"
+    },
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+    "title": "test(server): qualify immutable Atlas leaf reuse on Linux",
+    "diff": "@@ -0,0 +1 @@\n+{\"package\":\"server\",\"directory\":\"packages/server\",\"packageSelector\":\"packages/server\",\"runner\":\"bun\",\"args\":[\"./test/atlas-snapshot-response.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file",
+    "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+    "display_title": "test(server): qualify immutable Atlas leaf reuse on Linux"
+  },
+  "snapshotCompare": {
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "base": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+    "head": "b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ed4a63c0a9d8e60e83d202cf355261f62cce4843"
+    },
+    "merge_base_commit": {
+      "sha": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ed4a63c0a9d8e60e83d202cf355261f62cce4843"
+    },
+    "files": [
+      {
+        "filename": ".ci-run.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      }
+    ]
+  }
+}

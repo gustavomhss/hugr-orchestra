@@ -25,7 +25,7 @@ fn spawn_failures_keep_their_code_and_the_generation() {
     for (code, want) in cases {
         let caller = {
             let sup = sup.clone();
-            std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+            std::thread::spawn(move || spawn_on(&sup, spec(false)))
         };
         let Msg::Spawn(s) = peer.recv() else {
             panic!("expected Spawn")
@@ -60,7 +60,7 @@ fn every_waiter_gets_its_own_reply_under_a_flood() {
     for id in 1..=TREES {
         let caller = {
             let sup = sup.clone();
-            std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+            std::thread::spawn(move || spawn_on(&sup, spec(false)))
         };
         peer.spawned(id);
         trees.push(Arc::new(caller.join().unwrap().unwrap().tree));
@@ -114,7 +114,7 @@ fn every_waiter_gets_its_own_reply_under_a_flood() {
             std::thread::spawn(move || {
                 (0..SPAWNS_PER_THREAD)
                     .map(|_| {
-                        let s = spawn_on(&sup, &spec(false)).unwrap();
+                        let s = spawn_on(&sup, spec(false)).unwrap();
                         assert_eq!(u64::from(s.pid), s.tree.id + 1000, "a Spawned reached the wrong caller");
                         s.tree.id
                     })
@@ -216,7 +216,7 @@ fn congestion_then_recovery() {
         .collect();
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &big))
+        std::thread::spawn(move || spawn_on(&sup, big))
     };
     for _ in 0..200 {
         spawned.tree.resize(80, 24).unwrap();
@@ -246,7 +246,7 @@ fn congestion_then_recovery() {
         }
     }
     assert_eq!(caller.join().unwrap().unwrap().tree.id, 2);
-    let caller = std::thread::spawn(move || spawn_on(&sup, &spec(false)));
+    let caller = std::thread::spawn(move || spawn_on(&sup, spec(false)));
     assert!(
         matches!(peer.recv(), Msg::Release { id: 2, .. }),
         "the big tree was dropped"

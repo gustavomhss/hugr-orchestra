@@ -71,11 +71,11 @@ function TabsV2Trigger(props: ParentProps<TabsV2TriggerProps>) {
       }}
     >
       <Kobalte.Trigger {...rest} data-slot="tabs-v2-trigger" data-value={props.value}>
-        <span class="inline-flex items-center gap-2" data-slot="tabs-v2-trigger-content">
+        <span class="inline-flex min-w-0 items-center gap-2" data-slot="tabs-v2-trigger-content">
           {split.children}
           <Show when={split.subtext}>
             {(subtext) => (
-              <span data-slot="tabs-v2-subtext" class="ms-2 text-xs text-text-weak">
+              <span data-slot="tabs-v2-subtext" dir="auto" class="ms-2 min-w-0 text-xs text-text-weak">
                 {subtext()}
               </span>
             )}
@@ -88,11 +88,12 @@ function TabsV2Trigger(props: ParentProps<TabsV2TriggerProps>) {
 
 function TabsV2CloseButton(props: TabsV2CloseButtonProps) {
   const i18n = useI18n()
-  const [split, rest] = splitProps(props, ["class", "classList", "onClick"])
+  const [split, rest] = splitProps(props, ["class", "classList", "onClick", "onKeyDown"])
+  const disabled = () => rest["aria-disabled"] === true || rest["aria-disabled"] === "true"
   return (
     <div
       role="button"
-      tabindex={0}
+      tabindex={disabled() ? -1 : 0}
       aria-label={i18n.t("ui.tabs.close")}
       data-slot="tabs-v2-close-button"
       {...rest}
@@ -103,9 +104,18 @@ function TabsV2CloseButton(props: TabsV2CloseButtonProps) {
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()
+        if (disabled()) return
         if (typeof split.onClick === "function") {
           split.onClick(e)
         }
+      }}
+      onKeyDown={(e) => {
+        if (typeof split.onKeyDown === "function") split.onKeyDown(e)
+        if (e.defaultPrevented || disabled() || e.isComposing || e.target !== e.currentTarget) return
+        if (e.key !== "Enter" && e.key !== " ") return
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat) e.currentTarget.click()
       }}
       onMouseDown={(e) => {
         e.preventDefault()

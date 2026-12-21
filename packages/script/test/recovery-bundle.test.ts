@@ -4,8 +4,8 @@ import { createHash } from "node:crypto"
 import { lstatSync, mkdirSync, renameSync, symlinkSync } from "node:fs"
 import { chmod, lstat, mkdir, mkdtemp, readdir, rm, symlink } from "node:fs/promises"
 import { tmpdir } from "node:os"
-import { createRecoveryBundle, restoreRecoveryBundle } from "../../../script/recovery-bundle.ts"
-import { type Scope } from "../../../script/archive-inventory.ts"
+import { createRecoveryBundle, restoreRecoveryBundle } from "../src/recovery-bundle.ts"
+import { type Scope } from "../src/archive-inventory.ts"
 
 const scopes: Scope[] = [{ path: "scope", disposition: "retain-recovery", owner: "fixture", readers: ["restore-fixture"], uncertainty: "fixture only" }]
 

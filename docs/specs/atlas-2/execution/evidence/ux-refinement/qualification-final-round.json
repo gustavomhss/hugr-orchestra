@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-ux-refinement-final-round-qualification",
+  "observedAt": "2026-12-04T22:13:36Z",
+  "timezone": "America/Sao_Paulo",
+  "repository": "gustavomhss/hugr-orchestra",
+  "state": "TECHNICAL_PASS_FOR_PINNED_PRODUCT_SOURCE",
+  "source": {
+    "sha": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+    "tree": "82a14d5c062c8d7cf6852014567212be6fda0519",
+    "branch": "atlas-ux-refinement-20261204",
+    "baseAtQualification": "a95594df5bf64622c873348ba9b71f038f0d888f"
+  },
+  "pullRequest": {
+    "number": 1877,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1877",
+    "observedState": "open",
+    "draft": true,
+    "merged": false,
+    "headSha": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+    "baseBranch": "dev",
+    "baseShaReportedByPr": "a95594df5bf64622c873348ba9b71f038f0d888f",
+    "mergeableReported": true,
+    "mergeableStateReported": "clean",
+    "metadataUpdatedAt": "2026-12-04T18:08:58Z"
+  },
+  "qualification": [
+    {
+      "kind": "ui",
+      "status": "PASS",
+      "run": {
+        "id": 47394354839,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394354839",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "createdAt": "2026-12-04T18:07:32Z",
+        "completedBy": "2026-12-04T18:14:48Z"
+      },
+      "snapshot": {
+        "sha": "43a246430c3efce9c3b60cc1e77ec6c63518fd61",
+        "tree": "e134fc751419139191b58d88ed39c5dc93162375",
+        "parent": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+        "branchAtExecution": "ci-run-linux-atlas-ux-r3-ui-20261204",
+        "compareUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/4be7b70609c36b08948a16fb94bfd283a4f0dc1a...43a246430c3efce9c3b60cc1e77ec6c63518fd61",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "totalCommits": 1,
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "status": "added"
+          }
+        ],
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "packageSelector": "packages/app",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-v2-capture.spec.ts",
+            "e2e/orchestra/atlas-v2-genesis.spec.ts",
+            "e2e/orchestra/atlas-v2-coherence.spec.ts",
+            "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+            "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+            "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+            "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+            "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+            "e2e/orchestra/atlas-v2-admission-read.spec.ts",
+            "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+            "e2e/orchestra/atlas-v2-english.spec.ts",
+            "e2e/orchestra/atlas-v2-first-use.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "productCodeDelta": []
+      },
+      "job": {
+        "id": 145255782360,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394354839/job/145255782360",
+        "name": "test (ubuntu-24.04)",
+        "runnerLabels": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "result": {
+        "passed": 45,
+        "failed": 0,
+        "basis": "Completed success plus complete passing test summary in the job log.",
+        "logSummary": [
+          "2026-12-04T18:14:28.8635789Z   45 passed (5.2m)"
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15872078150,
+          "name": "playwright-ubuntu-24.04-1",
+          "metadataUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15872078150",
+          "digest": "sha256:3a756ee82751bd3405e1bc8a817c34442b824da412395c2eb73530e8f6f1d33d",
+          "sizeBytes": 221715070,
+          "expired": false,
+          "expiresAt": "2026-12-11T18:14:29Z",
+          "runId": 47394354839,
+          "headSha": "43a246430c3efce9c3b60cc1e77ec6c63518fd61",
+          "verification": "GitHub artifact metadata; archive bytes not downloaded or independently hashed by this evidence collector."
+        }
+      ],
+      "cleanup": [
+        {
+          "jobId": 145260232688,
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Temporary snapshot branch deleted by the workflow."
+        }
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "PASS",
+      "run": {
+        "id": 47394363073,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394363073",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "createdAt": "2026-12-04T18:07:35Z",
+        "completedBy": "2026-12-04T18:10:17Z"
+      },
+      "snapshot": {
+        "sha": "253c56689efcc2e19cfaf13a254ef2c60e7354e1",
+        "tree": "4176880260e48384b45033f01a2605f782e0e80b",
+        "parent": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+        "branchAtExecution": "ci-run-linux-atlas-ux-r3-native-20261204",
+        "compareUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/4be7b70609c36b08948a16fb94bfd283a4f0dc1a...253c56689efcc2e19cfaf13a254ef2c60e7354e1",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "totalCommits": 1,
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "status": "added"
+          }
+        ],
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "packageSelector": "packages/app",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-ownership-native.spec.ts",
+            "e2e/orchestra/atlas-native-project-switch.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "productCodeDelta": []
+      },
+      "job": {
+        "id": 145255809824,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394363073/job/145255809824",
+        "name": "test (ubuntu-24.04)",
+        "runnerLabels": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "result": {
+        "passed": 2,
+        "failed": 0,
+        "basis": "Completed success plus complete passing test summary in the job log.",
+        "logSummary": [
+          "2026-12-04T18:10:03.5603961Z   2 passed (58.9s)"
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15872238021,
+          "name": "playwright-ubuntu-24.04-1",
+          "metadataUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15872238021",
+          "digest": "sha256:efed4b39cb113a7491db784ac7f19c56b9adb8ef6b6c846416615473fdd0e819",
+          "sizeBytes": 7255518,
+          "expired": false,
+          "expiresAt": "2026-12-11T18:10:03Z",
+          "runId": 47394363073,
+          "headSha": "253c56689efcc2e19cfaf13a254ef2c60e7354e1",
+          "verification": "GitHub artifact metadata; archive bytes not downloaded or independently hashed by this evidence collector."
+        }
+      ],
+      "cleanup": [
+        {
+          "jobId": 145257427816,
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Temporary snapshot branch deleted by the workflow."
+        }
+      ]
+    },
+    {
+      "kind": "types",
+      "status": "PASS",
+      "run": {
+        "id": 47394369742,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394369742",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "createdAt": "2026-12-04T18:07:37Z",
+        "completedBy": "2026-12-04T18:10:34Z"
+      },
+      "snapshot": {
+        "sha": "f07fa86ee30ac00654bce6211a595be6fae61c36",
+        "tree": "35c8442430fa6a82b0eb95382ad469f3f3996017",
+        "parent": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+        "branchAtExecution": "ci-run-linux-atlas-ux-r3-types-20261204",
+        "compareUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/4be7b70609c36b08948a16fb94bfd283a4f0dc1a...f07fa86ee30ac00654bce6211a595be6fae61c36",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "totalCommits": 1,
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "status": "added"
+          }
+        ],
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "packageSelector": "packages/app",
+          "runner": "bun",
+          "args": [
+            "./test-browser/lean-types.test.ts",
+            "--timeout",
+            "600000",
+            "-t",
+            "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+          ],
+          "env": {}
+        },
+        "productCodeDelta": []
+      },
+      "job": {
+        "id": 145255835069,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394369742/job/145255835069",
+        "name": "test (ubuntu-24.04)",
+        "runnerLabels": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "result": {
+        "passed": 1,
+        "failed": 0,
+        "basis": "Completed success plus complete passing test summary in the job log.",
+        "logSummary": [
+          "2026-12-04T18:10:27.1695732Z  1 pass",
+          "2026-12-04T18:10:27.1696373Z  0 fail"
+        ]
+      },
+      "artifacts": [],
+      "cleanup": [
+        {
+          "jobId": 145257624427,
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Temporary snapshot branch deleted by the workflow."
+        }
+      ]
+    },
+    {
+      "kind": "palettes",
+      "status": "PASS",
+      "run": {
+        "id": 47394378689,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394378689",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "createdAt": "2026-12-04T18:07:40Z",
+        "completedBy": "2026-12-04T18:09:20Z"
+      },
+      "snapshot": {
+        "sha": "608101e1bf543d29d847258f65ea8426ce205f81",
+        "tree": "3e124e474b984bf9e26ff6b2ce318bdee2f8c74b",
+        "parent": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+        "branchAtExecution": "ci-run-linux-atlas-ux-r3-palettes-20261204",
+        "compareUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/4be7b70609c36b08948a16fb94bfd283a4f0dc1a...608101e1bf543d29d847258f65ea8426ce205f81",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "totalCommits": 1,
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "status": "added"
+          }
+        ],
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "packageSelector": "packages/app",
+          "runner": "bun",
+          "args": [
+            "./src/orchestra/palette/palette.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "productCodeDelta": []
+      },
+      "job": {
+        "id": 145255864281,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394378689/job/145255864281",
+        "name": "test (ubuntu-24.04)",
+        "runnerLabels": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "result": {
+        "passed": 16,
+        "failed": 0,
+        "basis": "Completed success plus complete passing test summary in the job log.",
+        "logSummary": [
+          "2026-12-04T18:09:08.7826133Z  16 pass",
+          "2026-12-04T18:09:08.7826788Z  0 fail"
+        ]
+      },
+      "artifacts": [],
+      "cleanup": [
+        {
+          "jobId": 145256833255,
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Temporary snapshot branch deleted by the workflow."
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "name": "guards",
+      "classification": "EXECUTED_POLICY_CHECK",
+      "runId": 47394358335,
+      "jobId": 145255793383,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394358335/job/145255793383",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+      "baseSha": "a95594df5bf64622c873348ba9b71f038f0d888f",
+      "rules": 78,
+      "changedPaths": 114,
+      "gateFindings": 0,
+      "warnFindings": 0,
+      "errors": 0,
+      "logSummary": "2026-12-04T18:08:08.6807509Z guards: 78 rules, 114 changed paths, 0 gate and 0 warn findings, 0 errors.",
+      "functionalEvidence": false
+    },
+    {
+      "name": "atlas own-snapshot guard",
+      "classification": "NO_OP",
+      "runId": 47394358362,
+      "jobId": 145255793433,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47394358362/job/145255793433",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+      "baseSha": "a95594df5bf64622c873348ba9b71f038f0d888f",
+      "logSummary": "2026-12-04T18:08:02.0440105Z No Own-anchored path changed; nothing to guard.",
+      "functionalEvidence": false
+    }
+  ],
+  "integrationObservation": {
+    "liveDevSha": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+    "liveDevProtected": true,
+    "prBaseShaDiffersFromLiveDev": true,
+    "comparison": {
+      "url": "https://github.com/gustavomhss/hugr-orchestra/compare/ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a...4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+      "status": "diverged",
+      "aheadBy": 5,
+      "behindBy": 1,
+      "mergeBase": "a95594df5bf64622c873348ba9b71f038f0d888f"
+    },
+    "newDevCommit": {
+      "sha": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+      "subject": "test(omni): qualify Linux contracts and native workloads (#1843)",
+      "comparisonUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/a95594df5bf64622c873348ba9b71f038f0d888f...ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+      "fileListLimit": 300,
+      "fileListTruncated": true
+    },
+    "state": "ATLAS_PATH_IDENTITY_VERIFIED_COMPOSED_GUARDS_PENDING",
+    "notes": [
+      "The PR API reported mergeable=true / clean while retaining the older base SHA; live dev is recorded independently.",
+      "Exact, non-recursive Git tree identities prove no change in packages, docs/guides or docs/specs/atlas-2 between the qualified base and live dev. Every one of the PR's 114 changed paths is covered.",
+      "The truncated broad dev comparison was not used to establish this equality.",
+      "Composed-branch guards and the final merge receipt remain separate integration evidence."
+    ],
+    "subtreeIdentityProof": {
+      "observedAt": "2026-12-04T22:14:40Z",
+      "baselineSha": "a95594df5bf64622c873348ba9b71f038f0d888f",
+      "liveDevSha": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+      "baselineRootTree": "b4e10a83d9afc9020a2622a6ee69fa5263efe335",
+      "liveDevRootTree": "35c54e7f3c376fe390e1ebaa238bc59d2ddb835b",
+      "areas": [
+        {
+          "path": "packages",
+          "baselineTree": "c17d97ac90e53c814539e921fdf06bd3eda3a89b",
+          "liveDevTree": "c17d97ac90e53c814539e921fdf06bd3eda3a89b",
+          "equal": true,
+          "treeUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/c17d97ac90e53c814539e921fdf06bd3eda3a89b"
+        },
+        {
+          "path": "docs/guides",
+          "baselineTree": "17729bffabb3131b3a41cb99c38294dfe067ab24",
+          "liveDevTree": "17729bffabb3131b3a41cb99c38294dfe067ab24",
+          "equal": true,
+          "treeUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/17729bffabb3131b3a41cb99c38294dfe067ab24"
+        },
+        {
+          "path": "docs/specs/atlas-2",
+          "baselineTree": "24270423ffb5a5b14a32e03a3d9759f810780ae5",
+          "liveDevTree": "24270423ffb5a5b14a32e03a3d9759f810780ae5",
+          "equal": true,
+          "treeUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/24270423ffb5a5b14a32e03a3d9759f810780ae5"
+        }
+      ],
+      "treeListingsTruncated": false,
+      "prChangedPaths": 114,
+      "allPrChangesInsideVerifiedAreas": true,
+      "uncoveredPaths": [],
+      "conclusion": "All three complete subtrees containing every changed Atlas PR path are identical between the qualified base and live dev. The original source qualification can be reused for these unchanged areas. A later composition must preserve them and record its own guards and merge receipt; this is not a full-monorepo behavioral claim."
+    },
+    "ruleset": {
+      "id": 25919324,
+      "name": "dev-safety",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/dev"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "deletion"
+        }
+      ],
+      "bypassActors": [],
+      "currentUserCanBypass": "never",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/rules/25919324",
+      "requiredStatusChecksInThisRuleset": [],
+      "requiredReviewsInThisRuleset": [],
+      "classicBranchProtection": "NOT_READ; no absence of additional classic protection is inferred."
+    }
+  },
+  "historyPreserved": {
+    "originalQualificationPath": "docs/specs/atlas-2/execution/evidence/ux-refinement/qualification.json",
+    "originalQualificationState": "INITIAL_UI_FAILED_FIXES_READY",
+    "originalSource": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+    "originalUi": {
+      "passed": 34,
+      "failed": 11,
+      "runId": 47387060469
+    },
+    "originalRecordModified": false,
+    "documentationPending": [
+      "CURRENT.md",
+      "UX-IMPLEMENTATION.md",
+      "PR #1877 body"
+    ],
+    "note": "This separate final-round receipt supplements the original failed round. It does not rewrite that historical record."
+  },
+  "limits": {
+    "installedDesktop": "NOT_VALIDATED_BY_THESE_RUNS",
+    "finalVisualReport": "NOT_VERIFIED_BY_THIS_COLLECTOR; no published final review in the inspected ux-refinement directory at product source.",
+    "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+    "humanSessions": 0,
+    "humanTarget": 5,
+    "globalAcceptance": "NOT_GRANTED",
+    "historicalC05": "CLOSED",
+    "performanceEngineering": "CLOSED",
+    "performanceResult": "NOT_CERTIFIED",
+    "mapTarget": "PENDING_ACCEPTANCE",
+    "release": "NOT_PERFORMED",
+    "deploy": "NOT_PERFORMED",
+    "localProductExecution": "NONE",
+    "newWorkflowRunsTriggered": "NONE",
+    "remoteWritesByCollector": "NONE",
+    "scope": "Only the listed Linux lanes and exact source relationships are verified; this is not a claim that all monorepo suites ran."
+  }
+}

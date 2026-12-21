@@ -173,12 +173,12 @@ export function IntegrationsDialog(props: {
               </header>
               <fieldset class="mx-dialog-body integrations-fields" disabled={props.model.state.busy}>
                 <Show when={props.kind === "disconnect"}>
-                  <bdi dir="ltr">
+                  <bdi class="integrations-dialog-identity" dir="ltr">
                     <code>{props.model.state.connectionID}</code>
                   </bdi>
                 </Show>
                 <Show when={props.kind !== "connect" && props.kind !== "disconnect" && props.kind !== "createTarget"}>
-                  <bdi dir="ltr">
+                  <bdi class="integrations-dialog-identity" dir="ltr">
                     <code>{props.model.state.targetID}</code>
                   </bdi>
                 </Show>
@@ -214,7 +214,7 @@ export function IntegrationsDialog(props: {
                       required
                       maxlength={4096}
                       autocomplete="off"
-                      aria-describedby="integrations-key-hint"
+                      aria-describedby={keyHint() ? "integrations-key-hint" : undefined}
                     />
                   </label>
                   <Show when={keyHint()}>
@@ -242,11 +242,12 @@ export function IntegrationsDialog(props: {
                       required
                       spellcheck={false}
                       aria-invalid={state.resourceChecked && !!props.model.state.resourceError}
+                      aria-describedby={state.resourceChecked && props.model.state.resourceError ? "integrations-resource-error" : undefined}
                       onChange={(event) => checkResource(event.currentTarget.value)}
                     />
                   </label>
                   <Show when={state.resourceChecked && props.model.state.resourceError}>
-                    <p role="alert" class="mx-error">
+                    <p id="integrations-resource-error" role="alert" class="mx-error">
                       {language.t("orchestra.integrations.resourceError")}
                     </p>
                   </Show>
@@ -258,6 +259,7 @@ export function IntegrationsDialog(props: {
                       <select
                         name="sessionPick"
                         aria-invalid={state.sessionMissing}
+                        aria-describedby={state.sessionMissing ? "integrations-session-error" : undefined}
                         onChange={() => setState("sessionMissing", false)}
                       >
                         <option value="" />
@@ -299,11 +301,12 @@ export function IntegrationsDialog(props: {
                       dir="ltr"
                       required={!props.model.state.sessions.length}
                       aria-invalid={state.sessionMissing}
+                      aria-describedby={state.sessionMissing ? "integrations-session-error" : undefined}
                       onInput={() => setState("sessionMissing", false)}
                     />
                   </label>
                   <Show when={state.sessionMissing}>
-                    <p role="alert" class="mx-error">
+                    <p id="integrations-session-error" role="alert" class="mx-error">
                       {language.t("orchestra.integrations.sessionMissing")}
                     </p>
                   </Show>
@@ -314,7 +317,7 @@ export function IntegrationsDialog(props: {
                       dir="ltr"
                       required
                       spellcheck={false}
-                      aria-describedby="integrations-actions-hint integrations-actions-example"
+                      aria-describedby={actionsExample() ? "integrations-actions-hint integrations-actions-example" : "integrations-actions-hint"}
                     />
                   </label>
                   <p id="integrations-actions-hint" class="mx-note">
@@ -329,7 +332,7 @@ export function IntegrationsDialog(props: {
                   </Show>
                 </Show>
                 <Show when={props.kind === "unbind"}>
-                  <bdi dir="ltr">
+                  <bdi class="integrations-dialog-identity" dir="ltr">
                     <code>{props.sessionID}</code>
                   </bdi>
                 </Show>

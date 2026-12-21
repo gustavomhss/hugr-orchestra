@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+  "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+  "reviewedAt": "2026-12-01T08:31:20.100638+00:00",
+  "status": "TWO_LANES_PASS",
+  "localTestsExecuted": false,
+  "scope": "Client generation and independent structural conformance only; no visual/budget/global campaign acceptance inferred.",
+  "lanes": [
+    {
+      "name": "client-generated",
+      "runID": 46607100219,
+      "jobID": 142502537903,
+      "snapshot": "94f1846a1bde79333c277d5fb6c9e6568a72af34",
+      "status": "PASS",
+      "qualified": true,
+      "counts": {
+        "pass": 1,
+        "fail": 0,
+        "assertions": 63,
+        "tests": 1,
+        "files": 1
+      },
+      "receipt": "/workspace/scratch/3e440060a569/atlas-ci/r7-client-generated.json"
+    },
+    {
+      "name": "client-conformance",
+      "runID": 46607104277,
+      "jobID": 142502553596,
+      "snapshot": "f27427502982da18827449f905efd2400f32efd2",
+      "status": "PASS",
+      "qualified": true,
+      "counts": {
+        "pass": 1,
+        "fail": 0,
+        "assertions": 2,
+        "tests": 1,
+        "files": 1
+      },
+      "receipt": "/workspace/scratch/3e440060a569/atlas-ci/r7-client-conformance.json"
+    }
+  ]
+}

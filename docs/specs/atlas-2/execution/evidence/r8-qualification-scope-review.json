@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-final-candidate-qualification-scope-review",
+  "reviewedAt": "2026-12-01T08:41:09.668259+00:00",
+  "reviewer": "/root/atlas_native_finish",
+  "status": "FINAL_SOURCE_SCOPE_VERIFIED_R8_EXECUTIONS_PENDING",
+  "sources": {
+    "R5": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+    "R6": "db94622239185da85b1edf32bc2379ee6d793138",
+    "R7": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+    "R8": "24718661fad07f3f15be6cd1c8239a17e9d16cb7"
+  },
+  "r8Candidate": {
+    "base": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+    "finalSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+    "observedProductionDelta": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "baseGitBlob": "a6999f58cecbb31ba49afe32d20e364952c371a3",
+        "candidateGitBlob": "5bbad718cdd2be9ca1cc773f81f331b4b90df0b9",
+        "bytes": 30300,
+        "sha256": "f0984450e7120b139ce49b1d23c55bab6235c3d10e435fde106a7b4f039c4e0f",
+        "change": "One aria-label attribute on the impact filter select, using the existing visible translation key orchestra.atlas.impact.filter."
+      }
+    ],
+    "diffSha256": "06f6efc502325be1665c0b82abd94493bbf47db3e0bdc1d1ea00349900551170",
+    "sharedComponentsChanged": false,
+    "testsChanged": false,
+    "otherPendingEdits": "Two R4 evidence JSON documents only; no production semantics.",
+    "freezeCondition": "The published R8 commit is the direct child of R7 and changes only the recorded select aria-label blob. Every listed producer/Client scope retains its recorded Git object. Any later runtime change needs a new scope decision.",
+    "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+    "publishedScopeVerifiedAt": "2026-12-01T08:42:03.334632+00:00"
+  },
+  "byteIdentity": {
+    "method": "Immutable git tree/blob IDs and exact git diff path sets. Equality of a tree includes descendant paths, modes and bytes. Published R8 is verified as the direct child of R7, with only the recorded UI file changed.",
+    "proofs": [
+      {
+        "id": "execution-support",
+        "fromSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "bun.lock",
+            "from": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+            "to": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+            "identical": true
+          },
+          {
+            "path": "package.json",
+            "from": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+            "to": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+            "identical": true
+          },
+          {
+            "path": "script",
+            "from": "7d102eda67e32d53a0636f578373fa2d46fc409e",
+            "to": "7d102eda67e32d53a0636f578373fa2d46fc409e",
+            "identical": true
+          },
+          {
+            "path": ".github/workflows/test-ci.yml",
+            "from": "34f571b51869b039d0504605960549032bc84877",
+            "to": "34f571b51869b039d0504605960549032bc84877",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "native-boundary",
+        "fromSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "modules/atlas",
+            "from": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+            "to": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-quality.test.ts",
+            "from": "68daf08142c3490394fca68f9ad769e0500597e3",
+            "to": "68daf08142c3490394fca68f9ad769e0500597e3",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-generated-artifact.test.ts",
+            "from": "80599d42291dbf19f81adc7e448d71a29d95b919",
+            "to": "80599d42291dbf19f81adc7e448d71a29d95b919",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "schema",
+        "fromSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "packages/schema",
+            "from": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+            "to": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "core-producers-and-unchanged-tests",
+        "fromSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "packages/core/src",
+            "from": "610cb7d3d57c8d2be5cb5b3edd667850aecd9ca1",
+            "to": "610cb7d3d57c8d2be5cb5b3edd667850aecd9ca1",
+            "identical": true
+          },
+          {
+            "path": "packages/core/package.json",
+            "from": "42de1413782003ee6df7f1cd79f6a23089a6c7db",
+            "to": "42de1413782003ee6df7f1cd79f6a23089a6c7db",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/fixture",
+            "from": "a75b9b1b20a244a05d9911d454e9db40b93a4140",
+            "to": "a75b9b1b20a244a05d9911d454e9db40b93a4140",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-impact-history.test.ts",
+            "from": "6588cc278809c8820228d22ea267b48e81919be3",
+            "to": "6588cc278809c8820228d22ea267b48e81919be3",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-host-execution.test.ts",
+            "from": "5a8d0e91dfd98b112783b6f5c0e21bb1c87eed2b",
+            "to": "5a8d0e91dfd98b112783b6f5c0e21bb1c87eed2b",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-host-publication.test.ts",
+            "from": "cd675a28362ab788101d5d2ca21a59496747ee9b",
+            "to": "cd675a28362ab788101d5d2ca21a59496747ee9b",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-host-files.test.ts",
+            "from": "66008c4172256085671061f860c7ca7b34a42c7c",
+            "to": "66008c4172256085671061f860c7ca7b34a42c7c",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-workspace.test.ts",
+            "from": "2b4d80b22351728901703a47a00995403d680a62",
+            "to": "2b4d80b22351728901703a47a00995403d680a62",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-workspace-migration.test.ts",
+            "from": "ad923461d89d253dc90dc7d39310523e63de00fa",
+            "to": "ad923461d89d253dc90dc7d39310523e63de00fa",
+            "identical": true
+          },
+          {
+            "path": "packages/core/test/atlas-impact-dependencies.test.ts",
+            "from": "f9acd8bf9e27f5f06ad95f671dddeb1cd1f74757",
+            "to": "f9acd8bf9e27f5f06ad95f671dddeb1cd1f74757",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "core-memory-corrected-test",
+        "fromSource": "db94622239185da85b1edf32bc2379ee6d793138",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "packages/core/test/atlas-host-memory.test.ts",
+            "from": "9c643f4f98b9b12a44e10195c9d1806cb023f099",
+            "to": "9c643f4f98b9b12a44e10195c9d1806cb023f099",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "intent-consumer-unit",
+        "fromSource": "db94622239185da85b1edf32bc2379ee6d793138",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.ts",
+            "from": "12964118b219e5d44f35c684f2d186806d1620c7",
+            "to": "12964118b219e5d44f35c684f2d186806d1620c7",
+            "identical": true
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts",
+            "from": "6b265f59f601e5681cb6660a872fa98ab271d00c",
+            "to": "6b265f59f601e5681cb6660a872fa98ab271d00c",
+            "identical": true
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx",
+            "from": "3f6998b31e27d6fdea6e01fabc4d03cc1112b19c",
+            "to": "3f6998b31e27d6fdea6e01fabc4d03cc1112b19c",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "http-handler-and-test",
+        "fromSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "packages/server/src/handlers/atlas.ts",
+            "from": "8053edb220ff9218a06e1c8718d5ff1d06e7d621",
+            "to": "8053edb220ff9218a06e1c8718d5ff1d06e7d621",
+            "identical": true
+          },
+          {
+            "path": "packages/server/test/atlas-workspace-httpapi.test.ts",
+            "from": "d01edf5175a8e1740c008827f3c1987da79f35e9",
+            "to": "d01edf5175a8e1740c008827f3c1987da79f35e9",
+            "identical": true
+          }
+        ]
+      },
+      {
+        "id": "client-generated-output",
+        "fromSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "toSource": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "unchanged": true,
+        "changedPaths": [],
+        "gitObjects": [
+          {
+            "path": "packages/client/src/generated",
+            "from": "532033fd23edd16ee6353559b5872619566c185d",
+            "to": "532033fd23edd16ee6353559b5872619566c185d",
+            "identical": true
+          },
+          {
+            "path": "packages/client/src/generated-effect",
+            "from": "c9b0646d9c0e84af5f0bc62f6b5a5b35d4218ff9",
+            "to": "c9b0646d9c0e84af5f0bc62f6b5a5b35d4218ff9",
+            "identical": true
+          }
+        ]
+      }
+    ],
+    "clientProtocolR7ToCurrentWorktree": {
+      "changedPaths": [],
+      "sourceObjects": [
+        {
+          "path": "packages/client",
+          "gitObject": "c8b810abea6fc283c26c6815691da1292faa2578"
+        },
+        {
+          "path": "packages/protocol",
+          "gitObject": "7dc23547373c7efe23eda3300812c8d2b2d5eac8"
+        },
+        {
+          "path": "packages/schema",
+          "gitObject": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa"
+        },
+        {
+          "path": "packages/core/test/client-generated-artifact.test.ts",
+          "gitObject": "7e3241785638a6246b1536a9b291602ec503bd67"
+        },
+        {
+          "path": "bun.lock",
+          "gitObject": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5"
+        },
+        {
+          "path": "package.json",
+          "gitObject": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96"
+        },
+        {
+          "path": "script",
+          "gitObject": "7d102eda67e32d53a0636f578373fa2d46fc409e"
+        },
+        {
+          "path": ".github/workflows/test-ci.yml",
+          "gitObject": "34f571b51869b039d0504605960549032bc84877"
+        }
+      ]
+    },
+    "r5ToR6ChangedPaths": [
+      "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx",
+      "packages/app-shell/test-browser/lean-types.test.ts",
+      "packages/client/src/wire.ts",
+      "packages/client/test/type-conformance.test.ts",
+      "packages/core/test/atlas-host-memory.test.ts"
+    ],
+    "r6ToR7ChangedPaths": [
+      "packages/client/src/wire.ts",
+      "packages/protocol/src/groups/atlas.ts"
+    ],
+    "publishedR7ToR8": {
+      "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "parent": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "changedPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx"
+      ],
+      "allListedScopeObjectsStillIdentical": true
+    }
+  },
+  "reusableContributions": [
+    {
+      "gate": "native-quality",
+      "basis": "R5",
+      "runId": 46602264328,
+      "receipt": "r5-native-quality.json",
+      "scopeProofs": [
+        "execution-support",
+        "native-boundary"
+      ],
+      "qualification": "4,588 native tests PASS; native typecheck and guards PASS. Preserve 17 skipped tests, 3 todo tests, 2 skipped files and Linux filesystem limits.",
+      "reuse": "Exact native source, tests, generated boundary, dependency lock and runner support; no UI aria-label path enters this native qualification."
+    },
+    {
+      "gate": "boundary-generated / boundary-build",
+      "basis": "R5",
+      "runs": [
+        46602268928,
+        46602274154
+      ],
+      "receipts": [
+        "r5-boundary-generated.json",
+        "r5-boundary-build.json"
+      ],
+      "scopeProofs": [
+        "execution-support",
+        "native-boundary"
+      ],
+      "qualification": "Official reproducibility 1 PASS/68 assertions; boundary build 1 PASS/54 assertions.",
+      "reuse": "No native boundary generator, packaging, declared output or qualification test byte changed."
+    },
+    {
+      "gate": "schema-read",
+      "basis": "R5",
+      "runId": 46602528078,
+      "receipt": "r5-schema-read-results.json",
+      "scopeProofs": [
+        "execution-support",
+        "schema"
+      ],
+      "qualification": "7 PASS/22 assertions.",
+      "reuse": "Entire Schema tree and pinned dependencies unchanged."
+    },
+    {
+      "gate": "core-history",
+      "basis": "R5 plus R6 corrected memory test",
+      "runs": [
+        46602532757,
+        46605221048
+      ],
+      "receipts": [
+        "r5-core-history-results.json",
+        "r6-core-memory.json"
+      ],
+      "scopeProofs": [
+        "execution-support",
+        "native-boundary",
+        "schema",
+        "core-producers-and-unchanged-tests",
+        "core-memory-corrected-test"
+      ],
+      "qualification": "Preserve the R5 31 PASS/234-assertion suite as its original source-bound result. R6 separately qualifies the corrected memory helper with 4 PASS/36 assertions; do not sum these as a new 35-test final-candidate run.",
+      "reuse": "Core production bytes and seven other named test files are unchanged from R5. The one changed memory test has its own R6 executed proof; its bytes remain unchanged in R7/R8 scope."
+    },
+    {
+      "gate": "change-intent unit",
+      "basis": "R6",
+      "runId": 46605225417,
+      "snapshot": "22b45d4493a7ee7a12c103b4e1590030d0ff478c",
+      "scopeProofs": [
+        "schema",
+        "intent-consumer-unit"
+      ],
+      "qualification": "5 PASS/24 assertions, source db946; the exact consumer unit and test remain unchanged.",
+      "reuse": "The select accessibility fix is in impact-workspace.tsx, outside these files. This reuse does not stand in for visual/E2E proof of the caller."
+    },
+    {
+      "gate": "Client generation and structural conformance",
+      "basis": "R7",
+      "runs": [
+        46607100219,
+        46607104277
+      ],
+      "receipts": [
+        "r7-client-generated.json",
+        "r7-client-conformance.json",
+        "r7-client-results.json"
+      ],
+      "qualification": "Generation 1 PASS/63 assertions; independent structural conformance 1 PASS/2 Bun assertions wrapping the TypeScript proof.",
+      "reuse": "Entire Client/Protocol/Schema trees, generation harness, lock and support paths remain byte-identical from R7 to the current R8 worktree. R5/R6 generation success does not erase R6 conformance FAIL; prefer the two R7 receipts."
+    }
+  ],
+  "httpReuseBoundary": {
+    "basis": "R5",
+    "runId": 46602721511,
+    "receipt": "r5-server-workspace-results.json",
+    "scopeProof": "http-handler-and-test",
+    "qualification": "11 real HTTP scenarios PASS. The impact case covers host-derived construction and empty-revision refusal, not a positive delivered-history HTTP scenario.",
+    "dependencyException": "Protocol is not byte-identical to R5: R7 hoists the same Location.response(AtlasImpactResult) expression to AtlasWorkspaceImpactResponse and the endpoint refers to it. Do not describe the entire HTTP dependency closure as unchanged.",
+    "supportingEvidence": [
+      "R7 official Client generation reproduces the same generated outputs.",
+      "R7 independent conformance proves the public response retains the exact intended structural type.",
+      "R7 combined types explicitly passed the complete Server and Client packages."
+    ],
+    "reuseStatement": "Retain R5 as a scoped behavioral contribution for unchanged handlers, with the explicit Protocol exception and R7 binding evidence. Do not relabel it as a new R8 HTTP execution. The isolated R8 aria-label change does not require another HTTP lane."
+  },
+  "repeatOnFinalR8": [
+    {
+      "gate": "types",
+      "package": "app",
+      "entry": "packages/app-shell/test-browser/lean-types.test.ts",
+      "prior": {
+        "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "runId": 46607109461,
+        "receipt": "r7-types-results.json",
+        "passed": 3,
+        "durationSeconds": 149.32
+      },
+      "reason": "Markup changed after the R7 PASS. Re-run the existing three-program lane on final R8: app with all Lean browser files; explicit package checks for Schema/Core/Client/Server/app-shell/session-ui/ui; app E2E types. Do not convert the R7 PASS into a final-source result."
+    },
+    {
+      "gate": "production visual capture",
+      "package": "app",
+      "entry": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+      "config": "e2e/playwright.production.config.ts",
+      "reason": "The actual failure is accessible-name lookup on the filter. Keep the existing exact selector and downstream historical assertions; verify all required variants and inspect the resulting screenshots. R5 1 PASS + 6 timeouts remains failure evidence, not visual acceptance."
+    },
+    {
+      "gate": "fixed budgets",
+      "package": "app",
+      "entry": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+      "config": "e2e/playwright.production.config.ts",
+      "reason": "Final runtime markup and the copied source bytes change. Collect all 100 samples (20/40/40); independently recalculate nearest-rank p95 against 2000/100/500 ms, frame/thread/clip/ready arithmetic, source hashes and observed hardware. Keep corpus selector and limits fixed."
+    }
+  ],
+  "notRequiredSolelyForThisDelta": [
+    "No repeat native/runtime producer or boundary generation lane for one app-only aria-label.",
+    "No new Schema, Client generation, Core memory or change-intent unit run when their stated inputs remain exactly identical.",
+    "No whole-package expansion or invented universal accessibility/performance gate. Repository guards remain the coordinator’s existing final-candidate obligation."
+  ],
+  "acceptanceLanguage": {
+    "technicalFourLayers": "After final R8 types, visual and budgets pass and the scope equality is verified, describe the four-layer implementation as technically qualified for the declared source/coverage using final-candidate runs plus explicitly scoped source-bound reused evidence.",
+    "ownVersusMemory": "Preserve the real SQLite Own admission versus controlled memory delivery receipt distinction, and never equate delivered with model execution.",
+    "wholeCheckout": "Separate INCOMPLETE result: R4 source 68db7c6/snapshot d263, cancelled, unknown cause, 404 logs, no artifacts/samples/C01–C06/C05 recovered. No whole-checkout performance verdict or inferred success.",
+    "uxFind": "Separate human formative protocol, still unperformed in the supplied evidence. No fabricated participants or conversion of automated checks into human completion.",
+    "campaignAcceptance": "NOT_GRANTED by this review. §19 campaign completion and any technical scoped acceptance must remain separately worded; BASE and thresholds are unchanged."
+  },
+  "inputs": [
+    {
+      "path": "r5-native-quality.json",
+      "sha256": "9d985668f722687b42ce9a56434ad019b4e80d731d853ccd8243f01bd5e25ff3"
+    },
+    {
+      "path": "r5-core-history-results.json",
+      "sha256": "de83ee8eb3b615304378c3ece861675eae213a2c1d9e6cc3a95f81c7d84d0e0e"
+    },
+    {
+      "path": "r5-schema-read-results.json",
+      "sha256": "731ff793fa305483229f937a1ac0654773628cf27205485925d8998ee13bd292"
+    },
+    {
+      "path": "r5-server-workspace-results.json",
+      "sha256": "1e9399bd7677cdf5bd1c01ee3ce79d9b4f4e9f6c72de11d3bb0fdb90aa11385b"
+    },
+    {
+      "path": "r6-core-memory.json",
+      "sha256": "578f4f98b77a17f6299e695cb05e4b772090803ddabf5333c422ab0fb8c7694c"
+    },
+    {
+      "path": "r7-client-generated.json",
+      "sha256": "d2b046ad050a7df5561c39f1b29e36c5fed4a42a5ff8729ae760546e55add3fb"
+    },
+    {
+      "path": "r7-client-conformance.json",
+      "sha256": "fc04a30c002d85c8b36faee098e151dedfddcfa0486813ce70db37b8414d4e29"
+    },
+    {
+      "path": "r7-types-results.json",
+      "sha256": "1cdb7528a9826ffd881b15c77d3e9c2e5d12899cd6d180bc4f0e78592d9606c2"
+    },
+    {
+      "path": "r5-historical-impact-contract-review.json",
+      "sha256": "3d42d7e7ab3efff5e8c7d0fd0e53833a827b7f5d205a37adb5fdebbb8f81183f"
+    }
+  ],
+  "actions": {
+    "repositoryReadOnly": true,
+    "localTests": false,
+    "newDispatch": false,
+    "outputOnly": "r8-qualification-scope-review.json"
+  }
+}

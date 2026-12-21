@@ -691,6 +691,58 @@ describe("OpenAI Responses route", () => {
     }),
   )
 
+  it.effect("keeps explicit cache writes and reconciles only top-level Luna attribution", () =>
+    Effect.gen(function* () {
+      const counts = (input_tokens: number, output_tokens: number, cached_tokens = 0, cache_write_tokens = 0) =>
+        ({ input_tokens, output_tokens, cached_tokens, cache_write_tokens })
+      const attribution = {
+        items: {
+          msg_private: { ...counts(6, 0, 2), content: [counts(6, 0, 2)] },
+          msg_second: counts(1, 1),
+          rs_private: counts(0, 2),
+          fc_private: counts(2, 1),
+          future_private: counts(1, 0),
+        },
+        request_fields: { tools: counts(3, 0, 0, 1), instructions: counts(2, 0) },
+      }
+      const body = sseEvents({ type: "response.completed", response: { usage: {
+        input_tokens: 16, output_tokens: 4, total_tokens: 20, attribution,
+        input_tokens_details: { cached_tokens: 2, cache_write_tokens: 1 },
+        output_tokens_details: { reasoning_tokens: 2 },
+      } } })
+      const { usage } = yield* LLMClient.generate(request).pipe(Effect.provide(fixedResponse(body)))
+      expect(usage).toMatchObject({ nonCachedInputTokens: 13, cacheReadInputTokens: 2,
+        cacheWriteInputTokens: 1, totalTokens: 20, reasoningTokens: 2 })
+      expect(usage?.visibleOutputTokens).toBe(2)
+      expect(usage?.attribution).toEqual([
+        { component: "messages", input: 7, output: 1, cacheRead: 2, cacheWrite: 0 },
+        { component: "reasoning", input: 0, output: 2, cacheRead: 0, cacheWrite: 0 },
+        { component: "functionItems", input: 2, output: 1, cacheRead: 0, cacheWrite: 0 },
+        { component: "other", input: 1, output: 0, cacheRead: 0, cacheWrite: 0 },
+        { component: "tools", input: 3, output: 0, cacheRead: 0, cacheWrite: 1 },
+        { component: "instructions", input: 2, output: 0, cacheRead: 0, cacheWrite: 0 },
+        { component: "unattributed", input: 1, output: 0, cacheRead: 0, cacheWrite: 0 },
+      ])
+      expect(usage?.providerMetadata?.openai).not.toHaveProperty("attribution")
+    }),
+  )
+
+  it.effect("keeps explicit zero and discards invalid detail without losing a valid response", () =>
+    Effect.gen(function* () {
+      for (const item of [null, {}, { input_tokens: 11, output_tokens: 0, cached_tokens: 0, cache_write_tokens: 0 },
+        { input_tokens: 0, output_tokens: 1, cached_tokens: 1, cache_write_tokens: 0 }]) {
+        const body = sseEvents({ type: "response.completed", response: { usage: {
+          input_tokens: 10, output_tokens: 2, input_tokens_details: { cached_tokens: 0, cache_write_tokens: 0 },
+          attribution: { items: { msg_private: item } },
+        } } })
+        const { usage } = yield* LLMClient.generate(request).pipe(Effect.provide(fixedResponse(body)))
+        expect(usage?.cacheWriteInputTokens).toBe(0)
+        expect(usage?.totalTokens).toBe(12)
+        expect(usage?.attribution).toBeUndefined()
+      }
+    }),
+  )
+
   it.effect("parses text and usage stream fixtures", () =>
     Effect.gen(function* () {
       const body = sseEvents(
@@ -1339,7 +1391,11 @@ describe("OpenAI Responses route", () => {
       // sometimes-generic provider message. The bare message alone meant
       // production errors like rate limits were indistinguishable from
       // unrelated stream failures.
-      expect(response.events).toEqual([{ type: "provider-error", message: "rate_limit_exceeded: Slow down" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "rate_limit_exceeded: Slow down",
+        providerMetadata: { openai: { code: "rate_limit_exceeded", httpStatus: 200 } },
+      }])
     }),
   )
 
@@ -1349,7 +1405,11 @@ describe("OpenAI Responses route", () => {
         Effect.provide(fixedResponse(sseEvents({ type: "error", code: "internal_error" }))),
       )
 
-      expect(response.events).toEqual([{ type: "provider-error", message: "internal_error" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "internal_error",
+        providerMetadata: { openai: { code: "internal_error", httpStatus: 200 } },
+      }])
     }),
   )
 
@@ -1359,7 +1419,11 @@ describe("OpenAI Responses route", () => {
         Effect.provide(fixedResponse(sseEvents({ type: "error", code: "internal_error", message: "" }))),
       )
 
-      expect(response.events).toEqual([{ type: "provider-error", message: "internal_error" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "internal_error",
+        providerMetadata: { openai: { code: "internal_error", httpStatus: 200 } },
+      }])
     }),
   )
 
@@ -1383,7 +1447,11 @@ describe("OpenAI Responses route", () => {
         ),
       )
 
-      expect(response.events).toEqual([{ type: "provider-error", message: "server_error: Upstream model unavailable" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "server_error: Upstream model unavailable",
+        providerMetadata: { openai: { code: "server_error", httpStatus: 200 } },
+      }])
     }),
   )
 
@@ -1400,7 +1468,11 @@ describe("OpenAI Responses route", () => {
         ),
       )
 
-      expect(response.events).toEqual([{ type: "provider-error", message: "invalid_prompt" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "invalid_prompt",
+        providerMetadata: { openai: { code: "invalid_prompt", httpStatus: 200 } },
+      }])
     }),
   )
 
@@ -1427,8 +1499,104 @@ describe("OpenAI Responses route", () => {
           type: "provider-error",
           message: "context_length_exceeded: prompt too long",
           classification: "context-overflow",
+          providerMetadata: { openai: { code: "context_length_exceeded", httpStatus: 200 } },
         },
       ])
+    }),
+  )
+
+  it.effect("preserves plan stream diagnostics and correlates the HTTP request without exposing credentials", () =>
+    Effect.gen(function* () {
+      const plan = OpenAIResponses.chatGPTRoute
+        .with({ auth: Auth.bearer("synthetic-credential-123") })
+        .model({ id: "gpt-5.6-luna" })
+      const response = yield* LLMClient.generate(LLM.request({ model: plan, prompt: "Hello" })).pipe(
+        Effect.provide(fixedResponse(sseEvents({
+          type: "error",
+          error: {
+            code: "invalid_request_error",
+            message: "Unsupported tool\nsynthetic-credential-123",
+            param: "tools[0].name",
+            request_id: "ignored",
+            debug: "private payload",
+          },
+        }), { headers: { "content-type": "text/event-stream", "x-request-id": "req_123" } })),
+      )
+      expect(response.finishReason).toBe("error")
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "invalid_request_error: Unsupported tool <redacted> [param=tools[0].name, request_id=req_123, http=200]",
+        providerMetadata: { openai: {
+          httpStatus: 200, requestId: "req_123", code: "invalid_request_error", param: "tools[0].name",
+        } },
+      }])
+    }),
+  )
+
+  it.effect("keeps precedence per field while accepting nulls and malformed siblings", () =>
+    Effect.gen(function* () {
+      const response = yield* LLMClient.generate(request).pipe(Effect.provide(fixedResponse(sseEvents({
+        type: "error",
+        code: "context_length_exceeded",
+        message: null,
+        param: {},
+        response: { error: { code: "other", message: "Too long", param: null } },
+        error: { code: "bad", message: "ignored", param: "input", request_id: "req_nested" },
+      }))))
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        classification: "context-overflow",
+        message: "context_length_exceeded: Too long [param=input, request_id=req_nested, http=200]",
+        providerMetadata: { openai: {
+          httpStatus: 200, code: "context_length_exceeded", param: "input", requestId: "req_nested",
+        } },
+      }])
+    }),
+  )
+
+  it.effect("handles nested code-only errors, parameter-only frames and non-object payloads", () =>
+    Effect.gen(function* () {
+      for (const [frame, expected] of [
+        [{ error: { code: "context_length_exceeded", message: [] } }, "context_length_exceeded"],
+        [{ error: "Unavailable" }, "Unavailable"],
+        [{ error: { message: "Bearer fake-secret" } }, "<redacted>"],
+        [{ error: null, param: "tools" }, "OpenAI Responses stream error [param=tools]"],
+        [{ error: { code: {}, message: ["private"] } }, "OpenAI Responses stream error"],
+      ] as const) {
+        const response = yield* LLMClient.generate(request).pipe(
+          Effect.provide(fixedResponse(sseEvents({ type: "error", ...frame }))),
+        )
+        expect(response.events).toHaveLength(1)
+        expect(response.events[0]).toMatchObject({ type: "provider-error", message: expected })
+        if (expected === "context_length_exceeded")
+          expect(response.events[0]).toMatchObject({ classification: "context-overflow" })
+      }
+    }),
+  )
+
+  it.effect("keeps concurrent response headers isolated on the same route", () =>
+    Effect.gen(function* () {
+      // Share one HTTP client. Independent fixed-response layers can reuse the
+      // first memoized executor and never put two distinct IDs on the wire.
+      const seen = new Set<string>()
+      const results = yield* Effect.all(
+        ["req_A", "req_B"].map((id) => LLMClient.generate(LLM.request({ model, prompt: id }))),
+        { concurrency: "unbounded" },
+      ).pipe(Effect.provide(dynamicResponse((input) => Effect.sync(() => {
+        const id = input.text.includes("req_A") ? "req_A" : input.text.includes("req_B") ? "req_B" : "unexpected"
+        seen.add(id)
+        return input.respond(sseEvents({ type: "error", error: { code: "unavailable" } }), {
+          headers: { "request-id": id, "content-type": "text/event-stream" },
+        })
+      }))))
+      expect(seen).toEqual(new Set(["req_A", "req_B"]))
+      for (const [index, id] of ["req_A", "req_B"].entries()) {
+        expect(results[index]!.events).toEqual([{
+          type: "provider-error",
+          message: `unavailable [request_id=${id}, http=200]`,
+          providerMetadata: { openai: { httpStatus: 200, requestId: id, code: "unavailable" } },
+        }])
+      }
     }),
   )
 
@@ -1438,7 +1606,11 @@ describe("OpenAI Responses route", () => {
         Effect.provide(fixedResponse(sseEvents({ type: "error" }))),
       )
 
-      expect(response.events).toEqual([{ type: "provider-error", message: "OpenAI Responses stream error" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "OpenAI Responses stream error",
+        providerMetadata: { openai: { httpStatus: 200 } },
+      }])
     }),
   )
 
@@ -1448,7 +1620,11 @@ describe("OpenAI Responses route", () => {
         Effect.provide(fixedResponse(sseEvents({ type: "response.failed", response: { id: "resp_failed_3" } }))),
       )
 
-      expect(response.events).toEqual([{ type: "provider-error", message: "OpenAI Responses response failed" }])
+      expect(response.events).toEqual([{
+        type: "provider-error",
+        message: "OpenAI Responses response failed",
+        providerMetadata: { openai: { httpStatus: 200 } },
+      }])
     }),
   )
 

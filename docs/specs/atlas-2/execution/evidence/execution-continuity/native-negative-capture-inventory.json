@@ -1,0 +1,32 @@
+[
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+    "bytes": 372216,
+    "sha256": "22663857e93343ce5eea5d8a263b7036cf5d67aff796491cf6dbabf5853921be",
+    "source": "workflow-artifact member",
+    "declaredSha256": "22663857e93343ce5eea5d8a263b7036cf5d67aff796491cf6dbabf5853921be",
+    "digestMatched": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=7556560669807457f2dd2e6b625c402d94189f0983c4e80cfe01c0bb99073d70&preparationOpen=1",
+    "geometryChecks": "NOT_COLLECTED",
+    "visualInspection": "NOT_PERFORMED_BY_ANALYZER"
+  },
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+    "bytes": 372558,
+    "sha256": "a2468fbf271640bb1031106f8a76282d83a63fa3aa5899c04d4f44d5e3f9ce4a",
+    "source": "workflow-artifact member",
+    "declaredSha256": "a2468fbf271640bb1031106f8a76282d83a63fa3aa5899c04d4f44d5e3f9ce4a",
+    "digestMatched": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=7556560669807457f2dd2e6b625c402d94189f0983c4e80cfe01c0bb99073d70&preparationOpen=1&hostOperation=0075db8f-a02d-4ade-b37b-e90354aa62ea",
+    "geometryChecks": "NOT_COLLECTED",
+    "visualInspection": "NOT_PERFORMED_BY_ANALYZER"
+  }
+]

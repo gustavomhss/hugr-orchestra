@@ -9,7 +9,7 @@ not-when: "Server handlers or request validation wired into routes: Orval writes
 
 ## Applicability
 
-The packet assigns a TypeScript client, Zod schemas or mocks generated from a local OpenAPI description, names the output paths as part of the write paths, and supplies the project's Orval config (`orval.config.ts`, `.js` or `.mjs`) or the values for a new one. The engine is Orval `8.39.0` on the toolkit's own Node.js, provided by the host and run only as `"$BACKEND_TOOLKIT_BIN/orval"`.
+The packet assigns a TypeScript client, Zod schemas or mocks generated from a local OpenAPI description, names the output paths as part of the write paths, and supplies the project's Orval config (`orval.config.ts`, `.js` or `.mjs`) or the values for a new one. The toolkit pins `8.39.0+orchestra.cross-spawn.1`, based on the Orval npm package `8.39.0`. It runs on the toolkit's host-provided Node.js runtime only as `"$BACKEND_TOOLKIT_BIN/orval"`.
 
 Source: adapted from Orval's official skill (MIT), <https://github.com/orval-labs/orval/tree/master/skills/orval>, and <https://orval.dev/llms.txt>.
 

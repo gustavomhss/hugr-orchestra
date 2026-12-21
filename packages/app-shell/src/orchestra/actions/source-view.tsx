@@ -84,7 +84,7 @@ export function SourceView(props: ViewProps) {
         <Show when={historical()}><span class="mx-badge">{props.t("orchestra.actions.sourceImmutable")}</span></Show>
         <Show when={permission() !== "orchestra.actions.unknown"}><span class="source-access">{props.t("orchestra.actions.access")}: {props.t(permission())}</span></Show></span>
       <div>
-        <Show when={!historical()} fallback={<Show when={originalSource()?.ref}>{(ref) => <span class="mx-badge"><bdi dir="ltr">{ref().slice(0, 7)}</bdi></span>}</Show>}>
+        <Show when={!historical()} fallback={<Show when={originalSource()?.ref}>{(ref) => <span class="mx-badge"><bdi dir="ltr" title={ref()}>{ref().slice(0, 7)}</bdi></span>}</Show>}>
           <form onSubmit={selectRef}><label><span>{props.t("orchestra.actions.ref")}</span>
             <input dir="ltr" value={view.ref} maxlength={2048}
               disabled={state.submitting} onInput={(event) => setView("ref", event.currentTarget.value)} /></label>
@@ -99,7 +99,7 @@ export function SourceView(props: ViewProps) {
           onClick={() => setView("discard", true)}>{props.t("orchestra.actions.discardSource")}</button></Show>
       </div>
     </div>
-    <Show when={view.discard && dirty()}><div class="provider-note" role="group" aria-label={props.t("orchestra.actions.confirmDiscardSource")}>
+    <Show when={view.discard && dirty()}><div class="provider-note source-discard-confirm" role="group" aria-label={props.t("orchestra.actions.confirmDiscardSource")}>
       <p>{props.t("orchestra.actions.confirmDiscardSource")}</p>
       <button type="button" class="mx-btn" onClick={() => setView("discard", false)}>{props.t("orchestra.actions.cancel")}</button>
       <button type="button" class="mx-btn danger" disabled={discardBlocked()} onClick={() => {
@@ -115,7 +115,7 @@ export function SourceView(props: ViewProps) {
           dir="ltr" readOnly={!editable() || view.discard} value={immutableSource(state, originalSource() ?? state.draftBase) ? originalSource()?.text ?? "" : state.draft}
           onInput={(event) => { if (editable() && !view.discard) props.model.editSource(event.currentTarget.value) }} />
         <div class="source-footer">
-          <Show when={dirty()}><p>{props.t("orchestra.actions.sourceProposed")}</p></Show>
+          <Show when={dirty()}><p class="source-draft-status" role="status">{props.t("orchestra.actions.sourceProposed")}</p></Show>
           <Show when={originalSource()}><p>{props.t("orchestra.actions.sourceSaved")}</p></Show>
           <Show when={originalSource()}>{(source) => <dl class="wf-kv">
             <dt>{props.t("orchestra.actions.path")}</dt><dd><bdi dir="ltr">{source().path}</bdi></dd>

@@ -1,0 +1,1 @@
+const process=require('node:process');const deno=globalThis.Deno;console.log(JSON.stringify({name:deno?'deno':process.versions.bun?'bun':'node',os:process.platform,cpu:process.arch,version:deno?deno.version.deno:process.versions.bun||process.versions.node,execPath:deno?deno.execPath():process.execPath}));

@@ -5,8 +5,45 @@ import type { FileHandle } from "node:fs/promises"
 import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { runStartupCommand } from "./background-cli"
-import { createStartupFence, prioritizeOwnedStartup } from "./desktop-startup"
+import { pathToFileURL } from "node:url"
+import { recoveryHomes, runStartupCommand } from "./background-cli"
+import { createMacLaunchHandoff, createShutdownRequest, createStartupFence, hasActivityCustody, mainOutputDirectory, prioritizeOwnedStartup } from "./desktop-startup"
+
+test("Desktop owner recovery preserves the CLI default before the login shell inherits userData", () => {
+  expect(recoveryHomes(undefined, "/profile")).toEqual([undefined, "/profile"])
+  expect(recoveryHomes(undefined, undefined)).toEqual([undefined])
+  expect(recoveryHomes("/explicit", "/explicit")).toEqual(["/explicit"])
+  expect(recoveryHomes("/explicit", undefined)).toEqual(["/explicit"])
+})
+
+test("custody startup consumes either inherited key even when its value is empty", () => {
+  expect(hasActivityCustody({})).toBe(false)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: "" })).toBe(true)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_FD: "" })).toBe(true)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: "/tmp/custody" })).toBe(true)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_FD: "3" })).toBe(true)
+})
+
+test("split and direct main bundles locate the same development resources", () => {
+  const root = join(tmpdir(), "Desktop launch", "out", "main")
+  for (const file of ["index.js", "background-cli.js", "chunks/desktop-main-123.js", "chunks/server-123.js"])
+    expect(mainOutputDirectory(pathToFileURL(join(root, file)).href)).toBe(root)
+})
+
+test("a blocked launch releases native initialization without cancelling the fenced acquisition", async () => {
+  const startup = createStartupFence()
+  const handoff = createMacLaunchHandoff(0)
+  const pending = Promise.withResolvers<string>()
+  const events: string[] = []
+  const job = startup.acquire(() => pending.promise, (value) => events.push(value), async () => { events.push("disposed") })
+  await bounded(handoff.released, "Electron never released a slow launch")
+  expect(events).toEqual([])
+  pending.resolve("adopted")
+  await job
+  handoff.release()
+  await startup.close()
+  expect(events).toEqual(["adopted"])
+})
 
 test("owned startup can finish early or give the native window a turn", async () => {
   const owned = Promise.withResolvers<void>()
@@ -49,6 +86,50 @@ async function withFiles(body: (f: {
     await rm(root, { recursive: true, force: true })
   }
 }
+
+test("fatal startup joins late resources once and upgrades a concurrent Quit to nonzero exit", () => withFiles(async (files) => {
+  const startup = createStartupFence()
+  const opening = files.hold()
+  const started = files.hold()
+  const events: string[] = []
+  const state = { done: false }
+  const request = createShutdownRequest(state, async () => {
+    events.push("cleanup")
+    await startup.close()
+  }, (code) => events.push("exit-" + code), () => events.push("unexpected-error"))
+  const job = files.watch(startup.acquire(async (signal) => {
+    const handle = await files.open()
+    signal.addEventListener("abort", () => { void request(1) }, { once: true })
+    started.resolve()
+    await opening.promise
+    return handle
+  }, () => events.push("adopted"), async (handle) => {
+    await handle.close()
+    events.push("released")
+  }))
+  const rejected = job.catch((error: unknown) => error)
+  await bounded(started.promise, "Acquisition did not open")
+  const quitting = request(0)
+  expect(request(1)).toBe(quitting)
+  expect(request(0)).toBe(quitting)
+  expect(events).toEqual(["cleanup"])
+  expect(state.done).toBe(false)
+  opening.resolve()
+  await bounded(quitting, "Shutdown did not join a late resource")
+  expect(await rejected).toBeInstanceOf(Error)
+  expect(state.done).toBe(true)
+  expect(events).toEqual(["cleanup", "released", "exit-1"])
+}))
+
+test("fatal startup still exits nonzero after reporting cleanup failure", async () => {
+  const failure = new Error("cleanup failure")
+  const events: unknown[] = []
+  const request = createShutdownRequest({ done: false }, async () => { throw failure },
+    (code) => events.push(code), (error) => events.push(error))
+  await request(1)
+  await request(0)
+  expect(events).toEqual([failure, 1])
+})
 
 async function bounded<A>(job: Promise<A>, label: string, timeoutMs = 1500) {
   const expired = Promise.withResolvers<never>()

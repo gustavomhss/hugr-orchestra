@@ -69,21 +69,21 @@ export function TabPreviewPopover(props: {
         >
           <div data-slot="header">
             <Show when={props.data.projectName}>
-              <span data-slot="project">{props.data.projectName}</span>
+              <span data-slot="project" dir="auto">{props.data.projectName}</span>
             </Show>
             <Show when={props.data.title}>
-              <span data-slot="title">{props.data.title}</span>
+              <span data-slot="title" dir="auto">{props.data.title}</span>
             </Show>
           </div>
 
           <Show when={props.data.path}>
             <div data-slot="row">
-              <span data-slot="detail">{props.data.path}</span>
+              <span data-slot="detail" dir="ltr">{props.data.path}</span>
             </div>
           </Show>
 
           <Show when={props.data.serverName}>
-            <div data-slot="server">{props.data.serverName}</div>
+            <div data-slot="server" dir="auto">{props.data.serverName}</div>
           </Show>
         </Kobalte.Content>
       </Kobalte.Portal>

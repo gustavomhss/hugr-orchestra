@@ -60,14 +60,14 @@ export function SavedPermissionsSection() {
               when={rows().length > 0}
               fallback={<div class="mx-empty" role="status">{language.t("orchestra.settings.savedPermissions.empty")}</div>}
             >
-              <div class="perm-table">
+              <div class="perm-table" aria-busy={removing() !== undefined || saved.loading}>
                 <For each={rows()}>
                   {(row) => (
                     <div class="perm-tool" data-saved-permission={row.id}>
                       <div>
                         <div class="tname">{toolName(row.action)}</div>
                         <div class="tdesc">
-                          <code class="break-all">{row.resource}</code>
+                          <code dir="ltr" class="saved-permission-resource" title={row.resource}>{row.resource}</code>
                         </div>
                       </div>
                       <button
@@ -77,7 +77,8 @@ export function SavedPermissionsSection() {
                           tool: toolName(row.action),
                           resource: row.resource,
                         })}
-                        disabled={removing() === row.id}
+                        aria-busy={removing() === row.id}
+                        disabled={removing() !== undefined}
                         onClick={() => remove(row.id)}
                       >
                         {language.t("orchestra.settings.savedPermissions.remove")}

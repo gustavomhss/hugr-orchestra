@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-bound Linux qualification",
+  "round": "R11",
+  "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "sourceTree": "182c8a7849932b72cfdc9e8eed8a0de2442bfef1",
+  "status": "TYPES_PASS_WHOLE_CHECKOUT_INCOMPLETE",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "lanes": {
+    "e2e-types": {
+      "evidence": "r11-e2e-types-results.json",
+      "runId": 46677987885,
+      "result": "PASS"
+    },
+    "whole-checkout": {
+      "evidence": "r11-whole-checkout-results.json",
+      "runId": 46678755959,
+      "workflowResult": "FAILURE",
+      "qualification": "INCOMPLETE",
+      "cause": "UNKNOWN"
+    }
+  },
+  "reusedQualification": "r11-source-reuse.json",
+  "independentReview": [
+    "r11-whole-ci-independent-review.json",
+    "r11-whole-independent-log-review.json"
+  ],
+  "newObservation": "Preparation completed; indexing-start is the last observed native phase before runner shutdown/SIGTERM143. Internal Npm/process/post-index-health stage remains unknown.",
+  "maintenanceReview": {
+    "reviewer": "/root/ux_ready_review",
+    "result": "No automatic cancellation/runner-stop mechanism found in30current workflows, which match currentdevblobs, or CI maintenance scripts. Product supports explicit run.cancel but no caller was tied to this run. No attribution to quota,OOM,concurrency or a human."
+  },
+  "performanceSamplesRecovered": 0,
+  "nativePreparationReceiptRecovered": false,
+  "humanSessions": 0,
+  "nextDiagnostic": "r12-index-observability-plan.json"
+}

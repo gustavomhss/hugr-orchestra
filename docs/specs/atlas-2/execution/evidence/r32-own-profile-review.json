@@ -1,0 +1,141 @@
+{
+  "qualification": "MEASURED_HOTSPOT_STATIC_FIX_PENDING_HOSTED_VALIDATION",
+  "run": {
+    "id": 47023001124,
+    "mainJob": 143969066494,
+    "cleanupJob": 143973194582,
+    "conclusion": "success",
+    "snapshot": "03b11c772287c63a12ead4a4812274f37dadf2fa",
+    "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+    "runtimeProductSource": "913672cd103d9667a55565236fc87d37ce1f2582",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47023001124"
+  },
+  "artifact": {
+    "id": 15680666791,
+    "name": "playwright-ubuntu-24.04-1",
+    "bytes": 1410846,
+    "sha256": "07956994c82e30881a9fa92c4ddf5a22ad6f7e8dc9b6776a73027745cd1f1e0a",
+    "rawProfileBytes": 34906704,
+    "rawProfileSha256": "e36829c97fd99519ba30c375ed472ec16f21436180cd3a7b550bac739f5de0dc"
+  },
+  "http": {
+    "request": "http://127.0.0.1:43459/api/atlas/own?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+    "startedAt": "2026-12-03T03:00:01.639Z",
+    "completedAt": "2026-12-03T03:00:30.100Z",
+    "clientWallMs": 28461.252372999967,
+    "status": 200,
+    "bytes": 7322,
+    "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16",
+    "retries": 0,
+    "responseTimeoutMs": 120000,
+    "responseFile": "atlas-own-profile-response.json"
+  },
+  "cleanup": {
+    "originalStorePreserved": true,
+    "trackedSourcesPreserved": true,
+    "onlyGeneratedIndexRemoved": true,
+    "onlyNewProjectionRemoved": true,
+    "nativeExitCode": 0,
+    "signal": null,
+    "stdioCutoff": false
+  },
+  "profile": {
+    "rawStackTraceSamples": 5357,
+    "functionsTextReportSamples": 5356,
+    "intervalMicroseconds": 5000,
+    "handlerElapsedMs": 27904.936943000008,
+    "profileWindowMs": 28378.676867000002,
+    "processCpuUserMicroseconds": 31536134,
+    "processCpuSystemMicroseconds": 2157373,
+    "semantics": "inclusive statistical sample counts, not exact stage durations or isolated handler CPU"
+  },
+  "sourceLocations": {
+    "build": "modules/atlas/packages/index/src/build.ts:108-115,286-294",
+    "rollup": "modules/atlas/packages/index/src/rollup.ts:53-59,85-92",
+    "composition": "modules/atlas/packages/adapter-io/src/compose.ts:183-207,245",
+    "verifyFact": "modules/atlas/packages/adapter-io/src/verify-fact-source.ts:80-90"
+  },
+  "fix": {
+    "path": "own-hierarchy-fix.patch",
+    "patchSha256": "40a686d90027517199515ae781607b63fa9fa7df261968df6d4235da26421695",
+    "scope": "one per-build hash fold shared by fresh independent spatial and territory views",
+    "crossInvocationCache": false,
+    "hashSchemaChanged": false,
+    "runtimeValidation": "pending Linux CI",
+    "identityPinsModified": false,
+    "symbolReverseChangeIncluded": false
+  },
+  "instructions": {
+    "read": [
+      "root AGENTS.md",
+      "modules/atlas/CONVENTIONS.md",
+      ".orchestra/skills/atlas-maintenance/SKILL.md",
+      ".orchestra/skills/atlas-ownership/SKILL.md"
+    ],
+    "absent404": [
+      "modules/AGENTS.md",
+      "modules/atlas/AGENTS.md",
+      "modules/atlas/packages/AGENTS.md",
+      "modules/atlas/packages/index/AGENTS.md",
+      "modules/atlas/packages/index/src/AGENTS.md",
+      "modules/atlas/packages/index/test/AGENTS.md"
+    ]
+  },
+  "files": [
+    {
+      "path": "atlas-r32-own/native/atlas-native-preparation-receipt.json",
+      "bytes": 14714,
+      "sha256": "bfb1d1cea9fddd891cd1bb1243c1a5cbf420c830149b11f2424c2f70561507f6"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native-process-exit.json",
+      "bytes": 778,
+      "sha256": "79f3e4d2f01e4eaaedcd06616017a30cc4b9b7c5fe3daa22c571273d8fe418fb"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native-receipt.json",
+      "bytes": 14937,
+      "sha256": "f6b04dbc81d72b659b51803373fa1181a837a2668edf8e0ee3a5a71e8c208105"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native.log",
+      "bytes": 9265,
+      "sha256": "2b23cd60a34668468456e97a8561d0dc80c6fefa6393bbb79ebae7c90d385354"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-own-http-profile-receipt.json",
+      "bytes": 4500,
+      "sha256": "ed0748e00e83e2fcde893cfeba9b3ecc57f613879df6f07d2539b342de76083d"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-own-profile-response.json",
+      "bytes": 7322,
+      "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-own-profile.json",
+      "bytes": 34906704,
+      "sha256": "e36829c97fd99519ba30c375ed472ec16f21436180cd3a7b550bac739f5de0dc"
+    },
+    {
+      "path": "atlas-r32-own/native/callsite-analysis.json",
+      "bytes": 1473,
+      "sha256": "905149a8cb459daea6d451378dbd5a472356102bb977ce6ed9d9d71b008816ef"
+    },
+    {
+      "path": "atlas-r32-own/native/extraction-manifest.json",
+      "bytes": 2185,
+      "sha256": "25e13b4fde9552f9aebb7d43d7d84a5f508fb48b98daf6b79429f20e41d143e5"
+    },
+    {
+      "path": "atlas-r32-own/native/profile-analysis.json",
+      "bytes": 12345,
+      "sha256": "7d4159683942468efd823d3b22681c4b2c0458cb62c20b8245afb45baa9b04ee"
+    },
+    {
+      "path": "atlas-r32-own/native/workflow-job.log",
+      "bytes": 112567,
+      "sha256": "19a8b6900c8b0ec0343eb1b082743ebd3da61c90a6825ecf6c44149fb0706bf6"
+    }
+  ]
+}

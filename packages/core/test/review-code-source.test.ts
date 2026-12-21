@@ -91,6 +91,40 @@ it.live("captured view keeps the original commit, tree and empty dirty set after
   })
 })
 
+it.live("captured Git reads require complete bounded output and preserve exact concurrent object bytes", () => {
+  expectSpawn(import.meta.path)
+  return Effect.gen(function* () {
+    const made = yield* repo()
+    const captured = yield* commit(made.git, made.cwd, [["a.ts", source]], "complete capture")
+    const expectedTree = yield* oid(made.git, made.cwd, "HEAD^{tree}")
+    const expectedBlob = yield* oid(made.git, made.cwd, "HEAD:a.ts")
+    const processes = yield* AppProcess.Service
+    const calls: Array<{ operation: string; complete: boolean; output?: number; error?: number }> = []
+    const observed: AppProcess.Interface = {
+      ...processes,
+      run: (command, options) => {
+        if (command._tag === "StandardCommand" && command.command === "git") calls.push({
+          operation: command.args[0] ?? "", complete: options?.requireCompleteOutput === true,
+          output: options?.maxOutputBytes, error: options?.maxErrorBytes,
+        })
+        return processes.run(command, options)
+      },
+    }
+    yield* Effect.forEach(Array.from({ length: 8 }), () => Effect.gen(function* () {
+      const resolved = yield* CodeIndexShard.resolveTree(made.cwd, captured)
+      expect(resolved.tree).toBe(expectedTree)
+      const view = yield* CodeIndexShard.captured(made.cwd, captured)
+      expect(yield* CodeIndexShard.head(view)).toBe(captured)
+      const tree = yield* CodeIndexShard.tree(view, captured)
+      expect(tree.blobs.get("a.ts")).toBe(expectedBlob)
+      expect((yield* CodeIndexShard.bytes(view, tree, ["a.ts"])).get("a.ts")).toEqual(Buffer.from(source))
+    }), { concurrency: 4, discard: true }).pipe(Effect.provideService(AppProcess.Service, observed))
+    expect(calls.length).toBeGreaterThanOrEqual(40)
+    expect(new Set(calls.map((call) => call.operation))).toEqual(new Set(["rev-parse", "cat-file", "ls-tree"]))
+    expect(calls.filter((call) => !call.complete || call.output !== 16 * 1024 * 1024 || call.error !== call.output)).toEqual([])
+  })
+}, 90_000)
+
 it.live("accepts a real sha256 repository capture oid", () => {
   expectSpawn(import.meta.path)
   return Effect.gen(function* () {

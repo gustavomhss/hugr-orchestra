@@ -2,6 +2,7 @@ export * as ClaudeCodeAccountV2 from "./account"
 
 import type { AccountInfo, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { ExecutionHost } from "@orchestra/core/session/runner"
 import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { AppProcess } from "@orchestra/core/process"
 import { Cause, Clock, Duration, Effect, Exit, Layer, Scope, Semaphore } from "effect"
@@ -24,22 +25,23 @@ export const make = Effect.gen(function* () {
   const env = yield* ClaudeCodeSDK.Environment
   const processes = yield* AppProcess.Service
   const layerScope = yield* Scope.Scope
-  let cached: { status: ClaudeCodeAccount.Account; expiresAt: number } | undefined
+  let cached: { status: ClaudeCodeAccount.Account; observation: ExecutionHost.AccountObservation; expiresAt: number } | undefined
   let generation = 0
   // Start one status process at a time. When its caller cancels, the next waiter can probe after cleanup.
-  const account = Semaphore.makeUnsafe(1).withPermit(Effect.gen(function* () {
+  const snapshot = Semaphore.makeUnsafe(1).withPermit(Effect.gen(function* () {
     while (true) {
       const now = yield* Clock.currentTimeMillis
-      if (cached && now < cached.expiresAt) return cached.status
+      if (cached && now < cached.expiresAt) return cached
       const started = generation
       const observed = yield* read(sdk, env)
       const checkedAt = yield* Clock.currentTimeMillis
       // A login that completed during this read invalidated the observation.
       if (started !== generation) continue
-      // Keep the last signed-in status on a failed read and probe again on the short interval.
-      const status = observed ?? cached?.status ?? { signedIn: false }
-      cached = { status, expiresAt: checkedAt + (observed?.signedIn ? SIGNED_IN_TTL : RETRY_TTL) }
-      return status
+      // Preserve the old account route's last known sign-in, but never represent a failed read as fresh evidence.
+      const status = observed?.status ?? cached?.status ?? { signedIn: false }
+      const observation = observed?.observation ?? ExecutionHost.UNKNOWN_ACCOUNT
+      cached = { status, observation, expiresAt: checkedAt + (observed?.status.signedIn ? SIGNED_IN_TTL : RETRY_TTL) }
+      return cached
     }
   }))
   // One `claude auth login` per process: a new sign-in replaces an unfinished one.
@@ -80,7 +82,8 @@ export const make = Effect.gen(function* () {
   })
 
   return ClaudeCodeAccount.Service.of({
-    account,
+    account: snapshot.pipe(Effect.map((value) => value.status)),
+    observation: snapshot.pipe(Effect.map((value) => value.observation)),
     startLogin,
     sendCode: (code) => Effect.suspend(() => login.current?.code(code) ?? Effect.succeed(false)),
   })
@@ -127,10 +130,18 @@ function read(sdk: ClaudeCodeSDK.Interface, env: Parameters<typeof ClaudeHostOpt
       return query
     }))
     return yield* Effect.tryPromise(() => active.accountInfo()).pipe(
-      Effect.map(
-        (info): ClaudeCodeAccount.Account =>
-          authenticated(info) ? { signedIn: true, email: info.email, subscription: info.subscriptionType } : { signedIn: false },
-      ),
+      Effect.map((info) => {
+        const signedIn = authenticated(info)
+        const status: ClaudeCodeAccount.Account = signedIn
+          ? { signedIn: true, email: info.email, subscription: info.subscriptionType }
+          : { signedIn: false }
+        const observation: ExecutionHost.AccountObservation = {
+          installation: "installed",
+          authentication: signedIn ? "signed-in"
+            : info.tokenSource === "none" && info.apiKeySource === "none" ? "signed-out" : "unknown",
+        }
+        return { status, observation }
+      }),
       Effect.timeout("60 seconds"),
     )
   })).pipe(

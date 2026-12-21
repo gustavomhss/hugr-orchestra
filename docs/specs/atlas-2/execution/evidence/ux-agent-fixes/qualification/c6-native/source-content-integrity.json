@@ -1,0 +1,81 @@
+{
+  "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "count": 6,
+  "allByteEqual": true,
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "file": "atlas-section-source-0-chapter-route.tsx.txt",
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "bytes": 7484,
+      "artifactHashMatches": true,
+      "independentSource": "GitHub MCP exact snapshot",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/remote-source-files/chapter-route.tsx.txt",
+      "independentBytesMatch": true,
+      "independentSha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "independentGitBlob": "37ccf8052aa6033118eb5d6bf34d5a35f2973c07"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "file": "atlas-section-source-1-atlas.tsx.txt",
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "bytes": 13347,
+      "artifactHashMatches": true,
+      "independentSource": "GitHub MCP exact snapshot",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/remote-source-files/atlas.tsx.txt",
+      "independentBytesMatch": true,
+      "independentSha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "independentGitBlob": "20711e4e9f36fea599cd251b4e382cae13dc0584"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "file": "atlas-section-source-2-workspace.tsx.txt",
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "bytes": 35081,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c6",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "independentBytesMatch": true,
+      "independentSha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "independentGitBlob": "9e95637b4ed5b589e706e2c5afbfeddc248beaca"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "file": "atlas-section-source-3-workspace-content.tsx.txt",
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "bytes": 19831,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c6",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "independentBytesMatch": true,
+      "independentSha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "independentGitBlob": "0f7a5bd7961fc59e5b492ce20d56abaf1a40370f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "file": "atlas-section-source-4-ownership-document.tsx.txt",
+      "sha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "bytes": 16465,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c6",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "independentBytesMatch": true,
+      "independentSha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "independentGitBlob": "8c1ea0fae0819e0519b9888a97c9ff153155b38c"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "file": "atlas-section-source-5-model.ts.txt",
+      "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "bytes": 13756,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c6",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "independentBytesMatch": true,
+      "independentSha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "independentGitBlob": "ebe1e49623a96c16d213a5e0082af6ccc32835d5"
+    }
+  ],
+  "limitation": "Literal import and JSX/call observations in the selected native project. No running-build or historical-revision attestation; no backend call chain inferred."
+}

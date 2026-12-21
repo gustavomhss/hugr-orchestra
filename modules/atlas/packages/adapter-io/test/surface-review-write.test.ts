@@ -58,7 +58,8 @@ function atlasDir(): string {
 /** review-store.test.ts: stage one advisory row per key through the store's own staging commit. */
 function stage(dir: string, keys: readonly string[]): void {
   const next = keys.reduce(
-    (projection, key) => upsert(projection, { nodeKey: key, contentHash: id({ claim: key }), family: "advisory", claimNorm: key }).store,
+    (projection, key) =>
+      upsert(projection, { nodeKey: key, contentHash: id({ claim: key }), family: "advisory", claimNorm: key }).store,
     emptyStore(),
   )
   createDiskStore(join(dir, ".atlas", "cas")).commitStaging(() => ({ out: 0, next }))
@@ -72,7 +73,11 @@ function governedRepo(): string {
   mkdirSync(join(repo.repoPath, ".atlas"), { recursive: true })
   writeFileSync(
     join(repo.repoPath, ".atlas", "policy.json"),
-    JSON.stringify({ nearDup: { claimNormThreshold: 1 }, t0Heuristic: { keywords: [] }, authz: { scopes: { core: ["alice"] } } }),
+    JSON.stringify({
+      nearDup: { claimNormThreshold: 1 },
+      t0Heuristic: { keywords: [] },
+      authz: { scopes: { core: ["alice"] } },
+    }),
   )
   copyFileSync(scip.scipPath, join(repo.repoPath, ".atlas", "index.scip"))
   return repo.repoPath
@@ -106,7 +111,12 @@ function questionRepo(): string {
   )
   const store = createDiskStore(join(repo.repoPath, ".atlas", "cas"))
   const slot: PredicateSlot = "invariant"
-  const contentHash = store.put({ kind: "advisory", tier: "T2", claimNorm: "x holds", authoring: "ADVISORY" } as never) as string
+  const contentHash = store.put({
+    kind: "advisory",
+    tier: "T2",
+    claimNorm: "x holds",
+    authoring: "ADVISORY",
+  } as never) as string
   store.persistProjection(
     upsert(emptyStore(), {
       nodeKey: "k1",
@@ -170,7 +180,9 @@ describe("openSurface — the review writes", () => {
       "hold: no staged candidate has nodeKey 'nk-zz' — `atlas promote` prints each staged row's nodeKey",
     )
     expect(ok(surface.release({ nodeKey: "nk-a" })).ok).toBe(true)
-    expect(ok(surface.release({ nodeKey: "nk-a" })).rejected).toBe("release: 'nk-a' is not held — `atlas hold` holds a staged candidate")
+    expect(ok(surface.release({ nodeKey: "nk-a" })).rejected).toBe(
+      "release: 'nk-a' is not held — `atlas hold` holds a staged candidate",
+    )
     expect(readReview(dir).records.map((r) => [r.kind, r.by])).toEqual([
       ["hold", "alice"],
       ["release", "alice"],
@@ -184,6 +196,7 @@ describe("openSurface — the review writes", () => {
     const surface = openSurface(repoPath)
     const emitted = ok(surface.emit({ fact: groundedFact(repoPath, "core"), at: "cafe" })).data
     expect(emitted?.emitted).toBe(true)
+    if (!emitted?.id) throw new Error("Expected the admitted fact's content hash")
     // The governed door keys the node by its anchor and slot, not by the fact's own id.
     const key = emitted?.nodeKey ?? ""
     expect(ok(surface.propose({ nodeKey: "nk-none", toTier: "T1", reason: "r" })).rejected).toBe(
@@ -194,10 +207,29 @@ describe("openSurface — the review writes", () => {
     expect(ok(surface.propose({ nodeKey: key, toTier: "T1", reason: "again" })).rejected).toBe(
       `propose: '${key}' already has an open T1 proposal ${proposalId}`,
     )
-    const unratified = ok(surface.decide({ proposalId, verdict: "ratified", reason: "looks right" }))
+    const unchanged = readReview(repoPath).records
+    for (const verdict of ["ratified", "rejected"] as const) {
+      const stale = ok(
+        surface.decide({
+          proposalId,
+          verdict,
+          reason: "reviewed before the change",
+          token: "t1",
+          expectedHash: "a-previously-reviewed-fact",
+        }),
+      )
+      expect(stale).toMatchObject({ ok: false, rejected: "reviewed-fact-changed" })
+      expect(readReview(repoPath).records).toEqual(unchanged)
+      expect(ok(surface.review()).proposals.map((proposal) => proposal.id)).toEqual([proposalId])
+    }
+    const unratified = ok(
+      surface.decide({ proposalId, verdict: "ratified", reason: "looks right", expectedHash: emitted.id }),
+    )
     expect(unratified.ok).toBe(false)
     expect(unratified.rejected).toContain("no decision was written and the proposal stays open")
-    const ratified = ok(surface.decide({ proposalId, verdict: "ratified", reason: "looks right", token: "t1" }))
+    const ratified = ok(
+      surface.decide({ proposalId, verdict: "ratified", reason: "looks right", token: "t1", expectedHash: emitted.id }),
+    )
     expect(ratified.rejected).toBeUndefined()
     expect(ratified.ok).toBe(true)
     expect(process.env.ATLAS_RATIFY_TOKEN).toBeUndefined()
@@ -219,10 +251,22 @@ describe("openSurface — the review writes", () => {
     const surface = openSurface(repoPath)
     const tier = ok(surface.review()).interview.batch.find((q) => q.kind === "tier")
     if (tier === undefined) throw new Error("expected a tier question")
-    const drafted = ok(surface.answer({ questionId: tier.id, answer: "T1", drafted: { model: "anthropic/claude", why: "a hot invariant" } }))
-    expect([drafted.ok, drafted.guidance.next]).toEqual([true, "drafted; the question stays open until a person answers it"])
+    const drafted = ok(
+      surface.answer({
+        questionId: tier.id,
+        answer: "T1",
+        drafted: { model: "anthropic/claude", why: "a hot invariant" },
+      }),
+    )
+    expect([drafted.ok, drafted.guidance.next]).toEqual([
+      true,
+      "drafted; the question stays open until a person answers it",
+    ])
     const afterDraft = ok(surface.review())
-    expect([afterDraft.proposals, afterDraft.interview.batch.find((q) => q.id === tier.id)?.draft?.model]).toEqual([[], "anthropic/claude"])
+    expect([afterDraft.proposals, afterDraft.interview.batch.find((q) => q.id === tier.id)?.draft?.model]).toEqual([
+      [],
+      "anthropic/claude",
+    ])
     const answered = ok(surface.answer({ questionId: tier.id, answer: "T1" }))
     expect(answered.ok).toBe(true)
     const after = ok(surface.review())
@@ -247,9 +291,13 @@ describe("openSurface — the review writes", () => {
     expect(ok(surface.memoryDecide({ proposalId: first.id, verdict: "indexed" })).ok).toBe(true)
     expect(ok(surface.memoryDecide({ proposalId: second.id, verdict: "discarded" })).ok).toBe(true)
     const rules = createDurableMemory(dir).read().store
-    expect(rules.map((r) => [r.owner, (r.entry as { rule: string }).rule])).toEqual([["backend", "run go vet before the handler tests"]])
+    expect(rules.map((r) => [r.owner, (r.entry as { rule: string }).rule])).toEqual([
+      ["backend", "run go vet before the handler tests"],
+    ])
     expect(ok(surface.review()).memoryProposals).toEqual([])
-    expect(ok(surface.memoryDecide({ proposalId: "nope", verdict: "indexed" })).rejected).toBe("the memory proposal is no longer open for this decision")
+    expect(ok(surface.memoryDecide({ proposalId: "nope", verdict: "indexed" })).rejected).toBe(
+      "the memory proposal is no longer open for this decision",
+    )
   })
 
   it("declares a territory with a ratify token and no actor, with the CLI's refusals", () => {
@@ -258,7 +306,9 @@ describe("openSurface — the review writes", () => {
     delete process.env.ATLAS_RATIFY_TOKEN
     const surface = openSurface(dir)
     const api = { name: "api", owner: "backend", tier: "T1", globs: ["packages/api/**"] } as const
-    expect(ok(surface.territory({ ...api, globs: [] })).rejected).toBe("territory requires <name> and at least one <glob>")
+    expect(ok(surface.territory({ ...api, globs: [] })).rejected).toBe(
+      "territory requires <name> and at least one <glob>",
+    )
     expect(ok(surface.territory(api)).rejected).toContain("set ATLAS_RATIFY_TOKEN")
     expect(ok(surface.territory({ ...api, tier: "T0", token: "lucy" })).rejected).toBe(
       "territory: a T0 territory needs ATLAS_RATIFY_TOKEN=billy; nothing was written",

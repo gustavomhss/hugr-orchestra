@@ -10,7 +10,7 @@ import which from "which"
 import { Cause, Context, Effect, Option, Schedule } from "effect"
 import { Global } from "./global"
 import { RipgrepBinary } from "./ripgrep/binary"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 import { ToolSafetySrtReadAlias } from "./tool-safety-srt-read-alias"
 
 // The Linux shell jail is Anthropic's sandbox-runtime (`srt`, npm `@anthropic-ai/sandbox-runtime`) over bubblewrap.
@@ -200,10 +200,10 @@ const unpack = Effect.fnUntraced(function* (staging: string, artifact: Artifact)
   const separator = artifact.integrity.indexOf("-")
   const algorithm = artifact.integrity.slice(0, separator)
   if (!["sha256", "sha512"].includes(algorithm))
-    return yield* new ToolSafety.Denied({ reason: `sandbox-runtime-integrity-unsupported: ${artifact.url}` })
+    return yield* new ToolSafetyContract.Denied({ reason: `sandbox-runtime-integrity-unsupported: ${artifact.url}` })
   // Nothing from the archive is written to disk before its digest matches the pinned one.
   if (createHash(algorithm).update(bytes).digest("base64") !== artifact.integrity.slice(separator + 1))
-    return yield* new ToolSafety.Denied({ reason: `sandbox-runtime-integrity-mismatch: ${artifact.url}` })
+    return yield* new ToolSafetyContract.Denied({ reason: `sandbox-runtime-integrity-mismatch: ${artifact.url}` })
   const directory = yield* step("sandbox-runtime-staging", () => mkdtemp(path.join(staging, ".unpack-")))
   yield* step("sandbox-runtime-staging", () => writeFile(path.join(directory, "archive.tgz"), bytes))
   yield* step(`sandbox-runtime-extract: ${artifact.url}`, () => promisify(execFile)("tar", ["-xzf", "archive.tgz"], { cwd: directory }))
@@ -218,4 +218,4 @@ const installed = (directory: string) =>
   Effect.promise(() => access(path.join(directory, ".complete")).then(() => true, () => false))
 
 const step = <A>(reason: string, run: () => Promise<A>) =>
-  Effect.tryPromise({ try: run, catch: () => new ToolSafety.Denied({ reason }) })
+  Effect.tryPromise({ try: run, catch: () => new ToolSafetyContract.Denied({ reason }) })

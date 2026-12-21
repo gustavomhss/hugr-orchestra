@@ -1,0 +1,602 @@
+{
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "recordedAt": "2026-12-02T03:32:38.601Z",
+  "lanes": {
+    "types": {
+      "lane": "types",
+      "run": {
+        "id": 46802249780,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802249780",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+        "headBranch": "ci-run-linux-atlasr25types-mx5ka56f",
+        "attempt": 1,
+        "createdAt": "2026-12-02T03:23:46Z",
+        "updatedAt": "2026-12-02T03:27:47Z"
+      },
+      "jobs": [
+        {
+          "id": 143191343448,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Assert Linux ARM64",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Assert macOS arm64",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Java for the ORT evaluator fixture",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Fetch source history for Script fixtures",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Python",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Python test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Configure git identity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rust toolchain (rust-toolchain.toml)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Omni control nonce",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Client generation qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Atlas boundary qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload configuration schema qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Lean dashboard previews (extension)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 143192881681,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "appUnit": {
+      "lane": "appUnit",
+      "run": {
+        "id": 46802258629,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802258629",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "a0e44af8fb938a4ddb74235cc208c7b6d24c4ad9",
+        "headBranch": "ci-run-linux-atlasr25unit-mx5ka8r4",
+        "attempt": 1,
+        "createdAt": "2026-12-02T03:23:51Z",
+        "updatedAt": "2026-12-02T03:26:53Z"
+      },
+      "jobs": [
+        {
+          "id": 143191372773,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Assert Linux ARM64",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Assert macOS arm64",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Java for the ORT evaluator fixture",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Fetch source history for Script fixtures",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Python",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Python test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Configure git identity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rust toolchain (rust-toolchain.toml)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Omni control nonce",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Client generation qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Atlas boundary qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload configuration schema qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Lean dashboard previews (extension)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 143192496118,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "ui": {
+      "lane": "ui",
+      "run": {
+        "id": 46802266411,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802266411",
+        "status": "completed",
+        "conclusion": "failure",
+        "headSha": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+        "headBranch": "ci-run-linux-atlasr25ui-mx5kabtw",
+        "attempt": 1,
+        "createdAt": "2026-12-02T03:23:55Z",
+        "updatedAt": "2026-12-02T03:26:31Z"
+      },
+      "jobs": [
+        {
+          "id": 143191400404,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Assert Linux ARM64",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Assert macOS arm64",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Java for the ORT evaluator fixture",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Fetch source history for Script fixtures",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Chromium",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Python",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Python test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Configure git identity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rust toolchain (rust-toolchain.toml)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Omni control nonce",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Upload Client generation qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Atlas boundary qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload configuration schema qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Lean dashboard previews (extension)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Playwright Node",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 143192363919,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

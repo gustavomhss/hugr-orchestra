@@ -128,11 +128,11 @@ function DialogSelectFileLegacy(props: { filesOnly: () => boolean; onOpenFile?: 
               <div class="w-full flex items-center justify-between rounded-md pl-1">
                 <div class="flex items-center gap-x-3 grow min-w-0">
                   <FileIcon node={{ path: item.path ?? "", type: "file" }} class="shrink-0 size-4" />
-                  <div class="flex items-center text-14-regular">
-                    <span class="text-text-weak whitespace-nowrap overflow-hidden overflow-ellipsis truncate min-w-0">
+                  <div class="flex min-w-0 flex-1 items-center text-14-regular" dir="ltr" title={item.path ?? ""}>
+                    <span class="text-text-weak truncate min-w-0 max-w-[38%]">
                       {getDirectory(item.path ?? "")}
                     </span>
-                    <span class="text-text-strong whitespace-nowrap">{getFilename(item.path ?? "")}</span>
+                    <span class="text-text-strong min-w-0 truncate">{getFilename(item.path ?? "")}</span>
                   </div>
                 </div>
               </div>
@@ -141,9 +141,9 @@ function DialogSelectFileLegacy(props: { filesOnly: () => boolean; onOpenFile?: 
             <Match when={item.type === "command"}>
               <div class="w-full flex items-center justify-between gap-4">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-14-regular text-text-strong whitespace-nowrap">{item.title}</span>
+                  <span class="text-14-regular text-text-strong min-w-0 truncate" dir="auto" title={item.title}>{item.title}</span>
                   <Show when={item.description}>
-                    <span class="text-14-regular text-text-weak truncate">{item.description}</span>
+                    <span class="text-14-regular text-text-weak min-w-0 max-w-[42%] truncate" dir="auto" title={item.description}>{item.description}</span>
                   </Show>
                 </div>
                 <Show when={item.keybind}>
@@ -158,6 +158,8 @@ function DialogSelectFileLegacy(props: { filesOnly: () => boolean; onOpenFile?: 
                   <div class="flex items-center gap-2 min-w-0">
                     <span
                       class="text-14-regular text-text-strong truncate"
+                      dir="auto"
+                      title={item.title}
                       classList={{ "opacity-70": !!item.archived }}
                     >
                       {item.title}
@@ -173,7 +175,7 @@ function DialogSelectFileLegacy(props: { filesOnly: () => boolean; onOpenFile?: 
                   </div>
                 </div>
                 <Show when={item.updated}>
-                  <span class="text-12-regular text-text-weak whitespace-nowrap ml-2">
+                  <span class="text-12-regular text-text-weak min-w-0 max-w-[35%] truncate tabular-nums ms-2">
                     {getRelativeTime(new Date(item.updated!).toISOString(), palette.language.t)}
                   </span>
                 </Show>

@@ -22,6 +22,7 @@ import {
   type ContrastResult,
   type ContrastTarget,
 } from "../utils/a11y"
+import { expectLabelInNameControls } from "../utils/a11y-label-in-name.fixture"
 import { expectSessionTitle } from "../utils/waits"
 
 test.use({ viewport: { width: 1672, height: 941 }, serviceWorkers: "block" })
@@ -769,3 +770,7 @@ const dialogText: ContrastTarget[] = [
   { name: "replay warning", selector: `${dialog} [data-slot="evidence-replay-note"]` },
   { name: "replay buttons", selector: `${dialog} [data-slot="dialog-footer"] [data-component="button-v2"]` },
 ]
+
+test("label-in-name audit accepts decorative punctuation and retains semantic failures", async ({ page }) => {
+  await expectLabelInNameControls(page)
+})

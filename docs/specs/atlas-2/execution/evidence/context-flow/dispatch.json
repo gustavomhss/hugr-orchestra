@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "targetBranch": "atlas-ux-redesign",
+  "base": "557a1e89a96f6f62232cf2e1d690380507e4783a",
+  "candidateBranch": "atlas-context-flow",
+  "pullRequest": 1869,
+  "baseline": {
+    "source": {
+      "sha": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+      "tree": "16c58937c6ed13e0979ac4763fb163364b2b645f",
+      "local": "39182544e73ed24d0320f40fd4b96f230c0cb341",
+      "base": "557a1e89a96f6f62232cf2e1d690380507e4783a"
+    },
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+        "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+        "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+        "e2e/orchestra/atlas-v2-recovery-flow.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "requestBlob": "e527858db2e62694c776d039dc33694d8098b0f5",
+    "snapshot": "58e2b53f327fc62057286c3d55669271b541413d",
+    "snapshotTree": "1e145735574200448d2928a43506a1b3f474883e",
+    "ref": "ci-run-linux-atlas-context-baseline-58e2b53f",
+    "runId": 47262031311
+  },
+  "correctedJourneys": {
+    "source": {
+      "sha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "tree": "ec034d7d076fefaf6472be2bb7c1f74ace131090",
+      "local": "b933481d5bb039b78a16224c492f0169f214f09e",
+      "parent": "ab6f87c464d0d91849a03dadc180be34ac92a077"
+    },
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+        "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+        "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+        "e2e/orchestra/atlas-v2-recovery-flow.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "requestBlob": "c95c3e6dfabd89a04f7c335f8a4ed424a378e2e2",
+    "snapshot": "2140cfdd12a419d40b5bafa6cd70146ec2c34efe",
+    "snapshotTree": "545524d2de940ddaf8abf31ea25f6e63cd92f2e7",
+    "ref": "ci-run-linux-atlas-context-journeys-2140cfdd",
+    "baselineRun": 47262031311,
+    "runId": 47262703348
+  },
+  "types": {
+    "source": {
+      "sha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "tree": "ec034d7d076fefaf6472be2bb7c1f74ace131090",
+      "local": "b933481d5bb039b78a16224c492f0169f214f09e",
+      "parent": "ab6f87c464d0d91849a03dadc180be34ac92a077"
+    },
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "requestBlob": "c4f7c9edcae9d36bf0c41ee42415a200504360d3",
+    "snapshot": "469b2c02a9b744397d5d3dd93e29d7496d0fd479",
+    "snapshotTree": "0c95175e58afad2b05fc3dcf56debf401d4e7926",
+    "ref": "ci-run-linux-atlas-context-types-469b2c02",
+    "runId": 47262446212
+  },
+  "newTestsIdenticalBetweenSources": true,
+  "snapshotsAddOnlyRequest": true,
+  "workflowModified": false,
+  "testsBuildsTypechecks": "GitHub Actions Linux only"
+}

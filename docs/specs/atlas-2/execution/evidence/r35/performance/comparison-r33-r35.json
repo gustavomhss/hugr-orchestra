@@ -1,0 +1,398 @@
+{
+  "schema": "atlas-r33-r35-descriptive-comparison-v1",
+  "qualification": "DESCRIPTIVE_ONLY_NO_CAUSAL_SPEEDUP_CLAIM",
+  "visualReview": "PENDING_INDEPENDENT_VISUAL_REVIEW",
+  "baselines": {
+    "R33": {
+      "path": "baseline-r33/performance-review.json",
+      "sha256": "9d167ee37f683b3df5ff085c2fe1a29f2ec82d2f0ff78bea19b7a5e595b1b30f",
+      "sourceRevision": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+      "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "runId": 47106624728,
+      "population": {
+        "planned": 306,
+        "attempted": 306,
+        "observed": 306,
+        "eventTimingPlanned": 204,
+        "eventTimingRecords": 204,
+        "eventTimingQualified": 204,
+        "eventTimingInconclusive": 0,
+        "bitmapReferences": 306,
+        "uniquePngs": 15
+      },
+      "corpus": {
+        "manifestId": "25b736bd89e6197415731fbdd55834c505aad3c73723e73e1a5bd8df322caa27",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "catalogObjects": 21511,
+        "catalogEdges": 70795,
+        "indexedDocuments": 8852,
+        "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+        "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selections": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ]
+      },
+      "sameCorpusAcrossOwnRepeats": true
+    },
+    "R35": {
+      "path": "review.initial.json",
+      "sha256": "6b14185b90a65db35758d2ffb9f182c44cd7d2206488a03b897e9dee223fdbca",
+      "sourceRevision": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "runId": 47133493251,
+      "population": {
+        "planned": 306,
+        "attempted": 306,
+        "observed": 306,
+        "eventTimingPlanned": 204,
+        "eventTimingRecords": 204,
+        "eventTimingQualified": 204,
+        "eventTimingInconclusive": 0,
+        "bitmapReferences": 306,
+        "uniquePngs": 11
+      },
+      "corpus": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "catalogObjects": 21693,
+        "catalogEdges": 71120,
+        "indexedDocuments": 8871,
+        "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+        "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selections": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ]
+      },
+      "sameCorpusAcrossOwnRepeats": true
+    }
+  },
+  "operations": {
+    "localSelection": {
+      "budgetP95ms": 100,
+      "metrics": {
+        "bitmapReceiptMs": {
+          "p50NearestRank": {
+            "R33": 334.80000000004657,
+            "R35": 404.5,
+            "observedDifferenceMs": 69.69999999995343
+          },
+          "p95NearestRank": {
+            "R33": 406.4000000001397,
+            "R35": 428.60000000009313,
+            "observedDifferenceMs": 22.199999999953434
+          }
+        },
+        "domObservationMs": {
+          "p50NearestRank": {
+            "R33": 163.10000000009313,
+            "R35": 183.89999999990687,
+            "observedDifferenceMs": 20.799999999813735
+          },
+          "p95NearestRank": {
+            "R33": 188.5,
+            "R35": 194.9000000001397,
+            "observedDifferenceMs": 6.400000000139698
+          }
+        },
+        "postDomReceiptMs": {
+          "p50NearestRank": {
+            "R33": 164.0,
+            "R35": 222.69999999995343,
+            "observedDifferenceMs": 58.699999999953434
+          },
+          "p95NearestRank": {
+            "R33": 227.10000000009313,
+            "R35": 237.19999999995343,
+            "observedDifferenceMs": 10.099999999860302
+          }
+        },
+        "eventTiming": {
+          "lowerMs": {
+            "R33": 92,
+            "R35": 92,
+            "observedDifferenceMs": 0
+          },
+          "upperMs": {
+            "R33": 100,
+            "R35": 100,
+            "observedDifferenceMs": 0
+          },
+          "inputDelayMs": {
+            "R33": 1.6999999999534339,
+            "R35": 1.8000000000465661,
+            "observedDifferenceMs": 0.10000000009313226
+          },
+          "processingMs": {
+            "R33": 14.20000000006985,
+            "R35": 14.599999999860302,
+            "observedDifferenceMs": 0.3999999997904524
+          },
+          "durationMs": {
+            "R33": 96,
+            "R35": 96,
+            "observedDifferenceMs": 0
+          }
+        }
+      },
+      "currentRepeatP95": [
+        {
+          "repeat": 0,
+          "bitmapP95ms": 423,
+          "domP95ms": 190.5
+        },
+        {
+          "repeat": 1,
+          "bitmapP95ms": 412.89999999990687,
+          "domP95ms": 198.0999999998603
+        },
+        {
+          "repeat": 2,
+          "bitmapP95ms": 433.5999999998603,
+          "domP95ms": 197.5
+        }
+      ]
+    },
+    "cachedScope": {
+      "budgetP95ms": 500,
+      "metrics": {
+        "bitmapReceiptMs": {
+          "p50NearestRank": {
+            "R33": 294.19999999995343,
+            "R35": 300.89999999990687,
+            "observedDifferenceMs": 6.699999999953434
+          },
+          "p95NearestRank": {
+            "R33": 384.9000000000233,
+            "R35": 402.69999999995343,
+            "observedDifferenceMs": 17.79999999993015
+          }
+        },
+        "domObservationMs": {
+          "p50NearestRank": {
+            "R33": 126.09999999997672,
+            "R35": 134,
+            "observedDifferenceMs": 7.900000000023283
+          },
+          "p95NearestRank": {
+            "R33": 144.0999999998603,
+            "R35": 156.5,
+            "observedDifferenceMs": 12.400000000139698
+          }
+        },
+        "postDomReceiptMs": {
+          "p50NearestRank": {
+            "R33": 163.60000000009313,
+            "R35": 170.5999999998603,
+            "observedDifferenceMs": 6.999999999767169
+          },
+          "p95NearestRank": {
+            "R33": 214.0999999998603,
+            "R35": 231.10000000009313,
+            "observedDifferenceMs": 17.00000000023283
+          }
+        },
+        "eventTiming": {
+          "lowerMs": {
+            "R33": 116,
+            "R35": 124,
+            "observedDifferenceMs": 8
+          },
+          "upperMs": {
+            "R33": 124,
+            "R35": 132,
+            "observedDifferenceMs": 8
+          },
+          "inputDelayMs": {
+            "R33": 1.8000000000465661,
+            "R35": 1.900000000023283,
+            "observedDifferenceMs": 0.09999999997671694
+          },
+          "processingMs": {
+            "R33": 38.5,
+            "R35": 39.40000000002328,
+            "observedDifferenceMs": 0.9000000000232831
+          },
+          "durationMs": {
+            "R33": 120,
+            "R35": 128,
+            "observedDifferenceMs": 8
+          }
+        }
+      },
+      "currentRepeatP95": [
+        {
+          "repeat": 0,
+          "bitmapP95ms": 362.0999999999767,
+          "domP95ms": 172.29999999993015
+        },
+        {
+          "repeat": 1,
+          "bitmapP95ms": 429.4000000001397,
+          "domP95ms": 158.0999999998603
+        },
+        {
+          "repeat": 2,
+          "bitmapP95ms": 385.80000000004657,
+          "domP95ms": 152.9000000001397
+        }
+      ]
+    },
+    "indexedFirstUsefulMap": {
+      "budgetP95ms": 2000,
+      "metrics": {
+        "bitmapReceiptMs": {
+          "p50NearestRank": {
+            "R33": 2669.0999999999767,
+            "R35": 2628.3000000000466,
+            "observedDifferenceMs": -40.79999999993015
+          },
+          "p95NearestRank": {
+            "R33": 3497.3000000000466,
+            "R35": 3446.4000000001397,
+            "observedDifferenceMs": -50.89999999990687
+          }
+        },
+        "domObservationMs": {
+          "p50NearestRank": {
+            "R33": 2511.29999999993,
+            "R35": 2436.5,
+            "observedDifferenceMs": -74.79999999993015
+          },
+          "p95NearestRank": {
+            "R33": 3350.4000000000233,
+            "R35": 3307.3000000000466,
+            "observedDifferenceMs": -43.09999999997672
+          }
+        },
+        "postDomReceiptMs": {
+          "p50NearestRank": {
+            "R33": 155.5,
+            "R35": 169.0,
+            "observedDifferenceMs": 13.5
+          },
+          "p95NearestRank": {
+            "R33": 207.09999999997672,
+            "R35": 280.5999999998603,
+            "observedDifferenceMs": 73.49999999988358
+          }
+        }
+      },
+      "currentRepeatP95": [
+        {
+          "repeat": 0,
+          "bitmapP95ms": 3497.1999999999534,
+          "domP95ms": 3327.1999999999534
+        },
+        {
+          "repeat": 1,
+          "bitmapP95ms": 3446.4000000001397,
+          "domP95ms": 3307.3000000000466
+        },
+        {
+          "repeat": 2,
+          "bitmapP95ms": 3443.3000000000466,
+          "domP95ms": 3304.899999999907
+        }
+      ]
+    }
+  },
+  "firstMapResources": {
+    "snapshotStartMs": {
+      "p50NearestRank": {
+        "R33": 616.3000000000466,
+        "R35": 648.6999999999534,
+        "observedDifferenceMs": 32.39999999990687
+      },
+      "p95NearestRank": {
+        "R33": 667.5999999999767,
+        "R35": 708.0999999999767,
+        "observedDifferenceMs": 40.5
+      }
+    },
+    "snapshotRequestStartMs": {
+      "p50NearestRank": {
+        "R33": 621.3000000000466,
+        "R35": 688,
+        "observedDifferenceMs": 66.69999999995343
+      },
+      "p95NearestRank": {
+        "R33": 684.3000000000466,
+        "R35": 750.5999999999767,
+        "observedDifferenceMs": 66.29999999993015
+      }
+    },
+    "snapshotTTFBms": {
+      "p50NearestRank": {
+        "R33": 1305.0,
+        "R35": 1317.6000000000931,
+        "observedDifferenceMs": 12.600000000093132
+      },
+      "p95NearestRank": {
+        "R33": 1456.8000000000466,
+        "R35": 1500.3000000000466,
+        "observedDifferenceMs": 43.5
+      }
+    },
+    "snapshotDurationMs": {
+      "p50NearestRank": {
+        "R33": 1385.4000000001397,
+        "R35": 1441.6999999999534,
+        "observedDifferenceMs": 56.299999999813735
+      },
+      "p95NearestRank": {
+        "R33": 1533.8000000000466,
+        "R35": 1676.0999999999767,
+        "observedDifferenceMs": 142.29999999993015
+      }
+    },
+    "snapshotResponseEndMs": {
+      "p50NearestRank": {
+        "R33": 1991.7000000000698,
+        "R35": 2087.899999999907,
+        "observedDifferenceMs": 96.19999999983702
+      },
+      "p95NearestRank": {
+        "R33": 2208.899999999907,
+        "R35": 2366.20000000007,
+        "observedDifferenceMs": 157.30000000016298
+      }
+    },
+    "snapshotBodyTransferMs": {
+      "p50NearestRank": {
+        "R33": 68.79999999993015,
+        "R35": 80.0,
+        "observedDifferenceMs": 11.20000000006985
+      },
+      "p95NearestRank": {
+        "R33": 90.5,
+        "R35": 110.19999999995343,
+        "observedDifferenceMs": 19.699999999953434
+      }
+    },
+    "responseEndToDomObservationMs": {
+      "p50NearestRank": {
+        "R33": 475.80000000004657,
+        "R35": 336.60000000009313,
+        "observedDifferenceMs": -139.19999999995343
+      },
+      "p95NearestRank": {
+        "R33": 1349.0,
+        "R35": 1028.0999999998603,
+        "observedDifferenceMs": -320.9000000001397
+      }
+    }
+  },
+  "limits": [
+    "Separate source revisions and freshly prepared native indexes; corpus counts, manifest and environment are not held equal.",
+    "Two native host source files changed as documented; no identical-total-harness claim.",
+    "Bitmap receipt, DOM readiness and Event Timing remain separate; no instrument overhead subtracted.",
+    "Percentile differences describe distributions, not isolated product-change effects; component percentiles are not additive.",
+    "The initial R35 audit remains immutable with 4181 checks and zero failures; this supplemental comparison does not change qualification."
+  ]
+}

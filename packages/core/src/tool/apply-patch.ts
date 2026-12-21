@@ -163,7 +163,16 @@ const layer = Layer.effectDiscard(
                       prepared.push({ ...hunk, target, before, after: "" })
                       return
                     }
-                    const update = Patch.derive(hunk.path, hunk.chunks, original)
+                    // Only a known pre-write mismatch is a normal tool rejection.
+                    // Unexpected defects must still reach session recovery.
+                    const update = yield* Effect.try({
+                      try: () => Patch.derive(hunk.path, hunk.chunks, original),
+                      catch: (cause) => cause,
+                    }).pipe(Effect.catch((cause) =>
+                      cause instanceof Patch.MatchError
+                        ? Effect.fail(new ToolFailure({ message: `apply_patch verification failed: ${cause.message}` }))
+                        : Effect.die(cause),
+                    ))
                     prepared.push({
                       ...hunk,
                       target,
@@ -172,7 +181,7 @@ const layer = Layer.effectDiscard(
                       before,
                       after: update.content,
                     })
-                  }).pipe(Effect.mapError(() => fail(hunk.path)))
+                  }).pipe(Effect.mapError((error) => error instanceof ToolFailure ? error : fail(hunk.path)))
                 }
 
                 const patchFiles = prepared.map(patchFile)

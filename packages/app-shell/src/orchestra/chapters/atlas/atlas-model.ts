@@ -70,7 +70,12 @@ export type AtlasOwnPack = {
   tokenEstimate: number
   sourceFiles: number
 }
-export type AtlasOwnSnapshot = { revision: string; units: string[]; catalog: boolean; packs: Record<string, AtlasOwnPack> }
+export type AtlasOwnSnapshot = {
+  revision: string
+  units: string[]
+  catalog: boolean
+  packs: Record<string, AtlasOwnPack>
+}
 export type AtlasProvenance = "trusted" | "tracked-provable" | "tracked-staging"
 export type AtlasStats = {
   facts: number
@@ -87,6 +92,9 @@ export type AtlasMemberId = "backend" | "jimmy" | "archie" | "maestro"
 export type AtlasMemoryRule = { rule: string; scope: string; age: number; grounding?: string; from: string }
 export type AtlasMemoryTask = {
   taskId: string
+  eventId?: string
+  attemptId?: string
+  previousSessionId?: string
   attempted: string[]
   failedWith: string[]
   stoppedAt: string
@@ -130,7 +138,13 @@ export type AtlasGate = {
   reached: boolean
 }
 export type AtlasChecks = { wouldEmit: boolean; gates: AtlasGate[] }
-export type AtlasCheckOptions = { tier?: "T0" | "T1" | "T2"; regrounds?: boolean; draft?: boolean; promote?: boolean; token?: string }
+export type AtlasCheckOptions = {
+  tier?: "T0" | "T1" | "T2"
+  regrounds?: boolean
+  draft?: boolean
+  promote?: boolean
+  token?: string
+}
 export type AtlasPromoteRow = { x: AtlasFact; nodeKey: string; settled: boolean; rejected?: string }
 export type AtlasPromoteRun = {
   read: boolean
@@ -205,11 +219,7 @@ const SLOT_GROUPS = [
     "orchestra.atlas.kit.slotGroup.property.meaning",
     ["invariant", "perf-bound", "security-property", "count"],
   ],
-  [
-    "orchestra.atlas.kit.slotGroup.guidance",
-    "orchestra.atlas.kit.slotGroup.guidance.meaning",
-    ["gotcha", "rationale"],
-  ],
+  ["orchestra.atlas.kit.slotGroup.guidance", "orchestra.atlas.kit.slotGroup.guidance.meaning", ["gotcha", "rationale"]],
   [
     "orchestra.atlas.kit.slotGroup.structure",
     "orchestra.atlas.kit.slotGroup.structure.meaning",
@@ -235,7 +245,8 @@ const SLOT_MEANING = {
 export function createAtlasModel(snapshot: AtlasSnapshot) {
   const R = snapshot
   const tokens = (text: string) => text.length
-  const state = (x: AtlasFact): AtlasFactState => (x.retired ? "retired" : x.drift && !x.regrounded ? "drifted" : "fresh")
+  const state = (x: AtlasFact): AtlasFactState =>
+    x.retired ? "retired" : x.drift && !x.regrounded ? "drifted" : "fresh"
   const isGotcha = (x: AtlasFact) => x.slot === "gotcha" || x.slot === "rationale"
   const toFact = (x: AtlasSnapshotFact, kind: AtlasFact["kind"]): AtlasFact => ({
     ...x,
@@ -338,9 +349,7 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
   const findNode = (path: string) => {
     const root = tree()
     if (!path) return root
-    return path
-      .split("/")
-      .reduce<AtlasTreeNode | undefined>((node, part) => node?.children.get(part), root)
+    return path.split("/").reduce<AtlasTreeNode | undefined>((node, part) => node?.children.get(part), root)
   }
   const under = (path: string) => (x: { file: string }) => !path || x.file === path || x.file.startsWith(`${path}/`)
 
@@ -351,7 +360,8 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
   // are not filtered out: they travel with their freshness.
   const briefing = (path: string): AtlasBriefing => {
     const here = live().filter(under(path))
-    const order = (a: AtlasFact, b: AtlasFact) => (a.tier === b.tier ? a.key.localeCompare(b.key) : a.tier.localeCompare(b.tier))
+    const order = (a: AtlasFact, b: AtlasFact) =>
+      a.tier === b.tier ? a.key.localeCompare(b.key) : a.tier.localeCompare(b.tier)
     const inv = here.filter((x) => governing(x) && !isGotcha(x)).sort(order)
     const gotchas = here.filter((x) => governing(x) && isGotcha(x)).sort(order)
     const sent: AtlasFact[] = []
@@ -423,7 +433,13 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
   const dependents = (path: string) => {
     const inside = under(path)
     const out = new Set<string>()
-    const queue = [...new Set(live().filter(inside).map((x) => x.file))]
+    const queue = [
+      ...new Set(
+        live()
+          .filter(inside)
+          .map((x) => x.file),
+      ),
+    ]
     const seen = new Set(queue)
     while (queue.length) {
       for (const u of R.dependents[queue.shift() ?? ""] ?? []) {
@@ -536,7 +552,9 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
     return [
       `<atlas-header member="${member}" rules="${rules.length}" rule-words="${rules.reduce((n, r) => n + words(r.rule), 0)}">`,
       "Awareness:",
-      ...awareness.map((f) => (f.state === "UN-SEEDED" ? `- ${f.facet}: unseeded` : `- ${f.facet} (${f.state}): ${f.text}`)),
+      ...awareness.map((f) =>
+        f.state === "UN-SEEDED" ? `- ${f.facet}: unseeded` : `- ${f.facet} (${f.state}): ${f.text}`,
+      ),
       "Orientation: none recorded",
       rules.length ? "Project rules:" : "Project rules: none recorded",
       ...rules.map((r) => `- [${r.scope}] ${r.rule}`),
@@ -577,7 +595,16 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
   }
   const reconcile = (): AtlasReconcile => {
     if (provenance() !== "trusted")
-      return { base: R.builtAt, drift: [], mechanical: [], semantic: [], regroundedCount: 0, reauthorCount: 0, exitCode: 0, blind: true }
+      return {
+        base: R.builtAt,
+        drift: [],
+        mechanical: [],
+        semantic: [],
+        regroundedCount: 0,
+        reauthorCount: 0,
+        exitCode: 0,
+        blind: true,
+      }
     const drift = facts.filter((x) => state(x) === "drifted").map((x) => ({ fact: x, class: "semantic" as const }))
     return {
       base: R.builtAt,
@@ -592,8 +619,26 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
   const why = (x: AtlasFact) => (x.drift ? { class: "semantic" as const, plan: "retire" as const } : undefined)
 
   const health = (): AtlasHealth => {
-    const configured: Record<string, [string, string]> = { ts: ["scip-typescript", "0.4.0"], py: ["scip-python", "0.6.6"] }
-    const EXT: Record<string, string> = { ts: "ts", tsx: "ts", mts: "ts", cts: "ts", js: "ts", jsx: "ts", mjs: "ts", cjs: "ts", py: "py", pyi: "py", go: "go", java: "java", rs: "rust", rb: "rb" }
+    const configured: Record<string, [string, string]> = {
+      ts: ["scip-typescript", "0.4.0"],
+      py: ["scip-python", "0.6.6"],
+    }
+    const EXT: Record<string, string> = {
+      ts: "ts",
+      tsx: "ts",
+      mts: "ts",
+      cts: "ts",
+      js: "ts",
+      jsx: "ts",
+      mjs: "ts",
+      cjs: "ts",
+      py: "py",
+      pyi: "py",
+      go: "go",
+      java: "java",
+      rs: "rust",
+      rb: "rb",
+    }
     const langs = Object.entries(R.langs).reduce<Record<string, number>>(
       (o, entry) => (EXT[entry[0]] ? { ...o, [EXT[entry[0]]]: (o[EXT[entry[0]]] ?? 0) + entry[1] } : o),
       {},
@@ -606,7 +651,12 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
         scip: R.scip,
         configured: Object.entries(langs)
           .filter((entry) => configured[entry[0]])
-          .map((entry) => ({ lang: entry[0], tool: configured[entry[0]][0], version: configured[entry[0]][1], files: entry[1] })),
+          .map((entry) => ({
+            lang: entry[0],
+            tool: configured[entry[0]][0],
+            version: configured[entry[0]][1],
+            files: entry[1],
+          })),
         holes: Object.entries(langs)
           .filter((entry) => !configured[entry[0]])
           .map((entry) => ({ lang: entry[0], files: entry[1] })),
@@ -639,7 +689,13 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
     }
   }
   const fileGraph = (unitId: string): AtlasFileGraph => {
-    const files = [...new Set(live().filter((x) => unitOf(x.file) === unitId).map((x) => x.file))]
+    const files = [
+      ...new Set(
+        live()
+          .filter((x) => unitOf(x.file) === unitId)
+          .map((x) => x.file),
+      ),
+    ]
     const inside = new Set(files)
     const edges: AtlasGraphEdge[] = []
     const outside = new Map<string, number>()
@@ -705,6 +761,6 @@ export function createAtlasModel(snapshot: AtlasSnapshot) {
     health,
     activity,
     unitGraph,
-  fileGraph,
+    fileGraph,
   }
 }

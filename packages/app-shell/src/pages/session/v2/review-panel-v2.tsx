@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, on, onCleanup, Show, type JSX } from "solid-js"
+import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, Show, type JSX } from "solid-js"
 import type { VcsFileDiff } from "@/v2-types"
 import type { SnapshotFileDiff } from "@/v2-wire"
 
@@ -182,7 +182,7 @@ export function ReviewPanelV2(props: ReviewPanelV2Props) {
             <Show
               when={currentDetail()?.state !== "failed"}
               fallback={
-                <div role="alert" data-slot="review-detail-error" class="flex flex-col gap-3 p-4 text-text-weak">
+                <div role="alert" data-slot="review-detail-error" class="flex min-w-0 flex-col gap-3 p-4 text-text-weak [overflow-wrap:anywhere]">
                   <div>{language.t("session.review.detailFailed", { file })}</div>
                   <Button onClick={loadDetail}>{language.t("common.retry")}</Button>
                 </div>
@@ -190,7 +190,7 @@ export function ReviewPanelV2(props: ReviewPanelV2Props) {
             >
               <Show
                 when={!detailSource() || currentDetail()?.state === "ready"}
-                fallback={<div class="p-4 text-text-weak">{language.t("session.review.loadingChanges")}</div>}
+                fallback={<div role="status" class="p-4 text-text-weak">{language.t("session.review.loadingChanges")}</div>}
               >
                 <Show when={activeItem()}>
                   {(diff) => (
@@ -231,6 +231,8 @@ function ReviewPanelV2Sidebar(props: {
   activeDiff: () => string | undefined
 }) {
   const language = useLanguage()
+  const resultsID = `review-file-results-${createUniqueId()}`
+  const optionID = (path: string) => `${resultsID}-option-${props.filteredFiles().indexOf(path)}`
   const [explicitHighlight, setExplicitHighlight] = createSignal<string | undefined>()
   const highlightedPath = createMemo(() => {
     if (!props.searching()) return undefined
@@ -242,7 +244,12 @@ function ReviewPanelV2Sidebar(props: {
   })
 
   const onFilterKeyDown = (event: KeyboardEvent & { currentTarget: HTMLInputElement }) => {
-    if (!props.searching()) return
+    if (event.key === "Escape" && props.searching() && !event.isComposing) {
+      event.preventDefault()
+      props.state.setFilter("")
+      return
+    }
+    if (!props.searching() || !props.diffsReady()) return
     applyFileListKeyDown(event, props.filteredFiles(), highlightedPath(), {
       onHighlight: setExplicitHighlight,
       onSelect: props.onSelectFile,
@@ -258,6 +265,9 @@ function ReviewPanelV2Sidebar(props: {
       filter={props.state.filter()}
       onFilterChange={props.state.setFilter}
       onFilterKeyDown={onFilterKeyDown}
+      filterControls={resultsID}
+      filterActiveDescendant={props.diffsReady() && highlightedPath() ? optionID(highlightedPath()!) : undefined}
+      filterExpanded={props.diffsReady() && props.searching() && props.filteredFiles().length > 0}
       width={props.state.sidebarWidth()}
       onWidthChange={props.state.resizeSidebar}
       minWidth={SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN}
@@ -266,7 +276,7 @@ function ReviewPanelV2Sidebar(props: {
       <Show
         when={props.diffsReady()}
         fallback={
-          <div class="px-2 py-2 text-12-regular text-text-weak">
+          <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
             {language.t("common.loading")}
             {language.t("common.loading.ellipsis")}
           </div>
@@ -286,9 +296,12 @@ function ReviewPanelV2Sidebar(props: {
         >
           <Show
             when={props.filteredFiles().length > 0}
-            fallback={<div class="px-2 py-2 text-12-regular text-text-weak">{language.t("palette.empty")}</div>}
+            fallback={<div role="status" class="px-2 py-2 text-12-regular text-text-weak">{language.t("palette.empty")}</div>}
           >
             <SessionFileListV2
+              id={resultsID}
+              role="listbox"
+              optionID={optionID}
               files={props.filteredFiles()}
               kinds={props.kinds()}
               active={props.activeDiff()}

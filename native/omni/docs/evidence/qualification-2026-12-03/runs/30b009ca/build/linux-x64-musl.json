@@ -1,0 +1,42 @@
+{
+  "id": "linux-x64-musl",
+  "source": {
+    "headSHA": "30b009cae572990ed495694f2a442b30eadec45e",
+    "treeHash": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTreeHash": "484eac05dd99036bcf30f7b26de493dc50624b94"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "x64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": false,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.musl-x86_64.so.1"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "checks": {},
+  "sha256": {
+    "hugr_omni.node": "b1dc856c88c976052778f5874409b52bb660de24950e625f20baa12535f0a420",
+    "hugr-omni-supervisor": "a6bc708e427d54760b8370fb5fa80fd28f3acb7a0473d6a1a60725bd3e3857c9",
+    "hugr-omni-service": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+  },
+  "deno": "N/A: Deno has no musl build"
+}

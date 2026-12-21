@@ -20,6 +20,7 @@ There is no bare `@orchestra/core` export and no wildcard: every public subpath 
 Where things live:
 
 - `src/session/` (see its `README.md`): Session storage, event projection, durable input admission, history, context epochs.
+- `src/project-copy/` (see its `README.md`): Location-owned copy workflows and worktree strategies.
 - `src/location.ts`, `src/location-services.ts`, `src/location-service-map.ts`: Location identity and scoped services.
 - `src/provider.ts`, `src/model.ts`, `src/tool/`, `src/config/`, `src/plugin/`: provider, model, tool, configuration and plugin services.
 - `src/host.ts` and `src/host/`: `Host.Contribution`, how product modules add services to the process.
@@ -58,7 +59,7 @@ Tests run on GitHub Actions from the repository root: `bun run test:ci core test
 
 ### Domains
 - `activity-monitor` — platform — `src/activity-*` — packages/core
-- `atlas` — platform — `src/atlas.ts`, `src/atlas-genesis.ts` — packages/core
+- `atlas` — platform — `src/atlas.ts`, `src/atlas-*.ts` — packages/core
 - `session` — platform — `src/session/`, `src/session.ts`, `src/session-process.ts` — packages/core
 - `agent` — platform — `src/agent/`, `src/agent.ts` — packages/core
 - `system-context` — platform — `src/system-context/` — packages/core
@@ -68,12 +69,12 @@ Tests run on GitHub Actions from the repository root: `bun run test:ci core test
 - `config` — platform — `src/config/`, `src/config.ts`, `src/behavior.ts`, `src/policy.ts`, `src/flag/`, `src/tui-config-files.ts` — packages/core
 - `permission` — platform — `src/permission/`, `src/permission.ts`, `src/question.ts` — packages/core
 - `location` — platform — `src/location.ts`, `src/location-services.ts`, `src/location-service-map.ts`, `src/location-mutation.ts` — packages/core
-- `project` — platform — `src/project/`, `src/project.ts`, `src/activity-disk.ts`, `src/activity-worktree.ts`, `src/activity-worktree-state.ts`, `src/filesystem/`, `src/filesystem.ts`, `src/fs-util.ts`, `src/file.ts`, `src/file-mutation.ts`, `src/git.ts`, `src/git-cli.ts`, `src/vcs.ts`, `src/repository.ts`, `src/repository-cache.ts`, `src/snapshot.ts`, `src/patch.ts`, `src/pull-request.ts`, `src/guardrail.ts`, `src/workspace.ts`, `src/format.ts`, `src/format/` — packages/core
+- `project` — platform — `src/project/`, `src/project.ts`, `src/project-copy.ts`, `src/project-copy/`, `src/activity-disk.ts`, `src/activity-worktree.ts`, `src/activity-worktree-state.ts`, `src/filesystem/`, `src/filesystem.ts`, `src/fs-util.ts`, `src/file.ts`, `src/file-mutation.ts`, `src/git.ts`, `src/git-cli.ts`, `src/vcs.ts`, `src/repository.ts`, `src/repository-cache.ts`, `src/snapshot.ts`, `src/patch.ts`, `src/pull-request.ts`, `src/guardrail.ts`, `src/workspace.ts`, `src/format.ts`, `src/format/` — packages/core
 - `database` — platform — `src/database/`, `src/data-migration.sql.ts` — packages/core
 - `event` — platform — `src/event/`, `src/event.ts`, `src/public-event-manifest.ts` — packages/core
 - `runtime` — platform — `src/effect/`, `src/global.ts`, `src/host.ts`, `src/host/`, `src/id/`, `src/installation/`, `src/observability/`, `src/observability.ts`, `src/background-job.ts`, `src/state.ts`, `src/schema.ts`, `src/v2-schema.ts` — packages/core
 - `process` — platform — `src/process.ts`, `src/activity-cpu.ts`, `src/activity-docker.ts`, `src/activity-monitor.ts`, `src/process-provenance.ts`, `src/child-process-common.ts`, `src/cross-spawn-command.ts`, `src/cross-spawn-spawner.ts`, `src/shell.ts`, `src/pty/`, `src/pty.ts`, `src/tcp-proxy.ts`, `src/tcp-proxy-startup.ts`, `src/process-provenance.ts`, `src/omni.ts`, `src/omni-*`, `src/codemode-native-regex.ts`, `src/codemode-native-regex-script.ts`, `src/output-inspector.ts`, `src/artifact-native-windows.ts`, `src/artifact-native-windows.rs`, `src/ripgrep/`, `src/ripgrep.ts` — packages/core
-- `provider` — platform — `src/provider.ts`, `src/model.ts`, `src/model-execution.ts`, `src/model-execution-options.ts`, `src/models-dev.ts`, `src/aisdk.ts`, `src/catalog.ts`, `src/github-copilot/`, `src/plugin/provider/`, `src/plugin/provider.ts`, `src/plugin/models-dev.ts`, `src/plugin/variant.ts` — packages/core
+- `provider` — platform — `src/provider.ts`, `src/model.ts`, `src/model-execution.ts`, `src/model-execution-options.ts`, `src/models-dev.ts`, `src/models-dev-embedded.ts`, `src/aisdk.ts`, `src/catalog.ts`, `src/github-copilot/`, `src/plugin/provider/`, `src/plugin/provider.ts`, `src/plugin/models-dev.ts`, `src/plugin/variant.ts` — packages/core
 - `plugin-host` — platform — `src/plugin/`, `src/plugin.ts` — packages/core
 - `identity` — platform — `src/claude-code-account.ts`, `src/account/`, `src/account.ts`, `src/credential/`, `src/credential.ts`, `src/oauth/`, `src/integration/`, `src/integration.ts`, `src/share/` — packages/core
 - `instruction` — platform — `src/skill/`, `src/skill.ts`, `src/packaged-skills.ts`, `src/instruction-context.ts`, `src/command.ts`, `src/slash-command.ts`, `src/reference/`, `src/reference.ts` — packages/core

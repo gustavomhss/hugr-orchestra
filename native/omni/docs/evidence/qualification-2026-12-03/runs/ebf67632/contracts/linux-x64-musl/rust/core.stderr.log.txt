@@ -1,0 +1,1 @@
+K4 spawn round trip: p50 42.19µs (bare ping-pong 3.254µs, budget 5ms)

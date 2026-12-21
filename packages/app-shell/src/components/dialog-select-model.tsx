@@ -341,22 +341,24 @@ function ModelSelectorPopoverV2View(props: {
       <MenuV2.Portal>
         <MenuV2.Content
           ref={(element: HTMLDivElement) => (contentRef = element)}
-          class="w-[284px] overflow-hidden rounded-md border-0 bg-v2-background-bg-layer-01 !p-0 shadow-[var(--v2-elevation-floating)] focus:outline-none"
+          class="w-[284px] max-w-[calc(100vw-24px)] overflow-hidden rounded-md border-0 bg-v2-background-bg-layer-01 !p-0 shadow-[var(--v2-elevation-floating)] focus:outline-none"
           onPointerDownOutside={dismiss.preventTriggerRestore}
           onFocusOutside={dismiss.preventTriggerRestore}
           onCloseAutoFocus={dismiss.onCloseAutoFocus}
         >
           <Show when={props.missing()}>{(item) =>
             <div class="px-3 py-2 text-v2-text-text-faint">
-              <div class="break-all">{item().label}</div>
+              <div class="break-all" dir="auto">{item().label}</div>
               <div class="text-xs">{language.t(item().reason)}</div>
             </div>
           }</Show>
           <div class="flex flex-col p-0.5">
-            <div class="flex h-7 items-center gap-2 rounded-sm pl-3 pr-2.5 text-v2-icon-icon-muted">
+            <div class="flex h-7 items-center gap-2 rounded-sm ps-3 pe-2.5 text-v2-icon-icon-muted focus-within:ring-1 focus-within:ring-inset focus-within:ring-v2-border-border-focus">
               <Icon name="magnifying-glass" size="small" class="shrink-0" />
               <input
                 ref={(el) => (searchRef = el)}
+                dir="auto"
+                aria-label={language.t("dialog.model.search.placeholder")}
                 value={store.search}
                 placeholder={language.t("dialog.model.search.placeholder")}
                 class="h-7 min-w-0 flex-1 border-0 bg-transparent text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-base outline-none placeholder:text-v2-text-text-faint"
@@ -395,9 +397,9 @@ function ModelSelectorPopoverV2View(props: {
               <Show when={store.search.trim()}>
                 <button
                   type="button"
-                  class="flex size-5 items-center justify-center rounded-sm text-v2-icon-icon-muted hover:bg-v2-overlay-simple-overlay-hover"
+                  class="flex size-5 items-center justify-center rounded-sm text-v2-icon-icon-muted hover:bg-v2-overlay-simple-overlay-hover focus-visible:outline-2 focus-visible:outline-v2-border-border-focus"
                   onPointerDown={(event) => event.preventDefault()}
-                  onClick={() => setSearch("")}
+                  onClick={() => { setSearch(""); searchRef?.focus() }}
                   aria-label={language.t("common.clear")}
                 >
                   <Icon name="close" size="small" />
@@ -412,7 +414,7 @@ function ModelSelectorPopoverV2View(props: {
               <Show
                 when={models().length > 0}
                 fallback={
-                  <div class="flex h-12 items-center px-3 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-faint">
+                  <div role="status" class="flex min-h-12 items-center break-words px-3 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-faint">
                     {language.t("dialog.model.empty")}
                   </div>
                 }
@@ -501,7 +503,7 @@ function ModelSelectorRowsV2(props: {
                 style={{ top: `${group().start}px`, height: `${group().size}px` }}
               >
                 <MenuV2.GroupLabel class="sticky top-0 z-10 gap-2 bg-v2-background-bg-layer-01 px-3">
-                  <span class="min-w-0 truncate">{group().items[0]?.provider.name}</span>
+                  <span class="min-w-0 truncate" dir="auto" title={group().items[0]?.provider.name}>{group().items[0]?.provider.name}</span>
                 </MenuV2.GroupLabel>
                 <MenuV2.RadioGroup value={props.current}>
                   <For each={rows.items(category)}>
@@ -539,9 +541,9 @@ function ModelSelectorRowsV2(props: {
                                 classList={{ "!bg-v2-overlay-simple-overlay-hover": props.active === key }}
                                 onSelect={() => props.onSelect(item())}
                               >
-                                <span class="min-w-0 truncate leading-5">{item().name}</span>
+                                <span class="min-w-0 truncate leading-5" dir="auto" title={item().name}>{item().name}</span>
                                 <Show when={!props.available(item())}>
-                                  <span class="ml-auto min-w-0 max-w-[55%] truncate text-xs" aria-hidden="true">{language.t(props.unavailable(item()))}</span>
+                                  <span class="ms-auto min-w-0 max-w-[55%] truncate text-xs" aria-hidden="true" title={language.t(props.unavailable(item()))}>{language.t(props.unavailable(item()))}</span>
                                 </Show>
                                 <Show when={isFree(item().provider.id, item().cost)}>
                                   <TagV2 class="shrink-0">{language.t("model.tag.free")}</TagV2>

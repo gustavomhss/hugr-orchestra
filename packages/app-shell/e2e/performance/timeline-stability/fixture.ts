@@ -110,6 +110,7 @@ export async function setupTimeline(
     locale?: string
     deviceScaleFactor?: number
     seedHistory?: boolean
+    projectIcon?: { override?: string; url?: string; color?: string }
     // Reasoning levels the fixture model offers; none by default, so the composer shows no reasoning select.
     variants?: string[]
     onPrompt?: (input: { sessionID: string; body: unknown }) => void
@@ -132,7 +133,7 @@ export async function setupTimeline(
   })
   await mockOrchestraServer(page, {
     directory,
-    project: project(),
+    project: { ...project(), ...(input.projectIcon ? { icon: input.projectIcon } : {}) },
     provider: provider(input.variants ?? []),
     sessions,
     sessionStatus: { [sessionID]: initialStatus },

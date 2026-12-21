@@ -1,0 +1,449 @@
+﻿2026-12-03T23:47:47.7520170Z Current runner version: '2.338.2'
+2026-12-03T23:47:47.7533700Z ##[group]Runner Image Provisioner
+2026-12-03T23:47:47.7534200Z Hosted Compute Agent
+2026-12-03T23:47:47.7534570Z Version: 20261111.635
+2026-12-03T23:47:47.7534970Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T23:47:47.7535430Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T23:47:47.7535870Z Worker ID: {5929ffa2-9ec6-4489-909b-8c088157ceda}
+2026-12-03T23:47:47.7536380Z Region: westus
+2026-12-03T23:47:47.7536720Z Cloud: MacCloud
+2026-12-03T23:47:47.7537100Z ##[endgroup]
+2026-12-03T23:47:47.7537970Z ##[group]Operating System
+2026-12-03T23:47:47.7538350Z macOS
+2026-12-03T23:47:47.7538660Z 15.8.2
+2026-12-03T23:47:47.7538980Z 24H232
+2026-12-03T23:47:47.7539310Z ##[endgroup]
+2026-12-03T23:47:47.7539650Z ##[group]Runner Image
+2026-12-03T23:47:47.7540010Z Image: macos-15-arm64
+2026-12-03T23:47:47.7540370Z Version: 20261130.0572.1
+2026-12-03T23:47:47.7541160Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md
+2026-12-03T23:47:47.7542170Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261130.0572
+2026-12-03T23:47:47.7542810Z ##[endgroup]
+2026-12-03T23:47:47.7543500Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T23:47:47.7544450Z Contents: read
+2026-12-03T23:47:47.7544800Z Metadata: read
+2026-12-03T23:47:47.7545150Z ##[endgroup]
+2026-12-03T23:47:47.7546400Z Secret source: Actions
+2026-12-03T23:47:47.7546950Z Cache mode: write
+2026-12-03T23:47:47.7547360Z Prepare workflow directory
+2026-12-03T23:47:47.7934330Z Prepare all required actions
+2026-12-03T23:47:47.7993470Z Getting action download info
+2026-12-03T23:47:48.1669410Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-03T23:47:48.3645450Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T23:47:48.4591040Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T23:47:48.6296550Z Complete job name: Original K4 (darwin-arm64)
+2026-12-03T23:47:48.6791010Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-03T23:47:48.6791720Z with:
+2026-12-03T23:47:48.6792080Z   ref: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:48.6792530Z   persist-credentials: false
+2026-12-03T23:47:48.6792920Z   repository: gustavomhss/hugr-orchestra
+2026-12-03T23:47:48.6795940Z   token: ***
+2026-12-03T23:47:48.6796260Z   ssh-strict: true
+2026-12-03T23:47:48.6796570Z   ssh-user: git
+2026-12-03T23:47:48.6796890Z   clean: true
+2026-12-03T23:47:48.6797220Z   sparse-checkout-cone-mode: true
+2026-12-03T23:47:48.6797630Z   fetch-depth: 1
+2026-12-03T23:47:48.6799060Z   fetch-tags: false
+2026-12-03T23:47:48.6800080Z   show-progress: true
+2026-12-03T23:47:48.6801020Z   lfs: false
+2026-12-03T23:47:48.6801880Z   submodules: false
+2026-12-03T23:47:48.6803080Z   set-safe-directory: true
+2026-12-03T23:47:48.6805200Z env:
+2026-12-03T23:47:48.6805590Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:48.6806200Z   HUGR_PROOF_ID: darwin-arm64
+2026-12-03T23:47:48.6806610Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:47:48.6807020Z   HUGR_RUST_HOST: aarch64-apple-darwin
+2026-12-03T23:47:48.6807400Z ##[endgroup]
+2026-12-03T23:47:49.0844430Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-03T23:47:49.0846000Z ##[group]Getting Git version info
+2026-12-03T23:47:49.0846560Z Working directory is '/Users/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T23:47:49.0847400Z [command]/opt/homebrew/bin/git version
+2026-12-03T23:47:49.1358400Z git version 2.56.1
+2026-12-03T23:47:49.1380130Z ##[endgroup]
+2026-12-03T23:47:49.1388240Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8f2d1a94-7457-4628-86b7-074728e82c5d/.gitconfig'
+2026-12-03T23:47:49.1394890Z Temporarily overriding HOME='/Users/runner/work/_temp/8f2d1a94-7457-4628-86b7-074728e82c5d' before making global git config changes
+2026-12-03T23:47:49.1397000Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T23:47:49.1398780Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T23:47:49.1532720Z Deleting the contents of '/Users/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T23:47:49.1533930Z ##[group]Initializing the repository
+2026-12-03T23:47:49.1539770Z [command]/opt/homebrew/bin/git init /Users/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T23:47:49.1753580Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T23:47:49.1754520Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T23:47:49.1755340Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T23:47:49.1755990Z hint: call:
+2026-12-03T23:47:49.1756410Z hint:
+2026-12-03T23:47:49.1756920Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T23:47:49.1757420Z hint:
+2026-12-03T23:47:49.1758040Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T23:47:49.1758850Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T23:47:49.1759400Z hint:
+2026-12-03T23:47:49.1759870Z hint: 	git branch -m <name>
+2026-12-03T23:47:49.1760290Z hint:
+2026-12-03T23:47:49.1761230Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T23:47:49.1762480Z Initialized empty Git repository in /Users/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-03T23:47:49.1770980Z [command]/opt/homebrew/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T23:47:49.1854680Z ##[endgroup]
+2026-12-03T23:47:49.1855550Z ##[group]Disabling automatic garbage collection
+2026-12-03T23:47:49.1857200Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-03T23:47:49.1989930Z ##[endgroup]
+2026-12-03T23:47:49.1990740Z ##[group]Setting up auth
+2026-12-03T23:47:49.1998610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T23:47:49.2083870Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T23:47:49.3224410Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T23:47:49.3326840Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T23:47:49.4190280Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T23:47:49.4263180Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T23:47:49.5384510Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T23:47:49.5514230Z ##[endgroup]
+2026-12-03T23:47:49.5517350Z ##[group]Fetching the repository
+2026-12-03T23:47:49.5519600Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:57.0278290Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T23:47:57.0279460Z  * branch              2343d319927cfc3f1ab6a00ef71d476e338f0736 -> FETCH_HEAD
+2026-12-03T23:47:57.0282500Z ##[endgroup]
+2026-12-03T23:47:57.0283280Z ##[group]Determining the checkout info
+2026-12-03T23:47:57.0284040Z ##[endgroup]
+2026-12-03T23:47:57.0290880Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-03T23:47:57.0370450Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T23:47:57.0436860Z ##[group]Checking out the ref
+2026-12-03T23:47:57.0439850Z [command]/opt/homebrew/bin/git checkout --progress --force 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:47:58.1489270Z Updating files:  36% (7445/20281)
+2026-12-03T23:47:58.1820980Z Updating files:  37% (7504/20281)
+2026-12-03T23:47:58.2042360Z Updating files:  38% (7707/20281)
+2026-12-03T23:47:58.2281290Z Updating files:  39% (7910/20281)
+2026-12-03T23:47:58.2508680Z Updating files:  40% (8113/20281)
+2026-12-03T23:47:58.2689800Z Updating files:  41% (8316/20281)
+2026-12-03T23:47:58.2968320Z Updating files:  42% (8519/20281)
+2026-12-03T23:47:58.3351320Z Updating files:  43% (8721/20281)
+2026-12-03T23:47:58.3622490Z Updating files:  44% (8924/20281)
+2026-12-03T23:47:58.3926540Z Updating files:  45% (9127/20281)
+2026-12-03T23:47:58.4171720Z Updating files:  46% (9330/20281)
+2026-12-03T23:47:58.4536500Z Updating files:  47% (9533/20281)
+2026-12-03T23:47:58.4797510Z Updating files:  48% (9735/20281)
+2026-12-03T23:47:58.5122750Z Updating files:  49% (9938/20281)
+2026-12-03T23:47:58.5374490Z Updating files:  50% (10141/20281)
+2026-12-03T23:47:58.5607900Z Updating files:  51% (10344/20281)
+2026-12-03T23:47:58.5819500Z Updating files:  52% (10547/20281)
+2026-12-03T23:47:58.6034310Z Updating files:  53% (10749/20281)
+2026-12-03T23:47:58.6235650Z Updating files:  54% (10952/20281)
+2026-12-03T23:47:58.6439070Z Updating files:  55% (11155/20281)
+2026-12-03T23:47:58.6632310Z Updating files:  56% (11358/20281)
+2026-12-03T23:47:58.6850100Z Updating files:  57% (11561/20281)
+2026-12-03T23:47:58.7046990Z Updating files:  58% (11763/20281)
+2026-12-03T23:47:58.7309600Z Updating files:  59% (11966/20281)
+2026-12-03T23:47:58.7554740Z Updating files:  60% (12169/20281)
+2026-12-03T23:47:58.7868660Z Updating files:  61% (12372/20281)
+2026-12-03T23:47:58.8237640Z Updating files:  62% (12575/20281)
+2026-12-03T23:47:59.0424500Z Updating files:  63% (12778/20281)
+2026-12-03T23:47:59.0654900Z Updating files:  64% (12980/20281)
+2026-12-03T23:47:59.0676380Z Updating files:  65% (13183/20281)
+2026-12-03T23:47:59.1013380Z Updating files:  65% (13204/20281)
+2026-12-03T23:47:59.1337380Z Updating files:  66% (13386/20281)
+2026-12-03T23:47:59.1631580Z Updating files:  67% (13589/20281)
+2026-12-03T23:47:59.1910520Z Updating files:  68% (13792/20281)
+2026-12-03T23:47:59.2137550Z Updating files:  69% (13994/20281)
+2026-12-03T23:47:59.2351240Z Updating files:  70% (14197/20281)
+2026-12-03T23:47:59.2589070Z Updating files:  71% (14400/20281)
+2026-12-03T23:47:59.3426060Z Updating files:  72% (14603/20281)
+2026-12-03T23:47:59.3644110Z Updating files:  73% (14806/20281)
+2026-12-03T23:47:59.3862850Z Updating files:  74% (15008/20281)
+2026-12-03T23:47:59.4343370Z Updating files:  75% (15211/20281)
+2026-12-03T23:47:59.4566590Z Updating files:  76% (15414/20281)
+2026-12-03T23:47:59.4824590Z Updating files:  77% (15617/20281)
+2026-12-03T23:47:59.5047340Z Updating files:  78% (15820/20281)
+2026-12-03T23:47:59.5261400Z Updating files:  79% (16022/20281)
+2026-12-03T23:47:59.5499240Z Updating files:  80% (16225/20281)
+2026-12-03T23:47:59.5720690Z Updating files:  81% (16428/20281)
+2026-12-03T23:47:59.5954620Z Updating files:  82% (16631/20281)
+2026-12-03T23:47:59.6254430Z Updating files:  83% (16834/20281)
+2026-12-03T23:47:59.6515440Z Updating files:  84% (17037/20281)
+2026-12-03T23:47:59.6734920Z Updating files:  85% (17239/20281)
+2026-12-03T23:47:59.6934990Z Updating files:  86% (17442/20281)
+2026-12-03T23:47:59.7130040Z Updating files:  87% (17645/20281)
+2026-12-03T23:47:59.7333420Z Updating files:  88% (17848/20281)
+2026-12-03T23:47:59.7555800Z Updating files:  89% (18051/20281)
+2026-12-03T23:47:59.7783120Z Updating files:  90% (18253/20281)
+2026-12-03T23:47:59.7973390Z Updating files:  91% (18456/20281)
+2026-12-03T23:47:59.8171060Z Updating files:  92% (18659/20281)
+2026-12-03T23:47:59.8351410Z Updating files:  93% (18862/20281)
+2026-12-03T23:47:59.8528420Z Updating files:  94% (19065/20281)
+2026-12-03T23:47:59.8728510Z Updating files:  95% (19267/20281)
+2026-12-03T23:47:59.8939250Z Updating files:  96% (19470/20281)
+2026-12-03T23:47:59.9168920Z Updating files:  97% (19673/20281)
+2026-12-03T23:47:59.9392670Z Updating files:  98% (19876/20281)
+2026-12-03T23:47:59.9750970Z Updating files:  99% (20079/20281)
+2026-12-03T23:47:59.9751520Z Updating files: 100% (20281/20281)
+2026-12-03T23:47:59.9751940Z Updating files: 100% (20281/20281), done.
+2026-12-03T23:48:00.0091980Z HEAD is now at 2343d319 fix(omni-qa): pin the Windows supervisor console before workloads
+2026-12-03T23:48:00.0244900Z ##[endgroup]
+2026-12-03T23:48:00.0366430Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-03T23:48:00.0429090Z 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:00.0440960Z ##[group]Removing auth
+2026-12-03T23:48:00.0443550Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T23:48:00.0505600Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T23:48:00.1526810Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T23:48:00.1592610Z http.https://github.com/.extraheader
+2026-12-03T23:48:00.1669300Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T23:48:00.1723630Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T23:48:00.2551190Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T23:48:00.2609520Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T23:48:00.3522930Z ##[endgroup]
+2026-12-03T23:48:00.3799470Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-03T23:48:00.3799860Z with:
+2026-12-03T23:48:00.3800050Z   node-version: 22.23.5
+2026-12-03T23:48:00.3800220Z   architecture: arm64
+2026-12-03T23:48:00.3800410Z   always-auth: false
+2026-12-03T23:48:00.3800560Z   check-latest: false
+2026-12-03T23:48:00.3802670Z   token: ***
+2026-12-03T23:48:00.3802860Z env:
+2026-12-03T23:48:00.3803180Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:00.3803540Z   HUGR_PROOF_ID: darwin-arm64
+2026-12-03T23:48:00.3803860Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:48:00.3804090Z   HUGR_RUST_HOST: aarch64-apple-darwin
+2026-12-03T23:48:00.3804350Z ##[endgroup]
+2026-12-03T23:48:00.5430760Z Found in cache @ /Users/runner/hostedtoolcache/node/22.23.5/arm64
+2026-12-03T23:48:00.5434250Z (node:1272) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T23:48:00.5435160Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T23:48:00.5435700Z ##[group]Environment details
+2026-12-03T23:48:01.4569620Z node: v22.23.5
+2026-12-03T23:48:01.4578780Z npm: 10.9.9
+2026-12-03T23:48:01.4579210Z yarn: 1.22.22
+2026-12-03T23:48:01.4581010Z ##[endgroup]
+2026-12-03T23:48:01.4703290Z ##[group]Run test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+2026-12-03T23:48:01.4703850Z [36;1mtest "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"[0m
+2026-12-03T23:48:01.4704480Z [36;1mtest "$(node -p process.arch)" = "$HUGR_NATIVE_CPU"[0m
+2026-12-03T23:48:01.4704830Z [36;1mrustup set default-host "$HUGR_RUST_HOST"[0m
+2026-12-03T23:48:01.4705240Z [36;1mrustup toolchain install --no-self-update[0m
+2026-12-03T23:48:01.4705670Z [36;1mtest "$(rustc -vV | sed -n 's/^host: //p')" = "$HUGR_RUST_HOST"[0m
+2026-12-03T23:48:01.4706210Z [36;1mnode scripts/build-artifacts.mjs "$HUGR_PROOF_ID"[0m
+2026-12-03T23:48:01.4706560Z [36;1mcargo build --locked --release -p omni-fixture[0m
+2026-12-03T23:48:01.4707530Z [36;1mcargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"[0m
+2026-12-03T23:48:01.4759140Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T23:48:01.4759510Z env:
+2026-12-03T23:48:01.4759990Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:01.4761280Z   HUGR_PROOF_ID: darwin-arm64
+2026-12-03T23:48:01.4761650Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:48:01.4761940Z   HUGR_RUST_HOST: aarch64-apple-darwin
+2026-12-03T23:48:01.4774970Z ##[endgroup]
+2026-12-03T23:48:01.6642770Z info: syncing channel updates for 1.98.0-aarch64-apple-darwin
+2026-12-03T23:48:01.8952100Z info: latest update on 2026-08-20 for version 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-03T23:48:01.9005950Z info: downloading 5 components
+2026-12-03T23:48:08.9451400Z info: the active toolchain `1.98.0-aarch64-apple-darwin` has been installed
+2026-12-03T23:48:08.9460500Z info: it's active because: overridden by '/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml'
+2026-12-03T23:48:08.9470680Z info: self-update is disabled for this build of rustup
+2026-12-03T23:48:08.9474110Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-03T23:48:09.1184380Z source proof {"headSHA":"2343d319927cfc3f1ab6a00ef71d476e338f0736","treeHash":"47c2649dbde778b7bba2854ed526d5a124f318c1","omniTreeHash":"9b99ae6bef89adc609067cbae946ca40d9b30b47"}
+2026-12-03T23:48:09.1185630Z $ rustup toolchain install --no-self-update
+2026-12-03T23:48:09.1309760Z info: using existing install for 1.98.0-aarch64-apple-darwin
+2026-12-03T23:48:09.1443920Z info: the active toolchain `1.98.0-aarch64-apple-darwin` has been installed
+2026-12-03T23:48:09.1445820Z info: it's active because: overridden by '/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml'
+2026-12-03T23:48:09.1447340Z info: self-update is disabled for this build of rustup
+2026-12-03T23:48:09.1448240Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-03T23:48:09.1449140Z $ rustup target add aarch64-apple-darwin
+2026-12-03T23:48:09.1960910Z info: component rust-std is up to date
+2026-12-03T23:48:09.1974630Z $ cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-apple-darwin
+2026-12-03T23:48:09.4021090Z     Updating crates.io index
+2026-12-03T23:48:09.7013210Z  Downloading crates ...
+2026-12-03T23:48:09.8145070Z   Downloaded futures-macro v0.3.34
+2026-12-03T23:48:09.8336540Z   Downloaded cfg-if v1.0.5
+2026-12-03T23:48:09.8363530Z   Downloaded itoa v1.0.18
+2026-12-03T23:48:09.8387030Z   Downloaded futures-sink v0.3.34
+2026-12-03T23:48:09.8404780Z   Downloaded nohash-hasher v0.2.0
+2026-12-03T23:48:09.8431860Z   Downloaded futures-core v0.3.34
+2026-12-03T23:48:09.8471380Z   Downloaded futures-io v0.3.34
+2026-12-03T23:48:09.8486980Z   Downloaded futures-task v0.3.34
+2026-12-03T23:48:09.8508620Z   Downloaded napi-sys v3.4.0
+2026-12-03T23:48:09.8523650Z   Downloaded rustc-hash v2.1.3
+2026-12-03T23:48:09.8544190Z   Downloaded futures-executor v0.3.34
+2026-12-03T23:48:09.8570260Z   Downloaded slab v0.4.12
+2026-12-03T23:48:09.8595830Z   Downloaded napi-build v2.6.0
+2026-12-03T23:48:09.8612360Z   Downloaded pin-project-lite v0.2.17
+2026-12-03T23:48:09.8751260Z   Downloaded quote v1.0.47
+2026-12-03T23:48:09.8810350Z   Downloaded zmij v1.0.23
+2026-12-03T23:48:09.8835620Z   Downloaded napi-derive v3.6.10
+2026-12-03T23:48:09.8866170Z   Downloaded unicode-ident v1.0.26
+2026-12-03T23:48:09.8907310Z   Downloaded ctor v1.0.13
+2026-12-03T23:48:09.8951370Z   Downloaded futures-channel v0.3.34
+2026-12-03T23:48:09.8980880Z   Downloaded libloading v0.9.0
+2026-12-03T23:48:09.9035760Z   Downloaded napi-derive-backend v6.1.4
+2026-12-03T23:48:09.9069140Z   Downloaded semver v1.0.28
+2026-12-03T23:48:09.9105260Z   Downloaded sysinfo v0.39.6
+2026-12-03T23:48:09.9314670Z   Downloaded convert_case v0.12.0
+2026-12-03T23:48:09.9344720Z   Downloaded proc-macro2 v1.0.107
+2026-12-03T23:48:09.9392290Z   Downloaded serde_derive v1.0.229
+2026-12-03T23:48:09.9442090Z   Downloaded futures v0.3.34
+2026-12-03T23:48:09.9524920Z   Downloaded bitflags v2.13.2
+2026-12-03T23:48:09.9611070Z   Downloaded socket2 v0.6.5
+2026-12-03T23:48:09.9636000Z   Downloaded bytes v1.12.1
+2026-12-03T23:48:09.9690310Z   Downloaded serde_core v1.0.229
+2026-12-03T23:48:09.9728990Z   Downloaded unicode-segmentation v1.13.3
+2026-12-03T23:48:09.9765470Z   Downloaded memchr v2.8.3
+2026-12-03T23:48:09.9860100Z   Downloaded mio v1.2.3
+2026-12-03T23:48:09.9953440Z   Downloaded serde v1.0.229
+2026-12-03T23:48:10.0003210Z   Downloaded serde_json v1.0.151
+2026-12-03T23:48:10.0131010Z   Downloaded tokio-util v0.7.19
+2026-12-03T23:48:10.0257770Z   Downloaded futures-util v0.3.34
+2026-12-03T23:48:10.0489060Z   Downloaded objc2-core-foundation v0.3.2
+2026-12-03T23:48:10.0602430Z   Downloaded napi v3.14.0
+2026-12-03T23:48:10.0737640Z   Downloaded objc2-io-kit v0.3.2
+2026-12-03T23:48:10.0812580Z   Downloaded syn v3.0.6
+2026-12-03T23:48:10.0988690Z   Downloaded syn v2.0.119
+2026-12-03T23:48:10.1164430Z   Downloaded libc v0.2.189
+2026-12-03T23:48:10.1850480Z   Downloaded tokio v1.53.1
+2026-12-03T23:48:10.3274180Z    Compiling proc-macro2 v1.0.107
+2026-12-03T23:48:10.3292360Z    Compiling unicode-ident v1.0.26
+2026-12-03T23:48:10.3304210Z    Compiling quote v1.0.47
+2026-12-03T23:48:10.4608330Z    Compiling libc v0.2.189
+2026-12-03T23:48:12.3146520Z    Compiling memchr v2.8.3
+2026-12-03T23:48:12.6915120Z    Compiling futures-core v0.3.34
+2026-12-03T23:48:12.8297000Z    Compiling futures-sink v0.3.34
+2026-12-03T23:48:12.8821300Z    Compiling syn v3.0.6
+2026-12-03T23:48:12.9046540Z    Compiling pin-project-lite v0.2.17
+2026-12-03T23:48:12.9165640Z    Compiling bitflags v2.13.2
+2026-12-03T23:48:12.9543440Z    Compiling napi-build v2.6.0
+2026-12-03T23:48:13.1124120Z    Compiling objc2-core-foundation v0.3.2
+2026-12-03T23:48:13.1616700Z    Compiling futures-channel v0.3.34
+2026-12-03T23:48:13.2952630Z    Compiling futures-io v0.3.34
+2026-12-03T23:48:13.4049600Z    Compiling slab v0.4.12
+2026-12-03T23:48:13.5215850Z    Compiling futures-task v0.3.34
+2026-12-03T23:48:13.6021340Z    Compiling serde_core v1.0.229
+2026-12-03T23:48:13.6430330Z    Compiling objc2-io-kit v0.3.2
+2026-12-03T23:48:13.8215980Z    Compiling socket2 v0.6.5
+2026-12-03T23:48:13.8767860Z    Compiling mio v1.2.3
+2026-12-03T23:48:14.3835240Z    Compiling bytes v1.12.1
+2026-12-03T23:48:14.4292200Z    Compiling cfg-if v1.0.5
+2026-12-03T23:48:14.4994340Z    Compiling unicode-segmentation v1.13.3
+2026-12-03T23:48:14.7402440Z    Compiling zmij v1.0.23
+2026-12-03T23:48:15.0067890Z    Compiling napi-sys v3.4.0
+2026-12-03T23:48:15.0617510Z    Compiling tokio v1.53.1
+2026-12-03T23:48:15.1766080Z    Compiling futures-macro v0.3.34
+2026-12-03T23:48:15.2021870Z    Compiling convert_case v0.12.0
+2026-12-03T23:48:15.3745150Z    Compiling libloading v0.9.0
+2026-12-03T23:48:15.6225940Z    Compiling futures-util v0.3.34
+2026-12-03T23:48:17.4801650Z    Compiling sysinfo v0.39.6
+2026-12-03T23:48:17.8953610Z    Compiling futures-executor v0.3.34
+2026-12-03T23:48:18.2365110Z    Compiling napi v3.14.0
+2026-12-03T23:48:18.4519820Z    Compiling syn v2.0.119
+2026-12-03T23:48:18.8087380Z    Compiling serde_json v1.0.151
+2026-12-03T23:48:18.9597070Z    Compiling omni-proto v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T23:48:19.5250400Z    Compiling semver v1.0.28
+2026-12-03T23:48:19.6850130Z    Compiling serde v1.0.229
+2026-12-03T23:48:19.8796920Z    Compiling tokio-util v0.7.19
+2026-12-03T23:48:20.2585910Z    Compiling napi-derive-backend v6.1.4
+2026-12-03T23:48:21.2647990Z    Compiling futures v0.3.34
+2026-12-03T23:48:21.4268530Z    Compiling serde_derive v1.0.229
+2026-12-03T23:48:22.0893820Z    Compiling hugr-omni-node v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node)
+2026-12-03T23:48:22.2569120Z    Compiling ctor v1.0.13
+2026-12-03T23:48:22.3355450Z    Compiling rustc-hash v2.1.3
+2026-12-03T23:48:22.3946790Z    Compiling itoa v1.0.18
+2026-12-03T23:48:22.6048490Z    Compiling nohash-hasher v0.2.0
+2026-12-03T23:48:22.7415120Z    Compiling napi-derive v3.6.10
+2026-12-03T23:48:23.6618850Z    Compiling hugr-omni v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T23:48:25.3348720Z    Compiling omni-service v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service)
+2026-12-03T23:48:28.5422530Z    Compiling omni-supervisor v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor)
+2026-12-03T23:48:35.7574580Z     Finished `release` profile [optimized] target(s) in 26.51s
+2026-12-03T23:48:35.8114020Z built darwin-arm64: /Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr_omni.node /Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-supervisor /Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-service
+2026-12-03T23:48:35.8969380Z    Compiling libc v0.2.189
+2026-12-03T23:48:36.2508310Z    Compiling omni-fixture v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture)
+2026-12-03T23:48:37.1646250Z     Finished `release` profile [optimized] target(s) in 1.31s
+2026-12-03T23:48:37.2071920Z  Downloading crates ...
+2026-12-03T23:48:37.3074900Z   Downloaded pin-project-lite v0.2.19
+2026-12-03T23:48:37.3207380Z   Downloaded bytes v1.12.2
+2026-12-03T23:48:37.3268860Z   Downloaded itoa v1.0.19
+2026-12-03T23:48:37.3289430Z   Downloaded tokio-macros v2.7.2
+2026-12-03T23:48:37.3312290Z   Downloaded unicode-ident v1.0.27
+2026-12-03T23:48:37.3411890Z   Downloaded mio v1.2.5
+2026-12-03T23:48:37.3598520Z   Downloaded serde_json v1.0.154
+2026-12-03T23:48:37.3800540Z   Downloaded tokio-util v0.7.20
+2026-12-03T23:48:37.3910530Z   Downloaded syn v3.0.10
+2026-12-03T23:48:37.4146000Z   Downloaded libc v0.2.191
+2026-12-03T23:48:37.4986440Z   Downloaded tokio v1.54.1
+2026-12-03T23:48:37.5963740Z    Compiling libc v0.2.191
+2026-12-03T23:48:37.5974580Z    Compiling unicode-ident v1.0.27
+2026-12-03T23:48:37.5987810Z    Compiling bitflags v2.13.2
+2026-12-03T23:48:37.6866190Z    Compiling proc-macro2 v1.0.107
+2026-12-03T23:48:37.8867300Z    Compiling objc2-core-foundation v0.3.2
+2026-12-03T23:48:38.1066100Z    Compiling quote v1.0.47
+2026-12-03T23:48:38.2627550Z    Compiling syn v3.0.10
+2026-12-03T23:48:38.3932540Z    Compiling serde_core v1.0.229
+2026-12-03T23:48:38.4334790Z    Compiling socket2 v0.6.5
+2026-12-03T23:48:38.4835780Z    Compiling mio v1.2.5
+2026-12-03T23:48:38.9637720Z    Compiling pin-project-lite v0.2.19
+2026-12-03T23:48:39.0075600Z    Compiling bytes v1.12.2
+2026-12-03T23:48:39.0209130Z    Compiling memchr v2.8.3
+2026-12-03T23:48:39.5627120Z    Compiling zmij v1.0.23
+2026-12-03T23:48:39.6100220Z    Compiling objc2-io-kit v0.3.2
+2026-12-03T23:48:39.7988610Z    Compiling futures-core v0.3.34
+2026-12-03T23:48:39.9015710Z    Compiling futures-sink v0.3.34
+2026-12-03T23:48:39.9683080Z    Compiling serde_json v1.0.154
+2026-12-03T23:48:40.1181520Z    Compiling serde v1.0.229
+2026-12-03T23:48:40.1491580Z    Compiling sysinfo v0.39.6
+2026-12-03T23:48:40.4463420Z    Compiling tokio-macros v2.7.2
+2026-12-03T23:48:40.8320930Z    Compiling tokio v1.54.1
+2026-12-03T23:48:41.1489410Z    Compiling serde_derive v1.0.229
+2026-12-03T23:48:41.6297420Z    Compiling itoa v1.0.19
+2026-12-03T23:48:41.7938240Z    Compiling omni-proto v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T23:48:43.3299170Z    Compiling tokio-util v0.7.20
+2026-12-03T23:48:43.7046310Z    Compiling hugr-omni v0.1.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T23:48:48.6135060Z    Compiling omni-qa v0.0.0 (/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T23:48:57.3468740Z     Finished `release` profile [optimized] target(s) in 20.15s
+2026-12-03T23:48:57.3567930Z ##[group]Run node scripts/k4-ci.mjs
+2026-12-03T23:48:57.3568290Z [36;1mnode scripts/k4-ci.mjs[0m
+2026-12-03T23:48:57.3607120Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T23:48:57.3607480Z env:
+2026-12-03T23:48:57.3607730Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:48:57.3608140Z   HUGR_PROOF_ID: darwin-arm64
+2026-12-03T23:48:57.3608360Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:48:57.3608620Z   HUGR_RUST_HOST: aarch64-apple-darwin
+2026-12-03T23:48:57.3608920Z ##[endgroup]
+2026-12-03T23:49:09.3177630Z OMNI_K4_RECEIPT={"schema":"hugr-omni-k4-ci-v1","status":"pass","started":"2026-12-03T23:48:57.450Z","scope":"darwin-arm64 release SDK using the staged npm supervisor/addon; existing QA K4 measurement only","target":"darwin-arm64","criterion":{"ratio":1.25,"additionalUs":300,"operator":"OR","metrics":["pid_p50_us","rt_p50_us"]},"hosts":{"rust":"QA executable with the core statically linked; staged npm supervisor","node":"staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately"},"samplesPerArm":1000,"warmupPerArm":30,"runnerBoundMs":180000,"scheduling":{"sequential":true,"retries":0,"quietness":"CPU/load recorded; no numerical quiet-load threshold is defined by the existing K4 contract"},"github":{"repository":"gustavomhss/hugr-orchestra","runId":"47230431805","runAttempt":"1","job":"original-k4","sha":"bb220089924e17399cc90e442016684eb88e85d8"},"runs":[{"name":"rust","command":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","args":["runner","K4","omni"],"elapsedMs":4467.780875,"before":{"time":"2026-12-03T23:48:58.669Z","loadAverage":[35.6064453125,25.3154296875,10.99462890625]},"after":{"time":"2026-12-03T23:49:03.137Z","loadAverage":[32.9150390625,24.92822265625,10.94189453125]},"status":0,"signal":null,"stdoutFile":"rust.stdout.jsonl","stderrFile":"rust.stderr.log","records":[{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"omni","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0,"pid_p50_us":398.625,"rt_p50_us":2125,"samples":1000},{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"std","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0,"pid_p50_us":149.209,"rt_p50_us":1874.125,"samples":1000},{"kind":"end","workload":"","name":"","arm":"","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0}],"result":{"pass":true,"metrics":{"pid_p50_us":{"omniUs":398.625,"stdUs":149.209,"limitUs":449.209,"additionalUs":249.416,"ratio":2.67158817497604,"pass":true},"rt_p50_us":{"omniUs":2125,"stdUs":1874.125,"limitUs":2342.65625,"additionalUs":250.875,"ratio":1.133862469152271,"pass":true}}}},{"name":"node","command":"/Users/runner/hostedtoolcache/node/22.23.5/arm64/bin/node","args":["/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/qa.mjs","K4","omni"],"elapsedMs":6029.974292000001,"before":{"time":"2026-12-03T23:49:03.138Z","loadAverage":[32.9150390625,24.92822265625,10.94189453125]},"after":{"time":"2026-12-03T23:49:09.168Z","loadAverage":[32.20068359375,24.91259765625,11.01806640625]},"status":0,"signal":null,"stdoutFile":"node.stdout.jsonl","stderrFile":"node.stderr.log","records":[{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"omni","pid_p50_us":719.2499999991924,"rt_p50_us":2765.333999999939,"samples":1000},{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"std","pid_p50_us":520.5419999999776,"rt_p50_us":2552.8750000000855,"samples":1000},{"kind":"end"}],"result":{"pass":true,"metrics":{"pid_p50_us":{"omniUs":719.2499999991924,"stdUs":520.5419999999776,"limitUs":820.5419999999776,"additionalUs":198.70799999921473,"ratio":1.3817328861056808,"pass":true},"rt_p50_us":{"omniUs":2765.333999999939,"stdUs":2552.8750000000855,"limitUs":3191.093750000107,"additionalUs":212.4589999998534,"ratio":1.0832234245702772,"pass":true}}}}],"source":{"head":"2343d319927cfc3f1ab6a00ef71d476e338f0736","tree":"47c2649dbde778b7bba2854ed526d5a124f318c1","omniTree":"9b99ae6bef89adc609067cbae946ca40d9b30b47","prefix":"native/omni"},"host":{"platform":"darwin","arch":"arm64","kernel":"24.6.0","availableCpus":3,"cpus":[{"model":"Apple M1 (Virtual)","speedMHz":2400},{"model":"Apple M1 (Virtual)","speedMHz":2400},{"model":"Apple M1 (Virtual)","speedMHz":2400}],"node":"v22.23.5","napi":"10","rustc":"rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: aarch64-apple-darwin\nrelease: 1.98.0\nLLVM version: 22.1.8"},"identityBefore":{"qa":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","bytes":3734160,"sha256":"335e0d822b05d8c7371b1d95f6b2cc692a2f9f6d0b14f7908c8f5c0498967c6b"},"fixture":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture","bytes":612128,"sha256":"8f72423088988a68b954cb2030eaca322d822862ac6fe9eb7829074c61055873"},"node":{"path":"/Users/runner/hostedtoolcache/node/22.23.5/arm64/bin/node","bytes":113024160,"sha256":"ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"},"artifactProof":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/proof.json","bytes":869,"sha256":"a147cab9fdb3008f1adb58a8d22fad6a61d39095bf0b6091cef681120e773dd7"},"addon":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr_omni.node","bytes":2537808,"sha256":"bad1b2ce7188f24d84b1e000c7f86d1f90b1db3b9ed838aded1ab50d9ad98a04"},"supervisor":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-supervisor","bytes":792720,"sha256":"d247cebfddcc2f2679e7dfa2eeed12ca48e7cc4dee29355b2c8b7690d962820f"},"service":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-service","bytes":771504,"sha256":"ae32a9d7f076053b6d94f3e82ab5f9b7699f8844d894581a5b090e2af8746482"},"scripts/k4-ci.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/k4-ci.mjs","bytes":13972,"sha256":"808aa34acb4ebf18d2f7ebb6daed84c8c0d5b2e435d9634afbcdb81f47235e08"},"qa/Cargo.toml":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.toml","bytes":821,"sha256":"9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772"},"qa/Cargo.lock":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.lock","bytes":10577,"sha256":"324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466"},"qa/src/rust/perf.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/perf.rs","bytes":7868,"sha256":"e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32"},"qa/src/setup.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/setup.rs","bytes":5777,"sha256":"63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8"},"qa/src/record.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/record.rs","bytes":2556,"sha256":"37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56"},"qa/src/report/kpis.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/kpis.rs","bytes":8563,"sha256":"10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434"},"qa/node/perf.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/perf.mjs","bytes":5323,"sha256":"5d8014769eef717e62daae1cdd504506263c3a06f48bedaf1064a36495934670"},"qa/node/qa.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/qa.mjs","bytes":1532,"sha256":"95089fdbc1d8ae828e452b592443261bc0aade4bd2f60c1990c2ce19dde7453a"},"qa/node/runner.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.mjs","bytes":9193,"sha256":"926d4e09c854b994b1f13bb06d7e47402a52eece45f371d8811cf05205b39e74"},"bindings/node/index.js":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/index.js","bytes":19964,"sha256":"642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"}},"artifact":{"id":"darwin-arm64","source":{"headSHA":"2343d319927cfc3f1ab6a00ef71d476e338f0736","treeHash":"47c2649dbde778b7bba2854ed526d5a124f318c1","omniTreeHash":"9b99ae6bef89adc609067cbae946ca40d9b30b47"},"host":{"os":"darwin","cpu":"arm64"},"binaries":{"addon":{"format":"macho","cpu":"arm64"},"supervisor":{"format":"macho","cpu":"arm64"},"service":{"format":"macho","cpu":"arm64"}},"checks":{},"sha256":{"hugr_omni.node":"bad1b2ce7188f24d84b1e000c7f86d1f90b1db3b9ed838aded1ab50d9ad98a04","hugr-omni-supervisor":"d247cebfddcc2f2679e7dfa2eeed12ca48e7cc4dee29355b2c8b7690d962820f","hugr-omni-service":"ae32a9d7f076053b6d94f3e82ab5f9b7699f8844d894581a5b090e2af8746482"},"deno":"required clean-install proof"},"runnerEnvironment":{"HUGR_OMNI_SUPERVISOR":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-supervisor","HUGR_OMNI_ADDON":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr_omni.node","HUGR_QA_ROOT":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni","HUGR_QA_FIXTURE":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture","HUGR_QA_CACHE":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/k4-ci/cache","HUGR_QA_MODE":"full","HUGR_QA_RUN":"k4-31113494d1540dcf1e61566b417377f1","HUGR_QA_INJECT_ORPHAN":"0","HUGR_QA_TASK_ENV":"{}","HUGR_QA_SIZES":"{\"samples\":1000,\"k4Warm\":30}","HUGR_QA_BOUND_MS":"180000"},"identityAfter":{"qa":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","bytes":3734160,"sha256":"335e0d822b05d8c7371b1d95f6b2cc692a2f9f6d0b14f7908c8f5c0498967c6b"},"fixture":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture","bytes":612128,"sha256":"8f72423088988a68b954cb2030eaca322d822862ac6fe9eb7829074c61055873"},"node":{"path":"/Users/runner/hostedtoolcache/node/22.23.5/arm64/bin/node","bytes":113024160,"sha256":"ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"},"artifactProof":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/proof.json","bytes":869,"sha256":"a147cab9fdb3008f1adb58a8d22fad6a61d39095bf0b6091cef681120e773dd7"},"addon":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr_omni.node","bytes":2537808,"sha256":"bad1b2ce7188f24d84b1e000c7f86d1f90b1db3b9ed838aded1ab50d9ad98a04"},"supervisor":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-supervisor","bytes":792720,"sha256":"d247cebfddcc2f2679e7dfa2eeed12ca48e7cc4dee29355b2c8b7690d962820f"},"service":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/darwin-arm64/hugr-omni-service","bytes":771504,"sha256":"ae32a9d7f076053b6d94f3e82ab5f9b7699f8844d894581a5b090e2af8746482"},"scripts/k4-ci.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/k4-ci.mjs","bytes":13972,"sha256":"808aa34acb4ebf18d2f7ebb6daed84c8c0d5b2e435d9634afbcdb81f47235e08"},"qa/Cargo.toml":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.toml","bytes":821,"sha256":"9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772"},"qa/Cargo.lock":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.lock","bytes":10577,"sha256":"324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466"},"qa/src/rust/perf.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/perf.rs","bytes":7868,"sha256":"e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32"},"qa/src/setup.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/setup.rs","bytes":5777,"sha256":"63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8"},"qa/src/record.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/record.rs","bytes":2556,"sha256":"37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56"},"qa/src/report/kpis.rs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/kpis.rs","bytes":8563,"sha256":"10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434"},"qa/node/perf.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/perf.mjs","bytes":5323,"sha256":"5d8014769eef717e62daae1cdd504506263c3a06f48bedaf1064a36495934670"},"qa/node/qa.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/qa.mjs","bytes":1532,"sha256":"95089fdbc1d8ae828e452b592443261bc0aade4bd2f60c1990c2ce19dde7453a"},"qa/node/runner.mjs":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.mjs","bytes":9193,"sha256":"926d4e09c854b994b1f13bb06d7e47402a52eece45f371d8811cf05205b39e74"},"bindings/node/index.js":{"path":"/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/index.js","bytes":19964,"sha256":"642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"}},"finished":"2026-12-03T23:49:09.311Z"}
+2026-12-03T23:49:09.3295010Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T23:49:09.3295350Z with:
+2026-12-03T23:49:09.3295620Z   name: omni-original-k4-darwin-arm64-2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:49:09.3296050Z   path: native/omni/dist/omni/darwin-arm64/proof.json
+native/omni/qa/out/k4-ci/
+
+2026-12-03T23:49:09.3296370Z   if-no-files-found: warn
+2026-12-03T23:49:09.3296530Z   retention-days: 30
+2026-12-03T23:49:09.3296690Z   compression-level: 6
+2026-12-03T23:49:09.3296850Z   overwrite: false
+2026-12-03T23:49:09.3297010Z   include-hidden-files: false
+2026-12-03T23:49:09.3297200Z env:
+2026-12-03T23:49:09.3297380Z   HUGR_PROOF_HEAD: 2343d319927cfc3f1ab6a00ef71d476e338f0736
+2026-12-03T23:49:09.3297640Z   HUGR_PROOF_ID: darwin-arm64
+2026-12-03T23:49:09.3297820Z   HUGR_NATIVE_CPU: arm64
+2026-12-03T23:49:09.3298010Z   HUGR_RUST_HOST: aarch64-apple-darwin
+2026-12-03T23:49:09.3298200Z ##[endgroup]
+2026-12-03T23:49:09.6946510Z (node:6823) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T23:49:09.7010480Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T23:49:09.7058070Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T23:49:09.7061310Z The least common ancestor is /Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni. This will be the root directory of the artifact
+2026-12-03T23:49:09.7062120Z With the provided path, there will be 6 files uploaded
+2026-12-03T23:49:09.7062820Z Artifact name is valid!
+2026-12-03T23:49:09.7063220Z Root directory input is valid!
+2026-12-03T23:49:09.9937530Z (node:6823) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T23:49:09.9940950Z Beginning upload of artifact content to blob storage
+2026-12-03T23:49:10.1561980Z Uploaded bytes 5066
+2026-12-03T23:49:10.2014870Z Finished uploading artifact content to blob storage!
+2026-12-03T23:49:10.2028620Z SHA256 digest of uploaded artifact zip is 925f906d9c95c8eebd356d0d0e32eeb3689f727f05dc0bb17976cbf51a8e9381
+2026-12-03T23:49:10.2029200Z Finalizing artifact upload
+2026-12-03T23:49:10.5756380Z Artifact omni-original-k4-darwin-arm64-2343d319927cfc3f1ab6a00ef71d476e338f0736.zip successfully finalized. Artifact ID 15786621343
+2026-12-03T23:49:10.5758020Z Artifact omni-original-k4-darwin-arm64-2343d319927cfc3f1ab6a00ef71d476e338f0736 has been successfully uploaded! Final size is 5066 bytes. Artifact ID is 15786621343
+2026-12-03T23:49:10.5760040Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47230431805/artifacts/15786621343
+2026-12-03T23:49:10.5882230Z Post job cleanup.
+2026-12-03T23:49:10.6983350Z (node:6834) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T23:49:10.6984070Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T23:49:10.7088250Z Post job cleanup.
+2026-12-03T23:49:10.7942550Z [command]/opt/homebrew/bin/git version
+2026-12-03T23:49:10.7999930Z git version 2.56.1
+2026-12-03T23:49:10.8017690Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/678c57f8-2d92-4942-aec9-2303c8c6bfa5/.gitconfig'
+2026-12-03T23:49:10.8023870Z Temporarily overriding HOME='/Users/runner/work/_temp/678c57f8-2d92-4942-aec9-2303c8c6bfa5' before making global git config changes
+2026-12-03T23:49:10.8025190Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T23:49:10.8026340Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T23:49:10.8083460Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T23:49:10.8139870Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T23:49:10.8817690Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T23:49:10.8870640Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T23:49:10.9482430Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T23:49:10.9532450Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T23:49:11.1073910Z Cleaning up orphan processes
+2026-12-03T23:49:11.8222790Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

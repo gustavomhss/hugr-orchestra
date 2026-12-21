@@ -9,7 +9,7 @@ import { Context, Effect, Result, Schedule, Scope } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { FSUtil } from "./fs-util"
 import { Global } from "./global"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 import { ToolSafetyAppContainer } from "./tool-safety-appcontainer"
 import { ToolSafetyGitHost } from "./tool-safety-git-host"
 import { ToolSafetySandboxHomes } from "./tool-safety-sandbox-homes"
@@ -41,7 +41,7 @@ export const available = (executable?: string) => Effect.gen(function* () {
       if (binary || executable || process.platform !== "darwin") return binary
       return which(seatbelt, { nothrow: true })
     },
-    catch: () => new ToolSafety.Denied({ reason: "sandbox-binary-acquisition" }),
+    catch: () => new ToolSafetyContract.Denied({ reason: "sandbox-binary-acquisition" }),
   })
 })
 
@@ -55,7 +55,7 @@ export const status = Effect.fn("ToolSafetySandbox.status")(function* () {
   const picked = yield* pick(false).pipe(Effect.catch((error) => Effect.succeed({ kind: "none" as const, reason: error.reason })))
   return (picked.kind === "none"
     ? { shellWrites: "unenforced", shellSandbox: { kind: "none", reason: picked.reason } }
-    : { shellWrites: "enforced", shellSandbox: { kind: picked.kind } }) satisfies ToolSafety.ShellFact
+    : { shellWrites: "enforced", shellSandbox: { kind: picked.kind } }) satisfies ToolSafetyContract.ShellFact
 })
 
 /** Caller keeps this Scope open through child exit; policy file is removed on success/failure/cancellation. */
@@ -65,65 +65,65 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   options?: { readonly prepareParents?: boolean; readonly acquire?: boolean;
     /** Producer-bound command values; this does not authorize inheritance from the host. */
     readonly commandEnvironment?: Readonly<Record<string, string>> },
-): Effect.fn.Return<ChildProcess.Command, ToolSafety.Denied, FSUtil.Service | Scope.Scope> {
-  const profile = yield* ToolSafety.RuntimeProfile
+): Effect.fn.Return<ChildProcess.Command, ToolSafetyContract.Denied, FSUtil.Service | Scope.Scope> {
+  const profile = yield* ToolSafetyContract.RuntimeProfile
   if (command._tag !== "StandardCommand") {
     if (profile?.requireSandbox || profile?.sandbox?.enabled || profile?.sandbox?.allowedUnixSockets?.length || profile?.sandbox?.allowedLoopbackEndpoints?.length)
-      return yield* new ToolSafety.Denied({ reason: "sandbox-pipeline-unbound" })
+      return yield* new ToolSafetyContract.Denied({ reason: "sandbox-pipeline-unbound" })
     return ChildProcess.pipeTo(yield* wrap(command.left, options), yield* wrap(command.right, options), command.options)
   }
   const selected = yield* Effect.try({
     try: () => ToolEnvironment.select(command.options.extendEnv === false
       ? command.options.env ?? {}
       : { ...process.env, ...command.options.env }, profile?.environment?.inherit),
-    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-grants" }),
+    catch: () => new ToolSafetyContract.Denied({ reason: "sandbox-environment-invalid-grants" }),
   })
   // Migration diagnostics are opt-in through the existing debug logger and never include values.
   yield* Effect.logDebug("tool environment policy", { granted: selected.granted, omitted: selected.omitted })
   const explicit = yield* Effect.try({
     try: () => ToolEnvironment.command(options?.commandEnvironment ?? {}),
-    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+    catch: () => new ToolSafetyContract.Denied({ reason: "sandbox-environment-invalid-command" }),
   })
   const env = { ...selected.env, ...explicit }
   const ordinary = ChildProcess.make(command.command, command.args, { ...command.options, env, extendEnv: false })
   const requestedSockets = profile?.sandbox?.allowedUnixSockets
   if (requestedSockets !== undefined && !Array.isArray(requestedSockets))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-invalid-grants" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-invalid-grants" })
   const grants = yield* Effect.forEach(requestedSockets ?? [], (entry) => Effect.gen(function* () {
     if (entry === null || typeof entry !== "object" || Array.isArray(entry) ||
       typeof entry.directory !== "string" || typeof entry.path !== "string")
-      return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-invalid-entry" })
+      return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-invalid-entry" })
     if (!path.isAbsolute(entry.directory) || !path.isAbsolute(entry.path) || /[*?\[\]\0]/.test(entry.directory + entry.path))
-      return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-invalid-path" })
+      return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-invalid-path" })
     return { directory: entry.directory, path: entry.path }
   }))
   const requestedEndpoints = profile?.sandbox?.allowedLoopbackEndpoints
   if (requestedEndpoints !== undefined && !Array.isArray(requestedEndpoints))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-invalid-grants" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-invalid-grants" })
   if (requestedEndpoints && requestedEndpoints.length > 32)
-    return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-resource-limit" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-resource-limit" })
   const endpointGrants = Array.from(requestedEndpoints ?? [], (entry) => ({ ...entry }))
   yield* Effect.forEach(endpointGrants, (entry) => Effect.gen(function* () {
     if (typeof entry.directory !== "string" || !path.isAbsolute(entry.directory) || /[*?\[\]\0]/.test(entry.directory))
-      return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-invalid-directory" })
-    if (entry.host !== "127.0.0.1") return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-invalid-host" })
+      return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-invalid-directory" })
+    if (entry.host !== "127.0.0.1") return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-invalid-host" })
     if (!Number.isSafeInteger(entry.port) || entry.port < 1 || entry.port > 65535)
-      return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-invalid-port" })
+      return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-invalid-port" })
   }), { discard: true })
   const reads = profile?.sandbox?.readRoots
   // Explicit read confinement must not fall through to fixed AppContainer grants or host Git.
   if (reads !== undefined && process.platform === "win32")
-    return yield* new ToolSafety.Denied({ reason: "sandbox-read-roots-platform-unsupported" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-read-roots-platform-unsupported" })
   if (!profile?.requireSandbox && !profile?.sandbox?.enabled && grants.length === 0 && endpointGrants.length === 0 && !reads) return ordinary
   // Exact endpoint/socket capabilities never permit unconfined fallback, including during runtime acquisition.
   if (endpointGrants.length && !["darwin", "linux", "win32"].includes(process.platform))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-exact-policy-unsupported" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-exact-policy-unsupported" })
   if (grants.length && process.platform !== "darwin" && process.platform !== "linux")
-    return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-platform-unsupported" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-platform-unsupported" })
   if (endpointGrants.length && profile?.sandbox?.allowedDomains?.length)
-    return yield* new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-domain-policy-unenforceable" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-domain-policy-unenforceable" })
   if (grants.length && profile?.sandbox?.allowedDomains?.length)
-    return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-domain-policy-unenforceable" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-domain-policy-unenforceable" })
   const discovered = grants.length || endpointGrants.length ? undefined : yield* pick(options?.acquire !== false, false, command).pipe(
     // Confined reads may wait for default acquisition; an explicit opt-out never joins another caller's preparation.
     Effect.repeat({
@@ -133,50 +133,50 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     }),
   )
   if (discovered?.kind === "none") {
-    if (reads) return yield* new ToolSafety.Denied({ reason: `shell-read-sandbox-unavailable: ${discovered.reason}` })
-    if (options?.acquire === false || !profile?.sandbox?.unconfinedFallback) return yield* new ToolSafety.Denied({
+    if (reads) return yield* new ToolSafetyContract.Denied({ reason: `shell-read-sandbox-unavailable: ${discovered.reason}` })
+    if (options?.acquire === false || !profile?.sandbox?.unconfinedFallback) return yield* new ToolSafetyContract.Denied({
       reason: process.platform === "darwin" || process.platform === "linux"
         ? "required-process-sandbox-unavailable" : "sandbox-platform-unavailable",
     })
     // Owner fallback remains available only without an exact network capability.
-    yield* ToolSafety.reportShell({ shellWrites: "unenforced", shellSandbox: { kind: "none", reason: discovered.reason } })
+    yield* ToolSafetyContract.reportShell({ shellWrites: "unenforced", shellSandbox: { kind: "none", reason: discovered.reason } })
     return ordinary
   }
   if (discovered?.kind === "seatbelt" && profile?.sandbox?.allowedDomains?.length)
-    return yield* new ToolSafety.Denied({ reason: "sandbox-seatbelt-domain-policy-unenforceable" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-seatbelt-domain-policy-unenforceable" })
   const fs = yield* FSUtil.Service
-  const native = yield* ToolSafety.NativeContext
-  if (!native) return yield* new ToolSafety.Denied({ reason: "sandbox-native-placement-missing" })
+  const native = yield* ToolSafetyContract.NativeContext
+  if (!native) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-native-placement-missing" })
   const directory = yield* fs.realPath(native.directory).pipe(
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-native-placement-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-native-placement-acquisition" })),
   )
   const endpoints = yield* Effect.forEach(endpointGrants, (entry) => Effect.gen(function* () {
     const placement = yield* fs.realPath(entry.directory).pipe(
-      Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-directory-acquisition" })),
+      Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-directory-acquisition" })),
     )
     return placement === directory ? [entry.port] : []
   })).pipe(Effect.map((entries) => [...new Set(entries.flat())]))
   const sockets = yield* Effect.forEach(grants, (entry) => Effect.gen(function* () {
     const placement = yield* fs.realPath(entry.directory).pipe(
-      Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-unix-socket-directory-acquisition" })),
+      Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-directory-acquisition" })),
     )
     if (placement !== directory) return []
     // Bun's realpath rejects Unix socket leaves on macOS (EOPNOTSUPP). Resolve the parent, then lstat the exact leaf.
     const parent = yield* fs.realPath(path.dirname(entry.path)).pipe(
-      Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-unix-socket-path-acquisition" })),
+      Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-path-acquisition" })),
     )
     const socket = path.join(parent, path.basename(entry.path))
     const info = yield* Effect.tryPromise({
       try: () => lstat(socket),
-      catch: () => new ToolSafety.Denied({ reason: "sandbox-unix-socket-stat-acquisition" }),
+      catch: () => new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-stat-acquisition" }),
     })
-    if (!info.isSocket()) return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-not-socket" })
+    if (!info.isSocket()) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-not-socket" })
     return [socket]
   })).pipe(Effect.map((entries) => [...new Set(entries.flat())]))
   // SRT 0.0.78's allowUnixSockets is macOS-only; Linux only exposes allowAllUnixSockets.
   // Never silently widen an exact-path grant to all AF_UNIX endpoints.
   if (grants.length && process.platform === "linux")
-    return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-exact-policy-unsupported" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-exact-policy-unsupported" })
   // Exact grants use our outbound-only seatbelt policy, even if SRT is installed on the Mac. Linux endpoints use srt's
   // own strict-allowlist proxy, only from the pinned, hash-verified runtime (an `srt` on PATH is unverified and may
   // lack seccomp, which would leave Unix sockets open); without a ready pinned srt they refuse below and never run unconfined.
@@ -186,21 +186,21 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
       : { kind: "none" as const, reason: "sandbox-seatbelt-unavailable" }),
   ))
   if (sandbox.kind === "none") {
-    return yield* new ToolSafety.Denied({ reason: endpointGrants.length
+    return yield* new ToolSafetyContract.Denied({ reason: endpointGrants.length
       ? "sandbox-loopback-endpoint-backend-unavailable" : "sandbox-unix-socket-backend-unavailable" })
   }
   const seatbelt = sandbox.kind === "seatbelt"
   if (seatbelt && profile?.sandbox?.allowedDomains?.length)
-    return yield* new ToolSafety.Denied({ reason: "sandbox-seatbelt-domain-policy-unenforceable" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-seatbelt-domain-policy-unenforceable" })
   if (profile?.sandbox?.scratch && readonlyGoCache(env.GOFLAGS ?? ""))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-go-readonly-cache-unsupported" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-go-readonly-cache-unsupported" })
   const cwd = yield* fs.realPath(command.options.cwd ?? process.cwd()).pipe(
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-cwd-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-cwd-acquisition" })),
   )
   // Roots follow ToolSafety.before: a file or a path not created yet resolves through its nearest existing ancestor.
   const requested = (profile?.writeRoots ?? [directory]).map((root) => path.resolve(directory, root))
   const declared = yield* Effect.forEach(requested, (root) => canonical(fs, root).pipe(
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-write-root-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-write-root-acquisition" })),
   ))
   const entries = [...new Set([
     Global.Path.data, Global.Path.state, path.join(Global.Path.home, ".ssh"), path.join(Global.Path.home, ".aws"),
@@ -212,12 +212,12 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   const deny = yield* Effect.forEach(entries, (entry) => policyPath(fs, directory, entry, seatbelt))
   const protectedWrites = yield* Effect.forEach(profile?.protectedWrites ?? [], (entry) => policyPath(fs, directory, entry, seatbelt))
   if (protectedWrites.length && profile?.allowedConfigEdits?.length)
-    return yield* new ToolSafety.Denied({ reason: "sandbox-config-write-exception-unenforceable" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-config-write-exception-unenforceable" })
   // Project config runs on the host (LSP, formatter and MCP commands, plugins), so a sandboxed command never writes it.
   // This is separate from the profile's list: an owner-approved edit-tool exception does not reach the shell.
   const guarded = [...new Set([...protectedWrites, ...(yield* SandboxProjectConfig.protectedPaths(fs, [directory, cwd, ...declared]))])]
   if (sockets.some((socket) => deny.some((entry) => FSUtil.contains(entry, socket))))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-unix-socket-denied-path" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-denied-path" })
   const parents = options?.prepareParents === true
     ? yield* SandboxParents.plan(fs, directory, requested, [...deny, ...guarded])
     : []
@@ -229,7 +229,7 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   const scratch = profile?.sandbox?.scratch
     ? yield* fs.makeTempDirectoryScoped({ prefix: "orchestra-tool-scratch-" }).pipe(
         Effect.flatMap((created) => fs.realPath(created)),
-        Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-scratch-acquisition" })),
+        Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-scratch-acquisition" })),
       )
     : undefined
   const roots = scratch ? [...declared, scratch] : declared
@@ -244,14 +244,14 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   } : env
   if (scratch) yield* Effect.forEach(["go-build", "go-mod", "cache", "npm", "bun", "pip", "uv"], (name) =>
     fs.makeDirectory(path.join(scratch, name)).pipe(
-      Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-scratch-cache-acquisition" })),
+      Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-scratch-cache-acquisition" })),
     ), { discard: true })
   if (sandbox.kind === "appcontainer") {
     // Git cannot start in the AppContainer: exactly one read-only git call runs on the host, any other one is held.
     const git = ToolSafetyGitHost.words(command)
     if (git) {
       const host = yield* ToolSafetyGitHost.command({ words: git, command, cwd, directory, writes: roots, env: confined })
-      yield* ToolSafety.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind, reason: "git-host-read-only" } })
+      yield* ToolSafetyContract.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind, reason: "git-host-read-only" } })
       return host
     }
     const launched = yield* ToolSafetyAppContainer.command({
@@ -266,11 +266,11 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     // A policy the ACLs cannot express is an unavailable sandbox for this command, never for an exact endpoint.
     if (launched._tag === "Failure") {
       if (options?.acquire === false || endpoints.length || !profile?.sandbox?.unconfinedFallback) return yield* launched.failure
-      yield* ToolSafety.reportShell({ shellWrites: "unenforced", shellSandbox: { kind: "none", reason: launched.failure.reason } })
+      yield* ToolSafetyContract.reportShell({ shellWrites: "unenforced", shellSandbox: { kind: "none", reason: launched.failure.reason } })
       return ordinary
     }
     if (options?.prepareParents === true) yield* SandboxParents.prepare(fs, directory, parents)
-    yield* ToolSafety.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind } })
+    yield* ToolSafetyContract.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind } })
     return launched.success
   }
   // Confined reads: the granted roots, the write roots and the host toolchain. A toolchain path inside a denied path
@@ -301,7 +301,7 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
         .map((entry) => `(deny file-read* file-write* (subpath ${JSON.stringify(entry)}))`),
     ].join("\n")
     if (options?.prepareParents === true) yield* SandboxParents.prepare(fs, directory, parents)
-    yield* ToolSafety.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind } })
+    yield* ToolSafetyContract.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind } })
     return ChildProcess.make(sandbox.binary, ["-p", policy, ...invocation], {
       ...command.options, cwd, shell: false, env: { ...confined, ...proxy?.env }, extendEnv: false,
     })
@@ -322,7 +322,7 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     ? yield* Effect.filter(roots.filter((root) => readable.some((entry) => entry !== root && FSUtil.contains(entry, root))), fs.existsSafe)
     : []
   const temp = yield* fs.makeTempDirectoryScoped({ prefix: "orchestra-tool-sandbox-" }).pipe(
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-policy-directory-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-policy-directory-acquisition" })),
   )
   const policy = path.join(temp, "settings.json")
   // bwrap blocks creating an absent deny path by binding /dev/null there, which its nodev bind makes unreadable:
@@ -345,7 +345,7 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   // the command lacks: the namespace has no other route.
   const forwarder = endpoints.length ? path.join(temp, "orchestra-endpoint-forwarder.cjs") : undefined
   if (forwarder) yield* fs.writeFileString(forwarder, FORWARDER, { mode: 0o400 }).pipe(
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-loopback-endpoint-forwarder-write" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-forwarder-write" })),
   )
   yield* fs.writeFileString(policy, JSON.stringify({
     // srt expands a "/" read deny into the root's children (never /proc, /dev or /sys) and re-mounts allowRead paths.
@@ -364,8 +364,8 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     },
     enableWeakerNestedSandbox: false, enableWeakerNetworkIsolation: false, allowAppleEvents: false,
     ...(sandbox.ripgrep ? { ripgrep: { command: sandbox.ripgrep } } : {}),
-  }), { mode: 0o600 }).pipe(Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-policy-write" })))
-  yield* ToolSafety.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind } })
+  }), { mode: 0o600 }).pipe(Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-policy-write" })))
+  yield* ToolSafetyContract.reportShell({ shellWrites: "enforced", shellSandbox: { kind: sandbox.kind } })
   // srt quotes the words after `--` itself; a pre-quoted single word would run as one program name.
   return ChildProcess.make(sandbox.command, [...sandbox.args, "--settings", policy, "--",
     ...forwarder ? [process.execPath, ...RUNTIME_FLAGS, forwarder, endpoints.join(";")] : [], ...invocation], {
@@ -398,10 +398,10 @@ export const confine = Effect.fn("ToolSafetySandbox.confine")(function* (input: 
 }) {
   const explicit = yield* Effect.try({
     try: () => ToolEnvironment.command(input.commandEnvironment ?? {}),
-    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+    catch: () => new ToolSafetyContract.Denied({ reason: "sandbox-environment-invalid-command" }),
   })
   if (process.platform !== "darwin" && process.platform !== "linux")
-    return yield* new ToolSafety.Denied({ reason: `sandbox-platform-unsupported: ${process.platform}` })
+    return yield* new ToolSafetyContract.Denied({ reason: `sandbox-platform-unsupported: ${process.platform}` })
   const sandbox = process.platform === "darwin"
     ? yield* available("/usr/bin/sandbox-exec").pipe(Effect.map((binary) => binary
         ? { kind: "seatbelt" as const, binary }
@@ -409,16 +409,16 @@ export const confine = Effect.fn("ToolSafetySandbox.confine")(function* (input: 
     : yield* pick(input.acquire !== false, true).pipe(Effect.flatMap((picked) => input.acquire !== false && picked.kind === "none" && picked.reason === "sandbox-runtime-acquiring"
         ? ToolSafetySandboxRuntime.settled().pipe(Effect.andThen(pick(false, true)))
         : Effect.succeed(picked)))
-  if (sandbox.kind === "none") return yield* new ToolSafety.Denied({ reason: sandbox.reason })
+  if (sandbox.kind === "none") return yield* new ToolSafetyContract.Denied({ reason: sandbox.reason })
   // Language servers and formatters are not launched through the Windows AppContainer yet.
-  if (sandbox.kind === "appcontainer") return yield* new ToolSafety.Denied({ reason: "sandbox-platform-unsupported: appcontainer" })
+  if (sandbox.kind === "appcontainer") return yield* new ToolSafetyContract.Denied({ reason: "sandbox-platform-unsupported: appcontainer" })
   // A granted file is checked through the same physical path the policy grants, so a symlink planted at it or at a
   // parent cannot carry the grant outside cwd.
   const write = yield* Effect.forEach(input.write ?? [], (file) => io("sandbox-write-file-acquisition", () => realpath(file)))
   if (write.length) {
     const cwd = yield* io("sandbox-cwd-acquisition", () => realpath(input.cwd))
     if (write.some((file) => !FSUtil.contains(cwd, file)))
-      return yield* new ToolSafety.Denied({ reason: "sandbox-write-file-outside-cwd" })
+      return yield* new ToolSafetyContract.Denied({ reason: "sandbox-write-file-outside-cwd" })
   }
   const deny = yield* Effect.forEach([Global.Path.data, Global.Path.state, path.join(Global.Path.home, ".ssh"),
     path.join(Global.Path.home, ".aws"), path.join(Global.Path.home, ".git-credentials"), path.join(Global.Path.home, ".npmrc")],
@@ -515,7 +515,7 @@ async function physical(target: string): Promise<string> {
 }
 
 const io = <A>(reason: string, run: () => Promise<A>) =>
-  Effect.tryPromise({ try: run, catch: () => new ToolSafety.Denied({ reason }) })
+  Effect.tryPromise({ try: run, catch: () => new ToolSafetyContract.Denied({ reason }) })
 
 const temporary = (prefix: string) => Effect.acquireRelease(
   io("sandbox-scratch-acquisition", () => mkdtemp(path.join(os.tmpdir(), prefix)).then((created) => realpath(created))),
@@ -614,7 +614,7 @@ const policyPath = Effect.fnUntraced(function* (fs: FSUtil.Interface, directory:
   // Seatbelt and srt on Linux enforce literal subtrees, not arbitrary shell globs. A trailing /** names that subtree.
   // Windows' AppContainer ACLs take no globs at all.
   const literal = (seatbelt || process.platform === "linux") && target.endsWith("/**") ? target.slice(0, -3) : target
-  if (/[*?[]/.test(literal) && (seatbelt || process.platform !== "darwin")) return yield* new ToolSafety.Denied({
+  if (/[*?[]/.test(literal) && (seatbelt || process.platform !== "darwin")) return yield* new ToolSafetyContract.Denied({
     reason: seatbelt ? "sandbox-seatbelt-glob-policy-unenforceable"
       : process.platform === "win32" ? "sandbox-appcontainer-glob-policy-unenforceable" : "sandbox-linux-glob-policy-unenforceable",
   })

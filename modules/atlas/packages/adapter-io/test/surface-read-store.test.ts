@@ -6,14 +6,28 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
+import { id } from "@atlas/kernel"
 import { afterEach, describe, expect, it } from "vitest"
+import { createReadSources } from "../src/surface/read-source.js"
 import { pendingFacts, readReasoning, readStoreFiles, storeSummary } from "../src/surface/read-store.js"
 
-const FACT_HASH = "a".repeat(64)
-const CANDIDATE_HASH = "c".repeat(64)
-const WHY_HASH = "b".repeat(64)
-const MISSING_HASH = "d".repeat(64)
 const REV = "0123456789abcdef0123456789abcdef01234567"
+const WHY_TEXT = "the reasoning text"
+const FACT_BYTES = {
+  kind: "advisory",
+  authoring: "ADVISORY",
+  freshness: "FRESH",
+  obviousness: { rank: "obvious", by: "harness-predicate" },
+  grounding: {
+    entries: [
+      { anchor: { kind: "file", qualifiedPath: "src/a.ts", subtreeHash: "0f0671e5b960e6c3ffff" }, path: "src/a.ts" },
+    ],
+  },
+}
+const FACT_HASH = String(id(FACT_BYTES))
+const CANDIDATE_HASH = "c".repeat(64)
+const WHY_HASH = String(id(WHY_TEXT))
+const MISSING_HASH = "d".repeat(64)
 
 const FACT_ROW = {
   nodeKey: "k1",
@@ -35,17 +49,6 @@ const CANDIDATE_ROW = {
   tier: "T2",
   scope: "atlas:mined",
   answerRef: WHY_HASH,
-}
-const FACT_BYTES = {
-  kind: "advisory",
-  authoring: "ADVISORY",
-  freshness: "FRESH",
-  obviousness: { rank: "obvious", by: "harness-predicate" },
-  grounding: {
-    entries: [
-      { anchor: { kind: "file", qualifiedPath: "src/a.ts", subtreeHash: "0f0671e5b960e6c3ffff" }, path: "src/a.ts" },
-    ],
-  },
 }
 
 const dirs: string[] = []
@@ -84,13 +87,13 @@ function fullStore(): string {
       t0Heuristic: { keywords: ["invariant"] },
       authz: { scopes: { "atlas:mined": ["seat:orchestrator"] } },
     },
-    [`.atlas/cas/aa/${FACT_HASH}`]: FACT_BYTES,
-    [`.atlas/cas/bb/${WHY_HASH}`]: "the reasoning text",
+    [`.atlas/cas/${FACT_HASH.slice(0, 2)}/${FACT_HASH}`]: FACT_BYTES,
+    [`.atlas/cas/${WHY_HASH.slice(0, 2)}/${WHY_HASH}`]: WHY_TEXT,
   })
 }
 
 describe("surface read-store — the store half of the snapshot", () => {
-  it("reads a projection row as a promoted fact, with its CAS fields and the staging row's answer", () => {
+  it("reads a projection row as a promoted fact, with its CAS fields and the exact same revision's staging answer", () => {
     const rows = pendingFacts(readStoreFiles(fullStore()))
     expect(rows.facts).toEqual([
       {
@@ -107,7 +110,7 @@ describe("surface read-store — the store half of the snapshot", () => {
           subtree: "0f0671e5b960e6c3",
           obvious: "obvious",
           promoted: true,
-          why: "bbbbbbbbbbbb",
+          why: WHY_HASH.slice(0, 12),
           kind: "advisory",
           authoring: "ADVISORY",
           storedFreshness: "FRESH",
@@ -121,6 +124,29 @@ describe("surface read-store — the store half of the snapshot", () => {
         },
       },
     ])
+  })
+
+  it("never attaches a same-key successor revision's answer to the promoted predecessor", () => {
+    const successorBytes = { ...FACT_BYTES, kind: "predicate", authoring: "GOVERNING", check: { expr: "x" } }
+    const successorHash = String(id(successorBytes))
+    const dir = repo({
+      ".atlas/projection.json": { current: [["k1", FACT_ROW]], cas: [FACT_HASH], builtAt: REV },
+      ".atlas/staging.json": {
+        current: [["k1", { ...FACT_ROW, contentHash: successorHash, claims: ["successor claim"], answerRef: WHY_HASH }]],
+        cas: [successorHash, WHY_HASH],
+      },
+      ".atlas/policy.json": { t0Heuristic: { keywords: [] }, authz: { scopes: {} } },
+      [`.atlas/cas/${FACT_HASH.slice(0, 2)}/${FACT_HASH}`]: FACT_BYTES,
+      [`.atlas/cas/${successorHash.slice(0, 2)}/${successorHash}`]: successorBytes,
+      [`.atlas/cas/${WHY_HASH.slice(0, 2)}/${WHY_HASH}`]: WHY_TEXT,
+    })
+    const files = readStoreFiles(dir)
+    expect(pendingFacts(files).facts[0]?.fact).toMatchObject({ key: "k1", hash: FACT_HASH, claim: "a claim", why: null })
+    expect(readReasoning(files, WHY_HASH.slice(0, 12))).toEqual({
+      state: "ok",
+      id: WHY_HASH.slice(0, 12),
+      text: WHY_TEXT,
+    })
   })
 
   it("reads a staging row that is not in the projection as a candidate, CAS fields null when its bytes are absent", () => {
@@ -140,7 +166,7 @@ describe("surface read-store — the store half of the snapshot", () => {
           subtree: "",
           obvious: null,
           promoted: false,
-          why: "bbbbbbbbbbbb",
+          why: WHY_HASH.slice(0, 12),
           kind: null,
           authoring: null,
           storedFreshness: null,
@@ -154,6 +180,20 @@ describe("surface read-store — the store half of the snapshot", () => {
         },
       },
     ])
+  })
+
+  it("keeps a carrier row but refuses CAS-derived fields when the bytes do not match their native address", () => {
+    const dir = repo({
+      ".atlas/projection.json": { current: [["k1", FACT_ROW]], cas: [FACT_HASH], builtAt: REV },
+      ".atlas/staging.json": { current: [], cas: [] },
+      ".atlas/policy.json": { t0Heuristic: { keywords: [] }, authz: { scopes: {} } },
+      [`.atlas/cas/${FACT_HASH.slice(0, 2)}/${FACT_HASH}`]: { ...FACT_BYTES, kind: "predicate", claimNorm: "tampered" },
+    })
+    const sources = createReadSources(dir)
+    const fact = pendingFacts(readStoreFiles(dir, sources)).facts[0]?.fact
+    expect(fact).toMatchObject({ key: "k1", hash: FACT_HASH, claim: "a claim", kind: null, storedFreshness: null, anchor: null })
+    const path = `.atlas/cas/${FACT_HASH.slice(0, 2)}/${FACT_HASH}`
+    expect(sources.artifacts().find((artifact) => artifact.path === path)?.state).toBe("invalid")
   })
 
   it("summarizes generations, CAS files, policy and seals exactly as extract.py counts them", () => {
@@ -173,14 +213,18 @@ describe("surface read-store — the store half of the snapshot", () => {
     })
   })
 
-  it("reads the reasoning a staging row's answerRef names, by its 12-character prefix", () => {
+  it("reads the reasoning an exact projection or staging answerRef names, by its 12-character prefix", () => {
     const files = readStoreFiles(fullStore())
-    expect(readReasoning(files, "bbbbbbbbbbbb")).toEqual({ state: "ok", id: "bbbbbbbbbbbb", text: "the reasoning text" })
+    expect(readReasoning(files, WHY_HASH.slice(0, 12))).toEqual({
+      state: "ok",
+      id: WHY_HASH.slice(0, 12),
+      text: WHY_TEXT,
+    })
     expect(readReasoning(files, "ffffffffffff")).toEqual({ state: "missing", id: "ffffffffffff" })
     expect(readReasoning(files, "")).toEqual({ state: "missing", id: "" })
   })
 
-  it("never reads a CAS path from a name that is not lowercase hex", () => {
+  it("never reads a CAS path from a name that is not one exact lowercase native hash", () => {
     const dir = repo({
       ".atlas/staging.json": { current: [["k9", { ...CANDIDATE_ROW, nodeKey: "k9", answerRef: "../policy" }]], cas: [] },
       ".atlas/policy.json": { t0Heuristic: { keywords: [] }, authz: { scopes: {} } },

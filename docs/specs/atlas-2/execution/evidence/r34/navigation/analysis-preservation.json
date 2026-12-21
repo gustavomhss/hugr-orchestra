@@ -1,0 +1,108 @@
+{
+  "schema": "atlas-r34-recovered-analysis-preservation-v1",
+  "scope": "Original independent audit, its original inputs and runner baseline proof; original paths retained only as provenance. Files here are repository-relative restored copies.",
+  "files": [
+    {
+      "path": "independent-audit.json.gz",
+      "bytes": 55224,
+      "sha256": "05e2f7daaefb717a24fccd116a41c39e6d7fef7a78c88d22a3bfa46800d0ad88",
+      "gitBlob": "8407073b82e651fd00011adc64c28048fac1aa4e",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-analysis/independent-audit.json",
+        "bytes": 730888,
+        "sha256": "2c23d8ab373a894b8e3e53ac67b3f4e9be11ff2fd9bdcb22147028525df53e1f"
+      },
+      "encoding": "gzip"
+    },
+    {
+      "path": "audit-contract.json",
+      "bytes": 5399,
+      "sha256": "04008ccbce7ab29449ff3bd9fa114207850a4aed89a169d15317d5f3059b7a56",
+      "gitBlob": "8aa06736abce0198ceb80f6e8fc4e7bd087e28c4",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-audit/contract.json",
+        "bytes": 5399,
+        "sha256": "04008ccbce7ab29449ff3bd9fa114207850a4aed89a169d15317d5f3059b7a56"
+      },
+      "encoding": "identity"
+    },
+    {
+      "path": "github-execution-bindings.json",
+      "bytes": 3500,
+      "sha256": "f5471af492440a1550a972804708c71deb2a1f8e6c476a500383c2c428df19b9",
+      "gitBlob": "469ab1ff6272bbcd4a3456e72597730c379508e8",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-audit/github-execution-bindings.json",
+        "bytes": 3500,
+        "sha256": "f5471af492440a1550a972804708c71deb2a1f8e6c476a500383c2c428df19b9"
+      },
+      "encoding": "identity"
+    },
+    {
+      "path": "execution-ci-run.json",
+      "bytes": 335,
+      "sha256": "d2087889507c53c82120f577f7192ae743db3d53961b1d5b0205817b8bc02902",
+      "gitBlob": "f955a386c95df17ca7fb9ad8767efbdea773168a",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-audit/execution-ci-run.json",
+        "bytes": 335,
+        "sha256": "d2087889507c53c82120f577f7192ae743db3d53961b1d5b0205817b8bc02902"
+      },
+      "encoding": "identity"
+    },
+    {
+      "path": "audit_navigation.py",
+      "bytes": 41039,
+      "sha256": "1160897405ba58c0b7279304cfde66215ac9421e5a71552c67e838e19221cac9",
+      "gitBlob": "a950709f209f871dfb4606aa538a058a99c622ac",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-audit/audit_navigation.py",
+        "bytes": 41039,
+        "sha256": "1160897405ba58c0b7279304cfde66215ac9421e5a71552c67e838e19221cac9"
+      },
+      "encoding": "identity"
+    },
+    {
+      "path": "runner-ci-run.compact.json",
+      "bytes": 284,
+      "sha256": "2882cf1cb1e85eece02a04f9ccf09e78795ae73bb74ee7de867a7d846c96395c",
+      "gitBlob": "f747fd7734730e2133be3f0f1888397e09b8a428",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-analysis/runner-ci-run.compact.json",
+        "bytes": 284,
+        "sha256": "2882cf1cb1e85eece02a04f9ccf09e78795ae73bb74ee7de867a7d846c96395c"
+      },
+      "encoding": "identity"
+    },
+    {
+      "path": "runner-request-baseline.diff",
+      "bytes": 788,
+      "sha256": "107c618dd3d7d9df3dac1476d3ddcfd76657c89ff00cf8846e4f5b72d21bd9fd",
+      "gitBlob": "f1a10defa5b19f26e560ff45e96e6eff98bcd4b4",
+      "original": {
+        "path": "/workspace/scratch/1d6e890bded1/r34-navigation-analysis/runner-request-baseline.diff",
+        "bytes": 788,
+        "sha256": "107c618dd3d7d9df3dac1476d3ddcfd76657c89ff00cf8846e4f5b72d21bd9fd"
+      },
+      "encoding": "identity"
+    },
+    {
+      "path": "audit-reconciliation.json",
+      "bytes": 7526,
+      "sha256": "6ea55f590cd23476a8ab15924fc42cd1f33ec202b288c82ab84effe7e69ebb97",
+      "gitBlob": "278cc6df624a84a58ae7c0bb9f7219139e0cc119"
+    },
+    {
+      "path": "ui-diagnosis.json",
+      "bytes": 18716,
+      "sha256": "029db1e6094e174a2c178394f31b4d01f991eca81fa8209ce77534056b2d8172",
+      "gitBlob": "1a3e78c1e9282c0bf213e7f2f8a2c4caf9ba1f91",
+      "original": {
+        "path": "/workspace/scratch/3059f8fa30dc/r34-ui-review/ui-diagnosis.json",
+        "bytes": 18716,
+        "sha256": "029db1e6094e174a2c178394f31b4d01f991eca81fa8209ce77534056b2d8172"
+      },
+      "encoding": "identity"
+    }
+  ]
+}

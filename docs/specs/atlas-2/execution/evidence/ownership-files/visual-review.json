@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "COMPLETED_WITH_LIMITS",
+  "visualAcceptance": "NOT_ACCEPTED",
+  "humanAcceptance": "NOT_GRANTED",
+  "humanSessions": 0,
+  "method": "Unedited original PNGs opened through the image viewer; automated image inventories do not count as visual inspection.",
+  "images": [
+    {
+      "role": "baseline-diagnostic",
+      "reviewer": "root",
+      "runId": 47270831713,
+      "source": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+      "artifactId": 15811462704,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "preservedPath": "screenshots/ownership-unknown-before.png",
+      "bytes": 333567,
+      "sha256": "cecbedd1d4baab84f5c207dd01937a4f9d56b1c8b38f2d0e7d2bec8e4a117b2a",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "observed": "O painel usa Preparação de contexto e Preparar/Validar/Entregar. O aviso de incerteza aparece junto de Pronto para revisão. Atividade ainda usa Preparação da publicação de ownership.",
+      "limit": "The false materialization paragraph is below this framing. Its proof comes from the recorded assertion and trace, not these pixels. The journey manifest is INCOMPLETE, with no declared capture."
+    },
+    {
+      "role": "baseline-diagnostic",
+      "reviewer": "root",
+      "runId": 47270831713,
+      "source": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+      "artifactId": 15811462704,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "preservedPath": "screenshots/ownership-blocked-before.png",
+      "bytes": 270848,
+      "sha256": "7da6702dd04d7936446318130056f2db7d8c32dfd6bacdcd57d49d9d30783cc6",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "observed": "A recuperação sem catálogo mostra o título genérico Abrir operação registrada, etapas Preparar/Validar/Entregar e Contexto a entregar.",
+      "limit": "The false materialization paragraph is below this framing. Its proof comes from the recorded assertion and trace, not these pixels. The journey manifest is INCOMPLETE, with no declared capture."
+    },
+    {
+      "role": "corrected-mobile-preview",
+      "reviewer": "root",
+      "runId": 47271369573,
+      "source": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+      "artifactId": 15811832298,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-publication-preview-390-light.png",
+      "preservedPath": "screenshots/ownership-preview-390-after.png",
+      "bytes": 72701,
+      "sha256": "017186c49914ef2f1b4b8d324184f25c6403c104ebf7617208006b72742a829d",
+      "width": 390,
+      "height": 900,
+      "visuallyOpened": true,
+      "observed": "O painel mostra Arquivos locais de Ownership e Preparar/Revisar/Gravar arquivos em coluna, legíveis na largura disponível. O caminho longo quebra linha. Publicação e entrega aparecem separadamente como Não verificada nesta leitura.",
+      "limit": "A captura é da prévia do spec anterior, com files=[]; não mostra os arquivos revisados nem o recibo final. O nome original do PNG conserva publication por compatibilidade histórica. O conteúdo abaixo do enquadramento não foi inspecionado nesta imagem; acabamento visual não aceito."
+    },
+    {
+      "role": "corrected-new-journey",
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47271369573,
+      "source": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+      "artifactId": 15811832298,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "preservedPath": "screenshots/ownership-files-reviewed-after.png",
+      "bytes": 330247,
+      "sha256": "d5ec35366feb8caf2018a789e5cd5a33df94bb1b02419a42b2d597b772bb7e7b",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "imageEdited": false,
+      "manifestEvidence": {
+        "automation": "COMPLETED",
+        "provenance": "synthetic-ui-fixture",
+        "geometry": "COLLECTED_BY_HARNESS_NOT_VISUAL_CERTIFICATION",
+        "reportedGeometryViolations": [],
+        "geometryNote": null
+      },
+      "pixelsShow": [
+        "Ownership está ativo e a ação Preparar arquivos locais está visível no cabeçalho do objeto atlas-route.ts.",
+        "O painel tem o título Arquivos locais de Ownership e botão de fechar visível.",
+        "As três etapas têm os rótulos Preparar, Revisar e Gravar arquivos; somente o marcador da primeira etapa tem preenchimento azul.",
+        "O resumo mostra Pronto para revisão, o caminho do objeto e a nota que separa arquivos locais de commit, publicação de branch e pull request.",
+        "Fontes e identidade está fechado. Conteúdo de Ownership está aberto e mostra o prompt sintético.",
+        "O primeiro arquivo, .orchestra/skills/own/atlas-synthetic/SKILL.md, aparece fechado com Criar arquivo."
+      ],
+      "receiptParagraph": {
+        "visibility": "NOT_APPLICABLE_PREVIEW",
+        "visuallyInspected": false
+      },
+      "limits": [
+        "O enquadramento não mostra o segundo arquivo, os conteúdos individuais dos arquivos, seus digests ou o botão de gravação.",
+        "O início da introdução está acima da área de leitura, sob o cabeçalho fixo, após a rolagem da jornada; o screenshot isolado não comprova perda de conteúdo.",
+        "A revisão de ambos os arquivos feita pelo teste não equivale à inspeção visual desses conteúdos nesta imagem."
+      ]
+    },
+    {
+      "role": "corrected-new-journey",
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47271369573,
+      "source": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+      "artifactId": 15811832298,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-materialized-reopened-1440-light.png",
+      "preservedPath": "screenshots/ownership-materialized-reopened-after.png",
+      "bytes": 334794,
+      "sha256": "5d5b0cd4eb71cde8ce142ace62f0333419f001fe93b1e33a055f4b5cbcbcded7",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "imageEdited": false,
+      "manifestEvidence": {
+        "automation": "COMPLETED",
+        "provenance": "synthetic-ui-fixture",
+        "geometry": "COLLECTED_BY_HARNESS_NOT_VISUAL_CERTIFICATION",
+        "reportedGeometryViolations": [],
+        "geometryNote": null
+      },
+      "pixelsShow": [
+        "Ownership permanece ativo, com o mesmo objeto e título Arquivos locais de Ownership no painel.",
+        "A introdução descreve preparar e revisar arquivos locais antes de gravá-los na árvore de trabalho.",
+        "Os três marcadores de etapa têm preenchimento azul.",
+        "O resumo mostra Arquivos locais confirmados e preserva o caminho do objeto.",
+        "A nota separa a prévia local de commit, publicação de branch e pull request.",
+        "Fontes e identidade está fechado; Conteúdo de Ownership está aberto e mostra o prompt sintético."
+      ],
+      "receiptParagraph": {
+        "visibility": "OUT_OF_FRAME",
+        "visuallyInspected": false
+      },
+      "limits": [
+        "O recibo, seu parágrafo, operationId e lista de caminhos estão abaixo do enquadramento.",
+        "Arquivos locais confirmados é visível no resumo; esta imagem não comprova visualmente o conteúdo do recibo reaberto.",
+        "A ausência de nova preparação ou execução é prova de requisições do teste, não destes pixels."
+      ]
+    },
+    {
+      "role": "corrected-new-journey",
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47271369573,
+      "source": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+      "artifactId": 15811832298,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/atlas-v2-synthetic-ownership-unknown-receipt-1440-light.png",
+      "preservedPath": "screenshots/ownership-unknown-receipt-after.png",
+      "bytes": 334349,
+      "sha256": "591d64cf6a846ed693ae7d0e5ccc3e65bc161aed7851634211fa1de5559a3869",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "imageEdited": false,
+      "manifestEvidence": {
+        "automation": "COMPLETED",
+        "provenance": "synthetic-ui-fixture",
+        "geometry": "COLLECTED_BY_HARNESS_NOT_VISUAL_CERTIFICATION",
+        "reportedGeometryViolations": [],
+        "geometryNote": null
+      },
+      "pixelsShow": [
+        "Atividade mostra a operação como Arquivos locais de Ownership, com Resultado não confirmado e a ação Reconciliar operação.",
+        "O painel mantém o título Arquivos locais de Ownership.",
+        "As etapas Preparar e Revisar têm marcadores preenchidos; Gravar arquivos permanece sem preenchimento azul.",
+        "Um aviso visível informa: Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
+        "O resumo mostra Resultado ainda não confirmado, o caminho do objeto e a nota de separação de publicação Git."
+      ],
+      "receiptParagraph": {
+        "visibility": "OUT_OF_FRAME",
+        "visuallyInspected": false
+      },
+      "limits": [
+        "O texto de incerteza visível pertence ao aviso acima do resumo; o parágrafo do recibo está fora do enquadramento.",
+        "Não se deve usar esta imagem para afirmar inspeção visual do operationId, dos caminhos do recibo ou da ausência de ações em toda a área rolável.",
+        "O hostKind residual e a identidade usada na reconciliação são verificações do teste, não informações demonstradas pelos pixels."
+      ]
+    },
+    {
+      "role": "corrected-new-journey",
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47271369573,
+      "source": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+      "artifactId": 15811832298,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/atlas-v2-synthetic-ownership-reconciled-same-operation-1440-light.png",
+      "preservedPath": "screenshots/ownership-reconciled-same-operation-after.png",
+      "bytes": 317149,
+      "sha256": "7e1df68d2f5a78b7de52eda429b316df5289aaec0866871a436d06157c63c5ae",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "imageEdited": false,
+      "manifestEvidence": {
+        "automation": "COMPLETED",
+        "provenance": "synthetic-ui-fixture",
+        "geometry": "COLLECTED_BY_HARNESS_NOT_VISUAL_CERTIFICATION",
+        "reportedGeometryViolations": [],
+        "geometryNote": null
+      },
+      "pixelsShow": [
+        "Atividade continua mostrando Arquivos locais de Ownership; o resultado agora indica arquivos gravados no worktree e oferece Abrir operação registrada.",
+        "Os dois caminhos de arquivo aparecem na Atividade.",
+        "O painel rolado mantém título e botão de fechar visíveis.",
+        "OWN-SNAPSHOT.json aparece como Substituir arquivo existente.",
+        "A nota de limite declara fixture de interface e informa que nenhum arquivo nativo foi gravado, nenhuma publicação ocorreu e nenhuma sessão foi criada.",
+        "O recibo mostra Arquivos locais confirmados e o parágrafo completo que separa materialização local de publicação em Git.",
+        "O recibo mostra synthetic-own-unknown e os caminhos .orchestra/skills/own/atlas-synthetic/SKILL.md e OWN-SNAPSHOT.json.",
+        "Descartar prévia está visível abaixo do recibo."
+      ],
+      "receiptParagraph": {
+        "visibility": "FULLY_VISIBLE",
+        "visuallyInspected": true,
+        "visibleText": "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada."
+      },
+      "limits": [
+        "O topo do corpo do painel está fora do enquadramento por rolagem; a captura não mostra as três etapas.",
+        "A identidade synthetic-own-unknown é visível, mas a igualdade com o pedido original depende da evidência do teste.",
+        "Nenhuma gravação nativa ou publicação real é demonstrada: o próprio quadro de limites identifica a fixture."
+      ]
+    },
+    {
+      "role": "corrected-new-journey",
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47271369573,
+      "source": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+      "artifactId": 15811832298,
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/atlas-v2-synthetic-ownership-blocked-recovery-1440-light.png",
+      "preservedPath": "screenshots/ownership-blocked-recovery-after.png",
+      "bytes": 250718,
+      "sha256": "97af93244d7d4ab0169664ae339be92856793aceaa44f934a3fd8184f7a3eabb",
+      "width": 1440,
+      "height": 900,
+      "visuallyOpened": true,
+      "imageEdited": false,
+      "manifestEvidence": {
+        "automation": "COMPLETED",
+        "provenance": "synthetic-ui-fixture",
+        "geometry": "NOT_COLLECTED",
+        "reportedGeometryViolations": null,
+        "geometryNote": "Not collected: recovery without workspace"
+      },
+      "pixelsShow": [
+        "A recuperação ocupa a área principal sem o layout de painel lateral da leitura com catálogo.",
+        "Fontes e identidade e Conteúdo de Ownership estão fechados.",
+        "Os dois arquivos aparecem fechados, com Criar arquivo para SKILL.md e Substituir arquivo existente para OWN-SNAPSHOT.json.",
+        "O quadro de limites identifica a fixture e declara ausência de gravação nativa, publicação e sessão.",
+        "O botão Gravar arquivos revisados tem aparência desabilitada.",
+        "O recibo mostra Operação bloqueada, o parágrafo explícito de não confirmação e synthetic-own-blocked.",
+        "Descartar prévia está visível abaixo do recibo."
+      ],
+      "receiptParagraph": {
+        "visibility": "FULLY_VISIBLE",
+        "visuallyInspected": true,
+        "visibleText": "Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração."
+      },
+      "limits": [
+        "O título principal, as etapas e o botão Fechar da recuperação estão acima do enquadramento; não foram inspecionados visualmente nesta captura.",
+        "A aparência desabilitada do botão é visível; a impossibilidade de execução e a ausência de requisições dependem da asserção do teste.",
+        "A captura tem layout=null e geometryChecks=Not collected: recovery without workspace; esta revisão não certifica geometria.",
+        "A recuperação sem catálogo é acesso por identidade registrada; esta imagem não comprova que a lista da Atividade seja navegável sem catálogo."
+      ]
+    }
+  ],
+  "uniqueImagesInspected": 8,
+  "baselineDiagnosticsInspected": 2,
+  "correctedImagesInspected": 6,
+  "rootInspected": 3,
+  "delegatedInspected": 5,
+  "preservedOriginalPngs": 8,
+  "allPreservedHashesMatch": true,
+  "newMaterialDefectsObservedInSample": [],
+  "limits": [
+    "Only these eight images were actually opened; the 313-capture hash inventory is not a full visual review.",
+    "Assertions, API effects, operation identity and navigation are test evidence, not pixel evidence.",
+    "Blocked recovery has no collected workspace geometry and no geometry certification.",
+    "No human task session, installed Desktop journey, contrast audit or aesthetic acceptance was performed."
+  ]
+}

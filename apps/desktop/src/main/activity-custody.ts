@@ -3,9 +3,7 @@ import { isAbsolute } from "node:path"
 import { Omni } from "@orchestra/core/omni"
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
-
-const SOCKET = "ORCHESTRA_ACTIVITY_CUSTODY_SOCKET"
-const FD = "ORCHESTRA_ACTIVITY_CUSTODY_FD"
+import { custodyKeys } from "./desktop-startup"
 
 export type ActivityCustody = {
   socketPath: string
@@ -13,13 +11,9 @@ export type ActivityCustody = {
   artifactKey: Uint8Array
 }
 
-export function activityCustodyConfigured() {
-  return process.env[SOCKET] !== undefined || process.env[FD] !== undefined
-}
-
 export function clearActivityCustodyEnvironment(env: NodeJS.ProcessEnv) {
-  delete env[SOCKET]
-  delete env[FD]
+  delete env[custodyKeys.socket]
+  delete env[custodyKeys.fd]
 }
 
 export function activityCustodyWayland() {
@@ -29,8 +23,8 @@ export function activityCustodyWayland() {
 
 /** Consume the inherited admin credential before starting the Desktop's renderer or sidecar. */
 export async function loadActivityCustody(enabled = true): Promise<ActivityCustody | undefined> {
-  const socketPath = process.env[SOCKET]
-  const descriptor = process.env[FD]
+  const socketPath = process.env[custodyKeys.socket]
+  const descriptor = process.env[custodyKeys.fd]
   clearActivityCustodyEnvironment(process.env)
   if (!descriptor || !/^[0-9]+$/.test(descriptor)) return undefined
   const fd = Number(descriptor)

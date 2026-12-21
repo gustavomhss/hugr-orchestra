@@ -1,0 +1,2905 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-res07-read-only-integration-review",
+  "status": "COMPLETE_NO_NEW_INTEGRATION_DEFECT_DEMONSTRATED_MINIMUM_GATES_PROPOSED",
+  "observedAt": "2026-12-02T00:29:51.403411+00:00",
+  "identities": {
+    "r20": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+    "dev": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+    "integratedTree": "aec0b328ce287bee55844fa19560938f1814287c",
+    "devQualified": "6365d9d2437995db0b63966797d035e53bcea355"
+  },
+  "scope": "Read-only assessment of the existing composed tree; not an execution, merge, final candidate publication or acceptance receipt.",
+  "method": [
+    "Read immutable Git objects, diffs and repository instructions.",
+    "Recompute all 41 hashes declared by the dev qualification receipt against the integrated tree.",
+    "Read recorded dev CI requests and limits; original workflow logs were not fetched again in this review.",
+    "Compare the directly used App file reader and Core process implementations across sources."
+  ],
+  "deltaFromR20": [
+    {
+      "status": "A",
+      "path": "apps/cli/src/turn-ancestry.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "apps/cli/src/turn.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/desktop/src/main/cold-desktop-repro.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "apps/desktop/src/main/live-delivery-manager.native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "apps/desktop/src/main/live-outbox-native.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/desktop/src/main/native-fixture-diagnostics.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/desktop/src/main/native-fixture-diagnostics.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/desktop/src/main/owned-serve-protected.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/desktop/src/main/owned-serve-protected.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "apps/desktop/src/main/owned-serve.ts"
+    },
+    {
+      "status": "A",
+      "path": "docs/audits/evidence/cold-review-followup-20261201.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/audits/evidence/g3-qualification-recovery-20261201.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/audits/evidence/recovery-reconciliation-20261201.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/audits/remediation-plan.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/audits/remediation-status.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/guides/mcp-and-cli-failures.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/guides/session-requests.md"
+    },
+    {
+      "status": "M",
+      "path": "modules/relay/SPEC.md"
+    },
+    {
+      "status": "M",
+      "path": "modules/relay/docs/INDEX.md"
+    },
+    {
+      "status": "M",
+      "path": "modules/relay/docs/skills.json"
+    },
+    {
+      "status": "M",
+      "path": "modules/relay/docs/skills/relay-langgraph/SKILL.md"
+    },
+    {
+      "status": "M",
+      "path": "modules/relay/lib/orchestra_relay/README.md"
+    },
+    {
+      "status": "M",
+      "path": "modules/relay/lib/orchestra_relay/__init__.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/lib/orchestra_relay/_routing.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_approval_fanout.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_approval_reuse.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_approval_routes.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_cache_compatibility.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_cache_isolation.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_direct_send.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_dynamic_routes.py"
+    },
+    {
+      "status": "A",
+      "path": "modules/relay/tests/test_relay_routing_compatibility.py"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/components/file-tree-v2-model.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/components/file-tree-v2-model.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/components/file-tree-v2.tsx"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/components/file-tree.tsx"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/context/file.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/context/file/path-literals.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/context/file/path.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/context/file/path.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/context/file/read.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/package.json"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/src/omni-output.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/src/omni-spawner.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/tcp-proxy-startup.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/src/tcp-proxy.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/tcp-proxy-completion.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/tcp-proxy-startup.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/script/src/test-plan.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/tui/src/context/auto-permission.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/tui/src/context/sync.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/tui/test/cli/cmd/tui/sync-auto-permission.test.tsx"
+    }
+  ],
+  "deltaFromDev": [
+    {
+      "status": "M",
+      "path": "apps/cli/src/commands/handlers/serve-runtime.ts"
+    },
+    {
+      "status": "M",
+      "path": "bun.lock"
+    },
+    {
+      "status": "A",
+      "path": "docs/guides/atlas-exploration.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/guides/atlas-impact.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/guides/atlas-screen.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/guides/atlas.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/CONTRACTS.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/PLAN.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/README.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/REVIEW.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/acceptance.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/BASE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/MIGRATION.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/RESUME.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/UX-FIND.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/UX-FIND.sessions.template.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/base-status.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/campaign-status.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/change-intent.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/browser4-capture.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/browser5-capture.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/c16-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/c17-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/c21-core-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/checkout-baseline.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/criteria-audit-f6.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/criteria-audit-r10.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/criteria-audit-r12.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/criteria-audit-r4.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/criteria-audit-r9.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/integration-corpus.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/layout-decision.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/mac-store-source-search.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/performance-method-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r1-budgets-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r1-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r1-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-document-visual-closeout.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-e2e-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-final-static-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-labels-1024-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-labels-mobile-and-1440-dark-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-source-reuse.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-visual-comparison.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r10-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-e2e-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-index-observation-boundaries.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-prior-run-log-recovery.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-source-reuse.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-whole-checkout-plan.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-whole-checkout-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-whole-ci-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r11-whole-independent-log-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-debug-archive-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-debug-archive-recovery.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-debug-postcompletion-archive-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-debug-recovery-static-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-e2e-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-final-static-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-index-observability-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-index-observability-plan.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-runner-debug-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-runner-debug-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-runner-shutdown-primary-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-source-reuse.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-whole-checkout-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r12-whole-independent-log-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r13-index-diagnostic-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r13-index-diagnostic-plan.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r13-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r13-resource-observations.json.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r14-memory-candidate.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r14-resource-observations.json.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r15-index-diagnostic-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r15-managed-node-candidate.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r15-native-process-exit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r15-native-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r15-resource-observations.json.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r16-index-diagnostic-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r16-index-failure-diagnostic-plan.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r16-native-process-exit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r16-native-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r16-resource-observations.json.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r17-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r17-index-diagnostic-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r17-native-process-exit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r17-native-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r17-node-heap-candidate.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r17-resource-observations.json.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-native-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-node-heap-candidate.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat0-index-diagnostic-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat0-native-preparation-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat0-native-process-exit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat0-native-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat1-index-diagnostic-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat1-native-preparation-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat1-native-process-exit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat1-native-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat2-index-diagnostic-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat2-native-preparation-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat2-native-process-exit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-repeat2-native-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-resource-observations.json.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r18-types-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r19-genesis-v2-plan.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r19-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r19-types-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r19-ui-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r2-budgets-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r2-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r2-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r20-genesis-ci-correction.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r20-independent-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r3-budgets-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r3-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r3-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r3-whole-checkout-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r4-budgets-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r4-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r4-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r4-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r4-whole-checkout-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-boundary-build.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-boundary-generated-archive-audit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-boundary-generated-source-audit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-boundary-generated.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-budget-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-budgets-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-budgets-runtime-summary.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-client-generated-archive-audit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-client-generated-source-audit.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-client-generated.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-core-history-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-historical-impact-contract-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-native-generation-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-native-quality.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-preflight.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-schema-read-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-server-workspace-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r5-workspace-extraction-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-change-intent-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-client-conformance.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-client-generated.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-client-memory-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-core-memory.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r6-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r7-client-conformance.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r7-client-generated.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r7-client-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r7-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r7-scope-reuse.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r7-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-budget-receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-budgets-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-budgets-runtime-summary.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-history-390-dark-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-intent-1024-dark-frame-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-intent-frame-search-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-qualification-scope-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r8-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r9-e2e-types-results.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r9-history-1024-dark-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r9-history-390-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r9-qualification.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r9-source-reuse.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/r9-visual-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/read-identity.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/resume-ci-plan.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/evidence/whole-checkout-next-diagnostic-review.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/work-packages/change-intent.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/work-packages/exploration.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/work-packages/impact.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/work-packages/integration.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/work-packages/knowledge.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/specs/atlas-2/execution/work-packages/product.json"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/boundary/package.json"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/boundary/script/build.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/boundary/script/split-surface-declarations.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.js"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/boundary/src/generated/surface-host.d.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/boundary/src/generated/surface-impact.d.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/boundary/src/generated/surface-workspace.d.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/boundary/src/generated/surface.d.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/boundary/src/generated/surface.js"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/boundary/test/build.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/boundary/test/read-manifest.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/harness/gates/reference-model-guard.mjs"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/indexer-report.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/own-export.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/review-decide.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/captured-memory.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-diff.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-index.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-memory.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-orientation-types.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-orientation.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-own.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-report.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-revision.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts"
+    },
+    {
+      "status": "D",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-index.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-own-memory.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/surface/review.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-impact.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-read.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-review.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/src/surface/types.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/workspace-impact.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/test/own-export.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/test/review-decide.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-manifest.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/adapter-io/test/surface-review-write.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/test/workspace-impact-orientation.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "modules/atlas/packages/adapter-io/test/workspace-own.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "modules/atlas/packages/retrieval/src/index.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.checklist.json"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.extensions.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.helpers.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.runtime.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.node.cjs"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.runtime.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.types.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-migration.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.impact.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.workspace.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/e2e/tsconfig.json"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/package.json"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-home-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-impact-review.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-impact-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-narrative-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-operations-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query-artifact.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query-review.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-screens-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-model.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-model.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-wire.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets/host.tsx"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets/more-sheets.tsx"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets/state.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-receipts.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-reasoning.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-retirement.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-native.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-execution-state.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-restore.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-history.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-witness.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-actions.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-detail.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-library.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-primitives.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative-storage.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/native-benchmark.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/operation-recovery.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/perspectives.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-dialogs.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-review.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-artifact-controls.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-artifacts.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-artifacts.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-flow.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-library.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-plan.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/review-promotion.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/review-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-detail.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-label.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-registry.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/types.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-api.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/test-browser/atlas-dialog.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/test-browser/atlas-host-restore.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/test-browser/atlas-narrative.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/test-browser/atlas-proposal-decision.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/app-shell/test-browser/atlas-query-data.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/app-shell/test-browser/lean-types.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/script/build.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/src/generated-effect/.httpapi-codegen.json"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated-effect/atlas.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/src/generated-effect/client.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/src/generated/.httpapi-codegen.json"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-1.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-2.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-3.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-4.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-5.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-6.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types-part-7.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas-types.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/client/src/generated/atlas.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/src/generated/client.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/src/generated/types.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/src/wire.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/client/test/type-conformance.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/README.md"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/package.json"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-host-files.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-host-memory.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-host-store.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-host.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-impact-dependencies.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-impact-history.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-impact.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-query.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/src/atlas-workspace.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/src/atlas.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/src/permission.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/core/test/atlas-generated-artifact.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-host-execution.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-host-files.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-host-memory.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-host-publication.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-impact-dependencies.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-impact-history.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-query.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-workspace-migration.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/core/test/atlas-workspace.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/protocol/src/groups/atlas.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/schema/package.json"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-host.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-impact.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-narrative.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-query.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-read.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/schema/src/atlas-review.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-screen-map.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/schema/src/atlas-screen.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/src/atlas-workspace.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/test/atlas-read.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/schema/test/atlas-reviewed-decision.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/script/test/test-plan.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/server/src/handlers/atlas.ts"
+    },
+    {
+      "status": "A",
+      "path": "packages/server/test/atlas-workspace-httpapi.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "packages/server/test/httpapi-exercise/atlas.ts"
+    },
+    {
+      "status": "M",
+      "path": "script/boundary-ledger.json"
+    },
+    {
+      "status": "M",
+      "path": "script/module-architecture.json"
+    }
+  ],
+  "deltaCounts": {
+    "fromR20": 52,
+    "fromDev": 455,
+    "fromDevNonDocumentation": 268
+  },
+  "devQualification": {
+    "receipt": {
+      "path": "docs/audits/evidence/cold-review-followup-20261201.json",
+      "blob": "48dd49efa9e6f1e669c68699e3637f6d955d9ee3",
+      "bytes": 30338,
+      "sha256": "238767dddd8ba213a220fbc97ea17064bcf72995b24fc4e2eb9c00a1864535d2"
+    },
+    "recordedStatus": "complete_for_declared_linux_scope",
+    "manifestSource": "c8cb5c2367bc1b233d99399f80f3f02b75a75bdc",
+    "manifest": [
+      {
+        "path": "apps/cli/src/turn-ancestry.test.ts",
+        "blob": "43cec7d9fdd9d551bbe66082975b63d16bb6534e",
+        "bytes": 4254,
+        "sha256": "8a0092350055112ca48f71d5e0204b9e58bed469a0de28d900a6afa5dd68344e",
+        "expectedSha256": "8a0092350055112ca48f71d5e0204b9e58bed469a0de28d900a6afa5dd68344e",
+        "matches": true
+      },
+      {
+        "path": "apps/cli/src/turn.ts",
+        "blob": "f38a16979b545b58e43ae75503293d8a820586df",
+        "bytes": 6332,
+        "sha256": "3db6fce82a7a71a34c7751bd6ba3301fe8923603ff3604ba636cec23c0d75825",
+        "expectedSha256": "3db6fce82a7a71a34c7751bd6ba3301fe8923603ff3604ba636cec23c0d75825",
+        "matches": true
+      },
+      {
+        "path": "apps/desktop/src/main/cold-desktop-repro.test.ts",
+        "blob": "08a80069bf7fc49b3789cbf3fd4a79fbaac3b5a8",
+        "bytes": 4612,
+        "sha256": "7966fed46074f8f44f90df362bd96057ec07b7f4208b8560705f84c8fff3213e",
+        "expectedSha256": "7966fed46074f8f44f90df362bd96057ec07b7f4208b8560705f84c8fff3213e",
+        "matches": true
+      },
+      {
+        "path": "apps/desktop/src/main/native-fixture-diagnostics.fixture.ts",
+        "blob": "026971262a49276daa6a9e39f0975aca0828faec",
+        "bytes": 6249,
+        "sha256": "7efac6e8818040e487bc91b75201b597ca683056b8b8c263d9d62f702a004cf7",
+        "expectedSha256": "7efac6e8818040e487bc91b75201b597ca683056b8b8c263d9d62f702a004cf7",
+        "matches": true
+      },
+      {
+        "path": "apps/desktop/src/main/owned-serve-protected.fixture.ts",
+        "blob": "4dc3bd96ec0e793a0fd2011b431db969bfdca876",
+        "bytes": 4865,
+        "sha256": "da042fd01da09f7b45018434306635958d92ec2fc71443def8c82a701aca3e1e",
+        "expectedSha256": "da042fd01da09f7b45018434306635958d92ec2fc71443def8c82a701aca3e1e",
+        "matches": true
+      },
+      {
+        "path": "apps/desktop/src/main/owned-serve-protected.test.ts",
+        "blob": "bacb29938c76f41f9b787c69b7c8c92b38e85d8b",
+        "bytes": 5119,
+        "sha256": "7faec79bb94ebe0089bd759371440df1ef1018df60823505e7ca44562ce13087",
+        "expectedSha256": "7faec79bb94ebe0089bd759371440df1ef1018df60823505e7ca44562ce13087",
+        "matches": true
+      },
+      {
+        "path": "apps/desktop/src/main/owned-serve.ts",
+        "blob": "08b007e3507f0eb70b2a99fb07eb320ad117ae80",
+        "bytes": 57731,
+        "sha256": "104dc76d9f305ee356addc9864aeff406eee802c9d0c54dfaa9a6fbae8eb3a3c",
+        "expectedSha256": "104dc76d9f305ee356addc9864aeff406eee802c9d0c54dfaa9a6fbae8eb3a3c",
+        "matches": true
+      },
+      {
+        "path": "docs/guides/mcp-and-cli-failures.md",
+        "blob": "7a04cd73d768e34dae7737fbf1540c6ffdc81bdb",
+        "bytes": 5893,
+        "sha256": "18a47986c0ae790955ca6c34a5ebd37ad9b4a69f6ec1e058a9e9ce503d532591",
+        "expectedSha256": "18a47986c0ae790955ca6c34a5ebd37ad9b4a69f6ec1e058a9e9ce503d532591",
+        "matches": true
+      },
+      {
+        "path": "docs/guides/session-requests.md",
+        "blob": "6cb6c4638e091e275d755a4a309462a943738751",
+        "bytes": 4837,
+        "sha256": "19902502e32708623ed9054b099200d4c5f2628bf26fa2b0ef81b23d8b81a239",
+        "expectedSha256": "19902502e32708623ed9054b099200d4c5f2628bf26fa2b0ef81b23d8b81a239",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/SPEC.md",
+        "blob": "4c5d2715bd94a28222bb8a4637b60548dc623e5c",
+        "bytes": 38719,
+        "sha256": "125cde67fdd6b598320a57b4e7dbebb61e90097507c4236465997fdb08150f83",
+        "expectedSha256": "125cde67fdd6b598320a57b4e7dbebb61e90097507c4236465997fdb08150f83",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/docs/INDEX.md",
+        "blob": "a1637858201150bb16f633e5c6a1f0cf74f641cd",
+        "bytes": 9320,
+        "sha256": "15a4207b405e4fc74db792b12e6d10c0c52107197819d5ba25b278a9fc151e76",
+        "expectedSha256": "15a4207b405e4fc74db792b12e6d10c0c52107197819d5ba25b278a9fc151e76",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/docs/skills.json",
+        "blob": "9a38804a6a9f88f9a22ef0c3c74df503516c972e",
+        "bytes": 6368,
+        "sha256": "17c65233fed02e0ecf55a825138a3219d42ace6daa45556e8d1fadefc00decac",
+        "expectedSha256": "17c65233fed02e0ecf55a825138a3219d42ace6daa45556e8d1fadefc00decac",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/docs/skills/relay-langgraph/SKILL.md",
+        "blob": "57cba25f8e124944ef19452d64427fdd0c8a5bf4",
+        "bytes": 3930,
+        "sha256": "1290ae7ff4d97546c2e272df626ee9363f4def87e84c21a7ee9c75d3be5442e5",
+        "expectedSha256": "1290ae7ff4d97546c2e272df626ee9363f4def87e84c21a7ee9c75d3be5442e5",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/lib/orchestra_relay/README.md",
+        "blob": "1e6f48baf325fa79fd440dc45a45f59005c5d8a9",
+        "bytes": 5713,
+        "sha256": "1b0b69305a61e85dc26e1b944059f655974fde969c01617e093ac8f0ae3bab46",
+        "expectedSha256": "1b0b69305a61e85dc26e1b944059f655974fde969c01617e093ac8f0ae3bab46",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/lib/orchestra_relay/__init__.py",
+        "blob": "ce45b19eb5ace86e89622058cd76b9de4e415919",
+        "bytes": 14629,
+        "sha256": "e050ce0cf76e1307c071f0a8e72adf75e6e63b39ab3caa92f64d2803d48554f8",
+        "expectedSha256": "e050ce0cf76e1307c071f0a8e72adf75e6e63b39ab3caa92f64d2803d48554f8",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/lib/orchestra_relay/_routing.py",
+        "blob": "2deffba3d0e62035cf0cd79344e0aa31748a8279",
+        "bytes": 4001,
+        "sha256": "6a29895e07d4c6484d62f77e658750cbd039d6d6d40f05960132b8eb352a8145",
+        "expectedSha256": "6a29895e07d4c6484d62f77e658750cbd039d6d6d40f05960132b8eb352a8145",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_approval_fanout.py",
+        "blob": "131af626a39f63be8bd4c3fdd8e7499b11e5efef",
+        "bytes": 1747,
+        "sha256": "34c33ebe452b944fc485ceecc73d89dee19b53ab8e83091f2a7a00a533d8d034",
+        "expectedSha256": "34c33ebe452b944fc485ceecc73d89dee19b53ab8e83091f2a7a00a533d8d034",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_approval_reuse.py",
+        "blob": "0bc89a06fd822252748ec0bada48e951d4be6790",
+        "bytes": 1784,
+        "sha256": "dcec6a295a25305a8c720438e39136876613615acf8ee87d03852fcc610ac7de",
+        "expectedSha256": "dcec6a295a25305a8c720438e39136876613615acf8ee87d03852fcc610ac7de",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_approval_routes.py",
+        "blob": "ba137d15aa60d7c025b65e2b070d5b47fed6652d",
+        "bytes": 5076,
+        "sha256": "cfdc91adf7d2e83db871e4cfd12f52d2e020a00ee93d2c4abfa594ea96e00dce",
+        "expectedSha256": "cfdc91adf7d2e83db871e4cfd12f52d2e020a00ee93d2c4abfa594ea96e00dce",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_cache_compatibility.py",
+        "blob": "f1d76e27680480dea585448b35fa912d5bc89f60",
+        "bytes": 3140,
+        "sha256": "42d3f50dbcc141776dc9ca05c8c36a3d9cec7443d1a14ce74c08efb455c60067",
+        "expectedSha256": "42d3f50dbcc141776dc9ca05c8c36a3d9cec7443d1a14ce74c08efb455c60067",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_cache_isolation.py",
+        "blob": "0a54d074d196919f19fc05ea32290022f436b723",
+        "bytes": 2433,
+        "sha256": "fd0c7fe7b954a4539eeef78587a9174d7be47df06c909202b17180c1cc3b6f41",
+        "expectedSha256": "fd0c7fe7b954a4539eeef78587a9174d7be47df06c909202b17180c1cc3b6f41",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_direct_send.py",
+        "blob": "effa7de525b7175d9ece6efff8bd7e5cf6460bcf",
+        "bytes": 3292,
+        "sha256": "7794101a42af024f02c9997559da8c1ea17844efea27c101ae977f2a9954ef71",
+        "expectedSha256": "7794101a42af024f02c9997559da8c1ea17844efea27c101ae977f2a9954ef71",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_dynamic_routes.py",
+        "blob": "ac612adbcee18b241d313274663b702439e3874a",
+        "bytes": 3980,
+        "sha256": "3ba91cfe71185146cc59adb852cd114b266c3df0d95397f996c537c402cf843b",
+        "expectedSha256": "3ba91cfe71185146cc59adb852cd114b266c3df0d95397f996c537c402cf843b",
+        "matches": true
+      },
+      {
+        "path": "modules/relay/tests/test_relay_routing_compatibility.py",
+        "blob": "cce4c60e1a04091acde1433b3cf355d8c89f4a53",
+        "bytes": 6600,
+        "sha256": "95ef5bb66fa32bb5d8b69107e0f192348b69613a0f66d3509b0df70da38286b2",
+        "expectedSha256": "95ef5bb66fa32bb5d8b69107e0f192348b69613a0f66d3509b0df70da38286b2",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/components/file-tree-v2-model.test.ts",
+        "blob": "9ec016af8275cdb9513d2efec18c243808d9e6d9",
+        "bytes": 3731,
+        "sha256": "2d76da08b9be5187a7afe5706f90c33fbbe367029c8690bc18343457eb5868d4",
+        "expectedSha256": "2d76da08b9be5187a7afe5706f90c33fbbe367029c8690bc18343457eb5868d4",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/components/file-tree-v2-model.ts",
+        "blob": "85e7baab9b2f3717e2aea42ed11b968de4cd72b8",
+        "bytes": 3233,
+        "sha256": "64f094464608a87334a517faaeaa1016a14024df9e5113ff7b71ec0dbe083911",
+        "expectedSha256": "64f094464608a87334a517faaeaa1016a14024df9e5113ff7b71ec0dbe083911",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/components/file-tree-v2.tsx",
+        "blob": "78c286834c7dfda05aaa66e22a6a92026d744930",
+        "bytes": 10479,
+        "sha256": "e0011739615adfd23f2370a939f387c409e193aafb53bd012cd94140803bc3ac",
+        "expectedSha256": "e0011739615adfd23f2370a939f387c409e193aafb53bd012cd94140803bc3ac",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/components/file-tree.tsx",
+        "blob": "1bd3fd1f8e8995da719e1ff97bbd5878dfb90464",
+        "bytes": 15777,
+        "sha256": "c59c82b2106dd7f99687f4a6de9446bbc1460b2c0e7c73bac7c9cf06244061a9",
+        "expectedSha256": "c59c82b2106dd7f99687f4a6de9446bbc1460b2c0e7c73bac7c9cf06244061a9",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/context/file.tsx",
+        "blob": "9a4a609a6dd68cd7ed8e40bb0850fca48d35ae80",
+        "bytes": 8943,
+        "sha256": "4a33f7649c0cec56709aa0b867709e435f56932865cfa473387ef5610d49999f",
+        "expectedSha256": "4a33f7649c0cec56709aa0b867709e435f56932865cfa473387ef5610d49999f",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/context/file/path-literals.test.ts",
+        "blob": "c38ea149acd6c322fffd4ad74803e283cebb69a5",
+        "bytes": 5723,
+        "sha256": "72956908be0be18233cb1f40c6b07f02a11bb6d85ff9dfae7a1358e84a05b9e2",
+        "expectedSha256": "72956908be0be18233cb1f40c6b07f02a11bb6d85ff9dfae7a1358e84a05b9e2",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/context/file/path.test.ts",
+        "blob": "eddc2e3231256336bf1d1e394414d7c577b39be8",
+        "bytes": 15007,
+        "sha256": "e18cdbf517d748fe37a63ea1e1823fb218622a7cf6e9604d3b14f75de6935903",
+        "expectedSha256": "e18cdbf517d748fe37a63ea1e1823fb218622a7cf6e9604d3b14f75de6935903",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/context/file/path.ts",
+        "blob": "716c4ff0feea4aaf902df261c3e55d3106f538d0",
+        "bytes": 4689,
+        "sha256": "8c0d629f4c07a82e29186eb036de2275fe4dc934768ff572b80a84048ba577d7",
+        "expectedSha256": "8c0d629f4c07a82e29186eb036de2275fe4dc934768ff572b80a84048ba577d7",
+        "matches": true
+      },
+      {
+        "path": "packages/app-shell/src/context/file/read.ts",
+        "blob": "bb4880a08946966d94cd35ee02efe3315bf4abf9",
+        "bytes": 2455,
+        "sha256": "e1a06806f3714d974532172c771894ab1f044afffbd56deb5061c76db86d6fd9",
+        "expectedSha256": "e1a06806f3714d974532172c771894ab1f044afffbd56deb5061c76db86d6fd9",
+        "matches": true
+      },
+      {
+        "path": "packages/core/src/omni-output.ts",
+        "blob": "db7948553910d9dadd2cc4418b35748d0cc60909",
+        "bytes": 8822,
+        "sha256": "ef14da3d1f499b92d8693f05814aed2956bfee7d418fc5d710c0bcc23b44f0d9",
+        "expectedSha256": "ef14da3d1f499b92d8693f05814aed2956bfee7d418fc5d710c0bcc23b44f0d9",
+        "matches": true
+      },
+      {
+        "path": "packages/core/src/omni-spawner.ts",
+        "blob": "70f8c99f257b17aee0b109147db158f896743f90",
+        "bytes": 20253,
+        "sha256": "6b5a7dd2bfb8e0c9218d2958fc35abf67c21abc8607617f06882a00fb82fc1fc",
+        "expectedSha256": "6b5a7dd2bfb8e0c9218d2958fc35abf67c21abc8607617f06882a00fb82fc1fc",
+        "matches": true
+      },
+      {
+        "path": "packages/core/src/tcp-proxy-startup.ts",
+        "blob": "d2b0e66405a477a6f1d0d1a5a2653568d0f1c2f3",
+        "bytes": 5436,
+        "sha256": "cc94838a56c162bdfb5cf990b3d5c83835653a731a673624365eb02a7984cdf9",
+        "expectedSha256": "cc94838a56c162bdfb5cf990b3d5c83835653a731a673624365eb02a7984cdf9",
+        "matches": true
+      },
+      {
+        "path": "packages/core/test/tcp-proxy-completion.test.ts",
+        "blob": "13111006c55d5f18fe674f67d5618ddbe3b3ea5d",
+        "bytes": 3323,
+        "sha256": "029b8d3aa908483f8dccc7d3bbc6366d59ae155bbb706ef806eb71b3aa64bc06",
+        "expectedSha256": "029b8d3aa908483f8dccc7d3bbc6366d59ae155bbb706ef806eb71b3aa64bc06",
+        "matches": true
+      },
+      {
+        "path": "packages/core/test/tcp-proxy-startup.test.ts",
+        "blob": "7663b82d11569a765b4556f1193e4799a2c2e2bb",
+        "bytes": 13152,
+        "sha256": "0d470edb338cc53279f3ee7836ebe4c1ab086cac666792941fc3a152ffa18c1f",
+        "expectedSha256": "0d470edb338cc53279f3ee7836ebe4c1ab086cac666792941fc3a152ffa18c1f",
+        "matches": true
+      },
+      {
+        "path": "packages/tui/src/context/auto-permission.ts",
+        "blob": "cb98a7da8e8e4fa5a69e3db7276490fd8fd42a3d",
+        "bytes": 2072,
+        "sha256": "93afc7d6518893c5fb0c81c0c92374fc13107f91548282fe3a073f1a7e706f7c",
+        "expectedSha256": "93afc7d6518893c5fb0c81c0c92374fc13107f91548282fe3a073f1a7e706f7c",
+        "matches": true
+      },
+      {
+        "path": "packages/tui/src/context/sync.tsx",
+        "blob": "fa6dd9c72bf5879bd3a2595502907b8146fa9735",
+        "bytes": 43684,
+        "sha256": "38c1edbe9b631a812bbb645f6c2a9f53151b7ba6be80e1b422bf06125356a92c",
+        "expectedSha256": "38c1edbe9b631a812bbb645f6c2a9f53151b7ba6be80e1b422bf06125356a92c",
+        "matches": true
+      },
+      {
+        "path": "packages/tui/test/cli/cmd/tui/sync-auto-permission.test.tsx",
+        "blob": "9d627140d7ca252f5cebac04de4407601f13f233",
+        "bytes": 7894,
+        "sha256": "338b68b2b03016c21e8674d2f85b5a26f8da35a8c02320aa2ef460c0e88abd01",
+        "expectedSha256": "338b68b2b03016c21e8674d2f85b5a26f8da35a8c02320aa2ef460c0e88abd01",
+        "matches": true
+      }
+    ],
+    "matches": 41,
+    "total": 41,
+    "relevantRuns": {
+      "app": {
+        "run_id": 46613118415,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46613118415",
+        "sha": "ae4e1374a549ebdf165b55d9b6653470b00c0be3",
+        "tree": "3d27fc784dfcd2644ca955e2b566d066c25ad0d1",
+        "branch": "ci-run-linux-333ss-app-green",
+        "source": {
+          "sha": "6365d9d2437995db0b63966797d035e53bcea355",
+          "tree": "79bda02402d8f23901e04bfce9fe22ba28c007d1"
+        },
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./src/context/file/path.test.ts",
+            "./src/context/file/path-literals.test.ts",
+            "./src/context/file/read.test.ts",
+            "./src/components/file-tree-v2-model.test.ts",
+            "./src/components/file-tree.test.ts",
+            "./src/components/prompt-input/build-request-parts.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {
+            "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+          }
+        },
+        "pass": 79,
+        "fail": 0,
+        "skip": 0,
+        "assertions": 263,
+        "note": "Six files including physical POSIX names, both tree models, read/tab/drag identities and build-request-parts. A later non-null assertion corrected only test typing."
+      },
+      "core": {
+        "run_id": 46613125950,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46613125950",
+        "sha": "6db90b301563162be163ebb5294c4b0701f7a42d",
+        "tree": "dc25a9e0819540e872c6b63d1224e7ade82ae4ba",
+        "branch": "ci-run-linux-333ss-core-green",
+        "source": {
+          "sha": "6365d9d2437995db0b63966797d035e53bcea355",
+          "tree": "79bda02402d8f23901e04bfce9fe22ba28c007d1"
+        },
+        "request": {
+          "package": "core",
+          "packageSelector": "packages/core",
+          "directory": "packages/core",
+          "runner": "bun",
+          "args": [
+            "./test/tcp-proxy-startup.test.ts",
+            "./test/tcp-proxy-completion.test.ts",
+            "./test/tcp-proxy.test.ts",
+            "./test/effect/omni-spawner-output.test.ts",
+            "./test/effect/omni-spawner.test.ts",
+            "./test/effect/omni-spawner-routing.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {
+            "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+          }
+        },
+        "pass": 35,
+        "fail": 0,
+        "skip": 1,
+        "assertions": 215,
+        "note": "Six Core files. The single skipped case is Darwin-specific; this Linux run does not qualify it."
+      },
+      "cli": {
+        "run_id": 46611982164,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611982164",
+        "sha": "b9c2be6ec483ee3604283b86de82be9ae6be2a12",
+        "tree": "49924afe13330a3d4694de0c1ec4349fa0be8a03",
+        "branch": "ci-run-linux-333ss-cli-green",
+        "source": {
+          "sha": "5e9f7172b117950875a4adccd1c17bff8724995d",
+          "tree": "f2a054c5ce43796e9523c6c8dd86210716369417"
+        },
+        "request": {
+          "package": "cli",
+          "packageSelector": "packages/cli",
+          "directory": "apps/cli",
+          "runner": "bun",
+          "args": [
+            "./src/turn.test.ts",
+            "./src/turn-ancestry.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {
+            "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+          }
+        },
+        "pass": 14,
+        "fail": 0,
+        "skip": 0,
+        "assertions": 64,
+        "note": "turn.test.ts and ancestry regression; CLI implementation unchanged after this source."
+      },
+      "tui": {
+        "run_id": 46614322936,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614322936",
+        "sha": "70c9b567423e6618b0297f7bb34804cf295db02e",
+        "tree": "b1cf885af9a2ba7de80d1862ee239b272e5810da",
+        "branch": "ci-run-linux-333ss-tui-final",
+        "source": {
+          "sha": "d58f851c7a3099eac362db8edf36a0adca9ac2be",
+          "tree": "d1d4770e83df54c22abc2b6905f31830ce6daa2a"
+        },
+        "request": {
+          "package": "tui",
+          "packageSelector": "packages/tui",
+          "directory": "packages/tui",
+          "runner": "bun",
+          "args": [
+            "./test/cli/cmd/tui/sync-auto-permission.test.tsx",
+            "./test/cli/cmd/tui/sync-live-hydration.test.tsx",
+            "./test/cli/cmd/tui/sync-recovery-boundaries.test.tsx",
+            "--timeout",
+            "120000"
+          ],
+          "env": {
+            "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+          }
+        },
+        "pass": 38,
+        "fail": 0,
+        "skip": 0,
+        "assertions": 236,
+        "note": "Mounted HTTP/SSE recovery, including SessionNotFound termination, lost ACK, scheduled cancellation and disposal."
+      },
+      "desktop_lifecycle": {
+        "run_id": 46614331962,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614331962",
+        "sha": "55e4651fd9c019d6dc83033071dae4560d161203",
+        "tree": "574ec98a960fefe2e271586591766a4c228a093c",
+        "branch": "ci-run-linux-333ss-desktop-final",
+        "source": {
+          "sha": "d58f851c7a3099eac362db8edf36a0adca9ac2be",
+          "tree": "d1d4770e83df54c22abc2b6905f31830ce6daa2a"
+        },
+        "request": {
+          "package": "desktop",
+          "packageSelector": "packages/desktop",
+          "directory": "apps/desktop",
+          "runner": "bun",
+          "args": [
+            "./src/main/owned-serve-protected.test.ts",
+            "./src/main/owned-serve.test.ts",
+            "./src/main/owned-serve-omni.test.ts",
+            "--timeout",
+            "180000"
+          ],
+          "env": {
+            "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+          }
+        },
+        "pass": 22,
+        "fail": 0,
+        "skip": 0,
+        "assertions": 82,
+        "note": "Three files including protected polling, restart, timeout and the existing early-exit error contract."
+      },
+      "desktop_generation": {
+        "run_id": 46615482541,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46615482541",
+        "sha": "25491fda7cb60bda219aec033ead7490f63c670f",
+        "tree": "c8cf6c44c2a4c8ec4bb9b64fa5c6b28619cf7c14",
+        "branch": "ci-run-linux-333ss-protected-final",
+        "source": {
+          "sha": "10ee3891c333ff27a2ce0d04ddded2eb3c8d7cb4",
+          "tree": "6c7a0469374b8a09e1b3d9ffc0b8b280dd3af6ab"
+        },
+        "request": {
+          "package": "desktop",
+          "packageSelector": "packages/desktop",
+          "directory": "apps/desktop",
+          "runner": "bun",
+          "args": [
+            "./src/main/owned-serve-protected.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {
+            "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+          }
+        },
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "assertions": 17,
+        "note": "Requalified the generation-bound confirmation availability and stop/replacement boundary after the missing-signal repair. A later optional method call preserves the strict true assertion."
+      }
+    },
+    "limits": [
+      "All newly dispatched runtime tests used Ubuntu 24.04; no new Windows or macOS run was requested.",
+      "The Darwin-specific Core case remains skipped on Linux.",
+      "Each green applies to its recorded snapshot and selected files. This receipt is not a new full-suite qualification of every package at the final documentation commit.",
+      "The App filesystem controls exercise production list/tree/tab/read logic through a filesystem-backed SDK seam, not a mounted browser DOM or live Server HTTP.",
+      "The original 65 findings retain their historical disposition; these six followups are tracked separately.",
+      "Historical Cassandra/broker and Desktop incident causes remain UNKNOWN. New diagnostic protections do not retrospectively establish those causes.",
+      "G3's historical Windows portability gap was already closed by PR #1653: full runs 46105251754 and 46105952997 passed all 142 tests on both Linux and Windows, including nominal PASS records for the three prior failures. See docs/audits/evidence/g3-qualification-recovery-20261201.json. These are recovered historical runs, not fresh Windows execution of all current dev.",
+      "The H1-H14/N1-N2 inventory established document coverage, not a new behavioral certification of this candidate."
+    ],
+    "interpretation": "These are source-bound prior qualifications. All declared manifest files are preserved, but the whole integrated tree and root lockfile are not equal to the dev runtime snapshots."
+  },
+  "narrowProcessIdentities": [
+    {
+      "path": "packages/core/src/process.ts",
+      "r20": "51e1d8a7ab5f64437765d17e4e89a70db76ce216",
+      "dev": "51e1d8a7ab5f64437765d17e4e89a70db76ce216",
+      "integratedTree": "51e1d8a7ab5f64437765d17e4e89a70db76ce216",
+      "devQualified": "51e1d8a7ab5f64437765d17e4e89a70db76ce216",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/omni-output.ts",
+      "r20": "1410c5bf73c9e76225b0fbe1e7290096073854e1",
+      "dev": "db7948553910d9dadd2cc4418b35748d0cc60909",
+      "integratedTree": "db7948553910d9dadd2cc4418b35748d0cc60909",
+      "devQualified": "db7948553910d9dadd2cc4418b35748d0cc60909",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/omni-spawner.ts",
+      "r20": "d0f99ba8b77501a2d1ca15a586b2253f3fb6c1e0",
+      "dev": "70f8c99f257b17aee0b109147db158f896743f90",
+      "integratedTree": "70f8c99f257b17aee0b109147db158f896743f90",
+      "devQualified": "70f8c99f257b17aee0b109147db158f896743f90",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/omni.ts",
+      "r20": "afbaf3773db113d294957e46b4aec298509dc6e7",
+      "dev": "afbaf3773db113d294957e46b4aec298509dc6e7",
+      "integratedTree": "afbaf3773db113d294957e46b4aec298509dc6e7",
+      "devQualified": "afbaf3773db113d294957e46b4aec298509dc6e7",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/cross-spawn-spawner.ts",
+      "r20": "910a1114bd173ca6c44bdc0959c751b677662076",
+      "dev": "910a1114bd173ca6c44bdc0959c751b677662076",
+      "integratedTree": "910a1114bd173ca6c44bdc0959c751b677662076",
+      "devQualified": "910a1114bd173ca6c44bdc0959c751b677662076",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/tcp-proxy.ts",
+      "r20": "b07f1e36c85f3f9913a77f6eeccddd2cfb8e303c",
+      "dev": "aade700e29fe8699a86909d1aafa76d3ab6850c5",
+      "integratedTree": "aade700e29fe8699a86909d1aafa76d3ab6850c5",
+      "devQualified": "aade700e29fe8699a86909d1aafa76d3ab6850c5",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/tcp-proxy-startup.ts",
+      "r20": null,
+      "dev": "d2b0e66405a477a6f1d0d1a5a2653568d0f1c2f3",
+      "integratedTree": "d2b0e66405a477a6f1d0d1a5a2653568d0f1c2f3",
+      "devQualified": "d2b0e66405a477a6f1d0d1a5a2653568d0f1c2f3",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/diagnostics.ts",
+      "r20": "82c79df31ad65365a2945d516a2e890e2da0d9af",
+      "dev": "82c79df31ad65365a2945d516a2e890e2da0d9af",
+      "integratedTree": "82c79df31ad65365a2945d516a2e890e2da0d9af",
+      "devQualified": "82c79df31ad65365a2945d516a2e890e2da0d9af",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/effect/omni-spawner-output.test.ts",
+      "r20": "a37d0246712d81da0582147739954b3bc9860d8d",
+      "dev": "a37d0246712d81da0582147739954b3bc9860d8d",
+      "integratedTree": "a37d0246712d81da0582147739954b3bc9860d8d",
+      "devQualified": "a37d0246712d81da0582147739954b3bc9860d8d",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/effect/omni-spawner-fixture.ts",
+      "r20": "e1af1d1f5c44458cc811da38dc59c1b077d4e8f2",
+      "dev": "e1af1d1f5c44458cc811da38dc59c1b077d4e8f2",
+      "integratedTree": "e1af1d1f5c44458cc811da38dc59c1b077d4e8f2",
+      "devQualified": "e1af1d1f5c44458cc811da38dc59c1b077d4e8f2",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/effect/omni-spawner.test.ts",
+      "r20": "c0f0697681e2493b4c23e03c5a28d75925fbc257",
+      "dev": "c0f0697681e2493b4c23e03c5a28d75925fbc257",
+      "integratedTree": "c0f0697681e2493b4c23e03c5a28d75925fbc257",
+      "devQualified": "c0f0697681e2493b4c23e03c5a28d75925fbc257",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/effect/omni-spawner-routing.test.ts",
+      "r20": "163bd24d7498c54029a87386c49688f73f5c5f68",
+      "dev": "163bd24d7498c54029a87386c49688f73f5c5f68",
+      "integratedTree": "163bd24d7498c54029a87386c49688f73f5c5f68",
+      "devQualified": "163bd24d7498c54029a87386c49688f73f5c5f68",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/tcp-proxy-completion.test.ts",
+      "r20": null,
+      "dev": "13111006c55d5f18fe674f67d5618ddbe3b3ea5d",
+      "integratedTree": "13111006c55d5f18fe674f67d5618ddbe3b3ea5d",
+      "devQualified": "13111006c55d5f18fe674f67d5618ddbe3b3ea5d",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/tcp-proxy-startup.test.ts",
+      "r20": null,
+      "dev": "7663b82d11569a765b4556f1193e4799a2c2e2bb",
+      "integratedTree": "7663b82d11569a765b4556f1193e4799a2c2e2bb",
+      "devQualified": "7663b82d11569a765b4556f1193e4799a2c2e2bb",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "packages/core/test/tcp-proxy.test.ts",
+      "r20": "62c97bfa3914d550ee0efc38f9bb334bb2324f81",
+      "dev": "62c97bfa3914d550ee0efc38f9bb334bb2324f81",
+      "integratedTree": "62c97bfa3914d550ee0efc38f9bb334bb2324f81",
+      "devQualified": "62c97bfa3914d550ee0efc38f9bb334bb2324f81",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "native/omni",
+      "r20": "45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b",
+      "dev": "45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b",
+      "integratedTree": "45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b",
+      "devQualified": "45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "package.json",
+      "r20": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "dev": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "integratedTree": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "devQualified": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "sameAsDevQualified": true
+    },
+    {
+      "path": "bun.lock",
+      "r20": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "dev": "a9866ecccc71bafaea2ef670bf7d17a2510516f5",
+      "integratedTree": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "devQualified": "a9866ecccc71bafaea2ef670bf7d17a2510516f5",
+      "sameAsDevQualified": false
+    },
+    {
+      "path": "packages/core/package.json",
+      "r20": "42de1413782003ee6df7f1cd79f6a23089a6c7db",
+      "dev": "98dbca28c12125f4ba79d651bba645fbfacbb13d",
+      "integratedTree": "848a6da244cda63e356b4a0aa23eced06d2283a2",
+      "devQualified": "98dbca28c12125f4ba79d651bba645fbfacbb13d",
+      "sameAsDevQualified": false
+    },
+    {
+      "path": "packages/core/tsconfig.json",
+      "r20": "636b03034ffbcd5ea02d8f1f7d450a7bb359a236",
+      "dev": "636b03034ffbcd5ea02d8f1f7d450a7bb359a236",
+      "integratedTree": "636b03034ffbcd5ea02d8f1f7d450a7bb359a236",
+      "devQualified": "636b03034ffbcd5ea02d8f1f7d450a7bb359a236",
+      "sameAsDevQualified": true
+    }
+  ],
+  "appReaderEquality": {
+    "path": "packages/app-shell/src/context/file/read.ts",
+    "scope": "readFileContent declaration through end of file, including MEDIA and base64 helper",
+    "identical": true,
+    "bytes": 1541,
+    "sha256": "55b1f9ce6b09b557f5432e7924283c4635a5129fb739820768857d0ada99edc8"
+  },
+  "risks": [
+    {
+      "id": "PROCESS-ATLAS-INDEX",
+      "classification": "Concrete shared runtime dependency; no defect demonstrated",
+      "paths": [
+        "packages/core/src/atlas.ts",
+        "packages/core/src/process.ts",
+        "packages/core/src/omni-spawner.ts",
+        "packages/core/src/omni-output.ts"
+      ],
+      "mechanism": "Atlas.index calls AppProcess.run with stdin ignore, maxOutputBytes 1000000 and maxErrorBytes 64000. collectable() rejects that profile; normal indexing therefore uses runCommand, the child handle and streaming drain changed by dev. Diagnostic mode also takes this path.",
+      "change": "dev adds completion provenance, received byte counts and owner-stop marking. It does not change Atlas command, Node heap option, timeout, stream data mapping or native Omni binary.",
+      "existingEvidence": "Recorded dev Core run 46613125950: 35 PASS, 1 Darwin-specific skip, 0 FAIL across six selected process/broker files; relevant implementation and selected file objects are preserved.",
+      "minimumDisposition": "Bind actual Atlas preparation/readiness/cleanup to the final integrated source using the normal performance run already required by RES-05. Do not add a duplicate standalone diagnostic if that preparation succeeds."
+    },
+    {
+      "id": "PROCESS-GENESIS-READ",
+      "classification": "Same changed process layer; no new route or body contract change demonstrated",
+      "paths": [
+        "packages/core/src/atlas-genesis.ts",
+        "packages/core/src/process.ts",
+        "packages/core/src/omni-spawner.ts",
+        "packages/core/src/omni-output.ts"
+      ],
+      "mechanism": "Governed generation-read also uses AppProcess.run with stdin ignore, so it shares the streaming child adapter. Its command, configuration checks, generation validation, five-scope binding and document verification are unchanged by this integration.",
+      "minimumDisposition": "Retain the existing consumer and native producer evidence with their original limits, and the dev process-output controls. This review does not claim live configured carrier execution on the integrated tree and does not require importing the Mac stores into CI."
+    },
+    {
+      "id": "APP-FILE-PATHS",
+      "classification": "No changed Atlas runtime function identified",
+      "paths": [
+        "packages/app-shell/src/context/file/path.ts",
+        "packages/app-shell/src/context/file/read.ts",
+        "packages/app-shell/src/context/file.tsx",
+        "packages/app-shell/src/components/file-tree.tsx",
+        "packages/app-shell/src/components/file-tree-v2.tsx",
+        "packages/app-shell/src/components/file-tree-v2-model.ts"
+      ],
+      "mechanism": "dev preserves physical POSIX backslashes/quotes and uses workspace-aware Windows normalization in file listing, tabs and tree keys. AtlasSourceInspector, ChangeIntent and ScreenWorkspace import readFileContent; its declaration, MEDIA table and base64 helper remain byte-identical. The added windowsPath import is used only by listFileNodes.",
+      "atlasConsumers": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx"
+      ],
+      "genesis": "The Genesis document reader/composition has no dependency on the changed file context/tree paths.",
+      "minimumDisposition": "Reuse the recorded dev App 79-PASS scope and R20 Atlas UI scope without turning either into integrated execution. A combined typecheck verifies the new module composition; no specific reason was found to rerun all Atlas journeys or the six App control files solely for this merge."
+    },
+    {
+      "id": "PACKAGE-COMPOSITION",
+      "classification": "Additive export/development dependency composition; no conflicting API change observed",
+      "paths": [
+        "packages/core/package.json",
+        "packages/core/src/permission.ts",
+        "apps/cli/src/commands/handlers/serve-runtime.ts",
+        "bun.lock"
+      ],
+      "mechanism": "Integrated Core exports contain both the dev backend-toolkit diagnostics export and the Atlas query export. The permission change is a re-export of existing PermissionSaved, used by serve-runtime, without permission behavior/signature changes. Relative to dev, the lockfile adds Atlas-boundary development dependencies without changing resolved dependency versions.",
+      "minimumDisposition": "Run the existing combined typecheck on the integrated candidate; do not infer that prior source trees were identical."
+    },
+    {
+      "id": "OTHER-DEV-CHANGES",
+      "classification": "No additional Atlas coupling identified in the reviewed delta",
+      "mechanism": "CLI ancestry retry, TUI automatic permission retry, protected Desktop process generations and Relay routing/cache fixes have their own declared dev qualifications. They do not modify Atlas route contracts or the nine R12-to-R20 product/test paths.",
+      "minimumDisposition": "Preserve original qualifications and platform limits. No blanket rerun of unrelated packages is proposed."
+    }
+  ],
+  "minimumApplicableGates": [
+    {
+      "id": "INTEGRATED-PR-GUARDS",
+      "requiredFor": "Repository rules and RES-07 integration",
+      "execution": "Automatic guards workflow against the actual current dev base; record candidate/source/tree and result.",
+      "atlasGuard": {
+        "workflow": ".github/workflows/atlas-guard.yml",
+        "ownAnchoredHitsForReviewedTree": [],
+        "ownSnapshotChanged": false,
+        "expectedForThisTree": "The detector has zero Own-anchored matches and no snapshot change, so the workflow should record the normal no-op result. Re-evaluate if the final delta changes."
+      },
+      "branchProtection": "No live branch-protection settings were queried; this is the repository instruction/workflow requirement, not a claim about remote protection configuration."
+    },
+    {
+      "id": "INTEGRATED-TYPES",
+      "requiredFor": "Shared Core/App module composition and RES-01/RES-07",
+      "requestTemplate": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts"
+        ],
+        "env": {}
+      },
+      "sourceBinding": "Make the hosted request from the final integrated candidate, with the existing test and timeouts unchanged.",
+      "expectedScope": "The existing three tests check actual App plus Lean, Schema/Core/Client/Server/App/session-ui/ui package programs, and App E2E types."
+    },
+    {
+      "id": "INTEGRATED-NATIVE-PERFORMANCE",
+      "requiredFor": "Actual Atlas indexing/Omni composition and the already contracted RES-05 measurement",
+      "existingSpec": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sourceBinding": "If reporting results for the final integrated candidate, use its own immutable source-bound preparation and normal benchmark. The R20 run remains attached to ace4a20179d7fc0142ecd71318e28548eb83c4af.",
+      "protocol": "Retain the existing three repeats, 34 samples per operation per repeat, three operations, budgets 2000/100/500 ms, and all original deadlines/retries.",
+      "deduplication": "Successful preparation/readiness/cleanup in this run supplies the relevant process integration observation. Do not add a duplicate standalone native diagnostic or repeat the full Core process matrix without a specific failure."
+    }
+  ],
+  "notAutomaticallyRequired": [
+    "A fresh full suite or cross-platform matrix solely due to this textual merge.",
+    "Repeating the 12 Atlas journeys or all 275 historical captures solely due to file context changes.",
+    "Repeating all 79 App or all 35 Core controls when their unchanged scoped evidence plus current composition checks suffice.",
+    "Reopening G3 Windows portability, the original 65 audit findings, C06 adaptation, or the frozen Atlas contract."
+  ],
+  "limits": [
+    "No new integration defect was demonstrated by this static review.",
+    "A clean composed tree proves textual integration, not executed behavior or a recorded merge.",
+    "This review only applies to the identified tree. A subsequent product cache change must receive its own focused review and meaningful coverage.",
+    "No workflow run or product execution of the integrated tree was performed by this agent.",
+    "C05 remains NOT_VERIFIABLE and human sessions remain 0/5; neither is supplied by this review."
+  ],
+  "repoEdited": false,
+  "localTestsOrTypechecksExecuted": false,
+  "branchesOrWorktreesChanged": false,
+  "ciDispatched": false,
+  "published": false,
+  "independentAppReview": {
+    "reviewer": "/root/atlas_genesis_route/genesis_contract",
+    "status": "PASS_STATIC_APP_SCOPE_NO_CONCRETE_BLOCKER",
+    "scope": "All nine changed App paths, three Atlas readFileContent consumers, Genesis dependency absence, and recorded dev App run 46613118415.",
+    "conclusion": "Agrees that readFileContent signature and implementation remain intact; no extra App-specific gate or broad matrix is justified by this integration. Agrees with PR guards, integrated lean-types and the already contracted integrated preparation/benchmark, with Core reviewed by the parent agent.",
+    "execution": "No integrated product execution; no repository changes."
+  },
+  "conclusion": "Use current integrated guards, the existing combined type gate, and the source-bound normal native/performance run already required by the campaign. Preserve scoped dev and Atlas evidence; no additional broad retest is supported by a demonstrated integration risk."
+}

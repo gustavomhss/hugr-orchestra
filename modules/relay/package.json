@@ -24,7 +24,8 @@
     "./judge/config": "./src/judge/config.ts",
     "./ledger/chain": "./src/ledger/chain.ts",
     "./ledger/read": "./src/ledger/read.ts",
-    "./ledger/verify": "./src/ledger/verify.ts"
+    "./ledger/verify": "./src/ledger/verify.ts",
+    "./test/arm-harness": "./test/arm-harness.ts"
   },
   "imports": {
     "#sqlite": {

@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-first-map-independent-static-review-v1",
+  "reviewer": "r33_recovery_review",
+  "ui": {
+    "source": "3cacd3d8c31f15797de957a522f9f14e84f7e30d",
+    "blobs": [
+      "2e28b1d1426645ceea93b35a8473c0467a41a848",
+      "26266f36b98a2a8027e9e592ccf3f980b57866c1",
+      "93b5d9bf9cb8be09d92f582a5bd562bcdb4f8c3c"
+    ],
+    "result": "NO_CONCRETE_DEFECT_FOUND"
+  },
+  "backend": {
+    "source": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+    "blobs": [
+      "6b9d250c58d58b113df93567db7c3a746702b3b0",
+      "127f3bf4e67a2e95b78c50cfa858324b60237fa2"
+    ],
+    "result": "NO_CONCRETE_DEFECT_FOUND",
+    "reviewed": [
+      "Context mutation remains after eligibility and before equality.",
+      "Only completely validated frozen primitive leaves may reuse proof; shallow freezing, proxies, getters, symbols, functions and nonfinite numbers do not qualify.",
+      "Equality reuse is bound to the same frozen captured object after full ordered comparison.",
+      "Every occurrence pays logical weight/members and current depth, including shared DAG leaves.",
+      "Generation protects against old suspended encoders reinstalling invalidated or newer entries.",
+      "Entry replacement drops its prior memo. Weak keys and current-entry captured leaves do not retain raw SCIP or a second response. In-flight requests can retain temporary captures; limit is not a global heap bound."
+    ]
+  },
+  "limits": [
+    "Static review only; no local product/test/build/typecheck/generator execution.",
+    "UI signal follow-up is reviewed separately.",
+    "First traversal adds bookkeeping; performance must be measured.",
+    "No global acceptance, human-session substitution or production deployment approval."
+  ]
+}

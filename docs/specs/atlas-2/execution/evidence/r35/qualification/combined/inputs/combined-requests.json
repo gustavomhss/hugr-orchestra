@@ -1,0 +1,62 @@
+[
+  {
+    "key": "combined-ui",
+    "branch": "ci-run-linux-atlas-r35-atomic",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "src/orchestra/chapters/atlas/atlas-controller.test.ts",
+        "src/orchestra/chapters/atlas/atlas-model.test.ts",
+        "src/orchestra/chapters/atlas/v2/model.test.ts",
+        "./test-browser/atlas-snapshot-model.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "snapshot": "898be25800d67d8dd6e788142b756c175dc45af0",
+    "tree": "5ba9bc9bce67b2f35e90988ba3840a850ee219b5"
+  },
+  {
+    "key": "combined-types",
+    "branch": "ci-run-linux-atlas-r35-types-final",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "snapshot": "ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+    "tree": "99915d44e61512592efd37ba8db8e0c342c96eab"
+  },
+  {
+    "key": "combined-page",
+    "branch": "ci-run-linux-atlas-r35-page-final",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-snapshot-refresh.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "snapshot": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+    "tree": "674c0321719e66974a1fb7065db91378fbcade68"
+  }
+]

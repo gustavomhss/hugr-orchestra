@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-04",
+  "reportingTimezone": "America/Sao_Paulo",
+  "method": "Connected Chrome extension, browser:control-browser skill; filtered inventory of local application tabs and a temporary tab",
+  "localApplicationTabs": 0,
+  "attemptedUrl": "http://localhost:3000",
+  "outcome": "net::ERR_CONNECTION_REFUSED",
+  "temporaryTabClosed": true,
+  "installedDesktopChanged": false,
+  "localServerStarted": false,
+  "localTestsOrBuilds": false,
+  "desktopCommanderUsed": false,
+  "liveAtlasRead": false,
+  "humanUseSession": false,
+  "interpretation": "The connected browser could not reach a local app at this address. This observation does not identify the installed Desktop version or prove that it is stopped; its native window was not exercised.",
+  "independentWorkContinued": ["source review", "GitHub Actions Linux UI journeys", "GitHub Actions Linux types", "GitHub Actions Linux isolated native materialization"]
+}

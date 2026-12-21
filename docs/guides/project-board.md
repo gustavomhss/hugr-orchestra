@@ -4,6 +4,10 @@
 
 With no projects, the screen says **No projects yet**: ask Maestro to plan a project and it shows up as soon as it has a board.
 
+When Maestro creates a card, the Board returns its full reference, such as `APP-12`.
+Maestro uses that same reference to read the card before assigning it and to tell the
+teammate which card to work on. A project key and numeric issue number also work for reads.
+
 ## The projects list
 
 The first screen lists your projects. Filter with **All**, **Running**, **Shipped** or **Archived**. Each project shows its health, "N of M shipped", its target date and a forecast. Health is one of **On track**, **At risk**, **Waiting on you** or **Paused**. **Archive** and **Unarchive** move a project in and out of the archived list; **Open** opens it.

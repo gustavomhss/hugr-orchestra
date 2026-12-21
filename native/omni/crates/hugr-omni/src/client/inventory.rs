@@ -18,6 +18,9 @@ impl Tree {
         self.sup.home()?;
         match answer {
             Answer::ControlMembers(members) => Ok(members),
+            Answer::Ack(Ack::Unknown) if self.confirmed_windows_stop() => {
+                Err(self.refused("ControlList", &Answer::Ack(Ack::Error)))
+            }
             other => Err(self.refused("ControlList", &other)),
         }
     }
@@ -36,6 +39,9 @@ impl Tree {
         self.sup.home()?;
         match answer {
             Answer::ControlResults(exited) => Ok(exited),
+            Answer::Ack(Ack::Unknown) if self.confirmed_windows_stop() => {
+                Err(self.refused("ControlStop", &Answer::Ack(Ack::Error)))
+            }
             other => Err(self.refused("ControlStop", &other)),
         }
     }
@@ -138,6 +144,7 @@ impl Tree {
         self.sup.home()?;
         match answer {
             Answer::ObservedTree(list, footprint, identity) => Ok((list, footprint, identity)),
+            Answer::Ack(Ack::Unknown) if self.confirmed_windows_stop() => Ok((Vec::new(), None, None)),
             other => Err(self.refused("ObserveFootprint", &other)),
         }
     }
@@ -192,6 +199,7 @@ impl Tree {
                     .await;
                 Ok(list)
             }
+            Answer::Ack(Ack::Unknown) if self.confirmed_windows_stop() => Ok(Vec::new()),
             other => {
                 let name = if want == Want::ObserveList { "Observe" } else { "List" };
                 let error = self.refused(name, &other);

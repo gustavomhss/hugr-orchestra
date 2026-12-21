@@ -1,0 +1,1 @@
+{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"bun","args":["src/orchestra/chapters/atlas/atlas-controller.test.ts","src/orchestra/chapters/atlas/atlas-model.test.ts","src/orchestra/chapters/atlas/v2/model.test.ts","./test-browser/atlas-snapshot-model.test.ts","--timeout","120000"],"env":{}}

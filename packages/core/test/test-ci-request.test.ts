@@ -1,6 +1,6 @@
 import { YAML } from "bun"
 import { expect, test } from "bun:test"
-import { benchmarkEnvironment, controlVerdict, omniControlScope, parseOptions, preloadsControl, playwrightArgs, reportLines, requireTestJobs, systems, validateRequest, validateSelection } from "../../../script/test-ci-request"
+import { benchmarkEnvironment, controlVerdict, omniControlScope, parseOptions, preloadsControl, playwrightArgs, reportLines, requireTestJobs, systems, validateRequest, validateSelection } from "@orchestra/script/test-ci-request"
 
 const workflow = YAML.parse(await Bun.file(new URL("../../../.github/workflows/test-ci.yml", import.meta.url)).text()) as {
   jobs: { test: {

@@ -3,7 +3,7 @@ export * as VariantPlugin from "./variant"
 import { Effect } from "effect"
 import type { ModelV2 } from "../model"
 import type { DeepMutable } from "../schema"
-import { define } from "./internal"
+import { define } from "./definition"
 
 export const Plugin = define({
   id: "variant",

@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrieved-github-actions-benchmark",
+  "workflow": "test-ci.yml",
+  "runId": 46541079049,
+  "jobId": 142279598925,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46541079049",
+  "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+  "codeTree": "68f594480cee4a3ff314c992e089caca1fc4df97",
+  "ciCommit": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+  "ciTree": "a85e0f2fc72240a90725a99653016b8481ea5cf7",
+  "result": {
+    "pass": 1,
+    "fail": 0,
+    "expectations": 26
+  },
+  "retrieval": "Exact JSON after ATLAS_BASE_BENCHMARK_RECEIPT in successful job log",
+  "receipt": {
+    "schemaVersion": 1,
+    "gate": "AT2-BASE-B06",
+    "status": "baseline-recorded",
+    "corpus": {
+      "kind": "actual-repository-checkout",
+      "sourceRepository": "gustavomhss/hugr-orchestra",
+      "readOnly": true,
+      "derived": false,
+      "sourceSHA": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+      "observedRevisions": [
+        "4579e7e1c70aaef00d23127dd3e932c125af030b"
+      ],
+      "ciTargetSHA": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+      "sourceRevisionBasis": "native ReadManifest.code.revision"
+    },
+    "runtime": {
+      "platform": "linux",
+      "release": "7.0.0-1018-aws",
+      "arch": "x64",
+      "logicalCPUs": 4,
+      "cpuModels": [
+        "Intel(R) Xeon(R) 6975P-C"
+      ],
+      "totalRAMBytes": 16464269312,
+      "node": "24.3.0",
+      "bun": "1.3.14",
+      "runnerOS": "Linux"
+    },
+    "protocol": {
+      "samples": 5,
+      "warmupSamples": 0,
+      "clock": "performance.now",
+      "order": "sequential",
+      "scopes": [
+        ".",
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "translator": "production translator with Atlas English dictionary",
+      "timingUnit": "milliseconds",
+      "memoryUnit": "bytes"
+    },
+    "budget": {
+      "stage": "BASE calibration",
+      "thresholdsMs": null,
+      "p95": null,
+      "performanceCertified": false
+    },
+    "baseline": {
+      "nativeSnapshot": {
+        "count": 5,
+        "min": 284.60805600000003,
+        "median": 288.96233500000017,
+        "max": 513.81536
+      },
+      "wireEncode": {
+        "count": 5,
+        "min": 22.092296999999917,
+        "median": 22.523076000000174,
+        "max": 29.023197999999866
+      },
+      "wireDecode": {
+        "count": 5,
+        "min": 14.647375999999895,
+        "median": 16.780381999999918,
+        "max": 18.492060000000038
+      },
+      "atlasModel": {
+        "count": 5,
+        "min": 0.04865499999959866,
+        "median": 0.054857000000083644,
+        "max": 0.6732419999999593
+      },
+      "workspaceModel": {
+        "count": 5,
+        "min": 27.844668000000183,
+        "median": 32.27619000000004,
+        "max": 38.302547000000004
+      },
+      "scopes": [
+        {
+          "scope": ".",
+          "spatial": {
+            "count": 5,
+            "min": 0.11822099999994862,
+            "median": 0.13871199999994133,
+            "max": 0.7615789999999834
+          },
+          "consumers": {
+            "count": 5,
+            "min": 2.2612999999996646,
+            "median": 3.245100000000093,
+            "max": 5.058567999999923
+          }
+        },
+        {
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "spatial": {
+            "count": 5,
+            "min": 0.04116199999998571,
+            "median": 0.04533799999990151,
+            "max": 0.09918000000004668
+          },
+          "consumers": {
+            "count": 5,
+            "min": 1.525539000000208,
+            "median": 1.6682499999999436,
+            "max": 1.995535000000018
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "sample": 1,
+        "state": "observed",
+        "nativeSnapshotMs": 513.81536,
+        "readManifest": {
+          "schemaVersion": 1,
+          "canonicalization": "atlas-read-tuples-v1",
+          "projectId": null,
+          "code": {
+            "revision": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+            "tree": "a85e0f2fc72240a90725a99653016b8481ea5cf7",
+            "trackedDigest": "80919c3ee1c3fe70cb2421dfe6226f1c875dce85e170a0daa87cceaf74695548",
+            "mode": "git-index",
+            "enumeration": "complete",
+            "workingTreeConsumed": false
+          },
+          "index": {
+            "state": "missing",
+            "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": ".atlas/index.scip",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "extractors": []
+          },
+          "knowledge": {
+            "projection": {
+              "path": ".atlas/projection.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "staging": {
+              "path": ".atlas/staging.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+            "casArtifacts": [],
+            "readMode": "inspection"
+          },
+          "ownership": {
+            "catalogVersion": null,
+            "catalogProjectId": null,
+            "snapshot": null,
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": "OWN-SNAPSHOT.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              },
+              {
+                "path": "TERRITORY-CATALOG.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "verification": "not-performed"
+          },
+          "memory": {
+            "digest": "2c76f8cc5c0db356a551bac232f97bc8129f604d6b0ee0968edba3c8190595d0",
+            "eventIds": [
+              "254c01d909c239ad54e9166b5828c1f2e4ead3a9685ce7251dcdd668a45a6edf",
+              "c68a0beca55048f45b41b33791b6b33ed63b4a1763f5cc963492ddcc8a4d3d2e",
+              "31e75f66133e50a8dd00dbba7ddf35b8b0d8f36cdef14821f25ed1e32c260550",
+              "0e1b988cd68d9e5d7afd6f015cf2549b83f6dae532e23de9fe20ffbd5e46d25a"
+            ],
+            "orientationEventIds": [
+              "77ec53144dfa595ba34a979c01d308af529f24af149be8aaf59b5375a144592a",
+              "f28efdc7ad4057a936a3db82b4609300783dc4bd561805d87c02b94829b0e20e",
+              "141aa5ca30c67fba500a01a452b2ab52f711c1100e1698f2b8a8bf18d1f0bfc2",
+              "04d9f976bbb394a0ad0bad6fae7160726d6a4d22ed83c39b220fc94bd68e2bf6",
+              "009f26b2ebb96ec79ae314150a29f1ee37114efc86058a0a35d970e94a0dc468",
+              "c7de988b69e98d6125f690450ebadd9229dfc06d09fc2f2beb7792de30a677d9",
+              "5ea663fed8a219a0bdb5d212abe0a8d9aead4900e3eefb703393807de6f4e79b",
+              "c9a6744c9d65e39c893648259217509e7889a89b47b970b51f7020abcd9b50e4",
+              "17a39db29b521139ef82fc938ca6ee3c5feb1a9d970de638c3e6122d0028af8e"
+            ],
+            "rejected": 0,
+            "unreadable": false
+          },
+          "policy": {
+            "digest": "7d593751b80e2a026ccb6b8bc39fe5a8a5fb0fa63f46ee46928c6fa70e678d7a",
+            "artifact": {
+              "path": ".atlas/policy.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "observationDigest": "b5ad52a91a9b456f1ca8e6bd7b497320b724623f972f8e2a5e287d1f0bba3188",
+          "consistency": {
+            "state": "mixed",
+            "sources": [
+              "code",
+              "index",
+              "knowledge",
+              "ownership",
+              "memory",
+              "policy"
+            ],
+            "limitations": [
+              "independent-domain-reads-not-a-single-revision-proof",
+              "host-project-identity-unavailable",
+              "code-index-missing",
+              "own-snapshot-missing",
+              "missing:.atlas/index.scip",
+              "missing:.atlas/policy.json",
+              "missing:.atlas/projection.json",
+              "missing:.atlas/staging.json",
+              "missing:OWN-SNAPSHOT.json",
+              "missing:TERRITORY-CATALOG.json"
+            ]
+          },
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea"
+        },
+        "readOperation": {
+          "operation": {
+            "kind": "snapshot",
+            "scope": ".",
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "direction": "none",
+            "maxDepth": null,
+            "quantifier": null,
+            "predicates": null,
+            "policy": {
+              "readMode": "inspection",
+              "accessContextId": "atlas-ci-read-only-benchmark",
+              "sources": [
+                "code",
+                "index",
+                "knowledge",
+                "ownership",
+                "memory",
+                "policy"
+              ]
+            }
+          },
+          "operationDigest": "3c46d5d20572d276b5a908b9cae09037aa50110d4daf625dd86fdc42e731f8eb",
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+          "cacheKey": "d4eabda62a712112fb22348f25c70bc92b88af34396e6449f1aa6dd4094b5a58"
+        },
+        "modelManifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+        "coverage": {
+          "classification": "partial",
+          "universe": {
+            "scope": ".",
+            "revisions": [
+              "4579e7e1c70aaef00d23127dd3e932c125af030b"
+            ],
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "enumerated": true,
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "extraction": {
+            "trackedFiles": 17029,
+            "indexedFiles": 0,
+            "unindexedFiles": 17029,
+            "unsupportedFiles": null,
+            "failedArtifacts": 0,
+            "unresolvedReferences": 0,
+            "dynamicReferences": 0,
+            "unmappedReferences": 0,
+            "sourceRevisionKnown": false
+          },
+          "traversal": {
+            "direction": "none",
+            "maxDepth": null,
+            "reached": 19598,
+            "completed": true,
+            "reason": null
+          },
+          "presentation": {
+            "returned": 19598,
+            "aggregated": 0,
+            "omitted": 0,
+            "paginated": false
+          },
+          "reasons": [
+            "code-index-missing",
+            "tracked-files-without-index-coverage"
+          ]
+        },
+        "sizes": {
+          "wireBytes": 9638983,
+          "catalogNodes": 19598,
+          "fileNodes": 17029,
+          "containsEdges": 19597,
+          "dependencyEdges": 0,
+          "trackedFiles": 17029,
+          "indexedFiles": 0,
+          "facts": 0,
+          "candidates": 0,
+          "territories": 0,
+          "knowledgeProjectionState": "missing"
+        },
+        "timing": {
+          "wireEncodeMs": 28.35208799999998,
+          "wireDecodeMs": 18.492060000000038,
+          "atlasModelMs": 0.6732419999999593,
+          "workspaceModelMs": 38.302547000000004
+        },
+        "scopes": [
+          {
+            "scope": ".",
+            "present": true,
+            "spatialMs": 0.7615789999999834,
+            "consumersMs": 4.654457999999977,
+            "sizes": {
+              "inside": 44,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 44,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          },
+          {
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "present": true,
+            "spatialMs": 0.09918000000004668,
+            "consumersMs": 1.995535000000018,
+            "sizes": {
+              "inside": 19,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 19,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          }
+        ],
+        "memory": {
+          "before": {
+            "rss": 126181376,
+            "heapTotal": 10167296,
+            "heapUsed": 7615672,
+            "external": 2107945,
+            "arrayBuffers": 9286
+          },
+          "after": {
+            "rss": 306749440,
+            "heapTotal": 56129536,
+            "heapUsed": 49044420,
+            "external": 22619111,
+            "arrayBuffers": 493
+          }
+        }
+      },
+      {
+        "sample": 2,
+        "state": "observed",
+        "nativeSnapshotMs": 369.95909399999994,
+        "readManifest": {
+          "schemaVersion": 1,
+          "canonicalization": "atlas-read-tuples-v1",
+          "projectId": null,
+          "code": {
+            "revision": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+            "tree": "a85e0f2fc72240a90725a99653016b8481ea5cf7",
+            "trackedDigest": "80919c3ee1c3fe70cb2421dfe6226f1c875dce85e170a0daa87cceaf74695548",
+            "mode": "git-index",
+            "enumeration": "complete",
+            "workingTreeConsumed": false
+          },
+          "index": {
+            "state": "missing",
+            "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": ".atlas/index.scip",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "extractors": []
+          },
+          "knowledge": {
+            "projection": {
+              "path": ".atlas/projection.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "staging": {
+              "path": ".atlas/staging.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+            "casArtifacts": [],
+            "readMode": "inspection"
+          },
+          "ownership": {
+            "catalogVersion": null,
+            "catalogProjectId": null,
+            "snapshot": null,
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": "OWN-SNAPSHOT.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              },
+              {
+                "path": "TERRITORY-CATALOG.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "verification": "not-performed"
+          },
+          "memory": {
+            "digest": "2c76f8cc5c0db356a551bac232f97bc8129f604d6b0ee0968edba3c8190595d0",
+            "eventIds": [
+              "254c01d909c239ad54e9166b5828c1f2e4ead3a9685ce7251dcdd668a45a6edf",
+              "c68a0beca55048f45b41b33791b6b33ed63b4a1763f5cc963492ddcc8a4d3d2e",
+              "31e75f66133e50a8dd00dbba7ddf35b8b0d8f36cdef14821f25ed1e32c260550",
+              "0e1b988cd68d9e5d7afd6f015cf2549b83f6dae532e23de9fe20ffbd5e46d25a"
+            ],
+            "orientationEventIds": [
+              "77ec53144dfa595ba34a979c01d308af529f24af149be8aaf59b5375a144592a",
+              "f28efdc7ad4057a936a3db82b4609300783dc4bd561805d87c02b94829b0e20e",
+              "141aa5ca30c67fba500a01a452b2ab52f711c1100e1698f2b8a8bf18d1f0bfc2",
+              "04d9f976bbb394a0ad0bad6fae7160726d6a4d22ed83c39b220fc94bd68e2bf6",
+              "009f26b2ebb96ec79ae314150a29f1ee37114efc86058a0a35d970e94a0dc468",
+              "c7de988b69e98d6125f690450ebadd9229dfc06d09fc2f2beb7792de30a677d9",
+              "5ea663fed8a219a0bdb5d212abe0a8d9aead4900e3eefb703393807de6f4e79b",
+              "c9a6744c9d65e39c893648259217509e7889a89b47b970b51f7020abcd9b50e4",
+              "17a39db29b521139ef82fc938ca6ee3c5feb1a9d970de638c3e6122d0028af8e"
+            ],
+            "rejected": 0,
+            "unreadable": false
+          },
+          "policy": {
+            "digest": "7d593751b80e2a026ccb6b8bc39fe5a8a5fb0fa63f46ee46928c6fa70e678d7a",
+            "artifact": {
+              "path": ".atlas/policy.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "observationDigest": "b5ad52a91a9b456f1ca8e6bd7b497320b724623f972f8e2a5e287d1f0bba3188",
+          "consistency": {
+            "state": "mixed",
+            "sources": [
+              "code",
+              "index",
+              "knowledge",
+              "ownership",
+              "memory",
+              "policy"
+            ],
+            "limitations": [
+              "independent-domain-reads-not-a-single-revision-proof",
+              "host-project-identity-unavailable",
+              "code-index-missing",
+              "own-snapshot-missing",
+              "missing:.atlas/index.scip",
+              "missing:.atlas/policy.json",
+              "missing:.atlas/projection.json",
+              "missing:.atlas/staging.json",
+              "missing:OWN-SNAPSHOT.json",
+              "missing:TERRITORY-CATALOG.json"
+            ]
+          },
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea"
+        },
+        "readOperation": {
+          "operation": {
+            "kind": "snapshot",
+            "scope": ".",
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "direction": "none",
+            "maxDepth": null,
+            "quantifier": null,
+            "predicates": null,
+            "policy": {
+              "readMode": "inspection",
+              "accessContextId": "atlas-ci-read-only-benchmark",
+              "sources": [
+                "code",
+                "index",
+                "knowledge",
+                "ownership",
+                "memory",
+                "policy"
+              ]
+            }
+          },
+          "operationDigest": "3c46d5d20572d276b5a908b9cae09037aa50110d4daf625dd86fdc42e731f8eb",
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+          "cacheKey": "d4eabda62a712112fb22348f25c70bc92b88af34396e6449f1aa6dd4094b5a58"
+        },
+        "modelManifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+        "coverage": {
+          "classification": "partial",
+          "universe": {
+            "scope": ".",
+            "revisions": [
+              "4579e7e1c70aaef00d23127dd3e932c125af030b"
+            ],
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "enumerated": true,
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "extraction": {
+            "trackedFiles": 17029,
+            "indexedFiles": 0,
+            "unindexedFiles": 17029,
+            "unsupportedFiles": null,
+            "failedArtifacts": 0,
+            "unresolvedReferences": 0,
+            "dynamicReferences": 0,
+            "unmappedReferences": 0,
+            "sourceRevisionKnown": false
+          },
+          "traversal": {
+            "direction": "none",
+            "maxDepth": null,
+            "reached": 19598,
+            "completed": true,
+            "reason": null
+          },
+          "presentation": {
+            "returned": 19598,
+            "aggregated": 0,
+            "omitted": 0,
+            "paginated": false
+          },
+          "reasons": [
+            "code-index-missing",
+            "tracked-files-without-index-coverage"
+          ]
+        },
+        "sizes": {
+          "wireBytes": 9638983,
+          "catalogNodes": 19598,
+          "fileNodes": 17029,
+          "containsEdges": 19597,
+          "dependencyEdges": 0,
+          "trackedFiles": 17029,
+          "indexedFiles": 0,
+          "facts": 0,
+          "candidates": 0,
+          "territories": 0,
+          "knowledgeProjectionState": "missing"
+        },
+        "timing": {
+          "wireEncodeMs": 22.092296999999917,
+          "wireDecodeMs": 16.780381999999918,
+          "atlasModelMs": 0.051758000000063475,
+          "workspaceModelMs": 33.66718900000001
+        },
+        "scopes": [
+          {
+            "scope": ".",
+            "present": true,
+            "spatialMs": 0.13002699999992728,
+            "consumersMs": 2.990389999999934,
+            "sizes": {
+              "inside": 44,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 44,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          },
+          {
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "present": true,
+            "spatialMs": 0.06657800000016323,
+            "consumersMs": 1.6743770000000495,
+            "sizes": {
+              "inside": 19,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 19,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          }
+        ],
+        "memory": {
+          "before": {
+            "rss": 306749440,
+            "heapTotal": 56129536,
+            "heapUsed": 49044420,
+            "external": 22619111,
+            "arrayBuffers": 493
+          },
+          "after": {
+            "rss": 347746304,
+            "heapTotal": 89351168,
+            "heapUsed": 59006893,
+            "external": 25352652,
+            "arrayBuffers": 493
+          }
+        }
+      },
+      {
+        "sample": 3,
+        "state": "observed",
+        "nativeSnapshotMs": 287.53717099999994,
+        "readManifest": {
+          "schemaVersion": 1,
+          "canonicalization": "atlas-read-tuples-v1",
+          "projectId": null,
+          "code": {
+            "revision": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+            "tree": "a85e0f2fc72240a90725a99653016b8481ea5cf7",
+            "trackedDigest": "80919c3ee1c3fe70cb2421dfe6226f1c875dce85e170a0daa87cceaf74695548",
+            "mode": "git-index",
+            "enumeration": "complete",
+            "workingTreeConsumed": false
+          },
+          "index": {
+            "state": "missing",
+            "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": ".atlas/index.scip",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "extractors": []
+          },
+          "knowledge": {
+            "projection": {
+              "path": ".atlas/projection.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "staging": {
+              "path": ".atlas/staging.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+            "casArtifacts": [],
+            "readMode": "inspection"
+          },
+          "ownership": {
+            "catalogVersion": null,
+            "catalogProjectId": null,
+            "snapshot": null,
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": "OWN-SNAPSHOT.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              },
+              {
+                "path": "TERRITORY-CATALOG.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "verification": "not-performed"
+          },
+          "memory": {
+            "digest": "2c76f8cc5c0db356a551bac232f97bc8129f604d6b0ee0968edba3c8190595d0",
+            "eventIds": [
+              "254c01d909c239ad54e9166b5828c1f2e4ead3a9685ce7251dcdd668a45a6edf",
+              "c68a0beca55048f45b41b33791b6b33ed63b4a1763f5cc963492ddcc8a4d3d2e",
+              "31e75f66133e50a8dd00dbba7ddf35b8b0d8f36cdef14821f25ed1e32c260550",
+              "0e1b988cd68d9e5d7afd6f015cf2549b83f6dae532e23de9fe20ffbd5e46d25a"
+            ],
+            "orientationEventIds": [
+              "77ec53144dfa595ba34a979c01d308af529f24af149be8aaf59b5375a144592a",
+              "f28efdc7ad4057a936a3db82b4609300783dc4bd561805d87c02b94829b0e20e",
+              "141aa5ca30c67fba500a01a452b2ab52f711c1100e1698f2b8a8bf18d1f0bfc2",
+              "04d9f976bbb394a0ad0bad6fae7160726d6a4d22ed83c39b220fc94bd68e2bf6",
+              "009f26b2ebb96ec79ae314150a29f1ee37114efc86058a0a35d970e94a0dc468",
+              "c7de988b69e98d6125f690450ebadd9229dfc06d09fc2f2beb7792de30a677d9",
+              "5ea663fed8a219a0bdb5d212abe0a8d9aead4900e3eefb703393807de6f4e79b",
+              "c9a6744c9d65e39c893648259217509e7889a89b47b970b51f7020abcd9b50e4",
+              "17a39db29b521139ef82fc938ca6ee3c5feb1a9d970de638c3e6122d0028af8e"
+            ],
+            "rejected": 0,
+            "unreadable": false
+          },
+          "policy": {
+            "digest": "7d593751b80e2a026ccb6b8bc39fe5a8a5fb0fa63f46ee46928c6fa70e678d7a",
+            "artifact": {
+              "path": ".atlas/policy.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "observationDigest": "b5ad52a91a9b456f1ca8e6bd7b497320b724623f972f8e2a5e287d1f0bba3188",
+          "consistency": {
+            "state": "mixed",
+            "sources": [
+              "code",
+              "index",
+              "knowledge",
+              "ownership",
+              "memory",
+              "policy"
+            ],
+            "limitations": [
+              "independent-domain-reads-not-a-single-revision-proof",
+              "host-project-identity-unavailable",
+              "code-index-missing",
+              "own-snapshot-missing",
+              "missing:.atlas/index.scip",
+              "missing:.atlas/policy.json",
+              "missing:.atlas/projection.json",
+              "missing:.atlas/staging.json",
+              "missing:OWN-SNAPSHOT.json",
+              "missing:TERRITORY-CATALOG.json"
+            ]
+          },
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea"
+        },
+        "readOperation": {
+          "operation": {
+            "kind": "snapshot",
+            "scope": ".",
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "direction": "none",
+            "maxDepth": null,
+            "quantifier": null,
+            "predicates": null,
+            "policy": {
+              "readMode": "inspection",
+              "accessContextId": "atlas-ci-read-only-benchmark",
+              "sources": [
+                "code",
+                "index",
+                "knowledge",
+                "ownership",
+                "memory",
+                "policy"
+              ]
+            }
+          },
+          "operationDigest": "3c46d5d20572d276b5a908b9cae09037aa50110d4daf625dd86fdc42e731f8eb",
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+          "cacheKey": "d4eabda62a712112fb22348f25c70bc92b88af34396e6449f1aa6dd4094b5a58"
+        },
+        "modelManifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+        "coverage": {
+          "classification": "partial",
+          "universe": {
+            "scope": ".",
+            "revisions": [
+              "4579e7e1c70aaef00d23127dd3e932c125af030b"
+            ],
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "enumerated": true,
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "extraction": {
+            "trackedFiles": 17029,
+            "indexedFiles": 0,
+            "unindexedFiles": 17029,
+            "unsupportedFiles": null,
+            "failedArtifacts": 0,
+            "unresolvedReferences": 0,
+            "dynamicReferences": 0,
+            "unmappedReferences": 0,
+            "sourceRevisionKnown": false
+          },
+          "traversal": {
+            "direction": "none",
+            "maxDepth": null,
+            "reached": 19598,
+            "completed": true,
+            "reason": null
+          },
+          "presentation": {
+            "returned": 19598,
+            "aggregated": 0,
+            "omitted": 0,
+            "paginated": false
+          },
+          "reasons": [
+            "code-index-missing",
+            "tracked-files-without-index-coverage"
+          ]
+        },
+        "sizes": {
+          "wireBytes": 9638983,
+          "catalogNodes": 19598,
+          "fileNodes": 17029,
+          "containsEdges": 19597,
+          "dependencyEdges": 0,
+          "trackedFiles": 17029,
+          "indexedFiles": 0,
+          "facts": 0,
+          "candidates": 0,
+          "territories": 0,
+          "knowledgeProjectionState": "missing"
+        },
+        "timing": {
+          "wireEncodeMs": 29.023197999999866,
+          "wireDecodeMs": 16.78547599999979,
+          "atlasModelMs": 0.054857000000083644,
+          "workspaceModelMs": 32.27619000000004
+        },
+        "scopes": [
+          {
+            "scope": ".",
+            "present": true,
+            "spatialMs": 0.1870329999999285,
+            "consumersMs": 3.245100000000093,
+            "sizes": {
+              "inside": 44,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 44,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          },
+          {
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "present": true,
+            "spatialMs": 0.04116199999998571,
+            "consumersMs": 1.5390449999999873,
+            "sizes": {
+              "inside": 19,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 19,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          }
+        ],
+        "memory": {
+          "before": {
+            "rss": 347746304,
+            "heapTotal": 89351168,
+            "heapUsed": 59006893,
+            "external": 25352652,
+            "arrayBuffers": 493
+          },
+          "after": {
+            "rss": 402980864,
+            "heapTotal": 93111296,
+            "heapUsed": 54357236,
+            "external": 25385801,
+            "arrayBuffers": 493
+          }
+        }
+      },
+      {
+        "sample": 4,
+        "state": "observed",
+        "nativeSnapshotMs": 288.96233500000017,
+        "readManifest": {
+          "schemaVersion": 1,
+          "canonicalization": "atlas-read-tuples-v1",
+          "projectId": null,
+          "code": {
+            "revision": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+            "tree": "a85e0f2fc72240a90725a99653016b8481ea5cf7",
+            "trackedDigest": "80919c3ee1c3fe70cb2421dfe6226f1c875dce85e170a0daa87cceaf74695548",
+            "mode": "git-index",
+            "enumeration": "complete",
+            "workingTreeConsumed": false
+          },
+          "index": {
+            "state": "missing",
+            "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": ".atlas/index.scip",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "extractors": []
+          },
+          "knowledge": {
+            "projection": {
+              "path": ".atlas/projection.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "staging": {
+              "path": ".atlas/staging.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+            "casArtifacts": [],
+            "readMode": "inspection"
+          },
+          "ownership": {
+            "catalogVersion": null,
+            "catalogProjectId": null,
+            "snapshot": null,
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": "OWN-SNAPSHOT.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              },
+              {
+                "path": "TERRITORY-CATALOG.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "verification": "not-performed"
+          },
+          "memory": {
+            "digest": "2c76f8cc5c0db356a551bac232f97bc8129f604d6b0ee0968edba3c8190595d0",
+            "eventIds": [
+              "254c01d909c239ad54e9166b5828c1f2e4ead3a9685ce7251dcdd668a45a6edf",
+              "c68a0beca55048f45b41b33791b6b33ed63b4a1763f5cc963492ddcc8a4d3d2e",
+              "31e75f66133e50a8dd00dbba7ddf35b8b0d8f36cdef14821f25ed1e32c260550",
+              "0e1b988cd68d9e5d7afd6f015cf2549b83f6dae532e23de9fe20ffbd5e46d25a"
+            ],
+            "orientationEventIds": [
+              "77ec53144dfa595ba34a979c01d308af529f24af149be8aaf59b5375a144592a",
+              "f28efdc7ad4057a936a3db82b4609300783dc4bd561805d87c02b94829b0e20e",
+              "141aa5ca30c67fba500a01a452b2ab52f711c1100e1698f2b8a8bf18d1f0bfc2",
+              "04d9f976bbb394a0ad0bad6fae7160726d6a4d22ed83c39b220fc94bd68e2bf6",
+              "009f26b2ebb96ec79ae314150a29f1ee37114efc86058a0a35d970e94a0dc468",
+              "c7de988b69e98d6125f690450ebadd9229dfc06d09fc2f2beb7792de30a677d9",
+              "5ea663fed8a219a0bdb5d212abe0a8d9aead4900e3eefb703393807de6f4e79b",
+              "c9a6744c9d65e39c893648259217509e7889a89b47b970b51f7020abcd9b50e4",
+              "17a39db29b521139ef82fc938ca6ee3c5feb1a9d970de638c3e6122d0028af8e"
+            ],
+            "rejected": 0,
+            "unreadable": false
+          },
+          "policy": {
+            "digest": "7d593751b80e2a026ccb6b8bc39fe5a8a5fb0fa63f46ee46928c6fa70e678d7a",
+            "artifact": {
+              "path": ".atlas/policy.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "observationDigest": "b5ad52a91a9b456f1ca8e6bd7b497320b724623f972f8e2a5e287d1f0bba3188",
+          "consistency": {
+            "state": "mixed",
+            "sources": [
+              "code",
+              "index",
+              "knowledge",
+              "ownership",
+              "memory",
+              "policy"
+            ],
+            "limitations": [
+              "independent-domain-reads-not-a-single-revision-proof",
+              "host-project-identity-unavailable",
+              "code-index-missing",
+              "own-snapshot-missing",
+              "missing:.atlas/index.scip",
+              "missing:.atlas/policy.json",
+              "missing:.atlas/projection.json",
+              "missing:.atlas/staging.json",
+              "missing:OWN-SNAPSHOT.json",
+              "missing:TERRITORY-CATALOG.json"
+            ]
+          },
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea"
+        },
+        "readOperation": {
+          "operation": {
+            "kind": "snapshot",
+            "scope": ".",
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "direction": "none",
+            "maxDepth": null,
+            "quantifier": null,
+            "predicates": null,
+            "policy": {
+              "readMode": "inspection",
+              "accessContextId": "atlas-ci-read-only-benchmark",
+              "sources": [
+                "code",
+                "index",
+                "knowledge",
+                "ownership",
+                "memory",
+                "policy"
+              ]
+            }
+          },
+          "operationDigest": "3c46d5d20572d276b5a908b9cae09037aa50110d4daf625dd86fdc42e731f8eb",
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+          "cacheKey": "d4eabda62a712112fb22348f25c70bc92b88af34396e6449f1aa6dd4094b5a58"
+        },
+        "modelManifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+        "coverage": {
+          "classification": "partial",
+          "universe": {
+            "scope": ".",
+            "revisions": [
+              "4579e7e1c70aaef00d23127dd3e932c125af030b"
+            ],
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "enumerated": true,
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "extraction": {
+            "trackedFiles": 17029,
+            "indexedFiles": 0,
+            "unindexedFiles": 17029,
+            "unsupportedFiles": null,
+            "failedArtifacts": 0,
+            "unresolvedReferences": 0,
+            "dynamicReferences": 0,
+            "unmappedReferences": 0,
+            "sourceRevisionKnown": false
+          },
+          "traversal": {
+            "direction": "none",
+            "maxDepth": null,
+            "reached": 19598,
+            "completed": true,
+            "reason": null
+          },
+          "presentation": {
+            "returned": 19598,
+            "aggregated": 0,
+            "omitted": 0,
+            "paginated": false
+          },
+          "reasons": [
+            "code-index-missing",
+            "tracked-files-without-index-coverage"
+          ]
+        },
+        "sizes": {
+          "wireBytes": 9638983,
+          "catalogNodes": 19598,
+          "fileNodes": 17029,
+          "containsEdges": 19597,
+          "dependencyEdges": 0,
+          "trackedFiles": 17029,
+          "indexedFiles": 0,
+          "facts": 0,
+          "candidates": 0,
+          "territories": 0,
+          "knowledgeProjectionState": "missing"
+        },
+        "timing": {
+          "wireEncodeMs": 22.523076000000174,
+          "wireDecodeMs": 14.96788000000015,
+          "atlasModelMs": 0.06005600000003142,
+          "workspaceModelMs": 30.09386299999983
+        },
+        "scopes": [
+          {
+            "scope": ".",
+            "present": true,
+            "spatialMs": 0.11822099999994862,
+            "consumersMs": 5.058567999999923,
+            "sizes": {
+              "inside": 44,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 44,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          },
+          {
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "present": true,
+            "spatialMs": 0.04292600000007951,
+            "consumersMs": 1.6682499999999436,
+            "sizes": {
+              "inside": 19,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 19,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          }
+        ],
+        "memory": {
+          "before": {
+            "rss": 402980864,
+            "heapTotal": 93111296,
+            "heapUsed": 54357236,
+            "external": 25385801,
+            "arrayBuffers": 493
+          },
+          "after": {
+            "rss": 414990336,
+            "heapTotal": 96133120,
+            "heapUsed": 77110598,
+            "external": 26441391,
+            "arrayBuffers": 1225556
+          }
+        }
+      },
+      {
+        "sample": 5,
+        "state": "observed",
+        "nativeSnapshotMs": 284.60805600000003,
+        "readManifest": {
+          "schemaVersion": 1,
+          "canonicalization": "atlas-read-tuples-v1",
+          "projectId": null,
+          "code": {
+            "revision": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+            "tree": "a85e0f2fc72240a90725a99653016b8481ea5cf7",
+            "trackedDigest": "80919c3ee1c3fe70cb2421dfe6226f1c875dce85e170a0daa87cceaf74695548",
+            "mode": "git-index",
+            "enumeration": "complete",
+            "workingTreeConsumed": false
+          },
+          "index": {
+            "state": "missing",
+            "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": ".atlas/index.scip",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "extractors": []
+          },
+          "knowledge": {
+            "projection": {
+              "path": ".atlas/projection.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "staging": {
+              "path": ".atlas/staging.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null,
+              "generation": null,
+              "sourceRevision": null
+            },
+            "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+            "casArtifacts": [],
+            "readMode": "inspection"
+          },
+          "ownership": {
+            "catalogVersion": null,
+            "catalogProjectId": null,
+            "snapshot": null,
+            "sourceRevision": null,
+            "artifacts": [
+              {
+                "path": "OWN-SNAPSHOT.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              },
+              {
+                "path": "TERRITORY-CATALOG.json",
+                "state": "missing",
+                "digest": null,
+                "bytes": null
+              }
+            ],
+            "verification": "not-performed"
+          },
+          "memory": {
+            "digest": "2c76f8cc5c0db356a551bac232f97bc8129f604d6b0ee0968edba3c8190595d0",
+            "eventIds": [
+              "254c01d909c239ad54e9166b5828c1f2e4ead3a9685ce7251dcdd668a45a6edf",
+              "c68a0beca55048f45b41b33791b6b33ed63b4a1763f5cc963492ddcc8a4d3d2e",
+              "31e75f66133e50a8dd00dbba7ddf35b8b0d8f36cdef14821f25ed1e32c260550",
+              "0e1b988cd68d9e5d7afd6f015cf2549b83f6dae532e23de9fe20ffbd5e46d25a"
+            ],
+            "orientationEventIds": [
+              "77ec53144dfa595ba34a979c01d308af529f24af149be8aaf59b5375a144592a",
+              "f28efdc7ad4057a936a3db82b4609300783dc4bd561805d87c02b94829b0e20e",
+              "141aa5ca30c67fba500a01a452b2ab52f711c1100e1698f2b8a8bf18d1f0bfc2",
+              "04d9f976bbb394a0ad0bad6fae7160726d6a4d22ed83c39b220fc94bd68e2bf6",
+              "009f26b2ebb96ec79ae314150a29f1ee37114efc86058a0a35d970e94a0dc468",
+              "c7de988b69e98d6125f690450ebadd9229dfc06d09fc2f2beb7792de30a677d9",
+              "5ea663fed8a219a0bdb5d212abe0a8d9aead4900e3eefb703393807de6f4e79b",
+              "c9a6744c9d65e39c893648259217509e7889a89b47b970b51f7020abcd9b50e4",
+              "17a39db29b521139ef82fc938ca6ee3c5feb1a9d970de638c3e6122d0028af8e"
+            ],
+            "rejected": 0,
+            "unreadable": false
+          },
+          "policy": {
+            "digest": "7d593751b80e2a026ccb6b8bc39fe5a8a5fb0fa63f46ee46928c6fa70e678d7a",
+            "artifact": {
+              "path": ".atlas/policy.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "observationDigest": "b5ad52a91a9b456f1ca8e6bd7b497320b724623f972f8e2a5e287d1f0bba3188",
+          "consistency": {
+            "state": "mixed",
+            "sources": [
+              "code",
+              "index",
+              "knowledge",
+              "ownership",
+              "memory",
+              "policy"
+            ],
+            "limitations": [
+              "independent-domain-reads-not-a-single-revision-proof",
+              "host-project-identity-unavailable",
+              "code-index-missing",
+              "own-snapshot-missing",
+              "missing:.atlas/index.scip",
+              "missing:.atlas/policy.json",
+              "missing:.atlas/projection.json",
+              "missing:.atlas/staging.json",
+              "missing:OWN-SNAPSHOT.json",
+              "missing:TERRITORY-CATALOG.json"
+            ]
+          },
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea"
+        },
+        "readOperation": {
+          "operation": {
+            "kind": "snapshot",
+            "scope": ".",
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "direction": "none",
+            "maxDepth": null,
+            "quantifier": null,
+            "predicates": null,
+            "policy": {
+              "readMode": "inspection",
+              "accessContextId": "atlas-ci-read-only-benchmark",
+              "sources": [
+                "code",
+                "index",
+                "knowledge",
+                "ownership",
+                "memory",
+                "policy"
+              ]
+            }
+          },
+          "operationDigest": "3c46d5d20572d276b5a908b9cae09037aa50110d4daf625dd86fdc42e731f8eb",
+          "manifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+          "cacheKey": "d4eabda62a712112fb22348f25c70bc92b88af34396e6449f1aa6dd4094b5a58"
+        },
+        "modelManifestId": "bd3a2800402bec9a108011086edfc35ba292e6f9bc6b33000637bb8b7239baea",
+        "coverage": {
+          "classification": "partial",
+          "universe": {
+            "scope": ".",
+            "revisions": [
+              "4579e7e1c70aaef00d23127dd3e932c125af030b"
+            ],
+            "granularity": "file",
+            "relations": [
+              "contains",
+              "depends-on"
+            ],
+            "enumerated": true,
+            "accessContextId": "atlas-ci-read-only-benchmark"
+          },
+          "extraction": {
+            "trackedFiles": 17029,
+            "indexedFiles": 0,
+            "unindexedFiles": 17029,
+            "unsupportedFiles": null,
+            "failedArtifacts": 0,
+            "unresolvedReferences": 0,
+            "dynamicReferences": 0,
+            "unmappedReferences": 0,
+            "sourceRevisionKnown": false
+          },
+          "traversal": {
+            "direction": "none",
+            "maxDepth": null,
+            "reached": 19598,
+            "completed": true,
+            "reason": null
+          },
+          "presentation": {
+            "returned": 19598,
+            "aggregated": 0,
+            "omitted": 0,
+            "paginated": false
+          },
+          "reasons": [
+            "code-index-missing",
+            "tracked-files-without-index-coverage"
+          ]
+        },
+        "sizes": {
+          "wireBytes": 9638983,
+          "catalogNodes": 19598,
+          "fileNodes": 17029,
+          "containsEdges": 19597,
+          "dependencyEdges": 0,
+          "trackedFiles": 17029,
+          "indexedFiles": 0,
+          "facts": 0,
+          "candidates": 0,
+          "territories": 0,
+          "knowledgeProjectionState": "missing"
+        },
+        "timing": {
+          "wireEncodeMs": 22.35673100000031,
+          "wireDecodeMs": 14.647375999999895,
+          "atlasModelMs": 0.04865499999959866,
+          "workspaceModelMs": 27.844668000000183
+        },
+        "scopes": [
+          {
+            "scope": ".",
+            "present": true,
+            "spatialMs": 0.13871199999994133,
+            "consumersMs": 2.2612999999996646,
+            "sizes": {
+              "inside": 44,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 44,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          },
+          {
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "present": true,
+            "spatialMs": 0.04533799999990151,
+            "consumersMs": 1.525539000000208,
+            "sizes": {
+              "inside": 19,
+              "consumers": 0,
+              "dependencies": 0,
+              "presentedEdges": 19,
+              "reachedConsumers": 0
+            },
+            "coverage": "partial"
+          }
+        ],
+        "memory": {
+          "before": {
+            "rss": 414990336,
+            "heapTotal": 96133120,
+            "heapUsed": 77110598,
+            "external": 26441391,
+            "arrayBuffers": 1225556
+          },
+          "after": {
+            "rss": 420024320,
+            "heapTotal": 96760832,
+            "heapUsed": 145795664,
+            "external": 68536912,
+            "arrayBuffers": 19194355
+          }
+        }
+      }
+    ],
+    "limits": [
+      "Five sequential samples calibrate this checkout and runner only; no p95, production latency or scale certification is inferred.",
+      "No warmup is excluded; the first sample and subsequent filesystem/runtime cache effects are retained.",
+      "These timings cover native reads and pure models, not HTTP/auth, browser rendering, layout, paint or interactions.",
+      "RAM deltas are observations of this shared test process; no forced garbage collection or allocation attribution is claimed.",
+      "A returned fact count is not a completeness claim; the projection state and coverage accompany every sample.",
+      "At least one sample has no resolved dependency edges. Its traversal time does not establish performance for an indexed graph.",
+      "Index source revision is unattested; the observed code revision does not certify the index contents."
+    ]
+  }
+}

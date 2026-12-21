@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "revision": "R28",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "campaign": "IN_PROGRESS",
+  "grant": "NOT_GRANTED",
+  "parentSource": "36a9c4c611140d20db1e72bfefe425d1d880f61d",
+  "priorProductSource": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+  "implementationPatchSha256": "097e6143aac26f59e84b1417501c99269d97d9c83b931dfad9f133b592544837",
+  "problem": {
+    "normalRun": 46852824691,
+    "observations": 306,
+    "failed": 0,
+    "missing": 0,
+    "certified": false,
+    "pooledP95Ms": {
+      "indexedFirstUsefulMap": 4798.1,
+      "cachedScopeNavigation": 504.5,
+      "localSelection": 539
+    },
+    "cpuRun": 46854466868,
+    "sampleBasis": "warm raw stack traces; exclusive categories; not elapsed milliseconds",
+    "totalWarmStacks": 6039,
+    "canonicalSuccessEncodingStacks": 3980,
+    "schemaAstWithinEncoding": 3783,
+    "nativeSurfaceStacks": 1998,
+    "attribution": "HTTP success-schema work is the largest sampled warm path. No claimed gain before normal CI benchmark."
+  },
+  "changes": [
+    "One private validated response entry per AtlasHandler instance.",
+    "Fresh native snapshot read precedes every cache decision.",
+    "Ordinary-data guard, complete structural comparison, root/access context and manifest/operation/catalog bindings.",
+    "Independent captured input is encoded with the actual canonical endpoint success codec; no duplicate contract.",
+    "New response per request from immutable text; failed reads/encodes, empty/legacy data and ineligible inputs invalidate the entry.",
+    "Generation admission prevents an older yielding encoder overwriting a more recent entry."
+  ],
+  "limits": {
+    "responseUtf8Bytes": 67108864,
+    "inputLogicalWeight": 134217728,
+    "inputMembers": 2000000,
+    "inputDepth": 128,
+    "entries": 1,
+    "caveat": "Logical input weights are not an exact heap-size promise; the captured input and text are both retained."
+  },
+  "preserved": [
+    "Protocol/schema/client source",
+    "native source and generated surface.js",
+    "normal benchmark and measurement helper",
+    "corpus policy, clocks, deadlines, retries, thresholds, viewport"
+  ],
+  "correctnessTests": {
+    "cases": 10,
+    "server": "real in-process HttpApiBuilder + HttpRouter + canonical SchemaErrorMiddleware",
+    "control": "unmodified canonical builder encoding",
+    "covers": [
+      "fresh reads",
+      "wire-equivalent cache hits",
+      "independent received bytes",
+      "same-object mutations",
+      "all identity/context bindings",
+      "A-B-A single-entry invalidation",
+      "JSON collisions",
+      "Proxy/getter/prototype fallback",
+      "native and encoding failures",
+      "empty and legacy fallback",
+      "instance isolation",
+      "yielding encoder capture",
+      "out-of-order completion",
+      "oversized omitted input"
+    ]
+  },
+  "gates": [
+    {
+      "name": "server HTTP response",
+      "status": "NOT_RUN",
+      "request": {
+        "package": "server",
+        "directory": "packages/server",
+        "packageSelector": "packages/server",
+        "runner": "bun",
+        "args": [
+          "./test/atlas-snapshot-response.test.ts"
+        ],
+        "env": {}
+      }
+    },
+    {
+      "name": "combined package types",
+      "status": "NOT_RUN",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      }
+    },
+    {
+      "name": "repository guardrails",
+      "status": "NOT_RUN",
+      "execution": "automatic PR workflows on the published source"
+    },
+    {
+      "name": "normal 306 observations",
+      "status": "NOT_RUN",
+      "dependsOn": [
+        "server HTTP response",
+        "combined package types",
+        "repository guardrails"
+      ],
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/atlas/atlas-performance.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      }
+    }
+  ],
+  "separateDiagnostic": "Capture variants remain on a separate branch based on R27; no changed capture option is installed in this candidate.",
+  "externalAcceptance": {
+    "C05": "NOT_VERIFIABLE",
+    "humanSessionsCompleted": 0,
+    "humanSessionsRequired": 5
+  },
+  "localVerification": [
+    "static production review",
+    "independent static review",
+    "git diff --check"
+  ],
+  "localProductTestBuildTypecheckExecution": false,
+  "resultLimits": "No performance or human-acceptance approval follows from implementation or static review."
+}

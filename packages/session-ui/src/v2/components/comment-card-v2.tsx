@@ -36,7 +36,7 @@ export function CommentCardV2(props: {
       value={props.title ?? props.comment}
       disabled={!props.tooltip || !truncated()}
       class={props.wide ? "w-full" : undefined}
-      contentStyle={{ "max-width": "320px", "white-space": "pre-wrap" }}
+      contentStyle={{ "max-width": "min(320px, calc(100vw - 32px))", "white-space": "pre-wrap", "overflow-wrap": "anywhere" }}
     >
       <AttachmentCardV2
         title={props.comment}
@@ -44,13 +44,14 @@ export function CommentCardV2(props: {
         clickable={!!props.onClick}
         wide={props.wide}
         surface="base"
+        hover={props.title ?? props.comment}
         titleRef={(element) => {
           title = element
         }}
         onClick={props.onClick}
       >
         <FileIcon node={{ path: props.path, type: "file" }} />
-        <span>
+        <span dir="ltr" title={props.path}>
           {getFilenameTruncated(props.path, 14)}
           <Show when={props.selection}>
             {(sel) =>

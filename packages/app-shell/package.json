@@ -17,14 +17,19 @@
     "./orchestra/brand": "./src/orchestra/brand.tsx",
     "./wsl/types": "./src/wsl/types.ts",
     "./vite": "./vite.js",
-    "./index.css": "./src/index.css"
+    "./index.css": "./src/index.css",
+    "./i18n/en": "./src/i18n/en.ts",
+    "./server-health": "./src/utils/server-health.ts",
+    "./janitor": "./src/janitor.ts",
+    "./deep-link-admission": "./src/utils/deep-link-admission.ts",
+    "./deep-link-ingress": "./src/utils/deep-link-ingress.ts"
   },
   "scripts": {
     "typecheck": "bun run typecheck:e2e && tsgo -b",
     "typecheck:e2e": "tsgo -p e2e/tsconfig.json",
     "test": "bun run test:unit && bun run test:benchmark-transport && bun run test:browser",
     "test:unit": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
-    "test:benchmark-transport": "bun test ./e2e/performance/unit/persistent-event-stream.test.ts",
+    "test:benchmark-transport": "bun test ./e2e/performance/unit/persistent-event-stream.test.ts ./e2e/performance/unit/atlas-native-git.test.ts",
     "test:browser": "bun run ../../script/test-browser.ts ./test-browser",
     "test:unit:watch": "bun test --conditions=solid --watch --preload ./happydom.ts ./src",
     "test:e2e": "playwright test",
@@ -38,6 +43,7 @@
   "license": "MIT",
   "devDependencies": {
     "@happy-dom/global-registrator": "20.12.0",
+    "@orchestra/atlas-boundary": "workspace:*",
     "@orchestra/protocol": "workspace:*",
     "@orchestra/relay": "workspace:*",
     "@orchestra/script": "workspace:*",

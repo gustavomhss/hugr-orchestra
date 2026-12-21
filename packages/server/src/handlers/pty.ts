@@ -1,5 +1,5 @@
 import { Pty } from "@orchestra/core/pty"
-import { PtyTicket } from "@orchestra/core/pty/ticket"
+import { PtyTicket } from "@orchestra/core/pty"
 import { Location } from "@orchestra/core/location"
 import { Effect } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/unstable/http"

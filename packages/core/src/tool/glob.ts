@@ -66,7 +66,9 @@ const layer = Layer.effectDiscard(
           execute: (input, context) =>
             Effect.gen(function* () {
               // Same boundary as read: a search root outside the Location needs external_directory approval first.
-              const external = (yield* mutation.resolve({ path: input.path ?? ".", kind: "directory" })).externalDirectory
+              const requestedPath = input.path ?? "."
+              const approved = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
+              const external = approved.externalDirectory
               if (external)
                 yield* permission.assert({
                   ...LocationMutation.externalDirectoryPermission(external),
@@ -87,7 +89,13 @@ const layer = Layer.effectDiscard(
                 agent: context.agent,
                 source: { type: "tool", messageID: context.assistantMessageID, callID: context.toolCallID },
               })
-              const cwd = path.resolve(location.directory, input.path ?? ".")
+              // Consent can outlive a path alias or its filesystem identity. Refuse a changed target
+              // before handing a canonical path to the native search process.
+              const current = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
+              if (!LocationMutation.sameTarget(approved, current))
+                return yield* new ToolFailure({ message: "Search root changed during approval; repeat the search." })
+              const requested = path.resolve(location.directory, requestedPath)
+              const cwd = current.canonical
               return yield* ripgrep
                 .glob({
                   cwd,
@@ -99,7 +107,7 @@ const layer = Layer.effectDiscard(
                     result.map((entry) =>
                       FileSystem.Entry.make({
                         ...entry,
-                        path: RelativePath.make(path.relative(location.directory, path.resolve(cwd, entry.path))),
+                        path: RelativePath.make(path.relative(location.directory, path.resolve(requested, entry.path))),
                       }),
                     ),
                   ),
@@ -108,7 +116,7 @@ const layer = Layer.effectDiscard(
               // Ripgrep's reason (missing, still downloading) is the actionable part.
               Effect.mapError(
                 (error) =>
-                  new ToolFailure({
+                  error instanceof ToolFailure ? error : new ToolFailure({
                     message:
                       error instanceof Ripgrep.Error
                         ? `Unable to find files matching ${input.pattern}: ${error.message}`

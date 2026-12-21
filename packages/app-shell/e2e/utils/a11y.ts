@@ -137,6 +137,20 @@ export function auditAccessibility(page: Page, scopes: string[]) {
       if (element.hasAttribute("aria-describedby")) return
       const text = flat([...element.childNodes].map(visible).join(" "))
       if (!/[\p{L}\p{N}]/u.test(text) || nameOf(element, role).toLowerCase().includes(text.toLowerCase())) return
+      // SC 2.5.3 permits decorative punctuation differences. Normalize only the activity metadata suffix
+      // in both strings; words, numbers and meaningful symbols elsewhere in the label remain exact.
+      // https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html#punctuation-and-capitalization
+      const separator = element.querySelector('[data-slot="activity-meta-separator"][aria-hidden="true"]')
+      const scope = flat(separator?.previousElementSibling?.textContent).toLowerCase()
+      const state = flat(separator?.nextElementSibling?.textContent).toLowerCase()
+      if (flat(separator?.textContent) === "·" && scope && state) {
+        const suffix = `${scope} · ${state}`
+        const withoutSeparator = (value: string) => {
+          const label = flat(value).toLowerCase()
+          return label.endsWith(suffix) ? `${label.slice(0, -suffix.length)}${scope} ${state}` : label
+        }
+        if (withoutSeparator(nameOf(element, role)).includes(withoutSeparator(text))) return
+      }
       return text
     }
     const rendered = (element: Element) =>

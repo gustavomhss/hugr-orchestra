@@ -47,7 +47,7 @@ export function ExecutionReceipt(props: { report: ExecutionReport; stage: Page["
         <header><h3>{t("orchestra.board.workspace.receipt")}</h3>
           <Show when={latest()}>{(receipt) => <time>{props.time(receipt().closedAt)}</time>}</Show>
         </header>
-        <Show when={latest()} fallback={<p class="board-quiet">{t("orchestra.board.workspace.noReceipt")}</p>}>
+        <Show when={latest()} fallback={<p class="board-quiet" role="status">{t("orchestra.board.workspace.noReceipt")}</p>}>
           {(receipt) => <>
             <div class="board-receipt-summary"><b>{t(stageKey[receipt().stage])}</b>
               <span>{t("orchestra.board.workspace.attempts", { count: receipt().attempts })}</span>
@@ -90,7 +90,7 @@ export function IssueExecutions(props: { report?: ExecutionReport; failed: boole
         <Show when={report().unattributedSessions.length > 0}>
           <p class="board-execution-status">{t("orchestra.board.workspace.shared")} <span class="board-mono">{report().unattributedSessions.join(", ")}</span></p>
         </Show>
-        <Show when={report().attempts.length > 0} fallback={<p class="board-execution-empty">{t("orchestra.board.workspace.noAttempts")}</p>}>
+        <Show when={report().attempts.length > 0} fallback={<p class="board-execution-empty" role="status">{t("orchestra.board.workspace.noAttempts")}</p>}>
           <For each={[...report().attempts].reverse()}>{(attempt, index) => (
             <details class="board-execution" data-attempt={attempt.n} open={index() === 0}>
               <summary><span><b>{t("orchestra.board.workspace.attempt", { n: attempt.n })}</b><span>{attempt.seat ?? t("orchestra.board.workspace.unknown")}</span></span>
@@ -105,11 +105,11 @@ export function IssueExecutions(props: { report?: ExecutionReport; failed: boole
                   <dd>{attempt.endedAt === null
                     ? t(attempt.outcome === null ? missingClosure() : "orchestra.board.workspace.unknown")
                     : props.time(attempt.endedAt)}</dd>
-                  <dt>{t("orchestra.board.workspace.session")}</dt><dd class="board-mono">{attempt.sessionID ?? t("orchestra.board.workspace.unknown")}</dd>
-                  <dt>{t("orchestra.board.workspace.branch")}</dt><dd class="board-mono">{attempt.branch ?? t("orchestra.board.workspace.unknown")}</dd>
+                  <dt>{t("orchestra.board.workspace.session")}</dt><dd class="board-mono"><bdi dir={attempt.sessionID ? "ltr" : "auto"}>{attempt.sessionID ?? t("orchestra.board.workspace.unknown")}</bdi></dd>
+                  <dt>{t("orchestra.board.workspace.branch")}</dt><dd class="board-mono"><bdi dir={attempt.branch ? "ltr" : "auto"}>{attempt.branch ?? t("orchestra.board.workspace.unknown")}</bdi></dd>
                   <dt>{t("orchestra.board.workspace.pr")}</dt><dd>{attempt.prNumber === null ? t("orchestra.board.workspace.unknown") : `#${attempt.prNumber}`}</dd>
                 </dl>
-                <Show when={attempt.cause}><p class="board-execution-cause">{attempt.cause}</p></Show>
+                <Show when={attempt.cause}><p class="board-execution-cause" dir="auto">{attempt.cause}</p></Show>
                 <ExecutionMetrics metrics={attempt.metrics} />
                 <ExecutionPeople people={attempt.participants} />
                 <Show when={props.page.notes.some((note) => note.kind != null && note.attempt === attempt.n)} fallback={<p class="board-quiet">{t("orchestra.board.workspace.noDocuments")}</p>}>
@@ -144,8 +144,8 @@ function ExecutionPeople(props: { people: ExecutionReport["participants"] }) {
    return <Show when={props.people.length > 0}><section class="board-execution-people"><h4>{t("orchestra.board.workspace.participants")}</h4>
     <For each={props.people}>{(person) => <div class="board-execution-person">
       <header><b>{person.seats.join(", ") || t("orchestra.board.workspace.unknown")}</b><span>{t(`orchestra.board.workspace.role.${person.role}`)}</span></header>
-      <span class="board-mono">{person.sessionID}</span>
-      <For each={person.models}>{(entry) => <div class="board-execution-model"><span>{entry.model.id}<small>{entry.model.providerID}{entry.model.variant ? ` · ${entry.model.variant}` : ""}</small></span>
+      <span class="board-mono" dir="ltr">{person.sessionID}</span>
+      <For each={person.models}>{(entry) => <div class="board-execution-model"><span><bdi dir="ltr">{entry.model.id}</bdi><small dir="ltr">{entry.model.providerID}{entry.model.variant ? ` · ${entry.model.variant}` : ""}</small></span>
         <span>{entry.billing === "subscription" ? t("orchestra.board.workspace.subscription") : entry.usd === null ? t("orchestra.board.workspace.unmetered") : t(entry.partial ? "orchestra.board.workspace.partialUsd" : "orchestra.board.workspace.reportedUsd", { value: new Intl.NumberFormat(language.intl(), { maximumSignificantDigits: 6 }).format(entry.usd) })}</span>
       </div>}</For>
     </div>}</For>

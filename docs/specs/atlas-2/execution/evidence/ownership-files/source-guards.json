@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-own-semantics-source-b-pr-guards",
+  "capturedAtUtc": "2026-12-04 05:09:46 UTC",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+    "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "base": "740bcf88449c46bbc2eabfc8697460000afa8c43"
+  },
+  "pullRequest": {
+    "number": 1870,
+    "state": "open",
+    "draft": true,
+    "headRef": "atlas-own-semantics",
+    "headSha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "baseRef": "atlas-ux-redesign",
+    "baseSha": "740bcf88449c46bbc2eabfc8697460000afa8c43",
+    "mergeCheckout": "8548e857bd0d5f4a4c2f4d217a66b7814ab65aa8",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1870"
+  },
+  "sourceVerification": {
+    "githubCommitParentAndTreeMatch": true,
+    "githubCompare": {
+      "aheadBy": 2,
+      "behindBy": 0,
+      "changedPaths": [
+        "docs/guides/atlas-ownership.md",
+        "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/operation-recovery.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+      ]
+    },
+    "headBaseAndMergeCheckoutObservedInBothLogs": true
+  },
+  "guards": {
+    "runId": 47271079590,
+    "runNumber": 3020,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "headSha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "jobId": 144833551899,
+    "jobName": "guards",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47271079590",
+    "operatingSystem": "Ubuntu 26.04.1 LTS",
+    "runnerImage": "ubuntu-26.04",
+    "runnerImageVersion": "20261129.15.1",
+    "base": "origin/atlas-ux-redesign",
+    "counts": {
+      "rules": 78,
+      "changedPaths": 9,
+      "gate": 0,
+      "warn": 0,
+      "errors": 0
+    },
+    "summaryTimestamp": "2026-12-04T05:04:30.2365486Z",
+    "summary": "guards: 78 rules, 9 changed paths, 0 gate and 0 warn findings, 0 errors.",
+    "logSidecar": {
+      "path": "atlas-own-b-guards-144833551899.log",
+      "bytes": 166377,
+      "sha256": "6715dc1822a1bca6959225efbabf259c9867c6522fae3a9c5075f3ac45ba0e93",
+      "zipMember": false,
+      "ansiRemoved": true
+    }
+  },
+  "ownGuard": {
+    "runId": 47271079660,
+    "runNumber": 2876,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "headSha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "jobId": 144833551788,
+    "jobName": "atlas own-snapshot guard",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47271079660",
+    "operatingSystem": "Ubuntu 26.04.1 LTS",
+    "runnerImage": "ubuntu-26.04",
+    "runnerImageVersion": "20261129.15.1",
+    "noOp": true,
+    "summaryTimestamp": "2026-12-04T05:04:27.1532245Z",
+    "summary": "No Own-anchored path changed; nothing to guard.",
+    "buildSnapshotContract": "skipped",
+    "runSnapshotGuard": "skipped",
+    "nativeOwnProof": false,
+    "logSidecar": {
+      "path": "atlas-own-b-own-144833551788.log",
+      "bytes": 165450,
+      "sha256": "937a3609f941f6cf13c299a25231ee61989ba842267e6cf6638f8adea95cc8f8",
+      "zipMember": false,
+      "ansiRemoved": true
+    }
+  },
+  "limits": {
+    "productTestsOrBuildsProvedByTheseGuards": false,
+    "uiHumanAcceptance": false,
+    "installedDesktopValidation": false,
+    "newDispatchesByReviewer": 0,
+    "refMutationsByReviewer": 0,
+    "fullBTypesAndNativeProof": "Separate receipts; not inferred from PR guards."
+  }
+}

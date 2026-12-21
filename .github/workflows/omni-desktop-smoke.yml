@@ -30,14 +30,22 @@ on:
         description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
         type: boolean
         default: false
+      mac_startup_only:
+        description: Measure first interactive window and first Monitor CPU in packaged macOS Intel Desktop
+        type: boolean
+        default: false
+      mac_owner_run:
+        description: With mac_startup_only, verify CLI coexistence using a signed release-desktop run
+        type: string
+        default: ''
       lean_native_only:
         description: Run the packaged macOS Desktop global Lean proof
         type: boolean
         default: false
 
 concurrency:
-  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}${{ inputs.mac_startup_only && '-mac-startup' || '' }}
+  cancel-in-progress: ${{ !inputs.mac_startup_only }}
 
 permissions:
   contents: read
@@ -48,17 +56,17 @@ jobs:
   # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
   # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
   guest-omni:
-    if: ${{ !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/omni-artifacts.yml
 
   guest-tree-sitter:
-    if: ${{ !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/tree-sitter-artifacts.yml
     with:
       targets: '["linux-arm64","win32-x64"]'
 
   windows-cli:
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.windows_monitor_reuse_run_id }}
     needs: [guest-omni, guest-tree-sitter]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -117,6 +125,7 @@ jobs:
           done
           bun apps/cli/script/export-artifacts.ts --dist apps/cli/dist --out windows-cli --version "$ORCHESTRA_VERSION" \
             --target windows-x64-baseline --target linux-arm64 --target linux-x64-baseline
+          bun apps/cli/script/attach-genesis-artifacts.ts --dist apps/cli/dist --out windows-cli --version "$ORCHESTRA_VERSION"
           # A producer directory holds each target's tree-sitter-<target>/ and ripgrep-<target>/, and each CLI's
           # omni pair in omni-<target>/ (scripts/cli-staging.ts reads them there).
           for target in $targets; do
@@ -138,7 +147,7 @@ jobs:
 
   smoke:
     name: actual packaged desktop (${{ matrix.os }})
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.windows_monitor_reuse_run_id }}
     needs: [windows-cli]
     strategy:
       fail-fast: false
@@ -259,9 +268,150 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  mac-owner:
+    name: packaged macOS Intel Desktop with a registered CLI owner
+    if: inputs.mac_startup_only && inputs.mac_owner_run != ''
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    env:
+      ORCHESTRA_RELEASE_RUN: ${{ inputs.mac_owner_run }}
+      ORCHESTRA_RELEASE_ARCH: x64
+      ORCHESTRA_RELEASE_ATTEMPT: "1"
+    steps:
+      - name: Resolve the frozen signed producer separately from this observer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ORCHESTRA_RELEASE_RUN" =~ ^[1-9][0-9]*$ ]]
+          api="repos/$GITHUB_REPOSITORY"
+          run=$(gh api "$api/actions/runs/$ORCHESTRA_RELEASE_RUN")
+          jq -e '.event == "workflow_dispatch" and .path == ".github/workflows/release-desktop.yml"
+            and .run_attempt == 1 and .conclusion == "success"' <<< "$run" >/dev/null
+          branch=$(jq -er .head_branch <<< "$run")
+          source=$(jq -er .head_sha <<< "$run")
+          [[ "$branch" =~ ^release-[0-9]+\.[0-9]+\.[0-9]+$ && "$source" =~ ^[a-f0-9]{40}$ ]]
+          test "$(gh api "$api/git/ref/heads/$branch" --jq .object.sha)" = "$source"
+          gh api "$api/compare/$source...dev" | jq -e '.status == "identical" or .status == "ahead"' >/dev/null
+          tree=$(gh api "$api/git/commits/$source" --jq .tree.sha)
+          [[ "$tree" =~ ^[a-f0-9]{40}$ ]]
+          {
+            echo "ORCHESTRA_RELEASE_SOURCE=$source"
+            echo "ORCHESTRA_RELEASE_TREE=$tree"
+            echo "ORCHESTRA_RELEASE_VERSION=${branch#release-}"
+            echo "ORCHESTRA_DELIVERY_EVIDENCE=$RUNNER_TEMP/evidence"
+            echo "ORCHESTRA_DELIVERY_PROFILE=$RUNNER_TEMP/profile"
+            echo "ORCHESTRA_RELEASE_PACKAGE_DIR=$RUNNER_TEMP/installer"
+            echo "ORCHESTRA_RELEASE_FEED_DIR=$RUNNER_TEMP/feed"
+            echo "ATLAS_DELIVERY_NATIVE_OBSERVER=$RUNNER_TEMP/observer"
+          } >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/evidence"
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.ORCHESTRA_RELEASE_SOURCE }}
+          path: frozen
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.mac_owner_run }}
+          name: desktop-mac-x64
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.mac_owner_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - name: Verify the original installer against its own checkout and feed
+        working-directory: frozen
+        run: bun apps/desktop/test/installed-release/prepare.ts
+      - name: Typecheck the installation observer
+        working-directory: apps/desktop/test/atlas-delivery
+        run: bun typecheck
+      - name: Launch Desktop against a pre-existing CLI and verify its lifetime
+        working-directory: apps/desktop
+        env:
+          ORCHESTRA_PROVE_MAC_OWNER: "1"
+        run: |
+          set -euo pipefail
+          xcrun clang -O2 -framework AppKit test/atlas-delivery/launch.macos.m -o "$ATLAS_DELIVERY_NATIVE_OBSERVER"
+          driver="$PWD/test/atlas-delivery/installed-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
+          bun test/atlas-delivery/build-installed-driver.ts "$driver"
+          node "$driver"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mac-owner-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  mac-startup:
+    name: packaged macOS Intel Desktop startup and Monitor
+    if: inputs.mac_startup_only && inputs.mac_owner_run == ''
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+          install-flags: --frozen-lockfile
+      - name: Bundle the Mac startup observer
+        id: startup-driver
+        working-directory: apps/desktop
+        run: bun ./test/omni-smoke/build-mac-startup.ts
+      - name: Verify the observer under Node before building Desktop
+        working-directory: apps/desktop
+        env:
+          STARTUP_HOST: ${{ runner.environment }}
+          STARTUP_DRIVER_SHA256: ${{ steps.startup-driver.outputs.sha256 }}
+        run: BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs --preflight
+      - uses: ./.github/actions/omni-binaries
+      - name: Build the exact unsigned Desktop
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/build.ts
+      - name: Measure cold and warm startup and both first Monitor visits
+        working-directory: apps/desktop
+        env:
+          STARTUP_HOST: ${{ runner.environment }}
+          STARTUP_DRIVER_SHA256: ${{ steps.startup-driver.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs --observe
+      - name: Preserve timings on both sides of the five-second limit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mac-startup-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            apps/desktop/.omni-desktop-evidence/build.json
+            apps/desktop/.omni-desktop-evidence/mac-startup.json
+            apps/desktop/.omni-desktop-evidence/mac-startup-warm.json
+            apps/desktop/.omni-desktop-evidence/mac-startup-pair.json
+            apps/desktop/.omni-desktop-evidence/monitor.png
+            apps/desktop/.omni-desktop-evidence/monitor-warm.png
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
   lean-native:
     name: packaged macOS Desktop global Lean
-    if: inputs.lean_native_only
+    if: ${{ !inputs.mac_startup_only && inputs.lean_native_only }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -298,7 +448,7 @@ jobs:
 
   windows-monitor-reuse:
     name: reuse packaged Windows Activity Monitor
-    if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
+    if: ${{ !inputs.mac_startup_only && inputs.windows_monitor_reuse_run_id != '' }}
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -382,7 +532,7 @@ jobs:
 
   activity-monitor-core:
     name: Activity Monitor admission and custody tests
-    if: inputs.activity_monitor_demo
+    if: ${{ !inputs.mac_startup_only && inputs.activity_monitor_demo }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -412,7 +562,7 @@ jobs:
 
   activity-monitor:
     name: Packaged Activity Monitor (Ubuntu 24.04)
-    if: inputs.activity_monitor_only || inputs.activity_monitor_demo
+    if: ${{ !inputs.mac_startup_only && (inputs.activity_monitor_only || inputs.activity_monitor_demo) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:

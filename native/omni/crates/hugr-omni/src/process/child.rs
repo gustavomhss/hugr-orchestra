@@ -289,8 +289,9 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     let spec = spawn::prepare(req)?;
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
-    let spawned = client::spawn(&spec)?;
-    let child = Child::start(rt.handle(), spawned, opts.text, spec.grace, collection_limit)?;
+    let grace = spec.grace;
+    let spawned = client::spawn(spec)?;
+    let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
     }
@@ -304,11 +305,12 @@ pub(crate) fn spawn_pty(req: &Request, opts: &Options, collection_limit: Option<
     let spec = spawn::prepare(req)?;
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
-    let spawned = client::spawn(&spec)?;
+    let grace = spec.grace;
+    let spawned = client::spawn(spec)?;
     // `start` returns with the terminal's reader running (`io::Pumps::start`); only then may the held Unix root exec
     // (ADR-0005 R9), or a program that prints and exits at once can lose its output on macOS. An exec failure comes
     // back here; dropping `child` then ends the tree and lets the readers go.
-    let child = Child::start(rt.handle(), spawned, opts.text, spec.grace, collection_limit)?;
+    let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
     child.inner.life.go()?;
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);

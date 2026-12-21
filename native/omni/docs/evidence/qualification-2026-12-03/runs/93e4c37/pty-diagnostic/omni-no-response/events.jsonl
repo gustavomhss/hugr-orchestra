@@ -1,0 +1,46 @@
+{"elapsedMs": 78.568, "step": "prompt", "type": "ready", "pid": 57594, "transport": "omni", "node": "v22.23.5"}
+{"elapsedMs": 715.85, "step": "prompt", "type": "output", "offset": 0, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 715.966, "step": "prompt", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 1, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 10953.491, "step": "prompt", "type": "output", "offset": 4, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 10953.598, "step": "prompt", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 1, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 11983.032, "step": "prompt", "type": "output", "offset": 8, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 11983.125, "step": "say", "type": "input-request", "id": 1, "cause": "say", "offset": 0, "hex": "57726974652d4f7574707574202827514127202b202834302b3229290d"}
+{"elapsedMs": 11983.322, "step": "say", "type": "output", "offset": 12, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 11984.803, "step": "say", "type": "ack", "id": 1, "bytes": 29}
+{"elapsedMs": 12061.028, "step": "said", "type": "output", "offset": 17, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 12061.113, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 13064.799, "step": "said", "type": "output", "offset": 21, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 13064.889, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 14089.198, "step": "said", "type": "output", "offset": 25, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 14089.263, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 15112.799, "step": "said", "type": "output", "offset": 29, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 15112.867, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 16153.271, "step": "said", "type": "output", "offset": 33, "hex": "1b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 16154.03, "step": "said", "type": "output", "offset": 46, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 16154.183, "step": "said", "type": "output", "offset": 54, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 16231.716, "step": "said", "type": "output", "offset": 58, "hex": "1b5b306d1b5b33393b34396d201b5b306d1b5b39336d4b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d3c696e53746f702e496e666f726d6174697053746f703a506f7765727368656c6c303a313a3830291b5b306d1b5b33393b34396d201b5b306d1b5b33376d5b506572667472617053746f701b5b306d1b5b39336d3a506f1b5b306d1b5b39366defbfbd1b5b306d1b5b39336defbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd21efbfbd2defbfbd5eefbfbd1b5b306d1b5b33376d7c1b5b306d1b5b39336defbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd", "lostBefore": 0}
+{"elapsedMs": 16232.055, "step": "said", "type": "output", "offset": 296, "hex": "0d0a1b5b306d1b5b33393b34396d6677642d692d7365617263683a20efbfbd5f", "lostBefore": 0}
+{"elapsedMs": 16232.129, "step": "said", "type": "output", "offset": 328, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 16232.169, "step": "said", "type": "output", "offset": 336, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 21617.168, "step": "said", "type": "output", "offset": 340, "hex": "1b5b306d1b5b33393b34396d201b5b306d1b5b39336d4b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d3c696e53746f702e496e666f726d6174697053746f703a506f7765727368656c6c303a313a3830291b5b306d1b5b33393b34396d201b5b306d1b5b33376d5b506572667472617053746f701b5b306d1b5b39336d3a506f60efbfbd1b5b306d1b5b33376d3b1b5b306d1b5b39336defbfbdefbfbdefbfbdefbfbd78efbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd21efbfbd2defbfbd5eefbfbd1b5b306d1b5b33376d7c1b5b306d1b5b39336defbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd", "lostBefore": 0}
+{"elapsedMs": 21617.577, "step": "said", "type": "output", "offset": 620, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 21617.727, "step": "said", "type": "output", "offset": 628, "hex": "20202020202020202020202020201b5b306d", "lostBefore": 0}
+{"elapsedMs": 21640.732, "step": "said", "type": "output", "offset": 646, "hex": "1b5b306d1b5b33393b34396d201b5b306d1b5b39336d4b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d3c696e53746f702e496e666f726d6174697053746f703a506f7765727368656c6c303a313a3830291b5b306d1b5b33393b34396d201b5b306d1b5b33376d5b506572667472617053746f701b5b306d1b5b39336d3a506f60efbfbd1b5b306d1b5b33376d3b1b5b306d1b5b39336defbfbdefbfbdefbfbdefbfbd78efbfbdefbfbdefbfbdefbfbd49efbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd60efbfbd3aefbfbdefbfbdefbfbd5e56efbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd21efbfbd2defbfbd5eefbfbd1b5b306d1b5b33376d7c1b5b306d1b5b39336defbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbdefbfbd", "lostBefore": 0}
+{"elapsedMs": 21641.057, "step": "said", "type": "output", "offset": 976, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 21641.101, "step": "said", "type": "output", "offset": 988, "hex": "1b5b39316d5e431b5b306d", "lostBefore": 0}
+{"elapsedMs": 21642.603, "step": "said", "type": "output", "offset": 999, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 21642.66, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 4, "col": 57, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 22664.572, "step": "said", "type": "output", "offset": 1003, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 22664.657, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 4, "col": 57, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 23690.262, "step": "said", "type": "output", "offset": 1007, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 23690.484, "step": "said", "type": "output", "offset": 1011, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 23691.803, "step": "said", "type": "output", "offset": 1016, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 23691.85, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 4, "col": 61, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 24712.528, "step": "said", "type": "output", "offset": 1020, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 24712.618, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 4, "col": 61, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 25736.835, "step": "said", "type": "output", "offset": 1024, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 25736.927, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 4, "col": 61, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 26760.486, "step": "said", "type": "output", "offset": 1028, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 26760.581, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 4, "col": 61, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 27788.353, "step": "said", "type": "output", "offset": 1032, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 28860.728, "step": "said", "type": "eof"}

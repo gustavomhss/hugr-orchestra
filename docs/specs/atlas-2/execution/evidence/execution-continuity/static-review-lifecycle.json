@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-2-static-lifecycle-review",
+  "reviewedAtUtc": "2026-12-04 06:24:29 UTC",
+  "reviewer": "/root/next_ci_review",
+  "repository": "gustavomhss/hugr-orchestra",
+  "targetBranch": "atlas-ux-redesign",
+  "source": {
+    "label": "B3",
+    "commit": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+    "tree": "4926baf0e463f0995024749a530efd1022d6dba5",
+    "parent": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+    "worktree": "/workspace/scratch/a906f763ad4c/atlas-native-journey",
+    "localHeadAndTreeVerified": [
+      "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "4926baf0e463f0995024749a530efd1022d6dba5"
+    ],
+    "modificationReviewed": "Uncommitted three-line workspace lifetime guard on top of B3",
+    "repositoryWrittenByReviewer": false
+  },
+  "scope": {
+    "method": "Static source inspection only",
+    "productFilesReviewed": [
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/host-execution-state.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts"
+    ],
+    "focus": [
+      "Delayed initial blocked admission after workspace disposal",
+      "Expected operation identity versus component lifetime",
+      "Preservation of close-only panel behavior",
+      "errorAtAction/revealFailure and focus continuation contracts"
+    ],
+    "testsOrBuildsRunByReviewer": [],
+    "localServersStarted": false,
+    "ciDispatched": false,
+    "refsMutated": false
+  },
+  "finding": {
+    "id": "disposed-workspace-late-refusal-navigation",
+    "status": "STATIC_LIFETIME_GAP_CONFIRMED_RUNTIME_REPRODUCTION_PENDING",
+    "consequence": "A late first blocked admission may invoke a disposed workspace's navigation callback. If that disposed route memo retains operation A, the expected-operation check compares A with stale A and can replace the current workspace/chapter URL after the user has opened B.",
+    "scopeOfConsequence": "The statically supported risk is navigation from a disposed callback. Its concrete chapter sequence and scheduling have not yet been reproduced by this review.",
+    "chain": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+        "lines": [
+          89,
+          99
+        ],
+        "observation": "The selected repository profile owner is keyed by server and normalized directory.",
+        "relatedLines": [
+          116,
+          118,
+          149,
+          155
+        ],
+        "implication": "Changing owner remounts the provider/page subtree. The old AtlasPage and AtlasWorkspace are disposed."
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+        "lines": [
+          68,
+          76
+        ],
+        "observation": "ChapterBoundary uses <Show when={props.chapter} keyed>.",
+        "relatedLines": [
+          154,
+          156
+        ],
+        "implication": "Leaving Atlas for another chapter and returning creates a fresh chapter/workspace, even in the same project."
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "lines": [
+          44,
+          46
+        ],
+        "observation": "route is createMemo(() => parseAtlasRoute(location.pathname, location.search)).",
+        "relatedLines": [
+          150,
+          152,
+          161,
+          172,
+          286
+        ],
+        "implication": "AtlasWorkspace receives the route accessor value. Its atlas.setQuery closure calls go(withQuery(route(), patch), replace), and go calls navigate."
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "lines": [
+          272,
+          280
+        ],
+        "source": "B3 before the proposed guard",
+        "observation": "retainOperation compares expectedOperationId with props.route.query.hostOperation and then calls atlas.setQuery.",
+        "implication": "Operation identity alone does not reject calls after this workspace is disposed; the route read can be its old memo value."
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "lines": [
+          288,
+          298
+        ],
+        "observation": "For the first blocked admission without a preexisting intent, the callback onOperation(undefined, draft.operationId) is deliberately outside visible().",
+        "relatedLines": [
+          173,
+          175,
+          229,
+          234
+        ],
+        "implication": "Closing the preparation marks request.active false, but the late result can still call the old workspace callback. This placement is necessary to release a URL when only the panel was closed."
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-api.ts",
+        "lines": [
+          84,
+          94
+        ],
+        "observation": "prepare accepts an AbortSignal; execute has no panel-owned AbortSignal.",
+        "implication": "Panel or chapter teardown does not itself cancel this execute request."
+      },
+      {
+        "path": "packages/app-shell/src/context/server-sdk.tsx",
+        "lines": [
+          530,
+          534
+        ],
+        "observation": "The provider returns global.ensureServerCtx(conn).sdk.",
+        "relatedPath": "packages/app-shell/src/context/global.tsx",
+        "relatedLines": [
+          37,
+          43,
+          73,
+          98,
+          100,
+          111
+        ],
+        "implication": "The server context is rooted in the global owner and cached by connection identity; chapter or project subtree teardown does not by itself dispose the shared SDK."
+      },
+      {
+        "source": "SolidJS v1.9.10",
+        "url": "https://github.com/solidjs/solid/blob/v1.9.10/packages/solid/src/reactive/signal.ts",
+        "fetchedUrl": "https://api.github.com/repos/solidjs/solid/contents/packages/solid/src/reactive/signal.ts?ref=v1.9.10",
+        "lines": [
+          464,
+          1293,
+          1326,
+          1665,
+          1702
+        ],
+        "observation": "createMemo returns readSignal bound to its computation. cleanNode removes source observations and clears state while preserving the cached value. readSignal returns that value when no recomputation is pending.",
+        "implication": "A closure can still read the cached value of a disposed memo.",
+        "localPatchChecked": "patches/solid-js@1.9.10.patch",
+        "localPatchEffect": "The local patch changes cleanup ordering and initial transition value handling; it does not invalidate the preserved-value argument.",
+        "qualification": "Whether the chapter-change route memo last contains A or the destination route depends on reactive ordering and remains a Linux regression question. Owner replacement without changing the URL provides the direct static A-retention case; no different-project runtime test has been collected."
+      }
+    ]
+  },
+  "proposedGuard": {
+    "status": "STATIC_REVIEW_ACCEPTED_PENDING_BASELINE_AND_RETEST",
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+    "additions": 3,
+    "deletions": 0,
+    "linesInGuardedWorktree": [
+      {
+        "line": 194,
+        "text": "const lifecycle = { active: true }"
+      },
+      {
+        "line": 196,
+        "text": "lifecycle.active = false"
+      },
+      {
+        "line": 275,
+        "text": "if (!lifecycle.active) return"
+      }
+    ],
+    "patch": "diff --git a/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx b/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx\nindex 92cb81ad..43561bb0 100644\n--- a/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx\n+++ b/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx\n@@ -191,7 +191,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea\n   }\n   const manifests = new Map<string, AtlasReadManifest>()\n   const focus = createWorkspacePanelFocusState()\n+  const lifecycle = { active: true }\n   onCleanup(() => {\n+    lifecycle.active = false\n     reading.sequence++\n     focus.sequence++\n   })\n@@ -270,6 +272,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea\n     selectedId: () => context().selectedId,\n   })\n   const retainOperation = (id: string | undefined, expectedOperationId?: string) => {\n+    if (!lifecycle.active) return\n     const query = props.route.query\n     if (expectedOperationId && query.hostOperation !== expectedOperationId) return\n     if (query.hostOperation === id) return\n",
+    "rationale": [
+      "The first guard in retainOperation rejects stale navigation before reading the disposed route memo.",
+      "Cleanup marks the complete workspace inactive, while closing only the preparation panel leaves the workspace active.",
+      "The existing expected-operation-id check remains necessary for another operation inside a still-live workspace.",
+      "No execute cancellation, backend operation state, persisted receipt, or admission semantics are changed."
+    ],
+    "noAdditionalStaticBlockerFoundInReviewedProductScope": true
+  },
+  "regressionPlan": {
+    "status": "PENDING",
+    "owner": "/root/memory_action_audit",
+    "worktree": "/workspace/scratch/a906f763ad4c/atlas-lifecycle-proof",
+    "intendedSequence": [
+      "Open and prepare A in Atlas; submit execute while fixture response is held.",
+      "Use the shell UI to navigate to Settings and verify Atlas chapter is absent.",
+      "Use the shell UI to return to Atlas in the same project.",
+      "Open an existing operation B through Activity and a GET read.",
+      "Release the first blocked response for A.",
+      "Assert B, its route, and operation identity remain unchanged, without any extra prepare or execute."
+    ],
+    "baselineSource": "B3 product plus tests only (A3 not yet assigned a SHA at review time)",
+    "fixedSource": "B4 pending",
+    "claimsAllowedIfPassed": [
+      "Synthetic fixture regression for chapter teardown and a fresh Atlas workspace in the same project."
+    ],
+    "claimsNotSupported": [
+      "Changing to a different project or server through the UI.",
+      "Native backend, installed Desktop, live user data, or human usage.",
+      "Every possible reactive scheduling or lifecycle transition."
+    ]
+  },
+  "evidenceBoundaries": {
+    "staticOnly": true,
+    "chapterRegressionCollected": false,
+    "differentProjectTested": false,
+    "nativeProofAdded": false,
+    "installedDesktopTouched": false,
+    "liveDataUsed": false,
+    "humanUsageCollected": false,
+    "visualAcceptance": "NOT_ACCEPTED",
+    "humanAcceptance": "0/5",
+    "c05": "CLOSED",
+    "performance": "CLOSED_NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "priorB3Gates": "Intermediate evidence only; the proposed product guard requires qualification on its exact source."
+  }
+}

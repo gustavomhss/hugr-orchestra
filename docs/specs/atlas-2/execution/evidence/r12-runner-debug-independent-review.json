@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-bounded-runner-debug-observation-review",
+  "reviewStatus": "CONSISTENT_WITH_STATED_LIMITATIONS",
+  "sourceObservation": {
+    "file": "r12-runner-debug-observed.json",
+    "bytes": 12755,
+    "sha256": "0e5b0f623497a80726aa0ffad663be7a712fbce05ab9ea50da227b5b568c4cfa",
+    "observedAt": "2026-12-01T16:31:57.701Z",
+    "scope": "Previously saved jobs/artifacts API payload and partial browser DOM excerpt; no new provider query in this review."
+  },
+  "runId": 46684565340,
+  "runAttempt": 2,
+  "jobId": 142783736996,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+  "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "sourceBindingBasis": "Same immutable snapshot as reviewed R12 attempt1; job head_sha independently compared within the saved attempt2 payload. No new GitHub call.",
+  "jobObservation": {
+    "status": "in_progress",
+    "conclusion": null,
+    "createdAt": "2026-12-01T16:05:53Z",
+    "startedAt": "2026-12-01T16:05:55Z",
+    "completedAt": null,
+    "isTerminal": false,
+    "asOf": "2026-12-01T16:31:57.701Z",
+    "note": "Run tests has failed, but the saved job and Complete job step remain in_progress. This receipt does not assign a terminal workflow/job conclusion."
+  },
+  "steps": {
+    "runTests": {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 21,
+      "started_at": "2026-12-01T16:11:01Z",
+      "completed_at": "2026-12-01T16:13:33Z"
+    },
+    "uploadPlaywrightEvidence": {
+      "name": "Upload Playwright evidence",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 26,
+      "started_at": "2026-12-01T16:13:33Z",
+      "completed_at": "2026-12-01T16:13:33Z"
+    },
+    "completeJob": {
+      "name": "Complete job",
+      "status": "in_progress",
+      "conclusion": null,
+      "number": 53,
+      "started_at": "2026-12-01T16:13:33Z",
+      "completed_at": null
+    }
+  },
+  "workflowArtifacts": {
+    "count": 0,
+    "asOf": "2026-12-01T16:31:57.701Z",
+    "scope": "Saved run-artifact collection response; no Playwright evidence archive was retained in that collection at observation time."
+  },
+  "browserEvidence": {
+    "captureKind": "PARTIAL_BROWSER_DOM_EXCERPT",
+    "completeJobLog": false,
+    "excerptSha256": "a277e8727a0dc5cf75d2a02317c5ae44d0c4556b21c104023940541b2083229c",
+    "decodedLineCount": 8,
+    "progressMarkers": [
+      {
+        "schemaVersion": 1,
+        "phase": "preparation-start",
+        "at": "2026-12-01T16:11:37.435Z",
+        "elapsedMs": 0.22410100000001876,
+        "rssBytes": 115830784,
+        "heapUsedBytes": 2501447,
+        "availableMemoryBytes": 14429753344
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "preparation-complete",
+        "at": "2026-12-01T16:11:48.136Z",
+        "elapsedMs": 10701.042369,
+        "rssBytes": 1334538240,
+        "heapUsedBytes": 605382699,
+        "availableMemoryBytes": 13302677504
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "indexing-start",
+        "at": "2026-12-01T16:11:48.136Z",
+        "elapsedMs": 10701.159501,
+        "rssBytes": 1334538240,
+        "heapUsedBytes": 605382699,
+        "availableMemoryBytes": 13302677504,
+        "tool": "scip-typescript",
+        "version": "0.4.0"
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-start",
+        "at": "2026-12-01T16:11:57.348Z",
+        "elapsedMs": 19912.445357,
+        "rssBytes": 1522774016,
+        "heapUsedBytes": 836983870,
+        "availableMemoryBytes": 13049692160
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-complete",
+        "at": "2026-12-01T16:11:59.810Z",
+        "elapsedMs": 22374.59505,
+        "rssBytes": 455380992,
+        "heapUsedBytes": 114193374,
+        "availableMemoryBytes": 13937483776,
+        "operationElapsedMs": 2462.320055,
+        "outcome": "success",
+        "resolved": true
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "index-process-start",
+        "at": "2026-12-01T16:11:59.810Z",
+        "elapsedMs": 22374.847607,
+        "rssBytes": 455380992,
+        "heapUsedBytes": 114193374,
+        "availableMemoryBytes": 13937483776
+      }
+    ],
+    "lastObservedPhase": "index-process-start",
+    "terminalLinesInExcerpt": [
+      "error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)",
+      "Process completed with exit code 143."
+    ],
+    "signal": "SIGTERM",
+    "shellExitCode": 143,
+    "signalEventTimestamp": null,
+    "explicitRunnerShutdownMessageRecovered": false,
+    "repeatEachIndex": null,
+    "note": "The excerpt contains no event timestamp for its SIGTERM line and no repeatEachIndex. Step completion time is not substituted for the exact signal timestamp."
+  },
+  "packageResolutionObservation": {
+    "outcome": "success",
+    "resolved": true,
+    "operationElapsedMs": 2462.320055,
+    "scope": "Actual Npm.which completion marker in the excerpt; not a full package-content or installation attestation."
+  },
+  "processInvocationObservation": {
+    "observerEntered": true,
+    "observerTimestamp": "2026-12-01T16:11:59.810Z",
+    "osChildSpawnVerified": false,
+    "childPid": null,
+    "completionMarkerRecovered": false,
+    "scope": "The marker precedes yielding the actual process service effect. No OS spawn, child PID, command completion or index output is established."
+  },
+  "runnerDiagnosticUpload": {
+    "kind": "UI_REPORTED_ONLY",
+    "message": "Completed runner diagnostic log upload",
+    "detail": "UI reports copying1worker and1runner diagnostic log, zipping diagnostic files, and upload completion.",
+    "reportedWorkerLogs": 1,
+    "reportedRunnerLogs": 1,
+    "contentsEnumerated": false,
+    "jobCompletionImplied": false
+  },
+  "archive": {
+    "fileName": "logs_126263201817.zip",
+    "downloadStatus": "SUCCESS_REPORTED_BY_CONNECTED_BROWSER",
+    "reportedDownloaded": true,
+    "bytesAccessibleToReviewer": false,
+    "contentsInspected": false,
+    "sha256": null,
+    "archiveIntegrityVerified": false,
+    "personalDownloadPathRetained": false,
+    "note": "Only the returned filename is retained. Browser download success is distinct from reading, hashing, validating or inspecting the ZIP."
+  },
+  "retrievalObservations": {
+    "connectorAttempts": 2,
+    "connectorResult": "Transport closed",
+    "browserDirectDownloadMediaResult": "MCP request timed out",
+    "browserNativeDownloadResult": "SUCCESS_REPORTED_PATH",
+    "accessLimit": "The connected-browser download was not available to the Linux executor through an available authorized file-read capability. No Desktop Commander or host-boundary workaround was used by this reviewer."
+  },
+  "consistencyChecks": [
+    {
+      "item": "failed test step and nonterminal job",
+      "result": "CONSISTENT",
+      "detail": "Step and job have different scopes. Completed/failure for Run tests does not turn the in_progress job into a completed failure."
+    },
+    {
+      "item": "UI diagnostic-upload completion and nonterminal Complete job",
+      "result": "NO_DIRECT_CONTRADICTION",
+      "detail": "An upload message is not a terminal job-status receipt. No API lag or stale-cache explanation is inferred."
+    },
+    {
+      "item": "zero workflow artifacts and browser-reported ZIP download",
+      "result": "NO_DIRECT_CONTRADICTION",
+      "detail": "The observations refer to distinct evidence surfaces. Without ZIP contents, the reported download cannot be labeled recovered Playwright samples or a verified diagnostic archive."
+    },
+    {
+      "item": "shutdown cause",
+      "result": "UNKNOWN",
+      "detail": "SIGTERM and shell exit143 are present, but the explicit runner-shutdown message is absent from this bounded excerpt. Attempt1 text is not carried into attempt2."
+    },
+    {
+      "item": "OS child identity",
+      "result": "NOT_ESTABLISHED",
+      "detail": "Process-observer entry is not an OS process-spawn receipt."
+    }
+  ],
+  "contradictionsFound": [],
+  "qualification": "INCOMPLETE",
+  "certification": "NOT_CERTIFIED",
+  "shutdownCause": "UNKNOWN",
+  "samplesRecovered": 0,
+  "bitmapFilesRecovered": 0,
+  "C05ZeroFacts": "NOT_VERIFIABLE",
+  "nativeStorePreservation": "NOT_VERIFIABLE",
+  "humanSessionsInferred": 0,
+  "concreteMissingInput": {
+    "fileName": "logs_126263201817.zip",
+    "purpose": "Inspect the archive contents, determine whether runner/worker diagnostic logs are present, verify source/attempt binding and archive integrity, and investigate any recorded termination cause.",
+    "requestKind": "ATTACH_EXISTING_ARCHIVE",
+    "permissionRequest": false
+  },
+  "claimsNotMade": [
+    "No terminal attempt2 job or workflow conclusion.",
+    "No full job log recovered or independently inspected.",
+    "No explicit runner-shutdown message recovered from this excerpt.",
+    "No cause assigned from SIGTERM143, memory snapshots, duration, job state or a UI upload message.",
+    "No archive content, byte count, hash, ZIP integrity or worker/runner log inventory verified.",
+    "No actual OS child spawn or PID inferred from index-process-start.",
+    "No sample p95, useful bitmap, C05 zero-fact observation, store-preservation result or human UX success."
+  ],
+  "reviewActions": {
+    "savedDataRead": true,
+    "repositoryEdits": false,
+    "productTests": false,
+    "rerun": false,
+    "browserCalls": false,
+    "apiCalls": false,
+    "hostDownloadRead": false
+  },
+  "reviewedAtUTC": "2026-12-01T16:34:37.741423+00:00"
+}

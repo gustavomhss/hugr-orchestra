@@ -1,0 +1,120 @@
+{
+  "schema": "hugr-omni-codec-static-review-v1",
+  "recordedAt": "2026-12-03T16:50:04Z",
+  "reviewer": "omni_k4_analysis",
+  "sourceHeadBeforePatch": "d9df4447a6d07c7193a946df435b7216928590e0",
+  "status": "STATIC_REVIEW_PASS_PENDING_ACTIONS",
+  "qualifying": false,
+  "activeP0": 0,
+  "activeP1": 0,
+  "scope": "Independent cold review of the lead-authorized three-file codec allocation change and five new private tests, plus the five frozen r20 BLOCKED documentation updates. No product test or formatter was executed locally.",
+  "files": [
+    {
+      "file": "native/omni/crates/omni-proto/src/codec/mod.rs",
+      "sha256": "b4f0458190b3c0ec09103867ccb007fdd9151f1b460d352dd66707321e32dbc1",
+      "lines": 378
+    },
+    {
+      "file": "native/omni/crates/omni-proto/src/codec/wire.rs",
+      "sha256": "ff6655209bb80cb19c30ec0ee2a6b41c32ef6a066d76c731bbb9a3a22bc63995",
+      "lines": 150
+    },
+    {
+      "file": "native/omni/crates/omni-proto/src/codec/frame_tests.rs",
+      "sha256": "937a1f333aa5d0551508c8084aba1e7bd0c0af671e97c6ce53a27b6839cf3f9e",
+      "lines": 232
+    }
+  ],
+  "invariantsReviewed": [
+    "The encoded match arms are byte-identical to the previous implementation. Only Writer construction and final frame emission changed.",
+    "All decoder functions/helpers and the complete Reader implementation are byte-identical to HEAD. No API, message types, tags, endian rules, protocol version, scenarios, fixtures or thresholds changed.",
+    "Spawn capacity arithmetic is correct: 65 fixed body bytes plus the four-byte length prefix, variable program/cwd/verbatim bytes, four bytes per argv entry and eight bytes per environment pair plus their data.",
+    "Every capacity-hint addition saturates and the hint is capped at MAX_FRAME + 4. The hint performs no validation or truncation; all original slot, integer-length, signal, selective-list and body-limit validation remains in force with the same order and messages.",
+    "Writer always starts with four reserved prefix bytes. finish subtracts those bytes before applying the unchanged body-only MAX_FRAME limit and writes the same u32 little-endian prefix only after complete validation.",
+    "An empty destination receives the completed Vec by ownership transfer. A nonempty destination gets one append. Errors leave either destination unchanged because neither branch is reached before validation finishes.",
+    "All production Writer construction/finish callsites were checked. selective encoding still receives a mutable Writer; no stale Default or old finish() call remains.",
+    "The change does not modify readers, scheduling, scans, signal dispositions, descriptor ownership, containment, PTY/isolated handling or environment decoding.",
+    "Three code files remain below 400 lines; none has a line over 120 characters. Static git diff --check passed. Rustfmt/Clippy/compiler results remain pending Linux Actions."
+  ],
+  "controlsReviewed": [
+    {
+      "test": "spawn_frames_match_independent_pipe_and_pty_bytes",
+      "assessment": "Literal independent golden frames preserve empty/non-UTF8 argv, environment equals in values, pipe and PTY fields, little-endian terminal sizes, three Windows handles and verbatim bytes. Independently counted body lengths are 95 and 96 bytes."
+    },
+    {
+      "test": "replies_match_independent_bytes",
+      "assessment": "Independent Spawned/Exited-code/Exited-signal/Ack goldens include u64 and u32 maxima and an empty destination with existing capacity. Body lengths 37, 14, 14 and 18 match the frozen protocol."
+    },
+    {
+      "test": "append_preserves_existing_bytes_and_exact_frame_boundaries",
+      "assessment": "Exercises first-frame ownership transfer and later append, plus an arbitrary nonempty sentinel. Go and Ack consume exactly 21 and 22 bytes, preserving all prefix bytes."
+    },
+    {
+      "test": "errors_preserve_empty_and_nonempty_outputs_and_their_next_append",
+      "assessment": "Covers invalid stdin before an oversized body, invalid stderr, invalid exit signal, footprint/identity mismatch, empty selective list and 257-member list; verifies original error text, unchanged output and the exact next successful append."
+    },
+    {
+      "test": "frame_limit_counts_the_body_and_excludes_the_prefix",
+      "assessment": "The one-argument fixture has 72 fixed bytes including program/cwd and the argument length. Exactly MAX_FRAME body bytes succeed; MAX_FRAME + 1 is rejected with the original error for empty and nonempty output."
+    }
+  ],
+  "typeAndOwnershipReview": [
+    "Spawn, Msg and ControlMember traits match their use in the new tests. Exit::Code accepts u32, Exit::Signal i32 and frame/count calculations infer usize from MAX_FRAME; no PID or integer-width comparison mismatch is introduced.",
+    "Result values are consumed in exclusive branches; assert_eq borrows reusable golden vectors/messages as expected. Moving self.0 into out is permitted because Writer has no Drop implementation.",
+    "wire can access private parent helper super::len; the helper remains used elsewhere. Removed Default has no remaining callsite. All new imports and functions are used."
+  ],
+  "documentationReview": {
+    "files": [
+      {
+        "file": "native/omni/GUARANTEES.md",
+        "sha256": "ec597d9d2b42cfef7280f08a2c8fc65fb7377a76765c6686d0c60f541cf2c8c9"
+      },
+      {
+        "file": "native/omni/HANDOFF.md",
+        "sha256": "713f1c75a549dd3812fba436aa0e7b53b003ab38333bcb26576392c70a2093dc"
+      },
+      {
+        "file": "native/omni/RELEASING.md",
+        "sha256": "554957d2397a929ff4bf3ea7c9eee0e9bbc743333b59c3c2ce754b029cd12742"
+      },
+      {
+        "file": "docs/specs/standalone/omni.md",
+        "sha256": "bab6ac9015faa4b4c7ee0d66d8946160eb1eb38d245003e8dbc1c2d91bdb872b"
+      },
+      {
+        "file": "docs/specs/standalone/README.md",
+        "sha256": "a78a8d9f1947cfaf88d1c16b097aefbd2dd7932399b4a82b96b595f5314cc52d"
+      }
+    ],
+    "assessment": "All five updates correctly put r20 BLOCKED ahead of retained r19 PASS, quote the original Rust PID failure and preserve the r20 x64 glibc post-K4 stages as NOT_RUN. Historical 14-session source remains separate; integration/mirror and wider release gates are not asserted complete."
+  },
+  "performanceAssessment": {
+    "mechanism": "The successful encode path no longer builds a separate body Vec then copies it into an initially empty frame Vec. Spawn metadata supplies a bounded full-frame capacity hint; common small replies fit the 64-byte initial allocation. This removes explicit frame duplication and repeated Vec growth on the host request and supervisor reply path.",
+    "notDemonstrated": "No numeric K4 improvement, minimum latency margin, zero-allocation property or syscall-count reduction is asserted by this static review. The remaining supervisor mmap calls and other costs are unchanged in scope."
+  },
+  "requiredActionsValidation": [
+    "Linux rustfmt and Clippy for the exact next source.",
+    "The five new codec controls and all existing proto/conformance/teeth tests through the existing release and target gates.",
+    "Original unmodified Rust/Node K4 with both metrics, 1000 samples and 30 warmups; a prior green run cannot waive a new failure.",
+    "All applicable full QA/negative-control, source-contract, packing, installed SDK and executable documentation gates. No retry or host selection to seek a green result."
+  ],
+  "limits": [
+    "This is static review, not a compile, format, runtime, performance or integration PASS.",
+    "All review inspection and hashing were read-only; only this derived scratch receipt was written by the reviewer.",
+    "Original r20 failure remains retained at runs/d9df4447/analysis/release-audit.json and must not be rewritten."
+  ],
+  "resolvedFormattingRisk": {
+    "change": "Expanded only the argv.iter().fold method chain, matching the chain layout required by the retained r16 CI rustfmt hunk.",
+    "beforeSha256": "0a4d7227674718b1d7dd20e257cdd9edfa3eab8fea22ab4726d6608c043eeda1",
+    "afterSha256": "ff6655209bb80cb19c30ec0ee2a6b41c32ef6a066d76c731bbb9a3a22bc63995",
+    "proof": "Collapsing exactly the four-line chain reproduces the previously reviewed wire.rs SHA-256; no semantic edit.",
+    "limitation": "The configured max_width=120 and previous CI style were read statically. Rustfmt was not run locally; exact-next-head format validation remains pending Actions."
+  },
+  "relatedEvidence": {
+    "originalR20Failure": {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/d9df4447/analysis/release-audit.json",
+      "sha256": "992a05098e85fb823b2dee24768f6c51ca190ec091e8c3a30558e1b362e7b0e7"
+    },
+    "currentK4Status": "FAIL retained; no new measured gain or waiver"
+  }
+}

@@ -141,7 +141,16 @@ export function UserMessageDisplay(props: {
                     data-slot="user-message-attachment"
                     data-type={type}
                     data-clickable={type === "image" ? "true" : undefined}
-                    title={type === "file" ? name : undefined}
+                    title={name}
+                    role={type === "image" ? "button" : undefined}
+                    tabIndex={type === "image" ? 0 : undefined}
+                    aria-label={type === "image" ? name : undefined}
+                    onKeyDown={(event) => {
+                      if (type !== "image" || event.defaultPrevented || event.isComposing) return
+                      if (event.key !== "Enter" && event.key !== " ") return
+                      event.preventDefault()
+                      if (!event.repeat) openImagePreview(file.url, name)
+                    }}
                     onClick={() => {
                       if (type === "image") openImagePreview(file.url, name)
                     }}
@@ -151,7 +160,7 @@ export function UserMessageDisplay(props: {
                       fallback={
                         <div data-slot="user-message-attachment-file">
                           <FileIcon node={{ path: name, type: "file" }} />
-                          <span data-slot="user-message-attachment-name">{name}</span>
+                          <span data-slot="user-message-attachment-name" dir="ltr" title={name}>{name}</span>
                         </div>
                       }
                     >
@@ -206,7 +215,7 @@ export function UserMessageDisplay(props: {
           <Show when={metaHead() || metaTail()}>
             <span data-slot="user-message-meta-wrap">
               <Show when={metaHead()}>
-                <span data-slot="user-message-meta" class="text-12-regular text-text-weak cursor-default">
+                <span data-slot="user-message-meta" dir="auto" title={metaHead()} class="text-12-regular text-text-weak cursor-default">
                   {metaHead()}
                 </span>
               </Show>
@@ -216,9 +225,9 @@ export function UserMessageDisplay(props: {
                 </span>
               </Show>
               <Show when={metaTail()}>
-                <span data-slot="user-message-meta-tail" class="text-12-regular text-text-weak cursor-default">
+                <time data-slot="user-message-meta-tail" datetime={typeof props.message.time?.created === "number" && Number.isFinite(props.message.time.created) ? new Date(props.message.time.created).toISOString() : undefined} class="text-12-regular text-text-weak cursor-default">
                   {metaTail()}
-                </span>
+                </time>
               </Show>
             </span>
           </Show>

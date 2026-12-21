@@ -8,6 +8,7 @@ import { isTaskTool } from "@orchestra/core/util/task-tool"
 import { confirmedTodos } from "../confirmed-todos"
 import { readPartText } from "../message-part-text"
 import { ResearchResult } from "../research-result"
+import { ReadInspectionDisclosure } from "../read-inspection-card"
 import { AssistantMessage, ReasoningPart, TextPart, ToolPart } from "./types"
 import { writeClipboard, MessageActionButton } from "./support"
 import { PacedMarkdown } from "./pace"
@@ -110,6 +111,10 @@ PART_MAPPING["tool"] = function ToolPartDisplay(props) {
             />
           </Match>
         </Switch>
+        <Show when={part().tool === "read" && part().state.status === "error"}>
+          <ReadInspectionDisclosure value={partMetadata().read} status="error"
+            error={(part().state as { error: string }).error} />
+        </Show>
         {/* Terminal evidence survives tool errors; only native child IDs authorize artifact reads. */}
         <Show when={part().tool === "task"}>
           <ResearchResult value={partMetadata().workResult} sessionID={taskId()} />

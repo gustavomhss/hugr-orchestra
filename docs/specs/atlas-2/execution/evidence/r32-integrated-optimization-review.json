@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-integrated-optimization-independent-review",
+  "reviewedAtUTC": "2026-12-03T03:47:46Z",
+  "result": "PASS_SCOPED_INTEGRATION_REVIEW",
+  "campaignAcceptance": "NOT_GRANTED",
+  "performanceCertification": "NOT_CERTIFIED",
+  "scope": "Focal audit at integration aa86de4 and isolated feature 1f93dc4. Current documentation, exact four-file delta, source/run bindings, installed gates and destination guards. No new product execution and no repetition of historical full audits.",
+  "integration": {
+    "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "tree": "569c542059d0564d54d0ccc720cc5460edb57cf1",
+    "parent": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+    "priorSource": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+    "sourceChain": [
+      "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "3225dc243a44cfc52008a58000601f4ee1394cd6",
+      "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+    ],
+    "dev": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+    "pullRequest": 1836,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1836",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeableState": "clean",
+    "labels": [],
+    "syntheticMerge": {
+      "sha": "4c3e2cbff12e5c5c51210b18259f5d198c189d19",
+      "tree": "569c542059d0564d54d0ccc720cc5460edb57cf1",
+      "parents": [
+        "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+        "aa86de4d203472da3dfe06d972c1925a54cdd77e"
+      ],
+      "message": "Merge aa86de4d203472da3dfe06d972c1925a54cdd77e into dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33"
+    },
+    "syntheticTreeEqualsCandidate": true,
+    "featureSource": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+    "featureTree": "e8f880229c5a51110925298265877707cb518975",
+    "atlasModuleTree": "5a764da50094290cdf955e97ad2a296fe310c94f",
+    "entireAtlasModuleEqualsFeature": true,
+    "scopeLimit": "Module identity does not equate the remaining repository, corpus, runtime manifest, performance or participant environment. No claim that the primary feature PR has already moved to this isolated feature source."
+  },
+  "fourFileDelta": [
+    {
+      "filename": "modules/atlas/boundary/src/generated/mine.js",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null,
+      "gitBlob": "0f9a1c26dded4a8ab0aaad4b53669babd409b469"
+    },
+    {
+      "filename": "modules/atlas/boundary/src/generated/surface.js",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null,
+      "gitBlob": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db"
+    },
+    {
+      "filename": "modules/atlas/packages/index/src/build.ts",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 2,
+      "changes": 20,
+      "previous_filename": null,
+      "gitBlob": "0d6312f5dc90b4220c62fae2525c4c6d681a1b17"
+    },
+    {
+      "filename": "modules/atlas/packages/index/test/build-hierarchies.test.ts",
+      "status": "added",
+      "additions": 109,
+      "deletions": 0,
+      "changes": 109,
+      "previous_filename": null,
+      "gitBlob": "eb974ff3e3e5d6edc562efb2785d54a8ffda3add"
+    }
+  ],
+  "officialGeneratedAdoption": {
+    "producerSource": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+    "producerRunId": 47026207763,
+    "artifactId": 15681132365,
+    "archiveSHA256": "4a1e7d469059b0d575dfe5b1fc70488530b72796790ef4b1b46ba9d9b5fe9cdd",
+    "twoChangedBundleBlobs": [
+      {
+        "path": "modules/atlas/boundary/src/generated/mine.js",
+        "bytes": 389453,
+        "sha256": "e950456ac2dc7cf98ce9d9e13d351bdf96c4b39797ac67c495e2437c4ebda8ec",
+        "gitBlob": "0f9a1c26dded4a8ab0aaad4b53669babd409b469",
+        "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+        "baseGitBlob": "5872277bf7aac4ca575ae34c9f1d668ccb44ae9e"
+      },
+      {
+        "path": "modules/atlas/boundary/src/generated/surface.js",
+        "bytes": 637829,
+        "sha256": "a4f807f4870f7c78486a07bda2f01a602befaf0f67ca30923186016fe1936d31",
+        "gitBlob": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db",
+        "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+        "baseGitBlob": "de5948c0ca8c877d64bf917cceb592fc4728b9d9"
+      }
+    ],
+    "outputs": 24,
+    "unchangedOutputs": 22,
+    "firstSecondArtifactEqual": true,
+    "handEditedGeneratedOutputs": false
+  },
+  "qualification": [
+    {
+      "role": "source-quality",
+      "runId": 47026202566,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026202566",
+      "source": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+      "snapshot": "52e8b119cf3823e07b4a2d5def8266703f81ef17",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143979620129,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143983009688,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "result": {
+        "typecheck": "PASS",
+        "standaloneGuards": 13,
+        "vitest": {
+          "filesPassed": 597,
+          "filesSkipped": 2,
+          "filesTotal": 599,
+          "testsPassed": 4602,
+          "testsSkipped": 17,
+          "testsTodo": 3,
+          "testsTotal": 4622,
+          "reportedDurationSeconds": 327.44
+        },
+        "limit": "Executed at 3225 before the two official bundle updates; not a fresh 4602-case run at aa."
+      }
+    },
+    {
+      "role": "official-boundary-producer",
+      "runId": 47026207763,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026207763",
+      "source": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+      "snapshot": "954159c34e86f39b113534afaa922fa4f4eddaa1",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143979635950,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143981029554,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "result": {
+        "artifactID": 15681132365,
+        "archiveSHA256": "4a1e7d469059b0d575dfe5b1fc70488530b72796790ef4b1b46ba9d9b5fe9cdd",
+        "all24ArtifactHashesMatch": true,
+        "firstSecondAndArtifactEqual": true,
+        "unchangedFiles": 22,
+        "changed": [
+          {
+            "path": "modules/atlas/boundary/src/generated/mine.js",
+            "bytes": 389453,
+            "sha256": "e950456ac2dc7cf98ce9d9e13d351bdf96c4b39797ac67c495e2437c4ebda8ec",
+            "gitBlob": "0f9a1c26dded4a8ab0aaad4b53669babd409b469",
+            "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+            "baseGitBlob": "5872277bf7aac4ca575ae34c9f1d668ccb44ae9e"
+          },
+          {
+            "path": "modules/atlas/boundary/src/generated/surface.js",
+            "bytes": 637829,
+            "sha256": "a4f807f4870f7c78486a07bda2f01a602befaf0f67ca30923186016fe1936d31",
+            "gitBlob": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db",
+            "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+            "baseGitBlob": "de5948c0ca8c877d64bf917cceb592fc4728b9d9"
+          }
+        ],
+        "cleanupJoined": true
+      }
+    },
+    {
+      "role": "installed-boundary-consumers",
+      "runId": 47027399774,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027399774",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "62457f01515dcb7f7253235ee55dbdb4fd6fc217",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143983582943,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143984967904,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "request": {
+        "package": "atlas-boundary",
+        "directory": "modules/atlas/boundary",
+        "packageSelector": "atlas-boundary",
+        "runner": "bun",
+        "args": [
+          "./test/build.test.ts",
+          "./test/surface.test.ts",
+          "--timeout",
+          "900000"
+        ],
+        "env": {}
+      },
+      "result": {
+        "passed": 3,
+        "failed": 0,
+        "assertions": 61
+      }
+    },
+    {
+      "role": "installed-combined-types",
+      "runId": 47027404734,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027404734",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "3431205beb754d53ba34f480a3937bdce4244e58",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143983599850,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143985098718,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "result": {
+        "passed": 1,
+        "failed": 0,
+        "filtered": 2,
+        "scope": "Combined Schema/Core/Client/Server/app/session-ui/ui types; no Omni execution claim."
+      }
+    },
+    {
+      "role": "installed-atlas-http",
+      "runId": 47027410022,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027410022",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "9f5a3197a95a28cfff9e28fa0fe453cb3d5f40b4",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143983617615,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143984156134,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "request": {
+        "package": "server",
+        "directory": "packages/server",
+        "packageSelector": "packages/server",
+        "runner": "bun",
+        "args": [
+          "./test/atlas-snapshot-response.test.ts",
+          "./test/atlas-workspace-httpapi.test.ts"
+        ],
+        "env": {}
+      },
+      "result": {
+        "passed": 22,
+        "failed": 0,
+        "assertions": 357
+      }
+    },
+    {
+      "role": "semantic-mutation-proof",
+      "runId": 47028238950,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028238950",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "d082897f30d52232fc03861892ccca0d754688bb",
+      "changedPaths": [
+        ".ci-run.json",
+        "packages/core/test/atlas-hierarchy-mutation.test.ts"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143986394848,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143987222660,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "result": {
+        "outerBun": {
+          "passed": 1,
+          "failed": 0,
+          "assertions": 171
+        },
+        "cases": [
+          {
+            "name": "intact-before",
+            "passed": 3,
+            "failed": 0,
+            "statuses": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          {
+            "name": "aliased-view",
+            "passed": 2,
+            "failed": 1,
+            "statuses": [
+              "failed",
+              "passed",
+              "passed"
+            ]
+          },
+          {
+            "name": "wrong-digest",
+            "passed": 0,
+            "failed": 3,
+            "statuses": [
+              "failed",
+              "failed",
+              "failed"
+            ]
+          },
+          {
+            "name": "stale-across-builds",
+            "passed": 2,
+            "failed": 1,
+            "statuses": [
+              "passed",
+              "passed",
+              "failed"
+            ]
+          },
+          {
+            "name": "intact-after",
+            "passed": 3,
+            "failed": 0,
+            "statuses": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          }
+        ],
+        "restoration": {
+          "childrenJoined": true,
+          "temporarySourceRestored": true,
+          "temporaryFilesExact": true,
+          "checkoutFilesExact": true,
+          "checkoutStatusExact": true,
+          "temporaryRemoved": true,
+          "errors": []
+        },
+        "priorFailedAttemptPreserved": {
+          "run": 47027668874,
+          "preservedAt": "mutation-first",
+          "qualified": false,
+          "reason": "Only the diagnostic assertion-message length assumption failed; Chai truncates the displayed digest."
+        },
+        "disposableHarnessNotInstalled": true
+      }
+    },
+    {
+      "role": "single-cold-read-diagnostic",
+      "runId": 47027414738,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47027414738",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "4fef0be8cbdbd30310a59fa314c3b1d0b561bbcc",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143983635412,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 143988576363,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ],
+      "result": {
+        "functionalResponse": "HTTP 200; 7322 bytes, identical digest",
+        "latencyImprovement": "NOT_DEMONSTRATED",
+        "handlerElapsedMs": 29878.48258099996,
+        "differentCorpora": true,
+        "samplesPerSource": 1,
+        "performanceGate": false
+      }
+    }
+  ],
+  "destinationGuards": {
+    "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "dev": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+    "runs": [
+      {
+        "runId": 47028713511,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028713511",
+        "status": "completed",
+        "conclusion": "success",
+        "head": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "event": "pull_request",
+        "workflowPath": ".github/workflows/guards.yml",
+        "base": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+        "jobs": [
+          {
+            "id": 143987975735,
+            "name": "guards",
+            "conclusion": "success",
+            "labels": [
+              "ubuntu-latest"
+            ],
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run guards",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runId": 47028713502,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47028713502",
+        "status": "completed",
+        "conclusion": "success",
+        "head": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+        "event": "pull_request",
+        "workflowPath": ".github/workflows/atlas-guard.yml",
+        "base": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+        "jobs": [
+          {
+            "id": 143987975689,
+            "name": "atlas own-snapshot guard",
+            "conclusion": "success",
+            "labels": [
+              "ubuntu-latest"
+            ],
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect Own-anchored changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Install Atlas dependencies",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build the Own snapshot contract",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Run the Own snapshot guard",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "rules": 78,
+      "changedPaths": 749,
+      "gate": 0,
+      "warn": 100,
+      "errors": 0
+    },
+    "runner": "Destination-owned guard engine from origin/dev; log confirms base-engine archive and the synthetic merge tree equals aa.",
+    "atlasGuard": "Detector only. Node setup, install, build and functional Own snapshot check were skipped. No new functional Own proof is attributed to this workflow.",
+    "warnings": {
+      "total": 100,
+      "categories": {
+        "binary-added": 72,
+        "large-file": 13,
+        "dep-new-added": 2,
+        "test-timeout-raised": 13
+      },
+      "review": "Same advisory categories as the reviewed 705 integration: retained evidence artifacts, two explicit dependencies and preparation/capture deadlines. Current logs corroborate counts; no approval labels or policy changes. Warning paths were not re-audited independently in this focal pass."
+    }
+  },
+  "priorGatesScope": {
+    "review": "r32-integration-final-review.json",
+    "initialSource": "d7d488c435f9380b3fec263c9b40e8017e356726",
+    "initialRuns": {
+      "client": 47023281805,
+      "script": 47023288393,
+      "combinedTypes": 47023293907,
+      "http": 47023299172,
+      "e2eTypes": 47023305955
+    },
+    "findingOnlySource": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+    "findingE2eTypes": 47024272583,
+    "reuse": "Historical runs remain pinned. The aa delta changes Atlas runtime, source tests and official bundles; it is qualified by the new source-quality/producer/installed consumer/types/HTTP/mutation results. There is no claim that aa differs only in an E2E spec or that every earlier gate was rerun at aa.",
+    "unchangedByThisDelta": [
+      "dependency manifests",
+      "bun.lock",
+      "Client generation inputs and Client outputs",
+      "Script test-plan runner",
+      "App E2E spec sources"
+    ]
+  },
+  "documentationAudit": {
+    "inputs": [
+      {
+        "path": "CURRENT.md",
+        "bytes": 10648,
+        "sha256": "2cf0de2c24893e59627e6e18fa6047bc33a349b36b4dde6518bceda19261b1d0",
+        "reviewScope": "Entire current summary"
+      },
+      {
+        "path": "campaign-status.json",
+        "bytes": 84958,
+        "sha256": "a259e4b9e93a2977949c8a0b24509ec0c52b7bf15036cf231c30cc8ffda0f0c0",
+        "reviewScope": "Current fields only; historical checkpoint data retained, not re-audited"
+      },
+      {
+        "path": "RESUME.md",
+        "bytes": 102227,
+        "sha256": "0823d0c6909501706cdee74889e992d4f01af0e8161db2ae8ec2ee1015cc8d68",
+        "reviewScope": "New current-state introduction only; historical narrative not requalified"
+      }
+    ],
+    "currentFields": "Consistent with executed sources and gate scope. Chronology distinguishes initial d7/705 integration, 7a full benchmark, 705 UX preparation, 3225 hierarchy source and aa installed bundles. Feature 1f93 matches the complete Atlas module only.",
+    "acceptanceStatesPreserved": {
+      "global": "NOT_GRANTED",
+      "performance": "NOT_CERTIFIED",
+      "humanSessions": 0,
+      "requiredHumans": 5,
+      "participantEnvironmentBound": false
+    },
+    "historicalCheckpointCount": 6,
+    "historicalCheckpointAudit": "Retained and not requalified by this review.",
+    "prBodyFinding": {
+      "status": "RESOLVED_BY_COORDINATOR",
+      "initialHead": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "staleBodyClaim": "Candidate 705de24 and current delta only finding spec",
+      "finalBodyNamesAaAndHierarchyGates": true
+    },
+    "publicationDependencies": [
+      {
+        "reference": "evidence/r32-continuation-review.json",
+        "existedInCloseoutDraftAtAudit": false,
+        "note": "Coordinator is assembling this referenced review/equivalence file; check links when publishing."
+      },
+      {
+        "reference": "evidence/r32-own-optimization-review.json",
+        "existedInCloseoutDraftAtAudit": true,
+        "note": "Coordinator is assembling this referenced review/equivalence file; check links when publishing."
+      },
+      {
+        "reference": "evidence/r32-integrated-optimization-review.json",
+        "existedInCloseoutDraftAtAudit": false,
+        "note": "This integration review is supplied now to the coordinator; the other references are planned publication dependencies."
+      },
+      {
+        "reference": "evidence/r32-own-module-equivalence.json",
+        "existedInCloseoutDraftAtAudit": true,
+        "note": "Coordinator is assembling this referenced review/equivalence file; check links when publishing."
+      }
+    ],
+    "noNewSubstantiveContradictionInCurrentDraft": true
+  },
+  "remainingConcreteRisks": [
+    {
+      "kind": "performance",
+      "state": "NOT_CERTIFIED",
+      "detail": "Native 306 observation source 7a predates the Own change. Selection Event Timing p95 188–196 ms exceeds 100 ms while the synchronous probe contributes work; first-map bitmap upper bound 3574.9 ms exceeds 2000 ms. Do not transfer certification to aa or attribute all measured excess to the product."
+    },
+    {
+      "kind": "cold-ownership",
+      "state": "NO_TOTAL_LATENCY_GAIN_DEMONSTRATED",
+      "detail": "Handler 27904.94 to 29878.48 ms on different single-read corpora. Removing the second hash pass is supported, total speedup is not. SCIP decoding remains a measured hotspot; a future cache must preserve freshness and avoid strong raw-index retention."
+    },
+    {
+      "kind": "human-evaluation",
+      "state": "0_OF_5_AND_ENVIRONMENT_UNBOUND",
+      "detail": "The eight-image T1/T2 preparation belongs to 705/06ab. It uses a facilitator oracle and establishes neither independent purpose discovery nor completion within 240 seconds. The actual participant environment must still be bound."
+    },
+    {
+      "kind": "unapplied-ui-proposal",
+      "state": "OUTSIDE_THIS_REVIEW",
+      "detail": "The short selection CPU/trace run 47028665980 and local adjacency proposal are separate. No UI change is included in aa. Any later applied product delta needs its own source binding and focused qualification."
+    },
+    {
+      "kind": "final-landing",
+      "state": "PENDING_EXISTING_ACCEPTANCE",
+      "detail": "PR 1836 remains draft and unmerged against dadb. Recheck dev/head when a concrete final landing is considered; clean mergeability and green scoped checks do not grant global acceptance."
+    }
+  ],
+  "linkedEvidence": [
+    "r32-integration-final-review.json",
+    "r32-own-optimization-review.json",
+    "r32-own-module-equivalence.json",
+    "r32-performance-review.json",
+    "r32-ux-preparation-summary.json"
+  ],
+  "auditEvidence": {
+    "metadataFile": "r32-aa-source-binding-api.json",
+    "metadataSHA256": "a5dace832af0ae8859f8faee44cf969b3d4f5fa8112f730744617a8b5c11c5c1",
+    "installedLogHashesVerified": true,
+    "fiveMutationReportHashesVerified": true,
+    "allNewLaneParentsAndSnapshotDeltasVerifiedViaGitHub": true,
+    "allSevenLaneMainAndCleanupJobsLinuxAndSuccess": true,
+    "fourInstalledBlobIdentitiesIndependentlyVerified": true
+  },
+  "localProductExecution": false,
+  "remoteMutationsByReviewer": false,
+  "productOrPolicyFilesChangedByReviewer": false
+}

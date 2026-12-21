@@ -1,0 +1,286 @@
+[
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/419-Atlas-keyboard-review-evidence.json",
+    "variant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "completed": true,
+    "method": "keyboard events after initial deep link",
+    "humanParticipant": false,
+    "traversals": [
+      {
+        "target": "navigate to overview",
+        "direction": "Tab",
+        "tabs": 29
+      },
+      {
+        "target": "navigate to memory",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "select agent jimmy",
+        "direction": "Tab",
+        "tabs": 7
+      },
+      {
+        "target": "select agent backend",
+        "direction": "Tab",
+        "tabs": 43
+      },
+      {
+        "target": "task-memory tab",
+        "direction": "Tab",
+        "tabs": 5
+      },
+      {
+        "target": "task record",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "checkpoint history disclosure",
+        "direction": "Tab",
+        "tabs": 1
+      },
+      {
+        "target": "older checkpoint",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "checkpoint preview",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "prepare selected checkpoint",
+        "direction": "Tab",
+        "tabs": 3
+      },
+      {
+        "target": "prepared source identities",
+        "direction": "Tab",
+        "tabs": 6
+      },
+      {
+        "target": "return to reviewed decision",
+        "direction": "Shift+Tab",
+        "tabs": 6
+      },
+      {
+        "target": "close retained preview",
+        "direction": "Tab",
+        "tabs": 1
+      },
+      {
+        "target": "navigation at 200% CSS magnification",
+        "direction": "Shift+Tab",
+        "tabs": 7
+      },
+      {
+        "target": "memory destination at 200% CSS magnification",
+        "direction": "Tab",
+        "tabs": 3
+      },
+      {
+        "target": "retained checkpoint preview at 200% CSS magnification",
+        "direction": "Tab",
+        "tabs": 7
+      },
+      {
+        "target": "reviewed decision at 200% CSS magnification",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "create-session action at 200% CSS magnification",
+        "direction": "Tab",
+        "tabs": 1
+      }
+    ],
+    "magnifiedCaptures": [
+      {
+        "file": "atlas-v2-keyboard-css-magnification-200-1440-light.png",
+        "sha256": "a30de22ce60603ad8f84833243b16721869aed02089b2c05f66e40cf82cd447d",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "cssZoom": 2,
+        "nativeBrowserZoom": false,
+        "compactNavigation": true,
+        "surface": "reviewed-preparation"
+      }
+    ],
+    "magnifiedGeometry": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "cssZoom": "2",
+        "group": {
+          "x": 626,
+          "y": 295.5625,
+          "width": 660,
+          "height": 558.78125,
+          "top": 295.5625,
+          "right": 1286,
+          "bottom": 854.34375,
+          "left": 626
+        },
+        "action": {
+          "x": 626,
+          "y": 777.75,
+          "width": 660,
+          "height": 76.59375,
+          "top": 777.75,
+          "right": 1286,
+          "bottom": 854.34375,
+          "left": 626
+        },
+        "panelBody": {
+          "x": 554,
+          "y": 394,
+          "width": 804,
+          "height": 502,
+          "top": 394,
+          "right": 1358,
+          "bottom": 896,
+          "left": 554,
+          "scrollTop": 819.5,
+          "clientHeight": 251,
+          "scrollHeight": 1213,
+          "offsetHeight": 251
+        },
+        "visibleGroupHeight": 460.34375,
+        "groupUncovered": true,
+        "actionUncovered": true
+      }
+    ]
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/422-Atlas-keyboard-review-evidence.json",
+    "variant": {
+      "width": 390,
+      "height": 900,
+      "theme": "dark"
+    },
+    "completed": true,
+    "method": "keyboard events after initial deep link",
+    "humanParticipant": false,
+    "traversals": [
+      {
+        "target": "compact navigation",
+        "direction": "Tab",
+        "tabs": 4
+      },
+      {
+        "target": "overview in compact navigation",
+        "direction": "Tab",
+        "tabs": 1
+      },
+      {
+        "target": "section selector",
+        "direction": "Tab",
+        "tabs": 0
+      },
+      {
+        "target": "navigate to overview",
+        "direction": "Tab",
+        "tabs": 1
+      },
+      {
+        "target": "section selector",
+        "direction": "Tab",
+        "tabs": 0
+      },
+      {
+        "target": "navigate to memory",
+        "direction": "Tab",
+        "tabs": 3
+      },
+      {
+        "target": "compact agent selector",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "agent choice before Escape",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "agent selector",
+        "direction": "Tab",
+        "tabs": 0
+      },
+      {
+        "target": "select agent jimmy",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "agent selector",
+        "direction": "Tab",
+        "tabs": 0
+      },
+      {
+        "target": "select agent backend",
+        "direction": "Tab",
+        "tabs": 1
+      },
+      {
+        "target": "task-memory tab",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "task record",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "checkpoint history disclosure",
+        "direction": "Tab",
+        "tabs": 1
+      },
+      {
+        "target": "older checkpoint",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "checkpoint preview",
+        "direction": "Tab",
+        "tabs": 2
+      },
+      {
+        "target": "prepare selected checkpoint",
+        "direction": "Tab",
+        "tabs": 3
+      },
+      {
+        "target": "prepared source identities",
+        "direction": "Tab",
+        "tabs": 6
+      },
+      {
+        "target": "return to reviewed decision",
+        "direction": "Shift+Tab",
+        "tabs": 6
+      },
+      {
+        "target": "close retained preview",
+        "direction": "Tab",
+        "tabs": 1
+      }
+    ],
+    "magnifiedCaptures": [],
+    "magnifiedGeometry": []
+  }
+]

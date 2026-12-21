@@ -1,0 +1,240 @@
+{
+  "profileId": "P01",
+  "profile": {
+    "role": "Analista de operações de negócio",
+    "experience": "Conhece sistemas corporativos, não programa e nunca usou Atlas.",
+    "language": "pt-BR",
+    "primaryDevice": "desktop",
+    "priorities": [
+      "Saber onde começar",
+      "Saber em que informação confiar",
+      "Prever o efeito de cada ação"
+    ],
+    "jargonTolerance": "baixa"
+  },
+  "openedImages": [
+    "G02",
+    "G07",
+    "G09",
+    "G11",
+    "G14",
+    "G16",
+    "G20",
+    "G24",
+    "G28",
+    "G45",
+    "G47",
+    "G50",
+    "G57",
+    "G05",
+    "G08",
+    "G12",
+    "G27",
+    "G42",
+    "G43"
+  ],
+  "firstImpression": "Entendo o Atlas como um catálogo para descobrir como um sistema se organiza, quem responde por cada parte e o que uma alteração pode afetar. Começaria pela busca central ou por “Fazer uma pergunta”, pois consigo formular minha necessidade em português, mas não conheço nomes de código. Os cartões por objetivo ajudam. “Finalidade declarada” e a explicação de que a busca procura textos sugerem que não devo esperar uma conversa ali. Ainda não sei se “Preparar contexto” apenas reúne informações ou altera algo, nem por que o alvo aparece como “atlas”. “Ownership”, “checkpoint”, “MCP” e “Hooks” exigem vocabulário que não tenho. A navegação lateral extensa compete com os caminhos principais. Vejo “Revisão da fonte 22222222”, mas não consigo traduzir isso em atualidade ou confiança.",
+  "tasks": [
+    {
+      "id": "T1",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": "Intenção: usar Fazer uma pergunta em G02/G05 e perguntar qual parte atende às chamadas do Atlas; investigar depois o diretório server em G07/G08. Não houve interação.",
+      "visibleEvidence": [
+        {
+          "imageIds": [
+            "G07",
+            "G08"
+          ],
+          "object": "server",
+          "evidence": "Diretório consumidor do escopo, com um arquivo; o nome e a finalidade desse arquivo não aparecem."
+        },
+        {
+          "imageIds": [
+            "G07",
+            "G08",
+            "G11",
+            "G12"
+          ],
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "evidence": "O detalhe de finalidade informa ausência de autoridade; a afirmação ligada ao arquivo trata de preservar escopo, seleção e leitura, sem demonstrar atendimento às chamadas."
+        },
+        {
+          "imageIds": [
+            "G14"
+          ],
+          "object": "Referência da fonte de atlas-route.ts",
+          "evidence": "Mostra identidade da referência e abertura do arquivo atual, sem trecho visível que demonstre a finalidade procurada."
+        }
+      ],
+      "missingEvidence": [
+        "Resultado da pergunta ou busca",
+        "Nome e função do arquivo em server",
+        "Trecho ou referência que ligue a implementação ao atendimento de chamadas",
+        "Travessia real dos caminhos"
+      ],
+      "reason": "Há objetos candidatos, mas nenhuma implementação com evidência visível da finalidade pedida."
+    },
+    {
+      "id": "T2",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": "Intenção: partir de G16, procurar código desta tela ou voltar a Encontrar a implementação de uma tela em G02/Por tela em G50 e pesquisar Responsabilidades. Não houve interação.",
+      "visibleEvidence": [
+        {
+          "imageIds": [
+            "G16"
+          ],
+          "object": "Documento de responsabilidades",
+          "evidence": "Exibe atlas-route.ts como arquivo de escopo, synthetic-ui-briefing como documento e TERRITORY-CATALOG.json como registro da responsabilidade; nenhum é identificado como montador."
+        },
+        {
+          "imageIds": [
+            "G50"
+          ],
+          "object": "packages/app-shell/src/orchestra/chapter-route.tsx",
+          "evidence": "Registro de capítulos com Atlas e Workflows e descrição de ligação por importação literal; o destino da importação e a tela interna Responsabilidades não estão visíveis."
+        }
+      ],
+      "missingEvidence": [
+        "Resultado da busca por Responsabilidades",
+        "Componente ou função que monta o documento",
+        "Ligação explícita entre G16 e essa implementação",
+        "Destino legível da importação citada em G50"
+      ],
+      "reason": "A amostra demonstra um vínculo geral entre capítulo e registro, mas não identifica o montador do documento de responsabilidades."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P01-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "observation": "A seção Finalidade de atlas-route.ts e o cartão do arquivo mostram A fonte deste fato não registra autoridade, sem explicar a função do arquivo.",
+      "impact": "Uma pessoa que não conhece nomes de código perde a tradução entre necessidade e implementação e pode escolher pelo nome sem evidência.",
+      "recommendation": "Separar finalidade de autoridade; sinalizar finalidade não disponível e oferecer a fonte ou investigação necessária.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P01-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G02",
+        "G16",
+        "G50"
+      ],
+      "observation": "A entrada promete encontrar a implementação de uma tela, mas a amostra de Por tela só mostra Atlas e Workflows; G16 não liga o documento ao seu montador. Zero lacunas na leitura pode parecer cobertura maior que a exibida.",
+      "impact": "T2 não pode ser sustentada; é difícil distinguir o arquivo de escopo do código que produz o documento.",
+      "recommendation": "Exibir em G16 Ver implementação deste documento com componente, arquivo e evidência; delimitar a cobertura contada; fornecer captura do percurso e destino.",
+      "kind": "sample_gap"
+    },
+    {
+      "id": "P01-F03",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G16",
+        "G42",
+        "G43"
+      ],
+      "observation": "O alvo do contexto é atlas enquanto o documento mostra atlas-route.ts como escopo; a preparação apresenta diretório atlas e agente backend em outra área. A inspeção mantém o alvo segundo G07.",
+      "impact": "A pessoa precisa conciliar leitura, seleção e alvo para entender se a próxima ação vale para arquivo, diretório ou agente; não foi observada troca indevida de alvo.",
+      "recommendation": "Mostrar juntos Projeto, Você está lendo, Escopo desta operação e Agente destinatário perto da ação final, explicando divergências.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P01-F04",
+      "severity": "média",
+      "imageIds": [
+        "G02",
+        "G11",
+        "G12",
+        "G16",
+        "G50"
+      ],
+      "observation": "Ownership, checkpoint, Advisory, Governante, T1/T2 e âncora aparecem sem tradução imediata. Estado da fonte e Sem prova registrada têm menor destaque que a afirmação; a explicação das dimensões fica no detalhe.",
+      "impact": "Dificulta decidir se a informação é regra, descrição ou evidência, apesar de a interface explicar que as dimensões são independentes.",
+      "recommendation": "Resumir em português comum regra, atualização e comprovação; explicar siglas e termos na primeira ocorrência, mantendo categorias técnicas no detalhe.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P01-F05",
+      "severity": "média",
+      "imageIds": [
+        "G20",
+        "G24"
+      ],
+      "observation": "O texto anuncia prévia antes do início da sessão, mas os botões dizem Retomar deste checkpoint e Iniciar com memória atual, com ícone de reprodução.",
+      "impact": "Pode parecer que consultar a preparação já inicia trabalho, ou criar expectativa de início imediato. Efeito real não observado.",
+      "recommendation": "Se a próxima etapa for revisão, nomeá-la como Revisar retomada deste ponto ou Revisar início com memória atual; reservar Iniciar à confirmação efetiva.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P01-F06",
+      "severity": "média",
+      "imageIds": [
+        "G42",
+        "G45",
+        "G57"
+      ],
+      "observation": "Na área do botão de gravação, não há resumo completo de projeto e quantidade de arquivos novos/substituídos; G42 mostra um arquivo a substituir, e G57 esclarece que descarte não desfaz gravação.",
+      "impact": "A confirmação depende da memória de itens em outra parte do painel, com risco de interpretação incompleta do alcance da substituição.",
+      "recommendation": "Resumir projeto, escopo e quantidades de arquivos novos/substituídos junto ao botão, com acesso à lista e diferenças; manter a explicação do descarte.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P01-F07",
+      "severity": "média",
+      "imageIds": [
+        "G47"
+      ],
+      "observation": "Após A operação não foi confirmada, Motivo registrado fica recolhido, enquanto Criar sessão com contexto permanece destacado sem correção necessária visível.",
+      "impact": "Não fica claro se a pessoa deve corrigir, aguardar, consultar ou repetir; não foi testada duplicação nem autorização.",
+      "recommendation": "Expor razão resumida e próximo passo junto ao aviso; explicar o que será reavaliado quando a repetição for permitida.",
+      "kind": "observed_issue"
+    }
+  ],
+  "ratings": {
+    "orientation": {
+      "score": 4,
+      "rationale": "Entrada por objetivos clara; seleção, escopo e alvo exigem interpretação."
+    },
+    "findability": {
+      "score": 2,
+      "rationale": "Rotas plausíveis, mas a amostra não sustenta localizar as implementações de T1/T2; nota limitada à evidência."
+    },
+    "actionClarity": {
+      "score": 3,
+      "rationale": "Boa explicação de gravação, descarte e comprovantes; dúvidas em retomada e recuperação."
+    },
+    "hierarchyAndFinish": {
+      "score": 4,
+      "rationale": "Consistência visual e organização; camadas e painel lateral disputam atenção."
+    },
+    "readability": {
+      "score": 4,
+      "rationale": "Títulos e corpo legíveis; caminhos e metadados pequenos exigem esforço."
+    }
+  },
+  "priorities": [
+    "Exibir finalidade e evidência que permitam encontrar a implementação pela necessidade, incluindo o elo entre Responsabilidades e seu montador.",
+    "Reunir projeto, objeto em leitura, escopo da operação e agente destinatário na revisão e na confirmação.",
+    "Usar linguagem cotidiana para confiança, revisão da retomada e recuperação após operação não confirmada."
+  ],
+  "verdict": "Entrada compreensível e explicações valiosas sobre prova, comprovantes, gravação e descarte tornam a exploração acompanhada promissora. A autonomia deste perfil para T1 e T2 não está demonstrada na amostra; falta ligar as necessidades a implementações verificáveis e reduzir a dependência de termos técnicos e identidades dispersas.",
+  "limitations": [
+    "Inspeção estática de capturas em cenários controlados",
+    "Sem interação ao vivo",
+    "Sem participante humano",
+    "Sem medição do prazo de 240 segundos",
+    "Sem leitura de código, testes, logs, rede, outros relatórios ou histórico",
+    "Sem aceite do responsável",
+    "Lacunas não equivalem a defeitos funcionais comprovados"
+  ],
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false
+}

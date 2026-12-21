@@ -1,0 +1,21 @@
+{
+  "logs": [
+    {
+      "file": "test-job.log",
+      "bytes": 114839,
+      "sha256": "2e88189ecf2772b938ccdeab13310fbdc1f7dea4abf765e02757e738d478ee98"
+    },
+    {
+      "file": "cleanup-job.log",
+      "bytes": 2298,
+      "sha256": "ad5ee365af8edcf3c1e316083e7abe7cd214b4cdfed7f68349eca2184abca897"
+    }
+  ],
+  "checkoutShaObserved": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+  "runTestsStep": "success",
+  "evidenceUploadStep": "success",
+  "cleanupStep": "success",
+  "omniNonceRecorded": true,
+  "omniPositiveControlVerdictLines": [],
+  "note": "The Playwright run emitted no separate Omni positive-control verdict; this UI receipt reports the completed Actions and Playwright results."
+}

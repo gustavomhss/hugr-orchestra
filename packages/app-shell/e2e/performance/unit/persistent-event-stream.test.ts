@@ -10,9 +10,11 @@ test("benchmark SSE keeps a real HTTP body open across heartbeats and closes eve
     })
     expect(preflight.status).toBe(204)
     expect(preflight.headers.get("access-control-allow-origin")).toBe("http://127.0.0.1:3000")
+    expect(preflight.headers.has("access-control-allow-credentials")).toBe(false)
     expect(stream.snapshot().connections).toBe(0)
     const response = await fetch(`${stream.origin}/api/event`, { signal: abort.signal })
     expect(response.status).toBe(200)
+    expect(response.headers.has("access-control-allow-origin")).toBe(false)
     expect(response.headers.get("content-type")).toBe("text/event-stream")
     if (!response.body) throw new Error("SSE response has no body")
     const reader = response.body.getReader()
@@ -30,6 +32,23 @@ test("benchmark SSE keeps a real HTTP body open across heartbeats and closes eve
   }
   expect(stream.snapshot()).toMatchObject({ closed: true, active: 0, sockets: 0, heartbeats: 0, listening: false })
   await stream.close()
+})
+
+test("benchmark SSE rejects unrelated browser origins before opening a stream", async () => {
+  const stream = await createPersistentEventStream()
+  try {
+    for (const origin of ["null", "https://example.invalid", "http://localhost.example.invalid:3000"]) {
+      for (const method of ["OPTIONS", "GET"]) {
+        const response = await fetch(stream.origin + "/api/event", { method, headers: { origin } })
+        expect(response.status).toBe(403)
+        expect(response.headers.has("access-control-allow-origin")).toBe(false)
+        expect(response.headers.has("access-control-allow-credentials")).toBe(false)
+      }
+    }
+    expect(stream.snapshot().connections).toBe(0)
+  } finally {
+    await stream.close()
+  }
 })
 
 test("benchmark SSE detects duplicate connections instead of silently accepting a reconnect storm", async () => {

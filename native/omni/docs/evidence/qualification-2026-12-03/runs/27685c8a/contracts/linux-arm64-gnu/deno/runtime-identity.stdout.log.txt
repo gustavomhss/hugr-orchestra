@@ -1,0 +1,1 @@
+{"name":"deno","os":"linux","cpu":"arm64","version":"2.9.6","execPath":"/home/runner/work/_temp/omni-ci-runtimes.0BRfHA/node_modules/deno/deno"}

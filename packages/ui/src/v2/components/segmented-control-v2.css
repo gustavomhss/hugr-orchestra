@@ -24,7 +24,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 clamp(4px, 1.5vw, 12px);
   flex: 1 1 0;
   min-width: 0;
   height: 28px;
@@ -37,7 +37,7 @@
   font-style: normal;
   font-weight: 440;
   font-size: 13px;
-  line-height: 100%;
+  line-height: 1.35;
   letter-spacing: -0.04px;
   font-variant-numeric: tabular-nums;
   font-variation-settings: "slnt" 0;
@@ -48,15 +48,20 @@
     box-shadow 0.12s ease;
 }
 
-[data-slot="segmented-control-v2-item"]:where(:disabled) {
+[data-slot="segmented-control-v2-item"]:where(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
   opacity: 0.45;
 }
 
 [data-slot="segmented-control-v2-item"]:where(:focus-visible) {
   outline: 2px solid var(--v2-border-border-focus);
-  outline-offset: 1px;
+  outline-offset: -2px;
   z-index: 2;
+}
+
+[data-slot="segmented-control-v2-item"]:where(:hover:not(:disabled, [aria-disabled="true"], [data-pressed])) {
+  background-color: var(--v2-overlay-simple-overlay-hover);
+  color: var(--v2-text-text-base);
 }
 
 [data-slot="segmented-control-v2-item"]:where([data-pressed]) {
@@ -66,15 +71,48 @@
   z-index: 1;
 }
 
+[data-slot="segmented-control-v2-item"]:where(:active:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--v2-overlay-simple-overlay-pressed), var(--v2-overlay-simple-overlay-pressed));
+}
+
 [data-slot="segmented-control-v2-item-label"] {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  display: block;
+  text-align: center;
   padding: 0;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+[data-slot="segmented-control-v2-item"][data-pressed] [data-slot="segmented-control-v2-item-label"] {
+  font-weight: 530;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="segmented-control-v2-item"] {
+    transition: none;
+  }
+}
+
+[data-slot="segmented-control-v2"] {
+  height: auto;
+  min-block-size: 28px;
+  align-items: stretch;
+}
+[data-slot="segmented-control-v2-item"] {
+  height: auto;
+  min-block-size: 28px;
+  padding-block: 3px;
+}
+[data-slot="segmented-control-v2-item-label"] {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  [data-slot="segmented-control-v2-item"] {
+    min-block-size: 36px;
+  }
 }

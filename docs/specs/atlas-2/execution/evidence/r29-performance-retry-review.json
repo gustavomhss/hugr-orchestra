@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r29-performance-retry-review",
+  "checkpoint": "R29",
+  "qualification": "INCOMPLETE_NOT_CERTIFIED",
+  "run": {
+    "id": 46967616971,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46967616971",
+    "status": "completed",
+    "conclusion": "failure",
+    "source": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "snapshot": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb",
+    "snapshotTree": "aaa61154282883ebac562e074ac5471a2dc74930",
+    "branch": "ci-run-linux-mx6ln3r6-528b4d1",
+    "retryOfRun": 46965271682,
+    "sameSnapshotAsPriorAttempt": true,
+    "protocolChanged": false,
+    "corpusChangedForRetry": false,
+    "mappingLimit": "Raw receipts attest the CI snapshot. Its relationship to the source revision is the previously established test-ci snapshot mapping."
+  },
+  "artifact": {
+    "id": 15652937918,
+    "originalZip": {
+      "bytes": 7569378,
+      "sha256": "d284a4d8ef9f995736b5174e317a72851051c007b8ae5503e8a3626132ec1242",
+      "members": 48
+    },
+    "preservation": {
+      "state": "PRESERVED_IN_THIS_COMMIT",
+      "format": "lossless xz of original ZIP",
+      "bytes": 2889468,
+      "sha256": "94e4234d09c2a26e31de94dbbde675f58921db030bf6529cd4dd33564bbed13b",
+      "gitBlob": "ed47e2974643553d8a93ad356243f4cb7a0402d1",
+      "decompressesToOriginalZip": true,
+      "path": "docs/specs/atlas-2/execution/evidence/r29-performance-retry.zip.xz"
+    }
+  },
+  "protocol": {
+    "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+    "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+    "matchesFixedSourceBytes": true,
+    "runnerSelectionSha256": "05f33bb2aa55f0b809e7931b5f31e71c844e4093a5c39d671cb181946ee8e9dc",
+    "runnerSelectionDigestMatches": true,
+    "budgetsP95Ms": {
+      "indexedFirstUsefulMap": 2000,
+      "cachedScope": 500,
+      "localSelection": 100
+    }
+  },
+  "runner": {
+    "platform": "linux",
+    "architecture": "x64",
+    "renderer": "current",
+    "bundle": "production",
+    "workers": 1,
+    "retries": 0,
+    "selectionRepeatEach": 3,
+    "runtimeRepeatEach": 3,
+    "maxFailures": 1,
+    "stats": {
+      "startTime": "2026-12-02T20:51:15.116Z",
+      "duration": 462823.119,
+      "expected": 0,
+      "skipped": 2,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "errors": [
+      {
+        "message": "Testing stopped early after 1 maximum allowed failures."
+      }
+    ]
+  },
+  "collection": {
+    "state": "blocked-or-partial",
+    "planned": 306,
+    "attempted": 3,
+    "observed": 2,
+    "failed": 1,
+    "notAttempted": 303,
+    "attemptedRepeatIndices": [
+      0
+    ],
+    "notRunRepeatIndices": [
+      1,
+      2
+    ],
+    "qualifiedP95Ms": null,
+    "sourcePerformanceGains": "NOT_ESTABLISHED",
+    "byOperationAcrossPlannedRepeats": {
+      "indexedFirstUsefulMap": {
+        "planned": 102,
+        "attempted": 3,
+        "observed": 2,
+        "failed": 1,
+        "notAttempted": 99
+      },
+      "cachedScope": {
+        "planned": 102,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 102
+      },
+      "localSelection": {
+        "planned": 102,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 102
+      }
+    },
+    "observations": [
+      {
+        "operation": "indexedFirstUsefulMap",
+        "index": 0,
+        "expected": {
+          "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+          "selection": null
+        },
+        "timeOrigin": 1796245104121.7,
+        "domReadyObservationMs": 10022.600000000093,
+        "usefulBitmapReceiptMs": 10178.300000000047
+      },
+      {
+        "operation": "indexedFirstUsefulMap",
+        "index": 1,
+        "expected": {
+          "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+          "selection": null
+        },
+        "timeOrigin": 1796245114643.3,
+        "domReadyObservationMs": 8745.29999999993,
+        "usefulBitmapReceiptMs": 8884.899999999907
+      }
+    ],
+    "failedSample": {
+      "operation": "indexedFirstUsefulMap",
+      "index": 2,
+      "failure": "The Atlas v2 workspace element was not found before the first 10000 ms manifest assertion expired.",
+      "locator": ".atw-workspace[data-atlas-experience=\"2\"]",
+      "assertionTimeoutMs": 10000,
+      "timingOrBitmapFabricated": false
+    },
+    "partialAndFinalSamplesSummaryErrorRequestsMatch": true,
+    "observedPageHttpErrors": [],
+    "qualificationLimit": "Two retained bitmap bounds do not establish a qualified p95, a budget result, a speedup or a regression against the complete R28 benchmark. No outlier or failed sample was replaced."
+  },
+  "native": {
+    "state": "completed",
+    "binding": {
+      "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "revision": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb",
+      "tree": "aaa61154282883ebac562e074ac5471a2dc74930"
+    },
+    "runtime": {
+      "bun": "1.3.14",
+      "node": "24.3.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "ready": {
+      "origin": "http://127.0.0.1:40371",
+      "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+      "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e",
+      "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+      "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+      "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+      "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "catalogObjects": 21211,
+      "catalogEdges": 69744,
+      "indexedDocuments": 8741
+    },
+    "indexPlan": {
+      "lang": "ts",
+      "tool": "scip-typescript",
+      "args": [
+        "index",
+        "--output",
+        ".atlas/index.scip"
+      ],
+      "version": "0.4.0"
+    },
+    "indexing": {
+      "state": "ok",
+      "ran": true,
+      "tool": "scip-typescript",
+      "exitCode": 0,
+      "documents": 8741,
+      "message": null
+    },
+    "indexArtifact": {
+      "path": ".atlas/index.scip",
+      "sha256": "8a539744fc98968439970ac1ae0e2ae5ed64e8e7c26030c168139d779075e7be",
+      "bytes": 424515783
+    },
+    "trackedFiles": 17654,
+    "embeddedFinalReceiptMatchesSeparateFile": true,
+    "preparationContinuity": {
+      "stateBeforeSampling": "ready",
+      "sha256": "7adcea3f367c7238de670c02228084d7f23787312fc37a4bba19bc7472b035ce",
+      "matchesCorpusAuditLogDigest": true,
+      "fieldsChangedByCompletion": [
+        "cleanup",
+        "httpRequests",
+        "state"
+      ]
+    },
+    "cleanup": {
+      "review": "CONFIRMED_FOR_REPEAT_0",
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true,
+      "originalTrackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalTrackedDiffWasEmpty": true,
+      "finalProgressPhase": "cleanup-complete",
+      "finalProgressState": "completed",
+      "exitLastProgressMatchesNativeLog": true
+    },
+    "processExit": {
+      "revision": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb",
+      "repeatEachIndex": 0,
+      "at": "2026-12-02T20:58:56.608Z",
+      "code": 0,
+      "signal": null,
+      "stdioCutoff": false,
+      "configuredDeadlineMs": 1500000,
+      "configuredDeadlineSignal": "SIGKILL",
+      "deadlineReceiptPresent": false,
+      "interpretation": "SIGKILL is the configured deadline action recorded by the fixture, not the observed exit signal. Actual exit was code 0 with signal null; cleanup is established by the separate completed native receipt and preservation checks."
+    },
+    "http": {
+      "completedEntries": 140,
+      "statusCounts": {
+        "200": 139,
+        "499": 1
+      },
+      "snapshotResponses200": 4,
+      "snapshotResponseScope": "One preparation snapshot and three browser navigation snapshots.",
+      "lastEntry": {
+        "method": "GET",
+        "path": "/api/vcs",
+        "status": 499
+      },
+      "last499Interpretation": "The final native GET /api/vcs 499 is absent from the closed performance observation window. Its timing/cause is not established here and it is not assigned as the failed-map cause."
+    },
+    "readLimits": {
+      "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e",
+      "codeRevision": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb",
+      "indexState": "available",
+      "indexSourceRevision": null,
+      "knowledgeProjectionState": "missing",
+      "consistency": {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-source-revision-unavailable",
+          "own-snapshot-missing",
+          "missing:.atlas/policy.json",
+          "missing:.atlas/projection.json",
+          "missing:.atlas/staging.json",
+          "missing:OWN-SNAPSHOT.json",
+          "missing:TERRITORY-CATALOG.json"
+        ]
+      },
+      "C05": "NOT_VERIFIABLE"
+    }
+  },
+  "trace": {
+    "member": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+    "snapshotRequests": [
+      {
+        "sampleIndex": 0,
+        "networkMember": "0-trace.network",
+        "traceMember": "0-trace.trace",
+        "navigationStartMonotonicMs": 429602.859,
+        "navigationCommitMonotonicMs": 429649.476,
+        "workspaceAssertionStartMonotonicMs": 429678.784,
+        "workspaceAssertionEndMonotonicMs": 439401.725,
+        "snapshotRequestMonotonicMs": 430460.967,
+        "snapshotWaitForHeadersMs": 7776.005,
+        "snapshotReceiveMs": 95.393,
+        "snapshotStatus": 200,
+        "snapshotBodyBytes": 21223206,
+        "snapshotContentLengthBytes": 21223206,
+        "workspaceAssertionFailed": false,
+        "consoleEvents": 0,
+        "pageErrorEvents": 0
+      },
+      {
+        "sampleIndex": 1,
+        "networkMember": "1-trace.network",
+        "traceMember": "1-trace.trace",
+        "navigationStartMonotonicMs": 440125.341,
+        "navigationCommitMonotonicMs": 440157.482,
+        "workspaceAssertionStartMonotonicMs": 440161.884,
+        "workspaceAssertionEndMonotonicMs": 448514.807,
+        "snapshotRequestMonotonicMs": 440912.545,
+        "snapshotWaitForHeadersMs": 6119.268,
+        "snapshotReceiveMs": 73.819,
+        "snapshotStatus": 200,
+        "snapshotBodyBytes": 21223206,
+        "snapshotContentLengthBytes": 21223206,
+        "workspaceAssertionFailed": false,
+        "consoleEvents": 0,
+        "pageErrorEvents": 0
+      },
+      {
+        "sampleIndex": 2,
+        "networkMember": "2-trace.network",
+        "traceMember": "2-trace.trace",
+        "navigationStartMonotonicMs": 449490.326,
+        "navigationCommitMonotonicMs": 449523.233,
+        "workspaceAssertionStartMonotonicMs": 449530.316,
+        "workspaceAssertionEndMonotonicMs": 459530.333,
+        "snapshotRequestMonotonicMs": 450437.214,
+        "snapshotWaitForHeadersMs": 8874.87,
+        "snapshotReceiveMs": -1,
+        "snapshotStatus": 200,
+        "snapshotBodyBytes": -1,
+        "snapshotContentLengthBytes": 21223206,
+        "workspaceAssertionFailed": true,
+        "consoleEvents": 0,
+        "pageErrorEvents": 0,
+        "snapshotHeadersEstimatedMonotonicMs": 459312.084,
+        "estimatedHeadersHeadroomToAssertionEndMs": 218.249,
+        "reviewResponseStatus": -1,
+        "reviewReceiveMs": -1,
+        "incompleteValueMeaning": "HAR -1 means unavailable/uncompleted timing or body evidence; status 200 alone does not prove body delivery or model publication."
+      }
+    ],
+    "headerHeadroomMethod": "Approximate position from HAR request _monotonicTime plus wait; the third assertion ends about 218.249 ms later. This is a trace-derived diagnostic, not a new benchmark metric.",
+    "thirdFrameSnapshot": {
+      "member": "2-trace.trace",
+      "snapshotName": "after@call@111",
+      "timestampMonotonicMs": 459537.937,
+      "visibleStatus": "Carregando o Atlas",
+      "workspacePresent": false
+    },
+    "interpretation": "The first two snapshot requests spend seconds awaiting response headers. At the third assertion deadline, the trace has no completed snapshot body and no completed review response. The controller awaits snapshot and review together before publishing the model, which is consistent with the captured loading screen.",
+    "limits": [
+      "HTTP 200 in the native receipt proves a server response, not completed delivery, JSON/model ingestion or workspace readiness in the browser.",
+      "No pageerror or console error was recorded in these trace contexts or the collection window.",
+      "The trace does not identify the server-side breakdown among fresh native read, cache eligibility, serialization, GC, scheduling or transport, and it does not establish an OOM or a UI-patch regression."
+    ]
+  },
+  "images": [
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 315268,
+      "sha256": "be0d2d264f41e8e2253845db47d712b9738a4ad7ee3cca5223e3c5ba3fa13557",
+      "rgbaSha256": "4b9bbf9f50e9067b32566677934ca9c4d0799a061ffbee7ee7abdb19b4eec49c",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "sampleIndex": 0,
+      "measurementBitmap": true,
+      "visualReview": {
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "result": "USEFUL_MAP_VISIBLE",
+        "findings": [
+          "Legible Atlas v2 map for hugr-orchestra, scope packages/app-shell/src/orchestra/chapters/atlas, displayed revision 528b4d1d0a3b.",
+          "Partial coverage; 133 relations, 5 consumers, 11 dependencies and 19 objects; no selected inspector."
+        ],
+        "qualification": "CAPTURE_REVIEW_ONLY_NOT_BUDGET_CERTIFICATION"
+      }
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-001.png",
+      "bytes": 315267,
+      "sha256": "70333c150ee06d0f7736618f47535de3b859df2ae804dace6ab2b2b9dfd6ff1d",
+      "rgbaSha256": "271b21be23aba7dd8ea84960f095fd4d1522cf0ae47a011f49f0e380f42fb99e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "sampleIndex": 1,
+      "measurementBitmap": true,
+      "visualReview": {
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "result": "USEFUL_MAP_VISIBLE",
+        "findings": [
+          "Legible Atlas v2 map for hugr-orchestra, scope packages/app-shell/src/orchestra/chapters/atlas, displayed revision 528b4d1d0a3b.",
+          "Partial coverage; 133 relations, 5 consumers, 11 dependencies and 19 objects; no selected inspector."
+        ],
+        "qualification": "CAPTURE_REVIEW_ONLY_NOT_BUDGET_CERTIFICATION"
+      }
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/test-failed-3.png",
+      "bytes": 197188,
+      "sha256": "8716685870629a0da9d7395224d9155fe927edb8b646dee33def2ae42f175555",
+      "rgbaSha256": "48d7090a5fa6926a87d00421a096506810715065a3d2ae523cef034e8566f7fb",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "sampleIndex": 2,
+      "measurementBitmap": false,
+      "visualReview": {
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "result": "LOADING_STATE_NO_WORKSPACE",
+        "findings": [
+          "Application shell and tabs are visible; the body shows Carregando o Atlas with a loading indicator.",
+          "No scope heading, map, inspector or explicit error is visible."
+        ],
+        "qualification": "CAPTURE_REVIEW_ONLY_NOT_BUDGET_CERTIFICATION"
+      }
+    }
+  ],
+  "responseCacheAssessment": {
+    "sourceFile": "packages/server/src/atlas-snapshot-response.ts",
+    "sourceRevision": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "limits": {
+      "maxResponseBytes": 67108864,
+      "maxInputLogicalWeight": 134217728,
+      "maxInputMembers": 2000000,
+      "maxInputDepth": 128,
+      "separateNodeOrEdgeCap": false
+    },
+    "observedResponseContentLengthBytes": 21223206,
+    "responseByteLimitExcludedThisPayload": false,
+    "inputAdmission": "NOT_ESTABLISHED_FROM_RETAINED_ARTIFACTS",
+    "liveCacheHits": "UNKNOWN",
+    "limit": "The counts and encoded response length do not prove native-input logical weight/member/depth limits, prototypes, identity eligibility or equality. The full native input is not retained here. No visible node/edge/response-byte ceiling forces exclusion, and static handler lifetime or earlier private-factory diagnostics do not prove live cache hits."
+  },
+  "acceptance": {
+    "performance": "INCOMPLETE_NOT_CERTIFIED",
+    "qualifiedP95Ms": null,
+    "sourcePerformanceGains": "NOT_ESTABLISHED",
+    "nativeCleanup": "CONFIRMED_FOR_REPEAT_0",
+    "visualCaptureReview": "COMPLETED_FOR_TWO_MAPS_AND_FAILURE_LOADING_STATE",
+    "C05": "NOT_VERIFIABLE",
+    "humanSessionsCompleted": 0,
+    "humanAcceptance": "NOT_GRANTED",
+    "globalAcceptance": "NOT_GRANTED",
+    "newAcceptanceGate": false
+  },
+  "nextDiagnosticTarget": "Diagnose the live native HTTP snapshot/review read latency and actual cache admission/hits before choosing another full collection; the existing corpus, protocol and acceptance criteria remain unchanged.",
+  "evidenceFiles": [
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "bytes": 80174,
+      "sha256": "59c2d3053b1a45d829974348ba3ecffb8fc08b180eb6409925401250306d238d"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "bytes": 50331,
+      "sha256": "f808efdfa375b3fa334f68853e351ecfe449afe604a767d45b18c9396e784f9e"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 27396,
+      "sha256": "edd44bc6984522bfe851ea2781f119be6ca2329f142a7daad256729528bba29d"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "bytes": 14155,
+      "sha256": "7adcea3f367c7238de670c02228084d7f23787312fc37a4bba19bc7472b035ce"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 784,
+      "sha256": "08620c2030aa4019d1f08daf88ade69f7326e67520aa04773cb5aa9651bfd07e"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native.log",
+      "bytes": 8691,
+      "sha256": "faac29b59133d67d30ef5c44a0fca737fb44d05c20349ddf38c04b67c69b9b15"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/error-context.md",
+      "bytes": 8250,
+      "sha256": "22815c5e25570eada625cb0ec57897beec1c5b59d0a7e720285f90ce192b9dee"
+    },
+    {
+      "zipMember": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+      "bytes": 2311629,
+      "sha256": "95a05603d49d1b566844c9a8c733873534cb2004a690007041e98ae00b005005"
+    },
+    {
+      "zipMember": "test-ci-evidence/request.json",
+      "bytes": 370,
+      "sha256": "ad3d99bd22e8d37651641c5735232f209b4f08a851cfcfb082ead2f2542c8af3"
+    },
+    {
+      "zipMember": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 106,
+      "sha256": "1621e3f859bc3e919e4a012b46357240fa37582ee73b85f03057fe17523e4be1"
+    },
+    {
+      "zipMember": "test-ci-evidence/playwright-selection.json",
+      "bytes": 4249,
+      "sha256": "05f33bb2aa55f0b809e7931b5f31e71c844e4093a5c39d671cb181946ee8e9dc"
+    },
+    {
+      "zipMember": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 44794,
+      "sha256": "9660a68694a644298d70fe8f9c5f4904dde1b6a6674963e25e51591773ad31a8"
+    }
+  ],
+  "reviewExecution": "Offline read-only archive/receipt/trace review and persistence of previously completed full-resolution visual findings. The review file is the only new file written by its reviewer; no repository test, typecheck, build, generator or product execution ran locally."
+}

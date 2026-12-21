@@ -1,0 +1,1261 @@
+{
+  "profileId": "P02",
+  "agent": "/root/atlas_profile_developer",
+  "reviewMode": "informed_static_followup",
+  "reviewRound": "C6",
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "sourceTree": "5becbddbed0fcb0fc1527e2fbf898f375cd2e4f6",
+  "profile": "Desenvolvedor pleno recém-chegado, sabe Git e ler código, nunca usou Atlas e não conhece esta base; português, desktop, busca por finalidade e verificação de fontes com contexto preservado.",
+  "openedImageIds": [
+    "R02",
+    "R07",
+    "R08",
+    "R09",
+    "R13",
+    "R84",
+    "R42",
+    "R45",
+    "R88",
+    "R89",
+    "R90",
+    "R16",
+    "R68",
+    "R76",
+    "R85",
+    "R86",
+    "R87",
+    "R60",
+    "R61",
+    "R62",
+    "R63",
+    "R59",
+    "R46",
+    "R57",
+    "R47",
+    "R72",
+    "R20",
+    "R24",
+    "R25",
+    "R70",
+    "R71",
+    "R06",
+    "R58"
+  ],
+  "findings": [
+    {
+      "id": "P02-F01",
+      "title": "Finalidade separada da autoridade",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R06",
+        "R07",
+        "R08",
+        "R13",
+        "R84"
+      ],
+      "receiptRefs": [
+        "NATIVE-RECEIPT#purpose",
+        "NATIVE-CORPUS#findabilityCorpusObservation"
+      ],
+      "observedChange": "R07/R08 exibem “Finalidade não registrada” para atlas-route.ts, enquanto atlas.tsx conserva uma finalidade funcional. O detalhe explica que esta leitura não retornou uma declaração. R13 mantém o aviso sobre autoridade no fato; R06 oferece “Investigar na fonte”. R84 repete a ausência explícita no corpus nativo, com caminhos distinguindo vários arquivos atlas.ts. O recibo nativo informa zero declarações de finalidade para o caso examinado, sem inventar fatos.",
+      "changeSinceC3": "A correção observada em C3 permanece na fonte C6 e nas novas capturas; não houve regressão observada.",
+      "residual": "Nenhum resíduo confirmado do aviso de autoridade usado como finalidade. A finalidade funcional continua ausente onde a fonte não a declara; isso é apresentado como ausência.",
+      "sampleLimit": "O estado nativo e seu percurso foram fornecidos. A indicação de um candidato, os caminhos e a ação de fonte não comprovam descoberta independente por finalidade ou sucesso de T1. A origem do problema inicial não é deduzida apenas da aparência do PNG.",
+      "recommendation": "Preservar a distinção entre finalidade funcional, ausência de declaração e autoridade do fato.",
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "requiredStates": [
+        "V02"
+      ],
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G47"
+      ],
+      "originalSeverity": "alta",
+      "originalObservation": "O campo “Finalidade” de atlas-route.ts e a descrição de seu cartão exibem “A fonte deste fato não registra autoridade.” Essa frase descreve a autoridade de um fato, sem informar a função do arquivo.",
+      "previousStatus": "RESOLVED_IN_SAMPLE"
+    },
+    {
+      "id": "P02-F02",
+      "title": "Código específico da seção e montador",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R16",
+        "R68",
+        "R76",
+        "R85",
+        "R86",
+        "R87"
+      ],
+      "receiptRefs": [
+        "UI-SECTION#journeys",
+        "NATIVE-RECEIPT#sectionImplementation",
+        "NATIVE-SOURCE-INTEGRITY"
+      ],
+      "observedChange": "R16/R68 oferecem “Código desta seção” e distinguem atlas-route.ts em leitura do alvo atlas. R85 identifica AtlasOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx, com ação explícita de inspecionar a fonte. R86 abre “Importações e usos observados”; R87 mostra o arquivo real e a declaração da função. O recibo documenta chapter-route.tsx → atlas.tsx → v2/workspace.tsx → v2/workspace-content.tsx → v2/ownership-document.tsx, além do adaptador v2/model.ts. R76 informa quando o vínculo não foi estabelecido, evitando inferência só pelo nome.",
+      "changeSinceC3": "A lacuna técnica suprida em C3 permanece suprida com novos bytes C6. Nesta rodada, os seis arquivos capturados corresponderam também às seis cópias independentes locais indicadas pelo recibo.",
+      "residual": "Não permanece a antiga ausência de componente específico e fonte de suporte na amostra fornecida. A cadeia completa não cabe no recorte de R86; sua comprovação usa também o recibo e a conferência de hashes.",
+      "sampleLimit": "As relações são observações dos arquivos atuais da árvore de trabalho do projeto selecionado. Não atestam revisão histórica, bundle em execução ou cadeia de backend. A comparação dos dois arquivos recuperados do snapshot usa cópias locais cuja origem é atestada pelo recibo; não fiz nova consulta remota. Não foi medida a descoberta individual de T2.",
+      "recommendation": "Manter separados objeto analisado, componente da seção e adaptador, com seus limites de origem e revisão.",
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "requiredStates": [
+        "V03"
+      ],
+      "originalKind": "sample_gap",
+      "originalImageIds": [
+        "G16",
+        "G50",
+        "G52"
+      ],
+      "originalSeverity": "alta",
+      "originalObservation": "G16 apresenta o arquivo cuja responsabilidade é lida; G50 apresenta a ligação declarada ao capítulo Atlas; G52 referencia o componente amplo atlas.tsx. Nenhum recorte mostra a cadeia da subtela Responsabilidades até o montador do documento.",
+      "previousStatus": "RESOLVED_IN_SAMPLE"
+    },
+    {
+      "id": "P02-F03",
+      "title": "Comparação no mapa e na lista",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R07",
+        "R08",
+        "R09",
+        "R58",
+        "R59",
+        "R68"
+      ],
+      "receiptRefs": [
+        "UI-RELATION-GEOMETRY",
+        "UI-MAP",
+        "UI-PRIORITY#firstReadings",
+        "UI-FIRST-RULE",
+        "UI-RECEIPT"
+      ],
+      "observedChange": "R08/R58 mostram v2, atlas-route.ts e atlas.tsx em linhas comparáveis, com nome, finalidade ou ausência e tipo; o detalhe fica ao lado. R58 preserva a distinção entre seleção atlas-route.ts e alvo atlas.tsx. R59 conserva nomes na largura estreita. Em R09, server e atlas.tsx têm seus títulos completos; os dois objetos anteriores ficam inteiramente acima da janela, com “2 objetos acima”, sem os fragmentos anônimos vistos em C3. O inspetor identifica atlas.tsx → atlas-route.ts e a direção da relação. R68 mostra a primeira regra substantiva antes do fim do quadro inicial.",
+      "changeSinceC3": "O resíduo confirmado de C3 em R09 foi corrigido: os dois cartões sem parte superior deixaram de aparecer como fragmentos sem nome. relation-name-geometry.json mede esse estado real após ativação da relação, antes da captura e sem rolagem corretiva, com zero cartões visíveis sem título em 1440 e 1024 nos dois temas. A primeira regra de R68 foi medida em y=753.8125 até 829.375, scrollTop=0 e adjustedByCapture=false.",
+      "residual": "Nenhum resíduo do recorte anônimo foi confirmado em R09 C6. O mapa ainda usa uma janela interna e controles de continuidade; não se exige que todos os nós caibam simultaneamente. Os dois endpoints continuam identificados no inspetor.",
+      "sampleLimit": "Observei visualmente o R09 de 1440; os demais tamanhos/temas vêm dos registros geométricos, sem alegar ter aberto suas imagens. map-geometry.json descreve observações nativas distintas com contained=false e não substitui o registro específico de R09. Selecionar a relação limpa object intencionalmente; os registros conservam scope, target e impact. Não operei teclado nem rolagem.",
+      "recommendation": "Preservar títulos identificáveis no estado real de relação, a lista compacta e os controles explícitos para objetos fora da janela.",
+      "primaryChangeId": "M06",
+      "relatedChangeIds": [
+        "M10"
+      ],
+      "closureCriteriaRefs": [
+        "M06-C1",
+        "M06-C2",
+        "M06-C3",
+        "M06-C4",
+        "M10-C1",
+        "M10-C2",
+        "M10-C3",
+        "M10-C4"
+      ],
+      "requiredStates": [
+        "V08",
+        "V13"
+      ],
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "originalSeverity": "média",
+      "originalObservation": "No estado “Lista” de G08, o objeto selecionado ocupa grande parte da área, com vizinhos recortados e indicações “1 objeto acima” e “Mais 1 objeto abaixo”. Em G09, dois cartões aparecem sem sua parte superior, escondendo seus nomes. Cabeçalhos e navegações deixam a comparação concentrada em uma área interna pequena.",
+      "previousStatus": "PARTIALLY_RESOLVED"
+    },
+    {
+      "id": "P02-F04",
+      "title": "Código antes dos metadados",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R60",
+        "R61",
+        "R62",
+        "R63",
+        "R87"
+      ],
+      "receiptRefs": [
+        "UI-PRIORITY#firstReadings",
+        "UI-SOURCE-DESKTOP#firstReadings",
+        "NATIVE-RECEIPT#sourceContentChecks",
+        "NATIVE-SOURCE-INTEGRITY"
+      ],
+      "observedChange": "R60 abre uma área larga de fonte com nome, distinção de arquivo atual e código antes da expansão dos metadados. R61 mantém essa ordem no celular. R62/R63 exibem caminho e revisão completos, com controles de copiar. R87 complementa o pequeno conteúdo sintético com muitas linhas da fonte nativa de ownership-document.tsx. A ressalva de que o arquivo atual não comprova a revisão registrada continua legível.",
+      "changeSinceC3": "A correção de prioridade e largura permanece nas novas capturas C6. Os registros iniciais confirmam scrollTop=0 e adjustedByCapture=false; o código ocupa y=448.9375–560.6875 em 1440 e y=452.4375–564.1875 em 390.",
+      "residual": "Nenhum resíduo do código relegado ao rodapé foi confirmado. Linhas longas excedem a largura do recorte móvel, mas o conteúdo já aparece antes dos metadados.",
+      "sampleLimit": "Os dois primeiros quadros medidos usam fonte sintética. R87 mostra fonte real, sem auditoria geométrica inicial equivalente. Não acionei os controles de copiar nem naveguei por símbolo ou linha. Os hashes verificam identidade dos bytes capturados, sem atestar revisão histórica ou execução do bundle.",
+      "recommendation": "Preservar código primeiro, identidade completa acessível e distinção explícita entre arquivo atual e referência registrada.",
+      "primaryChangeId": "M07",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "requiredStates": [
+        "V09"
+      ],
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G14"
+      ],
+      "originalSeverity": "média",
+      "originalObservation": "A referência da fonte distingue a revisão registrada do arquivo atual, mas caminho, revisão e explicação ocupam quase toda a gaveta. O código começa no limite inferior da captura e aparece recortado; o caminho também quebra em várias linhas.",
+      "previousStatus": "RESOLVED_IN_SAMPLE"
+    },
+    {
+      "id": "P02-F05",
+      "title": "Projeto, escopo e arquivos junto à gravação",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R06",
+        "R16",
+        "R42",
+        "R45",
+        "R46",
+        "R57",
+        "R68",
+        "R88",
+        "R89",
+        "R90"
+      ],
+      "receiptRefs": [
+        "UI-OWNERSHIP-DESKTOP#requests",
+        "UI-OWNERSHIP-EMPTY#requests",
+        "UI-OWNERSHIP-POSITIVE-MOBILE#requests",
+        "UI-OWNERSHIP-RECONCILIATION#requests",
+        "UI-OWNERSHIP-RECONCILIATION#captures",
+        "NATIVE-RECEIPT#ownership"
+      ],
+      "observedChange": "R42 e R88 reúnem projeto, escopo exato, um arquivo novo, um a substituir, SKILL.md, OWN-SNAPSHOT.json, seus efeitos e acesso a destino completo junto de “Gravar arquivos revisados”. R16/R68 distinguem objeto lido e alvo. R45 agora declara “Arquivos nesta prévia: 0”, informa ausência de destinos e orienta descartar, conferir projeto/escopo e preparar novamente; não há ação inicial de gravar. R46/R57 distinguem materialização local de publicação e explicam que descartar a prévia não desfaz arquivos. R89 permite verificar uma operação já existente de resultado incerto; R90 informa operação registrada com zero destinos, sem afirmar gravação de arquivos.",
+      "changeSinceC3": "O resíduo móvel de C3 foi resolvido de forma verificável tanto para zero arquivos em R45 quanto para a prévia positiva em R88. O manifesto de R45 tem prepare de contexto e ownership, mas nenhum execute. Os estados R89/R90 mantêm hostOperation=synthetic-own-unknown; o único execute usa esse mesmo operationId, digest synthetic-own-unknown-preview, destination=worktree e start=false, sem novo prepare.",
+      "residual": "Nenhum resíduo confirmado da decisão de gravação sem contagem/destinos ou estado vazio. A reconciliação de operação existente é uma ação distinta da gravação inicial de uma prévia vazia.",
+      "sampleLimit": "R42/R45/R88/R89/R90 são cenários sintéticos distintos e os estados vazios reconciliados só estão capturados em 1440. Zero caminhos no recibo confirma apenas que nenhum destino foi listado. A evidência nativa de R57 qualifica outro percurso com três arquivos e um reinício controlado, sem produção, Desktop instalado, publicação Git ou recuperação de falha abrupta. A coleta nativa não fez round-trip de clipboard.",
+      "recommendation": "Conservar os três estados explícitos: prévia positiva revisável, prévia inicial vazia sem gravação e operação existente reconciliável com identidade preservada.",
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V04",
+        "V05"
+      ],
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G16",
+        "G42",
+        "G45"
+      ],
+      "originalSeverity": "média",
+      "originalObservation": "A tela distingue o alvo geral atlas e o escopo atlas-route.ts. No bloco de gravação de G42, a ação diz que grava “neste projeto” e há um arquivo marcado para substituição acima. Em G45, o botão está visível sem os destinos dos arquivos. O bloco da ação não resume projeto, escopo usado e operações sobre os arquivos.",
+      "previousStatus": "PARTIALLY_RESOLVED"
+    },
+    {
+      "id": "P02-F06",
+      "title": "Recusa, motivo e nova tentativa",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R47",
+        "R72",
+        "R89",
+        "R90"
+      ],
+      "receiptRefs": [
+        "UI-REFUSAL#requests",
+        "UI-REFUSAL#journeys",
+        "UI-OWNERSHIP-RECONCILIATION#requests"
+      ],
+      "observedChange": "R47/R72 mostram “Solicitação recusada”, motivo registrado e “Tentar novamente após a revisão” no mesmo bloco. A interface informa que não tem tradução para o código do motivo, preserva a explicação original e orienta conferir projeto, alvo, agente e regras antes da nova validação. R89 distingue abrir o registro de executar e explica que verificar/continuar reenvia a solicitação com a mesma identidade. R90 apresenta o resultado registrado sem exagerar o que o recibo comprova.",
+      "changeSinceC3": "A correção de recusa permanece. C6 torna explícita a falta de tradução do código desconhecido e acrescenta orientação concreta. O manifesto de R47/R72 registra um prepare e dois execute com o mesmo operationId aaad6ae1-4518-45ed-a20d-40a2d2350da0, preparedDigest synthetic-execution-feedback-preview, destination=session e start=false.",
+      "residual": "Nenhum resíduo confirmado da ação genérica de criar sessão diante de um motivo essencial recolhido. O texto inglês da fixture é preservado como motivo original; não o trato automaticamente como erro de idioma do produto.",
+      "sampleLimit": "A sequência é automação de fixture e os dados foram lidos, não executados por mim. Não generalizo a toda recusa possível nem afirmo duplicação de sessões. A recuperação vazia fornece um contraste de resultado não confirmado, sem substituir os dados do cenário de recusa.",
+      "recommendation": "Manter motivo, orientação e efeito da próxima ação juntos, com identidade da tentativa preservada.",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "requiredStates": [
+        "V07"
+      ],
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G47",
+        "G28"
+      ],
+      "originalSeverity": "média",
+      "originalObservation": "G47 mostra “A operação não foi confirmada”, deixa “Motivo registrado” recolhido e apresenta “Criar sessão com contexto” como ação principal. O texto visível não esclarece se essa ação tenta novamente, cria outra operação ou exige corrigir algo antes.",
+      "previousStatus": "RESOLVED_IN_SAMPLE"
+    },
+    {
+      "id": "P02-F07",
+      "title": "Memória anuncia revisão prévia",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R20",
+        "R24",
+        "R25",
+        "R70",
+        "R71"
+      ],
+      "receiptRefs": [
+        "UI-MEMORY-DESKTOP#requests",
+        "UI-MEMORY-ORIGIN#requests",
+        "UI-KEYBOARD",
+        "UI-KEYBOARD-DESKTOP#requests",
+        "UI-KEYBOARD-MOBILE#requests"
+      ],
+      "observedChange": "R20/R24 usam “Ver prévia deste checkpoint” e “Ver prévia da memória atual”, com criação da sessão descrita como ação separada. R70/R71 mostram a etapa posterior, com projeto, tarefa, agente e “Criar sessão com contexto”; iniciar o agente fica em opção própria. R25 apresenta identidade do evento, tarefa e referência/coleção de memória com detalhes acessíveis.",
+      "changeSinceC3": "A separação entre consulta da origem, preparação e criação permanece em C6. Os dois manifestos de teclado registram apenas um prepare origin-bound para backend, synthetic-task-navigation, synthetic-checkpoint-1 e synthetic-session-1; nenhum execute. O manifesto do leitor desktop também não registra preparação nem execução na simples leitura.",
+      "residual": "Nenhum resíduo dos verbos que sugeriam início imediato foi confirmado. As duas origens continuam distintas e a etapa de efeito é nomeada separadamente.",
+      "sampleLimit": "A evidência funcional citada cobre os percursos de checkpoint fornecidos, não todas as variantes de memória atual. Em R25, os detalhes internos de referência/coleção estão recolhidos; não afirmo que o PNG sozinho comprova o caminho completo ou cópia. O recibo registra prova separada de teclado/cópia e fonte ≥14px na referência de Memória, sem autorizar mínimo tipográfico universal. Não houve interação pessoal nem medição de tarefa.",
+      "recommendation": "Preservar os verbos de prévia antes da revisão e reservar criar/iniciar para a etapa com o efeito correspondente.",
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "requiredStates": [
+        "V06"
+      ],
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G20",
+        "G24"
+      ],
+      "originalSeverity": "baixa",
+      "originalObservation": "A seção diz “Preparar a próxima sessão” e explica uma prévia; em G20 os botões dizem “Retomar deste checkpoint” e “Iniciar com memória atual”. Os verbos dos botões sugerem início imediato, enquanto a explicação sugere revisão prévia. A transição não está demonstrada.",
+      "previousStatus": "RESOLVED_IN_SAMPLE"
+    }
+  ],
+  "newResidues": [],
+  "taskClaims": {
+    "T1": "NOT_VERIFIABLE",
+    "T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null
+  },
+  "taskDetails": {
+    "T1": "A amostra nativa permite examinar candidatos e a ausência de declarações. A busca e o percurso foram fornecidos; não há descoberta independente, sucesso ou tempo individual.",
+    "T2": "O componente, adaptador, cadeia e fonte atual suprem a lacuna técnica de F02. Essa evidência informada não mede descoberta sem orientação em até 240 segundos nem o limiar de 4/5 agentes."
+  },
+  "summaryCounts": {
+    "RESOLVED_IN_SAMPLE": 7,
+    "PARTIALLY_RESOLVED": 0,
+    "RESIDUAL_OBSERVED": 0,
+    "NOT_VERIFIABLE_FROM_SAMPLE": 0
+  },
+  "acceptance": {
+    "visualUser": "USER_REJECTED / OPEN",
+    "global": "NOT_GRANTED",
+    "vote": null,
+    "userAcceptanceGranted": false,
+    "C05": "CLOSED",
+    "performanceEngineering": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "releaseOrDeploy": false
+  },
+  "limitations": [
+    "Revisão estática informada do mesmo P02; a primeira impressão original foi preservada, sem nova sessão de descoberta.",
+    "Somente leitura de arquivos e recibos, parsing, hashes, visualização dos PNGs e escrita destes relatórios. Não executei produto, testes, build, typecheck, gerador, navegador, Desktop Commander ou código de artefatos; não fiz mutação remota.",
+    "33 PNGs C6 foram efetivamente inspecionados. Nenhuma imagem de C3/C5 foi tratada como captura C6 e nenhuma alegação visual vem apenas dos metadados.",
+    "UI 57/57 e native 3/3 são resultados automatizados lidos nos recibos, usados apenas com a evidência específica. Não são critérios de fechamento de UX nem aceite. Unidade 43/43 e tipos foram informados pelo coordenador, sem execução ou revalidação por este perfil.",
+    "Fixtures sintéticas e corpus nativo isolado/derivado não equivalem a dados de produção ou Desktop instalado.",
+    "Os vínculos nativos tratam dos bytes atuais da árvore de trabalho, sem atestar revisão histórica, bundle executado ou cadeia backend. Os seis pares locais indicados pelo recibo foram comparados por SHA-256, sem execução de conteúdo.",
+    "Tempos de automação não são tempos individuais. T1 e T2 continuam NOT_VERIFIABLE, com sucesso e tempo null; o limiar de 4/5 agentes em 240 segundos não foi medido.",
+    "CSS200 é ampliação CSS, sem prova de zoom nativo, leitor de tela, cobertura estreita a 200% ou certificação WCAG. A prova específica ≥14px de Memória não é um mínimo universal; há override local de 13px para identidades abertas no host.",
+    "O histórico C5 permanece 50/57 com sete falhas: duas perdas reais de foco, quatro expectativas erradas de objeto após relação e um disclosure antigo de Memória. O helper de Impacto foi ajustado a partir de análise estática, sem oitava falha executada.",
+    "Paletas/coletor são execuções C5 reaproveitadas apenas para bytes idênticos, conforme o protocolo, e não novas execuções C6. Não usei esse reaproveitamento como prova dos sete fechamentos.",
+    "Não há voto, consenso forçado, novo critério de aceite, aceite do usuário, release ou deploy. Aceite visual USER_REJECTED / OPEN e global NOT_GRANTED permanecem."
+  ],
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "manifest": {
+    "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/manifest.json",
+    "sha256": "5073d49ede5c453884a40105b300b29e355a4646609515bb1f4ee49d0039e58e",
+    "count": 90
+  },
+  "protocol": {
+    "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol-c6.json",
+    "sha256": "2433ce572442c47053b770471cd9b93268467457b682d07341f2743e111fba1b"
+  },
+  "snapshots": {
+    "ui": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+    "native": "61e90dc3e61b07e2ebb862debbf9880164fb41ad"
+  },
+  "runs": {
+    "ui": 47469483592,
+    "native": 47469483697
+  },
+  "priorReports": [
+    {
+      "label": "original-json",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.json",
+      "sha256": "2a521a2374de5f289b03f5e08bf8401f03b92296831baa6ebfcbf0f77d4bc5c0",
+      "preserved": true
+    },
+    {
+      "label": "original-md",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.md",
+      "sha256": "85346ea5647c00137cbe0ae864254ce6925f6de79cc5fa0b7eba3620033ee01d",
+      "preserved": true
+    },
+    {
+      "label": "C3-json",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.json",
+      "sha256": "cbe299621a436b3002e9182505cfe4115309a8c6c6f509c0d0264e536167af08",
+      "preserved": true
+    },
+    {
+      "label": "C3-md",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.md",
+      "sha256": "e54bd543c16d1d80b911f5799b99ef2b4d9c829e0b513cf95aad6bc7d126ba40",
+      "preserved": true
+    }
+  ],
+  "imageEvidence": [
+    {
+      "id": "R02",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R02.png",
+      "title": "Primeiro contato",
+      "sha256": "9a88f254c1a9d8106c847165d33f8b5e4bafe2ff5da65df27b18a754bf39262f",
+      "manifestSha256": "9a88f254c1a9d8106c847165d33f8b5e4bafe2ff5da65df27b18a754bf39262f",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-entry-1440-light-png-39648edcea2c27d1ead36223050ec2575b3e2bdd.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R07",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R07.png",
+      "title": "Mapa de código",
+      "sha256": "defa6632b41a64d64da4f89f67295079c8b52bc8129531d4a28287c685f148fa",
+      "manifestSha256": "defa6632b41a64d64da4f89f67295079c8b52bc8129531d4a28287c685f148fa",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-1440-dark-png-09be49c6824381f661bf90135dd97a1c56c2044d.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R08",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R08.png",
+      "title": "Mapa em lista",
+      "sha256": "d9ee23a94d07ab0ac07db229cb38b2444f098b1be7d66914580d8d96afb67747",
+      "manifestSha256": "d9ee23a94d07ab0ac07db229cb38b2444f098b1be7d66914580d8d96afb67747",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-1440-light-png-4430d1bd432ee1e106813421247ce896503ef0fb.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R09",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R09.png",
+      "title": "Relações entre objetos",
+      "sha256": "a3e96d05af82a9b6f3415146616e24c6e90204699cf2cbfe12b039fc45dff28b",
+      "manifestSha256": "a3e96d05af82a9b6f3415146616e24c6e90204699cf2cbfe12b039fc45dff28b",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1440-light-png-a07fc5465bf87a00b7dfde646be880333961d2f0.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R13",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R13.png",
+      "title": "Autoridade não informada",
+      "sha256": "8165a1abb42e1185657d67f6c2a202ea8dfa7d692ddfc1c4b43efedc8035cd7f",
+      "manifestSha256": "8165a1abb42e1185657d67f6c2a202ea8dfa7d692ddfc1c4b43efedc8035cd7f",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-fact-authority-unknown-1440-light-png-06d5aa2eda79e9524ce354a8c5c24887dfcf6875.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R84",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R84.png",
+      "title": "Ausência de finalidade · corpus nativo",
+      "sha256": "1e907245b0120858e8930e157908a8386191b9d80e87fb8cecd9a5df7a2a5201",
+      "manifestSha256": "1e907245b0120858e8930e157908a8386191b9d80e87fb8cecd9a5df7a2a5201",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "native-isolated-host",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-c01-purpose-fallback.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+      "runId": 47469483697
+    },
+    {
+      "id": "R42",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R42.png",
+      "title": "Arquivos revisados",
+      "sha256": "f28f1853e1bcaff7e8bce10a453018161bbc7ae4a5a776349251d160e571d48c",
+      "manifestSha256": "f28f1853e1bcaff7e8bce10a453018161bbc7ae4a5a776349251d160e571d48c",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-1440-light-png-5f4418e6e75f5e5ead6e2b7b7c6cd0c9bffecc73.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R45",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R45.png",
+      "title": "Área de ação no celular",
+      "sha256": "31c642b6297745b0b29220112c8e6d416bc53c1db9ca61724f47fcb0abd10869",
+      "manifestSha256": "31c642b6297745b0b29220112c8e6d416bc53c1db9ca61724f47fcb0abd10869",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-next-action-keyboard-390-light-png-09ecb309e10aea648b4f6cef8d12d5cd69e9cf4d.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R88",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R88.png",
+      "title": "Arquivos e destinos junto à gravação · 390 px",
+      "sha256": "a41bcb8de140aa471e34fe87fa4d884dca5e4e8730d197f6bd2333e18ca626c3",
+      "manifestSha256": "a41bcb8de140aa471e34fe87fa4d884dca5e4e8730d197f6bd2333e18ca626c3",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-production-ui",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-390-light-png-02959bdf66d9ab7fee165286ef78cd4a5e3c1af9.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R89",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R89.png",
+      "title": "Operação incerta com prévia sem arquivos",
+      "sha256": "0696111cd291a84128bb60dc96045a799e5966cf565d527bf99cf4339d3ea87f",
+      "manifestSha256": "0696111cd291a84128bb60dc96045a799e5966cf565d527bf99cf4339d3ea87f",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-production-ui",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light-png-ccf628d55c81e6491f721c8b26a7a1733a216a4d.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R90",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R90.png",
+      "title": "Consulta da mesma operação · nenhum destino registrado",
+      "sha256": "be5c4277e9fb34ff29b9e693142b0b9a2ddc8667708bcf53e96bc0eb96141a92",
+      "manifestSha256": "be5c4277e9fb34ff29b9e693142b0b9a2ddc8667708bcf53e96bc0eb96141a92",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-production-ui",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light-png-dd6d6c8ed58f9a7a6a571c79c839e373e3dc1a7b.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R16",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R16.png",
+      "title": "Documento de responsabilidades",
+      "sha256": "782285504b5493e49384e7d306fb6c13607494390ba03540d900b613b5d8e38e",
+      "manifestSha256": "782285504b5493e49384e7d306fb6c13607494390ba03540d900b613b5d8e38e",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-1440-light-png-13ab0fd18591e5545535359deb8ef74059442c76.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R68",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R68.png",
+      "title": "Documento no quadro inicial",
+      "sha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+      "manifestSha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R76",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R76.png",
+      "title": "Vínculo de código indisponível e explicado",
+      "sha256": "d9789f868774b4967d0573137ea489eb2d5efa04a120187ef3153b0fcd7b39ed",
+      "manifestSha256": "d9789f868774b4967d0573137ea489eb2d5efa04a120187ef3153b0fcd7b39ed",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-section-code-unavailable-390-dark-png-2a1ed57b6e3691bdb33003ae0f1bb9661d1ee1d5.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R85",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R85.png",
+      "title": "Ligação da seção à implementação · nativo",
+      "sha256": "b1cd7b4b091d32b148ffb90cb0fcc3e5eb935f4639ce8f69b978358fa1c2b966",
+      "manifestSha256": "b1cd7b4b091d32b148ffb90cb0fcc3e5eb935f4639ce8f69b978358fa1c2b966",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "native-isolated-host",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-binding.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+      "runId": 47469483697
+    },
+    {
+      "id": "R86",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R86.png",
+      "title": "Cadeia de componentes da seção · nativo",
+      "sha256": "1f9b1d46c547f3726a3e3324108aa4da393bc859473c8188725e8ff285b8ac34",
+      "manifestSha256": "1f9b1d46c547f3726a3e3324108aa4da393bc859473c8188725e8ff285b8ac34",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "native-isolated-host",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-chain.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+      "runId": 47469483697
+    },
+    {
+      "id": "R87",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R87.png",
+      "title": "Código real da seção de responsabilidades",
+      "sha256": "a90ef38103253996be2c18ebcf05ebf859a6d864b66a6727807348a48f067d9e",
+      "manifestSha256": "a90ef38103253996be2c18ebcf05ebf859a6d864b66a6727807348a48f067d9e",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "native-isolated-host",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-implementation-source.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+      "runId": 47469483697
+    },
+    {
+      "id": "R60",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R60.png",
+      "title": "Código no quadro inicial · desktop",
+      "sha256": "4d91b3583e8d186bfd3feb0ef94424a7a0601ce5628cfc61eef62c77c7a78f8d",
+      "manifestSha256": "4d91b3583e8d186bfd3feb0ef94424a7a0601ce5628cfc61eef62c77c7a78f8d",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-1440-light-png-ed9f40d2eebb092fd42714a4f8e9bbc69431a3f4.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R61",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R61.png",
+      "title": "Código no quadro inicial · celular",
+      "sha256": "7eda93f43eec838a9404336e8642fe9107d1f2d6285bebad7cc7b412da311e59",
+      "manifestSha256": "7eda93f43eec838a9404336e8642fe9107d1f2d6285bebad7cc7b412da311e59",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-390-light-png-8eb4c3abf67d75953a7be4a3078e2a42b9144724.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R62",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R62.png",
+      "title": "Identidade completa da fonte · desktop",
+      "sha256": "dfa167ae55947c288505f9486eea2a81b983e823f916a42ce3caa0349bf0165e",
+      "manifestSha256": "dfa167ae55947c288505f9486eea2a81b983e823f916a42ce3caa0349bf0165e",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-full-identity-1440-light-png-c2631f9ab17088340b2d4fb78f455d5b0f7c1a26.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R63",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R63.png",
+      "title": "Identidade completa da fonte · celular",
+      "sha256": "48d95879fe69dc3960acb1fef3af69071e8c95cc6d93d3eec9f9968c482f4861",
+      "manifestSha256": "48d95879fe69dc3960acb1fef3af69071e8c95cc6d93d3eec9f9968c482f4861",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-full-identity-390-light-png-f57c367c3277cd56596382def8458c8f0e8d7426.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R59",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R59.png",
+      "title": "Comparação em lista · celular",
+      "sha256": "8938c5b722c8c44aa459b77b8becccb3d05495a4bb2a4749807534dc6abe614e",
+      "manifestSha256": "8938c5b722c8c44aa459b77b8becccb3d05495a4bb2a4749807534dc6abe614e",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-compact-comparative-list-390-light-png-3256f0f8a6a28d7513852123cbf81c8cb9100cb8.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R46",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R46.png",
+      "title": "Prévia de arquivos reaberta",
+      "sha256": "6b90ab7f753302662f99a1a47be141c6b2932bd449f4775e4cdbcb2deee994f6",
+      "manifestSha256": "6b90ab7f753302662f99a1a47be141c6b2932bd449f4775e4cdbcb2deee994f6",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-materialized-reopened-1440-light-png-cc8c35508363ac2e40dd91cfae782cd87ebc2aeb.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R57",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R57.png",
+      "title": "Descarte após gravação — percurso nativo",
+      "sha256": "b008895868a48b548e0dc8504266c005d5568a10ac33f279e5800fab2c126a13",
+      "manifestSha256": "b008895868a48b548e0dc8504266c005d5568a10ac33f279e5800fab2c126a13",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 1000,
+      "kind": "native-isolated-host",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-confirmed-discard-explained.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+      "runId": 47469483697
+    },
+    {
+      "id": "R47",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R47.png",
+      "title": "Recusa reaberta",
+      "sha256": "e7fbbc8a7bd855a57ba3069b910b5e2dde5bdeaf8928f02e67e0b70f7cf6496b",
+      "manifestSha256": "e7fbbc8a7bd855a57ba3069b910b5e2dde5bdeaf8928f02e67e0b70f7cf6496b",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/atlas-v2-synthetic-execution-feedback-reopened-next-action-1440-light-png-1343785511d26184583c96f9bc1b88ad75e2b843.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R72",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R72.png",
+      "title": "Motivo visível junto à ação",
+      "sha256": "15626b9cdd577431cdaa6a4974c6a3f4f03bf370b609765b41d2eef6c4e00d67",
+      "manifestSha256": "15626b9cdd577431cdaa6a4974c6a3f4f03bf370b609765b41d2eef6c4e00d67",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/atlas-v2-synthetic-execution-feedback-blocked-at-action-1440-light-png-c700deb8ec8123b91cfd501476b2cdc58ade3370.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R20",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R20.png",
+      "title": "Leitura de memória",
+      "sha256": "7adb52808fbd46ae9873b88e293eeb3fe130134433a629fbdf1991fbf86bf247",
+      "manifestSha256": "7adb52808fbd46ae9873b88e293eeb3fe130134433a629fbdf1991fbf86bf247",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-memory-reader-refined-1440-light-png-4237f3a1372e4b658d8aaa8da263dd63da39a63f.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R24",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R24.png",
+      "title": "Leitura no celular",
+      "sha256": "433dae9b7ae74859302ddf8b586cc78a583fd2b1fe4022ade3d1394c3d436b49",
+      "manifestSha256": "433dae9b7ae74859302ddf8b586cc78a583fd2b1fe4022ade3d1394c3d436b49",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--bd738-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-memory-reader-refined-390-light-png-6786c2958468182abc1bb59e2894b20018042b9e.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R25",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R25.png",
+      "title": "Origem do registro no celular",
+      "sha256": "f3daf752f1c670c3a46041e9b3975491855c549354d512a9f595e3c505f0ebcc",
+      "manifestSha256": "f3daf752f1c670c3a46041e9b3975491855c549354d512a9f595e3c505f0ebcc",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/attachments/atlas-v2-synthetic-memory-record-origin-390-light-png-469c2ba31abf5b176939b8cb790b58b7efc6a6c6.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R70",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R70.png",
+      "title": "Prévia por teclado · desktop",
+      "sha256": "dcb4cff60fe5e2847514b534a246fef3e9058ac89dea08079b69b8fe321ac701",
+      "manifestSha256": "dcb4cff60fe5e2847514b534a246fef3e9058ac89dea08079b69b8fe321ac701",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-keyboard-reviewed-preparation-1440-light-png-908be76f02486b4e9effea5a56d4f3b3cca5ed5f.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R71",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R71.png",
+      "title": "Prévia por teclado · celular",
+      "sha256": "56dbd596c9b4a531a5980357e5b8ef0eda0bda71462c98783991fcb301eb03af",
+      "manifestSha256": "56dbd596c9b4a531a5980357e5b8ef0eda0bda71462c98783991fcb301eb03af",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-keyboard-reviewed-preparation-390-dark-png-74712a66007c426afa40d55588227603d66a86c2.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R06",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R06.png",
+      "title": "Contexto e alvo",
+      "sha256": "70678afd99d0774a35aad448d9ac63c4646ae9233a991623ce542ca94ad3b2c1",
+      "manifestSha256": "70678afd99d0774a35aad448d9ac63c4646ae9233a991623ce542ca94ad3b2c1",
+      "hashMatches": true,
+      "width": 390,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-scope-target-details-390-dark-png-284a4b251fbf482e2835e3cb6a9ad463b25b654e.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    },
+    {
+      "id": "R58",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R58.png",
+      "title": "Comparação em lista · desktop",
+      "sha256": "211ca029238c991aef7d3fc6674baa116c12613462645bcbb8c8f5c5e2192f15",
+      "manifestSha256": "211ca029238c991aef7d3fc6674baa116c12613462645bcbb8c8f5c5e2192f15",
+      "hashMatches": true,
+      "width": 1440,
+      "height": 900,
+      "kind": "synthetic-ui-fixture",
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-compact-comparative-list-1440-light-png-2dee318c4fae9c2e7734bb6a0be0410b7c615257.png",
+      "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+      "runId": 47469483592
+    }
+  ],
+  "requiredStateCoverage": [
+    {
+      "stateId": "V01",
+      "openedImageIds": [
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "stateId": "V02",
+      "openedImageIds": [
+        "R07",
+        "R08",
+        "R13",
+        "R84",
+        "R59",
+        "R58"
+      ]
+    },
+    {
+      "stateId": "V03",
+      "openedImageIds": [
+        "R68",
+        "R76",
+        "R85",
+        "R86",
+        "R87"
+      ]
+    },
+    {
+      "stateId": "V04",
+      "openedImageIds": [
+        "R68",
+        "R06"
+      ]
+    },
+    {
+      "stateId": "V05",
+      "openedImageIds": [
+        "R42",
+        "R45",
+        "R88",
+        "R89",
+        "R90",
+        "R46",
+        "R57"
+      ]
+    },
+    {
+      "stateId": "V06",
+      "openedImageIds": [
+        "R20",
+        "R24",
+        "R25",
+        "R70",
+        "R71"
+      ]
+    },
+    {
+      "stateId": "V07",
+      "openedImageIds": [
+        "R47",
+        "R72"
+      ]
+    },
+    {
+      "stateId": "V08",
+      "openedImageIds": [
+        "R08",
+        "R09",
+        "R59",
+        "R58"
+      ]
+    },
+    {
+      "stateId": "V09",
+      "openedImageIds": [
+        "R60",
+        "R61",
+        "R62",
+        "R63"
+      ]
+    },
+    {
+      "stateId": "V13",
+      "openedImageIds": [
+        "R68"
+      ]
+    }
+  ],
+  "evidenceDocuments": [
+    {
+      "id": "INSTRUCTIONS",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-profile-review-instructions.md",
+      "sha256": "07f118918854699a9dfc30c9da9ab6d84346a9f51010e1647eedb45ee8ad6af1",
+      "readScope": "Instruções C6 completas"
+    },
+    {
+      "id": "PROTOCOL",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol-c6.json",
+      "sha256": "2433ce572442c47053b770471cd9b93268467457b682d07341f2743e111fba1b",
+      "readScope": "Perfil P02, vínculos, estados, limites e esquema"
+    },
+    {
+      "id": "MATRIX",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/matrix.json",
+      "sha256": "1b466f266f305036156adf26a3a7fc902cec63d7ffbd6ea641856f071a196b62",
+      "readScope": "Sete achados P02 e grupos correspondentes"
+    },
+    {
+      "id": "MANIFEST",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/manifest.json",
+      "sha256": "5073d49ede5c453884a40105b300b29e355a4646609515bb1f4ee49d0039e58e",
+      "readScope": "Metadados e hashes das imagens"
+    },
+    {
+      "id": "UI-RECEIPT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/receipt.md",
+      "sha256": "17af34d08f3a68fb82e586fc5036806458048fa644f36710365d3a751603b7d5",
+      "readScope": "Recibo completo; estados prioritários e limites"
+    },
+    {
+      "id": "UI-PRIORITY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/priority-evidence.json",
+      "sha256": "cb30db8efe2eace9a10ff78404ac2102aefac48ada3a234083814906d79060c1",
+      "readScope": "firstReadings, priorityStates, identities e limites pertinentes"
+    },
+    {
+      "id": "UI-MAP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/map-geometry.json",
+      "sha256": "add07416476c86cd3d61e5d51ace57f547840340eb8d5cb10accf8c0dd175898",
+      "readScope": "Quatro observações nativas distintas de R09"
+    },
+    {
+      "id": "UI-RELATION-GEOMETRY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/relation-name-geometry.json",
+      "sha256": "98f5993733d2ca0597ddb753d638ebc4ab4de6af16fefd1ccf7fcda456306861",
+      "readScope": "Seis medições pós-ativação de relação, nomes e identidades"
+    },
+    {
+      "id": "UI-FIRST-RULE",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/ownership-first-rule-reading.json",
+      "sha256": "d7a54e91d33998193e36de86d34cb84a63e91a8316c8adb21b0604bef5882e37",
+      "readScope": "Regra substantiva, texto e medição inicial de R68"
+    },
+    {
+      "id": "UI-KEYBOARD",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/keyboard-geometry.json",
+      "sha256": "581e35d491a3436f93c553003d6a8d5dc4e3c4dbc3b48ecc4441ba8c5b8b1301",
+      "readScope": "Percursos, completed, método e geometria CSS200"
+    },
+    {
+      "id": "NATIVE-RECEIPT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.json",
+      "sha256": "c67f543d159a506da51132c1d1cfdee0fd2c3cab7b69cd9af0abee4e5a2e672c",
+      "readScope": "purpose, sectionImplementation, sourceContentChecks, ownership e limites"
+    },
+    {
+      "id": "NATIVE-SOURCE-INTEGRITY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/source-content-integrity.json",
+      "sha256": "894ff8712e25499b91443e58d2a7b2e56b81b636d765cbeb9b49cb7823a509d6",
+      "readScope": "Seis arquivos e pares de bytes indicados pelo recibo"
+    },
+    {
+      "id": "NATIVE-CORPUS",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-receipt.json",
+      "sha256": "e89b5f5157abbf637b9c9e2d86dd433bd07c66cb18b3daebcc790c5f18bdb1ca",
+      "readScope": "findabilityCorpusObservation"
+    },
+    {
+      "id": "UI-OWNERSHIP-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "9938bb1d71fbc71c413df5cee0062c7cb08d67d0a2a3678ecd3c948b9ee4f5d1",
+      "readScope": "requests e journeys"
+    },
+    {
+      "id": "UI-OWNERSHIP-EMPTY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "8ac8a96742581db0d769cc7717452e8752bfda1d4e8a9d6aa648a29f0461dba4",
+      "readScope": "requests e journeys"
+    },
+    {
+      "id": "UI-OWNERSHIP-POSITIVE-MOBILE",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "d67e3c5067e7b9698788ac9ef1ca8c347b7e0a1b1640fe9122397ee53cbf983a",
+      "readScope": "requests e journeys"
+    },
+    {
+      "id": "UI-OWNERSHIP-RECONCILIATION",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "b9b35a81d64b205309026e6ad726264eb8c6cb12012b6276c2f030170ea12c7f",
+      "readScope": "requests, journeys e URLs dos dois estados"
+    },
+    {
+      "id": "UI-REFUSAL",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "e7a1fee03dc5f850ed2546fd118f7c19513cf44ad5ac90a6a27dce5615fc41a0",
+      "readScope": "requests e journeys"
+    },
+    {
+      "id": "UI-KEYBOARD-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "44613007f9d6fbffe7b8efca87fdf312f2f1b38e885e3c6a3837482fa360e5a5",
+      "readScope": "requests e journeys"
+    },
+    {
+      "id": "UI-KEYBOARD-MOBILE",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "25d9e2d27d461215d465c859fbe0a7f8252d12ea1b74d6dd1c0fe81655f55514",
+      "readScope": "requests e journeys"
+    },
+    {
+      "id": "UI-SOURCE-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "daf3656c318364f94dfcdabf55b2bd053a94c3c2dea61f9c6c06a41762c95472",
+      "readScope": "fileReads, firstReadings e requests"
+    },
+    {
+      "id": "UI-SECTION",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "ac94f662f44f0cec1b927e56afb85c4c32aa28c0c92b776e2b9350b9a67e0a0f",
+      "readScope": "fileReads, firstReadings, requests e journeys"
+    },
+    {
+      "id": "UI-MEMORY-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "93e49de1f22fc74b40c342068614c4f2666650a0f5e3766779a14aaacb6d39d7",
+      "readScope": "requests, fileReads e journeys"
+    },
+    {
+      "id": "UI-MEMORY-ORIGIN",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "ecdb2588d3082b269f31183e5c704df6d06770c73bb4de7621f01e446276ba3e",
+      "readScope": "requests e fileReads"
+    },
+    {
+      "id": "UI-MATRIX-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "8564206ee0437c01763e0f429bac0f2e8dbf910d41143259a0af06dcd1d2867b",
+      "readScope": "URLs dos estados mapa/lista e registros; não usado como prova de ausência global de POST"
+    }
+  ],
+  "sourceIntegrityVerification": [
+    {
+      "sourcePath": "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "artifactPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-0-chapter-route.tsx.txt",
+      "artifactSha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "receiptSha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "independentPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/remote-source-files/chapter-route.tsx.txt",
+      "independentSha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "allHashesMatch": true,
+      "independentOriginAccordingToReceipt": "GitHub MCP exact snapshot",
+      "method": "read_bytes + SHA-256 only; no source execution"
+    },
+    {
+      "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "artifactPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-1-atlas.tsx.txt",
+      "artifactSha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "receiptSha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "independentPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/remote-source-files/atlas.tsx.txt",
+      "independentSha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "allHashesMatch": true,
+      "independentOriginAccordingToReceipt": "GitHub MCP exact snapshot",
+      "method": "read_bytes + SHA-256 only; no source execution"
+    },
+    {
+      "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "artifactPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-2-workspace.tsx.txt",
+      "artifactSha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "receiptSha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "independentPath": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "independentSha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "allHashesMatch": true,
+      "independentOriginAccordingToReceipt": "frozen-c6",
+      "method": "read_bytes + SHA-256 only; no source execution"
+    },
+    {
+      "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "artifactPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-3-workspace-content.tsx.txt",
+      "artifactSha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "receiptSha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "independentPath": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "independentSha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "allHashesMatch": true,
+      "independentOriginAccordingToReceipt": "frozen-c6",
+      "method": "read_bytes + SHA-256 only; no source execution"
+    },
+    {
+      "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "artifactPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-4-ownership-document.tsx.txt",
+      "artifactSha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "receiptSha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "independentPath": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "independentSha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "allHashesMatch": true,
+      "independentOriginAccordingToReceipt": "frozen-c6",
+      "method": "read_bytes + SHA-256 only; no source execution"
+    },
+    {
+      "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "artifactPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-5-model.ts.txt",
+      "artifactSha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "receiptSha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "independentPath": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c6/packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "independentSha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "allHashesMatch": true,
+      "independentOriginAccordingToReceipt": "frozen-c6",
+      "method": "read_bytes + SHA-256 only; no source execution"
+    }
+  ],
+  "verification": {
+    "imageHashesChecked": 33,
+    "imageHashesMatched": 33,
+    "allImagesBoundToC6": true,
+    "priorReportsPreserved": 4,
+    "nativeSourcePairsMatched": 6,
+    "findingIdsComplete": true,
+    "findingsRetainOriginalSeverityAndGroups": true,
+    "missingRequiredStates": []
+  }
+}

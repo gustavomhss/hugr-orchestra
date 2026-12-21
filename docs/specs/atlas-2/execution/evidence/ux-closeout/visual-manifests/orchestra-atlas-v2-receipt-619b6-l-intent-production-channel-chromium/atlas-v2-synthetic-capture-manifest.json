@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "contract": "AT2-R1",
+  "bundle": "production",
+  "purpose": "Production UI review over declared synthetic scenarios. Not native evidence or visual acceptance.",
+  "automation": "COMPLETED",
+  "independentVisualReview": "PENDING",
+  "humanFormativeEvidence": "EXTERNAL_PENDING",
+  "variant": {
+    "width": 1440,
+    "height": 900,
+    "theme": "light"
+  },
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "localePreference": "br",
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+  },
+  "eventTransport": {
+    "connections": 1,
+    "peak": 1,
+    "closed": false,
+    "active": 1,
+    "sockets": 1,
+    "heartbeats": 1,
+    "listening": true,
+    "pending": 0,
+    "delivering": false
+  },
+  "captures": [
+    {
+      "file": "atlas-v2-synthetic-operation-lookup-failure-retains-original-preview-1440-light.png",
+      "surface": "operation-lookup-failure-retains-original-preview",
+      "sha256": "f0bfd72aac9a45d6f15074daa7d977ea698349cdb10dcfc77616bc8fd40fff24",
+      "url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1&preparationOpen=1",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": "synthetic-ui-fixture",
+      "catalogManifestId": "synthetic-ui-manifest-head",
+      "identities": {
+        "experience": "2",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "target": "packages/app-shell/src/orchestra/chapters/atlas",
+        "surface": "map",
+        "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "prepare": "packages/app-shell/src/orchestra/chapters/atlas",
+        "preparedRead": "synthetic-ui-manifest-head",
+        "hostOperation": "55693c15-c9db-4444-a680-70e45e13eac1",
+        "preparationOpen": "1"
+      },
+      "layout": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "workspace": {
+          "left": 256,
+          "right": 1420
+        },
+        "fonts": {
+          "status": "loaded",
+          "loaded": [
+            "Inter",
+            "Mx Inter",
+            "Mx Inter Medium"
+          ]
+        },
+        "typography": [
+          {
+            "text": "Atlas · cenário sintético de interface",
+            "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "21px"
+          },
+          {
+            "text": "atlas",
+            "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+            "size": "24px",
+            "weight": "600",
+            "lineHeight": "32.4px"
+          },
+          {
+            "text": "Consumidores",
+            "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+            "size": "14px",
+            "weight": "600",
+            "lineHeight": "20.3px"
+          }
+        ],
+        "containers": [
+          {
+            "name": "atw-content",
+            "width": 768,
+            "scrollWidth": 768,
+            "overflowX": "visible",
+            "containerName": "none",
+            "readingSurface": false
+          },
+          {
+            "name": "explorer",
+            "width": 768,
+            "scrollWidth": 768,
+            "overflowX": "hidden",
+            "containerName": "atlas-v2",
+            "readingSurface": false
+          },
+          {
+            "name": "atw-inspector",
+            "width": 370,
+            "scrollWidth": 370,
+            "overflowX": "hidden",
+            "containerName": "atlas-panel",
+            "readingSurface": false
+          },
+          {
+            "name": "atw-panel-body",
+            "width": 370,
+            "scrollWidth": 370,
+            "overflowX": "auto",
+            "containerName": "none",
+            "readingSurface": true
+          }
+        ],
+        "primaryNavigation": {
+          "options": [
+            "explore",
+            "memory",
+            "facts",
+            "ownership",
+            "code-map"
+          ],
+          "active": [
+            "code-map"
+          ]
+        },
+        "perspectiveNavigation": {
+          "left": 256,
+          "right": 1024,
+          "scrollLeft": 0,
+          "options": [
+            "screens",
+            "flows",
+            "changes",
+            "proposals"
+          ],
+          "active": []
+        }
+      },
+      "geometryViolations": []
+    },
+    {
+      "file": "atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "surface": "operation-lookup-retry-restores-confirmed-receipt",
+      "sha256": "8747cfa8c4a4df01c7306439e337c40cfe168493dc99712f3a614d191069acad",
+      "url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1&preparationOpen=1",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": "synthetic-ui-fixture",
+      "catalogManifestId": "synthetic-ui-manifest-head",
+      "identities": {
+        "experience": "2",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "target": "packages/app-shell/src/orchestra/chapters/atlas",
+        "surface": "map",
+        "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "prepare": "packages/app-shell/src/orchestra/chapters/atlas",
+        "preparedRead": "synthetic-ui-manifest-head",
+        "hostOperation": "55693c15-c9db-4444-a680-70e45e13eac1",
+        "preparationOpen": "1"
+      },
+      "layout": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "workspace": {
+          "left": 256,
+          "right": 1420
+        },
+        "fonts": {
+          "status": "loaded",
+          "loaded": [
+            "Inter",
+            "Mx Inter",
+            "Mx Inter Medium"
+          ]
+        },
+        "typography": [
+          {
+            "text": "Atlas · cenário sintético de interface",
+            "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "21px"
+          },
+          {
+            "text": "atlas",
+            "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+            "size": "24px",
+            "weight": "600",
+            "lineHeight": "32.4px"
+          },
+          {
+            "text": "Consumidores",
+            "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+            "size": "14px",
+            "weight": "600",
+            "lineHeight": "20.3px"
+          }
+        ],
+        "containers": [
+          {
+            "name": "atw-content",
+            "width": 768,
+            "scrollWidth": 768,
+            "overflowX": "visible",
+            "containerName": "none",
+            "readingSurface": false
+          },
+          {
+            "name": "explorer",
+            "width": 768,
+            "scrollWidth": 768,
+            "overflowX": "hidden",
+            "containerName": "atlas-v2",
+            "readingSurface": false
+          },
+          {
+            "name": "atw-inspector",
+            "width": 370,
+            "scrollWidth": 370,
+            "overflowX": "hidden",
+            "containerName": "atlas-panel",
+            "readingSurface": false
+          },
+          {
+            "name": "atw-panel-body",
+            "width": 370,
+            "scrollWidth": 370,
+            "overflowX": "auto",
+            "containerName": "none",
+            "readingSurface": true
+          }
+        ],
+        "primaryNavigation": {
+          "options": [
+            "explore",
+            "memory",
+            "facts",
+            "ownership",
+            "code-map"
+          ],
+          "active": [
+            "code-map"
+          ]
+        },
+        "perspectiveNavigation": {
+          "left": 256,
+          "right": 1024,
+          "scrollLeft": 0,
+          "options": [
+            "screens",
+            "flows",
+            "changes",
+            "proposals"
+          ],
+          "active": []
+        }
+      },
+      "geometryViolations": []
+    }
+  ],
+  "geometryViolations": [],
+  "panelReadiness": [
+    {
+      "phase": "before-close-click",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1",
+      "measurement": {
+        "area": {
+          "top": 181,
+          "bottom": 880
+        },
+        "mainScrollTop": 0,
+        "header": {
+          "top": 208,
+          "bottom": 262,
+          "left": 1025.25,
+          "right": 1395,
+          "usable": true
+        },
+        "close": {
+          "top": 218.5,
+          "bottom": 250.5,
+          "left": 1347,
+          "right": 1379,
+          "usable": true
+        }
+      }
+    },
+    {
+      "phase": "capture:operation-lookup-failure-retains-original-preview",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1&preparationOpen=1",
+      "measurement": {
+        "area": {
+          "top": 181,
+          "bottom": 880
+        },
+        "mainScrollTop": 0,
+        "header": {
+          "top": 208,
+          "bottom": 262,
+          "left": 1025.25,
+          "right": 1395,
+          "usable": true
+        },
+        "close": {
+          "top": 218.5,
+          "bottom": 250.5,
+          "left": 1347,
+          "right": 1379,
+          "usable": true
+        }
+      }
+    },
+    {
+      "phase": "capture:operation-lookup-retry-restores-confirmed-receipt",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1&preparationOpen=1",
+      "measurement": {
+        "area": {
+          "top": 181,
+          "bottom": 880
+        },
+        "mainScrollTop": 0,
+        "header": {
+          "top": 208,
+          "bottom": 262,
+          "left": 1025.25,
+          "right": 1395,
+          "usable": true
+        },
+        "close": {
+          "top": 218.5,
+          "bottom": 250.5,
+          "left": 1347,
+          "right": 1379,
+          "usable": true
+        }
+      }
+    }
+  ],
+  "journeys": [
+    "operation-lookup-error-visible-original-intent-retained-explicit-read-retry-without-another-effect"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "body": null,
+      "responseDigest": "e6f8f2c28f2de85a134c7949df689feeeda926be0f9172227cfee82054e1e003"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/review",
+      "body": null,
+      "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/genesis/knowledge",
+      "body": null,
+      "responseDigest": "9be1456940b0be1031a68cc316303864fcc830e2ede2b5d2c69bafc44dca7524"
+    },
+    {
+      "method": "POST",
+      "path": "/api/atlas/workspace/prepare",
+      "body": {
+        "request": {
+          "kind": "context",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "member": "backend",
+          "expectedManifestId": "synthetic-ui-manifest-head"
+        }
+      },
+      "responseDigest": "63cc2f380b10bcc80bff4f0a0a0450fbfe17cb1c29bdc3082728fe02594c7ca6"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/workspace/operations/55693c15-c9db-4444-a680-70e45e13eac1",
+      "body": null,
+      "responseDigest": "9ccaec301c233c8c40700cc277e3e390ec0d48e2ef0952c7b9791838ebfdeacd"
+    },
+    {
+      "method": "POST",
+      "path": "/api/atlas/workspace/execute",
+      "body": {
+        "operationId": "55693c15-c9db-4444-a680-70e45e13eac1",
+        "preparedDigest": "synthetic-lookup-failure-preview",
+        "destination": "session",
+        "start": false
+      },
+      "responseDigest": "6c6720762d32e0b7ecd3bcfc011bdfd421fd8a93b13aee47e3f56705a92223bd"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/workspace/operations/55693c15-c9db-4444-a680-70e45e13eac1",
+      "body": null,
+      "responseDigest": "bc88fad28ed6eabb893f5f5f93a5fe26527ddf5c5d70e3bd7e59dea52c48393b"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/workspace/operations/55693c15-c9db-4444-a680-70e45e13eac1",
+      "body": null,
+      "responseDigest": "1ceecb4898a767a9b4d053c722b9bda1d5217f4a0fb1e70ec629469be62e27c8"
+    }
+  ],
+  "fileReads": [],
+  "unexpectedEndpoints": [],
+  "browserErrors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "console",
+      "message": "Atlas host result could not be confirmed {error: Synthetic execution response unavailable; no receipt was observed by the client.}"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "console",
+      "message": "Atlas operation could not be restored {error: Synthetic operation lookup unavailable.}"
+    }
+  ],
+  "expectedConsoleErrors": {
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)": 2,
+    "Atlas host result could not be confirmed {error: Synthetic execution response unavailable; no receipt was observed by the client.}": 1,
+    "Atlas operation could not be restored {error: Synthetic operation lookup unavailable.}": 1
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "round": "R18",
+  "kind": "atlas-index-node-heap-candidate",
+  "createdAt": "2026-12-01T23:31:23.679695Z",
+  "base": "9f523863c063170e945119211398e6694cb45d40",
+  "status": "TYPES_PASS_NATIVE_DIAGNOSTIC_PASS",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "reason": "R17 confirmed Node JavaScript heap exhaustion at the 50% old-space setting after 422017.380469 ms, with 6644 partial documents and minimum observed host available memory 6152613888 bytes. The remaining heap barrier is directly evidenced; completion under 75% is still an experiment.",
+  "priorDiagnostic": "r17-node-heap-candidate.json",
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "purpose": "Change only the TypeScript managed Node old-space percentage literal from 50 to 75."
+    },
+    {
+      "path": "docs/guides/atlas.md",
+      "purpose": "Describe the candidate 75% policy with the existing capacity/free-memory/reservation/RSS distinctions."
+    }
+  ],
+  "memoryPolicy": {
+    "newProductPolicy": true,
+    "runtime": "managed Node 22.23.2",
+    "argument": "--max-old-space-size-percentage=75",
+    "oldSpacePercentage": 75,
+    "previousPercentage": 50,
+    "appliesTo": "TypeScript indexer only",
+    "basis": "Finite constrained-memory limit detected by pinned Node/libuv, otherwise total physical memory, calculated once at process startup.",
+    "notAnRssCeiling": true,
+    "notFreeMemory": true,
+    "notAReservation": true,
+    "risk": "The higher old-space allowance may increase host memory pressure and can overcommit with other processes or simultaneous indexes; native completion and host resource observations are required."
+  },
+  "unchanged": [
+    "SCIP TypeScript 0.4.0",
+    "Npm.which acquisition",
+    "Native SCIP args: index --output .atlas/index.scip",
+    "Compiler configuration and whole-checkout corpus",
+    "Private Node pin and target admission",
+    "Python/Bun path",
+    "AppProcess timeout 10 minutes",
+    "Fixture 25 minutes and Actions job 45 minutes",
+    "Ordinary performance spec/config/workflow/protocol, 3 repeats, workers1, retries0, 306 samples and p95 budgets"
+  ],
+  "primarySources": [
+    "https://nodejs.org/download/release/v22.23.2/docs/api/cli.html",
+    "https://github.com/nodejs/node/blob/v22.23.2/src/node_options.cc",
+    "https://github.com/nodejs/node/blob/v22.23.2/test/parallel/test-max-old-space-size-percentage.js",
+    "https://github.com/nodejs/node/blob/v22.23.2/deps/uv/src/unix/linux.c"
+  ],
+  "priorRuntimeLimitations": [],
+  "types": {
+    "schemaVersion": 1,
+    "kind": "atlas-r18-types-independent-review",
+    "reviewer": "/root/atlas_r18_review",
+    "observedAt": "2026-12-01T23:38:54.715Z",
+    "status": "PASS",
+    "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+    "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+    "snapshot": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+    "snapshotTree": "94843c11b8e9f7baaea7cfa9e66734df647f4e56",
+    "snapshotDirectParentVerified": true,
+    "snapshotChangedPaths": [
+      ".ci-run.json"
+    ],
+    "runId": 46771051234,
+    "jobId": 143084335693,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts"
+      ],
+      "env": {}
+    },
+    "runHeadMatchesSnapshot": true,
+    "programs": [
+      {
+        "name": "actual app and every Lean browser test file typecheck in one program",
+        "result": "PASS"
+      },
+      {
+        "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+        "result": "PASS"
+      },
+      {
+        "name": "app e2e types, including the Lean visual capture spec",
+        "result": "PASS"
+      }
+    ],
+    "pass": 3,
+    "fail": 0,
+    "localTestsOrTypechecksExecuted": false,
+    "diagnosticDispatchedByReviewer": false,
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "jobConclusion": "success",
+    "filtered": 0,
+    "terminalLogCharacters": 71199,
+    "terminalEvidenceLines": [
+      "2026-12-01T23:36:38.3906138Z (pass) actual app and every Lean browser test file typecheck in one program [33105.45ms]",
+      "2026-12-01T23:37:44.8116343Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [66421.04ms]",
+      "2026-12-01T23:37:45.9136927Z (pass) app e2e types, including the Lean visual capture spec [1101.60ms]",
+      "2026-12-01T23:37:46.0220635Z  3 pass",
+      "2026-12-01T23:37:46.0220937Z  0 fail"
+    ],
+    "terminalCheckoutSha": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+    "checkoutEvidenceLine": "2026-12-01T23:34:38.0074161Z 6c090c52e73d34c97f3622667d27c8780698bf1d"
+  },
+  "diagnostic": {
+    "status": "PASS",
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "benchmarkSamples": 0,
+    "snapshot": "5574749d3a531ee95e6980444784eac8684ea456",
+    "tree": "3e72a883c880c88eb91d3262da0582fbb888245a",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-index-diagnostic.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "branch": "ci-run-linux-atlasr18-mx5c8m06",
+    "runId": 46771710215,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215",
+    "runStatus": "completed",
+    "jobId": 143086642834,
+    "passed": 3,
+    "failed": 0,
+    "retries": 0,
+    "performanceMetrics": null,
+    "rootReview": [
+      {
+        "repeat": 0,
+        "state": "completed",
+        "prepState": "ready",
+        "documents": 8723,
+        "catalogObjects": 20912,
+        "catalogEdges": 69340,
+        "manifest": "04da82a4bede6a8f4d428a7e2da84334e93fbf42d5f220df8d93ebb9330f807d",
+        "indexSha256": "7c3e83159eff7d890bb9078e73c39e80fd9a0f263ef767dc3fe9c64de256427a",
+        "cleanup": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyGeneratedIndexRemoved": true
+        },
+        "storeSourceHashesMatch": [
+          true,
+          true,
+          true
+        ],
+        "nativeInDiagnosticExactlyEqual": true,
+        "fixtureExitCode": 0,
+        "fixtureSignal": null,
+        "stdioCutoff": false,
+        "fixtureElapsedMs": 387069.300407,
+        "observations": 159,
+        "c05": {
+          "caseId": "C05",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "present": true,
+          "kind": "file",
+          "indexed": true,
+          "observedProjectionRows": 0,
+          "factCount": null,
+          "factKeys": [],
+          "candidates": [],
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        "coverageReasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      },
+      {
+        "repeat": 1,
+        "state": "completed",
+        "prepState": "ready",
+        "documents": 8723,
+        "catalogObjects": 20912,
+        "catalogEdges": 69340,
+        "manifest": "04da82a4bede6a8f4d428a7e2da84334e93fbf42d5f220df8d93ebb9330f807d",
+        "indexSha256": "7c3e83159eff7d890bb9078e73c39e80fd9a0f263ef767dc3fe9c64de256427a",
+        "cleanup": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyGeneratedIndexRemoved": true
+        },
+        "storeSourceHashesMatch": [
+          true,
+          true,
+          true
+        ],
+        "nativeInDiagnosticExactlyEqual": true,
+        "fixtureExitCode": 0,
+        "fixtureSignal": null,
+        "stdioCutoff": false,
+        "fixtureElapsedMs": 375490.009526,
+        "observations": 152,
+        "c05": {
+          "caseId": "C05",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "present": true,
+          "kind": "file",
+          "indexed": true,
+          "observedProjectionRows": 0,
+          "factCount": null,
+          "factKeys": [],
+          "candidates": [],
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        "coverageReasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      },
+      {
+        "repeat": 2,
+        "state": "completed",
+        "prepState": "ready",
+        "documents": 8723,
+        "catalogObjects": 20912,
+        "catalogEdges": 69340,
+        "manifest": "04da82a4bede6a8f4d428a7e2da84334e93fbf42d5f220df8d93ebb9330f807d",
+        "indexSha256": "7c3e83159eff7d890bb9078e73c39e80fd9a0f263ef767dc3fe9c64de256427a",
+        "cleanup": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyGeneratedIndexRemoved": true
+        },
+        "storeSourceHashesMatch": [
+          true,
+          true,
+          true
+        ],
+        "nativeInDiagnosticExactlyEqual": true,
+        "fixtureExitCode": 0,
+        "fixtureSignal": null,
+        "stdioCutoff": false,
+        "fixtureElapsedMs": 377513.15178,
+        "observations": 154,
+        "c05": {
+          "caseId": "C05",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "present": true,
+          "kind": "file",
+          "indexed": true,
+          "observedProjectionRows": 0,
+          "factCount": null,
+          "factKeys": [],
+          "candidates": [],
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        "coverageReasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      }
+    ],
+    "archive": {
+      "format": "gzip of JSON array with all complete ATLAS_PERFORMANCE_NATIVE_PROGRESS payloads, not the full job log",
+      "eventCount": 3318,
+      "rawBytes": 3937595,
+      "rawSha256": "e320bd3340992cf7f8c561958e7837c4d9b27270ea727f8297544760c0c4e077",
+      "file": "r18-resource-observations.json.gz",
+      "bytes": 97229,
+      "sha256": "6298edd6ea003cc29d8d751a7de5257fa4d187c5d0e9db0d2fb51c7b36e3c9e0"
+    },
+    "receipts": [
+      {
+        "file": "r18-repeat0-native-receipt.json",
+        "bytes": 15049,
+        "sha256": "13a77e73d4f703310d6de82d01d57cf1cdca352e8c691c612c08ed9db78a4a36"
+      },
+      {
+        "file": "r18-repeat0-native-preparation-receipt.json",
+        "bytes": 14155,
+        "sha256": "502bf276a563c84706856bf16afa8f21292230671f1ef1acf801042ddd20e5da"
+      },
+      {
+        "file": "r18-repeat0-native-process-exit.json",
+        "bytes": 779,
+        "sha256": "fabcc20fac5defefed4bf09ef4832261e56bee92a34e41ce4680c0cf3abe9c00"
+      },
+      {
+        "file": "r18-repeat0-index-diagnostic-receipt.json",
+        "bytes": 18506,
+        "sha256": "803f2b8bb566837011cd9e87f9efee67693865e587744b347bdb96239b91677a"
+      },
+      {
+        "file": "r18-repeat1-native-receipt.json",
+        "bytes": 15049,
+        "sha256": "962b78aa4235bb38accba523509a6926743f9973562919d84a9be3521f049df0"
+      },
+      {
+        "file": "r18-repeat1-native-preparation-receipt.json",
+        "bytes": 14155,
+        "sha256": "25792dbf76b750197d68137c18c22fe9ef73737265197bb2a1f7731661ca01db"
+      },
+      {
+        "file": "r18-repeat1-native-process-exit.json",
+        "bytes": 778,
+        "sha256": "f465d6c421a6053a99b14a58162ae3e78720b0538795d21163b662da86ed3686"
+      },
+      {
+        "file": "r18-repeat1-index-diagnostic-receipt.json",
+        "bytes": 18514,
+        "sha256": "d6c318c93eef7e6321dd93e3da1c7d733ceb18eb57a1452a7f17b75a060f4e67"
+      },
+      {
+        "file": "r18-repeat2-native-receipt.json",
+        "bytes": 15049,
+        "sha256": "bd21b90076ee0b48cd5994b0203a0ca50e3cd2ff7dea8becf9fa23c3a9136f55"
+      },
+      {
+        "file": "r18-repeat2-native-preparation-receipt.json",
+        "bytes": 14155,
+        "sha256": "7e2adaf1127bd1a5a8da892197eedef72bd29a3f2a8e86693482798542722cb5"
+      },
+      {
+        "file": "r18-repeat2-native-process-exit.json",
+        "bytes": 782,
+        "sha256": "361b5fd2d9a61635b18bd6ea1cfd853871d93891fe3615528f32fe3e9fc3e4cc"
+      },
+      {
+        "file": "r18-repeat2-index-diagnostic-receipt.json",
+        "bytes": 18514,
+        "sha256": "5d7e1c89df802fe71751982acc246f6e12f64dd7d62b37f482c61ca5b39ebaeb"
+      }
+    ],
+    "artifact": {
+      "id": 15554776181,
+      "bytes": 808968,
+      "sha256": "66c28bef86fb2e3cb64e6db32a66fc9060de0e8003c215b1f3b63461e1512f39"
+    },
+    "independentReviewReceipt": "r18-native-independent-review.json"
+  },
+  "static": {
+    "review": "PASS_STATIC_ONLY",
+    "localTestsExecuted": false,
+    "reviewer": "/root/atlas_r18_review",
+    "receipt": "r18-independent-review.json",
+    "guards": {
+      "rules": 78,
+      "changedPaths": 433,
+      "gates": 0,
+      "warnings": 16,
+      "errors": 0,
+      "note": "Five compressed diagnostic evidence archives plus previously recorded dependency and timeout warnings. No deadline was increased."
+    }
+  },
+  "nextSteps": [
+    "Qualify the final Genesis consumer test correction through Actions types and UI.",
+    "Run the unchanged ordinary whole-checkout benchmark for all three required repeats on the final candidate.",
+    "Keep C05 not verifiable: the completed native receipt confirms missing project projection. Bind a compatible real evaluation store without fabricating facts or transplanting Genesis selectors.",
+    "Keep all human sessions pending until real participants supply the required evidence."
+  ],
+  "runtimeLimitations": [
+    "The pinned Node/libuv constrained-memory detection does not guarantee detection of every ancestor cgroup quota.",
+    "A detected finite constraint may exceed physical memory; the percentage path does not take the minimum of those values.",
+    "The percentage takes precedence over a fixed max-old-space-size inherited in NODE_OPTIONS.",
+    "Memory allowance is fixed at startup and does not subtract current host or cgroup usage."
+  ],
+  "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+  "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+  "completedAtObserved": "2026-12-02T00:04:40.223973+00:00"
+}

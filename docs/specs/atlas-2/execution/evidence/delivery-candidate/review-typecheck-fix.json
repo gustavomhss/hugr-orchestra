@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T21:58:38.055713+00:00",
+  "scope": "Additive static review of the expectedCli hash narrowing fix only. Earlier review receipts remain unchanged.",
+  "sourceBeforeCorrection": "97346106ac2a49e2a715df6a67f7151c4ca07a5a",
+  "priorReviews": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-implementation.json",
+      "sha256": "dc217d740594549328f5b1a13de1c0a50b9de96a74141a6f392ccbd66f2803ad"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-workflow-fix.json",
+      "sha256": "1100a2f37164ffd9dfa782905a13ceb7ce89f7242a059aa7d4e8def24ea9639d"
+    }
+  ],
+  "correctedFile": {
+    "path": "apps/desktop/test/atlas-delivery/launch.ts",
+    "bytes": 11419,
+    "sha256": "7daab6724431a1d802adabde2c4dccefaf057616513ed2b2ace2705fbb8054a0",
+    "gitBlob": "7f1f0edb265e1c6a54c3abf28b5c112690dc5616"
+  },
+  "observedAttempt02": {
+    "runId": 47706751123,
+    "source": "97346106ac2a49e2a715df6a67f7151c4ca07a5a",
+    "conclusion": "failure",
+    "phase": "typecheck-before-build",
+    "originalTypecheckLog": {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-02/extracted/test-ci-evidence/atlas-delivery/typecheck.log",
+      "sha256": "9ed1344735d7be8ce4501ee34a66bbe7e00ed92de4fe8926f3a46a8477f5d6d9"
+    },
+    "diagnostics": [
+      "TS18048 at launch.ts(120,59): expectedCli is possibly undefined",
+      "TS2339 at launch.ts(120,71): sha256 does not exist on every Entry variant"
+    ],
+    "runtimeReceipt": {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-02/extracted/test-ci-evidence/atlas-delivery/runtime.txt",
+      "sha256": "583df804afa18756b7f2815d2ab9a31dd0e2d51b265440ac35c3276a23a6cb60"
+    },
+    "candidateBuildOrAppJourneyQualified": false
+  },
+  "validatedDelta": [
+    "A const string expectedCliSha256 is captured immediately after the unchanged guard rejects missing or non-file manifest entries.",
+    "The same expected manifest SHA is used by the existing backendHashes.some equality check, avoiding captured optional/discriminated-object narrowing.",
+    "The required alive-backend filter, measured executable digest, exact equality and ATLAS_OWNED_BUNDLED_CLI_NOT_OBSERVED refusal remain unchanged.",
+    "No cast, non-null assertion, suppression, weakened comparison or behavior-changing fallback is added.",
+    "Only launch.ts changed relative to the published attempt02 source during this review."
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "ciDispatch": false
+  },
+  "qualification": "Approved for the next authorized CI attempt only. The original attempt02 remains failed. Typecheck success and candidate build/runtime qualification still require new exact-source CI evidence."
+}

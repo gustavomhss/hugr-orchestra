@@ -1,0 +1,33 @@
+{
+  "id": "darwin-x64",
+  "source": {
+    "headSHA": "2343d319927cfc3f1ab6a00ef71d476e338f0736",
+    "treeHash": "47c2649dbde778b7bba2854ed526d5a124f318c1",
+    "omniTreeHash": "9b99ae6bef89adc609067cbae946ca40d9b30b47"
+  },
+  "host": {
+    "os": "darwin",
+    "cpu": "x64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "macho",
+      "cpu": "x64"
+    },
+    "supervisor": {
+      "format": "macho",
+      "cpu": "x64"
+    },
+    "service": {
+      "format": "macho",
+      "cpu": "x64"
+    }
+  },
+  "checks": {},
+  "sha256": {
+    "hugr_omni.node": "ed8735cc206a44a6e45b94357020f3156e90a7ffd105b2ece91d93e5d56716ec",
+    "hugr-omni-supervisor": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981",
+    "hugr-omni-service": "0f4cc7636e9c7a70665122655985df1cc873723034b62a72420a580de1830eb5"
+  },
+  "deno": "required clean-install proof"
+}

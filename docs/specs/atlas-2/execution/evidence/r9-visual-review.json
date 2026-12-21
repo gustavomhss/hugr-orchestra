@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01T09:13:36.976968+00:00",
+  "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+  "sourceTree": "dce327e30990c145b800b435782299935efb7bca",
+  "snapshot": "f8d86db2e2b1da621ac71676e17498384b5967ae",
+  "snapshotTree": "f3c433204d47495c5bd8120bd22645d3c114244e",
+  "runId": 46611561490,
+  "jobId": 142517828800,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611561490",
+  "status": "COMPLETED",
+  "conclusion": "SUCCESS",
+  "sourceValidation": {
+    "result": "PASS",
+    "runHeadMatchesSnapshot": true,
+    "snapshotParentMatchesSource": true,
+    "sourceTreeConfirmed": true,
+    "snapshotDelta": [
+      ".ci-run.json"
+    ],
+    "validation": "Remote GitHub run, Git commit and comparison responses"
+  },
+  "artifact": {
+    "id": 15468258427,
+    "name": "playwright-ubuntu-24.04-1",
+    "remoteSizeBytes": 147542752,
+    "remoteSha256": "396d52ac1535a23ef90c34562d2f780a2c0e431a151967bae96c6cc2c5cfc4aa",
+    "localSha256": "396d52ac1535a23ef90c34562d2f780a2c0e431a151967bae96c6cc2c5cfc4aa",
+    "sizeMatches": true,
+    "digestMatches": true,
+    "zipCRC": "PASS",
+    "downloaded": true,
+    "originalDownloadEndpoint": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15468258427/zip",
+    "entryCount": 796,
+    "selectivelyExtractedEntries": 269,
+    "extraction": "test-ci-evidence and original e2e/test-results entries, excluding duplicate attachments and HTML report assets",
+    "inventory": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/archive-inventory.json",
+    "zipIntermediateRequiredForReview": false,
+    "traceOrVideoEntries": []
+  },
+  "artifactDirectory": "/tmp/atlas-r9-visual",
+  "stableArtifactDirectory": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual",
+  "runtime": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/test-ci-evidence/playwright-runtime.json",
+    "sha256": "a00d52c7644f8ffcdcfd6fcd7106fe8da096530afe8cd41ba71dc7fedd351e56",
+    "stats": {
+      "startTime": "2026-12-01T08:57:46.425Z",
+      "duration": 264415.728,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "snapshot": "f8d86db2e2b1da621ac71676e17498384b5967ae",
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeatEach": 1
+      }
+    ],
+    "executions": [
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 31199,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1440/light",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 51268,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1440/dark",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 35092,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1024/light",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 31385,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 1024/dark",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 31866,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 390/light",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 20332,
+        "errors": []
+      },
+      {
+        "suite": "orchestra/atlas-v2-capture.spec.ts / Atlas 2 synthetic UI 390/dark",
+        "title": "captures every workspace and critical journeys @production-channel",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 20050,
+        "errors": []
+      }
+    ],
+    "errors": []
+  },
+  "integrity": {
+    "pngHashesChecked": 257,
+    "pngHashMismatches": [],
+    "navigationCapturesChecked": 149,
+    "navigationViolations": [],
+    "geometryViolations": [],
+    "unexpectedEndpoints": [],
+    "unexpectedBrowserErrors": [],
+    "expectedConsoleErrorsObserved": [
+      {
+        "manifest": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "type": "console",
+        "message": "Atlas investigation label update refused conflict"
+      }
+    ],
+    "expectedConsoleErrorCountMismatches": [],
+    "panelReadinessChecks": 102,
+    "panelReadinessViolations": []
+  },
+  "expectedCoverage": {
+    "tests": 7,
+    "historicalPngs": 48,
+    "historicalStates": [
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "impact-historical-intent"
+    ],
+    "variants": [
+      1440,
+      1024,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "technicalVisualReview": {
+    "status": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP",
+    "actualPngsViewedThisRound": 52,
+    "historicalPngsViewedThisRound": 48,
+    "additionalC23PngsViewedThisRound": 4,
+    "reviewerCounts": {
+      "/root/atlas_ui_finish": 28,
+      "/root/atlas_native_finish": 16,
+      "/root/atlas_checkpoint": 8
+    },
+    "reusedWithoutReinspection": 0,
+    "reviewedPngs": [
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1440-light.png",
+        "surface": "impact-history-unreported",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "5b90345bc3fab337c9ebfefaa122009fdf649c30392e329f3e1891000d252d29",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Both unreported-history cards are readable and explicitly reject an empty-history inference; controls and summary remain contained at 1440/light."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1440-light.png",
+        "surface": "impact-orientation",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "49cc87fcf7e658da455df6fa373d0a6a98ec31eb99f2a5f6e48b26cf6a1bdb1e",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Selected Own identity, verified status, captured/native revisions and digest are legible; artifact path and inspection action wrap within the evidence column."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1440-light.png",
+        "surface": "impact-orientation-source",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "3d1b5d57847039d0af82e9b00774fc87533dfb96d064f0824a6603a091153b64",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Historical source inspector title, close control and current-file action are all visible; recorded path/revision wrap inside the panel and stay separate from the current-file action."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1440-light.png",
+        "surface": "impact-delivery",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "17880267389459dd478b16ea73d61917ac38104053059335d04085ef9cb64192",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Delivery receipt explicitly distinguishes admission/receipt from model execution and states start requested; operation/session/message and original versus current reading identities remain separate and legible."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-1440-light.png",
+        "surface": "impact-historical-intent",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "14870fd3c741ee11f3533cb839254bc94e406a749b0d3f409da32fac438320d4",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "The capture shows the end of the intention association, code actions, filters and the held external Own selected in the main comparison. The three historical association rows are above the captured region; only the tail of the Own label reaches the top edge, so this image cannot visually qualify all three historical labels/icons."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-1440-light.png",
+        "surface": "impact-history-empty",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "88d0b442671e0a078d1190af076e2afe0574735cc2ab686f9bfce4e6fc4f4223",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Empty-history cards clearly distinguish zero observed orientation records from three scanned context operations with no delivered receipt; both show completed enumeration and separate source-reading actions."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-1440-light.png",
+        "surface": "impact-history-partial",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "8a5e8fadc9d4b3913689cacb12ddaf2150a27b88d5c8a9035266733bc769395e",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Partial orientation and unreadable context remain distinct; scanned counts are marked unrecorded, enumeration incomplete, and the explanatory text does not claim a complete or empty inventory."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-1440-light.png",
+        "surface": "impact-history-unmatched",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "61737e8ce73a380fcbe127a24d6726367309c085512c63c839d83606a47b68ee",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Available but unmatched cards show two orientation records and one context record, zero linked, completed enumeration and explicit non-empty-history qualification."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1440-dark.png",
+        "surface": "impact-history-unreported",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "497a6b875e93e3854b003f776736d52ecd1d3f178731d86025f16d1ad11065bc",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark-theme unreported cards preserve clear contrast and the warning that absent fields do not establish empty history."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1440-dark.png",
+        "surface": "impact-orientation",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "beec56621d0a1d5cb8d38f82d8e5343794502c269a8803a455fa2320f033e82e",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Own selection, kind/status, revision identities and artifact action remain legible in the dark evidence column; long digest/path values stay contained."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1440-dark.png",
+        "surface": "impact-orientation-source",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "8e059a1baeee238213eee39831d39a592b37ecbd1ee92c7ca9d25c513415c74b",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark source inspector header, close control and current-file action are fully visible; historical path and source revision wrap within the panel."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1440-dark.png",
+        "surface": "impact-delivery",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "4a4aa10957703f81be239b34d08b86ed8b72461a7cf440c17982aa500b2bc106",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark delivery receipt has readable distinction between receipt and model execution; requested-start wording and operation/current versus original reading identities are clear."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-1440-dark.png",
+        "surface": "impact-historical-intent",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "80072c4cc281da483390bb48e7b48afe1fb48920fb2410da5903aac18421b505",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark intention capture has the same framing limit as light: only the Own row tail is at the top; full Own/memory/session association labels/icons are outside the image. Visible code actions, preserved main comparison and held Own selection remain legible."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-1440-dark.png",
+        "surface": "impact-history-empty",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "3c44e40cc44696bfe332857124e4a54d8b810636eee522f609256950153507f7",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark empty-history cards keep the distinction between no orientation records and no delivered context receipt after three scanned operations, with completed enumeration and separate source-read actions."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-1440-dark.png",
+        "surface": "impact-history-partial",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "922f357b67861d710f17dbfc7a4df20f18acba47c95ce75292c666cc59e1f61e",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark partial/unreadable cards preserve incomplete enumeration and unrecorded scanned counts; no empty-inventory claim is introduced."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-1440-dark.png",
+        "surface": "impact-history-unmatched",
+        "width": 1440,
+        "theme": "dark",
+        "sha256": "da5fd715fb170fbe0a7597b2fd7fa93c94c60e2f80d53338fc7465e838a6a952",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Dark available-but-unmatched cards clearly show nonzero examined inventories with zero linked records, plus the explicit warning that the history is not empty."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1024-light.png",
+        "surface": "impact-history-unreported",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "491f2bd0ab26415e3904b14b5dcc19fd98595338d0e71e38140eae18c0b6a315",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "At 1024/light the comparison controls form two rows and both unreported cards remain legible, including their non-empty-history qualification."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1024-light.png",
+        "surface": "impact-orientation",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "b52aadbb5ba84a1092d63a1e4a197f21ebfac7cc55b9361ca0cec72e28a53c05",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "The full-width Own witness keeps identity, status and separate revision/digest fields readable at 1024; the artifact action continues below the screenshot through ordinary vertical scrolling."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1024-light.png",
+        "surface": "impact-orientation-source",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "a6870bc2d257edc1656b5e0e58609f31a129f7d9f63db934b466c7d333d60054",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "At 1024/light the historical source inspector header, close and current-file action fit inside the viewport; long source identity and revision wrap without crossing the panel."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1024-light.png",
+        "surface": "impact-delivery",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "54d276b1dd418314930d33ff6ed378400d5fc77d630533eb4f4756010303716c",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "Full-width delivery details remain readable at 1024, with explicit receipt-versus-execution qualification, requested start, operation action and distinct source/original manifest fields."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-1024-light.png",
+        "surface": "impact-historical-intent",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "6369bfcedf53d446cca496bb97508915d3c38aa8a6a4d7e83c7b626b06978225",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "At 1024/light the intention image again begins at the Own label tail, leaving all three full historical association rows outside the captured region. Visible code actions and unchanged 10-of-10 main comparison count are readable; this does not visually qualify the missing association labels/icons."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-1024-light.png",
+        "surface": "impact-history-empty",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "3749b50cdce8843ff7878eba7063fef10c9a9a541b9b72d6f38790060e8ff914",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "The two empty-state reading cards fit at 1024 and wrap labels/reading identities legibly; three scanned context operations are explicitly distinguished from zero delivered receipts."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-1024-light.png",
+        "surface": "impact-history-partial",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "fde4c0bc04fd281c65f7479c49e35f1edba7405374009f61c0a9e52ec7bf227b",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "At 1024/light the partial/unreadable cards keep unknown scanned counts and incomplete enumeration readable, with source controls contained and no false empty-history claim."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-1024-light.png",
+        "surface": "impact-history-unmatched",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "7eb48f88a58d501b34e1ae9716fdf5838f268c7b95301b43088d5f4be99208b5",
+        "historical": true,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "At 1024/light available-but-unmatched history clearly distinguishes examined records from zero linked records and states that the histories are not empty."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-fact-detail-1440-light.png",
+        "surface": "fact-detail",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "7856e020d829540fef61f4fa14f9da10c9d2591c39e315745456b6420672ab50",
+        "historical": false,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "C23 sample: fact inspector header and close control are visible in the desktop panel; fact statement, authoring/proof distinction and code anchor remain readable."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-fact-detail-390-dark.png",
+        "surface": "fact-detail",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "24e271395c8f07802f77feebb4b1839caeacb0e9673f0d1d23e4fcc7286ab1ed",
+        "historical": false,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "C23 sample: the mobile dark fact inspector keeps header and close control fully visible; fact, proof status and wrapped anchor are legible while remaining content continues vertically."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-light.png",
+        "surface": "context-preview",
+        "width": 1024,
+        "theme": "light",
+        "sha256": "b02fb822be6f8166b5184b7ecbdcee0baee408a6550b41e309e41ff6ae189b3b",
+        "historical": false,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "C23 sample: context-preview panel keeps title and close visible at 1024/light; prepared scope, review-before-creation wording and step labels fit while the prompt continues vertically."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-operation-reopened-pending-1440-light.png",
+        "surface": "context-operation-reopened-pending",
+        "width": 1440,
+        "theme": "light",
+        "sha256": "db77c06ae943d84d30b443c6b5891210cf4a7eac71e150889791fce29258ce10",
+        "historical": false,
+        "reviewer": "/root/atlas_ui_finish",
+        "finding": "C23 sample: reopened pending context panel keeps title and close visible on desktop, preserves the prepared scope and review wording, and does not visually claim completion."
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-light.png",
+        "surface": "impact-history-unreported",
+        "width": 390,
+        "theme": "light",
+        "sha256": "40fa19dc422cad7539086611ad035ead22be53fa961a860b054e027f65045877",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Both orientation and context history cards explicitly say that an unrecorded historical read does not establish an empty history. Cards, labels, counts and visible actions remain legible within the captured width.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-light.png",
+        "surface": "impact-orientation",
+        "width": 390,
+        "theme": "light",
+        "sha256": "9145a0d59251bad1dcd243e001b7b6aa2bdcdeee5229800b0f238ec09c3b6623",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Own identity and Verified badge are legible together with the limitation to the recorded revision. Full artifact/version and revision values wrap inside the panel. Earlier witness content and later details extend outside this scrolled capture.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-light.png",
+        "surface": "impact-orientation-source",
+        "width": 390,
+        "theme": "light",
+        "sha256": "ccf3bfab74ad1d1cb0f4c4af1cf7c1830b1527afbdcf6b7103d024790771b80d",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Recorded source reference panel fits within the viewport. SKILL.md, source path, recorded revision, close control, read-identity section and Read current file action are visible. The action label distinguishes a current read from the recorded source reference.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-light.png",
+        "surface": "impact-delivery",
+        "width": 390,
+        "theme": "light",
+        "sha256": "86a6f5117878c1bec780db011fb1fe0498547ef895595af9fbb59dad650bb4db",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Recorded delivery state and explanatory note distinguish admission/receipt from model execution. Operation, session, message, digest and timestamp are legible; recorded start request is explicitly worded as a request. Source-read and original-delivery manifests remain separate. Open recorded operation is visible; a later inspect-reading control extends below the captured edge.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-390-light.png",
+        "surface": "impact-historical-intent",
+        "width": 390,
+        "theme": "light",
+        "sha256": "b15908474a0e8789962418e1cdaf546f5b927a5c43af8e72e3dbea718efa7422",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Only the trailing portion of the Own association row is visible: the end of its path, synthetic-own-unit and its Evidence action. The full Own type label and the memory/session association rows are above or obscured by the fixed-header viewport boundary, so this PNG does not visually qualify all three historical subject labels. Below it, two code rows are visible and one exposes Code diff separately. Wrapped visible paths/actions fit the width. The explicit note says association alone does not confirm a test or acceptance. The later reason field is partially below the viewport.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-390-light.png",
+        "surface": "impact-history-empty",
+        "width": 390,
+        "theme": "light",
+        "sha256": "58d8f5ce8e514f2b831826e7d5bd14745bf3ab90bf1bc975ca37d1b7e3022d49",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Orientation shows an enumerated empty history with 0 examined and 0 linked. Context says no confirmed delivery was recorded while explicitly allowing other operation records; it shows 3 examined and 0 linked. This visibly preserves the distinction between an empty orientation inventory and no delivered receipt among operations.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-390-light.png",
+        "surface": "impact-history-partial",
+        "width": 390,
+        "theme": "light",
+        "sha256": "3c63c2155fae515b336638db2b8630e9cc37c7e031d4b618dfb412eaf99e6fa1",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "The partial-read card explicitly denies a complete historical inventory. Examined count is Not recorded, linked count is 0 and enumeration is Not completed. Read identity, source-read actions and the reading-limits disclosure remain legible without presenting the partial result as verified absence.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-390-light.png",
+        "surface": "impact-history-unmatched",
+        "width": 390,
+        "theme": "light",
+        "sha256": "e974205f8705586f974a28a1a2abd678637e294bce33ec92270fe6078e62dda2",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Available history is distinguished from an empty source: 2 examined, 0 linked and completed enumeration. The explanation explicitly says no match does not mean the historical sources are empty. Source identities and inspect-reading actions fit the card.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-dark.png",
+        "surface": "impact-history-unreported",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "e7853ad5743785ff9c3b8aaa0f9de0965a863728b93d64e4c10fa68b3717430c",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Both orientation and context history cards explicitly say that an unrecorded historical read does not establish an empty history. Cards, labels, counts and visible actions remain legible within the captured width.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-dark.png",
+        "surface": "impact-orientation",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "5495163761aaf73d663fcbc93debecd3f4e8c2f632f666e5c487fc6f40ba799d",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Own identity and Verified badge are legible together with the limitation to the recorded revision. Full artifact/version and revision values wrap inside the panel. Earlier witness content and later details extend outside this scrolled capture.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-dark.png",
+        "surface": "impact-orientation-source",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "a63ce2639091728c85c89fbd8f42897e3e9dbf3c7641e6d9e8eadf583bc463fd",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Recorded source reference panel fits within the viewport. SKILL.md, source path, recorded revision, close control, read-identity section and Read current file action are visible. The action label distinguishes a current read from the recorded source reference.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-dark.png",
+        "surface": "impact-delivery",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "0608176b1523512728884df25eef9a157fed5786c5f41388e82cc25c1d2cc245",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Recorded delivery state and explanatory note distinguish admission/receipt from model execution. Operation, session, message, digest and timestamp are legible; recorded start request is explicitly worded as a request. Source-read and original-delivery manifests remain separate. Open recorded operation is visible; a later inspect-reading control extends below the captured edge.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-390-dark.png",
+        "surface": "impact-historical-intent",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "af75c502e072ac8509e89cf4386a997a5d7bc7edf8d7af89e9c541843e12f748",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Only the trailing portion of the Own association row is visible: the end of its path, synthetic-own-unit and its Evidence action. The full Own type label and the memory/session association rows are above or obscured by the fixed-header viewport boundary, so this PNG does not visually qualify all three historical subject labels. Below it, two code rows are visible and one exposes Code diff separately. Wrapped visible paths/actions fit the width. The explicit note says association alone does not confirm a test or acceptance. The later reason field is partially below the viewport.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-390-dark.png",
+        "surface": "impact-history-empty",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "a47f1e85d1d3e44fb03a97ac02119f69812be66a3551944fd175bf825522d55e",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Orientation shows an enumerated empty history with 0 examined and 0 linked. Context says no confirmed delivery was recorded while explicitly allowing other operation records; it shows 3 examined and 0 linked. This visibly preserves the distinction between an empty orientation inventory and no delivered receipt among operations.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-390-dark.png",
+        "surface": "impact-history-partial",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "09d12546e14e6d9c4df95fdd3917d70f5ffb99b81edc101c1984fe334f2e8d6e",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "The partial-read card explicitly denies a complete historical inventory. Examined count is Not recorded, linked count is 0 and enumeration is Not completed. Read identity, source-read actions and the reading-limits disclosure remain legible without presenting the partial result as verified absence.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-390-dark.png",
+        "surface": "impact-history-unmatched",
+        "width": 390,
+        "theme": "dark",
+        "sha256": "f005b6345ede6ef34dfd4e298269bff0f70253f6e74974d11283ba73e6d14d7c",
+        "historical": true,
+        "reviewer": "/root/atlas_native_finish",
+        "finding": "Available history is distinguished from an empty source: 2 examined, 0 linked and completed enumeration. The explanation explicitly says no match does not mean the historical sources are empty. Source identities and inspect-reading actions fit the card.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1024-dark.png",
+        "surface": "impact-history-unreported",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "4073eadf3873f4fddc7ae42070eabcd8dd3f8cec9f07cb5608014f9182d009b1",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "Both history cards say Leitura não registrada and explicitly distinguish omitted fields from empty historical sources. Captured comparison controls, coverage and export action are readable; cards fit side by side.",
+        "limit": "Only the recorded scrolled viewport is inspected; no interaction or full-page coverage is inferred.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1024-dark.png",
+        "surface": "impact-orientation",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "b638659f8e29fa6b3b824baee1919b44d14e6cc1757f2e9a2e58a8be3f341a2d",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "Pacote Own and Verificado are distinct; captured/native revisions, native identity, version digest, read identity and recorded artifact path are readable. The text limits verification to the recorded revision rather than the current working tree.",
+        "limit": "Content continues below the viewport. The artifact action begins at the lower edge; no claim that every row is simultaneously visible.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1024-dark.png",
+        "surface": "impact-orientation-source",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "8a40472ad733caf584ee4f84ede07db5999a7c0a4a0d4d3b2248a2b660f998de",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "The source inspector title, SKILL.md reference, recorded path/revision and close button fit. Long left-column identifiers wrap after the inspector opens; no overlapping pane or horizontal clipping of visible text is observed. Ler arquivo atual is explicitly a current-file action.",
+        "limit": "Screenshot demonstrates layout of the reference panel, not that clicking the current-file action reconstructs historical bytes.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1024-dark.png",
+        "surface": "impact-delivery",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "2cc7737f273f204b13f00af3533039247a8bdfb24a1150d37dcb911149b16c63",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "Recibo de entrega registrado states that admission/receipt does not prove model execution. Operation, prepared digest, Session/message identity, timestamp and recorded agent are readable. Open-operation and inspect-read actions fit; recorded sources remain a separate section.",
+        "limit": "No live Session execution or link behavior is established by viewing this synthetic screenshot.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-1024-dark.png",
+        "surface": "impact-historical-intent",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "5cf78aee4ad1dea75a3c5410fece9872e3b88d55d323cb5fe233b2ea7fc68e75",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "The visible lower association section has Código rows and their evidence/diff actions, a statement that association itself does not confirm tests/acceptance, and intact presentation controls showing 10 de 10 objetos. The main-list memory item remains separately identified.",
+        "limit": "The Own/memory/session association labels/icons are above this scrolled viewport; only trailing Own nativeId appears at the top. Do not claim their visual inspection from this PNG. Their count, scope exclusion and retained primary-list identity are covered by separate runtime assertions. This framing limit alone is not an observed product defect.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-1024-dark.png",
+        "surface": "impact-history-empty",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "6c32a3b87bc8d0de1469d00b672c3dcaa67f9c8f4045ad11100ba3a0e968f488",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "Orientation says Nenhum registro encontrado with zero examined/linked and completed enumeration. Context says Nenhuma entrega registrada while showing three examined records and zero linked; the explanation allows non-delivery operation records. Sources and inspect buttons are legible.",
+        "limit": "The screenshot reflects fixture state; it does not establish universal absence outside the declared history sources.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-1024-dark.png",
+        "surface": "impact-history-partial",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "81029196f385d587582b389e509966e695b10e057f2b14b42a49df36c4c7862e",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "Leitura parcial and Fontes ilegíveis remain distinct. Both cards warn that the inventory is incomplete; examined counts show Não registrado, linked counts show zero and enumeration says Não concluída. Read identities, source actions and limit disclosures remain visible.",
+        "limit": "Unknown read counts are not interpreted as zero, and no complete-negative conclusion is inferred.",
+        "actuallyViewedThisRound": true
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-1024-dark.png",
+        "surface": "impact-history-unmatched",
+        "width": 1024,
+        "theme": "dark",
+        "sha256": "bf36a5dfcffedffab61aa77526c1b13ec5e3a18e1a76264a95517065f41d683a",
+        "historical": true,
+        "reviewer": "/root/atlas_checkpoint",
+        "finding": "Both cards say Leitura disponível and explicitly warn that zero linked records does not mean empty sources. Two orientation records and one delivery record are examined, with zero linked and completed enumeration; source-read buttons remain readable.",
+        "limit": "This proves presentation of available-but-unmatched fixture state only, not that a real arbitrary source has no effect.",
+        "actuallyViewedThisRound": true
+      }
+    ],
+    "independentReviewReceipts": [
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/independent-history-390-review.json",
+        "sha256": "2d6f18c6ad965c9abdc94779cb741b11f25d87e59ce772eafb83408c8747e208"
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/independent-history-1024-dark-review.json",
+        "sha256": "5c3e2a1a28ce9202477aa0f72f050245674522b39b87ce8db85349fbddb2a02d"
+      },
+      {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/ui-finish-reviewed-pngs.json",
+        "sha256": "a4f10ccce11c47828487a2731ec5a004af4463ed994566b97fd6095e5c957f40"
+      }
+    ],
+    "findings": [
+      "No new blocking product layout defect was observed within the 52 captured regions reviewed.",
+      "The unreported, empty, partial/unreadable and available-but-unmatched historical states remain distinct. Unknown counts are not displayed as zero; a complete context enumeration with three scanned operations and no delivered receipt is not described as an empty operation inventory.",
+      "Historical identity, captured/native revision, digest, status and source-reading fields remain legible at all six variants, with long values wrapping inside their containers.",
+      "Delivery text distinguishes receipt/admission from model execution and requested start from confirmed execution. Historical source references remain distinct from the explicit current-file action.",
+      "All six historical-source inspector images and four additional C23 fact/context samples show panel heading and close control inside the viewport. Static images do not establish focus behavior; the separate runtime assertions do.",
+      "The six impact-historical-intent images show the end of the association and preserved main comparison, but their full Own/memory/session association labels and icons are above the captured region. Passing identity/click assertions do not visually qualify those labels."
+    ],
+    "captureCoverageGaps": [
+      {
+        "surface": "impact-historical-intent",
+        "variants": [
+          "1440/light",
+          "1440/dark",
+          "1024/light",
+          "1024/dark",
+          "390/light",
+          "390/dark"
+        ],
+        "kind": "capture framing",
+        "runtimeDefectInferred": false,
+        "missingVisualCoverage": "Complete Own/memory/session association rows and icons",
+        "observed": "Only the tail of Own reaches the top of the image; memory/session association rows and full Own type label are outside the captured region.",
+        "supplementalEvidenceSearch": "R9 archive has no trace/video. Existing R8 trace frames are being inspected separately because R8 and R9 production bytes are identical."
+      }
+    ],
+    "labelAndIconVisualAcceptance": "NOT_GRANTED_FOR_HISTORICAL_INTENTION_ASSOCIATION"
+  },
+  "humanFormativeAcceptance": "NOT_CONFERRED",
+  "localTestsExecuted": false,
+  "limits": [
+    "Automated R9 SUCCESS is separate from technical visual review and human formative acceptance.",
+    "Exactly 52 PNGs were actually viewed this round: all 48 historical images and four additional C23 panel samples. Other manifest-referenced PNGs were hash checked but are not counted as visually reviewed here.",
+    "The six intention-association captures have a framing gap for the three full historical subject labels/icons. Their passing runtime assertions are preserved separately, and those labels are not granted visual acceptance from these PNGs.",
+    "At narrower widths some evidence details continue beyond the screenshot through normal vertical scrolling. Unseen content is outside each static review.",
+    "There are zero unexpected browser errors and one deliberately expected label-conflict console error; zero total console errors is not claimed.",
+    "Synthetic captures are UI evidence, not actual native history, model execution, whole-checkout performance, or human UX success.",
+    "R5/R8 failures, prior R1/R2/R4/C22 reviews and any supplemental R8 trace-frame inspection remain separately attributed to their source/run/artifact."
+  ],
+  "automation": "PASS",
+  "manifests": [
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "322483f8e5c5324581c27f74a7ba6552a727277485cf503d97e3c721acafa4d8",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 39,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 16,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save",
+        "impact-witness-diff-source-history",
+        "proposal-context-preview"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "a9383362b50b12b17013f2445b816a203b02d230a03759a43c4a80c8384e02e5",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 48,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 22,
+      "journeys": [
+        "explore-fact-source-history",
+        "review-mixed-promotion-receipt",
+        "query-plan-result-save",
+        "query-label-conflict-linked-rerun-flow",
+        "impact-witness-diff-source-history",
+        "proposal-context-preview",
+        "proposal-inspect-accept-save-reopen",
+        "host-operation-lifetime-and-stale-recovery"
+      ],
+      "browserErrors": [
+        {
+          "type": "console",
+          "message": "Atlas investigation label update refused conflict"
+        }
+      ],
+      "expectedConsoleErrors": {
+        "Atlas investigation label update refused conflict": 1
+      }
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "6c3fb87d914a276c1cf18f3da3ac114e1d6f2185bd18b0333b19ce25a183c0a1",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 39,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 16,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save",
+        "impact-witness-diff-source-history",
+        "proposal-context-preview"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "b988b140148cb48bc8ccc6f44fb036dd16c024a76971e428dd4fae296d2a192d",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 39,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 16,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save",
+        "impact-witness-diff-source-history",
+        "proposal-context-preview"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "sha256": "841ea56c217c27a901ff96d2e2c9c0a8e2a78443455d295d9bc876b752603856",
+      "variant": null,
+      "automation": "PASS",
+      "captures": 12,
+      "panelCaptures": 2,
+      "panelReadinessChecks": 0,
+      "journeys": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "d771a1a2a6ffe42eed9cbb6adf73126796f022aeb5668066a0722b89c54da9b1",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 39,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 16,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save",
+        "impact-witness-diff-source-history",
+        "proposal-context-preview"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "1f89def079323a917b4e72a9dc450c51b8c078ca834a0fd165c2b7eec2423353",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 39,
+      "panelCaptures": 0,
+      "panelReadinessChecks": 16,
+      "journeys": [
+        "explore-fact-source-history",
+        "query-plan-result-save",
+        "impact-witness-diff-source-history",
+        "proposal-context-preview"
+      ],
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    }
+  ],
+  "resultCounts": {
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retries": 0
+  },
+  "observedCoverage": {
+    "manifestReferencedPngs": 257,
+    "historicalPngs": 48,
+    "historicalPerVariant": {
+      "390/light": 8,
+      "1440/light": 8,
+      "1440/dark": 8,
+      "390/dark": 8,
+      "1024/dark": 8,
+      "1024/light": 8
+    },
+    "syntheticManifestsComplete": 6,
+    "syntheticManifestsIncomplete": 0,
+    "nativeManifestComplete": 1,
+    "historicalStates": [
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "impact-historical-intent"
+    ],
+    "functionalAssertions": "All existing native/synthetic journeys completed, including exact filter name, historical subject evidence/identity/revision, in-scope intention association and preservation of the external Own in the comparison, no preparation/execution from inspection, old/empty/partial/unmatched reading semantics, SPA query retention, inspector readiness and return-focus checks."
+  },
+  "codeChangesDuringReview": false,
+  "logs": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/job.log",
+    "sha256": "a4f0fd9c1e12fb32a0a946f6b50e8bb5a5eecd081a73351cd4b123548b00cb4b"
+  },
+  "audit": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/artifact-audit.json",
+    "sha256": "ed4ffc3d4847e871a5868c6d119734f29ae6ddf84ce975e1a60ed0fadad751b9"
+  },
+  "provenance": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/remote-provenance.json",
+    "sha256": "c6d5dbd807bf82883176d9a74d97cc983adb252a0d9adb96f4da77179b89d3f6"
+  },
+  "priorImageIdentityComparison": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/visual-review-reuse.json",
+    "sameHashAsActuallyViewedR8": 15,
+    "differentFromActuallyViewedR8": 9,
+    "use": "Provenance only. All 48 historical R9 PNGs were actually inspected in this round, including those with identical hashes."
+  }
+}

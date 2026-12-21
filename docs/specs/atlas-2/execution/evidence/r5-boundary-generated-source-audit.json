@@ -1,0 +1,43 @@
+{
+  "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "snapshot": "50efb5f10721079154714e6403b17237fa09fd7c",
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "packageSelector": "packages/core",
+    "runner": "bun",
+    "args": [
+      "./test/atlas-generated-artifact.test.ts",
+      "--timeout",
+      "900000"
+    ],
+    "env": {}
+  },
+  "beforeEqualsFirst": true,
+  "firstEqualsSecond": true,
+  "secondEqualsArtifact": true,
+  "sourceFilesChecked": 374,
+  "locksChecked": 2,
+  "beforeFilesChecked": 22,
+  "allMatchCommittedSource": true,
+  "mismatches": [],
+  "installed": {
+    "module": "modules/atlas/boundary/src/generated/native-memory.js",
+    "decisionId": "8dea1a395a18a8aa216fd862ec2c35558dcfda9037dde43348aceb04653b58d8",
+    "ref": {
+      "contentHash": "1d42e21eb7651cfd8579588aa3bc80d04d2d8c85abc1ea7d1f4d55d92fa04173",
+      "eventId": "f0f2f2d11ada1b2043b7021c88aedc45fed359f5433b35c212971f71a4d9533f"
+    },
+    "receiptSHA256": "4d2ab23c8e75be63b4fc3d0758cb716cf1dd9479e41f462d94402437b06215bb",
+    "scansBeforeRetry": 2,
+    "scansAfterRetry": 2,
+    "refusal": "scanner-blocked"
+  },
+  "runtimes": {
+    "bunRuntime": "1.3.14",
+    "bunNodeCompatibility": "24.3.0",
+    "bunCLI": "1.3.14",
+    "nodeCLI": "v24.22.3"
+  },
+  "elapsedMsBeforeQualification": 72818.05692
+}

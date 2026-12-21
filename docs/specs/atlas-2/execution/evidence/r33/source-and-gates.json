@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r33-checkpoint-source-and-gates",
+  "observationBasis": "Local receipts and preserved artifacts, plus explicit current GitHub observations reported by the root agent; not a fresh independent GitHub query by the checkpoint author.",
+  "campaign": {
+    "contract": "AT2-R1",
+    "continuation": "R33",
+    "state": "IN_PROGRESS",
+    "acceptance": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "humanSessions": {
+      "completed": 0,
+      "required": 5
+    },
+    "historicalC05Search": "CLOSED"
+  },
+  "productBaseline": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+  "devBaseline": "0802dd57fc8fa8d1cb087591f833c24be07bc5e9",
+  "diagnostic": {
+    "source": "3a52a01cffbd38c2d7c162272c3c7ce1bdbd5e5d",
+    "snapshot": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+    "runId": 47101549099,
+    "status": "SUCCESS",
+    "population": "one preparation and three warm reads; zero benchmark observations",
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101549099"
+  },
+  "pageProof": {
+    "source": "b35f5e544c84d97cd36b494d30b8a769cd823ddf",
+    "snapshot": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+    "runId": 47101732775,
+    "status": "SUCCESS",
+    "qualification": "real AtlasPage and production bundle with synthetic HTTP/SSE input",
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101732775"
+  },
+  "proofTypes": {
+    "source": "b35f5e544c84d97cd36b494d30b8a769cd823ddf",
+    "snapshot": "27cd6b69f3be39fe2af47dadf7965dc85b91946b",
+    "runId": 47101742063,
+    "status": "SUCCESS",
+    "scope": "Combined product AND E2E typecheck",
+    "commandEvidence": "package.json typecheck runs bun run typecheck:e2e && tsgo -b; log47101742063 contains $ tsgo -p e2e/tsconfig.json and PASS",
+    "correction": "Reading tsconfig alone would miss the delegated E2E command; no E2E gate was missing for b35.",
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101742063"
+  },
+  "additionalE2ETypeVerification": {
+    "runId": 47107558910,
+    "snapshot": "1dc22dcec439cff75e6fa418be286a4cdcb9e00c",
+    "status": "SUCCESS",
+    "jobId": 144257288047,
+    "testsPassed": 1,
+    "testsFailed": 0,
+    "command": "tsgo -p e2e/tsconfig.json",
+    "cleanupJobId": 144258376134,
+    "cleanup": "SUCCESS",
+    "qualification": "REDUNDANT_ADDITIONAL_VERIFICATION_NOT_A_MISSING_GATE",
+    "reason": "Dispatched following an incomplete interpretation of tsconfig; the existing combined typecheck already covered E2E."
+  },
+  "catalogCandidate": {
+    "branch": "atlas-catalog-r33",
+    "source": "4d64c5d6bdd711bc3fec4d51de526ca7d18b7868",
+    "change": "Call-local memoization of deterministic parent-path decomposition in structuralCatalog; no persistent cache or raw SCIP retention.",
+    "quality": {
+      "runId": 47104967982,
+      "snapshot": "94a42fa85f20aa1c52d178ce4e7d41acb573b70e",
+      "status": "SUCCESS",
+      "jobsAndCleanup": "SUCCESS",
+      "wrapperTestsPassed": 1,
+      "wrapperAssertions": 80,
+      "omniSpawns": 21,
+      "nativeFilesPassed": 597,
+      "nativeFilesSkipped": 2,
+      "nativeTestsPassed": 4602,
+      "nativeTestsSkipped": 17,
+      "nativeTestsTodo": 3,
+      "nativeTestsTotal": 4622,
+      "limits": "Linux-only; folding coverage limits remain explicit. No cross-platform or performance acceptance.",
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47104967982"
+    },
+    "producer": {
+      "runId": 47104975630,
+      "snapshot": "5800b09ae69903dc91b68bc5b7e3041a0e62adee",
+      "status": "SUCCESS",
+      "jobsAndCleanup": "SUCCESS",
+      "testsPassed": 1,
+      "assertions": 68,
+      "omniSpawns": 7,
+      "artifactId": 15716254468,
+      "artifactBytes": 440166,
+      "artifactSha256": "d3e07c357d9b31fbe549b28ec438048c18fe6ea32c38298fd789ec1322f5f8aa",
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47104975630"
+    },
+    "verifiedGeneratedChanges": {
+      "path": "qualification/producer-verified-changes.json",
+      "bytes": 645,
+      "sha256": "5ce317126d1bf53ebb4c4f7461dc78e1f4355f1017de3e144f715834049d8ebd",
+      "qualification": "Same previously verified generated-output result; referenced at the single canonical path."
+    },
+    "adoption": {
+      "status": "INSTALLED_ON_CANDIDATE_BRANCH",
+      "source": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+      "parent": "4d64c5d6bdd711bc3fec4d51de526ca7d18b7868",
+      "tree": "7ec4ae91bca19a2f4e2dd359bfdea882e33b953f",
+      "generatedSurfaceGitBlob": "62940e1f8e544febdc905a90204d581859c4116e"
+    },
+    "measuredSpeedup": "NOT_ESTABLISHED"
+  },
+  "benchmark": {
+    "source": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+    "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+    "runId": 47106624728,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728",
+    "status": "SUCCESS",
+    "plannedObservations": 306,
+    "request": "Exactly identical to historical snapshot9253/run47023015198, as verified by the root agent",
+    "observedResults": {
+      "collection": "COMPLETE",
+      "workflow": "SUCCESS",
+      "runtimeTests": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "retries": 0,
+        "flaky": 0
+      },
+      "observations": 306,
+      "eventTimingBindings": 204,
+      "percentile": "nearest-rank",
+      "operations": {
+        "indexedFirstUsefulMap": {
+          "observations": 102,
+          "budgetP95ms": 2000,
+          "bitmapP95ms": 3497.3000000000466,
+          "domP95ms": 3350.4000000000233,
+          "eventTimingP95IntervalMs": null
+        },
+        "cachedScope": {
+          "observations": 102,
+          "budgetP95ms": 500,
+          "bitmapP95ms": 384.9000000000233,
+          "domP95ms": 144.0999999998603,
+          "eventTimingP95IntervalMs": {
+            "lower": 116,
+            "upper": 124
+          }
+        },
+        "localSelection": {
+          "observations": 102,
+          "budgetP95ms": 100,
+          "bitmapP95ms": 406.4000000001397,
+          "domP95ms": 188.5,
+          "eventTimingP95IntervalMs": {
+            "lower": 92,
+            "upper": 100
+          }
+        }
+      },
+      "catalogObjects": 21511,
+      "catalogEdges": 70795,
+      "indexedDocuments": 8852,
+      "sameManifestAcrossRepeats": true,
+      "manifestId": "25b736bd89e6197415731fbdd55834c505aad3c73723e73e1a5bd8df322caa27",
+      "imageIntegrity": "306/306 SHA256, bytes, dimensions and PNG structure verified. 22 files viewed directly cover all15 byte/RGB classes;284 others bound by full byte equality, not counted as independent visual inspections.",
+      "performance": "NOT_CERTIFIED",
+      "interpretation": "Cached scope has numerical upper-bound support within500ms. Selection supplemental Event Timing upper interval reaches100ms exactly; bitmap upper bound remains406.4ms and physical/global certification is not granted. First map remains above2000ms. Historical comparison is descriptive across changed sources/corpora with multiple interventions, not causal attribution to ancestor memo."
+    },
+    "review": "performance/review.json",
+    "images": "performance/image-review.json",
+    "preservation": "performance/preservation.json"
+  },
+  "integrationScope": {
+    "status": "FUNCTIONALLY_QUALIFIED_PERFORMANCE_NOT_CERTIFIED",
+    "source": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+    "baseline": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+    "files": [
+      "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "modules/atlas/boundary/src/generated/surface.js",
+      "packages/app-shell/e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+      "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts"
+    ],
+    "guards": {
+      "runId": 47107104369,
+      "status": "SUCCESS"
+    },
+    "atlasGuard": {
+      "runId": 47107104501,
+      "status": "SUCCESS",
+      "functionalOwnCoverage": "No additional functional Own proof",
+      "executed": "detector only",
+      "build": "SKIPPED",
+      "ownGuard": "SKIPPED"
+    },
+    "consumerAttempts": [
+      {
+        "runId": 47107116736,
+        "attempt": 1,
+        "snapshot": "ab1fc44d48f6c566a7a36df2e28f9d3367511195",
+        "status": "FAILURE",
+        "stage": "Setup Bun before tests: download HTTP403",
+        "classification": "INFRASTRUCTURE_FAILURE_NO_PRODUCT_TEST_RESULT",
+        "cleanup": "SUCCESS"
+      },
+      {
+        "runId": 47107116736,
+        "attempt": 2,
+        "snapshot": "ab1fc44d48f6c566a7a36df2e28f9d3367511195",
+        "status": "SUCCESS",
+        "jobId": 144257208065,
+        "testsPassed": 3,
+        "testsFailed": 0,
+        "assertions": 61,
+        "coverage": "Generator reproduces installed bytes; mismatch/missing generated output rejected; bundled surface with empty and real store.",
+        "cleanupJobId": 144258944421,
+        "cleanup": "COMPLETED_ALREADY_REMOVED",
+        "cleanupDetail": "Attempt1 already removed the temporary branch; attempt2 DELETE returned422 Reference does not exist, and wrapper completed."
+      }
+    ],
+    "diagnosticBranchRetainedSeparately": "atlas-profile-r33",
+    "productTreeEquivalenceToMeasured8b1": {
+      "modules/atlas": "2ce9884e6a5c5b474871bfd35401641dc15c903a",
+      "packages/app-shell/src": "cf5c18dcb1eec90f71507d2f1c08cf8fcd82d7af",
+      "packageAndTsconfig": "IDENTICAL"
+    },
+    "equivalenceLimit": "Benchmark measures installed candidate8b1; product equivalence to537e is pinned, but a later documentation HEAD is not itself the executed source."
+  },
+  "decisions": {
+    "extraHttpCache": "NOT_ADOPTED",
+    "indexDuplicateHashPatch": "NO_DUPLICATE_FOUND_NO_PRODUCT_CHANGE",
+    "semanticProbeChange": "NOT_REQUIRED_BY_OBSERVED_EVIDENCE",
+    "protocolAndBudgets": "UNCHANGED",
+    "representative306AfterInstalledCandidate": "COMPLETE_306_OF_306",
+    "technicalMergeGate": "RES-07 and current user authorization; human external evidence remains separate; this document grants no merge authorization"
+  },
+  "preservation": {
+    "repositoryRootPath": "docs/specs/atlas-2/execution/evidence/r33",
+    "rawR33Manifest": "manifest.json",
+    "snapshotProfile": {
+      "directory": "snapshot-profile/",
+      "analysis": "snapshot-profile/r33-snapshot-analysis.json",
+      "indexReview": "snapshot-profile/r33-index-fingerprint-review.json",
+      "receipt": "snapshot-profile/atlas-snapshot-diagnostic-receipt.json"
+    },
+    "uiRefresh": {
+      "directory": "ui-refresh/",
+      "review": "ui-refresh/r33-refresh-review.json",
+      "receipt": "ui-refresh/atlas-snapshot-refresh-receipt.json"
+    },
+    "qualification": {
+      "directory": "qualification/",
+      "review": "qualification/review.json",
+      "producerProvenance": "qualification/producer-provenance.json",
+      "producerVerification": "qualification/producer-verified-changes.json",
+      "staticReview": "qualification/final-static-review.json",
+      "measuredIntegrationBinding": "qualification/measured-integration-binding.json",
+      "originalGeneratedArtifact": "qualification/official-generated-artifact.zip",
+      "logs": "qualification/logs-manifest.json"
+    },
+    "browserProfile": {
+      "directory": "browser-profile/",
+      "manifest": "browser-profile/r32-browser-profile-preservation.json",
+      "analysis": "browser-profile/probe-cost-analysis.json",
+      "note": "browser-profile/probe-cost-analysis.md",
+      "method": "browser-profile/analyze_probe.py",
+      "parts": [
+        "browser-profile/r32-browser-profile-originals.tar.xz.part01",
+        "browser-profile/r32-browser-profile-originals.tar.xz.part02",
+        "browser-profile/r32-browser-profile-originals.tar.xz.part03"
+      ]
+    },
+    "policy": "One canonical evidence set. R33 raw bodies are deduplicated only by byte equality with explicit original-path mappings. No additional snapshot/refresh archives or duplicate analyses/provenance are proposed.",
+    "performance": {
+      "directory": "performance/",
+      "review": "performance/review.json",
+      "images": "performance/image-review.json",
+      "manifest": "performance/preservation.json",
+      "archive": "performance/r33-performance-originals.tar.xz"
+    }
+  },
+  "localOperations": "Host-side file, hash, archive, JSON and documentation analysis only; no local product, test, typecheck, build or generator execution. GitHub source commits and installation of official generated bytes are recorded above.",
+  "publicationGuards": {
+    "source": "5c8ff2ec506d66250024a397e81447be22143c2e",
+    "failedRunId": 47109758177,
+    "failedJobId": 144265046871,
+    "classification": "Evidence packaging finding; no product failure",
+    "rule": "agent-scratch",
+    "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+    "fix": "Delete loose .log; preserve complete original bytes in .log.gz with explicit decoding and original hash mappings. No rule, ignore, label, test or product change.",
+    "retry": "SUCCESS",
+    "fixedSource": "9898d771b238f012c292cdaa1932e75afa53dce5",
+    "successRunId": 47110920794,
+    "atlasDetectorRunId": 47110920678,
+    "guardRuleChanged": false,
+    "approvalLabelAdded": false,
+    "ignoreAdded": false
+  }
+}

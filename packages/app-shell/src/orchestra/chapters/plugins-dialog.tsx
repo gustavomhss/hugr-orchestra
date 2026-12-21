@@ -60,10 +60,10 @@ export function BehaviorDialog(props: {
       }
     >
       <Field label={language.t("orchestra.plugins.field.name")}>
-        <input name="name" type="text" required value={shown.name} />
+        <input name="name" type="text" dir="auto" required value={shown.name} />
       </Field>
       <Field label={language.t("orchestra.plugins.field.description")}>
-        <input name="description" type="text" required value={shown.description} />
+        <input name="description" type="text" dir="auto" required value={shown.description} />
       </Field>
       <Show when={caveman && props.behavior}>
         {(behavior) => (
@@ -81,7 +81,7 @@ export function BehaviorDialog(props: {
         )}
       </Show>
       <Field label={language.t("orchestra.plugins.field.instructions")}>
-        <textarea name="instructions">{props.behavior?.instructions ?? ""}</textarea>
+        <textarea class="plugins-instructions-editor" name="instructions" dir="auto" rows={6}>{props.behavior?.instructions ?? ""}</textarea>
       </Field>
       <Show when={props.behavior}>
         {(behavior) => (
@@ -131,8 +131,8 @@ function PluginsDialog(props: {
       >
         <DialogHeader>
           <div>
-            <Dialog.Title>{props.title}</Dialog.Title>
-            <Dialog.Description>{props.subtitle}</Dialog.Description>
+            <Dialog.Title><bdi>{props.title}</bdi></Dialog.Title>
+            <Dialog.Description><bdi>{props.subtitle}</bdi></Dialog.Description>
           </div>
         </DialogHeader>
         <div class="mx-dialog-body">{props.children}</div>

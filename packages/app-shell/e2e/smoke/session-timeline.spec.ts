@@ -552,9 +552,18 @@ function timelineScroller(page: Page) {
 }
 
 async function pointAtTimeline(page: Page) {
-  const box = await timelineScroller(page).boundingBox()
+  const scroller = timelineScroller(page)
+  const box = await scroller.boundingBox()
   if (!box) throw new Error("Timeline scroller is not visible")
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  // Keep the wheel on the transcript gutter as nested tool output moves past the pointer.
+  const point = { x: box.x + 8, y: box.y + box.height / 2 }
+  await page.mouse.move(point.x, point.y)
+  expect(
+    await scroller.evaluate(
+      (element, point) => document.elementFromPoint(point.x, point.y)?.closest("[data-scrollable]") === element,
+      point,
+    ),
+  ).toBe(true)
 }
 
 async function scrollTimelineUp(page: Page, before: SmokeState) {

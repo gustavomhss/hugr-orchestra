@@ -1,0 +1,16 @@
+{
+  "label": "ui-map-round-9",
+  "artifact": 15952227310,
+  "run": 47566190237,
+  "snapshot": "d8a954ea042422a42b05a0868ef391bdfa1ed2c7",
+  "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+  "sha256": "a3cfb01bdea1c9e59b8dc76efc490de94493b2fdec6365c5be8884ce76f422ef",
+  "status": "23 passed / 0 failed",
+  "archive_sha256": "a3cfb01bdea1c9e59b8dc76efc490de94493b2fdec6365c5be8884ce76f422ef",
+  "archive_bytes": 26666102,
+  "images": 45,
+  "manifests": 23,
+  "summary": [
+    "23 passed (1.3m)"
+  ]
+}

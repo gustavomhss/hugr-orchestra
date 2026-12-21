@@ -1,0 +1,49 @@
+{
+  "run": {
+    "id": 46808206719,
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "run_attempt": 1,
+    "created_at": "2026-12-02T04:12:40Z",
+    "updated_at": "2026-12-02T04:26:12Z",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719"
+  },
+  "jobs": [
+    {
+      "id": 143211472526,
+      "name": "test",
+      "conclusion": "failure"
+    },
+    {
+      "id": 143216704887,
+      "name": "cleanup",
+      "conclusion": "success"
+    }
+  ],
+  "log": {
+    "apiCodeUnits": 111995,
+    "apiEndsWithNewline": true
+  },
+  "artifacts": [
+    {
+      "id": 15570273674,
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 826183,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15570273674",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15570273674/zip",
+      "expired": false,
+      "created_at": "2026-12-02T04:25:32Z",
+      "expires_at": "2026-12-09T04:25:30Z",
+      "updated_at": "2026-12-02T04:25:32Z",
+      "digest": "sha256:d5f830b68b41278c5e58b7c0e78715f1c9ed5628213ce24986056f62a3d0d312",
+      "workflow_run": {
+        "id": 46808206719,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "ci-run-linux-atlasr25cperf-mx5m10kh",
+        "head_sha": "1da6ea38816df4978e119c12c02989fe7bf2f228"
+      }
+    }
+  ]
+}

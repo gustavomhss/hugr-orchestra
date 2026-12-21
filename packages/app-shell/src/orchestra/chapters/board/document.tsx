@@ -13,5 +13,5 @@ export default function BoardDocument(props: { text: string; links?: boolean }) 
     ALLOW_DATA_ATTR: false,
     ALLOW_ARIA_ATTR: false,
   }) : "")
-  return <Show when={purify.isSupported} fallback={<p class="board-discussion-source">{props.text}</p>}><div class="board-document-markdown" innerHTML={html()} /></Show>
+  return <Show when={purify.isSupported} fallback={<p class="board-discussion-source" dir="auto">{props.text}</p>}><div class="board-document-markdown" dir="auto" innerHTML={html()} /></Show>
 }

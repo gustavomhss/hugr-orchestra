@@ -12,6 +12,9 @@ publish = false
 name = "hugr-omni-supervisor"
 path = "src/main.rs"
 
+[features]
+vendor-conpty = ["windows-sys/Win32_System_LibraryLoader"]
+
 [dependencies]
 omni-proto.workspace = true
 

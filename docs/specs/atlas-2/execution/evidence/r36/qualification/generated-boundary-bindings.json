@@ -1,0 +1,64 @@
+{
+  "boundary": {
+    "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191514115",
+    "snapshot": "c5e687fa2154c42548b8581a1bf2708808c6215f",
+    "provenanceSha256": "9770a1d15dc039f34ed619fbef6e4f27a23f2228d12211e2688e8178cc2cf1cc",
+    "publishedArtifact": [
+      "atlas-generated-47191514115-1-c5e687fa2154c42548b8581a1bf2708808c6215f",
+      "440125",
+      "sha256:d8e633332e386d1e57eb9e8abe55184533a2265958099eb70e5fe5a703ca5c52"
+    ],
+    "changes": [],
+    "outcomes": {
+      "test (ubuntu-24.04)": "success",
+      "cleanup": "success"
+    }
+  },
+  "ownership-bundle": {
+    "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191866476",
+    "snapshot": "e9ef625d37968a03ff18798dade076f6ce66b0d7",
+    "provenanceSha256": "c2fee8e480b4cd7ce2cbe0609cd06cf74397b60161aed2d1b5ec20d961024de1",
+    "publishedArtifact": [
+      "atlas-generated-47191866476-1-e9ef625d37968a03ff18798dade076f6ce66b0d7",
+      "440240",
+      "sha256:996b04d72e77fde6d8f6909c6b9a7d2d491cfb9d7b376f7b2105b858f9f0fd86"
+    ],
+    "changes": [
+      {
+        "path": "src/generated/mine.js",
+        "sha256": "108a66b78cc104e6e127be8bbd530bb4ff1e9b38d33eb735fd4a7b96336dff2f",
+        "bytes": 389517
+      },
+      {
+        "path": "src/generated/surface.js",
+        "sha256": "3938752cf507241364ea1c482925a800f8757ab3abe984eebd87af874f0397e1",
+        "bytes": 638081
+      }
+    ],
+    "outcomes": {
+      "test (ubuntu-24.04)": "success",
+      "cleanup": "success"
+    }
+  },
+  "diagnostic-bundle": {
+    "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191864716",
+    "snapshot": "603b974b7937c1406fce5ecb2ebed90f6b3ebf36",
+    "provenanceSha256": "2ff1c46b98e86d01c177af398af37119cedca91ca55d6e90f1ec6b7058175530",
+    "publishedArtifact": [
+      "atlas-generated-47191864716-1-603b974b7937c1406fce5ecb2ebed90f6b3ebf36",
+      "440581",
+      "sha256:49ff42bb393211f3c1f62f68a316a474da54d9f40c1392a2159a6c5d18bd75bf"
+    ],
+    "changes": [
+      {
+        "path": "src/generated/surface.js",
+        "sha256": "3f3f2a3184f0e7595c160b7a12b1c36abc898c1c7bb4baa531ce23cb6a96e57b",
+        "bytes": 639499
+      }
+    ],
+    "outcomes": {
+      "test (ubuntu-24.04)": "success",
+      "cleanup": "success"
+    }
+  }
+}

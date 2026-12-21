@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2",
+  "lane": "performance",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+  "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+  "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+  "snapshotParents": [
+    "c59cb563c05ee71973576d755157bf38edf0e771"
+  ],
+  "snapshotFiles": [
+    {
+      "sha": "4e06f114323fc5bdbe5a181a8a6c75f3a3d74c46",
+      "filename": ".ci-run.json",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "blob_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1da6ea38816df4978e119c12c02989fe7bf2f228/.ci-run.json",
+      "raw_url": "https://github.com/gustavomhss/hugr-orchestra/raw/1da6ea38816df4978e119c12c02989fe7bf2f228/.ci-run.json",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/.ci-run.json?ref=1da6ea38816df4978e119c12c02989fe7bf2f228",
+      "patch": "@@ -0,0 +1,14 @@\n+{\n+  \"package\": \"app\",\n+  \"directory\": \"packages/app-shell\",\n+  \"packageSelector\": \"packages/app\",\n+  \"runner\": \"playwright\",\n+  \"args\": [\n+    \"e2e/performance/atlas/atlas-performance.spec.ts\"\n+  ],\n+  \"env\": {\n+    \"ORCHESTRA_CHANNEL\": \"prod\"\n+  },\n+  \"config\": \"e2e/performance/playwright.config.ts\",\n+  \"benchmarkRenderer\": \"current\"\n+}\n\\ No newline at end of file"
+    }
+  ],
+  "run": {
+    "id": 46808206719,
+    "name": "test-ci",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+    "headSha": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "headBranch": "ci-run-linux-atlasr25cperf-mx5m10kh",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "attempt": 1,
+    "createdAt": "2026-12-02T04:12:40Z",
+    "updatedAt": "2026-12-02T04:12:40Z"
+  },
+  "status": "PASS_SOURCE_BOUND",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  }
+}

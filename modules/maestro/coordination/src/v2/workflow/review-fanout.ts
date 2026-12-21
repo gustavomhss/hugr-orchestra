@@ -13,7 +13,7 @@ import { ReviewOutcomes } from "@orchestra/core/review/outcomes"
 import { ReviewItem } from "@orchestra/core/review-toolkit/item"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import type { SessionSchema, SessionStore } from "@orchestra/core/session"
-import type { SessionScope } from "@orchestra/core/session/scope"
+import { SessionScope } from "@orchestra/core/session/scope"
 import { SkillV2 } from "@orchestra/core/skill"
 import { Tool } from "@orchestra/core/tool/tool"
 import { ReviewResultV2 } from "../governance/review-result"
@@ -35,6 +35,23 @@ export { baseRules, changes, hunks, RULE_FILES, sliceDiff } from "./review-diff"
 
 /** The fenced block each stage returns its K9 record in. */
 export const TAGS = { entry: "review-entry", lens: "review-lens", verify: "review-verify" } as const
+// Keep the wire examples checked against the same union the entry parser consumes.
+const eligible = {
+  status: "eligible",
+  context: {
+    intent: [{ text: "<intent>", line: "<source:line>" }],
+    acceptance: [{ text: "<criterion>", line: "<source:line>" }],
+    invariants: [{ text: "<constraint>", line: "<source:line>" }],
+    assumptions: [{ text: "<assumption>", line: "<source:line>" }],
+  },
+  overlays: { confirmed: [], declined: [], added: [] },
+  slices: [],
+} satisfies ReviewResultV2.EntryRecord
+const blocked = {
+  status: "blocked",
+  blocker: { kind: "<kind>", reason: "<reason>" },
+} satisfies ReviewResultV2.EntryRecord
+
 
 // R8: a low host cap on review Sessions running at once, across every review in the process; the §8.3 child counts
 // are maxima under it. Probes keep their own cap inside `ReviewProbe`.
@@ -161,6 +178,7 @@ export type Input = {
   // The tree or commit under review; a rereview whose tree equals the first round's is UNADDRESSED.
   readonly reviewed: string
   readonly facts: {
+    readonly sessionTests?: ReviewChecksV2.Facts["checks"]
     readonly workCard: string
     readonly prText?: string
     readonly diff: string
@@ -212,6 +230,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   const report = input.completion === "report"
   if (report && input.repositoryFiles === undefined)
     return yield* new Tool.Failure({ message: "ReviewRequestRejected: engagement-source-unavailable. A report requires captured file authority." })
+  const compactPR = cardOnly && input.request.profile === "pr"
+  const routeLabel = compactPR ? "Routing record (host reference only)" : "Routing record (embed it verbatim as the card's routing)"
   const standalone = cardOnly || report
   const authority = input.repositoryFiles === undefined ? undefined : new Set(input.repositoryFiles)
   const catalog = input.catalog
@@ -279,7 +299,12 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     cap: routedTier.probeAttempts,
     observeItems: observeFor(lead),
   })
+  // Quick PR intake shares the lead with the hunt. Reserve at least two thirds
+  // for review and carry unused entry calls forward on the same counter.
+  const quickPR = quick && cardOnly && routed.record.profile.id === "pr"
+    ? { entryTools: Math.floor(routedTier.budget.toolCallsPerSession / 3) } : undefined
   const leadScope: SessionScope.Scope = {
+    ...(quickPR ? { quickPR } : {}),
     skills: {
       entry: ENTRY_NODE,
       // At Quick the lead also hunts, so the leaves below its lens nodes are on its route from the start.
@@ -293,21 +318,47 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   const profileNode = catalog.route.profiles.find((profile) => profile.id === routed.record.profile.id)?.node
   const entryBrief = [
     "Stage: entry. Return the entry record only; do not hunt.",
+    ...(quickPR ? [`Use the supplied work card, diff and rules first. Entry permits at most ${quickPR.entryTools} tool calls. Save history, searches and analysis for the hunt. Return review-entry as soon as the context is known.`] : []),
     ...(report ? ["This is an independent engagement. The final report omits a verdict and cannot record a governed receipt."] : []),
     `Profile: ${routed.record.profile.id}. Tier: ${ReviewRouting.tier(routed.record)}.`,
     yield* ReviewFanoutSupportV2.deliver(input, leadScope, ENTRY_NODE),
     ...(profileNode ? [yield* ReviewFanoutSupportV2.deliver(input, leadScope, profileNode)] : []),
     `Routing record (host-chosen; you may confirm or decline its content overlays, add at most ${ReviewResultV2.CAPS.addedOverlays} overlays and raise the tier one step, each with a quote):\n${JSON.stringify(routed.record)}`,
     ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round", JSON.stringify(open))] : []),
-    ...ReviewFanoutSupportV2.rules(input),
+    ...ReviewFanoutSupportV2.rules(input, compactPR),
     DATA_RULE,
     ReviewFanoutSupportV2.data("work card", input.facts.workCard),
+    ...(compactPR && input.facts.sessionTests?.length ? [
+      "Local test executions on this reviewed tree, recorded by the runtime. These are prior observations, not independent CI or tests you ran.",
+      ReviewFanoutSupportV2.data("session tests", JSON.stringify(input.facts.sessionTests)),
+    ] : []),
     ...(input.facts.prText === undefined ? [] : [ReviewFanoutSupportV2.data("pr text", JSON.stringify(input.facts.prText).replaceAll("<", "\\u003c"))]),
     report ? ReviewFanoutSupportV2.data("captured repository files", JSON.stringify(files)) : ReviewFanoutSupportV2.data("diff", input.facts.diff),
+    "This turn returns only review-entry. The final review-result belongs to the finish turn. Use one exact JSON shape below, replacing placeholders with evidence. Omit absent optional fields. No extra keys or null values.",
+    `Eligible shape: ${JSON.stringify(eligible)}`,
+    `Blocked shape: ${JSON.stringify(blocked)}`,
+    compactPR
+      ? 'Use arrays for all four context fields. Each item must have both text and line. For a field with no evidence use an empty array, e.g. "assumptions":[]. Never put a placeholder inside an array. For each base rule cite its path and the number before | on the supporting line. The number is a citation aid, not part of the rule.'
+      : 'For intent, acceptance, invariants and assumptions, put even one statement in an array of {"text":"...","line":"path:line"}. The only allowed string is "nothing found" when the evidence is absent.',
+    'Never invent a source. Cite the supplied work card or PR text when appropriate. Confirmed and added overlays use {"id":"...","quote":"..."}, declined overlays use {"id":"...","reason":"..."}. Use slices of {"id":"...","paths":["..."]} only when needed. An optional raise is {"tier":"...","quote":"..."}.',
     `Reply with exactly one \`\`\`${TAGS.entry} block holding the entry record as JSON.`,
   ].join("\n\n")
   const entryReply = yield* runStage(lead, entryBrief, { key: "entry", finish: false })
-  const parsedEntry = ReviewResultV2.parseEntry(ReviewFanoutSupportV2.block(entryReply, TAGS.entry))
+  const rawEntry = ReviewFanoutSupportV2.block(entryReply, TAGS.entry)
+  let parsedEntry = ReviewResultV2.parseEntry(rawEntry)
+  const missing = !parsedEntry && quickPR && compactPR ? ReviewResultV2.missingCitations(rawEntry) : undefined
+  if (missing) {
+    const state = yield* input.store.scope(lead)
+    if (state?.prStage === "entry" && !SessionScope.exhausted(state)) {
+      const reply = yield* runStage(lead, [
+        "Stage: entry. Correct missing citations once, using only the evidence already supplied. Do not call tools or hunt.",
+        `Affected fields: ${missing.fields.map((field) => "context." + field).join(", ")}.`,
+        'For a misplaced "nothing found" marker return []. For each real statement return [{"text":"<exact original statement>","line":"<source>:<positive line number>"}]. Keep every other value unchanged. If you cannot cite the statement, use the blocked entry shape.',
+        `Return the complete record in exactly one \`\`\`${TAGS.entry} block.`,
+      ].join("\n\n"), { key: "entry-citations", finish: false })
+      parsedEntry = missing.accept(ReviewFanoutSupportV2.block(reply, TAGS.entry))
+    }
+  }
   const scopedEntry = parsedEntry && authority ? ReviewFanoutSupportV2.scopeEntry(parsedEntry, authority) : undefined
   const returnedEntry = scopedEntry?.value ?? parsedEntry
   const capped = returnedEntry ? ReviewResultV2.capEntry(returnedEntry, lead) : undefined
@@ -369,6 +420,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         catalog: input.catalog,
         routing: sessionRecord,
         checks: analysis.checks,
+        ...(compactPR ? { sessionTests: input.facts.sessionTests } : {}),
         settings: {
           review: {
             tier: input.request.settings.tier ?? null,
@@ -403,17 +455,45 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         },
         seal,
       }
+      const active = quickPR ? yield* input.store.advancePR(lead, "finish").pipe(
+        Effect.mapError((error) => new Tool.Failure({ message: `Review finish transition refused: ${error.reason}` })),
+      ) : undefined
       const reply = yield* runStage(lead, [
         ...body,
+        ...(active ? [`Remaining tool calls: ${active.scope.budgets.toolCalls - active.toolCalls}. Finish before the last call. Use the supplied diff and analyzer evidence. If the review is incomplete return outcome "blocked", a blocker and coverage.notExamined without a verdict. Never substitute a summary.`] : []),
         ...(report && sessionRecord.profile.id === "compliance" ? [
           "Report captured evidence and confirmed findings with confidence. Do not issue certifications, legal determinations, developer scores, or merge verdicts.",
           "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",
         ] : []),
-        ...(report ? [`Scope: ${JSON.stringify(input.facts.scope)}`, "The report must omit the verdict property. Return no governed receipt or record call."] : []),
+        `Scope: ${JSON.stringify(input.facts.scope)}`,
+        compactPR ? [
+          "Return the compact native PR draft in review-result. The host attaches routing, profile, tier, overlays, scope and checks for this candidate. Omit those metadata fields except the checks reference below.",
+          'Use exactly "candidate":"host" and "checks":"host". The host identifies the reviewed revision from this finish turn. Do not copy a digest. Replace the outcome and verdict placeholders with your own decision. For blocked reviews omit verdict. Copy all host blockers. Fill every array, including risks even when empty. Replace coverage placeholders with actual evidence. coverage.examined contains strings. Each coverage.notExamined element MUST be an object with item and reason. Use [] when there are no gaps. Never put a string in notExamined.',
+          "PR draft shape: " + JSON.stringify({
+            candidate: "host", checks: "host", outcome: "<done or blocked>", verdict: "<APPROVE, FIX_FIRST or REJECT>",
+            findings: [], questions: [],
+            coverage: {
+              examined: ["<observation>"],
+              notExamined: [{ item: "<unexamined item>", reason: "<why it was not examined>" }],
+            } satisfies ReviewResultV2.Card["coverage"],
+            handoffs: [], blockers: checkFacts.blockers, risks: [], nextActions: [],
+          }),
+        ].join("\n") : cardOnly
+          ? 'In your review-result use exactly "checks":"host". The host attaches its checks for this PR. Copy scope, routing and blockers verbatim. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.'
+          : "Copy the exact scope, routing, checks and blockers above or below. Keep every host field. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.",
+        ...(report ? ["The report must omit the verdict property. Return no governed receipt or record call."] : []),
+        ...(checkFacts.blockers.length > 0 || entryBlocker
+          ? ['Return "outcome":"blocked" with the host blockers. Omit the verdict key entirely, including any null placeholder.']
+          : ['For a blocked outcome omit the verdict key entirely and include the blocker. Never emit a null verdict.']),
         `reviewMethodVersion: ${method}`,
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
         `catalogDigest: ${sessionRecord.catalog}`,
-        `Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n${JSON.stringify({ checks: checkFacts.checks, blockers: checkFacts.blockers })}`,
+        ...(compactPR && input.facts.sessionTests?.length ? [
+          'In coverage.examined, report each session-test by seat as a prior local run on this tree. For any unverified CI use a coverage.notExamined object such as {"item":"Independent CI","reason":"No CI result supplied"}.',
+        ] : []),
+        (cardOnly ? 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
+          : "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n") +
+          JSON.stringify({ checks: checkFacts.checks, blockers: checkFacts.blockers }),
         `Host outcomes (initial pack, rule, fingerprint and outcome; generation stays host-only):\n${JSON.stringify(initial.map((item) => ({ pack: item.pack, rule: item.rule, fingerprint: item.fingerprint, outcome: item.outcome })))}`,
         "Each successfully paged primary item is also required, not-pursued at Quick. Its pack, rule and fingerprint are on that page. Do not invent items, and do not treat this initial list as empty or closed after a page.",
       ].join("\n\n"), {
@@ -444,7 +524,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         report ? "Stage: finish. The entry stage returned no eligible record; write a blocked report without a verdict."
           : cardOnly ? "Stage: finish. The entry stage returned no eligible record; write a blocked card." : "Stage: finish. The entry stage returned no eligible record; write a blocked card and do not call maestro_record_review.",
         `Blocker: ${JSON.stringify(blocker)}`,
-        `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(afterEntry)}`,
+        `${routeLabel}:\n${JSON.stringify(afterEntry)}`,
         ...(additional.notExamined.length ? [`Coverage the host recorded:\n${JSON.stringify({ examined: [], notExamined: additional.notExamined })}`] : []),
         `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
       ],
@@ -499,7 +579,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         ...running.map((lens) =>
           ReviewFanoutSupportV2.data(`analyzer items for ${lens.id} (${capItems(lens.id).length} shown, ${analysis.retained.unread[lens.id] ?? 0} more retained at ${analysis.retained.uri})`, JSON.stringify(capItems(lens.id))),
         ),
-        `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(afterEntry)}`,
+        `${routeLabel}:\n${JSON.stringify(afterEntry)}`,
         `Coverage the host recorded:\n${JSON.stringify({ examined: running.map((lens) => `lens:${lens.id}`), notExamined: [...notRun, ...additional.notExamined], unread: running.map((lens) => ({ lens: lens.id, count: analysis.retained.unread[lens.id] ?? 0 })) })}`,
         ...record,
         `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
@@ -703,13 +783,12 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     [
       report ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, and write coverage and the independent report without a verdict. Keep questions separate from confirmed findings."
         : cardOnly ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, apply the verdict rules, and write coverage and the card. Only these confirmed findings may carry a verdict; questions never do." : "Stage: finish. Merge the confirmed findings below by root cause, rank them, apply the verdict rules, write coverage and the card, then call maestro_record_review. Only these confirmed findings may carry a verdict; questions never do.",
-      `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(final)}`,
+      `${routeLabel}:\n${JSON.stringify(final)}`,
       ReviewFanoutSupportV2.data("confirmed findings, as the host merged them", JSON.stringify(confirmed)),
       ReviewFanoutSupportV2.data("questions", JSON.stringify(questions)),
       ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round; mark each resolved or still open", JSON.stringify(open))] : []),
       `Coverage the host recorded:\n${JSON.stringify(coverage)}`,
       `Counts: ${JSON.stringify(counts)}`,
-      ...(report ? [] : [`Scope: ${JSON.stringify(input.facts.scope)}`]),
       ...record,
       `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
     ],

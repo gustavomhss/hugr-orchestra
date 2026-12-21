@@ -48,7 +48,7 @@ export function CicdDialog(props: {
       // A Kobalte layer behind this modal (a navigation tooltip still open or animating out) takes Escape on the
       // document and cancels the native close. The modal is the top layer, so it takes Escape first.
       on:keydown={(event) => {
-        if (event.key !== "Escape" || event.defaultPrevented) return
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return
         event.preventDefault()
         dialog.close()
       }}
@@ -67,8 +67,8 @@ export function CicdDialog(props: {
       >
         <header class="mx-dialog-head">
           <div>
-            <h2 id={`${id}-title`}>{props.title}</h2>
-            <p>{props.detail}</p>
+            <h2 id={`${id}-title`} dir="auto">{props.title}</h2>
+            <p dir="auto">{props.detail}</p>
           </div>
           <button
             type="button"
@@ -83,7 +83,7 @@ export function CicdDialog(props: {
         </header>
         <div class="mx-dialog-body">
           <Show when={props.error}>
-            <p class="mx-error" role="alert">
+            <p class="mx-error" role="alert" dir="auto">
               {props.error}
             </p>
           </Show>
@@ -154,12 +154,14 @@ export function PipelineDialog(props: {
     >
       <label class="mx-field">
         <span>{language.t("orchestra.cicd.field.name")}</span>
-        <input name="name" type="text" value={item()?.name ?? ""} required />
+        <input name="name" type="text" dir="auto" value={item()?.name ?? ""} required />
       </label>
       <label class="mx-field">
         <span>{language.t("orchestra.cicd.field.commands")}</span>
         <textarea
           name="command"
+          class="cicd-command-editor"
+          rows={6}
           dir="ltr"
           spellcheck={false}
           placeholder={language.t("orchestra.cicd.field.commandsPlaceholder")}
@@ -179,10 +181,14 @@ export function PipelineDialog(props: {
 export function LogsDialog(props: { pipeline: Pipeline; log: string; onAskMaestro: () => void; onClose: () => void }) {
   const language = useLanguage()
   let log!: HTMLPreElement
-  // Follow live output while the run streams.
+  // Follow the tail only while the reader remains there. Inspecting earlier output must not jump away.
+  let follow = true
   createEffect(() => {
-    if (props.pipeline.status !== "running" || !props.log) return
-    log.parentElement?.scrollTo({ top: log.parentElement.scrollHeight })
+    if (props.pipeline.status !== "running" || !props.log || !follow || !log) return
+    requestAnimationFrame(() => {
+      if (!follow || !log.isConnected) return
+      log.scrollTop = log.scrollHeight
+    })
   })
   return (
     <CicdDialog
@@ -193,7 +199,7 @@ export function LogsDialog(props: { pipeline: Pipeline; log: string; onAskMaestr
       })}
       onClose={props.onClose}
     >
-      <pre ref={log} class="mx-log" dir="ltr" tabindex="0" data-slot="cicd-log">
+      <pre ref={log} class="mx-log" dir="ltr" tabindex="0" role="region" aria-label={language.t("orchestra.cicd.logs")} data-slot="cicd-log" onScroll={(event) => { const el = event.currentTarget; follow = el.scrollHeight - el.scrollTop - el.clientHeight < 24 }}>
         {props.log || language.t("orchestra.cicd.logsEmpty")}
       </pre>
       <button

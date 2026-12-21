@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "round": "initial",
+  "source": "d40407649bf9ae54bd8333a5baaf1e2233730b82",
+  "ui": {
+    "run": 47535734893,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47535734893",
+    "snapshot": "0df74f176be471255fa40a50d45342469d4952ed",
+    "passed": 6,
+    "failed": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "failure": "Dense scope journey attempted selectOption before opening the newly collapsed Map options menu. The real menu interaction and host heading/back locators were subsequently updated.",
+    "artifact": {
+      "id": 15939144055,
+      "bytes": 17713897,
+      "sha256": "b1a4ed91cc7a4298e5e525a9635df292b114eaf66c1685c9997733865a031694",
+      "zipVerified": true
+    },
+    "captures": 15
+  },
+  "types": {
+    "run": 47535738316,
+    "snapshot": "dc1dd5c49f6935806bf92b8d50cb78421dd44c36",
+    "status": "FAIL",
+    "finding": "Four TS2339 errors: impactOrigin && node lookup retained the empty string in Solid Show's inferred child type. Replaced with an explicit undefined fallback."
+  },
+  "units": {
+    "run": 47535741894,
+    "snapshot": "7d116adfc7f60c0f938a10cfec378ccff563c96b",
+    "status": "PASS",
+    "unitAndPaletteTests": 67,
+    "generatorCollectorTests": 1,
+    "expectCalls": 1572,
+    "generatedFiles": 7,
+    "outputComparison": "All seven generated blobs match the repository; none edited by hand."
+  },
+  "guards": {
+    "run": 47535746831,
+    "status": "PASS",
+    "ownRun": 47535746934,
+    "ownStatus": "PASS"
+  },
+  "visualReview": {
+    "status": "CONTINUE",
+    "findings": [
+      "Empty pagination shell visible below toolbar in a small scope.",
+      "Standard-purpose text still ellipsized.",
+      "Dense initial camera centered a single disconnected card and left avoidable blank space.",
+      "Footer partially covered by the overlay inspector."
+    ],
+    "limits": "Six completed interaction scenarios and agent image review are not owner visual acceptance."
+  }
+}

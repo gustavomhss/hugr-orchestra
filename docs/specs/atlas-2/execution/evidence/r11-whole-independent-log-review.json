@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-whole-checkout-log-inspection",
+  "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "snapshot": "6c8b897fd10c6ee134dc8ead4f1498f926be346f",
+  "runId": 46678755959,
+  "jobId": 142753893487,
+  "log": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r11-whole-live-initial.log",
+    "bytes": 98243,
+    "sha256": "27b33021e44cca357ff7ca594487348791372bef950c52d2ac79ad9e20501ad9",
+    "lines": 1101
+  },
+  "observedProgress": [
+    {
+      "line": 1088,
+      "logTimestamp": "2026-12-01T15:27:02.7771162Z",
+      "schemaVersion": 1,
+      "phase": "preparation-start",
+      "at": "2026-12-01T15:27:02.774Z",
+      "elapsedMs": 0.24022999999999683,
+      "rssBytes": 116133888,
+      "heapUsedBytes": 1749632,
+      "availableMemoryBytes": 14997614592
+    },
+    {
+      "line": 1090,
+      "logTimestamp": "2026-12-01T15:27:16.7276276Z",
+      "schemaVersion": 1,
+      "phase": "preparation-complete",
+      "at": "2026-12-01T15:27:16.726Z",
+      "elapsedMs": 13951.989249,
+      "rssBytes": 1496354816,
+      "heapUsedBytes": 892286569,
+      "availableMemoryBytes": 13338161152
+    },
+    {
+      "line": 1092,
+      "logTimestamp": "2026-12-01T15:27:16.7279053Z",
+      "schemaVersion": 1,
+      "phase": "indexing-start",
+      "at": "2026-12-01T15:27:16.726Z",
+      "elapsedMs": 13952.121056,
+      "rssBytes": 1496485888,
+      "heapUsedBytes": 892286569,
+      "availableMemoryBytes": 13338161152,
+      "tool": "scip-typescript",
+      "version": "0.4.0"
+    }
+  ],
+  "terminalEvidence": [
+    {
+      "line": 1094,
+      "text": "2026-12-01T15:30:18.4600031Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)"
+    },
+    {
+      "line": 1095,
+      "text": "2026-12-01T15:30:18.5076802Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    },
+    {
+      "line": 1096,
+      "text": "2026-12-01T15:30:18.5087245Z ##[error]Process completed with exit code 143."
+    }
+  ],
+  "announcedRepeatIndices": [
+    0
+  ],
+  "secondsFromFirstRepeatAnnouncementToSIGTERM": 196.150397,
+  "lastObservedPhase": "indexing-start",
+  "nativeIndexSubstep": "UNKNOWN: health/recheck, package resolution, process execution and post-index health are inside Atlas.index before its completion marker",
+  "artifactObservation": {
+    "count": 0,
+    "source": "Root-confirmed final jobs and artifact API responses; this independent pass parsed the preserved job log only"
+  },
+  "observedMarkerCounts": {
+    "ATLAS_PERFORMANCE_NATIVE_READY ": 0,
+    "ATLAS_PERFORMANCE_NATIVE_EXIT ": 0,
+    "ATLAS_PERFORMANCE_NATIVE_DEADLINE ": 0,
+    "ATLAS_PERFORMANCE_PARTIAL ": 0,
+    "BENCHMARK ": 0
+  },
+  "qualifiedSamples": 0,
+  "samplesRecovered": 0,
+  "bitmapFilesRecovered": 0,
+  "corpusPreparationRecovered": false,
+  "C05ZeroFacts": "NOT_VERIFIABLE",
+  "nativeStorePreservation": "NOT_VERIFIABLE",
+  "qualification": "INCOMPLETE",
+  "rootCause": "UNKNOWN",
+  "limits": [
+    "The log proves runner shutdown/SIGTERM/exit143, not why shutdown was requested.",
+    "No indexing-complete, readiness, sample receipt, lifecycle deadline or exit receipt was recovered. This is absence of evidence, not proof of which internal index substep ran.",
+    "The observed shutdown was about196seconds after the first repeat announcement, before the unchanged25minute lifecycle bound; it does not test that bound.",
+    "Memory values are point-in-time observations, not a memory-limit or OOM diagnosis.",
+    "No whole-checkout p95, C05 zero-fact result, native-store preservation or human UX success is inferred."
+  ],
+  "nextEvidenceNeeded": "Transparent entry/exit/outcome observations around the actual Npm.which and AppProcess.run calls within the existing native fixture, preserving services, arguments, results, effects, failures and index plan."
+}

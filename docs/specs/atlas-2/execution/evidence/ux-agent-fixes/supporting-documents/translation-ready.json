@@ -1,0 +1,47 @@
+{
+  "status": "STATIC_READY_FOR_LINUX_ACTIONS",
+  "baseline": "db4b7894badbd705b116bf9501503e29cba9aacd",
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/original-content-translation-data.ts",
+      "sha256": "8eae37686ca047301e2d48faaf2aaa0d11622e671b2f39b091e7f35c5862354d",
+      "bytes": 5340
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+      "sha256": "d0f9a53d912b1a8579c6f1c779fd5e050e920fa4736a2ff3fa7254181972543d",
+      "bytes": 8580
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/original-content-translation.tsx",
+      "sha256": "8bf9e4228b6b7afa925dd3440ad4c0d2bab5be7ef2d06a5deea10ee54553af31",
+      "bytes": 9688
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-primitives.tsx",
+      "sha256": "452bf1c4035d3f2662870be5ad788502651262b8bfa6d2c22349dbec26067877",
+      "bytes": 5434
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "sha256": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+      "bytes": 12843
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+      "sha256": "ef158557de116bfebc65af762567a136c5f90d68c346e82b8db505fbe0e8c7e6",
+      "bytes": 45897
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-translation.spec.ts",
+      "sha256": "1ce1d8c1cf7564e72a1f7ccd0312f5183d1645308d91f675e4cc042ed17de0b4",
+      "bytes": 20204
+    }
+  ],
+  "newTranslationKeys": 32,
+  "englishPortugueseKeyParity": true,
+  "placeholderParity": true,
+  "newUnitTests": 8,
+  "newE2ETests": 3,
+  "executedLocally": []
+}

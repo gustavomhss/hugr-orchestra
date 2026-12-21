@@ -1,0 +1,78 @@
+{
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+  "runId": 47469483697,
+  "artifactId": 15912015908,
+  "items": [
+    {
+      "gallerySlot": "R57",
+      "file": "atlas-own-native-confirmed-discard-explained.png",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-confirmed-discard-explained.png",
+      "artifactRelativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-confirmed-discard-explained.png",
+      "bytes": 366282,
+      "sha256": "b008895868a48b548e0dc8504266c005d5568a10ac33f279e5800fab2c126a13",
+      "imageSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "geometryAudit": "NOT_COLLECTED",
+      "kind": "original-capture"
+    },
+    {
+      "gallerySlot": "R84",
+      "file": "atlas-t1-c01-purpose-fallback.png",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-c01-purpose-fallback.png",
+      "artifactRelativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-c01-purpose-fallback.png",
+      "bytes": 311620,
+      "sha256": "1e907245b0120858e8930e157908a8386191b9d80e87fb8cecd9a5df7a2a5201",
+      "imageSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "geometryAudit": "NOT_COLLECTED",
+      "kind": "original-capture"
+    },
+    {
+      "gallerySlot": "R85",
+      "file": "atlas-t2-section-ownership-binding.png",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-binding.png",
+      "artifactRelativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-binding.png",
+      "bytes": 292254,
+      "sha256": "b1cd7b4b091d32b148ffb90cb0fcc3e5eb935f4639ce8f69b978358fa1c2b966",
+      "imageSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "geometryAudit": "NOT_COLLECTED",
+      "kind": "original-capture"
+    },
+    {
+      "gallerySlot": "R86",
+      "file": "atlas-t2-section-ownership-chain.png",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-chain.png",
+      "artifactRelativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-chain.png",
+      "bytes": 295858,
+      "sha256": "1f9b1d46c547f3726a3e3324108aa4da393bc859473c8188725e8ff285b8ac34",
+      "imageSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "geometryAudit": "NOT_COLLECTED",
+      "kind": "original-capture"
+    },
+    {
+      "gallerySlot": "R87",
+      "file": "atlas-t2-ownership-implementation-source.png",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-implementation-source.png",
+      "artifactRelativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-implementation-source.png",
+      "bytes": 379890,
+      "sha256": "a90ef38103253996be2c18ebcf05ebf859a6d864b66a6727807348a48f067d9e",
+      "imageSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "geometryAudit": "NOT_COLLECTED",
+      "kind": "original-capture"
+    }
+  ]
+}

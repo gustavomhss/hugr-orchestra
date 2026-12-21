@@ -84,12 +84,12 @@ export function GovernanceRecords(props: {
     <Show
       when={props.records.length > 0}
       fallback={
-        <div class="mx-empty orchestra-governance-empty">
+        <div class="mx-empty orchestra-governance-empty" role="status">
           <span class="mx-mark">
             <Icon name="archive" size="small" />
           </span>
           <strong>{language.t("orchestra.governance.empty.title")}</strong>
-          <p>{props.empty}</p>
+          <p dir="auto">{props.empty}</p>
         </div>
       }
     >
@@ -246,7 +246,7 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
               </div>
               <Show
                 when={review().findings.length > 0}
-                fallback={<p class="orchestra-governance-note">{language.t("orchestra.governance.findings.empty")}</p>}
+                fallback={<p class="orchestra-governance-note" role="status">{language.t("orchestra.governance.findings.empty")}</p>}
               >
                 <ul>
                   <For each={review().findings}>
@@ -380,7 +380,7 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
                 <Show when={props.record.partial}>
                   <p>{language.t("orchestra.governance.output.partial")}</p>
                 </Show>
-                <pre dir="auto">{output()}</pre>
+                <pre dir="auto" tabIndex={0} aria-label={language.t("orchestra.governance.output")}>{output()}</pre>
               </details>
             )}
           </Show>

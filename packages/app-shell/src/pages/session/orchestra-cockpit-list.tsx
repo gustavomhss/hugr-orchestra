@@ -73,13 +73,14 @@ export function OrchestraCockpitList<T extends { key: string }>(props: {
   createEffect(() => {
     const key = view.pending
     if (!key || !keys().includes(key)) return
-    const index = props.items.findIndex((item) => item.key === key)
     queueMicrotask(() => {
       if (view.pending !== key) return
-      const row = root()?.querySelector<HTMLElement>(`[data-index="${index}"]`)
+      const currentIndex = props.items.findIndex((item) => item.key === key)
+      if (currentIndex < 0) { setView("pending", undefined); return }
+      const row = root()?.querySelector<HTMLElement>(`[data-index="${currentIndex}"]`)
       // A row without a control of its own (an Activity row with no action) takes focus itself, or
       // navigation would stop there.
-      const target = row?.querySelector<HTMLElement>(':is(button, [role="button"])') ?? row
+      const target = row?.querySelector<HTMLElement>(':is(button, [role="button"]):not(:disabled, [aria-disabled="true"])') ?? row
       if (!target) return
       target.focus()
       setView("pending", undefined)
@@ -90,6 +91,7 @@ export function OrchestraCockpitList<T extends { key: string }>(props: {
   createEffect(() => {
     const key = view.focused
     if (key && !props.items.some((item) => item.key === key)) release()
+    if (view.pending && !props.items.some((item) => item.key === view.pending)) setView("pending", undefined)
   })
 
   // Shifting the window, or a reorder, can make the reconciler move or replace the focused row's node, and a
@@ -108,7 +110,7 @@ export function OrchestraCockpitList<T extends { key: string }>(props: {
       const target =
         holder.target?.isConnected && row?.contains(holder.target)
           ? holder.target
-          : (row?.querySelector<HTMLElement>(':is(button, [role="button"])') ?? row)
+          : (row?.querySelector<HTMLElement>(':is(button, [role="button"]):not(:disabled, [aria-disabled="true"])') ?? row)
       target?.focus({ preventScroll: true })
     })
     observer.observe(element, { childList: true })
@@ -132,6 +134,8 @@ export function OrchestraCockpitList<T extends { key: string }>(props: {
       role="list"
       aria-label={props.label}
       onKeyDown={(event) => {
+        if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || !props.items.length) return
+        if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest("input, textarea, select, [role=menu], [role=listbox]"))) return
         const element = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-cockpit-row]") : null
         if (!element || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
         const current = Number(element.dataset.index)
@@ -141,8 +145,10 @@ export function OrchestraCockpitList<T extends { key: string }>(props: {
             : event.key === "End"
               ? props.items.length - 1
               : Math.max(0, Math.min(props.items.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)))
+        const next = props.items[index]
+        if (!next) return
         event.preventDefault()
-        setView("pending", props.items[index].key)
+        setView("pending", next.key)
         virtualizer.scrollToIndex(index, { align: "auto" })
       }}
     >

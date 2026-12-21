@@ -11,12 +11,17 @@ import { observeNativeFixture } from "./native-fixture-diagnostics.fixture"
 const it = testEffect(LayerNode.compile(AppProcess.node))
 type Diagnostic = Effect.Success<ReturnType<typeof observeNativeFixture>>
 
-function owned(code: string, input: Omit<Parameters<typeof observeNativeFixture>[1], "fixture">, stdin: "ignore" | "pipe" = "ignore") {
+function owned(
+  code: string,
+  input: Omit<Parameters<typeof observeNativeFixture>[1], "fixture">,
+  stdin: "ignore" | "pipe" = "ignore",
+  ...args: string[]
+) {
   return Effect.gen(function* () {
     const node = Bun.which("node")
     if (!node) return yield* Effect.die("Hosted Node is required for native diagnostic controls")
     const proc = yield* AppProcess.Service
-    const child = yield* proc.spawn(ChildProcess.make(node, ["--eval", code], {
+    const child = yield* proc.spawn(ChildProcess.make(node, ["--eval", code, "--", ...args], {
       cwd: import.meta.dir, env: {}, extendEnv: false, stdin, stdout: "pipe", stderr: "pipe",
     }))
     const diagnostic = yield* observeNativeFixture(child, { fixture: "native-diagnostic-control", ...input })
@@ -74,9 +79,9 @@ it.live("native diagnostics freeze the timed out phase before reaping a real hel
   expectSpawn(import.meta.path)
   const lines: string[] = []
   const secret = `ghp_${"a".repeat(36)}`
-  const { child, diagnostic } = yield* owned(`process.stderr.write(${JSON.stringify(secret.slice(0, 15))}); setInterval(() => {}, 1000)`, {
+  const { child, diagnostic } = yield* owned("process.stderr.write(process.argv[1]); setInterval(() => {}, 1000)", {
     mode: "deadline", privateValues: [secret], emit: (line) => { lines.push(line) },
-  })
+  }, "ignore", secret.slice(0, 15))
   yield* ready(diagnostic)
   const result = yield* diagnostic.finish(Effect.gen(function* () {
     diagnostic.phase("committed-marker")
@@ -98,9 +103,9 @@ it.live("native diagnostics never promote a partial secret to publishable text a
   expectSpawn(import.meta.path)
   const lines: string[] = []
   const secret = `ghp_${"b".repeat(36)}`
-  const { child, diagnostic } = yield* owned(`process.stderr.write(${JSON.stringify(secret.slice(0, 15))}); setInterval(() => {}, 1000)`, {
+  const { child, diagnostic } = yield* owned("process.stderr.write(process.argv[1]); setInterval(() => {}, 1000)", {
     mode: "parent-kill", privateValues: [secret], emit: (line) => { lines.push(line) },
-  })
+  }, "ignore", secret.slice(0, 15))
   const failure = new Error("post-kill control failure")
   const result = yield* diagnostic.finish(Effect.gen(function* () {
     yield* ready(diagnostic)
@@ -143,7 +148,10 @@ it.live("native diagnostics distinguish interrupted observers and suppress stder
 it.live("native diagnostics inspect complete split stderr before publishing a bounded detail", Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const secret = `ghp_${"a".repeat(36)}`
-  const { child, diagnostic } = yield* owned(`process.stderr.write(${JSON.stringify(secret.slice(0, 15))}); process.stdin.once('data', () => { process.stderr.write(${JSON.stringify(secret.slice(15))}); process.stdin.pause() })`, { mode: "split-secret" }, "pipe")
+  const { child, diagnostic } = yield* owned(
+    "process.stderr.write(process.argv[1]); process.stdin.once('data', () => { process.stderr.write(process.argv[2]); process.stdin.pause() })",
+    { mode: "split-secret" }, "pipe", secret.slice(0, 15), secret.slice(15),
+  )
   yield* diagnostic.finish(Effect.gen(function* () {
     yield* ready(diagnostic)
     expect(diagnostic.snapshot().stderr).toMatchObject({ status: "pending", suppressed: "pending" })

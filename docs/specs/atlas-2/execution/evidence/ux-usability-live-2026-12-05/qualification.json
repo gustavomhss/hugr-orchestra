@@ -1,0 +1,842 @@
+{
+  "schemaVersion": "atlas-live-agent-usability/1",
+  "studyId": "atlas-usage-20261205-r1",
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "status": "ORIGINAL_AGENT_TASK_GATE_MET",
+  "participants": 5,
+  "originalAttempts": 10,
+  "productSourceDuringAllAttempts": "016c813d989599aed0c8b3788b795072be6db878",
+  "productChangesDuringCollection": false,
+  "tally": {
+    "T1": {
+      "successes": 4,
+      "total": 5,
+      "required": 4,
+      "passed": true
+    },
+    "T2": {
+      "successes": 4,
+      "total": 5,
+      "required": 4,
+      "passed": true
+    }
+  },
+  "criteria": {
+    "limitMs": 240000,
+    "correctObject": true,
+    "observedEvidence": true,
+    "unaided": true,
+    "timelyFinishReceivedAtCI": true,
+    "postHocTimeSubtraction": false
+  },
+  "outcomes": [
+    {
+      "participantId": "P01",
+      "taskId": "T1",
+      "taskOrder": 1,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "timeout",
+      "outcome": "timeout",
+      "objectCorrect": false,
+      "evidenceCorrect": false,
+      "unaided": true,
+      "withinTime": false,
+      "startedAt": "2026-12-05T23:00:53.814Z",
+      "endedAt": "2026-12-05T23:04:53.814Z",
+      "deadlineAt": "2026-12-05T23:04:53.814Z",
+      "elapsedMs": 240000,
+      "answerReceivedAt": null,
+      "lateAnswerReceivedAt": "2026-12-05T23:05:07.881Z",
+      "lateAnswerElapsedMs": 254066.5579619999,
+      "finishCommandId": 20
+    },
+    {
+      "participantId": "P01",
+      "taskId": "T2",
+      "taskOrder": 2,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:05:35.677Z",
+      "endedAt": "2026-12-05T23:08:42.907Z",
+      "deadlineAt": "2026-12-05T23:09:35.677Z",
+      "elapsedMs": 187229.98465700005,
+      "answerReceivedAt": "2026-12-05T23:08:42.907Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 32
+    },
+    {
+      "participantId": "P02",
+      "taskId": "T1",
+      "taskOrder": 2,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:04:13.217Z",
+      "endedAt": "2026-12-05T23:07:06.330Z",
+      "deadlineAt": "2026-12-05T23:08:13.217Z",
+      "elapsedMs": 173113.099208,
+      "answerReceivedAt": "2026-12-05T23:07:06.330Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 30
+    },
+    {
+      "participantId": "P02",
+      "taskId": "T2",
+      "taskOrder": 1,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "timeout",
+      "outcome": "timeout",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": false,
+      "startedAt": "2026-12-05T22:59:43.641Z",
+      "endedAt": "2026-12-05T23:03:43.641Z",
+      "deadlineAt": "2026-12-05T23:03:43.641Z",
+      "elapsedMs": 240000,
+      "answerReceivedAt": null,
+      "lateAnswerReceivedAt": "2026-12-05T23:03:46.604Z",
+      "lateAnswerElapsedMs": 242963.12329200003,
+      "finishCommandId": 17
+    },
+    {
+      "participantId": "P03",
+      "taskId": "T1",
+      "taskOrder": 1,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T22:59:46.396Z",
+      "endedAt": "2026-12-05T23:01:28.108Z",
+      "deadlineAt": "2026-12-05T23:03:46.396Z",
+      "elapsedMs": 101712.179152,
+      "answerReceivedAt": "2026-12-05T23:01:28.108Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 12
+    },
+    {
+      "participantId": "P03",
+      "taskId": "T2",
+      "taskOrder": 2,
+      "candidateSha": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "runId": "47578175283",
+      "runAttempt": "1",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:01:46.101Z",
+      "endedAt": "2026-12-05T23:05:19.604Z",
+      "deadlineAt": "2026-12-05T23:05:46.101Z",
+      "elapsedMs": 213502.3566079999,
+      "answerReceivedAt": "2026-12-05T23:05:19.604Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 26
+    },
+    {
+      "participantId": "P04",
+      "taskId": "T1",
+      "taskOrder": 2,
+      "candidateSha": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "runId": "47581571283",
+      "runAttempt": "1",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:38:56.080Z",
+      "endedAt": "2026-12-05T23:41:45.741Z",
+      "deadlineAt": "2026-12-05T23:42:56.080Z",
+      "elapsedMs": 169661.71475899988,
+      "answerReceivedAt": "2026-12-05T23:41:45.741Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 25
+    },
+    {
+      "participantId": "P04",
+      "taskId": "T2",
+      "taskOrder": 1,
+      "candidateSha": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "runId": "47581571283",
+      "runAttempt": "1",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:35:03.340Z",
+      "endedAt": "2026-12-05T23:38:37.583Z",
+      "deadlineAt": "2026-12-05T23:39:03.340Z",
+      "elapsedMs": 214243.40864000004,
+      "answerReceivedAt": "2026-12-05T23:38:37.583Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 14
+    },
+    {
+      "participantId": "P05",
+      "taskId": "T1",
+      "taskOrder": 1,
+      "candidateSha": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "runId": "47581571283",
+      "runAttempt": "1",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:35:04.719Z",
+      "endedAt": "2026-12-05T23:37:12.091Z",
+      "deadlineAt": "2026-12-05T23:39:04.719Z",
+      "elapsedMs": 127371.78567700007,
+      "answerReceivedAt": "2026-12-05T23:37:12.091Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 12
+    },
+    {
+      "participantId": "P05",
+      "taskId": "T2",
+      "taskOrder": 2,
+      "candidateSha": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "runId": "47581571283",
+      "runAttempt": "1",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "rawStatus": "submitted",
+      "outcome": "success",
+      "objectCorrect": true,
+      "evidenceCorrect": true,
+      "unaided": true,
+      "withinTime": true,
+      "startedAt": "2026-12-05T23:37:30.378Z",
+      "endedAt": "2026-12-05T23:41:10.322Z",
+      "deadlineAt": "2026-12-05T23:41:30.378Z",
+      "elapsedMs": 219943.65752300003,
+      "answerReceivedAt": "2026-12-05T23:41:10.322Z",
+      "lateAnswerReceivedAt": null,
+      "lateAnswerElapsedMs": null,
+      "finishCommandId": 28
+    }
+  ],
+  "timeoutsPreserved": 2,
+  "artifacts": [
+    {
+      "participantId": "P01",
+      "profile": "negócio",
+      "runId": 47578175283,
+      "artifactId": 15958326773,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47578175283/artifacts/15958326773",
+      "archive": "evidence/usability-r1-47578175283/P01/artifact.zip",
+      "bytes": 13442700,
+      "sha256": "5408bde352190414340057cc6e2470a4d2b886f0eab76c667ed78108abae1d91",
+      "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "locale": "br",
+      "taskOrder": [
+        "T1",
+        "T2"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "9c804f6e13322ce28155ae89d52b464d94ad531455e9368ade43079ec3a93f66"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "545bd86bd3a5b40ed3d4a8ecd34506bcba6a4caceadfbd7513ce49b39932982a"
+      }
+    },
+    {
+      "participantId": "P02",
+      "profile": "desenvolvimento",
+      "runId": 47578175283,
+      "artifactId": 15958097060,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47578175283/artifacts/15958097060",
+      "archive": "evidence/usability-r1-47578175283/P02/artifact.zip",
+      "bytes": 13774349,
+      "sha256": "34e3e4f59f1286ef45c2a8449300ff111464ca5bf52c5bd261877fbe5888349d",
+      "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "locale": "br",
+      "taskOrder": [
+        "T2",
+        "T1"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "6ae64e41954a6839b3bf69a4282d3f1e2f251a2b68f5eec69d32c46ccc568a7c"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "99fcf6a10827a9580ee0107cca69c062d38525ade7ac548740e8df0e9c609904"
+      }
+    },
+    {
+      "participantId": "P03",
+      "profile": "liderança técnica",
+      "runId": 47578175283,
+      "artifactId": 15957912398,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47578175283/artifacts/15957912398",
+      "archive": "evidence/usability-r1-47578175283/P03/artifact.zip",
+      "bytes": 11584441,
+      "sha256": "639c4459b9bfdec91b37489d11f3c51b3736e88373911716b9c974f0b1737763",
+      "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "locale": "br",
+      "taskOrder": [
+        "T1",
+        "T2"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "ea0adeb0b4d6e57863181e67ef40ab8221f55e44ccf75e03af012a578467fea3"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "506fde7ecb86bce03ad96ec37a92311d8bbb27daa4d2dda012b674a6859d4dd8"
+      }
+    },
+    {
+      "participantId": "P04",
+      "profile": "teclado e legibilidade",
+      "runId": 47581571283,
+      "artifactId": 15959028746,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47581571283/artifacts/15959028746",
+      "archive": "evidence/usability-r1-47581571283/P04/artifact.zip",
+      "bytes": 14030500,
+      "sha256": "1b03d37c383f6f61df997b1142ae68a00e758d283646191c2474cdef0d85dc3c",
+      "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "locale": "br",
+      "taskOrder": [
+        "T2",
+        "T1"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "b7debf5ed015f2994b2fe11cec88400e64efccae862079701e6326f702d3587e"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "81b855a36fcf793c9473df4a1c1ab15df194b22220e89a9504ec5e8f4c5b7c47"
+      }
+    },
+    {
+      "participantId": "P05",
+      "profile": "desenvolvimento em inglês",
+      "runId": 47581571283,
+      "artifactId": 15959547605,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47581571283/artifacts/15959547605",
+      "archive": "evidence/usability-r1-47581571283/P05/artifact.zip",
+      "bytes": 15525911,
+      "sha256": "b4368a3ea79037070f7f44c963665ca5c096d3ab79135079cc0d3a827dd709c6",
+      "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "locale": "en",
+      "taskOrder": [
+        "T1",
+        "T2"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "c7ba6886a0cc6d41706a674b7df7669943025c7d0f14d077cad4894905381c44"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "c8fa57c44e66dfe585cb8b3d5878540c04cfddeebccbbbea07475b7fc5ba97cd"
+      }
+    }
+  ],
+  "adjudication": [
+    {
+      "file": "usability-adjudication-P01.json",
+      "sha256": "e1d0e4182fce83597910fc4399bdab50d34963cd0f3de0c97a5a90ab99bdaf1c"
+    },
+    {
+      "file": "usability-adjudication-P01.md",
+      "sha256": "39df96a68b39a2fc41b9b35b9a526c499b8629506db3153849db5e5b88af70af"
+    },
+    {
+      "file": "usability-adjudication-P02-P03.json",
+      "sha256": "c04400276ff502ee12a10676761e85924aaba40bbdd9098adbd5090e41b10e1c"
+    },
+    {
+      "file": "usability-adjudication-P02-P03.md",
+      "sha256": "5567b8c64874fac510c537e2a8cc2dc1ab5f89b3e2ed04ad4e2e0564063f3e74"
+    },
+    {
+      "file": "usability-adjudication-P04-P05.json",
+      "sha256": "4bc70cb6155bcce7b510e2c0fcacaead5c837ea824703fb4656f7ecaad9ce2f0"
+    },
+    {
+      "file": "usability-adjudication-P04-P05.md",
+      "sha256": "014ba8276402907505aa2d46945c1a6eae89d3fbdb0c2539da7c2990f7c8b39f"
+    }
+  ],
+  "diagnostics": [
+    {
+      "file": "usability-navigation-diagnostic-P01-P02-P03.md",
+      "sha256": "cd9676ee27d67ad658642944fe0fd23a8310f8a06b2bd0432bd5173517af7eb1"
+    },
+    {
+      "file": "usability-source-reader-focus-P04.md",
+      "sha256": "0b7b9aaf88c1f78e32e4df16d6f655ba67a73d762ddaac81e71372a9dbf08b97"
+    },
+    {
+      "file": "usability-source-reader-focus-P04.json",
+      "sha256": "a48a1d9af46fefca71ca1209d2c8dab1c2ec82bffbc83c616353dcd14b305017"
+    },
+    {
+      "file": "usability-instrument-resume-review.md",
+      "sha256": "aff02ab00c3a372d4886a8b1d35509a2eab54483357ef5ce46828a0d1040bddb"
+    },
+    {
+      "file": "usability-source-fix-static-review.md",
+      "sha256": "9282b3661842e44f778a2a185f5364043bea2e25e7277b6445562237f61b7d43"
+    },
+    {
+      "file": "usability-section-reading-fix-manifest.json",
+      "sha256": "caf1504684a0e34487dc16f81a1761b3c19c28de53cdd5f9b7290c0d1d7243c7"
+    },
+    {
+      "file": "usability-native-finding-selector-audit.md",
+      "sha256": "c199f1514d77f5251b4cdb21e4613e1353945fb12b4eb93c06c190690b7c400c"
+    },
+    {
+      "file": "usability-native-finding-selector-fix-manifest.json",
+      "sha256": "3300dcc84fa8e58297b14f77919d6952c43af03238eb9a72cb2e5f1c9721fb00"
+    },
+    {
+      "file": "usability-native-selector-independent-review.md",
+      "sha256": "af54d7a107f98eefc2b842fe5a244bc1636220f2f8d8d4b9666c010f647f5b86"
+    },
+    {
+      "file": "usability-source-fix-native-review.md",
+      "sha256": "8627198b42b18847323573f043ab9333ba780b98b8e1ec8147d62374f0bd749c"
+    },
+    {
+      "file": "usability-external-pilot.json",
+      "sha256": "cca8b3637230c0dca873d2c04e669195cb387af1c563351ab8c279fb072aa927"
+    },
+    {
+      "file": "usability-coordination-journal.json",
+      "sha256": "b5bcfb331edc32aaed7a8436ef8e7191f1186fa28f704031bffbf4dafbc0738d"
+    },
+    {
+      "file": "usability-final-document-review.md",
+      "sha256": "b72b47bba2ee616442b730fef5dea8d115ba72eae6316894422c92aabe741696"
+    }
+  ],
+  "sourceFix": {
+    "status": "PASS",
+    "productFixSource": "38fcd997ad86b73da0f4d2115362ee5432a4eacc",
+    "testedCandidate": "25f4bde95a7a076b54f7815506a169dad84e5d4f",
+    "staticReview": {
+      "status": "PASS",
+      "file": "usability-source-fix-static-review.md",
+      "sha256": "9282b3661842e44f778a2a185f5364043bea2e25e7277b6445562237f61b7d43"
+    },
+    "runs": [
+      {
+        "kind": "native-production-ui",
+        "runId": 47585548290,
+        "jobId": 145879588894,
+        "commit": "c8ff13bf68eaaad1dac53c90f9308b57f971f190",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47585548290",
+        "conclusion": "failure",
+        "summary": "Clean-checkout precondition failed before native store preparation because runner canonicalized .ci-run.json; product behavior not exercised",
+        "source": "a7418fb05fbf338f3a7b8f5c0a41230b8a4e0abe"
+      },
+      {
+        "kind": "combined-and-e2e-types",
+        "runId": 47585551563,
+        "jobId": 145879599356,
+        "commit": "59258ff544b234cb524cfb988a2529145576301f",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47585551563",
+        "conclusion": "success",
+        "summary": "2/2 checks: combined Schema/Core/Client/Server/app/session-ui/ui types and app E2E types; zero failures",
+        "source": "a7418fb05fbf338f3a7b8f5c0a41230b8a4e0abe"
+      },
+      {
+        "kind": "native-production-ui-canonical-request",
+        "runId": 47586195349,
+        "jobId": 145881675328,
+        "commit": "b8e0dc7a17b5c8e9d7785ebcc27bc08a676db769",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47586195349",
+        "summary": "Native environment prepared; inherited T1 heading selector expected the previous layout and failed before source continuity assertions",
+        "conclusion": "failure",
+        "artifactId": 15960719008,
+        "artifactSha256": "6a8292c6246bbdb1e821f99096e6f465a83bee459ef87b53c4e746d50039b000",
+        "continuityExercised": false,
+        "source": "a7418fb05fbf338f3a7b8f5c0a41230b8a4e0abe"
+      },
+      {
+        "kind": "native-production-ui-current-navigation",
+        "source": "25f4bde95a7a076b54f7815506a169dad84e5d4f",
+        "tree": "a85f3d4d461df448ad93533e0ef41b06474bfdb9",
+        "commit": "ed0b1ea203e24397f0d911358c6b5dcdebf656bc",
+        "branch": "ci-run-linux-atlas-usage-native-3",
+        "runId": 47588170591,
+        "jobId": 145888023825,
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47588170591",
+        "summary": "1/1 native production scenario, one attempt, zero retry/skip/page errors; section continuity verified, real refresh bytes verified and restored; native cleanup completed",
+        "conclusion": "success",
+        "artifactId": 15961897089,
+        "artifactSha256": "27b063ad282e3daeef7fcc6426de37f2b12fce23d3a18e9c2084bcd814e41403",
+        "artifactPath": "evidence/usability-fix-qualification/native-qualified/artifact.zip",
+        "artifactBytes": 16007856
+      },
+      {
+        "kind": "e2e-types-current-native-spec",
+        "source": "25f4bde95a7a076b54f7815506a169dad84e5d4f",
+        "tree": "9b45ae9e706b3ad1760acd34e527b0bd8b81709a",
+        "commit": "2cbc99cbdaf394aab0255b9cabbb62f11d9b3554",
+        "branch": "ci-run-linux-atlas-usage-e2e-2",
+        "runId": 47588174008,
+        "jobId": 145888035650,
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47588174008",
+        "summary": "1/1 app E2E typecheck after current native-spec selector update; 2 unrelated checks filtered, zero failures",
+        "conclusion": "success"
+      }
+    ],
+    "ciTreeDifference": "Each qualification commit is a direct child of its recorded source; only .ci-run.json differs.",
+    "platform": "GitHub Actions / ubuntu-24.04",
+    "localProductExecution": false,
+    "independentTaskReevaluation": false,
+    "scope": [
+      "section read continuity",
+      "same opener and focus return",
+      "source current-file keyboard focus",
+      "Escape and Close button",
+      "disclosure and scroll preservation",
+      "explicit refresh of changed native bytes with restoration"
+    ],
+    "initialFailurePreserved": {
+      "runId": 47585548290,
+      "artifactId": 15960152651,
+      "sha256": "40a60f84f670929cfbc6008b897de2822808aa9fb2deae2c5fc41ba58d1a7f48",
+      "correctiveAction": "Canonical request JSON only, without changing the clean-checkout condition or candidate"
+    },
+    "productFilesUnchangedSince": "38fcd997ad86b73da0f4d2115362ee5432a4eacc",
+    "selectorCorrection": {
+      "source": "25f4bde95a7a076b54f7815506a169dad84e5d4f",
+      "specSha256": "3e36c13cfab38ea0a83b6c8e28b3132a9447c73a72a310d9105076385bd5b82c",
+      "scope": "Inherited selectors and navigation only; mandatory continuity block unchanged",
+      "review": "usability-native-finding-selector-audit.md",
+      "independentReview": {
+        "file": "usability-native-selector-independent-review.md",
+        "sha256": "af54d7a107f98eefc2b842fe5a244bc1636220f2f8d8d4b9666c010f647f5b86",
+        "status": "PASS_STATIC",
+        "note": "Coordinator replaced only a local relative link with the canonical artifact URL for publication; analytical text unchanged"
+      }
+    },
+    "secondFailurePreserved": {
+      "runId": 47586195349,
+      "artifactId": 15960719008,
+      "sha256": "6a8292c6246bbdb1e821f99096e6f465a83bee459ef87b53c4e746d50039b000",
+      "reason": "Obsolete visible H1 selector before new continuity assertions",
+      "correctiveAction": "Test-only alignment with accepted visible controls, no product change, assertion relaxation or hidden-element workaround"
+    },
+    "typesReuse": {
+      "runId": 47585551563,
+      "source": "a7418fb05fbf338f3a7b8f5c0a41230b8a4e0abe",
+      "scope": "combined Schema/Core/Client/Server/app/session-ui/ui types",
+      "delta": "After this pass, only atlas-native-finding.spec.ts selectors/navigation changed; product and instrument types are unchanged. E2E types separately rerun on current candidate."
+    },
+    "candidateGuards": [
+      {
+        "runId": 47588163568,
+        "name": "atlas-guard",
+        "conclusion": "success"
+      },
+      {
+        "runId": 47588163532,
+        "name": "guards",
+        "conclusion": "success"
+      }
+    ],
+    "nativeProof": {
+      "runId": 47588170591,
+      "artifactId": 15961897089,
+      "artifactSha256": "27b063ad282e3daeef7fcc6426de37f2b12fce23d3a18e9c2084bcd814e41403",
+      "artifactPath": "evidence/usability-fix-qualification/native-qualified/artifact.zip",
+      "bytes": 16007856,
+      "receipt": {
+        "localPath": "evidence/usability-fix-qualification/native-qualified/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-t2-preparation.json",
+        "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-t2-preparation.json",
+        "repositoryFile": "native-qualification-receipt.json",
+        "sha256": "26c63fe078831b890b035acb105315d92568d9368901cc5d80da260a0e892108"
+      },
+      "state": "technical-proof-collected",
+      "sectionContinuity": {
+        "state": "verified",
+        "source": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "url": "http://127.0.0.1:45217/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=screens&screen=orchestra%3Achapter%3Aatlas&screenSection=ownership&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+        "manifestId": "a720ce3c54ca37e7f7c6d6ea793b25587e92b1f9d36e11acdd56bd5986f42e58",
+        "requests": [
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fv2%2Fownership-document.tsx"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapter-route.tsx"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fv2%2Fworkspace.tsx"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fv2%2Fworkspace-content.tsx"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fv2%2Fownership-document.tsx"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+            "url": "http://127.0.0.1:45217/api/fs/read?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&path=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fv2%2Fmodel.ts"
+          }
+        ],
+        "counts": {
+          "opened": {
+            "packages/app-shell/src/orchestra/chapter-route.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts": 0
+          },
+          "readCurrent": {
+            "packages/app-shell/src/orchestra/chapter-route.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts": 0
+          },
+          "escapeClosed": {
+            "packages/app-shell/src/orchestra/chapter-route.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts": 0
+          },
+          "reopened": {
+            "packages/app-shell/src/orchestra/chapter-route.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts": 0
+          },
+          "closed": {
+            "packages/app-shell/src/orchestra/chapter-route.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx": 0,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts": 0
+          },
+          "refreshed": {
+            "packages/app-shell/src/orchestra/chapter-route.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx": 1,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx": 2,
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts": 1
+          }
+        },
+        "position": {
+          "top": 233,
+          "left": 0
+        },
+        "openerRetained": true,
+        "focusReturned": true,
+        "disclosuresPreserved": true,
+        "currentFileKeyboardFocus": true,
+        "closedByEscape": true,
+        "closedByButton": true,
+        "refresh": {
+          "changed": true,
+          "restored": true,
+          "before": "e0711fde06e38d6309276ac7020d617f9b19a4ec6b7c945a63cfd20cdaa581f7",
+          "after": "74c5aedf667a15de16b200e5813068b432640ec396ef8e6c02e97b49b771c6e6",
+          "registryDigest": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55"
+        }
+      },
+      "stability": {
+        "schemaVersion": 1,
+        "result": "clean",
+        "admitted": true,
+        "executed": 1,
+        "skipped": 0,
+        "flaky": 0,
+        "retried": 0,
+        "attempts": 1,
+        "unapproved": [],
+        "cases": [
+          {
+            "id": "8640f7da3899a0e1020e-460148bc02df7c0dc09e",
+            "file": "e2e/orchestra/atlas-native-finding.spec.ts",
+            "title": "Atlas 2 binds a new evaluation store to native Ownership preparation @production-channel",
+            "critical": false,
+            "outcome": "expected",
+            "attempts": 1
+          }
+        ],
+        "sourceSha": "ed0b1ea203e24397f0d911358c6b5dcdebf656bc",
+        "runId": 47588170591,
+        "runAttempt": 1,
+        "shard": "local"
+      },
+      "pageErrors": [],
+      "errors": [],
+      "cleanup": "completed",
+      "manifestId": "a720ce3c54ca37e7f7c6d6ea793b25587e92b1f9d36e11acdd56bd5986f42e58",
+      "indexedDocuments": 10913,
+      "catalogObjects": 28215,
+      "catalogEdges": 91203,
+      "caseDurationMs": 585418,
+      "qualificationScope": "Technical production regression only. Legacy humanSessions/humanAcceptance fields are fixture metadata, separate from owner visual acceptance and the five-agent task gate.",
+      "postFixAgentTaskReevaluation": false,
+      "scrollProof": "Mandatory test asserts the original main scroll position within 1 px after both Escape and Close; no separate boolean was invented in the original receipt."
+    },
+    "ciSourceComparison": {
+      "base": "25f4bde95a7a076b54f7815506a169dad84e5d4f",
+      "nativeCommit": "ed0b1ea203e24397f0d911358c6b5dcdebf656bc",
+      "e2eTypesCommit": "2cbc99cbdaf394aab0255b9cabbb62f11d9b3554",
+      "changedPaths": [
+        ".ci-run.json"
+      ],
+      "bothDirectChildren": true
+    },
+    "nativeReview": {
+      "status": "PASS",
+      "file": "usability-source-fix-native-review.md",
+      "sha256": "8627198b42b18847323573f043ab9333ba780b98b8e1ec8147d62374f0bd749c",
+      "reviewer": "reconcile_github",
+      "scope": "Original native receipts/runtime, counts, independent byte restoration, cleanup, artifact and source binding"
+    }
+  },
+  "integration": {
+    "pullRequest": 1888,
+    "target": "dev",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1888",
+    "statusSource": "GitHub PR state; this receipt does not predeclare the merge"
+  },
+  "recordedReferenceRoot": "/workspace/scratch/c7aa8aa9d694/atlas-implementation",
+  "referenceResolution": "Original reviewer files are preserved byte for byte. For archived evidence, remove recordedReferenceRoot and resolve the remaining path inside the evidence bundle; extract each original participant artifact.zip into its parent directory to open individual trace/observation files.",
+  "limits": [
+    "Five new independent agents; two tasks each with a new browser context, while learning within the same participant can transfer between tasks.",
+    "T1 and T2 each require 4/5; eight successes in ten attempts is not a universal usability percentage.",
+    "P01T1 and P02T2 retain timeouts and fractional AbortSignal polling errors near deadline; no counterfactual success or product-only attribution.",
+    "Instrument repair preceded the first START of P04/P05; both instrument revisions and catalog manifests are preserved.",
+    "New empty evaluation knowledge store with zero facts; no historical C05 recovery or new adoption/qualification implied.",
+    "T2 native root Ownership was warmed while preparing the stimulus; no cold-start performance certification.",
+    "Three neutral transport cycles reached usable read/decode at9078.80682,11600.84544,14646.262537ms; visual acknowledgment for cycle3 at64567.582116ms has a separate coordinator-inspection scope.",
+    "T1 wording did not specify HTTP, and T2 wording encouraged additional backend investigation; original targets and criteria remain unchanged.",
+    "Off-camera semantic click failures are instrument/camera interaction limits, not proof of a visible-card click defect.",
+    "No human study, full accessibility audit, new performance certification, installed Desktop validation, release or deployment.",
+    "Original task measurements precede the source fix; subsequent native regression does not overwrite or repeat the ten attempts."
+  ]
+}

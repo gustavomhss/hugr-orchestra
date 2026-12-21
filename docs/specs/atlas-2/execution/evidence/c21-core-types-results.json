@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "round": "C21 reused",
+  "observedAt": "2026-12-01T06:29:16.310Z",
+  "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+  "sourceTree": "6c010910a11507216a60d5ae3b370923cee9500e",
+  "qualification": "PASS",
+  "lanes": [
+    {
+      "runId": 46587764063,
+      "runAttempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "464f125d1184fdd93456737b7e8e566301687874",
+      "createdAt": "2026-12-01T06:05:22Z",
+      "updatedAt": "2026-12-01T06:07:03Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+      "logExcerpt": "c21-core-log-excerpt.txt",
+      "logExcerptSha256": "6bfbf723a0b58b8538df6674f19a91d86a677a98e0b1e3ba19bc9030f2fdae9e",
+      "name": "core-host",
+      "jobId": 142437728313,
+      "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "sourceTree": "6c010910a11507216a60d5ae3b370923cee9500e",
+      "snapshotTree": "0d32fc46e6097a21d601a7180f0e8d39562b829d",
+      "snapshotParent": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "snapshotOnlyChangedPath": ".ci-run.json",
+      "tests": {
+        "passed": 14,
+        "failed": 0,
+        "assertions": 147,
+        "omniSpawns": 19
+      },
+      "qualification": "PASS",
+      "sourceHashes": [
+        {
+          "path": "packages/core/src/atlas-host-files.ts",
+          "sha256": "922b04292df9c50c214aa457e34a35bfc4591c2ed758f2e8cf6b13468f32d67a"
+        },
+        {
+          "path": "packages/core/src/atlas-host-store.ts",
+          "sha256": "48ea225e4ed56b4ceb13340ca6083dad6e8ba9d855335940ba2e9132e2a1f544"
+        },
+        {
+          "path": "packages/core/src/atlas-host.ts",
+          "sha256": "be3f5c339ff519b8252cd41732589f75fbde91b2f4ecdefa7e774b0b43ecd51a"
+        },
+        {
+          "path": "packages/core/test/atlas-host-publication.test.ts",
+          "sha256": "de0cc45594f665a155019521fe33d28d5348f454331104c6584ee1085889d9c0"
+        },
+        {
+          "path": "packages/core/test/atlas-host-execution.test.ts",
+          "sha256": "c368cce011195100fb707f11434f8bd995e093591323355749074aeef567a764"
+        },
+        {
+          "path": "packages/core/test/atlas-query.test.ts",
+          "sha256": "c59b13df3f2eba9bce4829894bd22d2b1d7b3899259d717c890baee51f0d10f4"
+        }
+      ],
+      "proof": [
+        "Actual native advisory fact and hierarchical Own export compose into verified file and folded-symbol closure.",
+        "The public preview survives Schema decoding unchanged, including its digest.",
+        "Reviewed source bytes are published through the real Core file writer, then reopened through native verification.",
+        "Durable operation readback preserves the original preview and receipt. An exact retry returns the existing historical result without rewriting a later local edit.",
+        "All three real Session execution tests and ten query tests pass in the same job."
+      ],
+      "limits": [
+        "Isolated real Git/native/store integration fixture; no production repository was materialized and no human ownership ratification is claimed.",
+        "This lane does not certify UI findability or performance."
+      ]
+    },
+    {
+      "runId": 46588172675,
+      "runAttempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "snapshot": "4ef0d00e95e98842c123caec5fce19fd31582736",
+      "createdAt": "2026-12-01T06:08:36Z",
+      "updatedAt": "2026-12-01T06:11:41Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588172675",
+      "logExcerpt": "c21-lean-types-log-excerpt.txt",
+      "logExcerptSha256": "7cfae63efcdf38db7025b6a9896e1ad5124f4e9279e895a98f70fea33efaf00e",
+      "name": "lean-types",
+      "jobId": 142439091931,
+      "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "sourceTree": "6c010910a11507216a60d5ae3b370923cee9500e",
+      "snapshotTree": "1bba79885120f84d1f55a0c0bf01469e7dcfc995",
+      "tests": {
+        "passed": 3,
+        "failed": 0,
+        "assertions": 1
+      },
+      "qualification": "PASS",
+      "checks": [
+        "Actual app and every Lean browser test file in one program",
+        "Combined Schema/Core/app/session-ui/ui types in CI",
+        "App e2e types including Lean visual capture spec"
+      ]
+    }
+  ],
+  "historicalFailure": "r2-native-host-results.json retains Core R2 failure; C21 qualifies the published correction on a different source.",
+  "noLocalTests": true,
+  "noDispatch": true,
+  "noCommitOrPush": true
+}
