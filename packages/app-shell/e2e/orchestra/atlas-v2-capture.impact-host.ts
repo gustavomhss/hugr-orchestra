@@ -427,10 +427,10 @@ export async function proposalContextPreview(h: CaptureHarness) {
   await proposals.getByRole("button", { name: "Comparar com código", exact: true }).click()
   await expect(proposals.locator(".atp-mapping")).toHaveAttribute("data-state", "suggested")
   await h.capture("proposal-comparison", proposals)
-  const prepare = h.workspace
-    .locator(".atw-investigation-bar")
-    .getByRole("button", { name: "Preparar contexto", exact: true })
-  await prepare.click()
+  await h.workspace
+    .locator('[data-atlas-v2="explorer"] .atv-preparation')
+    .getByRole("button", { name: /^Preparar contexto para / })
+    .click()
   const preview = h.surface("host-preparation")
   await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveValue("backend")
   await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
@@ -452,9 +452,11 @@ export async function proposalContextPreview(h: CaptureHarness) {
     "Contexto claro antes da execução · exemplo sintético",
   )
   h.identities({ prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest, object: SYNTHETIC.anchor })
+  // The rebuilt workspace keeps the pending preview in the explorer header; reopening it
+  // reuses the retained draft and must not prepare a second time.
   await h.workspace
-    .locator(".atw-investigation-bar")
-    .getByRole("button", { name: "Continuar prévia de atlas", exact: true })
+    .locator('[data-atlas-v2="explorer"] .atv-preparation')
+    .getByRole("button", { name: /^Preparar contexto para / })
     .click()
   await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
   expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
@@ -466,8 +468,8 @@ export async function hostOperationLifetime(h: CaptureHarness) {
   // A controlled network gate proves pending UI state; no delay or simulated elapsed time is involved.
   await h.go("explore", { surface: "map", object: SYNTHETIC.anchor })
   await h.workspace
-    .locator(".atw-investigation-bar")
-    .getByRole("button", { name: "Preparar contexto", exact: true })
+    .locator('[data-atlas-v2="explorer"] .atv-preparation')
+    .getByRole("button", { name: /^Preparar contexto para / })
     .click()
   const preview = h.surface("host-preparation")
   await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
@@ -490,8 +492,8 @@ export async function hostOperationLifetime(h: CaptureHarness) {
     await expect(preview).toHaveCount(0)
     h.identities({ hostOperation: input.operationId, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
     await h.workspace
-      .locator(".atw-investigation-bar")
-      .getByRole("button", { name: "Continuar prévia de atlas", exact: true })
+      .locator('[data-atlas-v2="explorer"] .atv-preparation')
+      .getByRole("button", { name: /^Preparar contexto para / })
       .click()
     await expect(preview).toHaveAttribute("aria-busy", "true")
     await expect(preview.getByRole("button", { name: "Confirmando operação…", exact: true })).toBeDisabled()
