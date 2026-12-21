@@ -822,5 +822,23 @@
       "packages/core/test/godfile.test.ts": "100644:136823ffa23fa8e371cf3a60edbbaf18b273f8f9"
     },
     "note": "The host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.app-session",
+      "S2:s2.l2.app-session",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry"
+    ],
+    "sources": {
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css": "100644:bc04ec149d808049fad34bb260b1ef59bd9aaa9e"
+    },
+    "note": "Memory member rows and controls keep their labels aligned and on one line in the revised Atlas layout. This is a presentation-only change; memory behavior, source authority and delivery guarantees are unchanged."
   }
 ]

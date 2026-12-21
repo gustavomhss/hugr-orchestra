@@ -284,26 +284,37 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     for (const container of layout.containers)
       if (container.readingSurface || !/auto|scroll/.test(container.overflowX))
         checkGeometry(`unintended overflow in ${container.name}`, container.scrollWidth, "<=", container.width + 1)
-    expect(layout.primaryNavigation.options, "Overview, Library and map have independent primary destinations").toEqual([
+    expect(layout.primaryNavigation.options, "Overview, Explore, Facts, Memory and Ownership are independent primary destinations").toEqual([
       "overview",
       "explore",
-      "memory",
       "facts",
+      "memory",
       "ownership",
-      "explore",
     ])
     expect(layout.primaryNavigation.active, "One Atlas destination is current").toHaveLength(1)
     if (layout.perspectiveNavigation) {
       const navigation = layout.perspectiveNavigation
       expect(navigation.options, "All secondary investigations remain available").toEqual([
+        "map",
+        "knowledge",
         "screens",
         "flows",
         "changes",
         "proposals",
       ])
-      const perspective = new URL(page.url()).searchParams.get("surface") ?? "map"
+      const url = new URL(page.url())
+      const requested = url.searchParams.get("surface")
+      const routeView = url.pathname.split("/").filter(Boolean).at(-1)
+      const perspective =
+        routeView === "how" || routeView === "architecture"
+          ? "flows"
+          : ["map", "knowledge", "screens", "flows", "changes", "proposals"].includes(requested ?? "")
+            ? requested
+            : url.searchParams.get("corpus") === "genesis"
+              ? "knowledge"
+              : "map"
       expect(navigation.active.map((active) => active.id), "The selected secondary investigation matches the route").toEqual(
-        ["screens", "flows", "changes", "proposals"].includes(perspective) ? [perspective] : [],
+        [perspective],
       )
       for (const active of navigation.active) {
         checkGeometry(`active ${active.id} tab left edge`, active.left, ">=", navigation.left - 1)
