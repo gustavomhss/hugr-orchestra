@@ -180,7 +180,7 @@ jobs:
           fi
 
           changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
-          if printf '%s\n' "$changed" | grep -Eq '^(modules/atlas/|script/atlas-genesis/|\.github/workflows/test\.yml$)'; then
+          if printf '%s\n' "$changed" | grep -Eq '^(modules/atlas/|script/atlas-genesis/|script/atlas-baseline\.mjs$|\.github/workflows/test\.yml$)'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -259,7 +259,7 @@ jobs:
           BASE="${{ github.event.pull_request.base.sha }}"
           HEAD="${{ github.event.pull_request.head.sha }}"
           CHANGED=$(git diff --name-only "$BASE" "$HEAD")
-          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/)|\.github/workflows/test\.yml)'; then
+          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/|scripts/|\.orchestra/|docs/)|modules/atlas/(package\.json|package-lock\.json|vitest\.config\.ts|tsconfig[^/]*\.json|OWN-SNAPSHOT\.json|\.gitattributes|\.gitignore)$|\.github/workflows/test\.yml$)'; then
             echo "touches_code=true" >> "$GITHUB_OUTPUT"
           else
             echo "touches_code=false" >> "$GITHUB_OUTPUT"
@@ -439,7 +439,7 @@ jobs:
 
       - name: Test godfile gate
         if: matrix.repo_gates
-        run: bun --cwd packages/core test test/godfile.test.ts
+        run: bun --cwd packages/core test test/godfile.test.ts test/godfile-atlas.test.ts
         env:
           # Build-time scanner test starts no runtime child; ordinary suites below stay default-native.
           ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"
