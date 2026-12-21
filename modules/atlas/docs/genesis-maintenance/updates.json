@@ -802,5 +802,25 @@
       "modules/app-dock/src/application-tools.test.ts": "100644:b52ce6edcaba4143a4716039afa14532aa292a63"
     },
     "note": "Two in-memory App Dock agent drafts now satisfy the required seatInstructions method and fail if the App Dock test unexpectedly calls it. This test-only fixture change leaves App Dock product behavior, authority and integration claims unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice03.support",
+      "S5:platform200:a-03",
+      "S5:platform200:c-03",
+      "S5:platform200:c-05",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/test.yml": "100644:04dc9a8a0ee343e96403029431fb33ec09039ca2",
+      "docs/architecture/monolith-map.md": "100644:4ade6f8678d693c9a300e16acfd2b4b186f80bd5",
+      "godfile-waivers.json": "100644:d1d571d68a5ef6c8d6ad67f0ba9abb83d38cdb62",
+      "packages/core/test/godfile-atlas.test.ts": "100644:b554df260a730352214de81aac4ccaab75e62589",
+      "packages/core/test/godfile.test.ts": "100644:136823ffa23fa8e371cf3a60edbbaf18b273f8f9"
+    },
+    "note": "The host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed."
   }
 ]
