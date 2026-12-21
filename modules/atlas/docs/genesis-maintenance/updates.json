@@ -1161,5 +1161,49 @@
       "packages/core/test/tool-safety-symbol-edit.test.ts": "100644:dec7d2e1fb8b14e758632163f49a5cadb2bd8885"
     },
     "note": "New tests prove symbol edits enforce read restrictions and physical write roots. Test-only; they change no product behavior and fail if the safety boundary regresses."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "docs/guides/code-navigation.md": "100644:a7ddec45c1d7defd76fcc03f02697b5dceda10ee"
+    },
+    "note": "The guide documents the automatic body-free outline a path-only read may return for a substantial structured source, with offset:1 as the literal escape hatch. Documentation-only; no behavior, authority or support guarantee changes."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.project",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
+      "S1:s1.subslice05.ownership.l4"
+    ],
+    "sources": {
+      "packages/core/src/tool/read.ts": "100644:296c13adf4082f7e212886bbf7fa3a47112bd427"
+    },
+    "note": "A path-only read of a substantial, well-structured source may return a body-free symbol outline instead of bodies; explicit offset/limit and supplied refs keep the literal read contract. Acquisition, permission, credential-scan and budget boundaries are unchanged; no new tool or model-facing parameter is introduced."
   }
 ]
