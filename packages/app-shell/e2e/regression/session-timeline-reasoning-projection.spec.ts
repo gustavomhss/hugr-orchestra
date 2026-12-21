@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test"
+import { freemem, totalmem } from "node:os"
+import { expect, test, type Request } from "@playwright/test"
 import {
   assistantID,
   assistantMessage,
@@ -10,6 +11,34 @@ import {
   toolPart,
   userMessage,
 } from "../performance/timeline-stability/fixture"
+
+// A Windows navigation can fail before the first timeline assertion. Preserve the failed attempt, even if a retry passes.
+if (process.platform === "win32") {
+  test.use({ trace: { mode: "retain-on-failure-and-retries", sources: false } })
+
+  test.beforeEach(({ page }, info) => {
+    const pending = new Set<Request>()
+    const start = performance.now()
+    page.on("request", (request) => pending.add(request))
+    page.on("requestfinished", (request) => pending.delete(request))
+    page.on("requestfailed", (request) => {
+      pending.delete(request)
+      if (!request.isNavigationRequest()) return
+      info.attachments.push({
+        name: "navigation-failure.json",
+        contentType: "application/json",
+        body: Buffer.from(JSON.stringify({
+          attempt: info.retry + 1,
+          elapsedMs: Math.round(performance.now() - start),
+          error: request.failure()?.errorText,
+          pendingRequests: pending.size,
+          freeMemoryBytes: freemem(),
+          totalMemoryBytes: totalmem(),
+        })),
+      })
+    })
+  })
+}
 
 const profiles = [
   { name: "summaries off no reasoning", summaries: false, reasoning: "", other: false, thinking: true, body: false },

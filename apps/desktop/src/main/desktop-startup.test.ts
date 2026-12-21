@@ -6,8 +6,15 @@ import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
-import { runStartupCommand } from "./background-cli"
+import { recoveryHomes, runStartupCommand } from "./background-cli"
 import { createMacLaunchHandoff, createShutdownRequest, createStartupFence, hasActivityCustody, mainOutputDirectory, prioritizeOwnedStartup } from "./desktop-startup"
+
+test("Desktop owner recovery preserves the CLI default before the login shell inherits userData", () => {
+  expect(recoveryHomes(undefined, "/profile")).toEqual([undefined, "/profile"])
+  expect(recoveryHomes(undefined, undefined)).toEqual([undefined])
+  expect(recoveryHomes("/explicit", "/explicit")).toEqual(["/explicit"])
+  expect(recoveryHomes("/explicit", undefined)).toEqual(["/explicit"])
+})
 
 test("custody startup consumes either inherited key even when its value is empty", () => {
   expect(hasActivityCustody({})).toBe(false)

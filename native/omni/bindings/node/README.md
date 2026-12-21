@@ -3,12 +3,13 @@
 Run processes and terminals from TypeScript (Node, Bun, Deno), or enable automatic Linux Bash sessions for
 ordinary commands and agents. The SDK owns the processes it starts and stops their supervised tree on stop,
 timeout, cancel or scope exit, within the documented platform limits. The standalone service needs no Orchestra
-installation or agent adapter. This version is a pre-release candidate; current qualification is documented in
-https://github.com/gustavomhss/hugr-omni/blob/main/RELEASING.md.
+installation or agent adapter. [Version 0.1.0 is available on npm](https://www.npmjs.com/package/hugr-omni/v/0.1.0). See the
+[release runbook](https://github.com/gustavomhss/hugr-fabric/blob/main/RELEASING.md) for qualification details.
 
 ## Standalone service and automatic sessions
 
-After installing the identified candidate, run `omni install` and `omni sessions enable --shell bash` once,
+For optional Linux sessions, put the installed CLI on your PATH. A local npm installation places it in
+`node_modules/.bin`. Run `omni install` and `omni sessions enable --shell bash` once,
 then open a new interactive Bash terminal. Commands and agents launched there inherit its managed session,
 without a per-command prefix or SDK import. `omni sessions list`, `omni ps` and `omni doctor` show the actual
 sessions, process coverage and capabilities. Installing the npm package itself activates neither feature.
@@ -22,17 +23,16 @@ onboarding for future terminals; `omni uninstall` removes the observer and prese
 Linux also supports explicit identity-checked pidfd signalling. macOS discovery/LaunchAgent support is
 experimental; Windows service activation is unavailable. The SDK below has its own supervisor and guarantees.
 
-Guide: https://github.com/gustavomhss/hugr-omni/blob/main/docs/guide/service.md
+Guide: https://github.com/gustavomhss/hugr-fabric/blob/main/docs/guide/service.md
 
 ## Install
 
-Before publication, use the main and matching native tarballs identified in `RELEASING.md`. The registry
-commands below describe the intended published installation; they do not identify or qualify this candidate.
+Choose the command for your runtime. Keep optional dependencies enabled for the native package.
 
 ```sh
-npm install hugr-omni     # Node
-bun add hugr-omni         # Bun
-deno add npm:hugr-omni    # Deno
+npm install --save-exact hugr-omni@0.1.0  # Node
+bun add --exact hugr-omni@0.1.0           # Bun
+deno add npm:hugr-omni@0.1.0              # Deno
 ```
 
 In a fresh Node project, run `npm pkg set type=module` (or use `.mts` files) for top-level `await`, and
@@ -64,11 +64,11 @@ CommonJS works too: `const { run, spawn } = require("hugr-omni")`. `await using`
 
 ## More
 
-- Source, issues and the Rust core: https://github.com/gustavomhss/hugr-omni
+- Source, issues and the Rust core: https://github.com/gustavomhss/hugr-fabric
 - Recipes for agents (dev server, tests with a timeout, interactive terminal, cleanup; `env`, `inheritEnv`, `cwd`,
-  `stdin`, `mergeStderr`, reading a result, a shell): https://github.com/gustavomhss/hugr-omni/blob/main/docs/guide/recipes.md
-- Every function, option and result field: https://github.com/gustavomhss/hugr-omni/blob/main/docs/api-contract.md
-- What holds on each OS, and the evidence: https://github.com/gustavomhss/hugr-omni/blob/main/GUARANTEES.md
+  `stdin`, `mergeStderr`, reading a result, a shell): https://github.com/gustavomhss/hugr-fabric/blob/main/docs/guide/recipes.md
+- Every function, option and result field: https://github.com/gustavomhss/hugr-fabric/blob/main/docs/api-contract.md
+- What holds on each OS, and the evidence: https://github.com/gustavomhss/hugr-fabric/blob/main/GUARANTEES.md
 
 Licensed under either of Apache License 2.0 or MIT, at your option.
 

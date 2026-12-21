@@ -1,7 +1,7 @@
 # CI history: failures already paid for
 
 Distilled from [HANDOFF.md](../../../HANDOFF.md), the PLAN status and decision log ([PLAN.md](../../../PLAN.md)), and
-the commit history (commit ids are from the GitHub mirror, `gustavomhss/hugr-omni`). Each entry gives the symptom,
+the commit history (commit ids are from the former GitHub mirror, now `gustavomhss/hugr-fabric`). Each entry gives the symptom,
 the cause, what changed, and the lesson for triage.
 
 ## W06b: the Windows stop under a saturated runner (`ce06163`, `9ab7692`)

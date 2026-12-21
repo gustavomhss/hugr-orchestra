@@ -1,4 +1,5 @@
 import { Schema } from "effect"
+import { TokenComponent } from "@orchestra/schema/llm"
 import { ContentBlockID, FinishReason, ProtocolID, ProviderMetadata, RouteID, ToolCallID } from "./ids"
 import { ModelSchema } from "./options"
 import { Message, ToolCallPart, ToolOutput, ToolResultPart, ToolResultValue, type ContentPart } from "./messages"
@@ -56,6 +57,7 @@ export class Usage extends Schema.Class<Usage>("LLM.Usage")({
   cacheWriteInputTokens: Schema.optional(Schema.Number),
   reasoningTokens: Schema.optional(Schema.Number),
   totalTokens: Schema.optional(Schema.Number),
+  attribution: Schema.optional(Schema.Array(TokenComponent)),
   /** Cost in USD the provider or host itself reported for these tokens; absent when the model's price list applies. */
   cost: Schema.optional(Schema.Number),
   /** The context window the provider or host reports for the model that answered. */

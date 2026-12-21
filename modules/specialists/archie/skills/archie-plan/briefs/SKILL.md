@@ -9,6 +9,8 @@ not-when: "No executor will run the work: a small Task may use an inline brief."
 
 Read to turn a reviewed input proposal/partition into executor-ready **proposed** briefs or to trim context pressure. No workers means no dispatch ceremony. A small Task may use an inline brief. Host supplies real assignment/model/budget/placement, permissions, oracles and lifecycle bindings; author does not dispatch or schedule.
 
+When the deliverable is the actual proposed Task prompt or native Relay sprint, use [Handoff authoring](handoff/SKILL.md) to render supplied obligations and inspect what the executor can see. Skip it for a simple inline brief or a packet-size question.
+
 ## Materials
 
 Use goal/acceptance IDs, supplied current baseline/worktree/delta, exact writes/reads, consumers/dependencies, load-bearing anchors, governing facts and actual check status. Include actual host model window/usage/pricing only when supplied. Missing/stale/held canonical Own evidence is `HOLD`; source inspection cannot stand in for GROUNDED evidence.

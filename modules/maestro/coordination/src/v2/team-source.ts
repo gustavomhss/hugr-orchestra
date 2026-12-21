@@ -30,6 +30,7 @@ const layer = Layer.effectDiscard(
           key,
           codec: Schema.toCodecJson(Schema.String),
           load: Effect.succeed(text),
+          catalog: true,
           baseline: (text) => text,
           update: (_previous, text) => text,
           removed: () => "<team>No teammate can be dispatched in this Location.</team>",

@@ -18,7 +18,7 @@ import { existingAppState } from "./install-state"
 import { applyDesktopEnv, loadDesktopShellEnv, sidecarLaunchEnv } from "./server"
 import { revealWindow, safeWebContentsURL } from "./window-state"
 import { cleanupStoreFiles } from "./store-cleanup"
-import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
+import { existingBackgroundCli, resolveOwnedCli, startBackgroundCli } from "./background-cli"
 import type { startOwnedServe } from "./owned-serve"
 import { startDockChannel } from "./dock-channel"
 import { nativeT, setNativeTranslations } from "./native-translations"
@@ -50,7 +50,7 @@ const APP_IDS: Record<string, string> = {
 // Deliberately honored in packaged builds: the hosted packaged omni smoke (test/omni-smoke/fixtures.ts) launches the
 // packaged app with it to get an isolated, onboarded profile. It only redirects state to a temp dir and an in-memory DB.
 const TEST_ONBOARDING = process.env.ORCHESTRA_TEST_ONBOARDING === "1"
-// Default: a desktop-owned `orchestra serve` V2 child; "1" uses the shared background daemon. See apps/desktop/README.md.
+// The default tries an owned server first. Explicit mode choices never switch modes.
 const SIDECAR_MODE = sidecarMode(process.env.ORCHESTRA_SIDECAR)
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
@@ -433,7 +433,25 @@ const main = Effect.gen(function* () {
       const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
       // A fast failure can precede app.whenReady and the normal renderer admission wait.
       void authenticated.catch(() => macLaunch?.release())
-      return { ...sidecar, health: { ...sidecar.health, wait: authenticated } }
+      const expectedVersion = cli.value.expectedVersion
+      const recover = async (error: unknown) => {
+        if (!(error instanceof owned.value.SessionOwnerLiveError) || !earlyMacOwned || custodyRequired ||
+          process.env.ORCHESTRA_SIDECAR !== undefined || !expectedVersion ||
+          sidecarEnv.ORCHESTRA_DB !== process.env.ORCHESTRA_DB || sidecarEnv.XDG_DATA_HOME !== process.env.XDG_DATA_HOME ||
+          sidecarEnv.HOME !== process.env.HOME) throw error
+        await sidecar.listener.stop()
+        const shell = await shellEnvReady
+        const connection = await shutdown.startup.acquire(async (pending) => {
+          const shared = await existingBackgroundCli(cli.value.path, logger, shell?.XDG_STATE_HOME, pending)
+          if (!shared || !await owned.value.probeOwnedServeHealth(
+            Number(new URL(shared.url).port), shared.password, pending, expectedVersion,
+          )) throw error
+          return shared
+        }, () => {}, async () => {})
+        logger.log("using the registered CLI server after session ownership conflict")
+        return connection
+      }
+      return { ...sidecar, recover, health: { ...sidecar.health, wait: authenticated } }
     }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
       // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
       const health = resource.health.wait.catch(() => undefined)
@@ -615,14 +633,18 @@ const main = Effect.gen(function* () {
     ensureLoopbackNoProxy()
     useEnvProxy()
 
-    if (SIDECAR_MODE === "shared") {
-      logger.log("starting shared background sidecar")
-      const sidecar = yield* Effect.promise(() => shutdown.startup.acquire(
+    const owned = SIDECAR_MODE === "shared" ? undefined : yield* Effect.promise(() => earlyOwned ?? acquireOwnedSidecar())
+    const recovered = owned && (yield* Effect.tryPromise({
+      try: () => owned.health.wait.then(() => undefined, owned.recover),
+      catch: (e) => (e instanceof Error ? e : new Error(String(e))),
+    }))
+    if (!owned || recovered) {
+      const sidecar = recovered ?? (yield* Effect.promise(() => shutdown.startup.acquire(
         (signal) => shellEnvReady.then((shellEnv) => startBackgroundCli(logger, shellEnv?.XDG_STATE_HOME, signal)),
         () => {},
         // This daemon is shared and deliberately outlives this desktop. Only its startup request is joined.
         async () => {},
-      ))
+      )))
       yield* Effect.promise(() => liveOwner.setConnection({
         mode: "shared", epoch: liveConnection.epoch,
         server: { url: sidecar.url, username: sidecar.username, password: sidecar.password },
@@ -642,8 +664,6 @@ const main = Effect.gen(function* () {
       return
     }
 
-    const owned = yield* Effect.promise(() => earlyOwned ?? acquireOwnedSidecar())
-
     if (wslServers) {
       void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
     }
@@ -652,7 +672,6 @@ const main = Effect.gen(function* () {
     // A server that failed or retired before renderer admission cannot publish a previously checked connection.
     yield* Effect.tryPromise({
       try: async () => {
-        await owned.health.wait
         if (!owned.health.initialChildCurrent()) throw new Error("Owned server exited before Desktop initialization")
         const epoch = liveConnection.epoch
         await liveOwner.setConnection({ mode: "owned", epoch, server: liveServer })

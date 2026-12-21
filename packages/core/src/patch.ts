@@ -74,6 +74,9 @@ export function parse(patchText: string): ReadonlyArray<Hunk> {
   return hunks
 }
 
+/** A hunk that no longer matches the input file. No writes have started. */
+export class MatchError extends Error {}
+
 export function derive(path: string, chunks: ReadonlyArray<UpdateFileChunk>, original: string): FileUpdate {
   const source = splitBom(original)
   const lines = source.text.split("\n")
@@ -166,7 +169,7 @@ function computeReplacements(lines: ReadonlyArray<string>, path: string, chunks:
   for (const chunk of chunks) {
     if (chunk.changeContext) {
       const context = seek(lines, [chunk.changeContext], lineIndex)
-      if (context === -1) throw new Error(`Failed to find context '${chunk.changeContext}' in ${path}`)
+      if (context === -1) throw new MatchError(`Failed to find context '${chunk.changeContext}' in ${path}`)
       lineIndex = context + 1
     }
     // A hunk with only `+` lines goes at the end of the file, before a final empty line
@@ -185,7 +188,7 @@ function computeReplacements(lines: ReadonlyArray<string>, path: string, chunks:
     }
     if (found === -1) {
       const where = chunk.endOfFile ? "at the end of" : "in"
-      throw new Error(`Failed to find expected lines ${where} ${path}:\n${chunk.oldLines.join("\n")}`)
+      throw new MatchError(`Failed to find expected lines ${where} ${path}:\n${chunk.oldLines.join("\n")}`)
     }
     replacements.push([found, oldLines.length, newLines])
     lineIndex = found + oldLines.length

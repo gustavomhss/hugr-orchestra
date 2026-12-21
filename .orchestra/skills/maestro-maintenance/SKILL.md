@@ -12,6 +12,9 @@ Read `maestro-ownership` first (map, invariants, owner decisions). Runtime behav
 
 - Prompt wording: `packages/core/src/agent/prompt/maestro.txt`. Say only what tools and guards cannot; a rule the code
   enforces stays out of prose. Benchmark against production prompts before growing it.
+- Native Maestro procedure headings are selected in `packages/core/src/session/runner/maestro-instructions.ts`.
+  Unrecognized sections stay permanent. Keep protections in the permanent text. Project catalog ranges only through
+  System Context source metadata, never by searching user text. Cover each change in `test/maestro-instructions.test.ts`.
 - Which tool does what, which seat owns what: the shipped map `modules/maestro/coordination/playbooks/maestro-orchestra/SKILL.md`,
   not the prompt.
 - New seat or role change: `seats/<id>.ts` default-exporting `define({...})` from `seats/seat.ts`, charter `seats/prompt/<id>.txt`, list in `seats/index.ts`,

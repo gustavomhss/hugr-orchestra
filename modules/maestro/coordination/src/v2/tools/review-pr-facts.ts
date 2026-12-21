@@ -30,6 +30,8 @@ export const Facts = Schema.Struct({
   scope: Schema.Struct({ base: Schema.NonEmptyString, head: Schema.NonEmptyString, files: NonNegativeInt, changedLines: NonNegativeInt }),
   confirmed: Schema.Array(Confirmed),
   checkFacts: ReviewChecksV2.Facts,
+  // Replay must never promote an unfinished review, even if a model emitted a verdict.
+  budgetLimited: Schema.optional(Schema.Literal(true)),
   outcomes: Schema.Array(ReviewPrecisionEvent.Read),
 })
 export type Facts = typeof Facts.Type

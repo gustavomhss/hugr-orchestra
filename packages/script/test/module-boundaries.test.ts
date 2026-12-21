@@ -1,7 +1,7 @@
 // Teeth for script/check-module-boundaries.ts: every rule fails on a planted defect and passes on the clean fixture,
 // and every ledger mode behaves as its header says. The fixture workspace uses fake package and vendored names.
-import { afterAll, describe, expect, test } from "bun:test"
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { afterAll, beforeAll, describe, expect, test } from "bun:test"
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { check, run } from "../src/check-module-boundaries"
@@ -177,14 +177,6 @@ function directed(source: string, mode: "all" | "value" = "all", closed = false)
 }
 
 describe("module-boundary gate", () => {
-  test("the clean fixture has no violation and passes strict mode", () => {
-    const root = fixture()
-    expect(found(root)).toEqual([])
-    const result = gate(root)
-    expect(result.err).toEqual([])
-    expect(result.code).toBe(0)
-  })
-
   test("R0 fails when the two registries disagree or a registry path is missing", () => {
     const root = fixture((tree) => {
       delete tree.architecture.packages.unused
@@ -373,12 +365,6 @@ describe("module-boundary gate", () => {
     expect(rules(root, "packages/ui/src/tag.ts")).toEqual(["R3"])
   })
 
-  test("an empty or thin scan fails instead of passing", () => {
-    const root = fixture()
-    expect(run({ root, args: [] }).err[0]).toContain("a scan that read almost nothing proves nothing")
-    expect(run({ root, args: [], minFiles: 1, minEdges: 10_000 }).err[0]).toContain("the resolver is not seeing the workspace")
-  })
-
   test("workspace specifiers resolve through the fixture's own exports, never node_modules", () => {
     const decoy = realpathSync(mkdtempSync(path.join(tmpdir(), "module-boundaries-decoy-")))
     roots.push(decoy)
@@ -392,25 +378,51 @@ describe("module-boundary gate", () => {
     expect(found(root).map((item) => `${item.rule} ${item.specifier}`)).toEqual(["R6b @fx/schema/decoy"])
   })
 
-  test("--base fails when the ledger gains a key or raises a count, and passes when it does not", () => {
-    const root = fixture()
-    commit(root)
-    expect(gate(root, "--base", "HEAD").code).toBe(0)
-    put(root, "packages/core/src/session/sdk.ts", 'import type { Client } from "@fx/sdk"\nexport type C = Client\n')
-    put(root, "script/boundary-ledger.json", json({ entries: [entry("R1", "packages/core/src/session/sdk.ts", "@fx/sdk"), entry("R3", "packages/core/src/session/sdk.ts", "@fx/sdk")] }))
-    // Without a base the hand-added rows hide the new violations; that is the hole --base closes.
-    expect(gate(root).code).toBe(0)
-    const grown = gate(root, "--base", "HEAD")
-    expect(grown.code).toBe(1)
-    expect(grown.report.growth).toEqual([
-      "LEDGER_GROWTH R1 packages/core/src/session/sdk.ts @fx/sdk: not in the ledger at HEAD; the ledger only shrinks",
-      "LEDGER_GROWTH R3 packages/core/src/session/sdk.ts @fx/sdk: not in the ledger at HEAD; the ledger only shrinks",
-      "LEDGER_COUNT_RAISED R1: 1 entries, 0 at HEAD",
-      "LEDGER_COUNT_RAISED R3: 1 entries, 0 at HEAD",
-    ])
-    commit(root)
-    expect(gate(root, "--base", "HEAD").code).toBe(0)
-    expect(gate(root, "--base", "no-such-ref").err[0]).toContain("BASE_UNRESOLVED")
+  describe("scan thresholds and ledger history", () => {
+    // Git startup dominates these checks on Windows. Share a read-only baseline and isolate the writer.
+    let baseline: string
+    beforeAll(() => {
+      baseline = fixture()
+      commit(baseline)
+    })
+
+    test("the clean fixture has no violation and passes strict mode", () => {
+      expect(found(baseline)).toEqual([])
+      const result = gate(baseline)
+      expect(result.err).toEqual([])
+      expect(result.code).toBe(0)
+    })
+
+    test("an empty or thin scan fails instead of passing", () => {
+      expect(run({ root: baseline, args: [] }).err[0]).toContain("a scan that read almost nothing proves nothing")
+      expect(run({ root: baseline, args: [], minFiles: 1, minEdges: 10_000 }).err[0]).toContain("the resolver is not seeing the workspace")
+    })
+
+    test("--base accepts an unchanged ledger and rejects an unresolved ref", () => {
+      expect(gate(baseline, "--base", "HEAD").code).toBe(0)
+      expect(gate(baseline, "--base", "no-such-ref").err[0]).toContain("BASE_UNRESOLVED")
+    })
+
+    test("--base fails when the ledger gains a key or raises a count, and passes when it does not", () => {
+      const root = realpathSync(mkdtempSync(path.join(tmpdir(), "module-boundaries-growth-")))
+      roots.push(root)
+      cpSync(baseline, root, { recursive: true })
+      put(root, "packages/core/src/session/sdk.ts", 'import type { Client } from "@fx/sdk"\nexport type C = Client\n')
+      put(root, "script/boundary-ledger.json", json({ entries: [entry("R1", "packages/core/src/session/sdk.ts", "@fx/sdk"), entry("R3", "packages/core/src/session/sdk.ts", "@fx/sdk")] }))
+      // Without a base the hand-added rows hide the new violations; that is the hole --base closes.
+      expect(gate(root).code).toBe(0)
+      const grown = gate(root, "--base", "HEAD")
+      expect(grown.code).toBe(1)
+      expect(grown.report.growth).toEqual([
+        "LEDGER_GROWTH R1 packages/core/src/session/sdk.ts @fx/sdk: not in the ledger at HEAD; the ledger only shrinks",
+        "LEDGER_GROWTH R3 packages/core/src/session/sdk.ts @fx/sdk: not in the ledger at HEAD; the ledger only shrinks",
+        "LEDGER_COUNT_RAISED R1: 1 entries, 0 at HEAD",
+        "LEDGER_COUNT_RAISED R3: 1 entries, 0 at HEAD",
+      ])
+      commit(root)
+      expect(gate(root, "--base", "HEAD").code).toBe(0)
+      expect(readFileSync(path.join(baseline, "script/boundary-ledger.json"), "utf8")).toBe(json({ entries: [] }))
+    })
   })
 
   test("--base passes with a note when the base has no ledger yet", () => {

@@ -14,8 +14,7 @@ from zipfile import ZipFile
 
 
 REGISTRY = "https://registry.npmjs.org"
-SOURCE_REPOSITORY = "gustavomhss/hugr-orchestra"
-MIRROR_REPOSITORY = "gustavomhss/hugr-omni"
+SOURCE_REPOSITORY = "gustavomhss/hugr-fabric"
 MAIN = "hugr-omni"
 NATIVE = (
     "hugr-omni-linux-x64-gnu", "hugr-omni-linux-arm64-gnu",
@@ -34,15 +33,24 @@ def fail(message):
 
 
 def load_lock(path):
+    approved = os.environ.get("RELEASE_VERSION", "")
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", approved) or approved == "0.1.0":
+        fail("A new stable release version is required")
     data = path.read_bytes()
     record = json.loads(data)
     version = record["version"]
+    if version != approved or record.get("status") != "locked":
+        fail("The locked candidate must match the requested release version")
+    if not re.fullmatch("[0-9a-f]{40}", record.get("candidate_source", "")):
+        fail("The Fabric build commit is required")
     entries = record["packages"]
     if record["source_repository"] != SOURCE_REPOSITORY:
         fail("Unexpected canonical artifact repository")
     if [entry["name"] for entry in entries] != [*NATIVE, MAIN]:
         fail("The lock must list all eight native packages followed by the main package")
     for entry in entries:
+        if entry["origin"]["kind"] != "retained_unchanged":
+            fail("Only unchanged tarballs from Fabric release artifacts are eligible")
         archive_name = entry["name"].removeprefix("@").replace("/", "-")
         if entry["filename"] != f"{archive_name}-{version}.tgz":
             fail(f"Unexpected filename for {entry['name']}")
@@ -51,21 +59,21 @@ def load_lock(path):
 
 def authorize(record, lock_sha):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF")) != (
-        MIRROR_REPOSITORY, "refs/heads/main",
+        SOURCE_REPOSITORY, "refs/heads/main",
     ):
-        fail("The release workflow must run on mirror main")
+        fail("The release workflow must run on Fabric main")
     if os.environ.get("APPROVED_RELEASE_LOCK_SHA256") != lock_sha:
         fail("The release lock digest is missing or differs from the approved digest")
     binding = json.loads(os.environ.get("RELEASE_SOURCE_BINDING") or "{}")
     if binding.get("content_lock_sha256") != lock_sha:
-        fail("The canonical and mirror commits have not been bound to this release lock")
-    for field in ("canonical_commit", "mirror_commit", "mirror_tree"):
+        fail("Fabric approval does not match the content lock")
+    for field in ("fabric_commit", "fabric_tree"):
         if not re.fullmatch(r"[0-9a-f]{40}", binding.get(field, "")):
             fail(f"Invalid integration binding field: {field}")
     token = os.environ.get("GH_TOKEN")
     if not token:
         fail("The release authorization check requires a GitHub credential with Actions read access")
-    environment_url = f"https://api.github.com/repos/{MIRROR_REPOSITORY}/environments/npm-release"
+    environment_url = f"https://api.github.com/repos/{SOURCE_REPOSITORY}/environments/npm-release"
     request = Request(environment_url, headers={"Accept": "application/vnd.github+json"})
     request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urlopen(request, timeout=20) as response:
@@ -77,16 +85,11 @@ def authorize(record, lock_sha):
         for rule in environment["protection_rules"]
     ):
         fail("The npm-release environment must require review with administrator bypass disabled")
-    mirror = binding["mirror_commit"]
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    if head != mirror:
-        fail("The workflow checkout must be the exact mirror commit bound to this release")
-    tree = subprocess.check_output(["git", "rev-parse", f"{mirror}^{{tree}}"], text=True).strip()
-    message = subprocess.check_output(["git", "show", "-s", "--format=%B", mirror], text=True)
-    if tree != binding["mirror_tree"] or message.strip().splitlines()[-1] != (
-        f"Orchestra-Commit: {binding['canonical_commit']}"
-    ):
-        fail("The mirror tree or trailer differs from the integration binding")
+    tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+    if head != binding["fabric_commit"] or tree != binding["fabric_tree"]:
+        fail("The Fabric checkout differs from the approved commit or tree")
+    subprocess.run(["git", "merge-base", "--is-ancestor", record["candidate_source"], head], check=True)
 
 
 def verify_tarball(entry, data):
@@ -101,23 +104,23 @@ def fetch(record, directory):
     with tempfile.TemporaryDirectory(prefix="omni-release-intake-") as workspace:
         workdir = Path(workspace)
         for entry in record["packages"]:
-            if entry["origin"]["kind"] == "retained_unchanged":
-                data = artifact_member(workdir, entry["artifact_id"], entry["archive_sha256"],
-                                       entry["origin"]["archive_member"])
-                verify_tarball(entry, data)
-                (directory / entry["filename"]).write_bytes(data)
-        reconstruct_windows_pair(record, workdir, directory)
-        for entry in record["packages"]:
-            verify_tarball(entry, (directory / entry["filename"]).read_bytes())
+            data = artifact_member(workdir, entry["artifact_id"], entry["archive_sha256"],
+                                   entry["origin"]["archive_member"], record["candidate_source"])
+            verify_tarball(entry, data)
+            (directory / entry["filename"]).write_bytes(data)
 
 
-def artifact_member(workdir, artifact_id, archive_sha, member):
+def artifact_member(workdir, artifact_id, archive_sha, member, candidate):
     artifact = int(artifact_id)
+    api = f"repos/{SOURCE_REPOSITORY}/actions/artifacts/{artifact}"
     archive_path = workdir / f"{artifact}.zip"
     if not archive_path.is_file():
+        metadata = json.loads(subprocess.check_output(["gh", "api", api]))
+        if metadata["expired"] or metadata["workflow_run"]["head_sha"] != candidate:
+            fail(f"Expired artifact or different Fabric build commit for artifact {artifact}")
         with archive_path.open("xb") as output:
             subprocess.run(
-                ["gh", "api", f"repos/{SOURCE_REPOSITORY}/actions/artifacts/{artifact}/zip"],
+                ["gh", "api", f"{api}/zip"],
                 stdout=output,
                 check=True,
             )
@@ -129,36 +132,6 @@ def artifact_member(workdir, artifact_id, archive_sha, member):
             if len(matches) != 1:
                 fail(f"Canonical archive {artifact} has an unexpected package member: {member}")
             return archive.read(matches[0])
-
-
-def reconstruct_windows_pair(record, workdir, directory):
-    entries = [entry for entry in record["packages"] if entry["origin"]["kind"] == "reconstructed_exact_bytes"]
-    if {entry["name"] for entry in entries} != {MAIN, "@gmhs/hugr-omni-win32-x64-msvc"}:
-        fail("The lock must identify the two reconstructed packages")
-    origin = entries[0]["origin"]["reconstruction"]
-    if any(entry["origin"]["reconstruction"] != origin for entry in entries):
-        fail("The reconstructed packages must use the same verified recipe")
-    root = Path(__file__).resolve().parent.parent
-    recipe_path = root / "docs/evidence/releases/0.1.0/windows-x64-reconstruction.json"
-    recipe_bytes = recipe_path.read_bytes()
-    if digest(recipe_bytes) != origin["recipe_sha256"]:
-        fail("The Windows x64 reconstruction recipe differs from the release lock")
-    recipe = json.loads(recipe_bytes)
-    expected = {entry["filename"]: entry["sha256"] for entry in entries}
-    if (recipe["source"] != record["candidate_source"]
-            or {item["filename"]: item["sha256"] for item in recipe["packages"]} != expected):
-        fail("The reconstruction recipe targets different tarball bytes")
-    originals = workdir / "originals"
-    originals.mkdir()
-    for entry in entries:
-        previous = entry["origin"]["previous_package"]
-        data = artifact_member(workdir, origin["input_artifact_id"],
-                               origin["input_archive_sha256"], f"dist/npm/tarballs/{previous}")
-        if digest(data) != entry["origin"]["previous_sha256"]:
-            fail(f"Original tarball differs from the release lock: {previous}")
-        (originals / previous).write_bytes(data)
-    subprocess.run(["node", str(root / "scripts/restore-locked-tarballs.cjs"),
-                    str(recipe_path), str(originals), str(directory)], check=True)
 
 
 def posted_version(entry, version):

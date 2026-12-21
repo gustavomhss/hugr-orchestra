@@ -386,6 +386,34 @@ describe("ApplyPatchTool", () => {
     ),
   )
 
+  it.live("reports missing context, lines and EOF anchors before writing any file", () =>
+    Effect.acquireUseRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => {
+        reset()
+        return withTool(tmp.path, (registry) =>
+          Effect.gen(function* () {
+            const target = path.join(tmp.path, "existing.txt")
+            yield* Effect.promise(() => fs.writeFile(target, "alpha\nbeta\n"))
+            for (const [hunk, message] of [
+              ["@@ absent\n+added", "Failed to find context 'absent' in existing.txt"],
+              ["@@\n-missing\n+added", "Failed to find expected lines in existing.txt:\nmissing"],
+              ["@@\n-alpha\n+added\n*** End of File", "Failed to find expected lines at the end of existing.txt:\nalpha"],
+            ] as const) {
+              const patch = `*** Begin Patch\n*** Add File: first.txt\n+first\n*** Update File: existing.txt\n${hunk}\n*** End Patch`
+              expect(yield* executeTool(registry, call(patch))).toEqual({
+                type: "error", value: `apply_patch verification failed: ${message}`,
+              })
+              expect(yield* exists(path.join(tmp.path, "first.txt"))).toBe(false)
+              expect(yield* Effect.promise(() => fs.readFile(target, "utf8"))).toBe("alpha\nbeta\n")
+            }
+          }),
+        )
+      },
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    ),
+  )
+
   it.live("rejects an add target that appears during permission approval", () =>
     Effect.acquireUseRelease(
       Effect.promise(() => tmpdir()),

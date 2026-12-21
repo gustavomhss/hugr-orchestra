@@ -1,13 +1,18 @@
 import { expect, test } from "bun:test"
+import { createHash } from "node:crypto"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js"
+import { AgentV2 } from "@orchestra/core/agent"
 import { Project } from "@orchestra/core/project"
 import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionMessage } from "@orchestra/core/session/message"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionSchema } from "@orchestra/core/session/schema"
-import { ToolDefinition } from "@orchestra/llm"
-import { DateTime, Deferred, Effect, Exit, Fiber, Scope } from "effect"
+import { MaestroArsenal } from "@orchestra/core/tool/maestro-arsenal"
+import { Tool } from "@orchestra/core/tool/tool"
+import { ToolDefinition, ToolOutput } from "@orchestra/llm"
+import { DateTime, Deferred, Effect, Exit, Fiber, Schema, Scope } from "effect"
 import { GeminiMcp } from "../src/mcp"
 
 type Turn = Parameters<typeof GeminiMcp.open>[0]
@@ -236,6 +241,131 @@ test("Gemini MCP owners keep calls and tokens isolated and reject unauthorized r
     expect(new Set(calls.map(({ call }) => call.id)).size).toBe(2)
     yield* first.receipt
     yield* second.receipt
+  }))
+})
+
+// Real local MCP transport, native Tool schemas and Arsenal handlers. Only the
+// caller's Session, roster attestation, permission floor and Turn settlement glue
+// are fixtures. No provider, persisted Session, Task dispatch or check execution.
+test("Gemini MCP preserves scoped planning handoff bytes and refuses cross-session receipt reuse", async () => {
+  const { describe, execute } = MaestroArsenal.names
+  const agent = AgentV2.ID.make("archie")
+  const projectID = Project.ID.make("a".repeat(40))
+  const calls: string[] = []
+  const grant = { enabled: true }
+  const completed: string[] = []
+  // applicationTools binds one makeHandlers receipt cache across these turns.
+  const tools = MaestroArsenal.applicationTools((context) => Effect.succeed<MaestroArsenal.Host>({
+    directory: "/fixture", stateDirectory: "/fixture-state", projectID,
+    nativeMaestro: false, nativeUpstream: context.agent === agent,
+    ask: (action, resources) => grant.enabled && (action === describe || action === execute) &&
+      resources.length === 1 && ["plan-handoff", "plan-proof-map"].includes(resources[0])
+      ? Effect.void : Effect.fail(new Tool.Failure({ message: "Outside planning fixture scope" })),
+    authorize: () => Effect.die("Unexpected effect in pure planning operation"),
+    outputBudget: () => Effect.succeed({ maxLines: 1000, maxBytes: 32768 }),
+    afterExecute: (name) => Effect.sync(() => { completed.push(name) }),
+  }))
+  const definitions = [Tool.definition(describe, tools[describe]), Tool.definition(execute, tools[execute])]
+  const planning = (id: string): Turn => {
+    const current = turn((call) => {
+      calls.push(call.id)
+      if (call.name !== describe && call.name !== execute) return Effect.die("Tool was not offered")
+      return Tool.settle(tools[call.name], { type: "tool-call", ...call }, {
+        sessionID: SessionSchema.ID.make(id), agent,
+        assistantMessageID: SessionMessage.ID.make("msg_planning"), toolCallID: call.id,
+      }).pipe(Effect.match({
+        onFailure: (error): Settlement => ({ result: { type: "error", value: error.message } }),
+        onSuccess: (output): Settlement => ({ result: ToolOutput.toResultValue(output), output }),
+      }))
+    }, definitions, id)
+    return { ...current, session: { ...current.session, projectID } }
+  }
+
+  const demand = {
+    target: "task", coverage: "complete", baselineSha: "a".repeat(40),
+    goal: "Preserve exports.", exclusions: "No API changes.", reads: ["labels.mjs"], writes: ["export.mjs"],
+    items: [{ id: "AC-1", source: "spec:1", instruction: "Preserve café labels.", test: "node labels.mjs" }],
+    slices: [{
+      id: "labels", title: "Normalize labels", reads: ["labels.mjs"], writes: ["export.mjs"], covers: ["AC-1"],
+      inputs: [], output: { id: "rows", description: "Normalized records" }, stop: "Report divergent labels.",
+    }],
+  }
+  const envelope = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Struct({
+    content: Schema.Array(Schema.Struct({ type: Schema.Literal("text"), text: Schema.String })),
+  })))
+  const proposal = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Struct({
+    scope: Schema.Literal("proposal-only"), target: Schema.Literal("task"),
+    artifact: Schema.String, sha256: Schema.String, identity: Schema.Literal("unknown"),
+    links: Schema.Array(Schema.Struct({ item: Schema.String, instruction: Schema.String })),
+  })))
+  const digest = (body: string) => createHash("sha256").update(body, "utf8").digest("hex")
+  await run(Effect.gen(function* () {
+    const options = { governed: ExecutionHost.governedPlaybookGate() }
+    const active = planning("ses_planning")
+    const owner = yield* GeminiMcp.open(active, options)
+    const { client } = yield* connect(owner.descriptor)
+    const invoke = (name: string, args: Record<string, unknown>, refused = false) => Effect.promise(async () => {
+      const result = await client.callTool({ name, arguments: args })
+      expect(result.isError === true).toBe(refused)
+      return text(result)
+    })
+    yield* owner.activate
+    expect((yield* Effect.promise(() => client.listTools())).tools.map((item) => item.name)).toEqual([describe, execute])
+    const compose = { name: "plan-handoff", arguments: demand }
+    expect(yield* invoke(execute, compose, true)).toContain("Describe this Arsenal capability")
+    expect(yield* invoke(describe, { name: "plan-wind-tunnel" }, true)).toContain("Outside planning fixture scope")
+    const descriptor = Schema.decodeUnknownSync(Schema.UnknownFromJsonString)
+    expect(descriptor(yield* invoke(describe, { name: compose.name }))).toMatchObject({ name: compose.name, effects: [] })
+    const packet = proposal(envelope(yield* invoke(execute, compose)).content[0].text)
+    expect(packet.artifact).toContain("[AC-1] Preserve café labels.")
+    expect(packet.links).toEqual([{ item: "AC-1", instruction: "[AC-1] Preserve café labels." }])
+    expect(packet.sha256).toBe(digest(packet.artifact))
+    expect(Buffer.byteLength(packet.artifact)).toBeGreaterThan(packet.artifact.length)
+
+    const proof = (artifact: string) => ({
+      name: "plan-proof-map", arguments: {
+        artifact, target: packet.target, coverage: demand.coverage, links: packet.links, expectedSha256: packet.sha256,
+        items: demand.items.map(({ id, test }) => ({ id, test })),
+      },
+    })
+    expect(yield* invoke(execute, proof(packet.artifact), true)).toContain("Describe this Arsenal capability")
+    expect(descriptor(yield* invoke(describe, { name: "plan-proof-map" }))).toMatchObject({ name: "plan-proof-map", effects: [] })
+    const inspect = (artifact: string) => invoke(execute, proof(artifact)).pipe(
+      Effect.map((body) => descriptor(envelope(body).content[0].text)),
+    )
+    expect(yield* inspect(packet.artifact)).toEqual({
+      scope: "declaration-only", target: "task", coverage: "complete", sha256: packet.sha256, identity: "matched",
+      rows: [{ id: "AC-1", instruction: "quoted", oracle: "quoted" }],
+    })
+    const changed = packet.artifact.replace("café", "cafe")
+    expect(yield* inspect(changed)).toEqual({
+      scope: "declaration-only", target: "task", coverage: "complete", sha256: digest(changed), identity: "stale",
+      rows: [{ id: "AC-1", instruction: "absent", oracle: "unassociated" }],
+    })
+    // An existing describe receipt cannot replace a current permission.
+    grant.enabled = false
+    expect(yield* invoke(execute, proof(packet.artifact), true)).toContain("Outside planning fixture scope")
+    grant.enabled = true
+    yield* owner.receipt
+
+    const other = yield* GeminiMcp.open(planning("ses_other_planning"), options)
+    const second = yield* connect(other.descriptor)
+    yield* other.activate
+    const request = { name: execute, arguments: proof(packet.artifact) }
+    const rejected = yield* Effect.promise(() => second.client.callTool(request))
+    expect(rejected.isError).toBe(true)
+    expect(text(rejected)).toContain("Describe this Arsenal capability")
+    yield* other.receipt
+
+    const terminal = yield* GeminiMcp.open({ ...active, terminal: true }, options)
+    const third = yield* connect(terminal.descriptor)
+    yield* terminal.activate
+    expect((yield* Effect.promise(() => third.client.listTools())).tools).toEqual([])
+    expect((yield* Effect.promise(() => third.client.callTool(request))).isError).toBe(true)
+    yield* terminal.receipt
+    expect(calls).toHaveLength(10)
+    expect(new Set(calls).size).toBe(10)
+    expect(completed).toEqual(["plan-handoff", "plan-proof-map", "plan-proof-map"])
   }))
 })
 

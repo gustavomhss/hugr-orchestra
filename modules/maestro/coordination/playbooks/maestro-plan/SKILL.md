@@ -16,6 +16,8 @@ Pin the baseline (`git rev-parse HEAD`, `git status --short`) and run the checks
 Hand `archie` what you observed: the owner's request verbatim, settled decisions, constraints, baseline and check
 results, ownership facts and exact permitted paths. A missing runner or oracle is UNKNOWN, not a pass.
 
+If the owner asks what breaks when a dependency, condition or slice changes, send the before-state and bounded counterfactual to `archie`. Ask for one concrete dependency witness, what remains outside the declared impact, what cannot be established, and the next decision. A partial scenario must not certify unaffected work, mutate a bound workflow, or authorize actions.
+
 ## Cold coverage review
 
 For substantial work, give an independent reviewer only the verbatim demand and `archie`'s acceptance items, never

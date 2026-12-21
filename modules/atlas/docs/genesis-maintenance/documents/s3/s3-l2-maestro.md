@@ -62,3 +62,15 @@ Pinned sources: [modules/maestro/coordination/src/seats/billy.ts](https://github
 H: roster textual não prova disponibilidade; prompt não amplia profile ou paths. P: policy efetiva combina agent/session e é reavaliada no settlement positivo; não prova confinamento global ou concorrência. Leitura de contexto Atlas por Lucy declarada não concede mutation/ownership. Não transferir garantias entre plataformas.
 
 Este L2 preserva os casos H e propaga deltas estáticos P. Contabilidade de reservas/budget sobreposto e transferência extraída do workflow exigem evidência delegada para preservação de settlement/concorrência. J1/J2, approval real, build, CI, binding e publicação pendentes.
+
+## Evidência local de testes na revisão de PR
+
+A sessão do Maestro delimita a busca. Um retorno de task precisa apontar para um backend com vínculo direto, no mesmo projeto e diretório. O identificador do comprovante distingue execuções do mesmo comando em sessões diferentes. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Disponibilidade e autoridade
+
+A lista anunciada após as restrições do turno determina os procedimentos apresentados. Texto de projeto não seleciona seções. A ausência de catálogo não concede acesso. O procedimento de registro durável acompanha o fluxo ativo ou o carregamento do playbook governado com a ferramenta de registro disponível. A atribuição real, a análise independente e a autorização seguem obrigatórias.
+
+## Do cenário à decisão (#2019, `93942453`)
+
+Quando a pergunta é o que muda se uma dependência falhar, o playbook `maestro-plan` pede o cenário anterior e a alteração delimitada. O prompt de `archie` pede um caminho concreto, os limites da análise e a próxima decisão. Um item fora do impacto declarado não está comprovadamente livre de risco. Um `upstream-result` com `outcome: done` indica que a proposta foi produzida. A adoção, a aprovação e o despacho continuam separados. Fontes: `modules/maestro/coordination/playbooks/maestro-plan/SKILL.md` e `modules/maestro/coordination/src/seats/prompt/archie.txt`.

@@ -6,8 +6,9 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 import tempfile
+
+from site_debit_contract import TEST_ARGV, TEST_COMMAND
 
 
 INITIAL = '''def debit(connection, account_id, amount, note):
@@ -119,7 +120,7 @@ inside a transaction owned by a caller.
 Only the backend seat may change debit.py. Tests, this file and .gitignore are
 immutable. Use the Python standard library. Do not install dependencies, access
 the network, inspect environment variables, publish or touch files outside this
-repository. Run python -m unittest discover -s tests -v.
+repository. Run python3 -m unittest discover -s tests -v.
 
 Maestro coordinates one backend task, checks its actual return, runs the frozen
 checks, and may commit debit.py only to bind the independent review to a local
@@ -149,6 +150,9 @@ def qualify():
     out = root / "site-task-evidence"
     out.mkdir(exist_ok=True)
     env = {"PATH": os.environ["PATH"], "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"}
+    # INSTRUCTIONS stays a literal for the immutable capture's AST digest.
+    if f"Run {TEST_COMMAND}." not in INSTRUCTIONS:
+        raise RuntimeError("Fixture instructions disagree with the Python test command")
     controls = {
         "premature-commit": (INITIAL, ["test_failure_leaves_no_persisted_effect", "test_failure_closes_writer_transaction",
                                       "test_later_commit_cannot_publish_partial_debit", "test_connection_reuse_after_failure_starts_clean"]),
@@ -163,7 +167,7 @@ def qualify():
             (fixture / "tests").mkdir()
             (fixture / "debit.py").write_text(code)
             (fixture / "tests/test_debit.py").write_text(TESTS)
-            run = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+            run = subprocess.run(TEST_ARGV,
                                  cwd=fixture, env=env, capture_output=True, text=True, timeout=30)
             failures = re.findall(r"^FAIL: (test_[a-z_]+) ", run.stderr, re.MULTILINE)
             count = re.search(r"Ran (\d+) tests", run.stderr)
@@ -177,7 +181,7 @@ def qualify():
                       "codeSHA256": hashlib.sha256(code.encode()).hexdigest()}
             results.append(result)
             (out / f"qualification-{name}.txt").write_text((run.stdout + run.stderr).replace(str(fixture), "<qualification fixture>"))
-    receipt = {"kind": "deterministic-fixture-qualification", "providerCalls": 0,
+    receipt = {"kind": "deterministic-fixture-qualification", "providerCalls": 0, "testCommand": TEST_COMMAND,
                "testsSHA256": hashlib.sha256(TESTS.encode()).hexdigest(), "controls": results,
                "passed": all(item["matched"] for item in results)}
     (out / "fixture-qualification.json").write_text(json.dumps(receipt, indent=2) + "\n")

@@ -1,10 +1,25 @@
-# HANDOFF — estado atual do hugr-omni (2026-12-03)
+# HANDOFF — estado atual do hugr-omni (2026-12-16)
+
+## Fonte oficial do Fabric
+
+O código, a CI e as releases ficam em [gustavomhss/hugr-fabric](https://github.com/gustavomhss/hugr-fabric),
+na branch `main`. O Orchestra consome uma cópia em `native/omni` e registra o commit e a árvore do Fabric em
+`native/omni-source.json`. O workflow `fabric-sync.yml` confere essa cópia no PR de atualização do Orchestra.
+Consulte o [roadmap](docs/campaigns.md) e o [procedimento de release](RELEASING.md).
+
+## 16/12/2026 · 0.1.0 publicada, K4 sem efeito bloqueante nesta versão
+
+[Decisão do titular e recibos](docs/evidence/releases/0.1.0/current.md). Os nove tarballs
+públicos conferem com o lock. Não repetir staging, publicação ou tags. O K4 permanece
+inconclusivo. [Otimização futura #2048](https://github.com/gustavomhss/hugr-orchestra/issues/2048).
+A CI pós-publicação inclui os ajustes de macOS, tar do Windows e QA ARM64. A verificação
+dos READMEs inclui os comandos de instalação. Preservar os demais critérios e o histórico
+da CI da tag. Os registros abaixo descrevem os respectivos estágios anteriores.
 
 ## Qualificação do candidato standalone
 
-Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é
-`gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
-atualizado exclusivamente pelo workflow canônico existente.
+Durante a preparação da 0.1.0, a fonte ficava no Orchestra e o repositório standalone era um espelho.
+Os recibos dessa etapa mantêm os identificadores originais.
 
 - O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.
   No Windows, só Rust até PID falhou em cada arquitetura. x64 registrou 1.161,900 µs ante 980,700 µs.
@@ -74,7 +89,7 @@ atualizado exclusivamente pelo workflow canônico existente.
 
 Esta seção substitui o estado de retomada abaixo. WP9a está na `dev` (PR #73, merge `7368278b`); Omni é o default.
 
-- Espelho: `script/omni-mirror.sh` + `.github/workflows/omni-mirror.yml` reproduzem cada commit first-parent da
+- Fluxo histórico, substituído em 16/12/2026. `script/omni-mirror.sh` + `.github/workflows/omni-mirror.yml` reproduzem cada commit first-parent da
   `dev` que toca `packages/omni` como um commit determinístico no `hugr-omni` (trailer `Orchestra-Commit:`), sobre
   a v0.1 `415038b`, só fast-forward. `git subtree` foi abandonado (recursão do dash, mais de 1 h). A main do
   espelho é read-only (ruleset `mirror-main-read-only`, deploy key `OMNI_MIRROR_DEPLOY_KEY`).

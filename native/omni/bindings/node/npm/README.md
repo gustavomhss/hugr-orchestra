@@ -14,9 +14,9 @@ Keep both manifests coherent when changing metadata or the version. Payload path
 Create public tarballs with `pack.mjs` as below. A raw `npm pack` from `bindings/node` produces a private source
 archive, not the public distribution; it still requires the owned Cargo artifacts or explicit native paths.
 
-`0.1.0` is the current **candidate version**. Each row below requires its own native GitHub Actions evidence. Follow
-[RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate, and the
-[release qualification report](../../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
+[0.1.0 was published](../../../docs/evidence/releases/0.1.0/current.md) on 2026-12-04. Preserve those
+archives and hashes. For a new version follow [RELEASING.md](../../../RELEASING.md) and collect native
+GitHub Actions evidence for each row below.
 
 | id | built with | `.node` from | supervisor and service from |
 |---|---|---|---|
@@ -40,10 +40,10 @@ glibc addon needs `libc.so.6` and no musl. Deno has no musl build, so musl is pr
 node scripts/build-artifacts.mjs linux-x64-gnu    # native host/CPU for this id; --out <dir> (default dist/omni)
 ```
 
-`scripts/build-artifacts.mjs` is the shared build for the mirror's `release.yml` (then `pack.mjs` and
+`scripts/build-artifacts.mjs` is the shared build for Fabric's `release.yml` (then `pack.mjs` and
 `verify.mjs`, below) and Orchestra's `omni-artifacts.yml`, which uploads each platform's files as the artifact
 `omni-<id>` and, with its `pack` input, also packs and proves like `release.yml` (artifact `npm-<id>`). The candidate
-lane at Orchestra `.github/workflows/omni-release-linux.yml` reuses the same build/pack/verify path
+lane at Fabric `.github/workflows/qualification.yml` reuses the same build/pack/verify path
 for the authorized Linux targets. Per id the builder runs
 the build of the table's column with its check: zig with the glibc 2.17 floor read by `objdump -T`; Alpine with the
 addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in any shipped import table.
@@ -67,7 +67,7 @@ source identity and file hashes, plus signature evidence in `checks.vendorConpty
 use that stage for the same checkout. Pack into `dist/npm` to keep the stage available throughout verification.
 Windows K9 checks the installed payload against the stage and runs the original quickstart.
 
-Run these commands from the Omni root, `native/omni` in Orchestra. Prepare the canonical main tarball once from the
+Run these commands from the Fabric repository root. Prepare the canonical main tarball once from the
 same checkout on POSIX and make it available as `hugr-omni-0.1.0.tgz` in `RUNNER_TEMP` on each Windows runner.
 
 ```sh
@@ -175,7 +175,7 @@ service or qualify managed sessions; those have separate acceptance paths below.
 
 ## Installed service acceptance (Linux only)
 
-Orchestra's `omni-service.yml` runs two Ubuntu 24.04 jobs: the native fast gate and the installed Linux x64 consumer.
+Fabric's `service.yml` runs two Ubuntu 24.04 jobs: the native fast gate and the installed Linux x64 consumer.
 The consumer job builds the three binaries, rejects wrong CPU/empty mutations, packs npm tarballs, then runs K9
 with `HUGR_SERVICE_PROOF=1`. This additionally calls `scripts/service-ci.mjs` in GitHub Actions.
 

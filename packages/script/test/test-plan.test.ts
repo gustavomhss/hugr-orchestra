@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
-import { appBrowserAnchors, balance, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
+import { appBrowserAnchors, balance, browserControls, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
 
 const registry: { modules: { kind: string; scope: string; name: string }[] } = JSON.parse(
   readFileSync(new URL("../../../script/module-registry.json", import.meta.url), "utf8"),
@@ -35,7 +35,7 @@ describe("test shard planner", () => {
           const included = filters.filter((filter) => !filter.startsWith("!"))
           return (included.length === 0 || included.includes(name)) && !filters.includes(`!${name}`)
         }).map((lane) => lane.part)
-        expect(selected).toHaveLength(name === "@orchestra/desktop" || name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
+        expect(selected).toHaveLength(name === "@orchestra/app" && platform === "windows" ? 5 : name === "@orchestra/desktop" || name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
         if (name === "@orchestra/script")
           expect(selected).toEqual([platform === "linux" ? "packages-libs" : `windows-${name.slice("@orchestra/".length)}`])
         if (name === "@orchestra/maestro")
@@ -155,21 +155,28 @@ describe("test shard planner", () => {
     expect(files).not.toContain("test-browser/desktop-zoom.test.ts")
     expect(files).not.toContain("test-browser/prompt-attachments.test.ts")
     const bins = plannedBins(timings, "packages/app-shell", "windows")
-    expect(packageShards(timings, "packages/app-shell", "windows")).toBe(3)
+    expect(packageShards(timings, "packages/app-shell", "windows")).toBe(4)
     expect(packageShards(timings, "packages/app-shell", "linux")).toBe(3)
     const linuxBins = plannedBins(timings, "packages/app-shell", "linux")
     expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(linuxBins.flatMap((bin) => bin.names)).size).toBe(files.length)
     for (const [index, bin] of linuxBins.entries()) expect(bin.names).toContain(appBrowserAnchors[index]!)
-    expect(bins).toHaveLength(3)
+    expect(linuxBins).toEqual(balance(weigh("packages/app-shell", timings.files["packages/app-shell:linux"] ?? timings.files["packages/app-shell:linux-estimate"] ?? {}, 0, 1), 3, appBrowserAnchors))
+    const fallback = timings.files["packages/app-shell:linux-estimate"]!
+    const refreshed = { ...timings, files: { ...timings.files, "packages/app-shell:linux": { ...fallback, "test-browser/lean-types.test.ts": 1000 } } }
+    expect(plannedBins(refreshed, "packages/app-shell", "linux")).not.toEqual(linuxBins)
+    expect(plannedBins(refreshed, "packages/app-shell", "windows")).toEqual(bins)
+    expect(bins).toHaveLength(4)
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
     expect(bins.flatMap((bin) => bin.names).filter((file) => file === "test-browser/model-execution-consumer.test.tsx")).toHaveLength(1)
     expect(plannedBins(timings, "packages/app-shell", "windows")).toEqual(bins)
     expect(appBrowserAnchors).toEqual(["test-browser/lean-chapter-route.test.ts", "test-browser/lean-native-product.test.ts", "test-browser/prompt-retry.test.ts"])
+    const controls = browserControls("windows")
+    expect(controls).toEqual([...appBrowserAnchors, "test-browser/model-execution-consumer.test.tsx"])
     for (const [index, bin] of bins.entries()) {
-      expect(bin.names.filter((file) => appBrowserAnchors.includes(file))).toEqual([appBrowserAnchors[index]!])
-      expect(readFileSync(new URL(`../../../packages/app-shell/${appBrowserAnchors[index]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
+      expect(bin.names.filter((file) => controls.includes(file))).toEqual([controls[index]!])
+      expect(readFileSync(new URL(`../../../packages/app-shell/${controls[index]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
     }
     const evidence = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")).provenance["packages/app-shell"]
     expect(evidence.observedFiles).toBe(99)
@@ -182,8 +189,9 @@ describe("test shard planner", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; appMode?: string; appBrowserShard?: string; turbo?: boolean; budget?: number }[]
     const app = lanes.filter((lane) => lane.appMode)
     expect(app.map((lane) => [lane.part, lane.appMode, lane.appBrowserShard])).toEqual([
-      ["windows-app-unit", "unit", undefined], ["windows-app-browser-1", "browser", "1/3"],
-      ["windows-app-browser-2", "browser", "2/3"], ["windows-app-browser-3", "browser", "3/3"],
+      ["windows-app-unit", "unit", undefined], ["windows-app-browser-1", "browser", "1/4"],
+      ["windows-app-browser-2", "browser", "2/4"], ["windows-app-browser-3", "browser", "3/4"],
+      ["windows-app-browser-4", "browser", "4/4"],
     ])
     expect(app.every((lane) => lane.turbo && lane.filters === "--filter=@orchestra/app" && lane.budget === undefined)).toBe(true)
     const pkg = JSON.parse(readFileSync(new URL("../../../packages/app-shell/package.json", import.meta.url), "utf8"))
@@ -219,8 +227,8 @@ describe("test shard planner", () => {
   test("Windows CLI, Server and clients have disjoint owners without changing package wrappers", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; turbo?: boolean; budget?: number }[]
     const maestroWindows = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "windows")
-    // Seventeen lanes besides Maestro. Maestro's own count follows the measured complement.
-    expect(lanes).toHaveLength(17 + maestroWindows)
+    // Four browser shards, fourteen other fixed lanes, and the measured Maestro complement.
+    expect(lanes).toHaveLength(14 + 4 + maestroWindows)
     const expected = [
       { name: "windows", host: "fixture-host", part: "windows-cli", label: "cli", turbo: true, filters: "--filter=@orchestra/cli" },
       { name: "windows", host: "fixture-host", part: "windows-server", label: "server", turbo: true, filters: "--filter=@orchestra/server" },

@@ -2,7 +2,7 @@ export * as SessionMessage from "./session-message"
 
 import { Schema } from "effect"
 import { optional } from "./schema"
-import { ProviderMetadata, ToolContent } from "./llm"
+import { ProviderMetadata, TokenComponent, ToolContent } from "./llm"
 import { Model } from "./model"
 import { FileAttachment, Prompt } from "./prompt"
 import { DateTimeUtcFromMillis, RelativePath, statics } from "./schema"
@@ -185,6 +185,7 @@ export const Assistant = Schema.Struct({
   cost: Schema.Finite.pipe(optional),
   costSource: CostSource.pipe(optional),
   usageKnown: Schema.Boolean.pipe(optional),
+  attribution: Schema.Array(TokenComponent).pipe(optional),
   tokens: Schema.Struct({
     input: Schema.Finite,
     output: Schema.Finite,

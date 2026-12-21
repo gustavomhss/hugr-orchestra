@@ -32,6 +32,8 @@ Entradas não lidas individualmente têm **classificação por família** e font
 
 H aplica profile/visibilidade de seats; P amplia review de Lucy com descriptor próprio, leitura de código compartilhada e grants específicos. Lucy possui quatro raízes declaradas e review-result; scopes de filhos são descritos na spec, não provados em execução. Charter orienta, não substitui gate/runner. [E02; S3-R-032/083/095/099/117/246]
 
+**Entrada de revisão rápida de PR.** O teste de integração da Lucy usa o perfil de PR e o registro real de escopo da sessão. Ele verifica que uma solicitação de fontes continua na mesma sessão, respeita o limite da etapa e preserva o conteúdo da revisão. As respostas simuladas cobrem alterações de texto, de rota e de evidência já citada, além de campos vazios representados de forma incorreta. [C:modules/maestro/coordination/test/lucy-entry-citations.test.ts]
+
 ## 3. Árvores de skills, geração e instalação
 
 Specialists são assets; P resolve todos os roots em `modules/specialists/<id>/skills`, team compartilhado. H backend sete próprias+team-stack; P Archie acrescenta hook; Jimmy duas raízes, Lucy declara review/lens/audit/team-stack. Team-stack acrescenta navegação SQL/compiladas, não grants. [E02–E03; S3-R-077/088/095/099/237]
@@ -150,3 +152,15 @@ Candidato L1 preparado; sem binding, publicação, ativação ou consumo real.
 ## Preparação da revisão no exercício de débito
 
 Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458243905), a revisão começou sem o Gitleaks no cache isolado. A partir do [PR #2031](https://github.com/gustavomhss/hugr-orchestra/pull/2031), o host do exercício prepara a versão 8.30.1 pelo catálogo do toolkit e verifica a disponibilidade em um segundo processo antes de chamar o modelo. A Lucy consulta o cache em modo de leitura. A preparação do executável é independente do resultado da verificação durante a revisão.
+
+## Assinatura do ChatGPT
+
+O login no navegador registra o Orchestra por instalação e exige permissão de uso do plano. A conexão antiga precisa de novo consentimento. O Maestro continua responsável pela execução e o Relay conserva os critérios de avanço.
+
+## Evidência local de testes na revisão de PR
+
+O Core localiza chamadas locais concluídas pelo runtime. A coordenação cruza os identificadores de sessão, mensagem e chamada com o resultado estruturado. Só entram comandos de teste reconhecidos, individuais e em primeiro plano na raiz do projeto. A Lucy recebe executor, ferramenta de teste, árvore, resultado e, quando reconhecida, a contagem. Argumentos, saída bruta e conversa ficam fora do resumo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Skills de planejamento do Archie (#2019, `93942453`)
+
+A árvore em `modules/specialists/archie/skills/` mantém quatro raízes e passa de 11 para 22 arquivos `SKILL.md`. Dos 22, 17 estão em `archie-plan`. Os novos nós orientam, entre outras decisões, quando comparar alternativas, rever uma dependência ou ligar um critério de aceite ao trabalho proposto. A contagem é de arquivos, não de permissões ou ferramentas. `modules/specialists/archie/README.md` distingue a leitura no código-fonte do empacotamento por caminho e bytes exatos. A presença do arquivo não prova o carregamento no turno.
