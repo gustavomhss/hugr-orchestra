@@ -19,6 +19,8 @@
   --atw-context-height: 54px;
   --atw-context-padding: 8px;
   --atw-context-gap: 14px;
+  --atw-target-max: 360px;
+  --atw-target-popup: 440px;
   --atw-nav-compact-height: 44px;
   --atw-nav-menu-limit: 60dvh;
   --atw-reader-min: 360px;
@@ -289,6 +291,28 @@
   color: var(--mx-dim);
   font: var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
 }
+.atw-target {
+  min-inline-size: 0;
+  margin-inline-start: auto;
+}
+.atw-target > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--atw-context-padding);
+  min-block-size: calc(var(--atw-context-height) - 2 * var(--atw-context-padding));
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  padding-inline: var(--atw-context-padding);
+  transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+.atw-target > summary:hover,
+.atw-target[open] > summary { background: var(--mx-soft); }
+.atw-target > summary:active { background: var(--orchestra-overlay-pressed); }
+.atw-target > summary::-webkit-details-marker { display: none; }
+.atw-target > summary > span,
 .atw-revision > span {
   flex: none;
   color: var(--mx-dim);
@@ -297,6 +321,16 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
+.atw-target > summary > strong {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: var(--atw-target-max);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+}
 .atw-revision {
   display: flex;
   flex: none;
@@ -304,6 +338,18 @@
   align-items: baseline;
   gap: var(--atw-context-padding);
 }
+.atw-target .atw-target-details {
+  inset-inline-start: auto;
+  inset-inline-end: var(--atw-gutter);
+  inline-size: min(var(--atw-target-popup), calc(100% - 2 * var(--atw-gutter)));
+}
+.atw-context-details .atw-context-explanation {
+  overflow-wrap: anywhere;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  font-weight: 400;
+}
+.atw-target[open] > summary > .wf-ic { transform: rotate(90deg); }
 .atw-investigation-bar > .mx-btn {
   flex: none;
   min-block-size: 36px;
@@ -314,6 +360,117 @@
   font-weight: 500;
   line-height: 1.5;
   box-shadow: none;
+}
+.atw-prepare-copy {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1px;
+  text-align: start;
+}
+.atw-prepare-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.atw-prepare-copy > small {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: inherit;
+  font-size: var(--orchestra-font-size-sm);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.atw-context-compact {
+  display: none;
+}
+.atw-context-compact > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-block: 2px;
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-strong);
+  cursor: pointer;
+  list-style: none;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.atw-context-compact > summary::-webkit-details-marker {
+  display: none;
+}
+.atw-context-labels {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+.atw-context-labels > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 var(--orchestra-font-size-lg) / 1.45 var(--mx-sans);
+  font-family: var(--mx-emphasis);
+}
+.atw-context-target-label {
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-xs) / 1.45 var(--mx-sans);
+  overflow-wrap: anywhere;
+}
+.atw-context-compact > summary > .wf-ic {
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--mx-dim);
+  flex: none;
+}
+.atw-context-compact[open] > summary > .wf-ic {
+  transform: rotate(90deg);
+}
+.atw-context-details {
+  position: absolute;
+  grid-template-columns: minmax(0, 1fr);
+  z-index: 15;
+  inset-block-start: calc(100% - 1px);
+  inset-inline: 12px;
+  display: grid;
+  gap: 16px;
+  max-block-size: clamp(120px, calc(100dvh - 240px), 420px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--atw-line-strong);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atw-context-details > div {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.atw-context-details:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -3px;
+}
+.atw-context-details dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+}
+.atw-context-details dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+.atw-context-details code {
+  font: 400 var(--orchestra-font-size-sm) / 1.7 var(--mx-mono);
 }
 .atw-workspace .atv-preparation {
   display: none;
@@ -1109,6 +1266,9 @@
     gap: 16px;
     padding-inline: 22px;
   }
+  .atw-target > summary > strong {
+    max-inline-size: 230px;
+  }
   .atw-project strong {
     max-inline-size: 180px;
   }
@@ -1141,6 +1301,14 @@
   .atw-project strong {
     max-inline-size: 240px;
   }
+  .atw-target {
+    order: 1;
+    inline-size: 100%;
+    margin-inline-start: 0;
+  }
+  .atw-target > summary > strong {
+    max-inline-size: none;
+  }
   .atw-panel,
   .atw-inspector {
     inset-block-start: 106px;
@@ -1172,6 +1340,29 @@
     gap: 8px 12px;
     min-block-size: 60px;
     padding: 8px 16px;
+  }
+  .atw-investigation-bar > .atw-project,
+  .atw-investigation-bar > .atw-target {
+    display: none;
+  }
+  .atw-context-compact {
+    display: block;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary {
+    min-block-size: 40px;
+    padding-inline: 11px;
+    border: 1px solid var(--mx-rim);
+    background: var(--mx-soft);
+    color: var(--mx-strong);
+  }
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary:hover:not(:disabled) {
+    border-color: var(--mx-blue);
+    background: var(--mx-enabled);
+  }
+  .atw-prepare > .wf-ic {
+    color: var(--mx-blue);
   }
   .atw-page-heading h1 {
     font-size: var(--orchestra-font-size-3xl);
@@ -1250,7 +1441,9 @@
   .atw-panel-body .mx-btn,
   .atw-navigation .atw-nav-link,
   .atw-nav-help > summary,
-  .atw-investigation-bar > .mx-btn {
+  .atw-target > summary,
+  .atw-investigation-bar > .mx-btn,
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary {
     min-block-size: var(--atw-control-height);
   }
 }

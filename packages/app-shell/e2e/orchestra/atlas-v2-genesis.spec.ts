@@ -90,7 +90,7 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)).toBeEnabled()
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
 
-    await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
+    await atlas.locator('[data-atlas-perspective="knowledge"]').click()
     const librarySearch = atlas.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
     await expect(librarySearch).toBeVisible()
     await expect(atlas.getByRole("heading", { name: "Biblioteca Genesis", exact: true })).toBeVisible()
@@ -507,7 +507,8 @@ for (const projectionStatus of [503, 501]) {
         await expect(content.getByRole("alert")).toBeVisible()
         await expect(atlas.getByRole("button", { name: "Tentar de novo", exact: true })).toBeEnabled()
       }
-      await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
+      await navigation.getByRole("link", { name: "Explorar", exact: true }).click()
+      await atlas.locator('[data-atlas-perspective="knowledge"]').click()
       await expect(search).toBeEnabled()
       await expect(content.getByRole("alert")).toHaveCount(0)
 

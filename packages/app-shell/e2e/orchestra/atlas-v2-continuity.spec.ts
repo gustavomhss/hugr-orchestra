@@ -337,13 +337,14 @@ test("Atlas expands a scoped search explicitly and restores its origin @producti
   })
 })
 
-test("Atlas palette and legacy links have canonical Map, List and Library destinations @production-channel", async ({ page }, testInfo) => {
+test("Atlas palette and legacy links reach canonical Map and List destinations and the Explore Library perspective @production-channel", async ({ page }, testInfo) => {
   await withAtlas(page, testInfo, async (h) => {
     await h.go("explore", { surface: "knowledge", corpus: "genesis", mapMode: "list" })
+    // The palette lists the canonical Explore presentations; the library is a perspective,
+    // not a destination, so it is reached through the Explore tab below.
     for (const destination of [
       { label: "Explorar · mapa", surface: "map", mode: "map" },
       { label: "Explorar · lista", surface: "map", mode: "list" },
-      { label: "Biblioteca", surface: "knowledge", mode: undefined },
       { label: "Explorar · mapa", surface: "map", mode: "map" },
     ]) {
       await page.locator("main.atw-main").focus()
@@ -353,11 +354,12 @@ test("Atlas palette and legacy links have canonical Map, List and Library destin
       await palette.getByRole("option", { name: destination.label, exact: true }).click()
       await expect(h.workspace).toHaveAttribute("data-atlas-surface", destination.surface)
       h.identities({ surface: destination.surface, target: SYNTHETIC.scope })
-      if (destination.mode) {
-        await expect(h.surface("explorer")).toHaveAttribute("data-presentation", destination.mode)
-        h.identities({ mapMode: destination.mode, view: null, corpus: null })
-      } else await expect(page.locator('[data-atlas-reading="library"]')).toBeVisible()
+      await expect(h.surface("explorer")).toHaveAttribute("data-presentation", destination.mode)
+      h.identities({ mapMode: destination.mode, view: null, corpus: null })
     }
+    await page.locator('[data-atlas-perspective="knowledge"]').click()
+    await expect(h.workspace).toHaveAttribute("data-atlas-surface", "knowledge")
+    await expect(page.locator('[data-atlas-reading="library"]')).toBeVisible()
     for (const mode of ["list", "map"]) {
       await page.goto(atlasHref("explore", "", {
         experience: "1", surface: "knowledge", corpus: "genesis", view: mode,
