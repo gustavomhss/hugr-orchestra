@@ -288,7 +288,9 @@ test("Atlas keeps the executed query and edited form through semantic map naviga
     const inspector = h.surface("inspector")
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.consumer)
     await expect(inspector.getByRole("heading", { name: "atlas.ts", exact: true })).toBeFocused()
-    h.identities({ object: SYNTHETIC.consumer, target: SYNTHETIC.scope, execution, queryScope: "." })
+    // The rebuilt workspace keeps view-local query state in Consultas; only the investigation
+    // core (scope, selection, target) travels into the map.
+    h.identities({ object: SYNTHETIC.consumer, target: SYNTHETIC.scope, execution: null, queryScope: null })
     await h.surface("explorer").getByRole("button", { name: "Lista", exact: true }).click()
     await expect(h.surface("explorer")).toHaveAttribute("data-presentation", "list")
     await expect(h.workspace.locator(".atw-origin-return")).toBeVisible()
@@ -339,7 +341,9 @@ test("Atlas expands a scoped search explicitly and restores its origin @producti
 
 test("Atlas palette and legacy links reach canonical Map and List destinations and the Explore Library perspective @production-channel", async ({ page }, testInfo) => {
   await withAtlas(page, testInfo, async (h) => {
-    await h.go("explore", { surface: "knowledge", corpus: "genesis", mapMode: "list" })
+    // A bare library deep link opens the standalone reader; the palette journeys start from the
+    // Explore workspace so the perspective tab below is reachable.
+    await h.go("explore", { surface: "map", mapMode: "list" })
     // The palette lists the canonical Explore presentations; the library is a perspective,
     // not a destination, so it is reached through the Explore tab below.
     for (const destination of [

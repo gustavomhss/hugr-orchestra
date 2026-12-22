@@ -508,7 +508,14 @@ for (const projectionStatus of [503, 501]) {
         await expect(atlas.getByRole("button", { name: "Tentar de novo", exact: true })).toBeEnabled()
       }
       await navigation.getByRole("link", { name: "Explorar", exact: true }).click()
-      await atlas.locator('[data-atlas-perspective="knowledge"]').click()
+      // Explore's workspace needs a project projection, but the approved library is still a
+      // first-class deep link and opens independently of the failed projection. Switching the
+      // presentation to the library keeps the investigation core, including the recorded operation.
+      const libraryLink = new URL(page.url())
+      libraryLink.searchParams.set("surface", "knowledge")
+      libraryLink.searchParams.set("corpus", "genesis")
+      libraryLink.searchParams.delete("mapMode")
+      await page.goto(libraryLink.href)
       await expect(search).toBeEnabled()
       await expect(content.getByRole("alert")).toHaveCount(0)
 

@@ -333,7 +333,6 @@
 }
 .atw-revision {
   display: flex;
-  flex: none;
   min-inline-size: 0;
   align-items: baseline;
   gap: var(--atw-context-padding);
@@ -1314,9 +1313,6 @@
     inset-block-start: 106px;
     max-block-size: max(var(--atw-panel-min-height), calc(100dvh - 280px));
   }
-}
-@container atlas-workspace (max-width: 420px) {
-  .atw-revision > span { display: none; }
 }
 @container atlas-workspace (max-width: 700px) {
   .atw-layout.has-panel,
