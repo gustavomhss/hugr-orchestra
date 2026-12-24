@@ -7,6 +7,7 @@ import { Schema } from "effect"
 import { ConfigMaestro } from "@orchestra/schema/config-maestro"
 import { NonNegativeInt, PositiveInt, type DeepMutable } from "../../schema"
 import { ConfigExperimental } from "../experimental"
+import { ConfigContinuity } from "../continuity"
 import { ConfigReference } from "../reference"
 import { ConfigRelay } from "../relay"
 import { ConfigUpgradeAgent } from "./agent"
@@ -155,6 +156,9 @@ export const Info = Schema.Struct({
       }),
     }),
   ),
+  rivet: ConfigContinuity.Info.pipe(Schema.optional).annotate({
+    description: "Rivet context lifecycle settings in a legacy configuration file",
+  }),
   continuity: Schema.optional(
     Schema.Struct({
       enabled: Schema.optional(Schema.Boolean).annotate({

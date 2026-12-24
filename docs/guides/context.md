@@ -1,26 +1,30 @@
-# Context: continuity and Lean
+<a id="context-continuity-and-lean"></a>
 
-Long sessions are where agents degrade. This guide covers the two parts that keep them sharp: continuity, which summarizes early and folds old tool output into recallable stubs, and Lean, which shortens noisy tool output while keeping the original. Read this when sessions run long or tool output is large.
+# Context: Rivet and Lean
 
-## Context continuity
+Rivet manages what a running session carries into the model's next request: early summaries, masking, authorized recall, and optional decision context from already acquired evidence. Lean removes output noise without discarding the retained original. They are different stages of the same session, not competing context engines.
+
+<a id="context-continuity"></a>
+
+## Rivet
 
 Reverting a session retains system context that the session already received. Before removing later messages, Orchestra folds their durable context updates into the session baseline and keeps the source snapshot. The next turn can still reconcile subsequent source changes. Older reverted sessions receive the same repair when their next turn prepares context, even if a source is temporarily unavailable.
 
-Long sessions are where agents degrade: the window fills, old tool output crowds out the task, and a summary loses the detail that mattered. The core session has plain compaction. The continuity module, on by default, wraps it with the same summary prompt and checkpoint but changes when the summary is written, what happens to old tool output and what stays reachable.
+Long sessions are where agents degrade: the window fills, old tool output crowds out the task, and a summary loses the detail that mattered. The core session has plain compaction. Rivet's lifecycle, on by default, wraps it with the same summary prompt and checkpoint but changes when the summary is written, what old tool output is visible, and how permitted history remains reachable. Its optional final-wire stage is part of this same lifecycle, not a second engine.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/readme/continuity-dark.png">
-  <img src="../images/readme/continuity-light.png" alt="Context continuity on a bar showing how full the window is: after the step that crosses 40% a summary pass starts and the next turn waits for it; at 70% old tool results outside the last five steps become one-line stubs, while failed runs keep their first 20 lines; every message and tool call keeps a short alias such as u12, a40 or t87 that context_recall fetches back word for word.">
+  <img src="../images/readme/continuity-light.png" alt="Rivet lifecycle diagram: by default a summary begins at 40% of the window, old tool results may be masked at the 70% pressure limit, and permitted retained history is reachable by context_recall aliases or references. A separate optional final-request stage is off by default: shadow observes exact read-result visibility, while facts supplies only eligible recorded decision states.">
 </picture>
 
-| | Plain compaction (`continuity.enabled: false`) | Continuity (default) |
+| | Plain compaction (`rivet.enabled: false`) | Rivet lifecycle (default) |
 | --- | --- | --- |
-| When the summary is written | Only when the request no longer fits: window less the larger of the output reserve and a 20,000-token buffer, capped by the model's input limit | After the step that crosses 40% of the window (`continuity.trigger`, above 0 and below 0.7), in the background; the next turn waits for it |
-| Old tool output | Gone from the request after compaction | Masked into one-line stubs past the masking limit, recallable |
+| When the summary is written | Only when the request no longer fits: window less the larger of the output reserve and a 20,000-token buffer, capped by the model's input limit | After the step that crosses 40% of the window (`rivet.trigger`, above 0 and below 0.7), in the background; the next turn waits for it |
+| Old tool output | Gone from the request after compaction | Eligible older tool output becomes stubs at the pressure limit, with permitted retained recall |
 | What the model sees | One checkpoint: the summary plus the last ~8,000 tokens, tool results in that tail cut to 2,000 characters | Compacted history, recent steps whole, stubs for older tool output |
-| A detail the summary dropped | Lost | Recallable by alias or archive reference |
+| A detail the summary dropped | Absent from the current request; history may still be available | Recoverable from permitted retained history, by alias or archive reference |
 
-**The summary.** Same model, no tools, at most 4,096 tokens, five fixed headings: Objective, Important Details, Work State, Next Move, Relevant Files. A repeat compaction builds on the previous summary. Under continuity, a summary gone stale by the time it lands is dropped, and after three failures in a row the background pass stops.
+**The summary.** Same model, no tools, at most 4,096 tokens, five fixed headings: Objective, Important Details, Work State, Next Move, Relevant Files. A repeat compaction builds on the previous summary. Under Rivet, a summary gone stale by the time it lands is dropped, and after three failures in a row the background pass stops.
 
 **Masking.**
 
@@ -28,27 +32,62 @@ Long sessions are where agents degrade: the window fills, old tool output crowds
 - Tool results outside the last five assistant steps become a stub naming the call and an archive reference.
 - A failed call (error or non-zero exit) keeps its first 20 lines before the stub.
 - Still too big: everything except the latest message is masked.
-- Stored messages are never rewritten, but the decision is saved: masked once, masked in every later request.
+- Stored messages are never rewritten. Mask membership persists, but Rivet applies it only when recall is available and the request is eligible. The exact original may be visible again while a recorded mask remains; membership alone proves neither current projection nor an ability to recall.
 - Never masked: skill loads, todo lists, recalls, delegations, review requests, provider-run results. A seat that cannot call `context_recall` is not masked at all.
 
-**Aliases.** User messages, assistant text and tool calls get short aliases (`u12`, `a40`, `t87`), computed from the stored history, so they stay valid after any number of compactions.
+**Aliases.** User messages, assistant text and tool calls get short aliases (`u12`, `a40`, `t87`), computed from the retained stored history. Compaction itself does not invalidate these aliases; deletion, unavailable records or denied access can still prevent resolution.
 
 **Recall tools.**
 
 | Tool | What it does |
 | --- | --- |
-| `context_recall` | Reads by alias, archive reference, stored message id or text query, or searches and lists the archive. Pages of at most 8,000 characters, labelled as data. Search is lexical (phrase, title and proximity ranking), no embeddings. |
+| `context_recall` | Reads by alias, archive reference, stored message id or text query, or searches and lists the archive. Pages are bounded to at most 8,000 characters and by response bytes, labelled as historical data. Search is lexical (phrase, title and proximity ranking), no embeddings. Recall requires current authorization and available retained records; archive chunks may be scrubbed. |
 | `context_compact` | Asks for compaction before the next turn. |
 
-**Storage.** Masked tool results go to a content-addressed archive (SHA-256 chunks of at most 32 KiB, secrets scrubbed). Compacted messages need no copy; recall reads them from the stored history. Reference and mask events can be exported into the seat's Atlas folder (`.atlas/members/<seat>/context/<session>.jsonl`) with the bundle's record commit; chunk bodies go to `.atlas/blobs/` only in private repositories. If a source the summary depends on cannot be decoded or is missing, Orchestra builds a new baseline instead of guessing, at the cost of one prompt-cache miss.
+**Storage.** Masked tool results go to a content-addressed archive (SHA-256 chunks of at most 32 KiB, secrets scrubbed). Compacted messages need no copy; recall reads them from the stored history. Reference and mask events can be exported into the seat's Atlas folder (`.atlas/members/<seat>/context/<session>.jsonl`) with the bundle's record commit; chunk bodies go to `.atlas/blobs/` only in private repositories. If a source the summary depends on cannot be decoded or is missing, Orchestra builds a new baseline instead of guessing, which can change the visible request prefix. This is not a measured or billed cache result.
 
-### Optional final-wire observation and recorded facts
+<a id="optional-final-wire-observation-and-recorded-facts"></a>
 
-The existing Continuity strategy is the only engine for masks, archives, recall and background compaction. An optional host-side stage (Frontier) observes the request after both Continuity and the ordinary tool-history projection. It is disabled unless `ORCHESTRA_FRONTIER=shadow` or `ORCHESTRA_FRONTIER=facts` is explicitly set **and** the enabled Continuity capability is present. Plain/disabled Continuity and protected execution paths are unchanged.
+### Optional decision context
 
-Shadow mode checks exact native read-result residency using bounded process-local provenance for actual settled local whole-file UTF-8 reads. It changes neither the request nor the tools. An exact visible original is at the acquired revision, not proof that the mutable file remains unchanged or that the model read it. Only the already-loaded mask map can corroborate that a mask is known; that is not an exact projection or a recall guarantee. A checkpoint, alias, stub or equal source text does not prove original visibility.
+Rivet's existing lifecycle is the only engine for masks, archives, recall and background compaction. Its optional host-side stage observes the actual final normalized request, after the lifecycle and ordinary tool-history projection. It is off by default. The host may explicitly select `ORCHESTRA_RIVET_DECISION_CONTEXT=shadow` or `ORCHESTRA_RIVET_DECISION_CONTEXT=facts`; both require the enabled Rivet lifecycle capability. Plain compaction and protected execution paths are unchanged.
 
-Facts mode additionally permits a bounded host-authored part containing only closed recorded Maestro admission, proposed-plan and validation states for the actual same current direct input, under explicit configured allow and current read-only permission assessment (saved-only grants abstain), exact source/cut checks and no historical same-input seat, model or placement transition. These are recorded states, not current Git, a test result, an approval or an execution grant. If evidence is uncertain, the original result is already sufficiently visible, or the existing advisory/model-capacity headroom is insufficient, it abstains. The stage does not acquire evidence, call recall, launch new model requests, add a retrieval tool, write a transcript or introduce a second context engine. It does not establish model-quality, billing or cache savings.
+| Mode | What happens |
+| --- | --- |
+| `off` (default) | No extra observation or decision context. |
+| `shadow` | Observe exact native read-result residency; no request or tool changes. |
+| `facts` | Observe residency, and only when eligible supply bounded closed recorded decision context. |
+
+These modes apply in the host process, not through a project config or the general experimental switch. The former `ORCHESTRA_FRONTIER` is supported as a fallback only when the canonical switch is unset. If both are set, they must be exactly equal and valid, otherwise the mode remains off.
+
+Shadow mode checks exact native read-result residency using bounded process-local provenance for actual settled local whole-file UTF-8 reads. It changes neither the request nor the tools. An exact visible original is at the acquired revision, not proof that the mutable file remains unchanged or that the model read it. Only the already-loaded mask map can corroborate that a mask is known; that is not an exact projection or a recall guarantee. A checkpoint, alias, stub, provider-executed receipt or equal source text does not prove original visibility.
+
+Facts mode additionally permits a bounded host-authored part containing only closed recorded Maestro admission, proposed-plan and validation states for the actual same current direct input, under explicit configured allow and current read-only permission assessment (saved-only grants abstain), exact source/cut checks and no historical same-input seat, model or placement transition. These are recorded states, not current Git, a test result, an approval or an execution grant. If evidence is uncertain, the original result is already sufficiently visible, or the existing advisory/model-capacity headroom is insufficient, it abstains. The stage does not acquire evidence, call recall, launch new model requests, add a retrieval tool, write a transcript or introduce a second context engine. It does not establish model quality, actual provider token usage, billing or cache savings.
+
+### Configure Rivet
+
+The canonical project setting is:
+
+```json
+{
+  "rivet": {
+    "enabled": true,
+    "trigger": 0.4
+  }
+}
+```
+
+The lifecycle defaults to enabled at the 40% trigger. The trigger must be strictly above zero and below 0.7; an out-of-range trigger falls back to 0.4. The old `continuity` spelling remains an alias. The highest-priority document specifying either key supplies the whole lifecycle setting, with defaults filling omitted fields. If both appear in the same document, their normalized settings must agree; otherwise Rivet selects plain compaction (disabled, default trigger). Neither project setting enables the optional host decision context. The tool names `context_recall` and `context_compact`, stored history and archive formats are unchanged.
+
+### Rivet and the other parts of Orchestra
+
+- **CodeMode** orchestrates code-based tool execution; Rivet observes and manages the session context afterward, not tool authority or execution.
+- **Lean** is zero-loss noise reduction with original retrieval, not a semantic compressor or context summary.
+- **HuGR Composer** provides backend building blocks and composition; Rivet does not scaffold code or run Composer's checks.
+- **Atlas** owns cross-session project knowledge and can receive existing governed context exports. Rivet's existing runtime archive and recall implementation manage session history; Atlas export does not add authority or imply custody of every runtime record.
+- **Relay** governs workflow sequencing and gates. Rivet can relay already-recorded closed decision states into the current authorized context; it does not set those gates, approve work or execute steps.
+
+See the [Rivet identity and compatibility decision](../specs/rivet/identity.md) for the retained protocol boundaries.
 
 ### The same session, two ways
 
@@ -68,9 +107,9 @@ Next Move: …
 </conversation-checkpoint>
 ```
 
-The full test output, the exact assertion and the files read before the recent window survive only as far as the summary kept them.
+The full test output, exact assertion and old files are absent from the current request except for what the summary or recent tail retained. Stored historical records may still be available through authorized history access.
 
-**Continuity.** The summary pass started after the step that crossed 80,000 tokens, with half the window free. Past 140,000 tokens, older tool results become stubs while recent steps stay whole:
+**Rivet.** The summary pass started after the step that crossed 80,000 tokens, with half the window free. Past 140,000 tokens, older tool results become stubs while recent steps stay whole:
 
 ```text
 [masked tool result: read filePath=src/pay/submit.ts → completed, ~3100 tokens; full output: context_recall {"reference":"9f2c…e41a"}]
@@ -81,7 +120,7 @@ FAIL test/pay.test.ts > charges once on double click
 [masked 1180 more lines: bash command=bun test test/pay.test.ts → failed, ~12400 tokens; full output: context_recall {"reference":"c07d…8b13"}]
 ```
 
-`context_recall {"reference":"c07d…8b13"}` returns the whole run page by page; `context_recall {"reference":"u3"}` returns your original instruction word for word.
+`context_recall {"reference":"c07d…8b13"}` addresses the retained archive and can page through the permitted, scrubbed output; `context_recall {"reference":"u3"}` addresses the historical user message. The shortened references here are illustrative; unavailable or denied records must remain unavailable.
 
 ### In Claude mode
 
@@ -92,7 +131,7 @@ Claude Code owns compaction inside its own session. Orchestra keeps its context 
 
 ## Lean
 
-Shell commands, file reads and web fetches often return far more text than the model needs: a test run prints hundreds of passing lines around one failure. Lean shrinks that output before it enters the context and keeps the original one call away.
+Shell commands, file reads and web fetches often return far more text than the model needs: a test run prints hundreds of passing lines around one failure. Lean removes noise from the view before it enters the context and retains the admitted original for exact retrieval within the store's limits. It is zero-loss noise reduction, not a semantic compressor; safety inspection and the separate output bound run first.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/readme/lean-dark.png">
@@ -113,7 +152,7 @@ Every result from a native tool (`bash`, `read`, `webfetch`, `grep`, `glob`) pas
 ### Recall and storage
 
 - A shortened result ends with `[full output: lean recall <id>]` (32 hex characters).
-- `lean_recall <id>` with an optional line range (`120-240`, `120-` or `120`) returns the original byte for byte.
+- `lean_recall <id>` with an optional line range (`120-240`, `120-` or `120`) returns the corresponding original retained bytes when available and authorized.
 - Originals are stored per project and folder under the app's data directory, readable only by you (folders 0700, files 0600): up to 64 MiB, 10,000 records, seven days.
 
 *Example:* `bun test test/pay.test.ts` prints about 700 lines, one a failure. It is under the bound and the run failed, so no profile rewrites it. The shortening pass sends the failing assertion with its context, the totals and the recall line. Later, `120-240` returns exactly the setup logs from the middle of the run.

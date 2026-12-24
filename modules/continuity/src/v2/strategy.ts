@@ -23,9 +23,20 @@ export const MAX_FAILURES = 3
 
 export type Settings = { readonly enabled: boolean; readonly trigger: number }
 
-/** Resolve `continuity` settings; an invalid trigger falls back to the default. */
+/** Both names identify the same engine. The latest document specifying
+ * either wins wholesale; disagreement within that document disables it. */
 export function settings(entries: readonly Config.Entry[]): Settings {
-  const value = Config.latest(entries, "continuity")
+  const info = entries.findLast((entry): entry is Config.Document =>
+    entry.type === "document" && (entry.info.rivet !== undefined || entry.info.continuity !== undefined))?.info
+  if (info?.rivet === undefined) return normalize(info?.continuity)
+  const current = normalize(info.rivet)
+  if (info.continuity === undefined) return current
+  const legacy = normalize(info.continuity)
+  return current.enabled === legacy.enabled && current.trigger === legacy.trigger
+    ? current : { enabled: false, trigger: DEFAULT_TRIGGER }
+}
+
+function normalize(value: Config.Info["continuity"]): Settings {
   const trigger = value?.trigger
   return {
     enabled: value?.enabled !== false,
@@ -316,7 +327,7 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
   }
 }
 
-/** Replaces core `SessionCompaction.node`; with `continuity.enabled: false` it behaves exactly as the core default. */
+/** Replaces core `SessionCompaction.node`; with Rivet disabled it behaves exactly as the core default. */
 export const node = makeLocationNode({
   service: SessionCompaction.Service,
   layer: Layer.effect(

@@ -216,7 +216,7 @@ describe("ContinuityTools", () => {
     entries = config({ continuity: { enabled: false } })
     return it(
       Effect.gen(function* () {
-        expect((yield* call(ContinuityTools.COMPACT, {})).value).toBe("Context continuity is disabled for this project.")
+        expect((yield* call(ContinuityTools.COMPACT, {})).value).toBe("Rivet is disabled for this project.")
         expect((yield* ContinuityStrategy.Service).session(sessionID).requested).toBe(false)
       }),
     )

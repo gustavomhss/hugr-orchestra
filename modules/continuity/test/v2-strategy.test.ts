@@ -61,6 +61,42 @@ describe("ContinuityStrategy settings", () => {
       ContinuityStrategy.tokenCount({ input: 10, output: 5, reasoning: 1, cache: { read: 100, write: Number.NaN } }),
     ).toBe(116)
   })
+
+  test("Rivet alias uses the exact same defaults, trigger bounds and enable switch", () => {
+    expect(ContinuityStrategy.settings(config({ rivet: {} }))).toEqual({ enabled: true, trigger: 0.4 })
+    expect(ContinuityStrategy.settings(config({ rivet: { enabled: false, trigger: 0.5 } })))
+      .toEqual({ enabled: false, trigger: 0.5 })
+    for (const trigger of [-1, 0, 0.7, 0.9])
+      expect(ContinuityStrategy.settings(config({ rivet: { trigger } }))).toEqual({ enabled: true, trigger: 0.4 })
+  })
+
+  test("same-document aliases must agree after normalization or fail closed", () => {
+    for (const aliases of [
+      { continuity: {}, rivet: { enabled: true, trigger: 0.4 } },
+      { continuity: { trigger: 0.9 }, rivet: {} },
+    ]) expect(ContinuityStrategy.settings(config(aliases))).toEqual({ enabled: true, trigger: 0.4 })
+    expect(ContinuityStrategy.settings(config({
+      continuity: { enabled: false, trigger: 0.5 }, rivet: { enabled: false, trigger: 0.5 },
+    }))).toEqual({ enabled: false, trigger: 0.5 })
+    for (const aliases of [
+      { continuity: { enabled: false }, rivet: { enabled: true } },
+      { continuity: { enabled: true }, rivet: { enabled: false } },
+      { continuity: { trigger: 0.5 }, rivet: { trigger: 0.6 } },
+      { continuity: { enabled: false, trigger: 0.5 }, rivet: { enabled: false, trigger: 0.6 } },
+    ]) expect(ContinuityStrategy.settings(config(aliases))).toEqual({ enabled: false, trigger: 0.4 })
+  })
+
+  test("priority chooses a whole document across both aliases, not an independent field or name merge", () => {
+    const legacy = config({ continuity: { enabled: false, trigger: 0.5 } })
+    const current = config({ rivet: { trigger: 0.6 } })
+    const empty = config({})
+    expect(ContinuityStrategy.settings([...legacy, ...current, ...empty])).toEqual({ enabled: true, trigger: 0.6 })
+    expect(ContinuityStrategy.settings([...current, ...legacy, ...empty])).toEqual({ enabled: false, trigger: 0.5 })
+    expect(ContinuityStrategy.settings([...legacy, ...config({ rivet: {} })])).toEqual({ enabled: true, trigger: 0.4 })
+    const conflict = config({ continuity: { enabled: true }, rivet: { enabled: false } })
+    expect(ContinuityStrategy.settings([...current, ...conflict, ...empty])).toEqual({ enabled: false, trigger: 0.4 })
+    expect(ContinuityStrategy.settings([...conflict, ...current, ...empty])).toEqual({ enabled: true, trigger: 0.6 })
+  })
 })
 
 describe("ContinuityStrategy.transform", () => {
@@ -191,20 +227,26 @@ describe("ContinuityStrategy.transform", () => {
       expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
     })))
 
-  test("disabled continuity is the core default", () =>
-    it(
-      Effect.gen(function* () {
-        const compaction = yield* strategy(config({ continuity: { enabled: false } }))
-        expect(compaction.maskedResult).toBeUndefined()
-        const messages = history()
-        expect(yield* compaction.transform({ sessionID, messages, model: model(10_000), tools: recallTools })).toBe(messages)
-        yield* compaction.afterStep({
-          sessionID,
-          tokens: { input: 1_000_000, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
-          model: undefined,
-        })
-      }),
-    ))
+  for (const [name, info] of [
+    ["legacy disable", { continuity: { enabled: false } }],
+    ["Rivet disable", { rivet: { enabled: false } }],
+    ["alias conflict", { continuity: { enabled: false }, rivet: { enabled: true } }],
+  ] as const) {
+    test(name + " uses the unmodified core compaction strategy", () =>
+      it(
+        Effect.gen(function* () {
+          const compaction = yield* strategy(config(info))
+          expect(compaction.maskedResult).toBeUndefined()
+          const messages = history()
+          expect(yield* compaction.transform({ sessionID, messages, model: model(10_000), tools: recallTools })).toBe(messages)
+          yield* compaction.afterStep({
+            sessionID,
+            tokens: { input: 1_000_000, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+            model: undefined,
+          })
+        }),
+      ))
+  }
 })
 
 describe("ContinuityMaskingV2", () => {

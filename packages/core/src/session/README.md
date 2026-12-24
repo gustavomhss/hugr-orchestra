@@ -34,7 +34,7 @@ Other readers and importers:
 - `activity.ts` (home dashboard activity), `lean-project.ts` and `lean-profile-preferences.ts` (Lean dashboard inputs), `legacy-import.ts` and `legacy-transcript.ts` (read-only decode of pre-V2 `message` and `part` rows; nothing writes that shape).
 - `diagnostics.ts`: bounded native Session accounting and coverage, exported as `SessionDiagnostics` through `@orchestra/core/session`.
 
-- `frontier-contract.ts`, `frontier-residency.ts`, `runner/frontier.ts`: optional final normalized-wire provenance observation and closed recorded control facts, after existing Continuity and ContextHistory projection. Off by default; requires the enabled existing Continuity capability. No alternative compaction, archive, recall or evidence-acquisition path.
+- `frontier-contract.ts`, `frontier-residency.ts`, `runner/frontier.ts`: Rivet's optional final normalized-wire provenance observation and closed recorded decision context, after the existing lifecycle and ContextHistory projection. Off by default; requires the enabled Rivet lifecycle capability (internal ContinuityStrategy). These internal Frontier filenames are retained protocol implementation names, not a separate product or parallel engine. No alternative compaction, archive, recall or evidence-acquisition path.
 
 ## Tests
 

@@ -33,7 +33,7 @@ const recordTool = MaestroAdmissionTools.name
 const inputID = SessionMessage.ID.make("msg_frontier_governance_runner")
 const model = Model.make({ id: "frontier-governance-fixture", provider: "fixture",
   route: route.with({ limits: { context: 100_000, input: 80_000, output: 8_000 } }) })
-const prefix = "Frontier: records for this active input only;"
+const prefix = "Rivet: records for this active input only;"
 const marker = "Fixture CCP masked admission result (not original)"
 const visibleFacts = (request: LLMRequest) => request.system.filter((part) => part.text.startsWith(prefix)).map((part) => part.text)
 const assessment = { kind: "work", goal: "Export CSV", known: [], proposals: [], unknowns: [],
@@ -169,9 +169,11 @@ function scenario(masked: boolean) {
 }
 
 test("actual canonical Maestro admission through SessionRunner: visible result is silent, known hidden result gets one closed recorded fact", async () => {
-  const previous = process.env.ORCHESTRA_FRONTIER
+  const previous = process.env.ORCHESTRA_RIVET_DECISION_CONTEXT
+  const legacy = process.env.ORCHESTRA_FRONTIER
   try {
-    process.env.ORCHESTRA_FRONTIER = "facts"
+    delete process.env.ORCHESTRA_FRONTIER
+    process.env.ORCHESTRA_RIVET_DECISION_CONTEXT = "facts"
     const full = await Effect.runPromise(scenario(false))
     expect(full.requests.at(-1)?.messages.some((message) => message.role === "tool" &&
       message.content.some((part) => part.type === "tool-result" && part.name === recordTool))).toBe(true)
@@ -188,7 +190,9 @@ test("actual canonical Maestro admission through SessionRunner: visible result i
     expect(visibleFacts(final)[0]).not.toContain(assessment.reason)
     expect(masked.requests.slice(0, -1).every((request) => visibleFacts(request).length === 0)).toBe(true)
   } finally {
-    if (previous === undefined) delete process.env.ORCHESTRA_FRONTIER
-    else process.env.ORCHESTRA_FRONTIER = previous
+    if (previous === undefined) delete process.env.ORCHESTRA_RIVET_DECISION_CONTEXT
+    else process.env.ORCHESTRA_RIVET_DECISION_CONTEXT = previous
+    if (legacy === undefined) delete process.env.ORCHESTRA_FRONTIER
+    else process.env.ORCHESTRA_FRONTIER = legacy
   }
 })

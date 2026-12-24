@@ -54,7 +54,7 @@ const { MaestroEvent } = await import("@orchestra/schema/maestro-event")
 const { SessionEvent } = await import("@orchestra/core/session/event")
 
 const recordTool = "maestro_record_admission"
-const prefix = "Frontier: records for this active input only; not current worktree state, original evidence, approval, authorization or execution proof. "
+const prefix = "Rivet: records for this active input only; not current worktree state, original evidence, approval, authorization or execution proof. "
 const summary = [
   "## Objective", "Report the previously recorded governing state.",
   "## Important Details", "The exact record should be recovered from the permitted sources if it is absent.",
@@ -212,7 +212,7 @@ function script(request: LLMRequest) {
   }
   if (!checkpoint) {
     must(original && mode === "disabled" && !fact &&
-      originalResults(request, "context_compact").some((result) => result.includes("continuity is disabled")),
+      originalResults(request, "context_compact").some((result) => result === "Rivet is disabled for this project."),
       "manual compaction did not produce actual checkpoint")
     return finish(original, "original")
   }
@@ -256,7 +256,7 @@ const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
 }))
 const config = Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([
   new Config.Document({ type: "document", info: Schema.decodeUnknownSync(Config.Info)({
-    continuity: { enabled: mode !== "disabled" }, compaction: { auto: false, keep: { tokens: 128 } },
+    rivet: { enabled: mode !== "disabled" }, compaction: { auto: false, keep: { tokens: 128 } },
     tool_output: { lean: { enabled: false } },
   }) }),
 ]) }))

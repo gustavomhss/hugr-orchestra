@@ -101,3 +101,7 @@ The successor provides host-only composition interfaces for a restricted sealed 
 ## Delta incremental: observação passiva no Continuity existente
 
 SessionCompaction ganha capability opcional somente leitura de membership de máscara, implementada pela estratégia Continuity habilitada na Map da Session já carregada com sucesso. Ausência/erro/disabled devolvem desconhecido, sem criar Session, ler arquivo, chamar recall ou expor referência. Esse é o único mecanismo de compactação/arquivo/máscaras. O observador opcional de wire final não transforma membership em prova de original, presença/ausência por causa da máscara, retenção atual ou autorização. O original exato lido permanece qualificado quando comprovadamente visível mesmo com máscara histórica; sem novo engine ou native activation.
+
+## Rivet identity consolidation
+
+Rivet é a identidade pública do engine Continuity já existente, incluindo a observação final opcional. O resolver de settings reconhece `rivet` e `continuity` no documento prioritário; conflitos normalizados desabilitam a estratégia, preservando compactação simples. A ferramenta `context_compact` mantém ID, schema e política; apenas a mensagem de desabilitado usa Rivet. `context_recall`, archive, aliases, registro, storage e membership mantêm seus contratos. A decisão de mask persistida só é aplicada com recall disponível no wire; não é garantia de restore ou de visibilidade.

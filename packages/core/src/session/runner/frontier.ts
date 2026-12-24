@@ -31,14 +31,14 @@ const Current = Context.Reference<Enabled | undefined>("@orchestra/Frontier/drai
 /** A drain owns volatile receipts. No reopen, no cross-session storage, and no allocation in the default mode. */
 export function drain<A, E, R>(effect: Effect.Effect<A, E, R>, continuity: boolean) {
   return Effect.suspend(() => {
-    const mode = Flag.ORCHESTRA_FRONTIER
+    const mode = Flag.ORCHESTRA_RIVET_DECISION_CONTEXT
     if (mode === "off" || !continuity) return effect
     const tracker = FrontierResidency.make()
     return effect.pipe(Effect.provideService(Current, { mode, tracker }), Effect.ensuring(Effect.sync(() => tracker.clear())))
   })
 }
 export function withCapture<A, E, R>(capture: FrontierContract.ReadCapture | undefined, effect: Effect.Effect<A, E, R>) {
-  return capture && Flag.ORCHESTRA_FRONTIER !== "off" ? effect.pipe(Effect.provideService(FrontierRead.Current, capture)) : effect
+  return capture && Flag.ORCHESTRA_RIVET_DECISION_CONTEXT !== "off" ? effect.pipe(Effect.provideService(FrontierRead.Current, capture)) : effect
 }
 
 type Input = {
@@ -86,7 +86,7 @@ const activeCut = Effect.fnUntraced(function* (input: Input) {
 })
 
 const live = Effect.fnUntraced(function* (input: Input, cut: FrontierContract.Cut, mode: Enabled["mode"], through: number) {
-  if (Flag.ORCHESTRA_FRONTIER !== mode) return false
+  if (Flag.ORCHESTRA_RIVET_DECISION_CONTEXT !== mode) return false
   const fresh = yield* input.store.get(input.session.id)
   if (!fresh || fresh.revert || fresh.projectID !== cut.projectID || fresh.parentID !== input.session.parentID ||
       fresh.agent !== input.session.agent || !isDeepStrictEqual(fresh.model, input.session.model) ||
@@ -98,7 +98,7 @@ const live = Effect.fnUntraced(function* (input: Input, cut: FrontierContract.Cu
   const rules = [...selected.info.permissions.map((rule) => ({ ...rule })), ...(yield* input.store.permissions(fresh.id))]
   if (!isDeepStrictEqual(rules, input.rules) || !isDeepStrictEqual(yield* activeCut(input), cut) ||
       !(yield* FrontierResidency.ownerUnchanged(input.db, cut))) return false
-  return Flag.ORCHESTRA_FRONTIER === mode && (yield* EventV2.latestSequence(input.db, fresh.id)) === through
+  return (yield* EventV2.latestSequence(input.db, fresh.id)) === through && Flag.ORCHESTRA_RIVET_DECISION_CONTEXT === mode
 })
 
 function registration(input: Input, name: string) {
@@ -204,7 +204,7 @@ function lower(wire: LLMRequest, plan: ContextBudget.Plan, facts: readonly Front
   const context = minimum(model?.limits?.context, route?.limits?.context), input = minimum(model?.limits?.input, route?.limits?.input)
   const output = wire.generation?.maxTokens ?? model?.generation?.maxTokens ?? route?.generation?.maxTokens ?? minimum(model?.limits?.output, route?.limits?.output)
   if (!positive(context) || !positive(input) || !positive(output) || !positive(plan.target)) return wire
-  const text = "Frontier: records for this active input only; not current worktree state, original evidence, approval, authorization or execution proof. " +
+  const text = "Rivet: records for this active input only; not current worktree state, original evidence, approval, authorization or execution proof. " +
     JSON.stringify(facts.map(({ gate, state }) => ({ gate, state })))
   const selected = LLM.updateRequest(wire, { system: [...wire.system, SystemPart.make(text)] })
   const added = size(selected.system) - size(wire.system)
@@ -222,7 +222,7 @@ export const apply = Effect.fnUntraced(function* (input: Input): Effect.fn.Retur
   const state = yield* Current
   if (!state) return baseline
   const refuse = () => { state.tracker.clear(); return baseline }
-  if (state.mode !== Flag.ORCHESTRA_FRONTIER || !input.eligible || !input.wire || !input.materialization || !input.maskedResult ||
+  if (state.mode !== Flag.ORCHESTRA_RIVET_DECISION_CONTEXT || !input.eligible || !input.wire || !input.materialization || !input.maskedResult ||
       !input.agent.info?.native || !["maestro", "backend"].includes(input.agent.id) || !supportsDiscovery(input.agent)) return refuse()
   const wire = input.wire
   return yield* Effect.gen(function* () {
@@ -268,7 +268,8 @@ export const apply = Effect.fnUntraced(function* (input: Input): Effect.fn.Retur
     for (const item of selectedRecords) if (PermissionV2.evaluate(item.record.tool, "*", input.rules).effect !== "allow" || (yield* input.permissions.evaluate({ action: item.record.tool, resources: ["*"], save: [],
       sessionID: input.session.id, agent: input.agent.id })) !== "allow") return refuse()
     if (!(yield* live(input, cut, state.mode, through)) || token !== readRegistration(input) ||
-        selectedRecords.some((item) => item.token !== factRegistration(input, item.record.tool))) return refuse()
+        selectedRecords.some((item) => item.token !== factRegistration(input, item.record.tool)) ||
+        Flag.ORCHESTRA_RIVET_DECISION_CONTEXT !== state.mode) return refuse()
     // Telemetry contains counts only, never source, path, identifier or record values.
     yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
       "orchestra.frontier.issued": counts.issued, "orchestra.frontier.original_visible": counts.originalVisible,
@@ -278,6 +279,7 @@ export const apply = Effect.fnUntraced(function* (input: Input): Effect.fn.Retur
       "orchestra.frontier.fact_bytes": selected === wire ? 0 : size(selected.system) - size(wire.system),
     }))
     const capture = state.tracker.capture(cut)
-    return { wire: selected, capture: (proof: FrontierContract.ReadProof) => { if (Flag.ORCHESTRA_FRONTIER === state.mode) capture(proof) } }
+    if (Flag.ORCHESTRA_RIVET_DECISION_CONTEXT !== state.mode) return refuse()
+    return { wire: selected, capture: (proof: FrontierContract.ReadProof) => { if (Flag.ORCHESTRA_RIVET_DECISION_CONTEXT === state.mode) capture(proof) } }
   }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.sync(refuse)))
 })
