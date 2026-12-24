@@ -9,7 +9,23 @@ import { makeLocationNode } from "../effect/app-node"
 import type { Location } from "../location"
 import type { SessionMessage } from "../session/message"
 import type { SessionSchema } from "../session/schema"
+import type { FrontierContract } from "../session/frontier-contract"
 import type { Tool } from "./tool"
+
+/** Host-native producer identity, not a permission grant. Only actual
+ * canonical constructor objects are marked; a same-name later replacement
+ * has no witness unless the trusted host deliberately installs one. */
+const frontierProducers = new WeakMap<Tool.AnyTool, string>()
+export function frontierTools<T extends Readonly<Record<string, Tool.AnyTool>>>(tools: T): T {
+  for (const name of ["maestro_record_admission", "maestro_record_plan_revision", "maestro_record_validation"]) {
+    const tool = tools[name]
+    if (tool) frontierProducers.set(tool, name)
+  }
+  return tools
+}
+export function isFrontierTool(name: string, tool: Tool.AnyTool): boolean {
+  return frontierProducers.get(tool) === name
+}
 
 /** Extra Task input fields. They decode without services, so Task stays an ordinary tool. */
 export type InputFields = { readonly [key: string]: Schema.Codec<unknown, unknown, never, never> }
@@ -44,6 +60,8 @@ export interface Interface {
    * Absent means no roster.
    */
   readonly roster?: string
+  /** Optional read-only closed record snapshot for Frontier; never grants or invokes a tool. */
+  readonly frontier?: FrontierContract.FactProvider
   /** Runs once per Task execution after the target is known and before approval or child creation. */
   readonly admit: (input: {
     readonly parent: SessionSchema.Info

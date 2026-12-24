@@ -65,3 +65,7 @@ P ask combina ranks lexical/vetorial, mantém hits com texto literal e K; sense 
 ## Localizadores
 
 CR=`S4:L1:continuity-rag`: CR-C “Continuity: recoverable request reduction around the Session core”; CR-R “RAG Studio: admitted-document diagnostics, optional named embeddings”; CR-M “Maintenance impact and evidence limits”. HB=`S4:L1:host-boundaries`: HB-S seção 1; HB-R seção 2. RV/CP=`modules/rag-studio/src/{revision,compare}.ts`: histórico `1cde2ff7a71bcf7aecb5d030917b577165135d38`; P `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Demais paths via L1.
+
+## Delta incremental: visibilidade não é recuperação
+
+O modo opcional default-off de Frontier reutiliza o Continuity habilitado, após o transform existente e a projeção final de ContextHistory. A observação consulta apenas membership de máscaras já carregadas; um resultado atual idêntico/qualificado tem precedência sobre membership, e um resultado não exato com máscara conhecida não prova recuperação/arquivo íntegro/uso pelo modelo. Nenhum recall ou compaction é disparado pela observação. As provas de emissão, identidade, acesso e digest do read nativo vêm da fronteira própria Core, não do alias ou stub. Fatos de controle registrados são um pequeno part opcional, sem grant e sem novo armazenamento. Economia, atenção do modelo ou billing não inferidos.

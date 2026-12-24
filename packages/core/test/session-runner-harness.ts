@@ -75,6 +75,8 @@ export function layer(input: {
   hosts?: Layer.Layer<ExecutionHost.Service>
   /** Replaces the fail-closed permission fixture. */
   permissions?: Layer.Layer<PermissionV2.Service>
+  /** Opt into the actual PermissionV2 service, rather than the fail-closed default fixture. */
+  realPermissions?: boolean
   /** Replaces the compaction-only config, for example to configure MCP servers. */
   config?: Layer.Layer<Config.Service>
   /** Further node replacements, applied to the runner and to the application graph. */
@@ -102,7 +104,7 @@ export function layer(input: {
     [Location.node, Location.boundNode({ directory })],
     [SkillGuidance.node, input.skillGuidance],
     [ReferenceGuidance.node, referenceGuidance],
-    [PermissionV2.node, permissions],
+    ...(!input.realPermissions ? [[PermissionV2.node, permissions] as const] : []),
     [Config.node, config],
     ...extra,
   ])
@@ -150,7 +152,7 @@ export function layer(input: {
     ]),
     [
       [LayerNodePlatform.llmClient, input.client],
-      [PermissionV2.node, permissions],
+      ...(!input.realPermissions ? [[PermissionV2.node, permissions] as const] : []),
       [SessionRunnerModel.node, input.models],
       [SystemContextRegistry.node, input.systemContext],
       [Location.node, Location.boundNode({ directory })],

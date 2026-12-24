@@ -45,6 +45,11 @@ function enabledByExperimental(key: string) {
 }
 
 export const Flag = {
+  // Frontier is independent of the global experimental toggle. All other values are off.
+  get ORCHESTRA_FRONTIER(): "off" | "shadow" | "facts" {
+    const value = process.env.ORCHESTRA_FRONTIER
+    return value === "shadow" || value === "facts" ? value : "off"
+  },
   // Terminal epic (docs/specs/terminal). Both stay opt-in and read the environment on each use, so a test can flip them.
   // Agent terminal: the bash tool's foreground command runs in a visible PTY tab. Stays off until a real session with a
   // model has been checked end to end; the unit and tool-level tests already pass.

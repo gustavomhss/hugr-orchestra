@@ -61,6 +61,7 @@ import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
 import { instructionsForTurn, supportsDiscovery } from "./maestro-instructions"
 import { VerificationHost } from "./verification-host"
+import { Frontier } from "./frontier"
 import { annotateContextEnvelope, contextPlanForTurn } from "./context-plan"
 import { toLLMMessages } from "./to-llm-message"
 import { SessionTitle } from "./title"
@@ -86,13 +87,7 @@ import { SkillV2 } from "../../skill"
  * Keep this as orchestration over smaller collaborators rather than rebuilding the legacy monolith.
  * Historical implementation checklist: `docs/specs/v2/session-runner-backlog.md`.
  * Runtime-context parity: `docs/specs/v2/session.md`.
- *
- * Use `llm.stream(request)` for each provider turn. Keep tool execution and continuation here.
  * Recovery uses per-attempt evidence and explicit holds; see `docs/specs/v2/session-recovery.md`.
- *
- * The current slice loads V2 history, translates it, resolves a model through a core service, and persists one
- * provider turn. Registry definitions are advertised, local tool calls are settled durably, and an
- * explicit loop starts the next provider turn after local settlement. Configured agent step limits bound the loop.
  */
 
 const layer = Layer.effect(
@@ -351,9 +346,9 @@ const layer = Layer.effect(
             // Core selection has configured permissions, not a separate native Permission floor.
             nativeDenyFloor: [],
           },
-          materialization.settle({ sessionID: session.id, agent: agent.id, model: modelRef, assistantMessageID, call }).pipe(
+          Frontier.withCapture(frontier.capture, materialization.settle({ sessionID: session.id, agent: agent.id, model: modelRef, assistantMessageID, call }).pipe(
             Effect.provideService(ContextHistory.Capture, cursor.budgeting() && call.name === "skill" ? cursor.history.capture : undefined),
-          ),
+          )),
         ).pipe(Effect.catchTag("Capability.Failure", (error) => Effect.die(error)))
       // Every Orchestra tool call of both engines passes here, so the scope's tool allow and call count hold for both.
       const settle = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
@@ -445,8 +440,13 @@ const layer = Layer.effect(
       const view = model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
         original.every((message, index) => message === messages[index])
         ? cursor.history.project(context, plan, agent.id) : undefined
-      const wire = request && model && view?.folded
-        ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request
+      const frontier = yield* Frontier.apply({ wire: request && model && view?.folded ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request,
+        eligible: browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
+        session, agent, location, plan, epochSeq: system.baselineSeq, attemptID: attempt.id, db, agents, store, permissions, rules: effectiveRules,
+        registry: tools, materialization: toolMaterialization, provider: governance.frontier, maskedResult: compaction.maskedResult && ((callID) => compaction.maskedResult!(session.id, callID)), nativeCurrent: (fresh) => Effect.gen(function* () {
+          return !(yield* engineOf(fresh).pipe(Effect.orDie)) && !(yield* RelayWorkflowSession.current(fresh.id).pipe(Effect.provide(workflowContext), Effect.orDie))
+        }) })
+      const wire = frontier.wire
       const delegatedSystem = isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText
       const instructionFiles = host ? InstructionContext.agentsPaths(system.snapshot) : undefined
       yield* annotateContextEnvelope({ plan, wire, hosted: !!(host && agent.info), delegatedSystem, contextText, instructionFiles, history: context, tools: offered, view })
@@ -754,7 +754,7 @@ const layer = Layer.effect(
 
     // Stop interrupts the drain. The turn ends, so its open permission and question requests end with it.
     const run = (input: { readonly sessionID: SessionSchema.ID; readonly force: boolean }) =>
-      drain(input).pipe(
+      Frontier.drain(drain(input), !!compaction.maskedResult).pipe(
         Effect.tapCause((cause) =>
           recordFailure(input.sessionID, cause).pipe(Effect.catchCause(() => Effect.void)),
         ),

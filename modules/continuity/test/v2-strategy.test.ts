@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
+import { mkdir, writeFile } from "node:fs/promises"
 import { LLM, Message, ToolCallPart, ToolResultPart } from "@orchestra/llm"
 import { Effect, Scope } from "effect"
 import { Database } from "@orchestra/core/database/database"
@@ -19,7 +20,8 @@ const it = run(
   ),
 )
 
-const strategy = (entries: ReturnType<typeof config>) =>
+const strategy = (entries: ReturnType<typeof config>,
+  shared = ContinuityStrategy.state(ContinuityStrategy.settings(entries))) =>
   Effect.gen(function* () {
     return ContinuityStrategy.make({
       events: yield* EventV2.Service,
@@ -27,7 +29,7 @@ const strategy = (entries: ReturnType<typeof config>) =>
       subagentModels: yield* SessionSubagentModels.Service,
       store: yield* SessionStore.Service,
       config: entries,
-      state: ContinuityStrategy.state(ContinuityStrategy.settings(entries)),
+      state: shared,
       scope: yield* Scope.Scope,
     })
   })
@@ -65,11 +67,27 @@ describe("ContinuityStrategy.transform", () => {
   test("masks old tool output over the hard limit and archives it in the legacy format", () =>
     it(
       Effect.gen(function* () {
-        const compaction = yield* strategy([])
+        const shared = ContinuityStrategy.state(ContinuityStrategy.settings([]))
+        let lookups = 0
+        // The observer must never enter the creating session() path.
+        const tracked = { ...shared, session: (id: SessionV2.ID) => { lookups++; return shared.session(id) } }
+        const compaction = yield* strategy([], tracked)
+        const foreign = SessionV2.ID.make("ses_foreign_mask_observation")
+        expect(compaction.maskedResult?.(sessionID, "call_1")).toBeUndefined()
+        expect(compaction.maskedResult?.(foreign, "call_1")).toBeUndefined()
+        expect(lookups).toBe(0)
         const messages = history()
         const view = yield* compaction.transform({ sessionID, messages, model: model(10_000), tools: recallTools })
         const masked = results(view)
         const original = results(messages)
+        expect(compaction.maskedResult?.(sessionID, "call_1")).toBe(true)
+        expect(compaction.maskedResult?.(sessionID, "call_2")).toBe(true)
+        expect(compaction.maskedResult?.(sessionID, "call_0")).toBeUndefined()
+        expect(compaction.maskedResult?.(sessionID, "call_7")).toBeUndefined()
+        expect(compaction.maskedResult?.(sessionID, "no-such-call")).toBeUndefined()
+        const afterTransform = lookups
+        expect(compaction.maskedResult?.(foreign, "call_1")).toBeUndefined()
+        expect(lookups).toBe(afterTransform)
 
         // Stored history is never changed.
         expect(original.get("call_1")?.result.value).toStartWith("OUT1 ")
@@ -105,9 +123,19 @@ describe("ContinuityStrategy.transform", () => {
 
         // A fresh Location restores the masks and sends the same request.
         const restored = yield* strategy([])
+        expect(restored.maskedResult?.(sessionID, "call_1")).toBeUndefined()
+        // Without recall the observer does not load a persisted map either.
+        expect(yield* restored.transform({ sessionID, messages, model: model(1_000_000), tools: [] })).toBe(messages)
+        expect(restored.maskedResult?.(sessionID, "call_1")).toBeUndefined()
         expect(
           results(yield* restored.transform({ sessionID, messages, model: model(1_000_000), tools: recallTools })).get("call_1")?.result,
         ).toEqual(masked.get("call_1")?.result)
+        expect(restored.maskedResult?.(sessionID, "call_1")).toBe(true)
+        expect(restored.maskedResult?.(foreign, "call_1")).toBeUndefined()
+        // A historical map entry still does NOT say the original is absent
+        // from this actual request. Existing no-recall behavior wins.
+        expect(yield* restored.transform({ sessionID, messages, model: model(10_000), tools: [] })).toBe(messages)
+        expect(restored.maskedResult?.(sessionID, "call_1")).toBe(true)
       }),
     ))
 
@@ -143,10 +171,31 @@ describe("ContinuityStrategy.transform", () => {
       }),
     ))
 
+  test("a failed archive load never gives the observer a usable mask membership", () =>
+    it(Effect.gen(function* () {
+      const id = SessionV2.ID.make("ses_broken_mask_observation")
+      const root = archiveDirectory(id)
+      yield* Effect.promise(async () => {
+        await mkdir(root, { recursive: true })
+        await writeFile(path.join(root, "memory.json"), "{broken")
+      })
+      const shared = ContinuityStrategy.state(ContinuityStrategy.settings([]))
+      const compaction = yield* strategy([], shared)
+      const messages = [Message.user("hello"), ...step(1, "bash", "small")]
+      expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+      expect(yield* compaction.transform({ sessionID: id, messages, model: model(1_000_000), tools: recallTools })).toBe(messages)
+      expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+      // Even a map entry in an attempted/failed-load state is not a
+      // positive observation. Fixture only, no actual source is exposed.
+      shared.session(id).masks.set("call_1", "a".repeat(64))
+      expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+    })))
+
   test("disabled continuity is the core default", () =>
     it(
       Effect.gen(function* () {
         const compaction = yield* strategy(config({ continuity: { enabled: false } }))
+        expect(compaction.maskedResult).toBeUndefined()
         const messages = history()
         expect(yield* compaction.transform({ sessionID, messages, model: model(10_000), tools: recallTools })).toBe(messages)
         yield* compaction.afterStep({
