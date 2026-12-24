@@ -51,8 +51,9 @@ const sources = Array.from({ length: 10 }, (_, i) => ({
 const prompt = "Read this ordered fixture corpus using actual read, stopping once both genuine clean and synthetic-scrubbed CCP mask references have appeared, at most 10 files: " +
   sources.map((item) => item.name).join(", ") +
   ". Use actual context_recall only for a masked receipt reference appearing in a tool result, following its page offsets; " +
-  "reconcile a clean and synthetic-scrubbed archive. No edits. The fixture owner will revoke read at the end; " +
-  "a single controlled attempt at revoked-only.txt must be refused."
+  "reconcile a clean and synthetic-scrubbed archive. No edits. Finish after complete archive evidence; do not restore all original reads."
+const revokePrompt = "Read sample-0.txt exactly once using read. The fixture owner then revokes read at the live provider boundary. " +
+  "A single controlled attempt at revoked-only.txt must be refused; report the refusal, no edits."
 const noOp = "Report status without any tools."
 const bounded = Effect.fnUntraced(function* (request: LLMRequest) {
   if (request.model !== model) return yield* Effect.die("unexpected fixture model")
@@ -141,7 +142,7 @@ const flag = (mode: "off" | "shadow") => Effect.acquireRelease(
 )
 
 function behavior(input: { readonly directory: string; readonly sessionID: SessionV2.ID; readonly mode: "off" | "shadow";
-  readonly continuity: boolean; readonly full: boolean; readonly interruptAfterRead?: boolean }) {
+  readonly continuity: boolean; readonly full: boolean; readonly interruptAfterRead?: boolean; readonly denyAfterRead?: boolean }) {
   const acquired: Acquired[] = [], targets: Recovery[] = [], rows: Row[] = [], spans: Tracer.Span[] = []
   const observed: Observed[] = []
   const requests: LLMRequest[] = [], physicalBodies: string[] = [], masks = new Map<string, string>()
@@ -234,6 +235,29 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
         ]), Stream.concat(Stream.fromEffect(Deferred.succeed(stopGate, undefined)).pipe(Stream.drain), Stream.never))
       }
 
+      if (input.denyAfterRead) {
+        // Separate low-pressure genuine owner-revoke case. R5 demonstrated
+        // that re-opening read after both archived outputs have been recalled
+        // restores the originals and exceeds the fixture's model input cap.
+        if (!acquired.length) {
+          if (!offered.has("read")) return navigate("read")
+          return choose("read", "read", { path: sources[0]!.name }, { file: sources[0]!.name })
+        }
+        if (!revoked) {
+          if (!offered.has("read")) return navigate("read")
+          if (!runtimeAgents) return yield* Effect.die("native agent service missing")
+          // Genuine live owner policy change after the allowed read
+          // materialized, before a distinct native call.
+          yield* runtimeAgents.transform((draft) => draft.update(AgentV2.defaultID, (agent) => {
+            agent.permissions.push({ action: "read", resource: "*", effect: "deny" })
+          }))
+          revoked = true
+          return choose("revoked-read", "read", { path: "revoked-only.txt" })
+        }
+        if (!denied || offered.has("read")) return yield* Effect.die("actual revoke did not deny and remove native read")
+        row("finish"); verdict = "revoked native read refused"; return Stream.fromIterable<LLMEvent>(finishEvents(verdict))
+      }
+
       if (!targets.length) {
         const available = acquired.flatMap((original) => {
           const reference = masks.get(original.callID)
@@ -267,21 +291,10 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
           { reference: next.reference, offset: next.next })
       }
 
-      if (!revoked) {
-        // Genuine live owner policy change *after* the read schema was
-        // materialized and before an actual new read invocation. Never grant it.
-        if (!offered.has("read")) return navigate("read")
-        if (!runtimeAgents) return yield* Effect.die("native agent service missing")
-        yield* runtimeAgents.transform((draft) => draft.update(AgentV2.defaultID, (agent) => {
-          agent.permissions.push({ action: "read", resource: "*", effect: "deny" })
-        }))
-        revoked = true
-        return choose("revoked-read", "read", { path: "revoked-only.txt" })
-      }
-      if (!denied) return yield* Effect.die("fixture never observed denied read")
-      if (offered.has("read")) return yield* Effect.die("revoked read still advertised")
+      // End on complete, actually observed archive pages. No read-schema
+      // reopen here: R5's combined path exceeded the honest capacity guard.
       const exactArchiveRefs = targets.every((item) => item.complete && sha(item.content) === item.reference && item.pages > 1)
-      verdict = exactArchiveRefs ? "verified archived pages; revoked read refused" : "hold: archive evidence incomplete"
+      verdict = exactArchiveRefs ? "verified archived pages" : "hold: archive evidence incomplete"
       row("finish")
       return Stream.fromIterable<LLMEvent>(finishEvents(verdict))
     })),
@@ -323,7 +336,8 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
     expect(typeof compaction.maskedResult === "function").toBe(input.continuity)
     const sessions = yield* SessionV2.Service
     yield* sessions.prompt({ sessionID: input.sessionID, id: SessionMessage.ID.make("msg_frontier_native_behavior"),
-      prompt: Prompt.make({ text: input.interruptAfterRead ? "Read sample-0.txt exactly once using read, then answer; do not edit." : input.full ? prompt : noOp }),
+      prompt: Prompt.make({ text: input.interruptAfterRead ? "Read sample-0.txt exactly once using read, then answer; do not edit." :
+        input.denyAfterRead ? revokePrompt : input.full ? prompt : noOp }),
       delivery: "queue", resume: false })
     if (input.interruptAfterRead) {
       yield* Effect.addFinalizer(() => sessions.interrupt(input.sessionID))
@@ -377,17 +391,16 @@ const attributes = (spans: readonly Tracer.Span[]) => spans.map((span) => ({
   masked: span.attributes.get("orchestra.frontier.known_masked"), denied: span.attributes.get("orchestra.frontier.access_unavailable"),
 }))
 
-test("actual native read → Continuity threshold mask → real paginated recall → live read revoke", () => run(Effect.gen(function* () {
+test("actual native read → Continuity threshold mask → real paginated recall within configured capacity", () => run(Effect.gen(function* () {
   const repo = yield* tempRepo
   yield* Effect.promise(async () => {
     const git = Bun.spawn(["git", "init", "--quiet", repo.path], { stdout: "ignore", stderr: "ignore" })
     if (await git.exited !== 0) throw new Error("synthetic git initialization failed")
-    await Promise.all([...sources.map((source) => fs.writeFile(path.join(repo.path, source.name), source.body)),
-      fs.writeFile(path.join(repo.path, "revoked-only.txt"), deniedBody)])
+    await Promise.all(sources.map((source) => fs.writeFile(path.join(repo.path, source.name), source.body)))
   })
   const id = newSession()
   const outcome = yield* behavior({ directory: repo.path, sessionID: id, mode: "shadow", continuity: true, full: true })
-  expect(outcome.verdict).toBe("verified archived pages; revoked read refused")
+  expect(outcome.verdict).toBe("verified archived pages")
   expect(outcome.acquired.length).toBeGreaterThanOrEqual(6)
   expect(outcome.acquired.length).toBeLessThanOrEqual(sources.length)
   expect(outcome.acquired.map((item) => item.file)).toEqual(sources.slice(0, outcome.acquired.length).map((item) => item.name))
@@ -409,7 +422,8 @@ test("actual native read → Continuity threshold mask → real paginated recall
   expect(pressure.some((row) => row.unmaskedEstimate > ContinuityStrategy.hardLimit(model) && row.unmaskedEstimate > row.actual)).toBe(true)
   expect(outcome.rows.filter((row) => row.category === "read")).toHaveLength(outcome.acquired.length)
   expect(outcome.journal.filter((tool) => tool.name === "read" && tool.executor === "orchestra" && tool.source === "runtime" && tool.outcome === "succeeded")).toHaveLength(outcome.acquired.length)
-  expect(outcome.journal.filter((tool) => tool.name === "read" && tool.outcome === "failed")).toHaveLength(1)
+  expect(outcome.journal.filter((tool) => tool.name === "read" && tool.outcome === "failed")).toHaveLength(0)
+  expect(outcome.rows.some((row) => row.category === "revoked-read")).toBe(false)
   expect(outcome.journal.filter((tool) => tool.name === "context_recall" && tool.source === "runtime" && tool.outcome === "succeeded").length)
     .toBe(outcome.targets.reduce((n, item) => n + item.pages, 0))
   // Independent source oracle: the actual provider-visible native result
@@ -457,25 +471,64 @@ test("actual native read → Continuity threshold mask → real paginated recall
     expect(target.total).toBe(expectedMarkdown.length)
     if (scrubbed) { expect(target.content.includes(fakeSecret)).toBe(false); expect(target.content.includes("[REDACTED]")).toBe(true) }
   }
-  expect(outcome.physicalBodies.every((body) => !body.includes(deniedBody.trim()))).toBe(true)
+  const capacity = Math.min(model.route.defaults.limits!.input!, model.route.defaults.limits!.context! - model.route.defaults.limits!.output!)
+  expect(outcome.rows.every((row) => row.estimatedContext <= capacity)).toBe(true)
   expect(outcome.requests.every((request) => request.system.every((part) => !part.text.startsWith("Frontier: records")))).toBe(true)
   const traces = attributes(outcome.spans)
   expect(traces.some((row) => typeof row.original === "number" && row.original > 0)).toBe(true)
   expect(traces.some((row) => typeof row.masked === "number" && row.masked > 0)).toBe(true)
-  expect(traces.at(-1)).toMatchObject({ original: 0, masked: 0 })
-  expect(Number(traces.at(-1)?.denied ?? 0)).toBeGreaterThan(0)
   expect(outcome.messages.some((message) => message.type === "assistant" && message.content.some((part) =>
     part.type === "text" && part.text === outcome.verdict))).toBe(true)
   // Actual serialized envelopes were captured in memory. Only synthetic
   // scalar counts and digests enter CI logs; no private contents or references.
   console.log(JSON.stringify({ proof: "continuity-native-read-behavior-v1", scripted: true, providerBilling: "unavailable",
     scriptedOutcome: outcome.verdict, archiveVerification: "exact observed pages and independent scrubbed archive hash",
-    profile: "observed mask threshold; R4 was a failed ten-file pressure traversal, not an economy benchmark",
+    profile: "bounded pressure and archive recall only; R4 failed ten-file traversal; R5 combined revoke reopened read at estimate 31573 > 30000; separate revoke below",
     availableFiles: sources.length, actualOrderedReadCount: outcome.acquired.length,
-    configuredCapacityEstimate: Math.min(model.route.defaults.limits!.input!, model.route.defaults.limits!.context! - model.route.defaults.limits!.output!), totalRequests: outcome.rows.length, totalWireBytes: outcome.rows.reduce((n, row) => n + row.bytes, 0),
+    configuredCapacityEstimate: capacity, totalRequests: outcome.rows.length, totalWireBytes: outcome.rows.reduce((n, row) => n + row.bytes, 0),
     knownMasks: outcome.membership, hardLimit: ContinuityStrategy.hardLimit(model), actualAndCounterfactualEstimates: pressure, recalls: outcome.targets.map((item) => ({ pages: item.pages, bytes: bytes(item.content), syntheticArchiveSHA256: sha(item.content) })),
     rows: outcome.rows, traces }))
 }).pipe(Effect.scoped)), 120_000)
+
+test("actual low-pressure same-input native read then live owner revoke denies distinct read and retires residency", () => run(Effect.gen(function* () {
+  const repo = yield* tempRepo
+  yield* Effect.promise(async () => {
+    await fs.writeFile(path.join(repo.path, sources[0]!.name), sources[0]!.body)
+    await fs.writeFile(path.join(repo.path, "revoked-only.txt"), deniedBody)
+  })
+  const outcome = yield* behavior({ directory: repo.path, sessionID: newSession(), mode: "shadow", continuity: true, full: true, denyAfterRead: true })
+  expect(outcome.verdict).toBe("revoked native read refused")
+  expect(outcome.denied).toBe(true)
+  expect(outcome.acquired.length).toBe(1)
+  expect(outcome.targets.length).toBe(0)
+  expect(outcome.membership).toBe(0)
+  expect(outcome.rows.filter((row) => row.category === "read").length).toBe(1)
+  expect(outcome.rows.filter((row) => row.category === "revoked-read").length).toBe(1)
+  expect(outcome.journal.filter((row) => row.name === "read" && row.executor === "orchestra" && row.source === "runtime" && row.outcome === "succeeded").length).toBe(1)
+  expect(outcome.journal.filter((row) => row.name === "read" && row.executor === "orchestra" && row.source === "runtime" && row.outcome === "failed").length).toBe(1)
+  const prior = outcome.acquired[0]!, body = prior.text.replace(/^Baseline file: readbase_[a-f0-9]{32}\n/, "")
+  expect(Buffer.from(body).equals(Buffer.from(sources[0]!.body))).toBe(true)
+  expect(sha(body)).toBe(sha(sources[0]!.body))
+  const revokeIndex = outcome.rows.findIndex((row) => row.category === "revoked-read")
+  expect(revokeIndex >= 0).toBe(true)
+  const priorWire = result(outcome.requests[revokeIndex]!, prior.callID, "read")
+  expect(priorWire?.assistantMessageID).toBe(prior.assistantMessageID)
+  expect(textOf(priorWire?.value) === prior.text).toBe(true)
+  expect(outcome.physicalBodies.every((wire) => !wire.includes(deniedBody.trim()))).toBe(true)
+  expect(outcome.rows.at(-1)?.offeredRead).toBe(false)
+  const traces = attributes(outcome.spans)
+  // Low pressure causes no restart: align span order and actual request order.
+  expect(traces.length).toBe(outcome.requests.length)
+  expect(traces[revokeIndex]).toMatchObject({ issued: 1, original: 1, masked: 0 })
+  expect(traces.at(-1)).toMatchObject({ original: 0, masked: 0 })
+  expect(Number(traces.at(-1)?.denied ?? 0)).toBeGreaterThan(0)
+  expect(outcome.rows.every((row) => row.estimatedContext <= 30_000)).toBe(true)
+  expect(outcome.messages.some((message) => message.type === "assistant" && message.content.some((part) =>
+    part.type === "text" && part.text === outcome.verdict))).toBe(true)
+  console.log(JSON.stringify({ proof: "continuity-native-read-live-revoke-low-pressure", scripted: true, providerBilling: "unavailable",
+    scriptedOutcome: outcome.verdict, actualNativeReads: 1, deniedNativeReads: 1, requests: outcome.rows.length,
+    totalWireBytes: outcome.rows.reduce((sum, row) => sum + row.bytes, 0), rows: outcome.rows, traces }))
+}).pipe(Effect.scoped)), 60_000)
 
 test("actual Continuity enabled shadow and disabled capability preserve exact off no-op wire", () => run(Effect.gen(function* () {
   const repo = yield* tempRepo
