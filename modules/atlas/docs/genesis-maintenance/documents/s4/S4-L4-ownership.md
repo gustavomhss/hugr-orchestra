@@ -34,7 +34,7 @@ Antes de mascarar, confirme context_recall materializado e economia estimada. Ar
 
 M protege: `skill`, `todowrite`, `todoread`, `context_recall`, `task`, `maestro_request_review`. Preserve a proteção. Stub aponta ao primeiro chunk; anexos ficam como nomes, sem seus binários. Índice, Markdown por hash e memory.json ficam em `<data>/continuity/<sha256(sessionID)>`. Hash/tamanho são conferidos; flush/rename/mutex não provam atomicidade da Session. Falha de carga deixa máscaras vazias e loaded definido, sem retentativa: não conclua que o arquivo recuperável está vazio. [M:PROTECTED; C § Mascaramento preserva uma cauda recuperável]
 
-Recall exige permissão, busca/lista são locais/lexicais e referência pode alcançar outra sessão do mesmo seat. Missing não equivale a “sem match”. Mantenha `modules/continuity/src/v2/strategy.ts`, `masking.ts`, `archive.ts` e `tools.ts`. [C § Mascaramento preserva uma cauda recuperável]
+Recall exige permissão; busca/lista/referência ordinária são locais à sessão atual. Missing não equivale a “sem match”. Handoff privado e resume de checkpoint são caminhos explícitos do host, com prova da tentativa/tarefa/seat/sessão, não acesso implícito por hash. Mantenha `modules/continuity/src/v2/strategy.ts`, `masking.ts`, `archive.ts` e `tools.ts`; Atlas conserva a propriedade do log de contexto e a fila do commit. [C § Mascaramento preserva uma cauda recuperável; docs/specs/rivet/atlas-handoff.md]
 
 ## RAG separa fonte, chunk, revisão e prova
 

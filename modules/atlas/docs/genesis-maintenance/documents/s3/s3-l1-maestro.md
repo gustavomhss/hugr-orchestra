@@ -188,3 +188,7 @@ Smoke comportamental de composição: contribuições reais Maestro+Continuity e
 ## Rivet identity consolidation
 
 Rivet é a identidade pública única do ciclo de contexto e do estágio antes chamado Frontier. O fixture de runner usa a flag canônica e o prefixo Rivet; continua verificando o produtor real, permissões e resultado registrado. Fatos admissíveis continuam fechados, somente leitura e off por padrão. Nenhuma autorização, execução, nova coleta ou evidência original é inferida do nome.
+
+## Rivet–Atlas: handoff privado delimitado
+
+O handoff Rivet–Atlas não concede autoridade ao Maestro nem ao modelo: o host opta por identidade exata do Board, tentativa nativa e seat, policy configurada/live e destino privado. Um checkpoint de memória deve ter sido produzido/admitido pelo tool canônico e estar realmente no repositório landed. Preview e preparação não são prova de entrega. [docs/specs/rivet/atlas-handoff.md]

@@ -154,3 +154,7 @@ A composição opcional de custódia Linux e o leitor de decisão do dono perman
 ## Rivet identity consolidation
 
 Rivet unifica a identidade de continuidade e contexto de decisão, sem alterar o workflow Relay, sua autoridade, passos, guardas, recibos ou exclusão de execução protegida. Um fato registrado recuperável não é uma autorização nem conclusão do Relay.
+
+## Rivet–Atlas: handoff privado delimitado
+
+O handoff privado não é novo hook Relay nem fase de workflow. Histórico protegido de WorkflowBound é excluído deste perfil; nenhum turno normal chama Atlas, e os gates governados do Relay permanecem separados. [docs/specs/rivet/atlas-handoff.md]
