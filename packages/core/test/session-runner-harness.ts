@@ -213,7 +213,8 @@ export const setup = setupAt("/project")
 export const runtimeJournal = Effect.fnUntraced(function* (sessionID: SessionV2.ID) {
   const { db } = yield* Database.Service
   const rows = yield* db.select({
-    session_id: SessionExecutionAttemptTable.session_id, assistant_message_id: SessionExecutionToolTable.assistant_message_id,
+    session_id: SessionExecutionAttemptTable.session_id, phase: SessionExecutionAttemptTable.phase,
+    assistant_message_id: SessionExecutionToolTable.assistant_message_id,
     call_id: SessionExecutionToolTable.call_id, name: SessionExecutionToolTable.name,
     executor: SessionExecutionToolTable.executor, outcome: SessionExecutionToolTable.outcome, source: SessionExecutionToolTable.source,
   }).from(SessionExecutionToolTable)

@@ -80,6 +80,12 @@ let beforeCompact = 0, afterCompact = 0
 function must(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message)
 }
+function object(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+function array(value: unknown): value is unknown[] {
+  return Array.isArray(value)
+}
 function eventsForText(text: string) {
   const id = "script-text-" + traces.length
   return [LLMEvent.stepStart({ index: 0 }), LLMEvent.textStart({ id }),
@@ -125,12 +131,12 @@ function oneFact(request: LLMRequest) {
   const packets = request.system.filter((part) => part.text.startsWith(prefix))
   must(packets.length <= 1, "duplicate fact packet")
   if (!packets.length) return
-  const records = JSON.parse(packets[0].text.slice(prefix.length)) as unknown
-  must(Array.isArray(records) && records.length === 1, "unexpected closed facts")
+  const records: unknown = JSON.parse(packets[0].text.slice(prefix.length))
+  must(array(records) && records.length === 1, "unexpected closed facts")
   const fact = records[0]
-  must(Object.keys(fact).sort().join(",") === "gate,state" && fact.gate === "admission-recorded" &&
-    ["ORIENT", "CLARIFY", "READY_TO_DRAFT"].includes(fact.state), "nonclosed fact")
-  return fact.state as State
+  must(object(fact) && Object.keys(fact).sort().join(",") === "gate,state" && fact.gate === "admission-recorded" &&
+    (fact.state === "ORIENT" || fact.state === "CLARIFY" || fact.state === "READY_TO_DRAFT"), "nonclosed fact")
+  return fact.state
 }
 function size(request: LLMRequest) {
   // Only normalized model-facing segments; never log their content. No billed-token claim.
@@ -209,22 +215,30 @@ function script(request: LLMRequest) {
   // Baseline is not given any stored-message IDs or state. Search own current
   // session history using the known record syntax, then use the returned source.
   if (!recallSearchIssued) return offer("context_recall", { query: "admission message", limit: 10 }, "recall-search", () => { recallSearchIssued = true })
-  const pages = originalResults(request, "context_recall").map((text) => JSON.parse(text))
+  const pages = originalResults(request, "context_recall").map((text): unknown => JSON.parse(text)).filter(object)
   if (!recallLookupIssued) {
-    const search = pages.find((value) => value.status === "found" && Array.isArray(value.matches))
-    must(search, "owner history search did not appear in actual tool-result")
-    const matches = search.matches.filter((entry: any) => entry.field === "tool.output" &&
-      typeof entry.snippet === "string" && !!toolState(entry.snippet) &&
-      typeof entry.source?.message_id === "string" && typeof entry.source?.part_id === "string")
+    const search = pages.find((value) => value.status === "found" && array(value.matches))
+    must(search && array(search.matches), "owner history search did not appear in actual tool-result")
+    const matches = search.matches.flatMap((entry) => {
+      if (!object(entry) || entry.field !== "tool.output" || typeof entry.snippet !== "string" || !toolState(entry.snippet) ||
+          !object(entry.source) || typeof entry.source.message_id !== "string" || typeof entry.source.part_id !== "string") return []
+      return [{ message_id: entry.source.message_id, part_id: entry.source.part_id }]
+    })
     must(matches.length === 1, "ambiguous owner history search")
-    const source = matches[0].source
+    const source = matches[0]
     return offer("context_recall", { message_id: source.message_id, part_id: source.part_id, limit: 6000 }, "recall-lookup", () => { recallLookupIssued = true })
   }
   const page = pages.find((value) => value.status === "found" && value.complete === true && typeof value.content === "string")
-  must(page, "actual owner history page is absent or incomplete")
-  const part = JSON.parse(page.content)
-  must(part.type === "tool" && part.name === recordTool && part.state.status === "completed", "recalled source is not the original governed tool")
-  const state = toolState(part.state.content.filter((item: any) => item.type === "text").map((item: any) => item.text).join("\n"))
+  must(page && typeof page.content === "string", "actual owner history page is absent or incomplete")
+  const part: unknown = JSON.parse(page.content)
+  must(object(part) && part.type === "tool" && part.name === recordTool && object(part.state) &&
+    part.state.status === "completed" && array(part.state.content), "recalled source is not the original governed tool")
+  const text = part.state.content.flatMap((item) => {
+    if (!object(item) || item.type !== "text") return []
+    must(typeof item.text === "string", "invalid recalled text content")
+    return [item.text]
+  }).join("\n")
+  const state = toolState(text)
   must(state, "recalled source lacks recorded state")
   return finish(state, "recalled")
 }
