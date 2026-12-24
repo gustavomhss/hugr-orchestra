@@ -173,12 +173,12 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
           if (raw === undefined) throw new Error("Missing exact result bytes")
           if (call.name === Decision.name) {
             const p = JSON.parse(raw) as C.EvidencePage
-            expect(p.step).toBe(call.step); expect(p.stream).toBe(call.stream); expect(p.offset).toBe(call.offset)
+            expect(p.step).toBe(call.step); expect(p.stream).toBe(call.stream); expect(p.offset === call.offset).toBe(true)
             const id = key(p.step, p.stream), prior = pieces.get(id) ?? [], bytes = Buffer.from(p.base64, "base64")
             expect(bytes.length).toBe(p.bytes); prior.push(bytes); pages++
             if (p.nextOffset === undefined) {
               const original = Buffer.concat(prior); expect(original.length).toBe(p.totalBytes); expect(hash(original)).toBe(p.sha256)
-              if (id === "test:combined") expect(original).toEqual(originalD1)
+              if (id === "test:combined") expect(originalD1 !== undefined && original.equals(originalD1)).toBe(true)
               observed.set(id, original); nextOffsets.delete(id); pieces.delete(id)
             } else { expect(p.nextOffset).toBe(p.offset + p.bytes); nextOffsets.set(id, p.nextOffset); pieces.set(id, prior) }
           } else {

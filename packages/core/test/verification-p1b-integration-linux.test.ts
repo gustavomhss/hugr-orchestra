@@ -241,7 +241,7 @@ for (const denyStatus of [false, true]) linux(denyStatus ? "P1b actual joined de
       if (!image) return yield* Effect.die("BLOCKED: immutable image qualification failed")
       expect(image.fingerprint).toMatchObject({ head: repo.head, indexTree: repo.indexTree, candidateTree: repo.candidateTree })
       const snapshot = yield* Snapshot.Service
-      expect(yield* snapshot.capture()).toBe(repo.candidateTree)
+      expect((yield* snapshot.capture()) === repo.candidateTree).toBe(true)
       const binding: P0.PlanBinding = { planID: "native-plan", ownerSession: sessionID, inputID, seatID: AgentV2.defaultID,
         workspaceID: "implicit-local", canonicalWorktree: repo.repo, canonicalRepo: repo.repo + "/.git", policyRevision: "fixture-policy",
         authorizationRef: "explicit-fixture-owner", childReceiptRef: "fixture-child", cardBinding: "fixture-card", leaseID: "native-lease" }
@@ -361,7 +361,7 @@ for (const denyStatus of [false, true]) linux(denyStatus ? "P1b actual joined de
       ])
       expect(yield* privateStore.executionCurrent(actualScope)).toBe(false)
       for (const [step] of channelKeys) expect(yield* privateStore.lookupCommittedEvidence(actualScope, step)).toBeDefined()
-      expect(yield* snapshot.capture()).toBe(repo.candidateTree)
+      expect((yield* snapshot.capture()) === repo.candidateTree).toBe(true)
       grant = decisionProof // explicit owner D2 grant, not a wake from candidate-ready.
       yield* runner.run({ sessionID, force: true })
       expect(decision).toBeDefined(); expect(requests).toHaveLength(4); expect(pages).toBe(6)
@@ -375,7 +375,7 @@ for (const denyStatus of [false, true]) linux(denyStatus ? "P1b actual joined de
       expect(requests).toHaveLength(4) // revoked candidate cannot retry D1 or wake D2
       allowed = false; grant = undefined
       expect(yield* reader.read(actualScope, { step: "diff", stream: "stdout", offset: 0, limit: 32 })).toBeUndefined()
-      expect(yield* snapshot.capture()).toBe(repo.candidateTree)
+      expect((yield* snapshot.capture()) === repo.candidateTree).toBe(true)
     }).pipe(Effect.provide(layer), Effect.scoped))
   } finally { await tmp[Symbol.asyncDispose]() }
 }, 120_000)

@@ -622,9 +622,9 @@ export function bindRunner(deps: RunnerDependencies) {
           return !!token && token === live.registrationIdentity(name) &&
             materialization.definitions.length === 1 && materialization.definitions[0].name === name &&
             (yield* gate.admitted(live, session.id, inputID))
-        }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false)))
+        }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
         return (yield* current) ? { materialization, current } satisfies DecisionTurn : false as const
-      }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false as const)))
+      }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false as const)))
     },
     turn(input: RunnerTurn) {
       const { session, attempt, agent } = input
