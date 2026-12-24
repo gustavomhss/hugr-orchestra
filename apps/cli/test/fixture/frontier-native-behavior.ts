@@ -5,7 +5,7 @@
  * an actual owner-authorized history recall page. No network inference. */
 import fs from "node:fs"
 import path from "node:path"
-import type { LLMRequest, ToolResultPart } from "../../../../packages/llm/src"
+import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "../../../../packages/llm/src"
 
 const mode = process.argv[2]
 const root = process.argv[3]
@@ -99,8 +99,14 @@ function eventsForCall(id: string, name: string, input: Readonly<Record<string, 
 function body(part: ToolResultPart): string | undefined {
   if (part.result.type === "error") return
   if (part.result.type === "content") {
-    if (part.result.value.some((it) => it.type !== "text")) return
-    return part.result.value.map((it) => it.type === "text" ? it.text : "").join("\n")
+    const content: unknown = part.result.value
+    if (!array(content)) return
+    const text: string[] = []
+    for (const item of content) {
+      if (!object(item) || item.type !== "text" || typeof item.text !== "string") return
+      text.push(item.text)
+    }
+    return text.join("\n")
   }
   if (typeof part.result.value === "string") return part.result.value
   if (part.result.type === "json") return JSON.stringify(part.result.value)
@@ -246,7 +252,7 @@ function script(request: LLMRequest) {
 const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
   prepare: () => Effect.die("fixture never prepares transport"),
   generate: () => Effect.die("fixture never generates remotely"),
-  stream: (request) => Stream.unwrap(Effect.sync(() => Stream.fromIterable(script(request)))),
+  stream: (request) => Stream.unwrap(Effect.sync(() => Stream.fromIterable<FixtureLLMEvent>(script(request)))),
 }))
 const config = Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([
   new Config.Document({ type: "document", info: Schema.decodeUnknownSync(Config.Info)({

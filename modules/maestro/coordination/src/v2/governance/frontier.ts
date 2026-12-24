@@ -54,7 +54,7 @@ export function make(input: { readonly db: Db; readonly location: Location.Inter
     // A newer input/placement/epoch, pending steer, or appended event during
     // acquisition invalidates all observations before they leave this boundary.
     return (yield* current(input, query)) ? facts : []
-  }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed([])))
+  }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed([])))
 }
 
 function current(input: { readonly db: Db; readonly location: Location.Interface }, query: Query) {
