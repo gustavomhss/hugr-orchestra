@@ -12,6 +12,8 @@ import {
   readCard,
 } from "@orchestra/atlas-boundary/record-log"
 import { Board } from "@orchestra/schema/board"
+import { RivetAtlas } from "../rivet-atlas"
+import { exportMember, marker, readMarker, rivetGitEnv, verifyGitProof, type Member } from "./queue-rivet"
 import { PartTable, SessionTable } from "../session/sql"
 import type { BoardRecord } from "./record"
 import {
@@ -90,11 +92,18 @@ export function makeRecord(ctx: Context) {
    * member's thread, attempts, logbook entry and Orientation milestone, all through Atlas's writers. The bundle is
    * assembled from base's tip on every rebuild, so an ejected card leaves nothing behind.
    */
-  const recordBundle = Effect.fnUntraced(function* (row: ProjectRow, scratch: string, issues: ReadonlyArray<IssueRow>, label: string) {
+  const recordBundle = Effect.fnUntraced(function* (
+    row: ProjectRow, directory: string, scratch: string, members: ReadonlyArray<Member>, label: string,
+  ) {
     const now = yield* Clock.currentTimeMillis
+    const issues = members.map((member) => member.issue)
     // An unknown visibility is treated as public, so free text never reaches a tree that might be.
     const visibility = yield* deps.gh(["api", `repos/${row.github_repo}`, "--jq", ".private"])
     const redact = visibility.exitCode !== 0 || visibility.stdout.trim() !== "true"
+    // No archive lookup for ordinary/public/unknown requests. Existing Board
+    // record redaction remains independent of the optional exact host grant.
+    const grant = !redact && deps.rivet?.export ? RivetAtlas.currentGrant() : undefined
+    let candidate: Member | undefined
     const ids = issues.map((issue) => issue.id)
     const found = yield* deps.quiet((tx) =>
       Effect.gen(function* () {
@@ -186,6 +195,9 @@ export function makeRecord(ctx: Context) {
               },
               { redact, at: iso(session.time_updated) },
             )
+            if (grant && attempt.n === last && attempt.n === grant.attempt && attempt.session_id === grant.sessionId &&
+                attempt.seat === grant.member && key === grant.taskId && row.repo_project_id === grant.projectId &&
+                row.github_repo === grant.repo) candidate = members.find((member) => member.issue.id === issue.id)
           })
         const record = issue.record
         if (!issue.pr_number || !record) return
@@ -207,9 +219,34 @@ export function makeRecord(ctx: Context) {
         appendMilestone(scratch, { card: key, pr: issue.pr_number })
       })
     })
-    yield* git(scratch, ["add", "--", ".atlas"])
-    if ((yield* git(scratch, ["diff", "--cached", "--quiet"])).code === 0) return
-    yield* git(scratch, [...AUTHOR, "commit", "--quiet", "-m", `chore(queue): record ${label}`])
+    const exported = candidate && grant ? yield* exportMember(ctx, row, directory, scratch, candidate, grant) : undefined
+    const current = exported?.current
+    // Failed staging, changed consent, or a failed commit must never be
+    // interpreted as a published record; discard the detached scratch instead.
+    if (current && !(yield* current)) return undefined
+    const proofEnv = exported ? rivetGitEnv : undefined
+    const added = yield* git(scratch, ["add", "--", ".atlas"], proofEnv)
+    if (added.code !== 0 || current && !(yield* current)) return undefined
+    if (exported && !(yield* verifyGitProof(ctx, scratch, exported.files, true))) return undefined
+    const diff = yield* git(scratch, ["diff", "--cached", "--quiet"], proofEnv)
+    if (diff.code !== 0 && diff.code !== 1 || current && !(yield* current)) return undefined
+    if (diff.code === 1) {
+      const committed = yield* git(scratch, [...AUTHOR, "commit", "--quiet", "-m", `chore(queue): record ${label}`,
+        ...(exported ? ["-m", marker(exported.grant)] : [])], proofEnv)
+      if (committed.code !== 0 || current && !(yield* current)) return undefined
+      if (exported) {
+        const committedMarker = yield* readMarker(ctx, scratch, "HEAD", label)
+        if (committedMarker.status !== "marked" || committedMarker.digest !== RivetAtlas.grantDigest(exported.grant)) return undefined
+      }
+    } else if (exported) {
+      // A valid idempotent archive receipt is not a new marked record commit.
+      // With no staged change we cannot bind the live grant to a publication;
+      // conservatively stop, rather than push an unmarked integration head.
+      return undefined
+    }
+    if (exported && !(yield* verifyGitProof(ctx, scratch, exported.files, false))) return undefined
+    if (current && !(yield* current)) return undefined
+    return { current, destination: exported?.destination, grant: exported?.grant }
   })
 
   /** The card's record as Atlas reads it: Maestro's fields plus the host's facts, checks, cost, lineage and integration. */

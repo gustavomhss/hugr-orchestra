@@ -57,6 +57,10 @@ export function rivetDecisionContext(value: string | undefined, legacy: string |
 const decisionContextMode = () => rivetDecisionContext(process.env.ORCHESTRA_RIVET_DECISION_CONTEXT, process.env.ORCHESTRA_FRONTIER)
 
 export const Flag = {
+  /** Explicit single task-attempt host consent; not a project setting or model-supplied input. */
+  get ORCHESTRA_RIVET_ATLAS_CONTEXT(): string | undefined {
+    return process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
+  },
   // Independent of the global experimental toggle; read live on every access.
   get ORCHESTRA_RIVET_DECISION_CONTEXT(): RivetDecisionContext {
     return decisionContextMode()
