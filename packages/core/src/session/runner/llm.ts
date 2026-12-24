@@ -14,6 +14,8 @@ import { RequestAdmission } from "@orchestra/llm/route"
 import { Cause, Context, DateTime, Effect, Fiber, FiberSet, Layer, Option, Queue, Scope, Stream } from "effect"
 import { AgentV2 } from "../../agent"
 import { CapabilityInvocation } from "../../capability/invocation"
+import { ContextBudget } from "../context-budget"
+import { ContextHistory } from "../context-history"
 import { Config } from "../../config"
 import { Database } from "../../database/database"
 import { EventV2 } from "../../event"
@@ -248,29 +250,46 @@ const layer = Layer.effect(
         (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
         currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
       if (promoted || !browse) cursor.reset()
+      // A configured output allowance informs the input target; it is never written back to generation options.
+      const defaults = model?.defaults
+      const route = model?.route.defaults
+      // A checkpoint can remove the current user's message from the request without ending that input's accounting.
+      const cutoff = entries.at(-1)?.seq
+      const persisted = cutoff !== undefined && !context.some((message) => message.type === "user")
+        ? yield* SessionHistory.currentInputBudget(db, session.id, cutoff) : undefined
+      const plan = ContextBudget.plan(context, (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model && {
+        context: defaults?.limits?.context ?? route?.limits?.context,
+        input: defaults?.limits?.input ?? route?.limits?.input,
+        output: defaults?.generation?.maxTokens ?? route?.generation?.maxTokens ?? defaults?.limits?.output ?? route?.limits?.output,
+      }, persisted)
       const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
         [...effectiveRules, ...stepTools.hidden],
-        browse ? { discovery: { seat: agent.id, cursor, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
+        browse ? { discovery: { seat: agent.id, cursor, budget: scoped ? undefined : plan, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
       )
       // The scope narrows what is advertised; `settle` and `authorize` refuse the rest.
       const toolMaterialization = materialized && {
         ...materialized,
         definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
       }
+      const offered = toolMaterialization?.definitions ?? []
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const { system: systemText, context: contextText } = yield* instructionsForTurn({
-        agent, system, phase: cursor.guidance(), prStage: scoped?.prStage, tools: toolMaterialization?.definitions ?? [], history: context,
+      const { system: instructions, context: contextText } = yield* instructionsForTurn({
+        budget: cursor.projecting() ? plan : undefined,
+        instructionNames: cursor.instructionNames(),
+        agent, system, phase: cursor.guidance(), prStage: scoped?.prStage, tools: offered, history: context,
         workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
       })
-      // Only provider-model turns pass through the compaction transform; a hosted engine receives its history as is.
-      const messages = model
-        ? yield* compaction.transform({
-            sessionID: session.id,
-            messages: [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])],
-            model,
-            tools: toolMaterialization?.definitions ?? [],
-          })
+      // A fresh cursor after compaction can restore only the current window, not the evidence that the checkpoint replaced.
+      // This is a runner-owned boundary notice, not a recovered instruction or user message.
+      const checkpointWindow = cursor.budgeting() && plan.start < 0 && context.some((message) => message.type === "compaction")
+      const systemText = checkpointWindow ? [...instructions,
+        "Checkpoint history boundary: discover_tools /history restores the transient budget view of the current window only. Originals before the checkpoint have not been restored. For missing archived observations, use context_recall only if it is actually admitted and available; if necessary, open that admitted tool first. Otherwise report the missing evidence or consult an authorized transcript. Do not assume a summary is the original evidence or bypass permission/refusal boundaries.",
+      ] : instructions
+      // Compaction strategies can archive tool output and persist masks. Never give one a budget stub as an original.
+      const original = model
+        ? [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])]
         : []
+      const messages = model ? yield* compaction.transform({ sessionID: session.id, messages: original, model, tools: offered }) : []
       const request = model && LLM.request({
         model,
         http: {
@@ -279,7 +298,7 @@ const layer = Layer.effect(
         providerOptions: { openai: { promptCacheKey } },
         system: systemText.map(SystemPart.make),
         messages: [...messages],
-        tools: toolMaterialization?.definitions ?? [],
+        tools: offered,
         toolChoice: isLastStep ? ToolChoice.make("none") : undefined,
       })
       // Compaction can itself call a provider. Its write-ahead boundary precedes both that path and the main stream.
@@ -335,7 +354,9 @@ const layer = Layer.effect(
             // Core selection has configured permissions, not a separate native Permission floor.
             nativeDenyFloor: [],
           },
-          materialization.settle({ sessionID: session.id, agent: agent.id, model: modelRef, assistantMessageID, call }),
+          materialization.settle({ sessionID: session.id, agent: agent.id, model: modelRef, assistantMessageID, call }).pipe(
+            Effect.provideService(ContextHistory.Capture, cursor.budgeting() && call.name === "skill" ? cursor.history.capture : undefined),
+          ),
         ).pipe(Effect.catchTag("Capability.Failure", (error) => Effect.die(error)))
       // Every Orchestra tool call of both engines passes here, so the scope's tool allow and call count hold for both.
       const settle = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
@@ -422,19 +443,37 @@ const layer = Layer.effect(
           prompt: Prompt.make({ text: event.text }),
           delivery: "steer",
         }, undefined, true).pipe(Effect.andThen(execution ? execution.wake(session.id) : Effect.void))
-      const source = request
-        ? llm.stream(request)
+      // A transformed copy may mask the later original that justifies folding a duplicate. Keep the strategy's
+      // entire view in that case, even when the copies look alike. Recovery and overflow always use the canonical request.
+      const view = model && !isLastStep && cursor.projecting() && original.length === messages.length &&
+        original.every((message, index) => message === messages[index])
+        ? cursor.history.project(context, plan, agent.id) : undefined
+      const wire = request && model && view?.folded
+        ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request
+      const delegatedSystem = isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText
+      const instructionFiles = host ? InstructionContext.agentsPaths(system.snapshot) : undefined
+      if (wire || (host && agent.info)) yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
+        // Count the delegated instruction fields as handed over. Count logical history once: historyEntries indexes
+        // the same messages. Native prompts, incremental delivery, private engine state and protocol overhead are unknown.
+        ...ContextBudget.measure(plan, wire ?? {
+          system: { instructions: delegatedSystem, context: contextText, instructionFiles }, messages: context, tools: offered,
+        }),
+        "orchestra.context.envelope": wire ? "core-request" : "host-delegation",
+        "orchestra.context.folded": view?.folded ?? 0, "orchestra.context.saved": view?.saved ?? 0,
+      }))
+      const source = wire
+        ? llm.stream(wire)
         : host && agent.info
           ? host.stream({
               session,
               agent: agent.info,
               model: modelRef,
-              system: isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText,
+              system: delegatedSystem,
               context: contextText,
-              instructionFiles: InstructionContext.agentsPaths(system.snapshot),
+              instructionFiles,
               history: context,
               historyEntries: entries,
-              tools: toolMaterialization?.definitions ?? [],
+              tools: offered,
               terminal: isLastStep,
               ...(scoped ? { scope: scoped.scope } : {}),
               execute,

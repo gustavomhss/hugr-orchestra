@@ -5,6 +5,7 @@ import { Effect, FiberSet, Stream } from "effect"
 import { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
 import type { EventV2 } from "../../event"
+import { AuxiliaryContext } from "../auxiliary-context"
 import { SessionLifecycle } from "../lifecycle"
 import type { SessionSchema } from "../schema"
 import type { SessionStore } from "../store"
@@ -53,22 +54,20 @@ export const make = (dependencies: Dependencies) =>
     const model = yield* dependencies.models.resolve(agent.model ? { ...session, model: agent.model } : session)
     yield* dependencies.subagentModels.assert(session.id, SessionRunnerModel.reference(model))
     const chunks: string[] = []
-    yield* dependencies.llm
-      .stream(
-        LLM.request({
-          model,
-          http: { headers: SessionRunnerModel.sessionHeaders(model, session.id) },
-          system: [SystemPart.make(agent.system)],
-          messages: [Message.user("Generate a title for this conversation:\n"), ...toLLMMessages(users, model)],
-          generation: { maxTokens: TITLE_OUTPUT_TOKENS },
-        }),
-      )
-      .pipe(
-        Stream.runForEach((event) => {
-          if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
-          return Effect.void
-        }),
-      )
+    const request = LLM.request({
+      model,
+      http: { headers: SessionRunnerModel.sessionHeaders(model, session.id) },
+      system: [SystemPart.make(agent.system)],
+      messages: [Message.user("Generate a title for this conversation:\n"), ...toLLMMessages(users, model)],
+      generation: { maxTokens: TITLE_OUTPUT_TOKENS },
+    })
+    yield* AuxiliaryContext.observe("title", request)
+    yield* dependencies.llm.stream(request).pipe(
+      Stream.runForEach((event) => {
+        if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
+        return Effect.void
+      }),
+    )
     const line = chunks
       .join("")
       .replace(/<think>[\s\S]*?<\/think>\s*/g, "")

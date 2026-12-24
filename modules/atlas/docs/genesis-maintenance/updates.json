@@ -640,13 +640,7 @@
       "docs/guides/agents.md": "100644:170c2bc25b4175cfe6352d474a9fd609fed369b9",
       "modules/maestro/coordination/src/v2/seats.ts": "100644:a9c33bd6e2b2bc8b5283a2822d3d23c0e7aa5737",
       "modules/maestro/coordination/test/v2-seats.test.ts": "100644:4acfdcb8decabf0879009ceb3372c6d0161072b8",
-      "packages/core/src/agent.ts": "100644:fc1a953e35fa1062bb57c512114447241355de2b",
-      "packages/core/src/session/runner/llm.ts": "100644:bbb51cf86e7d4bc8f9eef8537a02b21d6a801e4f",
-      "packages/core/src/session/runner/maestro-instructions.ts": "100644:67c371c30490e2725288853da3ae2f0f49d10998",
-      "packages/core/src/tool/discovery.ts": "100644:7e3af3af2afbdb23a43146212ca821301274e9f9",
-      "packages/core/src/tool/registry.ts": "100644:595699130290c0a96bd27a7dd6c735af97376069",
-      "packages/core/test/maestro-instructions.test.ts": "100644:253f4472cde8df0e9a0fbdad5105e3589de08119",
-      "packages/core/test/session-runner-tool-registry.test.ts": "100644:d856f9cba14dca02ad2102951c8fdbbb2f868951"
+      "packages/core/src/agent.ts": "100644:fc1a953e35fa1062bb57c512114447241355de2b"
     },
     "note": "Progressive instructions select registered seat guidance by granted tools, successful discovery and host review stage. Regression coverage protects custom prompts, grant boundaries, expansion, overrides and input resets."
   },
@@ -822,5 +816,56 @@
       "packages/core/test/godfile.test.ts": "100644:136823ffa23fa8e371cf3a60edbbaf18b273f8f9"
     },
     "note": "The host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.persistence",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/src/session/auxiliary-context.ts": "100644:b99abb9bd1e5bf1b46f8117314ff46c7cba36b4d",
+      "packages/core/src/session/compaction.ts": "100644:ee89926f132009bb1a002944f8c7b44337e17546",
+      "packages/core/src/session/context-budget.ts": "100644:e94b6a52218005706046fd7657812e8a83eaab5f",
+      "packages/core/src/session/context-history.ts": "100644:00453725b4d094cc2182192caac6d21a98725be4",
+      "packages/core/src/session/history.ts": "100644:0dbc9deea9d6249d554a1d54ecfb4e91c10c332b",
+      "packages/core/src/session/meeting-consolidation.ts": "100644:ba0cdb4818aa8a386a5ec59a4ccbd94fdbaf17ff",
+      "packages/core/src/session/runner/llm.ts": "100644:4365132fd1f86bc427966e7150b749a3c58c39dc",
+      "packages/core/src/session/runner/maestro-instructions.ts": "100644:ed0dd608c08de61a670da059961757c04857323a",
+      "packages/core/src/session/runner/title.ts": "100644:4598464e3550cd71438d54edb136ddc5bbae4bec",
+      "packages/core/src/tool/discovery.ts": "100644:63b157726ecdb505a6eafa756a05b994a3f3fafc",
+      "packages/core/src/tool/registry.ts": "100644:4b2a45579df2c04a1f7b5a3b00f0b0ae665f7be7",
+      "packages/core/src/tool/skill.ts": "100644:bc7ee011f49e261268d552682843ab2d517d520e",
+      "packages/core/src/tool/tool.ts": "100644:53becc69f1c60202dd736267ea2cc7e41c72051b"
+    },
+    "note": "The per-input advisory budget ranks admitted schemas by seat, phase, settled action and dependencies. Bounded labels and descriptions improve lexical ranking for already-admitted opaque MCP registrations without deriving the invocation ID, compiling all schemas or granting tools. Full guidance uses the admitted catalog, not the short offered list; authorized governed prerequisites are retained, and a wide explicit group releases focus after an action. A bounded SQL read carries input text and known/unknown usage across a checkpoint, without retrieving old tool output. Only attested stale navigation, sampled skill files or exact duplicates get a transient recoverable view. The canonical input to persistent compaction and overflow is preserved. The /history receipt requests only the current window; a native budget turn after a checkpoint reports that pre-checkpoint evidence has not returned. Native turns, logical host envelopes and auxiliary generate/title/compaction/meeting requests distinguish estimates from billed usage; host-private prompts are not measured. Fixed scopes, authorization, terminal limits and generation settings are unchanged. See session-execution, Maestro, integrations and docs/guides/context.md; no native Atlas activation or production-savings claim."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/context-budget.test.ts": "100644:5d72b70f3756099671f2f4e0e2abbb48c929cbb3",
+      "packages/core/test/context-history.test.ts": "100644:53e19ad9fb6c19c8d5585bab02c93841bd807ce6",
+      "packages/core/test/context-ledger.test.ts": "100644:e279ca9b099a742a5b8f43235a59e697ea3d2a0e",
+      "packages/core/test/maestro-instructions.test.ts": "100644:d078d382567128a3d2b5a2450e26d12bc9507c84",
+      "packages/core/test/session-auxiliary-context.test.ts": "100644:c64059062b3c76dfa426802ab75a58cfe45a957a",
+      "packages/core/test/session-runner-tool-registry.test.ts": "100644:01ce06ef5844aa31141e6f1dd1d430640ebda730"
+    },
+    "note": "Deterministic fixtures exercise actual session projections at a compaction checkpoint, natural-language lookup of genuine MCP registrations, failure to restore an earlier checkpoint, denied and custom seats, tool-group lifetime, full admitted guidance, native versus external host envelopes and four auxiliary inference entrypoints, including error and incomplete-usage behavior. They do not certify a hosted model bill, a live model run or an end-to-end savings percentage."
   }
 ]
