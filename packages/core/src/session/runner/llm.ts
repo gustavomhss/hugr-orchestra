@@ -14,7 +14,6 @@ import { RequestAdmission } from "@orchestra/llm/route"
 import { Cause, Context, DateTime, Effect, Fiber, FiberSet, Layer, Option, Queue, Scope, Stream } from "effect"
 import { AgentV2 } from "../../agent"
 import { CapabilityInvocation } from "../../capability/invocation"
-import { ContextBudget } from "../context-budget"
 import { ContextHistory } from "../context-history"
 import { Config } from "../../config"
 import { Database } from "../../database/database"
@@ -61,6 +60,8 @@ import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
 import { instructionsForTurn, supportsDiscovery } from "./maestro-instructions"
+import { VerificationHost } from "./verification-host"
+import { annotateContextEnvelope, contextPlanForTurn } from "./context-plan"
 import { toLLMMessages } from "./to-llm-message"
 import { SessionTitle } from "./title"
 import { ReadToolFileSystem } from "../../tool/read-filesystem"
@@ -123,6 +124,7 @@ const layer = Layer.effect(
     const appProcess = yield* AppProcess.Service
     const skills = yield* SkillV2.Service
     const questions = yield* QuestionV2.Service
+    const verificationHost = yield* VerificationHost.Service
     // The process-global execution, for the wake a host's own event asks for; absent where nothing drains Sessions.
     const execution = Option.getOrUndefined(yield* Effect.serviceOption(SessionExecution.Service))
     const workflowHosts = yield* RelayWorkflowSession.Service
@@ -147,6 +149,9 @@ const layer = Layer.effect(
 
     const hosts = yield* ExecutionHost.Service
     const engineOf = ExecutionHost.engineOf(agents, store, hosts)
+    const verification = VerificationHost.bindRunner({ host: verificationHost, db, events, store, agents, tools, location, engineOf,
+      currentWorkflow: (id) => RelayWorkflowSession.current(id).pipe(Effect.provide(workflowContext), Effect.orDie),
+    })
 
     const getContext = Effect.fn("SessionRunner.getContext")(function* (sessionID: SessionSchema.ID) {
       return yield* store.context(sessionID)
@@ -250,18 +255,7 @@ const layer = Layer.effect(
         (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
         currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
       if (promoted || !browse) cursor.reset()
-      // A configured output allowance informs the input target; it is never written back to generation options.
-      const defaults = model?.defaults
-      const route = model?.route.defaults
-      // A checkpoint can remove the current user's message from the request without ending that input's accounting.
-      const cutoff = entries.at(-1)?.seq
-      const persisted = cutoff !== undefined && !context.some((message) => message.type === "user")
-        ? yield* SessionHistory.currentInputBudget(db, session.id, cutoff) : undefined
-      const plan = ContextBudget.plan(context, (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model && {
-        context: defaults?.limits?.context ?? route?.limits?.context,
-        input: defaults?.limits?.input ?? route?.limits?.input,
-        output: defaults?.generation?.maxTokens ?? route?.generation?.maxTokens ?? defaults?.limits?.output ?? route?.limits?.output,
-      }, persisted)
+      const plan = yield* contextPlanForTurn(db, session.id, context, entries.at(-1)?.seq, (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model)
       const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
         [...effectiveRules, ...stepTools.hidden],
         browse ? { discovery: { seat: agent.id, cursor, budget: scoped ? undefined : plan, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
@@ -272,6 +266,10 @@ const layer = Layer.effect(
         definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
       }
       const offered = toolMaterialization?.definitions ?? []
+      const verificationTurn = verification.turn({ session, attempt, agent, provider: !!model,
+        hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep,
+        browse, active: cursor.budgeting(), offered, materialization: toolMaterialization, rules: effectiveRules,
+      })
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
       const { system: instructions, context: contextText } = yield* instructionsForTurn({
         budget: cursor.projecting() ? plan : undefined,
@@ -452,15 +450,8 @@ const layer = Layer.effect(
         ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request
       const delegatedSystem = isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText
       const instructionFiles = host ? InstructionContext.agentsPaths(system.snapshot) : undefined
-      if (wire || (host && agent.info)) yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
-        // Count the delegated instruction fields as handed over. Count logical history once: historyEntries indexes
-        // the same messages. Native prompts, incremental delivery, private engine state and protocol overhead are unknown.
-        ...ContextBudget.measure(plan, wire ?? {
-          system: { instructions: delegatedSystem, context: contextText, instructionFiles }, messages: context, tools: offered,
-        }),
-        "orchestra.context.envelope": wire ? "core-request" : "host-delegation",
-        "orchestra.context.folded": view?.folded ?? 0, "orchestra.context.saved": view?.saved ?? 0,
-      }))
+      yield* annotateContextEnvelope({ plan, wire, hosted: !!(host && agent.info), delegatedSystem, contextText, instructionFiles, history: context, tools: offered, view })
+      const preparedVerification = yield* verificationTurn.prepare
       const source = wire
         ? llm.stream(wire)
         : host && agent.info
@@ -635,6 +626,10 @@ const layer = Layer.effect(
           if (stream._tag === "Failure") return yield* Effect.failCause(stream.cause)
           if (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
             return yield* Effect.failCause(settled.cause)
+          // The real provider settlement is complete; any host reads use distinct journal identities in this attempt.
+          const verifiedContinuation = settled._tag === "Success" && !publisher.hasProviderError() &&
+            stepSettlement?.finish === "tool-calls" && needsContinuation
+            ? yield* restore(verificationTurn.complete(preparedVerification)) : undefined
           const workflowContinues = workflow ? yield* RelayWorkflowSession.settle({
             current: workflow, assistantMessageID: yield* publisher.startAssistant(),
             succeeded: settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
@@ -642,7 +637,7 @@ const layer = Layer.effect(
           }).pipe(Effect.provide(workflowContext), Effect.orDie) : false
           return {
             type: "provider-turn" as const,
-            needsContinuation: workflow ? workflowContinues : !publisher.hasProviderError() && needsContinuation,
+            needsContinuation: workflow ? workflowContinues : verifiedContinuation ?? (!publisher.hasProviderError() && needsContinuation),
             step: currentStep,
           }
         }),
@@ -817,6 +812,7 @@ export const node = makeLocationNode({
     SkillV2.node,
     QuestionV2.node,
     ToolSafety.node,
+    VerificationHost.node,
   ],
 })
 
