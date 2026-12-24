@@ -18,6 +18,8 @@ import { Tools } from "./tools"
 import { ToolDiscovery } from "./discovery"
 import { FileReads } from "./file-reads"
 import { ReadEvidence } from "./read-evidence"
+import { FrontierRead } from "./frontier-read"
+import { TaskGovernance } from "./task-governance"
 import { ReadReferences } from "./read-references"
 import { McpIdentity } from "../mcp/identity"
 import { makeLocationNode } from "../effect/app-node"
@@ -43,6 +45,8 @@ export type ExecuteInput = {
 export interface Interface {
   /** Host-only current effective registration token; synchronous metadata, never authorization. */
   readonly currentRegistrationIdentity: (name: string) => object | undefined
+  /** Actual marked canonical Maestro registration, never a grant. */
+  readonly currentFrontierRegistration?: (name: string) => object | undefined
   readonly materialize: (
     permissions?: PermissionV2.Ruleset,
     options?: { readonly advertisedNames?: readonly string[]; readonly discovery?: ToolDiscovery.Request },
@@ -345,6 +349,10 @@ const registryLayer = Layer.effect(
       hosted,
       currentRegistrationIdentity: (name) =>
         (local.get(name)?.at(-1)?.registration ?? applications.entries().get(name))?.identity,
+      currentFrontierRegistration: (name) => {
+        const current = local.get(name)?.at(-1)?.registration ?? applications.entries().get(name)
+        return current && TaskGovernance.isFrontierTool(name, current.tool) ? current.identity : undefined
+      },
       register: Effect.fn("ToolRegistry.register")(function* (tools) {
         const entries = Object.entries(tools)
         yield* Effect.forEach(entries, ([name]) => Tools.validateOrdinaryName(name), { discard: true })
@@ -352,6 +360,7 @@ const registryLayer = Layer.effect(
         yield* install(() => entries.map(([name, tool]) => {
           const identity = {}
           if (name === "bash") VerificationD1.registration(tool, identity)
+          if (name === "read") FrontierRead.registration(tool, identity)
           if (name === "verification_evidence") VerificationD1.registerReader(tool, identity)
           return [name, { identity, tool }] as const
         }))
@@ -434,7 +443,13 @@ const registryLayer = Layer.effect(
                   ...settlement.output,
                   structured: { ...(native && typeof native === "object" ? native : {}), read: receipt },
                 }
-                return { ...settlement, output, result: ToolOutput.toResultValue(output) }
+                const final = { ...settlement, output, result: ToolOutput.toResultValue(output) }
+                if (input.call.name === "read" && registration && FrontierRead.canonical(registration.identity) &&
+                  local.get("read")?.at(-1)?.registration.identity === registration.identity) {
+                  const capture = yield* FrontierRead.Current
+                  if (capture) FrontierRead.offer(capture, input, registration.identity, readObservation, receipt, final)
+                }
+                return final
               }
               // Failure text uses the same dynamic output budget and retention boundary as successful text.
               const bounded = yield* resources.bound({ sessionID: input.sessionID, toolCallID: input.call.id,

@@ -58,6 +58,9 @@ export function tokenCount(tokens: EventV2.Data<typeof SessionEvent.Step.Ended>[
 export type Session = {
   readonly masks: Map<string, string>
   loaded: boolean
+  /** Successful existing archive-mask acquisition, separate from the
+   * historical attempted-load flag (which also trips on unavailable data). */
+  masksLoaded: boolean
   model?: Model
   /** The latest provider turn's compaction input; a background summary reuses its model and transport. */
   last?: SessionCompaction.Input
@@ -73,6 +76,9 @@ export type Session = {
 export interface Interface {
   readonly settings: Settings
   readonly session: (sessionID: SessionV2.ID) => Session
+  /** Only membership of already-loaded local state; no creation, archive
+   * acquisition, reference disclosure, freshness or recall authorization. */
+  readonly maskedResult: (sessionID: SessionV2.ID, callID: string) => true | undefined
 }
 
 /** Per-Location continuity state shared by the compaction strategy and the context tools. */
@@ -83,10 +89,14 @@ export function state(value: Settings): Interface {
   const sessions = new Map<SessionV2.ID, Session>()
   return {
     settings: value,
+    maskedResult: (sessionID, callID) => {
+      const found = sessions.get(sessionID)
+      return value.enabled && found?.masksLoaded && found.masks.has(callID) ? true : undefined
+    },
     session: (sessionID) => {
       const found = sessions.get(sessionID)
       if (found) return found
-      const created: Session = { masks: new Map(), loaded: false, failures: 0, requested: false, landed: false }
+      const created: Session = { masks: new Map(), loaded: false, masksLoaded: false, failures: 0, requested: false, landed: false }
       sessions.set(sessionID, created)
       return created
     },
@@ -129,11 +139,14 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     if (session.loaded) return
     session.loaded = true
     const stored = yield* ContinuityArchive.readMasks(sessionID).pipe(
+      Effect.map((masks) => ({ masks, available: true })),
       Effect.catch((error) =>
-        Effect.logWarning("continuity masks unavailable", { sessionID, reason: error.reason }).pipe(Effect.as([])),
+        Effect.logWarning("continuity masks unavailable", { sessionID, reason: error.reason })
+          .pipe(Effect.as({ masks: [], available: false })),
       ),
     )
-    for (const [call, reference] of stored) session.masks.set(call, reference)
+    for (const [call, reference] of stored.masks) session.masks.set(call, reference)
+    session.masksLoaded = stored.available
   })
 
   // Archive every selected result before its mask exists: a mask always points at recoverable output.
@@ -254,6 +267,7 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     })
 
   return {
+    maskedResult: dependencies.state.maskedResult,
     compact: Effect.fn("ContinuityStrategy.compact")(function* (input) {
       const session = dependencies.state.session(input.sessionID)
       if (yield* landed(session)) return true

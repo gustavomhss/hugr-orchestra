@@ -42,6 +42,14 @@ Long sessions are where agents degrade: the window fills, old tool output crowds
 
 **Storage.** Masked tool results go to a content-addressed archive (SHA-256 chunks of at most 32 KiB, secrets scrubbed). Compacted messages need no copy; recall reads them from the stored history. Reference and mask events can be exported into the seat's Atlas folder (`.atlas/members/<seat>/context/<session>.jsonl`) with the bundle's record commit; chunk bodies go to `.atlas/blobs/` only in private repositories. If a source the summary depends on cannot be decoded or is missing, Orchestra builds a new baseline instead of guessing, at the cost of one prompt-cache miss.
 
+### Optional final-wire observation and recorded facts
+
+The existing Continuity strategy is the only engine for masks, archives, recall and background compaction. An optional host-side stage (Frontier) observes the request after both Continuity and the ordinary tool-history projection. It is disabled unless `ORCHESTRA_FRONTIER=shadow` or `ORCHESTRA_FRONTIER=facts` is explicitly set **and** the enabled Continuity capability is present. Plain/disabled Continuity and protected execution paths are unchanged.
+
+Shadow mode checks exact native read-result residency using bounded process-local provenance for actual settled local whole-file UTF-8 reads. It changes neither the request nor the tools. An exact visible original is at the acquired revision, not proof that the mutable file remains unchanged or that the model read it. Only the already-loaded mask map can corroborate that a mask is known; that is not an exact projection or a recall guarantee. A checkpoint, alias, stub or equal source text does not prove original visibility.
+
+Facts mode additionally permits a bounded host-authored part containing only closed recorded Maestro admission, proposed-plan and validation states for the actual same current direct input, under explicit configured allow and current read-only permission assessment (saved-only grants abstain), exact source/cut checks and no historical same-input seat, model or placement transition. These are recorded states, not current Git, a test result, an approval or an execution grant. If evidence is uncertain, the original result is already sufficiently visible, or the existing advisory/model-capacity headroom is insufficient, it abstains. The stage does not acquire evidence, call recall, launch new model requests, add a retrieval tool, write a transcript or introduce a second context engine. It does not establish model-quality, billing or cache savings.
+
 ### The same session, two ways
 
 Forty steps into the double-charge bug on a 200,000-token window. The agent ran the payment tests at `t14` (12,400 tokens, one failure), read four files and changed two.

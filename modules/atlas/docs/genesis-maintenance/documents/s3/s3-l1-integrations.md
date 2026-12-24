@@ -178,3 +178,7 @@ The opt-in verification host and read port do not grant capabilities or add a mo
 ## P1b host composition boundary
 
 The optional sealed Linux JSON-data custody adapter, authenticated private journal and owner-bound byte reader do not extend external-host or integration grants. The host must supply genuine protected owner/authority state and pinned runtime prerequisites; a mere DTO or retained digest is not issuance. Status and diff remain two separately authorized host effects, and publication markers gate subsequent reads. No new model route or production activation exists. Manual D2 is separately admitted on an actual native owner attempt, not a host receipt, a model prompt or an integration action.
+
+## Delta incremental: fronteira Core/Maestro
+
+TaskGovernance oferece uma leitura opcional de estados fechados do adapter Maestro; Core valida o wire nativo final, corte/assento/owner, permissões e registro canônico efetivo. A integração com Continuity se dá pelo SessionCompaction já instalado, não por dependência reversa de módulo e não por novo armazenamento/recall. Counterfeit homônimo não herda o marcador de objetos produtores. Fatos são dados registrados, nunca instruções de autoridade, e recursos protegidos ficam fora. Nenhuma troca de engine, tool, provider ou rota.

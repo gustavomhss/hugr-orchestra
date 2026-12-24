@@ -34,6 +34,8 @@ Other readers and importers:
 - `activity.ts` (home dashboard activity), `lean-project.ts` and `lean-profile-preferences.ts` (Lean dashboard inputs), `legacy-import.ts` and `legacy-transcript.ts` (read-only decode of pre-V2 `message` and `part` rows; nothing writes that shape).
 - `diagnostics.ts`: bounded native Session accounting and coverage, exported as `SessionDiagnostics` through `@orchestra/core/session`.
 
+- `frontier-contract.ts`, `frontier-residency.ts`, `runner/frontier.ts`: optional final normalized-wire provenance observation and closed recorded control facts, after existing Continuity and ContextHistory projection. Off by default; requires the enabled existing Continuity capability. No alternative compaction, archive, recall or evidence-acquisition path.
+
 ## Tests
 
 Run through `bun run test:ci core <files>` from the repository root. In `packages/core/test`: `session-*.test.ts` (admission and prompt, projector, history, store permissions, run coordinator, compaction, archive, rename and remove, legacy import, todo, subagent models, `session-runner*.test.ts` for the runner and its execution-host cases), `prompt-context*.test.ts`, and `test/session/` for the meeting tests and `upstream-logical-resume.test.ts`. The runner harness is `session-runner-harness.ts`, which is not a test.

@@ -37,6 +37,8 @@ import { ApplicationTools } from "@orchestra/core/tool/application-tools"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Tool } from "@orchestra/core/tool/tool"
 import { Effect, Layer } from "effect"
+import { eq } from "drizzle-orm"
+import { SessionExecutionAttemptTable, SessionExecutionToolTable } from "../src/session/recovery.sql"
 import { testEffect } from "./lib/effect"
 import { PermissionFixture } from "./permission-fixture"
 
@@ -75,6 +77,8 @@ export function layer(input: {
   hosts?: Layer.Layer<ExecutionHost.Service>
   /** Replaces the fail-closed permission fixture. */
   permissions?: Layer.Layer<PermissionV2.Service>
+  /** Opt into the actual PermissionV2 service, rather than the fail-closed default fixture. */
+  realPermissions?: boolean
   /** Replaces the compaction-only config, for example to configure MCP servers. */
   config?: Layer.Layer<Config.Service>
   /** Further node replacements, applied to the runner and to the application graph. */
@@ -102,7 +106,7 @@ export function layer(input: {
     [Location.node, Location.boundNode({ directory })],
     [SkillGuidance.node, input.skillGuidance],
     [ReferenceGuidance.node, referenceGuidance],
-    [PermissionV2.node, permissions],
+    ...(!input.realPermissions ? [[PermissionV2.node, permissions] as const] : []),
     [Config.node, config],
     ...extra,
   ])
@@ -150,7 +154,7 @@ export function layer(input: {
     ]),
     [
       [LayerNodePlatform.llmClient, input.client],
-      [PermissionV2.node, permissions],
+      ...(!input.realPermissions ? [[PermissionV2.node, permissions] as const] : []),
       [SessionRunnerModel.node, input.models],
       [SystemContextRegistry.node, input.systemContext],
       [Location.node, Location.boundNode({ directory })],
@@ -203,6 +207,22 @@ export const setupAt = (directory: string) =>
   })
 
 export const setup = setupAt("/project")
+
+/** Bounded actual test journal, scoped to one fixture Session. No private
+ * source/output payloads or production schema exports. */
+export const runtimeJournal = Effect.fnUntraced(function* (sessionID: SessionV2.ID) {
+  const { db } = yield* Database.Service
+  const rows = yield* db.select({
+    session_id: SessionExecutionAttemptTable.session_id, phase: SessionExecutionAttemptTable.phase,
+    assistant_message_id: SessionExecutionToolTable.assistant_message_id,
+    call_id: SessionExecutionToolTable.call_id, name: SessionExecutionToolTable.name,
+    executor: SessionExecutionToolTable.executor, outcome: SessionExecutionToolTable.outcome, source: SessionExecutionToolTable.source,
+  }).from(SessionExecutionToolTable)
+    .innerJoin(SessionExecutionAttemptTable, eq(SessionExecutionAttemptTable.id, SessionExecutionToolTable.attempt_id))
+    .where(eq(SessionExecutionAttemptTable.session_id, sessionID)).limit(257).all().pipe(Effect.orDie)
+  if (rows.length > 256) return yield* Effect.die("Fixture journal exceeded bounded observation")
+  return rows
+})
 
 export type FragmentKind = "text" | "reasoning" | "tool input"
 

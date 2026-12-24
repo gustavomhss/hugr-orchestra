@@ -404,6 +404,10 @@ export interface Interface {
     /** The tools this turn offers, after the agent's permissions; a replacement may rely on one only if listed. */
     readonly tools: LLMRequest["tools"]
   }) => Effect.Effect<readonly Message[]>
+  /** Optional existing Continuity mask membership: read only already-loaded
+   * host state, never load archive or create session state for observation.
+   * A known mask is not evidence that an original is absent or retrievable. */
+  readonly maskedResult?: (sessionID: SessionSchema.ID, callID: string) => true | undefined
   /** Runs after a step settled with its token usage. */
   readonly afterStep: (input: {
     readonly sessionID: SessionSchema.ID
