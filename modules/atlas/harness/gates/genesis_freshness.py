@@ -86,6 +86,13 @@ def routes(files):
                  "modules/atlas/harness/gates/genesis_prepare.py",
                  "modules/atlas/harness/gates/test_genesis_delta.py"):
         exact[path].add("S4:S4:L1:coverage-governance")
+    # Reviewed S5 transport successor bindings are explicit post-capture source routes.
+    # The historical watch maps and retired source selectors stay pinned.
+    for path in (ROOT + "transport-reviews/s5-omni-retirement.json",
+                 ".github/workflows/fabric-sync.yml", "script/fabric-sync.sh",
+                 "native/omni-source.json", "turbo.json"):
+        exact[path].update(("S5:platform200:manifest", "S5:platform200:a-02",
+                            "S5:platform200:b-04"))
     return keys, exact, members, dependents
 
 

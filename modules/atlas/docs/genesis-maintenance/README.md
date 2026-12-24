@@ -42,3 +42,9 @@ python3 -B modules/atlas/harness/gates/genesis_prepare.py \
 ```
 
 Keep the work directory private. Only the JSON files inside its `review` directory are for review. Changed runtime pins, missing inputs, unexpected tuple changes and unstable replay require reconciliation. A replacement baseline needs the verified generation, product commit, capture and archive digests to move together.
+
+## Explicit reviewed transport retirement
+
+A removed source still referenced by an installed transport requires an explicit transport review; a Git documentary tombstone alone never grants replacement or removal. The narrow [S5 Omni retirement record](transport-reviews/s5-omni-retirement.json) binds the pinned prior operator candidate, exact six retired source/input pairs, literal retirement proof and current contextual Fabric consumer sources. Other bound deletions still stop. Preserved historical records are not reconstructed current files, and no replay equivalence is asserted.
+
+For a reviewed feature branch, the existing Atlas Genesis freshness workflow can be dispatched with `prepare_review=true` and `review_previous` set to its full ancestor commit. This runs the same pinned archive preparer twice and uploads only neutral binding requests and impact report, never a publication or activation. The normal PR freshness gate and automatic dev preparation remain unchanged. A fresh exact candidate still requires the existing independent binding decisions and governed activation separately.

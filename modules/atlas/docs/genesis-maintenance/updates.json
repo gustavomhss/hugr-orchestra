@@ -149,12 +149,7 @@
       "S4:S4:L1:coverage-governance"
     ],
     "sources": {
-      "modules/atlas/harness/gates/genesis_freshness.py": "100644:b34348a28735799a8a1ec9758ff10f26593828d6",
-      "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
-      ".github/workflows/atlas-freshness.yml": "100644:6990ee0b03a603791bc0f698d4a850103124b6e2",
-      "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf",
-      "modules/atlas/harness/gates/genesis_prepare.py": "100644:8697afa3d7c0fb7bad2055659b604401727d6484",
-      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:dd8836cdacf2a8d86cef772429229dc0e27d5c6a"
+      "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf"
     },
     "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate. Preparation accepts a documentary deletion only for a regular baseline blob verified absent at the target. A source reference or file input still requires transport review; the regression tests cover both bindings and mixed maintenance rows."
   },
@@ -1080,5 +1075,33 @@
       "schema/config.json": "100644:80ae46b702c6e8cda5fab1c2b01256e92089076a"
     },
     "note": "Rivet is a single public identity for existing Continuity context lifecycle and optional former Frontier final-wire observation/closed recorded decision context. Additive current/legacy project config alias resolves whole highest-priority document, equal-normalized aliases agree and conflict disables Rivet, falling back to plain compaction. Defaults, strict parser, legacy migration passthrough, host-only mode alias/default-off/conflict and live rechecks preserve prior permission, custody and protected path semantics. Only selected part prefix and disabled tool text change; package, tool, checkpoint, storage, reference, telemetry and archive identities remain stable. Guide/figure/ADR scope and historical links are accurate; README/guide index Platform200 current locators refreshed while historical manifest remains unchanged. Existing previously qualified behavior receipts remain historical, new exact CI separate. No production activation, external inference, billing or new engine. Direct current attribution outside the frozen historical watch graph (not formal monitored stamps): apps/cli/test/fixture/frontier-native-behavior.ts 100644:d94690b0596a1141651d9cc683a408ab8f48de1c, apps/cli/test/frontier-native-behavior.test.ts 100644:5b2ebec08b2f5c63ecbcbce89a786a845e0a59d1, docs/guides/context.md 100644:e1d83ba8e08e367d9fd7a8a292f1af6fcf03271d, docs/images/readme/continuity-dark.png 100644:ef57df8145f9688a2f50efcb29e64dd0c18d24ca, docs/images/readme/continuity-light.png 100644:e146fc820f220b37a4a31d18f3de3929a26404e4, docs/images/readme/src/continuity.html 100644:07d0d1a60a45feae0b0270417ca746913b4a87ad, docs/specs/rivet/identity.md 100644:d7c9c0b079f273f892035321dacd479900b00b03, modules/continuity/test/frontier-native-read-behavior.test.ts 100644:eaa194f6e07b5fe8b145f4733ac7993fadace861, packages/core/test/config/config-strict-input.test.ts 100644:0ab64c085f0390a4058766ec6f20f95c9384f1fc. The first CLI fixture run retained its disabled-wording mismatch; the updated test checks the exact Rivet refusal and uses the canonical lifecycle alias. Product behavior and other scopes are unchanged; final behavioral receipt separate."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:a-02",
+      "S5:platform200:b-04",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "modules/atlas/docs/genesis-maintenance/transport-reviews/s5-omni-retirement.json": "100644:20eeb8adf35a5894e4375b5bbd4fe574e82cf298",
+      "native/omni-source.json": "100644:6b3295cb0fd3621466f6b9f8b23d9b3035d6036f",
+      "script/fabric-sync.sh": "100755:248ea42ce85cf7416c1c2359c5c0d4fc83248f8d"
+    },
+    "note": "Explicit S5 transport retirement review for the pinned operator capture (historical prior candidate abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399), not an activation or native binding. Exactly six old paired P034/P148/P192 source/input bindings in the manifest, a-02 and b-04 are retired only with the exact reviewed source ref and separately identified last regular Git source/parent, deletion commit ancestry and literal target absence. The P034 historical exporter and P148/P192 replay test/script remain retired; the Fabric workflow, script and pin are current successor context, not recreation or proof of equivalent replay. The existing current Fabric workflow and Turbo disposition remains separate and unchanged. New exact watch routes retain current successor context freshness without altering any frozen historical map. Other bound tombstones retain the ordinary refusal; three unbound retired workflows remain documentary only. The historical prior transport and Platform200 records stay immutable; native candidate preparation and exact independent binding remain separate."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S4:S4:L1:coverage-governance"
+    ],
+    "sources": {
+      ".github/workflows/atlas-freshness.yml": "100644:a99bb7139912a667e00f0f79f32305e26f7bcf72",
+      "modules/atlas/harness/gates/genesis_freshness.py": "100644:87fda47c75db6c2341251bf15722bb09322fd7f8",
+      "modules/atlas/harness/gates/genesis_prepare.py": "100644:2c0522912d7bb8c205a9c54f7128ed9319f0be7b",
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:1105b6464a0172d98d73d7ee66729ead7787e4cc",
+      "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d7f3acb839e199c3e327257024fe0404d08028b4"
+    },
+    "note": "Narrow nonpublishing S5 prepare repair: exact operator/candidate/review identity, strict per-artifact six paired retired inputs only, literal historical source and separate retirement parent/target proof, preflight all before mutation, preserve unrelated bindings and existing tombstone guard, unchanged native contract/criteria/entry comparison, deterministic two preparations. Exact successor route controls and real Git fixture positive/negative regressions. Existing workflow now permits explicit manual review-only preparation on a branch with a full ancestor base commit, read-only permissions and neutral requests only; ordinary PR and dev gates unchanged. Direct README attribution outside the frozen historical watch graph: modules/atlas/docs/genesis-maintenance/README.md 100644:c26ad305339ba6645eda7d7806629ef95ba9500b. No native publication, activation, new provider call, or reintroduced exporter."
   }
 ]

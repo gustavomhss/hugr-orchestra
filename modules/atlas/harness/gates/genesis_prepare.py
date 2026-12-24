@@ -19,6 +19,31 @@ PREFIX = "genesis-import-capture"
 RUNTIME = "apps/cli/script/genesis/runtime.js.gz"
 RUNTIME_SHA = "a50c7acae33c01ba9eab5dfe95f847fcaa5501d0d3a73857171f398dd2529675"
 
+# One reviewed historical transport transition, not a rule allowing bound tombstones.
+S5_REVIEW = "transport-reviews/s5-omni-retirement.json"
+S5_REVIEW_SHA = "ccb94c00774c94e542c8cb37b56a6fea3a5d80beceddf297600c1509b061d27a"
+S5_PRIOR = "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399"
+S5_SCOPE = "s5-isolated-20261129"
+S5_OLD_SOURCE = "6f21a77a5039e73900bd5bca8b802cd7351b5008"
+S5_REVIEW_TARGET = "91cf2f48f6843229a4533a83cfc37b2c3847e775"
+S5_DELETION = "fade879b12b5fd96772608e2cd0cff0457316992"
+S5_DELETION_PARENT = "50c344e102810fad6abf46a4b67cddba26eadf6d"
+S5_RETIRED = {
+    "platform200:manifest": frozenset((".github/workflows/omni-mirror.yml",
+                                      "packages/script/test/omni-mirror.test.ts", "script/omni-mirror.sh")),
+    "platform200:a-02": frozenset((".github/workflows/omni-mirror.yml",)),
+    "platform200:b-04": frozenset(("packages/script/test/omni-mirror.test.ts", "script/omni-mirror.sh")),
+}
+# All six documented deletions; only three have the six reviewed live bindings.
+S5_RETIRED_PATHS = frozenset((".github/workflows/omni-mirror.yml",
+                             ".github/workflows/omni-release-linux.yml",
+                             ".github/workflows/omni-service.yml",
+                             ".github/workflows/omni-session.yml",
+                             "packages/script/test/omni-mirror.test.ts", "script/omni-mirror.sh"))
+S5_REPLACEMENT = frozenset((".github/workflows/fabric-sync.yml", "script/fabric-sync.sh",
+                            "native/omni-source.json"))
+
+
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -106,6 +131,178 @@ def assert_deleted_note(name, files, target, refs, inputs):
             "deletion baseline blob unavailable " + name)
 
 
+
+def strict_fields(value, fields, reason):
+    require(isinstance(value, dict) and set(value) == set(fields), reason)
+
+
+def regular_source(revision, path):
+    """Resolve bytes from a regular, literal committed source, not a worktree or a stub."""
+    info = exact_source_entry(revision, path)
+    require(info is not None and re.fullmatch(rb"100(?:644|755) blob [0-9a-f]{40}", info),
+            "retirement proof is not a regular source " + path)
+    mode, _, oid = info.decode().split()
+    data = git("cat-file", "blob", oid)
+    return dict(mode=mode, git_blob_sha=oid, sha256=digest(data))
+
+
+def reviewed_s5_retirement(review, archive_sha, previous_id, prior, pack, files, report, rows):
+    """Validate this exact reviewed transition completely before changing an artifact.
+
+    The old bytes remain bound by the pinned prior transport and Git history. The
+    retired paths are no longer current native inputs; never copy or recreate them.
+    A reviewed successor is current context, not an assertion of replay equivalence.
+    """
+    identity = dict(schema="orchestra.genesis.transport-retirement/v1", archive_sha256=OPERATOR,
+                    prior_candidate_id=S5_PRIOR, lane="S5", scope=S5_SCOPE,
+                    source_revision=delta.ACTIVE, observed_head=CAPTURE,
+                    review_target=S5_REVIEW_TARGET, deletion_commit=S5_DELETION,
+                    deletion_parent=S5_DELETION_PARENT)
+    strict_fields(review, identity.keys() | {"retirements", "replacement_context"}, "retirement review shape")
+    require(all(review[key] == value for key, value in identity.items()), "retirement review identity")
+    require(archive_sha == OPERATOR and previous_id == S5_PRIOR and
+            prior.get("scope") == pack.get("scope") == S5_SCOPE and
+            prior.get("source_revision") == pack.get("source_revision") == delta.ACTIVE and
+            prior.get("observed_head") == CAPTURE, "retirement prior transport identity")
+    target = report["target"]
+    # The literal Git lookup below resolves the exact reviewed and target
+    # revisions; ancestry alone is not a proof of a particular deletion.
+    require(isinstance(target, str) and re.fullmatch(r"[0-9a-f]{40}", target),
+            "retirement target identity")
+    require(git("rev-parse", S5_DELETION + "^1") == (S5_DELETION_PARENT + "\n").encode(),
+            "retirement deletion parent identity")
+    git("merge-base", "--is-ancestor", S5_DELETION, S5_REVIEW_TARGET)
+    git("merge-base", "--is-ancestor", S5_REVIEW_TARGET, target)
+    git("merge-base", "--is-ancestor", S5_OLD_SOURCE, delta.ACTIVE)
+
+    affected = {"S5:" + key for key in S5_RETIRED}
+    changes = report["outstanding"]
+    require(affected <= set(changes["direct"]), "retirement entries are not planned")
+    # Verify that ordinary maintenance, not this exception, will add current
+    # successor context (and the reviewed JSON) to all three affected artifacts.
+    def disposition(path, stamp, keys):
+        matches = [row for row in rows if path in row["sources"]]
+        require(len(matches) == 1 and matches[0]["sources"][path] == stamp and
+                keys <= set(matches[0]["documents"]) and
+                path in changes["notes"], "retirement current disposition mismatch " + path)
+
+    review_path = ROOT + S5_REVIEW
+    require(isinstance(files.get(review_path), str) and files[review_path].startswith("100644:"),
+            "retirement review is not a regular document")
+    disposition(review_path, files[review_path], affected)
+
+    require(isinstance(review["replacement_context"], list) and
+            len(review["replacement_context"]) == len(S5_REPLACEMENT), "retirement replacement coverage")
+    seen = set()
+    for replacement in review["replacement_context"]:
+        strict_fields(replacement, ("path", "commit", "mode", "git_blob_sha", "sha256"),
+                      "retirement replacement shape")
+        path = replacement["path"]
+        require(isinstance(path, str) and path in S5_REPLACEMENT and path not in seen and
+                replacement["commit"] == S5_REVIEW_TARGET, "retirement replacement identity")
+        seen.add(path)
+        reviewed = regular_source(S5_REVIEW_TARGET, path)
+        require(reviewed == {key: replacement[key] for key in reviewed}, "retirement replacement proof " + path)
+        current = regular_source(target, path)
+        stamp = current["mode"] + ":" + current["git_blob_sha"]
+        require(files.get(path) == stamp, "retirement replacement current source " + path)
+        disposition(path, stamp, affected)
+    require(seen == S5_REPLACEMENT, "retirement replacement coverage")
+
+    artifacts = pack.get("artifacts")
+    entries = prior.get("entries")
+    observations = prior.get("observations")
+    require(isinstance(artifacts, list) and isinstance(entries, list) and
+            len(artifacts) == len(entries) == 82 and isinstance(observations, list),
+            "retirement capture entry count")
+    artifact_by_key = {}
+    actual_pairs = set()
+    for art, entry in zip(artifacts, entries, strict=True):
+        key = art["key"]
+        require(isinstance(key, str) and key == entry["key"] and key not in artifact_by_key,
+                "retirement capture entry identity")
+        require(isinstance(art["source_refs"], list) and isinstance(art["input_keys"], list) and
+                isinstance(entry["inputs"], list), "retirement capture source shape")
+        artifact_by_key[key] = (art, entry)
+        for path in S5_RETIRED_PATHS:
+            input_key = "file:" + path
+            old_refs = [ref for ref in art["source_refs"] if ref["path"] == path]
+            old_inputs = art["input_keys"].count(input_key)
+            entry_inputs = [item for item in entry["inputs"] if item["key"] == input_key]
+            if old_refs or old_inputs or entry_inputs:
+                require(len(old_refs) == old_inputs == len(entry_inputs) == 1,
+                        "retirement missing or duplicate captured pair " + key + " " + path)
+                actual_pairs.add((key, path))
+    expected_pairs = {(key, path) for key, paths in S5_RETIRED.items() for path in paths}
+    require(actual_pairs == expected_pairs, "retirement captured pair coverage")
+
+    require(isinstance(review["retirements"], list) and len(review["retirements"]) == len(expected_pairs),
+            "retirement reviewed pair coverage")
+    seen = set()
+    evidence = {}
+    for retirement in review["retirements"]:
+        strict_fields(retirement, ("artifact_key", "source_ref", "input_key", "last_regular"),
+                      "retirement pair shape")
+        key, ref = retirement["artifact_key"], retirement["source_ref"]
+        strict_fields(ref, ("path", "commit", "git_blob_sha", "sha256"), "retirement source shape")
+        strict_fields(retirement["last_regular"], ("mode", "git_blob_sha", "sha256"),
+                      "retirement last regular shape")
+        path = ref["path"]
+        require(isinstance(key, str) and isinstance(path, str) and (key, path) in expected_pairs and
+                (key, path) not in seen and retirement["input_key"] == "file:" + path and
+                ref["commit"] == S5_OLD_SOURCE, "retirement pair identity")
+        seen.add((key, path))
+        art, entry = artifact_by_key[key]
+        require([item for item in art["source_refs"] if item["path"] == path] == [ref],
+                "retirement captured source identity " + path)
+        actual_input = next(item for item in entry["inputs"] if item["key"] == retirement["input_key"])
+        observed = [item for item in observations if item["key"] == retirement["input_key"]]
+        require(len(observed) == 1 and observed[0].get("sha256") == ref["sha256"] and
+                observed[0].get("version") == actual_input.get("version") and
+                isinstance(actual_input.get("version"), str) and actual_input["version"],
+                "retirement prior observation identity " + path)
+        old = regular_source(ref["commit"], path)
+        require(old["git_blob_sha"] == ref["git_blob_sha"] and old["sha256"] == ref["sha256"],
+                "retirement historical source proof " + path)
+        last = regular_source(S5_DELETION_PARENT, path)
+        require(last == retirement["last_regular"], "retirement last regular proof " + path)
+        require(path not in files and exact_source_entry(S5_DELETION, path) is None and
+                exact_source_entry(S5_REVIEW_TARGET, path) is None and exact_source_entry(target, path) is None,
+                "retirement source is not absent " + path)
+        disposition(path, "deleted", {"S5:" + owner for owner, paths in S5_RETIRED.items() if path in paths})
+        evidence.setdefault(key, []).append(
+            "Reviewed historical transport retirement: " + path + "; prior source " + ref["commit"] +
+            " blob " + ref["git_blob_sha"] + " sha256 " + ref["sha256"] +
+            "; last regular source " + S5_DELETION_PARENT + " " + last["mode"] + " blob " +
+            last["git_blob_sha"] + " sha256 " + last["sha256"] + "; deleted at " + S5_DELETION +
+            "; absent in reviewed target " + S5_REVIEW_TARGET + " and current target " + target +
+            "; prior transport " + S5_PRIOR + " retained. " + review_path +
+            " sha256 " + S5_REVIEW_SHA + " records retirement, not successor replay equivalence or approval.")
+    require(seen == expected_pairs, "retirement pair coverage")
+
+    # Stage every changed list and evidence payload before mutating any artifact.
+    replacements = []
+    for key, paths in S5_RETIRED.items():
+        art, _ = artifact_by_key[key]
+        refs = [ref for ref in art["source_refs"] if ref["path"] not in paths]
+        inputs = [item for item in art["input_keys"] if item not in {"file:" + path for path in paths}]
+        require(refs and inputs and isinstance(art["evidence"], list) and
+                all(isinstance(item, str) for item in art["evidence"]), "retirement invalid remaining capture")
+        replacements.append((art, refs, inputs, [*art["evidence"], *evidence[key]]))
+    for art, refs, inputs, notes in replacements:
+        art["source_refs"], art["input_keys"], art["evidence"] = refs, inputs, notes
+
+
+def apply_reviewed_transport(lane, archive_sha, previous_id, prior, pack, files, report, rows):
+    if lane != "S5" or ROOT + S5_REVIEW not in files:
+        return
+    # A different archive, even a valid historical installation, is not the
+    # reviewed operator transport. Keep the old fail-closed path otherwise.
+    require(archive_sha == OPERATOR, "retirement archive not reviewed")
+    review = document(files, S5_REVIEW, S5_REVIEW_SHA)
+    reviewed_s5_retirement(review, archive_sha, previous_id, prior, pack, files, report, rows)
+
+
 def maintain(art, lane, root, files, report, index, rows):
     key = lane + ":" + art["key"]
     body = art["body"]
@@ -176,7 +373,7 @@ def compare(lane, prior, current, report):
     return changes, entries
 
 
-def prepare(lane, archive, installed, scratch, files, report):
+def prepare(lane, archive, installed, scratch, files, report, archive_sha):
     if installed:
         bundle = json.loads(archive.read("bundle.json"))
         scope = bundle["mounts"][int(lane[1:])-1]["scope"]
@@ -201,6 +398,7 @@ def prepare(lane, archive, installed, scratch, files, report):
         marker.write(b"orchestra-atlas-genesis/v1\n")
     index = {row["id"]: row for row in document(files, "index.json")["documents"]}
     rows = document(files, "updates.json")
+    apply_reviewed_transport(lane, archive_sha, previous_id, prior, pack, files, report, rows)
     pack["source_revision"] = report["target"]
     for art in pack["artifacts"]:
         maintain(art, lane, root, files, report, index, rows)
@@ -251,7 +449,7 @@ def main():
             if stamp == OPERATOR:
                 restore_operator(archive, scratch)
             for lane in report["prepare"]:
-                requests[lane], summary = prepare(lane, archive, stamp == INSTALLED, scratch, files, report)
+                requests[lane], summary = prepare(lane, archive, stamp == INSTALLED, scratch, files, report, stamp)
                 report["candidates"][lane] = summary
                 print(lane, summary, flush=True)
     # Publish only neutral requests, after the entire selected set was checked.
