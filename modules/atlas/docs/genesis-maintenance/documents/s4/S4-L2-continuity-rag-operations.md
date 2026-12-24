@@ -71,3 +71,7 @@ CR=`S4:L1:continuity-rag`: CR-C “Continuity: recoverable request reduction aro
 O modo opcional default-off de Frontier reutiliza o Continuity habilitado, após o transform existente e a projeção final de ContextHistory. A observação consulta apenas membership de máscaras já carregadas; um resultado atual idêntico/qualificado tem precedência sobre membership, e um resultado não exato com máscara conhecida não prova recuperação/arquivo íntegro/uso pelo modelo. Nenhum recall ou compaction é disparado pela observação. As provas de emissão, identidade, acesso e digest do read nativo vêm da fronteira própria Core, não do alias ou stub. Fatos de controle registrados são um pequeno part opcional, sem grant e sem novo armazenamento. Economia, atenção do modelo ou billing não inferidos.
 
 Smoke comportamental: Runner e estratégia/ferramentas Continuity reais, read local nativo, pressão real de contexto, páginas por referências realmente observadas, bytes/extent/hash do material sintético com scrub esperado, permissão revogada e interrupção/reabertura explícita sem replay. Não se substitui a implementação por fixtures de máscara no smoke; provedor scriptado e transporte inerte, métricas somente do ensaio. Recibo CI separado.
+
+## Rivet identity consolidation
+
+Rivet names the existing context lifecycle and optional previous Frontier stage; an old mask membership is not a guarantee of an observed mask in a request without permitted recall. Tool IDs, archive and policy remain stable. Naming/aliases do not install a new retrieval engine or change native activation.

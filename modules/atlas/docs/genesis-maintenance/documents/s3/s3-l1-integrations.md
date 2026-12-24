@@ -182,3 +182,7 @@ The optional sealed Linux JSON-data custody adapter, authenticated private journ
 ## Delta incremental: fronteira Core/Maestro
 
 TaskGovernance oferece uma leitura opcional de estados fechados do adapter Maestro; Core valida o wire nativo final, corte/assento/owner, permissões e registro canônico efetivo. A integração com Continuity se dá pelo SessionCompaction já instalado, não por dependência reversa de módulo e não por novo armazenamento/recall. Counterfeit homônimo não herda o marcador de objetos produtores. Fatos são dados registrados, nunca instruções de autoridade, e recursos protegidos ficam fora. Nenhuma troca de engine, tool, provider ou rota.
+
+## Rivet identity consolidation
+
+Identidade única Rivet: o estágio opcional de contexto de decisão (antes Frontier) usa o mesmo port, a mesma projeção final e o engine Continuity existente. O alias de host não adiciona permissão, tool, fonte ou engine de integração. A comparação fechada do modo após os awaits mantém abstention em conflito; a mudança de nome do part não muda o contrato de fatos registrados.

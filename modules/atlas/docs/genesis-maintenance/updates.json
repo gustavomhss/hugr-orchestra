@@ -524,16 +524,6 @@
   {
     "decision": "updated",
     "documents": [
-      "S5:platform200:manifest"
-    ],
-    "sources": {
-      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:bc9c8ab88ab838bbf411cd79b9cab87392134495"
-    },
-    "note": "The Platform200 overlay records the successor to the removed P034 exporter at Orchestra 8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481. The seven locators use that revision and preserve the historical inventory. The relation, ownership, maintenance and navigation guides now distinguish Fabric release authority from Orchestra review of an imported tree."
-  },
-  {
-    "decision": "updated",
-    "documents": [
       "S1:s1.core.context",
       "S1:s1.core.economy",
       "S1:s1.core.security",
@@ -643,16 +633,6 @@
       "packages/core/src/agent.ts": "100644:fc1a953e35fa1062bb57c512114447241355de2b"
     },
     "note": "Progressive instructions select registered seat guidance by granted tools, successful discovery and host review stage. Regression coverage protects custom prompts, grant boundaries, expansion, overrides and input resets."
-  },
-  {
-    "decision": "updated",
-    "documents": [
-      "S1:s1.runtime.guides_intent.l1"
-    ],
-    "sources": {
-      "docs/guides/tools.md": "100644:70480e8707511619c2e5dc2f43783d5ed3346465"
-    },
-    "note": "The Tools guide now distinguishes Archie's 18 scoped authoring operations from the broader Maestro and standalone MCP catalogs. This describes the intended surface, not a live permission receipt."
   },
   {
     "decision": "updated",
@@ -990,18 +970,6 @@
   {
     "decision": "updated",
     "documents": [
-      "S4:S4:L1:continuity-rag",
-      "S4:S4:L1:host-boundaries"
-    ],
-    "sources": {
-      "modules/continuity/src/v2/strategy.ts": "100644:6d2cf4300891f1f3e12a23c792941e1971589a39",
-      "modules/continuity/test/v2-strategy.test.ts": "100644:7d225d2fdc45599a16dc4bebed522282861f7b28"
-    },
-    "note": "Existing enabled Continuity is the sole engine. The optional SessionCompaction mask-membership capability reads only its successful already-loaded existing Map, never creates a Session, reads an archive, recalls, exposes a reference, or authorizes an effect. An actual existing hard-pressure transform fixture exercises known membership, unchanged original despite historical membership without recall, restored masks, failed load and disabled capability. Membership alone is not exact visibility, actual recall, or source freshness."
-  },
-  {
-    "decision": "updated",
-    "documents": [
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
       "S3:s3-l2-integrations",
@@ -1017,8 +985,7 @@
       "modules/maestro/coordination/src/v2/governance/frontier.ts": "100644:4ea25c6a8cae678aaffc18af15e6a43ba60e4c5a",
       "modules/maestro/coordination/src/v2/tools.ts": "100644:fdeef62ea4a8bd2668dca24076d71ca88c52034c",
       "modules/maestro/coordination/src/v2/tools/admission.ts": "100644:95944d23410165a0d214fd1941899898d38cf472",
-      "modules/maestro/coordination/test/frontier-facts.test.ts": "100644:a7597ff8c24c878fc8fcaa4d16bb325c64fb2cad",
-      "modules/maestro/coordination/test/frontier-governance-runner.test.ts": "100644:f1fa763a159128526f142b886d070650b14bbd47"
+      "modules/maestro/coordination/test/frontier-facts.test.ts": "100644:a7597ff8c24c878fc8fcaa4d16bb325c64fb2cad"
     },
     "note": "Three bounded recorded control gates use the existing canonical current direct Maestro input/aggregate/lineage/record schema and independent exact hash/outcome links. Validation is recorded checks, not fresh Git or independent review. The actual canonical constructor object marker binds effective native registration; no grant or producer execution from the reader. Tests target real producer registry and the actual native runner with real permission, genuine admission and B source, scripted local provider plus explicitly trusted CCP transformation fixture (real strategy separately tested). Include ambiguity, foreign/corrupt/oversized/outdated records, changed input and same-name counterfeit replacement. No private corpus, new API, grant, engine or activation."
   },
@@ -1031,7 +998,6 @@
     "sources": {
       "packages/core/test/frontier-read-receipt.test.ts": "100644:9fdd2cfbdf866237230bdd594d715d0d002c9c6c",
       "packages/core/test/frontier-residency.test.ts": "100644:8b7e76efd253078b7b0cdddfe43058944eebce96",
-      "packages/core/test/frontier-runner.test.ts": "100644:8a89b1f6b8ca4d985bdbc05acc4c33b7b91573b4",
       "packages/core/test/session-runner-harness.ts": "100644:818763806fbb386ea84dea2e22cad1202cf2688b"
     },
     "note": "Deterministic real native registry/runner fixtures and actual SQLite correlation target direct local whole-file acquired UTF8 result, exact final native wire role/call/result and settled journal, default-off/shadow/plain/disabled/protected parity, real permission/registration changes and pending steer, source revision/current input, checkpoint/known-mask original-only distinction, actual final fact source snapshots, bounded closed facts, and no additional provider/tool access. Fixture CCP capability is explicit; actual existing Continuity strategy tested separately. Qualified CI is a separate receipt; not real provider quality, billing, cache or productivity. Negative controls cover saved-only actual grant/revocation, historical away-and-back recorded events, bounded correlation, and scoped temporary database lifetime. The behavioral smoke uses shared bound test-only journal metadata, actually isolated synthetic product contribution/Continuity runtime and scripted local provider; separately records real compaction/recall, pressure, revocation and interruption controls. Outside frozen historical watch graph (direct attribution only): apps/cli/test/fixture/frontier-native-behavior.ts 100644:47390f392c5d6a41a10d8f26de9480caa572df20, apps/cli/test/frontier-native-behavior.test.ts 100644:99771bd4aa9d1ed97cbd43cdebf00e25ab77c398, modules/continuity/test/frontier-native-read-behavior.test.ts 100644:0071a1c88441ab6b72099d171521b82c3da82111. No live model/billing claim or native activation."
@@ -1058,17 +1024,61 @@
       "S4:S4:L1:host-boundaries"
     ],
     "sources": {
-      "packages/core/src/flag/flag.ts": "100644:e31f9c17b4b3cda19555029b39204c6bf1f30def",
-      "packages/core/src/session/README.md": "100644:6a188a381a03115622596704c05fafff8fc3f006",
       "packages/core/src/session/compaction.ts": "100644:b48573d3264f9728830d900eeeab8bcb4ed2cddf",
       "packages/core/src/session/frontier-contract.ts": "100644:85596fc48041479e13bb827ff65b2f40ff66cacb",
       "packages/core/src/session/frontier-residency.ts": "100644:35ead5a0300a4fa59096b7a66b4bb2137f4dd89d",
-      "packages/core/src/session/runner/frontier.ts": "100644:1ccb8a3e6f908c7ea82ae9c0ca758ea25a0dac0b",
       "packages/core/src/session/runner/llm.ts": "100644:9a688252a9ce554b951e4816d4c9c2d7998b5818",
       "packages/core/src/tool/frontier-read.ts": "100644:7ea819db56a64111e5e115eb13ae6a5f2c7ce6dc",
       "packages/core/src/tool/read.ts": "100644:72e34f629ce073ab0060c64bf2c9bba0d6bd3041",
       "packages/core/src/tool/registry.ts": "100644:4c1f5c5321fa260ba757039e4af5032393be6c39"
     },
     "note": "Default-off native final-wire extension only when enabled existing Continuity capability is installed and working discovery/profile eligible. Bounded ephemeral actual read issuance metadata, current same-input/cut/registration/policy and exact unique native settled result at the acquired revision; final batched read-only access recheck, known mask subset only of eligible nonexact originals, no archive or acquisition. Closed recorded Maestro facts and fixed bounded system part only for current direct input, exact source reread and live marked registration/policy; no new authority, progress, event, tool, model request, durable state, alternate context engine or automatic activation. Plain/disabled, fixed, hosted, terminal, scoped, Relay and verification excluded. Existing guard consumers retain their authority and operations. Direct attribution outside the frozen historical watch graph (not formal monitored stamps): docs/guides/context.md 100644:6a7efc82ae8017783c391c97adc811ac84d6d7d7, packages/core/src/observability/session.ts 100644:53e0faf4f35899ab0dd6fc00386b6aeb13ffbc10, packages/core/src/tool/task-governance.ts 100644:699dd5d5b86f8d7ef686f0a5fa58a4e03030cd44. The guide documents existing Continuity reuse, session telemetry adds only scalar keys, and TaskGovernance adds the optional closed-record read port and host-native object identity marker. Initial scope requires explicit configured allow plus actual read-only policy, saved-only grants abstain; indexed header-only historical same-input seat/model/placement transition invalidates even away-and-back. Suppression caps 4096 messages, 16384 parts, 32 candidates per gate and 256KiB canonical stored assistant payload before transfer."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.schema-contracts",
+      "S1:s1.core.configuration",
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.session-execution",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.runtime.maintenance_intent.l1",
+      "S1:s1.runtime.plugin.l1",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S4:S4:L1:continuity-rag",
+      "S4:S4:L1:host-boundaries",
+      "S4:S4:L2:continuity-rag-operations",
+      "S5:platform200:c-03",
+      "S5:platform200:c-04",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "README.md": "100644:37ffd750a8b4717514f8a193f47330b64a7f6924",
+      "docs/guides/README.md": "100644:c25eab3c11e6facd3014b81b226a3a338aa58b71",
+      "docs/guides/tools.md": "100644:f7871fa49c2b92c15b492dfc1c832116aa667c42",
+      "docs/specs/v2/config.md": "100644:ca8e201dc13379789063eca8889aa02b950cbed0",
+      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:fbdea5ceba2296c290d22a58a10becbee27f6814",
+      "modules/continuity/src/v2/strategy.ts": "100644:7d6d9001f517c2fd19d33e1dfe44843952149d88",
+      "modules/continuity/src/v2/tools.ts": "100644:390ee97920cc31703cc5b4a4f5b09efc7df0e16b",
+      "modules/continuity/test/v2-strategy.test.ts": "100644:3117a6917f9b84866f777fd5f37524a57c586f61",
+      "modules/continuity/test/v2-tools.test.ts": "100644:1682d34c2a6846490afdece34108b574151e7dd0",
+      "modules/maestro/coordination/test/frontier-governance-runner.test.ts": "100644:7318606b444916faa881c5c002a913a3ae8c1dc0",
+      "packages/core/src/config.ts": "100644:2f25038b046252aadb7401ca1cd5b1a13fce0d35",
+      "packages/core/src/config/upgrade/source.ts": "100644:bd928cb6bda563af55de246a664516d3790b8819",
+      "packages/core/src/config/upgrade/upgrade.ts": "100644:5e7be339786034262ec9dc8f18d740533df7056c",
+      "packages/core/src/flag/flag.ts": "100644:43fc22369a3ad49976808e9771e8ac2f8bf9acf2",
+      "packages/core/src/session/README.md": "100644:49195a1160a226eeee3835810c40494e9e4cc601",
+      "packages/core/src/session/runner/frontier.ts": "100644:9d79f2136deabdd978cbae7faa22e0509234ed61",
+      "packages/core/test/frontier-runner.test.ts": "100644:e0d289b1ec94343cb4ef1ce38a7a57cb81c6633c",
+      "packages/core/test/rivet-decision-context-flag.test.ts": "100644:33749c1a269267fa1257a1705ad384cd363f215f",
+      "schema/config.json": "100644:80ae46b702c6e8cda5fab1c2b01256e92089076a"
+    },
+    "note": "Rivet is a single public identity for existing Continuity context lifecycle and optional former Frontier final-wire observation/closed recorded decision context. Additive current/legacy project config alias resolves whole highest-priority document, equal-normalized aliases agree and conflict disables Rivet, falling back to plain compaction. Defaults, strict parser, legacy migration passthrough, host-only mode alias/default-off/conflict and live rechecks preserve prior permission, custody and protected path semantics. Only selected part prefix and disabled tool text change; package, tool, checkpoint, storage, reference, telemetry and archive identities remain stable. Guide/figure/ADR scope and historical links are accurate; README/guide index Platform200 current locators refreshed while historical manifest remains unchanged. Existing previously qualified behavior receipts remain historical, new exact CI separate. No production activation, external inference, billing or new engine. Direct current attribution outside the frozen historical watch graph (not formal monitored stamps): apps/cli/test/fixture/frontier-native-behavior.ts 100644:3e217a5469a1b6649f94fc8a488325ff8aa4a72c, apps/cli/test/frontier-native-behavior.test.ts 100644:5b2ebec08b2f5c63ecbcbce89a786a845e0a59d1, docs/guides/context.md 100644:e1d83ba8e08e367d9fd7a8a292f1af6fcf03271d, docs/images/readme/continuity-dark.png 100644:ef57df8145f9688a2f50efcb29e64dd0c18d24ca, docs/images/readme/continuity-light.png 100644:e146fc820f220b37a4a31d18f3de3929a26404e4, docs/images/readme/src/continuity.html 100644:07d0d1a60a45feae0b0270417ca746913b4a87ad, docs/specs/rivet/identity.md 100644:d7c9c0b079f273f892035321dacd479900b00b03, modules/continuity/test/frontier-native-read-behavior.test.ts 100644:eaa194f6e07b5fe8b145f4733ac7993fadace861, packages/core/test/config/config-strict-input.test.ts 100644:0ab64c085f0390a4058766ec6f20f95c9384f1fc."
   }
 ]
