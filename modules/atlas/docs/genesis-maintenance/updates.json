@@ -1029,12 +1029,12 @@
       "S1:s1.subslice01.session-state-completion"
     ],
     "sources": {
-      "packages/core/test/frontier-read-receipt.test.ts": "100644:6b514e625fc48a04c3583046b8e3ce703090da03",
+      "packages/core/test/frontier-read-receipt.test.ts": "100644:9fdd2cfbdf866237230bdd594d715d0d002c9c6c",
       "packages/core/test/frontier-residency.test.ts": "100644:8b7e76efd253078b7b0cdddfe43058944eebce96",
-      "packages/core/test/frontier-runner.test.ts": "100644:ad2dd4aaefc899ec92927536817a9cae6684f25b",
-      "packages/core/test/session-runner-harness.ts": "100644:3fa58ab143bcc869d5b04fade27e18c9670f41cb"
+      "packages/core/test/frontier-runner.test.ts": "100644:8a89b1f6b8ca4d985bdbc05acc4c33b7b91573b4",
+      "packages/core/test/session-runner-harness.ts": "100644:685ae54553a89e629cadcaa6a6c5914a0a1fb633"
     },
-    "note": "Deterministic real native registry/runner fixtures and actual SQLite correlation target direct local whole-file acquired UTF8 result, exact final native wire role/call/result and settled journal, default-off/shadow/plain/disabled/protected parity, real permission/registration changes and pending steer, source revision/current input, checkpoint/known-mask original-only distinction, actual final fact source snapshots, bounded closed facts, and no additional provider/tool access. Fixture CCP capability is explicit; actual existing Continuity strategy tested separately. Qualified CI is a separate receipt; not real provider quality, billing, cache or productivity. Negative controls cover saved-only actual grant/revocation, historical away-and-back recorded events, bounded correlation, and scoped temporary database lifetime."
+    "note": "Deterministic real native registry/runner fixtures and actual SQLite correlation target direct local whole-file acquired UTF8 result, exact final native wire role/call/result and settled journal, default-off/shadow/plain/disabled/protected parity, real permission/registration changes and pending steer, source revision/current input, checkpoint/known-mask original-only distinction, actual final fact source snapshots, bounded closed facts, and no additional provider/tool access. Fixture CCP capability is explicit; actual existing Continuity strategy tested separately. Qualified CI is a separate receipt; not real provider quality, billing, cache or productivity. Negative controls cover saved-only actual grant/revocation, historical away-and-back recorded events, bounded correlation, and scoped temporary database lifetime. The behavioral smoke uses shared bound test-only journal metadata, actually isolated synthetic product contribution/Continuity runtime and scripted local provider; separately records real compaction/recall, pressure, revocation and interruption controls. Outside frozen historical watch graph (direct attribution only): apps/cli/test/fixture/frontier-native-behavior.ts 100644:a1efe8f2078accdcc8de34e92f1f1698b9163e13, apps/cli/test/frontier-native-behavior.test.ts 100644:99771bd4aa9d1ed97cbd43cdebf00e25ab77c398, modules/continuity/test/frontier-native-read-behavior.test.ts 100644:b5d10083de8ed7727056e23b69d19cca440d2cd7. No live model/billing claim or native activation."
   },
   {
     "decision": "updated",
@@ -1062,8 +1062,8 @@
       "packages/core/src/session/README.md": "100644:6a188a381a03115622596704c05fafff8fc3f006",
       "packages/core/src/session/compaction.ts": "100644:b48573d3264f9728830d900eeeab8bcb4ed2cddf",
       "packages/core/src/session/frontier-contract.ts": "100644:85596fc48041479e13bb827ff65b2f40ff66cacb",
-      "packages/core/src/session/frontier-residency.ts": "100644:16300b234b655d50c4722141d2dbdebccdf0ee30",
-      "packages/core/src/session/runner/frontier.ts": "100644:ef265eaf91e96eb1fb0a2a4d7e313e50f6e1ac93",
+      "packages/core/src/session/frontier-residency.ts": "100644:35ead5a0300a4fa59096b7a66b4bb2137f4dd89d",
+      "packages/core/src/session/runner/frontier.ts": "100644:1ccb8a3e6f908c7ea82ae9c0ca758ea25a0dac0b",
       "packages/core/src/session/runner/llm.ts": "100644:9a688252a9ce554b951e4816d4c9c2d7998b5818",
       "packages/core/src/tool/frontier-read.ts": "100644:7ea819db56a64111e5e115eb13ae6a5f2c7ce6dc",
       "packages/core/src/tool/read.ts": "100644:72e34f629ce073ab0060c64bf2c9bba0d6bd3041",

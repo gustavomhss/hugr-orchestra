@@ -73,7 +73,7 @@ describe("Frontier native read issuer", () => {
           kind: "original", resource: "original.txt", canonical: path.join(tmp.path, "original.txt"),
           revision: createHash("sha256").update(content).digest("hex"), resultBytes: digest.bytes, resultSHA256: digest.sha256,
         })
-        expect(proofs[0]?.registration).toBe(registry.currentRegistrationIdentity("read"))
+        expect(proofs[0]?.registration === registry.currentRegistrationIdentity("read")).toBe(true)
         expect(FrontierRead.canonical(proofs[0]?.registration)).toBe(true)
         expect(Object.isFrozen(proofs[0])).toBe(true)
         expect(JSON.stringify(proofs[0])).not.toContain(content)

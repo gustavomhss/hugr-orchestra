@@ -158,7 +158,7 @@ function scenario(options: Scenario) {
       }
       return [{ fact: { gate: "admission-recorded", state: "READY_TO_DRAFT" }, tool: recordTool,
         eventID: options.race === "snapshot" && changed ? "fixture-revised" : "fixture-record", eventSeq: query.through }] satisfies readonly FrontierContract.FactRecord[]
-    }) })
+    }).pipe(Effect.provideService(Scope.Scope, scope)) })
   }))
   const governanceNode = makeLocationNode({ service: TaskGovernance.Service, layer: governance,
     deps: [Database.node, EventV2.node, AgentV2.node, ToolRegistry.node] })
@@ -166,6 +166,7 @@ function scenario(options: Scenario) {
     const events = yield* EventV2.Service
     const agents = yield* AgentV2.Service
     const database = yield* Database.Service
+    const scope = yield* Scope.Scope
     return SessionCompaction.Service.of({
       // Explicit trusted fixture capability only. Actual CCP implementation
       // is separately tested by the Continuity module.
@@ -208,7 +209,7 @@ function scenario(options: Scenario) {
           }) })
         })
         return messages
-      }),
+      }).pipe(Effect.provideService(Scope.Scope, scope)),
       compact: () => Effect.die("no auxiliary compaction"),
       compactIfNeeded: () => Effect.gen(function* () {
         if (!options.checkpoint || !executed || checkpointed) return false
@@ -237,7 +238,7 @@ function scenario(options: Scenario) {
     systemContext: Harness.systemContextLayer,
     skillGuidance: Layer.mock(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
     realPermissions: true, config: normal, ...(options.directory ? { directory: options.directory } : {}),
-    nodes: options.operation === "read" ? [ReadTool.node] : [],
+    nodes: [PermissionSaved.node, ...(options.operation === "read" ? [ReadTool.node] : [])],
     ...(options.protection === "hosted" ? { hosts: Layer.succeed(ExecutionHost.Service, ExecutionHost.of([host])) } : {}),
     replacements: [
       [TaskGovernance.node, governanceNode], ...(!options.noCapability ? [[SessionCompaction.node, compactionNode] as const] : []),

@@ -186,7 +186,7 @@ export function ownerUnchanged(db: ObservationInput["db"], cut: FrontierContract
       if (changed) return false
     }
     return true
-  }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false)))
+  }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
 }
 
 /** Reconfirm the actual direct input, seat/placement, context epoch, and live
@@ -284,7 +284,7 @@ export function make(): FrontierContract.ResidencyTracker {
       action: "read", save: [] }
     const evaluate = (resources: string[], source?: { type: "tool"; messageID: SessionMessage.ID; callID: string }) =>
       input.permissions.evaluate({ ...policy, resources, ...(source ? { source } : {}) })
-        .pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed("deny" as const)))
+        .pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed("deny" as const)))
     for (const [callID, slot] of [...owner.slots]) {
       if (!slot) continue
       if (active !== owner) return empty()

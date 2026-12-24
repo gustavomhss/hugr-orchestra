@@ -132,7 +132,9 @@ function validRecords(records: readonly FrontierContract.FactRecord[], cut: Fron
     if (fact.gate === "admission-recorded" ? !["ORIENT", "CLARIFY", "READY_TO_DRAFT"].includes(fact.state) :
         fact.gate === "plan-recorded" ? fact.state !== "PROPOSED" :
         fact.gate === "validation-recorded" ? !["VALID", "INVALID", "HOLD"].includes(fact.state) : true) return false
-    if (record.tool !== gateTools[fact.gate]) return false
+    const expectedTool = fact.gate === "admission-recorded" ? gateTools["admission-recorded"] :
+      fact.gate === "plan-recorded" ? gateTools["plan-recorded"] : gateTools["validation-recorded"]
+    if (record.tool !== expectedTool) return false
     gates.add(fact.gate); ids.add(record.eventID)
   }
   return true
