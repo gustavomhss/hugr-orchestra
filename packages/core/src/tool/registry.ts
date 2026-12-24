@@ -13,7 +13,7 @@ import type { ModelV2 } from "../model"
 import { ToolOutputStore } from "../tool-output-store"
 import { Wildcard } from "../util/wildcard"
 import { ApplicationTools } from "./application-tools"
-import { definition, isOnDemand, permission, settle, validateName, type AnyTool, RegistrationError } from "./tool"
+import { catalogText, definition, isOnDemand, permission, settle, validateName, type AnyTool, RegistrationError } from "./tool"
 import { Tools } from "./tools"
 import { ToolDiscovery } from "./discovery"
 import { FileReads } from "./file-reads"
@@ -105,7 +105,7 @@ const registryLayer = Layer.effect(
     const capturedProfile = yield* ToolSafety.RuntimeProfile
     const profileLoader = yield* ToolSafety.RuntimeProfileLoader
     const sessions = yield* SessionStore.Service
-    type Registration = { readonly identity: object; readonly tool: AnyTool; readonly origin?: Redacted.Redacted<string> }
+    type Registration = { readonly identity: object; readonly tool: AnyTool; readonly label?: string; readonly origin?: Redacted.Redacted<string> }
     const local = new Map<string, Array<{ readonly token: object; readonly registration: Registration }>>()
     const fatalToolCause = (cause: Cause.Cause<ToolFailure>) => Effect.failCause(Cause.fromReasons<never>(
       cause.reasons.flatMap((reason) => reason._tag === "Fail"
@@ -366,12 +366,12 @@ const registryLayer = Layer.effect(
               )
           )
             throw refusal()
-          return [[derived.id, { identity: {}, tool: make(derived.id), origin: derived.origin }]]
+          return [[derived.id, { identity: {}, tool: make(derived.id), origin: derived.origin, label: rawToolName.slice(0, 128) }]]
         })
         return derived.id
       }),
       materialize: Effect.fn("ToolRegistry.materialize")(function* (permissions = [], options) {
-        const registrations = new Map(applications.entries())
+        const registrations = new Map<string, Registration>(applications.entries())
         for (const [name, entries] of local) {
           const registration = entries.at(-1)?.registration
           if (registration) registrations.set(name, registration)
@@ -385,7 +385,7 @@ const registryLayer = Layer.effect(
           advertised ? advertised.has(name) : !isOnDemand(registration.tool) && (!request || request.accepts(name))))
         // Exact host projections, small sets and name collisions keep their original surface.
         const browser = request && !advertised && eligible.size > 8 && !collision &&
-          !whollyDisabled(ToolDiscovery.name, permissions) ? request.cursor.project(request.seat, eligible, request.instructions) : undefined
+          !whollyDisabled(ToolDiscovery.name, permissions) ? request.cursor.project(request.seat, eligible, request.instructions, request.budget) : undefined
         if (!browser) request?.cursor.reset()
         const navigator = browser ? { identity: {}, tool: browser.tool } : undefined
         if (navigator) registrations.set(ToolDiscovery.name, navigator)
@@ -393,10 +393,14 @@ const registryLayer = Layer.effect(
           const entry = registrations.get(name)
           return entry && definition(name, entry.tool)
         }
+        const visible = browser?.select(lookup, (id) => {
+          const entry = eligible.get(id)
+          return entry && { label: entry.label, description: catalogText(entry.tool) }
+        })
         const materialization: Materialization = {
           definitions: [
             ...[...eligible].flatMap(([name, entry]) =>
-              !browser || browser.visible.has(name) ? [definition(name, entry.tool)] : []),
+              !visible || visible.has(name) ? [definition(name, entry.tool)] : []),
             ...(navigator ? [definition(ToolDiscovery.name, navigator.tool)] : []),
           ],
           definition: lookup,
@@ -412,6 +416,11 @@ const registryLayer = Layer.effect(
                 : { result: { type: "error", value: `Unknown tool: ${input.call.name}` } }
               if (settlement.result.type !== "error") {
                 browser?.accepted(input.call.name, input.call.input)
+                // A re-used name or third-party tool cannot attest that a result was a navigation page.
+                const content = settlement.output?.content
+                if (navigator && registration === navigator && request?.cursor.budgeting() &&
+                  !settlement.outputPaths?.length && content?.length === 1 && content[0]?.type === "text")
+                  request.cursor.history.capturePage({ message: input.assistantMessageID, call: input.call.id, text: content[0].text })
                 const receipt = settlement.output ? ReadEvidence.receipt(readObservation, settlement.output) : undefined
                 if (!receipt || !settlement.output) return settlement
                 const native = settlement.output.structured

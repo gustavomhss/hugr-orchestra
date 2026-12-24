@@ -7,6 +7,7 @@ import { Flag } from "../flag/flag"
 import { makeLocationNode } from "../effect/app-node"
 import { llmClient } from "../effect/app-node-platform"
 import { EventV2 } from "../event"
+import { AuxiliaryContext } from "./auxiliary-context"
 import { SessionEvent } from "./event"
 import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
@@ -297,24 +298,22 @@ export const make = (dependencies: Dependencies) => {
               // Typed LLM failures and provider error events are collected for the existing warning/false path.
               const failures: string[] = []
               yield* dependencies.subagentModels.assert(input.sessionID, SessionRunnerModel.reference(input.model))
-              yield* dependencies.llm
-                .stream(
-                  LLM.request({
-                    model: input.model,
-                    http: input.request.http,
-                    messages: [Message.user(summaryPrompt)],
-                    tools: [],
-                    generation: { maxTokens: summaryOutput },
-                  }),
-                )
-                .pipe(
-                  Stream.runForEach((event) => {
-                    if (LLMEvent.is.providerError(event)) failures.push(event.message)
-                    if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
-                    return Effect.void
-                  }),
-                  Effect.catchTag("LLM.Error", (error) => Effect.sync(() => void failures.push(error.message))),
-                )
+              const request = LLM.request({
+                model: input.model,
+                http: input.request.http,
+                messages: [Message.user(summaryPrompt)],
+                tools: [],
+                generation: { maxTokens: summaryOutput },
+              })
+              yield* AuxiliaryContext.observe("compaction", request)
+              yield* dependencies.llm.stream(request).pipe(
+                Stream.runForEach((event) => {
+                  if (LLMEvent.is.providerError(event)) failures.push(event.message)
+                  if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
+                  return Effect.void
+                }),
+                Effect.catchTag("LLM.Error", (error) => Effect.sync(() => void failures.push(error.message))),
+              )
               const summary = chunks.join("")
               if (failures.length > 0 || !summary.trim()) {
                 // A false result lets the turn go on with the over-budget request, so the cause is recorded here: the provider

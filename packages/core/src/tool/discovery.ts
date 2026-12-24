@@ -1,5 +1,7 @@
 export * as ToolDiscovery from "./discovery"
 
+import { ContextBudget } from "../session/context-budget"
+import { ContextHistory } from "../session/context-history"
 import { Effect, Schema } from "effect"
 import { Tool } from "./tool"
 
@@ -34,7 +36,7 @@ const groups = new Map(Object.entries({
 const width = 8
 type Entry = { readonly identity: object }
 type Index = ReadonlyMap<string, Entry>
-type Page = { children: string[]; tools: string[] }
+type Page = { children: string[]; tools: string[]; notice?: string }
 
 function index(entries: Index) {
   const pages = new Map<string, Page>()
@@ -70,26 +72,43 @@ const base = (seat: string) => seat === "maestro"
 export type InstructionPhase = "initial" | "working" | "verification" | "decision" | "expanded"
 
 export function create() {
+  const history = ContextHistory.create()
+  let restore = false
+  let active = false
+  let recent = new Map<string, object>()
   let stage: InstructionPhase = "initial"
   let expanded = false
   let enabled = false
+  let admitted: readonly string[] | undefined
   let owner = ""
   let focus = new Map<string, object>()
   let phase: string[] = []
   const reset = () => {
+    history.reset()
+    active = false
+    restore = false
+    recent.clear()
     owner = ""
+    admitted = undefined
     focus.clear()
     phase = []
     stage = "initial"
     expanded = false
     enabled = false
   }
-  function project(seat: string, entries: Index, instructions = false) {
+  function project(seat: string, entries: Index, instructions = false, budget?: ContextBudget.Plan) {
     if (owner !== seat) reset()
     owner = seat
     enabled = instructions
+    // Names already admitted for the current seat, scope and registrations. Never a new execution surface.
+    admitted = enabled ? [...entries.keys()] : undefined
     if (!enabled) expanded = false
+    active = !!budget
     const pages = index(entries)
+    if (active) {
+      pages.set("/history", { children: [], tools: [], notice: "Requested the original budget view for the current window. A durable checkpoint, archive mask or changed access can prevent the earlier results from returning. Do not treat the request as proof; use an authorized recall or report missing evidence." })
+      pages.get("/")?.children.push("/history")
+    }
     if (enabled) {
       pages.set("/instructions", { children: [], tools: [] })
       pages.get("/")?.children.push("/instructions")
@@ -98,16 +117,20 @@ export function create() {
       (entries.has(path) ? { children: [], tools: [path] } : undefined)
     const retained = [...focus].filter(([id, token]) => entries.get(id)?.identity === token)
     focus = new Map(retained)
+    recent = new Map([...recent].filter(([id, token]) => entries.get(id)?.identity === token))
     const visible = new Set([...base(seat), ...phase, ...focus.keys()])
     const opened = new Set<string>()
+    const observed = new Map<string, object>()
+    let recalled = false
     let requested = false
     const tool = Tool.make({
       description: "Browse this seat's available tools. Use / for the root, a listed path for its children, or an exact tool name. Opening a group or name exposes its original functions next turn. Roots: " +
         pages.get("/")?.children.sort().join(", ") +
+        (active ? ". Open /history to request the original budget view of the current window; independent checkpoints and archive masks still apply." : "") +
         (instructions ? ". Open /instructions for full guidance in the next prompt without changing available tools." : ""),
       input: Schema.Struct({ path: Schema.String }),
       inputParseOptions: { onExcessProperty: "error" },
-      output: Schema.Struct({ children: Schema.Array(Schema.String), tools: Schema.Array(Schema.String) }),
+      output: Schema.Struct({ children: Schema.Array(Schema.String), tools: Schema.Array(Schema.String), notice: Schema.optional(Schema.String) }),
       execute: ({ path }) => {
         const page = lookup(path)
         return page ? Effect.succeed(page) : Effect.fail(new Tool.Failure({ message: "Unavailable tool or path. Browse /." }))
@@ -116,6 +139,20 @@ export function create() {
     })
     // Called only after the registry has validated and settled the canonical call.
     function accepted(id: string, input: unknown) {
+      if (active && id === name && typeof input === "object" && input && "path" in input && input.path === "/history") {
+        recalled = true
+        restore = true
+        return
+      }
+      if (!recalled) restore = false
+      const entry = entries.get(id)
+      if (entry) {
+        // A wide leaf is fully available for the requested turn. After action, let fresh phase and intent rank again.
+        // A parallel explicit open in this same materialization always wins.
+        if (budget && focus.size >= 5 && !opened.size) focus.clear()
+        observed.set(id, entry.identity)
+        recent = observed
+      }
       if (instructions && id === name && typeof input === "object" && input && "path" in input && input.path === "/instructions") {
         requested = true
         expanded = true
@@ -123,7 +160,7 @@ export function create() {
       }
       if (!requested && id !== name) expanded = false
       if (stage === "initial") stage = "working"
-      if ((seat === "maestro" && id === "task") || (seat !== "maestro" && id === "bash")) stage = "verification"
+      if (stage !== "decision" && ((seat === "maestro" && id === "task") || (seat !== "maestro" && id === "bash"))) stage = "verification"
       if (seat === "maestro" && id === "maestro_request_review") stage = "decision"
       if (id === name && typeof input === "object" && input && "path" in input && typeof input.path === "string") {
         const page = lookup(input.path)
@@ -135,14 +172,22 @@ export function create() {
         }))
       }
       if (seat !== "maestro") return
-      if (id === "task") phase = ["read", "bash", "maestro_request_review", "maestro_prepare_review_checks"]
+      if (id === "task" && stage !== "decision") phase = ["read", "bash", "maestro_request_review", "maestro_prepare_review_checks"]
       if (id === "maestro_request_review") phase = ["maestro_read_review_evidence", "maestro_record_result_decision", "ci_run"]
     }
-    return { tool, visible, accepted }
+    function select(definition: Parameters<typeof ContextBudget.select>[4], catalog?: (id: string) => ContextBudget.CatalogHint | undefined) {
+      if (!budget) return visible
+      // Retire earlier phases. Explicit opens always win, including a whole group.
+      return ContextBudget.select(budget, new Set(entries.keys()), [...focus.keys()], {
+        recent: [...recent.keys()].sort(), preferred: phase.length ? [...phase, "skill"] : base(seat),
+        group: (id) => groups.get(id) ?? "", catalog,
+      }, definition)
+    }
+    return { tool, visible, accepted, select }
   }
   const guidance = (): InstructionPhase | undefined => enabled ? expanded ? "expanded" : stage : undefined
-  return { project, reset, guidance }
+  return { project, reset, guidance, history, instructionNames: () => admitted, budgeting: () => active, projecting: () => active && !restore && !expanded }
 }
 
 export type Cursor = ReturnType<typeof create>
-export type Request = { readonly instructions?: boolean; readonly seat: string; readonly cursor: Cursor; readonly accepts: (id: string) => boolean }
+export type Request = { readonly budget?: ContextBudget.Plan; readonly instructions?: boolean; readonly seat: string; readonly cursor: Cursor; readonly accepts: (id: string) => boolean }
