@@ -838,14 +838,11 @@
     "sources": {
       "packages/core/src/session/auxiliary-context.ts": "100644:b99abb9bd1e5bf1b46f8117314ff46c7cba36b4d",
       "packages/core/src/session/compaction.ts": "100644:ee89926f132009bb1a002944f8c7b44337e17546",
-      "packages/core/src/session/context-budget.ts": "100644:e94b6a52218005706046fd7657812e8a83eaab5f",
       "packages/core/src/session/context-history.ts": "100644:00453725b4d094cc2182192caac6d21a98725be4",
       "packages/core/src/session/history.ts": "100644:0dbc9deea9d6249d554a1d54ecfb4e91c10c332b",
       "packages/core/src/session/meeting-consolidation.ts": "100644:ba0cdb4818aa8a386a5ec59a4ccbd94fdbaf17ff",
       "packages/core/src/session/runner/llm.ts": "100644:4365132fd1f86bc427966e7150b749a3c58c39dc",
-      "packages/core/src/session/runner/maestro-instructions.ts": "100644:ed0dd608c08de61a670da059961757c04857323a",
       "packages/core/src/session/runner/title.ts": "100644:4598464e3550cd71438d54edb136ddc5bbae4bec",
-      "packages/core/src/tool/discovery.ts": "100644:63b157726ecdb505a6eafa756a05b994a3f3fafc",
       "packages/core/src/tool/registry.ts": "100644:4b2a45579df2c04a1f7b5a3b00f0b0ae665f7be7",
       "packages/core/src/tool/skill.ts": "100644:bc7ee011f49e261268d552682843ab2d517d520e",
       "packages/core/src/tool/tool.ts": "100644:53becc69f1c60202dd736267ea2cc7e41c72051b"
@@ -859,13 +856,39 @@
       "S1:s1.subslice01.session-state-completion"
     ],
     "sources": {
-      "packages/core/test/context-budget.test.ts": "100644:5d72b70f3756099671f2f4e0e2abbb48c929cbb3",
       "packages/core/test/context-history.test.ts": "100644:53e19ad9fb6c19c8d5585bab02c93841bd807ce6",
       "packages/core/test/context-ledger.test.ts": "100644:e279ca9b099a742a5b8f43235a59e697ea3d2a0e",
-      "packages/core/test/maestro-instructions.test.ts": "100644:d078d382567128a3d2b5a2450e26d12bc9507c84",
-      "packages/core/test/session-auxiliary-context.test.ts": "100644:c64059062b3c76dfa426802ab75a58cfe45a957a",
-      "packages/core/test/session-runner-tool-registry.test.ts": "100644:01ce06ef5844aa31141e6f1dd1d430640ebda730"
+      "packages/core/test/session-auxiliary-context.test.ts": "100644:c64059062b3c76dfa426802ab75a58cfe45a957a"
     },
     "note": "Deterministic fixtures exercise actual session projections at a compaction checkpoint, natural-language lookup of genuine MCP registrations, failure to restore an earlier checkpoint, denied and custom seats, tool-group lifetime, full admitted guidance, native versus external host envelopes and four auxiliary inference entrypoints, including error and incomplete-usage behavior. They do not certify a hosted model bill, a live model run or an end-to-end savings percentage."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/core/src/session/context-budget.ts": "100644:fc2ef929ac492991841f3652268668f543201619",
+      "packages/core/src/session/runner/maestro-instructions.ts": "100644:fd0c6469decafe9955e0ae01bc7f201e18182543",
+      "packages/core/src/tool/discovery.ts": "100644:19b9722332744803b7f70413e4f49be8bfc98548"
+    },
+    "note": "Advisory native tool selection protects exact admitted identities and meaningful MCP labels before a narrowly contextual, budgeted dependency. Successful authenticated /instructions expansion offers the original admitted skill schema without sacrificing explicit focus, even at a tight advisory budget. Non-brief Maestro and expanded native guidance use the prior compact representation, preserving admitted names, existing owner rules and fallback. Fixed scopes, Relay settlement, external hosts, authorization and generation settings retain their contracts. See session-execution, Maestro, integrations and the guide; no claim of provider savings."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/context-budget.test.ts": "100644:07649fc36b14dda4b333e01c6464cc14ba561bbc",
+      "packages/core/test/maestro-instructions.test.ts": "100644:21652317a0a2dba677fccae9808e322d8e63ffbf",
+      "packages/core/test/session-runner-tool-registry.test.ts": "100644:68e0ed2e9f436f82b368aef68de6015ab6fa7e75"
+    },
+    "note": "Regression coverage exercises a bounded role/phase anchor, explicit and wide focus, exact and semantic MCP precedence, denial/on-demand/rebinding and genuine loader settlement on the next turn after authenticated guidance expansion. Fixed scoped surfaces, recovery and no-budget behavior are preserved. These fixtures qualify the named contracts, not a live provider bill or end-to-end model savings."
   }
 ]

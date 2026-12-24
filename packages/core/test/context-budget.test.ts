@@ -95,3 +95,32 @@ test("uses bounded admitted catalog hints without materializing unrelated schema
   expect(compiled).toEqual([opaque])
   expect(selected.has("denied")).toBe(false)
 })
+
+test("one native dependency must fit behind exact identities and meaningful MCP catalog matches", () => {
+  const plan = { ...ContextBudget.plan([user("msg_intent", "Load review-procedure: board review, stock_snapshot, warehouse inventory")], 3),
+    estimate: () => 1 }
+  const names = ["board_bundle", "board_read", "board_request_review", "mcp_opaque_exact", "mcp_opaque_semantic", "skill"]
+  const hints = {
+    recent: [], preferred: ["board_read"], anchor: "skill", priority: ["board_read"],
+    catalog: (id: string) => id === "mcp_opaque_exact" ? { label: "stock_snapshot", description: "" }
+      : id === "mcp_opaque_semantic" ? { label: "warehouse_lookup", description: "warehouse inventory" }
+      : { description: "board review" },
+  }
+  expect([...ContextBudget.select({ ...plan, tools: 3 }, new Set(names), [], hints, schema)])
+    .toEqual(["mcp_opaque_exact", "mcp_opaque_semantic", "skill"])
+  expect([...ContextBudget.select({ ...plan, tools: 2 }, new Set(names), [], hints, schema)])
+    .toEqual(["mcp_opaque_exact", "mcp_opaque_semantic"])
+  expect(ContextBudget.select({ ...plan, tools: 0 }, new Set(names), [], hints, schema).size).toBe(0)
+  const denied = ContextBudget.select({ ...plan, tools: 10 }, new Set(names.filter((id) => id !== "skill")), [], hints, schema)
+  expect(denied.has("skill")).toBe(false)
+  expect(denied.size).toBeLessThanOrEqual(5)
+})
+
+test("role preference resolves only broad ties; exact intent stays first", () => {
+  const plan = { ...ContextBudget.plan([user("msg_tie", "review")], 3), estimate: () => 1, tools: 1 }
+  const names = new Set(["review_alpha", "review_zeta"])
+  const hints = { recent: [], preferred: [], priority: ["review_zeta"] }
+  expect([...ContextBudget.select(plan, names, [], hints, schema)]).toEqual(["review_zeta"])
+  expect([...ContextBudget.select({ ...plan, terms: new Set(["review", "review_alpha"]) }, names, [], hints, schema)])
+    .toEqual(["review_alpha"])
+})

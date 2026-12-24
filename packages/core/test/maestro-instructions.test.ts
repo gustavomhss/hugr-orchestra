@@ -173,13 +173,49 @@ describe("native Maestro instructions", () => {
       expect(reduced.system[1]).toContain("/instructions")
       expect(reduced.system[1]).not.toContain("Named procedure 11")
       expect(reduced.context).toEqual([system.baseline])
+      // Exact pre-budget representation: no XML-per-entry overhead, no new omissions, and no changes to owner text.
+      const compact = [
+        owner, "",
+        "Skills provide specialized instructions and workflows for specific tasks.",
+        "Use the skill tool to load a skill when a task matches its description.",
+        "<available_skills>",
+        ...entries.toSorted((a, b) => a.name.localeCompare(b.name)).map((entry) => "- " + entry.name + " — " + entry.description),
+        "</available_skills>",
+      ].join("\n")
+      expect(system.baseline).toContain("<name>leaf-11</name>")
+      expect(compact.length).toBeLessThan(system.baseline.length)
       for (const fixed of [
         yield* compose(system, names, { budget }),
         yield* compose(system, ["skill"], { phase: "working", budget }),
         yield* compose(system, names, { phase: "expanded", budget }),
+        yield* compose(system, ["discover_tools", "board_move"], {
+          phase: "expanded", instructionNames: ["skill", "board_move"], budget,
+        }),
         yield* compose(system, names, { phase: "working", workflow: "bound Relay step", budget }),
         yield* compose(system, names, { phase: "working", prStage: "finish", budget }),
-      ]) expect(fixed.system[1]).toBe(system.baseline)
+      ]) {
+        expect(fixed.system[1]).toBe(compact)
+        expect(fixed.context[0]).toBe(system.baseline)
+      }
+      // An expanded cursor may expose text for admitted but deferred skill before offering its schema.
+      // It cannot restore a catalog whose tool was denied, and a tiny budget must not clip the expanded listing.
+      const denied = yield* compose(system, ["discover_tools", "board_move"], {
+        phase: "expanded", instructionNames: ["board_move"], budget,
+      })
+      expect(denied.system[1]).toBe(owner)
+      const backend = { ...agent("full", AgentV2.ID.make("backend")), instructions: { original: "full", working: "short" } }
+      const expandedBackend = yield* compose(system, ["discover_tools", "board_move"], {
+        agent: backend, phase: "expanded", instructionNames: ["skill", "board_move"], budget,
+      })
+      expect(expandedBackend.system[0]).toBe("full")
+      expect(expandedBackend.system[1]).toBe(compact)
+      expect(expandedBackend.context).toEqual([system.baseline])
+      expect((yield* compose(system, ["skill"], { agent: backend, budget })).system).toEqual(["full", system.baseline])
+      expect((yield* compose(system, names, { hosted: true, phase: "expanded", budget })).system)
+        .toEqual([AgentPrompt.maestro, system.baseline])
+      // A changed baseline must never be parsed as an authenticated catalog.
+      const changed = { ...system, baseline: system.baseline.replace("Named procedure 0", "Owner authored note 0") }
+      expect((yield* compose(changed, names, { phase: "expanded", budget })).system[1]).toBe(changed.baseline)
       const custom = "Configured seat\n\n# Tools\nVERBATIM"
       expect((yield* compose(system, names, { agent: agent(custom), phase: "working", budget })).system)
         .toEqual([custom, system.baseline])
@@ -531,15 +567,24 @@ describe("advisory context at actual inference boundaries", () => {
     }))
 })
 
-describe("guidance restoration does not widen the live navigator's wire offer", () => {
+describe("guidance restoration exposes only the admitted skill schema beyond a saturated focus", () => {
   const board = ["board_move", "board_request_move", "board_steps", "board_queue", "board_dequeue", "board_bundle"]
-  const registered = [...board, "skill", "task", "maestro_record_plan_revision", "dock_tabs", "fixture_a", "fixture_b", "fixture_c"]
+  const registered = [...board, "task", "maestro_record_plan_revision", "dock_tabs", "fixture_a", "fixture_b", "fixture_c"]
   const requests: LLMRequest[] = []
+  const loaded: string[] = []
   const run = Harness.make({
     client: Layer.mock(LLMClient.Service, {
       stream: (request: LLMRequest) => {
         requests.push(request)
-        if (requests.length === 3) return Stream.fromIterable(fragmentFixture("text", "guide-done", ["Done"]).completeEvents)
+        // Only request a load if the actual expanded provider offer contains the original skill schema.
+        if (requests.length >= 3) {
+          if (requests.length === 3 && request.tools.some((tool) => tool.name === "skill")) return Stream.make(
+            LLMEvent.stepStart({ index: 0 }),
+            LLMEvent.toolCall({ id: "guide-load", name: "skill", input: { name: "maestro-run" } }),
+            LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }), LLMEvent.finish({ reason: "tool-calls" }),
+          )
+          return Stream.fromIterable(fragmentFixture("text", "guide-done", ["Done"]).completeEvents)
+        }
         return Stream.make(
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "guide-" + requests.length, name: "discover_tools",
@@ -549,12 +594,20 @@ describe("guidance restoration does not widen the live navigator's wire offer", 
       },
     }),
     models: SessionRunnerModel.layerWith(() => Effect.succeed(Model.make({ id: "fake", provider: "fake", route }))),
-    echo: Layer.effectDiscard(ToolRegistry.Service.use((registry) => registry.register(Object.fromEntries(registered.map((name) => [
-      name, Tool.make({
-        description: "Fixture schema for " + name, input: Schema.Struct({}), output: Schema.Struct({}),
-        execute: () => Effect.die("Only the canonical navigator may execute in this test"),
+    echo: Layer.effectDiscard(ToolRegistry.Service.use((registry) => registry.register({
+      ...Object.fromEntries(registered.map((name) => [
+        name, Tool.make({
+          description: "Fixture schema for " + name, input: Schema.Struct({}), output: Schema.Struct({}),
+          execute: () => Effect.die("Only the canonical navigator and admitted fixture skill may execute in this test"),
+        }),
+      ])),
+      skill: Tool.make({
+        description: "Fixture skill loader with its original schema",
+        input: Schema.Struct({ name: Schema.String }), output: Schema.Struct({ loaded: Schema.String }),
+        execute: ({ name }) => Effect.sync(() => { loaded.push(name); return { loaded: name } }),
+        toModelOutput: ({ output }) => [{ type: "text", text: "Fixture loaded: " + output.loaded }],
       }),
-    ]))))),
+    }))),
     // Fixture sources are already admitted catalogs. Tool and scope admission use the real runner and registry.
     systemContext: Layer.effectDiscard(SystemContextRegistry.Service.use((registry) => registry.register({
       key: SystemContext.Key.make("fixture/guidance"),
@@ -572,6 +625,7 @@ describe("guidance restoration does not widen the live navigator's wire offer", 
     run.effect(scoped ? "expanded guidance cannot restore tools excluded by scope" : "opening /instructions restores admitted catalogs behind a saturated focus", () =>
       Effect.gen(function* () {
         requests.length = 0
+        loaded.length = 0
         yield* Harness.setup
         const agents = yield* AgentV2.Service
         yield* agents.transform((draft) => draft.update(AgentV2.defaultID, (info) => {
@@ -591,19 +645,24 @@ describe("guidance restoration does not widen the live navigator's wire offer", 
         const sessions = yield* SessionV2.Service
         yield* sessions.prompt({ sessionID, prompt: Prompt.make({ text: "Review the board then read instructions" }), resume: false })
         yield* sessions.resume(sessionID)
-        expect(requests).toHaveLength(3)
+        expect(requests).toHaveLength(scoped ? 3 : 4)
         const [focused, expanded] = requests.slice(1)
         const names = (request: LLMRequest) => request.tools.map((tool) => tool.name).sort()
         const text = (request: LLMRequest) => request.system.map((part) => part.text).join("\n")
         expect(names(focused)).toEqual([...board, "discover_tools"].sort())
-        expect(expanded.tools).toEqual(focused.tools)
-        expect(names(expanded)).not.toContain("skill")
+        // Deferred guidance can add only the admitted skill schema; no focused definition is altered or lost.
+        expect(names(expanded)).toEqual([...board, "discover_tools", ...(scoped ? [] : ["skill"])].sort())
+        expect(JSON.stringify(expanded.tools.filter((definition) => board.includes(definition.name))))
+          .toBe(JSON.stringify(focused.tools.filter((definition) => board.includes(definition.name))))
         expect(names(expanded)).not.toContain("task")
         expect(names(expanded)).not.toContain("dock_tabs")
         expect(text(focused)).toContain(owner)
         expect(text(expanded)).toContain(owner)
         expect(text(expanded)).not.toContain("# The MCP Dock")
         if (scoped) {
+          expect(expanded.tools).toEqual(focused.tools)
+          expect(names(expanded)).not.toContain("skill")
+          expect(loaded).toEqual([])
           for (const value of ["Admitted team catalog", "Admitted guide catalog", "Admitted skills:", "The skill tool is admitted", "# Governed work"])
             expect(text(expanded)).not.toContain(value)
           const store = yield* SessionStore.Service
@@ -615,7 +674,19 @@ describe("guidance restoration does not widen the live navigator's wire offer", 
           expect(text(focused)).not.toContain("Admitted team catalog")
           for (const value of ["Admitted team catalog", "Admitted guide catalog", "Admitted skills: maestro-run", "# Your team", "# Governed work"])
             expect(text(expanded)).toContain(value)
-          expect(text(expanded)).toContain("Open the exact name skill with discover_tools")
+          expect(text(expanded)).not.toContain("The skill tool is admitted but not offered")
+          expect(text(expanded)).not.toContain("Open the exact name skill with discover_tools")
+          // Compare to the original registry definition, then prove the same offered schema settles through the runner.
+          const registry = yield* ToolRegistry.Service
+          const canonical = yield* registry.materialize([], { advertisedNames: ["skill"] })
+          expect(canonical.definitions).toHaveLength(1)
+          expect(JSON.stringify(expanded.tools.find((definition) => definition.name === "skill")))
+            .toBe(JSON.stringify(canonical.definitions[0]))
+          expect(loaded).toEqual(["maestro-run"])
+          const transcript = yield* sessions.context(sessionID)
+          expect(transcript.flatMap((message) => message.type === "assistant" ?
+            message.content.filter((part) => part.type === "tool" && part.id === "guide-load") : []))
+            .toMatchObject([{ name: "skill", state: { status: "completed", input: { name: "maestro-run" } } }])
         }
       }))
   }

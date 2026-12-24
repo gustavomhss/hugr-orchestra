@@ -67,6 +67,22 @@ const base = (seat: string) => seat === "maestro"
   ? ["skill", "board_read", "board_project", "board_issue", "task"]
   : ["skill", "read", "glob", "grep", "bash", "apply_patch"]
 
+const skillCues = new Set(["skill", "skills", "playbook", "playbooks", "workflow", "workflows", "governed",
+  "governança", "governado", "governada", "habilidade", "habilidades"])
+const loadingCues = new Set(["load", "carregar", "carregue", "use", "usar", "utilize", "utilizar", "apply", "aplique"])
+const boardCues = new Set(["board", "boards", "project", "projects", "issue", "issues", "epic", "epics", "card", "cards",
+  "projeto", "projetos", "quadro", "quadros", "cartão", "cartões"])
+const hasCue = (terms: ReadonlySet<string>, cues: ReadonlySet<string>) =>
+  [...terms].some((term) => term.split(/[_-]/).some((word) => cues.has(word)))
+
+function wantsSkill(terms: ReadonlySet<string>, entries: Index) {
+  if (hasCue(terms, skillCues)) return true
+  // "Load <compound procedure name>" is a useful cue even when no one wrote
+  // the word skill. Do not mistake a known tool identifier for a procedure.
+  return [...terms].some((term) => loadingCues.has(term)) &&
+    [...terms].some((term) => /[\p{L}\p{N}]+[-_][\p{L}\p{N}]+/u.test(term) && !entries.has(term) && !term.startsWith("mcp_"))
+}
+
 // One cursor per user input, owned by the drain. No session transcript, tool
 // output or provider-supplied text can impersonate an earlier successful open.
 export type InstructionPhase = "initial" | "working" | "verification" | "decision" | "expanded"
@@ -76,6 +92,7 @@ export function create() {
   let restore = false
   let active = false
   let recent = new Map<string, object>()
+  let loadedSkill: object | undefined
   let stage: InstructionPhase = "initial"
   let expanded = false
   let enabled = false
@@ -88,6 +105,7 @@ export function create() {
     active = false
     restore = false
     recent.clear()
+    loadedSkill = undefined
     owner = ""
     admitted = undefined
     focus.clear()
@@ -118,6 +136,7 @@ export function create() {
     const retained = [...focus].filter(([id, token]) => entries.get(id)?.identity === token)
     focus = new Map(retained)
     recent = new Map([...recent].filter(([id, token]) => entries.get(id)?.identity === token))
+    if (entries.get("skill")?.identity !== loadedSkill) loadedSkill = undefined
     const visible = new Set([...base(seat), ...phase, ...focus.keys()])
     const opened = new Set<string>()
     const observed = new Map<string, object>()
@@ -127,7 +146,8 @@ export function create() {
       description: "Browse this seat's available tools. Use / for the root, a listed path for its children, or an exact tool name. Opening a group or name exposes its original functions next turn. Roots: " +
         pages.get("/")?.children.sort().join(", ") +
         (active ? ". Open /history to request the original budget view of the current window; independent checkpoints and archive masks still apply." : "") +
-        (instructions ? ". Open /instructions for full guidance in the next prompt without changing available tools." : ""),
+        (instructions ? budget ? ". Open /instructions for full guidance and the original skill schema if admitted, without dropping explicit opens." :
+          ". Open /instructions for full guidance in the next prompt without changing available tools." : ""),
       input: Schema.Struct({ path: Schema.String }),
       inputParseOptions: { onExcessProperty: "error" },
       output: Schema.Struct({ children: Schema.Array(Schema.String), tools: Schema.Array(Schema.String), notice: Schema.optional(Schema.String) }),
@@ -152,6 +172,7 @@ export function create() {
         if (budget && focus.size >= 5 && !opened.size) focus.clear()
         observed.set(id, entry.identity)
         recent = observed
+        if (id === "skill") loadedSkill = entry.identity
       }
       if (instructions && id === name && typeof input === "object" && input && "path" in input && input.path === "/instructions") {
         requested = true
@@ -177,9 +198,19 @@ export function create() {
     }
     function select(definition: Parameters<typeof ContextBudget.select>[4], catalog?: (id: string) => ContextBudget.CatalogHint | undefined) {
       if (!budget) return visible
-      // Retire earlier phases. Explicit opens always win, including a whole group.
-      return ContextBudget.select(budget, new Set(entries.keys()), [...focus.keys()], {
-        recent: [...recent.keys()].sort(), preferred: phase.length ? [...phase, "skill"] : base(seat),
+      // Explicit opens always win, including a whole group. Full guidance
+      // also asks for its loader in this very turn, if it is still admitted.
+      const pinned = [...focus.keys()]
+      if (enabled && expanded && entries.has("skill")) pinned.push("skill")
+      const early = enabled && (stage === "initial" || stage === "working")
+      const preferred = phase.length ? [...phase, "skill"] : base(seat)
+      const afterSkill = early && seat === "maestro" && recent.has("skill") &&
+        hasCue(budget.terms, boardCues) && entries.has("board_read")
+      const anchor = afterSkill ? "board_read" :
+        early && !loadedSkill && entries.has("skill") && wantsSkill(budget.terms, entries) ? "skill" : undefined
+      return ContextBudget.select(budget, new Set(entries.keys()), pinned, {
+        recent: [...recent.keys()].sort(), preferred, anchor,
+        priority: enabled ? [...(afterSkill ? ["board_read"] : []), ...preferred] : undefined,
         group: (id) => groups.get(id) ?? "", catalog,
       }, definition)
     }

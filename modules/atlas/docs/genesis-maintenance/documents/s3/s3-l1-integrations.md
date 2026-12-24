@@ -168,3 +168,5 @@ A árvore em `modules/specialists/archie/skills/` mantém quatro raízes e passa
 ## Estimativa na delegação externa
 
 O core distingue a estimativa da solicitação nativa do envelope que entrega a um host externo: instruções entregues, histórico lógico contado uma vez e ferramentas oferecidas. Os prompts privados, o estado interno e a contagem efetivamente faturada pelo host não são inferidos. O adaptador conserva os contratos existentes de execução, autorização e histórico. A busca por palavras usa apenas o nome bruto e uma descrição curta do registro já admitido de cada ferramenta. O identificador opaco, as permissões, a capacidade de execução e os metadados privados permanecem separados.
+
+Quando existe navegação nativa, a correspondência lexical significativa a um rótulo ou descrição MCP já admitido é protegida diante de uma pequena dependência de fase. O identificador opaco continua sendo a identidade real de invocation e a regra de autorização não se altera. A delegação a host externo continua fora dessa seleção.

@@ -65,7 +65,9 @@ function available(tools: ReadonlySet<string>, system: SystemContext.Generation,
     },
     "core/skill-guidance": (text, value) => {
       if (!skillAdmitted) return ""
-      if (brief) return SkillGuidance.compact(text, value, true, budget, ["maestro-run"])
+      // Non-brief guidance retains every admitted name/description in the pre-budget compact representation.
+      return brief ? SkillGuidance.compact(text, value, true, budget, ["maestro-run"])
+        : SkillGuidance.compact(text, value, false)
     },
   })
 }
@@ -146,7 +148,8 @@ export const instructionsForTurn = Effect.fnUntraced(function* (turn: Turn) {
         const text = yield* projectCatalogs(turn.system, {
           "core/skill-guidance": (text, value) => {
             if (!skillAdmitted) return ""
-            if (brief) return SkillGuidance.compact(text, value, working, turn.budget)
+            return brief ? SkillGuidance.compact(text, value, working, turn.budget)
+              : SkillGuidance.compact(text, value, false)
           },
         })
         const body = working && turn.agent.id === "backend" ? seat.working ?? seat.original : seat.original
