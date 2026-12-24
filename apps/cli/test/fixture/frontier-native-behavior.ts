@@ -212,7 +212,7 @@ function script(request: LLMRequest) {
   }
   if (!checkpoint) {
     must(original && mode === "disabled" && !fact &&
-      originalResults(request, "context_compact").some((result) => result.includes("continuity is disabled")),
+      originalResults(request, "context_compact").some((result) => result === "Rivet is disabled for this project."),
       "manual compaction did not produce actual checkpoint")
     return finish(original, "original")
   }
@@ -256,7 +256,7 @@ const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
 }))
 const config = Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([
   new Config.Document({ type: "document", info: Schema.decodeUnknownSync(Config.Info)({
-    continuity: { enabled: mode !== "disabled" }, compaction: { auto: false, keep: { tokens: 128 } },
+    rivet: { enabled: mode !== "disabled" }, compaction: { auto: false, keep: { tokens: 128 } },
     tool_output: { lean: { enabled: false } },
   }) }),
 ]) }))
