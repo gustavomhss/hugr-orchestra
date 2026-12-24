@@ -79,6 +79,8 @@ export function layer(input: {
   config?: Layer.Layer<Config.Service>
   /** Further node replacements, applied to the runner and to the application graph. */
   replacements?: LayerNode.Replacements
+  /** Use the actual content-addressed Git snapshot implementation rather than the default no-op. */
+  realSnapshots?: boolean
   /** Real tool nodes (and what they need) added to the application graph, for a test that runs one end to end. */
   nodes?: ReadonlyArray<LayerNode.Node<unknown, unknown, any>>
   /** The Location's directory; default `/project`, which does not exist on disk. Sessions must be set up there too. */
@@ -93,7 +95,7 @@ export function layer(input: {
   ]
   const echoNode = makeLocationNode({ name: "test/session-runner-tools", layer: input.echo, deps: [ToolRegistry.node] })
   const runnerLayer = AppNodeBuilder.build(node, [
-    [Snapshot.node, Snapshot.noopLayer],
+    ...(input.realSnapshots ? [] : [[Snapshot.node, Snapshot.noopLayer] as const]),
     [LayerNodePlatform.llmClient, input.client],
     [SessionRunnerModel.node, input.models],
     [SystemContextRegistry.node, input.systemContext],
@@ -130,6 +132,7 @@ export function layer(input: {
       SessionStore.node,
       ApplicationTools.node,
       AgentV2.node,
+      PermissionV2.node,
       ToolRegistry.node,
       ToolRegistry.toolsNode,
       echoNode,
@@ -153,7 +156,7 @@ export function layer(input: {
       [Location.node, Location.boundNode({ directory })],
       [SkillGuidance.node, input.skillGuidance],
       [ReferenceGuidance.node, referenceGuidance],
-      [Snapshot.node, Snapshot.noopLayer],
+      ...(input.realSnapshots ? [] : [[Snapshot.node, Snapshot.noopLayer] as const]),
       [SessionExecution.node, execution],
       [Config.node, config],
       ...extra,

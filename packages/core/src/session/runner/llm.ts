@@ -184,7 +184,6 @@ const layer = Layer.effect(
       yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
         "session.id": session.id, "gen_ai.conversation.id": session.id, "orchestra.parent_session.id": session.parentID,
       }))
-      // Before agent selection and promotion: a refused turn leaves pending input pending.
       yield* governance.beforeTurn(session)
       const workflow = attempt.terminal ? undefined
         : yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie)
@@ -213,7 +212,7 @@ const layer = Layer.effect(
       let promoted = 0
       if (promotion) {
         const cutoff = yield* EventV2.latestSequence(db, session.id)
-        yield* events.transact(Effect.gen(function* () {
+        if (!(yield* verification.promote({ session, attempt, seatID: agent.id, promotion, cutoff }, Effect.gen(function* () {
           if (promotion === "steer") promoted = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
           if (promotion === "queue") {
             // A steer that landed while this turn was prepared stays ahead of the queue.
@@ -222,7 +221,7 @@ const layer = Layer.effect(
             if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db, events, session.id))
           }
           if (promoted > 0) yield* SessionRecovery.step(db, attempt, 1)
-        }))
+        })))) return { type: "verification-stop" as const }
         if (promoted > 0) {
           currentStep = 1
           // Attachments are read once, as they are promoted; the admitted prompt keeps its URIs.
@@ -248,19 +247,19 @@ const layer = Layer.effect(
       const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
       if (!isLastStep && orchestraTools) yield* mcp.ready()
       const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
-      // A fixed call budget or a Relay settlement per response cannot pay an
-      // extra navigation turn. Hosts also own their native tool surface.
+      // Hosts and fixed/scoped seats retain their existing tool surface.
       const allowed = (id: string) => stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
       const browse = !host && !workflow && !isLastStep && allowed(ToolDiscovery.name) &&
         (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
         currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
       if (promoted || !browse) cursor.reset()
       const plan = yield* contextPlanForTurn(db, session.id, context, entries.at(-1)?.seq, (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model)
-      const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
+      const decision = yield* verification.manual({ session, attempt, agent, provider: !!model, hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep, browse, active: cursor.budgeting(), rules: effectiveRules })
+      if (decision === false) return { type: "verification-stop" as const }
+      const materialized = decision?.materialization ?? (isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
         [...effectiveRules, ...stepTools.hidden],
         browse ? { discovery: { seat: agent.id, cursor, budget: scoped ? undefined : plan, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
-      )
-      // The scope narrows what is advertised; `settle` and `authorize` refuse the rest.
+      ))
       const toolMaterialization = materialized && {
         ...materialized,
         definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
@@ -268,7 +267,7 @@ const layer = Layer.effect(
       const offered = toolMaterialization?.definitions ?? []
       const verificationTurn = verification.turn({ session, attempt, agent, provider: !!model,
         hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep,
-        browse, active: cursor.budgeting(), offered, materialization: toolMaterialization, rules: effectiveRules,
+        browse, active: cursor.budgeting(), offered, materialization: toolMaterialization, rules: effectiveRules, decision,
       })
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
       const { system: instructions, context: contextText } = yield* instructionsForTurn({
@@ -283,11 +282,13 @@ const layer = Layer.effect(
       const systemText = checkpointWindow ? [...instructions,
         "Checkpoint history boundary: discover_tools /history restores the transient budget view of the current window only. Originals before the checkpoint have not been restored. For missing archived observations, use context_recall only if it is actually admitted and available; if necessary, open that admitted tool first. Otherwise report the missing evidence or consult an authorized transcript. Do not assume a summary is the original evidence or bypass permission/refusal boundaries.",
       ] : instructions
-      // Compaction strategies can archive tool output and persist masks. Never give one a budget stub as an original.
+      yield* Effect.addFinalizer(() => verificationTurn.release); const earlyVerification = verificationTurn.strict ? yield* verificationTurn.prepare : undefined
+      const restrictedVerification = verificationTurn.restricted(earlyVerification)
+      if (verificationTurn.held(earlyVerification)) return { type: "verification-stop" as const }
       const original = model
         ? [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])]
         : []
-      const messages = model ? yield* compaction.transform({ sessionID: session.id, messages: original, model, tools: offered }) : []
+      const messages = model && !restrictedVerification ? yield* compaction.transform({ sessionID: session.id, messages: original, model, tools: offered }) : original
       const request = model && LLM.request({
         model,
         http: {
@@ -299,14 +300,13 @@ const layer = Layer.effect(
         tools: offered,
         toolChoice: isLastStep ? ToolChoice.make("none") : undefined,
       })
-      // Compaction can itself call a provider. Its write-ahead boundary precedes both that path and the main stream.
+      if (restrictedVerification && (!model || !request || !VerificationHost.contextFits(request, model))) return { type: "verification-stop" as const }
       yield* SessionRecovery.dispatch(db, attempt)
-      if (model && request && (yield* compaction.compactIfNeeded({ sessionID: session.id, entries, model, request })))
+      if (!restrictedVerification && model && request && (yield* compaction.compactIfNeeded({ sessionID: session.id, entries, model, request })))
         return yield* Effect.die(continueAfterCompaction(currentStep))
       if (isLastStep && !attempt.terminal && scoped?.prStage === "finish")
         yield* store.advancePR(session.id, "limited").pipe(Effect.orDie)
-      // Capture overlaps the provider stream. A host can write during authorize, so that path still joins first.
-      // The provider path joins before the first write and again at step end, so the file list revert uses is not dropped.
+      // Capture overlaps streaming, but joins before host/provider writes and at step end to preserve the revert file list.
       let captured = Option.none<Snapshot.ID | undefined>()
       const captureFiber = yield* snapshots.capture().pipe(
         Effect.tap((snapshot) => Effect.sync(() => { captured = Option.some(snapshot) })),
@@ -334,8 +334,7 @@ const layer = Layer.effect(
       let overflowFailure: ProviderErrorEvent | undefined
       // MCP preparation and snapshot capture may outlive a change to the ancestor's model policy.
       yield* subagentModels.assert(session.id, modelRef)
-      // Title generation can send the admitted prompt to a provider, so wait until the turn is eligible.
-      if (promoted > 0) yield* nameSession(session.id)
+      if (!restrictedVerification && promoted > 0) yield* nameSession(session.id)
       const invoke = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
         CapabilityInvocation.withContext(
           {
@@ -443,7 +442,7 @@ const layer = Layer.effect(
         }, undefined, true).pipe(Effect.andThen(execution ? execution.wake(session.id) : Effect.void))
       // A transformed copy may mask the later original that justifies folding a duplicate. Keep the strategy's
       // entire view in that case, even when the copies look alike. Recovery and overflow always use the canonical request.
-      const view = model && !isLastStep && cursor.projecting() && original.length === messages.length &&
+      const view = model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
         original.every((message, index) => message === messages[index])
         ? cursor.history.project(context, plan, agent.id) : undefined
       const wire = request && model && view?.folded
@@ -451,7 +450,8 @@ const layer = Layer.effect(
       const delegatedSystem = isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText
       const instructionFiles = host ? InstructionContext.agentsPaths(system.snapshot) : undefined
       yield* annotateContextEnvelope({ plan, wire, hosted: !!(host && agent.info), delegatedSystem, contextText, instructionFiles, history: context, tools: offered, view })
-      const preparedVerification = yield* verificationTurn.prepare
+      const preparedVerification = verificationTurn.strict ? earlyVerification : yield* verificationTurn.prepare
+      if (!(yield* verificationTurn.beforeProvider(preparedVerification)) || restrictedVerification && (!wire || !model || !VerificationHost.contextFits(wire, model)) || decision && (!(offered.length === 1 && offered[0].name === "verification_evidence") || !(yield* decision.current))) return { type: "verification-stop" as const }
       const source = wire
         ? llm.stream(wire)
         : host && agent.info
@@ -504,7 +504,7 @@ const layer = Layer.effect(
             needsContinuation = true
             const assistantMessageID = yield* publisher.assistantMessageID(event.id)
             yield* Effect.uninterruptibleMask((restore) =>
-              restore(settle(event, assistantMessageID, toolMaterialization)
+              restore(verificationTurn.dispatch(preparedVerification, event, assistantMessageID, () => settle(event, assistantMessageID, toolMaterialization))
               ).pipe(
                 Effect.flatMap((settlement) =>
                   publish(
@@ -531,7 +531,7 @@ const layer = Layer.effect(
           const failure =
             stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
           if (
-            recoverOverflow &&
+            recoverOverflow && !restrictedVerification &&
             model &&
             request &&
             !publisher.hasAssistantStarted() &&
@@ -609,7 +609,7 @@ const layer = Layer.effect(
                 files,
               }),
             )
-            yield* compaction.afterStep({
+            if (!restrictedVerification) yield* compaction.afterStep({
               sessionID: session.id,
               tokens: stepSettlement.tokens,
               model: modelRef,
@@ -626,10 +626,10 @@ const layer = Layer.effect(
           if (stream._tag === "Failure") return yield* Effect.failCause(stream.cause)
           if (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
             return yield* Effect.failCause(settled.cause)
-          // The real provider settlement is complete; any host reads use distinct journal identities in this attempt.
           const verifiedContinuation = settled._tag === "Success" && !publisher.hasProviderError() &&
             stepSettlement?.finish === "tool-calls" && needsContinuation
             ? yield* restore(verificationTurn.complete(preparedVerification)) : undefined
+          if (restrictedVerification && (verifiedContinuation === false || publisher.hasProviderError() || settled._tag !== "Success" || stepSettlement?.finish !== "tool-calls")) return { type: "verification-stop" as const }
           const workflowContinues = workflow ? yield* RelayWorkflowSession.settle({
             current: workflow, assistantMessageID: yield* publisher.startAssistant(),
             succeeded: settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
@@ -649,7 +649,7 @@ const layer = Layer.effect(
           Effect.provideService(RequestAdmission.Caller, sessionID),
         ))
     type TurnResult =
-      | { readonly type: "workflow-reconciled" | "workflow-complete" }
+      | { readonly type: "workflow-reconciled" | "workflow-complete" | "verification-stop" }
       | { readonly type: "provider-turn"; readonly needsContinuation: boolean; readonly step: number }
     type RunTurn = (
       sessionID: SessionSchema.ID,
@@ -712,7 +712,7 @@ const layer = Layer.effect(
             if (execution && (yield* SessionRecovery.hasWake(db, input.sessionID))) yield* execution.wake(input.sessionID)
             return
           }
-          if (result.type === "workflow-complete") return
+          if (result.type === "workflow-complete" || result.type === "verification-stop") return
           // Reconciliation has not consumed a provider turn or carried out the requested promotion.
           if (result.type !== "provider-turn") continue
           needsContinuation = result.needsContinuation

@@ -28,6 +28,7 @@ import { ToolSafetyGit } from "../tool-safety-git"
 import { OutputInspector } from "../output-inspector"
 import { Pty } from "../pty"
 import { AgentTerminal } from "./agent-terminal"
+import * as VerificationD1 from "./verification-d1"
 import { OutputWindow } from "./output-window"
 import { ToolPermissionFailure } from "./permission-failure"
 
@@ -118,7 +119,7 @@ const layer = Layer.effectDiscard(
 
     yield* tools
       .register({
-        [name]: Tool.make({
+        [name]: VerificationD1.nativeBash(Tool.make({
           description: `Run a command in a fresh, non-interactive process with the configured shell. On Unix, ordinary foreground calls use \`sh\` from the host PATH when safe and fall back to \`/bin/sh\`. The Windows default is \`cmd.exe\`.
 
 - \`cd\`, variables and other shell state do not carry over between calls. Commands run in the working directory; to run one elsewhere, set \`workdir\` rather than starting with \`cd\`. A \`workdir\` outside the working directory asks the owner first.
@@ -154,6 +155,9 @@ const layer = Layer.effectDiscard(
           }),
           execute: (input, context) =>
             Effect.gen(function* () {
+              const reserved = yield* VerificationD1.Current
+              if (reserved && (input.background || reserved.sessionID !== context.sessionID || reserved.callID !== context.toolCallID ||
+                reserved.messageID !== context.assistantMessageID)) return yield* new ToolFailure({ message: "Reserved verification D1 refused" })
               const source = {
                 type: "tool" as const,
                 messageID: context.assistantMessageID,
@@ -228,6 +232,15 @@ const layer = Layer.effectDiscard(
                 : undefined
               if (toolkit?.blocked) return yield* new ToolFailure({ message: toolkit.blocked })
 
+              if (reserved) {
+                // Keep permission, native ToolSafety, git guard and toolkit refusal above. The dedicated custodian
+                // owns the only launch authority for this invocation; no ordinary shell or PTY fallback.
+                if (warnings.length || AgentTerminal.enabled(command) || toolkit || input.background)
+                  return yield* new ToolFailure({ message: "Reserved verification D1 requires the confined noninteractive profile" })
+                const output = yield* reserved.run(input, target.canonical)
+                if (!output) return yield* new ToolFailure({ message: "Reserved verification D1 unavailable; manual review required" })
+                return output
+              }
               if (input.background && Option.isSome(sessionProcess)) {
                 // The same confinement and environment scrub as a foreground call, kept open for the process's life.
                 const launched = yield* sessionProcess.value.launch({
@@ -332,7 +345,7 @@ const layer = Layer.effectDiscard(
                }).pipe(Effect.provideService(ToolSafety.NativeContext, { directory: location.directory, projectID: location.project.id }),
                  Effect.mapError((error) => error instanceof ToolFailure ? error
                    : ToolPermissionFailure.of(error) ?? new ToolFailure({ message: `Unable to execute command: ${input.command}` }))),
-        }),
+        })),
       })
       .pipe(Effect.orDie)
   }),

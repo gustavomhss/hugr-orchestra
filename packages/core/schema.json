@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "cdc01819-ef0e-4fb1-8543-3986142b5f9d",
+  "id": "e29650e3-2fd5-4db7-84d6-aab0291b41d7",
   "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
+    "cdc01819-ef0e-4fb1-8543-3986142b5f9d"
   ],
   "ddl": [
     {
@@ -108,6 +108,10 @@
     },
     {
       "name": "session_execution_tool",
+      "entityType": "tables"
+    },
+    {
+      "name": "verification_private_transition",
       "entityType": "tables"
     },
     {
@@ -2263,6 +2267,96 @@
       "name": "evidence",
       "entityType": "columns",
       "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "owner_session",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "input_id",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "ordinal",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "plan_id",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_parent_attempt_id",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "previous",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "payload",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "digest",
+      "entityType": "columns",
+      "table": "verification_private_transition"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "mac",
+      "entityType": "columns",
+      "table": "verification_private_transition"
     },
     {
       "type": "integer",
@@ -9355,6 +9449,17 @@
     },
     {
       "columns": [
+        "owner_session",
+        "input_id",
+        "ordinal"
+      ],
+      "nameExplicit": false,
+      "name": "verification_private_transition_pk",
+      "entityType": "pks",
+      "table": "verification_private_transition"
+    },
+    {
+      "columns": [
         "email",
         "url"
       ],
@@ -10328,6 +10433,38 @@
       "name": "session_execution_open_attempt_idx",
       "entityType": "indexes",
       "table": "session_execution_attempt"
+    },
+    {
+      "columns": [
+        {
+          "value": "plan_id",
+          "isExpression": false
+        },
+        {
+          "value": "ordinal",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "verification_private_plan_ordinal_idx",
+      "entityType": "indexes",
+      "table": "verification_private_transition"
+    },
+    {
+      "columns": [
+        {
+          "value": "reservation_parent_attempt_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "verification_private_parent_attempt_idx",
+      "entityType": "indexes",
+      "table": "verification_private_transition"
     },
     {
       "columns": [

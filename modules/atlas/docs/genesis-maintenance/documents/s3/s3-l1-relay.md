@@ -146,3 +146,7 @@ O vínculo Relay avalia cada resposta do assistente. Nesse contrato o runner ent
 ## Limite da continuação nativa
 
 A continuação de verificação tipada não se aplica a etapas de workflow Relay, sessões de escopo fixo, sessões filhas ou execution hosts. A entrega, a autorização, o conjunto de ferramentas por etapa e os recibos do Relay não são reinterpretados como atos mecânicos do Maestro.
+
+## Exclusões do P1b
+
+A composição opcional de custódia Linux e o leitor de decisão do dono permanecem restritos ao Maestro nativo e de nível superior, fora de workflows Relay publicados, sessões filhas, escopos fixos e execution hosts. Uma admissão explícita e restrita para D2 não reinterpreta o contrato do passo Relay, seus recibos, regras, orçamento ou permissões. Nenhuma ativação produtiva ou ampliação da superfície Relay foi adicionada.
