@@ -71,7 +71,8 @@ export type CatalogHint = { readonly label?: string; readonly description: strin
 
 export function select(plan: Plan, candidates: ReadonlySet<string>, pinned: readonly string[],
   hints: { readonly recent: readonly string[]; readonly preferred: readonly string[]; readonly group?: (id: string) => string;
-    readonly catalog?: (id: string) => CatalogHint | undefined },
+    readonly catalog?: (id: string) => CatalogHint | undefined;
+    readonly anchor?: string; readonly priority?: readonly string[] },
   definition: (id: string) => ToolDefinition | undefined) {
   // An explicit open requests original schemas, even if a leaf of the index exceeds the advisory count/size.
   const chosen = new Set(pinned.filter((id) => candidates.has(id)))
@@ -88,18 +89,29 @@ export function select(plan: Plan, candidates: ReadonlySet<string>, pinned: read
     return size
   }
   const names = [...candidates].sort()
-  const matched = names.map((id) => {
+  const priority = new Map([...new Set(hints.priority ?? [])].map((id, index) => [id, index]))
+  const rows = names.map((id) => {
     // An MCP registration's invocation ID can be opaque. Labels and descriptions from the already admitted
     // entry are lexical hints only: do not run their text, add permissions or compile every candidate's schema.
     const entry = hints.catalog?.(id)
     const identity = Math.max(relevance(plan.terms, id), entry?.label ? relevance(plan.terms, entry.label) : 0)
     const group = relevance(plan.terms, "", hints.group?.(id))
     const description = entry ? Math.min(3, relevance(plan.terms, "", entry.description)) : 0
-    return { id, score: identity * 10 + 3 * group + description }
-  }).filter((row) => row.score > 0).sort((a, b) => b.score - a.score).map((row) => row.id)
+    const exact = plan.terms.has(id.toLowerCase()) || (entry?.label !== undefined && plan.terms.has(entry.label.toLowerCase()))
+    const semantic = entry?.label !== undefined && (identity > 0 || description >= 2)
+    return { id, score: identity * 10 + 3 * group + description, protected: exact || semantic }
+  }).filter((row) => row.score > 0).sort((a, b) => b.score - a.score ||
+    Number(b.protected) - Number(a.protected) ||
+    (a.protected || b.protected ? 0 : (priority.get(a.id) ?? priority.size) - (priority.get(b.id) ?? priority.size)))
+  const matched = rows.map((row) => row.id)
+  // One observed dependency may prevent a needless round trip, but not at the
+  // expense of intent tied to an admitted exact name or meaningful MCP label.
+  // In the absence of an anchor keep the ordinary relevance order.
+  const anchor = hints.anchor && candidates.has(hints.anchor) ? [hints.anchor] : []
+  const ordered = anchor.length ? [...rows.filter((row) => row.protected).map((row) => row.id), ...anchor, ...matched] : matched
   const visited = new Set<string>()
   const direct = hints.recent.filter((id) => candidates.has(id)).flatMap((id) => next.get(id) ?? [id]).filter((id) => candidates.has(id))
-  const targets = [...matched, ...direct]
+  const targets = [...ordered, ...direct]
   for (let i = 0; i < targets.length; i++) {
     const id = targets[i]!
     if (!candidates.has(id) || visited.has(id)) continue
@@ -108,7 +120,7 @@ export function select(plan: Plan, candidates: ReadonlySet<string>, pinned: read
   }
   let left = plan.tools - [...chosen].reduce((sum, id) => sum + cost(id), 0)
   // Direct intent, successful actions and current phase precede speculative transitive prerequisites.
-  for (const id of new Set([...matched, ...direct, ...hints.preferred, ...visited])) {
+  for (const id of new Set([...ordered, ...direct, ...hints.preferred, ...visited])) {
     if (left <= 0 || chosen.size >= 5) break
     if (!candidates.has(id) || chosen.has(id)) continue
     const size = cost(id)

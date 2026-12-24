@@ -816,6 +816,73 @@ describe("seat tool discovery", () => {
     }),
   )
 
+  it.effect("opening full instructions preserves wide explicit groups and admits the original loader even at a tiny target", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      const flow = ["board_move", "board_request_move", "board_steps", "board_queue", "board_dequeue", "board_bundle"]
+      yield* registry.register({ ...wide, ...Object.fromEntries(flow.map((name) => [name, make()])) })
+      const cursor = ToolDiscovery.create()
+      const budget = ContextBudget.plan([], 3, { input: 0 })
+      const project = (denySkill = false) => registry.materialize(denySkill ? [{ action: "skill", resource: "*", effect: "deny" }] : [], {
+        discovery: { seat: "maestro", cursor, instructions: true, accepts: () => true, budget },
+      })
+      const first = yield* project()
+      expect(surface(first)).toEqual([ToolDiscovery.name])
+      const original = first.definition("skill")
+      expect(original).toBeDefined()
+      expect((yield* navigate(first, "/board/flow")).result.type).not.toBe("error")
+      const group = yield* project()
+      expect(surface(group).filter((name) => name !== ToolDiscovery.name).toSorted()).toEqual(flow.toSorted())
+      expect((yield* navigate(group, "/instructions")).result.type).not.toBe("error")
+      const expanded = yield* project()
+      expect(cursor.guidance()).toBe("expanded")
+      expect(surface(expanded).filter((name) => name !== ToolDiscovery.name).toSorted()).toEqual([...flow, "skill"].toSorted())
+      expect(expanded.definitions.find((tool) => tool.name === "skill")).toBe(original)
+      const denied = yield* project(true)
+      expect(surface(denied).filter((name) => name !== ToolDiscovery.name).toSorted()).toEqual(flow.toSorted())
+      expect(denied.definition("skill")).toBeUndefined()
+      yield* registry.register({ skill: Tool.withOnDemand(make()) })
+      const deferred = yield* project()
+      expect(surface(deferred)).not.toContain("skill")
+    }),
+  )
+
+  it.effect("native skill intent and an observed Maestro load favor the next admitted dependency without displacing natural MCP intent", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      const distractors = Array.from({ length: 7 }, (_, i) => "board_project_review_" + i)
+      yield* registry.register({ ...wide, ...Object.fromEntries(distractors.map((name) => [name, make()])) })
+      const mcp = yield* registry.registerMcp({ kind: "provided", name: "budget", key: "native" }, "inventory_snapshot",
+        () => make(undefined, "Warehouse inventory stock quantities"))
+      const budget = ContextBudget.plan([SessionMessage.User.make({ id: SessionMessage.ID.make("msg_intent_native"), type: "user",
+        text: "Load review-procedure for board project review and warehouse inventory", time: { created: DateTime.makeUnsafe(0) } })], 4)
+      const cursor = ToolDiscovery.create()
+      const project = (deny?: string) => registry.materialize(deny ? [{ action: deny, resource: "*", effect: "deny" }] : [], {
+        discovery: { seat: "maestro", cursor, instructions: true, accepts: () => true, budget },
+      })
+      const first = yield* project()
+      expect(cursor.guidance()).toBe("initial")
+      expect(surface(first)).toContain("skill")
+      expect(surface(first)).toContain(mcp)
+      expect(surface(first).filter((name) => name !== ToolDiscovery.name).length).toBeLessThanOrEqual(5)
+      expect((yield* first.settle(call("skill"))).result.type).not.toBe("error")
+      const following = yield* project()
+      expect(cursor.guidance()).toBe("working")
+      expect(surface(following)).toContain("board_read")
+      expect(surface(following)).toContain(mcp)
+      expect(surface(yield* project("board_read"))).not.toContain("board_read")
+      expect((yield* navigate(yield* project(), "task")).result.type).not.toBe("error")
+      const dispatch = yield* project()
+      expect(surface(dispatch)).toContain("task")
+      expect((yield* dispatch.settle(call("task"))).result.type).not.toBe("error")
+      expect(cursor.guidance()).toBe("verification")
+      const after = yield* project()
+      expect(surface(after).filter((name) => name !== ToolDiscovery.name).length).toBeLessThanOrEqual(5)
+      cursor.reset()
+      expect(surface(yield* project("skill"))).not.toContain("skill")
+    }),
+  )
+
   it.effect("opens instructions without granting tools, retaining phase only within the current seat and input", () =>
     Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service
