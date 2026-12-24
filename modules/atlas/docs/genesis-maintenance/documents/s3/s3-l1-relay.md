@@ -142,3 +142,7 @@ RESULTS histórico: agregado N500 M não é sweep/comparação R/D ou first-pass
 ## Catálogo no passo publicado
 
 O vínculo Relay avalia cada resposta do assistente. Nesse contrato o runner entrega diretamente o conjunto permitido pelo passo. Não cria uma resposta intermediária de navegação que poderia consumir uma tentativa ou ser confundida com uma entrega. As verificações de ferramentas, comandos e permissões continuam no caminho de execução.
+
+## Limite da continuação nativa
+
+A continuação de verificação tipada não se aplica a etapas de workflow Relay, sessões de escopo fixo, sessões filhas ou execution hosts. A entrega, a autorização, o conjunto de ferramentas por etapa e os recibos do Relay não são reinterpretados como atos mecânicos do Maestro.

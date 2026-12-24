@@ -841,7 +841,6 @@
       "packages/core/src/session/context-history.ts": "100644:00453725b4d094cc2182192caac6d21a98725be4",
       "packages/core/src/session/history.ts": "100644:0dbc9deea9d6249d554a1d54ecfb4e91c10c332b",
       "packages/core/src/session/meeting-consolidation.ts": "100644:ba0cdb4818aa8a386a5ec59a4ccbd94fdbaf17ff",
-      "packages/core/src/session/runner/llm.ts": "100644:4365132fd1f86bc427966e7150b749a3c58c39dc",
       "packages/core/src/session/runner/title.ts": "100644:4598464e3550cd71438d54edb136ddc5bbae4bec",
       "packages/core/src/tool/registry.ts": "100644:4b2a45579df2c04a1f7b5a3b00f0b0ae665f7be7",
       "packages/core/src/tool/skill.ts": "100644:bc7ee011f49e261268d552682843ab2d517d520e",
@@ -890,5 +889,48 @@
       "packages/core/test/session-runner-tool-registry.test.ts": "100644:68e0ed2e9f436f82b368aef68de6015ab6fa7e75"
     },
     "note": "Regression coverage exercises a bounded role/phase anchor, explicit and wide focus, exact and semantic MCP precedence, denial/on-demand/rebinding and genuine loader settlement on the next turn after authenticated guidance expansion. Fixed scoped surfaces, recovery and no-budget behavior are preserved. These fixtures qualify the named contracts, not a live provider bill or end-to-end model savings."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/src/session/README.md": "100644:7ccb9a6205b99856aec319b7c3d5cdbc38f937fe",
+      "packages/core/src/session/runner/context-plan.ts": "100644:dde06f23ccc21edfb77b2ae11cee2dfcb020da24",
+      "packages/core/src/session/runner/llm.ts": "100644:5fd1de8333532ecc48e1c68461717ddb03a01555",
+      "packages/core/src/session/runner/verification-continuation-ingress.ts": "100644:c3edc76bb95e61a18fbb569571dab6054f6e6df2",
+      "packages/core/src/session/runner/verification-continuation.ts": "100644:e3eeb4510dfe208cba661d259d8f188ff5bd5751",
+      "packages/core/src/session/runner/verification-host.ts": "100644:cc0c9338c37b7e297f1693a2d947fb02b16be56d",
+      "packages/core/src/session/runner/verification-read-port.ts": "100644:37e560bda085cad98165809b3bd1e4efb00722ca",
+      "packages/core/src/tool/bash-output.ts": "100644:d0b0d9220b7c9f3508950cbaa271ec7a33c1216a",
+      "packages/core/src/tool/bash.ts": "100644:83b3d6fb84cf1bc9c8bb393acc27369343778053"
+    },
+    "note": "A default-disabled native verification continuation binds a private host-issued plan before a genuine single foreground bash test, shares the existing Bash structured/two-block lowering, requires canonical complete capture, nonzero verified test oracle and exact one-action debit, and permits only fixed status/diff reads under independent custody and authority. Guarded metadata ingress is bounded to 512 paths (4096 characters each); opaque process channels have their own byte caps, never enter model prompts or the state binder. Pure reducer emits new intent only once; accepted receipt/evidence proof binds original boundary, changed observations revalidate and cannot resurrect readiness. Private state readback precedes atomic claim, pending steer is checked, host identities and qualified failed evidence are distinct from provider receipts; uncertainty holds the attempt. Trusted pre/post per-path old/new blob IDs/modes corroborate read output incl unstaged zero; unsupported/foreign/opaque withheld; safe diagnostic bytes only with independent scope, inspection, verified readback and hash/count validated transiently. The ready candidate stops automatic continuation; absent production owner admission/custody/reader and authenticated rehydration prohibits D2 or refs in a model prompt. No repository writes or live savings claim. Existing advisory context plan/measure is moved unchanged; scopes, Relay and external hosts unchanged. See session execution, security, admission, state, tools, Maestro, Relay, integrations and host boundaries. Step-specific semantic receipt/proof metadata now rejects status diff fields, malformed OIDs/hash/ref, foreign paths or witness/binding mismatch before persistence. Invalid receipts are audited only by redacted rejection digest/reason; the host settles only accepted typed read-receipts. Opaque binder refs share strict token grammar; canonical Bash output alone does not attest noninteractive execution, which future trusted admission must prove."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/session-verification-continuation.test.ts": "100644:f3c507c216b82ddce28475c2d3d460cc4b7be3d0",
+      "packages/core/test/verification-host-runner.test.ts": "100644:c2ede6fce928795ea60394a61452c58eb7f065b1",
+      "packages/core/test/verification-read-port-git.test.ts": "100644:c28b50bbf558024a4f3ea36b6bb51fe8fc54d087",
+      "packages/core/test/verification-read-port.test.ts": "100644:c0d250116a07f27078c79d55fa134e62dfd127e3"
+    },
+    "note": "Deterministic fixtures cover exact D1 and read budget, receipt boundary replay and revocation, strict DTO/path limits, real canonical two-block producer lowering in the runner fixture and rejected fake/preview outputs, bound raw/diagnostic hashes including >32 KiB, private metadata only, actual contained Git staged/unstaged status/diff with independent old/new blob/mode proof and unchanged repo/index/worktree, mismatch/unsupported/no-scope/partial/foreign cases, no automatic D2 and unchanged default/manual paths, steer/ambiguous claim recovery. They qualify these paths only, not a live model, enabled production workspace authority, authenticated private state rehydration or cost savings. Additional adversarial regression injects arbitrary values in known metadata fields, malformed/foreign fingerprints and paths, bad proof refs/hashes and invalid binder tokens; these hold before persistence/next read without raw fields. Valid same-scope drift remains a known receipt and held; disjoint intent refuses before digest or dispatch."
   }
 ]
