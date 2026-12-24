@@ -54,7 +54,7 @@ const { MaestroEvent } = await import("@orchestra/schema/maestro-event")
 const { SessionEvent } = await import("@orchestra/core/session/event")
 
 const recordTool = "maestro_record_admission"
-const prefix = "Frontier: records for this active input only; not current worktree state, original evidence, approval, authorization or execution proof. "
+const prefix = "Rivet: records for this active input only; not current worktree state, original evidence, approval, authorization or execution proof. "
 const summary = [
   "## Objective", "Report the previously recorded governing state.",
   "## Important Details", "The exact record should be recovered from the permitted sources if it is absent.",

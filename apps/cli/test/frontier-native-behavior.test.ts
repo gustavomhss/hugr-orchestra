@@ -21,7 +21,7 @@ async function arm(mode: "off" | "facts" | "disabled"): Promise<Receipt> {
     TMPDIR: root, TMP: root, TEMP: root, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: path.join(home, ".gitconfig"),
     ORCHESTRA_DB: ":memory:", ORCHESTRA_TEST_HOME: home, ORCHESTRA_INHERIT_CREDENTIALS: "0",
     ORCHESTRA_DISABLE_MODELS_FETCH: "true", ORCHESTRA_DISABLE_AUTOUPDATE: "true",
-    ORCHESTRA_FRONTIER: mode === "off" ? "off" : "facts",
+    ORCHESTRA_RIVET_DECISION_CONTEXT: mode === "off" ? "off" : "facts",
   }
   try {
     const child = Bun.spawn([process.execPath, fixture, mode, root], { cwd: root, env, stdin: "ignore", stdout: "pipe", stderr: "pipe" })

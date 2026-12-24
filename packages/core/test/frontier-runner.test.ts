@@ -1,6 +1,6 @@
-import { expect, test } from "bun:test"
+import { expect } from "bun:test"
 import { LLMClient, LLMEvent, LLMRequest, Message, Model, ToolCallPart, ToolResultPart } from "@orchestra/llm"
-import { route } from "@orchestra/llm/protocols/openai-chat"
+import { route, type OpenAIChatBody } from "@orchestra/llm/protocols/openai-chat"
 import { DateTime, Effect, Layer, Schema, Scope, Stream, Tracer } from "effect"
 import { AgentV2 } from "../src/agent"
 import { AgentPrompt } from "../src/agent/prompt"
@@ -9,7 +9,6 @@ import { ConfigCompaction } from "../src/config/compaction"
 import { Database } from "../src/database/database"
 import { makeLocationNode } from "../src/effect/app-node"
 import { EventV2 } from "../src/event"
-import { Flag } from "../src/flag/flag"
 import { PermissionV2, PermissionSaved } from "../src/permission"
 import { Project } from "../src/project"
 import { SessionV2 } from "../src/session"
@@ -44,7 +43,7 @@ const call = (id: string, name: string, input: Readonly<Record<string, unknown>>
   LLMEvent.stepStart({ index: 0 }), LLMEvent.toolCall({ id, name, input }),
   LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }), LLMEvent.finish({ reason: "tool-calls" }),
 ]
-const prefix = "Frontier: records for this active input only;"
+const prefix = "Rivet: records for this active input only;"
 const facts = (request: LLMRequest) => request.system.filter((part) => part.text.startsWith(prefix)).map((part) => part.text)
 const count = (spans: readonly Tracer.Span[], key: string) => spans.map((span) => span.attributes.get("orchestra.frontier." + key))
 const recordTool = "maestro_record_admission"
@@ -55,45 +54,38 @@ const normal = Layer.succeed(Config.Service, Config.Service.of({
     compaction: new ConfigCompaction.Info({ auto: false }),
   }) })]),
 }))
-const flag = (mode: string | undefined) => Effect.acquireRelease(
+const setFlag = (name: "ORCHESTRA_RIVET_DECISION_CONTEXT" | "ORCHESTRA_FRONTIER", mode: string | undefined) => {
+  if (mode === undefined) delete process.env[name]
+  else process.env[name] = mode
+}
+const flag = (mode: string | undefined, legacyMode: string | undefined) => Effect.acquireRelease(
   Effect.sync(() => {
-    const before = process.env.ORCHESTRA_FRONTIER
-    if (mode === undefined) delete process.env.ORCHESTRA_FRONTIER
-    else process.env.ORCHESTRA_FRONTIER = mode
+    const before = { mode: process.env.ORCHESTRA_RIVET_DECISION_CONTEXT, legacy: process.env.ORCHESTRA_FRONTIER }
+    setFlag("ORCHESTRA_RIVET_DECISION_CONTEXT", mode)
+    setFlag("ORCHESTRA_FRONTIER", legacyMode)
     return before
   }),
   (before) => Effect.sync(() => {
-    if (before === undefined) delete process.env.ORCHESTRA_FRONTIER
-    else process.env.ORCHESTRA_FRONTIER = before
+    setFlag("ORCHESTRA_RIVET_DECISION_CONTEXT", before.mode)
+    setFlag("ORCHESTRA_FRONTIER", before.legacy)
   }),
 )
 
-test("Frontier flag is exact and default-off, independent of experimental flags", () => {
-  const prior = process.env.ORCHESTRA_FRONTIER, experimental = process.env.ORCHESTRA_EXPERIMENTAL
-  try {
-    process.env.ORCHESTRA_EXPERIMENTAL = "1"
-    for (const value of [undefined, "", "0", "1", "true", "FACTS", " facts", "shadow "]) {
-      if (value === undefined) delete process.env.ORCHESTRA_FRONTIER
-      else process.env.ORCHESTRA_FRONTIER = value
-      expect(Flag.ORCHESTRA_FRONTIER).toBe("off")
-    }
-    for (const mode of ["shadow", "facts"] as const) {
-      process.env.ORCHESTRA_FRONTIER = mode
-      expect(Flag.ORCHESTRA_FRONTIER).toBe(mode)
-    }
-  } finally {
-    if (prior === undefined) delete process.env.ORCHESTRA_FRONTIER
-    else process.env.ORCHESTRA_FRONTIER = prior
-    if (experimental === undefined) delete process.env.ORCHESTRA_EXPERIMENTAL
-    else process.env.ORCHESTRA_EXPERIMENTAL = experimental
-  }
+// Compare the physical OpenAI Chat JSON body from the actual runner request,
+// without opening a transport or normalizing away tool call IDs or payloads.
+const physicalBody = Effect.fnUntraced(function* (request: LLMRequest) {
+  const prepared = yield* LLMClient.prepare<OpenAIChatBody>(request).pipe(Effect.orDie)
+  const physical = yield* route.prepareTransport(prepared.body, request).pipe(Effect.orDie)
+  if (physical.request.body._tag !== "Uint8Array") return yield* Effect.die("fixture serializer did not return bytes")
+  return new TextDecoder("utf8", { fatal: true }).decode(physical.request.body.body)
 })
 
 type Scenario = {
   readonly mode?: string
+  readonly legacyMode?: string
   readonly operation?: "tick" | "record" | "read"
   readonly protection?: "fixed" | "custom" | "scoped" | "verification" | "denied" | "hosted"
-  readonly race?: "snapshot" | "permission" | "registry" | "steer"
+  readonly race?: "snapshot" | "permission" | "registry" | "steer" | "flag"
   readonly unknownLimit?: boolean
   readonly checkpoint?: boolean
   readonly noCapability?: boolean
@@ -147,6 +139,7 @@ function scenario(options: Scenario) {
       snapshots++
       if (snapshots === 2 && (options.race || options.readFactRace) && !changed) {
         changed = true
+        if (options.race === "flag") setFlag("ORCHESTRA_FRONTIER", "shadow")
         if (options.race === "permission" || options.readFactRace === "permission") yield* agents.transform((draft) => draft.update(AgentV2.defaultID, (info) => {
           info.permissions.push({ action: options.readFactRace === "permission" ? "read" : recordTool, resource: "*", effect: "deny" })
         }))
@@ -248,7 +241,7 @@ function scenario(options: Scenario) {
     ],
   })
   const run = Effect.gen(function* () {
-    yield* flag(options.mode)
+    yield* flag(options.mode, options.legacyMode)
     yield* Harness.setupAt(options.directory ?? "/project")
     const agents = yield* AgentV2.Service
     yield* agents.transform((draft) => {
@@ -312,6 +305,28 @@ it.live("default off and shadow have byte-identical first provider request, no f
   expect(facts(shadow.requests[0]!)).toEqual([])
 }))
 
+it.live("Rivet and the legacy host alias produce identical actual provider bodies; conflicting modes stay exact off", () => Effect.gen(function* () {
+  const canonical = yield* scenario({ mode: "facts", operation: "tick" })
+  const legacy = yield* scenario({ legacyMode: "facts", operation: "tick" })
+  const agreement = yield* scenario({ mode: "facts", legacyMode: "facts", operation: "tick" })
+  const off = yield* scenario({ operation: "tick" })
+  const conflict = yield* scenario({ mode: "facts", legacyMode: "shadow", operation: "tick" })
+  const bodies = (requests: readonly LLMRequest[]) => Effect.forEach(requests, physicalBody)
+  const active = yield* bodies(canonical.requests)
+  const baseline = yield* bodies(off.requests)
+  expect(canonical.executed && legacy.executed && agreement.executed && off.executed && conflict.executed).toBe(true)
+  expect(active.length).toBeGreaterThan(1)
+  expect(facts(canonical.requests.at(-1)!)).toHaveLength(1)
+  expect(yield* bodies(legacy.requests)).toEqual(active)
+  expect(yield* bodies(agreement.requests)).toEqual(active)
+  expect(LLMRequest.input(legacy.requests[0]!)).toEqual(LLMRequest.input(canonical.requests[0]!))
+  expect(yield* bodies(conflict.requests)).toEqual(baseline)
+  expect(conflict.observations).toEqual([])
+  expect(conflict.requests.every((request) => facts(request).length === 0)).toBe(true)
+  expect(count(conflict.spans, "issued").every((value) => value === undefined)).toBe(true)
+  expect(conflict.journal.filter((row) => row.name === tickTool && row.source === "runtime" && row.outcome === "succeeded")).toHaveLength(1)
+}))
+
 it.live("plain or disabled Continuity capability keeps the exact legacy request even with facts explicitly enabled", () => Effect.gen(function* () {
   const off = yield* scenario({ mode: undefined, noCapability: true })
   const enabled = yield* scenario({ mode: "facts", noCapability: true })
@@ -352,7 +367,7 @@ it.live("successful same-input actual tool result suppresses the corresponding f
   expect(checkpoint.requests.every((request) => facts(request).length === 0)).toBe(true)
 }))
 
-for (const race of ["snapshot", "permission", "registry", "steer"] as const) it.live("abstains if the actual input/record/registration/permission changes: " + race, () => Effect.gen(function* () {
+for (const race of ["snapshot", "permission", "registry", "steer", "flag"] as const) it.live("abstains if the actual input/record/registration/permission changes: " + race, () => Effect.gen(function* () {
   const outcome = yield* scenario({ mode: "facts", operation: "tick", race })
   expect(outcome.changed).toBe(true)
   expect(outcome.requests.every((request) => facts(request).length === 0)).toBe(true)

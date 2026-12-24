@@ -128,15 +128,19 @@ function pageOf(value: ToolResultValue | undefined, pending: Pending, recovery: 
 }
 const flag = (mode: "off" | "shadow") => Effect.acquireRelease(
   Effect.sync(() => {
-    const prior = { frontier: process.env.ORCHESTRA_FRONTIER, auto: process.env.ORCHESTRA_DISABLE_AUTOCOMPACT }
-    if (mode === "off") delete process.env.ORCHESTRA_FRONTIER
-    else process.env.ORCHESTRA_FRONTIER = "shadow"
+    const prior = { rivet: process.env.ORCHESTRA_RIVET_DECISION_CONTEXT, legacy: process.env.ORCHESTRA_FRONTIER,
+      auto: process.env.ORCHESTRA_DISABLE_AUTOCOMPACT }
+    delete process.env.ORCHESTRA_FRONTIER
+    if (mode === "off") delete process.env.ORCHESTRA_RIVET_DECISION_CONTEXT
+    else process.env.ORCHESTRA_RIVET_DECISION_CONTEXT = "shadow"
     process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = "1"
     return prior
   }),
   (prior) => Effect.sync(() => {
-    if (prior.frontier === undefined) delete process.env.ORCHESTRA_FRONTIER
-    else process.env.ORCHESTRA_FRONTIER = prior.frontier
+    if (prior.rivet === undefined) delete process.env.ORCHESTRA_RIVET_DECISION_CONTEXT
+    else process.env.ORCHESTRA_RIVET_DECISION_CONTEXT = prior.rivet
+    if (prior.legacy === undefined) delete process.env.ORCHESTRA_FRONTIER
+    else process.env.ORCHESTRA_FRONTIER = prior.legacy
     if (prior.auto === undefined) delete process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
     else process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = prior.auto
   }),
@@ -503,7 +507,7 @@ test("actual native read → Continuity threshold mask → real paginated recall
   }
   const capacity = Math.min(model.route.defaults.limits!.input!, model.route.defaults.limits!.context! - model.route.defaults.limits!.output!)
   expect(outcome.rows.every((row) => row.estimatedContext <= capacity)).toBe(true)
-  expect(outcome.requests.every((request) => request.system.every((part) => !part.text.startsWith("Frontier: records")))).toBe(true)
+  expect(outcome.requests.every((request) => request.system.every((part) => !part.text.startsWith("Rivet: records")))).toBe(true)
   const traces = attributes(outcome.spans)
   expect(traces.some((row) => typeof row.original === "number" && row.original > 0)).toBe(true)
   expect(traces.some((row) => typeof row.masked === "number" && row.masked > 0)).toBe(true)

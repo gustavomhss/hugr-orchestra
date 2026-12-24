@@ -135,7 +135,7 @@ const layer = Layer.effectDiscard(
           execute: (_input, context) =>
             Effect.gen(function* () {
               yield* authorize(COMPACT, context)
-              if (!state.settings.enabled) return "Context continuity is disabled for this project."
+              if (!state.settings.enabled) return "Rivet is disabled for this project."
               state.session(context.sessionID).requested = true
               return "Compaction requested: before your next model turn the older history is summarized; recent turns stay verbatim and context_recall restores archived output."
             }),
