@@ -10,9 +10,10 @@ import { AgentV2 } from "@orchestra/core/agent"
 import { AgentPrompt } from "@orchestra/core/agent/prompt"
 import { Config } from "@orchestra/core/config"
 import { Database } from "@orchestra/core/database/database"
+import { EventV2 } from "@orchestra/core/event"
 import { Global } from "@orchestra/core/global"
 import { PermissionV2 } from "@orchestra/core/permission"
-import { SessionV2, SessionMessage, SessionCompaction } from "@orchestra/core/session"
+import { SessionV2, SessionMessage, SessionCompaction, SessionEvent } from "@orchestra/core/session"
 import { Prompt } from "@orchestra/core/session/prompt"
 import { SessionRunner } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
@@ -147,7 +148,8 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
   const observed: Observed[] = []
   const requests: LLMRequest[] = [], physicalBodies: string[] = [], masks = new Map<string, string>()
   let pending: Pending | undefined, revoked = false, denied = false, verdict: string | undefined
-  let runtimeAgents: AgentV2.Interface | undefined
+  let runtimePolicy: { readonly sessions: SessionV2.Interface; readonly permissions: PermissionV2.Interface; readonly db: Database.Interface["db"] } | undefined
+  let policyWitness: { before: "allow" | "deny" | "ask"; after: "allow" | "deny" | "ask"; priorAfter: "allow" | "deny" | "ask"; durable: boolean; ruleReadback: boolean } | undefined
   const stopGate = Deferred.makeUnsafe<void>()
   let stopped = false
   const tracer = Tracer.make({ span: (options) => {
@@ -180,7 +182,10 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
           pageOf(delivered.value, pending, recovery)
         } else if (pending.category === "revoked-read") {
           denied = delivered.value.type === "error"
-          if (!denied) return yield* Effect.die("revoked native read unexpectedly succeeded")
+          if (!denied) {
+            console.log(JSON.stringify({ proof: "continuity-native-live-revoke-failure", policyWitness, deliveredType: delivered.value.type }))
+            return yield* Effect.die("revoked native read unexpectedly succeeded despite confirmed policy observation")
+          }
         } else if (delivered.value.type === "error") return yield* Effect.die("actual navigator refused")
         observed.push({ ...binding, category: pending.category, outcome: delivered.value.type === "error" ? "failed" : "succeeded" })
         pending = undefined
@@ -245,12 +250,32 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
         }
         if (!revoked) {
           if (!offered.has("read")) return navigate("read")
-          if (!runtimeAgents) return yield* Effect.die("native agent service missing")
-          // Genuine live owner policy change after the allowed read
-          // materialized, before a distinct native call.
-          yield* runtimeAgents.transform((draft) => draft.update(AgentV2.defaultID, (agent) => {
-            agent.permissions.push({ action: "read", resource: "*", effect: "deny" })
-          }))
+          if (!runtimePolicy) return yield* Effect.die("native owner policy services missing")
+          const { sessions, permissions, db } = runtimePolicy
+          // The R6 scoped agent transform was not durable; use the supported
+          // owner Session permission API, which publishes PermissionChanged
+          // and projects actual policy before the result returns.
+          const evaluate = (resource: string) => permissions.evaluate({ sessionID: input.sessionID, agent: AgentV2.defaultID,
+            action: "read", resources: [resource], save: [] }).pipe(Effect.orDie)
+          const before = yield* evaluate("revoked-only.txt")
+          const watermark = yield* EventV2.latestSequence(db, input.sessionID)
+          const previous = yield* sessions.getPermission(input.sessionID).pipe(Effect.orDie)
+          const rule = { permission: "read", pattern: "*", action: "deny" as const }
+          const expected = [...previous, rule]
+          yield* sessions.setPermission({ sessionID: input.sessionID, permission: expected }).pipe(Effect.orDie)
+          const readback = yield* sessions.getPermission(input.sessionID).pipe(Effect.orDie)
+          const history = yield* sessions.history({ sessionID: input.sessionID, after: watermark, limit: 8 }).pipe(Effect.orDie)
+          const exactEvents = history.events.filter((event) => event.type === SessionEvent.PermissionChanged.type &&
+            event.data.sessionID === input.sessionID && isDeepStrictEqual(event.data.permission, expected))
+          policyWitness = { before, after: yield* evaluate("revoked-only.txt"), priorAfter: yield* evaluate(sources[0]!.name),
+            durable: !history.hasMore && exactEvents.length === 1, ruleReadback: isDeepStrictEqual(readback, expected) }
+          if (policyWitness.before !== "allow" || policyWitness.after !== "deny" || policyWitness.priorAfter !== "deny" ||
+              !policyWitness.durable || !policyWitness.ruleReadback) {
+            console.log(JSON.stringify({ proof: "continuity-native-live-revoke-policy-not-established", policyWitness }))
+            return yield* Effect.die("actual owner revocation was not durably established; no test call issued")
+          }
+          // Only the confirmed actual denied policy is tested. Never publish
+          // or imply an unauthorized successful read is a passing result.
           revoked = true
           return choose("revoked-read", "read", { path: "revoked-only.txt" })
         }
@@ -323,7 +348,6 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
     yield* Harness.setupAt(input.directory)
     yield* Harness.insertSession(input.sessionID, input.directory)
     const agents = yield* AgentV2.Service
-    runtimeAgents = agents
     yield* agents.transform((draft) => {
       draft.update(AgentV2.defaultID, (agent) => {
         agent.native = true; agent.mode = "primary"; agent.system = AgentPrompt.maestro; agent.steps = 48
@@ -335,6 +359,8 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
     const compaction = yield* SessionCompaction.Service
     expect(typeof compaction.maskedResult === "function").toBe(input.continuity)
     const sessions = yield* SessionV2.Service
+    const permissions = yield* PermissionV2.Service
+    runtimePolicy = { sessions, permissions, db: database.db }
     yield* sessions.prompt({ sessionID: input.sessionID, id: SessionMessage.ID.make("msg_frontier_native_behavior"),
       prompt: Prompt.make({ text: input.interruptAfterRead ? "Read sample-0.txt exactly once using read, then answer; do not edit." :
         input.denyAfterRead ? revokePrompt : input.full ? prompt : noOp }),
@@ -373,11 +399,15 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
         return yield* Effect.die("actual wire/journal call identity mismatch")
     }
     const messages = yield* sessions.context(input.sessionID)
-    const permission = yield* PermissionV2.Service
-    expect(yield* permission.forSession(input.sessionID)).toEqual([])
+    expect(yield* permissions.forSession(input.sessionID)).toEqual([])
+    if (input.denyAfterRead) {
+      const current = yield* sessions.getPermission(input.sessionID)
+      expect(current.at(-1)).toEqual({ permission: "read", pattern: "*", action: "deny" })
+      expect(yield* permissions.evaluate({ sessionID: input.sessionID, agent: AgentV2.defaultID, action: "read", resources: ["revoked-only.txt"] })).toBe("deny")
+    }
     const retained = yield* ContinuityArchive.list(input.sessionID)
     const membership = acquired.filter((item) => compaction.maskedResult?.(input.sessionID, item.callID) === true).length
-    return { rows, requests, physicalBodies, spans, acquired, targets, observed, journal, messages, retained, membership, verdict, denied }
+    return { rows, requests, physicalBodies, spans, acquired, targets, observed, journal, messages, retained, membership, verdict, denied, policyWitness }
   // The coordinator owns a FiberSet runtime captured *during* layer build.
   // Install the real tracer around both construction and execution, not just
   // the caller awaiting a background coordinator-owned fiber.
@@ -498,6 +528,7 @@ test("actual low-pressure same-input native read then live owner revoke denies d
   })
   const outcome = yield* behavior({ directory: repo.path, sessionID: newSession(), mode: "shadow", continuity: true, full: true, denyAfterRead: true })
   expect(outcome.verdict).toBe("revoked native read refused")
+  expect(outcome.policyWitness).toEqual({ before: "allow", after: "deny", priorAfter: "deny", durable: true, ruleReadback: true })
   expect(outcome.denied).toBe(true)
   expect(outcome.acquired.length).toBe(1)
   expect(outcome.targets.length).toBe(0)
@@ -526,7 +557,9 @@ test("actual low-pressure same-input native read then live owner revoke denies d
   expect(outcome.messages.some((message) => message.type === "assistant" && message.content.some((part) =>
     part.type === "text" && part.text === outcome.verdict))).toBe(true)
   console.log(JSON.stringify({ proof: "continuity-native-read-live-revoke-low-pressure", scripted: true, providerBilling: "unavailable",
-    scriptedOutcome: outcome.verdict, actualNativeReads: 1, deniedNativeReads: 1, requests: outcome.rows.length,
+    scriptedOutcome: outcome.verdict, policyWitness: outcome.policyWitness,
+    profile: "durable Session owner permission change; R6 scoped provider-stream agent mutation did not establish a lasting denial",
+    actualNativeReads: 1, deniedNativeReads: 1, requests: outcome.rows.length,
     totalWireBytes: outcome.rows.reduce((sum, row) => sum + row.bytes, 0), rows: outcome.rows, traces }))
 }).pipe(Effect.scoped)), 60_000)
 
