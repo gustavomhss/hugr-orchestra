@@ -211,17 +211,6 @@
   {
     "decision": "retained",
     "documents": [
-      "S5:platform200:a-03",
-      "S5:platform200:manifest"
-    ],
-    "sources": {
-      ".github/workflows/test.yml": "100644:ecec142d764e822779caeaea5283b90a866a6195"
-    },
-    "note": "The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged. Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
-  },
-  {
-    "decision": "retained",
-    "documents": [
       "S5:s5.cli.source-l1.adopted"
     ],
     "sources": {
@@ -1097,11 +1086,11 @@
     ],
     "sources": {
       ".github/workflows/atlas-freshness.yml": "100644:a99bb7139912a667e00f0f79f32305e26f7bcf72",
-      "modules/atlas/harness/gates/genesis_freshness.py": "100644:87fda47c75db6c2341251bf15722bb09322fd7f8",
+      "modules/atlas/harness/gates/genesis_freshness.py": "100644:a0967ed4dc6a14a02ea8812cf126dd79cf46087c",
       "modules/atlas/harness/gates/genesis_prepare.py": "100644:2c0522912d7bb8c205a9c54f7128ed9319f0be7b",
       "modules/atlas/harness/gates/test_genesis_delta.py": "100644:1105b6464a0172d98d73d7ee66729ead7787e4cc",
-      "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d7f3acb839e199c3e327257024fe0404d08028b4"
+      "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:305dd8f3406a0a88bd5f6c8e4d573dbae00c554b"
     },
-    "note": "Narrow nonpublishing S5 prepare repair: exact operator/candidate/review identity, strict per-artifact six paired retired inputs only, literal historical source and separate retirement parent/target proof, preflight all before mutation, preserve unrelated bindings and existing tombstone guard, unchanged native contract/criteria/entry comparison, deterministic two preparations. Exact successor route controls and real Git fixture positive/negative regressions. Existing workflow now permits explicit manual review-only preparation on a branch with a full ancestor base commit, read-only permissions and neutral requests only; ordinary PR and dev gates unchanged. Direct README attribution outside the frozen historical watch graph: modules/atlas/docs/genesis-maintenance/README.md 100644:c26ad305339ba6645eda7d7806629ef95ba9500b. No native publication, activation, new provider call, or reintroduced exporter."
+    "note": "Narrow nonpublishing S5 prepare repair: exact operator/candidate/review identity, strict per-artifact six paired retired inputs only, literal historical source and separate retirement parent/target proof, preflight all before mutation, preserve unrelated bindings and existing tombstone guard, unchanged native contract/criteria/entry comparison, deterministic two preparations. Exact successor route controls and real Git fixture positive/negative regressions. Existing workflow now permits explicit manual review-only preparation on a branch with a full ancestor base commit, read-only permissions and neutral requests only; ordinary PR and dev gates unchanged. Direct README attribution outside the frozen historical watch graph: modules/atlas/docs/genesis-maintenance/README.md 100644:a3566c4dd8a215b6f7337a4e6e60cd61fc79d3ce. No native publication, activation, new provider call, or reintroduced exporter. After the actual premerge S4 success and S5 rejection of a stale duplicate test.yml disposition, the duplicate was removed from the active list, its exact prior rationale preserved in the README, and the documentary gate now rejects duplicate source paths even if an earlier stamp is stale. This keeps one active exact disposition and prevents the same latent mismatch from reaching native preparation."
   }
 ]

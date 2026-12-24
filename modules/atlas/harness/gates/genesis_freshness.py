@@ -123,6 +123,7 @@ def affected(old, new, exact, members, dependents):
 
 
 def pending(hits, updates):
+    seen = set()
     resolved = set()
     for change in updates:
         require(change["decision"] in ("updated", "retained"), "invalid maintenance decision")
@@ -131,7 +132,10 @@ def pending(hits, updates):
         require(isinstance(change["documents"], list) and change["documents"], "missing documents")
         matched = set()
         for path, stamp in change["sources"].items():
-            require(path not in resolved, "duplicate source disposition " + path)
+            # A stale disposition is still a disposition. Native preparation
+            # cannot reconcile two rows for the same source in either order.
+            require(path not in seen, "duplicate source disposition " + path)
+            seen.add(path)
             if path not in hits:
                 raise ValueError("remove obsolete disposition for " + path)
             if stamp != hits[path]["observed"]:

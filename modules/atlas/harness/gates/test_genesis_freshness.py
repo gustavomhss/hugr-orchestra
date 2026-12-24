@@ -49,6 +49,18 @@ class Freshness(unittest.TestCase):
         with self.assertRaises(ValueError):
             guard.pending(hits, [dict(disposition(B), note=" ")])
 
+    def test_duplicate_dispositions_fail_independently_of_stamp_and_order(self):
+        hits = delta({"src/source.ts": A}, {"src/source.ts": B})
+        stale = "100644:" + "3" * 40
+        for first, second in ((A, B), (B, A), (A, A), (A, stale), (B, B)):
+            with self.subTest(first=first, second=second):
+                with self.assertRaisesRegex(ValueError, "duplicate source disposition src/source.ts"):
+                    guard.pending(hits, [disposition(first), disposition(second)])
+        self.assertEqual(guard.pending(hits, [disposition(A)]), hits)
+        self.assertEqual(guard.pending(hits, [disposition(B)]), {})
+        with self.assertRaisesRegex(ValueError, "remove obsolete disposition for src/source.ts"):
+            guard.pending({}, [disposition(A)])
+
     def test_reviewed_s5_successor_inputs_remain_watched(self):
         files = guard.tree("HEAD")
         keys, exact, members, deps = guard.routes(files)
