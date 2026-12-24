@@ -68,9 +68,9 @@ async function main() {
   if (stage === "native") {
     const output = path.join(temporary, "atlas-native-input")
     await mkdir(path.join(output, "omni"), { recursive: true })
-    await copyFile(required("HUGR_OMNI_ADDON"), path.join(output, "omni/hugr_omni.node"))
-    await copyFile(required("HUGR_OMNI_SUPERVISOR"), path.join(output, "omni", process.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor"))
-    if (process.platform !== "win32") await chmod(path.join(output, "omni/hugr-omni-supervisor"), 0o755)
+    await copyFile(required("HUGR_FABRIC_ADDON"), path.join(output, "omni/hugr_fabric.node"))
+    await copyFile(required("HUGR_FABRIC_SUPERVISOR"), path.join(output, "omni", process.platform === "win32" ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor"))
+    if (process.platform !== "win32") await chmod(path.join(output, "omni/hugr-fabric-supervisor"), 0o755)
     await cp(path.join(temporary, "tree-sitter", `${process.platform}-${process.arch}`), path.join(output, "tree-sitter"), { recursive: true, verbatimSymlinks: true })
     await writeJSON(path.join(output, "INPUT-RECEIPT.json"), { source: required("ATLAS_DELIVERY_SOURCE"), tree: git("rev-parse", "HEAD^{tree}"), platform: process.platform, arch: process.arch, files: await inventory(output) })
     return
@@ -98,7 +98,7 @@ async function main() {
       const bin = path.join(dist, `cli-${target}`, "bin")
       for (const kind of ["tree-sitter", "ripgrep"]) await cp(path.join(bin, kind), path.join(output, `${kind}-${target}`), { recursive: true })
       await mkdir(path.join(output, `omni-${target}`))
-      for (const name of ["hugr_omni.node", target.startsWith("windows-") ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor"])
+      for (const name of ["hugr_fabric.node", target.startsWith("windows-") ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor"])
         await copyFile(path.join(bin, name), path.join(output, `omni-${target}`, name))
     }
     await writeJSON(path.join(output, "CLI-INPUT-RECEIPT.json"), { source: required("ATLAS_DELIVERY_SOURCE"), tree: git("rev-parse", "HEAD^{tree}"), version: required("ORCHESTRA_VERSION"), modelsSnapshotSha256: required("MODELS_DEV_API_SHA256"), files: await inventory(output) })

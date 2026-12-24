@@ -1,5 +1,5 @@
 // The two arms behind one surface, as the Rust runner has them (qa/src/rust/arm.rs): `run` to completion, or `spawn`
-// and drive a Proc (expect output, write, stop, wait). `omni` is the hugr-omni package; `std` is child_process the way
+// and drive a Proc (expect output, write, stop, wait). `fabric` is the hugr-fabric package; `std` is child_process the way
 // a caller writes it: execFile-like collection, stdin left open (Node's default), a timeout or cancellation sends
 // SIGTERM and SIGKILL after the grace to the root, and the result waits for the pipes to close. The only addition: on
 // Unix the root is `detached` (its own group), which changes nothing about what kill() reaches but lets the oracle
@@ -10,24 +10,24 @@ import { createRequire } from "node:module";
 import { TerminalStream } from "./terminal-stream.mjs";
 
 const windows = process.platform === "win32";
-const omni = createRequire(import.meta.url)("../../bindings/node/index.js");
+const fabric = createRequire(import.meta.url)("../../bindings/node/index.js");
 
 /** `spec`: { program, args, cwd?, env, timeoutMs?, graceMs, input?, cancelAfterMs?, stdinPipe?, maxOutputBytes? } */
 export async function run(arm, spec, ctx) {
-  return arm === "omni" ? omniRun(spec) : stdRun(spec, ctx);
+  return arm === "fabric" ? fabricRun(spec) : stdRun(spec, ctx);
 }
 
 export function spawn(arm, spec, ctx) {
   const from = ctx.now();
   let proc;
-  if (arm === "omni") {
-    const child = omni.spawn(spec.program, spec.args, {
+  if (arm === "fabric") {
+    const child = fabric.spawn(spec.program, spec.args, {
       cwd: spec.cwd,
       env: spec.env,
       graceMs: spec.graceMs,
       stdin: spec.stdinPipe ? "pipe" : "closed",
     });
-    proc = new OmniProc(child);
+    proc = new FabricProc(child);
   } else {
     proc = new StdProc(stdChild(spec));
   }
@@ -35,23 +35,23 @@ export function spawn(arm, spec, ctx) {
   return proc;
 }
 
-/** omni only: inside a 100 x 30 terminal; `null` when the program is not installed. */
+/** fabric only: inside a 100 x 30 terminal; `null` when the program is not installed. */
 export function spawnPty(spec, ctx) {
   const from = ctx.now();
   let child;
   try {
-    child = omni.spawn(spec.program, spec.args, { cwd: spec.cwd, env: spec.env, pty: { cols: 100, rows: 30 } });
+    child = fabric.spawn(spec.program, spec.args, { cwd: spec.cwd, env: spec.env, pty: { cols: 100, rows: 30 } });
   } catch (e) {
     if (e.code === "NOT_FOUND") return null;
     throw e;
   }
   ctx.root(child.pid, from);
-  return new OmniProc(child, true);
+  return new FabricProc(child, true);
 }
 
-/** omni `run()` in a terminal (the soak). */
+/** fabric `run()` in a terminal (the soak). */
 export async function runPty(spec) {
-  return omniRun({ ...spec, pty: true });
+  return fabricRun({ ...spec, pty: true });
 }
 
 const howOf = {
@@ -59,7 +59,7 @@ const howOf = {
   timeout: "timeout", aborted: "aborted", memory_exceeded: "memory_exceeded",
 };
 
-async function omniRun(spec) {
+async function fabricRun(spec) {
   const abort = new AbortController();
   const timer = spec.cancelAfterMs === undefined ? undefined : setTimeout(() => abort.abort(), spec.cancelAfterMs);
   const options = {
@@ -74,8 +74,8 @@ async function omniRun(spec) {
   if (spec.maxOutputBytes !== undefined) options.maxOutputBytes = spec.maxOutputBytes;
   if (spec.pty) options.pty = true;
   try {
-    const result = await omni.run(spec.program, spec.args, options);
-    if (!Object.hasOwn(howOf, result.reason)) throw new Error(`unrecognized Omni reason: ${JSON.stringify(result.reason)}`);
+    const result = await fabric.run(spec.program, spec.args, options);
+    if (!Object.hasOwn(howOf, result.reason)) throw new Error(`unrecognized Fabric reason: ${JSON.stringify(result.reason)}`);
     return ran(howOf[result.reason], result);
   } catch (e) {
     if (e.code === "ABORTED" && e.result) return ran("aborted", e.result);
@@ -194,7 +194,7 @@ class Proc {
   }
 }
 
-class OmniProc extends Proc {
+class FabricProc extends Proc {
   #items;
   #pending;
   #terminal;

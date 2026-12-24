@@ -9,11 +9,11 @@ use super::super::windows::parse_line;
 #[test]
 fn linux_stat_and_environ() {
     let tail = "0 -1 4194560 100 0 0 0 1 2 0 0 20 0 1 0 987654 1000 10";
-    let stat = format!("4321 (omni fix (x)) S 4000 4321 4321 {tail}");
+    let stat = format!("4321 (fabric fix (x)) S 4000 4321 4321 {tail}");
     let p = parse_stat(4321, &stat).unwrap().unwrap();
     assert_eq!(
         (p.ppid, p.pgid, p.created, p.name.as_str()),
-        (4000, 4321, 987654, "omni fix (x)")
+        (4000, 4321, 987654, "fabric fix (x)")
     );
     assert_eq!(
         parse_stat(4321, &format!("4321 (sh) Z 1 4321 4321 {tail}")).unwrap(),
@@ -65,8 +65,8 @@ fn macos_ps_lines() {
 
 #[test]
 fn windows_cim_lines() {
-    let p = parse_line("4321 4000 134049600000000000 omni fixture.exe").unwrap();
+    let p = parse_line("4321 4000 134049600000000000 fabric fixture.exe").unwrap();
     assert_eq!((p.pid, p.ppid, p.created), (4321, 4000, 134049600000000000));
-    assert_eq!(p.name, "omni fixture.exe");
+    assert_eq!(p.name, "fabric fixture.exe");
     assert!(parse_line("4321 x 1 a").is_err());
 }

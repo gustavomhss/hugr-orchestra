@@ -1,6 +1,6 @@
-//! Between JS values and the core: the options of `run`/`spawn` (contract §1, §3) become a `hugr_omni::Command`, and
+//! Between JS values and the core: the options of `run`/`spawn` (contract §1, §3) become a `hugr_fabric::Command`, and
 //! the core's values become the plain objects of `index.d.ts`. The number rules that only JS can break (NaN, negative,
-//! fraction) are the core's own (`hugr_omni::binding`), so their errors read the same in every language. A value of a
+//! fraction) are the core's own (`hugr_fabric::binding`), so their errors read the same in every language. A value of a
 //! type `index.d.ts` does not allow is `INVALID_ARGUMENT` too (`error::refused`); an exception thrown by a getter of the
 //! caller's object passes through unchanged.
 
@@ -10,7 +10,7 @@ use napi::bindgen_prelude::{
 use napi::{Env, ValueType};
 use napi_derive::napi;
 
-use hugr_omni::{
+use hugr_fabric::{
     CancellationToken, Chunk, Command, Data, DroppedBytes, Exit, Line, MemoryLimit, ProcessInfo, PtySize, Reason,
     RunOutput, Stdin, Stream, binding,
 };
@@ -110,9 +110,9 @@ pub(crate) fn command(
     let Some(o) = opt(env, "options", options, "an options object")? else {
         return Ok((cmd, false));
     };
-    let omni = |e: hugr_omni::Error| error::omni(env, &e);
+    let fabric = |e: hugr_fabric::Error| error::fabric(env, &e);
     let millis = |key: &str| match field::<f64>(env, &o, key, "a number of milliseconds")? {
-        Some(ms) => binding::millis(key, ms).map(Some).map_err(omni),
+        Some(ms) => binding::millis(key, ms).map(Some).map_err(fabric),
         None => Ok(None),
     };
     match cancel {
@@ -153,7 +153,7 @@ pub(crate) fn command(
         cmd.timeout(timeout);
     }
     if let Some(cap) = field::<f64>(env, &o, "maxRssBytes", "a number of bytes")? {
-        cmd.max_rss_bytes(binding::byte_limit("maxRssBytes", cap).map_err(omni)? as u64);
+        cmd.max_rss_bytes(binding::byte_limit("maxRssBytes", cap).map_err(fabric)? as u64);
     }
     if let Some(grace) = millis("graceMs")? {
         cmd.grace(grace);
@@ -186,7 +186,7 @@ pub(crate) fn command(
         cmd.input(bytes(env, "input", input)?);
     }
     if let Some(max) = field::<f64>(env, &o, "maxOutputBytes", "a number of bytes")? {
-        cmd.max_output_bytes(binding::byte_limit("maxOutputBytes", max).map_err(omni)?);
+        cmd.max_output_bytes(binding::byte_limit("maxOutputBytes", max).map_err(fabric)?);
     }
     let pty = match o.get::<Either3<bool, Object, Unknown>>("pty")? {
         None | Some(Either3::A(false)) => false,
@@ -199,7 +199,7 @@ pub(crate) fn command(
             let side = |key: &str, default: u16| {
                 let name = format!("pty.{key}");
                 match opt(env, &name, size.get::<Js<f64>>(key)?, "a number of cells")? {
-                    Some(n) => binding::pty_side(&name, n).map_err(omni),
+                    Some(n) => binding::pty_side(&name, n).map_err(fabric),
                     None => Ok(default),
                 }
             };

@@ -7,7 +7,7 @@
     "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
     "historical_count": 200
   },
-  "target": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+  "target": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
   "entries": [
     {
       "path": ".github/workflows/distribution-bundle.yml",
@@ -25,11 +25,11 @@
         "line_count": 267
       },
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": ".github/workflows/distribution-bundle.yml",
-        "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+        "git_blob": "3ccef2e7aa52ddfcbe447c3563ed9b98566ac22d"
       },
-      "material_claim_scope": "Distribution and original artifact qualification only"
+      "material_claim_scope": "Distribution and original artifact qualification only; Fabric C1 native artifact naming"
     },
     {
       "path": ".github/workflows/omni-artifacts.yml",
@@ -47,11 +47,11 @@
         "line_count": 145
       },
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": ".github/workflows/omni-artifacts.yml",
-        "git_blob": "bdec73e716126de6bc94a82e2b22088dc952eedf"
+        "git_blob": "8e78fa83bc79ee776cc1f6a128bf2eeee58f63f7"
       },
-      "material_claim_scope": "Desktop guest matrix selection and precedence in PR #2018, Windows ARM64 QA shell in PR #2049"
+      "material_claim_scope": "Desktop guest matrix selection and precedence in PR #2018, Windows ARM64 QA shell in PR #2049; Fabric C1 native artifact naming"
     },
     {
       "path": ".github/workflows/fabric-sync.yml",
@@ -69,7 +69,7 @@
         "line_count": 76
       },
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": ".github/workflows/fabric-sync.yml",
         "git_blob": "ccd5977c1fe1f1dbc2543d122b9e1cb959148665"
       },
@@ -91,11 +91,11 @@
         "line_count": 387
       },
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": ".github/workflows/release-cli.yml",
-        "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        "git_blob": "78bed7d78e3d9792b00a9930b42b77e3d20b9db8"
       },
-      "material_claim_scope": "Distribution and original artifact qualification only"
+      "material_claim_scope": "Distribution and original artifact qualification only; Fabric C1 native artifact naming"
     },
     {
       "path": ".github/workflows/release-desktop.yml",
@@ -113,11 +113,11 @@
         "line_count": 493
       },
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": ".github/workflows/release-desktop.yml",
-        "git_blob": "e18facd245a2f5d05546d4ac8c44b4a2b7831a5e"
+        "git_blob": "d7bb8dcfa7612ab6e0dc9e520452a1ed7a81c7fb"
       },
-      "material_claim_scope": "Distribution and original artifact qualification only"
+      "material_claim_scope": "Distribution and original artifact qualification only; Fabric C1 native artifact naming"
     },
     {
       "path": ".github/workflows/release-installed.yml",
@@ -125,7 +125,7 @@
       "historical_pointer": null,
       "historical_record": null,
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": ".github/workflows/release-installed.yml",
         "git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731"
       },
@@ -137,7 +137,7 @@
       "historical_pointer": null,
       "historical_record": null,
       "current": {
-        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "commit": "f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c",
         "path": "docs/guides/releases.md",
         "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
       },

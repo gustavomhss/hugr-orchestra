@@ -14,7 +14,7 @@ export function checked(command, args, cwd) {
 export function source(root) {
   const git = (...args) => checked("git", args, root);
   const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
-  assert.equal(git("status", "--porcelain", "--untracked-files=no", "--", "."), "", "full QA requires unchanged tracked Omni sources");
+  assert.equal(git("status", "--porcelain", "--untracked-files=no", "--", "."), "", "full QA requires unchanged tracked Fabric sources");
   const head = git("rev-parse", "HEAD");
   if (process.env.HUGR_PROOF_HEAD) assert.equal(head, process.env.HUGR_PROOF_HEAD, "requested source is not checked out");
   return { head, tree: git("rev-parse", "HEAD^{tree}"), omniTree: git("rev-parse", prefix ? "HEAD:" + prefix : "HEAD^{tree}"), prefix };

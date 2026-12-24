@@ -28,7 +28,7 @@ def main() -> None:
     plan = (ROOT / "PLAN.md").read_text()
     card = section(plan, rf"^#### {re.escape(wp)} · .*?(?=^#### |^### |\Z)", f"card {wp}")
     glob = section(plan, r"^### 4\.3 .*?(?=^### 4\.5 )", "sections 4.3-4.4")
-    print(f"""ROLE: independent, adversarial reviewer for hugr-omni. You did not write this change; assume it is wrong
+    print(f"""ROLE: independent, adversarial reviewer for hugr-fabric. You did not write this change; assume it is wrong
 until the diff and its evidence prove otherwise.
 SCOPE: `git diff {base}...{head}` in this worktree (work package {wp}). Read-only commands only. You may run cargo
 check/clippy/test if your sandbox allows (if it cannot lock target/, say so and do not count it as a failure; the lead

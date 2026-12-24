@@ -86,7 +86,7 @@ linuxGuestTest("Linux transfer verifies bytes/version, replaces foreign executab
   const supervisor = join(root, "supervisor ' $(touch planted)")
   const destination = join(root, ".orchestra/bin/orchestra")
   // Exits early unless the staged omni pair sits next to the binary, like the real CLI preflight.
-  const bytes = "#!/bin/bash\n[[ -f \"${0%/*}/hugr_omni.node\" && -x \"${0%/*}/hugr-omni-supervisor\" ]] || exit 9\nprintf '1.16.2\\n'\n"
+  const bytes = "#!/bin/bash\n[[ -f \"${0%/*}/hugr_fabric.node\" && -x \"${0%/*}/hugr-fabric-supervisor\" ]] || exit 9\nprintf '1.16.2\\n'\n"
   const digest = createHash("sha256").update(bytes).digest("hex")
   const sha = (text: string) => createHash("sha256").update(text).digest("hex")
   // The digest over `sha256sum` lines of the tree's files, sorted by path.

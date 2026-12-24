@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "fabric-link-qualification"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+ukey2_connections = { git = "https://beto-core.googlesource.com/beto-core", rev = "479289ef072b0880c0347d36937265e44f00f4ee" } # guardrail-ignore: dep-git-source Unpublished Beto Core crate, full revision pinned for isolated LIB1 qualification only.
+crypto_provider_rustcrypto = { git = "https://beto-core.googlesource.com/beto-core", rev = "479289ef072b0880c0347d36937265e44f00f4ee", features = ["std", "alloc"] } # guardrail-ignore: dep-git-source Unpublished Beto Core crate, full revision pinned for isolated LIB1 qualification only.
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

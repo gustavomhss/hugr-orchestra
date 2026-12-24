@@ -1,12 +1,12 @@
 // C-TS-01, the types an idiom relies on: the PipeChild / PtyChild overloads, the type of the output by `text` (`string`
-// unless `text: false`), `OmniError.code` as a closed set, the `reason` union and `await using` / `for await` on a Child. Checked by `tsc -p test/tsconfig.json` against the frozen
+// unless `text: false`), `FabricError.code` as a closed set, the `reason` union and `await using` / `for await` on a Child. Checked by `tsc -p test/tsconfig.json` against the frozen
 // index.d.ts; nothing here runs. A `@ts-expect-error` that stops being an error is itself an error, so every line that
 // says "wrong" can fail.
-import { OmniError, run, spawn, type Child, type Exit, type PipeChild, type PtyChild, type RunResult, type SpawnOptions } from "hugr-omni";
+import { FabricError, run, spawn, type Child, type Exit, type PipeChild, type PtyChild, type RunResult, type SpawnOptions } from "hugr-fabric";
 
 declare const options: SpawnOptions;
 declare const flag: boolean;
-declare const err: OmniError;
+declare const err: FabricError;
 
 const pipe: PipeChild = spawn("x");
 const piped: PipeChild = spawn("x", ["y"], { stdin: "pipe" });

@@ -41,7 +41,7 @@ function source(root) {
   const git = (...args) => checked("git", args, root);
   const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
   assert.equal(git("status", "--porcelain", "--untracked-files=no", "--", "."), "",
-    "diagnosis requires the unchanged tracked Omni source used for qualification");
+    "diagnosis requires the unchanged tracked Fabric source used for qualification");
   const head = git("rev-parse", "HEAD");
   if (process.env.HUGR_PROOF_HEAD) assert.equal(head, process.env.HUGR_PROOF_HEAD);
   return { head, tree: git("rev-parse", "HEAD^{tree}"),
@@ -78,7 +78,7 @@ function executable(name) {
 }
 
 function inputs(qualification, root, directory) {
-  assert.equal(qualification.schema, "hugr-omni-k4-ci-v1", "unrecognized qualification receipt");
+  assert.equal(qualification.schema, "hugr-fabric-k4-ci-v1", "unrecognized qualification receipt");
   assert(["pass", "fail", "error"].includes(qualification.status), "qualification has no final status");
   assert(Array.isArray(qualification.runs) && qualification.runs.length > 0, "no existing K4 run to diagnose");
   assert.equal(qualification.samplesPerArm, 1000);
@@ -102,12 +102,12 @@ function inputs(qualification, root, directory) {
   const rust = qualification.runs.filter((run) => run.name === "rust");
   assert.equal(rust.length, 1, "the receipt must identify exactly one Rust invocation");
   assert.equal(realpathSync(rust[0].command), before.qa.path);
-  assert.deepEqual(rust[0].args, ["runner", "K4", "omni"]);
+  assert.deepEqual(rust[0].args, ["runner", "K4", "fabric"]);
   const env = qualification.runnerEnvironment;
   assert(env && Object.values(env).every((value) => typeof value === "string"), "missing runner environment");
   assert.equal(realpathSync(env.HUGR_QA_ROOT), root);
-  for (const [name, key] of [["HUGR_QA_FIXTURE", "fixture"], ["HUGR_OMNI_SUPERVISOR", "supervisor"],
-    ["HUGR_OMNI_ADDON", "addon"]]) assert.equal(realpathSync(env[name]), before[key].path);
+  for (const [name, key] of [["HUGR_QA_FIXTURE", "fixture"], ["HUGR_FABRIC_SUPERVISOR", "supervisor"],
+    ["HUGR_FABRIC_ADDON", "addon"]]) assert.equal(realpathSync(env[name]), before[key].path);
   assert.equal(env.HUGR_QA_MODE, "full");
   assert.equal(env.HUGR_QA_INJECT_ORPHAN, "0");
   assert.equal(env.HUGR_QA_TASK_ENV, "{}");
@@ -127,7 +127,7 @@ function observations(stdout) {
   const records = parseRecords(stdout);
   assert.equal(records.length, 3, "diagnostic run must complete both arms and one end marker");
   assert.equal(records[2].kind, "end");
-  assert.deepEqual(records.slice(0, 2).map((record) => record.arm).sort(), ["omni", "std"]);
+  assert.deepEqual(records.slice(0, 2).map((record) => record.arm).sort(), ["fabric", "std"]);
   for (const record of records.slice(0, 2)) {
     assert.equal(record.kind, "k4");
     assert.equal(record.workload, "K4");
@@ -168,7 +168,7 @@ async function main() {
   const out = join(directory, "diagnostic");
   mkdirSync(out, { recursive: true });
   assert(!existsSync(join(out, "receipt.json")), "refusing to overwrite an earlier diagnosis");
-  const receipt = { schema: "hugr-omni-k4-diagnostic-v1", status: "diagnostic-only", outcome: "not-run",
+  const receipt = { schema: "hugr-fabric-k4-diagnostic-v1", status: "diagnostic-only", outcome: "not-run",
     qualifying: false, started: new Date().toISOString(), runnerBoundMs: BOUND_MS, maxBufferBytes: MAX_BUFFER,
     scope: "Rust QA executable with statically linked core and the exact staged npm supervisor; ptrace changes timing",
     timingWarning: "Traced measurements never qualify K4 and are not compared with its thresholds",
@@ -243,7 +243,7 @@ async function main() {
     receipt.outputs = identity(Object.fromEntries(outputs));
     receipt.finished = new Date().toISOString();
     writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n", { flag: "wx" });
-    console.log("OMNI_K4_DIAGNOSTIC=" + JSON.stringify(receipt));
+    console.log("FABRIC_K4_DIAGNOSTIC=" + JSON.stringify(receipt));
     process.exitCode = receipt.outcome === "completed" ? 0 : 1;
   }
 }

@@ -56,8 +56,8 @@ async function startMacOwner(native: Awaited<ReturnType<typeof prepareProfile>>)
   }
   const env = {
     ...native.environment,
-    HUGR_OMNI_ADDON: join(resources, "omni", "hugr_omni.node"),
-    HUGR_OMNI_SUPERVISOR: join(resources, "omni", "hugr-omni-supervisor"),
+    HUGR_FABRIC_ADDON: join(resources, "omni", "hugr_fabric.node"),
+    HUGR_FABRIC_SUPERVISOR: join(resources, "omni", "hugr-fabric-supervisor"),
   }
   const service = async (...args: string[]) =>
     (await command(cli.path, ["service", ...args], { env, cwd: profile, timeout: 75_000 })).stdout.trim()

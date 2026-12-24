@@ -311,7 +311,7 @@
     {
       "id": "S2:s2.l1.desktop-web",
       "path": "documents/s2/s2.l1.desktop-web.md",
-      "git_blob": "b998ea471ff8fb1121ae751339bd37f0ad377191",
+      "git_blob": "04813684601ce912394fc8bd62a58d633fe94fb6",
       "disposition": "updated_body"
     },
     {
@@ -329,7 +329,7 @@
     {
       "id": "S2:s2.l2.desktop-web",
       "path": "documents/s2/s2.l2.desktop-web.md",
-      "git_blob": "9cbdfb895edaf1a8582a2cd1dc5dbac45f3e8fb6",
+      "git_blob": "dfc3069c711d77d3cc6dfddb0bee63c8d1fc57c1",
       "disposition": "updated_body"
     },
     {
@@ -498,12 +498,12 @@
       "id": "S5:platform200:a-02",
       "path": "documents/s5/platform200-a-02.md",
       "disposition": "updated_body",
-      "git_blob": "f9f99597188aa41544fb6f77ba09fc406cbac4c3"
+      "git_blob": "f3d2585fd55ec2dbd5867141f1492f24ba38530f"
     },
     {
       "id": "S5:platform200:a-03",
       "path": "documents/s5/platform200-a-03.md",
-      "git_blob": "941b86c07146a07e7c9a8e7ff01fec5268c19585",
+      "git_blob": "3bfea2c9c55985776fcb1b300c02ba6e03c928ec",
       "disposition": "updated_body"
     },
     {
@@ -527,7 +527,7 @@
     {
       "id": "S5:platform200:manifest",
       "path": "documents/s5/platform200-manifest.json",
-      "git_blob": "bc9c8ab88ab838bbf411cd79b9cab87392134495",
+      "git_blob": "97fd191e2e16316efeda5e23740b0647af6630ad",
       "disposition": "structured_overlay"
     },
     {

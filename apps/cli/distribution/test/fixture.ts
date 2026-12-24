@@ -77,8 +77,8 @@ while [ -L "$file" ]; do file="$(dirname "$file")/$(readlink "$file")"; done
 [ "$(cat "$(dirname "$file")/tree-sitter/tree-sitter/LICENSE")" = '${version}' ]
 printf '%s\\n' '${version}'
 `,
-    "bin/hugr_omni.node": nativeHeader(),
-    "bin/hugr-omni-supervisor": "#!/bin/sh\nexit 0\n",
+    "bin/hugr_fabric.node": nativeHeader(),
+    "bin/hugr-fabric-supervisor": "#!/bin/sh\nexit 0\n",
     ...Object.fromEntries(treeSitterBundle({ os, arch: cpu }).map((name) => [
       `bin/tree-sitter/${name}`, name.endsWith(".node") ? nativeHeader() : version,
     ])),
@@ -114,7 +114,7 @@ export async function snapshotTree(directory: string, relative = ""): Promise<Tr
 export async function installedTree(payload: Payload) {
   return (await snapshotTree(payload.dir)).map((entry) => ({ ...entry,
     mode: entry.kind === "directory" ? 0o700
-      : ["bin/orchestra", "bin/hugr-omni-supervisor", "bin/extra tool"].includes(entry.path) ? 0o755 : 0o644,
+      : ["bin/orchestra", "bin/hugr-fabric-supervisor", "bin/extra tool"].includes(entry.path) ? 0o755 : 0o644,
   }))
 }
 
@@ -161,7 +161,7 @@ export async function fixture(root: string, version: string, mutate?: (files: Fi
   const manifest: Manifest = {
     schema: "orchestra-distribution-v1", version, target,
     files: Object.entries(files).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([name, bytes]) => ({
-      path: name, sha256: sha256(bytes), executable: ["bin/orchestra", "bin/hugr-omni-supervisor", "bin/extra tool"].includes(name),
+      path: name, sha256: sha256(bytes), executable: ["bin/orchestra", "bin/hugr-fabric-supervisor", "bin/extra tool"].includes(name),
     })),
   }
   descriptor?.(manifest)
@@ -186,7 +186,7 @@ export async function producerFixture(root: string, version: string): Promise<Pa
     revision: 42, fraction: -1.25e-7, unset: null, "unknown/key": [true, false, {}, [], "null\0back\bform\ftab\tquote\"slash\\\n雪😀"],
   }).replace('"version"', '"vers\\u0069on"').replace('"name"', '"n\\u0061me"').replace("雪😀", "\\u96ea\\ud83d\\ude00")
   await writeFiles(source, files)
-  await Promise.all(["bin/orchestra", "bin/hugr-omni-supervisor", "bin/extra tool"].map((file) => chmod(path.join(source, file), 0o755)))
+  await Promise.all(["bin/orchestra", "bin/hugr-fabric-supervisor", "bin/extra tool"].map((file) => chmod(path.join(source, file), 0o755)))
   const dir = path.join(root, `prepared-${version}`)
   await prepareDistribution({ dist, out: dir, target, version })
   const archive = await archiveDistribution({ directory: dir, file: path.join(root, `${version}.tar.gz`) })

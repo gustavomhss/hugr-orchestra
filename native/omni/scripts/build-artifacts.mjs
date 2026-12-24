@@ -71,9 +71,9 @@ console.log(`source proof ${JSON.stringify(source)}`);
 const checks = {};
 const existingGuest = process.env.HUGR_BUILD_EXISTING_MUSL_GUEST === "1" ? verifyExistingMuslGuest(id) : undefined;
 
-const lib = windows ? "hugr_omni_node.dll" : id.startsWith("darwin-") ? "libhugr_omni_node.dylib" : "libhugr_omni_node.so";
-const exe = `hugr-omni-supervisor${windows ? ".exe" : ""}`;
-const serviceExe = `hugr-omni-service${windows ? ".exe" : ""}`;
+const lib = windows ? "hugr_fabric_node.dll" : id.startsWith("darwin-") ? "libhugr_fabric_node.dylib" : "libhugr_fabric_node.so";
+const exe = `hugr-fabric-supervisor${windows ? ".exe" : ""}`;
+const serviceExe = `hugr-fabric-service${windows ? ".exe" : ""}`;
 // Keep the Windows distribution feature separate from ordinary Cargo builds.
 const buildTarget = windows ? resolve(root, target, "vendor-conpty") : target;
 const addon = join(buildTarget, p.addon, "release", lib);
@@ -98,8 +98,8 @@ if (p.build !== "alpine") {
 
 if (p.build === "zig") {
   // glibc Linux: the addon at the glibc 2.17 floor (zig), the supervisor static (musl).
-  run("cargo", ["zigbuild", "--release", "-p", "hugr-omni-node", "--target", `${p.addon}.2.17`]);
-  run("cargo", ["build", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.supervisor]);
+  run("cargo", ["zigbuild", "--release", "-p", "hugr-fabric-node", "--target", `${p.addon}.2.17`]);
+  run("cargo", ["build", "--release", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", p.supervisor]);
   // The highest GLIBC_ version the addon's dynamic symbols need. The positive control is that one is named at all.
   const versions = read("objdump", ["-T", addon]).match(/GLIBC_[0-9.]*/g) ?? [];
   const floor = versions.map((v) => [v, v.slice(6).split(".").map(Number)]).sort(([, a], [, b]) => {
@@ -116,20 +116,20 @@ if (p.build === "zig") {
   assert(target === join(root, "target"), "the alpine build writes ./target: unset CARGO_TARGET_DIR");
   if (existingGuest) {
     checks.existingMuslGuest = existingGuest;
-    run("cargo", ["build", "--locked", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.supervisor]);
-    run("cargo", ["build", "--locked", "--release", "-p", "hugr-omni-node", "--target", p.addon],
+    run("cargo", ["build", "--locked", "--release", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", p.supervisor]);
+    run("cargo", ["build", "--locked", "--release", "-p", "hugr-fabric-node", "--target", p.addon],
       { RUSTFLAGS: "-C target-feature=-crt-static" });
   } else run("docker", ["run", "--rm", "-v", `${root}:/w`, "-w", "/w", "rust:1-alpine", "sh", "-euc", `
     apk add --no-cache gcc musl-dev >/dev/null
     rustup toolchain install
-    cargo build --release -p omni-supervisor -p omni-service --target ${p.supervisor}
-    RUSTFLAGS="-C target-feature=-crt-static" cargo build --release -p hugr-omni-node --target ${p.addon}`]);
+    cargo build --release -p fabric-supervisor -p fabric-service --target ${p.supervisor}
+    RUSTFLAGS="-C target-feature=-crt-static" cargo build --release -p hugr-fabric-node --target ${p.addon}`]);
   const dynamic = read("readelf", ["-d", addon]);
   console.log(dynamic);
   assert.match(dynamic, /NEEDED.*\[(libc\.musl-[^\]]*|libc\.so)\]/, "the addon does not link musl dynamically");
 } else {
-  run("cargo", ["build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.addon,
-    ...(windows ? ["--locked", "--target-dir", buildTarget, "--features", "omni-supervisor/vendor-conpty"] : [])]);
+  run("cargo", ["build", "--release", "-p", "hugr-fabric-node", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", p.addon,
+    ...(windows ? ["--locked", "--target-dir", buildTarget, "--features", "fabric-supervisor/vendor-conpty"] : [])]);
   if (windows) {
     // H5: a static C runtime, so no Visual C++ Redistributable is needed (verify.mjs checks the installed files the
     // same way). KERNEL32 is the positive control: an import table read as empty would otherwise pass.
@@ -151,11 +151,11 @@ if (!windows) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
 }
-copyFileSync(addon, join(dir, "hugr_omni.node"));
+copyFileSync(addon, join(dir, "hugr_fabric.node"));
 copyFileSync(supervisor, join(dir, exe));
 copyFileSync(service, join(dir, serviceExe));
 if (!windows) for (const name of [exe, serviceExe]) chmodSync(join(dir, name), 0o755);
-const files = ["hugr_omni.node", exe, serviceExe, ...(windows ? conptyFiles : [])];
+const files = ["hugr_fabric.node", exe, serviceExe, ...(windows ? conptyFiles : [])];
 const proof = {
   id, source, host: { os: process.platform, cpu: process.arch }, binaries, checks,
   sha256: Object.fromEntries(files.map((name) => [name, createHash("sha256").update(readFileSync(join(dir, name))).digest("hex")])),
@@ -163,7 +163,7 @@ const proof = {
 };
 if (windows) verifyConptyArtifact(dir, id, proof, source);
 writeFileSync(join(dir, "proof.json"), JSON.stringify(proof, null, 2));
-console.log(`built ${id}: ${join(dir, "hugr_omni.node")} ${join(dir, exe)} ${join(dir, serviceExe)}`);
+console.log(`built ${id}: ${join(dir, "hugr_fabric.node")} ${join(dir, exe)} ${join(dir, serviceExe)}`);
 
 function verifyExistingMuslGuest(id) {
   assert.equal(process.platform, "linux", "EXISTING_MUSL_GUEST_LINUX_REQUIRED");

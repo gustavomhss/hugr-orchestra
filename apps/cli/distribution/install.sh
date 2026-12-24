@@ -281,7 +281,7 @@ verify() {
            p=field(files,i); f=v[field(p,"path")]; h=v[field(p,"sha256")]; x=v[field(p,"executable")]
            if(kind[p]!="{" || count[p]!=3 || kind[field(p,"path")]!="s" || kind[field(p,"sha256")]!="s" || length(h)!=64 || h~/[^0-9a-f]/ || kind[field(p,"executable")]!="b") bad()
            if(f!="package.json" && f!~/^bin\//) bad()
-           if((f=="bin/orchestra" || f=="bin/hugr-omni-supervisor") && x!="true") bad()
+           if((f=="bin/orchestra" || f=="bin/hugr-fabric-supervisor") && x!="true") bad()
            print h "  " f; print x "  " f > modes
          }
        } else {
@@ -298,7 +298,7 @@ verify() {
   cmp -s "$stage/expected" "$stage/table" || fail 'descriptor inventory mismatch'
   # Closed reserved inventory mirrors @orchestra/script/tree-sitter-prebuilds treeSitterBundle.
   : > "$stage/reserved"
-  for file in bin/orchestra bin/hugr_omni.node bin/hugr-omni-supervisor; do
+  for file in bin/orchestra bin/hugr_fabric.node bin/hugr-fabric-supervisor; do
     [ -f "$tree/$file" ] || fail "missing companion: $file"
   done
   for pkg in tree-sitter tree-sitter-python tree-sitter-typescript; do
@@ -311,7 +311,7 @@ verify() {
     [ -f "$tree/bin/tree-sitter/$file" ] || fail "missing tree-sitter: $file"
     printf '%s\n' "bin/tree-sitter/$file" >> "$stage/reserved"
   done
-  printf '%s\n' bin/hugr_omni.node bin/hugr-omni-supervisor >> "$stage/reserved"
+  printf '%s\n' bin/hugr_fabric.node bin/hugr-fabric-supervisor >> "$stage/reserved"
   sort "$stage/reserved" > "$stage/expected"
   awk '/^bin\/tree-sitter\// || /^bin\/hugr/' "$stage/inventory" > "$stage/reserved"
   cmp -s "$stage/expected" "$stage/reserved" || fail 'unexpected reserved companion inventory'

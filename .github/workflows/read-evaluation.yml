@@ -54,8 +54,8 @@ jobs:
         with:
           name: read-evaluation-omni
           path: |
-            native/omni/target/release/*hugr_omni_node.*
-            native/omni/target/release/hugr-omni-supervisor*
+            native/omni/target/release/*hugr_fabric_node.*
+            native/omni/target/release/hugr-fabric-supervisor*
           if-no-files-found: error
           retention-days: 1
 

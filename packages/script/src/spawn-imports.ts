@@ -8,6 +8,7 @@ const MODULES: Record<string, string> = {
   "@lydell/node-pty": "@lydell/node-pty",
   child_process: "child_process",
   "node:child_process": "child_process",
+  "hugr-fabric": "hugr-fabric",
   "hugr-omni": "hugr-omni",
   "@modelcontextprotocol/sdk/client/stdio": "StdioClientTransport",
   "@modelcontextprotocol/sdk/client/stdio.js": "StdioClientTransport",

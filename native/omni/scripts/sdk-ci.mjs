@@ -16,17 +16,17 @@ assert(projectArg && ["node", "bun", "deno"].includes(runtime) && runtimeArg && 
 const proofPath = resolve(proofArg);
 const project = realpathSync(projectArg);
 const source = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const qa = join(project, "omni-installed-sdk");
+const qa = join(project, "fabric-installed-sdk");
 const hash = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 const bytesHash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const sourceHead = process.env.HUGR_PROOF_HEAD;
 assert(/^[0-9a-f]{40}$/.test(sourceHead ?? ""), "HUGR_PROOF_HEAD must identify the exact checked-out source");
-const receipt = { schema: "hugr-omni-installed-sdk-v1", status: "running", sourceHead,
+const receipt = { schema: "hugr-fabric-installed-sdk-v1", status: "running", sourceHead,
   platform: "linux", runtime, scope: "packed SDK in the existing K9 clean consumer", cases: [],
   actions: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID,
     attempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB } };
 const env = { ...process.env };
-for (const key of Object.keys(env)) if (key.startsWith("HUGR_OMNI_") || ["NODE_PATH", "CARGO_TARGET_DIR"].includes(key)) delete env[key];
+for (const key of Object.keys(env)) if (key.startsWith("HUGR_FABRIC_") || ["NODE_PATH", "CARGO_TARGET_DIR"].includes(key)) delete env[key];
 const registry = join(qa, "identities.jsonl");
 let fixture;
 let python;
@@ -37,18 +37,18 @@ try {
   const runtimePath = realpathSync(runtimeArg);
   assert.equal(realpathSync(packageProof.identity.execPath), runtimePath, "SDK proof must reuse the runtime identified by K9");
   assert.equal(hash(runtimePath), packageProof.runtimeSha256, "runtime changed after K9");
-  const main = realpathSync(createRequire(join(project, "package.json")).resolve("hugr-omni"));
+  const main = realpathSync(createRequire(join(project, "package.json")).resolve("hugr-fabric"));
   const addon = realpathSync(createRequire(main).resolve(nativePackageName(packageProof.id)));
   const paths = { main, declarations: join(dirname(main), "index.d.ts"), package: join(dirname(main), "package.json"),
     packageNames: join(dirname(main), "npm-names.cjs"),
-    addon, supervisor: join(dirname(addon), "hugr-omni-supervisor"), service: join(dirname(addon), "hugr-omni-service") };
+    addon, supervisor: join(dirname(addon), "hugr-fabric-supervisor"), service: join(dirname(addon), "hugr-fabric-service") };
   const files = Object.fromEntries(Object.entries(paths).map(([name, path]) => {
     const actual = realpathSync(path);
     const local = relative(project, actual);
     assert(!isAbsolute(local) && local.startsWith("node_modules/"), `installed file escaped the clean consumer: ${actual}`);
     return [name, { path: actual, sha256: hash(actual) }];
   }));
-  for (const [name, key] of [["addon", "hugr_omni.node"], ["supervisor", "hugr-omni-supervisor"], ["service", "hugr-omni-service"]]) {
+  for (const [name, key] of [["addon", "hugr_fabric.node"], ["supervisor", "hugr-fabric-supervisor"], ["service", "hugr-fabric-service"]]) {
     assert.equal(files[name].sha256, packageProof.sha256[key], `installed ${name} changed after K9`);
   }
   for (const [name, key] of [["main", "index.js"], ["declarations", "index.d.ts"], ["package", "package.json"], ["packageNames", "npm-names.cjs"]]) {
@@ -75,24 +75,24 @@ try {
   { cwd: project, env, encoding: "utf8", timeout: 10_000 }));
   python.sha256 = hash(python.path);
   receipt.qaPython = python;
-  const guide = realpathSync(process.env.HUGR_SDK_GUIDE ?? resolve(source, "../../docs/guides/omni-standalone.md"));
+  const guide = realpathSync(process.env.HUGR_SDK_GUIDE ?? resolve(source, "docs/guides/fabric-candidate.md"));
   const text = readFileSync(guide, "utf8");
   const examples = ["run-git.mjs", "own-process.mjs"].map((name) => {
-    const marker = `<!-- omni-installed-example: ${name} -->`;
+    const marker = `<!-- fabric-installed-example: ${name} -->`;
     assert.equal(text.split(marker).length, 2, `guide needs one exact marker: ${marker}`);
     const at = text.indexOf(marker);
     const block = /^\r?\n(?:\r?\n)?```js\r?\n([\s\S]*?\r?\n)```(?:\r?\n|$)/.exec(text.slice(at + marker.length));
     assert(block, `${name}: marker must immediately precede one complete js fence`);
     const code = block[1];
-    assert.match(code, /^import omni from ["']hugr-omni["'];$/m, `${name}: example must import the installed package`);
-    assert.doesNotMatch(code, /bindings\/node|HUGR_OMNI_|\bomni\.configure\s*\(/, `${name}: source or native override in installed example`);
+    assert.match(code, /^import fabric from ["']hugr-fabric["'];$/m, `${name}: example must import the installed package`);
+    assert.doesNotMatch(code, /bindings\/node|HUGR_FABRIC_|\bfabric\.configure\s*\(/, `${name}: source or native override in installed example`);
     const path = join(project, name);
     writeFileSync(path, code); // Exact bytes between the guide's fences; no import rewriting.
     const sha256 = bytesHash(code);
     assert.equal(hash(path), sha256);
     return { name, path, marker, line: text.slice(0, at).split("\n").length, sha256 };
   });
-  receipt.guide = { source: "docs/guides/omni-standalone.md", sourceHead, sha256: hash(guide),
+  receipt.guide = { source: "docs/guides/fabric-candidate.md", sourceHead, sha256: hash(guide),
     status: runtime === "node" ? "running" : "not_applicable",
     ...(runtime !== "node" && { reason: "The exact examples document Node and invoke process.execPath with Node's -e CLI." }),
     examples: examples.map((example) => ({ ...example, status: "not_run" })) };
@@ -173,5 +173,5 @@ try {
     process.exitCode = 1;
   }
   writeFileSync(proofPath, JSON.stringify(receipt, null, 2) + "\n");
-  process.stdout.write("OMNI_INSTALLED_SDK_RECEIPT=" + JSON.stringify(receipt) + "\n");
+  process.stdout.write("FABRIC_INSTALLED_SDK_RECEIPT=" + JSON.stringify(receipt) + "\n");
 }

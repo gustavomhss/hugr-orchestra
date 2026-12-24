@@ -41,7 +41,7 @@ test("V7 unchanged 1000-pair quiet real AppProcess KPI and baseline mutation", a
     const source = path.join(ROOT, "native/omni")
     cpSync(source, scratch, { recursive: true, filter: (file) =>
       !path.relative(source, file).split(path.sep).some((part) => ["target", "node_modules", "logs", ".git"].includes(part)) })
-    const file = path.join(scratch, "crates/omni-supervisor/src/unix/procs.rs")
+    const file = path.join(scratch, "crates/fabric-supervisor/src/unix/procs.rs")
     const current = await Bun.file(file).text()
     const first = current.indexOf("    // Avoid reading and parsing stat for unrelated processes.")
     const last = current.indexOf("    let Some(st) = stat(pid)?", first)
@@ -52,11 +52,11 @@ test("V7 unchanged 1000-pair quiet real AppProcess KPI and baseline mutation", a
     expect((await new Response(hash.stdout).text()).trim()).toBe("ad9169b6fe48afc06aee30cb2e1072d2daf5771c")
     expect(await hash.exited).toBe(0)
     await Bun.write(file, baseline)
-    const build = Bun.spawn(["cargo", "build", "--release", "-p", "omni-supervisor"], { cwd: scratch, stdout: "inherit", stderr: "inherit" })
+    const build = Bun.spawn(["cargo", "build", "--release", "-p", "fabric-supervisor"], { cwd: scratch, stdout: "inherit", stderr: "inherit" })
     expect(await build.exited).toBe(0)
     await settle()
     const mutation = Bun.spawn([BUN, path.join(source, "campaign/v7-overhead.ts"), "--quiet"], {
-      cwd: ROOT, env: { ...process.env, HUGR_OMNI_SUPERVISOR: path.join(scratch, "target/release/hugr-omni-supervisor") },
+      cwd: ROOT, env: { ...process.env, HUGR_FABRIC_SUPERVISOR: path.join(scratch, "target/release/hugr-fabric-supervisor") },
       stdout: "pipe", stderr: "pipe",
     })
     const [stdout, stderr, exit] = await Promise.all([

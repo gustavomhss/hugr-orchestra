@@ -1,11 +1,11 @@
 //! The two arms behind one surface: `run` to completion, or `spawn` and drive a `Proc` (expect output, write,
-//! stop, wait). `omni` is `hugr_omni`; `std` is `std::process` as a caller writes it (`stdlib.rs`).
+//! stop, wait). `fabric` is `hugr_fabric`; `std` is `std::process` as a caller writes it (`stdlib.rs`).
 
 use std::ops::Deref;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use hugr_omni::{
+use hugr_fabric::{
     CancellationToken, Child, Command, Data, ErrorCode, Output, PipeChild, PtyChild, PtySize, Reason, Stdin,
 };
 
@@ -20,14 +20,14 @@ pub use seen::Seen;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Arm {
-    Omni,
+    Fabric,
     Std,
 }
 
 impl Arm {
     pub fn parse(name: &str) -> Option<Arm> {
         match name {
-            "omni" => Some(Arm::Omni),
+            "fabric" => Some(Arm::Fabric),
             "std" => Some(Arm::Std),
             _ => None,
         }
@@ -35,7 +35,7 @@ impl Arm {
 
     pub fn name(self) -> &'static str {
         match self {
-            Arm::Omni => "omni",
+            Arm::Fabric => "fabric",
             Arm::Std => "std",
         }
     }
@@ -51,11 +51,11 @@ pub struct Spec {
     pub timeout: Option<Duration>,
     pub grace: Duration,
     pub input: Option<Vec<u8>>,
-    /// Cancel this long after the start (omni: the cancellation token; std: kill the child).
+    /// Cancel this long after the start (fabric: the cancellation token; std: kill the child).
     pub cancel_after: Option<Duration>,
     pub stdin_pipe: bool,
     pub max_output: Option<usize>,
-    /// omni `run()` only: inside a terminal (80 x 24).
+    /// fabric `run()` only: inside a terminal (80 x 24).
     pub pty: bool,
 }
 
@@ -85,9 +85,9 @@ pub enum How {
     Timeout,
     Aborted,
     Killed,
-    /// omni only: the tree exceeded its resident-memory limit.
+    /// fabric only: the tree exceeded its resident-memory limit.
     MemoryExceeded,
-    /// omni only: over `max_output` (`OUTPUT_LIMIT`).
+    /// fabric only: over `max_output` (`OUTPUT_LIMIT`).
     Limit,
 }
 
@@ -116,7 +116,7 @@ impl Ran {
 
 pub async fn run(arm: Arm, spec: Spec, ctx: &Ctx) -> Result<Ran, String> {
     match arm {
-        Arm::Omni => omni_run(spec).await,
+        Arm::Fabric => fabric_run(spec).await,
         Arm::Std => stdlib::run(spec, ctx).await,
     }
 }
@@ -124,10 +124,10 @@ pub async fn run(arm: Arm, spec: Spec, ctx: &Ctx) -> Result<Ran, String> {
 pub fn spawn(arm: Arm, spec: Spec, ctx: &Ctx) -> Result<Proc, String> {
     let from = crate::oracle::filetime_now();
     let proc = match arm {
-        Arm::Omni => {
+        Arm::Fabric => {
             let child = command(&spec).spawn().map_err(|e| e.to_string())?;
             let out = child.output().map_err(|e| e.to_string())?;
-            Proc::Omni(OmniProc::new(OmniChild::Pipe(child), out))
+            Proc::Fabric(FabricProc::new(FabricChild::Pipe(child), out))
         }
         Arm::Std => Proc::Std(stdlib::spawn(&spec)?),
     };
@@ -135,7 +135,7 @@ pub fn spawn(arm: Arm, spec: Spec, ctx: &Ctx) -> Result<Proc, String> {
     Ok(proc)
 }
 
-/// omni only: inside a 100 x 30 terminal. `None` when the program is not installed.
+/// fabric only: inside a 100 x 30 terminal. `None` when the program is not installed.
 pub fn spawn_pty(spec: Spec, ctx: &Ctx) -> Result<Option<Proc>, String> {
     let from = crate::oracle::filetime_now();
     let size = PtySize {
@@ -149,7 +149,7 @@ pub fn spawn_pty(spec: Spec, ctx: &Ctx) -> Result<Option<Proc>, String> {
     };
     let out = child.output().map_err(|e| e.to_string())?;
     ctx.spawned(from, child.pid());
-    Ok(Some(Proc::Omni(OmniProc::new(OmniChild::Pty(child), out))))
+    Ok(Some(Proc::Fabric(FabricProc::new(FabricChild::Pty(child), out))))
 }
 
 fn command(spec: &Spec) -> Command {
@@ -170,7 +170,7 @@ fn command(spec: &Spec) -> Command {
     cmd
 }
 
-async fn omni_run(spec: Spec) -> Result<Ran, String> {
+async fn fabric_run(spec: Spec) -> Result<Ran, String> {
     let mut cmd = command(&spec);
     cmd.text(false);
     if let Some(input) = &spec.input {
@@ -224,32 +224,32 @@ fn bytes(data: Data) -> Vec<u8> {
     }
 }
 
-pub enum OmniChild {
+pub enum FabricChild {
     Pipe(PipeChild),
     Pty(PtyChild),
 }
 
-impl Deref for OmniChild {
+impl Deref for FabricChild {
     type Target = Child;
     fn deref(&self) -> &Child {
         match self {
-            OmniChild::Pipe(c) => c,
-            OmniChild::Pty(c) => c,
+            FabricChild::Pipe(c) => c,
+            FabricChild::Pty(c) => c,
         }
     }
 }
 
-pub struct OmniProc {
-    child: OmniChild,
+pub struct FabricProc {
+    child: FabricChild,
     out: Output,
     seen: Seen,
     terminal: Option<Box<terminal::Terminal>>,
 }
 
-impl OmniProc {
-    fn new(child: OmniChild, out: Output) -> OmniProc {
-        let terminal = matches!(&child, OmniChild::Pty(_)).then(|| Box::new(terminal::Terminal::new()));
-        OmniProc {
+impl FabricProc {
+    fn new(child: FabricChild, out: Output) -> FabricProc {
+        let terminal = matches!(&child, FabricChild::Pty(_)).then(|| Box::new(terminal::Terminal::new()));
+        FabricProc {
             child,
             out,
             seen: Seen::default(),
@@ -307,14 +307,14 @@ impl OmniProc {
 
 /// A started process of either arm.
 pub enum Proc {
-    Omni(OmniProc),
+    Fabric(FabricProc),
     Std(StdProc),
 }
 
 impl Proc {
     pub fn pid(&self) -> u32 {
         match self {
-            Proc::Omni(p) => p.child.pid(),
+            Proc::Fabric(p) => p.child.pid(),
             Proc::Std(p) => p.pid(),
         }
     }
@@ -327,7 +327,7 @@ impl Proc {
                 return Ok(());
             }
             let more = match self {
-                Proc::Omni(p) => p.more(until).await,
+                Proc::Fabric(p) => p.more(until).await,
                 Proc::Std(p) => p.more(until).await,
             };
             match more {
@@ -348,7 +348,7 @@ impl Proc {
         let until = Instant::now() + within;
         loop {
             let more = match self {
-                Proc::Omni(p) => p.more(until).await,
+                Proc::Fabric(p) => p.more(until).await,
                 Proc::Std(p) => p.more(until).await,
             };
             if !more? {
@@ -359,17 +359,17 @@ impl Proc {
 
     pub async fn write(&mut self, data: &str) -> Result<(), String> {
         match self {
-            Proc::Omni(p) => p.write(data).await,
+            Proc::Fabric(p) => p.write(data).await,
             Proc::Std(p) => p.write(data.as_bytes()),
         }
     }
 
-    /// Ends the tree as each arm can (omni: `stop`; std: graceful where it has one, then kill the root) and returns
+    /// Ends the tree as each arm can (fabric: `stop`; std: graceful where it has one, then kill the root) and returns
     /// how long it took.
     pub async fn stop(&mut self, grace: Duration) -> Result<Duration, String> {
         let t0 = Instant::now();
         match self {
-            Proc::Omni(p) => p.child.stop(Some(grace)).await.map(drop).map_err(|e| e.to_string())?,
+            Proc::Fabric(p) => p.child.stop(Some(grace)).await.map(drop).map_err(|e| e.to_string())?,
             Proc::Std(p) => p.stop().await?,
         }
         Ok(t0.elapsed())
@@ -378,14 +378,14 @@ impl Proc {
     /// The root's exit code (`None`: ended by a signal), within `within`.
     pub async fn wait(&mut self, within: Duration) -> Result<Option<i64>, String> {
         match self {
-            Proc::Omni(p) => p.wait(within).await,
+            Proc::Fabric(p) => p.wait(within).await,
             Proc::Std(p) => p.wait(within).await,
         }
     }
 
     fn seen(&mut self) -> &mut Seen {
         match self {
-            Proc::Omni(p) => &mut p.seen,
+            Proc::Fabric(p) => &mut p.seen,
             Proc::Std(p) => &mut p.seen,
         }
     }

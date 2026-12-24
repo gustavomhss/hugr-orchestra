@@ -22,7 +22,7 @@
 }:
 let
   target = lib.removePrefix "bun-" bun.compileTarget;
-  # packages/script/src/omni.ts maps each CLI target to hugr-omni's platform id.
+  # packages/script/src/omni.ts maps each CLI target to hugr-fabric's platform id.
   omniId = {
     "linux-x64-baseline" = "linux-x64-gnu";
     "linux-arm64" = "linux-arm64-gnu";
@@ -161,8 +161,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Omni is on by default: core/src/omni.ts resolves both files next to
     # realpath(process.execPath), the real leaf below, never the bin/ wrapper.
     install -Dm755 apps/cli/dist/cli-${target}/bin/orchestra-genesis "$out/share/orchestra/cli/orchestra-genesis"
-    install -Dm755 ${finalAttrs.omni}/hugr-omni-supervisor "$out/share/orchestra/cli/hugr-omni-supervisor"
-    install -Dm755 ${finalAttrs.omni}/hugr_omni.node "$out/share/orchestra/cli/hugr_omni.node"
+    install -Dm755 ${finalAttrs.omni}/hugr-fabric-supervisor "$out/share/orchestra/cli/hugr-fabric-supervisor"
+    install -Dm755 ${finalAttrs.omni}/hugr_fabric.node "$out/share/orchestra/cli/hugr_fabric.node"
     # maestro-arsenal loads tree-sitter/ beside the same real leaf. The desktop stages a producer
     # directory's bundle from tree-sitter-<target>/ (apps/desktop/scripts/cli-staging.ts).
     cp -R apps/cli/dist/cli-${target}/bin/tree-sitter "$out/share/orchestra/cli/tree-sitter"
@@ -193,8 +193,8 @@ stdenv.mkDerivation (finalAttrs: {
   postInstallCheck = ''
     bun --bun apps/cli/script/schema.ts schema-installcheck.json
     cmp schema-installcheck.json $out/share/orchestra/schema.json
-    cmp ${finalAttrs.omni}/hugr_omni.node $out/share/orchestra/cli/hugr_omni.node
-    cmp ${finalAttrs.omni}/hugr-omni-supervisor $out/share/orchestra/cli/hugr-omni-supervisor
+    cmp ${finalAttrs.omni}/hugr_fabric.node $out/share/orchestra/cli/hugr_fabric.node
+    cmp ${finalAttrs.omni}/hugr-fabric-supervisor $out/share/orchestra/cli/hugr-fabric-supervisor
     diff -r apps/cli/dist/cli-${target}/bin/tree-sitter $out/share/orchestra/cli/tree-sitter
     diff -r apps/cli/dist/cli-${target}/bin/tree-sitter $out/share/orchestra/cli/tree-sitter-${target}
     bun --bun --eval '

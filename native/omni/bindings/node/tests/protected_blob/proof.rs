@@ -1,10 +1,10 @@
-use hugr_omni::binding::quarantine_protected_linux::blob::{self, Publication};
+use hugr_fabric::binding::quarantine_protected_linux::blob::{self, Publication};
 use std::os::unix::fs::{PermissionsExt, symlink};
 
 pub fn run() {
     // SAFETY: geteuid has no preconditions and does not modify process state.
     assert_eq!(unsafe { libc::geteuid() }, 0);
-    let root = format!("/var/lib/omni-blob-proof-{}", std::process::id());
+    let root = format!("/var/lib/fabric-blob-proof-{}", std::process::id());
     let base = std::path::Path::new(&root);
     for directory in [
         "",
@@ -116,7 +116,7 @@ pub fn run() {
     );
 
     // A separate fixture reaches the byte cap with sparse protected orphan files.
-    let byte_root = format!("/var/lib/omni-blob-byte-proof-{}", std::process::id());
+    let byte_root = format!("/var/lib/fabric-blob-byte-proof-{}", std::process::id());
     let byte_base = std::path::Path::new(&byte_root);
     for directory in [
         "",

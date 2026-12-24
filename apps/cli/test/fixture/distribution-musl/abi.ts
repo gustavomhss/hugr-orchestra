@@ -12,10 +12,10 @@ export async function muslPayloadAbi(payload: string, version: string, box: Sand
   expect(elf.machine).toBe(NATIVE_MACHINES[`linux-${process.arch}`])
   expect(elf.interpreter).toBe(nativeLibc.interpreter)
   expect(elf.needed).not.toContain("libc.so.6")
-  const bindings = [join(payload, "bin/hugr_omni.node"), ...["tree-sitter", "tree-sitter-python", "tree-sitter-typescript"].map((name) =>
+  const bindings = [join(payload, "bin/hugr_fabric.node"), ...["tree-sitter", "tree-sitter-python", "tree-sitter-typescript"].map((name) =>
     join(payload, "bin/tree-sitter", name, "prebuilds", `linux-${process.arch}`, `${name}.node`))]
   bindings.forEach((file) => expect(requireElfLibc(file, "musl").machine).toBe(elf.machine))
-  const supervisor = inspectElf(join(payload, "bin/hugr-omni-supervisor"))
+  const supervisor = inspectElf(join(payload, "bin/hugr-fabric-supervisor"))
   expect(supervisor.machine).toBe(elf.machine)
   expect(supervisor.interpreter).toBeUndefined()
   expect(supervisor.needed).toEqual([])
@@ -63,7 +63,7 @@ console.log(JSON.stringify({ libc, files }))`
         // --version skips the preflight (omni-preflight.ts); debug symbols may spawn, so it loads the addon first.
         const refused = await command([executable, "debug", "symbols", join(box.cwd, "sample.ts")], box, 15_000)
         expect(refused.code).not.toBe(0)
-        expect(refused.stderr).toContain("hugr-omni CLI preflight failed:")
+        expect(refused.stderr).toContain("hugr-fabric CLI preflight failed:")
       }
       if (control.kind === "parser") {
         for (const sample of ["sample.py", "sample.ts"]) {

@@ -13,7 +13,7 @@ import { OS } from "./runner/os.mjs";
 import { binaries, hostCommand, loadApi } from "./support.mjs";
 
 const { fixture } = binaries();
-const { run, spawn, configure, OmniError } = loadApi();
+const { run, spawn, configure, FabricError } = loadApi();
 const here = dirname(fileURLToPath(import.meta.url));
 const MIB = 1 << 20;
 
@@ -81,9 +81,9 @@ test("H4: configure() paths win, a loaded addon cannot change, and configure() a
   assert.deepEqual(load, ["configure", "ok"]);
   assert.deepEqual(other.slice(0, 2), ["configure other addon", "INVALID_ARGUMENT"]);
   assert.match(other[2], /already loaded/);
-  // The configured supervisor, not HUGR_OMNI_SUPERVISOR (which names a real one), is what spawn() tried to start.
+  // The configured supervisor, not HUGR_FABRIC_SUPERVISOR (which names a real one), is what spawn() tried to start.
   assert.deepEqual(spawned.slice(0, 2), ["spawn", "IO"]);
-  assert.match(spawned[2], /omni-wph/);
+  assert.match(spawned[2], /fabric-wph/);
   assert.deepEqual(late.slice(0, 2), ["configure after spawn", "INVALID_ARGUMENT"]);
   assert.match(late[2], /before the first run\(\) or spawn\(\)/);
   assert.deepEqual(bad.slice(0, 2), ["configure bad field", "INVALID_ARGUMENT"]);
@@ -94,23 +94,23 @@ test("H4: an explicit addon that is missing fails loudly; nothing falls back to 
   const [missing] = await configured("no-fallback");
   assert.equal(missing[0], "configure missing addon");
   assert.notEqual(missing[1], "ok", "a missing explicit addon loaded something");
-  assert.match(missing[2], /omni-wph/);
+  assert.match(missing[2], /fabric-wph/);
   const [fromEnv] = await configured("env-addon");
-  assert.notEqual(fromEnv[1], "ok", "HUGR_OMNI_ADDON set through process.env was not the addon tried");
+  assert.notEqual(fromEnv[1], "ok", "HUGR_FABRIC_ADDON set through process.env was not the addon tried");
   assert.match(fromEnv[2], /from-env/);
 });
 
 test("H4: a variable set through process.env at run time reaches the child; inheritEnv: false still starts clean", async () => {
   const outcomes = Object.fromEntries(await configured("env-run"));
-  assert.equal(outcomes.inherited, 'OMNI_WPH_LATE="set-at-run-time"\n');
-  assert.equal(outcomes.clean, "OMNI_WPH_LATE unset\n");
+  assert.equal(outcomes.inherited, 'FABRIC_WPH_LATE="set-at-run-time"\n');
+  assert.equal(outcomes.clean, "FABRIC_WPH_LATE unset\n");
 });
 
 test("H4: process.env in this process, overridden and removed by env", async () => {
-  process.env.OMNI_WPH_HERE = "here";
-  process.env.OMNI_WPH_GONE = "gone";
-  const got = await run(fixture, ["getenv=OMNI_WPH_HERE", "getenv=OMNI_WPH_GONE", "getenv=OMNI_WPH_SET"], { env: { OMNI_WPH_GONE: null, OMNI_WPH_SET: "set" } });
-  assert.equal(got.stdout, 'OMNI_WPH_HERE="here"\nOMNI_WPH_GONE unset\nOMNI_WPH_SET="set"\n');
+  process.env.FABRIC_WPH_HERE = "here";
+  process.env.FABRIC_WPH_GONE = "gone";
+  const got = await run(fixture, ["getenv=FABRIC_WPH_HERE", "getenv=FABRIC_WPH_GONE", "getenv=FABRIC_WPH_SET"], { env: { FABRIC_WPH_GONE: null, FABRIC_WPH_SET: "set" } });
+  assert.equal(got.stdout, 'FABRIC_WPH_HERE="here"\nFABRIC_WPH_GONE unset\nFABRIC_WPH_SET="set"\n');
 });
 
 test("H8: one PATH reaches the child, however env spells it (Windows compares names ignoring case)", async () => {
@@ -122,7 +122,7 @@ test("H8: one PATH reaches the child, however env spells it (Windows compares na
 });
 
 test("configure() is refused here too: this process has already spawned", () => {
-  assert.throws(() => configure({ supervisor: "/elsewhere" }), (e) => e instanceof OmniError && e.code === "INVALID_ARGUMENT");
+  assert.throws(() => configure({ supervisor: "/elsewhere" }), (e) => e instanceof FabricError && e.code === "INVALID_ARGUMENT");
 });
 
 /** Blocks the event loop for `ms` (the stimulus: a consumer that falls behind). */

@@ -95,11 +95,11 @@ stdenv.mkDerivation (finalAttrs: {
     chmod -R u+w $HOME/.electron-dist
 
     # Prod prebuild (stage-omni.ts) requires OMNI_ARTIFACTS: a directory with
-    # hugr_omni.node beside the supervisor. A writable copy keeps later packaging
+    # hugr_fabric.node beside the supervisor. A writable copy keeps later packaging
     # and Darwin ad hoc signing from inheriting read-only store modes.
     mkdir -p "$TMPDIR/omni-artifacts"
-    cp ${omni}/hugr_omni.node ${omni}/hugr-omni-supervisor "$TMPDIR/omni-artifacts/"
-    chmod u+w "$TMPDIR/omni-artifacts/hugr_omni.node" "$TMPDIR/omni-artifacts/hugr-omni-supervisor"
+    cp ${omni}/hugr_fabric.node ${omni}/hugr-fabric-supervisor "$TMPDIR/omni-artifacts/"
+    chmod u+w "$TMPDIR/omni-artifacts/hugr_fabric.node" "$TMPDIR/omni-artifacts/hugr-fabric-supervisor"
     export OMNI_ARTIFACTS="$TMPDIR/omni-artifacts"
 
     cp -R ${finalAttrs.node_modules}/. .
@@ -205,11 +205,11 @@ stdenv.mkDerivation (finalAttrs: {
     '
   '' + (if stdenv.hostPlatform.isDarwin then ''
     # autoSignDarwinBinariesHook re-signs Resources/omni in place: presence only.
-    test -s "$out${resources}/omni/hugr_omni.node"
-    test -x "$out${resources}/omni/hugr-omni-supervisor"
+    test -s "$out${resources}/omni/hugr_fabric.node"
+    test -x "$out${resources}/omni/hugr-fabric-supervisor"
   '' else ''
-    cmp ${omni}/hugr_omni.node "$out${resources}/omni/hugr_omni.node"
-    cmp ${omni}/hugr-omni-supervisor "$out${resources}/omni/hugr-omni-supervisor"
+    cmp ${omni}/hugr_fabric.node "$out${resources}/omni/hugr_fabric.node"
+    cmp ${omni}/hugr-fabric-supervisor "$out${resources}/omni/hugr-fabric-supervisor"
   '') + ''
     runHook postInstallCheck
   '';

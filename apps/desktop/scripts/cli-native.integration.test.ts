@@ -23,14 +23,14 @@ test("owned native CLI authenticates through Electron without changing workspace
   const target = nativeCliTarget(process.platform, process.arch)
   // The owned CLI is an omni build: a --target build takes its addon and supervisor from
   // OMNI_ARTIFACTS=<dir>/<omni id>/ (packages/script/src/omni.ts). CI's omni-binaries step exports this checkout's
-  // release pair as HUGR_OMNI_*, which the built binary's preflight then loads.
-  const addon = process.env.HUGR_OMNI_ADDON
-  const supervisor = process.env.HUGR_OMNI_SUPERVISOR
-  if (!addon || !supervisor) throw new Error("Native artifact integration requires HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR")
+  // release pair as HUGR_FABRIC_*, which the built binary's preflight then loads.
+  const addon = process.env.HUGR_FABRIC_ADDON
+  const supervisor = process.env.HUGR_FABRIC_SUPERVISOR
+  if (!addon || !supervisor) throw new Error("Native artifact integration requires HUGR_FABRIC_ADDON and HUGR_FABRIC_SUPERVISOR")
   const omni = join(home, "omni-artifacts", omniTargets[target]!.id)
   await mkdir(omni, { recursive: true })
   await Promise.all([
-    copyFile(addon, join(omni, "hugr_omni.node")),
+    copyFile(addon, join(omni, "hugr_fabric.node")),
     copyFile(supervisor, join(omni, basename(supervisor))),
   ])
   const version = "1.18.27-w3-integration"

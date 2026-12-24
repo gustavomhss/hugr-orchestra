@@ -106,7 +106,7 @@ test("every staged CLI's omni pair lands in omni-<target>/ and a partial bundle 
       omniCompanions(target).map(async (name) => {
         const path = join(input.directory, `omni-${target}`, name)
         expect(await readFile(path, "utf8")).toBe(`${name} ${target}`)
-        if (process.platform !== "win32" && name === "hugr-omni-supervisor")
+        if (process.platform !== "win32" && name === "hugr-fabric-supervisor")
           expect((await stat(path)).mode & 0o777).toBe(0o755)
       }),
     ),
@@ -122,7 +122,7 @@ test("every staged CLI's omni pair lands in omni-<target>/ and a partial bundle 
     expect(await readFile(join(input.directory, "omni-linux-arm64", name), "utf8")).toBe(`${name} linux-arm64`)
     await rename(`${path}.away`, path)
   }
-  const windowsNode = join(input.dist, "cli-windows-x64-baseline", "bin", "hugr_omni.node")
+  const windowsNode = join(input.dist, "cli-windows-x64-baseline", "bin", "hugr_fabric.node")
   await rename(windowsNode, `${windowsNode}.away`)
   const error = await stageCliArtifacts(input).catch((error: unknown) => error)
   expect(error).toBeInstanceOf(OmniPairMissingError)
@@ -150,10 +150,10 @@ test("prebuilt handoff carries the omni pair and refuses a producer without it",
   await stageCliArtifacts(input)
   const received = { ...input, dist: join(input.root, "no-local-build"), prebuilt: input.directory, directory: join(input.root, "consumer") }
   await stageCliArtifacts(received)
-  expect(await readFile(join(received.directory, "omni-linux-x64-baseline", "hugr_omni.node"), "utf8")).toBe(
-    "hugr_omni.node linux-x64-baseline",
+  expect(await readFile(join(received.directory, "omni-linux-x64-baseline", "hugr_fabric.node"), "utf8")).toBe(
+    "hugr_fabric.node linux-x64-baseline",
   )
-  await rm(join(input.directory, "omni-linux-x64-baseline", "hugr-omni-supervisor"))
+  await rm(join(input.directory, "omni-linux-x64-baseline", "hugr-fabric-supervisor"))
   await expect(stageCliArtifacts(received)).rejects.toBeInstanceOf(OmniPairMissingError)
   await expect(verifyPackagedCli(input.directory, "win32", "x64", input.version, checks)).rejects.toBeInstanceOf(
     OmniPairMissingError,
@@ -164,7 +164,7 @@ test("WSL install accepts the staged Windows bundle end to end through the real 
   // Like the real omni CLI preflight, the guest binary exits early unless the pair sits next to it.
   const input = await fixture(desktopCliTargets("win32", "x64"), (target) =>
     target.startsWith("linux-")
-      ? `#!/bin/bash\n[[ -f "\${0%/*}/hugr_omni.node" && -x "\${0%/*}/hugr-omni-supervisor" ]] || exit 9\nprintf '1.18.27\\n'\n`
+      ? `#!/bin/bash\n[[ -f "\${0%/*}/hugr_fabric.node" && -x "\${0%/*}/hugr-fabric-supervisor" ]] || exit 9\nprintf '1.18.27\\n'\n`
       : `owned ${target}`,
   )
   await stageCliArtifacts(input)
@@ -195,8 +195,8 @@ test("WSL install accepts the staged Windows bundle end to end through the real 
   expect(installs).toEqual([[
     "timeout", "--kill-after=1s", "18s", "bash", "-c", installGuestScript, "orchestra-install",
     guest(binary.path), await sha(binary.path), input.version,
-    guest(join(omni, "hugr_omni.node")), await sha(join(omni, "hugr_omni.node")),
-    guest(join(omni, "hugr-omni-supervisor")), await sha(join(omni, "hugr-omni-supervisor")),
+    guest(join(omni, "hugr_fabric.node")), await sha(join(omni, "hugr_fabric.node")),
+    guest(join(omni, "hugr-fabric-supervisor")), await sha(join(omni, "hugr-fabric-supervisor")),
     guest(join(input.directory, "tree-sitter-linux-x64-baseline")), expect.stringMatching(/^[a-f0-9]{64}$/),
     guest(join(input.directory, "ripgrep-linux-x64-baseline", "rg")),
     await sha(join(input.directory, "ripgrep-linux-x64-baseline", "rg")),
@@ -337,7 +337,7 @@ test("the installed CLI carries its bundle's omni pair beside the binary, and a 
   for (const name of omniCompanions("darwin-arm64"))
     expect(await readFile(join(directory, name), "utf8")).toBe(`${name} darwin-arm64`)
   if (process.platform !== "win32")
-    expect((await stat(join(directory, "hugr-omni-supervisor"))).mode & 0o777).toBe(0o755)
+    expect((await stat(join(directory, "hugr-fabric-supervisor"))).mode & 0o777).toBe(0o755)
   // A 0.2.1-era cache without the pair is rebuilt in place, pair included, not returned as installed.
   await Promise.all(omniCompanions("darwin-arm64").map((name) => rm(join(directory, name))))
   await installCliArtifact(input.directory, "darwin-arm64", cache, { signature: fixtureSignature })
@@ -354,8 +354,8 @@ test("the installed CLI carries its bundle's omni pair beside the binary, and a 
   // A 0.2.1-era cache without the pair is rebuilt in place, pair included, not returned as installed.
   await Promise.all(omniCompanions("windows-x64-baseline").map((name) => rm(join(windowsDirectory, name))))
   await installCliArtifact(windowsInput.directory, "windows-x64-baseline", windowsCache, { signature: fixtureSignature })
-  expect(await readFile(join(windowsDirectory, "hugr_omni.node"), "utf8")).toBe("hugr_omni.node windows-x64-baseline")
-  expect(await readFile(join(windowsDirectory, "hugr-omni-supervisor.exe"), "utf8")).toBe("hugr-omni-supervisor.exe windows-x64-baseline")
+  expect(await readFile(join(windowsDirectory, "hugr_fabric.node"), "utf8")).toBe("hugr_fabric.node windows-x64-baseline")
+  expect(await readFile(join(windowsDirectory, "hugr-fabric-supervisor.exe"), "utf8")).toBe("hugr-fabric-supervisor.exe windows-x64-baseline")
 }, STAGING_TIMEOUT)
 
 test("a verified install drops old CLI copies and keeps the one it just checked", async () => {

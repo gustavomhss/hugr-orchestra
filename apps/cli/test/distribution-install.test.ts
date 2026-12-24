@@ -71,20 +71,20 @@ posix("checksum, missing companions, reserved extras, package metadata and CLI v
   expect((await install(prefix, { ...v2, digest: "0".repeat(64) })).code).not.toBe(0)
   await expectClean(prefix)
   expect(await snapshotTree(prefix)).toEqual(before)
-  await Bun.write(path.join(v2.dir, "bin/hugr_omni.node"), "tampered")
+  await Bun.write(path.join(v2.dir, "bin/hugr_fabric.node"), "tampered")
   const tampered = await install(prefix, await repack(v2))
   expect(tampered.code).not.toBe(0); expect(tampered.stderr).toContain("checksum mismatch")
   await expectClean(prefix)
   expect(await snapshotTree(prefix)).toEqual(before)
   const cases: ((files: Files) => void)[] = [
-    (files) => { delete files["bin/hugr-omni-supervisor"] },
+    (files) => { delete files["bin/hugr-fabric-supervisor"] },
     (files) => { files["package.json"] = String(files["package.json"]).replace(target, "linux-wrong") },
     (files) => { files["bin/orchestra"] = "#!/bin/sh\nprintf 'wrong\\n'\n" },
     (files) => { delete files["bin/tree-sitter/tree-sitter-python/LICENSE"] },
     (files) => { files["bin/tree-sitter/tree-sitter/prebuilds/wrong-x64/tree-sitter.node"] = nativeHeader() },
     (files) => { files["bin/tree-sitter/tree-sitter/extra.js"] = "extra" },
     (files) => { files["bin/hugr-extra"] = "extra" },
-    (files) => { files["bin/hugr-omni-supervisor.exe"] = "extra" },
+    (files) => { files["bin/hugr-fabric-supervisor.exe"] = "extra" },
     (files) => { files["package.json"] = JSON.stringify({ ...JSON.parse(String(files["package.json"])), version: null }) },
     (files) => { files["package.json"] = JSON.stringify({ ...JSON.parse(String(files["package.json"])), cpu: [cpu === "x64" ? "arm64" : "x64"] }) },
     (files) => { files["package.json"] = JSON.stringify({ ...JSON.parse(String(files["package.json"])), os: [os === "linux" ? "darwin" : "linux"] }) },
@@ -113,7 +113,7 @@ posix("descriptor types/schema and checksum separator reject without activation"
     (value: { files: { sha256: string }[] }) => { Object.assign(value.files[0]!, { sha256: 123 }) },
     (value: { files: { path: string }[] }) => { value.files[0]!.path = "bin/../escape" },
     (value: { files: unknown[] }) => { value.files.push(value.files[0]) },
-    (value: { files: { path: string; executable: boolean }[] }) => { value.files.find((file) => file.path === "bin/hugr-omni-supervisor")!.executable = false },
+    (value: { files: { path: string; executable: boolean }[] }) => { value.files.find((file) => file.path === "bin/hugr-fabric-supervisor")!.executable = false },
     (value: object) => { Object.assign(value, { extra: 42 }) },
     (value: { files: object[] }) => { Object.assign(value.files[0]!, { extra: null }) },
   ].entries()) {
@@ -331,7 +331,7 @@ posix("native headers validate every addon CPU/class/endianness before CLI execu
   const before = await snapshotTree(prefix)
   const manifest = await Bun.file(path.join(v1.dir, "distribution.json")).json() as { files: { path: string }[] }
   const bindings = manifest.files.filter((file) => file.path.endsWith(".node")).map((file) => file.path)
-  expect(bindings).toContain("bin/hugr_omni.node")
+  expect(bindings).toContain("bin/hugr_fabric.node")
   expect(bindings.some((file) => file.startsWith("bin/tree-sitter/"))).toBe(true)
   const broken = [Buffer.from("invalid header"), nativeHeader(cpu === "x64" ? "arm64" : "x64"),
     nativeHeader().subarray(0, 20), nativeHeader(cpu, os === "linux" ? "darwin" : "linux")]
@@ -360,7 +360,7 @@ posix("native headers validate every addon CPU/class/endianness before CLI execu
   }
   if (os === "darwin") {
     for (const [index, wide] of [false, true].entries()) {
-      const payload = await fixture(root, `3.0.${index}`, (files) => { files["bin/hugr_omni.node"] = fatHeader(cpu, wide) })
+      const payload = await fixture(root, `3.0.${index}`, (files) => { files["bin/hugr_fabric.node"] = fatHeader(cpu, wide) })
       expect((await install(prefix, payload)).code).toBe(0)
     }
   }
@@ -447,7 +447,7 @@ posix("lock, symlink root, immutable conflict and tampered rollback refuse", () 
   const result = await install(prefix, conflict)
   expect(result.code).not.toBe(0); expect(result.stderr).toContain("immutable version conflict")
   await expectClean(prefix)
-  const old = path.join(prefix, `versions/1.0.0-${target}/bin/hugr_omni.node`)
+  const old = path.join(prefix, `versions/1.0.0-${target}/bin/hugr_fabric.node`)
   expect(Buffer.from(await Bun.file(old).bytes())).toEqual(nativeHeader())
   await Bun.write(old, "tampered old companion")
   expect((await rollback(prefix, v1.version)).code).not.toBe(0)

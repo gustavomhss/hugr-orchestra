@@ -168,9 +168,11 @@ The release carries only what someone who installs and uses Orchestra needs. Mat
 ## Spawning Processes
 
 - Orchestra code starts child processes only through `ChildProcessSpawner`, `Process`, or `Process.interactive`.
-- Only `packages/core/src/omni.ts` imports `hugr-omni` (`native/omni`); everything else goes through it.
+- Only `packages/core/src/omni.ts` imports `hugr-fabric` from the local workspace. All other callers go through Core.
+- Develop Fabric in `gustavomhss/hugr-fabric`. Import its complete main tree with `fabric-sync.yml` and keep
+  `native/omni-source.json` in sync. Make Orchestra adaptations outside `native/omni`.
 - The sites that stay outside omni are the entries in `script/spawn-allowlist.json`, which is the source of truth; `native/omni/docs/orchestra-integration.md` §3 explains only the main groups.
-- `bun run check:spawn-imports` fails on any other import of `cross-spawn`, `bun-pty`, `@lydell/node-pty`, `child_process` or `hugr-omni`, or use of `StdioClientTransport`. Today's sites are in `script/spawn-allowlist.json`; entries are only removed, never added without the lead.
+- `bun run check:spawn-imports` fails on any other import of `cross-spawn`, `bun-pty`, `@lydell/node-pty`, `child_process` or `hugr-fabric`, any import of the former `hugr-omni`, or use of `StdioClientTransport`. Today's sites are in `script/spawn-allowlist.json`; entries are only removed, never added without the lead.
 
 ## CI Cadence
 

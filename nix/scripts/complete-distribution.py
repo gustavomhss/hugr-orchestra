@@ -170,10 +170,10 @@ def check(directory, phase, expected_context=None):
             omni = output.get("omni")
             require(isinstance(omni, dict) and set(omni) == {"cli", "desktop"} and all(
                 isinstance(item, dict) and item.get("status") == "OMNI_OK" and item.get("supervisorExit") == 2
-                and str(item.get("addon")).endswith("/hugr_omni.node") and str(item.get("supervisor")).endswith("/hugr-omni-supervisor")
+                and str(item.get("addon")).endswith("/hugr_fabric.node") and str(item.get("supervisor")).endswith("/hugr-fabric-supervisor")
                 and item.get("opened") == [item.get("addon")] and "configure" in (item.get("exports") or [])
-                for item in omni.values()) and str(omni["desktop"]["addon"]).endswith("/omni/hugr_omni.node")
-                and omni["cli"]["addon"] == str(Path(str(output["artifacts"][0].get("path"))).parent / "hugr_omni.node"), "NATIVE_OUTPUT_CAPTURE:" + system)
+                for item in omni.values()) and str(omni["desktop"]["addon"]).endswith("/omni/hugr_fabric.node")
+                and omni["cli"]["addon"] == str(Path(str(output["artifacts"][0].get("path"))).parent / "hugr_fabric.node"), "NATIVE_OUTPUT_CAPTURE:" + system)
             # All three tree-sitter bundles must have been found, imaged and loaded; an absent record is a named failure.
             tree = output.get("treeSitter")
             cli_dir = Path(str(output["artifacts"][0].get("path"))).parent

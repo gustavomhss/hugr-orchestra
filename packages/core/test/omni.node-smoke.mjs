@@ -4,11 +4,11 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { Omni } from "../src/omni.ts"
 
-test("the omni loader loads hugr-omni under Node and runs one child", async () => {
+test("the omni loader loads hugr-fabric under Node and runs one child", async () => {
   const omni = await Omni.load()
   const result = await omni.run(
     process.execPath,
-    ["-e", "console.log(process.env.OMNI_SMOKE + ' ' + process.env.HUGR_OMNI_ADDON)"],
+    ["-e", "console.log(process.env.OMNI_SMOKE + ' ' + process.env.HUGR_FABRIC_ADDON)"],
     {
       inheritEnv: false,
       env: Omni.childEnv({ OMNI_SMOKE: "ok" }),

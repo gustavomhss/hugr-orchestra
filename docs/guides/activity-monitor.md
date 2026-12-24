@@ -99,7 +99,7 @@ The Linux Desktop keeps its regular supervisor. An administrator can provision a
 
 Use Linux with a unified cgroup v2 mount that has the `pids` controller and supports `SO_PEERPIDFD` (Linux 6.5 or later, or a distribution backport). The supervisor and addon must both support isolated socket activation. Choose a workload UID and GID dedicated to one desktop account. Keep the workload group out of the desktop account’s primary and supplementary groups. The workload identity must have no privileged group or other sensitive files.
 
-Install the matching `hugr-omni-supervisor` in a root-owned directory where desktop users cannot replace it. Provision an empty root-owned cgroup below `/sys/fs/cgroup` with `pids` enabled for its children. Keep all cgroup ancestors protected from non-root writes. Arrange for the host's service setup to recreate the empty cgroup at boot before any isolated processes are started.
+Install the matching `hugr-fabric-supervisor` in a root-owned directory where desktop users cannot replace it. Provision an empty root-owned cgroup below `/sys/fs/cgroup` with `pids` enabled for its children. Keep all cgroup ancestors protected from non-root writes. Arrange for the host's service setup to recreate the empty cgroup at boot before any isolated processes are started.
 
 For example, for desktop UID `1000` and dedicated workload UID `62000` and GID `62001`, use an administrator-managed socket unit named `orchestra-omni-1000.socket` and its matching service template. Substitute the accounts, binary path and cgroup for your host.
 
@@ -122,15 +122,15 @@ WantedBy=sockets.target
 [Service]
 Type=exec
 User=root
-ExecStart=/usr/local/libexec/hugr-omni-supervisor --isolated-peer-uid 1000
+ExecStart=/usr/local/libexec/hugr-fabric-supervisor --isolated-peer-uid 1000
 StandardInput=socket
 StandardOutput=journal
 StandardError=journal
 NoNewPrivileges=yes
-Environment=HUGR_OMNI_ISOLATION_ROOT=/sys/fs/cgroup/orchestra-omni-1000
-Environment=HUGR_OMNI_ISOLATION_UID=62000
-Environment=HUGR_OMNI_ISOLATION_GID=62001
-Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/cat
+Environment=HUGR_FABRIC_ISOLATION_ROOT=/sys/fs/cgroup/orchestra-omni-1000
+Environment=HUGR_FABRIC_ISOLATION_UID=62000
+Environment=HUGR_FABRIC_ISOLATION_GID=62001
+Environment=HUGR_FABRIC_ISOLATION_EXECUTABLES=/usr/bin/cat
 ```
 
 The supervisor accepts requests only from the configured desktop UID. Processes under that account can request these approved executables with arguments and a working directory. Authorize only commands safe to expose under the dedicated workload identity. The supervisor's list is colon-separated and accepts root-owned executable paths with protected directories and no symlinks. The supervisor starts commands with a fixed `PATH` and `LANG`.

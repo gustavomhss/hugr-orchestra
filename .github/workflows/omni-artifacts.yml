@@ -1,8 +1,8 @@
 name: omni-artifacts
 
-# hugr-omni's shipped binaries for the eight platforms: each job runs native/omni/scripts/build-artifacts.mjs (the
-# script the mirror's release.yml also calls) on that platform's own OS and CPU and uploads `omni-<id>`, a directory
-# with hugr_omni.node and hugr-omni-supervisor[.exe]. With `pack`, it also packs the npm packages and proves a clean
+# hugr-fabric's shipped binaries for the eight platforms: each job runs native/omni/scripts/build-artifacts.mjs (the
+# script Fabric's own release.yml also calls) on that platform's own OS and CPU and uploads `omni-<id>`, a directory
+# with hugr_fabric.node and hugr-fabric-supervisor[.exe]. With `pack`, it also packs the npm packages and proves a clean
 # install (bindings/node/npm/{pack,verify}.mjs), as release.yml does, and uploads `npm-<id>`. Called by other
 # workflows, or started by hand. omni-artifacts-proof.yml owns the PR label trigger.
 on:
@@ -229,7 +229,7 @@ jobs:
         if: inputs.native_qualification
         run: |
           version="$(node -p 'require("./bindings/node/package.json").version')"
-          rm "dist/npm/tarballs/hugr-omni-$version.tgz"
+          rm "dist/npm/tarballs/hugr-fabric-$version.tgz"
 
       - name: Download the canonical main tarball from this run
         if: inputs.native_qualification
@@ -323,7 +323,7 @@ jobs:
             native/omni/dist/npm/proofs/*.json
             native/omni/qa/out/k4-ci/
             native/omni/qa/out/qa-ci/
-            native/omni/target/release/omni-qa*
+            native/omni/target/release/fabric-qa*
             native/omni/target/release/omni-fixture*
           if-no-files-found: warn
           retention-days: 30
