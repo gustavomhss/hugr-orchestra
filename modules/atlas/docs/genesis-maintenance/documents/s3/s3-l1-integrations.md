@@ -174,3 +174,7 @@ Quando existe navegação nativa, a correspondência lexical significativa a um 
 ## Host verification port boundary
 
 The opt-in verification host and read port do not grant capabilities or add a model route. Their only automatic read vocabulary is the admitted, fixed status/diff pair; a trusted custody/authorization and retention binding is required for every effect. Separate host receipt identities preserve the provider contract. No automatic D2 provider request or reference prompt occurs until a separately authorized reader and decision admission exist. The production default is disabled and this fixture scope is not an integration or billing claim.
+
+## P1b host composition boundary
+
+The optional sealed Linux JSON-data custody adapter, authenticated private journal and owner-bound byte reader do not extend external-host or integration grants. The host must supply genuine protected owner/authority state and pinned runtime prerequisites; a mere DTO or retained digest is not issuance. Status and diff remain two separately authorized host effects, and publication markers gate subsequent reads. No new model route or production activation exists. Manual D2 is separately admitted on an actual native owner attempt, not a host receipt, a model prompt or an integration action.

@@ -3,8 +3,9 @@ export * as VerificationHost from "./verification-host"
 import { createHash } from "node:crypto"
 import path from "node:path"
 import { isDeepStrictEqual, types } from "node:util"
-import { and, desc, eq, isNotNull, isNull, sql } from "drizzle-orm"
+import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm"
 import { Cause, Context, Effect, Layer } from "effect"
+import type * as Scope from "effect/Scope"
 import { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
 import { makeLocationNode } from "../../effect/app-node"
@@ -21,8 +22,11 @@ import type { SessionSchema } from "../schema"
 import { SessionInputTable } from "../sql"
 import { VerificationContinuation } from "./verification-continuation"
 import { VerificationReadPort } from "./verification-read-port"
+import { eventShape } from "./verification-continuation-ingress"
 import { supportsDiscovery } from "./maestro-instructions"
 import { BashOutput } from "../../tool/bash-output"
+import type { ToolCall, LLMRequest, Model } from "@orchestra/llm"
+import * as VerificationD1 from "../../tool/verification-d1"
 
 type Db = Database.Interface["db"]
 type Boundary = VerificationContinuation.Boundary
@@ -92,7 +96,14 @@ export interface DurableAck {
 
 export interface Port {
   /** Read the already committed original pre-D1 admission for this input. Never infer it from prompt or provider output. */
-  readonly preAdmitted: (request: PreAdmissionRequest) => Effect.Effect<PreAdmission | undefined>
+  readonly preAdmitted: (request: PreAdmissionRequest & { readonly parentAttemptID: string }) => Effect.Effect<PreAdmission | undefined>
+  /** Present only on the explicit private P1b composition. An attempted reservation may never fallback. */
+  readonly closeAttempt?: (attemptID: string) => void
+  /** Durable supersede-only absence proof for a real pending promotion, never execution authority. */
+  readonly authorizePromotion?: (request: Omit<PreAdmissionRequest, "registration"> & { parentAttemptID: string }) => Effect.Effect<boolean>
+  readonly reserved?: (attemptID: string) => boolean
+  readonly verifyReservation?: (prepared: Prepared, attemptID: string) => Effect.Effect<boolean>
+  readonly executeD1?: (prepared: Prepared, call: { parentAttemptID: string; messageID: string; callID: string; cwd: string }, current: Effect.Effect<boolean>) => Effect.Effect<BashOutput.Output | undefined>
   /** Verify the genuine settled test, trusted oracle and retained combined evidence against the private pre-admission.
    * The trusted adapter must attest actual noninteractive native process provenance under the canonical Bash
    * registration and lease, not merely that its output looks canonical. Terminal/PTY, background, substituted
@@ -100,9 +111,13 @@ export interface Port {
   readonly testReceipt: (test: NativeSettledTest, prepared: Prepared) => Effect.Effect<SettledTest | undefined>
   /** Re-attest immutable plan authority, exact operation, worktree, lease, policy, evidence and remaining allowance. */
   readonly boundary: (plan: Plan, step: VerificationContinuation.ReadStep) => Effect.Effect<Boundary | undefined>
+  /** Only an actual custodian-validated historical receipt can attest its post-read boundary without granting future lease. */
+  readonly afterReadBoundary?: (intent: Intent, observation: ReadExecution["observation"]) => Effect.Effect<Boundary | undefined>
   /** Bind the FULL private P0 state and receipt before the public claim/settlement. A missing or mismatched durable
    * readback ack stops the routine. This is not a provider-callable storage or authority interface. */
-  readonly persistState: (transition: PrivateTransition, digest: string) => Effect.Effect<DurableAck | undefined>
+  readonly persistState: (transition: PrivateTransition, digest: string, witnesses?: readonly VerificationContinuation.Event[]) => Effect.Effect<DurableAck | undefined>
+  /** Private publication marker only AFTER the actual public journal settlement transaction returns. */
+  readonly confirmPublication?: (parentAttemptID: string, receiptAck: DurableAck) => Effect.Effect<boolean>
   /** The adapter must call stillCurrent immediately before its one read dispatch, after its own authority checks. */
   readonly status: (intent: Intent, stillCurrent: Effect.Effect<boolean>) => Effect.Effect<ReadExecution>
   readonly diff: (intent: Intent, stillCurrent: Effect.Effect<boolean>) => Effect.Effect<ReadExecution>
@@ -110,7 +125,28 @@ export interface Port {
     receipts: { readonly test: TestReceipt; readonly status: Receipt; readonly diff: Receipt }) => Effect.Effect<EvidenceProof | undefined>
 }
 
-export class Service extends Context.Service<Service, { readonly port?: Port }>()("@orchestra/v2/VerificationHost") {}
+/** An explicit manual decision request, from the native runner's newly tracked attempt. */
+export type DecisionRequest = Omit<PreAdmissionRequest, "registration"> & { readonly decisionAttemptID: string }
+export interface DecisionGate {
+  readonly admitted: (materialization: ToolRegistry.Materialization, sessionID: string, inputID: string) => Effect.Effect<boolean>
+}
+export interface DecisionPort {
+  /** undefined = no manual owner request; false = requested but not safely admitted. */
+  readonly prepare: (request: DecisionRequest) => Effect.Effect<DecisionGate | false | undefined, never, Scope.Scope>
+}
+export type DecisionTurn = { readonly materialization: ToolRegistry.Materialization; readonly current: Effect.Effect<boolean> }
+/** Conservative offline upper bound for the restricted D1/D2 context. Unknown limits refuse; no auxiliary inference. */
+export function contextFits(request: LLMRequest, model: Model) {
+  const limits = model.route.defaults.limits
+  const context = limits?.context, output = request.generation?.maxTokens ?? limits?.output
+  if (!context || context <= 0 || !output || output <= 0) return false
+  try {
+    const reserve = Math.max(output, 20_000)
+    const bound = Math.min(context - reserve, limits?.input && limits.input > 0 ? limits.input - 4096 : Infinity)
+    return bound > 0 && Buffer.byteLength(JSON.stringify({ system: request.system, tools: request.tools, messages: request.messages }), "utf8") < bound
+  } catch { return false }
+}
+export class Service extends Context.Service<Service, { readonly port?: Port; readonly decision?: DecisionPort }>()("@orchestra/v2/VerificationHost") {}
 
 // No production admission source is installed by this slice. A separate, trusted Location host must provide the
 // adapter with real lease/authority/evidence before any routine can run. The model cannot select this service.
@@ -172,6 +208,7 @@ type PrepareInput = {
   readonly session: SessionSchema.Info
   readonly seatID: string
   readonly registration: object
+  readonly parentAttemptID: string
 }
 type Input = PrepareInput & {
   readonly events: EventV2.Interface
@@ -189,22 +226,23 @@ function matchesBinding(binding: VerificationContinuation.PlanBinding, request: 
 
 /** Read only a trusted pre-existing private record, before starting the provider turn. No new authorization is created. */
 export const prepare = Effect.fnUntraced(function* (input: PrepareInput) {
-  if (yield* SessionInput.hasPending(input.db, input.session.id, "steer")) return
+  const strict = input.port.reserved !== undefined
+  if (yield* SessionInput.hasPending(input.db, input.session.id, "steer")) return strict ? false as const : undefined
   const inputID = yield* latestInput(input.db, input.session.id)
-  if (!inputID) return
+  if (!inputID) return strict ? false as const : undefined
   const request: PreAdmissionRequest = {
     sessionID: input.session.id, inputID, seatID: input.seatID, worktree: input.session.location.directory,
     workspaceID: input.session.location.workspaceID ?? "implicit-local", registration: input.registration,
   }
-  const admission = safeData(yield* input.port.preAdmitted({ ...request }))
-  if (!admission) return
+  const admission = safeData(yield* input.port.preAdmitted({ ...request, parentAttemptID: input.parentAttemptID }))
+  if (!admission) return input.port.reserved?.(input.parentAttemptID) ? false as const : undefined
   const checked = VerificationContinuation.admitUnknown(admission.plan, admission.boundary)
   if (checked.type !== "admitted" || checked.state.phase !== "await-test" || !matchesBinding(checked.state.plan.binding, request) ||
     admission.record?.durable !== true || !nonBearerRef(admission.record.ref) ||
-    admission.record.digest !== sha256(JSON.stringify({ plan: admission.plan, boundary: admission.boundary }))) return
-  if (yield* usedPlan(input.db, input.session.id, checked.state.plan.binding.planID)) return
+    admission.record.digest !== sha256(JSON.stringify({ plan: admission.plan, boundary: admission.boundary }))) return strict ? false as const : undefined
+  if (yield* usedPlan(input.db, input.session.id, checked.state.plan.binding.planID)) return strict ? false as const : undefined
   return { request, state: checked.state, record: { ...admission.record } } satisfies Prepared
-}, Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(undefined)))
+})
 
 const observedTest = Effect.fnUntraced(function* (input: Input) {
   const rows = yield* input.db.select().from(SessionExecutionToolTable)
@@ -298,19 +336,20 @@ const journalEvidence = (state: VerificationContinuation.State, intent: Intent, 
     } : {}),
   })
 
-const persistPrivate = Effect.fnUntraced(function* (input: Input, transition: PrivateTransition) {
+const persistPrivate = Effect.fnUntraced(function* (input: Input, transition: PrivateTransition, witnesses: readonly VerificationContinuation.Event[]) {
   const copy = structuredClone(transition)
   const digest = sha256(JSON.stringify(copy))
-  const ack = safeData(yield* input.port.persistState(copy, digest))
+  const ack = safeData(yield* input.port.persistState(copy, digest, structuredClone(witnesses)))
   return ack?.durable === true && ack.digest === digest && sha256(JSON.stringify(copy)) === digest &&
     nonBearerRef(ack.ref) ? { ...ack } : undefined
 })
 
-const privateHold = Effect.fnUntraced(function* (input: Input, binding: PrivateBinding, state: VerificationContinuation.State) {
-  const held = state.phase === "held" ? state : VerificationContinuation.reduce(state, { type: "hold", reason: "manual-hold" }).state
+const privateHold = Effect.fnUntraced(function* (input: Input, binding: PrivateBinding, state: VerificationContinuation.State,
+  prior: readonly VerificationContinuation.Event[] = [], event: VerificationContinuation.Event = { type: "hold", reason: "manual-hold" }) {
+  const held = VerificationContinuation.reduce(state, event).state
   // A refusal before claim is not a dispatched tool. Preserve the private held state without inventing a public
   // tool receipt or altering a previously settled status receipt. A missing ack never authorizes a later action.
-  yield* persistPrivate(input, { ...binding, stage: "hold", state: held })
+  yield* persistPrivate(input, { ...binding, stage: "hold", state: held }, [...prior, event])
   return false
 })
 
@@ -403,50 +442,52 @@ const settleRead = Effect.fnUntraced(function* (
  * Only a new P0 transition effect can dispatch, never recovered pending state.
  */
 export const afterTest = Effect.fnUntraced(function* (input: Input) {
+  let state = input.prepared.state
+  const privateBinding = { parentAttemptID: input.attempt.id, preAdmissionRef: input.prepared.record.ref,
+    preAdmissionDigest: input.prepared.record.digest }
   const test = yield* observedTest(input)
   if (!test || test.inputID !== input.prepared.request.inputID || test.registration !== input.prepared.request.registration ||
-    !(yield* stillCurrent(input, test))) return undefined
-  let state = input.prepared.state
+    !(yield* stillCurrent(input, test))) return input.port.reserved?.(input.attempt.id) ? yield* privateHold(input, privateBinding, state) : undefined
   const plan = state.plan
   const settledTest = safeData(yield* input.port.testReceipt({ ...test, state: structuredClone(test.state) },
     { ...input.prepared, state: structuredClone(input.prepared.state), request: { ...input.prepared.request }, record: { ...input.prepared.record } }))
-  if (!settledTest) return undefined
-  const privateBinding = { parentAttemptID: input.attempt.id, preAdmissionRef: input.prepared.record.ref,
-    preAdmissionDigest: input.prepared.record.digest }
-  const tested = VerificationContinuation.reduce(state, {
-    type: "test-settled", receipt: settledTest.receipt, boundary: settledTest.afterTest,
-  })
+  if (!settledTest) return input.port.reserved?.(input.attempt.id) ? yield* privateHold(input, privateBinding, state) : undefined
+  const testEvent = { type: "test-settled", receipt: settledTest.receipt, boundary: settledTest.afterTest } as const
+  const tested = VerificationContinuation.reduce(state, testEvent)
   if (!tested.accepted || tested.replay || tested.state.phase !== "ready-status" || !tested.state.test ||
     !matchesTest(plan, tested.state.test, test)) {
     // The existing real test receipt remains in the provider journal. If the host proof fails either the P0
     // or canonical D1 checks, retain only a hold of the original admitted state, never the rejected test DTO.
     const reason = tested.state.phase === "held" ? tested.state.reason : "receipt-mismatch"
-    yield* privateHold(input, privateBinding, VerificationContinuation.reduce(state, { type: "hold", reason }).state)
-    return undefined
+    yield* privateHold(input, privateBinding, state, [], { type: "hold", reason })
+    return input.port.reserved?.(input.attempt.id) ? false : undefined
   }
   state = tested.state
+  let witnesses: VerificationContinuation.Event[] = [testEvent]
   const current = stillCurrent(input, test)
   for (const step of ["status", "diff"] as const) {
-    if (!(yield* current)) return yield* privateHold(input, privateBinding, state)
+    if (!(yield* current)) return yield* privateHold(input, privateBinding, state, witnesses)
     const boundary = safeData(yield* input.port.boundary(structuredClone(plan), step))
-    if (!boundary) return yield* privateHold(input, privateBinding, state)
-    const planned = VerificationContinuation.reduce(state, {
-      type: "plan-read", step, attemptID: "verification_attempt_" + crypto.randomUUID(),
-      callID: "verification_" + step + "_" + crypto.randomUUID(), boundary,
-    })
+    if (!boundary) return yield* privateHold(input, privateBinding, state, witnesses)
+    const planEvent = { type: "plan-read", step, attemptID: "verification_attempt_" + crypto.randomUUID(),
+      callID: "verification_" + step + "_" + crypto.randomUUID(), boundary } as const
+    const planned = VerificationContinuation.reduce(state, planEvent)
     const intent = planned.effect
-    if (!planned.accepted || planned.replay || !intent) return yield* privateHold(input, privateBinding, planned.state)
+    if (!planned.accepted || planned.replay || !intent) return yield* privateHold(input, privateBinding, state, witnesses)
     state = planned.state
-    const intentAck = yield* persistPrivate(input, { ...privateBinding, stage: "intent", state, intent })
+    const intentAck = yield* persistPrivate(input, { ...privateBinding, stage: "intent", state, intent }, [...witnesses, planEvent])
+    if (!intentAck) return false
+    witnesses = []
     // A crash after the private ack but before the claim has no dispatched read. Nothing replays that orphan state.
-    if (!intentAck || !(yield* current) || !(yield* writeIntent(input, test, state, intent, intentAck, step === "status")))
+    if (!(yield* current) || !(yield* writeIntent(input, test, state, intent, intentAck, step === "status")))
       return yield* privateHold(input, privateBinding, state)
     // No default execution implementation. The trusted read port checks its own exact authority and the supplied
     // current-input/registration predicate immediately before its one read. The journal is already durable.
     const execution = safeReadExecution(yield* (step === "status" ? input.port.status(structuredClone(intent), current) : input.port.diff(structuredClone(intent), current)))
-    if (!execution?.observation) return yield* privateHold(input, privateBinding, VerificationContinuation.reduce(state, { type: "recover" }).state)
+    if (!execution?.observation) return yield* privateHold(input, privateBinding, state, [], { type: "recover" })
     const receipt: Receipt = { ...execution.observation, receiptRef: receiptRef(input.attempt.id, intent.callID) }
-    const after = safeData(yield* input.port.boundary(structuredClone(plan), step))
+    const after = safeData(yield* (input.port.afterReadBoundary ? input.port.afterReadBoundary(structuredClone(intent), structuredClone(execution.observation)) :
+      input.port.boundary(structuredClone(plan), step)))
     const identity = matchesIntent(intent, receipt)
     const evidenceVerified = verifiedEvidence(execution, receipt)
     const eligible = identity && evidenceVerified && after !== undefined &&
@@ -462,30 +503,40 @@ export const afterTest = Effect.fnUntraced(function* (input: Input) {
         entry.receipt.receiptRef === receipt.receiptRef ? [entry.receipt] : [])[0] : undefined
     // Do not give the private binder the original, rejected DTO, even if identity happened to match.
     // The already committed claim stays unknown; the private held transition contains only the prior typed intent.
-    if (!accepted) return yield* privateHold(input, privateBinding, VerificationContinuation.reduce(state, { type: "recover" }).state)
+    if (!accepted) return yield* privateHold(input, privateBinding, state, [], { type: "recover" })
     const settled = attempted
     state = settled.state
+    witnesses = [{ type: "read-settled", receipt: accepted, boundary: after! }]
     if (state.phase === "await-decision" && state.test && state.status && state.diff) {
       const proof = safeData(yield* input.port.revalidateEvidence(structuredClone(plan), structuredClone(state.candidate),
         structuredClone({ test: state.test, status: state.status, diff: state.diff })))
       const fresh = safeData(yield* input.port.boundary(structuredClone(plan), "diff"))
-      state = proof && fresh && (yield* current)
-        ? VerificationContinuation.reduce(state, { type: "revalidate-evidence", boundary: fresh, evidence: proof }).state
-        : VerificationContinuation.reduce(state, { type: "hold", reason: "incomplete-evidence" }).state
+      const event: VerificationContinuation.Event = proof && fresh && (yield* current)
+        ? { type: "revalidate-evidence", boundary: fresh, evidence: proof } : { type: "hold", reason: "incomplete-evidence" }
+      // Preserve safe negative freshness/authority predicates, never foreign binding/fingerprint/evidence bytes/refs.
+      const scoped = event.type === "hold" || (event.boundary.step === "diff" && isDeepStrictEqual(event.boundary.binding, state.plan.binding) &&
+        event.boundary.authorityRef === state.diff.authorityRef && isDeepStrictEqual(event.boundary.fingerprint, state.fingerprint) &&
+        event.evidence.candidateDigest === state.candidate.candidateDigest && isDeepStrictEqual(event.evidence.testEvidence, state.test.evidence) &&
+        isDeepStrictEqual(event.evidence.statusEvidence, state.status.evidence) && isDeepStrictEqual(event.evidence.diffEvidence, state.diff.evidence))
+      const witness: VerificationContinuation.Event = eventShape(event) === undefined && scoped ? event : { type: "hold", reason: "incomplete-evidence" }
+      witnesses.push(witness)
+      state = VerificationContinuation.reduce(state, witness).state
     }
-    const receiptAck = yield* persistPrivate(input, { ...privateBinding, stage: "receipt", state, intent, receipt: accepted })
+    const receiptAck = yield* persistPrivate(input, { ...privateBinding, stage: "receipt", state, intent, receipt: accepted }, witnesses)
+    witnesses = []
     if (!receiptAck) return false // Leave the claimed operation open for the real recovery hold.
     yield* settleRead(input, state, intent, accepted, intentAck, receiptAck)
+    if (input.port.confirmPublication && !(yield* input.port.confirmPublication(input.attempt.id, receiptAck))) return false
     if (!settled.accepted || settled.replay || state.phase === "held") return false
     if (!(yield* current) || (step === "status" && state.phase !== "ready-diff"))
       return yield* privateHold(input, privateBinding, state)
   }
-  // No P1b reader/decision admission exists. Even a privately verified candidate stops here.
+  // Candidate-ready is not a provider wake. The separate manual decision port needs an explicit owner request.
   return false
 }, Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false)))
 
 type RunnerDependencies = {
-  readonly host: { readonly port?: Port }
+  readonly host: { readonly port?: Port; readonly decision?: DecisionPort }
   readonly db: Db
   readonly events: EventV2.Interface
   readonly store: SessionStore.Interface
@@ -509,11 +560,72 @@ type RunnerTurn = {
   readonly offered: readonly { readonly name: string }[]
   readonly materialization?: ToolRegistry.Materialization
   readonly rules: PermissionV2.Ruleset
+  readonly decision?: DecisionTurn
 }
 
 /** Keep eligibility, pre-D1 admission and post-D1 fresh boundary checks together, outside the provider turn itself. */
 export function bindRunner(deps: RunnerDependencies) {
   return {
+    promote<E, R>(input: { session: SessionSchema.Info; attempt: SessionRecovery.Handle; seatID: string;
+      promotion: "steer" | "queue"; cutoff: number }, effect: Effect.Effect<void, E, R>) {
+      const port = deps.host.port
+      if (!port?.reserved) return deps.events.transact(effect).pipe(Effect.as(true))
+      const { session, attempt, seatID, promotion, cutoff } = input
+      const pending = () => deps.db.select({ id: SessionInputTable.id, delivery: SessionInputTable.delivery, seq: SessionInputTable.admitted_seq })
+        .from(SessionInputTable).where(and(eq(SessionInputTable.session_id, session.id), isNull(SessionInputTable.promoted_seq)))
+        .orderBy(asc(SessionInputTable.admitted_seq)).limit(257).all().pipe(Effect.orDie)
+      return Effect.gen(function* () {
+        const prior = yield* latestInput(deps.db, session.id), before = yield* pending()
+        if (before.length > 256 || prior && before.some((row) => row.delivery === "steer" && row.seq > cutoff)) return false
+        const willPromote = before.some((row) => row.delivery === "steer" && row.seq <= cutoff ||
+          promotion === "queue" && row.delivery === "queue")
+        // A protected input-anchor CAS seals the prior absence against a concurrent admission.
+        // No owner authorization or protected witness callback runs inside the SQLite promotion transaction.
+        if (prior && willPromote && (!port.authorizePromotion || !(yield* port.authorizePromotion({
+          sessionID: session.id, inputID: prior, seatID, worktree: session.location.directory,
+          workspaceID: session.location.workspaceID ?? "implicit-local", parentAttemptID: attempt.id,
+        })))) return false
+        return yield* deps.events.transact(Effect.gen(function* () {
+          if ((yield* latestInput(deps.db, session.id)) !== prior || !isDeepStrictEqual(yield* pending(), before)) return false
+          yield* effect
+          return true
+        }))
+      }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false)))
+    },
+    manual(input: Omit<RunnerTurn, "offered" | "materialization" | "decision">) {
+      return Effect.gen(function* () {
+        const decision = deps.host.decision
+        if (!decision) return undefined
+        const { session, attempt, agent } = input
+        const inputID = yield* latestInput(deps.db, session.id)
+        if (!inputID) return undefined
+        const gate = yield* decision.prepare({ sessionID: session.id, inputID, seatID: agent.id,
+          worktree: session.location.directory, workspaceID: session.location.workspaceID ?? "implicit-local", decisionAttemptID: attempt.id })
+        if (!gate) return gate
+        if (!input.provider || input.hosted || input.workflow || input.scoped || input.terminal ||
+          agent.id !== AgentV2.defaultID || !agent.info?.native || session.parentID || session.revert) return false as const
+        const name = "verification_evidence"
+        const materialization = yield* deps.tools.materialize(input.rules, { advertisedNames: [name] })
+        const current = Effect.gen(function* () {
+          const fresh = yield* deps.store.get(session.id)
+          if (!fresh || fresh.parentID || fresh.revert || fresh.projectID !== session.projectID || fresh.agent !== session.agent ||
+            !isDeepStrictEqual(fresh.model, session.model) || fresh.location.directory !== deps.location.directory ||
+            fresh.location.workspaceID !== deps.location.workspaceID || (yield* deps.store.scope(session.id)) ||
+            (yield* deps.engineOf(fresh)) || (yield* deps.currentWorkflow(session.id)) ||
+            (yield* SessionInput.hasPending(deps.db, session.id, "steer")) || (yield* latestInput(deps.db, session.id)) !== inputID) return false
+          const selected = yield* deps.agents.select(fresh.agent)
+          if (selected.id !== agent.id || !selected.info?.native || selected.info.system !== agent.info?.system || selected.info.steps !== agent.info?.steps) return false
+          const rules = [...selected.info.permissions.map((rule) => ({ ...rule })), ...(yield* deps.store.permissions(session.id))]
+          if (!isDeepStrictEqual(rules, input.rules)) return false
+          const live = yield* deps.tools.materialize(rules, { advertisedNames: [name] })
+          const token = materialization.registrationIdentity(name)
+          return !!token && token === live.registrationIdentity(name) &&
+            materialization.definitions.length === 1 && materialization.definitions[0].name === name &&
+            (yield* gate.admitted(live, session.id, inputID))
+        }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
+        return (yield* current) ? { materialization, current } satisfies DecisionTurn : false as const
+      }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false as const)))
+    },
     turn(input: RunnerTurn) {
       const { session, attempt, agent } = input
       const port = deps.host.port
@@ -523,14 +635,9 @@ export function bindRunner(deps: RunnerDependencies) {
       const registration = eligible && input.offered.some((definition) => definition.name === "bash")
         ? input.materialization?.registrationIdentity("bash") : undefined
       const unavailable = Effect.succeed(undefined)
-      return {
-        prepare: port && registration
-          ? prepare({ port, db: deps.db, session, seatID: agent.id, registration }) : unavailable,
-        complete(prepared: Prepared | undefined) {
-          if (!port || !registration || !prepared) return unavailable
-          return afterTest({
-            port, db: deps.db, events: deps.events, store: deps.store, attempt, session, seatID: agent.id, registration, prepared,
-            revalidate: Effect.gen(function* () {
+      let calls = 0, decisionCalls = 0, decisionBytes = 0, decisionRefused = false
+      const pageKeys = new Set<string>()
+      const revalidate = Effect.gen(function* () {
               const fresh = yield* deps.store.get(session.id)
               if (!fresh || fresh.parentID || fresh.revert || fresh.projectID !== session.projectID ||
                 fresh.agent !== session.agent || !isDeepStrictEqual(fresh.model, session.model) ||
@@ -543,8 +650,85 @@ export function bindRunner(deps: RunnerDependencies) {
               if (!isDeepStrictEqual(rules, input.rules)) return false
               const current = yield* deps.tools.materialize(rules, { advertisedNames: ["bash"] })
               return current.registrationIdentity("bash") === registration && current.definitions.some((definition) => definition.name === "bash")
-            }).pipe(Effect.catch(() => Effect.succeed(false))),
+            }).pipe(Effect.catch(() => Effect.succeed(false)))
+      return {
+        strict: !!input.decision || !!port?.reserved,
+        release: Effect.sync(() => port?.closeAttempt?.(attempt.id)),
+        held: (prepared: Prepared | false | undefined) => prepared === false || (!!port?.reserved?.(attempt.id) && !prepared),
+        restricted: (prepared: Prepared | false | undefined) => !!input.decision || !!port?.reserved?.(attempt.id) || prepared === false,
+        prepare: !input.decision && port && (registration || port.reserved)
+          ? prepare({ port, db: deps.db, session, seatID: agent.id, registration: registration ?? {}, parentAttemptID: attempt.id }).pipe(
+              Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(port.reserved ? false as const : undefined))) : unavailable,
+        beforeProvider: (prepared: Prepared | false | undefined) => Effect.gen(function* () {
+          if (!port?.reserved?.(attempt.id) || !port.verifyReservation) return prepared !== false
+          return !!prepared && !!registration && VerificationD1.canonical(registration) &&
+            !(yield* SessionInput.hasPending(deps.db, session.id, "steer")) &&
+            (yield* latestInput(deps.db, session.id)) === prepared.request.inputID && (yield* revalidate) &&
+            (yield* port.verifyReservation(prepared, attempt.id))
+        }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false))),
+        dispatch<E, R>(prepared: Prepared | false | undefined, call: ToolCall, messageID: SessionMessage.ID,
+          settle: () => Effect.Effect<ToolRegistry.Settlement, E, R>) {
+          if (input.decision) return Effect.gen(function* () {
+            const raw = safeData(call.input)
+            const data = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : undefined
+            const limit = data?.limit
+            const pageKey = JSON.stringify([data?.step, data?.stream, data?.offset])
+            if (decisionRefused || call.name !== "verification_evidence" || call.providerExecuted ||
+              !data || typeof limit !== "number" || !Number.isSafeInteger(limit) || limit < 1 || limit > 4096 ||
+              decisionCalls >= 8 || decisionBytes + limit > 32768 || pageKeys.has(pageKey) || !(yield* input.decision!.current)) {
+              decisionRefused = true
+              return { result: { type: "error", value: "Manual verification decision permits only its admitted bounded reader batch" } } satisfies ToolRegistry.Settlement
+            }
+            // Recheck after the async predicate: concurrent fibers share this actual attempt's budget.
+            if (decisionRefused || decisionCalls >= 8 || decisionBytes + limit > 32768 || pageKeys.has(pageKey)) {
+              decisionRefused = true
+              return { result: { type: "error", value: "Manual verification reader batch exceeded" } } satisfies ToolRegistry.Settlement
+            }
+            decisionCalls++; decisionBytes += limit; pageKeys.add(pageKey)
+            const readerRegistration = input.decision!.materialization.registrationIdentity("verification_evidence")
+            if (!readerRegistration) { decisionRefused = true; return { result: { type: "error", value: "Verification reader registration unavailable" } } satisfies ToolRegistry.Settlement }
+            const result = yield* settle().pipe(Effect.provideService(VerificationD1.ReaderCurrent, {
+              decisionAttemptID: attempt.id, sessionID: session.id, callID: call.id, messageID, registration: readerRegistration,
+            }), Effect.onExit((exit) => Effect.sync(() => { if (exit._tag === "Failure") decisionRefused = true })))
+            // The final auth/representation check precedes the only public publisher. Never return original
+            // bytes, preview paths or even leaf error detail after this boundary has refused.
+            const structured = result.output && safeData(result.output.structured)
+            const approved = !decisionRefused && result.result.type === "text" && !result.outputPaths?.length && !!structured &&
+              result.result.value === JSON.stringify(structured) && (yield* input.decision!.current)
+            if (!approved || decisionRefused) {
+              decisionRefused = true
+              return { result: { type: "error", value: "Verification evidence unavailable after settlement; manual review required" } } satisfies ToolRegistry.Settlement
+            }
+            return result
           })
+          if (!port?.reserved?.(attempt.id)) return settle()
+          return Effect.gen(function* () {
+            calls++
+            const refused: ToolRegistry.Settlement = { result: { type: "error", value: "Reserved verification D1 refused; manual review required" } }
+            if (!prepared || !registration || !VerificationD1.canonical(registration) || !port.executeD1 || calls !== 1 || call.name !== "bash" || call.providerExecuted || !(yield* revalidate)) return refused
+            const raw = safeData(call.input)
+            if (!raw || typeof raw !== "object" || Array.isArray(raw) || Object.keys(raw).some((key) => !["command", "workdir", "background"].includes(key))) return refused
+            const facts = raw as Record<string, unknown>
+            if (facts.command !== [prepared.state.plan.test.command, ...prepared.state.plan.test.args].join(" ") ||
+              facts.workdir !== undefined && facts.workdir !== "." || facts.background !== undefined && facts.background !== false ||
+              port.verifyReservation && !(yield* port.verifyReservation(prepared, attempt.id))) return refused
+            const current = Effect.gen(function* () {
+              return calls === 1 && !(yield* SessionInput.hasPending(deps.db, session.id, "steer")) &&
+                (yield* latestInput(deps.db, session.id)) === prepared.request.inputID && (yield* revalidate)
+            }).pipe(Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(false)))
+            return yield* settle().pipe(Effect.provideService(VerificationD1.Current, {
+              sessionID: session.id, callID: call.id, messageID,
+              run: (raw, cwd) => raw.command === [prepared.state.plan.test.command, ...prepared.state.plan.test.args].join(" ") && !raw.background && raw.timeout === undefined &&
+                (raw.workdir === undefined || raw.workdir === ".") && cwd === prepared.request.worktree
+                ? port.executeD1!(prepared, { parentAttemptID: attempt.id, messageID, callID: call.id, cwd }, current) : unavailable,
+            }))
+          })
+        },
+        complete(prepared: Prepared | false | undefined) {
+          if (input.decision) return Effect.map(input.decision.current, (current) => current && !decisionRefused ? undefined : false)
+          if (!port || !registration || !prepared) return port?.reserved?.(attempt.id) ? Effect.succeed(false) : unavailable
+          return afterTest({ port, db: deps.db, events: deps.events, store: deps.store, attempt, session, seatID: agent.id, registration,
+            parentAttemptID: attempt.id, prepared, revalidate: Effect.gen(function* () { return (!port.reserved?.(attempt.id) || calls === 1) && (yield* revalidate) }) })
         },
       }
     },

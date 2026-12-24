@@ -62,7 +62,7 @@ type Mode = "disabled" | "success" | "test-failed" | "test-truncated" | "operato
   "scoped" | "fixed" | "bad-test-ref" | "bad-oracle" | "bad-pre-admission" | "bad-pre-ref" | "getter-pre" | "getter-test" | "bad-binder" |
   "divergence" | "authority-lost" | "steer" | "steer-before-claim" | "ambiguous" | "bad-evidence" |
   "receipt-binder-failed" | "evidence-revoked" | "malformed-read" | "getter-read" | "oversize-read" | "large-read" |
-  "one-block-test" | "forged-tail" | "test-preview" | "forged-registration" |
+  "one-block-test" | "forged-tail" | "test-preview" | "forged-registration" | "reserved-forged" | "reserved-held" |
   "failure-evidence-mismatch" | "partial-failure" | "failure-no-evidence-raw" | "refused-no-evidence" |
   typeof malformedSemanticModes[number]
 
@@ -174,9 +174,12 @@ function fixture(mode: Mode) {
         throw new Error("Untrusted read envelope getter must not execute")
       } }) : result
     })
+  let replay: VerificationContinuation.State | undefined
   const port: VerificationHost.Port = {
+    ...((mode === "reserved-forged" || mode === "reserved-held") ? { reserved: () => true, executeD1: () => Effect.die("Held or substituted Bash never gets D1 authority") } : {}),
     preAdmitted: (request) => Effect.gen(function* () {
       lookups++
+      if (mode === "reserved-held") return
       if (request.inputID !== inputID || request.registration !== canonicalRegistration) return
       // Read the FIXED pre-D1 privately committed record. No post-test construction of admission.
       const records = yield* db().all<{ body: string; digest: string }>(
@@ -237,7 +240,13 @@ function fixture(mode: Mode) {
         : mode === "steer" && attempts.length ? { unsteered: false }
           : mode === "authority-lost" && step === "diff" ? { authorized: false } : {})
     }),
-    persistState: (transition, digest) => Effect.gen(function* () {
+    persistState: (transition, digest, witnesses) => Effect.gen(function* () {
+      if (mode === "success" || mode === "large-read") {
+        expect(witnesses?.length).toBeGreaterThan(0)
+        if (!replay) throw new Error("Missing actual pre-admission fixture state")
+        for (const event of witnesses ?? []) replay = VerificationContinuation.reduce(replay, event).state
+        expect(replay).toEqual(transition.state)
+      }
       const ref = "fixture-state-" + ++ackNumber
       const text = JSON.stringify(transition)
       expect(hash(text)).toBe(digest)
@@ -316,7 +325,7 @@ function fixture(mode: Mode) {
         description: "Fixture bun test foreground bash command",
         input: BashTool.Input,
         output: BashOutput.Output, structured: BashOutput.StructuredOutput,
-        execute: () => Effect.succeed({
+        execute: () => mode === "reserved-forged" ? Effect.die("Reserved turn ran substituted Bash") : Effect.succeed({
           exit: mode === "test-failed" ? 1 : 0, truncated: mode === "test-truncated",
           output: mode === "test-preview" ? testText + "x".repeat(100_000) : testText,
         }),
@@ -343,7 +352,9 @@ function fixture(mode: Mode) {
     expect(canonicalRegistration).toBeDefined()
     // All fixture values are synthetic; no real Git/process/credential/provider is touched by this test.
     yield* db().run(sql`create table verification_fixture_private (ref text primary key, body text not null, digest text not null)`).pipe(Effect.orDie)
-    expect(yield* retain("fixture-pre-admission", JSON.stringify({ plan, boundary: boundary("test", 3) }))).toBe(true)
+    const admissionBoundary = boundary("test", 3)
+    replay = VerificationContinuation.admit(plan, admissionBoundary)
+    expect(yield* retain("fixture-pre-admission", JSON.stringify({ plan, boundary: admissionBoundary }))).toBe(true)
     const agents = yield* AgentV2.Service
     yield* agents.transform((draft) => draft.update(AgentV2.defaultID, (info) => {
       info.native = true; info.system = AgentPrompt.maestro; info.mode = "primary"; info.steps = mode === "fixed" ? 2 : 10
@@ -359,6 +370,26 @@ function fixture(mode: Mode) {
 }
 
 describe("default-off native read-only verification continuation", () => {
+  const held = fixture("reserved-held")
+  held.run.effect("a consumed/revoked/private held attempt stops before the provider request", () => Effect.gen(function* () {
+    yield* held.setup
+    yield* (yield* SessionRunner.Service).run({ sessionID, force: true })
+    expect(held.requests).toHaveLength(0)
+    expect(held.admissions).toBe(0)
+    expect(held.attempts).toEqual([])
+  }))
+  const reserved = fixture("reserved-forged")
+  reserved.run.effect("a reserved D1 cannot launch a same-name substituted Bash or fall back to manual continuation", () => Effect.gen(function* () {
+    yield* reserved.setup
+    const runner = yield* SessionRunner.Service
+    yield* runner.run({ sessionID, force: true })
+    expect(reserved.requests).toHaveLength(1)
+    expect(reserved.admissions).toBe(0)
+    expect(reserved.attempts).toEqual([])
+    const rows = yield* reserved.db().select().from(SessionExecutionToolTable).all().pipe(Effect.orDie)
+    expect(rows.every((row) => row.executor !== "host")).toBe(true)
+    expect(rows.find((row) => row.name === "bash")?.outcome).toBe("failed")
+  }))
   for (const mode of ["disabled", "test-failed", "test-truncated", "operator", "synthetic", "scoped", "fixed", "bad-test-ref", "bad-oracle", "bad-pre-admission", "bad-pre-ref", "getter-pre", "getter-test", "one-block-test", "forged-tail", "test-preview", "forged-registration"] as const) {
     const f = fixture(mode)
     f.run.effect("does not dispatch without a proved provider test and eligible host admission: " + mode, () =>

@@ -30,6 +30,7 @@ import { LeanOutput } from "./lean-output"
 import { LeanSummary } from "./lean-summary"
 import { ToolModelCapture } from "./model-capture"
 import { ProcessProvenance } from "../process-provenance"
+import * as VerificationD1 from "./verification-d1"
 
 export type ExecuteInput = {
   readonly sessionID: SessionSchema.ID
@@ -348,7 +349,12 @@ const registryLayer = Layer.effect(
         const entries = Object.entries(tools)
         yield* Effect.forEach(entries, ([name]) => Tools.validateOrdinaryName(name), { discard: true })
         if (!entries.length) return
-        yield* install(() => entries.map(([name, tool]) => [name, { identity: {}, tool }] as const))
+        yield* install(() => entries.map(([name, tool]) => {
+          const identity = {}
+          if (name === "bash") VerificationD1.registration(tool, identity)
+          if (name === "verification_evidence") VerificationD1.registerReader(tool, identity)
+          return [name, { identity, tool }] as const
+        }))
       }),
       registerMcp: Effect.fn("ToolRegistry.registerMcp")(function* (authority, rawToolName, make) {
         const derived = yield* identities.identify(authority, rawToolName).pipe(Effect.mapError(refusal))

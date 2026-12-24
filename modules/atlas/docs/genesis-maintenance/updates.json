@@ -842,7 +842,6 @@
       "packages/core/src/session/history.ts": "100644:0dbc9deea9d6249d554a1d54ecfb4e91c10c332b",
       "packages/core/src/session/meeting-consolidation.ts": "100644:ba0cdb4818aa8a386a5ec59a4ccbd94fdbaf17ff",
       "packages/core/src/session/runner/title.ts": "100644:4598464e3550cd71438d54edb136ddc5bbae4bec",
-      "packages/core/src/tool/registry.ts": "100644:4b2a45579df2c04a1f7b5a3b00f0b0ae665f7be7",
       "packages/core/src/tool/skill.ts": "100644:bc7ee011f49e261268d552682843ab2d517d520e",
       "packages/core/src/tool/tool.ts": "100644:53becc69f1c60202dd736267ea2cc7e41c72051b"
     },
@@ -909,13 +908,10 @@
     "sources": {
       "packages/core/src/session/README.md": "100644:7ccb9a6205b99856aec319b7c3d5cdbc38f937fe",
       "packages/core/src/session/runner/context-plan.ts": "100644:dde06f23ccc21edfb77b2ae11cee2dfcb020da24",
-      "packages/core/src/session/runner/llm.ts": "100644:5fd1de8333532ecc48e1c68461717ddb03a01555",
       "packages/core/src/session/runner/verification-continuation-ingress.ts": "100644:c3edc76bb95e61a18fbb569571dab6054f6e6df2",
       "packages/core/src/session/runner/verification-continuation.ts": "100644:e3eeb4510dfe208cba661d259d8f188ff5bd5751",
-      "packages/core/src/session/runner/verification-host.ts": "100644:cc0c9338c37b7e297f1693a2d947fb02b16be56d",
       "packages/core/src/session/runner/verification-read-port.ts": "100644:37e560bda085cad98165809b3bd1e4efb00722ca",
-      "packages/core/src/tool/bash-output.ts": "100644:d0b0d9220b7c9f3508950cbaa271ec7a33c1216a",
-      "packages/core/src/tool/bash.ts": "100644:83b3d6fb84cf1bc9c8bb393acc27369343778053"
+      "packages/core/src/tool/bash-output.ts": "100644:d0b0d9220b7c9f3508950cbaa271ec7a33c1216a"
     },
     "note": "A default-disabled native verification continuation binds a private host-issued plan before a genuine single foreground bash test, shares the existing Bash structured/two-block lowering, requires canonical complete capture, nonzero verified test oracle and exact one-action debit, and permits only fixed status/diff reads under independent custody and authority. Guarded metadata ingress is bounded to 512 paths (4096 characters each); opaque process channels have their own byte caps, never enter model prompts or the state binder. Pure reducer emits new intent only once; accepted receipt/evidence proof binds original boundary, changed observations revalidate and cannot resurrect readiness. Private state readback precedes atomic claim, pending steer is checked, host identities and qualified failed evidence are distinct from provider receipts; uncertainty holds the attempt. Trusted pre/post per-path old/new blob IDs/modes corroborate read output incl unstaged zero; unsupported/foreign/opaque withheld; safe diagnostic bytes only with independent scope, inspection, verified readback and hash/count validated transiently. The ready candidate stops automatic continuation; absent production owner admission/custody/reader and authenticated rehydration prohibits D2 or refs in a model prompt. No repository writes or live savings claim. Existing advisory context plan/measure is moved unchanged; scopes, Relay and external hosts unchanged. See session execution, security, admission, state, tools, Maestro, Relay, integrations and host boundaries. Step-specific semantic receipt/proof metadata now rejects status diff fields, malformed OIDs/hash/ref, foreign paths or witness/binding mismatch before persistence. Invalid receipts are audited only by redacted rejection digest/reason; the host settles only accepted typed read-receipts. Opaque binder refs share strict token grammar; canonical Bash output alone does not attest noninteractive execution, which future trusted admission must prove."
   },
@@ -927,10 +923,73 @@
     ],
     "sources": {
       "packages/core/test/session-verification-continuation.test.ts": "100644:f3c507c216b82ddce28475c2d3d460cc4b7be3d0",
-      "packages/core/test/verification-host-runner.test.ts": "100644:c2ede6fce928795ea60394a61452c58eb7f065b1",
       "packages/core/test/verification-read-port-git.test.ts": "100644:c28b50bbf558024a4f3ea36b6bb51fe8fc54d087",
       "packages/core/test/verification-read-port.test.ts": "100644:c0d250116a07f27078c79d55fa134e62dfd127e3"
     },
     "note": "Deterministic fixtures cover exact D1 and read budget, receipt boundary replay and revocation, strict DTO/path limits, real canonical two-block producer lowering in the runner fixture and rejected fake/preview outputs, bound raw/diagnostic hashes including >32 KiB, private metadata only, actual contained Git staged/unstaged status/diff with independent old/new blob/mode proof and unchanged repo/index/worktree, mismatch/unsupported/no-scope/partial/foreign cases, no automatic D2 and unchanged default/manual paths, steer/ambiguous claim recovery. They qualify these paths only, not a live model, enabled production workspace authority, authenticated private state rehydration or cost savings. Additional adversarial regression injects arbitrary values in known metadata fields, malformed/foreign fingerprints and paths, bad proof refs/hashes and invalid binder tokens; these hold before persistence/next read without raw fields. Valid same-scope drift remains a known receipt and held; disjoint intent refuses before digest or dispatch."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.subslice03.support",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/schema.json": "100644:a1059c8d7c4fdc37d4edeb43ad5eda0fb77b0ff6",
+      "packages/core/src/database/migration.gen.ts": "100644:310d7ac17c48ccab8fc3f273937384af26037a7f",
+      "packages/core/src/database/migration/20261224000000_verification_private_transition.ts": "100644:947ffa29821543197eae96f93218953095a3cb62",
+      "packages/core/src/database/schema.gen.ts": "100644:bf704c669f4b4a635e5dabe1ce131da209f17551",
+      "packages/core/src/session/runner/llm.ts": "100644:7afa9aeae2e2937b3bdef6657402119f48158392",
+      "packages/core/src/session/runner/verification-custody-image.ts": "100644:e25fefb5dcbc44b8cc013a12323c46d5cdbe4eac",
+      "packages/core/src/session/runner/verification-custody-launcher.ts": "100644:edcd1281dd28ed89e9ff23d3b256b7b65961ef53",
+      "packages/core/src/session/runner/verification-custody-runtime.ts": "100644:dfc952da3d7512a3e581ef3ff6af797ee6986c38",
+      "packages/core/src/session/runner/verification-evidence-artifact.ts": "100644:e06dfaf028dfedc4f4ec8cfe8536cbb3b288c3f8",
+      "packages/core/src/session/runner/verification-evidence-manifest.ts": "100644:d73bc05c691baa333bacca4e7b8b65d94ed17808",
+      "packages/core/src/session/runner/verification-evidence-reader.ts": "100644:e2c34510b44195d8f33170b12d9726af2bbbcbf6",
+      "packages/core/src/session/runner/verification-host.ts": "100644:d2966409a077023a4e31ae4e44f78247cd5a5549",
+      "packages/core/src/session/runner/verification-p1b-compose.ts": "100644:34a8e77acfcb07560960d87f56a91ff0cf4c324b",
+      "packages/core/src/session/runner/verification-p1b-contract.ts": "100644:b44265a49a2f4c32921fb775818220dfc127ace7",
+      "packages/core/src/session/runner/verification-p1b-decision-reader.ts": "100644:7e308a1c9c95f1ffc6775eb7724734c4ddda4f48",
+      "packages/core/src/session/runner/verification-private-codec.ts": "100644:7f80f215b0f57bafee3f250ce9f8038199513d25",
+      "packages/core/src/session/runner/verification-private-store.ts": "100644:6af941466d844845f5e889b2c2c6f1123a5fcbe0",
+      "packages/core/src/session/runner/verification-private-transition.sql.ts": "100644:dda2e10a8ef991163218f8258c197f19a32600da",
+      "packages/core/src/tool/bash.ts": "100644:7a19204de64b18346d3a09910da6776d2e8c98eb",
+      "packages/core/src/tool/registry.ts": "100644:3a7d43723e58b5b2e32a039d9c20adb7f11e517f",
+      "packages/core/src/tool/verification-d1.ts": "100644:58e4b9f5cfa94484c5d9d5aad8901cdfc37213c0"
+    },
+    "note": "P1b optional narrow linux-sealed-json/v1 custody uses complete owner-supplied regular-file images, independently computed Git identity, sealed readonly candidate, actual fixed trusted JSON-data D1 driver, bounded private process/namespace/denial proof (no arbitrary candidate code). Optional authenticated private journal binds exact reducer witnesses and protected host-supplied key and monotonic witness; admission/reserve/cancel/publication/owner revocation and expiry are separate; no live effect resumes on reopen. Canonical native registration and actual attempt are checked before any model/provider-backed auxiliary operation; only independently witnessed absence permits ordinary fallback; restricted D1/D2 must fit or hold. Status and diff are independently actual host receipts; known joined failure can be published while closing execution authority, unknown/revoked holds. Separate explicit same-original-input owner decision port admits only the actual on-demand bounded reader and checks all retained originals, exact invocation and current scope; failed/trimmed/foreign/unavailable page halts. Reader retains and retrieves exact bytes with private bounded descriptor and content hash proof; diagnostic authorization independently scoped. No installed production trust, runtime, reader/admission, automatic D2 wake, P2 write, Relay or external-host authority, or model/billing claim. Existing historical context/budget and fixed surfaces not promoted. See maintained direct indexed bodies. R3 adds terminal absent-input promotion witness at same protected admission anchor, exact pending/prior input transactional compare, historical exact claim settlement predicate independent of shorter execution deadline, classification before any mutating compaction and suppresses afterStep/title/overflow on restricted paths, redacts unqualified final page before transcript. Clean joined nonzero Git exit may yield failed-only receipt only with true control frame and scope proof; contaminated/signal remains unknown. R4 classifies reservation in real preparing or dispatching attempt with exact original phase and fresh post-authorization absence checks; actual execution requires dispatching. Ordinary default-off/definite-absence transform remains before dispatch, preserving legacy interrupted-before-dispatch recovery. Direct exact unmonitored recovery source (not a watched-source disposition): packages/core/src/session/recovery.ts 100644:10092cf932390d4c804965e1abb323cd5c4dc800. Canonical typecheck follow-up keeps unknown non-interrupt decision-check failures redacted/held, propagates interruption, and makes exact fixture assertions type-safe without widening evidence or changing successful behavior."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/session-runner-harness.ts": "100644:48c0e9aab782a02cf5b3938979eee93439570c7b",
+      "packages/core/test/verification-custody-image.test.ts": "100644:1df752f1621aae11d0ae38a79e9fc352d46b4912",
+      "packages/core/test/verification-custody-linux.test.ts": "100644:828eb1268696ceac50ba4b96c0ab0e046f05376a",
+      "packages/core/test/verification-evidence-reader.test.ts": "100644:3da9282c85c17b661f5122ae70bc2c47ba41f8dc",
+      "packages/core/test/verification-host-runner.test.ts": "100644:c09d3bba63ab81d302c4ac9fda8b3a6c5d2f1c50",
+      "packages/core/test/verification-p1b-compose.test.ts": "100644:4692375df4412b6895ff0ef7478c9634366214ee",
+      "packages/core/test/verification-p1b-cost.ts": "100644:3fc23d0296757eaa14fcad4e7441191df9fe8cb0",
+      "packages/core/test/verification-p1b-gates.test.ts": "100644:cac600926dbfe629c9e4d39543c644c2d80f35a3",
+      "packages/core/test/verification-p1b-integration-linux.test.ts": "100644:19d9f55ee2d7288b5bc11daad1d28ad027f6645f",
+      "packages/core/test/verification-p1b-paired.test.ts": "100644:0f974a09f948b275765005b47e2219cd5a0e3287",
+      "packages/core/test/verification-private-store.test.ts": "100644:3852184b72ece07cafc010da6d8e8dda921627be"
+    },
+    "note": "Deterministic tests exercise exact immutable Linux custody with real strict Omni, fixed independently computed JSON oracle, source non-alias and active revoke, per-path raw Git old/new corroboration plus full patch byte equality even with zero-stat raw OIDs, actual retained raw bytes unchanged; protected SQLite journal with fixture key/monotonic witness, rollback/reopen/cancel/absence/expiry and publication; full owner-bound retained-byte reader, denied diagnostic and peer/expiry/corruption/byte paging; strict native attempt classification before provider/auxiliary effects, actual same-original-input manual decision, explicit on-demand reader and sticky failure; native composed fixture and separate synthetic manual/serial/batched calibration report fixed evidence verdict, exact reconstructed bytes and selected normalized request/response byte costs, not real provider tokens/billing. Test fixtures do not install production authorization or prove general code testing. The exact CI receipt and independent review are separate qualification artifacts. R3 regression covers supersede-only absent witness, concurrent admission/steer, exact pending claim settlement after execution deadline, final page revocation/projection redaction, actual mutating strategy suppression, clean nonzero failure guard unit-only and native integration diagnostic. R4 covers actual preparing reservation without execution until dispatch, final asynchronous absence authority callback mutations, ordinary transform defect recovery order, and the real managed artifact FS graph for redaction negatives. Canonical typecheck follow-up keeps unknown non-interrupt decision-check failures redacted/held, propagates interruption, and makes exact fixture assertions type-safe without widening evidence or changing successful behavior."
   }
 ]
