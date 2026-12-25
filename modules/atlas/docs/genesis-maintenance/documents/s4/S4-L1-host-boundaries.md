@@ -112,7 +112,7 @@ O origin proof verifica ainda o marcador opaco e a mesma identidade do bundle Bo
 
 ### Atribuição direta fora do watch histórico
 
-- `apps/cli/test/fixture/rivet-atlas-native-behavior.ts`: `100644:72163eb78b501855cf789d73f94147a381559269`
+- `apps/cli/test/fixture/rivet-atlas-native-behavior.ts`: `100644:9dbd3f3e782a1351c530c8df5c2e009b3e50874d`
 - `apps/cli/test/rivet-atlas-native-behavior.test.ts`: `100644:7e8deb643c4725df765b422148354c18e1e56479`
 - `docs/guides/atlas.md`: `100644:117919f43b19c887d3dcef6b071e76585c8995aa`
 - `docs/guides/context.md`: `100644:785181fc1c31090d82918873b216fefbf3b0d304`
