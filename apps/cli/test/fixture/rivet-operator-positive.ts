@@ -109,7 +109,7 @@ const { LayerNodePlatform } = await import("@orchestra/core/effect/app-node-plat
 const { Effect, Layer, Option, Stream, Schema } = await import("effect")
 const { HttpRouter, HttpServer } = await import("effect/unstable/http")
 const { HttpApi, HttpApiBuilder } = await import("effect/unstable/httpapi")
-const { LLMClient, LLMEvent } = await import("../../../../packages/llm/src")
+const { GenerationOptions, LLMClient, LLMEvent } = await import("../../../../packages/llm/src")
 const { AtlasGroup } = await import("../../../../packages/protocol/src/groups/atlas")
 const { BoardGroup } = await import("../../../../packages/protocol/src/groups/board")
 const { Authorization } = await import("../../../../packages/protocol/src/middleware/authorization")
@@ -316,7 +316,10 @@ const catalogNode = makeLocationNode({ name: "test/rivet-operator-positive-catal
           value.limit = limits
           value.capabilities = { tools: true, input: ["text"], output: ["text"] }
           if (ref.id === destinationModel.id) {
-            value.variants = [{ id: destinationVariant, headers: {}, body: {}, generation: { temperature: destinationTemperature } }]
+            // The mutable catalog draft's array types differ from the immutable canonical schema class.
+            const variants = [{ id: destinationVariant, headers: {}, body: {},
+              generation: GenerationOptions.make({ temperature: destinationTemperature }) }] satisfies import("@orchestra/core/model").Info["variants"]
+            Object.assign(value, { variants })
             value.request.variant = destinationVariant
           }
         })
@@ -630,7 +633,10 @@ const report = await Effect.runPromise(Effect.gen(function* () {
         const available = yield* catalog.model.available()
         must(available.some((model) => model.id === sourceModel.id && model.providerID === provider && model.limit.context === 40_000) &&
           available.some((model) => model.id === destinationModel.id && model.providerID === provider &&
-            model.request.variant === destinationVariant && model.limit.context === 180_000), "actual supported catalog fixture not available")
+            model.request.variant === destinationVariant && model.limit.context === 180_000 &&
+            model.variants.some((variant) => variant.id === destinationVariant &&
+              variant.generation instanceof GenerationOptions && variant.generation.temperature === destinationTemperature)),
+          "actual supported catalog fixture not available")
       }).pipe(Effect.provide(locations.get(ref)))
       const prepared = yield* request("/api/atlas/workspace/prepare", prepareInput)
       must(object(prepared.data) && prepared.data.state === "prepared" && object(prepared.data.preview),
