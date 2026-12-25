@@ -11,6 +11,8 @@ import { Global } from "@orchestra/core/global"
 import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
 import { SessionRunnerModel } from "@orchestra/core/session/runner"
 import { Catalog } from "@orchestra/core/catalog"
+import { Config } from "@orchestra/core/config"
+import { SessionCompaction } from "@orchestra/core/session"
 import { Integration } from "@orchestra/core/integration"
 import { Location } from "@orchestra/core/location"
 import { Npm } from "@orchestra/core/npm"
@@ -72,6 +74,12 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
         return yield* call(AtlasHost.open({
           atlas: Atlas.open(dependencies, root, location.project.id),
           agents: yield* AgentV2.Service, sessions,
+          originBudget: (ref) => Effect.gen(function* () {
+            const catalog = yield* Catalog.Service
+            const config = yield* Config.Service
+            const model = (yield* catalog.model.available()).find((item) => item.providerID === ref.providerID && item.id === ref.id)
+            return model ? yield* AtlasHost.originModelBudget(model, ref, SessionCompaction.settings(yield* config.entries()).buffer) : undefined
+          }).pipe(Effect.provide(locations.get({ directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) }))),
           origin: {
             current: (grant) => RivetAtlas.originCurrent(database.db, grant),
             checkpoint: (grant, message, call) => RivetAtlas.checkpointCurrent(database.db, grant, message, call),

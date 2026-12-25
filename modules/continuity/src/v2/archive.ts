@@ -18,6 +18,10 @@ import { ContinuityMaskingV2 } from "./masking"
 // bounded, independently proven subset into an exclusive private record scratch; no ordinary lookup reads Atlas.
 
 export const PAYLOAD_LIMIT = 32 * 1024
+export const MAX_FRAGMENT_BYTES = 128 * 1024
+export const MAX_SERIES_CHUNKS = 64
+export const MAX_SERIES_BYTES = 2 * 1024 * 1024
+const MAX_INDEX_BYTES = 4 * 1024 * 1024
 // An absolute end assertion: JavaScript's `$` also accepts a final newline.
 export const HASH = /^[0-9a-f]{64}(?![\s\S])/
 const SOURCE = /^msg[A-Za-z0-9_-]+(?![\s\S])/
@@ -31,8 +35,8 @@ const positive = Schema.Int.check(Schema.isGreaterThan(0), Schema.isLessThanOrEq
 const Reference = Schema.Struct({
   id: Schema.String.check(Schema.isPattern(HASH)),
   title: Schema.NonEmptyString,
-  first: Schema.String.check(Schema.isPattern(SOURCE)),
-  last: Schema.String.check(Schema.isPattern(SOURCE)),
+  first: Schema.String.check(Schema.isPattern(SOURCE), Schema.isMaxLength(256)),
+  last: Schema.String.check(Schema.isPattern(SOURCE), Schema.isMaxLength(256)),
   bytes: positive,
 })
 export type Reference = typeof Reference.Type
@@ -94,9 +98,13 @@ export function chunks(sessionID: string, source: string, role: "user" | "assist
   })
 }
 
-/** Publishes chunks under the Session's archive and indexes them; an existing chunk is verified, never rewritten. */
-export const publish = Effect.fn("ContinuityArchive.publish")(function* (sessionID: string, values: readonly Chunk[]) {
-  if (!SESSION.test(sessionID) || values.some((value) => !SOURCE.test(value.first)))
+/** Publish complete groups under the existing manifest format. A repeated
+ * suffix already indexed by another call may not establish a contiguous
+ * series; refuse its mask instead of guessing sibling ownership. */
+export const publish = Effect.fn("ContinuityArchive.publish")(function* (
+  sessionID: string, values: readonly Chunk[], groups: readonly (readonly Chunk[])[] = [],
+) {
+  if (!SESSION.test(sessionID) || values.some((value) => !validChunk(value)))
     return yield* new ArchiveError({ reason: "archive-invalid-identity" })
   const dir = directory(sessionID)
   return yield* locks.withLock(dir)(
@@ -104,21 +112,66 @@ export const publish = Effect.fn("ContinuityArchive.publish")(function* (session
       yield* attempt(() => fs.mkdir(dir, { recursive: true, mode: 0o700 }))
       const retained = yield* index(sessionID)
       const refs = new Map(retained.map((ref) => [ref.id, ref]))
+      const incoming = new Map<string, Chunk>()
       for (const value of values) {
         const existing = refs.get(value.id)
-        if (existing) yield* load(sessionID, existing)
-        if (!existing) yield* atomic(dir, `${value.id}.md`, value.markdown)
+        if (existing && !sameReference(existing, value))
+          return yield* new ArchiveError({ reason: "archive-reference-conflict" })
+        incoming.set(value.id, value)
         refs.set(value.id, { id: value.id, title: value.title, first: value.first, last: value.last, bytes: value.bytes })
       }
-      if (refs.size === retained.length) return
-      yield* atomic(
-        dir,
-        "index.json",
-        JSON.stringify({ version: 1, sessionID, references: [...refs.values()] }, null, 2) + "\n",
-      )
+      const result = [...refs.values()]
+      if (groups.some((group) => !seriesReferences(result, group)))
+        return yield* new ArchiveError({ reason: "archive-series-ambiguous" })
+      const manifest = JSON.stringify({ version: 1, sessionID, references: result }, null, 2) + "\n"
+      if (Buffer.byteLength(manifest) > MAX_INDEX_BYTES)
+        return yield* new ArchiveError({ reason: "archive-index-limit" })
+      const before = new Set(retained.map((ref) => ref.id))
+      for (const value of incoming.values()) {
+        if (before.has(value.id)) yield* load(sessionID, value)
+        else yield* atomic(dir, `${value.id}.md`, value.markdown)
+      }
+      if (refs.size !== retained.length) yield* atomic(dir, "index.json", manifest)
     }),
   )
 })
+
+function sameReference(a: Reference, b: Reference) {
+  return a.id === b.id && a.title === b.title && a.first === b.first && a.last === b.last && a.bytes === b.bytes
+}
+
+function validChunk(value: Chunk) {
+  return HASH.test(value.id) && SOURCE.test(value.first) && SOURCE.test(value.last) &&
+    value.first.length <= 256 && value.last.length <= 256 &&
+    value.bytes > 0 && value.bytes <= MAX_FRAGMENT_BYTES &&
+    Buffer.byteLength(value.markdown) === value.bytes && hash(value.markdown) === value.id &&
+    scrubText(value.markdown) === value.markdown
+}
+
+export function continuation(ref: Reference) {
+  const match = /^(assistant|user) message (msg[A-Za-z0-9_-]+) \(continuation ([1-9][0-9]*)\/([1-9][0-9]*)\)$/.exec(ref.title)
+  const piece = Number(match?.[3]), total = Number(match?.[4])
+  if (!match || match[2] !== ref.first || ref.first !== ref.last ||
+      !Number.isSafeInteger(piece) || !Number.isSafeInteger(total) || piece > total) return
+  return { role: match[1], piece, total }
+}
+
+/** Existing reference order is only accepted when independently derived
+ * expected chunks match exactly one contiguous, bounded sequence. */
+export function seriesReferences(refs: readonly Reference[], expected: readonly Chunk[]) {
+  if (!expected.length || expected.length > MAX_SERIES_CHUNKS ||
+      expected.reduce((sum, chunk) => sum + chunk.bytes, 0) > MAX_SERIES_BYTES ||
+      new Set(expected.map((chunk) => chunk.id)).size !== expected.length) return
+  const start = refs.findIndex((ref) => ref.id === expected[0]?.id)
+  if (start < 0) return
+  const selected = refs.slice(start, start + expected.length)
+  if (selected.length !== expected.length || selected.some((ref, i) => {
+    const position = continuation(ref)
+    return !sameReference(ref, expected[i]!) || ref.first !== expected[0]!.first ||
+      !position || position.piece !== i + 1 || position.total !== expected.length
+  })) return
+  return selected
+}
 
 /** The Session's indexed references; none when nothing was archived. */
 export const list = Effect.fn("ContinuityArchive.list")(function* (sessionID: string) {
@@ -131,6 +184,9 @@ export const read = Effect.fn("ContinuityArchive.read")(function* (sessionID: st
   const ref = (yield* index(sessionID)).find((item) => item.id === id)
   return ref ? yield* load(sessionID, ref) : undefined
 })
+
+/** Callers must select this descriptor from that Session's already loaded index. */
+export const readIndexed = (sessionID: string, ref: Reference) => load(sessionID, ref)
 
 const skipped = { status: "skipped" } as const
 const invalidExport = () => new ArchiveError({ reason: "archive-export-preflight-unavailable" })
@@ -314,7 +370,9 @@ export const writeMasks = Effect.fn("ContinuityArchive.writeMasks")(function* (
     Effect.gen(function* () {
       yield* attempt(() => fs.mkdir(dir, { recursive: true, mode: 0o700 }))
       const entry = (yield* memory(sessionID))?.entry ?? null
-      yield* atomic(dir, "memory.json", JSON.stringify({ version: 1, sessionID, entry, masks }))
+      const body = JSON.stringify({ version: 1, sessionID, entry, masks })
+      if (Buffer.byteLength(body) > MAX_INDEX_BYTES) return yield* new ArchiveError({ reason: "archive-memory-limit" })
+      yield* atomic(dir, "memory.json", body)
     }),
   )
 })
@@ -344,35 +402,66 @@ function render(sessionID: string, source: string, role: string, piece: number, 
 }
 
 const index = Effect.fnUntraced(function* (sessionID: string) {
-  const text = yield* readText(path.join(directory(sessionID), "index.json"))
+  const text = yield* readText(path.join(directory(sessionID), "index.json"), MAX_INDEX_BYTES)
   if (text === undefined) return [] as Reference[]
   const manifest = decodeManifest(text)
-  if (Option.isNone(manifest) || manifest.value.sessionID !== sessionID)
+  if (Option.isNone(manifest) || manifest.value.sessionID !== sessionID ||
+      new Set(manifest.value.references.map((ref) => ref.id)).size !== manifest.value.references.length ||
+      manifest.value.references.some((ref) => ref.bytes > MAX_FRAGMENT_BYTES))
     return yield* new ArchiveError({ reason: "archive-corrupt-index" })
   return [...manifest.value.references]
 })
 
 const memory = Effect.fnUntraced(function* (sessionID: string) {
-  const text = yield* readText(path.join(directory(sessionID), "memory.json"))
+  const text = yield* readText(path.join(directory(sessionID), "memory.json"), MAX_INDEX_BYTES)
   if (text === undefined) return undefined
   const stored = decodeMemory(text)
-  if (Option.isNone(stored) || stored.value.sessionID !== sessionID)
+  if (Option.isNone(stored) || stored.value.sessionID !== sessionID ||
+      new Set(stored.value.masks.map(([call]) => call)).size !== stored.value.masks.length)
     return yield* new ArchiveError({ reason: "archive-corrupt-memory" })
   return stored.value
 })
 
 const load = Effect.fnUntraced(function* (sessionID: string, ref: Reference) {
-  const markdown = yield* readText(path.join(directory(sessionID), `${ref.id}.md`))
+  if (!SESSION.test(sessionID) || !HASH.test(ref.id) || ref.bytes <= 0 || ref.bytes > MAX_FRAGMENT_BYTES)
+    return yield* new ArchiveError({ reason: "archive-invalid-identity" })
+  const markdown = yield* readText(path.join(directory(sessionID), `${ref.id}.md`), ref.bytes)
   if (markdown === undefined) return yield* new ArchiveError({ reason: "archive-unavailable" })
-  if (hash(markdown) !== ref.id || Buffer.byteLength(markdown) !== ref.bytes)
+  if (hash(markdown) !== ref.id || Buffer.byteLength(markdown) !== ref.bytes || scrubText(markdown) !== markdown)
     return yield* new ArchiveError({ reason: "archive-corrupt-hash" })
   return { ...ref, markdown } satisfies Chunk
 })
 
-const readText = (file: string) =>
-  attempt(() => fs.readFile(file, "utf8")).pipe(
-    Effect.catch((error) => (error.reason === "archive-missing" ? Effect.succeed(undefined) : Effect.fail(error))),
-  )
+/** Ordinary local reading remains portable, but never follows an archive
+ * link or allocates from an unchecked file size. The private export retains
+ * its stricter owner-only, complete-directory proof separately. */
+const readText = (file: string, cap: number) =>
+  attempt(async () => {
+    const parent = path.dirname(file)
+    const dirs = [parent, path.dirname(parent)]
+    const parents = await Promise.all(dirs.map((dir) => fs.lstat(dir)))
+    if (parents.some((stat) => !stat.isDirectory() || stat.isSymbolicLink())) throw new Error("unsafe archive directory")
+    const before = await fs.lstat(file)
+    if (!before.isFile() || before.isSymbolicLink() || before.size > cap) throw new Error("unsafe archive file")
+    const handle = await fs.open(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+    try {
+      if (!sameFile(before, await handle.stat())) throw new Error("archive changed")
+      const buffer = Buffer.alloc(before.size + 1)
+      let length = 0
+      while (length < buffer.length) {
+        const part = await handle.read(buffer, length, buffer.length - length, length)
+        if (!part.bytesRead) break
+        length += part.bytesRead
+      }
+      if (length !== before.size || !sameFile(before, await handle.stat()) || !sameFile(before, await fs.lstat(file)))
+        throw new Error("archive changed")
+      const after = await Promise.all(dirs.map((dir) => fs.lstat(dir)))
+      if (after.some((stat, index) => !stat.isDirectory() || stat.isSymbolicLink() ||
+        stat.dev !== parents[index]!.dev || stat.ino !== parents[index]!.ino))
+        throw new Error("unsafe archive directory")
+      return new TextDecoder("utf8", { fatal: true, ignoreBOM: true }).decode(buffer.subarray(0, length))
+    } finally { await handle.close() }
+  }).pipe(Effect.catch((error) => error.reason === "archive-missing" ? Effect.succeed(undefined) : Effect.fail(error)))
 
 // Write a private temporary file, flush it, then rename it over the target: readers see the old or the new file.
 const atomic = (dir: string, name: string, content: string) => {

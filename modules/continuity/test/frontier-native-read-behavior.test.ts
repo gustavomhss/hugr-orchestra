@@ -201,7 +201,8 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
         const actual = matched?.assistantMessageID === original.assistantMessageID && isDeepStrictEqual(matched.input, original.input)
           ? textOf(matched.value) : undefined
         if (actual === original.text) { visibleReads++; continue }
-        const reference = actual && /^\[masked tool result: read .*full output: context_recall \{"reference":"([a-f0-9]{64})"\}\]$/.exec(actual)?.[1]
+        const stub = actual && /^\[masked tool result: read .*scrubbed archive: context_recall \{"reference":"([a-f0-9]{64})"\}; stored: context_recall \{"message_id":"([^"]+)","part_id":"([^"]+)"\}\]$/.exec(actual)
+        const reference = stub && stub[2] === original.assistantMessageID && stub[3] === original.callID ? stub[1] : undefined
         if (!reference) continue
         const prior = masks.get(original.callID)
         if (prior && prior !== reference) return yield* Effect.die("CCP mask reference changed")

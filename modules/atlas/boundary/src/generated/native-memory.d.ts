@@ -550,5 +550,10 @@ export type ProjectRuleDecision = {
  *  receipt then publishes both review and Memory, with no second append. Discard publishes no Memory record.
  *  Same-intent receipt retries precede scanner/cap; legacy decisions retain their historical closed semantics. */
 export declare function decideProjectRule(input: AtlasBinding, decision: ProjectRuleDecision, at: string): DecisionVerdict;
+/** Resolve one exact native task checkpoint, after a verified direct emit receipt.
+ * No other member/task, legacy log or proposal receipt is read. Every row in
+ * this selected shard must be a complete valid direct-task event. Idempotent
+ * repeated identical records are allowed; conflicting content is not. */
+export declare function readNativeTaskFold(root: string, owner: string, taskId: string, ref: RecordRef): FoldVerdict;
 
 export {};

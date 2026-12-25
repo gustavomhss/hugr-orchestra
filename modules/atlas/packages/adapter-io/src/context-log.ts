@@ -3,13 +3,14 @@
 // name the originating seat AND session; the host proves retrieval authority.
 
 import { createHash, randomUUID } from "node:crypto"
-import { closeSync, constants, fstatSync, fsyncSync, linkSync, lstatSync, mkdirSync, openSync,
-  readSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
-import { dirname, isAbsolute, relative, resolve, sep } from "node:path"
+import { closeSync, constants, fsyncSync, linkSync, mkdirSync, openSync,
+  renameSync, unlinkSync, writeFileSync } from "node:fs"
+import { dirname, relative, resolve, sep } from "node:path"
 import { eventId, id } from "@atlas/kernel"
 import type { Event } from "@atlas/kernel"
 import { scrub } from "@atlas/persist"
 import { blobPath, contextLogPath } from "./layout.js"
+import { pathStat, readBounded } from "./bounded-read.js"
 
 const MAX_REFERENCES = 64
 const MAX_BYTES = 2 * 1024 * 1024
@@ -23,7 +24,6 @@ const text = (value: unknown): value is string =>
   Buffer.byteLength(value, "utf8") <= 4096 && Buffer.from(value, "utf8").toString("utf8") === value
 const count = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value > 0
 const sha256 = (value: string): string => createHash("sha256").update(value, "utf8").digest("hex")
-const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
 
 export interface ContextReference {
   readonly id: string
@@ -46,6 +46,16 @@ export interface ContextFileProof {
   readonly bytes: number
   readonly gitSHA1: string
   readonly gitSHA256: string
+}
+export interface ContextChunk {
+  readonly session: string
+  readonly reference: ContextReference
+  readonly markdown: string
+}
+export interface ContextSelection {
+  readonly archive: ContextRead
+  readonly chunks: readonly ContextChunk[]
+  readonly files: readonly ContextFileProof[]
 }
 export interface ContextRead {
   readonly seat?: string
@@ -86,51 +96,6 @@ function validEvent(value: unknown): value is ContextEvent {
   if (o.kind === "mask-add") return keys(o, ["kind", "call", "reference", "at"]) &&
     identity(o.call) && typeof o.reference === "string" && HASH.test(o.reference)
   return o.kind === "mask-remove" && keys(o, ["kind", "call", "at"]) && identity(o.call)
-}
-
-/** Bound all file reads, refuse any symlink component and verify a pinned
- * regular fd/readback. Only a genuinely absent component means missing. */
-function pathStat(root: string, target: string, file: boolean) {
-  const base = resolve(root), path = resolve(target)
-  if (realpathSync(base) !== base || !lstatSync(base).isDirectory()) throw new Error("unsafe context root")
-  const child = relative(base, path)
-  if (!child || isAbsolute(child) || child === ".." || child.startsWith(".." + sep)) throw new Error("unsafe context path")
-  let current = base
-  const parts = child.split(sep)
-  for (const [offset, part] of parts.entries()) {
-    current = resolve(current, part)
-    let stat
-    try { stat = lstatSync(current) } catch (error) {
-      if ((error as { code?: unknown }).code === "ENOENT") return undefined
-      throw error
-    }
-    const last = offset === parts.length - 1
-    if (stat.isSymbolicLink() || (last && file ? !stat.isFile() : !stat.isDirectory()))
-      throw new Error("unsafe context path")
-    if (last) return stat
-  }
-  return undefined
-}
-function readBounded(root: string, path: string, maximum: number): string | undefined {
-  const before = pathStat(root, path, true)
-  if (!before) return undefined
-  if (before.size > maximum) throw new Error("context byte limit")
-  const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
-  try {
-    const same = (stat: NonNullable<typeof before>) => stat.isFile() && stat.ino === before.ino && stat.dev === before.dev &&
-      stat.size === before.size && stat.mtimeMs === before.mtimeMs && stat.ctimeMs === before.ctimeMs
-    if (!same(fstatSync(fd))) throw new Error("context file changed")
-    const bytes = Buffer.alloc(before.size + 1)
-    let length = 0
-    while (length < bytes.length) {
-      const size = readSync(fd, bytes, length, bytes.length - length, null)
-      if (size === 0) break
-      length += size
-    }
-    const after = pathStat(root, path, true)
-    if (length !== before.size || !after || !same(after) || !same(fstatSync(fd))) throw new Error("context file changed")
-    return decoder.decode(bytes.subarray(0, length))
-  } finally { closeSync(fd) }
 }
 
 function decodeLog(raw: string | undefined, seat: string, session: string): ContextRead {
@@ -344,16 +309,15 @@ export function readContextChunk(
   } catch { return undefined }
 }
 
-/** Exact existing context log plus selected verified reference bodies, with
- * no scan of other sessions. A content identifier is not committed custody:
- * the host independently matches these Git object proofs to the actual
- * immutable accepted Board bundle. */
-export function contextFileProofs(
-  repoPath: string, seat: string, session: string, referenceIDs: readonly string[],
-): readonly ContextFileProof[] | undefined {
-  if (process.platform === "win32" || !constants.O_NOFOLLOW || !identity(seat) || !identity(session) ||
-    referenceIDs.length > MAX_REFERENCES || new Set(referenceIDs).size !== referenceIDs.length ||
-    referenceIDs.some((ref) => !HASH.test(ref))) return
+/** Capture one verified log and one exact copy of each selected body.
+ * Derive every proof from the bytes actually returned; recheck the exact
+ * complete log at the end. The host must independently prove committed
+ * custody and reselect/revalidate at each authorization boundary. */
+export function readContextSelection(
+  repoPath: string, seat: string, session: string,
+  select: (references: readonly ContextReference[]) => readonly string[] | undefined,
+): ContextSelection | undefined {
+  if (process.platform === "win32" || !constants.O_NOFOLLOW || !identity(seat) || !identity(session)) return
   try {
     const path = contextLogPath(repoPath, seat, session)
     const raw = readBounded(repoPath, path, MAX_METADATA_BYTES)
@@ -361,7 +325,11 @@ export function contextFileProofs(
     const archive = decodeLog(raw, seat, session)
     if (archive.rejected || archive.seat !== seat) return
     const refs = new Map(archive.references.map((ref) => [ref.id, ref]))
-    const proofs = [fileProof(repoPath, path, raw)]
+    const referenceIDs = select(archive.references)
+    if (!referenceIDs || referenceIDs.length > MAX_REFERENCES || new Set(referenceIDs).size !== referenceIDs.length ||
+      referenceIDs.some((ref) => !HASH.test(ref))) return
+    const files = [fileProof(repoPath, path, raw)]
+    const chunks: ContextChunk[] = []
     let bytes = 0
     for (const refID of referenceIDs) {
       const ref = refs.get(refID)
@@ -369,9 +337,18 @@ export function contextFileProofs(
       const blob = blobPath(repoPath, ref.id)
       const markdown = readBounded(repoPath, blob, MAX_CHUNK_BYTES)
       if (!verifiedBody(ref, markdown)) return
-      proofs.push(fileProof(repoPath, blob, markdown))
+      chunks.push({ session, reference: ref, markdown })
+      files.push(fileProof(repoPath, blob, markdown))
     }
     if (readBounded(repoPath, path, MAX_METADATA_BYTES) !== raw) return
-    return proofs
+    return { archive, chunks, files }
   } catch { return undefined }
+}
+
+/** Exact existing context log plus selected verified reference bodies, with
+ * no scan of other sessions. A content identifier is not committed custody. */
+export function contextFileProofs(
+  repoPath: string, seat: string, session: string, referenceIDs: readonly string[],
+): readonly ContextFileProof[] | undefined {
+  return readContextSelection(repoPath, seat, session, () => referenceIDs)?.files
 }

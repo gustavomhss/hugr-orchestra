@@ -1,8 +1,10 @@
-import { createNativeMemory } from "@orchestra/atlas-boundary/native-memory"
+import { createNativeMemory, readNativeTaskFold } from "@orchestra/atlas-boundary/native-memory"
+import { isDeepStrictEqual } from "node:util"
 import { readAttempt } from "@orchestra/atlas-boundary/record-log"
-import { contextFileProofs, readContext, readContextChunk } from "@orchestra/atlas-boundary/context"
+import { readContextSelection, type ContextChunk } from "@orchestra/atlas-boundary/context"
 import { readDigest } from "@orchestra/atlas-boundary/surface"
 import type { AtlasHostPrepareInput, AtlasHostOrigin } from "@orchestra/schema/atlas-host"
+import type { Model } from "@orchestra/schema/model"
 import { SessionID } from "@orchestra/schema/session-id"
 import { Cause, Effect, Option, Schema } from "effect"
 import { AgentV2 } from "./agent"
@@ -13,7 +15,7 @@ import type { SessionV2 } from "./session"
 type Input = Extract<AtlasHostPrepareInput, { readonly kind: "resume" }>
 type Origin = typeof AtlasHostOrigin.Type
 export type MemoryPrepared = { readonly state: "ready"; readonly origin: Origin; readonly memoryManifestId: string;
-  readonly prompt: string; readonly revalidate?: Effect.Effect<boolean> }
+  readonly prompt: string; readonly revalidate?: Effect.Effect<boolean>; readonly originModel?: Model.Ref }
 export type Blocked = { readonly state: "blocked"; readonly reason: string; readonly details: readonly string[] }
 
 /** Explicit host-only capability. Neither a prepared preview nor model input
@@ -59,7 +61,7 @@ function currentOrigin(services: MemoryServices, binding: Pick<Binding, "root" |
   }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
 }
 
-function canonicalChunk(session: string, chunk: NonNullable<ReturnType<typeof readContextChunk>>): boolean {
+function canonicalChunk(session: string, chunk: ContextChunk): boolean {
   const ref = chunk.reference
   if (chunk.session !== session || ref.first !== ref.last || !/^msg[A-Za-z0-9_-]+(?![\s\S])/.test(ref.first)) return false
   const title = /^assistant message (msg[A-Za-z0-9_-]+) \(continuation ([1-9][0-9]*)\/([1-9][0-9]*)\)(?![\s\S])/.exec(ref.title)
@@ -105,34 +107,27 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
     return blocked("origin-grant-unavailable")
   const authority = grant ? yield* currentOrigin(services, binding, grant) : undefined
   if (grant && !authority) return blocked("origin-authority-unavailable")
-  // Project/seat binding is supplied by the host. No resolver is allowed to guess a different seat or task.
-  const opened = yield* Effect.try({ try: () => {
-    const memory = createNativeMemory({
+  if (input.mode === "current-memory") {
+    // The ordinary global Memory recall and provenance are intentionally
+    // unchanged. Explicit origin resolution never consults this global store.
+    const recall = yield* Effect.try({ try: () => createNativeMemory({
       storage: { projectID: binding.projectId, root: binding.root },
       source: { worktree: binding.root, revision: binding.revision },
       memoryOwner: input.member,
       execution: { actor: { memberId: input.member, projectId: binding.projectId, sessionId: "atlas-ui-preview" }, executionSessionID: "atlas-ui-preview" },
       unit: { kind: "task", id: input.taskId },
-    })
-    return { memory, recall: memory.recall({ kind: "task", taskId: input.taskId }) }
-  }, catch: () => "memory-store-unavailable" }).pipe(Effect.catch(() => Effect.succeed(undefined)))
-  if (!opened) return blocked("memory-store-unavailable")
-  if (opened.recall.store !== "complete") return blocked(`memory-store-${opened.recall.store}`)
-  if (input.mode === "current-memory") {
-    if (opened.recall.records.length === 0) return blocked("current-memory-empty")
+    }).recall({ kind: "task", taskId: input.taskId }),
+      catch: () => "memory-store-unavailable" }).pipe(Effect.catch(() => Effect.succeed(undefined)))
+    if (!recall) return blocked("memory-store-unavailable")
+    if (recall.store !== "complete") return blocked(`memory-store-${recall.store}`)
+    if (recall.records.length === 0) return blocked("current-memory-empty")
     const material = { projectId: binding.projectId, member: input.member, taskId: input.taskId,
-      records: opened.recall.records, refs: opened.recall.refs }
+      records: recall.records, refs: recall.refs }
     return { state: "ready" as const, memoryManifestId: readDigest(material),
       origin: { taskId: input.taskId, member: input.member, attempt: null, previousSessionId: null, eventId: null, contentHash: null, contextRefs: [] },
       prompt: `Start a new run using the explicitly selected current memory of task ${input.taskId}. This is not a replay of an historical checkpoint.\n${JSON.stringify(material, null, 2)}` }
   }
   if (!input.eventId) return blocked("checkpoint-event-required")
-  const selected = opened.recall.refs.filter((ref) => ref.eventId === input.eventId)
-  if (selected.length !== 1) return blocked(selected.length ? "checkpoint-event-ambiguous" : "checkpoint-event-unavailable")
-  const reference = selected[0]!
-  const fold = yield* Effect.try({ try: () => opened.memory.resolveFold({ kind: "task", id: input.taskId }, reference), catch: () => "fold-unavailable" })
-    .pipe(Effect.catch(() => Effect.succeed(undefined)))
-  if (!fold || !fold.ok) return blocked(fold && !fold.ok ? fold.refusal : "fold-unavailable")
   if (!grant || !authority || !services.origin) return blocked("origin-authority-unavailable")
   const port = services.origin
   // The host grant names the exact task attempt and source Session. No
@@ -167,7 +162,7 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
       part.type === "tool" && part.name === "atlas_memory_emit" && part.provider?.executed !== true &&
       part.state.status === "completed" ? [{
         receipt: Schema.decodeUnknownOption(Receipt)(part.state.structured.atlasMemory), input: part.state.input,
-        messageId: message.id, callId: part.id,
+        messageId: message.id, callId: part.id, model: message.model,
       }] : []) : [])
     .filter((candidate) => {
       if (Option.isNone(candidate.receipt)) return false
@@ -177,44 +172,51 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
         receipt.binding.memoryOwner === input.member && receipt.binding.sessionID === sessionID &&
         receipt.binding.root === authority.prior.location.directory && receipt.binding.callID === candidate.callId &&
         receipt.binding.assistantMessageID === candidate.messageId &&
-        receipt.ref.eventId === reference.eventId && receipt.ref.contentHash === reference.contentHash &&
+        receipt.ref.eventId === input.eventId &&
         typeof entry === "object" && entry !== null && "taskId" in entry && entry.taskId === input.taskId
     })
   const receipts = matchingReceipts(history.checkpoints)
   if (receipts.length !== 1) return blocked(receipts.length ? "checkpoint-origin-ambiguous" : "checkpoint-origin-not-proven")
   const checkpoint = receipts[0]!
-  if (!(yield* port.checkpoint(grant, checkpoint.messageId, checkpoint.callId))) return blocked("checkpoint-origin-not-proven")
+  const originModel = checkpoint.model
+  // The canonical checkpoint may name a wire model that differs from the
+  // prior Session's catalog alias. Without an exact proven mapping, refuse;
+  // never infer a model identity or search the catalog for a lookalike.
+  if (originModel.providerID !== authority.prior.model?.providerID || originModel.id !== authority.prior.model?.id ||
+    Option.isNone(checkpoint.receipt) ||
+    !(yield* port.checkpoint(grant, checkpoint.messageId, checkpoint.callId))) return blocked("checkpoint-origin-not-proven")
+  const reference = checkpoint.receipt.value.ref
+  // Only the proven native journal receipt selects the exact direct task
+  // shard. The current task can accumulate other valid events; the selected
+  // record and canonical receipt must still match exactly at every fence.
+  const loadFold = () => readNativeTaskFold(binding.root, grant.member, grant.taskId, reference)
+  const fold = loadFold()
+  if (!fold.ok) return blocked(fold.refusal)
+  if (!isDeepStrictEqual(fold.record.entry, checkpoint.input.entry)) return blocked("checkpoint-origin-not-proven")
   const messageIds = history.headers.map((header) => header.id)
   const historyDigest = readDigest(history.headers)
   const loadArchive = () => Effect.try({ try: () => {
-    const archive = readContext(binding.root, grant.member, grant.sessionId)
-    if (archive.rejected > 0 || archive.seat !== grant.member || archive.references.length === 0 ||
-      archive.references.length > RivetAtlas.MAX_REFERENCES) return undefined
     const boundary = messageIds.indexOf(checkpoint.messageId)
-    if (boundary < 0 || archive.references.some((ref) => messageIds.indexOf(ref.first) < 0 ||
-        messageIds.indexOf(ref.last) < messageIds.indexOf(ref.first))) return undefined
-    const references = archive.references.filter((ref) => messageIds.indexOf(ref.last) <= boundary)
-    if (!references.length || references.some((ref) => ref.bytes > RivetAtlas.MAX_CHUNK_BYTES) ||
-      references.reduce((sum, ref) => sum + ref.bytes, 0) > RivetAtlas.MAX_BYTES) return undefined
-    const chunks = references.map((ref) => {
-      const chunk = readContextChunk(binding.root, grant.member, grant.sessionId, ref.id)
-      if (!chunk || readDigest(chunk.reference) !== readDigest(ref) || !canonicalChunk(grant.sessionId, chunk) ||
-        history.headers[messageIds.indexOf(ref.first)]?.type !== "assistant") return undefined
-      return chunk
+    if (boundary < 0) return undefined
+    const selected = readContextSelection(binding.root, grant.member, grant.sessionId, (refs) => {
+      if (!refs.length || refs.length > RivetAtlas.MAX_REFERENCES ||
+        refs.some((ref) => messageIds.indexOf(ref.first) < 0 || messageIds.indexOf(ref.last) < messageIds.indexOf(ref.first)))
+        return undefined
+      const references = refs.filter((ref) => messageIds.indexOf(ref.last) <= boundary)
+      if (!references.length || references.some((ref) => ref.bytes > RivetAtlas.MAX_CHUNK_BYTES ||
+        history.headers[messageIds.indexOf(ref.first)]?.type !== "assistant") ||
+        references.reduce((sum, ref) => sum + ref.bytes, 0) > RivetAtlas.MAX_BYTES) return undefined
+      return references.map((ref) => ref.id)
     })
-    if (chunks.some((chunk) => chunk === undefined)) return undefined
-    const files = contextFileProofs(binding.root, grant.member, grant.sessionId, references.map((ref) => ref.id))
-    if (!files || files.length !== references.length + 1 ||
-      readDigest(readContext(binding.root, grant.member, grant.sessionId)) !== readDigest(archive)) return undefined
-    return { chunks: chunks.filter((chunk): chunk is NonNullable<typeof chunk> => chunk !== undefined),
-      logDigest: readDigest(archive), files }
+    if (!selected || !selected.chunks.length || selected.files.length !== selected.chunks.length + 1 ||
+      selected.chunks.some((chunk) => !canonicalChunk(grant.sessionId, chunk))) return undefined
+    return { chunks: selected.chunks, logDigest: readDigest(selected.archive), files: selected.files }
   }, catch: () => "origin-context-unavailable" }).pipe(Effect.catch(() => Effect.succeed(undefined)))
   const archived = yield* loadArchive()
   if (!archived || !(yield* port.committed(grant, archived.files))) return blocked("origin-context-unavailable")
   const checkpointDigest = readDigest({ receipt: Option.getOrUndefined(checkpoint.receipt), input: checkpoint.input,
-    messageId: checkpoint.messageId, callId: checkpoint.callId })
+    messageId: checkpoint.messageId, callId: checkpoint.callId, model: originModel })
   const attemptDigest = readDigest(attempt)
-  const foldDigest = readDigest({ record: fold.record, fold: fold.fold })
   const archiveDigest = readDigest(archived)
   const sameOrigin = (fresh: Effect.Success<ReturnType<typeof currentOrigin>>) => fresh !== undefined &&
     fresh.prior.location.directory === authority.prior.location.directory &&
@@ -228,17 +230,16 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
     const freshHistory = yield* port.history(grant)
     if (!coherentHistory(freshHistory) || readDigest(freshHistory.headers) !== historyDigest) return false
     const selectedReceipt = matchingReceipts(freshHistory.checkpoints)
-    if (selectedReceipt.length !== 1 || readDigest({
+    if (selectedReceipt.length !== 1 || !isDeepStrictEqual(selectedReceipt[0]!.model, originModel) ||
+      !isDeepStrictEqual(selectedReceipt[0]!.input, checkpoint.input) || readDigest({
       receipt: Option.getOrUndefined(selectedReceipt[0]!.receipt), input: selectedReceipt[0]!.input,
-      messageId: selectedReceipt[0]!.messageId, callId: selectedReceipt[0]!.callId,
+      messageId: selectedReceipt[0]!.messageId, callId: selectedReceipt[0]!.callId, model: selectedReceipt[0]!.model,
     }) !== checkpointDigest || !(yield* port.checkpoint(grant, checkpoint.messageId, checkpoint.callId))) return false
     const freshAttempt = yield* loadAttempt()
     if (!freshAttempt || readDigest(freshAttempt) !== attemptDigest) return false
-    const recall = opened.memory.recall({ kind: "task", taskId: input.taskId })
-    if (recall.store !== "complete" || recall.refs.filter((ref) => ref.eventId === reference.eventId &&
-      ref.contentHash === reference.contentHash).length !== 1) return false
-    const freshFold = opened.memory.resolveFold({ kind: "task", id: input.taskId }, reference)
-    if (!freshFold.ok || readDigest({ record: freshFold.record, fold: freshFold.fold }) !== foldDigest) return false
+    const freshFold = loadFold()
+    if (!freshFold.ok || !isDeepStrictEqual(freshFold.record, fold.record) ||
+      !isDeepStrictEqual(freshFold.fold, fold.fold)) return false
     const freshArchive = yield* loadArchive()
     if (!freshArchive || readDigest(freshArchive) !== archiveDigest ||
       !(yield* port.committed(grant, freshArchive.files))) return false
@@ -250,7 +251,9 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
     previousSessionId: attempt.metering.session, eventId: reference.eventId, contentHash: reference.contentHash,
     contextRefs: archived.chunks.map((chunk) => chunk.reference.id) }
   const material = { projectId: binding.projectId, origin, record: fold.record, fold: fold.fold, context: archived.chunks }
-  return { state: "ready" as const, origin, memoryManifestId: readDigest(material), revalidate,
+  // The material digest is the historical prompt envelope's identity. The
+  // model witness stays internal to the host's preparation, not this digest.
+  return { state: "ready" as const, origin, originModel, memoryManifestId: readDigest(material), revalidate,
     prompt: `Resume task ${input.taskId} from the explicitly selected checkpoint, attempt ${attempt.n}. Use the historical memory below with current governance. Prior model calls are not replayed.\n${JSON.stringify(material, null, 2)}` }
 })
 

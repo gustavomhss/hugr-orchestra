@@ -2,7 +2,7 @@ export * as ContinuityMaskingV2 from "./masking"
 
 import { Message, ToolResultPart, type ToolCallPart, type ToolContent } from "@orchestra/llm"
 import { Token } from "@orchestra/core/util/token"
-import { ATTACHMENT_TOKENS, ERROR_LINES, PROTECTED, TAIL_STEPS, describe } from "../masking-rules"
+import { ERROR_LINES, PROTECTED, TAIL_STEPS, describe } from "../masking-rules"
 import { ContinuityArchive } from "./archive"
 
 /** The tool a stub points at; masking is only safe while the request offers it. */
@@ -47,12 +47,14 @@ export function apply(messages: readonly Message[], masks: Masks): readonly Mess
       native: message.native,
       content: message.content.map((part) => {
         const reference = part.type === "tool-result" ? masks.get(part.id) : undefined
-        const call = part.type === "tool-result" ? calls.get(part.id)?.call : undefined
-        if (part.type !== "tool-result" || reference === undefined || !call) return part
+        const found = part.type === "tool-result" ? calls.get(part.id) : undefined
+        if (part.type !== "tool-result" || reference === undefined || !found ||
+          found.call.name !== part.name || found.call.providerExecuted || part.providerExecuted ||
+          PROTECTED.has(part.name) || hasMedia(part)) return part
         return ToolResultPart.make({
           id: part.id,
           name: part.name,
-          result: stub(call, part, reference),
+          result: stub(found.call, part, reference, found.messageID),
           resultType: part.result.type === "error" ? "error" : "text",
           providerExecuted: part.providerExecuted,
           providerMetadata: part.providerMetadata,
@@ -63,13 +65,14 @@ export function apply(messages: readonly Message[], masks: Masks): readonly Mess
 }
 
 /** The text that replaces a masked tool result in the model request. */
-export function stub(call: ToolCallPart, result: ToolResultPart, reference: string) {
+export function stub(call: ToolCallPart, result: ToolResultPart, reference: string, messageID?: string) {
   const text = output(result)
   const tokens = Token.estimate(text)
   const lines = text.split("\n")
   const failure = failed(result)
   const status = failure ? "failed" : "completed"
-  const recall = `full output: ${RECALL} {"reference":"${reference}"}`
+  const exact = messageID ? `; stored: ${RECALL} ${JSON.stringify({ message_id: messageID, part_id: call.id })}` : ""
+  const recall = `scrubbed archive: ${RECALL} {"reference":"${reference}"}${exact}`
   const signature = describe(call.name, call.input)
   if (!failure) return `[masked tool result: ${signature} → ${status}, ~${tokens} tokens; ${recall}]`
   // Errors are high-value evidence: their head stays verbatim.
@@ -111,14 +114,29 @@ function failed(result: ToolResultPart) {
   return typeof exit === "number" && exit !== 0
 }
 
+/** Inline files cannot be reconstructed from a text archive. Preserve the
+ * native wire, including when a legacy mask claimed such a result. */
+export function hasMedia(result: ToolResultPart) {
+  if (result.result.type === "content") return result.result.value.some((item) => item.type === "file")
+  const value = result.result.value
+  return result.result.type === "error" && value !== null && typeof value === "object" &&
+    Array.isArray((value as Record<string, unknown>).content) &&
+    ((value as Record<string, unknown>).content as unknown[]).some((item) =>
+      item !== null && typeof item === "object" && (item as Record<string, unknown>).type === "file")
+}
+
 function callsOf(messages: readonly Message[]) {
-  return new Map(
-    messages.flatMap((message) => {
-      const messageID = message.id
-      if (message.role !== "assistant" || messageID === undefined) return []
-      return message.content.flatMap((part) => (part.type === "tool-call" ? [[part.id, { call: part, messageID }] as const] : []))
-    }),
-  )
+  const unique = new Map<string, { call: ToolCallPart; messageID: string }>()
+  const ambiguous = new Set<string>()
+  const counts = new Map<string, number>()
+  for (const message of messages) for (const part of message.content) {
+    if (part.type === "tool-result") counts.set(part.id, (counts.get(part.id) ?? 0) + 1)
+    if (part.type !== "tool-call" || message.role !== "assistant" || !message.id) continue
+    if (unique.has(part.id)) ambiguous.add(part.id)
+    unique.set(part.id, { call: part, messageID: message.id })
+  }
+  for (const id of unique.keys()) if (ambiguous.has(id) || counts.get(id) !== 1) unique.delete(id)
+  return unique
 }
 
 function before(messages: readonly Message[], cutoff: number, masks: Masks): Candidate[] {
@@ -126,14 +144,13 @@ function before(messages: readonly Message[], cutoff: number, masks: Masks): Can
   return messages.slice(0, cutoff).flatMap((message) =>
     message.content.flatMap((part) => {
       // A provider-executed result is replayed to its own provider as recorded; never rewrite it.
-      if (part.type !== "tool-result" || part.providerExecuted || PROTECTED.has(part.name) || masks.has(part.id))
+      if (part.type !== "tool-result" || part.providerExecuted || PROTECTED.has(part.name) || masks.has(part.id) || hasMedia(part))
         return []
       const found = calls.get(part.id)
-      if (!found || !/^msg/.test(found.messageID)) return []
-      const files = part.result.type === "content" ? part.result.value.filter((item: ToolContent) => item.type === "file").length : 0
-      // The stub drops attachments too: an old screenshot is often the largest thing in the request.
-      const saved =
-        Token.estimate(output(part)) - Token.estimate(stub(found.call, part, "x".repeat(64))) + files * ATTACHMENT_TOKENS
+      if (!found || !/^msg/.test(found.messageID) || found.call.name !== part.name || found.call.providerExecuted) return []
+      const original = output(part)
+      if (Buffer.byteLength(original) > ContinuityArchive.MAX_SERIES_BYTES) return []
+      const saved = Token.estimate(original) - Token.estimate(stub(found.call, part, "x".repeat(64), found.messageID))
       return saved > 0 ? [{ messageID: found.messageID, call: found.call, result: part, saved }] : []
     }),
   )

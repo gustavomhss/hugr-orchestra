@@ -167,15 +167,19 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     const found = select(messages, session.masks)
     if (found.length === 0) return 0
     const written = found.map((candidate) => ({ candidate, chunks: ContinuityMaskingV2.chunks(sessionID, candidate) }))
+      .filter(({ chunks }) => chunks.length > 0 && chunks.length <= ContinuityArchive.MAX_SERIES_CHUNKS &&
+        chunks.reduce((bytes, chunk) => bytes + chunk.bytes, 0) <= ContinuityArchive.MAX_SERIES_BYTES)
+    if (!written.length) return 0
+    const next = new Map(session.masks)
+    for (const item of written) next.set(item.candidate.result.id, item.chunks[0]!.id)
     return yield* ContinuityArchive.publish(
       sessionID,
       written.flatMap((item) => item.chunks),
+      written.map((item) => item.chunks),
     ).pipe(
-      Effect.andThen(
-        Effect.sync(() => written.forEach((item) => session.masks.set(item.candidate.result.id, item.chunks[0].id))),
-      ),
-      Effect.andThen(Effect.suspend(() => ContinuityArchive.writeMasks(sessionID, [...session.masks]))),
-      Effect.as(found.length),
+      Effect.andThen(ContinuityArchive.writeMasks(sessionID, [...next])),
+      Effect.andThen(Effect.sync(() => written.forEach((item) => session.masks.set(item.candidate.result.id, item.chunks[0]!.id)))),
+      Effect.as(written.length),
       Effect.catch((error) =>
         Effect.logWarning("continuity masking skipped", { sessionID, reason: error.reason }).pipe(Effect.as(0)),
       ),

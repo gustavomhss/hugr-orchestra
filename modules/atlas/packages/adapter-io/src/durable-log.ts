@@ -102,7 +102,7 @@ export interface DurableLog {
  * without it one bad byte would make a whole log unreadable, which is the amplification the knowledge
  * sidecar was rewritten to end.
  */
-function parseLine(line: string, keyed: LineKeyed): Event | undefined {
+export function parseLine(line: string, keyed: LineKeyed): Event | undefined {
   const trimmed = line.trim()
   if (trimmed.length === 0) return undefined
   let parsed: unknown

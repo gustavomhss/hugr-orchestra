@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
-import { contextFileProofs, exportContext, readContext, readContextChunk, scrubText } from "../src/context-log.js"
+import { contextFileProofs, exportContext, readContext, readContextChunk, readContextSelection, scrubText } from "../src/context-log.js"
 import { blobPath, contextLogPath } from "../src/layout.js"
 
 let repo: string
@@ -172,6 +172,41 @@ describe("context log", () => {
     writeFileSync(log, readFileSync(log, "utf8") + "{malformed}\n")
     expect(readContext(repo, "backend", "ses_1")).toEqual({ references: [], masks: [], rejected: 1 })
     expect(contextFileProofs(repo, "backend", "ses_1", [b.id])).toBeUndefined()
+  })
+
+  it("captures selected bodies and exact Git proofs from the same bounded log snapshot", () => {
+    if (privateUnavailable()) return
+    for (const count of [4, 16, 64]) {
+      const session = `ses_${count}`
+      const references = Array.from({ length: count }, (_, n) => chunk(`# ${session} record ${n}\n`))
+      const all = exportContext(repo, "backend", session, { references, masks: [] },
+        { commit: true, at: "2026-10-28T10:00:00.000Z" })
+      const expected = readContext(repo, "backend", session)
+      const orderedProofs = [all.files[0]!, ...expected.references.map((ref) =>
+        all.files.find((file) => file.path.endsWith("/" + ref.id))!)]
+      const selected = readContextSelection(repo, "backend", session, (refs) => refs.map((ref) => ref.id))
+      expect(selected?.archive).toEqual(expected)
+      expect(selected?.files).toEqual(orderedProofs)
+      expect(selected?.chunks).toEqual(expected.references.map((ref) => readContextChunk(repo, "backend", session, ref.id)))
+      // Select a strict checkpoint prefix. Missing/corrupt unselected bodies
+      // are not opened; the complete committed log still participates in proof.
+      const unselected = expected.references.at(-1)!
+      writeFileSync(blobPath(repo, unselected.id), "unselected body unavailable")
+      const prefix = readContextSelection(repo, "backend", session, (refs) => refs.slice(0, -1).map((ref) => ref.id))
+      expect(prefix?.chunks).toHaveLength(count - 1)
+      expect(prefix?.files).toEqual(orderedProofs.slice(0, -1))
+      expect(readContextSelection(repo, "backend", session, (refs) => refs.map((ref) => ref.id))).toBeUndefined()
+      expect(readContextSelection(repo, "backend", session, () => [unselected.id, unselected.id])).toBeUndefined()
+      expect(readContextSelection(repo, "backend", session, () => ["f".repeat(64)])).toBeUndefined()
+      expect(readContextSelection(repo, "backend", session, () => undefined)).toBeUndefined()
+      // A changed log must never be combined with captured bodies/proofs,
+      // even if the appended bytes do not alter the interpreted references.
+      const log = contextLogPath(repo, "backend", session)
+      expect(readContextSelection(repo, "backend", session, (refs) => {
+        writeFileSync(log, readFileSync(log, "utf8") + "\n")
+        return [refs[0]!.id]
+      })).toBeUndefined()
+    }
   })
 
   it("scrubs credential shapes before text is hashed", () => {

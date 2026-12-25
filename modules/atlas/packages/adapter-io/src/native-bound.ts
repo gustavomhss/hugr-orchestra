@@ -5,10 +5,12 @@
 // caller on the `native-memory.ts` row (see harness/gates/reference-model-guard.mjs), not here.
 //
 // It exposes the bound Memory composition — recall, exact fold resolution, write and reconcile under one immutable
-// `AtlasBinding` — and the types a host needs to persist its receipts. The owner and storage root stay forced from
-// the binding; nothing reachable through this entry lets a caller name another owner or root.
+// `AtlasBinding` — and the types a host needs to persist its receipts. The ordinary bound door forces the owner
+// and root from its binding. The additional raw readNativeTaskFold export is for trusted host-only, independently
+// receipt- and grant-verified origin preparation; it is not a model tool and establishes no authorization itself.
 
 export { createNativeMemory, decideProjectRule, proposeProjectRule } from "./native-memory.js"
+export { readNativeTaskFold } from "./native-task-fold.js"
 export type {
   AtlasBinding,
   BoundEntry,

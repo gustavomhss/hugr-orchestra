@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
+import { appendFile, chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { createNativeMemory } from "@orchestra/atlas-boundary/native-memory"
@@ -8,6 +8,7 @@ import { appendAttempt } from "@orchestra/atlas-boundary/record-log"
 import { exportContext } from "@orchestra/atlas-boundary/context"
 import { compareWorkspaceImpact, inspectCapturedMemoryRecord, readDigest } from "@orchestra/atlas-boundary/surface"
 import type { AtlasHostExecuteInput, AtlasHostPreview, AtlasHostReceipt } from "@orchestra/schema/atlas-host"
+import { Model } from "@orchestra/schema/model"
 import { Session } from "@orchestra/schema/session"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { Effect, Schema } from "effect"
@@ -174,6 +175,58 @@ test.skipIf(process.platform === "win32")("origin mode blocks absent and ambiguo
     .toMatchObject({ state: "blocked", reason: "checkpoint-origin-not-proven" })
 }))
 
+test.skipIf(process.platform === "win32")("exact origin Memory ignores unrelated corruption but revalidates its whole selected task shard", () => fixture(async (f) => {
+  const one = f.add(1, "first")
+  f.select(1, one.sessionID)
+  const request = () => Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
+  const prepared = await request()
+  if (prepared.state !== "ready" || !prepared.revalidate) throw new Error("fixture origin unexpectedly blocked")
+  const selectedLog = path.join(f.root, ".atlas", "members", member, "memory", "task", taskId + ".jsonl")
+  expect(f.memory.write(entry("later after preparation")).ok).toBe(true)
+  expect(await Effect.runPromise(prepared.revalidate)).toBe(true)
+  const original = await readFile(selectedLog, "utf8")
+  const unrelated = path.join(f.root, ".atlas", "members", "lucy", "memory", "task")
+  await mkdir(unrelated, { recursive: true })
+  await writeFile(path.join(unrelated, "OTHER.jsonl"), "{interrupted")
+  await mkdir(path.join(unrelated, "UNREADABLE.jsonl"))
+  expect(await Effect.runPromise(prepared.revalidate)).toBe(true)
+  const again = await request()
+  expect(again.state === "ready" && again.prompt).toBe(prepared.prompt)
+  const normal = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, mode: "current-memory" }))
+  expect(normal.state).toBe("blocked")
+  await appendFile(selectedLog, "{interrupted")
+  expect(await Effect.runPromise(prepared.revalidate)).toBe(false)
+  expect(await request()).toMatchObject({ state: "blocked", reason: "store-partial" })
+  await writeFile(selectedLog, original)
+  expect(await Effect.runPromise(prepared.revalidate)).toBe(true)
+}))
+
+test.skipIf(process.platform === "win32")("origin model witness comes from the exact checkpoint and pins its variant outside prompt bytes", () => fixture(async (f) => {
+  const one = f.add(1, "first")
+  f.select(1, one.sessionID)
+  const initial = f.histories.get(one.sessionID)!
+  const withVariant = (variant: string) => initial.map((message) => message.type === "assistant" ?
+    { ...message, model: { ...message.model, variant: Model.VariantID.make(variant) } } : message)
+  f.histories.set(one.sessionID, withVariant("first-variant"))
+  const request = () => Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
+  const first = await request()
+  if (first.state !== "ready" || !first.revalidate) throw new Error("fixture origin unexpectedly blocked")
+  expect(first.originModel).toMatchObject({ providerID: "fixture", id: "fixture", variant: "first-variant" })
+  expect(first.prompt).not.toContain("first-variant")
+  f.histories.set(one.sessionID, withVariant("different-variant"))
+  expect(await Effect.runPromise(first.revalidate)).toBe(false)
+  const second = await request()
+  if (second.state !== "ready") throw new Error("fixture origin unexpectedly blocked")
+  expect(second.originModel?.variant).toBe("different-variant")
+  expect(second.prompt).toBe(first.prompt)
+  expect(second.memoryManifestId).toBe(first.memoryManifestId)
+  const material = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(first.prompt.slice(first.prompt.indexOf("\n") + 1))
+  expect(first.memoryManifestId).toBe(readDigest(material))
+  f.histories.set(one.sessionID, initial.map((message) => message.type === "assistant" ?
+    { ...message, model: { ...message.model, id: Model.ID.make("different-model") } } : message))
+  expect(await request()).toMatchObject({ state: "blocked", reason: "checkpoint-origin-not-proven" })
+}))
+
 test.skipIf(process.platform === "win32")("a historical checkpoint excludes later archive ranges in the same session", () => fixture(async (f) => {
   const one = f.add(1, "first")
   const later = Schema.decodeUnknownSync(SessionMessage.Message)({ type: "user", id: "msg_later", time: { created: 5 }, text: "later work" })
@@ -265,9 +318,12 @@ test.skipIf(process.platform === "win32")("captured native memory links the sele
   const ref = { kind: "file" as const, qualifiedPath: "src/a.ts", subtreeHash: readDigest("declared memory fixture anchor") }
   const one = f.add(1, "first", ref)
   const two = f.add(2, "second", ref)
+  f.histories.set(one.sessionID, f.histories.get(one.sessionID)!.map((message) => message.type === "assistant" ?
+    { ...message, model: { ...message.model, variant: Model.VariantID.make("historical-variant") } } : message))
   f.select(1, one.sessionID)
   const selected = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
   if (selected.state !== "ready") throw new Error("native checkpoint preparation failed")
+  expect(selected.originModel?.variant).toBe("historical-variant")
   const later = f.add(3, "later", ref)
   const current = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, mode: "current-memory" }))
   if (current.state !== "ready") throw new Error("native current memory preparation failed")
@@ -275,6 +331,8 @@ test.skipIf(process.platform === "win32")("captured native memory links the sele
   const material = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(selected.prompt.slice(firstLine + 1))
   if (!material || typeof material !== "object" || Array.isArray(material)) throw new Error("native material missing")
   expect("record" in material).toBe(true)
+  expect("originModel" in material).toBe(false)
+  expect(selected.memoryManifestId).toBe(readDigest(material))
   if (!("record" in material)) throw new Error("native origin record missing")
   const { record: _, ...oldMaterial } = material
   const legacy: MemoryPrepared = { ...selected, memoryManifestId: readDigest(oldMaterial),
