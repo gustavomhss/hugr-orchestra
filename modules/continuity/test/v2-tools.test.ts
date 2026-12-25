@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs"
+import { constants, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { beforeEach, describe, expect, test } from "bun:test"
@@ -172,16 +172,35 @@ describe("ContinuityTools", () => {
       }),
     ))
 
-  test("refuses even an existing same-seat predecessor reference; only same-session local bytes are recalled", () =>
+  test("refuses even an existing same-seat predecessor reference when export is supported; only same-session local bytes are recalled", () =>
     it(
       Effect.gen(function* () {
-        const [chunk] = ContinuityArchive.chunks("ses_predecessor", "msg_assistant", "assistant", "committed handover notes")
-        exportContext(repo, "build", "ses_predecessor", { references: [chunk], masks: [] }, {
+        const predecessor = "ses_predecessor"
+        const [chunk] = ContinuityArchive.chunks(predecessor, "msg_assistant", "assistant", "committed handover notes")
+        const publishPredecessor = () => exportContext(repo, "build", predecessor, { references: [chunk], masks: [] }, {
           commit: true,
           at: "2026-10-28T10:00:00.000Z",
         })
-        // A real persisted predecessor blob exists, not a guessed/missing negative fixture.
-        expect(readFileSync(path.join(repo, ".atlas", "blobs", chunk.id.slice(0, 2), chunk.id), "utf8")).toBe(chunk.markdown)
+        if (process.platform === "win32" || !constants.O_NOFOLLOW) {
+          // The private Atlas publication port intentionally fails closed here; do not fabricate a landed proof.
+          const atlas = path.join(repo, ".atlas")
+          expect(existsSync(atlas)).toBe(false)
+          expect(publishPredecessor).toThrow(/^private context publication is unavailable on this platform(?![\s\S])/)
+          expect(existsSync(atlas)).toBe(false)
+        } else {
+          publishPredecessor()
+          // A real persisted predecessor blob exists, not a guessed/missing negative fixture.
+          expect(readFileSync(path.join(repo, ".atlas", "blobs", chunk.id.slice(0, 2), chunk.id), "utf8")).toBe(chunk.markdown)
+        }
+        expect(yield* recall({ reference: chunk.id })).toEqual({ status: "unavailable", source: { reference: chunk.id }, reason: "missing" })
+
+        // Both platforms also prove refusal against actual foreign local archive bytes and canonical metadata.
+        // This is only the synthetic test's per-Session data directory, not Atlas publication or authority.
+        yield* ContinuityArchive.publish(predecessor, [chunk])
+        expect(yield* ContinuityArchive.list(predecessor)).toContainEqual({
+          id: chunk.id, title: chunk.title, first: chunk.first, last: chunk.last, bytes: chunk.bytes,
+        })
+        expect(yield* ContinuityArchive.read(predecessor, chunk.id)).toEqual(chunk)
         expect(yield* recall({ reference: chunk.id })).toEqual({ status: "unavailable", source: { reference: chunk.id }, reason: "missing" })
         const local = ContinuityArchive.chunks(sessionID, "msg_same_session", "assistant", "same-session retained source")[0]
         yield* ContinuityArchive.publish(sessionID, [local])
