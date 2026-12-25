@@ -7,7 +7,7 @@
     "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
     "historical_count": 200
   },
-  "target": "bc0415494fbefb4d9c53219f9dc08cfcbb92b0e4",
+  "target": "b1ee42b7aebe4c161f8e11cf7d1e39125f214126",
   "entries": [
     {
       "path": ".github/workflows/distribution-bundle.yml",
@@ -203,11 +203,11 @@
         "line_count": 41
       },
       "current": {
-        "commit": "bc0415494fbefb4d9c53219f9dc08cfcbb92b0e4",
+        "commit": "b1ee42b7aebe4c161f8e11cf7d1e39125f214126",
         "path": "docs/guides/environment.md",
-        "git_blob": "76b3a4926107025913c72d606b774963b1b61b59"
+        "git_blob": "423d724bc72876ce6eaf45e827f31886c39492cc"
       },
-      "material_claim_scope": "Exact optional host grant; no new project configuration or ordinary turn Atlas retrieval."
+      "material_claim_scope": "Exact launch-scope optional host grant and automatic-summary controls; no new project configuration, live grant editor or ordinary-turn Atlas retrieval."
     }
   ],
   "limits": [

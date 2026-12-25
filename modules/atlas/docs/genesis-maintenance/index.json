@@ -131,7 +131,7 @@
     {
       "id": "S1:s1.core.project",
       "path": "documents/s1/s1.core.project.md",
-      "git_blob": "a5b1b09bc258afed67dc336755d14cef1ee624ce",
+      "git_blob": "f621a6076a7b5046f2aa6fa318ec3466f8706cf2",
       "disposition": "updated_body"
     },
     {
@@ -143,19 +143,19 @@
     {
       "id": "S1:s1.core.security",
       "path": "documents/s1/s1.core.security.md",
-      "git_blob": "09c68012f96acb45a97cd6c1b95b74a247ef2c60",
+      "git_blob": "a816a7a0e55e863fbefb89620252d2f192f894b5",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.core.session-admission",
       "path": "documents/s1/s1.core.session-admission.md",
-      "git_blob": "3e51a54b7e2fae3e1d693e3a41d261818a1a352a",
+      "git_blob": "1a840c534d9bd141f011c95a02a75e7d3c023596",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.core.session-execution",
       "path": "documents/s1/s1.core.session-execution.md",
-      "git_blob": "eeaf8be50725c49e058554841d45cc9dd77bea23",
+      "git_blob": "28b5d5334e1231dcf4d4071d9db00b00c4926b97",
       "disposition": "updated_body"
     },
     {
@@ -203,7 +203,7 @@
     {
       "id": "S1:s1.subslice01.config-project-supplement",
       "path": "documents/s1/s1.subslice01.config-project-supplement.md",
-      "git_blob": "4a1979705931ee9cdbd8c34095df0c5aea81562e",
+      "git_blob": "ec858095414a9944f7507f6e69b1eaac3de7c1f2",
       "disposition": "updated_body"
     },
     {
@@ -215,7 +215,7 @@
     {
       "id": "S1:s1.subslice01.session-state-completion",
       "path": "documents/s1/s1.subslice01.session-state-completion.md",
-      "git_blob": "3d093dd505a29e93aee26b69422375d5964decda",
+      "git_blob": "41c9904bb16c54c3e60cff90f9f22181b5c4b2a3",
       "disposition": "updated_body"
     },
     {
@@ -239,7 +239,7 @@
     {
       "id": "S1:s1.subslice02.tools-security-completion",
       "path": "documents/s1/s1.subslice02.tools-security-completion.md",
-      "git_blob": "5b789e56b3fbd7f4459abea5e7ad95ccd4be9981",
+      "git_blob": "bcc5622f6d2b20c85d4ba276d1f74e7f9e52e82b",
       "disposition": "updated_body"
     },
     {
@@ -299,7 +299,7 @@
     {
       "id": "S2:s2.l1.app-session",
       "path": "documents/s2/s2.l1.app-session.md",
-      "git_blob": "c2cff8ff74e3428534d74d1a0d11595642bad25a",
+      "git_blob": "a9f5d271b680dac6c286cea590eef4b0e767190f",
       "disposition": "updated_body"
     },
     {
@@ -317,7 +317,7 @@
     {
       "id": "S2:s2.l2.app-session",
       "path": "documents/s2/s2.l2.app-session.md",
-      "git_blob": "70c9a00b45af289f1d1220276b272e8a0c426fa0",
+      "git_blob": "9d485cc139592911e9cee5a87a59715e7ba344b9",
       "disposition": "updated_body"
     },
     {
@@ -377,19 +377,19 @@
     {
       "id": "S3:s3-l1-integrations",
       "path": "documents/s3/s3-l1-integrations.md",
-      "git_blob": "5828d856ff5749b04c102440e21ebacb8993888d",
+      "git_blob": "125eeeb66163e372dfaf6e1682ffcd92d1e1b8f8",
       "disposition": "updated_body"
     },
     {
       "id": "S3:s3-l1-maestro",
       "path": "documents/s3/s3-l1-maestro.md",
-      "git_blob": "d50c0dc4493041b335de86d224d89e80dd8c1152",
+      "git_blob": "094aa3d34cdbea2f279bc045cf4385f97b1e99d3",
       "disposition": "updated_body"
     },
     {
       "id": "S3:s3-l1-relay",
       "path": "documents/s3/s3-l1-relay.md",
-      "git_blob": "fc9083a99b4de0ee46f335753e0e7c2e6c361eba",
+      "git_blob": "dbef290a43462caf65f9066046ff42143bccca25",
       "disposition": "updated_body"
     },
     {
@@ -443,13 +443,13 @@
     {
       "id": "S4:S4:L1:atlas-engine",
       "path": "documents/s4/S4-L1-atlas-engine.md",
-      "git_blob": "d15bc396f459fa92a5c669b777097e0f82f1d871",
+      "git_blob": "5b8d4b0ff6eb8e5ba5775083fa17bcc42a77d906",
       "disposition": "updated_body"
     },
     {
       "id": "S4:S4:L1:host-boundaries",
       "path": "documents/s4/S4-L1-host-boundaries.md",
-      "git_blob": "7ae9b96b34f1b63d31eaae6305879b50c3d59deb",
+      "git_blob": "7e9cf70795bfb3976d5c72a065e1aa7af0355b12",
       "disposition": "updated_body"
     },
     {
@@ -473,25 +473,25 @@
     {
       "id": "S4:S4:L4:entry",
       "path": "documents/s4/S4-L4-entry.md",
-      "git_blob": "5b4b27cb3d9c8b478fa577a086b1e79859c542a1",
+      "git_blob": "4f7f74ba1235fb3facc7f179596f70d9bc4bf3da",
       "disposition": "updated_body"
     },
     {
       "id": "S4:S4:L4:maintenance",
       "path": "documents/s4/S4-L4-maintenance.md",
-      "git_blob": "c774a6dc5c7f85a43faa72e052adbfd11d5c507c",
+      "git_blob": "6a724e15c63d68f668c6030beaf33637f9dc0284",
       "disposition": "updated_body"
     },
     {
       "id": "S4:S4:L4:operational",
       "path": "documents/s4/S4-L4-operational.md",
-      "git_blob": "c2fe54e8cf9810cd7eddae709222426672263b45",
+      "git_blob": "30cec8e83047ca68c379ce802d99774c9aabfc57",
       "disposition": "updated_body"
     },
     {
       "id": "S4:S4:L4:ownership",
       "path": "documents/s4/S4-L4-ownership.md",
-      "git_blob": "6da29e4fcf425fbee6f5fa7adae62382455efd37",
+      "git_blob": "3bfea2d4f18a323d18b1f268bd1f5bca1a9d9744",
       "disposition": "updated_body"
     },
     {
@@ -527,7 +527,7 @@
     {
       "id": "S5:platform200:manifest",
       "path": "documents/s5/platform200-manifest.json",
-      "git_blob": "cd0f3892a9ccff56d68fe3c58a286487eed37d72",
+      "git_blob": "4bba02f880ab3bddef14feeb4e4b77ab087553ec",
       "disposition": "structured_overlay"
     },
     {
@@ -539,7 +539,7 @@
     {
       "id": "S5:platform200:relations",
       "path": "documents/s5/platform200-relations.md",
-      "git_blob": "a259f707fc03eb7ebba815ee92350851af6a5f8c",
+      "git_blob": "91b23ec18ccf04034534b5353d9d5b5c5f9226a9",
       "disposition": "updated_body"
     },
     {
