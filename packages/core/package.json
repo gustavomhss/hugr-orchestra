@@ -331,6 +331,7 @@
     "./test/fixture/mcp-prompts": "./test/fixture/mcp-prompts.ts",
     "./test/lib/sandbox-host": "./test/lib/sandbox-host.ts",
     "./test/session-runner-harness": "./test/session-runner-harness.ts",
+    "./test/rivet-atlas-host-store": "./test/rivet-atlas-host-store.ts",
     "./test/lib/tool": "./test/lib/tool.ts",
     "./test/lib/effect": "./test/lib/effect.ts",
     "./test/fixture/windows-process-query": "./test/fixture/windows-process-query.ts",

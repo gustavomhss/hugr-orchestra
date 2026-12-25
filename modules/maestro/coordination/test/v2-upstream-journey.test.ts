@@ -24,7 +24,7 @@ import { ProjectV2 } from "@orchestra/core/project"
 import { ProviderV2 } from "@orchestra/core/provider"
 import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
 import { AbsolutePath } from "@orchestra/core/schema"
-import { SessionStore, SessionV2 } from "@orchestra/core/session"
+import { SessionRecoveryControl, SessionStore, SessionV2 } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { SessionRunCoordinator } from "@orchestra/core/session/run-coordinator"
 import { SessionRunner } from "@orchestra/core/session/runner"
@@ -147,14 +147,28 @@ function observed(request: LLMRequest, id: string) {
 // The provider is scripted. Each continuation must receive the actual preceding tool result;
 // this proves a traversable route, not spontaneous model selection or a rendered UI.
 type Case = typeof wind | typeof handoff
-function turn(spec: Case, request: LLMRequest, index: number): Stream.Stream<LLMEvent> {
+function turn(spec: Case, request: LLMRequest, position: number, discover: boolean): Stream.Stream<LLMEvent> {
+  const index = position - Number(discover)
   const { name } = spec
   const last = spec === handoff ? 5 : 4
   const advertised = request.tools.map((tool) => tool.name)
   const prompt = request.messages.filter((message) => message.role === "user").at(-1)?.content
     .flatMap((part) => part.type === "text" ? [part.text] : []).join("\n")
+  // The initial advisory shortlist may omit an admitted Task. Open that exact
+  // name once through the native navigator; this is a real provider turn.
+  if (index === -1) {
+    expect(prompt).toContain(spec.owner)
+    expect(advertised).not.toContain(TaskTool.name)
+    expect(advertised).toContain("discover_tools")
+    return call("discover-task", "discover_tools", { path: TaskTool.name })
+  }
   if (index === 0) {
     expect(prompt).toContain(spec.owner)
+    if (discover) {
+      expect(result(request, "discover-task")?.name).toBe("discover_tools")
+      const page = Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(observed(request, "discover-task"))
+      expect(page).toEqual({ children: [], tools: [TaskTool.name] })
+    }
     expect(advertised).toContain(TaskTool.name)
     return call("delegate", TaskTool.name, {
       description: spec.description, prompt: spec.assignment, subagent_type: planner, writePaths: [],
@@ -238,7 +252,10 @@ const journey = (spec: Case) => Effect.gen(function* () {
   const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
     prepare: () => Effect.die("Unexpected provider metadata request"),
     generate: () => Effect.die("Unexpected provider generation"),
-    stream: (request) => Stream.unwrap(Effect.sync(() => turn(spec, request, requests.push(request) - 1))),
+    stream: (request) => Stream.unwrap(Effect.sync(() => {
+      const position = requests.push(request) - 1
+      return turn(spec, request, position, !requests[0].tools.some((tool) => tool.name === TaskTool.name))
+    })),
   }))
   const host = AppNodeBuilder.build(
     LayerNode.group([
@@ -323,7 +340,8 @@ const journey = (spec: Case) => Effect.gen(function* () {
     const child = children[0]
     expect(child.agent).toBe(planner)
     expect(listed.some((session) => session.parentID === child.id)).toBe(false)
-    expect(requests).toHaveLength(spec === handoff ? 6 : 5)
+    const discover = !requests[0].tools.some((tool) => tool.name === TaskTool.name)
+    expect(requests).toHaveLength((spec === handoff ? 6 : 5) + Number(discover))
     const database = yield* Database.Service
     const store = yield* SessionStore.Service
     expect(WriteRootsV2.read(yield* store.permissions(child.id))).toEqual([])
@@ -344,10 +362,28 @@ const journey = (spec: Case) => Effect.gen(function* () {
         ["compose", MaestroArsenal.names.execute, "completed"],
       ] : [["simulate", MaestroArsenal.names.execute, "completed"]]),
     ])
-    const tasks = parentMessages.flatMap((message) => message.type === "assistant" ? message.content : [])
-      .filter((part) => part.type === "tool")
+    const parentTools = parentMessages.flatMap((message) =>
+      message.type === "assistant" ? message.content.flatMap((part) => part.type === "tool" ? [{ messageID: message.id, part }] : []) : [])
+    expect(parentTools.map(({ part }) => [part.id, part.name, part.state.status])).toEqual([
+      ...(discover ? [["discover-task", "discover_tools", "completed"]] : []),
+      ["delegate", TaskTool.name, "completed"],
+    ])
+    if (discover) {
+      expect(parentTools[0].part).toMatchObject({
+        state: {
+          input: { path: TaskTool.name },
+          structured: { children: [], tools: [TaskTool.name] },
+          content: [{ type: "text", text: JSON.stringify({ children: [], tools: [TaskTool.name] }) }],
+        },
+      })
+    }
+    expect(yield* SessionRecoveryControl.recentToolReceipts(database.db, parent.id, "discover_tools", 3))
+      .toEqual(discover ? [{ messageID: parentTools[0].messageID, callID: "discover-task" }] : [])
+    const tasks = parentTools.filter(({ part }) => part.name === TaskTool.name)
     expect(tasks).toHaveLength(1)
-    expect(tasks[0]).toMatchObject({
+    expect(yield* SessionRecoveryControl.recentToolReceipts(database.db, parent.id, TaskTool.name, 3))
+      .toEqual([{ messageID: tasks[0].messageID, callID: "delegate" }])
+    expect(tasks[0].part).toMatchObject({
       id: "delegate", name: TaskTool.name,
       state: { status: "completed", structured: {
         agent: planner, sessionID: child.id, parentSessionId: parent.id,

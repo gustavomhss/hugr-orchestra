@@ -11,8 +11,8 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
-import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "../../../../packages/llm/src"
-import type { OpenAIChatBody } from "../../../../packages/llm/src/protocols/openai-chat"
+import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "@orchestra/llm"
+import type { OpenAIChatBody } from "@orchestra/llm/protocols/openai-chat"
 import type { Grant } from "@orchestra/core/rivet-atlas"
 import type { AtlasHostExecuteInput } from "@orchestra/schema/atlas-host"
 
@@ -85,12 +85,12 @@ const { Catalog } = await import("@orchestra/core/catalog")
 const { PermissionV2 } = await import("@orchestra/core/permission")
 const { ToolRegistry } = await import("@orchestra/core/tool/registry")
 const { estimate } = await import("@orchestra/continuity/masking-rules")
-const { readContext, readContextChunk } = await import("../../../../modules/atlas/boundary/src/generated/context.js")
-const { recordPort } = await import("../../../../modules/atlas/boundary/src/generated/record.js")
-const { readDigest } = await import("../../../../modules/atlas/boundary/src/generated/surface.js")
+const { readContext, readContextChunk } = await import("@orchestra/atlas-boundary/context")
+const { recordPort } = await import("@orchestra/atlas-boundary/record")
+const { readDigest } = await import("@orchestra/atlas-boundary/surface")
 const { Harness } = await import("@orchestra/core/test/session-runner-harness")
 const { SessionInputTable, SessionTable } = await import("@orchestra/core/session/sql")
-const { hostStore } = await import("../../../../packages/core/src/atlas-host-store")
+const { hostStore } = await import("@orchestra/core/test/rivet-atlas-host-store")
 const { eq } = await import("drizzle-orm")
 const { Project } = await import("@orchestra/core/project")
 const { Global } = await import("@orchestra/core/global")
@@ -109,18 +109,17 @@ const { LayerNodePlatform } = await import("@orchestra/core/effect/app-node-plat
 const { Effect, Layer, Option, Stream, Schema } = await import("effect")
 const { HttpRouter, HttpServer } = await import("effect/unstable/http")
 const { HttpApi, HttpApiBuilder } = await import("effect/unstable/httpapi")
-const { GenerationOptions, LLMClient, LLMEvent } = await import("../../../../packages/llm/src")
-const { AtlasGroup } = await import("../../../../packages/protocol/src/groups/atlas")
-const { BoardGroup } = await import("../../../../packages/protocol/src/groups/board")
-const { Authorization } = await import("../../../../packages/protocol/src/middleware/authorization")
-const { SchemaErrorMiddleware } = await import("../../../../packages/protocol/src/middleware/schema-error")
+const { GenerationOptions, LLMClient, LLMEvent } = await import("@orchestra/llm")
+const { AtlasGroup } = await import("@orchestra/protocol/groups/atlas")
+const { BoardGroup } = await import("@orchestra/protocol/groups/board")
+const { Authorization } = await import("@orchestra/protocol/middleware/authorization")
+const { SchemaErrorMiddleware } = await import("@orchestra/protocol/middleware/schema-error")
 const { AtlasHostPreview, AtlasHostReceipt } = await import("@orchestra/schema/atlas-host")
-const { AtlasHandler } = await import("../../../../packages/server/src/handlers/atlas")
-const { BoardHandler } = await import("../../../../packages/server/src/handlers/board")
-const { LocationMiddleware, layer: locationLayer } = await import("../../../../packages/server/src/location")
-const { ServerAuth } = await import("../../../../packages/server/src/auth")
-const { authorizationLayer } = await import("../../../../packages/server/src/middleware/authorization")
-const { schemaErrorLayer } = await import("../../../../packages/server/src/middleware/schema-error")
+const { AtlasHandler, BoardHandler } = await import("@orchestra/server/test/rivet-operator-handlers")
+const { LocationMiddleware, layer: locationLayer } = await import("@orchestra/server/location")
+const { ServerAuth } = await import("@orchestra/server/auth")
+const { authorizationLayer } = await import("@orchestra/server/middleware/authorization")
+const { schemaErrorLayer } = await import("@orchestra/server/middleware/schema-error")
 
 const sourceFiles = Array.from({ length: 10 }, (_, index) => ({
   name: "rivet-source-" + index + ".txt",

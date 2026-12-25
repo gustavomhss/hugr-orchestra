@@ -6,8 +6,8 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
-import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "../../../../packages/llm/src"
-import type { OpenAIChatBody } from "../../../../packages/llm/src/protocols/openai-chat"
+import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "@orchestra/llm"
+import type { OpenAIChatBody } from "@orchestra/llm/protocols/openai-chat"
 
 const mode = process.argv[2], root = process.argv[3]
 if (!root || !["private", "public", "unknown", "off"].includes(mode)) throw new Error("invalid fixture arm")
@@ -37,9 +37,9 @@ const { ToolRegistry } = await import("@orchestra/core/tool/registry")
 const { MaestroSeatsV2 } = await import("@orchestra/maestro/v2/seats")
 const { ContinuityV2 } = await import("@orchestra/continuity/v2")
 const { estimate } = await import("@orchestra/continuity/masking-rules")
-const { MaestroAtlasMemoryTools } = await import("../../../../modules/maestro/coordination/src/v2/tools/atlas-memory")
-const { createNativeMemory } = await import("../../../../modules/atlas/boundary/src/generated/native-memory.js")
-const { readContext, readContextChunk } = await import("../../../../modules/atlas/boundary/src/generated/context.js")
+const { MaestroAtlasMemoryTools } = await import("@orchestra/maestro/test/rivet-atlas-memory")
+const { createNativeMemory } = await import("@orchestra/atlas-boundary/native-memory")
+const { readContext, readContextChunk } = await import("@orchestra/atlas-boundary/context")
 const { BackendToolkit } = await import("@orchestra/core/backend-toolkit")
 const { RivetAtlas } = await import("@orchestra/core/rivet-atlas")
 const { Board } = await import("@orchestra/core/board/board")
@@ -61,8 +61,8 @@ const { ProviderV2 } = await import("@orchestra/core/provider")
 const { ModelV2 } = await import("@orchestra/core/model")
 const { LayerNodePlatform } = await import("@orchestra/core/effect/app-node-platform")
 const { Effect, Layer, Stream, Schema } = await import("effect")
-const { Auth, LLMClient, LLMEvent, Model } = await import("../../../../packages/llm/src")
-const { route } = await import("../../../../packages/llm/src/protocols/openai-chat")
+const { Auth, LLMClient, LLMEvent, Model } = await import("@orchestra/llm")
+const { route } = await import("@orchestra/llm/protocols/openai-chat")
 const { eq } = await import("drizzle-orm")
 const sha = (text: string | Uint8Array) => createHash("sha256").update(text).digest("hex")
 const bytes = (text: string) => Buffer.byteLength(text, "utf8")

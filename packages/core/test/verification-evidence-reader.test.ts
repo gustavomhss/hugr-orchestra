@@ -128,7 +128,8 @@ const withFixture = async (body: (root: string, store: ToolOutputStore.Interface
   } finally { await tmp[Symbol.asyncDispose]() }
 }
 
-test("staging is not authority; committed combined and separate originals roundtrip byte-exact after reopen", async () => {
+// Retention requires a real POSIX owner-private directory and files, not a simulated Windows ACL.
+test.skipIf(process.platform === "win32")("staging is not authority; committed combined and separate originals roundtrip byte-exact after reopen", async () => {
   await withFixture((root, store, openAgain) => Effect.gen(function* () {
     const fixtureStore = fixture()
     const deps = { ...fixtureStore.dependencies, root: path.join(root, "evidence"), managedRoot: path.join(root, ToolOutputStore.MANAGED_DIRECTORY), store }
@@ -195,7 +196,7 @@ test("staging is not authority; committed combined and separate originals roundt
   }))
 })
 
-test("foreign scope, expired/revoked access, forged receipt/digest, invalid range and live inspection refuse without page", async () => {
+test.skipIf(process.platform === "win32")("foreign scope, expired/revoked access, forged receipt/digest, invalid range and live inspection refuse without page", async () => {
   await withFixture((root, store) => Effect.gen(function* () {
     const state = fixture()
     const reader = VerificationEvidenceReader.make({ ...state.dependencies, root: path.join(root, "evidence"), managedRoot: path.join(root, ToolOutputStore.MANAGED_DIRECTORY), store })
@@ -238,7 +239,7 @@ test("foreign scope, expired/revoked access, forged receipt/digest, invalid rang
   }))
 })
 
-test("altered artifact or manifest and an unsafe symlink do not deliver bytes", async () => {
+test.skipIf(process.platform === "win32")("altered artifact or manifest and an unsafe symlink do not deliver bytes", async () => {
   await withFixture((root, store) => Effect.gen(function* () {
     const state = fixture()
     const directory = path.join(root, "evidence")
@@ -280,7 +281,7 @@ test("altered artifact or manifest and an unsafe symlink do not deliver bytes", 
   }))
 })
 
-test("only independently inspected scoped diagnostics can stage, and they cannot become D2 pages", async () => {
+test.skipIf(process.platform === "win32")("only independently inspected scoped diagnostics can stage, and they cannot become D2 pages", async () => {
   await withFixture((root, store) => Effect.gen(function* () {
     const state = fixture()
     const deps = { ...state.dependencies, root: path.join(root, "evidence"),
@@ -329,7 +330,7 @@ test("only independently inspected scoped diagnostics can stage, and they cannot
 })
 
 
-test("a nonprivate or replaced managed output namespace cannot be used for B2 staging or delivery", async () => {
+test.skipIf(process.platform === "win32")("a nonprivate or replaced managed output namespace cannot be used for B2 staging or delivery", async () => {
   await withFixture((root, store) => Effect.gen(function* () {
     const state = fixture()
     const managedRoot = path.join(root, ToolOutputStore.MANAGED_DIRECTORY)
@@ -359,5 +360,38 @@ test("a nonprivate or replaced managed output namespace cannot be used for B2 st
     // Even an identical copied original cannot stand in for the pinned namespace.
     expect(yield* reader.read(owner, request)).toBeUndefined()
     expect(yield* reader.verifyRetained(owner, receipt)).toBe(false)
+  }))
+})
+
+
+test.if(process.platform === "win32")("B2 refuses retention and page delivery without a qualified POSIX namespace", async () => {
+  await withFixture((root, store, openAgain) => Effect.gen(function* () {
+    const state = fixture()
+    const deps = { ...state.dependencies, root: path.join(root, "evidence"),
+      managedRoot: path.join(root, ToolOutputStore.MANAGED_DIRECTORY), store }
+    const reader = VerificationEvidenceReader.make(deps)
+    // Exactly the same attestation and read inputs as the supported-host positive cases.
+    expect(yield* reader.retainTest(owner, attestation, combined)).toBeUndefined()
+    for (const data of [{ step: "status" as const, text: statusText }, { step: "diff" as const, text: diffText }]) {
+      expect(yield* reader.retainRead(owner, { intent: intent(data.step), changes, stdout: data.text,
+        stderr: "", outcome: "succeeded", complete: true })).toBeUndefined()
+    }
+    expect(yield* reader.retainRead(owner, { intent: intent("diff"), changes, stdout: "", stderr: "known diagnostic λ",
+      outcome: "failed", complete: false, failureReason: "output-incomplete" })).toBeUndefined()
+    expect(state.proofs).toEqual([])
+    expect(yield* Effect.promise(() => readdir(deps.managedRoot))).toEqual([])
+    const manifests = yield* Effect.promise(() => readdir(deps.root).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return []
+      throw error
+    }))
+    expect(manifests).toEqual([])
+
+    state.finishExecution()
+    const reopened = VerificationEvidenceReader.make({ ...deps, store: yield* openAgain })
+    for (const request of [page("test", "combined"), page("status", "stdout"), page("status", "stderr"),
+      page("diff", "stdout"), page("diff", "stderr")]) {
+      expect(yield* reader.read(owner, request)).toBeUndefined()
+      expect(yield* reopened.read(owner, request)).toBeUndefined()
+    }
   }))
 })

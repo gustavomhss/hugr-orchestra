@@ -5,7 +5,7 @@
  * an actual owner-authorized history recall page. No network inference. */
 import fs from "node:fs"
 import path from "node:path"
-import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "../../../../packages/llm/src"
+import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "@orchestra/llm"
 
 const mode = process.argv[2]
 const root = process.argv[3]
@@ -47,8 +47,8 @@ const { AgentPrompt } = await import("@orchestra/core/agent/prompt")
 const { SessionRunnerModel } = await import("@orchestra/core/session/runner/model")
 const { SessionMessage } = await import("@orchestra/core/session/message")
 const { LayerNodePlatform } = await import("@orchestra/core/effect/app-node-platform")
-const { LLMClient, LLMEvent, Model } = await import("../../../../packages/llm/src")
-const { route } = await import("../../../../packages/llm/src/protocols/openai-chat")
+const { LLMClient, LLMEvent, Model } = await import("@orchestra/llm")
+const { route } = await import("@orchestra/llm/protocols/openai-chat")
 const { eq } = await import("drizzle-orm")
 const { MaestroEvent } = await import("@orchestra/schema/maestro-event")
 const { SessionEvent } = await import("@orchestra/core/session/event")

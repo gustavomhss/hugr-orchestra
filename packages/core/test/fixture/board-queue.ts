@@ -272,6 +272,8 @@ export function repository(key: string, size = 2, full?: object, scoped?: "scrip
       const script = path.join(root, "scoped.sh").replaceAll("\\", "/")
       await git(root, "init", "--bare", remote)
       await git(root, "-c", "init.defaultBranch=main", "init", directory)
+      // Isolate synthetic repository bytes from the runner's platform defaults; explicit attributes still apply.
+      await git(directory, "config", "--local", "core.autocrlf", "false")
       await fs.mkdir(path.join(directory, ".orchestra"))
       if (scoped) await fs.writeFile(script, `echo "$@" >> ${path.join(root, "runs.log").replaceAll("\\", "/")}\n[ -f fail.txt ] && [ ! -f fix.txt ] && exit 1\n[ -f x.txt ] && [ -f y.txt ] && exit 1\n[ -f packages/a/x.txt ] && [ -f packages/b/y.txt ] && exit 1\nexit 0\n`)
       await fs.writeFile(

@@ -24,7 +24,8 @@ const KEY = "ORCHESTRA_RIVET_ATLAS_CONTEXT"
 type Repo = Effect.Success<ReturnType<typeof repository>>
 type Control = { requests: RivetAtlas.ExportRequest[]; source?: RivetAtlas.ProvenTool;
   kind?: "partial-failure" | "revoke" | "permission-revoke" | "durable-revoke" | "limit" | "unrecognized";
-  mutatePermission?: Effect.Effect<void>; afterWrite?: Effect.Effect<void>; afterAuthorize?: Effect.Effect<void>; foreign?: RivetAtlas.ProvenTool }
+  mutatePermission?: Effect.Effect<void>; afterWrite?: Effect.Effect<void>; afterAuthorize?: Effect.Effect<void>; foreign?: RivetAtlas.ProvenTool;
+  observeGitTreatment?: boolean; gitTreatment?: { attributes: string[]; raw: string; filtered: string } }
 const controls = new Map<string, Control>()
 const contextPath = (key: string) => `.atlas/members/backend/context/ses_rivet_${key}_1.jsonl`
 const fixtureChunk = Buffer.from("fixture native result\r\nsecond line\r\n", "utf8")
@@ -67,6 +68,13 @@ const rivet = {
       },
       catch: () => new RivetAtlas.ExportError({ reason: "fixture-write" }),
     })
+    // Capture Git's actual path treatment in the owned bundle scratch before staging.
+    // Negative cases assert this observation outside the port, so an unrelated abort cannot satisfy them.
+    if (control.observeGitTreatment) control.gitTreatment = yield* Effect.promise(async () => ({
+      attributes: (await Bun.$`git check-attr text eol -- ${chunkPath}`.cwd(request.root).quiet().text()).trim().split(/\r?\n/),
+      raw: (await Bun.$`git hash-object --no-filters -- ${chunkPath}`.cwd(request.root).quiet().text()).trim(),
+      filtered: (await Bun.$`git hash-object --path=${chunkPath} -- ${chunkPath}`.cwd(request.root).quiet().text()).trim(),
+    }))
     if (control.afterWrite) yield* control.afterWrite
     if (control.kind === "partial-failure") return yield* new RivetAtlas.ExportError({ reason: "fixture-after-write" })
     if (control.kind === "revoke") delete process.env[KEY]
@@ -184,6 +192,7 @@ describe("Rivet Atlas Board-owned commit", () => {
     Effect.gen(function* () {
       const board = yield* Board.Service
       const fixture = yield* open("RIVETOK", true)
+      fixture.control.observeGitTreatment = true
       const { db } = yield* Database.Service
       for (const attempt of [null, fixture.grant.attempt]) yield* db.insert(BoardNoteTable).values({
         id: NoteID.create(), issue_id: fixture.issue, session_id: fixture.grant.sessionId,
@@ -198,6 +207,10 @@ describe("Rivet Atlas Board-owned commit", () => {
         expect(fixture.control.source).toMatchObject({ messageID: fixture.message,
           tool: { id: "call_native_read", name: "read", state: { status: "completed" } } })
         expect(fixture.control.foreign).toBeUndefined()
+        const rawOID = fileProof(chunkPath, fixtureChunk).gitSHA1
+        expect(fixture.control.gitTreatment).toEqual({
+          attributes: [`${chunkPath}: text: unspecified`, `${chunkPath}: eol: unspecified`], raw: rawOID, filtered: rawOID,
+        })
         expect(yield* presence(fixture.repo)).toBe(true)
         const head = yield* origin(fixture.repo, "bundle-RIVETOK-1")
         expect(head).toMatch(/^[a-f0-9]{40}$/)
@@ -386,6 +399,7 @@ describe("Rivet Atlas Board-owned commit", () => {
       const board = yield* Board.Service
       for (const kind of ["IGNORE", "FILTER"] as const) {
         const fixture = yield* open("RV" + kind, true)
+        fixture.control.observeGitTreatment = kind === "FILTER"
         yield* Effect.promise(async () => {
           const worktree = path.join(fixture.repo.root, "card-1")
           await fs.writeFile(path.join(worktree, kind === "IGNORE" ? ".gitignore" : ".gitattributes"),
@@ -398,6 +412,14 @@ describe("Rivet Atlas Board-owned commit", () => {
           yield* board.queueTick()
           expect(fixture.control.requests).toHaveLength(1)
           expect(fixture.control.source).toBeDefined()
+          if (kind === "FILTER") {
+            const rawOID = fileProof(chunkPath, fixtureChunk).gitSHA1
+            const filteredOID = fileProof(chunkPath, Buffer.from("fixture native result\nsecond line\n", "utf8")).gitSHA1
+            expect(rawOID).not.toBe(filteredOID)
+            expect(fixture.control.gitTreatment).toEqual({
+              attributes: [`${chunkPath}: text: set`, `${chunkPath}: eol: lf`], raw: rawOID, filtered: filteredOID,
+            })
+          }
           expect(yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)).toBe("")
         }))
       }
