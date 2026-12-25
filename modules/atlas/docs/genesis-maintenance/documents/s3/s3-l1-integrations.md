@@ -194,3 +194,7 @@ Rivet e Atlas mantêm engines e stores existentes. A única nova ligação é o 
 ## Delta de robustez do Rivet
 
 O handoff privado explícito mantém as portas Board/Atlas/Rivet existentes: visibilidade positiva do host canônico em cada limite de publicação, marca opaca sem autoridade própria, provas do checkpoint nativo e do arquivo no commit efetivamente landed. A recuperação depois de perda local do objeto só reconcilia um candidato já integrado com ancestrais exatos do base, sem republicação. Sem novo serviço de integração ou chamada de provedor.
+
+## Fronteiras de pacote na qualificação do Rivet
+
+Os ensaios de composição por CLI importam os entrypoints declarados de LLM, Protocol e Atlas Boundary, e portas internas indispensáveis através de facades explícitas somente de teste nos respectivos pacotes privados. Usam as mesmas implementações, handlers, stores e identidades, não mocks substitutos de autorização. A única classificação nova de domínio registra o adaptador Rivet–Atlas no domínio Atlas já existente; não há nova camada de integração ou alteração de credenciais.

@@ -133,3 +133,8 @@ R1 preserva os fatos da qualificação R0 e corrige diagnóstico tipado, isolame
 ## Delta de robustez do Rivet
 
 O host vincula a autorização de origem ao mesmo head/marca landed, ao registro nativo de checkpoint exato no Git e no shard atual, às referências de contexto verificadas, à sessão nativa anterior e à permissão atual. O modelo/variante histórico integra o digest privado da preparação, não o digest material nem o prompt. O orçamento conservador em bytes e a intenção de destino são verificados na admissão/reconciliação opt-in. O consentimento é do lançamento do host; a retirada veda novas ações autorizadas, não apaga o histórico local ou material já publicado. O manifesto de leitura global e a fronteira single-owner existentes permanecem.
+
+## Qualificação dos limites de composição
+
+Os fixtures de CLI passam pelas fronteiras de pacote declaradas e por facades somente de teste que reexportam as implementações reais do host e do store. Os controles de autorização, checkpoint, byte exato no Git, variante de modelo, admissão durável e revogação por reinício continuam a usar o mesmo graph de execução. Não se cria porta pública de runtime, implantação, permissão ou caminho alternativo de recuperação.
+O fixture de recall mantém a prova do blob de predecessor produzido pelo adaptador no repositório sintético POSIX, sem confundi-la com um commit Git ou um handoff landed. Em Windows, a tentativa real de publicação privada de baixo nível é recusada antes de criar `.atlas`. Em ambas as plataformas, o arquivo local de uma sessão estrangeira é verificável no seu próprio escopo e não pode ser recuperado pelo tool da sessão corrente; a recuperação local da própria sessão conserva os bytes exatos.
