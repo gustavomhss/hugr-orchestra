@@ -95,13 +95,150 @@
         ".github/workflows/omni-mirror.yml": "ddafb7c038f4f74e52e09123f13e48a47c09577b"
       },
       "qualification": "Workflow and installation documentation. No new release or native Genesis activation."
+    },
+    "rivet_2078_epic_requalification": {
+      "pr": 2078,
+      "previous_pr_head": "3bf43e7460f0e293b2c74557163f98b35d9262b8",
+      "source_and_body_revision": "e58ee7bbb640cd88ef883eb7c2a312cebc8653f8",
+      "source_and_body_tree": "26be77a217e0e68398da0ce107d1c4d3e1797b24",
+      "initial_epic": {
+        "run": 51728855237,
+        "tested_merge": "626814cfe417cdbca23aadb3f952d1fb60bbf5f0",
+        "jobs": 114,
+        "successful": 100,
+        "failed": 14,
+        "classification": "Ten inherited fixture/platform cases, two planner regressions, one mixed historical/new package-boundary gate, and one Windows Setup Bun filesystem failure before tests. Original reds retained."
+      },
+      "baseline_reproductions": {
+        "verification_windows": 51732202444,
+        "board_windows": 51733193677,
+        "lean_linux": 51732469495,
+        "server_linux": 51733228750,
+        "maestro_linux": 51734163315,
+        "continuity_windows": 51737186687
+      },
+      "diagnostic_and_intermediate_red_runs": [
+        51734286458,
+        51734557539
+      ],
+      "corrected_scoped_evidence": {
+        "verification": {
+          "run": 51733066990,
+          "linux": {
+            "pass": 10,
+            "skip": 2,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 2,
+            "skip": 10,
+            "fail": 0
+          },
+          "scope": "Real unsupported custody refusal and ordinary manual path; inherited POSIX positives retained."
+        },
+        "board": {
+          "run": 51734376601,
+          "linux": {
+            "pass": 58,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 53,
+            "skip": 5,
+            "fail": 0
+          },
+          "scope": "Synthetic repository Git-filter controls, exact ordinary positive and existing explicit-filter negative."
+        },
+        "lean": {
+          "run": 51735360800,
+          "linux": {
+            "pass": 1,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 1,
+            "fail": 0
+          },
+          "scope": "Actual native installed runtime tool discovery for exact Bash, existing single physical result and product measurements retained; diagnostic red identifies missing advertised Bash, not a product failure."
+        },
+        "server": {
+          "run": 51735453324,
+          "linux": {
+            "pass": 29,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 29,
+            "fail": 0
+          },
+          "scope": "Real lazy input codec compile once/cache, unchanged zero-execution controls."
+        },
+        "maestro": {
+          "run": 51735627669,
+          "linux": {
+            "pass": 2,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 2,
+            "fail": 0
+          },
+          "scope": "Actual Task discovery and durable receipts; child/adoption/authority unchanged."
+        },
+        "planner": {
+          "linux_run": 51734451386,
+          "windows_run": 51737263601,
+          "linux": {
+            "pass": 30,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 30,
+            "fail": 0
+          },
+          "scope": "Preserve documented singleton boundary-build producer and complement; no altered timing provenance or shard count."
+        },
+        "package_boundaries": {
+          "run": 51735957635,
+          "composed_cli": {
+            "pass": 4,
+            "fail": 0
+          },
+          "scope": "Actual frozen install and real composed CLI; static full boundary guard 0/0/0 locally. Official integrated module guard pending."
+        },
+        "continuity": {
+          "run": 51737946081,
+          "linux": {
+            "pass": 43,
+            "skip": 1,
+            "fail": 0
+          },
+          "windows": {
+            "pass": 32,
+            "skip": 12,
+            "fail": 0
+          },
+          "scope": "Actual POSIX low-level predecessor export and intentional Windows refusal, verified foreign local archive denied across sessions, own bytes recovered. No landed Git proof inferred from export."
+        }
+      },
+      "updated_documents": [
+        "documents/s1/s1.api.boundaries.md",
+        "documents/s1/s1.core.boundaries.md",
+        "documents/s1/s1.subslice01.session-state-completion.md",
+        "documents/s3/s3-l1-integrations.md",
+        "documents/s3/s3-l1-maestro.md",
+        "documents/s4/S4-L1-host-boundaries.md",
+        "documents/s5/s5.cli.source-l1.adopted.md"
+      ],
+      "generated_ownership_readme": "packages/core/README.md",
+      "qualification": "Scoped official corrective evidence only. Final exact integrated epic CI, ordinary repository guards and neutral Genesis freshness/prepare still pending; the Windows setup failure has no product evidence and must pass the final matrix. No actual provider inference, new authority, active-generation update or production activation. Prior historical generation, Platform200 overlay locators, historical document identities and acceptance remain unchanged."
     }
   },
   "documents": [
     {
       "id": "S1:s1.api.boundaries",
       "path": "documents/s1/s1.api.boundaries.md",
-      "git_blob": "41aff607a71d04733a630d8ece9de1ebca18a228",
+      "git_blob": "6c004112c0948d8841f07150217296eb96d1bd5a",
       "disposition": "updated_body"
     },
     {
@@ -113,7 +250,7 @@
     {
       "id": "S1:s1.core.boundaries",
       "path": "documents/s1/s1.core.boundaries.md",
-      "git_blob": "25a65be5f4b469217b94d6a7806d6451bbe14f6e",
+      "git_blob": "29e409b52fd9b60d02a5313d353438032bac7820",
       "disposition": "updated_body"
     },
     {
@@ -215,7 +352,7 @@
     {
       "id": "S1:s1.subslice01.session-state-completion",
       "path": "documents/s1/s1.subslice01.session-state-completion.md",
-      "git_blob": "41c9904bb16c54c3e60cff90f9f22181b5c4b2a3",
+      "git_blob": "0d7d3fe5a10d690e1784006b70f66e79c792f422",
       "disposition": "updated_body"
     },
     {
@@ -377,13 +514,13 @@
     {
       "id": "S3:s3-l1-integrations",
       "path": "documents/s3/s3-l1-integrations.md",
-      "git_blob": "125eeeb66163e372dfaf6e1682ffcd92d1e1b8f8",
+      "git_blob": "d553933be9c7838c50e2edccc1d928a33b93460d",
       "disposition": "updated_body"
     },
     {
       "id": "S3:s3-l1-maestro",
       "path": "documents/s3/s3-l1-maestro.md",
-      "git_blob": "094aa3d34cdbea2f279bc045cf4385f97b1e99d3",
+      "git_blob": "4e4616cc6a8567caf547dc90c6cc2f9f5f3d4a78",
       "disposition": "updated_body"
     },
     {
@@ -449,7 +586,7 @@
     {
       "id": "S4:S4:L1:host-boundaries",
       "path": "documents/s4/S4-L1-host-boundaries.md",
-      "git_blob": "7e9cf70795bfb3976d5c72a065e1aa7af0355b12",
+      "git_blob": "657cb00f674e0de1af80ea8a6d304daa1fc27bfe",
       "disposition": "updated_body"
     },
     {
@@ -545,7 +682,7 @@
     {
       "id": "S5:s5.cli.source-l1.adopted",
       "path": "documents/s5/s5.cli.source-l1.adopted.md",
-      "git_blob": "ce430a24e70457aded922c72669835f456faa38f",
+      "git_blob": "606c47e482a3c4d2da26ff9a9aba56c5aff23ba9",
       "disposition": "updated_body"
     }
   ]
