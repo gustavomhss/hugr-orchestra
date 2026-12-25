@@ -18,6 +18,10 @@ import { ContinuityMaskingV2 } from "./masking"
 // bounded, independently proven subset into an exclusive private record scratch; no ordinary lookup reads Atlas.
 
 export const PAYLOAD_LIMIT = 32 * 1024
+export const MAX_FRAGMENT_BYTES = 128 * 1024
+export const MAX_SERIES_CHUNKS = 64
+export const MAX_SERIES_BYTES = 2 * 1024 * 1024
+const MAX_INDEX_BYTES = 4 * 1024 * 1024
 // An absolute end assertion: JavaScript's `$` also accepts a final newline.
 export const HASH = /^[0-9a-f]{64}(?![\s\S])/
 const SOURCE = /^msg[A-Za-z0-9_-]+(?![\s\S])/
@@ -31,8 +35,8 @@ const positive = Schema.Int.check(Schema.isGreaterThan(0), Schema.isLessThanOrEq
 const Reference = Schema.Struct({
   id: Schema.String.check(Schema.isPattern(HASH)),
   title: Schema.NonEmptyString,
-  first: Schema.String.check(Schema.isPattern(SOURCE)),
-  last: Schema.String.check(Schema.isPattern(SOURCE)),
+  first: Schema.String.check(Schema.isPattern(SOURCE), Schema.isMaxLength(256)),
+  last: Schema.String.check(Schema.isPattern(SOURCE), Schema.isMaxLength(256)),
   bytes: positive,
 })
 export type Reference = typeof Reference.Type
@@ -94,9 +98,13 @@ export function chunks(sessionID: string, source: string, role: "user" | "assist
   })
 }
 
-/** Publishes chunks under the Session's archive and indexes them; an existing chunk is verified, never rewritten. */
-export const publish = Effect.fn("ContinuityArchive.publish")(function* (sessionID: string, values: readonly Chunk[]) {
-  if (!SESSION.test(sessionID) || values.some((value) => !SOURCE.test(value.first)))
+/** Publish complete groups under the existing manifest format. A repeated
+ * suffix already indexed by another call may not establish a contiguous
+ * series; refuse its mask instead of guessing sibling ownership. */
+export const publish = Effect.fn("ContinuityArchive.publish")(function* (
+  sessionID: string, values: readonly Chunk[], groups: readonly (readonly Chunk[])[] = [],
+) {
+  if (!SESSION.test(sessionID) || values.some((value) => !validChunk(value)))
     return yield* new ArchiveError({ reason: "archive-invalid-identity" })
   const dir = directory(sessionID)
   return yield* locks.withLock(dir)(
@@ -104,21 +112,66 @@ export const publish = Effect.fn("ContinuityArchive.publish")(function* (session
       yield* attempt(() => fs.mkdir(dir, { recursive: true, mode: 0o700 }))
       const retained = yield* index(sessionID)
       const refs = new Map(retained.map((ref) => [ref.id, ref]))
+      const incoming = new Map<string, Chunk>()
       for (const value of values) {
         const existing = refs.get(value.id)
-        if (existing) yield* load(sessionID, existing)
-        if (!existing) yield* atomic(dir, `${value.id}.md`, value.markdown)
+        if (existing && !sameReference(existing, value))
+          return yield* new ArchiveError({ reason: "archive-reference-conflict" })
+        incoming.set(value.id, value)
         refs.set(value.id, { id: value.id, title: value.title, first: value.first, last: value.last, bytes: value.bytes })
       }
-      if (refs.size === retained.length) return
-      yield* atomic(
-        dir,
-        "index.json",
-        JSON.stringify({ version: 1, sessionID, references: [...refs.values()] }, null, 2) + "\n",
-      )
+      const result = [...refs.values()]
+      if (groups.some((group) => !seriesReferences(result, group)))
+        return yield* new ArchiveError({ reason: "archive-series-ambiguous" })
+      const manifest = JSON.stringify({ version: 1, sessionID, references: result }, null, 2) + "\n"
+      if (Buffer.byteLength(manifest) > MAX_INDEX_BYTES)
+        return yield* new ArchiveError({ reason: "archive-index-limit" })
+      const before = new Set(retained.map((ref) => ref.id))
+      for (const value of incoming.values()) {
+        if (before.has(value.id)) yield* load(sessionID, value)
+        else yield* atomic(dir, `${value.id}.md`, value.markdown)
+      }
+      if (refs.size !== retained.length) yield* atomic(dir, "index.json", manifest)
     }),
   )
 })
+
+function sameReference(a: Reference, b: Reference) {
+  return a.id === b.id && a.title === b.title && a.first === b.first && a.last === b.last && a.bytes === b.bytes
+}
+
+function validChunk(value: Chunk) {
+  return HASH.test(value.id) && SOURCE.test(value.first) && SOURCE.test(value.last) &&
+    value.first.length <= 256 && value.last.length <= 256 &&
+    value.bytes > 0 && value.bytes <= MAX_FRAGMENT_BYTES &&
+    Buffer.byteLength(value.markdown) === value.bytes && hash(value.markdown) === value.id &&
+    scrubText(value.markdown) === value.markdown
+}
+
+export function continuation(ref: Reference) {
+  const match = /^(assistant|user) message (msg[A-Za-z0-9_-]+) \(continuation ([1-9][0-9]*)\/([1-9][0-9]*)\)$/.exec(ref.title)
+  const piece = Number(match?.[3]), total = Number(match?.[4])
+  if (!match || match[2] !== ref.first || ref.first !== ref.last ||
+      !Number.isSafeInteger(piece) || !Number.isSafeInteger(total) || piece > total) return
+  return { role: match[1], piece, total }
+}
+
+/** Existing reference order is only accepted when independently derived
+ * expected chunks match exactly one contiguous, bounded sequence. */
+export function seriesReferences(refs: readonly Reference[], expected: readonly Chunk[]) {
+  if (!expected.length || expected.length > MAX_SERIES_CHUNKS ||
+      expected.reduce((sum, chunk) => sum + chunk.bytes, 0) > MAX_SERIES_BYTES ||
+      new Set(expected.map((chunk) => chunk.id)).size !== expected.length) return
+  const start = refs.findIndex((ref) => ref.id === expected[0]?.id)
+  if (start < 0) return
+  const selected = refs.slice(start, start + expected.length)
+  if (selected.length !== expected.length || selected.some((ref, i) => {
+    const position = continuation(ref)
+    return !sameReference(ref, expected[i]!) || ref.first !== expected[0]!.first ||
+      !position || position.piece !== i + 1 || position.total !== expected.length
+  })) return
+  return selected
+}
 
 /** The Session's indexed references; none when nothing was archived. */
 export const list = Effect.fn("ContinuityArchive.list")(function* (sessionID: string) {
@@ -132,8 +185,16 @@ export const read = Effect.fn("ContinuityArchive.read")(function* (sessionID: st
   return ref ? yield* load(sessionID, ref) : undefined
 })
 
-const skipped = { status: "skipped" } as const
+/** Callers must select this descriptor from that Session's already loaded index. */
+export const readIndexed = (sessionID: string, ref: Reference) => load(sessionID, ref)
+
+const skipped = (reason: RivetAtlas.ExportSkipReason) => ({ status: "skipped" as const, reason })
 const invalidExport = () => new ArchiveError({ reason: "archive-export-preflight-unavailable" })
+const exportLimit = () => new ArchiveError({ reason: "archive-export-bound-limit" })
+class ExportBoundExceeded extends Error {}
+const exportSkipReason = (error: ArchiveError): RivetAtlas.ExportSkipReason =>
+  error.reason === "archive-export-empty" ? "archive-empty" :
+    error.reason === "archive-export-bound-limit" ? "archive-limit" : "archive-invalid"
 const safeCurrent = (request: RivetAtlas.ExportRequest) => Effect.gen(function* () {
   return RivetAtlas.granted(request.grant) && (yield* request.current) && RivetAtlas.granted(request.grant)
 }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
@@ -145,21 +206,25 @@ export const exportTo = Effect.fn("ContinuityArchive.exportTo")(function* (
 ): Effect.fn.Return<RivetAtlas.ExportResult, RivetAtlas.ExportError> {
   // Stage 1 is qualified only where owner/mode and no-follow checks have real POSIX semantics.
   if (process.platform === "win32" || typeof process.getuid !== "function" ||
-      !constants.O_NOFOLLOW || !(yield* safeCurrent(request))) return skipped
+      !constants.O_NOFOLLOW) return skipped("unsupported-platform")
+  if (!(yield* safeCurrent(request))) return skipped("authority-unavailable")
   const sessionID = request.grant.sessionId
-  const archive = yield* Effect.gen(function* () {
-    if (!SESSION.test(sessionID)) return undefined
+  const preflight = yield* Effect.gen(function* () {
+    if (!SESSION.test(sessionID)) return skipped("archive-invalid")
     const held = yield* exportSnapshot(sessionID)
-    if (!held || held.masks.length === 0 || held.references.length === 0) return undefined
+    if (held.masks.length === 0 || held.references.length === 0) return skipped("archive-empty")
     const expected = new Map<string, Chunk>()
     let expectedBytes = 0
     for (const [callID, first] of held.masks) {
-      if (!(yield* safeCurrent(request))) return undefined
-      const source = yield* request.source(callID)
+      if (!(yield* safeCurrent(request))) return skipped("authority-unavailable")
+      const source = yield* request.source(callID).pipe(Effect.catchCause((cause) =>
+        Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
+      if (!RivetAtlas.granted(request.grant)) return skipped("authority-unavailable")
       if (!source || !SOURCE.test(source.messageID) || source.tool.id !== callID ||
-          source.tool.state.status !== "completed" || source.tool.provider?.executed === true || PROTECTED.has(source.tool.name) ||
-          Buffer.byteLength(JSON.stringify(source.tool)) > RivetAtlas.MAX_METADATA_BYTES)
-        return undefined
+          source.tool.state.status !== "completed" || source.tool.provider?.executed === true || PROTECTED.has(source.tool.name))
+        return skipped("source-proof-mismatch")
+      if (Buffer.byteLength(JSON.stringify(source.tool)) > RivetAtlas.MAX_METADATA_BYTES)
+        return skipped("archive-limit")
       const call = ToolCallPart.make({ id: callID, name: source.tool.name, input: source.tool.state.input,
         providerExecuted: source.tool.provider?.executed })
       const result = ToolResultPart.make({ id: callID, name: source.tool.name,
@@ -167,11 +232,13 @@ export const exportTo = Effect.fn("ContinuityArchive.exportTo")(function* (
         providerExecuted: source.tool.provider?.executed })
       // Rendering is the same existing Rivet native lowering used to mask; only compare it, never publish regenerated data.
       const chunks = ContinuityMaskingV2.chunks(sessionID, { messageID: source.messageID, call, result, saved: 0 })
-      if (!chunks.length || chunks[0].id !== first || expected.size + chunks.length > RivetAtlas.MAX_REFERENCES) return undefined
+      if (!chunks.length || chunks[0].id !== first) return skipped("source-proof-mismatch")
+      if (expected.size + chunks.length > RivetAtlas.MAX_REFERENCES) return skipped("archive-limit")
       for (const chunk of chunks) {
         expectedBytes += chunk.bytes
-        if (expected.has(chunk.id) || chunk.bytes > RivetAtlas.MAX_CHUNK_BYTES || expectedBytes > RivetAtlas.MAX_BYTES)
-          return undefined
+        if (expected.has(chunk.id)) return skipped("archive-invalid")
+        if (chunk.bytes > RivetAtlas.MAX_CHUNK_BYTES || expectedBytes > RivetAtlas.MAX_BYTES)
+          return skipped("archive-limit")
         expected.set(chunk.id, chunk)
       }
     }
@@ -179,13 +246,19 @@ export const exportTo = Effect.fn("ContinuityArchive.exportTo")(function* (
       const item = expected.get(ref.id)
       return !item || item.markdown !== ref.markdown || item.title !== ref.title || item.first !== ref.first ||
         item.last !== ref.last || item.bytes !== ref.bytes
-    })) return undefined
+    })) return skipped("source-proof-mismatch")
     // Read the existing local bytes again after independent source acquisition; no stale projection or moving archive.
-    const again = yield* exportSnapshot(sessionID)
-    if (!again || JSON.stringify(again) !== JSON.stringify(held)) return undefined
-    return held
-  }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
-  if (!archive || !(yield* safeCurrent(request))) return skipped
+    const again = yield* exportSnapshot(sessionID).pipe(Effect.mapError((error) =>
+      error.reason === "archive-export-empty" ? invalidExport() : error))
+    if (JSON.stringify(again) !== JSON.stringify(held)) return skipped("archive-invalid")
+    return { status: "ready" as const, archive: held }
+  }).pipe(
+    Effect.catch((error) => Effect.succeed(skipped(exportSkipReason(error)))),
+    Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(skipped("archive-invalid"))),
+  )
+  if (preflight.status === "skipped") return preflight
+  if (!(yield* safeCurrent(request))) return skipped("authority-unavailable")
+  const archive = preflight.archive
   // From this boundary on, any failure must abort the exclusive scratch, not be reported as an innocent skip.
   const published = yield* Effect.try({
     try: () => exportContext(request.root, request.grant.member, sessionID,
@@ -225,11 +298,12 @@ const exportSnapshot = Effect.fnUntraced(function* (sessionID: string) {
     const before = await privateDirectory(parent)
     const identity = await privateDirectory(dir)
     return { parent, dir, before, identity }
-  })
-  const indexText = yield* boundedText(path.join(location.dir, "index.json"), RivetAtlas.MAX_METADATA_BYTES)
-  const memoryText = yield* boundedText(path.join(location.dir, "memory.json"), RivetAtlas.MAX_METADATA_BYTES)
+  }).pipe(Effect.mapError((error) => error.reason === "archive-missing"
+    ? new ArchiveError({ reason: "archive-export-empty" }) : error))
+  const indexText = yield* boundedText(path.join(location.dir, "index.json"), RivetAtlas.MAX_METADATA_BYTES, true)
+  const memoryText = yield* boundedText(path.join(location.dir, "memory.json"), RivetAtlas.MAX_METADATA_BYTES, true)
   if (Buffer.byteLength(indexText) + Buffer.byteLength(memoryText) > RivetAtlas.MAX_METADATA_BYTES)
-    return yield* invalidExport()
+    return yield* exportLimit()
   const decoded = decodeManifest(indexText)
   const saved = decodeMemory(memoryText)
   if (Option.isNone(decoded) || Option.isNone(saved) || decoded.value.sessionID !== sessionID ||
@@ -237,9 +311,10 @@ const exportSnapshot = Effect.fnUntraced(function* (sessionID: string) {
       memoryText !== JSON.stringify(saved.value)) return yield* invalidExport()
   const refs = decoded.value.references, masks = saved.value.masks
   if (refs.length > RivetAtlas.MAX_REFERENCES || masks.length > RivetAtlas.MAX_REFERENCES ||
-      new Set(refs.map((ref) => ref.id)).size !== refs.length || new Set(masks.map(([call]) => call)).size !== masks.length ||
       refs.some((ref) => ref.bytes > RivetAtlas.MAX_CHUNK_BYTES) ||
-      refs.reduce((total, ref) => total + ref.bytes, 0) > RivetAtlas.MAX_BYTES) return yield* invalidExport()
+      refs.reduce((total, ref) => total + ref.bytes, 0) > RivetAtlas.MAX_BYTES) return yield* exportLimit()
+  if (new Set(refs.map((ref) => ref.id)).size !== refs.length ||
+      new Set(masks.map(([call]) => call)).size !== masks.length) return yield* invalidExport()
   const ids = new Set(refs.map((ref) => ref.id))
   if (masks.some(([call, ref]) => Buffer.byteLength(call) > 256 || !ids.has(ref)) ||
       !(yield* attempt(() => completeDirectory(location.dir, ids)))) return yield* invalidExport()
@@ -278,10 +353,14 @@ async function completeDirectory(dir: string, ids: ReadonlySet<string>) {
   } finally { await handle.close() }
 }
 /** Limit the actual read, not just the declared length. Do not traverse links or accept replaced/invalid UTF-8 bytes. */
-const boundedText = (file: string, cap: number) => attempt(async () => {
+const boundedText = (file: string, cap: number, metadata = false) => attempt(async () => {
   const before = await fs.lstat(file)
   if (!before.isFile() || before.isSymbolicLink() || !ownerOnly(before) || before.nlink !== 1 ||
-      before.size < 0 || before.size > cap) throw new Error("unsafe archive file")
+      before.size < 0) throw new Error("unsafe archive file")
+  if (before.size > cap) {
+    if (metadata) throw new ExportBoundExceeded()
+    throw new Error("unsafe archive file")
+  }
   const handle = await fs.open(file, constants.O_RDONLY | constants.O_NOFOLLOW)
   try {
     const opened = await handle.stat()
@@ -294,6 +373,7 @@ const boundedText = (file: string, cap: number) => attempt(async () => {
       if (item.bytesRead === 0) break
       read += item.bytesRead
     }
+    if (metadata && read > cap) throw new ExportBoundExceeded()
     if (read !== before.size || read > cap || !sameFile(before, await handle.stat()) ||
         !sameFile(before, await fs.lstat(file))) throw new Error("archive changed")
     return new TextDecoder("utf8", { fatal: true, ignoreBOM: true }).decode(buffer.subarray(0, read))
@@ -314,7 +394,9 @@ export const writeMasks = Effect.fn("ContinuityArchive.writeMasks")(function* (
     Effect.gen(function* () {
       yield* attempt(() => fs.mkdir(dir, { recursive: true, mode: 0o700 }))
       const entry = (yield* memory(sessionID))?.entry ?? null
-      yield* atomic(dir, "memory.json", JSON.stringify({ version: 1, sessionID, entry, masks }))
+      const body = JSON.stringify({ version: 1, sessionID, entry, masks })
+      if (Buffer.byteLength(body) > MAX_INDEX_BYTES) return yield* new ArchiveError({ reason: "archive-memory-limit" })
+      yield* atomic(dir, "memory.json", body)
     }),
   )
 })
@@ -344,35 +426,66 @@ function render(sessionID: string, source: string, role: string, piece: number, 
 }
 
 const index = Effect.fnUntraced(function* (sessionID: string) {
-  const text = yield* readText(path.join(directory(sessionID), "index.json"))
+  const text = yield* readText(path.join(directory(sessionID), "index.json"), MAX_INDEX_BYTES)
   if (text === undefined) return [] as Reference[]
   const manifest = decodeManifest(text)
-  if (Option.isNone(manifest) || manifest.value.sessionID !== sessionID)
+  if (Option.isNone(manifest) || manifest.value.sessionID !== sessionID ||
+      new Set(manifest.value.references.map((ref) => ref.id)).size !== manifest.value.references.length ||
+      manifest.value.references.some((ref) => ref.bytes > MAX_FRAGMENT_BYTES))
     return yield* new ArchiveError({ reason: "archive-corrupt-index" })
   return [...manifest.value.references]
 })
 
 const memory = Effect.fnUntraced(function* (sessionID: string) {
-  const text = yield* readText(path.join(directory(sessionID), "memory.json"))
+  const text = yield* readText(path.join(directory(sessionID), "memory.json"), MAX_INDEX_BYTES)
   if (text === undefined) return undefined
   const stored = decodeMemory(text)
-  if (Option.isNone(stored) || stored.value.sessionID !== sessionID)
+  if (Option.isNone(stored) || stored.value.sessionID !== sessionID ||
+      new Set(stored.value.masks.map(([call]) => call)).size !== stored.value.masks.length)
     return yield* new ArchiveError({ reason: "archive-corrupt-memory" })
   return stored.value
 })
 
 const load = Effect.fnUntraced(function* (sessionID: string, ref: Reference) {
-  const markdown = yield* readText(path.join(directory(sessionID), `${ref.id}.md`))
+  if (!SESSION.test(sessionID) || !HASH.test(ref.id) || ref.bytes <= 0 || ref.bytes > MAX_FRAGMENT_BYTES)
+    return yield* new ArchiveError({ reason: "archive-invalid-identity" })
+  const markdown = yield* readText(path.join(directory(sessionID), `${ref.id}.md`), ref.bytes)
   if (markdown === undefined) return yield* new ArchiveError({ reason: "archive-unavailable" })
-  if (hash(markdown) !== ref.id || Buffer.byteLength(markdown) !== ref.bytes)
+  if (hash(markdown) !== ref.id || Buffer.byteLength(markdown) !== ref.bytes || scrubText(markdown) !== markdown)
     return yield* new ArchiveError({ reason: "archive-corrupt-hash" })
   return { ...ref, markdown } satisfies Chunk
 })
 
-const readText = (file: string) =>
-  attempt(() => fs.readFile(file, "utf8")).pipe(
-    Effect.catch((error) => (error.reason === "archive-missing" ? Effect.succeed(undefined) : Effect.fail(error))),
-  )
+/** Ordinary local reading remains portable, but never follows an archive
+ * link or allocates from an unchecked file size. The private export retains
+ * its stricter owner-only, complete-directory proof separately. */
+const readText = (file: string, cap: number) =>
+  attempt(async () => {
+    const parent = path.dirname(file)
+    const dirs = [parent, path.dirname(parent)]
+    const parents = await Promise.all(dirs.map((dir) => fs.lstat(dir)))
+    if (parents.some((stat) => !stat.isDirectory() || stat.isSymbolicLink())) throw new Error("unsafe archive directory")
+    const before = await fs.lstat(file)
+    if (!before.isFile() || before.isSymbolicLink() || before.size > cap) throw new Error("unsafe archive file")
+    const handle = await fs.open(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+    try {
+      if (!sameFile(before, await handle.stat())) throw new Error("archive changed")
+      const buffer = Buffer.alloc(before.size + 1)
+      let length = 0
+      while (length < buffer.length) {
+        const part = await handle.read(buffer, length, buffer.length - length, length)
+        if (!part.bytesRead) break
+        length += part.bytesRead
+      }
+      if (length !== before.size || !sameFile(before, await handle.stat()) || !sameFile(before, await fs.lstat(file)))
+        throw new Error("archive changed")
+      const after = await Promise.all(dirs.map((dir) => fs.lstat(dir)))
+      if (after.some((stat, index) => !stat.isDirectory() || stat.isSymbolicLink() ||
+        stat.dev !== parents[index]!.dev || stat.ino !== parents[index]!.ino))
+        throw new Error("unsafe archive directory")
+      return new TextDecoder("utf8", { fatal: true, ignoreBOM: true }).decode(buffer.subarray(0, length))
+    } finally { await handle.close() }
+  }).pipe(Effect.catch((error) => error.reason === "archive-missing" ? Effect.succeed(undefined) : Effect.fail(error)))
 
 // Write a private temporary file, flush it, then rename it over the target: readers see the old or the new file.
 const atomic = (dir: string, name: string, content: string) => {
@@ -393,7 +506,8 @@ function attempt<A>(body: () => Promise<A>) {
     catch: (error) =>
       new ArchiveError({
         reason:
-          error instanceof Error && "code" in error && error.code === "ENOENT" ? "archive-missing" : "archive-unavailable",
+          error instanceof ExportBoundExceeded ? "archive-export-bound-limit" :
+            error instanceof Error && "code" in error && error.code === "ENOENT" ? "archive-missing" : "archive-unavailable",
       }),
   })
 }

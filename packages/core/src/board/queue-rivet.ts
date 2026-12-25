@@ -7,6 +7,7 @@ import { SessionMessage } from "@orchestra/schema/session-message"
 import { SessionEvent } from "@orchestra/schema/session-event"
 import { EventTable } from "../event/sql"
 import { Location } from "../location"
+import { Logging } from "../observability/logging"
 import { ProjectTable } from "../project/sql"
 import { RivetAtlas } from "../rivet-atlas"
 import { AbsolutePath } from "../schema"
@@ -236,6 +237,46 @@ export const effectivePushDestination = (ctx: Context, directory: string, repo: 
 export const effectiveFetchDestination = (ctx: Context, directory: string, repo: string) =>
   effectiveDestination(ctx, directory, repo, "fetch")
 
+/** Only this canonical, exact base fetch may recover a locally absent
+ * candidate. No remote-tracking ref, replacement object or lazy fetch
+ * provides private landed ancestry. */
+export const canonicalBase = Effect.fnUntraced(function* (ctx: Context, directory: string, repo: string, base: string) {
+  const source = yield* effectiveFetchDestination(ctx, directory, repo)
+  if (!source) return
+  const fetched = yield* ctx.git(directory, ["fetch", "--quiet", "--no-tags", "--no-recurse-submodules",
+    "--refmap=", source, `refs/heads/${base}`], rivetGitEnv)
+  if (fetched.code !== 0) return
+  const exact = yield* ctx.git(directory, ["rev-parse", "--verify", "--quiet", "FETCH_HEAD^{commit}"], rivetGitEnv)
+  if (exact.code !== 0 || !SHA.test(exact.out) || (yield* effectiveFetchDestination(ctx, directory, repo)) !== source) return
+  return { source, tip: exact.out }
+})
+
+/** Refetching is not recovery if the current fetch binding or FETCH_HEAD
+ * changed during the exact marker/ancestry proof. */
+export const baseStillCurrent = Effect.fnUntraced(function* (
+  ctx: Context, directory: string, repo: string, proof: { readonly source: string; readonly tip: string },
+) {
+  if ((yield* effectiveFetchDestination(ctx, directory, repo)) !== proof.source) return false
+  const current = yield* ctx.git(directory, ["rev-parse", "--verify", "--quiet", "FETCH_HEAD^{commit}"], rivetGitEnv)
+  return current.code === 0 && current.out === proof.tip
+})
+
+/** The Rivet destination profile admits github.com only. Bind visibility to
+ * the same host, independently of the CLI's default authenticated GitHub host. */
+export const knownPrivateRepository = Effect.fnUntraced(function* (gh: Context["deps"]["gh"], repo: string | null) {
+  if (!repo) return false
+  const visibility = yield* gh(["api", `repos/${repo}`, "--jq", ".private", "--hostname", "github.com"])
+  return visibility.exitCode === 0 && visibility.stdout.trim() === "true"
+})
+
+/** The record's initial privacy observation can expire during assembly. Obtain
+ * fresh positive evidence immediately before candidate publication, then
+ * recheck the effective Git destination and let the caller check live consent. */
+export const effectivePrivatePushDestination = Effect.fnUntraced(function* (ctx: Context, directory: string, repo: string) {
+  if (!(yield* knownPrivateRepository(ctx.deps.gh, repo))) return
+  return yield* effectivePushDestination(ctx, directory, repo)
+})
+
 type Exported = Extract<RivetAtlas.ExportResult, { status: "exported" }>
 /** A writer receipt identifies exact raw bytes, not an assertion that Git
  * has retained them. Reuse the same bounded file proof as landed origin;
@@ -283,7 +324,8 @@ export const readMarker = Effect.fnUntraced(function* (ctx: Context, directory: 
   // marker whitespace or hide a malformed marker in a root commit subject.
   const read = yield* ctx.git(directory, ["show", "-s", "--no-show-signature", "--no-notes",
     "--format=parents:%P%n%B%nend:rivet-marker", head], rivetGitEnv)
-  if (read.code !== 0 || Buffer.byteLength(read.out, "utf8") > RivetAtlas.MAX_METADATA_BYTES) return { status: "invalid" as const }
+  if (read.code !== 0) return { status: "unavailable" as const }
+  if (Buffer.byteLength(read.out, "utf8") > RivetAtlas.MAX_METADATA_BYTES) return { status: "invalid" as const }
   const lines = read.out.split("\n")
   if (!lines[0]?.startsWith("parents:") || lines.at(-1) !== "end:rivet-marker") return { status: "invalid" as const }
   return parseMarker(lines[0].slice("parents:".length), lines.slice(1, -1).join("\n"), label)
@@ -337,8 +379,7 @@ export const markedSettlement = Effect.fnUntraced(function* (
     return !!live && live.issue.id === member.issue.id && live.head === member.head &&
       live.memberCreated === member.memberCreated && (yield* witness.current)
   }))
-  const visible = yield* ctx.deps.gh(["api", `repos/${grant.repo}`, "--jq", ".private"])
-  if (visible.exitCode !== 0 || visible.stdout.trim() !== "true" || !(yield* current)) return
+  if (!(yield* knownPrivateRepository(ctx.deps.gh, grant.repo)) || !(yield* current)) return
   const destination = yield* effectivePushDestination(ctx, directory, grant.repo)
   if (!destination || !(yield* current)) return
   // No network after this point. Fresh Location/permission and Board state
@@ -358,12 +399,15 @@ export const exportMember = Effect.fnUntraced(function* (
   const port = ctx.deps.rivet?.export
   const authorize = ctx.deps.rivet?.authorize
   if (!port || !authorize || !RivetAtlas.granted(grant)) return undefined
+  const skipped = (reason: RivetAtlas.ExportSkipReason | "unspecified") =>
+    Logging.localWarning(reason).pipe(Effect.as(undefined))
   const witness = yield* authorization(ctx, project, directory, member, grant)
-  if (!witness) return undefined
+  if (!witness) return yield* skipped("authority-unavailable")
   const { before, current } = witness
   const destination = yield* effectivePushDestination(ctx, directory, grant.repo)
   if (!destination || !(yield* current) ||
-      !(yield* unavailable(authorize({ grant, location: before.location, current }))) || !(yield* current)) return undefined
+      !(yield* unavailable(authorize({ grant, location: before.location, current }))) || !(yield* current))
+    return yield* skipped("authority-unavailable")
   let calls = 0
   const request: RivetAtlas.ExportRequest = {
     root: scratch, grant, location: before.location, at: new Date(before.finished).toISOString(), current,
@@ -377,9 +421,13 @@ export const exportMember = Effect.fnUntraced(function* (
       })
     }),
   }
-  if (!(yield* current)) return undefined
+  if (!(yield* current)) return yield* skipped("authority-unavailable")
   const result = yield* port(request)
-  if (result.status === "skipped") return undefined
+  if (result.status === "skipped") {
+    // The port is extensible. Never log an unrecognized claim or payload.
+    const reason = RivetAtlas.EXPORT_SKIP_REASONS.find((value) => value === result.reason)
+    return yield* skipped(reason ?? "unspecified")
+  }
   // Retain the independent Board fence around the writer's receipt (including
   // durable mutation during that check). Then assess actual source Location
   // permissions last: authorize itself checks Board current before its live

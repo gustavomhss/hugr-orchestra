@@ -13,7 +13,7 @@ import {
 } from "@orchestra/atlas-boundary/record-log"
 import { Board } from "@orchestra/schema/board"
 import { RivetAtlas } from "../rivet-atlas"
-import { exportMember, marker, readMarker, rivetGitEnv, verifyGitProof, type Member } from "./queue-rivet"
+import { effectivePushDestination, exportMember, knownPrivateRepository, marker, readMarker, rivetGitEnv, verifyGitProof, type Member } from "./queue-rivet"
 import { PartTable, SessionTable } from "../session/sql"
 import type { BoardRecord } from "./record"
 import {
@@ -97,12 +97,22 @@ export function makeRecord(ctx: Context) {
   ) {
     const now = yield* Clock.currentTimeMillis
     const issues = members.map((member) => member.issue)
-    // An unknown visibility is treated as public, so free text never reaches a tree that might be.
-    const visibility = yield* deps.gh(["api", `repos/${row.github_repo}`, "--jq", ".private"])
-    const redact = visibility.exitCode !== 0 || visibility.stdout.trim() !== "true"
-    // No archive lookup for ordinary/public/unknown requests. Existing Board
-    // record redaction remains independent of the optional exact host grant.
-    const grant = !redact && deps.rivet?.export ? RivetAtlas.currentGrant() : undefined
+    // Only the exact handoff profile may substitute the canonical github.com
+    // visibility authority. Ordinary records retain their existing remote/CLI
+    // privacy contract, including deployments using a different GitHub host.
+    const requested = deps.rivet?.export ? RivetAtlas.currentGrant() : undefined
+    const scoped = requested && requested.repo === row.github_repo && requested.projectId === row.repo_project_id &&
+      members.some(({ issue, attempt }) => `${row.key}-${issue.number}` === requested.taskId &&
+        issue.attempts === requested.attempt && issue.session_id === requested.sessionId && issue.seat === requested.member &&
+        attempt?.n === requested.attempt && attempt.session_id === requested.sessionId && attempt.seat === requested.member)
+      ? requested : undefined
+    const canonical = scoped && (yield* effectivePushDestination(ctx, directory, scoped.repo))
+    const privateRecord = canonical && scoped
+      ? yield* knownPrivateRepository(deps.gh, scoped.repo)
+      : yield* deps.gh(["api", `repos/${row.github_repo}`, "--jq", ".private"]).pipe(Effect.map((visible) =>
+          visible.exitCode === 0 && visible.stdout.trim() === "true"))
+    const redact = !privateRecord
+    const grant = !redact && canonical ? scoped : undefined
     let candidate: Member | undefined
     const ids = issues.map((issue) => issue.id)
     const found = yield* deps.quiet((tx) =>

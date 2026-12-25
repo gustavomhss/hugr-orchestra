@@ -27,7 +27,7 @@ import { drift } from "./queue-drift"
 import { capacity, global, lanes } from "./queue-lanes"
 import type { Lane } from "./queue-lanes"
 import { makeRecord } from "./queue-record"
-import { effectivePushDestination, rivetGitEnv, type Member } from "./queue-rivet"
+import { effectivePrivatePushDestination, rivetGitEnv, type Member } from "./queue-rivet"
 import { BoardReviewReceipts } from "./review-receipts"
 import { makeRed } from "./queue-red"
 import { makeSettle } from "./queue-settle"
@@ -637,7 +637,7 @@ export function make(deps: Deps) {
     const { bundleHead, tree, current, destination, grant } = prepared
     const branch = `bundle-${row.key}-${n}`
     const lanePackages = lane?.packages && dispatched({ packages: lane.packages }, contract) ? lane.packages : null
-    if (destination && (!grant || (yield* effectivePushDestination({ deps, git }, directory, grant.repo)) !== destination)) return
+    if (destination && (!grant || (yield* effectivePrivatePushDestination({ deps, git }, directory, grant.repo)) !== destination)) return
     if (current && !(yield* current)) return
     const pushed = yield* git(directory, ["push", "--quiet", "--force", destination ?? "origin", `${bundleHead}:refs/heads/${branch}`],
       destination ? rivetGitEnv : undefined)

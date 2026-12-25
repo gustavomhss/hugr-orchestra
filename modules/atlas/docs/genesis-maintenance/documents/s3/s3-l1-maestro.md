@@ -192,3 +192,11 @@ Rivet é a identidade pública única do ciclo de contexto e do estágio antes c
 ## Rivet–Atlas: handoff privado delimitado
 
 O handoff Rivet–Atlas não concede autoridade ao Maestro nem ao modelo: o host opta por identidade exata do Board, tentativa nativa e seat, policy configurada/live e destino privado. Um checkpoint de memória deve ter sido produzido/admitido pelo tool canônico e estar realmente no repositório landed. Preview e preparação não são prova de entrega. [docs/specs/rivet/atlas-handoff.md]
+
+## Delta de robustez do Rivet
+
+O Maestro continua dono da atribuição e fila do Board, não recebe nova autorização implícita do digest. A publicação candidata exige a visibilidade e grant atuais; o fechamento do base e a recuperação distinguem novo push de registro já landed. Um checkpoint origin-bound precisa ter sido deliberadamente incluído no commit privado da tarefa, sem staging automático de Memory pelo handoff.
+
+## Qualificação da navegação nativa de Task
+
+A jornada determinística do Task de planejamento não presume que a primeira seleção de tools exponha `task`. Quando ausente, usa o `discover_tools` realmente oferecido, abre o nome exato, verifica a página recebida e que o nome exato de Task foi anunciado no pedido seguinte, e só então executa o único Task. Os recibos nativos do pai, o filho único, as raízes de escrita vazias e a ausência de adoção ou dispatch indevido continuam exigidos. A projeção de fatos usa o mesmo `SessionEvent` reexportado pelo entrypoint público de Session; não muda a cadeia de evidência ou o catálogo de tools.

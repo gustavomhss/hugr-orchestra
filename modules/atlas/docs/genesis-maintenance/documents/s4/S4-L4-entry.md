@@ -58,3 +58,7 @@ Os quatro needs L4 têm funções diferentes. Para ações, as chaves planejadas
 Pare quando a resposta já tem sustentação, o orçamento acabar ou surgir HOLD/erro/gap material. Exit 2 conserva HOLD/recusa; exit 1 indica erro. Não conclua ausência a partir de indisponibilidade nem force leitura histórica como resposta corrente. Preserve diagnóstico e procure o responsável pela porta; não contorne seleção/publicação abrindo o CAS. [S4:L3:system-flows § Após falha, separar recuperação de nova publicação]
 
 Uma leitura servida vale para scope/objetos/vínculos verificados; não prova instalação, autenticação ou custo. Intakes pendentes de J1/J2, binding, publicação e consumidor independente; holds herdados impedem tratar candidato como corrente. Tokens/cobrança não expostos: UNKNOWN.
+
+## Delta de robustez do Rivet
+
+O caminho explícito de retomada privada exige tarefa/seat/session real, checkpoint nativo e referências já presentes no record marcado landed, consentimento no lançamento do host e permissões atuais. A prévia, intenção persistida, admissão e wire são observações distintas; falta de prova ou capacidade não provoca reconstrução nem escolha silenciosa de modelo.

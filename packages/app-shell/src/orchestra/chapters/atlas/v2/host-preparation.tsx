@@ -11,11 +11,12 @@ import { useModels } from "@/context/models"
 import { useSync } from "@/context/sync"
 import { agentKey } from "@/context/agent-identity"
 import { Btn } from "../kit/controls"
-import { Icon, useAtlasWords } from "../kit/chips"
+import { Icon } from "../kit/chips"
 import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
 import { AtlasHostActionSummary } from "./host-action-summary"
+import { AtlasHostFailure } from "./host-preparation-failure"
 import { AtlasIdentityValue } from "./exploration-identity"
 import { RecordedContentNote } from "./knowledge-primitives"
 import { elementVerticalScale } from "./workspace-panel-focus"
@@ -43,7 +44,6 @@ export function AtlasHostPreparation(props: {
   const memberFieldId = createUniqueId()
   const discardNoteId = createUniqueId()
   const language = useLanguage()
-  const words = useAtlasWords()
   const models = useModels()
   const sync = useSync()
   const memberLabel = (id: string | null) => sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? id ?? ""
@@ -85,9 +85,11 @@ export function AtlasHostPreparation(props: {
   const choices = createMemo(() =>
     models.list().filter((model) => models.visible({ providerID: model.provider.id, modelID: model.id })),
   )
+  const originDraft = () => state.draft?.preview.kind === "resume" && state.draft.preview.mode === "origin-bound"
   const chosen = () =>
     choices().find((model) => `${model.provider.id}/${model.id}` === state.model) ??
-    (state.draft?.intent ? undefined : choices()[0])
+    (state.draft?.intent || (originDraft() && state.model) ? undefined : choices()[0])
+  const explicitDestinationModel = () => state.start || (originDraft() && state.model !== "")
   const stale = () => (state.draft?.preview.manifestId ?? props.input.expectedManifestId) !== props.currentManifestId
   const ownership = () => props.input.kind === "ownership"
   const emptyInitialWrite = () =>
@@ -270,7 +272,7 @@ export function AtlasHostPreparation(props: {
       draft.receipt?.state === "blocked"
     )
       return
-    const model = chosen()
+    const model = explicitDestinationModel() ? chosen() : undefined
     const id = state.activeKey
     const viewKey = key()
     const visible = () =>
@@ -288,7 +290,7 @@ export function AtlasHostPreparation(props: {
       preparedDigest: draft.preview.preparedDigest,
       destination: ownership() ? ("worktree" as const) : ("session" as const),
       start: ownership() ? false : state.start,
-      ...(!ownership() && state.start && model ? { model: { providerID: model.provider.id, id: model.id } } : {}),
+      ...(!ownership() && model ? { model: { providerID: model.provider.id, id: model.id } } : {}),
     }
     const knownSuccess = () => {
       const stored = props.drafts.get(id)
@@ -368,52 +370,6 @@ export function AtlasHostPreparation(props: {
       props.executions.finish(draft.operationId)
       if (visible()) setState("executing", false)
     }
-  }
-
-  function Failure() {
-    const reason = () => state.reason || state.draft?.receipt?.reason
-    return (
-      <Show when={state.error || state.draft?.receipt?.state === "blocked"}>
-        <div class="ath-error" role="alert">
-          <p>
-            {state.draft?.rejection
-              ? language.t("orchestra.atlas.host.requestRefused")
-              : state.error || language.t("orchestra.atlas.host.blockedReceipt")}
-          </p>
-          <Show when={reason()}>
-            {(value) => (
-              <div class="ath-error-reason">
-                <strong>{language.t("orchestra.atlas.host.reason")}</strong>
-                <Show when={words.refusal(value()) !== value()}>
-                  <p>{words.refusal(value())}</p>
-                </Show>
-                <code>{value()}</code>
-                <Show when={words.refusal(value()) === value()}>
-                  <p class="ath-reason-translation">{language.t("orchestra.atlas.host.untranslatedReason")}</p>
-                </Show>
-              </div>
-            )}
-          </Show>
-          <Show when={state.details[0]}>
-            <p class="ath-error-detail">{state.details[0]}</p>
-          </Show>
-          <Show when={state.draft?.rejection}>
-            <p class="ath-recovery-note">
-              {language.t(ownership() ? "orchestra.atlas.host.retryReviewFiles" : "orchestra.atlas.host.retryReview")}
-            </p>
-          </Show>
-          <Show when={state.draft?.receipt?.state === "blocked"}>
-            <p class="ath-recovery-note">{language.t("orchestra.atlas.host.blockedRecovery")}</p>
-          </Show>
-          <Show when={state.details.length > 1}>
-            <details>
-              <summary>{language.t("orchestra.atlas.host.reasonDetails")}</summary>
-              <For each={state.details.slice(1)}>{(detail) => <p>{detail}</p>}</For>
-            </details>
-          </Show>
-        </div>
-      </Show>
-    )
   }
 
   return (
@@ -592,7 +548,7 @@ export function AtlasHostPreparation(props: {
         </div>
       </Show>
       <Show when={!state.errorAtAction && !state.draft}>
-        <Failure />
+        <AtlasHostFailure error={state.error} reason={state.reason} details={state.details} draft={state.draft} ownership={ownership()} />
       </Show>
       <Show
         when={state.draft}
@@ -715,7 +671,7 @@ export function AtlasHostPreparation(props: {
                       <small>{language.t("orchestra.atlas.host.startNote")}</small>
                     </span>
                   </label>
-                  <Show when={state.start}>
+                  <Show when={state.start || originDraft()}>
                     <label class="atv-field">
                       <span>{language.t("orchestra.atlas.sheets.delegate.model")}</span>
                       <select
@@ -724,7 +680,7 @@ export function AtlasHostPreparation(props: {
                         value={
                           draft().intent?.model
                             ? `${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`
-                            : chosen()
+                            : explicitDestinationModel() && chosen()
                               ? `${chosen()!.provider.id}/${chosen()!.id}`
                               : ""
                         }
@@ -735,7 +691,10 @@ export function AtlasHostPreparation(props: {
                             {draft().intent!.model!.providerID}/{draft().intent!.model!.id}
                           </option>
                         </Show>
-                        <Show when={!choices().length && !draft().intent?.model}>
+                        <Show when={originDraft() && !state.start && !draft().intent?.model}>
+                          <option value="">{language.t("orchestra.atlas.host.recordedModel")}</option>
+                        </Show>
+                        <Show when={!choices().length && !draft().intent?.model && (!originDraft() || state.start)}>
                           <option value="">{language.t("orchestra.atlas.sheets.delegate.noModel")}</option>
                         </Show>
                         <For each={choices()}>
@@ -769,7 +728,7 @@ export function AtlasHostPreparation(props: {
                     }}
                   />
                   <Show when={state.errorAtAction || draft().receipt?.state === "blocked"}>
-                    <Failure />
+                    <AtlasHostFailure error={state.error} reason={state.reason} details={state.details} draft={state.draft} ownership={ownership()} />
                   </Show>
                   <Show when={state.uncertain && !state.executing && !state.error}>
                     <div class="ath-notice" role="status">
@@ -816,7 +775,7 @@ export function AtlasHostPreparation(props: {
                         state.executing ||
                         draft().receipt?.state === "blocked" ||
                         (!state.uncertain && stale()) ||
-                        (!draft().intent && state.start && !chosen())
+                        (!draft().intent && explicitDestinationModel() && !chosen())
                       }
                       onClick={() => void execute()}
                     />

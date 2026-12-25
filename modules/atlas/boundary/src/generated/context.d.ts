@@ -40,6 +40,16 @@ export interface ContextFileProof {
 	readonly gitSHA1: string;
 	readonly gitSHA256: string;
 }
+export interface ContextChunk {
+	readonly session: string;
+	readonly reference: ContextReference;
+	readonly markdown: string;
+}
+export interface ContextSelection {
+	readonly archive: ContextRead;
+	readonly chunks: readonly ContextChunk[];
+	readonly files: readonly ContextFileProof[];
+}
 export interface ContextRead {
 	readonly seat?: string;
 	readonly references: readonly ContextReference[];
@@ -81,10 +91,13 @@ export declare function readContextChunk(repoPath: string, seat: string, session
 	readonly reference: ContextReference;
 	readonly markdown: string;
 } | undefined;
+/** Capture one verified log and one exact copy of each selected body.
+ * Derive every proof from the bytes actually returned; recheck the exact
+ * complete log at the end. The host must independently prove committed
+ * custody and reselect/revalidate at each authorization boundary. */
+export declare function readContextSelection(repoPath: string, seat: string, session: string, select: (references: readonly ContextReference[]) => readonly string[] | undefined): ContextSelection | undefined;
 /** Exact existing context log plus selected verified reference bodies, with
- * no scan of other sessions. A content identifier is not committed custody:
- * the host independently matches these Git object proofs to the actual
- * immutable accepted Board bundle. */
+ * no scan of other sessions. A content identifier is not committed custody. */
 export declare function contextFileProofs(repoPath: string, seat: string, session: string, referenceIDs: readonly string[]): readonly ContextFileProof[] | undefined;
 
 export {};

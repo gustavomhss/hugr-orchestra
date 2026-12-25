@@ -4,7 +4,7 @@
 // request assembly are real; the provider is deterministic and never uses network.
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { realpath, mkdir } from "node:fs/promises"
+import { realpath, mkdir, readdir } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
@@ -62,14 +62,18 @@ function corpus(heldOut: boolean) {
   return { fingerprint, changes, originals }
 }
 type PairResult = ReturnType<CostLedger["summary"]> & { pages: number; decision: ReturnType<typeof verdict> }
-type Negative = "revoked-after-leaf" | "projection-mismatch" | "projection-truncated"
+type Negative = "revoked-after-leaf" | "projection-mismatch" | "projection-truncated" | "windows-retention-denied"
 function arm(optimized: boolean, heldOut: boolean, batched?: boolean): Promise<PairResult>
 function arm(optimized: true, heldOut: false, batched: false, negative: Negative): Promise<void>
 async function arm(optimized: boolean, heldOut: boolean, batched = false, negative?: Negative): Promise<PairResult | void> {
+  const windowsDenied = negative === "windows-retention-denied"
+  const publicationNegative = negative !== undefined && !windowsDenied
+  const manual = !optimized || windowsDenied
   const temp = await tmpdir()
   try {
     const root = await realpath(temp.path)
     const managedRoot = path.join(root, ToolOutputStore.MANAGED_DIRECTORY)
+    const evidenceRoot = path.join(root, "private-evidence")
     await mkdir(managedRoot, { mode: 0o700 })
     const { fingerprint, changes, originals } = corpus(heldOut)
     const binding: P0.PlanBinding = { planID: "fixture-pair-plan", ownerSession: sessionID, inputID, seatID: AgentV2.defaultID,
@@ -79,7 +83,7 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
       test: { command: C.d1Command, args: C.d1Args, oracleRef: C.oracleRef }, read: { status: true, diff: true, fullEvidenceRequired: true },
       limits: { maxVisibleActions: 3, deadline: 9000 } }
     let clock = 1, remaining = 2, grant = false, executing = true, ownerAllowed = true
-    let injections = 0, withheldBase64: string | undefined
+    let injections = 0, retainAttempts = 0, inspections = 0, withheldBase64: string | undefined
     const withheldMarker = "UNQUALIFIED_TEST_PAGE_PROJECTION"
     let owner: C.OwnerScope | undefined
     let reader: C.EvidenceReader
@@ -128,7 +132,9 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
           processRef: "fixture-process", executable: "/usr/bin/python3", argv: ["-m", "unittest", "orchestra_candidate_json"], runtimeDigest: hash("fixture-runtime"),
           nonInteractive: true, joined: true, isolated: true, exit: 0, capturedSha256: hash(combined), capturedBytes: Buffer.byteLength(combined),
           oracleRef: C.oracleRef, oracleProofRef: "fixture-oracle", executedTests: 2, testIDs: ["fixture.one", "fixture.two"], before: fingerprint, after: fingerprint }
+        retainAttempts++
         const evidence = yield* reader.retainTest(owner, attestation, combined)
+        if (windowsDenied) expect(evidence).toBeUndefined()
         if (!evidence) return
         const receipt: P0.TestReceipt = { protocol: P0.protocol, binding, step: "test", provenance: "provider-request", executor: "orchestra",
           providerExecuted: false, singleTool: true, tool: "bash", settlementVerified: true, messageID: native.messageID,
@@ -163,6 +169,11 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
     const client = Layer.mock(LLMClient.Service, {
       stream: (request: LLMRequest) => {
         requests.push(request)
+        if (windowsDenied) {
+          expect(request.tools.some((tool) => tool.name === Decision.name)).toBe(false)
+          expect(request.tools.some((tool) => tool.name === "bash")).toBe(true)
+          expect(request.tools.some((tool) => tool.name === "unused_0")).toBe(true)
+        }
         let delivered = 0
         for (const call of pending) {
           const result = request.messages.flatMap((message) => message.content).find((part) => part.type === "tool-result" && part.id === call.id)
@@ -200,11 +211,11 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
           })
           const emitted = [LLMEvent.stepStart({ index: 0 }), ...events,
             LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }), LLMEvent.finish({ reason: "tool-calls" })]
-          const category = requests.length === 1 ? "D1" : optimized ? (batched ? "D2-reader-batch" : "D2-reader-page") : "manual-" + operations[0]!.step
+          const category = requests.length === 1 ? "D1" : manual ? "manual-" + operations[0]!.step : (batched ? "D2-reader-batch" : "D2-reader-page")
           return Stream.fromIterable(costs.add(request, category, emitted, delivered))
         }
         if (requests.length === 1) return send([{ name: "bash", input: { command }, step: "test", stream: "combined" }])
-        if (optimized && nextOffsets.size) {
+        if (!manual && nextOffsets.size) {
           expect(request.tools.map((tool) => tool.name)).toEqual([Decision.name])
           expect(JSON.stringify(request.system)).not.toContain("verification:v1:")
           const wanted = channels.filter(([step, stream]) => nextOffsets.has(key(step, stream))).slice(0, batched ? channels.length : 1)
@@ -213,7 +224,7 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
             return { name: Decision.name, input: { step, stream, offset, limit: C.maxPageBytes }, step, stream, offset }
           }))
         }
-        if (!optimized) {
+        if (manual) {
           if (!observed.has("status:stdout")) return send([{ name: "bash", input: { command: "git status" }, step: "status", stream: "stdout" }])
           if (!observed.has("diff:stdout")) return send([{ name: "bash", input: { command: "git diff" }, step: "diff", stream: "stdout" }])
         }
@@ -221,7 +232,7 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
           .toBe(stream === "stderr" ? "" : originals[step])
         done = verdict(observed, d1ExitZero, fingerprint.changedPaths)
         expect(done.manualReviewEligible).toBe(true)
-        return Stream.fromIterable(costs.add(request, optimized ? "D2-manual-review" : "ordinary-manual-review",
+        return Stream.fromIterable(costs.add(request, manual ? "ordinary-manual-review" : "D2-manual-review",
           fragmentFixture("text", "decision", [JSON.stringify(done)]).completeEvents, delivered))
       },
       prepare: () => Effect.die("No real provider transport in offline calibration"),
@@ -232,7 +243,7 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
       const base = yield* ToolOutputStore.Service
       return ToolOutputStore.Service.of({ ...base, bound: (input) => base.bound(input).pipe(Effect.map((result) => {
         const structured = input.output.structured as Partial<C.EvidencePage> | undefined
-        if (!negative || typeof structured?.base64 !== "string" || structured.step !== "test") return result
+        if (!publicationNegative || typeof structured?.base64 !== "string" || structured.step !== "test") return result
         injections++; withheldBase64 = structured.base64
         if (negative === "revoked-after-leaf") { ownerAllowed = false; grant = false; return result }
         return { ...result, output: { ...result.output, content: [{ type: "text" as const, text: withheldMarker }] },
@@ -258,7 +269,7 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
     nodes: [ToolOutputStore.node],
     replacements: [
       [Global.node, Global.layerWith({ data: root })],
-      ...(negative ? [[ToolOutputStore.node, instrumentedStore] as const] : []),
+      ...(publicationNegative ? [[ToolOutputStore.node, instrumentedStore] as const] : []),
       [Snapshot.node, Layer.mock(Snapshot.Service, { capture: () => Effect.succeed(Snapshot.ID.make(fingerprint.candidateTree)), files: () => Effect.succeed([]) })],
       [P1.node, Layer.succeed(P1.Service, P1.Service.of(optimized ? { port, decision: { prepare: (req) => decisionPort?.prepare(req) ?? Effect.succeed(undefined) } } : {}))],
     ],
@@ -267,8 +278,8 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
       yield* Harness.setup
       const db = (yield* Database.Service).db
       const store = yield* ToolOutputStore.Service
-      reader = VerificationEvidenceReader.make({ root: path.join(root, "private-evidence"), managedRoot, store, privateStore,
-        inspect: () => Effect.succeed(true), now: () => clock })
+      reader = VerificationEvidenceReader.make({ root: evidenceRoot, managedRoot, store, privateStore,
+        inspect: () => Effect.sync(() => { inspections++; return true }), now: () => clock })
       const claims = new Set<string>()
       decisionPort = yield* Decision.makePort({ reader, privateStore,
         open: (request) => Effect.gen(function* () {
@@ -294,12 +305,36 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
       yield* sessions.prompt({ id: inputID, sessionID, prompt: Prompt.make({ text: "Verify this fixture and inspect original evidence." }), resume: false })
       const runner = yield* SessionRunner.Service
       yield* runner.run({ sessionID, force: true })
+      if (windowsDenied) {
+        // The ordinary provider request really settled D1, but the B2 reader could not establish
+        // the owner-private POSIX namespace. No host continuation, D2 reader, or retained original.
+        expect(retainAttempts).toBe(1)
+        expect(inspections).toBeGreaterThan(0)
+        expect(state?.phase).toBe("await-test")
+        expect(committed.size).toBe(0)
+        expect(pages).toBe(0)
+        expect(requests).toHaveLength(4)
+        expect(done?.manualReviewEligible).toBe(true)
+        expect(costs.summary().calls.map((call) => call.category)).toEqual(["D1", "manual-status", "manual-diff", "ordinary-manual-review"])
+        if (!owner) return yield* Effect.die("Missing original fixture scope")
+        expect(yield* reader.read(owner, { step: "test", stream: "combined", offset: 0, limit: 4096 })).toBeUndefined()
+        expect(yield* Effect.promise(() => readdir(managedRoot))).toEqual([])
+        const manifests = yield* Effect.promise(() => readdir(evidenceRoot).catch((error: NodeJS.ErrnoException) => {
+          if (error.code === "ENOENT") return []
+          throw error
+        }))
+        expect(manifests).toEqual([])
+        const rows = yield* db.select().from(SessionExecutionToolTable).all().pipe(Effect.orDie)
+        expect(rows).toHaveLength(3)
+        for (const row of rows) expect(row).toMatchObject({ name: "bash", executor: "orchestra", outcome: "succeeded", source: "runtime" })
+        return
+      }
       if (optimized) {
         expect(requests.length).toBe(1); expect(state?.phase).toBe("await-decision")
         executing = false; grant = true // explicit fixture owner authorization, same original input
         yield* runner.run({ sessionID, force: true })
       }
-      if (negative) {
+      if (publicationNegative) {
         expect(injections).toBe(1); expect(withheldBase64).toBeDefined()
         expect(requests).toHaveLength(2) // D1 plus explicit D2 invocation; no automatic follow-up inference
         const transcript = JSON.stringify(yield* sessions.context(sessionID))
@@ -325,7 +360,9 @@ async function arm(optimized: boolean, heldOut: boolean, batched = false, negati
   } finally { await temp[Symbol.asyncDispose]() }
 }
 
-for (const heldOut of [false, true]) test("paired offline verification envelope calibration: " + (heldOut ? "held-out" : "primary"), async () => {
+// B2 positively attests POSIX owner and mode; Windows has no qualified owner-private namespace.
+// Keep all positive calibration/publication cases unchanged on supported hosts, and exercise the refusal on Windows.
+for (const heldOut of [false, true]) test.skipIf(process.platform === "win32")("paired offline verification envelope calibration: " + (heldOut ? "held-out" : "primary"), async () => {
   const manual = await arm(false, heldOut), serial = await arm(true, heldOut), batch = await arm(true, heldOut, true)
   expect(manual.decision).toEqual(serial.decision); expect(manual.decision).toEqual(batch.decision)
   expect(manual.requests).toBe(4)
@@ -338,7 +375,11 @@ for (const heldOut of [false, true]) test("paired offline verification envelope 
     fixture: "synthetic D1 and Git outputs, manual stderr declared empty; actual runner and reader transport" }))
 })
 
-for (const mode of ["revoked-after-leaf", "projection-mismatch", "projection-truncated"] as const) test(
+for (const mode of ["revoked-after-leaf", "projection-mismatch", "projection-truncated"] as const) test.skipIf(process.platform === "win32")(
   "manual reader publication redacts unqualified post-settlement page: " + mode,
   () => arm(true, false, false, mode),
+)
+
+test.if(process.platform === "win32")("Windows B2 retention refusal preserves the ordinary manual verification route",
+  () => arm(true, false, false, "windows-retention-denied"),
 )

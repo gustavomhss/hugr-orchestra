@@ -57,3 +57,7 @@ Retrieval ativo histórico usa adapter-io/src/retrieval-model.ts; mudar só pack
 Fronteiras para o dono externo: em `packages/core/src/session/`, `compaction.ts` e `runner/llm.ts`; `packages/server/src/handlers/rag-studio-session.ts` e `packages/core/src/rag-studio/sql.ts`. [C § Diagnóstico e percurso de manutenção; B § Localizadores]
 
 Fixe release/código/scope/recibos, sem transplantar R2. Porta CLI de F requer binding e publicação autorizados; HOLD não autoriza fallback bruto. Outro L4 é consulta. Dez holds herdados e J1/J2, binding e consumo pendentes; sem execução. Tokens/cobrança não expostos: UNKNOWN. [L § Manutenção e alcance da evidência]
+
+## Delta de robustez do Rivet
+
+Rivet e Atlas preservam a divisão: Board/host detêm publicação e admissão; Rivet conserva recuperação autorizada da sessão; Atlas comprova o checkpoint/arquivo já landed. A testemunha privada do modelo não muda o material nem a autoridade de tool. O leitor local continua no domínio de confiança do projeto single-owner e a retirada de grant não revoga retroativamente a leitura de uma prévia histórica pelo mesmo dono.

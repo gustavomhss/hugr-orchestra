@@ -6,8 +6,8 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
-import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "../../../../packages/llm/src"
-import type { OpenAIChatBody } from "../../../../packages/llm/src/protocols/openai-chat"
+import type { LLMEvent as FixtureLLMEvent, LLMRequest, ToolResultPart } from "@orchestra/llm"
+import type { OpenAIChatBody } from "@orchestra/llm/protocols/openai-chat"
 
 const mode = process.argv[2], root = process.argv[3]
 if (!root || !["private", "public", "unknown", "off"].includes(mode)) throw new Error("invalid fixture arm")
@@ -25,7 +25,7 @@ const { LayerNode } = await import("@orchestra/core/effect/layer-node")
 await import("@orchestra/core/permission/saved")
 const { PermissionV2 } = await import("@orchestra/core/permission")
 const { SessionV2, SessionCompaction, SessionMessage } = await import("@orchestra/core/session")
-const { SessionInputTable } = await import("@orchestra/core/session/sql")
+const { SessionInputTable, SessionTable } = await import("@orchestra/core/session/sql")
 const { SessionExecution } = await import("@orchestra/core/session/execution")
 const { SessionExecutionLocal } = await import("@orchestra/core/session/execution/local")
 const { EventV2 } = await import("@orchestra/core/event")
@@ -37,9 +37,9 @@ const { ToolRegistry } = await import("@orchestra/core/tool/registry")
 const { MaestroSeatsV2 } = await import("@orchestra/maestro/v2/seats")
 const { ContinuityV2 } = await import("@orchestra/continuity/v2")
 const { estimate } = await import("@orchestra/continuity/masking-rules")
-const { MaestroAtlasMemoryTools } = await import("../../../../modules/maestro/coordination/src/v2/tools/atlas-memory")
-const { createNativeMemory } = await import("../../../../modules/atlas/boundary/src/generated/native-memory.js")
-const { readContext, readContextChunk } = await import("../../../../modules/atlas/boundary/src/generated/context.js")
+const { MaestroAtlasMemoryTools } = await import("@orchestra/maestro/test/rivet-atlas-memory")
+const { createNativeMemory } = await import("@orchestra/atlas-boundary/native-memory")
+const { readContext, readContextChunk } = await import("@orchestra/atlas-boundary/context")
 const { BackendToolkit } = await import("@orchestra/core/backend-toolkit")
 const { RivetAtlas } = await import("@orchestra/core/rivet-atlas")
 const { Board } = await import("@orchestra/core/board/board")
@@ -61,8 +61,8 @@ const { ProviderV2 } = await import("@orchestra/core/provider")
 const { ModelV2 } = await import("@orchestra/core/model")
 const { LayerNodePlatform } = await import("@orchestra/core/effect/app-node-platform")
 const { Effect, Layer, Stream, Schema } = await import("effect")
-const { Auth, LLMClient, LLMEvent, Model } = await import("../../../../packages/llm/src")
-const { route } = await import("../../../../packages/llm/src/protocols/openai-chat")
+const { Auth, LLMClient, LLMEvent, Model } = await import("@orchestra/llm")
+const { route } = await import("@orchestra/llm/protocols/openai-chat")
 const { eq } = await import("drizzle-orm")
 const sha = (text: string | Uint8Array) => createHash("sha256").update(text).digest("hex")
 const bytes = (text: string) => Buffer.byteLength(text, "utf8")
@@ -86,6 +86,8 @@ const inert = route.with({ auth: Auth.none, endpoint: { baseURL: "http://127.0.0
   limits: { context: 40_000, input: 38_000, output: 2_000 },
   transport: { ...route.transport, frames: () => Stream.die("external transport forbidden") } })
 const model = Model.make({ id: "rivet-atlas-physical-fixture", provider: "fixture", route: inert })
+const originModel = Model.make({ id: "rivet-atlas-origin-fixture", provider: "fixture",
+  route: inert.with({ limits: { context: 180_000, input: 160_000, output: 2_000 } }) })
 type Pending = { id: string; name: string; input: Readonly<Record<string, unknown>> }
 type NativeRead = { callID: string; messageID: string; file: string; text: string }
 const acquired: NativeRead[] = []
@@ -129,10 +131,11 @@ function finish(message: string) {
 function script(request: LLMRequest, physicalBody: Uint8Array): readonly FixtureLLMEvent[] {
   must(traces.length < 36, "native fixture request cap exceeded")
   const estimated = estimate({ messages: request.messages, system: request.system, tools: request.tools })
-  must(estimated <= 38_000, "actual wire over configured fixture input cap")
+  must(estimated <= (request.model.route.defaults.limits?.input ?? 0), "actual wire over configured fixture input cap")
   const trace = { action: "", bytes: physicalBody.byteLength, estimated, masks: 0 }
   traces.push(trace)
   if (resuming) {
+    must(request.model.id === originModel.id, "actual resume wire used a different destination model")
     const user = request.messages.filter((message) => message.role === "user" && message.id === resumeMessageID)
     const primary = user[0]?.content[0]
     const physical: unknown = JSON.parse(new TextDecoder().decode(physicalBody))
@@ -178,7 +181,8 @@ function script(request: LLMRequest, physicalBody: Uint8Array): readonly Fixture
   for (const read of acquired) {
     const result = toolResult(request, read.callID, "read")
     if (!result || result.messageID !== read.messageID) continue
-    const ref = result.text && /^\[masked tool result: read .*full output: context_recall \{"reference":"([a-f0-9]{64})"\}\]$/.exec(result.text)?.[1]
+    const stub = result.text && /^\[masked tool result: read .*scrubbed archive: context_recall \{"reference":"([a-f0-9]{64})"\}; stored: context_recall \{"message_id":"([^"]+)","part_id":"([^"]+)"\}\]$/.exec(result.text)
+    const ref = stub && stub[2] === result.messageID && stub[3] === read.callID ? stub[1] : undefined
     if (ref) { must(!masks.has(read.callID) || masks.get(read.callID) === ref, "mask reference changed"); masks.set(read.callID, ref) }
   }
   trace.masks = masks.size
@@ -242,7 +246,8 @@ const services = AppNodeBuilder.build(LayerNode.group([
   ApplicationTools.node, Database.node, EventV2.node, LocationServiceMap.node, SessionV2.node, SessionExecution.node,
   Board.node, RivetAtlas.node, Project.node, Npm.node, AppProcess.node, GitCli.node, Global.node, ...merged.nodes,
 ]), [[SessionExecution.node, SessionExecutionLocal.node], ...merged.replacements, [Board.node, boardNode],
-  [LayerNodePlatform.llmClient, client], [SessionRunnerModel.node, SessionRunnerModel.layerWith(() => Effect.succeed(model))],
+  [LayerNodePlatform.llmClient, client], [SessionRunnerModel.node, SessionRunnerModel.layerWith((session) => Effect.succeed(
+    String(session.model?.id) === originModel.id ? originModel : model))],
   [Config.node, config]], [...merged.locationNodes, sourcePolicyNode])
 const report = await Effect.runPromise(Effect.gen(function* () {
   const database = yield* Database.Service, sessions = yield* SessionV2.Service, board = yield* Board.Service
@@ -382,6 +387,8 @@ const report = await Effect.runPromise(Effect.gen(function* () {
       !readContextChunk(cold, member, created.id, chunk.id)), "public/unknown/off context metadata or body leaked")
   }
   let previewStored = false, durableAdmission = false, hostExact = false, tamperedHeadRefused = false
+  let budgetSmallRefused = false, budgetUnknownRefused = false, budgetSwitchRefused = false, budgetRetryPinned = false, implicitVariantRefused = false
+  let previewPromptBytes = 0, originBudgetBytes = 0
   if (mode === "private") {
     must(yield* RivetAtlas.originCurrent(database.db, grant), "actual landed Board origin authority absent")
     yield* Effect.promise(async () => { await git(repo.directory, "fetch", "--quiet", "origin", "main"); await git(repo.directory, "merge", "--ff-only", "FETCH_HEAD") })
@@ -393,14 +400,53 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     const agents = yield* Effect.gen(function* () { return yield* AgentV2.Service }).pipe(Effect.provide(locations.get(canonicalRef)))
     const gitService = yield* GitCli.Service
     let committedChecks = 0, committedDenied = 0
-    const host = AtlasHost.open({ atlas, agents, sessions, origin: {
-      current: (value) => RivetAtlas.originCurrent(database.db, value),
+    let changeAfterProof: typeof Effect.void | undefined
+    const documents = yield* Effect.gen(function* () {
+      const configuration = yield* Config.Service
+      return yield* configuration.entries()
+    }).pipe(Effect.provide(locations.get(canonicalRef)))
+    const budgetFor = (selected: InstanceType<typeof Model>) => {
+      const limits = selected.route.defaults.limits
+      return limits?.context !== undefined && limits.output !== undefined
+        ? AtlasHost.originPromptBudget({ context: limits.context, input: limits.input, output: limits.output },
+          SessionCompaction.settings(documents).buffer) : undefined
+    }
+    let switchBeforeAdmission = false, refuseBeforeCreate = false
+    let configuredVariant: ReturnType<typeof ModelV2.VariantID.make> | undefined
+    const hostSessions = { ...sessions, create: (input: Parameters<typeof sessions.create>[0], options?: Parameters<typeof sessions.create>[1]) =>
+      Effect.suspend(() => {
+        if (!refuseBeforeCreate) return sessions.create(input, options)
+        refuseBeforeCreate = false
+        return Effect.die(new Error("fixture-interruption-before-create"))
+      }),
+      prompt: (input: Parameters<typeof sessions.prompt>[0], options?: Parameters<typeof sessions.prompt>[1]) =>
+      Effect.gen(function* () {
+        if (switchBeforeAdmission) {
+          switchBeforeAdmission = false
+          yield* sessions.switchModel({ sessionID: input.sessionID,
+            model: { providerID: ProviderV2.ID.make(model.provider), id: ModelV2.ID.make(model.id) } })
+        }
+        return yield* sessions.prompt(input, options)
+      })
+    }
+    const host = AtlasHost.open({ atlas, agents, sessions: hostSessions, originBudget: (ref) => Effect.sync(() => {
+      const selected = [model, originModel].find((candidate) => String(ref.id) === candidate.id && String(ref.providerID) === candidate.provider)
+      const maxPromptBytes = selected ? budgetFor(selected) : undefined
+      return maxPromptBytes === undefined ? undefined : { model: ref.variant === undefined && configuredVariant !== undefined
+        ? { ...ref, variant: configuredVariant } : ref, maxPromptBytes }
+    }), origin: {
+      current: (value, expected) => RivetAtlas.originCurrent(database.db, value, expected),
       checkpoint: (value, message, call) => RivetAtlas.checkpointCurrent(database.db, value, message, call),
       history: (value) => RivetAtlas.checkpointHistory(database.db, value),
-      committed: (value, proofs) => Effect.gen(function* () {
+      committed: (value, proofs, checkpoint) => Effect.gen(function* () {
         committedChecks++
-        const verified = yield* RivetAtlas.verifyLandedFiles(database.db, gitService, repo.directory, value, proofs)
+        const verified = yield* RivetAtlas.verifyLandedFiles(database.db, gitService, repo.directory, value, proofs, checkpoint)
         if (!verified) committedDenied++
+        if (verified && changeAfterProof) {
+          const change = changeAfterProof
+          changeAfterProof = undefined
+          yield* change
+        }
         return verified
       }),
       source: (value) => Effect.gen(function* () {
@@ -423,6 +469,10 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     must(originProof.previousSessionId === created.id && originProof.eventId === emitted!.eventId && originProof.contextRefs.length > 0 &&
       originProof.contextRefs.every((id) => nativeChunks.some((chunk) => chunk.id === id)), "actual host origin proof mismatch")
     resumePrompt = preview.preview.prompt
+    previewPromptBytes = bytes(resumePrompt)
+    originBudgetBytes = budgetFor(originModel) ?? 0
+    must(previewPromptBytes > (budgetFor(model) ?? Infinity) && previewPromptBytes <= originBudgetBytes,
+      "retained synthetic origin should require the explicitly selected larger destination model")
     must(nativeChunks.filter((chunk) => originProof.contextRefs.includes(chunk.id)).every((chunk) =>
       resumePrompt!.includes(JSON.stringify(chunk.markdown).slice(1, -1))), "host preview missing exact archived bytes")
     must(committedChecks > 0 && committedDenied === 0, "actual origin failed to prove the immutable Git record")
@@ -433,6 +483,33 @@ const report = await Effect.runPromise(Effect.gen(function* () {
       .where(eq(BoardBundleTable.project_id, projectRow.id)).all().pipe(Effect.orDie)).filter((record) => record.status === "merged")
     must(landed.length === 1 && landed[0]!.head_sha === bundle, "actual merged Board head fixture mismatch")
     const actualRecord = landed[0]!
+    // A second genuine marked commit can carry exactly the same files. A proof of
+    // the old head must not silently grant admission after the Board changes to it.
+    const alternateHead = yield* Effect.promise(async () => {
+      const tree = await git(repo.directory, "rev-parse", bundle + "^{tree}")
+      return git(repo.directory, "commit-tree", tree, "-p", bundle,
+        "-m", "chore(queue): record RVA-B1", "-m", "Rivet-Atlas-Context: v1:" + RivetAtlas.grantDigest(grant))
+    })
+    must(alternateHead !== bundle && /^[a-f0-9]{40}$/.test(alternateHead), "alternate marked head fixture unavailable")
+    const inputCountBefore = (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length
+    const sessionCountBefore = (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length
+    changeAfterProof = database.db.update(BoardBundleTable).set({ head_sha: alternateHead })
+      .where(eq(BoardBundleTable.id, actualRecord.id)).run().pipe(Effect.orDie, Effect.asVoid)
+    yield* Effect.gen(function* () {
+      const result = yield* host.execute({ operationId: "rivet-atlas-mark-drift", preparedDigest: preview.preview.preparedDigest,
+        destination: "session", start: false })
+      must(result.state === "blocked" && result.reason === "origin-authority-changed" &&
+        changeAfterProof === undefined && traces.length === beforeDelivery, "different marked head after proof did not block admission")
+      const inputCountAfter = (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length
+      const sessionCountAfter = (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length
+      must(inputCountBefore === inputCountAfter && sessionCountBefore === sessionCountAfter &&
+        (yield* host.operation("rivet-atlas-mark-drift")).state === "missing", "marked head drift created an operation, session or input")
+      const beforeAlternateProof = committedChecks
+      const freshAlternate = yield* host.prepare(intent)
+      must(freshAlternate.state === "prepared" && committedChecks > beforeAlternateProof,
+        "alternate fixture mark was not independently valid")
+    }).pipe(Effect.ensuring(database.db.update(BoardBundleTable).set({ head_sha: actualRecord.head_sha })
+      .where(eq(BoardBundleTable.id, actualRecord.id)).run().pipe(Effect.orDie, Effect.asVoid)))
     const wrongHead = yield* Effect.promise(() => git(repo.directory, "rev-parse", bundle + "^"))
     must(wrongHead !== bundle && /^[a-f0-9]{40}$/.test(wrongHead), "actual unmarked parent unavailable")
     const beforeDenied = committedDenied
@@ -454,7 +531,50 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     const denied = yield* host.execute({ operationId: "rivet-atlas-closed", preparedDigest: preview.preview.preparedDigest, destination: "session", start: false })
     must(denied.state === "blocked" && traces.length === beforeDelivery, "revoked exact preview unexpectedly admitted")
     process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT = JSON.stringify(grant)
-    const admitted = yield* host.execute({ operationId: "rivet-atlas-actual", preparedDigest: preview.preview.preparedDigest, destination: "session", start: false })
+    const sessionsBeforeBudget = (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length
+    const inputsBeforeBudget = (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length
+    const small = yield* host.execute({ operationId: "rivet-atlas-small", preparedDigest: preview.preview.preparedDigest, destination: "session", start: false })
+    const unavailable = yield* host.execute({ operationId: "rivet-atlas-unknown-model", preparedDigest: preview.preview.preparedDigest,
+      destination: "session", start: false, model: { providerID: model.provider, id: "fixture-unavailable-model" } })
+    configuredVariant = ModelV2.VariantID.make("fixture-new-default")
+    const newDefault = yield* host.execute({ operationId: "rivet-atlas-new-default", preparedDigest: preview.preview.preparedDigest,
+      destination: "session", start: false })
+    configuredVariant = undefined
+    implicitVariantRefused = newDefault.state === "blocked" && newDefault.reason === "origin-model-variant-requires-selection" &&
+      (yield* host.operation("rivet-atlas-new-default")).state === "missing"
+    budgetSmallRefused = small.state === "blocked" && small.reason === "origin-payload-over-budget" &&
+      small.details.includes(`prompt-bytes:${previewPromptBytes}`)
+    budgetUnknownRefused = unavailable.state === "blocked" && unavailable.reason === "origin-model-capacity-unavailable"
+    must(budgetSmallRefused && budgetUnknownRefused && implicitVariantRefused && (yield* host.operation("rivet-atlas-small")).state === "missing" &&
+      (yield* host.operation("rivet-atlas-unknown-model")).state === "missing" && traces.length === beforeDelivery &&
+      (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length === sessionsBeforeBudget &&
+      (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length === inputsBeforeBudget,
+      "rejected origin capacity created a Session, operation, input or physical request")
+    switchBeforeAdmission = true
+    const changed = yield* host.execute({ operationId: "rivet-atlas-changed-model", preparedDigest: preview.preview.preparedDigest,
+      destination: "session", start: true, model: { providerID: originModel.provider, id: originModel.id } })
+    budgetSwitchRefused = !switchBeforeAdmission && changed.state === "ok" && changed.receipt.state === "unknown" &&
+      changed.receipt.reason === "origin-destination-changed" && !changed.receipt.started && traces.length === beforeDelivery &&
+      (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length === inputsBeforeBudget
+    must(budgetSwitchRefused && changed.state === "ok" && changed.receipt.sessionId,
+      "destination model change between real create and prompt commit admitted or woke the task")
+    const changedSession = yield* sessions.get(SessionV2.ID.make(changed.receipt.sessionId))
+    must(String(changedSession.model?.id) === model.id, "fixture did not really switch the destination model")
+    const originIntent = { operationId: "rivet-atlas-actual", preparedDigest: preview.preview.preparedDigest,
+      destination: "session" as const, start: false, model: { providerID: originModel.provider, id: originModel.id } }
+    const variantA = ModelV2.VariantID.make("fixture-variant-a")
+    configuredVariant = variantA
+    refuseBeforeCreate = true
+    const beforeRetrySessions = (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length
+    const interrupted = yield* host.execute(originIntent)
+    must(!refuseBeforeCreate && interrupted.state === "ok" && interrupted.receipt.state === "unknown" &&
+      interrupted.receipt.reason === "fixture-interruption-before-create" &&
+      (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length === beforeRetrySessions &&
+      traces.length === beforeDelivery, "fixture did not stop after intent and before Session creation")
+    configuredVariant = ModelV2.VariantID.make("fixture-variant-b")
+    const admitted = yield* host.execute(originIntent)
+    budgetRetryPinned = admitted.state === "ok" && admitted.reconciled && admitted.receipt.sessionId === interrupted.receipt.sessionId
+    must(budgetRetryPinned, "actual retry did not reconcile the pinned origin intent")
     must(admitted.state === "ok" && admitted.receipt.state === "delivered" && admitted.receipt.sessionId && admitted.receipt.messageId &&
       traces.length === beforeDelivery, "actual host admission missing or prematurely invoked provider")
     const operation = yield* host.operation("rivet-atlas-actual")
@@ -462,6 +582,9 @@ const report = await Effect.runPromise(Effect.gen(function* () {
       operation.preview.preparedDigest === preview.preview.preparedDigest && operation.receipt.sessionId === admitted.receipt.sessionId
     must(previewStored, "stored immutable preview differs from prepared")
     const resumed = SessionV2.ID.make(admitted.receipt.sessionId)
+    const selectedModel = (yield* sessions.get(resumed)).model
+    must(String(selectedModel?.id) === originModel.id && String(selectedModel?.providerID) === originModel.provider && selectedModel?.variant === variantA,
+      "actual origin Session did not pin the accepted destination model and variant")
     const input = yield* database.db.select().from(SessionInputTable)
       .where(eq(SessionInputTable.id, SessionMessage.ID.make(admitted.receipt.messageId))).get().pipe(Effect.orDie)
     must(input?.session_id === resumed && input.prompt.text === resumePrompt && input.promoted_seq === null,
@@ -482,6 +605,7 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     localPage: !!page, committedRefs: stored.references.length, physicalRequests: traces.length,
     physicalBytes: traces.reduce((n, trace) => n + trace.bytes, 0), traceActions: traces.map((trace) => trace.action),
     checkpoint, marked, previewStored, durableAdmission, hostExact, tamperedHeadRefused, deliveredWires,
+    budgetSmallRefused, budgetUnknownRefused, budgetSwitchRefused, budgetRetryPinned, implicitVariantRefused, previewPromptBytes, originBudgetBytes,
     visibilityChecks: repo.remote.calls.filter((args) => args.includes(".private")).length }
 }).pipe(Effect.provide(services),
   Effect.provideService(BackendToolkit.Target, { unsupported: "fixture-pins-clean-scanner-transport" }),

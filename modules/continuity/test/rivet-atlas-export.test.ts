@@ -66,6 +66,7 @@ test.skipIf(process.platform === "win32")("exact bounded archive export retains 
     const first = yield* ContinuityArchive.exportTo(request)
     expect(first).toMatchObject({ status: "exported", appended: 3, references: 1, bytes: chunk.bytes })
     if (first.status !== "exported") return yield* Effect.die("exact export missing")
+    expect(Object.hasOwn(first, "reason")).toBe(false)
     expect(first.files.map((file) => file.path).toSorted()).toEqual([
       ".atlas/blobs/" + chunk.id.slice(0, 2) + "/" + chunk.id,
       ".atlas/members/" + request.grant.member + "/context/" + request.grant.sessionId + ".jsonl",
@@ -87,7 +88,12 @@ test.skipIf(process.platform === "win32")("exact bounded archive export retains 
     expect(readContextChunk(request.root, request.grant.member, "ses_wrong", chunk.id)).toBeUndefined()
   }))))
 
-for (const fault of ["foreign-source", "missing-source", "orphan", "corrupt", "revoked"] as const) {
+for (const [fault, reason] of [
+  ["foreign-source", "source-proof-mismatch"], ["missing-source", "source-proof-mismatch"],
+  ["orphan", "archive-invalid"], ["corrupt", "archive-invalid"], ["partial-missing", "archive-invalid"],
+  ["absent", "archive-empty"], ["empty-masks", "archive-empty"], ["metadata-cap", "archive-limit"],
+  ["authority-denied", "authority-unavailable"], ["revoked", "authority-unavailable"],
+] as const) {
   test.skipIf(process.platform === "win32")("bounded archive export abstains without writing on " + fault, () =>
     Effect.runPromise(fixture(({ request, source, chunk, root, archive }) => Effect.gen(function* () {
       let candidate = request
@@ -95,11 +101,17 @@ for (const fault of ["foreign-source", "missing-source", "orphan", "corrupt", "r
       if (fault === "missing-source") candidate = { ...request, source: () => Effect.succeed(undefined) }
       if (fault === "orphan") yield* Effect.promise(() => fs.writeFile(path.join(archive, "unindexed.md"), "orphan", { mode: 0o600 }))
       if (fault === "corrupt") yield* Effect.promise(() => fs.writeFile(path.join(archive, chunk.id + ".md"), chunk.markdown + "edited"))
+      if (fault === "partial-missing") yield* Effect.promise(() => fs.unlink(path.join(archive, "index.json")))
+      if (fault === "absent") yield* Effect.promise(() => fs.rm(archive, { recursive: true, force: true }))
+      if (fault === "empty-masks") yield* ContinuityArchive.writeMasks(request.grant.sessionId, [])
+      if (fault === "metadata-cap") yield* Effect.promise(() => fs.writeFile(path.join(archive, "index.json"), "x".repeat(RivetAtlas.MAX_METADATA_BYTES + 1)))
+      if (fault === "authority-denied") candidate = { ...request, current: Effect.succeed(false),
+        source: () => Effect.die("source acquisition is forbidden without current authority") }
       if (fault === "revoked") candidate = { ...request, source: () => Effect.sync(() => {
         delete process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
         return source
       }) }
-      expect(yield* ContinuityArchive.exportTo(candidate)).toEqual({ status: "skipped" })
+      expect(yield* ContinuityArchive.exportTo(candidate)).toEqual({ status: "skipped", reason })
       expect(yield* Effect.promise(() => fs.readdir(root))).toEqual([])
     }))))
 }
@@ -121,5 +133,5 @@ test.skipIf(process.platform !== "win32")("stage-one Windows private export abst
   Effect.runPromise(fixture(({ request }) => Effect.gen(function* () {
     const result = yield* ContinuityArchive.exportTo({ ...request, current: Effect.die("Windows must not acquire host proof"),
       source: () => Effect.die("Windows must not acquire source") })
-    expect(result).toEqual({ status: "skipped" })
+    expect(result).toEqual({ status: "skipped", reason: "unsupported-platform" })
   }))))

@@ -2,6 +2,8 @@ export * as RivetAtlas from "./rivet-atlas"
 
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm"
 import { createHash } from "node:crypto"
+import { isDeepStrictEqual } from "node:util"
+import type { MemoryRecord, RecordRef } from "@orchestra/atlas-boundary/native-memory"
 import { Cause, Context, Effect, Layer, Option, Schema } from "effect"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { SessionEvent } from "@orchestra/schema/session-event"
@@ -93,7 +95,11 @@ export type ExportRequest = {
   readonly current: Effect.Effect<boolean>
   readonly source: (callID: string) => Effect.Effect<ProvenTool | undefined>
 }
-export type ExportResult = { readonly status: "skipped" } |
+/** Safe host-local status only; never persist or render archive contents or paths. */
+export const EXPORT_SKIP_REASONS = ["unsupported-platform", "authority-unavailable", "archive-empty",
+  "archive-limit", "source-proof-mismatch", "archive-invalid"] as const
+export type ExportSkipReason = typeof EXPORT_SKIP_REASONS[number]
+export type ExportResult = { readonly status: "skipped"; readonly reason?: ExportSkipReason } |
   { readonly status: "exported"; readonly appended: number; readonly references: number; readonly bytes: number;
     readonly files: readonly FileProof[];
     /** Live, effectful host/DB/source-Location permission revalidation, never a reusable approval token. */
@@ -135,7 +141,8 @@ export const inputCut = (db: Pick<Database.Interface["db"], "select">, sessionId
 /** A committed attempt log alone is not host authorization. The current canonical board must still bind this landed
  * session, exact task, seat and linked repository, and no other attempt may claim this session. The caller separately
  * verifies actual checkpoint, current native agent/permissions, and archived bytes. */
-const originHead = (db: Database.Interface["db"], grant: Grant): Effect.Effect<{ readonly head: string; readonly label: string } | undefined> =>
+export type OriginBinding = { readonly head: string; readonly label: string }
+const originHead = (db: Database.Interface["db"], grant: Grant): Effect.Effect<OriginBinding | undefined> =>
   db.transaction((tx) => Effect.gen(function* () {
     if (!granted(grant)) return
     const rows = yield* tx.select({
@@ -211,28 +218,65 @@ const originHead = (db: Database.Interface["db"], grant: Grant): Effect.Effect<{
   })).pipe(Effect.map((head) => granted(grant) ? head : undefined),
     Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
 
-export const originCurrent = (db: Database.Interface["db"], grant: Grant): Effect.Effect<boolean> =>
-  originHead(db, grant).pipe(Effect.map(Boolean))
+export const originCurrent = (db: Database.Interface["db"], grant: Grant, expected?: OriginBinding): Effect.Effect<boolean> =>
+  originHead(db, grant).pipe(Effect.map((found) => found !== undefined &&
+    (expected === undefined || (found.head === expected.head && found.label === expected.label)) && granted(grant)))
 
-/** Match current retained bytes to the actual marked immutable Board bundle, not merely a self-consistent working
- * tree. Local Git only, bounded output, no lazy remote fetch or replacement-object interpretation. */
-export const verifyLandedFiles = (db: Database.Interface["db"], git: Pick<GitCli.Interface, "run">, root: string,
-  grant: Grant, files: readonly FileProof[]): Effect.Effect<boolean> => Effect.gen(function* () {
-  if (!granted(grant) || !validFiles(grant, files)) return false
-  const origin = yield* originHead(db, grant)
-  if (!origin) return false
+/** The exact selected native receipt and parsed canonical direct-task record. Never persisted or accepted from a model. */
+export type CheckpointWitness = { readonly ref: RecordRef; readonly record: MemoryRecord }
+const fatalUTF8 = (bytes: Buffer) => new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes)
+
+/** Local immutable-object proof only; this helper cannot establish Board or current Session authority. */
+export const verifyMarkedCheckpointFiles = (git: Pick<GitCli.Interface, "run">, root: string,
+  origin: { readonly head: string; readonly label: string }, grant: Grant, files: readonly FileProof[],
+  checkpoint: CheckpointWitness): Effect.Effect<boolean> => Effect.gen(function* () {
+  if (!granted(grant) || !validFiles(grant, files) || !/^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\s\S])/.test(origin.head)) return false
+  const { MAX_NATIVE_TASK_LOG_BYTES, nativeTaskShardPath, parseNativeTaskFold } =
+    yield* Effect.promise(() => import("@orchestra/atlas-boundary/native-memory"))
+  if (!granted(grant)) return false
+  const path = nativeTaskShardPath(grant.member, grant.taskId)
+  if (!path || checkpoint.record.owner !== grant.member || checkpoint.record.kind !== "task") return false
   const options = { cwd: root, env: { GIT_NO_LAZY_FETCH: "1", GIT_NO_REPLACE_OBJECTS: "1" }, maxOutputBytes: 64 * 1024, timeout: "10 seconds" as const }
   const marker = yield* git.run(["show", "--no-show-signature", "-s", "--format=%P%n%B", origin.head], options)
   if (marker.exitCode !== 0 || marker.truncated) return false
-  const lines = marker.text().replace(/\n+$/, "").split("\n")
-  if (lines.length !== 4 || !/^[0-9a-f]{40}(?![\s\S])/.test(lines[0]) ||
+  const lines = fatalUTF8(marker.stdout).replace(/\n+$/, "").split("\n")
+  if (lines.length !== 4 || !/^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\s\S])/.test(lines[0]) || lines[0].length !== origin.head.length ||
     lines[1] !== `chore(queue): record ${origin.label}` || lines[2] !== "" ||
-    lines[3] !== `Rivet-Atlas-Context: v1:${grantDigest(grant)}`) return false
-  const tree = yield* git.run(["--literal-pathspecs", "ls-tree", "-z", origin.head, "--", ...files.map((file) => file.path)], options)
-  const after = yield* originHead(db, grant)
-  return tree.exitCode === 0 && !tree.truncated && matchFileObjects(files, tree.text(), "tree") &&
-    after?.head === origin.head && after.label === origin.label && granted(grant)
+    lines[3] !== `Rivet-Atlas-Context: v1:${grantDigest(grant)}` || !granted(grant)) return false
+  // One exact marked head supplies both the current context file proofs and the selected checkpoint shard.
+  const tree = yield* git.run(["--literal-pathspecs", "ls-tree", "-z", origin.head, "--", ...files.map((file) => file.path), path], options)
+  if (tree.exitCode !== 0 || tree.truncated) return false
+  const text = fatalUTF8(tree.stdout)
+  if (!text.endsWith("\0")) return false
+  const rows = text.slice(0, -1).split("\0")
+  if (rows.length !== files.length + 1) return false
+  const selected = rows.filter((row) => row.endsWith("\t" + path))
+  const parsed = selected.length === 1 ? /^100644 blob ([0-9a-f]{40}|[0-9a-f]{64})\t([^\r\n]+)(?![\s\S])/.exec(selected[0]) : null
+  if (!parsed || parsed[2] !== path || !matchFileObjects(files, rows.filter((row) => row !== selected[0]).join("\0") + "\0", "tree"))
+    return false
+  const oid = parsed[1]
+  const size = yield* git.run(["cat-file", "-s", oid], { ...options, maxOutputBytes: 64 })
+  if (size.exitCode !== 0 || size.truncated || !granted(grant)) return false
+  const sizeText = fatalUTF8(size.stdout)
+  if (!/^[1-9][0-9]{0,6}\n(?![\s\S])/.test(sizeText)) return false
+  const bytes = Number(sizeText.trim())
+  if (!Number.isSafeInteger(bytes) || bytes > MAX_NATIVE_TASK_LOG_BYTES) return false
+  const blob = yield* git.run(["cat-file", "blob", oid], { ...options, maxOutputBytes: MAX_NATIVE_TASK_LOG_BYTES })
+  if (blob.exitCode !== 0 || blob.truncated || blob.stdout.length !== bytes || !granted(grant)) return false
+  if (createHash(oid.length === 40 ? "sha1" : "sha256").update(`blob ${bytes}\0`).update(blob.stdout).digest("hex") !== oid) return false
+  const landed = parseNativeTaskFold(fatalUTF8(blob.stdout), grant.member, grant.taskId, checkpoint.ref)
+  return landed.ok && isDeepStrictEqual(landed.record, checkpoint.record) && granted(grant)
 }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
+
+/** Match current retained bytes and receipt-selected checkpoint to the actual marked immutable Board bundle,
+ * not merely a self-consistent working tree. Local Git only; re-prove the actual current Board membership. */
+export const verifyLandedFiles = (db: Database.Interface["db"], git: Pick<GitCli.Interface, "run">, root: string,
+  grant: Grant, files: readonly FileProof[], checkpoint: CheckpointWitness): Effect.Effect<OriginBinding | undefined> => Effect.gen(function* () {
+  if (!granted(grant) || !validFiles(grant, files)) return
+  const origin = yield* originHead(db, grant)
+  if (!origin || !(yield* verifyMarkedCheckpointFiles(git, root, origin, grant, files, checkpoint))) return
+  return (yield* originCurrent(db, grant, origin)) ? Object.freeze(origin) : undefined
+}).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
 
 /** A structured receipt in message text alone cannot certify a native checkpoint. Require the exact same persisted
  * successful runtime journal call, and its canonical assistant message in the granted source session. */

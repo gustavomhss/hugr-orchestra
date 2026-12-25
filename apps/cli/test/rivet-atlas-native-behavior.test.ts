@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url"
 
 type Receipt = { mode: string; nativeReads: number; nativeCalls: number; masks: number; localPage: boolean; committedRefs: number;
   physicalRequests: number; physicalBytes: number; traceActions: string[]; checkpoint: boolean; marked: boolean; previewStored: boolean;
-  durableAdmission: boolean; hostExact: boolean; tamperedHeadRefused: boolean; deliveredWires: number; visibilityChecks: number }
+  durableAdmission: boolean; hostExact: boolean; tamperedHeadRefused: boolean; deliveredWires: number; visibilityChecks: number;
+  budgetSmallRefused: boolean; budgetUnknownRefused: boolean; budgetSwitchRefused: boolean; budgetRetryPinned: boolean; previewPromptBytes: number; originBudgetBytes: number }
 const fixture = fileURLToPath(new URL("./fixture/rivet-atlas-native-behavior.ts", import.meta.url))
 async function arm(mode: "private" | "public" | "unknown" | "off"): Promise<Receipt> {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "rivet-atlas-native-")))
@@ -52,6 +53,9 @@ test.skipIf(process.platform !== "linux")("actual backend native pressure, canon
   const [privateArm, ...negative] = results
   expect(privateArm?.committedRefs).toBe(privateArm?.masks)
   expect(privateArm).toMatchObject({ checkpoint: true, marked: true, previewStored: true, durableAdmission: true, hostExact: true, tamperedHeadRefused: true, deliveredWires: 1 })
+  expect(privateArm).toMatchObject({ budgetSmallRefused: true, budgetUnknownRefused: true, budgetSwitchRefused: true, budgetRetryPinned: true, implicitVariantRefused: true })
+  expect(privateArm!.previewPromptBytes).toBeGreaterThan(18_000)
+  expect(privateArm!.previewPromptBytes).toBeLessThanOrEqual(privateArm!.originBudgetBytes)
   expect(privateArm?.visibilityChecks).toBeGreaterThanOrEqual(2)
   expect(privateArm?.traceActions).toContain("atlas_memory_emit")
   expect(privateArm?.traceActions.at(-1)).toBe("resumed-wire")

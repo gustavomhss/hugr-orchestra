@@ -3,27 +3,28 @@ import fs from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { pathToFileURL } from "node:url"
 import path from "node:path"
+import { tmpdir } from "node:os"
 import { eq, sql } from "drizzle-orm"
 import { Effect } from "effect"
 import { Board } from "@orchestra/core/board/board"
 import { NoteID } from "@orchestra/schema/board"
-import { BoardAttemptTable, BoardBundleMemberTable, BoardIssueTable, BoardNoteTable } from "@orchestra/core/board/sql"
+import { BoardAttemptTable, BoardBundleMemberTable, BoardBundleTable, BoardIssueTable, BoardNoteTable } from "@orchestra/core/board/sql"
 import { Database } from "@orchestra/core/database/database"
-import { ProjectSchema } from "@orchestra/core/project/schema"
 import { RivetAtlas } from "@orchestra/core/rivet-atlas"
 import { SessionSchema } from "@orchestra/core/session/schema"
 import { SessionMessage } from "@orchestra/core/session/message"
-import { SessionExecutionAttemptTable, SessionExecutionStateTable, SessionExecutionToolTable } from "../src/session/recovery.sql"
+import { SessionExecutionAttemptTable, SessionExecutionToolTable } from "../src/session/recovery.sql"
 import { SessionInputTable, SessionMessageTable, SessionTable } from "../src/session/sql"
-import { card, commit, origin, repository, rivetIt, row } from "./fixture/board-queue"
+import { card, commit, observeExportReason, origin, repository, rivetIt, rivetRestoreLayer, row, seedRivetNativeAttempt } from "./fixture/board-queue"
 import { git } from "./fixture/git"
 import { parseMarker } from "../src/board/queue-rivet"
 
 const KEY = "ORCHESTRA_RIVET_ATLAS_CONTEXT"
 type Repo = Effect.Success<ReturnType<typeof repository>>
 type Control = { requests: RivetAtlas.ExportRequest[]; source?: RivetAtlas.ProvenTool;
-  kind?: "partial-failure" | "revoke" | "permission-revoke" | "durable-revoke" | "limit";
-  mutatePermission?: Effect.Effect<void>; foreign?: RivetAtlas.ProvenTool }
+  kind?: "partial-failure" | "revoke" | "permission-revoke" | "durable-revoke" | "limit" | "unrecognized";
+  mutatePermission?: Effect.Effect<void>; afterWrite?: Effect.Effect<void>; afterAuthorize?: Effect.Effect<void>; foreign?: RivetAtlas.ProvenTool;
+  observeGitTreatment?: boolean; gitTreatment?: { attributes: string[]; raw: string; filtered: string } }
 const controls = new Map<string, Control>()
 const contextPath = (key: string) => `.atlas/members/backend/context/ses_rivet_${key}_1.jsonl`
 const fixtureChunk = Buffer.from("fixture native result\r\nsecond line\r\n", "utf8")
@@ -38,17 +39,19 @@ const fileProof = (path: string, raw: Buffer): RivetAtlas.FileProof => ({
 // The optional instrumentation records the exact production Board request.
 // This is not a fake archive qualified as real Rivet: native export is tested
 // separately using the actual Continuity contribution and boundary writer.
-const it = rivetIt({
-  authorize: (request) => request.current,
+const rivet = {
+  authorize: (request) => request.current.pipe(Effect.tap((ok) =>
+    ok ? controls.get(request.grant.taskId)?.afterAuthorize ?? Effect.void : Effect.void)),
   export: (request) => Effect.gen(function* () {
     const control = controls.get(request.grant.taskId)
     if (!control) return { status: "skipped" as const }
     control.requests.push(request)
     expect(yield* request.current).toBe(true)
+    if (control.kind === "unrecognized") return { status: "skipped", reason: "RIVET_UNTRUSTED_RAW_PATH" } as unknown as RivetAtlas.ExportResult
     if (control.kind === "limit") {
       for (let index = 0; index < RivetAtlas.MAX_REFERENCES; index++) expect(yield* request.source("")).toBeUndefined()
       expect(yield* request.source("call_native_read")).toBeUndefined()
-      return { status: "skipped" as const }
+      return { status: "skipped" as const, reason: "archive-limit" as const }
     }
     control.source = yield* request.source("call_native_read")
     control.foreign = yield* request.source("call_unrelated")
@@ -64,6 +67,14 @@ const it = rivetIt({
       },
       catch: () => new RivetAtlas.ExportError({ reason: "fixture-write" }),
     })
+    // Capture Git's actual path treatment in the owned bundle scratch before staging.
+    // Negative cases assert this observation outside the port, so an unrelated abort cannot satisfy them.
+    if (control.observeGitTreatment) control.gitTreatment = yield* Effect.promise(async () => ({
+      attributes: (await Bun.$`git check-attr text eol -- ${chunkPath}`.cwd(request.root).quiet().text()).trim().split(/\r?\n/),
+      raw: (await Bun.$`git hash-object --no-filters -- ${chunkPath}`.cwd(request.root).quiet().text()).trim(),
+      filtered: (await Bun.$`git hash-object --path=${chunkPath} -- ${chunkPath}`.cwd(request.root).quiet().text()).trim(),
+    }))
+    if (control.afterWrite) yield* control.afterWrite
     if (control.kind === "partial-failure") return yield* new RivetAtlas.ExportError({ reason: "fixture-after-write" })
     if (control.kind === "revoke") delete process.env[KEY]
     let checks = 0
@@ -81,7 +92,8 @@ const it = rivetIt({
     return { status: "exported" as const, appended: 1, references: 1, bytes: fixtureChunk.length, current,
       files: [fileProof(log, logBytes), fileProof(chunkPath, fixtureChunk)] }
   }),
-})
+} satisfies RivetAtlas.Port
+const it = rivetIt(rivet)
 
 function scopedGrant<A, E, R>(grant: RivetAtlas.Grant | undefined, work: Effect.Effect<A, E, R>) {
   return Effect.acquireUseRelease(Effect.sync(() => {
@@ -95,56 +107,12 @@ function scopedGrant<A, E, R>(grant: RivetAtlas.Grant | undefined, work: Effect.
   }))
 }
 
-function seed(repo: Repo, number = 1) {
-  return Effect.gen(function* () {
-    const { db } = yield* Database.Service
-    const found = yield* row(repo, number)
-    const session = SessionSchema.ID.make(`ses_rivet_${repo.key}_${number}`)
-    const project = ProjectSchema.ID.make(`prj_board_queue_${repo.key}`)
-    const directory = path.join(repo.root, `card-${number}`)
-    const attempt = `attempt_rivet_${repo.key}_${number}`
-    const message = SessionMessage.ID.make(`msg_rivet_${repo.key}_${number}`)
-    const grant = { projectId: project, repo: `acme/${repo.key}`, taskId: `${repo.key}-${number}`,
-      attempt: 1, member: "backend", sessionId: session } satisfies RivetAtlas.Grant
-    yield* db.insert(SessionTable).values({ id: session, project_id: project, slug: session, directory,
-      title: "Native board fixture", version: "fixture", agent: grant.member }).run().pipe(Effect.orDie)
-    yield* db.update(BoardIssueTable).set({ attempts: 1, seat: grant.member, session_id: session })
-      .where(eq(BoardIssueTable.id, found.issue.id)).run().pipe(Effect.orDie)
-    yield* db.insert(BoardAttemptTable).values({ issue_id: found.issue.id, n: 1, seat: grant.member,
-      session_id: session, worktree: directory, branch: `card-${number}`, pr_number: number,
-      write_paths: [], time_created: 100 }).run().pipe(Effect.orDie)
-    yield* db.insert(SessionExecutionAttemptTable).values({ id: attempt, session_id: session,
-      phase: "settled", step: 1, started_at: 150, dispatched_at: 200, finished_at: 400 }).run().pipe(Effect.orDie)
-    yield* db.insert(SessionExecutionStateTable).values({ session_id: session, attempt_id: attempt }).run().pipe(Effect.orDie)
-    const owner = SessionMessage.ID.make(`msg_owner_rivet_${repo.key}_${number}`)
-    yield* db.insert(SessionInputTable).values({ id: owner, session_id: session,
-      prompt: { text: "Current Board attempt input" }, delivery: "queue", admitted_seq: 1, promoted_seq: 2,
-      time_created: 150 }).run().pipe(Effect.orDie)
-    const userData: Omit<typeof SessionMessage.User.Encoded, "type" | "id"> = {
-      text: "Current Board attempt input", files: [], agents: [], time: { created: 160 },
-    }
-    yield* db.insert(SessionMessageTable).values({ id: owner, session_id: session, type: "user", seq: 2,
-      time_created: 160, data: userData }).run().pipe(Effect.orDie)
-    const assistantData: Omit<typeof SessionMessage.Assistant.Encoded, "type" | "id"> = {
-      agent: grant.member, model: { id: "fixture", providerID: "fixture" },
-      content: [{ type: "tool", id: "call_native_read", name: "read", state: {
-        status: "completed", input: { path: "a.txt" }, structured: {}, content: [{ type: "text", text: "fixture native result" }],
-      }, time: { created: 200, ran: 210, completed: 300 } }],
-      time: { created: 200, completed: 350 },
-    }
-    yield* db.insert(SessionMessageTable).values({ id: message, session_id: session, type: "assistant", seq: 3,
-      time_created: 200, data: assistantData }).run().pipe(Effect.orDie)
-    yield* db.insert(SessionExecutionToolTable).values({ attempt_id: attempt, call_id: "call_native_read",
-      name: "read", executor: "orchestra", outcome: "succeeded", source: "runtime", assistant_message_id: message }).run().pipe(Effect.orDie)
-    return { grant, issue: found.issue.id, attempt, message, owner }
-  })
-}
 function open(key: string, privacy: boolean | undefined, size = 1) {
   return Effect.gen(function* () {
     const repo = yield* repository(key, size)
     repo.remote.private = privacy
     yield* card(repo, key, 1, "a.txt")
-    const link = yield* seed(repo)
+    const link = yield* seedRivetNativeAttempt(repo)
     const control: Control = { requests: [] }
     controls.set(link.grant.taskId, control)
     return { repo, ...link, control }
@@ -179,6 +147,7 @@ describe("Rivet Atlas Board-owned commit", () => {
     Effect.gen(function* () {
       const board = yield* Board.Service
       const fixture = yield* open("RIVETOK", true)
+      fixture.control.observeGitTreatment = true
       const { db } = yield* Database.Service
       for (const attempt of [null, fixture.grant.attempt]) yield* db.insert(BoardNoteTable).values({
         id: NoteID.create(), issue_id: fixture.issue, session_id: fixture.grant.sessionId,
@@ -193,6 +162,10 @@ describe("Rivet Atlas Board-owned commit", () => {
         expect(fixture.control.source).toMatchObject({ messageID: fixture.message,
           tool: { id: "call_native_read", name: "read", state: { status: "completed" } } })
         expect(fixture.control.foreign).toBeUndefined()
+        const rawOID = fileProof(chunkPath, fixtureChunk).gitSHA1
+        expect(fixture.control.gitTreatment).toEqual({
+          attributes: [`${chunkPath}: text: unspecified`, `${chunkPath}: eol: unspecified`], raw: rawOID, filtered: rawOID,
+        })
         expect(yield* presence(fixture.repo)).toBe(true)
         const head = yield* origin(fixture.repo, "bundle-RIVETOK-1")
         expect(head).toMatch(/^[a-f0-9]{40}$/)
@@ -237,7 +210,8 @@ describe("Rivet Atlas Board-owned commit", () => {
         const grant = kind === "OFF" ? undefined : kind === "FOREIGN" ? { ...fixture.grant, member: "lucy" } : fixture.grant
         yield* scopedGrant(grant, Effect.gen(function* () {
           yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
-          yield* board.queueTick()
+          if (kind === "OFF") expect(yield* observeExportReason(path.join(fixture.repo.root, "off.log"), board.queueTick())).toEqual({ local: [], remote: [] })
+          else yield* board.queueTick()
           expect(fixture.control.requests).toHaveLength(0)
           expect(yield* presence(fixture.repo)).toBe(false)
           expect(yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)).not.toBe("")
@@ -249,7 +223,7 @@ describe("Rivet Atlas Board-owned commit", () => {
     Effect.gen(function* () {
       const board = yield* Board.Service
       const { db } = yield* Database.Service
-      for (const kind of ["DUP", "LARGE", "PREATTEMPT", "NOINPUT", "OLDINPUT", "LIMIT"] as const) {
+      for (const kind of ["DUP", "LARGE", "PREATTEMPT", "NOINPUT", "OLDINPUT", "LIMIT", "UNRECOGNIZED"] as const) {
         const fixture = yield* open("RV" + kind, true)
         if (kind === "DUP") {
           const other = fixture.attempt + "_old"
@@ -271,13 +245,28 @@ describe("Rivet Atlas Board-owned commit", () => {
         } else if (kind === "OLDINPUT") {
           yield* db.update(SessionInputTable).set({ time_created: 99 })
             .where(eq(SessionInputTable.id, fixture.owner)).run().pipe(Effect.orDie)
-        } else fixture.control.kind = "limit"
+        } else fixture.control.kind = kind === "UNRECOGNIZED" ? "unrecognized" : "limit"
         yield* scopedGrant(fixture.grant, Effect.gen(function* () {
           yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
-          yield* board.queueTick()
+          const diagnostic = kind === "LIMIT" || kind === "UNRECOGNIZED"
+            ? yield* observeExportReason(path.join(fixture.repo.root, "export.log"), board.queueTick())
+            : yield* board.queueTick().pipe(Effect.as(undefined))
           expect(fixture.control.requests).toHaveLength(kind === "NOINPUT" || kind === "OLDINPUT" ? 0 : 1)
           expect(fixture.control.source).toBeUndefined()
           expect(yield* presence(fixture.repo)).toBe(false)
+          if (diagnostic) {
+            const reason = kind === "LIMIT" ? "archive-limit" : "unspecified"
+            expect(diagnostic.remote).toEqual([])
+            expect(diagnostic.local).toHaveLength(1)
+            expect(diagnostic.local[0]).toContain("reason=" + reason)
+            expect(diagnostic.local[0]).not.toContain(fixture.grant.taskId)
+            expect(diagnostic.local[0]).not.toContain(fixture.repo.root)
+            expect(diagnostic.local[0]).not.toMatch(/RIVET_TEST_PRIVATE|RIVET_UNTRUSTED_RAW_PATH/)
+            const branch = "bundle-" + fixture.repo.key + "-1"
+            const commitMessage = yield* Effect.promise(() => Bun.$`git --git-dir ${fixture.repo.remote.origin} show -s --format=%B refs/heads/${branch}`.quiet().text())
+            expect(commitMessage).not.toContain(reason)
+            expect(commitMessage).not.toContain("Rivet-Atlas-Context:")
+          }
         }))
       }
     }))
@@ -365,6 +354,7 @@ describe("Rivet Atlas Board-owned commit", () => {
       const board = yield* Board.Service
       for (const kind of ["IGNORE", "FILTER"] as const) {
         const fixture = yield* open("RV" + kind, true)
+        fixture.control.observeGitTreatment = kind === "FILTER"
         yield* Effect.promise(async () => {
           const worktree = path.join(fixture.repo.root, "card-1")
           await fs.writeFile(path.join(worktree, kind === "IGNORE" ? ".gitignore" : ".gitattributes"),
@@ -377,15 +367,90 @@ describe("Rivet Atlas Board-owned commit", () => {
           yield* board.queueTick()
           expect(fixture.control.requests).toHaveLength(1)
           expect(fixture.control.source).toBeDefined()
+          if (kind === "FILTER") {
+            const rawOID = fileProof(chunkPath, fixtureChunk).gitSHA1
+            const filteredOID = fileProof(chunkPath, Buffer.from("fixture native result\nsecond line\n", "utf8")).gitSHA1
+            expect(rawOID).not.toBe(filteredOID)
+            expect(fixture.control.gitTreatment).toEqual({
+              attributes: [`${chunkPath}: text: set`, `${chunkPath}: eol: lf`], raw: rawOID, filtered: filteredOID,
+            })
+          }
           expect(yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)).toBe("")
         }))
       }
     }))
 
-  it.live("marked final base publication refuses a grant or private-visibility change after the tested branch", () =>
+  it.live("ordinary off records retain the existing unpinned visibility request", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
-      for (const kind of ["REVOKEDFINAL", "PUBLICFINAL", "UNKNOWNFINAL"] as const) {
+      const fixture = yield* open("RVOFFHOST", true)
+      fixture.repo.remote.defaultHostPrivate = false
+      yield* scopedGrant(undefined, Effect.gen(function* () {
+        yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+        yield* board.queueTick()
+        expect(fixture.control.requests).toHaveLength(0)
+        const reads = fixture.repo.remote.calls.filter((args) => args.includes(".private"))
+        expect(reads).toEqual([["api", `repos/${fixture.grant.repo}`, "--jq", ".private"]])
+        expect(yield* presence(fixture.repo)).toBe(false)
+        expect(yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)).toMatch(/^[0-9a-f]{40}$/)
+      }))
+    }))
+
+  it.live("the first candidate publication requires fresh positive visibility after the archive write", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      for (const [kind, visibility] of [
+        ["STABLE", true], ["PUBLIC", false], ["UNKNOWN", null], ["ERROR", undefined],
+      ] as const) {
+        const fixture = yield* open("RVCAND" + kind, true)
+        // The default host is positively private even when the actual
+        // github.com destination becomes public or cannot be established.
+        fixture.repo.remote.defaultHostPrivate = true
+        const base = yield* origin(fixture.repo, "main")
+        const visibilityReads = () => {
+          const reads = fixture.repo.remote.calls.filter((args) => args.includes(".private"))
+          for (const args of reads)
+            expect(args).toEqual(["api", `repos/${fixture.grant.repo}`, "--jq", ".private", "--hostname", "github.com"])
+          return reads.length
+        }
+        fixture.control.afterWrite = Effect.sync(() => {
+          expect(visibilityReads()).toBe(1)
+          fixture.repo.remote.private = visibility
+        })
+        yield* scopedGrant(fixture.grant, Effect.gen(function* () {
+          yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+          yield* board.queueTick()
+          expect(fixture.control.requests).toHaveLength(1)
+          expect(visibilityReads()).toBe(2)
+          const head = yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)
+          expect(yield* origin(fixture.repo, "main")).toBe(base)
+          expect(yield* recorded(fixture.repo)).not.toContain(fixture.grant.taskId)
+          expect(yield* presence(fixture.repo)).toBe(visibility === true)
+          expect(fixture.repo.remote.calls.some((args) => args[0] === "pr" && args[1] === "create")).toBe(visibility === true)
+          if (visibility === true) expect(head).toMatch(/^[0-9a-f]{40}$/)
+          else expect(head).toBe("")
+          expect((yield* row(fixture.repo, 1)).issue.stage).toBe("queue")
+          // Inspect actual bare-origin object custody as well as refs. No
+          // candidate branch removal could disguise transferred archive bytes.
+          const blobID = fileProof(chunkPath, fixtureChunk).gitSHA1
+          const transferred = yield* Effect.promise(async () =>
+            (await Bun.$`git --git-dir ${fixture.repo.remote.origin} cat-file -e ${blobID}`.quiet().nothrow()).exitCode === 0)
+          expect(transferred).toBe(visibility === true)
+          if (visibility === true) {
+            fixture.repo.remote.conclusion = "SUCCESS"
+            yield* board.queueTick()
+            expect(visibilityReads()).toBe(3)
+            expect(yield* origin(fixture.repo, "main")).toBe(head)
+            expect((yield* row(fixture.repo, 1)).issue.stage).toBe("shipped")
+          }
+        }))
+      }
+    }))
+
+  it.live("marked final publication fences consent, privacy and the terminal authorization ordering", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      for (const kind of ["REVOKEDFINAL", "PUBLICFINAL", "UNKNOWNFINAL", "LASTGRANT", "FETCHHEAD"] as const) {
         const fixture = yield* open("RV" + kind, true)
         const base = yield* origin(fixture.repo, "main")
         yield* scopedGrant(fixture.grant, Effect.gen(function* () {
@@ -393,13 +458,25 @@ describe("Rivet Atlas Board-owned commit", () => {
           yield* board.queueTick()
           expect(fixture.control.requests).toHaveLength(1)
           expect(yield* presence(fixture.repo)).toBe(true)
+          const candidate = yield* origin(fixture.repo, "bundle-" + fixture.repo.key + "-1")
+          let authorizations = 0
           if (kind === "REVOKEDFINAL") delete process.env[KEY]
-          else fixture.repo.remote.private = kind === "PUBLICFINAL" ? false : undefined
+          else if (kind === "PUBLICFINAL" || kind === "UNKNOWNFINAL") fixture.repo.remote.private = kind === "PUBLICFINAL" ? false : undefined
+          else fixture.control.afterAuthorize = Effect.gen(function* () {
+            if (++authorizations !== 2) return
+            if (kind === "LASTGRANT") delete process.env[KEY]
+            // FETCH_HEAD is local scratch, not the remote base or its
+            // exact publication lease. No recovery read may follow consent.
+            else yield* Effect.promise(() => fs.writeFile(path.join(fixture.repo.directory, ".git", "FETCH_HEAD"), candidate + "\n"))
+          })
           fixture.repo.remote.conclusion = "SUCCESS"
           yield* board.queueTick()
-          expect(yield* origin(fixture.repo, "main")).toBe(base)
+          const landed = kind === "FETCHHEAD"
+          if (kind === "LASTGRANT" || landed) expect(authorizations).toBe(2)
+          expect(yield* origin(fixture.repo, "main")).toBe(landed ? candidate : base)
           expect(fixture.control.requests).toHaveLength(1)
-          expect(yield* recorded(fixture.repo)).not.toContain(fixture.grant.taskId)
+          expect((yield* row(fixture.repo, 1)).issue.stage === "shipped").toBe(landed)
+          expect((yield* recorded(fixture.repo)).includes(fixture.grant.taskId)).toBe(landed)
         }))
       }
     }))
@@ -470,6 +547,152 @@ describe("Rivet Atlas Board-owned commit", () => {
           expect(fixture.control.requests).toHaveLength(1)
         }))
       }
+    }))
+
+  test.skipIf(process.platform === "win32")("persisted Board restores a missing marked candidate from canonical landed base without replay", async () => {
+    const temp = await fs.mkdtemp(path.join(tmpdir(), "rivet-board-restore-"))
+    const filename = path.join(temp, "board.sqlite")
+    try {
+      const seeded = await Effect.runPromise(Effect.gen(function* () {
+        const board = yield* Board.Service
+        const database = yield* Database.Service
+        expect(database.filename).not.toBe(":memory:")
+        const fixture = yield* open("RVLOCALLOST", true)
+        const before = path.join(fixture.repo.root, "before-bundle")
+        yield* Effect.promise(async () => {
+          await git(fixture.repo.root, "clone", "--no-local", "--no-tags", pathToFileURL(fixture.repo.directory).href, before)
+          await git(before, "remote", "set-url", "origin", pathToFileURL(fixture.repo.remote.origin).href)
+        })
+        const head = yield* scopedGrant(fixture.grant, Effect.gen(function* () {
+          yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+          yield* board.queueTick()
+          expect(yield* presence(fixture.repo)).toBe(true)
+          return yield* origin(fixture.repo, "bundle-" + fixture.repo.key + "-1")
+        }))
+        yield* card(fixture.repo, fixture.repo.key, 2, "b.txt")
+        yield* board.queue({ project: fixture.repo.key, number: 2, reason: "Verified next." })
+        yield* Effect.promise(async () => {
+          await git(fixture.repo.remote.origin, "update-ref", "refs/heads/main", head)
+          expect((await fs.stat(database.filename!)).isFile()).toBe(true)
+        })
+        return { fixture, before, head }
+      }).pipe(Effect.provide(rivetRestoreLayer(rivet, filename)), Effect.scoped))
+      const { fixture, before, head } = seeded
+      // Reopen the same on-disk SQLite rows using new actual Board/DB
+      // layers. The cold clone predates assembly and contains no candidate.
+      await fs.rename(fixture.repo.directory, path.join(fixture.repo.root, "lost-checkout"))
+      await fs.rename(before, fixture.repo.directory)
+      const trace = path.join(fixture.repo.directory, ".git", "hooks", "push-receipt")
+      const hook = path.join(fixture.repo.directory, ".git", "hooks", "pre-push")
+      await fs.writeFile(hook, '#!/bin/sh\n{ printf "PUSH\\n"; cat; } >> "$(dirname "$0")/push-receipt"\n', { mode: 0o700 })
+      const hasCandidate = () => git(fixture.repo.directory, "cat-file", "-e", head).then(() => true, () => false)
+      expect(await hasCandidate()).toBe(false)
+      fixture.repo.remote.conclusion = "SUCCESS"
+      await Effect.runPromise(scopedGrant(undefined, Effect.gen(function* () {
+        const board = yield* Board.Service
+        const { db } = yield* Database.Service
+        const prior = yield* db.select().from(BoardBundleTable).where(eq(BoardBundleTable.head_sha, head)).get().pipe(Effect.orDie)
+        expect(prior?.status).toBe("open")
+        yield* board.queueTick()
+        expect(yield* origin(fixture.repo, "main")).toBe(head)
+        expect((yield* row(fixture.repo, 1)).issue.stage).toBe("shipped")
+        expect((yield* db.select().from(BoardBundleTable).where(eq(BoardBundleTable.head_sha, head)).get().pipe(Effect.orDie))?.status).toBe("merged")
+        expect(fixture.control.requests).toHaveLength(1)
+        expect(yield* Effect.promise(hasCandidate)).toBe(true)
+        // The next queued card must get its own new candidate, not replay the
+        // private export. Keep its base push separate from recovery proof.
+        yield* board.queueTick()
+        const next = yield* origin(fixture.repo, "bundle-" + fixture.repo.key + "-2")
+        expect(next).toMatch(/^[a-f0-9]{40}$/)
+        expect(next).not.toBe(head)
+        expect(yield* origin(fixture.repo, "main")).toBe(head)
+        const receipt = yield* Effect.promise(() => fs.readFile(trace, "utf8"))
+        const invocations = receipt.split("PUSH\n").slice(1)
+        expect(invocations.length).toBeGreaterThanOrEqual(2)
+        expect(invocations.every((item) => item.trim().length > 0 && !item.includes("refs/heads/main") &&
+          (item.includes("refs/heads/bundle-") || item.includes("refs/orchestra/wip/")))).toBe(true)
+        expect(receipt).toContain("refs/heads/bundle-" + fixture.repo.key + "-1")
+        expect(receipt).toContain("refs/heads/bundle-" + fixture.repo.key + "-2")
+        yield* board.queueTick()
+        expect(yield* origin(fixture.repo, "main")).toBe(next)
+        expect((yield* row(fixture.repo, 2)).issue.stage).toBe("shipped")
+        expect(fixture.control.requests).toHaveLength(1)
+      })).pipe(Effect.provide(rivetRestoreLayer(rivet, filename)), Effect.scoped))
+    } finally { await fs.rm(temp, { recursive: true, force: true }) }
+  }, 60_000)
+
+  it.live.skipIf(process.platform === "win32")("missing local candidate not landed or canonical fetch rewrite never publishes or books a merge", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const { db } = yield* Database.Service
+      for (const mode of ["absent", "rewrite"] as const) {
+        const fixture = yield* open("RVLOCAL" + mode.toUpperCase(), true)
+        const base = yield* origin(fixture.repo, "main")
+        const cold = path.join(fixture.repo.root, "prior-clone")
+        yield* Effect.promise(async () => {
+          await git(fixture.repo.root, "clone", "--no-local", "--no-tags", pathToFileURL(fixture.repo.directory).href, cold)
+          await git(cold, "remote", "set-url", "origin", pathToFileURL(fixture.repo.remote.origin).href)
+        })
+        const candidate = yield* scopedGrant(fixture.grant, Effect.gen(function* () {
+          yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+          yield* board.queueTick()
+          expect(yield* presence(fixture.repo)).toBe(true)
+          return yield* origin(fixture.repo, "bundle-" + fixture.repo.key + "-1")
+        }))
+        const g = fixture.repo.directory
+        const trace = path.join(g, ".git", "hooks", "push-receipt")
+        yield* Effect.promise(async () => {
+          if (mode === "rewrite") await git(fixture.repo.remote.origin, "update-ref", "refs/heads/main", candidate)
+          await fs.rename(g, path.join(fixture.repo.root, "lost-checkout"))
+          await fs.rename(cold, g)
+          if (mode === "rewrite") await git(g, "config", "url." + pathToFileURL(fixture.repo.remote.origin).href + ".insteadOf", "https://unused.invalid/")
+          await fs.writeFile(path.join(g, ".git", "hooks", "pre-push"), '#!/bin/sh\nprintf "PUSH\\n" >> "$(dirname "$0")/push-receipt"\n', { mode: 0o700 })
+          expect(await git(g, "cat-file", "-e", candidate).then(() => true, () => false)).toBe(false)
+        })
+        fixture.repo.remote.conclusion = "SUCCESS"
+        yield* scopedGrant(undefined, board.queueTick())
+        expect(yield* origin(fixture.repo, "main")).toBe(mode === "rewrite" ? candidate : base)
+        expect((yield* row(fixture.repo, 1)).issue.stage).toBe("queue")
+        expect((yield* db.select().from(BoardBundleTable).where(eq(BoardBundleTable.head_sha, candidate)).get().pipe(Effect.orDie))?.status).toBe("open")
+        expect(yield* Effect.promise(() => fs.stat(trace).then(() => true, () => false))).toBe(false)
+        expect(fixture.control.requests).toHaveLength(1)
+      }
+    }))
+
+  it.live.skipIf(process.platform === "win32")("malformed readable record marker holds the exact tested bundle without any push", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const { db } = yield* Database.Service
+      const fixture = yield* open("RVMALFORMEDREC", true)
+      const base = yield* origin(fixture.repo, "main")
+      const original = yield* scopedGrant(fixture.grant, Effect.gen(function* () {
+        yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+        yield* board.queueTick()
+        expect(yield* presence(fixture.repo)).toBe(true)
+        return yield* origin(fixture.repo, "bundle-" + fixture.repo.key + "-1")
+      }))
+      const branch = "bundle-" + fixture.repo.key + "-1"
+      const scratch = path.join(fixture.repo.root, "malformed-marker")
+      const trace = path.join(fixture.repo.directory, ".git", "hooks", "push-receipt")
+      yield* Effect.promise(async () => {
+        await git(fixture.repo.directory, "worktree", "add", "--detach", scratch, original)
+        await git(scratch, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--amend", "-m",
+          "chore(queue): record " + fixture.repo.key + "-B1", "-m", "Rivet-Atlas-Context: malformed")
+        await git(scratch, "push", "--quiet", "--force", "origin", "HEAD:refs/heads/" + branch)
+        await git(fixture.repo.directory, "worktree", "remove", scratch)
+        await fs.writeFile(path.join(fixture.repo.directory, ".git", "hooks", "pre-push"),
+          '#!/bin/sh\nprintf "PUSH\\n" >> "$(dirname "$0")/push-receipt"\n', { mode: 0o700 })
+      })
+      const malformed = yield* origin(fixture.repo, branch)
+      expect(malformed).not.toBe(original)
+      yield* db.update(BoardBundleTable).set({ head_sha: malformed }).where(eq(BoardBundleTable.head_sha, original)).run().pipe(Effect.orDie)
+      fixture.repo.remote.conclusion = "SUCCESS"
+      yield* scopedGrant(undefined, board.queueTick())
+      expect(yield* origin(fixture.repo, "main")).toBe(base)
+      expect((yield* row(fixture.repo, 1)).issue.stage).toBe("queue")
+      expect((yield* db.select().from(BoardBundleTable).where(eq(BoardBundleTable.head_sha, malformed)).get().pipe(Effect.orDie))?.status).toBe("open")
+      expect(yield* Effect.promise(() => fs.stat(trace).then(() => true, () => false))).toBe(false)
+      expect(fixture.control.requests).toHaveLength(1)
     }))
 
   it.live("replacement refs cannot hide the actual marked commit at revoked final publication", () =>

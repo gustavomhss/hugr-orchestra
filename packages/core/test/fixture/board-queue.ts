@@ -4,13 +4,14 @@ import { tmpdir } from "os"
 import path from "path"
 import { pathToFileURL } from "url"
 import { and, asc, eq } from "drizzle-orm"
-import { Effect } from "effect"
+import { Effect, Layer, Logger } from "effect"
+import { NodeFileSystem } from "@effect/platform-node"
 import { Board } from "@orchestra/core/board/board"
 import { BoardCi } from "@orchestra/core/board/ci"
 import { plan, receipt } from "../../src/board/ci-scope"
 import type { BoardRecord } from "@orchestra/core/board/record"
 import type { RivetAtlas } from "@orchestra/core/rivet-atlas"
-import { BoardActivityTable, BoardBundleTable, BoardCheckTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "@orchestra/core/board/sql"
+import { BoardActivityTable, BoardAttemptTable, BoardBundleTable, BoardCheckTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "@orchestra/core/board/sql"
 import { Credential } from "@orchestra/core/credential"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -18,10 +19,15 @@ import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
 import { Global } from "@orchestra/core/global"
+import { Logging } from "../../src/observability/logging"
 import { AppProcess } from "@orchestra/core/process"
 import { ProjectSchema } from "@orchestra/core/project/schema"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionSchema } from "@orchestra/core/session/schema"
+import { SessionMessage } from "@orchestra/core/session/message"
+import { SessionExecutionAttemptTable, SessionExecutionStateTable, SessionExecutionToolTable } from "../../src/session/recovery.sql"
+import { SessionInputTable, SessionMessageTable, SessionTable } from "../../src/session/sql"
 import { CheckID } from "@orchestra/schema/board"
 import type { PrRecord } from "@orchestra/schema/board"
 import { git } from "./git"
@@ -31,7 +37,8 @@ import { testEffect } from "../lib/effect"
 // `seeded` branches make a PR's full gate fail when every one of them is in its head; `baseRuns` is the base commit's check-runs.
 type Remote = {
   origin: string
-  private?: boolean
+  private?: boolean | null
+  defaultHostPrivate?: boolean | null
   pulls: Map<number, string>
   bodies: Map<number, string>
   conclusion: string
@@ -67,9 +74,16 @@ export const gh = (args: ReadonlyArray<string>, stdin?: string) =>
     const remote = repo ? remotes.get(repo) : undefined
     if (!remote) return { exitCode: 1, stdout: "", stderr: "unknown repo" }
     remote.calls.push(args)
-    if (args[0] === "api" && args[1] === `repos/${repo}` && args[2] === "--jq" && args[3] === ".private")
-      return remote.private === undefined ? { exitCode: 1, stdout: "", stderr: "unknown privacy" }
-        : { exitCode: 0, stdout: String(remote.private), stderr: "" }
+    if (args[0] === "api" && args[1] === `repos/${repo}` && args[2] === "--jq" && args[3] === ".private") {
+      // Visibility on a different default CLI host is not the visibility of
+      // the github.com repository corresponding to this bare fixture remote.
+      const pinned = args.length === 6 && args[4] === "--hostname" && args[5] === "github.com"
+      if (!pinned && args.length !== 4)
+        return { exitCode: 1, stdout: "", stderr: "wrong privacy authority" }
+      const visible = !pinned && remote.defaultHostPrivate !== undefined ? remote.defaultHostPrivate : remote.private
+      return visible === undefined ? { exitCode: 1, stdout: "", stderr: "unknown privacy" }
+        : { exitCode: 0, stdout: String(visible), stderr: "" }
+    }
     const sha = async (branch: string) => (await Bun.$`git --git-dir ${remote.origin} rev-parse refs/heads/${branch}`.quiet().nothrow().text()).trim()
     const pull = args[0] === "api" ? args[1]?.match(/\/pulls\/(\d+)$/) : null
     if (pull) {
@@ -152,23 +166,48 @@ export const RENDER: BoardRecord.Port = {
   trailer: (trailer) => `WP: ${trailer.WP}\nAttempt: ${trailer.Attempt}`,
 }
 
+const boardLayer = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"], rivet?: RivetAtlas.Port, filename?: string) =>
+  AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
+    ...(filename ? [[Database.node, makeGlobalNode({
+      service: Database.Service, layer: Database.layerFromPath(filename), deps: [],
+    })] as const] : []),
+    [
+      Board.node,
+      makeGlobalNode({
+        service: Board.Service,
+        layer: Board.layerWith({ gh, record: RENDER, env, affected, rivet,
+          ...(rivet ? { rivetDestination: fixtureRivetDestination } : {}) }),
+        deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
+      }),
+    ],
+  ])
+
 const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"], rivet?: RivetAtlas.Port) =>
-  testEffect(
-    AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
-      [
-        Board.node,
-        makeGlobalNode({
-          service: Board.Service,
-          layer: Board.layerWith({ gh, record: RENDER, env, affected, rivet,
-            ...(rivet ? { rivetDestination: fixtureRivetDestination } : {}) }),
-          deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
-        }),
-      ],
-    ]),
-  )
+  testEffect(boardLayer(env, affected, rivet))
 
 export const it = build()
 export const rivetIt = (rivet: RivetAtlas.Port) => build(undefined, undefined, rivet)
+export const rivetRestoreLayer = (rivet: RivetAtlas.Port, filename: string) => boardLayer(undefined, undefined, rivet, filename)
+
+/** Actual configured local file sink and synthetic unregistered remote sink. */
+export function observeExportReason<E, R>(file: string, work: Effect.Effect<void, E, R>) {
+  return Effect.gen(function* () {
+    const remote: unknown[] = []
+    const marker = "rivet: explicit context export skipped"
+    const external = Logger.make((entry) => {
+      if ((JSON.stringify(entry.message) ?? "").includes(marker)) remote.push(entry.message)
+    })
+    yield* work.pipe(
+      Effect.annotateLogs({ fixture: "RIVET_TEST_PRIVATE_ANNOTATION" }),
+      Effect.withLogSpan("RIVET_TEST_PRIVATE_SPAN"),
+      Effect.provide(Logger.layer([...Logging.loggers(file), external], { mergeWithExisting: false }).pipe(
+        Layer.provide(NodeFileSystem.layer), Layer.orDie)),
+      Effect.scoped,
+    )
+    const raw = yield* Effect.promise(() => fs.readFile(file, "utf8"))
+    return { local: raw.split("\n").filter((line) => line.includes(marker)), remote }
+  })
+}
 
 // The scoped rerun scenarios model the one package named by GROUPED, without an installed workspace.
 const scopedAffected = () => Effect.succeed(["@orchestra/ui"])
@@ -237,6 +276,8 @@ export function repository(key: string, size = 2, full?: object, scoped?: "scrip
       const script = path.join(root, "scoped.sh").replaceAll("\\", "/")
       await git(root, "init", "--bare", remote)
       await git(root, "-c", "init.defaultBranch=main", "init", directory)
+      // Isolate synthetic repository bytes from the runner's platform defaults; explicit attributes still apply.
+      await git(directory, "config", "--local", "core.autocrlf", "false")
       await fs.mkdir(path.join(directory, ".orchestra"))
       if (scoped) await fs.writeFile(script, `echo "$@" >> ${path.join(root, "runs.log").replaceAll("\\", "/")}\n[ -f fail.txt ] && [ ! -f fix.txt ] && exit 1\n[ -f x.txt ] && [ -f y.txt ] && exit 1\n[ -f packages/a/x.txt ] && [ -f packages/b/y.txt ] && exit 1\nexit 0\n`)
       await fs.writeFile(
@@ -248,7 +289,7 @@ export function repository(key: string, size = 2, full?: object, scoped?: "scrip
       await commit(directory, "base")
       await git(directory, "remote", "add", "origin", pathToFileURL(remote).href)
       await git(directory, "push", "--quiet", "origin", "main")
-      return { root, directory, key, remote: { origin: remote, private: undefined as boolean | undefined, pulls: new Map<number, string>(), bodies: new Map<number, string>(), conclusion: "", seeded: [] as ReadonlyArray<string>, cancelled: [] as ReadonlyArray<string>, infraAttempts: 1, attempts: new Map<number, number>(), job: "unit (linux)", log: "", baseRuns: GREEN_BASE, calls: [] as Remote["calls"], beforeHead: undefined as Remote["beforeHead"], dispatches: [] as Remote["dispatches"], labels: new Map<number, ReadonlyArray<string>>() } }
+      return { root, directory, key, remote: { origin: remote, private: undefined as Remote["private"], defaultHostPrivate: undefined as Remote["private"], pulls: new Map<number, string>(), bodies: new Map<number, string>(), conclusion: "", seeded: [] as ReadonlyArray<string>, cancelled: [] as ReadonlyArray<string>, infraAttempts: 1, attempts: new Map<number, number>(), job: "unit (linux)", log: "", baseRuns: GREEN_BASE, calls: [] as Remote["calls"], beforeHead: undefined as Remote["beforeHead"], dispatches: [] as Remote["dispatches"], labels: new Map<number, ReadonlyArray<string>>() } }
     })
     remotes.set(`acme/${key}`, made.remote)
     const database = yield* Database.Service
@@ -354,6 +395,52 @@ export function row(repo: Repo, number: number) {
       .pipe(Effect.orDie)
     if (!found) return yield* Effect.die(`${repo.key}-${number} is not on the board.`)
     return found
+  })
+}
+
+// Seed one settled native attempt and its exact Board/Session owner and source rows.
+export function seedRivetNativeAttempt(repo: Repo, number = 1) {
+  return Effect.gen(function* () {
+    const { db } = yield* Database.Service
+    const found = yield* row(repo, number)
+    const session = SessionSchema.ID.make(`ses_rivet_${repo.key}_${number}`)
+    const project = ProjectSchema.ID.make(`prj_board_queue_${repo.key}`)
+    const directory = path.join(repo.root, `card-${number}`)
+    const attempt = `attempt_rivet_${repo.key}_${number}`
+    const message = SessionMessage.ID.make(`msg_rivet_${repo.key}_${number}`)
+    const grant = { projectId: project, repo: `acme/${repo.key}`, taskId: `${repo.key}-${number}`,
+      attempt: 1, member: "backend", sessionId: session } satisfies RivetAtlas.Grant
+    yield* db.insert(SessionTable).values({ id: session, project_id: project, slug: session, directory,
+      title: "Native board fixture", version: "fixture", agent: grant.member }).run().pipe(Effect.orDie)
+    yield* db.update(BoardIssueTable).set({ attempts: 1, seat: grant.member, session_id: session })
+      .where(eq(BoardIssueTable.id, found.issue.id)).run().pipe(Effect.orDie)
+    yield* db.insert(BoardAttemptTable).values({ issue_id: found.issue.id, n: 1, seat: grant.member,
+      session_id: session, worktree: directory, branch: `card-${number}`, pr_number: number,
+      write_paths: [], time_created: 100 }).run().pipe(Effect.orDie)
+    yield* db.insert(SessionExecutionAttemptTable).values({ id: attempt, session_id: session,
+      phase: "settled", step: 1, started_at: 150, dispatched_at: 200, finished_at: 400 }).run().pipe(Effect.orDie)
+    yield* db.insert(SessionExecutionStateTable).values({ session_id: session, attempt_id: attempt }).run().pipe(Effect.orDie)
+    const owner = SessionMessage.ID.make(`msg_owner_rivet_${repo.key}_${number}`)
+    yield* db.insert(SessionInputTable).values({ id: owner, session_id: session,
+      prompt: { text: "Current Board attempt input" }, delivery: "queue", admitted_seq: 1, promoted_seq: 2,
+      time_created: 150 }).run().pipe(Effect.orDie)
+    const userData: Omit<typeof SessionMessage.User.Encoded, "type" | "id"> = {
+      text: "Current Board attempt input", files: [], agents: [], time: { created: 160 },
+    }
+    yield* db.insert(SessionMessageTable).values({ id: owner, session_id: session, type: "user", seq: 2,
+      time_created: 160, data: userData }).run().pipe(Effect.orDie)
+    const assistantData: Omit<typeof SessionMessage.Assistant.Encoded, "type" | "id"> = {
+      agent: grant.member, model: { id: "fixture", providerID: "fixture" },
+      content: [{ type: "tool", id: "call_native_read", name: "read", state: {
+        status: "completed", input: { path: "a.txt" }, structured: {}, content: [{ type: "text", text: "fixture native result" }],
+      }, time: { created: 200, ran: 210, completed: 300 } }],
+      time: { created: 200, completed: 350 },
+    }
+    yield* db.insert(SessionMessageTable).values({ id: message, session_id: session, type: "assistant", seq: 3,
+      time_created: 200, data: assistantData }).run().pipe(Effect.orDie)
+    yield* db.insert(SessionExecutionToolTable).values({ attempt_id: attempt, call_id: "call_native_read",
+      name: "read", executor: "orchestra", outcome: "succeeded", source: "runtime", assistant_message_id: message }).run().pipe(Effect.orDie)
+    return { grant, issue: found.issue.id, attempt, message, owner }
   })
 }
 

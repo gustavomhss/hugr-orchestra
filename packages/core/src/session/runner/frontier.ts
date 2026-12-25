@@ -1,12 +1,11 @@
 export * as Frontier from "./frontier"
 
 import { LLM, SystemPart, type LLMRequest } from "@orchestra/llm"
-import { and, desc, eq, gt, isNotNull, lte, sql } from "drizzle-orm"
+import { and, eq, gt, lte, sql } from "drizzle-orm"
 import { Cause, Context, Effect, Option, Schema } from "effect"
 import { isDeepStrictEqual } from "node:util"
 import type { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
-import { EventV2 } from "../../event"
 import { Flag } from "../../flag/flag"
 import type { Location } from "../../location"
 import { SessionTrace } from "../../observability/session"
@@ -16,11 +15,11 @@ import type { ToolRegistry } from "../../tool/registry"
 import type { ContextBudget } from "../context-budget"
 import type { FrontierContract } from "../frontier-contract"
 import { FrontierResidency } from "../frontier-residency"
-import { SessionInput } from "../input"
+import { FrontierCut } from "../frontier-cut"
 import { SessionExecutionAttemptTable, SessionExecutionToolTable } from "../recovery.sql"
 import { SessionMessage } from "../message"
 import type { SessionSchema } from "../schema"
-import { SessionContextEpochTable, SessionInputTable, SessionMessageTable } from "../sql"
+import { SessionMessageTable } from "../sql"
 import type { SessionStore } from "../store"
 import { supportsDiscovery } from "./maestro-instructions"
 import { toLLMMessages } from "./to-llm-message"
@@ -66,23 +65,11 @@ type Applied = { readonly wire: LLMRequest | undefined; readonly capture?: Front
 
 /** An exact direct promoted input, not a synthetic/compacted user-role rendering. */
 const activeCut = Effect.fnUntraced(function* (input: Input) {
-  const sessionID = input.session.id
-  const owner = yield* input.db.select({ id: SessionInputTable.id, seq: SessionInputTable.promoted_seq })
-    .from(SessionInputTable).where(and(eq(SessionInputTable.session_id, sessionID), isNotNull(SessionInputTable.promoted_seq)))
-    .orderBy(desc(SessionInputTable.promoted_seq)).limit(1).get().pipe(Effect.orDie)
-  const user = yield* input.db.select({ id: SessionMessageTable.id, seq: SessionMessageTable.seq }).from(SessionMessageTable)
-    .where(and(eq(SessionMessageTable.session_id, sessionID), eq(SessionMessageTable.type, "user")))
-    .orderBy(desc(SessionMessageTable.seq)).limit(1).get().pipe(Effect.orDie)
-  if (!owner || owner.seq === null || !Number.isSafeInteger(owner.seq) || owner.seq < 0 || user?.id !== owner.id || user.seq !== owner.seq) return
-  const epoch = yield* input.db.select({ seq: SessionContextEpochTable.baseline_seq }).from(SessionContextEpochTable)
-    .where(eq(SessionContextEpochTable.session_id, sessionID)).get().pipe(Effect.orDie)
-  if (epoch?.seq !== input.epochSeq || !Number.isSafeInteger(epoch.seq) || epoch.seq < 0) return
-  const attempt = yield* input.db.select({ id: SessionExecutionAttemptTable.id, terminal: SessionExecutionAttemptTable.terminal })
-    .from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id, sessionID),
-      eq(SessionExecutionAttemptTable.phase, "dispatching"))).get().pipe(Effect.orDie)
-  if (attempt?.id !== input.attemptID || attempt.terminal || (yield* SessionInput.hasPending(input.db, sessionID, "steer"))) return
-  return { sessionID, inputID: owner.id, inputSeq: owner.seq, agentID: input.agent.id, projectID: input.location.project.id,
-    directory: input.location.directory, workspaceID: input.location.workspaceID, epochSeq: epoch.seq, attemptID: attempt.id } satisfies FrontierContract.Cut
+  const found = yield* FrontierCut.read(input.db, input.session.id, input.epochSeq, input.attemptID)
+  if (!found) return
+  return { through: found.through, cut: { sessionID: input.session.id, inputID: found.inputID, inputSeq: found.inputSeq,
+    agentID: input.agent.id, projectID: input.location.project.id, directory: input.location.directory,
+    workspaceID: input.location.workspaceID, epochSeq: found.epochSeq, attemptID: found.attemptID } satisfies FrontierContract.Cut }
 })
 
 const live = Effect.fnUntraced(function* (input: Input, cut: FrontierContract.Cut, mode: Enabled["mode"], through: number) {
@@ -96,9 +83,9 @@ const live = Effect.fnUntraced(function* (input: Input, cut: FrontierContract.Cu
   if (!selected.info?.native || selected.id !== cut.agentID || selected.info.system !== input.agent.info?.system ||
       selected.info.steps !== input.agent.info?.steps || selected.info.mode !== input.agent.info?.mode || !supportsDiscovery(selected)) return false
   const rules = [...selected.info.permissions.map((rule) => ({ ...rule })), ...(yield* input.store.permissions(fresh.id))]
-  if (!isDeepStrictEqual(rules, input.rules) || !isDeepStrictEqual(yield* activeCut(input), cut) ||
-      !(yield* FrontierResidency.ownerUnchanged(input.db, cut))) return false
-  return (yield* EventV2.latestSequence(input.db, fresh.id)) === through && Flag.ORCHESTRA_RIVET_DECISION_CONTEXT === mode
+  if (!isDeepStrictEqual(rules, input.rules)) return false
+  const observed = yield* activeCut(input)
+  return observed?.through === through && isDeepStrictEqual(observed.cut, cut) && Flag.ORCHESTRA_RIVET_DECISION_CONTEXT === mode
 })
 
 function registration(input: Input, name: string) {
@@ -226,9 +213,10 @@ export const apply = Effect.fnUntraced(function* (input: Input): Effect.fn.Retur
       !input.agent.info?.native || !["maestro", "backend"].includes(input.agent.id) || !supportsDiscovery(input.agent)) return refuse()
   const wire = input.wire
   return yield* Effect.gen(function* () {
-    const cut = yield* activeCut(input)
-    const through = yield* EventV2.latestSequence(input.db, input.session.id)
-    if (!cut || !(yield* live(input, cut, state.mode, through))) return refuse()
+    const initial = yield* activeCut(input)
+    if (!initial) return refuse()
+    const { cut, through } = initial
+    if (!(yield* live(input, cut, state.mode, through))) return refuse()
     const token = readRegistration(input)
     // Each observer recheck sees the actual current native registration, not
     // an earlier snapshot. Never promote a replacement to this materialization.

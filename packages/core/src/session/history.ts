@@ -153,6 +153,23 @@ export const loadAll = Effect.fn("SessionHistory.loadAll")(function* (db: Databa
   return yield* Effect.forEach(yield* messageRows(db, sessionID, undefined), decodeMessageRow)
 })
 
+/** Explicit archive proof reads one scoped assistant row, never the
+ * transcript. SQLite applies the UTF-8 byte cap before returning JSON to JS.
+ * A malformed or over-cap historical source cannot prove an archive series. */
+export const loadAssistantBounded = Effect.fn("SessionHistory.loadAssistantBounded")(function* (
+  db: DatabaseService, sessionID: SessionSchema.ID, messageID: SessionMessage.ID,
+) {
+  const row = yield* db.select().from(SessionMessageTable).where(and(
+    eq(SessionMessageTable.id, messageID),
+    eq(SessionMessageTable.session_id, sessionID),
+    eq(SessionMessageTable.type, "assistant"),
+    sql`length(cast(${SessionMessageTable.data} as blob)) <= ${2 * 1024 * 1024}`,
+  )).get().pipe(Effect.orDie)
+  if (!row) return undefined
+  const message = yield* decodeMessageRow(row)
+  return message.type === "assistant" ? message : undefined
+})
+
 export const loadForRunner = Effect.fn("SessionHistory.loadForRunner")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
