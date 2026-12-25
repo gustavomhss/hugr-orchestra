@@ -23,7 +23,7 @@ const KEY = "ORCHESTRA_RIVET_ATLAS_CONTEXT"
 type Repo = Effect.Success<ReturnType<typeof repository>>
 type Control = { requests: RivetAtlas.ExportRequest[]; source?: RivetAtlas.ProvenTool;
   kind?: "partial-failure" | "revoke" | "permission-revoke" | "durable-revoke" | "limit";
-  mutatePermission?: Effect.Effect<void>; foreign?: RivetAtlas.ProvenTool }
+  mutatePermission?: Effect.Effect<void>; afterWrite?: Effect.Effect<void>; foreign?: RivetAtlas.ProvenTool }
 const controls = new Map<string, Control>()
 const contextPath = (key: string) => `.atlas/members/backend/context/ses_rivet_${key}_1.jsonl`
 const fixtureChunk = Buffer.from("fixture native result\r\nsecond line\r\n", "utf8")
@@ -64,6 +64,7 @@ const it = rivetIt({
       },
       catch: () => new RivetAtlas.ExportError({ reason: "fixture-write" }),
     })
+    if (control.afterWrite) yield* control.afterWrite
     if (control.kind === "partial-failure") return yield* new RivetAtlas.ExportError({ reason: "fixture-after-write" })
     if (control.kind === "revoke") delete process.env[KEY]
     let checks = 0
@@ -378,6 +379,73 @@ describe("Rivet Atlas Board-owned commit", () => {
           expect(fixture.control.requests).toHaveLength(1)
           expect(fixture.control.source).toBeDefined()
           expect(yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)).toBe("")
+        }))
+      }
+    }))
+
+  it.live("ordinary off records retain the existing unpinned visibility request", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const fixture = yield* open("RVOFFHOST", true)
+      fixture.repo.remote.defaultHostPrivate = false
+      yield* scopedGrant(undefined, Effect.gen(function* () {
+        yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+        yield* board.queueTick()
+        expect(fixture.control.requests).toHaveLength(0)
+        const reads = fixture.repo.remote.calls.filter((args) => args.includes(".private"))
+        expect(reads).toEqual([["api", `repos/${fixture.grant.repo}`, "--jq", ".private"]])
+        expect(yield* presence(fixture.repo)).toBe(false)
+        expect(yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)).toMatch(/^[0-9a-f]{40}$/)
+      }))
+    }))
+
+  it.live("the first candidate publication requires fresh positive visibility after the archive write", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      for (const [kind, visibility] of [
+        ["STABLE", true], ["PUBLIC", false], ["UNKNOWN", null], ["ERROR", undefined],
+      ] as const) {
+        const fixture = yield* open("RVCAND" + kind, true)
+        // The default host is positively private even when the actual
+        // github.com destination becomes public or cannot be established.
+        fixture.repo.remote.defaultHostPrivate = true
+        const base = yield* origin(fixture.repo, "main")
+        const visibilityReads = () => {
+          const reads = fixture.repo.remote.calls.filter((args) => args.includes(".private"))
+          for (const args of reads)
+            expect(args).toEqual(["api", `repos/${fixture.grant.repo}`, "--jq", ".private", "--hostname", "github.com"])
+          return reads.length
+        }
+        fixture.control.afterWrite = Effect.sync(() => {
+          expect(visibilityReads()).toBe(1)
+          fixture.repo.remote.private = visibility
+        })
+        yield* scopedGrant(fixture.grant, Effect.gen(function* () {
+          yield* board.queue({ project: fixture.repo.key, number: 1, reason: "Verified." })
+          yield* board.queueTick()
+          expect(fixture.control.requests).toHaveLength(1)
+          expect(visibilityReads()).toBe(2)
+          const head = yield* origin(fixture.repo, `bundle-${fixture.repo.key}-1`)
+          expect(yield* origin(fixture.repo, "main")).toBe(base)
+          expect(yield* recorded(fixture.repo)).not.toContain(fixture.grant.taskId)
+          expect(yield* presence(fixture.repo)).toBe(visibility === true)
+          expect(fixture.repo.remote.calls.some((args) => args[0] === "pr" && args[1] === "create")).toBe(visibility === true)
+          if (visibility === true) expect(head).toMatch(/^[0-9a-f]{40}$/)
+          else expect(head).toBe("")
+          expect((yield* row(fixture.repo, 1)).issue.stage).toBe("queue")
+          // Inspect actual bare-origin object custody as well as refs. No
+          // candidate branch removal could disguise transferred archive bytes.
+          const blobID = fileProof(chunkPath, fixtureChunk).gitSHA1
+          const transferred = yield* Effect.promise(async () =>
+            (await Bun.$`git --git-dir ${fixture.repo.remote.origin} cat-file -e ${blobID}`.quiet().nothrow()).exitCode === 0)
+          expect(transferred).toBe(visibility === true)
+          if (visibility === true) {
+            fixture.repo.remote.conclusion = "SUCCESS"
+            yield* board.queueTick()
+            expect(visibilityReads()).toBe(3)
+            expect(yield* origin(fixture.repo, "main")).toBe(head)
+            expect((yield* row(fixture.repo, 1)).issue.stage).toBe("shipped")
+          }
         }))
       }
     }))

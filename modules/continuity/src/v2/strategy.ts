@@ -1,7 +1,7 @@
 export * as ContinuityStrategy from "./strategy"
 
-import { LLMClient, type LLMError, type LLMEvent, type LLMRequest, type Message, type Model } from "@orchestra/llm"
-import { Context, Deferred, Effect, Layer, Scope, type Stream } from "effect"
+import { LLM, LLMClient, type LLMError, type LLMEvent, type LLMRequest, type Message, type Model } from "@orchestra/llm"
+import { Context, Deferred, Effect, Layer, Scope, Stream } from "effect"
 import { Config } from "@orchestra/core/config"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { llmClient } from "@orchestra/core/effect/app-node-platform"
@@ -72,9 +72,6 @@ export type Session = {
   /** Successful existing archive-mask acquisition, separate from the
    * historical attempted-load flag (which also trips on unavailable data). */
   masksLoaded: boolean
-  model?: Model
-  /** The latest provider turn's compaction input; a background summary reuses its model and transport. */
-  last?: SessionCompaction.Input
   /** The running background summary; it resolves true when it recorded a summary. */
   running?: Deferred.Deferred<boolean>
   /** A background summary landed since the last turn check: that turn restarts on the compacted history. */
@@ -223,7 +220,14 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
       return compacted
     })
 
-  const background = Effect.fnUntraced(function* (sessionID: SessionV2.ID, last: SessionCompaction.Input) {
+  const current = (native: SessionCompaction.NativeSource) => Effect.gen(function* () {
+    if (!core.automaticEnabled()) return
+    const fresh = yield* native.current
+    return core.automaticEnabled() ? fresh : undefined
+  })
+  const background = Effect.fnUntraced(function* (sessionID: SessionV2.ID, native: SessionCompaction.NativeSource) {
+    const fresh = yield* current(native)
+    if (!fresh) return "stale" as const
     const messages = yield* dependencies.store.context(sessionID)
     const snapshot = JSON.stringify(messages)
     // The summary replaces everything before it: record it only if the Session did not change while it ran.
@@ -232,28 +236,28 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
       publish: (definition, data, options) =>
         definition.type !== SessionEvent.Compaction.Ended.type
           ? dependencies.events.publish(definition, data, options)
-          : dependencies.store.context(sessionID).pipe(
-              Effect.orDie,
-              Effect.flatMap((current) =>
-                JSON.stringify(current) === snapshot
-                  ? dependencies.events.publish(definition, data, options)
-                  : Effect.die(new Stale()),
-              ),
-            ),
+          : Effect.gen(function* () {
+              if (!(yield* current(native)) || JSON.stringify(yield* dependencies.store.context(sessionID).pipe(Effect.orDie)) !== snapshot)
+                return yield* Effect.die(new Stale())
+              return yield* dependencies.events.publish(definition, data, options)
+            }),
     }
-    const pass = SessionCompaction.make({ ...dependencies, events })
+    const pass = SessionCompaction.make({ ...dependencies, events, llm: {
+      stream: (request) => Stream.unwrap(current(native).pipe(Effect.flatMap((resolved) =>
+        resolved ? Effect.succeed(dependencies.llm.stream(LLM.updateRequest(request, resolved))) : Effect.die(new Stale())))),
+    } })
     const compacted = yield* pass.compactAfterOverflow({
-      ...last,
+      sessionID, model: fresh.model, request: LLM.updateRequest(native.request, fresh),
       entries: messages.map((message, seq) => ({ seq, message })),
     })
     return compacted ? ("committed" as const) : ("failed" as const)
   })
 
-  const start = (sessionID: SessionV2.ID, session: Session, last: SessionCompaction.Input) =>
+  const start = (sessionID: SessionV2.ID, session: Session, native: SessionCompaction.NativeSource) =>
     Effect.gen(function* () {
       const done = Deferred.makeUnsafe<boolean>()
       session.running = done
-      yield* background(sessionID, last).pipe(
+      yield* background(sessionID, native).pipe(
         Effect.catchDefect((defect) => (defect instanceof Stale ? Effect.succeed("stale" as const) : Effect.die(defect))),
         Effect.catch(() => Effect.succeed("failed" as const)),
         Effect.tap((outcome) =>
@@ -287,7 +291,6 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     }),
     compactIfNeeded: Effect.fn("ContinuityStrategy.compactIfNeeded")(function* (input) {
       const session = dependencies.state.session(input.sessionID)
-      session.last = input
       if (yield* landed(session)) return true
       if (session.requested) {
         session.requested = false
@@ -306,7 +309,6 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     }),
     transform: Effect.fn("ContinuityStrategy.transform")(function* (input) {
       const session = dependencies.state.session(input.sessionID)
-      session.model = input.model
       // The tool set already honours the agent's permissions (denied tools are not materialized), so a seat that
       // cannot call context_recall keeps its full history instead of stubs it cannot expand.
       if (!canRecall(input.tools)) return input.messages
@@ -318,11 +320,12 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
       return ContinuityMaskingV2.apply(input.messages, session.masks)
     }),
     afterStep: Effect.fn("ContinuityStrategy.afterStep")(function* (input) {
+      if (!input.native || !core.automaticEnabled()) return
+      const context = input.native.request.model.route.defaults.limits?.context
+      if (context === undefined || context <= 0 || tokenCount(input.tokens) < context * trigger) return
       const session = dependencies.state.session(input.sessionID)
-      const context = session.model?.route.defaults.limits?.context
-      if (context === undefined || context <= 0 || !session.last || session.running) return
-      if (session.failures >= MAX_FAILURES || tokenCount(input.tokens) < context * trigger) return
-      yield* start(input.sessionID, session, session.last)
+      if (session.running || session.failures >= MAX_FAILURES) return
+      yield* start(input.sessionID, session, input.native)
     }),
   }
 }

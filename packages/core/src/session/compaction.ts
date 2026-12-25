@@ -263,6 +263,7 @@ function fullPromptMeasure(
 
 export const make = (dependencies: Dependencies) => {
   const config = settings(dependencies.config)
+  const automaticEnabled = () => config.auto && !Flag.ORCHESTRA_DISABLE_AUTOCOMPACT
   const estimate = PromptEstimate.make()
   const promptMeasures = new Map<string, PromptMeasure>()
   const summarize = Effect.fnUntraced(function* (input: Input, reason: "auto" | "manual") {
@@ -370,7 +371,7 @@ export const make = (dependencies: Dependencies) => {
   /** Compacts on request, whatever the context size; false when there is nothing to summarize or the summary failed. */
   const compact = Effect.fn("SessionCompaction.compact")((input: Input) => summarize(input, "manual"))
   const compactIfNeeded = Effect.fn("SessionCompaction.compactIfNeeded")(function* (input: Input) {
-    if (!config.auto || Flag.ORCHESTRA_DISABLE_AUTOCOMPACT) return false
+    if (!automaticEnabled()) return false
     const context = input.model.route.defaults.limits?.context
     if (context === undefined || context <= 0) return false
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
@@ -384,6 +385,7 @@ export const make = (dependencies: Dependencies) => {
     compact,
     compactIfNeeded,
     compactAfterOverflow,
+    automaticEnabled,
   }
 }
 
@@ -392,6 +394,12 @@ export const make = (dependencies: Dependencies) => {
  * (`transform`) or react to the usage a settled step reports (`afterStep`); neither may record Session events
  * outside the summary events or fail the turn.
  */
+export type NativeSource = {
+  readonly request: LLMRequest
+  /** Resolve the currently authorized compatible route and fresh session headers. Never dispatch the old request. */
+  readonly current: Effect.Effect<Pick<LLMRequest, "model" | "http"> | undefined>
+}
+
 export interface Interface {
   readonly compact: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
   readonly compactIfNeeded: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
@@ -415,6 +423,8 @@ export interface Interface {
     readonly model: ModelV2.Ref | undefined
     /** The context window the provider or host reported with the step, when it did. */
     readonly contextWindow?: number
+    /** Only a successful native provider turn with known usage has this source. */
+    readonly native?: NativeSource
   }) => Effect.Effect<void>
 }
 

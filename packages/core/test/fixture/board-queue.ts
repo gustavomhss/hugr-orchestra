@@ -31,7 +31,8 @@ import { testEffect } from "../lib/effect"
 // `seeded` branches make a PR's full gate fail when every one of them is in its head; `baseRuns` is the base commit's check-runs.
 type Remote = {
   origin: string
-  private?: boolean
+  private?: boolean | null
+  defaultHostPrivate?: boolean | null
   pulls: Map<number, string>
   bodies: Map<number, string>
   conclusion: string
@@ -67,9 +68,16 @@ export const gh = (args: ReadonlyArray<string>, stdin?: string) =>
     const remote = repo ? remotes.get(repo) : undefined
     if (!remote) return { exitCode: 1, stdout: "", stderr: "unknown repo" }
     remote.calls.push(args)
-    if (args[0] === "api" && args[1] === `repos/${repo}` && args[2] === "--jq" && args[3] === ".private")
-      return remote.private === undefined ? { exitCode: 1, stdout: "", stderr: "unknown privacy" }
-        : { exitCode: 0, stdout: String(remote.private), stderr: "" }
+    if (args[0] === "api" && args[1] === `repos/${repo}` && args[2] === "--jq" && args[3] === ".private") {
+      // Visibility on a different default CLI host is not the visibility of
+      // the github.com repository corresponding to this bare fixture remote.
+      const pinned = args.length === 6 && args[4] === "--hostname" && args[5] === "github.com"
+      if (!pinned && args.length !== 4)
+        return { exitCode: 1, stdout: "", stderr: "wrong privacy authority" }
+      const visible = !pinned && remote.defaultHostPrivate !== undefined ? remote.defaultHostPrivate : remote.private
+      return visible === undefined ? { exitCode: 1, stdout: "", stderr: "unknown privacy" }
+        : { exitCode: 0, stdout: String(visible), stderr: "" }
+    }
     const sha = async (branch: string) => (await Bun.$`git --git-dir ${remote.origin} rev-parse refs/heads/${branch}`.quiet().nothrow().text()).trim()
     const pull = args[0] === "api" ? args[1]?.match(/\/pulls\/(\d+)$/) : null
     if (pull) {
@@ -248,7 +256,7 @@ export function repository(key: string, size = 2, full?: object, scoped?: "scrip
       await commit(directory, "base")
       await git(directory, "remote", "add", "origin", pathToFileURL(remote).href)
       await git(directory, "push", "--quiet", "origin", "main")
-      return { root, directory, key, remote: { origin: remote, private: undefined as boolean | undefined, pulls: new Map<number, string>(), bodies: new Map<number, string>(), conclusion: "", seeded: [] as ReadonlyArray<string>, cancelled: [] as ReadonlyArray<string>, infraAttempts: 1, attempts: new Map<number, number>(), job: "unit (linux)", log: "", baseRuns: GREEN_BASE, calls: [] as Remote["calls"], beforeHead: undefined as Remote["beforeHead"], dispatches: [] as Remote["dispatches"], labels: new Map<number, ReadonlyArray<string>>() } }
+      return { root, directory, key, remote: { origin: remote, private: undefined as Remote["private"], defaultHostPrivate: undefined as Remote["private"], pulls: new Map<number, string>(), bodies: new Map<number, string>(), conclusion: "", seeded: [] as ReadonlyArray<string>, cancelled: [] as ReadonlyArray<string>, infraAttempts: 1, attempts: new Map<number, number>(), job: "unit (linux)", log: "", baseRuns: GREEN_BASE, calls: [] as Remote["calls"], beforeHead: undefined as Remote["beforeHead"], dispatches: [] as Remote["dispatches"], labels: new Map<number, ReadonlyArray<string>>() } }
     })
     remotes.set(`acme/${key}`, made.remote)
     const database = yield* Database.Service

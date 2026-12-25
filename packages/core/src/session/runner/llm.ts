@@ -53,6 +53,7 @@ import { SessionTodo } from "../todo"
 import { SessionSubagentModels } from "../subagent-models"
 import { INTERRUPTED_TURN, type RunError, Service } from "./index"
 import { SessionRunnerModel } from "./model"
+import { SummarySource } from "./summary-source"
 import { ModelExecution } from "../../model-execution"
 import { createLLMEventPublisher } from "./publish-llm-event"
 import { createJournalPublisher } from "./journal-publisher"
@@ -609,12 +610,9 @@ const layer = Layer.effect(
                 files,
               }),
             )
-            if (!restrictedVerification) yield* compaction.afterStep({
-              sessionID: session.id,
-              tokens: stepSettlement.tokens,
-              model: modelRef,
-              ...(stepSettlement.contextWindow === undefined ? {} : { contextWindow: stepSettlement.contextWindow }),
-            })
+            if (!restrictedVerification) yield* compaction.afterStep(SummarySource.settled(session, agent, modelRef, stepSettlement,
+              !interrupted && stream._tag === "Success" && settled._tag === "Success" ? request : undefined,
+              { store, agents, models, engineOf, scope: scoped?.scope }))
           }
           // Terminal failure follows accounting even when the provider already finished the step.
           if (interrupted && publisher.hasAssistantStarted())

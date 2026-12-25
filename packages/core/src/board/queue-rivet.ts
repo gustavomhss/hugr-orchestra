@@ -236,6 +236,22 @@ export const effectivePushDestination = (ctx: Context, directory: string, repo: 
 export const effectiveFetchDestination = (ctx: Context, directory: string, repo: string) =>
   effectiveDestination(ctx, directory, repo, "fetch")
 
+/** The Rivet destination profile admits github.com only. Bind visibility to
+ * the same host, independently of the CLI's default authenticated GitHub host. */
+export const knownPrivateRepository = Effect.fnUntraced(function* (gh: Context["deps"]["gh"], repo: string | null) {
+  if (!repo) return false
+  const visibility = yield* gh(["api", `repos/${repo}`, "--jq", ".private", "--hostname", "github.com"])
+  return visibility.exitCode === 0 && visibility.stdout.trim() === "true"
+})
+
+/** The record's initial privacy observation can expire during assembly. Obtain
+ * fresh positive evidence immediately before candidate publication, then
+ * recheck the effective Git destination and let the caller check live consent. */
+export const effectivePrivatePushDestination = Effect.fnUntraced(function* (ctx: Context, directory: string, repo: string) {
+  if (!(yield* knownPrivateRepository(ctx.deps.gh, repo))) return
+  return yield* effectivePushDestination(ctx, directory, repo)
+})
+
 type Exported = Extract<RivetAtlas.ExportResult, { status: "exported" }>
 /** A writer receipt identifies exact raw bytes, not an assertion that Git
  * has retained them. Reuse the same bounded file proof as landed origin;
@@ -337,8 +353,7 @@ export const markedSettlement = Effect.fnUntraced(function* (
     return !!live && live.issue.id === member.issue.id && live.head === member.head &&
       live.memberCreated === member.memberCreated && (yield* witness.current)
   }))
-  const visible = yield* ctx.deps.gh(["api", `repos/${grant.repo}`, "--jq", ".private"])
-  if (visible.exitCode !== 0 || visible.stdout.trim() !== "true" || !(yield* current)) return
+  if (!(yield* knownPrivateRepository(ctx.deps.gh, grant.repo)) || !(yield* current)) return
   const destination = yield* effectivePushDestination(ctx, directory, grant.repo)
   if (!destination || !(yield* current)) return
   // No network after this point. Fresh Location/permission and Board state
