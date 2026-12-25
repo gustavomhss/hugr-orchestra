@@ -11,7 +11,7 @@ import { BoardCi } from "@orchestra/core/board/ci"
 import { plan, receipt } from "../../src/board/ci-scope"
 import type { BoardRecord } from "@orchestra/core/board/record"
 import type { RivetAtlas } from "@orchestra/core/rivet-atlas"
-import { BoardActivityTable, BoardBundleTable, BoardCheckTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "@orchestra/core/board/sql"
+import { BoardActivityTable, BoardAttemptTable, BoardBundleTable, BoardCheckTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "@orchestra/core/board/sql"
 import { Credential } from "@orchestra/core/credential"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -24,6 +24,10 @@ import { AppProcess } from "@orchestra/core/process"
 import { ProjectSchema } from "@orchestra/core/project/schema"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionSchema } from "@orchestra/core/session/schema"
+import { SessionMessage } from "@orchestra/core/session/message"
+import { SessionExecutionAttemptTable, SessionExecutionStateTable, SessionExecutionToolTable } from "../../src/session/recovery.sql"
+import { SessionInputTable, SessionMessageTable, SessionTable } from "../../src/session/sql"
 import { CheckID } from "@orchestra/schema/board"
 import type { PrRecord } from "@orchestra/schema/board"
 import { git } from "./git"
@@ -391,6 +395,52 @@ export function row(repo: Repo, number: number) {
       .pipe(Effect.orDie)
     if (!found) return yield* Effect.die(`${repo.key}-${number} is not on the board.`)
     return found
+  })
+}
+
+// Seed one settled native attempt and its exact Board/Session owner and source rows.
+export function seedRivetNativeAttempt(repo: Repo, number = 1) {
+  return Effect.gen(function* () {
+    const { db } = yield* Database.Service
+    const found = yield* row(repo, number)
+    const session = SessionSchema.ID.make(`ses_rivet_${repo.key}_${number}`)
+    const project = ProjectSchema.ID.make(`prj_board_queue_${repo.key}`)
+    const directory = path.join(repo.root, `card-${number}`)
+    const attempt = `attempt_rivet_${repo.key}_${number}`
+    const message = SessionMessage.ID.make(`msg_rivet_${repo.key}_${number}`)
+    const grant = { projectId: project, repo: `acme/${repo.key}`, taskId: `${repo.key}-${number}`,
+      attempt: 1, member: "backend", sessionId: session } satisfies RivetAtlas.Grant
+    yield* db.insert(SessionTable).values({ id: session, project_id: project, slug: session, directory,
+      title: "Native board fixture", version: "fixture", agent: grant.member }).run().pipe(Effect.orDie)
+    yield* db.update(BoardIssueTable).set({ attempts: 1, seat: grant.member, session_id: session })
+      .where(eq(BoardIssueTable.id, found.issue.id)).run().pipe(Effect.orDie)
+    yield* db.insert(BoardAttemptTable).values({ issue_id: found.issue.id, n: 1, seat: grant.member,
+      session_id: session, worktree: directory, branch: `card-${number}`, pr_number: number,
+      write_paths: [], time_created: 100 }).run().pipe(Effect.orDie)
+    yield* db.insert(SessionExecutionAttemptTable).values({ id: attempt, session_id: session,
+      phase: "settled", step: 1, started_at: 150, dispatched_at: 200, finished_at: 400 }).run().pipe(Effect.orDie)
+    yield* db.insert(SessionExecutionStateTable).values({ session_id: session, attempt_id: attempt }).run().pipe(Effect.orDie)
+    const owner = SessionMessage.ID.make(`msg_owner_rivet_${repo.key}_${number}`)
+    yield* db.insert(SessionInputTable).values({ id: owner, session_id: session,
+      prompt: { text: "Current Board attempt input" }, delivery: "queue", admitted_seq: 1, promoted_seq: 2,
+      time_created: 150 }).run().pipe(Effect.orDie)
+    const userData: Omit<typeof SessionMessage.User.Encoded, "type" | "id"> = {
+      text: "Current Board attempt input", files: [], agents: [], time: { created: 160 },
+    }
+    yield* db.insert(SessionMessageTable).values({ id: owner, session_id: session, type: "user", seq: 2,
+      time_created: 160, data: userData }).run().pipe(Effect.orDie)
+    const assistantData: Omit<typeof SessionMessage.Assistant.Encoded, "type" | "id"> = {
+      agent: grant.member, model: { id: "fixture", providerID: "fixture" },
+      content: [{ type: "tool", id: "call_native_read", name: "read", state: {
+        status: "completed", input: { path: "a.txt" }, structured: {}, content: [{ type: "text", text: "fixture native result" }],
+      }, time: { created: 200, ran: 210, completed: 300 } }],
+      time: { created: 200, completed: 350 },
+    }
+    yield* db.insert(SessionMessageTable).values({ id: message, session_id: session, type: "assistant", seq: 3,
+      time_created: 200, data: assistantData }).run().pipe(Effect.orDie)
+    yield* db.insert(SessionExecutionToolTable).values({ attempt_id: attempt, call_id: "call_native_read",
+      name: "read", executor: "orchestra", outcome: "succeeded", source: "runtime", assistant_message_id: message }).run().pipe(Effect.orDie)
+    return { grant, issue: found.issue.id, attempt, message, owner }
   })
 }
 
