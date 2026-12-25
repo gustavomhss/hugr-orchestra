@@ -7,7 +7,7 @@
     "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
     "historical_count": 200
   },
-  "target": "fd65febe3f85dcddea8f95cb948351cb6f9cca25",
+  "target": "bc0415494fbefb4d9c53219f9dc08cfcbb92b0e4",
   "entries": [
     {
       "path": ".github/workflows/distribution-bundle.yml",
@@ -186,6 +186,28 @@
         "git_blob": "c25eab3c11e6facd3014b81b226a3a338aa58b71"
       },
       "material_claim_scope": "Rivet public context identity and guide navigation only; no native acceptance."
+    },
+    {
+      "path": "docs/guides/environment.md",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/99",
+      "historical_record": {
+        "id": "P100",
+        "path": "docs/guides/environment.md",
+        "git_blob_sha": "3c9dd8068f73c9a21b35728f603f35da68f81157",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 3239,
+        "batch": "C",
+        "sha256": "9890ee2bca81d3af403470297432c5a71d29278b632f4e47f194290d21279226",
+        "line_count": 41
+      },
+      "current": {
+        "commit": "bc0415494fbefb4d9c53219f9dc08cfcbb92b0e4",
+        "path": "docs/guides/environment.md",
+        "git_blob": "76b3a4926107025913c72d606b774963b1b61b59"
+      },
+      "material_claim_scope": "Exact optional host grant; no new project configuration or ordinary turn Atlas retrieval."
     }
   ],
   "limits": [

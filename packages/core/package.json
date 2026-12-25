@@ -14,6 +14,7 @@
   },
   "exports": {
     "./test/omni-control": "./test/omni-control.ts",
+    "./test/fixture/board-queue": "./test/fixture/board-queue.ts",
     "./activity-worktree": "./src/activity-worktree.ts",
     "./activity-arm": "./src/activity-arm.ts",
     "./activity-artifact-move-linux": "./src/activity-artifact-move-linux.ts",
@@ -160,6 +161,7 @@
     "./control-plane/move-session": "./src/control-plane/move-session.ts",
     "./control-plane/workspace.sql": "./src/control-plane/workspace.sql.ts",
     "./board/board": "./src/board/board.ts",
+    "./rivet-atlas": "./src/rivet-atlas.ts",
     "./board/ci": "./src/board/ci.ts",
     "./board/conflicts": "./src/board/conflicts.ts",
     "./board/github": "./src/board/github.ts",

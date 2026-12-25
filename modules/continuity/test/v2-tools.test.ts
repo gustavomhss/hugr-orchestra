@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs"
+import { mkdtempSync, readFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { beforeEach, describe, expect, test } from "bun:test"
@@ -26,7 +26,7 @@ import { config, permission, run, seed, store } from "./fixture"
 const sessionID = SessionV2.ID.make("ses_tools")
 const assertions: PermissionV2.AssertInput[] = []
 let entries = config({})
-// The Location has no VCS, so the committed `.atlas/` tree is read from its directory.
+// Real prior-session repository data must never escape into an ordinary current-session recall.
 const repo = AbsolutePath.make(mkdtempSync(path.join(tmpdir(), "continuity-bundle-")))
 
 const it = run(
@@ -170,7 +170,7 @@ describe("ContinuityTools", () => {
       }),
     ))
 
-  test("reads a reference the local archive lacks from the agent's committed archive", () =>
+  test("refuses even an existing same-seat predecessor reference; only same-session local bytes are recalled", () =>
     it(
       Effect.gen(function* () {
         const [chunk] = ContinuityArchive.chunks("ses_predecessor", "msg_assistant", "assistant", "committed handover notes")
@@ -178,9 +178,14 @@ describe("ContinuityTools", () => {
           commit: true,
           at: "2026-10-28T10:00:00.000Z",
         })
-        const found = yield* recall({ reference: chunk.id })
-        expect(found).toMatchObject({ status: "found", source: { reference: chunk.id }, bytes: chunk.bytes })
-        expect(found.content).toContain("committed handover notes")
+        // A real persisted predecessor blob exists, not a guessed/missing negative fixture.
+        expect(readFileSync(path.join(repo, ".atlas", "blobs", chunk.id.slice(0, 2), chunk.id), "utf8")).toBe(chunk.markdown)
+        expect(yield* recall({ reference: chunk.id })).toEqual({ status: "unavailable", source: { reference: chunk.id }, reason: "missing" })
+        const local = ContinuityArchive.chunks(sessionID, "msg_same_session", "assistant", "same-session retained source")[0]
+        yield* ContinuityArchive.publish(sessionID, [local])
+        const found = yield* recall({ reference: local.id })
+        expect(found).toMatchObject({ status: "found", source: { reference: local.id }, bytes: local.bytes, complete: true })
+        expect(found.content).toBe(local.markdown)
         expect(yield* recall({ reference: "f".repeat(64) })).toMatchObject({ status: "unavailable", reason: "missing" })
       }),
     ))

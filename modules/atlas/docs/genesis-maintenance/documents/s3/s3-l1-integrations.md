@@ -186,3 +186,7 @@ TaskGovernance oferece uma leitura opcional de estados fechados do adapter Maest
 ## Rivet identity consolidation
 
 Identidade única Rivet: o estágio opcional de contexto de decisão (antes Frontier) usa o mesmo port, a mesma projeção final e o engine Continuity existente. O alias de host não adiciona permissão, tool, fonte ou engine de integração. A comparação fechada do modo após os awaits mantém abstention em conflito; a mudança de nome do part não muda o contrato de fatos registrados.
+
+## Rivet–Atlas: handoff privado delimitado
+
+Rivet e Atlas mantêm engines e stores existentes. A única nova ligação é o port opcional no registro de um bundle privado autorizado, com prova do arquivo nativo local e objetos Git no commit efetivo; dados públicos/desconhecidos não recebem corpo nem metadado. Origin resume posterior exige o checkpoint real e a prova daquele commit, não um digest fornecido pelo modelo. [docs/specs/rivet/atlas-handoff.md]

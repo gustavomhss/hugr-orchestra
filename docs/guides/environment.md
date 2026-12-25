@@ -9,6 +9,7 @@ Switches that change what Orchestra does on the network or what it writes to dis
 | `ORCHESTRA_DISABLE_MODELS_FETCH` | The model catalog is not fetched from the network; the bundled snapshot or `ORCHESTRA_MODELS_PATH` is used. |
 | `ORCHESTRA_SERVER_PASSWORD` | Basic-auth password for `serve` and `web`. Read once at startup and then removed from the process environment, so MCP servers, language servers and terminals the server starts never see it. |
 | `ORCHESTRA_LOG_LEVEL` | `DEBUG`, `INFO` (default), `WARN` or `ERROR`. |
+| `ORCHESTRA_RIVET_ATLAS_CONTEXT` | Default-off host-only, compact JSON consent for exactly one private Board task attempt and session. This is not a Boolean switch; `1` and `true` do not authorize export. See [Rivet's task handoff](context.md#private-task-handoff-to-atlas). |
 
 ## Environment inherited by tool commands
 

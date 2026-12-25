@@ -44,7 +44,19 @@ Long sessions are where agents degrade: the window fills, old tool output crowds
 | `context_recall` | Reads by alias, archive reference, stored message id or text query, or searches and lists the archive. Pages are bounded to at most 8,000 characters and by response bytes, labelled as historical data. Search is lexical (phrase, title and proximity ranking), no embeddings. Recall requires current authorization and available retained records; archive chunks may be scrubbed. |
 | `context_compact` | Asks for compaction before the next turn. |
 
-**Storage.** Masked tool results go to a content-addressed archive (SHA-256 chunks of at most 32 KiB, secrets scrubbed). Compacted messages need no copy; recall reads them from the stored history. Reference and mask events can be exported into the seat's Atlas folder (`.atlas/members/<seat>/context/<session>.jsonl`) with the bundle's record commit; chunk bodies go to `.atlas/blobs/` only in private repositories. If a source the summary depends on cannot be decoded or is missing, Orchestra builds a new baseline instead of guessing, which can change the visible request prefix. This is not a measured or billed cache result.
+**Storage.** Masked tool results go to a content-addressed archive (SHA-256 chunks with at most 32 KiB of payload, credential shapes scrubbed). Compacted messages need no copy; recall reads them from the stored history. Ordinary `context_recall` is confined to the current session, even if another session of the same seat has a committed archive. If a source the summary depends on cannot be decoded or is missing, Orchestra builds a new baseline instead of guessing, which can change the visible request prefix. This is not a measured or billed cache result.
+
+### Private task handoff to Atlas
+
+Rivet and Atlas can connect at the existing Board bundle record boundary. This is separately off by default and requires an explicit, exact host grant for one project/repository/task/attempt/seat/session. The host sets `ORCHESTRA_RIVET_ATLAS_CONTEXT` to one compact JSON object with those identifiers; for example (illustrative IDs, not a usable grant):
+
+```sh
+ORCHESTRA_RIVET_ATLAS_CONTEXT='{"projectId":"project-id","repo":"owner/private-repo","taskId":"BOARD-42","attempt":1,"member":"backend","sessionId":"ses_example"}'
+```
+
+The grant is not a project setting or something the model may supply. Unknown or invalid consent, public or unknown repository visibility, foreign ownership, unresolved execution, or revoked current recall permission do not export context. The selected native task's already retained, verified archive is offered to the existing record commit; both body and metadata stay out of public and unknown-visibility export. There is no automatic previous-session lookup or per-turn Atlas request.
+
+An explicit Atlas checkpoint resume uses its actual landed task and checkpoint source, current host grant and permissions, and that exact prior session's committed bytes. A preview is not a delivered model request. Withdrawing consent blocks future authorized use; it cannot erase material previously committed to a private repository or already delivered to a session. The existing private bundle record is subject to the bundle's checks and may be ejected later; this is not a promise to erase earlier authorized private candidate commits. See the [handoff boundary](../specs/rivet/atlas-handoff.md).
 
 <a id="optional-final-wire-observation-and-recorded-facts"></a>
 

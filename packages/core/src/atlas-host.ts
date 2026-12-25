@@ -13,17 +13,19 @@ import type { Location } from "./location"
 import type { SessionV2 } from "./session"
 import { AtlasWorkspace } from "./atlas-workspace"
 import { hostStore } from "./atlas-host-store"
-import { prepareMemory } from "./atlas-host-memory"
+import { prepareMemory, type OriginAuthority } from "./atlas-host-memory"
+import { RivetAtlas } from "./rivet-atlas"
 import { captureFiles, materialize } from "./atlas-host-files"
 
 export type Binding = AtlasWorkspace.Binding & { readonly root: string; readonly location: Location.Ref }
 export type Services = {
   readonly atlas: Pick<Atlas.Interface, "snapshot">
   readonly agents: Pick<AgentV2.Interface, "get">
-  readonly sessions: Pick<SessionV2.Interface, "create" | "get" | "messages" | "prompt">
+  readonly sessions: Pick<SessionV2.Interface, "create" | "get" | "messages" | "prompt"> & Partial<Pick<SessionV2.Interface, "getPermission">>
+  readonly origin?: OriginAuthority
 }
 type Preview = Omit<AtlasHostPreview, "preparedDigest">
-type Composed = { readonly state: "ready"; readonly preview: Preview } | Extract<AtlasHostPrepareResult, { state: "blocked" }>
+type Composed = { readonly state: "ready"; readonly preview: Preview; readonly revalidate?: Effect.Effect<boolean> } | Extract<AtlasHostPrepareResult, { state: "blocked" }>
 
 /** The host owns destination placement and effects; native Atlas remains the source and eligibility authority. */
 export function open(services: Services, binding: Binding) {
@@ -40,6 +42,12 @@ export function open(services: Services, binding: Binding) {
         system: agent.system ?? null, skills: agent.skills ?? [], permissions: agent.permissions, model: agent.model ?? null } : null })
   })
   const compose = Effect.fn("AtlasHost.compose")(function* (input: AtlasHostPrepareInput, acceptChangedManifest = false): Effect.fn.Return<Composed, AtlasWorkspace.Unavailable> {
+    if (input.kind === "resume" && input.mode === "origin-bound") {
+      const grant = RivetAtlas.currentGrant()
+      if (!grant || grant.projectId !== binding.projectId || grant.taskId !== input.taskId || grant.member !== input.member ||
+        (input.attempt !== undefined && input.attempt !== grant.attempt) ||
+        (input.previousSessionId !== undefined && input.previousSessionId !== grant.sessionId)) return blocked("origin-grant-unavailable")
+    }
     const before = yield* snapshot()
     if (before.state !== "ok" || before.readManifest.consistency.limitations.includes("atlas-store-missing"))
       return blocked("store-unavailable")
@@ -52,15 +60,18 @@ export function open(services: Services, binding: Binding) {
     const origin = { taskId: null, member: input.kind === "ownership" ? null : input.member,
       attempt: null, previousSessionId: null, eventId: null, contentHash: null, contextRefs: [] }
     let preview: Preview
+    let revalidate: Effect.Effect<boolean> | undefined
     if (input.kind === "resume") {
       const revision = before.readManifest.code?.revision
       if (!revision) return blocked("source-revision-unavailable")
       const memory = yield* prepareMemory(services, { root: binding.root, projectId: binding.projectId, revision }, input)
       if (memory.state === "blocked") return memory
+      revalidate = memory.revalidate
       preview = { kind: "resume", mode: input.mode, target: input.taskId, member: input.member,
         manifestId: before.readManifest.manifestId, memoryManifestId: memory.memoryManifestId, governanceManifestId: rules,
         origin: memory.origin, prompt: memory.prompt, files: [],
-        limitations: [...before.readManifest.consistency.limitations, "The new session applies current configured agent rules and permissions. Historical tool calls are not replayed."] }
+        limitations: [...before.readManifest.consistency.limitations, "The new session applies current configured agent rules and permissions. Historical tool calls are not replayed.",
+          ...(input.mode === "origin-bound" ? ["Origin authority is revalidated before new admission; previously authorized owner-local previews are historical records. Delivery records admission, not provider visibility."] : [])] }
     } else {
       if (!before.catalog.nodes.some((node) => node.id === input.scope)) return blocked("scope-unavailable", [input.scope])
       const own = yield* Effect.try({ try: () => prepareWorkspaceOwn({ root: binding.root, projectId: binding.projectId,
@@ -82,12 +93,17 @@ export function open(services: Services, binding: Binding) {
     if (after.state !== "ok" || after.readManifest.manifestId !== before.readManifest.manifestId)
       return blocked("read-changed-during-preparation")
     if ((yield* governance(input, policy)) !== rules) return blocked("governance-changed-during-preparation")
-    return { state: "ready", preview }
+    if (input.kind === "resume" && input.mode === "origin-bound" && (!revalidate || !(yield* revalidate)))
+      return blocked("origin-authority-changed")
+    return { state: "ready", preview, revalidate }
   })
   const prepare = Effect.fn("AtlasHost.prepare")(function* (input: AtlasHostPrepareInput): Effect.fn.Return<AtlasHostPrepareResult, AtlasWorkspace.Unavailable> {
     const composed = yield* compose(input)
     if (composed.state === "blocked") return composed
-    return { state: "prepared", preview: yield* store.prepare(input, composed.preview) }
+    const preview = yield* store.prepare(input, composed.preview)
+    if (input.kind === "resume" && input.mode === "origin-bound" && (!composed.revalidate || !(yield* composed.revalidate)))
+      return blocked("origin-authority-changed")
+    return { state: "prepared", preview }
   })
   const execute = Effect.fn("AtlasHost.execute")(function* (input: AtlasHostExecuteInput): Effect.fn.Return<AtlasHostExecuteResult, AtlasWorkspace.Unavailable> {
     const prepared = yield* store.read(input.preparedDigest)
@@ -114,7 +130,10 @@ export function open(services: Services, binding: Binding) {
         return { state: "conflict" as const, reason: "operation-id-reused-with-different-intent" }
       if (existing && existing.receipt.state !== "unknown")
         return { state: "ok" as const, receipt: existing.receipt, reconciled: true }
-      if (!existing) {
+      // Unknown origin operations are not historical delivery receipts.
+      // Even a deterministic destination/session already present must hold
+      // if the current origin/permission no longer permits a new admission.
+      if (!existing || (preview.kind === "resume" && preview.mode === "origin-bound")) {
         const checked = yield* current(false)
         if (checked.state === "blocked") return checked
       }

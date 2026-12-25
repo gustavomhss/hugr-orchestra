@@ -9,6 +9,7 @@ import { Board } from "@orchestra/core/board/board"
 import { BoardCi } from "@orchestra/core/board/ci"
 import { plan, receipt } from "../../src/board/ci-scope"
 import type { BoardRecord } from "@orchestra/core/board/record"
+import type { RivetAtlas } from "@orchestra/core/rivet-atlas"
 import { BoardActivityTable, BoardBundleTable, BoardCheckTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "@orchestra/core/board/sql"
 import { Credential } from "@orchestra/core/credential"
 import { Database } from "@orchestra/core/database/database"
@@ -30,6 +31,7 @@ import { testEffect } from "../lib/effect"
 // `seeded` branches make a PR's full gate fail when every one of them is in its head; `baseRuns` is the base commit's check-runs.
 type Remote = {
   origin: string
+  private?: boolean
   pulls: Map<number, string>
   bodies: Map<number, string>
   conclusion: string
@@ -52,13 +54,22 @@ type Remote = {
   labels: Map<number, ReadonlyArray<string>>
 }
 const remotes = new Map<string, Remote>()
+/** Test-only exact correspondence between the fake GitHub repo and its real local push URL. */
+export const fixtureRivetDestination = (url: string, repo: string) => {
+  const remote = remotes.get(repo)
+  return remote !== undefined && url === pathToFileURL(remote.origin).href
+}
 
-const gh = (args: ReadonlyArray<string>, stdin?: string) =>
+
+export const gh = (args: ReadonlyArray<string>, stdin?: string) =>
   Effect.promise(async () => {
     const repo = args[0] === "api" ? args[1]?.split("/").slice(1, 3).join("/") : args[args.indexOf("--repo") + 1]
     const remote = repo ? remotes.get(repo) : undefined
     if (!remote) return { exitCode: 1, stdout: "", stderr: "unknown repo" }
     remote.calls.push(args)
+    if (args[0] === "api" && args[1] === `repos/${repo}` && args[2] === "--jq" && args[3] === ".private")
+      return remote.private === undefined ? { exitCode: 1, stdout: "", stderr: "unknown privacy" }
+        : { exitCode: 0, stdout: String(remote.private), stderr: "" }
     const sha = async (branch: string) => (await Bun.$`git --git-dir ${remote.origin} rev-parse refs/heads/${branch}`.quiet().nothrow().text()).trim()
     const pull = args[0] === "api" ? args[1]?.match(/\/pulls\/(\d+)$/) : null
     if (pull) {
@@ -135,20 +146,21 @@ const contains = async (origin: string, branch: string, sha: string) =>
   (await Bun.$`git --git-dir ${origin} merge-base --is-ancestor refs/heads/${branch} ${sha}`.quiet().nothrow()).exitCode === 0
 
 // Stands in for Atlas's renderer: the bodies are the records themselves, so the test reads what the host filled in.
-const RENDER: BoardRecord.Port = {
+export const RENDER: BoardRecord.Port = {
   pr: (record) => JSON.stringify(record),
   bundle: (record) => JSON.stringify(record),
   trailer: (trailer) => `WP: ${trailer.WP}\nAttempt: ${trailer.Attempt}`,
 }
 
-const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"]) =>
+const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"], rivet?: RivetAtlas.Port) =>
   testEffect(
     AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
       [
         Board.node,
         makeGlobalNode({
           service: Board.Service,
-          layer: Board.layerWith({ gh, record: RENDER, env, affected }),
+          layer: Board.layerWith({ gh, record: RENDER, env, affected, rivet,
+            ...(rivet ? { rivetDestination: fixtureRivetDestination } : {}) }),
           deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
         }),
       ],
@@ -156,6 +168,7 @@ const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"]) =>
   )
 
 export const it = build()
+export const rivetIt = (rivet: RivetAtlas.Port) => build(undefined, undefined, rivet)
 
 // The scoped rerun scenarios model the one package named by GROUPED, without an installed workspace.
 const scopedAffected = () => Effect.succeed(["@orchestra/ui"])
@@ -235,7 +248,7 @@ export function repository(key: string, size = 2, full?: object, scoped?: "scrip
       await commit(directory, "base")
       await git(directory, "remote", "add", "origin", pathToFileURL(remote).href)
       await git(directory, "push", "--quiet", "origin", "main")
-      return { root, directory, key, remote: { origin: remote, pulls: new Map<number, string>(), bodies: new Map<number, string>(), conclusion: "", seeded: [] as ReadonlyArray<string>, cancelled: [] as ReadonlyArray<string>, infraAttempts: 1, attempts: new Map<number, number>(), job: "unit (linux)", log: "", baseRuns: GREEN_BASE, calls: [] as Remote["calls"], beforeHead: undefined as Remote["beforeHead"], dispatches: [] as Remote["dispatches"], labels: new Map<number, ReadonlyArray<string>>() } }
+      return { root, directory, key, remote: { origin: remote, private: undefined as boolean | undefined, pulls: new Map<number, string>(), bodies: new Map<number, string>(), conclusion: "", seeded: [] as ReadonlyArray<string>, cancelled: [] as ReadonlyArray<string>, infraAttempts: 1, attempts: new Map<number, number>(), job: "unit (linux)", log: "", baseRuns: GREEN_BASE, calls: [] as Remote["calls"], beforeHead: undefined as Remote["beforeHead"], dispatches: [] as Remote["dispatches"], labels: new Map<number, ReadonlyArray<string>>() } }
     })
     remotes.set(`acme/${key}`, made.remote)
     const database = yield* Database.Service

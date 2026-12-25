@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
+import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { createNativeMemory } from "@orchestra/atlas-boundary/native-memory"
@@ -12,6 +12,10 @@ import { Session } from "@orchestra/schema/session"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { Effect, Schema } from "effect"
 import { prepareMemory } from "../src/atlas-host-memory"
+import { AgentV2 } from "../src/agent"
+import { RivetAtlas } from "../src/rivet-atlas"
+import { AtlasHost } from "../src/atlas-host"
+import { AbsolutePath } from "../src/schema"
 import type { MemoryPrepared } from "../src/atlas-host-memory"
 import { hostStore } from "../src/atlas-host-store"
 import { attachImpactHistory } from "../src/atlas-impact-history"
@@ -27,8 +31,14 @@ const entry = (label: string) => ({ taskId, attempted: [`attempt ${label}`], fai
 const checkpointInput = { kind: "resume" as const, mode: "origin-bound" as const, member, taskId, expectedManifestId: "unused-by-native-resolver" }
 
 async function fixture(run: (input: Awaited<ReturnType<typeof setup>>) => Promise<void>) {
-  const root = await mkdtemp(path.join(tmpdir(), "atlas-origin-fixture-"))
-  try { await run(await setup(root)) } finally { await rm(root, { recursive: true, force: true }) }
+  const root = await realpath(await mkdtemp(path.join(tmpdir(), "atlas-origin-fixture-")))
+  const previous = process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
+  delete process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
+  try { await run(await setup(root)) } finally {
+    if (previous === undefined) delete process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
+    else process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT = previous
+    await rm(root, { recursive: true, force: true })
+  }
 }
 async function setup(root: string) {
   // This scanner fixture isolates secret-scanner availability. Native validation, event IDs and durable logs are real.
@@ -36,6 +46,15 @@ async function setup(root: string) {
   await writeFile(scanner, "#!/bin/sh\n/bin/cat >/dev/null\nexit 0\n")
   await chmod(scanner, 0o755)
   const histories = new Map<string, SessionMessage.Message[]>()
+  const claims = new Map<string, Set<number>>()
+  let authorized = true, denied = false, checkpointProven = true, committed = true
+  let priorModel = { providerID: "fixture", id: "fixture" }
+  const agent = { ...AgentV2.Info.empty(AgentV2.ID.make(member)), native: true,
+    permissions: [{ action: "context_recall", resource: "*", effect: "allow" as const }] }
+  const select = (n: number, sessionId: string) => {
+    const grant: RivetAtlas.Grant = { projectId, repo: "fixture/repo", taskId, attempt: n, member, sessionId }
+    process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT = JSON.stringify(grant)
+  }
   const memory = createNativeMemory({ storage: { projectID: projectId, root }, source: { worktree: root, revision: "fixture-revision" },
     memoryOwner: member, execution: { actor: { memberId: member, projectId, sessionId: "ses_fixture" }, executionSessionID: "ses_fixture" },
     unit: { kind: "task", id: taskId }, scanner: { name: "gitleaks", command: scanner } })
@@ -56,37 +75,73 @@ async function setup(root: string) {
         model: { id: "fixture", providerID: "fixture" }, content: [{ type: "tool", id: callID, name: "atlas_memory_emit", time: { created: 1 },
           state: { status: "completed", input: { entry: payload }, content: [], structured: { atlasMemory: {
             schema: "atlas-memory-receipt-v1", op: "emit", outcome: "admitted", ref: written.ref,
-            binding: { projectID: projectId, memoryOwner: member, sessionID, root, callID, assistantMessageID: last },
+            binding: { projectID: projectId, memoryOwner: member, sessionID, root: path.join(root, "removed-attempt-" + sessionID), callID, assistantMessageID: last },
           } } } }] }),
     ])
     attempt(n, sessionID)
-    archive(sessionID, first, last, `Historical context ${label}`)
+    archive(sessionID, last, last, `Historical context ${label}`)
     return { ...written, sessionID, first, last }
   }
-  const attempt = (n: number, session: string) => appendAttempt(root, taskId, n, {
-    seat: member, session, engine: "orchestra", model: "fixture", tokensIn: 0, tokensOut: 0, tokensCache: 0,
+  const attempt = (n: number, session: string) => {
+    const set = claims.get(session) ?? new Set<number>()
+    set.add(n)
+    claims.set(session, set)
+    return appendAttempt(root, taskId, n, {
+    seat: member, session, engine: "fixture", model: "fixture", tokensIn: 0, tokensOut: 0, tokensCache: 0,
     toolUses: 1, wallTime: 1, retries: 0, reworks: 0, gates: [], verdict: "checkpoint",
     transcriptSha: readDigest(session) as Parameters<typeof appendAttempt>[3]["transcriptSha"],
-  }, { at: `2026-11-01T00:00:${String(n).padStart(2, "0")}.000Z`, redact: false })
-  const archive = (session: string, first: string, last: string, markdown: string) => exportContext(root, member, session, {
-    references: [{ id: createHash("sha256").update(markdown).digest("hex"), title: "Archived work", first, last,
-      bytes: Buffer.byteLength(markdown), markdown }], masks: [],
-  }, { commit: true, at: "2026-11-01T01:00:00.000Z" })
-  const services = { sessions: {
+    }, { at: `2026-11-01T00:00:${String(n).padStart(2, "0")}.000Z`, redact: false })
+  }
+  const archive = (session: string, first: string, last: string, payload: string) => {
+    // Standalone fixture of the actual canonical Rivet archive framing.
+    const title = `assistant message ${first} (continuation 1/1)`
+    const markdown = [`# ${title}`, "", `Session: ${session}`, `First source: ${first}`, `Last source: ${last}`,
+      "Role: assistant", "Continuation: 1/1", `Payload bytes: ${Buffer.byteLength(payload)}`, "",
+      "```markdown", payload, "```", ""].join("\n")
+    return exportContext(root, member, session, {
+      references: [{ id: createHash("sha256").update(markdown).digest("hex"), title, first, last,
+        bytes: Buffer.byteLength(markdown), markdown }], masks: [],
+    }, { commit: true, at: "2026-11-01T01:00:00.000Z" })
+  }
+  // Explicit injected trusted host proof only in this isolated memory fixture.
+  // Native Board/runtime authority is separately exercised by the product fixture.
+  const services = { agents: { get: () => Effect.succeed(agent) }, origin: {
+    current: (grant: RivetAtlas.Grant) => Effect.sync(() => authorized &&
+      claims.get(grant.sessionId)?.size === 1 && claims.get(grant.sessionId)?.has(grant.attempt) === true),
+    checkpoint: (grant: RivetAtlas.Grant, message: string, call: string) => Effect.sync(() => checkpointProven &&
+      (histories.get(grant.sessionId) ?? []).some((value) => value.id === message && value.type === "assistant" &&
+        value.content.some((part) => part.type === "tool" && part.id === call && part.name === "atlas_memory_emit"))),
+    history: (grant: RivetAtlas.Grant) => Effect.sync(() => {
+      const messages = histories.get(grant.sessionId) ?? []
+      return { headers: messages.map((message) => ({ id: String(message.id), type: message.type })),
+        checkpoints: messages.filter((message): message is SessionMessage.Assistant => message.type === "assistant") }
+    }),
+    committed: (grant: RivetAtlas.Grant, files: readonly RivetAtlas.FileProof[]) => Effect.sync(() =>
+      committed && RivetAtlas.validFiles(grant, files)),
+    source: () => Effect.succeed({ root, agent }),
+  }, sessions: {
     get: (id: Session.ID) => Effect.succeed(Schema.decodeUnknownSync(Session.Info)({
-      id, projectID: projectId, agent: member, location: { directory: root }, title: "Fixture attempt", cost: 0,
+      id, projectID: projectId, agent: member, location: { directory: path.join(root, "removed-attempt-" + id) }, title: "Fixture attempt", model: priorModel, cost: 0,
       tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } }, time: { created: 0, updated: 0 },
     })),
     messages: (input: { sessionID: Session.ID }) => Effect.succeed(histories.get(input.sessionID) ?? []),
+    getPermission: () => Effect.sync(() => denied ? [{ permission: "context_recall", pattern: "*", action: "deny" as const }] : []),
   } }
-  return { root, memory, histories, add, attempt, archive, services, binding: { root, projectId, revision: "fixture-revision" } }
+  return { root, memory, histories, add, attempt, archive, select, services,
+    authorize: (value: boolean) => { authorized = value }, deny: (value: boolean) => { denied = value },
+    proveCheckpoint: (value: boolean) => { checkpointProven = value }, proveCommitted: (value: boolean) => { committed = value },
+    model: (providerID: string, id: string) => { priorModel = { providerID, id } },
+    releaseClaim: (session: string, n: number) => { claims.get(session)?.delete(n) },
+    binding: { root, projectId, revision: "fixture-revision" } }
 }
 
 test.skipIf(process.platform === "win32")("two attempts preserve distinct checkpoint folds and contexts after later memory", () => fixture(async (f) => {
   const one = f.add(1, "first")
   const two = f.add(2, "second")
   expect(f.memory.write(entry("later" )).ok).toBe(true)
+  f.select(1, one.sessionID)
   const a = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
+  f.select(2, two.sessionID)
   const b = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: two.ref.eventId }))
   expect(a.state).toBe("ready")
   expect(b.state).toBe("ready")
@@ -107,9 +162,13 @@ test.skipIf(process.platform === "win32")("origin mode blocks absent and ambiguo
   const one = f.add(1, "first")
   expect(await Effect.runPromise(prepareMemory(f.services, f.binding, checkpointInput)))
     .toMatchObject({ state: "blocked", reason: "checkpoint-event-required" })
+  expect(await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId })))
+    .toMatchObject({ state: "blocked", reason: "origin-grant-unavailable" })
+  f.select(1, one.sessionID)
   f.attempt(2, one.sessionID)
   expect(await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId })))
-    .toMatchObject({ state: "blocked", reason: "checkpoint-origin-ambiguous" })
+    .toMatchObject({ state: "blocked", reason: "origin-authority-unavailable" })
+  f.releaseClaim(one.sessionID, 2)
   f.histories.set(one.sessionID, [])
   expect(await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId, attempt: 1 })))
     .toMatchObject({ state: "blocked", reason: "checkpoint-origin-not-proven" })
@@ -120,12 +179,81 @@ test.skipIf(process.platform === "win32")("a historical checkpoint excludes late
   const later = Schema.decodeUnknownSync(SessionMessage.Message)({ type: "user", id: "msg_later", time: { created: 5 }, text: "later work" })
   f.histories.get(one.sessionID)!.push(later)
   f.archive(one.sessionID, later.id, later.id, "Context produced after checkpoint")
+  f.select(1, one.sessionID)
   const result = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
   expect(result.state).toBe("ready")
   if (result.state !== "ready") throw new Error("origin proof failed")
   expect(result.prompt).toContain("Historical context first")
   expect(result.prompt).not.toContain("Context produced after checkpoint")
   expect(result.origin.contextRefs).toHaveLength(1)
+}))
+
+test.skipIf(process.platform === "win32")("origin authority is exact, denied checkpoint and prior permission fail closed; stored preview or unknown receipt cannot bypass revocation", () => fixture(async (f) => {
+  const one = f.add(1, "first"), two = f.add(2, "second")
+  f.select(1, one.sessionID)
+  const input = { ...checkpointInput, eventId: one.ref.eventId, attempt: 1, previousSessionId: one.sessionID }
+  const request = () => Effect.runPromise(prepareMemory(f.services, f.binding, input))
+  f.deny(true)
+  expect(await request()).toMatchObject({ state: "blocked", reason: "origin-authority-unavailable" })
+  f.deny(false)
+  f.proveCheckpoint(false)
+  expect(await request()).toMatchObject({ state: "blocked", reason: "checkpoint-origin-not-proven" })
+  f.proveCheckpoint(true)
+  f.proveCommitted(false)
+  expect(await request()).toMatchObject({ state: "blocked", reason: "origin-context-unavailable" })
+  f.proveCommitted(true)
+  f.model("foreign-provider", "fixture")
+  expect(await request()).toMatchObject({ state: "blocked", reason: "attempt-record-unavailable" })
+  f.model("fixture", "foreign-model")
+  expect(await request()).toMatchObject({ state: "blocked", reason: "attempt-record-unavailable" })
+  f.model("fixture", "fixture")
+  f.select(2, two.sessionID)
+  expect(await request()).toMatchObject({ state: "blocked", reason: "origin-grant-unavailable" })
+  f.select(1, one.sessionID)
+  const ready = await request()
+  if (ready.state !== "ready" || !ready.revalidate) throw new Error("fixture origin unexpectedly blocked")
+  expect(await Effect.runPromise(ready.revalidate)).toBe(true)
+  f.proveCheckpoint(false)
+  expect(await Effect.runPromise(ready.revalidate)).toBe(false)
+  f.proveCheckpoint(true)
+  expect(await Effect.runPromise(ready.revalidate)).toBe(true)
+  f.proveCommitted(false)
+  expect(await Effect.runPromise(ready.revalidate)).toBe(false)
+  f.proveCommitted(true)
+  // A unique journal callback alone is insufficient after the actual
+  // persisted assistant receipt is replaced while composing the preview.
+  const prior = f.histories.get(one.sessionID)!
+  f.histories.set(one.sessionID, prior.filter((message) => message.id !== one.last))
+  expect(await Effect.runPromise(ready.revalidate)).toBe(false)
+  f.histories.set(one.sessionID, prior)
+  const binding = { ...f.binding, data: f.root, accessContextId: `project:${projectId}:local-project-read`,
+    location: { directory: AbsolutePath.make(f.root) } }
+  let creates = 0, prompts = 0
+  const forbiddenCreate = () => Effect.sync(() => { creates++; throw new Error("revoked origin must not create") })
+  const forbiddenPrompt = () => Effect.sync(() => { prompts++; throw new Error("revoked origin must not admit") })
+  // Default-off/revoked origin must hold before a fresh snapshot is opened.
+  const forbiddenSnapshot = () => Effect.die("revoked origin must not acquire Atlas context")
+  const store = hostStore(binding)
+  const requestInput = { ...input, expectedManifestId: "fixture-manifest" }
+  const preview = await Effect.runPromise(store.prepare(requestInput, {
+    kind: "resume", mode: "origin-bound", target: taskId, member, manifestId: requestInput.expectedManifestId,
+    governanceManifestId: "historical-rules", memoryManifestId: ready.memoryManifestId,
+    origin: ready.origin, prompt: ready.prompt, files: [], limitations: [],
+  }))
+  const execute: AtlasHostExecuteInput = { operationId: "revoked-unknown", preparedDigest: preview.preparedDigest, destination: "session", start: false }
+  const identity = readDigest({ projectId, operationId: execute.operationId, preparedDigest: execute.preparedDigest })
+  const pending: AtlasHostReceipt = { operationId: execute.operationId, preparedDigest: execute.preparedDigest, kind: "resume",
+    state: "unknown", sessionId: `ses_atlas_${identity}`, messageId: `msg_atlas_${identity}`, started: false, paths: [],
+    reason: "interrupted", recordedAt: "2026-11-01T00:00:00.000Z" }
+  await Effect.runPromise(store.operate(execute, ({ write }) => write(pending)))
+  const host = AtlasHost.open({ ...f.services, sessions: { ...f.services.sessions, create: forbiddenCreate, prompt: forbiddenPrompt },
+    atlas: { snapshot: forbiddenSnapshot } }, binding)
+  delete process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
+  expect(await Effect.runPromise(host.prepare(requestInput))).toMatchObject({ state: "blocked", reason: "origin-grant-unavailable" })
+  expect(await Effect.runPromise(host.execute(execute))).toMatchObject({ state: "blocked", reason: "origin-grant-unavailable" })
+  expect(await Effect.runPromise(host.operation(execute.operationId))).toMatchObject({ state: "ok", receipt: pending })
+  expect(creates).toBe(0)
+  expect(prompts).toBe(0)
 }))
 
 test.skipIf(process.platform === "win32")("captured native memory links the selected origin and current records while old folds remain limited", () => fixture(async (f) => {
@@ -137,6 +265,7 @@ test.skipIf(process.platform === "win32")("captured native memory links the sele
   const ref = { kind: "file" as const, qualifiedPath: "src/a.ts", subtreeHash: readDigest("declared memory fixture anchor") }
   const one = f.add(1, "first", ref)
   const two = f.add(2, "second", ref)
+  f.select(1, one.sessionID)
   const selected = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
   if (selected.state !== "ready") throw new Error("native checkpoint preparation failed")
   const later = f.add(3, "later", ref)

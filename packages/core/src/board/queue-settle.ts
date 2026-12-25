@@ -8,12 +8,14 @@ import {
   BoardIssueTable,
   BoardQueueTable,
 } from "./sql"
+import { RivetAtlas } from "../rivet-atlas"
 import { BoardSnapshot } from "./snapshot"
 import { changed, log } from "./shared"
 import type { IssueRow, ProjectRow } from "./shared"
 import { AUTHOR, affected, decodeRollup, dispatched, dispatchRollup, insertNote, judge, place, release } from "./queue-shared"
 import type { Context } from "./queue-shared"
 import type { makeRecord } from "./queue-record"
+import { effectiveFetchDestination, effectivePushDestination, markedSettlement, readMarker, rivetGitEnv } from "./queue-rivet"
 import type { makeRed } from "./queue-red"
 
 const decodeAttempt = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Struct({ attempt: Schema.Number, status: Schema.String })))
@@ -247,12 +249,39 @@ export function makeSettle(
       yield* Effect.forEach(stale, (entry) => moved(row, entry.item.issue, entry.sha), { discard: true })
       return yield* dissolve(row, bundle, `${stale.map((entry) => `${row.key}-${entry.item.issue.number}`).join(", ")} moved after assembly.`)
     }
-    yield* git(directory, ["fetch", "--quiet", "--no-tags", "origin", contract.base])
-    const tip = (yield* git(directory, ["rev-parse", "--verify", "--quiet", `refs/remotes/origin/${contract.base}`])).out
+    const mark = yield* readMarker(ctx, directory, bundle.head_sha, `${row.key}-B${bundle.n}`)
+    if (mark.status === "invalid") return // fail closed; do not publish or bookkeep an unreadable marker
+    const marked = mark.status === "marked"
+    let tip: string
+    if (marked) {
+      // A stale origin tracking ref, redirected fetch remote, or replacement
+      // commit must never make a private bundle appear already landed.
+      const source = yield* effectiveFetchDestination(ctx, directory, repo)
+      if (!source) return
+      const fetched = yield* git(directory, ["fetch", "--quiet", "--no-tags", "--no-recurse-submodules",
+        "--refmap=", source, `refs/heads/${contract.base}`], rivetGitEnv)
+      if (fetched.code !== 0) return
+      const exact = yield* git(directory, ["rev-parse", "--verify", "--quiet", "FETCH_HEAD^{commit}"], rivetGitEnv)
+      if (exact.code !== 0 || !/^[0-9a-f]{40}(?![\s\S])/.test(exact.out)) return
+      tip = exact.out
+    } else {
+      yield* git(directory, ["fetch", "--quiet", "--no-tags", "origin", contract.base])
+      tip = (yield* git(directory, ["rev-parse", "--verify", "--quiet", `refs/remotes/origin/${contract.base}`])).out
+    }
     if (!tip) return
     // Section 8.5: a host that died after pushing base but before writing the rows finds the bundle already in base,
     // so it only records the merge: no second push and no rebuilt bundle.
-    const already = tip !== bundle.base_sha && (yield* git(directory, ["merge-base", "--is-ancestor", bundle.head_sha, tip])).code === 0
+    const already = tip !== bundle.base_sha && (yield* git(directory, ["merge-base", "--is-ancestor", bundle.head_sha, tip],
+      marked ? rivetGitEnv : undefined)).code === 0
+    let destination: string | undefined
+    if (!already && mark.status === "marked") {
+      if (tip !== bundle.base_sha) return yield* dissolve(row, bundle, "A private context bundle must be rebuilt and retested on the new base.")
+      const permitted = yield* markedSettlement(ctx, row, directory, bundle, mark.digest)
+      if (!permitted || (yield* effectivePushDestination(ctx, directory, permitted.grant.repo)) !== permitted.destination ||
+          !(yield* permitted.current) || !(yield* permitted.authorize()) || !RivetAtlas.granted(permitted.grant))
+        return yield* dissolve(row, bundle, "Private context publication no longer has its exact live authorization.")
+      destination = permitted.destination
+    }
     const landed = already
       ? { target: tip, on: null }
       : tip === bundle.base_sha
@@ -265,9 +294,9 @@ export function makeSettle(
           "push",
           "--quiet",
           `--force-with-lease=refs/heads/${contract.base}:${landed.on ?? bundle.base_sha}`,
-          "origin",
+          destination ?? "origin",
           `${landed.target}:refs/heads/${contract.base}`,
-        ])
+        ], marked ? rivetGitEnv : undefined)
     if (pushed.code !== 0) return
     const shipped = yield* deps.quiet((tx) =>
       Effect.gen(function* () {
