@@ -1,6 +1,7 @@
 /** The Board owns admission to the one existing detached bundle record commit.
  * This module has no archive implementation, provider, network or model path. */
 import { and, desc, eq, gte, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm"
+import path from "node:path"
 import { Cause, DateTime, Effect, Option, Schema } from "effect"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { SessionEvent } from "@orchestra/schema/session-event"
@@ -8,6 +9,7 @@ import { EventTable } from "../event/sql"
 import { Location } from "../location"
 import { ProjectTable } from "../project/sql"
 import { RivetAtlas } from "../rivet-atlas"
+import { AbsolutePath } from "../schema"
 import { SessionExecutionAttemptTable, SessionExecutionStateTable, SessionExecutionToolTable } from "../session/recovery.sql"
 import { SessionInputTable, SessionMessageTable, SessionTable } from "../session/sql"
 import { BoardAttemptTable, BoardBundleMemberTable, BoardBundleTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "./sql"
@@ -149,7 +151,8 @@ const binding = Effect.fnUntraced(function* (
   if (unsafe || !(yield* RivetAtlas.ownerStable(tx, grant.sessionId)) || !RivetAtlas.granted(grant)) return
   const inputCut = yield* RivetAtlas.inputCut(tx, grant.sessionId, row.attemptCreated)
   if (inputCut === undefined || !Number.isSafeInteger(inputCut) || inputCut < 0 || !RivetAtlas.granted(grant)) return
-  return { location: Location.Ref.make({ directory: row.directory, ...(row.workspace ? { workspaceID: row.workspace } : {}) }),
+  if (!path.isAbsolute(row.directory)) return
+  return { location: Location.Ref.make({ directory: AbsolutePath.make(row.directory), ...(row.workspace ? { workspaceID: row.workspace } : {}) }),
     associated: row.attemptCreated, inputCut, settled: state.attemptId, started: settled.started, dispatched: settled.dispatched,
     step: settled.step, finished: settled.finished, permission: row.permission, sessionUpdated: row.sessionUpdated,
     permissionRevision: permissionRevision ? `${permissionRevision.seq}:${permissionRevision.id}` : undefined } satisfies Binding

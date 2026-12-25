@@ -111,7 +111,9 @@ test.skipIf(process.platform === "win32")("authorization lost after actual bound
     const current = Effect.promise(async () => !(await fs.readdir(root)).includes(".atlas"))
     const exit = yield* ContinuityArchive.exportTo({ ...request, current }).pipe(Effect.exit)
     expect(Exit.isFailure(exit)).toBe(true)
-    if (Exit.isFailure(exit)) expect(Cause.pretty(exit.cause)).toContain("archive-export-authorization-changed")
+    if (Exit.isFailure(exit)) expect(Cause.findErrorOption(exit.cause)).toMatchObject({ _tag: "Some", value: {
+      _tag: "RivetAtlasExportError", reason: "archive-export-authorization-changed",
+    } })
     expect(yield* Effect.promise(() => fs.readdir(root))).toContain(".atlas")
   }))))
 

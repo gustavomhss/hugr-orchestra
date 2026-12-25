@@ -120,18 +120,20 @@ function seed(repo: Repo, number = 1) {
     yield* db.insert(SessionInputTable).values({ id: owner, session_id: session,
       prompt: { text: "Current Board attempt input" }, delivery: "queue", admitted_seq: 1, promoted_seq: 2,
       time_created: 150 }).run().pipe(Effect.orDie)
+    const userData: Omit<typeof SessionMessage.User.Encoded, "type" | "id"> = {
+      text: "Current Board attempt input", files: [], agents: [], time: { created: 160 },
+    }
     yield* db.insert(SessionMessageTable).values({ id: owner, session_id: session, type: "user", seq: 2,
-      time_created: 160, data: { text: "Current Board attempt input", files: [], agents: [], time: { created: 160 } } })
-      .run().pipe(Effect.orDie)
+      time_created: 160, data: userData }).run().pipe(Effect.orDie)
+    const assistantData: Omit<typeof SessionMessage.Assistant.Encoded, "type" | "id"> = {
+      agent: grant.member, model: { id: "fixture", providerID: "fixture" },
+      content: [{ type: "tool", id: "call_native_read", name: "read", state: {
+        status: "completed", input: { path: "a.txt" }, structured: {}, content: [{ type: "text", text: "fixture native result" }],
+      }, time: { created: 200, ran: 210, completed: 300 } }],
+      time: { created: 200, completed: 350 },
+    }
     yield* db.insert(SessionMessageTable).values({ id: message, session_id: session, type: "assistant", seq: 3,
-      time_created: 200, data: {
-        agent: grant.member, model: { id: "fixture", providerID: "fixture" },
-        content: [{ type: "tool", id: "call_native_read", name: "read", state: {
-          status: "completed", input: { path: "a.txt" }, structured: {}, content: [{ type: "text", text: "fixture native result" }],
-        }, time: { created: 200, ran: 210, completed: 300 } }],
-        time: { created: 200, completed: 350 },
-      },
-    }).run().pipe(Effect.orDie)
+      time_created: 200, data: assistantData }).run().pipe(Effect.orDie)
     yield* db.insert(SessionExecutionToolTable).values({ attempt_id: attempt, call_id: "call_native_read",
       name: "read", executor: "orchestra", outcome: "succeeded", source: "runtime", assistant_message_id: message }).run().pipe(Effect.orDie)
     return { grant, issue: found.issue.id, attempt, message, owner }

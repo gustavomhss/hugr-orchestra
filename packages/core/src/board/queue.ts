@@ -4,7 +4,7 @@ import fs from "fs/promises"
 import os from "os"
 import path from "path"
 import { and, asc, desc, eq, inArray, isNotNull, isNull, ne, notInArray } from "drizzle-orm"
-import { Cause, Clock, Effect } from "effect"
+import { Clock, Effect } from "effect"
 import { Board } from "@orchestra/schema/board"
 import { BoardCi } from "./ci"
 import { plan } from "./ci-scope"
@@ -68,7 +68,7 @@ export function make(deps: Deps) {
   const moved = record.moved
   const note = record.note
   const describe = record.describe
-  const recordBundle = record.recordBundle
+  const prepareBundle = record.prepareBundle
   const recordOf = record.recordOf
   const settle = settlement.settle
   const dissolve = settlement.dissolve
@@ -632,26 +632,8 @@ export function make(deps: Deps) {
       return taken
     })
     const n = yield* deps.quiet((tx) => nextBundle(tx, row.id))
-    // The successful record commit (including an optional Rivet write) is
-    // the only tree we may publish. On any failure discard the owned scratch,
-    // never push a partially written Atlas tree or an unrecorded bundle.
-    let cleaned = false
-    const prepared = yield* Effect.gen(function* () {
-      if (members.length === 0) return undefined
-      const recorded = yield* recordBundle(row, directory, scratch, members, `${row.key}-B${n}`)
-      if (!recorded) return undefined
-      const proofEnv = recorded.destination ? rivetGitEnv : undefined
-      const head = yield* git(scratch, ["rev-parse", "HEAD"], proofEnv)
-      const tree = yield* git(scratch, ["rev-parse", "HEAD^{tree}"], proofEnv)
-      if (head.code !== 0 || tree.code !== 0 || !head.out || !tree.out) return undefined
-      return { bundleHead: head.out, tree: tree.out, current: recorded.current, destination: recorded.destination, grant: recorded.grant }
-    }).pipe(
-      Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)),
-      Effect.ensuring(git(directory, ["worktree", "remove", "--force", scratch]).pipe(
-        Effect.map((removed) => { cleaned = removed.code === 0 }),
-      )),
-    )
-    if (!prepared || !cleaned) return
+    const prepared = yield* prepareBundle(row, directory, scratch, members, `${row.key}-B${n}`)
+    if (!prepared) return
     const { bundleHead, tree, current, destination, grant } = prepared
     const branch = `bundle-${row.key}-${n}`
     const lanePackages = lane?.packages && dispatched({ packages: lane.packages }, contract) ? lane.packages : null

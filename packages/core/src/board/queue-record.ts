@@ -1,6 +1,6 @@
 import { createHash } from "crypto"
 import { asc, desc, eq, inArray } from "drizzle-orm"
-import { Clock, Effect, Option, Schema } from "effect"
+import { Cause, Clock, Effect, Option, Schema } from "effect"
 import {
   appendAttempt,
   appendBoardEvent,
@@ -351,5 +351,29 @@ export function makeRecord(ctx: Context) {
     }
   })
 
-  return { head, moved, note, describe, recordBundle, recordOf }
+  // The successful record commit is the only tree we may publish. Dispose
+  // the owned scratch on every exit; never push partial Atlas writes.
+  const prepareBundle = Effect.fnUntraced(function* (
+    row: ProjectRow, directory: string, scratch: string, members: readonly Member[], label: string,
+  ) {
+    let cleaned = false
+    const prepared = yield* Effect.gen(function* () {
+      if (members.length === 0) return undefined
+      const recorded = yield* recordBundle(row, directory, scratch, members, label)
+      if (!recorded) return undefined
+      const proofEnv = recorded.destination ? rivetGitEnv : undefined
+      const head = yield* git(scratch, ["rev-parse", "HEAD"], proofEnv)
+      const tree = yield* git(scratch, ["rev-parse", "HEAD^{tree}"], proofEnv)
+      if (head.code !== 0 || tree.code !== 0 || !head.out || !tree.out) return undefined
+      return { bundleHead: head.out, tree: tree.out, current: recorded.current, destination: recorded.destination, grant: recorded.grant }
+    }).pipe(
+      Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)),
+      Effect.ensuring(git(directory, ["worktree", "remove", "--force", scratch]).pipe(
+        Effect.map((removed) => { cleaned = removed.code === 0 }),
+      )),
+    )
+    return cleaned ? prepared : undefined
+  })
+
+  return { head, moved, note, describe, recordBundle, prepareBundle, recordOf }
 }

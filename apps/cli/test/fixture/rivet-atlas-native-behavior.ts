@@ -25,6 +25,7 @@ const { LayerNode } = await import("@orchestra/core/effect/layer-node")
 await import("@orchestra/core/permission/saved")
 const { PermissionV2 } = await import("@orchestra/core/permission")
 const { SessionV2, SessionCompaction, SessionMessage } = await import("@orchestra/core/session")
+const { SessionInputTable } = await import("@orchestra/core/session/sql")
 const { SessionExecution } = await import("@orchestra/core/session/execution")
 const { SessionExecutionLocal } = await import("@orchestra/core/session/execution/local")
 const { EventV2 } = await import("@orchestra/core/event")
@@ -92,7 +93,7 @@ const observed: { callID: string; messageID: string; name: string }[] = []
 const traces: { action: string; bytes: number; estimated: number; masks: number }[] = []
 let pending: Pending | undefined, page: { reference: string; content: string } | undefined
 let emitted: { eventId: string; contentHash: string; callID: string; messageID: string } | undefined
-let sequence = 0, chosen: string | undefined, resuming = false, resumePrompt: string | undefined, deliveredWires = 0
+let sequence = 0, chosen: string | undefined, resuming = false, resumePrompt: string | undefined, resumeMessageID: string | undefined, deliveredWires = 0
 const masks = new Map<string, string>()
 function text(part: ToolResultPart) {
   if (part.result.type === "error") return undefined
@@ -119,16 +120,27 @@ function finish(message: string) {
   return [LLMEvent.stepStart({ index: 0 }), LLMEvent.textStart({ id }), LLMEvent.textDelta({ id, text: message }),
     LLMEvent.textEnd({ id }), LLMEvent.stepFinish({ index: 0, reason: "stop" }), LLMEvent.finish({ reason: "stop" })]
 }
-function script(request: LLMRequest, physicalBytes: number): readonly FixtureLLMEvent[] {
+function script(request: LLMRequest, physicalBody: Uint8Array): readonly FixtureLLMEvent[] {
   must(traces.length < 36, "native fixture request cap exceeded")
   const estimated = estimate({ messages: request.messages, system: request.system, tools: request.tools })
   must(estimated <= 38_000, "actual wire over configured fixture input cap")
-  const trace = { action: "", bytes: physicalBytes, estimated, masks: 0 }
+  const trace = { action: "", bytes: physicalBody.byteLength, estimated, masks: 0 }
   traces.push(trace)
   if (resuming) {
-    const user = request.messages.filter((message) => message.role === "user").flatMap((message) =>
-      message.content.filter((part) => part.type === "text").map((part) => part.text))
-    must(resumePrompt && user.includes(resumePrompt) && deliveredWires === 0, "actual origin preview not delivered verbatim")
+    const user = request.messages.filter((message) => message.role === "user" && message.id === resumeMessageID)
+    const primary = user[0]?.content[0]
+    const physical: unknown = JSON.parse(new TextDecoder().decode(physicalBody))
+    const physicalUsers = object(physical) && Array.isArray(physical.messages) ? physical.messages.filter(
+      (message: unknown) => object(message) && message.role === "user") : []
+    const physicalExact = physicalUsers.filter((message: unknown) => object(message) && message.content === resumePrompt)
+    const diagnostic = () => JSON.stringify({ deliveredWires, estimated, expectedBytes: resumePrompt === undefined ? null : bytes(resumePrompt),
+      expectedSHA256: resumePrompt === undefined ? null : sha(resumePrompt), userCount: user.length,
+      wire: request.messages.map((message) => ({ role: message.role, matchesAdmittedID: message.id === resumeMessageID,
+        text: message.content.filter((part) => part.type === "text").map((part) => ({ bytes: bytes(part.text), sha256: sha(part.text) })) })),
+      physicalUserCount: physicalUsers.length, physicalExactCount: physicalExact.length, tools: request.tools.map((tool) => tool.name) })
+    must(resumePrompt !== undefined && resumeMessageID !== undefined && user.length === 1 && primary?.type === "text" &&
+      primary.text === resumePrompt && physicalExact.length === 1 && deliveredWires === 0,
+      "actual admitted origin not delivered exactly once on the physical native turn: " + diagnostic())
     deliveredWires++
     trace.action = "resumed-wire"
     return finish("Recorded origin received; no previous tool call replayed.")
@@ -196,7 +208,7 @@ const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
     // The request model's actual protocol prepares the physical local bytes; no transport is opened.
     const actual = yield* inert.prepareTransport(prepared.body, request).pipe(Effect.orDie)
     must(actual.request.body._tag === "Uint8Array", "no physical fixture body")
-    return Stream.fromIterable<FixtureLLMEvent>(script(request, actual.request.body.body.byteLength))
+    return Stream.fromIterable<FixtureLLMEvent>(script(request, actual.request.body.body))
   })),
 }))
 const config = Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([
@@ -263,6 +275,8 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     model: { providerID: ProviderV2.ID.make(model.provider), id: ModelV2.ID.make(model.id) } })
   must(created.projectID === projectId && created.location.directory === worktree && created.agent === member && !created.parentID,
     "actual board source Session placement mismatch")
+  // Name this fixture session explicitly: a background title request is a different inference boundary.
+  yield* sessions.rename({ sessionID: created.id, title: "Rivet source fixture" })
   yield* sessions.setPermission({ sessionID: created.id, permission: [{ permission: "context_recall", pattern: "*", action: "allow" }] })
   const livePolicy = yield* Effect.gen(function* () {
     const permission = yield* PermissionV2.Service
@@ -441,8 +455,16 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     previewStored = operation.state === "ok" && operation.preview.prompt === resumePrompt &&
       operation.preview.preparedDigest === preview.preview.preparedDigest && operation.receipt.sessionId === admitted.receipt.sessionId
     must(previewStored, "stored immutable preview differs from prepared")
-    resuming = true
     const resumed = SessionV2.ID.make(admitted.receipt.sessionId)
+    const input = yield* database.db.select().from(SessionInputTable)
+      .where(eq(SessionInputTable.id, SessionMessage.ID.make(admitted.receipt.messageId))).get().pipe(Effect.orDie)
+    must(input?.session_id === resumed && input.prompt.text === resumePrompt && input.promoted_seq === null,
+      "actual durable admitted input differs from preview or was prematurely promoted")
+    // Name the destination before draining the already-admitted input. This intentionally excludes
+    // the unrelated asynchronous title-generation inference without changing the origin prompt.
+    yield* sessions.rename({ sessionID: resumed, title: "Rivet origin fixture" })
+    resumeMessageID = admitted.receipt.messageId
+    resuming = true
     yield* sessions.resume(resumed)
     const history = yield* sessions.messages({ sessionID: resumed, order: "asc" })
     const exactUser = history.find((message) => message.type === "user" && message.id === admitted.receipt.messageId)

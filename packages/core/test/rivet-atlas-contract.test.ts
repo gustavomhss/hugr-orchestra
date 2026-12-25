@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { eq } from "drizzle-orm"
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
 import { Board } from "@orchestra/schema/board"
 import { BundleID } from "@orchestra/schema/board-queue"
 import { SessionID } from "@orchestra/schema/session-id"
@@ -128,11 +128,13 @@ it.effect("canonical origin and checkpoint gates reject stale, competing, unsett
     yield* db.insert(SessionExecutionStateTable).values({ session_id: session, attempt_id: "settled" }).run()
     yield* db.insert(SessionInputTable).values({ id: direct, session_id: session, prompt: { text: "actual fixture task" },
       delivery: "queue", admitted_seq: 1, promoted_seq: 2, time_created: 1 }).run()
-    yield* db.insert(SessionMessageTable).values({ id: direct, session_id: session, type: "user", seq: 2, time_created: 1,
-      data: { text: "actual fixture task", files: [], agents: [], time: { created: 1 } } }).run()
-    yield* db.insert(SessionMessageTable).values({ id: message, session_id: session, type: "assistant", seq: 3, time_created: 2, data: {
-      agent: grant.member, model: { id: "fixture", providerID: "fixture" }, content: [], time: { created: 1 },
-    } }).run()
+    const { id: _userId, type: _userType, ...userData } = Schema.encodeSync(SessionMessage.User)(
+      Schema.decodeUnknownSync(SessionMessage.User)({ id: direct, type: "user", text: "actual fixture task", files: [], agents: [], time: { created: 1 } }))
+    const { id: _assistantId, type: _assistantType, ...assistantData } = Schema.encodeSync(SessionMessage.Assistant)(
+      Schema.decodeUnknownSync(SessionMessage.Assistant)({ id: message, type: "assistant", agent: grant.member,
+        model: { id: "fixture", providerID: "fixture" }, content: [], time: { created: 1 } }))
+    yield* db.insert(SessionMessageTable).values({ id: direct, session_id: session, type: "user", seq: 2, time_created: 1, data: userData }).run()
+    yield* db.insert(SessionMessageTable).values({ id: message, session_id: session, type: "assistant", seq: 3, time_created: 2, data: assistantData }).run()
     // This isolates the SQL proof predicate; the separate native behavioral fixture establishes actual publication.
     yield* db.insert(SessionExecutionToolTable).values({ attempt_id: "settled", call_id: "emit", name: "atlas_memory_emit",
       executor: "orchestra", assistant_message_id: message, outcome: "succeeded", source: "runtime" }).run()
