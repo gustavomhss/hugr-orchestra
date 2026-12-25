@@ -98,8 +98,14 @@ const masks = new Map<string, string>()
 function text(part: ToolResultPart) {
   if (part.result.type === "error") return undefined
   if (part.result.type === "content") {
-    if (part.result.value.some((item) => item.type !== "text")) return undefined
-    return part.result.value.map((item) => item.type === "text" ? item.text : "").join("\n")
+    const value: unknown = part.result.value
+    if (!Array.isArray(value)) return undefined
+    const text: string[] = []
+    for (const item of value) {
+      if (!object(item) || item.type !== "text" || typeof item.text !== "string") return undefined
+      text.push(item.text)
+    }
+    return text.join("\n")
   }
   return typeof part.result.value === "string" ? part.result.value : JSON.stringify(part.result.value)
 }
