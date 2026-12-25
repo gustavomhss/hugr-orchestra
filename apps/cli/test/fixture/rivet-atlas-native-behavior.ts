@@ -400,6 +400,7 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     const agents = yield* Effect.gen(function* () { return yield* AgentV2.Service }).pipe(Effect.provide(locations.get(canonicalRef)))
     const gitService = yield* GitCli.Service
     let committedChecks = 0, committedDenied = 0
+    let changeAfterProof: typeof Effect.void | undefined
     const documents = yield* Effect.gen(function* () {
       const configuration = yield* Config.Service
       return yield* configuration.entries()
@@ -434,13 +435,18 @@ const report = await Effect.runPromise(Effect.gen(function* () {
       return maxPromptBytes === undefined ? undefined : { model: ref.variant === undefined && configuredVariant !== undefined
         ? { ...ref, variant: configuredVariant } : ref, maxPromptBytes }
     }), origin: {
-      current: (value) => RivetAtlas.originCurrent(database.db, value),
+      current: (value, expected) => RivetAtlas.originCurrent(database.db, value, expected),
       checkpoint: (value, message, call) => RivetAtlas.checkpointCurrent(database.db, value, message, call),
       history: (value) => RivetAtlas.checkpointHistory(database.db, value),
-      committed: (value, proofs) => Effect.gen(function* () {
+      committed: (value, proofs, checkpoint) => Effect.gen(function* () {
         committedChecks++
-        const verified = yield* RivetAtlas.verifyLandedFiles(database.db, gitService, repo.directory, value, proofs)
+        const verified = yield* RivetAtlas.verifyLandedFiles(database.db, gitService, repo.directory, value, proofs, checkpoint)
         if (!verified) committedDenied++
+        if (verified && changeAfterProof) {
+          const change = changeAfterProof
+          changeAfterProof = undefined
+          yield* change
+        }
         return verified
       }),
       source: (value) => Effect.gen(function* () {
@@ -477,6 +483,33 @@ const report = await Effect.runPromise(Effect.gen(function* () {
       .where(eq(BoardBundleTable.project_id, projectRow.id)).all().pipe(Effect.orDie)).filter((record) => record.status === "merged")
     must(landed.length === 1 && landed[0]!.head_sha === bundle, "actual merged Board head fixture mismatch")
     const actualRecord = landed[0]!
+    // A second genuine marked commit can carry exactly the same files. A proof of
+    // the old head must not silently grant admission after the Board changes to it.
+    const alternateHead = yield* Effect.promise(async () => {
+      const tree = await git(repo.directory, "rev-parse", bundle + "^{tree}")
+      return git(repo.directory, "commit-tree", tree, "-p", bundle,
+        "-m", "chore(queue): record RVA-B1", "-m", "Rivet-Atlas-Context: v1:" + RivetAtlas.grantDigest(grant))
+    })
+    must(alternateHead !== bundle && /^[a-f0-9]{40}$/.test(alternateHead), "alternate marked head fixture unavailable")
+    const inputCountBefore = (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length
+    const sessionCountBefore = (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length
+    changeAfterProof = database.db.update(BoardBundleTable).set({ head_sha: alternateHead })
+      .where(eq(BoardBundleTable.id, actualRecord.id)).run().pipe(Effect.orDie, Effect.asVoid)
+    yield* Effect.gen(function* () {
+      const result = yield* host.execute({ operationId: "rivet-atlas-mark-drift", preparedDigest: preview.preview.preparedDigest,
+        destination: "session", start: false })
+      must(result.state === "blocked" && result.reason === "origin-authority-changed" &&
+        changeAfterProof === undefined && traces.length === beforeDelivery, "different marked head after proof did not block admission")
+      const inputCountAfter = (yield* database.db.select({ id: SessionInputTable.id }).from(SessionInputTable).all().pipe(Effect.orDie)).length
+      const sessionCountAfter = (yield* database.db.select({ id: SessionTable.id }).from(SessionTable).all().pipe(Effect.orDie)).length
+      must(inputCountBefore === inputCountAfter && sessionCountBefore === sessionCountAfter &&
+        (yield* host.operation("rivet-atlas-mark-drift")).state === "missing", "marked head drift created an operation, session or input")
+      const beforeAlternateProof = committedChecks
+      const freshAlternate = yield* host.prepare(intent)
+      must(freshAlternate.state === "prepared" && committedChecks > beforeAlternateProof,
+        "alternate fixture mark was not independently valid")
+    }).pipe(Effect.ensuring(database.db.update(BoardBundleTable).set({ head_sha: actualRecord.head_sha })
+      .where(eq(BoardBundleTable.id, actualRecord.id)).run().pipe(Effect.orDie, Effect.asVoid)))
     const wrongHead = yield* Effect.promise(() => git(repo.directory, "rev-parse", bundle + "^"))
     must(wrongHead !== bundle && /^[a-f0-9]{40}$/.test(wrongHead), "actual unmarked parent unavailable")
     const beforeDenied = committedDenied

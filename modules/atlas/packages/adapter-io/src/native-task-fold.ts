@@ -2,6 +2,7 @@
 // authenticates the event externally; this function does not grant access.
 import { constants } from "node:fs"
 import { isDeepStrictEqual } from "node:util"
+import { sep } from "node:path"
 import { isContentKeyed } from "@atlas/kernel"
 import { put, taskClosingFold, validate, versioned } from "@atlas/memory"
 import type { MemoryRecord, TaskMemoryEntry } from "@atlas/memory"
@@ -10,7 +11,7 @@ import { readBounded } from "./bounded-read.js"
 import { parseLine } from "./durable-log.js"
 import type { FoldRefusal, FoldVerdict, RecordRef } from "./native-memory.js"
 
-const MAX_TASK_LOG_BYTES = 2 * 1024 * 1024
+export const MAX_NATIVE_TASK_LOG_BYTES = 2 * 1024 * 1024
 const MAX_TASK_LOG_LINES = 1024
 const identifier = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\s\S])/
 const hash = /^[0-9a-f]{64}(?![\s\S])/
@@ -19,17 +20,34 @@ const keys = (value: unknown, expected: readonly string[]): value is Record<stri
   value !== null && typeof value === "object" && !Array.isArray(value) &&
   Object.keys(value).length === expected.length && expected.every((name) => Object.hasOwn(value, name))
 
+/** The existing layout supplies the one literal repository-relative Git path; no alternate task shard. */
+export function nativeTaskShardPath(owner: string, taskId: string): string | undefined {
+  if (!identifier.test(owner) || !identifier.test(taskId)) return
+  return memberTaskMemoryPath("", owner, taskId).split(sep).join("/")
+}
+
 /** Resolve one exact native task checkpoint, after a verified direct emit receipt.
- * No other member/task, legacy log or proposal receipt is read. Every row in
- * this selected shard must be a complete valid direct-task event. Idempotent
- * repeated identical records are allowed; conflicting content is not. */
+ * No other member/task, legacy log or proposal receipt is read. */
 export function readNativeTaskFold(root: string, owner: string, taskId: string, ref: RecordRef): FoldVerdict {
-  if (process.platform === "win32" || !constants.O_NOFOLLOW || !identifier.test(owner) || !identifier.test(taskId))
+  if (process.platform === "win32" || !constants.O_NOFOLLOW || !nativeTaskShardPath(owner, taskId))
     return refused("store-unavailable")
   if (!hash.test(ref.eventId) || !hash.test(ref.contentHash)) return refused("record-not-found")
   try {
-    const raw = readBounded(root, memberTaskMemoryPath(root, owner, taskId), MAX_TASK_LOG_BYTES, true)
-    if (raw === undefined) return refused("record-not-found")
+    const raw = readBounded(root, memberTaskMemoryPath(root, owner, taskId), MAX_NATIVE_TASK_LOG_BYTES, true)
+    return raw === undefined ? refused("record-not-found") : parseNativeTaskFold(raw, owner, taskId, ref)
+  } catch { return refused("store-unavailable") }
+}
+
+/** The current file and the already-landed immutable Git blob use this same strict parser.
+ * Every row must be valid; an idempotent repeated identical record is allowed. */
+export function parseNativeTaskFold(raw: string, owner: string, taskId: string, ref: RecordRef): FoldVerdict {
+  if (!nativeTaskShardPath(owner, taskId)) return refused("store-unavailable")
+  if (!hash.test(ref.eventId) || !hash.test(ref.contentHash)) return refused("record-not-found")
+  try {
+    if (Buffer.byteLength(raw, "utf8") > MAX_NATIVE_TASK_LOG_BYTES) return refused("store-partial")
+    // The native kernel normalizes text for identity. Preserve the actual
+    // record fields: a unique decomposed entry is valid, but a distinct raw
+    // record under the same normalized event identity is ambiguous.
     if (!raw.length || !raw.endsWith("\n")) return refused("store-partial")
     const records = new Map<string, MemoryRecord>()
     let offset = 0

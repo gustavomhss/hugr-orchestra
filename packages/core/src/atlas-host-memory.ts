@@ -22,10 +22,10 @@ export type Blocked = { readonly state: "blocked"; readonly reason: string; read
  * can supply these callbacks. The server binds the canonical DB and current
  * project Location; absent authority never opens an origin archive. */
 export interface OriginAuthority {
-  readonly current: (grant: RivetAtlas.Grant) => Effect.Effect<boolean>
+  readonly current: (grant: RivetAtlas.Grant, expected?: RivetAtlas.OriginBinding) => Effect.Effect<boolean>
   readonly checkpoint: (grant: RivetAtlas.Grant, messageId: string, callId: string) => Effect.Effect<boolean>
   readonly history: (grant: RivetAtlas.Grant) => Effect.Effect<RivetAtlas.OriginHistory | undefined>
-  readonly committed: (grant: RivetAtlas.Grant, files: readonly RivetAtlas.FileProof[]) => Effect.Effect<boolean>
+  readonly committed: (grant: RivetAtlas.Grant, files: readonly RivetAtlas.FileProof[], checkpoint: RivetAtlas.CheckpointWitness) => Effect.Effect<RivetAtlas.OriginBinding | undefined>
   readonly source: (grant: RivetAtlas.Grant) => Effect.Effect<{ readonly root: string; readonly agent: AgentV2.Info } | undefined>
 }
 type MemoryServices = {
@@ -38,10 +38,10 @@ const configuredRecall = (agent: AgentV2.Info | undefined, member: string): agen
   agent?.id === member && agent.native === true && !agent.hidden && (!agent.engine || agent.engine === "orchestra") &&
   PermissionV2.evaluate("context_recall", "*", agent.permissions).effect === "allow"
 
-function currentOrigin(services: MemoryServices, binding: Pick<Binding, "root" | "projectId">, grant: RivetAtlas.Grant) {
+function currentOrigin(services: MemoryServices, binding: Pick<Binding, "root" | "projectId">, grant: RivetAtlas.Grant, landed?: RivetAtlas.OriginBinding) {
   return Effect.gen(function* () {
     if (!services.origin || !services.sessions.getPermission || !services.agents || !RivetAtlas.granted(grant) ||
-      !(yield* services.origin.current(grant))) return
+      !(yield* services.origin.current(grant, landed))) return
     const sessionID = SessionID.make(grant.sessionId)
     const prior = yield* services.sessions.get(sessionID)
     if (prior.id !== sessionID || prior.projectID !== binding.projectId || prior.agent !== grant.member) return
@@ -56,7 +56,7 @@ function currentOrigin(services: MemoryServices, binding: Pick<Binding, "root" |
     if (overrides.some((rule) => PermissionV2.evaluate("context_recall", "*", [rule]).effect === "deny") ||
       PermissionV2.evaluate("context_recall", "*", source.agent.permissions, overrides).effect !== "allow" ||
       PermissionV2.evaluate("context_recall", "*", destination.permissions, overrides).effect !== "allow" ||
-      !(yield* services.origin.current(grant)) || !RivetAtlas.granted(grant)) return
+      !(yield* services.origin.current(grant, landed)) || !RivetAtlas.granted(grant)) return
     return { source, prior }
   }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
 }
@@ -195,25 +195,31 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
   if (!isDeepStrictEqual(fold.record.entry, checkpoint.input.entry)) return blocked("checkpoint-origin-not-proven")
   const messageIds = history.headers.map((header) => header.id)
   const historyDigest = readDigest(history.headers)
-  const loadArchive = () => Effect.try({ try: () => {
-    const boundary = messageIds.indexOf(checkpoint.messageId)
-    if (boundary < 0) return undefined
-    const selected = readContextSelection(binding.root, grant.member, grant.sessionId, (refs) => {
-      if (!refs.length || refs.length > RivetAtlas.MAX_REFERENCES ||
-        refs.some((ref) => messageIds.indexOf(ref.first) < 0 || messageIds.indexOf(ref.last) < messageIds.indexOf(ref.first)))
-        return undefined
-      const references = refs.filter((ref) => messageIds.indexOf(ref.last) <= boundary)
-      if (!references.length || references.some((ref) => ref.bytes > RivetAtlas.MAX_CHUNK_BYTES ||
-        history.headers[messageIds.indexOf(ref.first)]?.type !== "assistant") ||
-        references.reduce((sum, ref) => sum + ref.bytes, 0) > RivetAtlas.MAX_BYTES) return undefined
-      return references.map((ref) => ref.id)
-    })
-    if (!selected || !selected.chunks.length || selected.files.length !== selected.chunks.length + 1 ||
-      selected.chunks.some((chunk) => !canonicalChunk(grant.sessionId, chunk))) return undefined
-    return { chunks: selected.chunks, logDigest: readDigest(selected.archive), files: selected.files }
-  }, catch: () => "origin-context-unavailable" }).pipe(Effect.catch(() => Effect.succeed(undefined)))
-  const archived = yield* loadArchive()
-  if (!archived || !(yield* port.committed(grant, archived.files))) return blocked("origin-context-unavailable")
+  // The local bounded archive acquisition is synchronous, including its final fence.
+  const loadArchive = () => {
+    try {
+      const boundary = messageIds.indexOf(checkpoint.messageId)
+      if (boundary < 0) return undefined
+      const selected = readContextSelection(binding.root, grant.member, grant.sessionId, (refs) => {
+        if (!refs.length || refs.length > RivetAtlas.MAX_REFERENCES ||
+          refs.some((ref) => messageIds.indexOf(ref.first) < 0 || messageIds.indexOf(ref.last) < messageIds.indexOf(ref.first)))
+          return undefined
+        const references = refs.filter((ref) => messageIds.indexOf(ref.last) <= boundary)
+        if (!references.length || references.some((ref) => ref.bytes > RivetAtlas.MAX_CHUNK_BYTES ||
+          history.headers[messageIds.indexOf(ref.first)]?.type !== "assistant") ||
+          references.reduce((sum, ref) => sum + ref.bytes, 0) > RivetAtlas.MAX_BYTES) return undefined
+        return references.map((ref) => ref.id)
+      })
+      if (!selected || !selected.chunks.length || selected.files.length !== selected.chunks.length + 1 ||
+        selected.chunks.some((chunk) => !canonicalChunk(grant.sessionId, chunk))) return undefined
+      return { chunks: selected.chunks, logDigest: readDigest(selected.archive), files: selected.files }
+    } catch { return undefined }
+  }
+  const archived = loadArchive()
+  const witness: RivetAtlas.CheckpointWitness = { ref: reference, record: fold.record }
+  const landed = archived ? yield* port.committed(grant, archived.files, witness) : undefined
+  if (!archived || !landed) return blocked("origin-context-unavailable",
+    ["The exact checkpoint and its retained context must already be committed in the marked Board bundle."])
   const checkpointDigest = readDigest({ receipt: Option.getOrUndefined(checkpoint.receipt), input: checkpoint.input,
     messageId: checkpoint.messageId, callId: checkpoint.callId, model: originModel })
   const attemptDigest = readDigest(attempt)
@@ -226,7 +232,7 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
   // survives compose's later awaited snapshot/rules and storage calls, but
   // is never itself persisted or supplied by a preview or a model.
   const revalidate = Effect.gen(function* () {
-    if (!sameOrigin(yield* currentOrigin(services, binding, grant))) return false
+    if (!sameOrigin(yield* currentOrigin(services, binding, grant, landed))) return false
     const freshHistory = yield* port.history(grant)
     if (!coherentHistory(freshHistory) || readDigest(freshHistory.headers) !== historyDigest) return false
     const selectedReceipt = matchingReceipts(freshHistory.checkpoints)
@@ -240,11 +246,20 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
     const freshFold = loadFold()
     if (!freshFold.ok || !isDeepStrictEqual(freshFold.record, fold.record) ||
       !isDeepStrictEqual(freshFold.fold, fold.fold)) return false
-    const freshArchive = yield* loadArchive()
+    const freshArchive = loadArchive()
     if (!freshArchive || readDigest(freshArchive) !== archiveDigest ||
-      !(yield* port.committed(grant, freshArchive.files))) return false
-    return sameOrigin(yield* currentOrigin(services, binding, grant)) &&
-      (yield* port.checkpoint(grant, checkpoint.messageId, checkpoint.callId)) && RivetAtlas.granted(grant)
+      !isDeepStrictEqual(yield* port.committed(grant, freshArchive.files, witness), landed)) return false
+    if (!sameOrigin(yield* currentOrigin(services, binding, grant, landed)) ||
+      !(yield* port.checkpoint(grant, checkpoint.messageId, checkpoint.callId)) ||
+      !(yield* port.current(grant, landed))) return false
+    // A valid later append is harmless. The selected current record must still
+    // match the immutable marked witness after the last awaited Git/authority work.
+    // No effect runs between the two final synchronous reads and the live grant check.
+    const finalFold = loadFold()
+    const finalArchive = loadArchive()
+    return finalFold.ok && isDeepStrictEqual(finalFold.record, fold.record) &&
+      isDeepStrictEqual(finalFold.fold, fold.fold) && finalArchive !== undefined &&
+      readDigest(finalArchive) === archiveDigest && RivetAtlas.granted(grant)
   }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
   if (!(yield* revalidate)) return blocked("origin-authority-changed")
   const origin: Origin = { taskId: input.taskId, member: input.member, attempt: attempt.n,

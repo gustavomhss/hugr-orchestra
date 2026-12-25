@@ -5,11 +5,13 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import { createHash } from "node:crypto"
 
 const phase = process.argv[2], root = process.argv[3]
 if (!root || !["assign", "grant", "withdraw"].includes(phase)) throw new Error("invalid operator phase")
 const repo = path.join(root, "repo"), remote = path.join(root, "origin.git"), worktree = path.join(root, "worktree")
 const key = "RIVOP", task = key + "-1", member = "backend"
+const actor = "fixture@example.invalid"
 const initialGrant = process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
 function must(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message) }
 const object = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value)
@@ -32,6 +34,9 @@ const git = async (directory: string, ...args: string[]) => {
 if (phase === "assign") {
   await git(root, "init", "--bare", remote)
   await git(root, "-c", "init.defaultBranch=main", "init", repo)
+  // The Atlas runtime resolves its actor in independent Git invocations,
+  // not the transient -c user.email used by this fixture's commit helper.
+  await git(repo, "config", "--local", "user.email", actor)
   await fs.mkdir(path.join(repo, ".orchestra"))
   await fs.writeFile(path.join(repo, ".orchestra", "ci.json"), JSON.stringify({
     bundle: { size: 1, waitMinutes: 600 }, merge: "merge", snapshots: { remote: "origin" },
@@ -119,7 +124,10 @@ const boardNode = makeGlobalNode({ service: Board.Service, layer: Board.layerWit
 const merged = Host.merge([MaestroSeatsV2.contribution, ContinuityV2.contribution])
 const services = AppNodeBuilder.build(LayerNode.group([
   ApplicationTools.node, Database.node, EventV2.node, LocationServiceMap.node, SessionV2.node, SessionExecution.node,
-  Board.node, RivetAtlas.node, Project.node, Npm.node, AppProcess.node, GitCli.node, Global.node, ...merged.nodes,
+  // AtlasHandler captures the global LLMClient during HTTP route construction;
+  // a transitive Location dependency does not export it in the host context.
+  Board.node, RivetAtlas.node, Project.node, Npm.node, AppProcess.node, GitCli.node, Global.node,
+  LayerNodePlatform.llmClient, ...merged.nodes,
 ]), [[SessionExecution.node, SessionExecutionLocal.node], ...merged.replacements, [Board.node, boardNode],
   [LayerNodePlatform.llmClient, client], [SessionRunnerModel.node, SessionRunnerModel.layerWith(() => Effect.succeed(model))],
   [Config.node, config]], merged.locationNodes)
@@ -179,7 +187,12 @@ const report = await Effect.runPromise(Effect.gen(function* () {
       yield* sessions.resume(source.id)
       must(providerTurns === 1, "native source runner did not settle")
       grant = { projectId: source.projectID, repo: "acme/" + key, taskId: task, attempt: 1, member, sessionId: source.id }
-      yield* request("/api/atlas/install", {})
+      const installed = yield* request("/api/atlas/install", {})
+      must(object(installed.data) && installed.data.state === "ok" && installed.data.installed === true &&
+        installed.data.refusal === null && installed.data.actor === actor && installed.data.gitignore !== "failed" &&
+        object(installed.location) && installed.location.directory === repo && object(installed.location.project) &&
+        installed.location.project.directory === repo && installed.location.project.id === grant.projectId,
+        "actual Atlas installation refused or wrong canonical root: " + JSON.stringify(installed.data))
       yield* Effect.promise(() => fs.writeFile(statePath, JSON.stringify(grant), { mode: 0o600 }))
     } else {
       const raw = yield* Effect.promise(() => fs.readFile(statePath, "utf8"))
@@ -199,9 +212,36 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     const history = yield* sessions.messages({ sessionID: prior.id })
     must(history.some((message) => message.type === "user" && message.id === "msg_operator_source") &&
       history.some((message) => message.type === "assistant"), "durable actual source history absent")
+    // A structural snapshot can look healthy even when the store never
+    // installed. Prove the supported installation, persistent actor/policy,
+    // canonical Location and actual non-missing store before testing authority.
+    const health = yield* request("/api/atlas/health")
+    must(object(health.data) && health.data.state === "ok" && health.data.actor === actor &&
+      object(health.location) && health.location.directory === repo && object(health.location.project) &&
+      health.location.project.id === grant.projectId && health.location.project.directory === repo,
+      "actual Atlas store health/canonical binding unavailable")
+    const policySHA256 = yield* Effect.promise(async () => {
+      const store = path.join(repo, ".atlas"), policy = path.join(store, "policy.json")
+      must(await fs.realpath(store) === store && (await fs.lstat(store)).isDirectory() &&
+        (await fs.lstat(policy)).isFile() && await fs.realpath(policy) === policy,
+        "actual installed canonical Atlas policy missing")
+      must(await git(repo, "config", "--local", "user.email") === actor, "persistent repository actor missing")
+      const raw = await fs.readFile(policy)
+      const document: unknown = JSON.parse(raw.toString("utf8"))
+      must(object(document) && object(document.authz) && object(document.authz.scopes) &&
+        Array.isArray(document.authz.scopes["atlas:mined"]) && document.authz.scopes["atlas:mined"].includes(actor),
+        "actual installed Atlas policy did not persist actor scope")
+      const digest = createHash("sha256").update(raw).digest("hex")
+      const proof = path.join(root, "operator-atlas-policy.sha256")
+      if (phase === "assign") await fs.writeFile(proof, digest, { mode: 0o600 })
+      else must(await fs.readFile(proof, "utf8") === digest, "installed Atlas policy changed across restart")
+      return digest
+    })
     const snapshot = yield* request("/api/atlas/snapshot")
-    must(object(snapshot.data) && object(snapshot.data.readManifest) &&
-      typeof snapshot.data.readManifest.manifestId === "string", "actual Atlas read manifest unavailable")
+    must(object(snapshot.data) && snapshot.data.state === "ok" && object(snapshot.data.readManifest) &&
+      typeof snapshot.data.readManifest.manifestId === "string" && snapshot.data.readManifest.projectId === grant.projectId &&
+      object(snapshot.data.readManifest.consistency) && Array.isArray(snapshot.data.readManifest.consistency.limitations) &&
+      !snapshot.data.readManifest.consistency.limitations.includes("atlas-store-missing"), "actual Atlas read manifest/store unavailable")
     const denied = yield* request("/api/atlas/workspace/prepare", { request: {
       kind: "resume", mode: "origin-bound", taskId: task, member, attempt: 1,
       previousSessionId: grant.sessionId, eventId: "deliberately-unlanded", expectedManifestId: snapshot.data.readManifest.manifestId,
@@ -210,7 +250,8 @@ const report = await Effect.runPromise(Effect.gen(function* () {
     must(object(denied.data) && denied.data.state === "blocked" && denied.data.reason === expected,
       "exact HTTP refusal mismatch: " + JSON.stringify(denied.data))
     must(process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT === initialGrant, "fixture mutated launch consent")
-    return { phase, grant, database: db.filename, attempts: execution.attempts.length, blocked: denied.data.reason, providerTurns }
+    return { phase, grant, database: db.filename, attempts: execution.attempts.length, blocked: denied.data.reason, providerTurns,
+      atlasRoot: repo, atlasActor: actor, policySHA256 }
   })
   return yield* run.pipe(Effect.provide(Layer.succeedContext(context)))
 }).pipe(Effect.scoped))

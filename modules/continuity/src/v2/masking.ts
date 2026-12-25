@@ -117,7 +117,7 @@ function failed(result: ToolResultPart) {
 /** Inline files cannot be reconstructed from a text archive. Preserve the
  * native wire, including when a legacy mask claimed such a result. */
 export function hasMedia(result: ToolResultPart) {
-  if (result.result.type === "content") return result.result.value.some((item) => item.type === "file")
+  if (result.result.type === "content") return result.result.value.some((item: ToolContent) => item.type === "file")
   const value = result.result.value
   return result.result.type === "error" && value !== null && typeof value === "object" &&
     Array.isArray((value as Record<string, unknown>).content) &&

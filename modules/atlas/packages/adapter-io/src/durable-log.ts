@@ -144,9 +144,9 @@ export function createDurableLog(path: string, keyed: LineKeyed = isContentKeyed
         rejected += 1
         continue
       }
-      // `combine` is the content-keyed set-union (KERNEL-9): a duplicated line — which a git line-merge can
-      // legitimately produce — folds to one record, first-seen-wins.
-      snapshot = combine(snapshot, appender.append(ev))
+      // The kernel appender returns a fresh snapshot of the SAME cumulative first-seen set, not a
+      // one-event delta. Recombining it with the preceding snapshot only copies that set again.
+      snapshot = appender.append(ev)
     }
     return { log: snapshot, rejected }
   }

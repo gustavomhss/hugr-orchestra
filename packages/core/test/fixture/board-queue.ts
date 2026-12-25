@@ -4,7 +4,8 @@ import { tmpdir } from "os"
 import path from "path"
 import { pathToFileURL } from "url"
 import { and, asc, eq } from "drizzle-orm"
-import { Effect } from "effect"
+import { Effect, Layer, Logger } from "effect"
+import { NodeFileSystem } from "@effect/platform-node"
 import { Board } from "@orchestra/core/board/board"
 import { BoardCi } from "@orchestra/core/board/ci"
 import { plan, receipt } from "../../src/board/ci-scope"
@@ -18,6 +19,7 @@ import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
 import { Global } from "@orchestra/core/global"
+import { Logging } from "../../src/observability/logging"
 import { AppProcess } from "@orchestra/core/process"
 import { ProjectSchema } from "@orchestra/core/project/schema"
 import { ProjectTable } from "@orchestra/core/project/sql"
@@ -160,23 +162,48 @@ export const RENDER: BoardRecord.Port = {
   trailer: (trailer) => `WP: ${trailer.WP}\nAttempt: ${trailer.Attempt}`,
 }
 
+const boardLayer = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"], rivet?: RivetAtlas.Port, filename?: string) =>
+  AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
+    ...(filename ? [[Database.node, makeGlobalNode({
+      service: Database.Service, layer: Database.layerFromPath(filename), deps: [],
+    })] as const] : []),
+    [
+      Board.node,
+      makeGlobalNode({
+        service: Board.Service,
+        layer: Board.layerWith({ gh, record: RENDER, env, affected, rivet,
+          ...(rivet ? { rivetDestination: fixtureRivetDestination } : {}) }),
+        deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
+      }),
+    ],
+  ])
+
 const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"], rivet?: RivetAtlas.Port) =>
-  testEffect(
-    AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
-      [
-        Board.node,
-        makeGlobalNode({
-          service: Board.Service,
-          layer: Board.layerWith({ gh, record: RENDER, env, affected, rivet,
-            ...(rivet ? { rivetDestination: fixtureRivetDestination } : {}) }),
-          deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
-        }),
-      ],
-    ]),
-  )
+  testEffect(boardLayer(env, affected, rivet))
 
 export const it = build()
 export const rivetIt = (rivet: RivetAtlas.Port) => build(undefined, undefined, rivet)
+export const rivetRestoreLayer = (rivet: RivetAtlas.Port, filename: string) => boardLayer(undefined, undefined, rivet, filename)
+
+/** Actual configured local file sink and synthetic unregistered remote sink. */
+export function observeExportReason<E, R>(file: string, work: Effect.Effect<void, E, R>) {
+  return Effect.gen(function* () {
+    const remote: unknown[] = []
+    const marker = "rivet: explicit context export skipped"
+    const external = Logger.make((entry) => {
+      if ((JSON.stringify(entry.message) ?? "").includes(marker)) remote.push(entry.message)
+    })
+    yield* work.pipe(
+      Effect.annotateLogs({ fixture: "RIVET_TEST_PRIVATE_ANNOTATION" }),
+      Effect.withLogSpan("RIVET_TEST_PRIVATE_SPAN"),
+      Effect.provide(Logger.layer([...Logging.loggers(file), external], { mergeWithExisting: false }).pipe(
+        Layer.provide(NodeFileSystem.layer), Layer.orDie)),
+      Effect.scoped,
+    )
+    const raw = yield* Effect.promise(() => fs.readFile(file, "utf8"))
+    return { local: raw.split("\n").filter((line) => line.includes(marker)), remote }
+  })
+}
 
 // The scoped rerun scenarios model the one package named by GROUPED, without an installed workspace.
 const scopedAffected = () => Effect.succeed(["@orchestra/ui"])

@@ -269,7 +269,17 @@ describe("ContinuityMaskingV2", () => {
     const messages = [Message.make({ id: "msg_media", role: "assistant", content: [mediaCall] }), Message.tool(mediaResult),
       Message.user("next")]
     expect(ContinuityMaskingV2.urgent(messages, new Map())).toEqual([])
-    expect(results(ContinuityMaskingV2.apply(messages, new Map([[mediaCall.id, "a".repeat(64)]]))).get(mediaCall.id)).toBe(mediaResult)
+    const preserved = results(ContinuityMaskingV2.apply(messages, new Map([[mediaCall.id, "a".repeat(64)]]))).get(mediaCall.id)
+    // Message normalization may copy the object. The physical native result
+    // type, exact content and every URI byte must still be unchanged.
+    expect(preserved).toEqual(mediaResult)
+    if (preserved?.result.type !== "content") throw new Error("native media result changed type")
+    expect(preserved.result.value).toHaveLength(1)
+    const file = preserved.result.value[0]
+    if (file?.type !== "file") throw new Error("native attachment changed type")
+    expect(file.mime).toBe("image/png")
+    expect(file.uri).toBe(payload)
+    expect(Buffer.compare(Buffer.from(file.uri, "utf8"), Buffer.from(payload, "utf8"))).toBe(0)
     const size = estimate({ messages })
     expect(size).toBeGreaterThanOrEqual(1600)
     expect(size).toBeLessThan(2000)

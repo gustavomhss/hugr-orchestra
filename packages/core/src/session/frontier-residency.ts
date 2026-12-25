@@ -2,15 +2,14 @@ export * as FrontierResidency from "./frontier-residency"
 
 import path from "node:path"
 import { types } from "node:util"
-import { and, desc, eq, gt, gte, isNotNull, isNull, lt, sql } from "drizzle-orm"
+import { and, desc, eq, gt, isNotNull, isNull, sql } from "drizzle-orm"
 import { Cause, Effect } from "effect"
 import type { LLMRequest, ToolResultValue } from "@orchestra/llm"
 import { AgentV2 } from "../agent"
-import { EventV2 } from "../event"
 import { PermissionV2 } from "../permission"
 import { FrontierRead } from "../tool/frontier-read"
 import type { FrontierContract } from "./frontier-contract"
-import { SessionEvent } from "./event"
+import { FrontierCut } from "./frontier-cut"
 import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
 import { SessionContextEpochTable, SessionInputTable, SessionMessageTable, SessionTable } from "./sql"
@@ -177,15 +176,8 @@ type ObservationInput = Parameters<FrontierContract.ResidencyTracker["observe"]>
 export function ownerUnchanged(db: ObservationInput["db"], cut: FrontierContract.Cut): Effect.Effect<boolean> {
   return Effect.gen(function* () {
     if (!ident(cut.sessionID) || !count(cut.inputSeq)) return false
-    const events = EventV2.EventTable
-    for (const type of [SessionEvent.Moved.type, SessionEvent.AgentSwitched.type, SessionEvent.ModelSwitched.type]) {
-      const changed = yield* db.select({ exists: sql<number>`1` }).from(events).where(and(
-        eq(events.aggregate_id, cut.sessionID), gt(events.seq, cut.inputSeq),
-        gte(events.type, type), lt(events.type, type + "/"),
-      )).limit(1).get()
-      if (changed) return false
-    }
-    return true
+    const row = yield* db.get<{ stable: number }>(sql`select (${FrontierCut.ownerStable(cut.sessionID, cut.inputSeq)}) as stable`)
+    return row?.stable === 1
   }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(false)))
 }
 

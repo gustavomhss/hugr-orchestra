@@ -81,10 +81,10 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
             return model ? yield* AtlasHost.originModelBudget(model, ref, SessionCompaction.settings(yield* config.entries()).buffer) : undefined
           }).pipe(Effect.provide(locations.get({ directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) }))),
           origin: {
-            current: (grant) => RivetAtlas.originCurrent(database.db, grant),
+            current: (grant, expected) => RivetAtlas.originCurrent(database.db, grant, expected),
             checkpoint: (grant, message, call) => RivetAtlas.checkpointCurrent(database.db, grant, message, call),
             history: (grant) => RivetAtlas.checkpointHistory(database.db, grant),
-            committed: (grant, files) => RivetAtlas.verifyLandedFiles(database.db, git, root, grant, files),
+            committed: (grant, files, checkpoint) => RivetAtlas.verifyLandedFiles(database.db, git, root, grant, files, checkpoint),
             source: (grant) => Effect.gen(function* () {
               // The landed archive is read only at the current canonical
               // project Git root. The historical producer receipt is checked

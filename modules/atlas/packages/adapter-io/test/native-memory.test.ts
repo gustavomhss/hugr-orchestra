@@ -13,7 +13,7 @@ import type { AtlasBinding, BoundEntry } from "../src/native-memory.js"
 import { createDurableMemory } from "../src/memory-store.js"
 import { jsonlFiles } from "../src/durable-log.js"
 import { atlasDir, legacyLogPath, memberTaskMemoryPath } from "../src/layout.js"
-import { readNativeTaskFold } from "../src/native-task-fold.js"
+import { MAX_NATIVE_TASK_LOG_BYTES, nativeTaskShardPath, parseNativeTaskFold, readNativeTaskFold } from "../src/native-task-fold.js"
 import { createMemoryRead } from "../src/memory-read.js"
 import { createAwarenessStore } from "../src/awareness-store.js"
 import { createDurableOrientation } from "../src/orientation-store.js"
@@ -110,11 +110,19 @@ describe("exact native task receipt shard", () => {
     const exact = () => readNativeTaskFold(base, "backend", "T1", selected.ref)
     const before = exact()
     expect(before).toMatchObject({ ok: true, record: selected.record, fold: { stoppedAt: "s-original", lesson: "l-original" } })
+    expect(nativeTaskShardPath("backend", "T1")).toBe(".atlas/members/backend/memory/task/T1.jsonl")
+    expect(nativeTaskShardPath("backend", "../foreign")).toBeUndefined()
+    const landed = readFileSync(memberTaskMemoryPath(base, "backend", "T1"), "utf8")
+    expect(parseNativeTaskFold(landed, "backend", "T1", selected.ref)).toEqual(before)
     // Both a later distinct checkpoint and a repeated identical native event
     // are legitimate append-only history, not ambiguous origin selection.
     expect(mem.write(taskEntry("T1", "later")).ok).toBe(true)
     expect(mem.write(taskEntry("T1", "original")).ok).toBe(true)
     expect(exact()).toEqual(before)
+    expect(parseNativeTaskFold(readFileSync(memberTaskMemoryPath(base, "backend", "T1"), "utf8"),
+      "backend", "T1", selected.ref)).toEqual(before)
+    expect(parseNativeTaskFold(landed + " ".repeat(MAX_NATIVE_TASK_LOG_BYTES),
+      "backend", "T1", selected.ref)).toMatchObject({ ok: false, refusal: "store-partial" })
     appendFileSync(memberTaskMemoryPath(base, "backend", "T2"), "{interrupted")
     const inaccessible = memberTaskMemoryPath(base, "lucy", "FOREIGN")
     mkdirSync(dirname(inaccessible), { recursive: true })

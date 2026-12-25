@@ -15,7 +15,7 @@ import type { IssueRow, ProjectRow } from "./shared"
 import { AUTHOR, affected, decodeRollup, dispatched, dispatchRollup, insertNote, judge, place, release } from "./queue-shared"
 import type { Context } from "./queue-shared"
 import type { makeRecord } from "./queue-record"
-import { effectiveFetchDestination, effectivePushDestination, markedSettlement, readMarker, rivetGitEnv } from "./queue-rivet"
+import { baseStillCurrent, canonicalBase, effectivePushDestination, markedSettlement, readMarker, rivetGitEnv } from "./queue-rivet"
 import type { makeRed } from "./queue-red"
 
 const decodeAttempt = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Struct({ attempt: Schema.Number, status: Schema.String })))
@@ -249,30 +249,42 @@ export function makeSettle(
       yield* Effect.forEach(stale, (entry) => moved(row, entry.item.issue, entry.sha), { discard: true })
       return yield* dissolve(row, bundle, `${stale.map((entry) => `${row.key}-${entry.item.issue.number}`).join(", ")} moved after assembly.`)
     }
-    const mark = yield* readMarker(ctx, directory, bundle.head_sha, `${row.key}-B${bundle.n}`)
-    if (mark.status === "invalid") return // fail closed; do not publish or bookkeep an unreadable marker
-    const marked = mark.status === "marked"
+    // No remote/commit body or credential-bearing error may be printed.
+    // Keep the open bundle retryable and distinguish unreadable Git objects
+    // from a successfully read but malformed publication trailer.
+    const held = (reason: string) => Effect.logWarning("integration: bundle settlement held", { reason })
+    const label = `${row.key}-B${bundle.n}`
+    let mark = yield* readMarker(ctx, directory, bundle.head_sha, label)
+    if (mark.status === "invalid") return yield* held("bundle-marker-malformed")
+    const restoring = mark.status === "unavailable"
+    const exact = mark.status === "marked" || restoring ? yield* canonicalBase(ctx, directory, repo, contract.base) : undefined
     let tip: string
-    if (marked) {
-      // A stale origin tracking ref, redirected fetch remote, or replacement
-      // commit must never make a private bundle appear already landed.
-      const source = yield* effectiveFetchDestination(ctx, directory, repo)
-      if (!source) return
-      const fetched = yield* git(directory, ["fetch", "--quiet", "--no-tags", "--no-recurse-submodules",
-        "--refmap=", source, `refs/heads/${contract.base}`], rivetGitEnv)
-      if (fetched.code !== 0) return
-      const exact = yield* git(directory, ["rev-parse", "--verify", "--quiet", "FETCH_HEAD^{commit}"], rivetGitEnv)
-      if (exact.code !== 0 || !/^[0-9a-f]{40}(?![\s\S])/.test(exact.out)) return
-      tip = exact.out
+    if (mark.status === "marked" || restoring) {
+      if (!exact) return yield* held("canonical-base-unavailable")
+      tip = exact.tip
+      if (restoring) {
+        // A cold checkout may not contain the candidate. Fetch only the
+        // canonical base and try the same exact immutable SHA again.
+        mark = yield* readMarker(ctx, directory, bundle.head_sha, label)
+        if (mark.status === "unavailable") return yield* held("bundle-marker-unavailable")
+        if (mark.status === "invalid") return yield* held("bundle-marker-malformed")
+      }
     } else {
+      // The ordinary, locally readable, unmarked path retains its existing
+      // noncanonical origin semantics. It is never a private proof.
       yield* git(directory, ["fetch", "--quiet", "--no-tags", "origin", contract.base])
       tip = (yield* git(directory, ["rev-parse", "--verify", "--quiet", `refs/remotes/origin/${contract.base}`])).out
     }
     if (!tip) return
-    // Section 8.5: a host that died after pushing base but before writing the rows finds the bundle already in base,
-    // so it only records the merge: no second push and no rebuilt bundle.
-    const already = tip !== bundle.base_sha && (yield* git(directory, ["merge-base", "--is-ancestor", bundle.head_sha, tip],
-      marked ? rivetGitEnv : undefined)).code === 0
+    const marked = mark.status === "marked"
+    // Section 8.5: an already-landed candidate needs bookkeeping only.
+    // A missing candidate recovered from base is never newly published.
+    const ancestry = tip !== bundle.base_sha ? yield* git(directory,
+      ["merge-base", "--is-ancestor", bundle.head_sha, tip], exact ? rivetGitEnv : undefined) : undefined
+    if (exact && ancestry && ancestry.code !== 0 && ancestry.code !== 1)
+      return yield* held("canonical-ancestry-unavailable")
+    const already = ancestry?.code === 0
+    if (restoring && !already) return yield* held("restored-candidate-not-landed")
     let destination: string | undefined
     if (!already && mark.status === "marked") {
       if (tip !== bundle.base_sha) return yield* dissolve(row, bundle, "A private context bundle must be rebuilt and retested on the new base.")
@@ -288,6 +300,12 @@ export function makeSettle(
         ? { target: bundle.head_sha, on: null }
         : yield* skew(directory, contract, bundle, tip, row)
     if (!landed) return yield* dissolve(row, bundle, `${contract.base} moved to ${tip.slice(0, 10)}; the bundle is rebuilt and retested.`)
+    // A bookkeeping-only recovery still needs its fresh read proof.
+    // New publication has its own terminal authorization plus exact remote
+    // lease above; introducing another awaited Git read there would reopen
+    // the consent window after the final live check.
+    if (already && exact && !(yield* baseStillCurrent(ctx, directory, repo, exact)))
+      return yield* held("canonical-base-proof-changed")
     const pushed = already
       ? { code: 0 }
       : yield* git(directory, [
@@ -323,18 +341,23 @@ export function makeSettle(
       }),
     )
     yield* Effect.forEach(shipped, deps.publish, { discard: true })
-    yield* git(directory, ["push", "--quiet", "origin", "--delete", bundle.branch])
+    const cleanup = restoring ? yield* effectivePushDestination(ctx, directory, repo) : "origin"
+    if (cleanup) yield* git(directory, ["push", "--quiet", cleanup, "--delete", bundle.branch], restoring ? rivetGitEnv : undefined)
+    else yield* held("restored-bundle-cleanup-destination-unavailable")
     // Snapshot refs go only once the merge is on the remote, and only for shipped cards.
     yield* Effect.forEach(
       members,
       (item) =>
         Effect.gen(function* () {
-          const remote = contract.snapshots.remote
-          const refs = (yield* git(directory, ["ls-remote", remote, `refs/orchestra/wip/${row.key}-${item.issue.number}/*`])).out
-            .split("\n")
-            .map((line) => line.split("\t")[1])
-            .filter((name): name is string => Boolean(name))
-          if (refs.length > 0) yield* git(directory, ["push", "--quiet", remote, "--delete", ...refs])
+          const remote = restoring ? contract.snapshots.remote === "origin" && cleanup ? cleanup : undefined : contract.snapshots.remote
+          if (remote) {
+            const refs = (yield* git(directory, ["ls-remote", remote, `refs/orchestra/wip/${row.key}-${item.issue.number}/*`],
+              restoring ? rivetGitEnv : undefined)).out
+              .split("\n")
+              .map((line) => line.split("\t")[1])
+              .filter((name): name is string => Boolean(name))
+            if (refs.length > 0) yield* git(directory, ["push", "--quiet", remote, "--delete", ...refs], restoring ? rivetGitEnv : undefined)
+          }
           yield* describe(row, item.issue.id, contract.base)
         }),
       { discard: true },

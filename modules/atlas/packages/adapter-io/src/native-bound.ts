@@ -10,7 +10,7 @@
 // receipt- and grant-verified origin preparation; it is not a model tool and establishes no authorization itself.
 
 export { createNativeMemory, decideProjectRule, proposeProjectRule } from "./native-memory.js"
-export { readNativeTaskFold } from "./native-task-fold.js"
+export { MAX_NATIVE_TASK_LOG_BYTES, nativeTaskShardPath, parseNativeTaskFold, readNativeTaskFold } from "./native-task-fold.js"
 export type {
   AtlasBinding,
   BoundEntry,

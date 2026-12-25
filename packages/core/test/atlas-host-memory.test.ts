@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
+import { appendFileSync } from "node:fs"
 import { appendFile, chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { createNativeMemory } from "@orchestra/atlas-boundary/native-memory"
+import { createNativeMemory, nativeTaskShardPath, readNativeTaskFold } from "@orchestra/atlas-boundary/native-memory"
 import { appendAttempt } from "@orchestra/atlas-boundary/record-log"
 import { exportContext } from "@orchestra/atlas-boundary/context"
 import { compareWorkspaceImpact, inspectCapturedMemoryRecord, readDigest } from "@orchestra/atlas-boundary/surface"
@@ -49,6 +50,10 @@ async function setup(root: string) {
   const histories = new Map<string, SessionMessage.Message[]>()
   const claims = new Map<string, Set<number>>()
   let authorized = true, denied = false, checkpointProven = true, committed = true
+  let marked: RivetAtlas.OriginBinding = { head: "a".repeat(40), label: "AT2-B1" }
+  let driftAfterProof = false
+  let boundChecks = 0
+  let onBoundCurrent: ((count: number) => void) | undefined
   let priorModel = { providerID: "fixture", id: "fixture" }
   const agent = { ...AgentV2.Info.empty(AgentV2.ID.make(member)), native: true,
     permissions: [{ action: "context_recall", resource: "*", effect: "allow" as const }] }
@@ -107,8 +112,11 @@ async function setup(root: string) {
   // Explicit injected trusted host proof only in this isolated memory fixture.
   // Native Board/runtime authority is separately exercised by the product fixture.
   const services = { agents: { get: () => Effect.succeed(agent) }, origin: {
-    current: (grant: RivetAtlas.Grant) => Effect.sync(() => authorized &&
-      claims.get(grant.sessionId)?.size === 1 && claims.get(grant.sessionId)?.has(grant.attempt) === true),
+    current: (grant: RivetAtlas.Grant, expected?: RivetAtlas.OriginBinding) => Effect.sync(() => {
+      if (expected) onBoundCurrent?.(++boundChecks)
+      return authorized && (!expected || expected.head === marked.head && expected.label === marked.label) &&
+        claims.get(grant.sessionId)?.size === 1 && claims.get(grant.sessionId)?.has(grant.attempt) === true
+    }),
     checkpoint: (grant: RivetAtlas.Grant, message: string, call: string) => Effect.sync(() => checkpointProven &&
       (histories.get(grant.sessionId) ?? []).some((value) => value.id === message && value.type === "assistant" &&
         value.content.some((part) => part.type === "tool" && part.id === call && part.name === "atlas_memory_emit"))),
@@ -117,8 +125,13 @@ async function setup(root: string) {
       return { headers: messages.map((message) => ({ id: String(message.id), type: message.type })),
         checkpoints: messages.filter((message): message is SessionMessage.Assistant => message.type === "assistant") }
     }),
-    committed: (grant: RivetAtlas.Grant, files: readonly RivetAtlas.FileProof[]) => Effect.sync(() =>
-      committed && RivetAtlas.validFiles(grant, files)),
+    committed: (grant: RivetAtlas.Grant, files: readonly RivetAtlas.FileProof[], witness: RivetAtlas.CheckpointWitness) => Effect.sync(() => {
+      const current = readNativeTaskFold(root, grant.member, grant.taskId, witness.ref)
+      if (!committed || !RivetAtlas.validFiles(grant, files) || !current.ok || readDigest(current.record) !== readDigest(witness.record)) return
+      const proved = marked
+      if (driftAfterProof) { driftAfterProof = false; marked = { ...marked, head: "b".repeat(40) } }
+      return proved
+    }),
     source: () => Effect.succeed({ root, agent }),
   }, sessions: {
     get: (id: Session.ID) => Effect.succeed(Schema.decodeUnknownSync(Session.Info)({
@@ -130,7 +143,8 @@ async function setup(root: string) {
   } }
   return { root, memory, histories, add, attempt, archive, select, services,
     authorize: (value: boolean) => { authorized = value }, deny: (value: boolean) => { denied = value },
-    proveCheckpoint: (value: boolean) => { checkpointProven = value }, proveCommitted: (value: boolean) => { committed = value },
+    proveCheckpoint: (value: boolean) => { checkpointProven = value }, proveCommitted: (value: boolean) => { committed = value }, driftAfterProof: () => { driftAfterProof = true },
+    onBoundCurrent: (hook: (count: number) => void) => { boundChecks = 0; onBoundCurrent = hook },
     model: (providerID: string, id: string) => { priorModel = { providerID, id } },
     releaseClaim: (session: string, n: number) => { claims.get(session)?.delete(n) },
     binding: { root, projectId, revision: "fixture-revision" } }
@@ -157,6 +171,39 @@ test.skipIf(process.platform === "win32")("two attempts preserve distinct checkp
   const current = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, mode: "current-memory" }))
   expect(current.state === "ready" && current.prompt).toContain("lesson later")
   expect(current.state === "ready" && current.origin.attempt).toBeNull()
+}))
+
+test.skipIf(process.platform === "win32")("a different valid-looking landed head after selected proof blocks preparation", () => fixture(async (f) => {
+  const one = f.add(1, "first")
+  f.select(1, one.sessionID)
+  f.driftAfterProof()
+  const request = () => Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
+  expect(await request()).toMatchObject({ state: "blocked", reason: "origin-authority-changed" })
+  // The new head may have the same content; a fresh proof can select it.
+  expect(await request()).toMatchObject({ state: "ready" })
+}))
+
+test.skipIf(process.platform === "win32")("final bound authority callback cannot replace the selected retained shard after verification", () => fixture(async (f) => {
+  const one = f.add(1, "first")
+  f.select(1, one.sessionID)
+  const request = () => Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
+  let appended = false
+  f.onBoundCurrent((count) => {
+    if (count !== 5) return
+    appended = true
+    expect(f.memory.write(entry("valid later append")).ok).toBe(true)
+  })
+  const prepared = await request()
+  expect(appended).toBe(true)
+  expect(prepared.state).toBe("ready")
+  let corrupted = false
+  f.onBoundCurrent((count) => {
+    if (count !== 5) return
+    corrupted = true
+    appendFileSync(path.join(f.root, nativeTaskShardPath(member, taskId)!), "{torn checkpoint\n")
+  })
+  expect(await request()).toMatchObject({ state: "blocked", reason: "origin-authority-changed" })
+  expect(corrupted).toBe(true)
 }))
 
 test.skipIf(process.platform === "win32")("origin mode blocks absent and ambiguous links without switching memory modes", () => fixture(async (f) => {
@@ -217,7 +264,7 @@ test.skipIf(process.platform === "win32")("origin model witness comes from the e
   expect(await Effect.runPromise(first.revalidate)).toBe(false)
   const second = await request()
   if (second.state !== "ready") throw new Error("fixture origin unexpectedly blocked")
-  expect(second.originModel?.variant).toBe("different-variant")
+  expect(second.originModel?.variant).toBe(Model.VariantID.make("different-variant"))
   expect(second.prompt).toBe(first.prompt)
   expect(second.memoryManifestId).toBe(first.memoryManifestId)
   const material = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(first.prompt.slice(first.prompt.indexOf("\n") + 1))
@@ -323,7 +370,7 @@ test.skipIf(process.platform === "win32")("captured native memory links the sele
   f.select(1, one.sessionID)
   const selected = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, eventId: one.ref.eventId }))
   if (selected.state !== "ready") throw new Error("native checkpoint preparation failed")
-  expect(selected.originModel?.variant).toBe("historical-variant")
+  expect(selected.originModel?.variant).toBe(Model.VariantID.make("historical-variant"))
   const later = f.add(3, "later", ref)
   const current = await Effect.runPromise(prepareMemory(f.services, f.binding, { ...checkpointInput, mode: "current-memory" }))
   if (current.state !== "ready") throw new Error("native current memory preparation failed")

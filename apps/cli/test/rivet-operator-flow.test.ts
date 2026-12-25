@@ -5,7 +5,7 @@ import os from "node:os"
 import { fileURLToPath } from "node:url"
 
 const fixture = fileURLToPath(new URL("./fixture/rivet-operator-flow.ts", import.meta.url))
-type Receipt = { phase: string; grant: Record<string, unknown>; database: string; attempts: number; blocked: string; providerTurns: number }
+type Receipt = { phase: string; grant: Record<string, unknown>; database: string; attempts: number; blocked: string; providerTurns: number; atlasRoot: string; atlasActor: string; policySHA256: string }
 
 test.skipIf(process.platform !== "linux")("real Board assignment, scanner snapshot and persistent launch-scope Rivet consent via public HTTP", async () => {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "rivet-operator-")))
@@ -40,6 +40,10 @@ test.skipIf(process.platform !== "linux")("real Board assignment, scanner snapsh
     expect([assigned, granted, withdrawn].map((r) => r.grant)).toEqual([assigned.grant, assigned.grant, assigned.grant])
     expect([assigned, granted, withdrawn].map((r) => r.database)).toEqual(Array(3).fill(env.ORCHESTRA_DB))
     expect([assigned, granted, withdrawn].map((r) => r.attempts)).toEqual([1, 1, 1])
+    expect([assigned, granted, withdrawn].map((r) => r.atlasRoot)).toEqual(Array(3).fill(path.join(root, "repo")))
+    expect([assigned, granted, withdrawn].map((r) => r.atlasActor)).toEqual(Array(3).fill("fixture@example.invalid"))
+    expect(assigned.policySHA256).toMatch(/^[0-9a-f]{64}$/)
+    expect([assigned, granted, withdrawn].map((r) => r.policySHA256)).toEqual(Array(3).fill(assigned.policySHA256))
     expect([assigned, granted, withdrawn].map((r) => r.blocked)).toEqual([
       "origin-grant-unavailable", "origin-authority-unavailable", "origin-grant-unavailable",
     ])

@@ -4,7 +4,7 @@ import { Effect, Layer, Logger } from "effect"
 import fs from "fs/promises"
 import os from "os"
 import path from "path"
-import { fileLogger } from "../../src/observability/logging"
+import { fileLogger, Logging } from "../../src/observability/logging"
 import { resource } from "../../src/observability/otlp"
 
 const otelResourceAttributes = process.env.OTEL_RESOURCE_ATTRIBUTES
@@ -124,4 +124,39 @@ test("file logger creates an owner-only log and rotates one past the cap", async
   expect((await fs.stat(file)).size).toBe(0)
   expect((await fs.stat(file + ".1")).size).toBe(10 * 1024 * 1024 + 1)
   if (process.platform !== "win32") expect((await fs.stat(file)).mode & 0o777).toBe(0o600)
+})
+
+test("Rivet diagnostics reach configured local file only, without inherited metadata or remote fallback", async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "orchestra-local-only-log-"))
+  try {
+    const file = path.join(dir, "orchestra.log")
+    const remote: unknown[] = []
+    const external = Logger.make((entry) => { remote.push(entry.message) })
+    const marker = "rivet: explicit context export skipped"
+    await Effect.runPromise(Effect.gen(function* () {
+      yield* Logging.localWarning("archive-limit")
+      expect(remote).toEqual([])
+      // Ordinary logging keeps the existing fan-out and context.
+      yield* Effect.logWarning("ordinary host message")
+    }).pipe(
+      Effect.withLogSpan("PRIVATE_SPAN"),
+      Effect.annotateLogs({ private: "SECRET_ANNOTATION" }),
+      Effect.provide(Logger.layer([...Logging.loggers(file), external], { mergeWithExisting: false }).pipe(
+        Layer.provide(NodeFileSystem.layer), Layer.orDie)),
+      Effect.scoped,
+    ))
+    expect(remote).toHaveLength(1)
+    expect(JSON.stringify(remote[0])).toContain("ordinary host message")
+    const lines = (await fs.readFile(file, "utf8")).trim().split("\n")
+    const local = lines.filter((line) => line.includes(marker))
+    expect(local).toHaveLength(1)
+    expect(local[0]).toContain("reason=archive-limit")
+    expect(local[0]).not.toMatch(/SECRET_ANNOTATION|PRIVATE_SPAN/)
+    const ordinary = lines.find((line) => line.includes("ordinary host message"))
+    expect(ordinary).toContain("SECRET_ANNOTATION")
+    expect(ordinary).toContain("PRIVATE_SPAN")
+    await Effect.runPromise(Logging.localWarning("archive-invalid").pipe(
+      Effect.provide(Logger.layer([external], { mergeWithExisting: false }))))
+    expect(remote).toHaveLength(1)
+  } finally { await fs.rm(dir, { recursive: true, force: true }) }
 })

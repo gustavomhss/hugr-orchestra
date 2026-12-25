@@ -11,11 +11,12 @@ import { useModels } from "@/context/models"
 import { useSync } from "@/context/sync"
 import { agentKey } from "@/context/agent-identity"
 import { Btn } from "../kit/controls"
-import { Icon, useAtlasWords } from "../kit/chips"
+import { Icon } from "../kit/chips"
 import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
 import { AtlasHostActionSummary } from "./host-action-summary"
+import { AtlasHostFailure } from "./host-preparation-failure"
 import { AtlasIdentityValue } from "./exploration-identity"
 import { RecordedContentNote } from "./knowledge-primitives"
 import { elementVerticalScale } from "./workspace-panel-focus"
@@ -43,7 +44,6 @@ export function AtlasHostPreparation(props: {
   const memberFieldId = createUniqueId()
   const discardNoteId = createUniqueId()
   const language = useLanguage()
-  const words = useAtlasWords()
   const models = useModels()
   const sync = useSync()
   const memberLabel = (id: string | null) => sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? id ?? ""
@@ -372,67 +372,6 @@ export function AtlasHostPreparation(props: {
     }
   }
 
-  function Failure() {
-    const reason = () => state.reason || state.draft?.receipt?.reason
-    const translated = (value: string) => {
-      if (value === "origin-payload-over-budget") return language.t("orchestra.atlas.host.originBudgetRefused")
-      if (value === "origin-model-capacity-unavailable" || value === "origin-model-variant-requires-selection")
-        return language.t("orchestra.atlas.host.originModelUnavailable")
-      if (value === "origin-model-intent-unavailable" || value === "origin-model-intent-mismatch" || value === "origin-model-evidence-changed")
-        return language.t("orchestra.atlas.host.originModelIntentChanged")
-      if (value === "origin-destination-changed") return language.t("orchestra.atlas.host.originDestinationChanged")
-      return words.refusal(value)
-    }
-    const budgetDetail = () => {
-      if (reason() !== "origin-payload-over-budget") return
-      const needed = /^prompt-bytes:([0-9]+)$/.exec(state.details[0] ?? "")
-      const maximum = /^max-prompt-bytes:([0-9]+)$/.exec(state.details[1] ?? "")
-      if (needed && maximum) return language.t("orchestra.atlas.host.originBudgetDetail", { needed: needed[1]!, maximum: maximum[1]! })
-    }
-    return (
-      <Show when={state.error || state.draft?.receipt?.state === "blocked"}>
-        <div class="ath-error" role="alert">
-          <p>
-            {state.draft?.rejection
-              ? language.t("orchestra.atlas.host.requestRefused")
-              : state.error || language.t("orchestra.atlas.host.blockedReceipt")}
-          </p>
-          <Show when={reason()}>
-            {(value) => (
-              <div class="ath-error-reason">
-                <strong>{language.t("orchestra.atlas.host.reason")}</strong>
-                <Show when={translated(value()) !== value()}>
-                  <p>{translated(value())}</p>
-                </Show>
-                <code>{value()}</code>
-                <Show when={translated(value()) === value()}>
-                  <p class="ath-reason-translation">{language.t("orchestra.atlas.host.untranslatedReason")}</p>
-                </Show>
-              </div>
-            )}
-          </Show>
-          <Show when={budgetDetail() ?? state.details[0]}>
-            <p class="ath-error-detail">{budgetDetail() ?? state.details[0]}</p>
-          </Show>
-          <Show when={state.draft?.rejection}>
-            <p class="ath-recovery-note">
-              {language.t(ownership() ? "orchestra.atlas.host.retryReviewFiles" : "orchestra.atlas.host.retryReview")}
-            </p>
-          </Show>
-          <Show when={state.draft?.receipt?.state === "blocked"}>
-            <p class="ath-recovery-note">{language.t("orchestra.atlas.host.blockedRecovery")}</p>
-          </Show>
-          <Show when={state.details.length > 1 && !budgetDetail()}>
-            <details>
-              <summary>{language.t("orchestra.atlas.host.reasonDetails")}</summary>
-              <For each={state.details.slice(1)}>{(detail) => <p>{detail}</p>}</For>
-            </details>
-          </Show>
-        </div>
-      </Show>
-    )
-  }
-
   return (
     <section
       class="ath-preparation"
@@ -609,7 +548,7 @@ export function AtlasHostPreparation(props: {
         </div>
       </Show>
       <Show when={!state.errorAtAction && !state.draft}>
-        <Failure />
+        <AtlasHostFailure error={state.error} reason={state.reason} details={state.details} draft={state.draft} ownership={ownership()} />
       </Show>
       <Show
         when={state.draft}
@@ -789,7 +728,7 @@ export function AtlasHostPreparation(props: {
                     }}
                   />
                   <Show when={state.errorAtAction || draft().receipt?.state === "blocked"}>
-                    <Failure />
+                    <AtlasHostFailure error={state.error} reason={state.reason} details={state.details} draft={state.draft} ownership={ownership()} />
                   </Show>
                   <Show when={state.uncertain && !state.executing && !state.error}>
                     <div class="ath-notice" role="status">
