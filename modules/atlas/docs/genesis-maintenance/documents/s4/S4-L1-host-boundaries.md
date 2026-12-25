@@ -112,7 +112,7 @@ O origin proof verifica ainda o marcador opaco e a mesma identidade do bundle Bo
 
 ### Atribuição direta fora do watch histórico
 
-- `apps/cli/test/fixture/rivet-atlas-native-behavior.ts`: `100644:3e00f6d8b679e65d5eb757f9c0d5052d160f9aa4`
+- `apps/cli/test/fixture/rivet-atlas-native-behavior.ts`: `100644:72163eb78b501855cf789d73f94147a381559269`
 - `apps/cli/test/rivet-atlas-native-behavior.test.ts`: `100644:7e8deb643c4725df765b422148354c18e1e56479`
 - `docs/guides/atlas.md`: `100644:117919f43b19c887d3dcef6b071e76585c8995aa`
 - `docs/guides/context.md`: `100644:785181fc1c31090d82918873b216fefbf3b0d304`
@@ -124,6 +124,8 @@ O origin proof verifica ainda o marcador opaco e a mesma identidade do bundle Bo
 - `modules/atlas/packages/adapter-io/test/context-log.test.ts`: `100644:e7d07a4edf5897f375c888695b9c630a26d69431`
 - `modules/atlas/packages/adapter-io/test/respawn-brief.test.ts`: `100644:fef250d831edfebfb98add335fc722058a28e41a`
 - `modules/continuity/src/v2/atlas-export.ts`: `100644:a6dbd63145b3246ae0a26b9a71777c8b80eb12a6`
-- `modules/continuity/test/rivet-atlas-export.test.ts`: `100644:98ae8742dda08ff38f787be4061d88cf699e9823`
+- `modules/continuity/test/rivet-atlas-export.test.ts`: `100644:655ae82c181f6d1b6c050301fe1952912aea6010`
 - `packages/core/src/atlas-host-memory.ts`: `100644:07df007d1b1f65d9e2e9caff5da8fa74c138674e`
 - `packages/core/test/atlas-host-memory.test.ts`: `100644:d68b69eab9cc92ca31371d3694c5bc69b7308e8a`
+
+R1 preserva os fatos da qualificação R0 e corrige diagnóstico tipado, isolamento explícito e prova estrita do wire, mantendo a preparação/limpeza do record no owner de queue-record. As falhas R0 permanecem registradas; a evidência de execução da revisão atual é separada.
