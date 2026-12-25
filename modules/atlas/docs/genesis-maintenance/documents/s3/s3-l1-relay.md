@@ -158,3 +158,7 @@ Rivet unifica a identidade de continuidade e contexto de decisão, sem alterar o
 ## Rivet–Atlas: handoff privado delimitado
 
 O handoff privado não é novo hook Relay nem fase de workflow. Histórico protegido de WorkflowBound é excluído deste perfil; nenhum turno normal chama Atlas, e os gates governados do Relay permanecem separados. [docs/specs/rivet/atlas-handoff.md]
+
+## Delta de robustez do Rivet
+
+O record e os gates existentes de Relay/Board continuam separados de uma futura origem Atlas: um gate verde não concede o handoff; a prova privada e a permissão atual são verificadas nas fronteiras. A falta de objeto do candidato local pode ser reconciliada somente pela prova do base canônico com ancestralidade/marca exatas; nenhum marcador inválido ou candidato desconhecido ganha nova publicação.
