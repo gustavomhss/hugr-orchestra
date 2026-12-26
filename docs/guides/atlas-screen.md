@@ -10,7 +10,7 @@ On **Overview**, search by area or file path, or open a group around the project
 
 Inside a group, the left column shows who uses it; the right shows its dependencies. If the group spans several folders, choose a folder in the side panel to see relationships inside the group, or search across the group's files. Select a file to focus its direct relationships or open its details in Explore. Use the path above the map to return to a folder, group or project.
 
-Select a connection to see its source and destination pairs. **Center on map** moves the selected neighbor to the center. Close the connection to return to the previous list. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
+Select a connection to see its source and destination pairs. Open either file in **Explore**, then use **Back** to return to the same connection. **Center on map** moves the selected neighbor to the center. Close the connection to return to the previous list. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
 
 The main navigation contains **Overview**, **Explore**, **Facts**, **Memory** and **Responsibilities**. In **Explore**, switch between **Code map**, **Knowledge**, **Screens**, **Flows**, **Changes** and **Proposals**. Open **Tools** for **Review**, **Queries**, **Activity** and **Operations**.
 

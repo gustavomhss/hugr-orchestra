@@ -11,6 +11,33 @@ test.beforeEach(async ({}, info) => {
   expect(info.config.metadata.bundle).toBe("production")
 })
 
+test("Atlas board returns from Explore to the selected incoming connection @production-channel", async ({ page }, info) => {
+  const variant = { width: 1440, height: 960, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  await h.go("overview")
+  const board = h.surface("project-board")
+  const search = board.getByRole("searchbox", { name: "Buscar área ou arquivo" })
+  await expect(search).toBeEditable()
+  await captureAssistive(page, info, "synthetic-board-project")
+  await search.fill("atlas-route.ts")
+  await board.getByRole("button").filter({ hasText: SYNTHETIC.anchor }).click()
+  const consumer = board.getByRole("button", { name: /^atlas\.tsx\b/ })
+  await expect(consumer).toHaveAttribute("aria-pressed", "false")
+  await consumer.click()
+  await expect(consumer).toHaveAttribute("aria-pressed", "true")
+  const connection = board.getByText("atlas.tsx depende de atlas-route.ts.", { exact: true })
+  await expect(connection).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-connection")
+  await board.getByRole("button", { name: /^Origem/ }).filter({ hasText: SYNTHETIC.component }).click()
+  await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.component)
+  await page.goBack()
+  await expect(connection).toBeVisible()
+  await expect(consumer).toHaveAttribute("aria-pressed", "true")
+  h.healthy([])
+})
+
 for (const variant of [
   { width: 1440, height: 900, theme: "light" as const },
   { width: 390, height: 900, theme: "dark" as const },

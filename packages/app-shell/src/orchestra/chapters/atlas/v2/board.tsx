@@ -22,18 +22,21 @@ export function AtlasBoard(props: {
     limit: 12,
     incoming: 0,
     outgoing: 0,
-    key: "",
-    side: "incoming" as "incoming" | "outgoing",
     pairLimit: 12,
   })
   const file = () => (board().membership.has(atlas.route().query.boardFile) ? atlas.route().query.boardFile : undefined)
   const group = () => board().groups.get(file() ? board().detail.get(file()!)! : atlas.route().query.boardGroup)
   const parts = createMemo(() => (ui.search.trim() ? undefined : board().parts.get(group()?.id ?? "")))
   const links = createMemo(() => (group() ? board().around(file() ?? group()!.id, !!file()) : undefined))
-  const selection = createMemo(() => links()?.[ui.side].get(ui.key))
+  const sideOfSelection = () => (atlas.route().query.boardSide === "outgoing" ? "outgoing" : "incoming")
+  const neighbor = () => atlas.route().query.boardLink
+  const selection = createMemo(() => links()?.[sideOfSelection()].get(neighbor()))
+  function inspect(key?: string, side?: "incoming" | "outgoing") {
+    atlas.setQuery({ boardLink: key, boardSide: side }, true)
+  }
   createEffect(() => {
     links()
-    set({ search: "", limit: 12, incoming: 0, outgoing: 0, key: "", pairLimit: 12 })
+    set({ search: "", limit: 12, incoming: 0, outgoing: 0, pairLimit: 12 })
   })
   function connect(graph: HTMLDivElement) {
     const svg = graph.querySelector("svg.ab-wires")!
@@ -64,8 +67,7 @@ export function AtlasBoard(props: {
       ui.outgoing
       ui.page
       board()
-      ui.key
-      ui.side
+      selection()
       const frame = requestAnimationFrame(() => {
         observer.disconnect()
         observer.observe(graph)
@@ -82,7 +84,7 @@ export function AtlasBoard(props: {
       : (board().groups.get(key)?.name ?? props.workspace.nodes.get(key)?.title ?? key)
   const focus = (groupId?: string, fileId?: string) => {
     set({ search: "", limit: 12 })
-    atlas.setQuery({ boardGroup: groupId, boardFile: fileId })
+    atlas.setQuery({ boardGroup: groupId, boardFile: fileId, boardLink: undefined, boardSide: undefined })
   }
   const count = (n: number) => language.plural("orchestra.atlas.v2.files", n, { n })
   const page = createMemo(() => board().ordered.slice(ui.page, ui.page + 8))
@@ -131,10 +133,18 @@ export function AtlasBoard(props: {
     const side = incoming ? "incoming" : "outgoing"
     const offset = () => ui[side]
     const pageSize = 4
-    const move = (delta: number) => set({ [side]: offset() + delta, key: "" })
+    const move = (delta: number) => {
+      set(side, offset() + delta)
+      if (selection() && sideOfSelection() === side) inspect()
+    }
     const rows = createMemo(() =>
       [...(links()?.[incoming ? "incoming" : "outgoing"] ?? [])].sort((a, b) => b[1].length - a[1].length),
     )
+    createEffect(() => {
+      if (!selection() || sideOfSelection() !== side) return
+      const index = rows().findIndex(([key]) => key === neighbor())
+      if (index >= 0) set(side, Math.floor(index / pageSize) * pageSize)
+    })
     return (
       <div class="ab-column">
         <strong class="ab-label">
@@ -154,11 +164,12 @@ export function AtlasBoard(props: {
               class="ab-link"
               data-side={side}
               type="button"
-              aria-pressed={ui.key === key && ui.side === side}
+              aria-pressed={neighbor() === key && sideOfSelection() === side}
               title={file() ? key : name(key)}
               onClick={(event) => {
                 const inspector = event.currentTarget.closest(".ab-board")?.querySelector(".ab-inspector")
-                set({ key: ui.key === key && ui.side === side ? "" : key, side, pairLimit: 12 })
+                if (neighbor() === key && sideOfSelection() === side) inspect()
+                else inspect(key, side)
                 inspector?.scrollIntoView({ block: "nearest" })
               }}
             >
@@ -343,7 +354,7 @@ export function AtlasBoard(props: {
                           class="ab-footer"
                           onClick={(event) => {
                             const layout = event.currentTarget.closest(".ab-layout")
-                            set("key", "")
+                            if (selection()) inspect()
                             layout?.querySelector("input")?.focus()
                           }}
                         >
@@ -373,6 +384,7 @@ export function AtlasBoard(props: {
                   createEffect(() => {
                     selection()
                     links()
+                    set("pairLimit", 12)
                     el.scrollTop = 0
                   })
                 }
@@ -385,24 +397,24 @@ export function AtlasBoard(props: {
                         <button
                           type="button"
                           aria-label={language.t("orchestra.atlas.v2.inspector.close")}
-                          onClick={() => set("key", "")}
+                          onClick={() => inspect()}
                         >
                           <Icon name="close" />
                         </button>
                       </div>
                       <strong class="ab-title" aria-live="polite">
-                        {name(ui.key)}
+                        {name(neighbor())}
                       </strong>
                       <p>
                         {language.t("orchestra.atlas.v2.board.direction", {
-                          source: ui.side === "incoming" ? name(ui.key) : name(file() ?? g().id),
-                          target: ui.side === "incoming" ? name(file() ?? g().id) : name(ui.key),
+                          source: sideOfSelection() === "incoming" ? name(neighbor()) : name(file() ?? g().id),
+                          target: sideOfSelection() === "incoming" ? name(file() ?? g().id) : name(neighbor()),
                         })}
                       </p>
                       <button
                         class="ab-primary"
                         type="button"
-                        onClick={() => (file() ? focus(board().detail.get(ui.key), ui.key) : focus(ui.key))}
+                        onClick={() => (file() ? focus(board().detail.get(neighbor()), neighbor()) : focus(neighbor()))}
                       >
                         {language.t("orchestra.atlas.v2.board.focus")}
                         <Icon name="arrow" />
