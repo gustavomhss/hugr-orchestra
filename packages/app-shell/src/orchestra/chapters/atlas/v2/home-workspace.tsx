@@ -131,7 +131,7 @@ export function AtlasHomeWorkspace(props: {
           onClick={() => atlas.go(investigationHref(props.route, "review"))}
         >
           <Icon name="inbox" />
-          <strong>{language.t("orchestra.atlas.home.reviewCount", { count: props.model.curationCount() })}</strong>
+          <strong>{language.plural("orchestra.atlas.home.reviewCount", props.model.curationCount(), { count: props.model.curationCount() })}</strong>
           <Icon name="arrow" />
         </button>
         <button
@@ -140,7 +140,7 @@ export function AtlasHomeWorkspace(props: {
           onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "drifted" }))}
         >
           <Icon name="drift" />
-          <strong>{language.t("orchestra.atlas.home.driftedCount", { count: props.model.stats().drifted })}</strong>
+          <strong>{language.plural("orchestra.atlas.home.driftedCount", props.model.stats().drifted, { count: props.model.stats().drifted })}</strong>
           <Icon name="arrow" />
         </button>
         <button
@@ -150,7 +150,7 @@ export function AtlasHomeWorkspace(props: {
         >
           <Icon name="fact" />
           <strong>
-            {language.t("orchestra.atlas.home.candidatesCount", { count: props.model.stats().candidates })}
+            {language.plural("orchestra.atlas.home.candidatesCount", props.model.stats().candidates, { count: props.model.stats().candidates })}
           </strong>
           <Icon name="arrow" />
         </button>

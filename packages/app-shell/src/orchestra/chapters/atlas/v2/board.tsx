@@ -243,6 +243,7 @@ export function AtlasBoard(props: {
               {(g) => (
                 <button type="button" onClick={() => focus(g().id)}>
                   <Icon name="chev" />
+                  <Show when={g().area}><Icon name="stack" /></Show>
                   {name(g().id)}
                 </button>
               )}
@@ -369,7 +370,7 @@ export function AtlasBoard(props: {
                   >
                     {(id) => (
                       <>
-                        <small title={id()}>{board().groups.get(g().id)?.area ? name(g().area!) : name(g().id)}</small>
+                        <small title={id()}>{name(g().area ?? g().id)}</small>
                         <span>{props.workspace.nodes.get(id())?.purpose?.text}</span>
                         <button type="button" onClick={() => props.onSelect(id())}>
                           {language.t("orchestra.atlas.v2.inspector")}

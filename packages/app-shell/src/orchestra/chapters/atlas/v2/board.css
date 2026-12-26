@@ -216,7 +216,7 @@
   font-size: var(--atv-meta);
 }
 .ab-board .ab-footer .wf-ic,
-.ab-head button + button .wf-ic,
+.ab-head button + button .wf-ic:first-child,
 .ab-pair .wf-ic:last-child {
   color: inherit;
   transform: rotate(-90deg);
