@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js"
+import { createEffect, createMemo, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
@@ -16,10 +16,61 @@ export function AtlasBoard(props: {
   const atlas = useAtlas()
   const language = useLanguage()
   const board = createMemo(() => projectBoard(props.workspace.catalog, props.model.R.territories))
-  const [ui, set] = createStore({ search: "", limit: 12 })
+  const [ui, set] = createStore({
+    search: "",
+    limit: 12,
+    incoming: 0,
+    outgoing: 0,
+    key: "",
+    side: "incoming" as "incoming" | "outgoing",
+    pairLimit: 12,
+  })
   const file = () => (board().membership.has(atlas.route().query.boardFile) ? atlas.route().query.boardFile : undefined)
   const group = () => board().groups.get(file() ? board().membership.get(file()!)! : atlas.route().query.boardGroup)
   const links = createMemo(() => (group() ? board().around(file() ?? group()!.id, !!file()) : undefined))
+  const selection = createMemo(() => links()?.[ui.side].get(ui.key))
+  createEffect(() => {
+    links()
+    set({ search: "", limit: 12, incoming: 0, outgoing: 0, key: "", pairLimit: 12 })
+  })
+  function connect(graph: HTMLDivElement) {
+    const svg = graph.querySelector("svg.ab-wires")!
+    const draw = () => {
+      const center = graph.querySelector(".ab-center")?.getBoundingClientRect()
+      const bounds = graph.getBoundingClientRect()
+      if (!center || !bounds.width) return
+      const lines = Array.from(graph.querySelectorAll(".ab-link"), (button) => {
+        const box = button.getBoundingClientRect()
+        const left = box.left < center.left
+        const x = (left ? box.right : box.left) - bounds.left
+        const y = box.top + box.height / 2 - bounds.top
+        const end = (left ? center.left : center.right) - bounds.left
+        const mid = (x + end) / 2
+        const cy = center.top + center.height / 2 - bounds.top
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "path")
+        line.setAttribute("d", `M${x} ${y} C${mid} ${y},${mid} ${cy},${end} ${cy}`)
+        line.setAttribute("data-selected", button.getAttribute("aria-pressed") ?? "false")
+        return line
+      })
+      svg.replaceChildren(...lines)
+    }
+    const observer = new ResizeObserver(draw)
+    createEffect(() => {
+      links()
+      ui.incoming
+      ui.outgoing
+      ui.key
+      ui.side
+      const frame = requestAnimationFrame(() => {
+        observer.disconnect()
+        observer.observe(graph)
+        graph.querySelectorAll(".ab-link,.ab-center,.ab-column").forEach((el) => observer.observe(el))
+        draw()
+      })
+      onCleanup(() => cancelAnimationFrame(frame))
+    })
+    onCleanup(() => observer.disconnect())
+  }
   const name = (key: string) =>
     board().groups.get(key)?.name === "."
       ? props.model.R.project
@@ -37,6 +88,10 @@ export function AtlasBoard(props: {
     )
   })
   function column(incoming: boolean) {
+    const side = incoming ? "incoming" : "outgoing"
+    const offset = () => ui[side]
+    const pageSize = 4
+    const move = (delta: number) => set({ [side]: offset() + delta, key: "" })
     const rows = createMemo(() =>
       [...(links()?.[incoming ? "incoming" : "outgoing"] ?? [])].sort((a, b) => b[1].length - a[1].length),
     )
@@ -46,48 +101,51 @@ export function AtlasBoard(props: {
           {language.t(incoming ? "orchestra.atlas.v2.consumers" : "orchestra.atlas.v2.dependencies")} · {rows().length}
         </strong>
         <For
-          each={rows()}
+          each={rows().slice(offset(), offset() + pageSize)}
           fallback={
             <small>
               {language.t(incoming ? "orchestra.atlas.v2.noConsumers" : "orchestra.atlas.v2.noDependencies")}
             </small>
           }
         >
-          {([key, pairs]) => {
-            const [view, setView] = createStore({ open: false, limit: 12 })
-            return (
-              <details onToggle={(event) => setView("open", event.currentTarget.open)}>
-                <summary>
-                  {name(key)} · {pairs.length}
-                </summary>
-                <button type="button" onClick={() => (file() ? focus(board().membership.get(key), key) : focus(key))}>
-                  {language.t("orchestra.atlas.v2.inspect", { name: name(key) })}
-                  <Icon name="arrow" />
-                </button>
-                <Show when={view.open && !file()}>
-                  <div class="ab-pairs">
-                    <For each={pairs.slice(0, view.limit)}>
-                      {(pair) => (
-                        <button type="button" onClick={() => props.onSelect(incoming ? pair.from : pair.to)}>
-                          <code dir="ltr">
-                            {pair.from} → {pair.to}
-                          </code>
-                        </button>
-                      )}
-                    </For>
-                    <Show when={pairs.length > view.limit}>
-                      <button type="button" onClick={() => setView("limit", (n) => n + 24)}>
-                        {language.plural("orchestra.atlas.v2.map.below", pairs.length - view.limit, {
-                          n: pairs.length - view.limit,
-                        })}
-                      </button>
-                    </Show>
-                  </div>
-                </Show>
-              </details>
-            )
-          }}
+          {([key, pairs]) => (
+            <button
+              class="ab-link"
+              type="button"
+              aria-pressed={ui.key === key && ui.side === side}
+              title={file() ? key : name(key)}
+              onClick={() => set({ key: ui.key === key && ui.side === side ? "" : key, side, pairLimit: 12 })}
+            >
+              <strong>{name(key)}</strong>
+              <small>
+                {language.t("orchestra.atlas.exploration.canvas.connections")} · {pairs.length}
+              </small>
+            </button>
+          )}
         </For>
+        <Show when={rows().length > pageSize}>
+          <div class="ab-pagination">
+            <button
+              type="button"
+              disabled={!offset()}
+              aria-label={language.t("orchestra.atlas.exploration.previous")}
+              onClick={() => move(-pageSize)}
+            >
+              <Icon name="back" />
+            </button>
+            <small>
+              {offset() + 1}–{Math.min(offset() + pageSize, rows().length)} / {rows().length}
+            </small>
+            <button
+              type="button"
+              disabled={offset() + pageSize >= rows().length}
+              aria-label={language.t("orchestra.atlas.exploration.next")}
+              onClick={() => move(pageSize)}
+            >
+              <Icon name="arrow" />
+            </button>
+          </div>
+        </Show>
       </div>
     )
   }
@@ -127,7 +185,8 @@ export function AtlasBoard(props: {
           }
         >
           {(g) => (
-            <div class="ab-graph">
+            <div class="ab-graph" ref={(el) => createEffect(() => connect(el))}>
+              <svg class="ab-wires" aria-hidden="true" />
               {column(true)}
               <div class="ab-center" aria-live="polite">
                 <Icon name="graph" />
@@ -155,6 +214,54 @@ export function AtlasBoard(props: {
               </div>
               {column(false)}
             </div>
+          )}
+        </Show>
+        <Show when={selection()}>
+          {(pairs) => (
+            <section class="ab-selection">
+              <div class="ab-head">
+                <strong aria-live="polite">
+                  {ui.side === "incoming" ? name(ui.key) : name(file() ?? group()!.id)} →{" "}
+                  {ui.side === "incoming" ? name(file() ?? group()!.id) : name(ui.key)}
+                </strong>
+                <button
+                  type="button"
+                  onClick={() => (file() ? focus(board().membership.get(ui.key), ui.key) : focus(ui.key))}
+                >
+                  {language.t("orchestra.atlas.v2.inspect", { name: name(ui.key) })}
+                  <Icon name="arrow" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={language.t("orchestra.atlas.v2.inspector.close")}
+                  onClick={() => set("key", "")}
+                >
+                  <Icon name="close" />
+                </button>
+              </div>
+              <div class="ab-pairs">
+                <For each={pairs().slice(0, ui.pairLimit)}>
+                  {(pair) => (
+                    <div class="ab-pair" dir="ltr">
+                      <button type="button" onClick={() => props.onSelect(pair.from)}>
+                        <code>{pair.from}</code>
+                      </button>
+                      →
+                      <button type="button" onClick={() => props.onSelect(pair.to)}>
+                        <code>{pair.to}</code>
+                      </button>
+                    </div>
+                  )}
+                </For>
+                <Show when={pairs().length > ui.pairLimit}>
+                  <button type="button" onClick={() => set("pairLimit", (n) => n + 24)}>
+                    {language.plural("orchestra.atlas.v2.map.below", pairs().length - ui.pairLimit, {
+                      n: pairs().length - ui.pairLimit,
+                    })}
+                  </button>
+                </Show>
+              </div>
+            </section>
           )}
         </Show>
         <Show when={group()}>

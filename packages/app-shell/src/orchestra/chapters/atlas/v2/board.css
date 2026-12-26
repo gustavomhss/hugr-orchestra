@@ -10,8 +10,7 @@
   background: var(--mx-soft);
   overflow-wrap: anywhere;
 }
-.ab-board button,
-.ab-board summary {
+.ab-board button {
   min-inline-size: 0;
   min-block-size: var(--athome-control);
   padding: var(--athome-small) var(--athome-gap);
@@ -49,7 +48,7 @@
   overflow: auto;
 }
 .ab-groups button,
-.ab-board details,
+.ab-link,
 .ab-center {
   border: var(--ab-line);
   background: var(--athome-surface);
@@ -71,6 +70,7 @@
   display: none;
 }
 .ab-graph {
+  position: relative;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: var(--athome-section);
@@ -84,7 +84,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--athome-small);
 }
-.ab-column,
 .ab-files,
 .ab-pairs {
   overflow: auto;
@@ -103,19 +102,54 @@
   border-color: var(--mx-blue);
   background: var(--mx-modal);
 }
-.ab-center::before,
-.ab-center::after {
-  content: "";
+.ab-wires {
   position: absolute;
-  inset-block-start: 50%;
-  inline-size: var(--athome-section);
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--mx-dim);
+  stroke-width: 1.25;
+}
+.ab-wires path[data-selected="true"] {
+  stroke: var(--mx-blue);
+  stroke-width: 2.5;
+}
+.ab-board .ab-link {
+  display: grid;
+  gap: var(--athome-tight);
+  font-size: var(--atv-control);
+  position: relative;
+}
+.ab-board .ab-link[aria-pressed="true"] {
+  border-color: var(--mx-blue);
+}
+.ab-pagination,
+.ab-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--athome-small);
+}
+.ab-pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ab-selection {
   border-top: var(--ab-line);
+  background: var(--mx-modal);
 }
-.ab-center::before {
-  inset-inline-end: 100%;
+.ab-selection strong {
+  margin-inline-end: auto;
+  min-inline-size: 0;
 }
-.ab-center::after {
-  inset-inline-start: 100%;
+.ab-pair {
+  padding: var(--athome-small);
+  border-block-end: var(--ab-line);
+}
+.ab-pair button {
+  flex: 1;
 }
 .ab-board code {
   min-inline-size: 0;
@@ -140,8 +174,7 @@
 .ab-pairs button {
   inline-size: 100%;
 }
-.ab-board button:is(:hover, :focus-visible, [aria-pressed="true"]),
-.ab-board summary:hover {
+.ab-board button:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled) {
   background: var(--mx-enabled);
   color: var(--mx-blue);
 }
@@ -157,8 +190,11 @@
   .ab-center {
     order: -1;
   }
-  .ab-center::before,
-  .ab-center::after {
+  .ab-wires {
     display: none;
+  }
+  .ab-pair {
+    flex-direction: column;
+    gap: 0;
   }
 }
