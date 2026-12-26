@@ -371,6 +371,136 @@
       },
       "qualification": "Git-maintained technical evidence only, historical generation/acceptance unchanged; actual exact hosted Linux/Windows CI, required repository policy and owner ratification pending. No native publication or activation.",
       "native_activation": "NOT_PERFORMED"
+    },
+    "rivet_2080_corrective_requalification": {
+      "previous_public_head": "be656d8efd9f7160437afe950aedc3a7490352a6",
+      "official_base": "a1bb13436bfaf9913c05671adfc93d8e9827077a",
+      "reviewed_corrective_source": "71577f69a5a96bf0b306add4952648425c0c681f",
+      "reviewed_corrective_tree": "6b833dd5e6804a625fadd9d1826f63f0cd9f26ba",
+      "body_revision": "7ca1c630964fbe0286d4af3aa1ab267ddf08c120",
+      "body_tree": "64eb97779cfbdfdc097685fd693383c4f50e2ecb",
+      "pending_source_dispositions_before": 11,
+      "superseded_stamps": 10,
+      "new_stamps": 1,
+      "previous_source_stamps": {
+        ".github/workflows/guards.yml": {
+          "stamp": "100644:56d7f36bef2a72f4af7f3b4917cc3d8e13f66c7b",
+          "decision": "retained"
+        },
+        "packages/core/src/database/database.ts": {
+          "stamp": "100644:5e026ecd5a0e0135f77ffea7e8cf44efdaf37349",
+          "decision": "updated"
+        },
+        "packages/core/src/database/migration.ts": {
+          "stamp": null,
+          "decision": null
+        },
+        "packages/core/test/maestro-instructions.test.ts": {
+          "stamp": "100644:21652317a0a2dba677fccae9808e322d8e63ffbf",
+          "decision": "updated"
+        },
+        "packages/core/test/rename-guard.test.ts": {
+          "stamp": "100644:e48ba7b2c2886a3913258c362f9912eed6ed5882",
+          "decision": "updated"
+        },
+        "packages/core/test/session-runner.test.ts": {
+          "stamp": "100644:eabecfe154f2f725a311772ccf23e806b24e3a6e",
+          "decision": "retained"
+        },
+        "packages/core/test/session-working-memory-database.test.ts": {
+          "stamp": "100644:2046ca6c586666b3b53af5b55ce4bf7d5260c3e7",
+          "decision": "updated"
+        },
+        "packages/core/test/test-omni-control.test.ts": {
+          "stamp": "100644:7cdf2df56ac595355f42f1b6745908b61b2034a3",
+          "decision": "updated"
+        },
+        "packages/core/test/verification-host-runner.test.ts": {
+          "stamp": "100644:c09d3bba63ab81d302c4ac9fda8b3a6c5d2f1c50",
+          "decision": "updated"
+        },
+        "packages/core/test/verification-p1b-gates.test.ts": {
+          "stamp": "100644:cac600926dbfe629c9e4d39543c644c2d80f35a3",
+          "decision": "updated"
+        },
+        "packages/core/test/verification-p1b-integration-linux.test.ts": {
+          "stamp": "100644:19d9f55ee2d7288b5bc11daad1d28ad027f6645f",
+          "decision": "updated"
+        }
+      },
+      "updated_documents": [
+        "documents/s1/s1.core.session-admission.md",
+        "documents/s1/s1.subslice01.session-state-completion.md"
+      ],
+      "source_dispositions": "updates.json",
+      "direct_document_ids": [
+        "S1:s1.core.context",
+        "S1:s1.core.persistence",
+        "S1:s1.core.session-admission",
+        "S1:s1.subslice01.runtime-models-economy-completion",
+        "S1:s1.subslice01.session-state-completion",
+        "S1:s1.subslice03.support",
+        "S5:s5.platform-guard-policy.source-l1"
+      ],
+      "unindexed_historical_direct_keys": [
+        "S1:s1.core.context",
+        "S1:s1.core.persistence",
+        "S1:s1.subslice01.runtime-models-economy-completion",
+        "S1:s1.subslice03.support",
+        "S5:s5.platform-guard-policy.source-l1"
+      ],
+      "prior_hosted_linux_native": {
+        "run": 51870766689,
+        "job": 160367476980,
+        "merge": "630bfdac1bdee2cb8dad1b4977c2873ec1ef42bf",
+        "passed": 433,
+        "assertions": 39109,
+        "named_mutations": 12,
+        "actual_mutation_executions": 36
+      },
+      "prior_hosted_windows_native": {
+        "job": 160367476938,
+        "result": "Failed before tests; tracked checkout differs."
+      },
+      "prior_hosted_epic": {
+        "run": 51870766715,
+        "result": "Red on prior head; no final green or merge claim."
+      },
+      "actual_private_correction": {
+        "fixture_pack": {
+          "tree": "af3ddb3b23d40c8421ca4a9161f43243d5eca36c",
+          "pass": 169,
+          "fail": 2,
+          "assertions": 2033,
+          "failure": "Actual unchanged a1bb public base reproduces both Linux native custody setup BLOCKED results; hosted qualification required."
+        },
+        "guard_database_pack": {
+          "tree": "6b833dd5e6804a625fadd9d1826f63f0cd9f26ba",
+          "pass": 140,
+          "platform_skip": 1,
+          "fail": 0,
+          "assertions": 1229,
+          "original_concurrent_open_ms": 96.68,
+          "new_concurrent_fence_ms": 457.92
+        },
+        "windows_checkout_simulation": {
+          "initial_dirty": 3106,
+          "initial_changed_raw_mismatch": 84,
+          "corrected_dirty": 0,
+          "corrected_raw_exact": 122,
+          "scope": "Independent Linux Git simulation of actual Windows-style checkout policy; Windows hosted execution pending."
+        },
+        "named_mutations": {
+          "pass": 12,
+          "actual_executions": 36,
+          "log_sha256": "72dd3240c14a0946d25515a6a38d25cb55d139591659cd753da608373db267ff",
+          "junit_receipt_sha256": "e8eddc63d79a7f8db8be28a56bc06823bf90653233adf0f9674b4411a1911ca0",
+          "selected_assertions": 102176,
+          "result": "Actual private exact clean baseline / intended failure / restored pass; not hosted status."
+        }
+      },
+      "qualification": "Source-backed current Git-maintained evidence only; exact corrected hosted both-OS native and full epic, owner-protected path approval and actual server-side required check enforcement remain pending. No billed/live provider inference or native publication/activation.",
+      "native_activation": "NOT_PERFORMED"
     }
   },
   "documents": [
@@ -407,7 +537,7 @@
     {
       "id": "S1:s1.core.project",
       "path": "documents/s1/s1.core.project.md",
-      "git_blob": "65295e10ecaf0beeb2aa83d751037470293f0a27",
+      "git_blob": "f6f2f4e5ae4d9767c6e9ed806b8459185818a1c0",
       "disposition": "updated_body"
     },
     {
@@ -425,13 +555,13 @@
     {
       "id": "S1:s1.core.session-admission",
       "path": "documents/s1/s1.core.session-admission.md",
-      "git_blob": "7b7ab485d24b9eb55ce891a4b573a5f3d0a2e15a",
+      "git_blob": "034ccf1bf3604683a6c30c45556596651b00c26a",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.core.session-execution",
       "path": "documents/s1/s1.core.session-execution.md",
-      "git_blob": "67c2fae04bde6cffedc699eb5b3bd08f05ae1c00",
+      "git_blob": "c5435593d785e3a6965fd5dfacdf6237fa08695d",
       "disposition": "updated_body"
     },
     {
@@ -479,7 +609,7 @@
     {
       "id": "S1:s1.subslice01.config-project-supplement",
       "path": "documents/s1/s1.subslice01.config-project-supplement.md",
-      "git_blob": "392ad20cd164ec9869ee0b657f557fd31b4af3e3",
+      "git_blob": "92a12f0ba147bc0f22266f16fcff0dd477ed6e51",
       "disposition": "updated_body"
     },
     {
@@ -491,7 +621,7 @@
     {
       "id": "S1:s1.subslice01.session-state-completion",
       "path": "documents/s1/s1.subslice01.session-state-completion.md",
-      "git_blob": "fbe9e7ef72766e699ebc1f8c787e630ec77ac262",
+      "git_blob": "430efaca15717dc54c330e2b165fd7c39b092d50",
       "disposition": "updated_body"
     },
     {
@@ -725,7 +855,7 @@
     {
       "id": "S4:S4:L1:host-boundaries",
       "path": "documents/s4/S4-L1-host-boundaries.md",
-      "git_blob": "30af198e25cd39c6d741b5f2fea563997f073e9a",
+      "git_blob": "c530584a376b946e256d11cf662e32a543a0808b",
       "disposition": "updated_body"
     },
     {

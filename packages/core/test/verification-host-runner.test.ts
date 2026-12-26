@@ -304,12 +304,14 @@ function fixture(mode: Mode) {
   const replacements = [
     [Snapshot.node, Layer.mock(Snapshot.Service, { capture: () => Effect.succeed(Snapshot.ID.make(fingerprint.candidateTree)), files: () => Effect.succeed([]) })] as const,
     ...(mode !== "disabled" ? [[VerificationHost.node, Layer.succeed(VerificationHost.Service, VerificationHost.Service.of({ port }))] as const] : []),
-    ...(mode === "operator" ? [[SessionCompaction.node, Layer.mock(SessionCompaction.Service, {
+    ...(mode === "operator" ? [[SessionCompaction.node, Layer.succeed(SessionCompaction.Service, SessionCompaction.Service.of({
+      compact: () => Effect.die("Unexpected fixture manual compaction"),
+      compactAfterOverflow: () => Effect.die("Unexpected fixture overflow compaction"),
       transform: ({ messages }) => Effect.succeed(messages), compactIfNeeded: () => Effect.succeed(false),
       // Deliberate fixture tampering: operator evidence must not become runtime-authenticated continuation admission.
       afterStep: () => db().update(SessionExecutionToolTable).set({ source: "operator" })
         .where(eq(SessionExecutionToolTable.call_id, "real-test-call")).run().pipe(Effect.orDie, Effect.asVoid),
-    })] as const] : []),
+    }))] as const] : []),
   ]
   const run = Harness.make({
     client, models: SessionRunnerModel.layerWith(() => Effect.succeed(Model.make({

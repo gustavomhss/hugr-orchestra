@@ -35,7 +35,14 @@ const trackedClean = () => {
   // A clean status is not proof if checkout metadata hides edits.
   const flags = git(["ls-files", "-v", "-z"]).split("\0").filter(Boolean)
   if (!flags.length || flags.some((entry) => !entry.startsWith("H "))) throw new Error("Unqualified tracked index flags")
-  if (git(["status", "--porcelain", "--untracked-files=no"]).trim()) throw new Error("Tracked candidate checkout differs from exact Git receipt")
+  const status = git(["status", "--porcelain", "--untracked-files=no"])
+  if (status.trim()) {
+    const entries = status.trimEnd().split(/\r?\n/u)
+    console.error("Tracked candidate checkout differences", JSON.stringify({
+      count: entries.length, paths: entries.slice(0, 32).map((entry) => entry.slice(0, 512)),
+    }))
+    throw new Error("Tracked candidate checkout differs from exact Git receipt")
+  }
   verifyChangedFiles()
 }
 const base = sha(process.env.WM_BASE)

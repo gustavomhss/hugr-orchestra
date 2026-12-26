@@ -28,7 +28,13 @@ export function applyOnly(db: Database, input: Migration[], options?: Options) {
   return execute(db, input, [...migrations, ...input], false, options)
 }
 
-function execute(db: Database, targets: Migration[], universe: Migration[], initialize: boolean, options?: Options) {
+/** Opening a database also completes runtime-owned initialization under the migration permit. */
+export function initialize(db: Database, afterApply: Effect.Effect<void, unknown>) {
+  return execute(db, migrations, migrations, true, undefined, afterApply)
+}
+
+function execute(db: Database, targets: Migration[], universe: Migration[], initialize: boolean, options?: Options,
+  afterApply: Effect.Effect<void, unknown> = Effect.void) {
   return lock.withPermit(
     Effect.gen(function* () {
       const backup = yield* db.transaction(
@@ -91,7 +97,7 @@ function execute(db: Database, targets: Migration[], universe: Migration[], init
           }),
         { behavior: "immediate" },
       )
-    }),
+    }).pipe(Effect.andThen(afterApply)),
   )
 }
 

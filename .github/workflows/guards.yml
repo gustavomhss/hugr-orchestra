@@ -162,6 +162,12 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        env:
+          # Prevent CRLF conversion on the initial checkout, rather than
+          # asking checkout-index to rewrite stat-matching files afterward.
+          GIT_CONFIG_COUNT: ${{ runner.os == 'Windows' && '1' || '0' }}
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: "false"
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -195,11 +201,31 @@ jobs:
             "$(sha256sum "$bun_bin" | cut -d' ' -f1)" \
             "$(sha256sum "$git_bin" | cut -d' ' -f1)" \
             "$(sha256sum "$py_bin" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - name: Materialize exact tracked source bytes on Windows
+      - name: Verify exact tracked source checkout on Windows before setup
         if: runner.os == 'Windows'
+        env:
+          WM_GIT: ${{ steps.wm_tools.outputs.git }}
+          WM_GIT_SHA: ${{ steps.wm_tools.outputs.git_sha }}
+          WM_TRUSTED_PATH: ${{ steps.wm_tools.outputs.trusted_path }}
         run: |
-          git config --local core.autocrlf false
-          git checkout-index --force --all
+          set -euo pipefail
+          test "$(sha256sum "$WM_GIT" | cut -d' ' -f1)" = "$WM_GIT_SHA"
+          # Persist the initial checkout's exact line-ending policy locally.
+          # Use the same isolated Git configuration as the archived judge.
+          git_env=(env -i "PATH=$WM_TRUSTED_PATH" "HOME=${HOME:-}" "USERPROFILE=${USERPROFILE:-}"
+            "TMPDIR=${TMPDIR:-$RUNNER_TEMP}" "TEMP=${TEMP:-$RUNNER_TEMP}" "TMP=${TMP:-$RUNNER_TEMP}"
+            "SystemRoot=${SystemRoot:-${SYSTEMROOT:-}}" "SystemDrive=${SystemDrive:-}" "WINDIR=${WINDIR:-}"
+            "COMSPEC=${COMSPEC:-}" "PATHEXT=${PATHEXT:-}" "APPDATA=${APPDATA:-}" "LOCALAPPDATA=${LOCALAPPDATA:-}"
+            "ProgramFiles=${ProgramFiles:-}" "SHELL=${SHELL:-}"
+            GIT_NO_REPLACE_OBJECTS=1 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=NUL)
+          "${git_env[@]}" "$WM_GIT" config --local core.autocrlf false
+          status=$("${git_env[@]}" "$WM_GIT" -c core.fsmonitor=false -c core.ignoreStat=false \
+            --no-optional-locks status --porcelain --untracked-files=no)
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status" | awk 'NR <= 32 { print "tracked path: " substr($0, 1, 512) } END { print "tracked differences: " NR }'
+            echo "::error::Tracked candidate checkout differs from exact Git receipt before dependency setup"
+            exit 1
+          fi
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - uses: ./.github/actions/omni-binaries

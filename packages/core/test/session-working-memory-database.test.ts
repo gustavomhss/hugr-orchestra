@@ -149,6 +149,63 @@ test("opening a fresh or unchanged database verifies the exact fence and preserv
   expect(reopened).toEqual(initial)
 })
 
+test("concurrent production opens serialize fresh and repaired working-memory fences", async () => {
+  await using dir = await tmpdir()
+  const filename = path.join(dir.path, "wm-concurrent.db")
+  const open = () => Effect.gen(function* () {
+    const { db } = yield* Database.Service
+    expect((yield* columns(db)).map((row) => row.name)).toEqual([...allFields].sort())
+    for (const depth of [1, 2, 3] as const) assertSelective(yield* queryPlan(db, depth), depth)
+    yield* assertIntegrityAndDelta(db)
+    const row = yield* local(db)
+    return { db, receipt: {
+      row, triggers: yield* triggerDefinitions(db),
+      indexes: yield* db.all<{ name: string; sql: string }>(sql`select name, sql from sqlite_master where type = 'index'
+        and name in (${workingMemoryProgressIndex}, ${workingMemoryMalformedSequenceIndex}) order by name`),
+      anchor: row ? yield* SessionWorkingMemoryHost.anchor(db, sessionID) : undefined,
+      physical: yield* db.get<{ data: string }>(sql`select data from session_message where id = ${messageID}`),
+    } }
+  }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped)
+  const openBoth = async () => {
+    // Separate production layers/connections, started concurrently. Neither can
+    // report a ready store until its real migration and fence checks complete.
+    const [first, second] = await Effect.runPromise(Effect.all([open(), open()], { concurrency: "unbounded" }))
+    expect(first.db).not.toBe(second.db)
+    expect(first.receipt).toEqual(second.receipt)
+    return first.receipt
+  }
+  const fresh = await openBoth()
+  expect(fresh.triggers.length).toBeGreaterThan(10)
+  expect(fresh.indexes).toHaveLength(2)
+  expect(fresh.row).toBeUndefined()
+  const initial = await run(filename, bind)
+  expect(initial.triggers).toEqual(fresh.triggers)
+  const intact = await openBoth()
+  expect(intact.triggers).toEqual(fresh.triggers)
+  expect(intact.indexes).toEqual(fresh.indexes)
+  expect(intact.anchor).toEqual(initial.result)
+  expect(intact.row?.wm_revision).toBe(initial.result.revision)
+  const changed = await scratch(filename, (db) => db.transaction(() => {
+    db.run("DROP TRIGGER rivet_wm_session_message_update")
+    db.run("CREATE TRIGGER rivet_wm_session_message_update AFTER UPDATE ON session_message BEGIN SELECT 1; END")
+    expect(db.query("update session_message set data = json_set(data,'$.text','Concurrent reopen gap') where id = ?").run(messageID).changes).toBe(1)
+    const row = db.query<Record<string, unknown>, [string]>(`select ${allFields.join(",")} from session where id = ?`).get(sessionID)
+    expect(row?.wm_event_id).not.toBeNull()
+    expect(row?.wm_revision).toBe(initial.result.revision)
+    return db.query<{ data: string }, [string]>("select data from session_message where id = ?").get(messageID)
+  })())
+  expect(changed).not.toBeNull()
+  const repaired = await openBoth()
+  expect(repaired.triggers).toEqual(fresh.triggers)
+  expect(repaired.indexes).toEqual(fresh.indexes)
+  for (const field of pointerFields) expect(repaired.row?.[field]).toBeNull()
+  expect(repaired.row?.wm_revision).toBe(initial.result.revision + 1)
+  expect(repaired.anchor?.anchor.kind).toBe("inactive")
+  expect(repaired.physical).toEqual(changed!)
+  // A subsequent concurrent open verifies rather than invalidating a second time.
+  expect(await openBoth()).toEqual(repaired)
+})
+
 for (const mode of ["missing", "mismatched"] as const) {
   test("reopen clears custody after a " + mode + " fence, even if a covered physical row changed while unprotected", async () => {
     await using dir = await tmpdir()

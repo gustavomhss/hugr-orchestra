@@ -23,7 +23,7 @@
     "sha256": "9652e0d1d66eab46ce81f9f0b096d70d3f65373e2d47319fe60c348b2cb4ff69",
     "suite": "Native Rivet maintenance",
     "failureType": "AssertionError",
-    "frame": "test/v2-maintenance.test.ts:354:44"
+    "frame": "test/v2-maintenance.test.ts:22:44"
   },
   {
     "id": "WM03",
@@ -140,7 +140,7 @@
     "sha256": "d6e616f851eb3dedfd5046ada4402f6f4fd6692e08ddf5b0f492c8d2694c4fff",
     "suite": "Native Rivet maintenance",
     "failureType": "AssertionError",
-    "frame": "test/v2-maintenance.test.ts:505:27"
+    "frame": "test/v2-maintenance.test.ts:173:27"
   },
   {
     "id": "WM12",

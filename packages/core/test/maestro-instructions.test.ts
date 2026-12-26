@@ -353,7 +353,9 @@ function inferenceFixture(reshape = false, checkpoint: false | "first" | "after-
     }))).pipe(Layer.provideMerge(Harness.systemContextLayer)),
     skillGuidance: Layer.mock(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
     hosts: Layer.succeed(ExecutionHost.Service, ExecutionHost.of([host])),
-    replacements: [[SessionCompaction.node, Layer.mock(SessionCompaction.Service, {
+    replacements: [[SessionCompaction.node, Layer.succeed(SessionCompaction.Service, SessionCompaction.Service.of({
+      compact: () => Effect.die("Unexpected fixture manual compaction"),
+      compactAfterOverflow: () => Effect.die("Unexpected fixture overflow compaction"),
       transform: ({ messages }) => Effect.sync(() => {
         transforms.push(messages)
         if (!reshape || observations(messages).length !== 2) return messages
@@ -368,7 +370,7 @@ function inferenceFixture(reshape = false, checkpoint: false | "first" | "after-
         return true
       }),
       afterStep: () => Effect.void,
-    })]],
+    }))]],
   })
   return { run, requests, transforms, compaction, hosts,
     setCheckpoint: (effect: Effect.Effect<void>) => { publishCheckpoint = effect },

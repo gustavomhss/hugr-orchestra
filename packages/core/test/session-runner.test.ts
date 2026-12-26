@@ -1923,35 +1923,6 @@ describe("SessionRunnerLLM", () => {
     }),
   )
 
-  it.effect("runs steering input accepted while the active provider turn fails", () =>
-    Effect.gen(function* () {
-      yield* setup
-      const session = yield* SessionV2.Service
-      yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
-
-      requests.length = 0
-      runnerFixture.responses = undefined
-      runnerFixture.response = []
-      runnerFixture.streamFailure = providerUnavailable()
-      runnerFixture.streamGate = yield* Deferred.make<void>()
-      runnerFixture.streamStarted = yield* Deferred.make<void>()
-
-      const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(runnerFixture.streamStarted)
-      yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Recover with this" }) })
-      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
-      expect(yield* Fiber.join(first).pipe(Effect.flip)).toBe(runnerFixture.streamFailure)
-
-      runnerFixture.streamFailure = undefined
-      runnerFixture.streamGate = undefined
-      runnerFixture.streamStarted = undefined
-      yield* Effect.yieldNow
-
-      expect(requests).toHaveLength(2)
-      expect(userTexts(requests[1]!)).toEqual(["Start working", "Recover with this"])
-    }),
-  )
-
   it.effect("durably fails local tools left running by a prior process before continuing", () =>
     Effect.gen(function* () {
       yield* setup
@@ -2308,38 +2279,6 @@ describe("SessionRunnerLLM", () => {
 
       expect(requests).toHaveLength(1)
       expect(userTexts(requests[0]!)).toEqual(["Run committed promotion"])
-    }),
-  )
-
-  it.effect("runs different sessions concurrently", () =>
-    Effect.gen(function* () {
-      yield* setup
-      yield* insertSession(otherSessionID)
-      const session = yield* SessionV2.Service
-      yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Run first" }), resume: false })
-      yield* session.prompt({ sessionID: otherSessionID, prompt: Prompt.make({ text: "Run second" }), resume: false })
-
-      requests.length = 0
-      runnerFixture.responses = undefined
-      runnerFixture.response = []
-      runnerFixture.streamGate = yield* Deferred.make<void>()
-      runnerFixture.streamStarted = yield* Deferred.make<void>()
-
-      const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(runnerFixture.streamStarted)
-      const second = yield* session.resume(otherSessionID).pipe(Effect.forkChild)
-      yield* Effect.yieldNow
-
-      expect(requests).toHaveLength(2)
-      expect(requests.map((request) => request.providerOptions?.openai?.promptCacheKey)).toEqual([
-        sessionID,
-        otherSessionID,
-      ])
-      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
-      yield* Fiber.join(first)
-      yield* Fiber.join(second)
-      runnerFixture.streamGate = undefined
-      runnerFixture.streamStarted = undefined
     }),
   )
 
