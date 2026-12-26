@@ -18,6 +18,7 @@ export function AtlasBoard(props: {
   const board = createMemo(() => projectBoard(props.workspace.catalog, props.model.R.territories))
   const [ui, set] = createStore({
     search: "",
+    page: 0,
     limit: 12,
     incoming: 0,
     outgoing: 0,
@@ -61,6 +62,8 @@ export function AtlasBoard(props: {
       links()
       ui.incoming
       ui.outgoing
+      ui.page
+      board()
       ui.key
       ui.side
       const frame = requestAnimationFrame(() => {
@@ -75,13 +78,48 @@ export function AtlasBoard(props: {
   }
   const name = (key: string) =>
     board().groups.get(key)?.name === "."
-      ? props.model.R.project
+      ? language.t("orchestra.atlas.v2.board.root")
       : (board().groups.get(key)?.name ?? props.workspace.nodes.get(key)?.title ?? key)
   const focus = (groupId?: string, fileId?: string) => {
     set({ search: "", limit: 12 })
     atlas.setQuery({ boardGroup: groupId, boardFile: fileId })
   }
   const count = (n: number) => language.plural("orchestra.atlas.v2.files", n, { n })
+  const page = createMemo(() => board().ordered.slice(ui.page, ui.page + 8))
+  const results = createMemo(() => {
+    const query = ui.search.trim().toLowerCase()
+    if (group() || !query) return []
+    const areas = board()
+      .ordered.filter((g) => name(g.id).toLowerCase().includes(query))
+      .map((g) => ({ group: g.id, file: "" }))
+    const files = Array.from(board().detail)
+      .filter(([id]) => id.toLowerCase().includes(query))
+      .map(([file, group]) => ({ file, group }))
+    return [...areas, ...files]
+  })
+  function areas(right: boolean) {
+    return (
+      <div class="ab-column">
+        <For each={page().filter((_, i) => i % 2 === Number(right))}>
+          {(g) => (
+            <button class="ab-link" data-side="area" type="button" onClick={() => focus(g.id)}>
+              <strong>
+                <Icon name={g.owner ? "territory" : "stack"} />
+                {name(g.id)}
+              </strong>
+              <Show when={g.owner}>
+                <small>{g.owner}</small>
+              </Show>
+              <small class="ab-footer">
+                {count(g.files.length)}
+                <Icon name="chev" />
+              </small>
+            </button>
+          )}
+        </For>
+      </div>
+    )
+  }
   const matches = createMemo(() => {
     const q = ui.search.trim().toLowerCase()
     if (!q) return group()?.files ?? []
@@ -197,23 +235,88 @@ export function AtlasBoard(props: {
               </span>
             )}
           </Show>
+          <Show when={!group()}>
+            <label class="ab-find">
+              <Icon name="search" />
+              <input
+                type="search"
+                aria-label={language.t("orchestra.atlas.v2.board.search")}
+                placeholder={language.t("orchestra.atlas.v2.board.search")}
+                value={ui.search}
+                onInput={(event) => set({ search: event.currentTarget.value, limit: 12 })}
+              />
+            </label>
+          </Show>
           <small>{language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}</small>
         </div>
         <Show
           when={group()}
           fallback={
-            <div class="ab-groups">
-              <For each={board().ordered}>
-                {(g) => (
-                  <button type="button" onClick={() => focus(g.id)}>
-                    <Icon name={g.owner ? "territory" : "stack"} />
-                    <strong>{name(g.id)}</strong>
-                    <small>{g.owner}</small>
-                    <small>{count(g.files.length)}</small>
+            <Show
+              when={ui.search.trim()}
+              fallback={
+                <div class="ab-graph ab-groups" ref={(el) => createEffect(() => connect(el))}>
+                  <svg class="ab-wires" aria-hidden="true" />
+                  {areas(false)}
+                  <div class="ab-center">
+                    <span class="ab-label">{language.t("orchestra.atlas.v2.board.project")}</span>
+                    <strong>
+                      <Icon name="graph" />
+                      {props.model.R.project}
+                    </strong>
+                    <small>{count(board().membership.size)}</small>
+                    <Show when={board().ordered.length > 8}>
+                      <div class="ab-pagination">
+                        <button
+                          type="button"
+                          disabled={!ui.page}
+                          aria-label={language.t("orchestra.atlas.exploration.previous")}
+                          onClick={() => set("page", (n) => n - 8)}
+                        >
+                          <Icon name="back" />
+                        </button>
+                        <small>
+                          {ui.page + 1}–{ui.page + page().length} / {board().ordered.length}
+                        </small>
+                        <button
+                          type="button"
+                          disabled={ui.page + 8 >= board().ordered.length}
+                          aria-label={language.t("orchestra.atlas.exploration.next")}
+                          onClick={() => set("page", (n) => n + 8)}
+                        >
+                          <Icon name="arrow" />
+                        </button>
+                      </div>
+                    </Show>
+                  </div>
+                  {areas(true)}
+                </div>
+              }
+            >
+              <div class="ab-results">
+                <For
+                  each={results().slice(0, ui.limit)}
+                  fallback={<small>{language.t("orchestra.atlas.v2.filter.empty")}</small>}
+                >
+                  {(hit) => (
+                    <button type="button" onClick={() => focus(hit.group, hit.file || undefined)}>
+                      <Icon name={hit.file ? "fact" : "stack"} />
+                      <span>
+                        <strong>{name(hit.file || hit.group)}</strong>
+                        <small>{hit.file || count(board().groups.get(hit.group)!.files.length)}</small>
+                      </span>
+                    </button>
+                  )}
+                </For>
+                <Show when={results().length > ui.limit}>
+                  <button type="button" onClick={() => set("limit", (n) => n + 24)}>
+                    {language.plural("orchestra.atlas.v2.map.below", results().length - ui.limit, {
+                      n: results().length - ui.limit,
+                    })}
                   </button>
-                )}
-              </For>
-            </div>
+                </Show>
+              </div>
+            </Show>
           }
         >
           {(g) => (

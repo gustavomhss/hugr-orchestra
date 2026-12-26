@@ -6,7 +6,9 @@ For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide des
 
 ## Choose a starting point
 
-On **Overview**, open a project group. The left column shows who uses it; the right shows its dependencies. If the group spans several folders, choose a folder in the side panel to see relationships inside the group, or search across the group's files. Select a file to focus its direct relationships or open its details in Explore. Use the path above the map to return to a folder, group or project.
+On **Overview**, search by area or file path, or open a group around the project. Dashed lines show which groups belong to the project. The arrows on the project card page through groups when there are more than eight.
+
+Inside a group, the left column shows who uses it; the right shows its dependencies. If the group spans several folders, choose a folder in the side panel to see relationships inside the group, or search across the group's files. Select a file to focus its direct relationships or open its details in Explore. Use the path above the map to return to a folder, group or project.
 
 Select a connection to see its source and destination pairs. **Center on map** moves the selected neighbor to the center. Close the connection to return to the previous list. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
 
