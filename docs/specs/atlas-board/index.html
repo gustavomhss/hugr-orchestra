@@ -50,6 +50,23 @@ aside{scroll-padding-top:68px}#recent[aria-pressed=true]{color:var(--blue);backg
 @media(max-width:990px){aside{top:72px;width:min(100%,390px);border-top:1px solid var(--line)}header{z-index:4}.node .line{flex-wrap:wrap}}
 @media(max-width:690px){aside,body.searching aside{top:68px}.node .line{flex-wrap:nowrap}#stage.area .node:not(.hub){height:auto}.trail button{font-size:12px}.trail strong{width:100%}#stage{padding-top:6px}.stack .node{gap:4px}.stack .node .meta{border:none;padding:0 0 0 33px}}
 @media(prefers-reduced-motion:no-preference){.node,.row,button{transition:background-color .15s,border-color .15s,box-shadow .15s}}
+.relations .hub:before{content:'FUNÇÃO CENTRAL'}
+#stage.relations .hub{grid-area:auto}
+.relations .hub .meta{color:var(--blue)}
+.relations .stack h3{display:flex;align-items:center;justify-content:space-between;letter-spacing:.8px}
+.relations .stack .node{gap:5px}
+.relations .stack .node small{font-size:12px}
+.relations .stack .node .meta{padding-top:5px;color:var(--blue)}
+.relations .stack:first-of-type .node .meta{color:var(--green)}
+.relations .node .meta{padding-left:0}
+.relations .node .meta svg{width:16px}
+.pairs{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--bg)}
+.pairs .row{font-size:12px;padding:7px 10px}
+.pairs .row+ .row{border-top:1px dashed var(--line);color:var(--blue)}
+.pairs small{font-size:11px;color:var(--dim)}
+.pager{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:12px}
+.pager button{border:1px solid var(--line)}
+@media(max-width:690px){.relations .hub{order:-1}.relations .stack .node .meta{padding-left:0}}
 </style>
 <header><button class="brand" id="home" aria-label="Início do Atlas"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M7 23 16 6l9 17-9-5zM16 6v12"/></svg>Atlas</button><span class="repo">Orchestra</span>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="Buscar áreas e arquivos" placeholder="Buscar área ou arquivo"><kbd>/</kbd></label>
@@ -112,6 +129,36 @@ const parts=Object.fromEntries(topics.flatMap((set,a)=>set.map(([name,descriptio
  return [`${a}-${i}`,{name,description,items,links,entry}]
 })))
 const category=Object.fromEntries(Object.entries(parts).flatMap(([k,p])=>p.items.map(f=>[f,k])))
+const edges=Object.fromEntries(Object.keys(parts).map(k=>[k,{incoming:new Map(),outgoing:new Map()}]))
+for(const p of Object.values(parts))for(const pair of p.links){
+ const [a,b]=pair.map(f=>category[f])
+ for(const [index,key] of [[edges[a].outgoing,b],[edges[b].incoming,a]]){
+  if(!index.has(key))index.set(key,[])
+  index.get(key).push(pair)
+ }
+}
+const pages={incoming:0,outgoing:0}
+function connections(id){
+ const p=parts[id]
+ const column=(direction,label)=>{
+  const items=[...edges[id][direction]].sort((a,b)=>b[1].length-a[1].length)
+  const start=pages[direction]*4
+  const cards=items.slice(start,start+4).map(([k,pairs])=>`<button class="node" data-id="${k}" data-direction="${direction}" aria-pressed="${sel===k&&direction===edgeSide}">
+   <b>${parts[k].name}</b><small>${title(k[0])}</small><span class="meta">${pairs.length} ${pairs.length===1?'importação':'importações'} ${icon('right')}</span></button>`)
+  return `<div class="stack"><h3>${label} <span>${items.length}</span></h3>${cards.join('')||'<small>Nenhuma ligação com outras funções neste recorte.</small>'}
+   ${items.length>4?`<div class="pager"><button data-page="${direction}" data-delta="-1" aria-label="Anteriores: ${label}" ${start?'':'disabled'}>${icon('back')}</button>${start+1}–${Math.min(items.length,start+4)} de ${items.length}<button data-page="${direction}" data-delta="1" aria-label="Próximos: ${label}" ${start+4>=items.length?'disabled':''}>${icon('right')}</button></div>`:''}</div>`
+ }
+ return column('incoming','Quem usa')+`<button class="node hub" data-id="${id}" aria-pressed="${!sel}"><span class="line"><span class="icon">${icon(groups[id[0]][2])}</span><b>${p.name}</b></span><small>${p.description}</small><span class="meta">Ver arquivos · ${p.items.length}${icon('right')}</span></button>`+column('outgoing','Depende de')
+}
+let edgeSide=''
+function connectionPanel(id,k){
+ const pairs=edges[id][edgeSide].get(k)
+ const [a,b]=edgeSide==='incoming'?[k,id]:[id,k]
+ return `<div class="line"><span class="over">Conexão direta</span><button class="end" id="dismiss" aria-label="Fechar detalhes">${icon('close')}</button></div>
+  <h2>${parts[k].name}</h2><p><strong>${parts[a].name}</strong> importa código de <strong>${parts[b].name}</strong>.</p>
+  <button class="primary" data-open="${k}">Centralizar esta função →</button>
+  <h3>Importações · ${pairs.length}</h3>${pairs.map(([from,to])=>`<div class="pairs">${row(from,`<small>Origem</small>${from}`)}${row(to,`<small>Importa de</small>${to}`)}</div>`).join('')}`
+}
 const valid=id=>Object.hasOwn(data,id)||Object.hasOwn(parts,id)||/^[0-6]$/.test(id)
 const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 function results(){
@@ -141,14 +188,11 @@ function areaPanel(id){
  const p=parts[id],a=id[0]
  const header=`<div class="line"><span class="over">${p?title(a):'Área'}</span><button class="end" id="dismiss" aria-label="Fechar detalhes">${icon('close')}</button></div>`
  if(!p)return header+`<h2>${title(a)}</h2><p>${groups[a][1]}</p>${a===focus?'':`<button class="primary" data-open="${a}">Explorar área →</button>`}<h3>Funções · ${topics[a].length}</h3>`+topics[a].map(([name],i)=>`<button class="row" data-branch="${a}-${i}">${icon('layers')}<span>${name}</span>${parts[`${a}-${i}`].items.length}${icon('right')}</button>`).join('')
- const targets=new Map()
- for(const [from,to] of p.links){
-  const key=category[to]
-  if(!targets.has(key))targets.set(key,[])
-  targets.get(key).push([from,to])
- }
- return header+`<h2>${p.name}</h2><p>${p.description}</p><button class="primary" data-open="${p.entry}">Explorar ${title(p.entry)} →</button><h3>Arquivos · ${p.items.length}</h3>${p.items.map(f=>row(f)).join('')}<h3>Importa de outros grupos · ${p.links.length}</h3>`+
- ([...targets].map(([k,pairs])=>`<details><summary style="cursor:pointer;padding:9px 0">${parts[k].name} · ${pairs.length}</summary>${pairs.map(([from,to])=>row(to,`${title(from)} → ${title(to)}`)).join('')}</details>`).join('')||'<p>Sem importações externas ao grupo neste recorte.</p>')
+ if(edgeSide&&edges[focus]?.[edgeSide]?.has(id))return connectionPanel(focus,id)
+ const {incoming,outgoing}=edges[id]
+ return header+`<h2>${p.name}</h2><p>${p.description}</p><div class="stats"><div><b>${incoming.size}</b><small>Quem usa</small></div><div><b>${outgoing.size}</b><small>Depende de</small></div></div>
+ ${id===focus?'<p>Selecione uma conexão para conferir quais arquivos ligam as duas funções.</p>':`<button class="primary" data-open="${id}">Ver conexões →</button>`}
+ <h3>Arquivos · ${p.items.length}</h3>${p.items.map(f=>row(f)).join('')}`
 }
 const row=(id,label=title(id),action='open')=>`<button class="row" data-${action}="${id}">${icon(data[id]?'file':groups[id][2])}<span>${label}</span>${data[id]?.[1]?'<i class="tag">●</i>':''}${icon('right')}</button>`
 function card(id,place='',hub=false){
@@ -172,11 +216,14 @@ function side(){
  panel.scrollTop=0
 }
 function draw(){
- const file=data[focus],base=focus?String(section(focus)):''
+ const file=data[focus],part=parts[focus],base=part?focus[0]:focus?String(section(focus)):''
  $('nav').innerHTML=`<button id="up" aria-label="Voltar um nível" ${!focus&&!sel?'disabled':''}>${icon('back')}</button><div class="trail">${focus?`<button data-open="">Atlas</button>${icon('right')}${file?`<button data-open="${base}">${title(base)}</button>${icon('right')}<button data-branch="${category[focus]}">${parts[category[focus]].name}</button>${icon('right')}`:''}`:''}<strong>${focus?title(focus):'Mapa do Atlas'}</strong></div><div class="tools"><button id="minus" aria-label="Reduzir">−</button><output></output><button id="plus" aria-label="Ampliar">+</button><button id="fit" aria-label="Ajustar mapa">${icon('fit')}</button></div>`
+ if(part)$('.trail').innerHTML=`<button data-open="">Atlas</button>${icon('right')}<button data-open="${base}">${title(base)}</button>${icon('right')}<strong>${part.name}</strong>`
+ if(file)$('.trail [data-branch]').setAttribute('data-open',category[focus])
+ if(file)$('.trail [data-branch]').removeAttribute('data-branch')
  const stack=(label,ids)=>`<div class="stack"><h3>${label} · ${ids.length}</h3>${ids.slice(0,4).map(k=>card(k)).join('')||'<small>Nenhum neste recorte</small>'}${ids.length>4?`<button data-more="${label}">Ver todos (${ids.length})</button>`:''}</div>`
- stage.className=file?'detail':focus?'area':''
- stage.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+(!focus?groups.map((_,i)=>card(String(i),i?`grid-area:${(i-1)%3+1}/${i<=3?1:3}`:'',!i)).join(''):file?stack('Quem usa',users(focus))+card(focus,'',true)+stack('Importa',deps(focus)):area(focus))
+ stage.className=part?'relations':file?'detail':focus?'area':''
+ stage.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+(part?connections(focus):!focus?groups.map((_,i)=>card(String(i),i?`grid-area:${(i-1)%3+1}/${i<=3?1:3}`:'',!i)).join(''):file?stack('Quem usa',users(focus))+card(focus,'',true)+stack('Importa',deps(focus)):area(focus))
  side();size();canvas.scrollTo(0,0)
 }
 function wire(){
@@ -184,26 +231,39 @@ function wire(){
  const x=hub.offsetLeft,y=hub.offsetTop+hub.offsetHeight/2
  svg.innerHTML=Array.from(stage.querySelectorAll('.node:not(.hub)'),n=>{
  const left=n.offsetLeft<x,a=x+(left?0:hub.offsetWidth),b=n.offsetLeft+(left?n.offsetWidth:0),c=(a+b)/2,d=n.offsetTop+n.offsetHeight/2
- return `<path stroke="${sel===n.dataset.id?'var(--blue)':'currentColor'}" d="M${a} ${y}C${c} ${y} ${c} ${d} ${b} ${d}"/><circle fill="var(--card)" cx="${b}" cy="${d}" r="3"/>`}).join('')
+ const active=n.getAttribute('aria-pressed')==='true',color=active?'var(--blue)':n.dataset.direction==='incoming'?'var(--green)':'currentColor'
+ return `<path stroke="${color}" stroke-width="${active?3:1.6}" d="M${a} ${y}C${c} ${y} ${c} ${d} ${b} ${d}"/><circle fill="var(--card)" cx="${b}" cy="${d}" r="3"/>`}).join('')
 }
 function size(){const z=phone.matches?1:zoom;stage.style.width=100*z+'%';stage.style.maxWidth=1440*z+'px';$('output').textContent=Math.round(z*100)+'%';wire()}
 new ResizeObserver(wire).observe(stage)
 function go(v='',s='',i=-1,record=true){
- focus=v;sel=s;step=i;mode='';find.value='';zoom=1
+ focus=v;sel=s;step=i;mode='';find.value='';zoom=1;edgeSide='';pages.incoming=pages.outgoing=0
  const params=new URLSearchParams();if(v)params.set('v',v);if(s)params.set('s',s);if(i>=0)params.set('step',i)
  if(record&&location.hash.slice(1)!==params.toString())history.pushState(null,'','#'+params.toString())
  draw();show(!small.matches||!!sel||i>=0)
 }
-function restore(){const p=new URLSearchParams(location.hash.slice(1)),v=p.get('v'),s=p.get('s'),i=Number(p.get('step')??-1);go(valid(v)&&!parts[v]?v:'',valid(s)?s:'',tour[i]===v?i:-1,false)}
+function restore(){
+ const p=new URLSearchParams(location.hash.slice(1)),v=p.get('v'),s=p.get('s'),i=Number(p.get('step')??-1),direction=p.get('side')
+ go(valid(v)?v:'',valid(s)?s:'',tour[i]===v?i:-1,false)
+ if(valid(v)&&parts[v]&&['incoming','outgoing'].includes(direction)&&edges[v][direction].has(s)){
+  edgeSide=direction
+  const sorted=[...edges[v][direction]].sort((a,b)=>b[1].length-a[1].length)
+  pages[direction]=Math.floor(sorted.findIndex(([k])=>k===s)/4);draw()
+ }
+}
 onpopstate=restore
-function openItem(id){if(parts[id])id=parts[id].entry;go(id);if(small.matches&&data[id])show(true)}
-function up(){if(sel)return go(focus);if(data[focus])return go(String(section(focus)),category[focus]);go()}
+function openItem(id){go(id);if(small.matches&&data[id])show(true)}
+function up(){if(sel)return go(focus);if(data[focus])return go(category[focus]);if(parts[focus])return go(focus[0],focus);go()}
 function extra(name){mode=name;side();show(true)}
 function change(d){zoom=Math.max(.85,Math.min(2,Math.round((zoom+d)*100)/100));size()}
 $('#recent').innerHTML=icon('memory')+'<span class="words">Mudanças</span>';$('#toggle').innerHTML=icon('panel');$('#theme').innerHTML=icon('sun')
 document.onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
+ if(d.page){
+  pages[d.page]+=Number(d.delta);sel='';edgeSide='';mode='';find.value=''
+  history.replaceState(null,'','#v='+focus);draw();show(!small.matches);return
+ }
  if(d.branch)return go(d.branch[0],d.branch)
  if(b.id==='dismiss'||(b.id==='recent'&&mode==='Mudanças')){
   const transient=!!mode
@@ -213,8 +273,9 @@ document.onclick=e=>{
  if('id'in d){
   sel=d.id;mode='';find.value='';step=-1
   const p=new URLSearchParams(location.hash.slice(1));p.set('s',sel);p.delete('step')
+  edgeSide=d.direction||'';if(edgeSide)p.set('side',edgeSide);else p.delete('side')
   if(location.hash.slice(1)!==p.toString())history.pushState(null,'','#'+p.toString())
-  stage.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.id===sel)))
+  stage.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.id===sel&&n.dataset.direction===d.direction)))
   $('#up').disabled=false;side();show(true);return
  }
  if('open'in d)return openItem(d.open)
