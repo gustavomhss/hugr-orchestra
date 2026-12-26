@@ -344,11 +344,10 @@ test("Atlas palette and legacy links reach canonical Map and List destinations a
     // A bare library deep link opens the standalone reader; the palette journeys start from the
     // Explore workspace so the perspective tab below is reachable.
     await h.go("explore", { surface: "map", mapMode: "list" })
-    // The palette lists the canonical Explore presentations; the library is a perspective,
-    // not a destination, so it is reached through the Explore tab below.
     for (const destination of [
       { label: "Explorar · mapa", surface: "map", mode: "map" },
       { label: "Explorar · lista", surface: "map", mode: "list" },
+      { label: "Biblioteca", surface: "knowledge", mode: undefined },
       { label: "Explorar · mapa", surface: "map", mode: "map" },
     ]) {
       await page.locator("main.atw-main").focus()
@@ -358,6 +357,11 @@ test("Atlas palette and legacy links reach canonical Map and List destinations a
       await palette.getByRole("option", { name: destination.label, exact: true }).click()
       await expect(h.workspace).toHaveAttribute("data-atlas-surface", destination.surface)
       h.identities({ surface: destination.surface, target: SYNTHETIC.scope })
+      if (!destination.mode) {
+        await expect(page.locator('[data-atlas-reading="library"]')).toBeVisible()
+        h.identities({ corpus: "genesis", view: null })
+        continue
+      }
       await expect(h.surface("explorer")).toHaveAttribute("data-presentation", destination.mode)
       h.identities({ mapMode: destination.mode, view: null, corpus: null })
     }

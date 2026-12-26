@@ -1339,5 +1339,30 @@
       "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css": "100644:bc04ec149d808049fad34bb260b1ef59bd9aaa9e"
     },
     "note": "Memory member rows and controls keep their labels aligned and on one line in the revised Atlas layout. This is a presentation-only change; memory behavior, source authority and delivery guarantees are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
+      "S1:s1.subslice05.ownership.l4",
+      "S2:s2.l1.app-session",
+      "S2:s2.l2.app-session",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry"
+    ],
+    "sources": {
+      "docs/guides/atlas-screen.md": "100644:f798a96b0fb30727a1b5bdd201a47dc9da7c7054"
+    },
+    "note": "The Atlas screen guide describes Overview as the entry point, the Explore perspectives, and the Library palette command when projection is unavailable. The navigation changes do not alter ownership, approval or execution authority."
   }
 ]

@@ -66,13 +66,13 @@ The object inspector also has an expandable relationship section. It opens indiv
 
 ## Read approved Genesis documents
 
-Atlas opens the **Library**. Browse by topic or search for a document or observation. Open an observation to see
+From **Overview**, choose **Explore → Knowledge** to open the **Library**. Browse by topic or search for a document or observation. Open an observation to see
 its source and select an excerpt. **Back to results** returns to the search. The original approval and source
 record remain available from the document.
 
 If no approved Genesis corpus is configured, Library explains which documents it contains and offers **View facts** to inspect statements and their sources. This action opens the available Facts collection while keeping the investigation scope and context target. Browser Back returns to the Library.
 
-Use **Code map** to investigate the repository structure. **Memory** opens the selected agent’s project rules or task checkpoints. **Activity** shows the project delivery log. **Facts** reads the project’s fact projection. In **Ownership**, choose a repository area
+Use **Explore → Code map** to investigate the repository structure. **Memory** opens the selected agent’s project rules or task checkpoints. **Activity** shows the project delivery log. **Facts** reads the project’s fact projection. In **Responsibilities**, choose a repository area
 to read its declared responsibility, policy and briefing. **Tools** contains
 queries, review, activity and operations. When the Genesis index cannot be verified, Library shows its
 read status and offers a retry.
@@ -105,4 +105,3 @@ Following consumers and comparing revisions remain separate actions. Editing a q
 A result and its evidence retain the identity of their original read. **Locate in map** is available only when that read matches the current catalogue and the exact object is present. Otherwise, Atlas explains why location is unavailable and keeps the original content and sources readable. Returning to an earlier query cancels a pending newer execution so that its late response cannot replace the result you returned to.
 
 For previews and next targets with the same filename, the complete paths distinguish the two objects next to the preparation actions.
-
