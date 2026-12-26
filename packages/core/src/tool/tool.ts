@@ -72,6 +72,8 @@ type Config<
 }
 
 type Runtime = {
+  /** Bounded, non-authoritative search text; obtaining it must not compile JSON Schemas. */
+  readonly searchText: string
   /** Several actions hide the tool only when every one of them is wholly denied. */
   readonly permission?: string | ReadonlyArray<string>
   readonly onDemand?: true
@@ -89,6 +91,7 @@ export function make<
   const tool = Object.freeze({}) as Definition<Input, Structured>
   const definitions = new Map<string, ToolDefinition>()
   runtimes.set(tool, {
+    searchText: config.description.slice(0, 512),
     definition: (name) => {
       const cached = definitions.get(name)
       if (cached) return cached
@@ -167,6 +170,7 @@ export function dynamic(config: {
   const tool = Object.freeze({}) as AnyTool
   const definitions = new Map<string, ToolDefinition>()
   runtimes.set(tool, {
+    searchText: config.description.slice(0, 512),
     definition: (name) => {
       const cached = definitions.get(name)
       if (cached) return cached
@@ -200,6 +204,7 @@ export function withOnDemand<Input extends SchemaType<unknown>, Output extends S
   runtimes.set(decorated, { ...runtimeOf(tool), onDemand: true })
   return decorated
 }
+export const catalogText = (tool: AnyTool) => runtimeOf(tool).searchText
 export const isOnDemand = (tool: AnyTool) => runtimeOf(tool).onDemand === true
 export const definition = (name: string, tool: AnyTool) => runtimeOf(tool).definition(name)
 export const settle = (tool: AnyTool, call: ToolCall, context: Context) => runtimeOf(tool).settle(call, context)

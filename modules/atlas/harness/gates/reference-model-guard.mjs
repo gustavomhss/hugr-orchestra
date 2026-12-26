@@ -18,7 +18,7 @@
 // forces the classification to be DECLARED rather than discovered by the next reviewer.
 //
 // ── DECLARED COUNTS (gate-checked; a drift here FAILS this gate) ────────────────────────────────────────
-//   declared-modules: 38 · dead-value-exports: 115 · type-reachable: 4
+//   declared-modules: 39 · dead-value-exports: 119 · type-reachable: 4
 //   These three are read back from THIS file and asserted against the measured tree at the foot of the run
 //   (see "THE HEADER STATES COUNTS, AND THIS CHECKS THEM"). No count is QUOTED anywhere else in this
 //   header — a quoted integer that nothing checks is exactly what rotted here (task #143); this one cannot.
@@ -144,6 +144,13 @@ const BUILTIN_LEDGER = {
   // compareWorkspaceImpact to packages/core/src/atlas-impact.ts. No internal no-op caller is manufactured.
   "packages/adapter-io/src/surface/workspace-own.ts": { values: 1, shipped: "boundary/script/build.ts", banner: false },
   "packages/adapter-io/src/surface/workspace-impact.ts": { values: 1, shipped: "boundary/script/build.ts", banner: false },
+  // Rivet origin-bound task folds are shipped through native-bound.ts → boundary ./native-memory. Orchestra
+  // packages/core/src/atlas-host-memory.ts calls readNativeTaskFold after proving the host grant and native receipt;
+  // packages/core/src/rivet-atlas.ts uses MAX_NATIVE_TASK_LOG_BYTES, nativeTaskShardPath and parseNativeTaskFold
+  // to prove the selected checkpoint in the bounded, marked landed Git blob. The raw reader/parser grants no
+  // authority itself. These four values have actual consumers outside this analyser's packages/*/src subtree;
+  // native-bound.ts only re-exports them (not an in-tree caller). No reference-model banner is warranted.
+  "packages/adapter-io/src/native-task-fold.ts": { values: 4, shipped: "boundary/script/build.ts", banner: false },
   // The committed card tree's writers (repo-layout design §3, §8 step 5): the public-or-private answer that decides
   // redaction. Its caller is the merge-queue host, which is not built yet. `card-log.ts` and `transcript-blobs.ts`
   // are GONE from this ledger: `atlas respawn` (`respawn-brief.ts`) reads attempts and checks committed transcripts,

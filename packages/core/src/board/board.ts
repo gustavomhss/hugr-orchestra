@@ -65,6 +65,7 @@ import { BoardConflicts } from "./conflicts"
 import { BoardGithub } from "./github"
 import { BoardQueue } from "./queue"
 import type { BoardRecord } from "./record"
+import { RivetAtlas } from "../rivet-atlas"
 import { BoardSnapshot } from "./snapshot"
 import { BoardExecution } from "./execution"
 import { BoardIssueContent } from "./issue-content"
@@ -93,6 +94,9 @@ export const layerWith = (options: {
   readonly env?: NodeJS.ProcessEnv
   readonly gh?: BoardGithub.Gh
   readonly record?: BoardRecord.Port
+  readonly rivet?: RivetAtlas.Port
+  /** Tests may bind an exact fake bare origin to their fake GitHub repository. */
+  readonly rivetDestination?: BoardQueue.Deps["rivetDestination"]
   readonly scanner?: ReadonlyArray<string>
   readonly poll?: boolean
   /** Replaces the merge queue's `turbo` affected set; tests bind it so they need no installed workspace. */
@@ -537,6 +541,8 @@ export const layerWith = (options: {
         contract: ci.contract,
         publish: (changed) => events.publish(Board.Event.Changed, changed),
         record: options.record,
+        rivet: options.rivet,
+        rivetDestination: options.rivetDestination,
         affected: options.affected,
       })
 
@@ -1501,12 +1507,12 @@ export const layerWith = (options: {
     }),
   )
 
-export const layer = layerWith({ poll: true, record: recordPort })
+export const layer = Layer.unwrap(Effect.map(RivetAtlas.Service, (rivet) => layerWith({ poll: true, record: recordPort, rivet })))
 
 export const node = makeGlobalNode({
   service: Service,
   layer,
-  deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
+  deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node, RivetAtlas.node],
 })
 
 // Storage failures are defects: the board has no recovery for a broken database.

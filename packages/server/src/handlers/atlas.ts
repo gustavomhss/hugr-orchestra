@@ -1,10 +1,18 @@
 import { AgentV2 } from "@orchestra/core/agent"
+import { Database } from "@orchestra/core/database/database"
+import { GitCli } from "@orchestra/core/git-cli"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
+import { ProjectTable } from "@orchestra/core/project/sql"
+import { RivetAtlas } from "@orchestra/core/rivet-atlas"
+import { sql } from "drizzle-orm"
 import { SessionV2 } from "@orchestra/core/session"
 import { Atlas, AtlasWorkspace, AtlasQuery, AtlasHost, AtlasImpact } from "@orchestra/core/atlas"
 import { Global } from "@orchestra/core/global"
 import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
 import { SessionRunnerModel } from "@orchestra/core/session/runner"
 import { Catalog } from "@orchestra/core/catalog"
+import { Config } from "@orchestra/core/config"
+import { SessionCompaction } from "@orchestra/core/session"
 import { Integration } from "@orchestra/core/integration"
 import { Location } from "@orchestra/core/location"
 import { Npm } from "@orchestra/core/npm"
@@ -12,7 +20,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { LLM, LLMClient, LLMEvent, SystemPart } from "@orchestra/llm"
 import { ServiceUnavailableError } from "@orchestra/protocol/errors"
 import { SessionID } from "@orchestra/schema/session-id"
-import { Effect, Stream } from "effect"
+import { Cause, Effect, Stream } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
 import { makeAtlasSnapshotResponse } from "../atlas-snapshot-response"
@@ -28,6 +36,9 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
     const global = yield* Global.Service
     // Capture the global service here so embedded HTTP transports need no per-request Session context.
     const sessions = yield* SessionV2.Service
+    const database = yield* Database.Service
+    const git = yield* GitCli.Service
+    const locations = yield* LocationServiceMap.Service
     const unavailable = (error: Atlas.Unavailable) =>
       new ServiceUnavailableError({ service: "atlas", message: error.message })
     const at = <A, R>(call: (atlas: Atlas.Interface) => Effect.Effect<A, Atlas.Unavailable, R>) =>
@@ -63,6 +74,35 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
         return yield* call(AtlasHost.open({
           atlas: Atlas.open(dependencies, root, location.project.id),
           agents: yield* AgentV2.Service, sessions,
+          originBudget: (ref) => Effect.gen(function* () {
+            const catalog = yield* Catalog.Service
+            const config = yield* Config.Service
+            const model = (yield* catalog.model.available()).find((item) => item.providerID === ref.providerID && item.id === ref.id)
+            return model ? yield* AtlasHost.originModelBudget(model, ref, SessionCompaction.settings(yield* config.entries()).buffer) : undefined
+          }).pipe(Effect.provide(locations.get({ directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) }))),
+          origin: {
+            current: (grant, expected) => RivetAtlas.originCurrent(database.db, grant, expected),
+            checkpoint: (grant, message, call) => RivetAtlas.checkpointCurrent(database.db, grant, message, call),
+            history: (grant) => RivetAtlas.checkpointHistory(database.db, grant),
+            committed: (grant, files, checkpoint) => RivetAtlas.verifyLandedFiles(database.db, git, root, grant, files, checkpoint),
+            source: (grant) => Effect.gen(function* () {
+              // The landed archive is read only at the current canonical
+              // project Git root. The historical producer receipt is checked
+              // separately against the prior Board Session worktree; never
+              // reopen that potentially removed directory.
+              const project = yield* database.db.select({ worktree: ProjectTable.worktree, vcs: ProjectTable.vcs })
+                .from(ProjectTable).where(sql`${ProjectTable.id} = ${grant.projectId}`).get()
+              if (!project || project.vcs !== "git" || project.worktree !== root) return undefined
+              return yield* Effect.gen(function* () {
+                const source = yield* Location.Service
+                const agents = yield* AgentV2.Service
+                if (source.vcs?.type !== "git" || source.project.id !== grant.projectId ||
+                  source.project.directory !== project.worktree || source.directory !== project.worktree) return undefined
+                const agent = yield* agents.get(AgentV2.ID.make(grant.member))
+                return agent ? { root: project.worktree, agent } : undefined
+              }).pipe(Effect.provide(locations.get({ directory: project.worktree })))
+            }).pipe(Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined))),
+          },
         }, { data: global.data, root, projectId: location.project.id,
           accessContextId: `project:${location.project.id}:local-project-read`,
           location: { directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) },

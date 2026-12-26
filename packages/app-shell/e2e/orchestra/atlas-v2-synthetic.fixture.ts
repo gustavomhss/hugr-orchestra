@@ -42,6 +42,8 @@ export async function setupSyntheticAtlas(
   theme: "light" | "dark",
   options: {
     genesis?: typeof AtlasGenesisKnowledgeResult.Type
+    /** Synthetic successful admission only; no Session runtime or inference. */
+    deliverOrigin?: boolean
     // null leaves language unselected so the application chooses its default.
     locale?: "en" | "br" | null
   } = {},
@@ -281,7 +283,11 @@ export async function setupSyntheticAtlas(
       const input = Schema.decodeUnknownSync(AtlasHostExecuteInput)(body)
       const preview = prepared.get(input.preparedDigest)
       if (!preview) throw new Error("Synthetic execute must use the captured preparation")
-      const receipt = { ...syntheticReceipt, operationId: input.operationId, preparedDigest: input.preparedDigest }
+      const receipt = { ...syntheticReceipt, operationId: input.operationId, preparedDigest: input.preparedDigest,
+        ...(options.deliverOrigin && preview.kind === "resume" && preview.mode === "origin-bound" ? {
+          kind: "resume" as const, state: "delivered" as const, sessionId: "synthetic-origin-session", messageId: "synthetic-origin-message",
+          started: input.start, reason: null,
+        } : {}) }
       operations.set(input.operationId, { state: "ok", preview, receipt, request: input })
       data = { state: "ok", receipt, reconciled: false }
     } else {

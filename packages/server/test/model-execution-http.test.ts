@@ -6,6 +6,7 @@ import { Integration } from "@orchestra/core/integration"
 import { Mcp } from "@orchestra/core/mcp"
 import { ModelExecution } from "@orchestra/core/model-execution"
 import { SessionTable } from "@orchestra/core/session/sql"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Location } from "@orchestra/schema/location"
 import { Session } from "@orchestra/schema/session"
 import { eq } from "drizzle-orm"
@@ -22,6 +23,43 @@ const ref = ModelExecutionFixture.ref
 const json = ModelExecutionFixture.json
 const untouched = ModelExecutionFixture.untouched
 const reachable = ModelExecutionFixture.reachable
+
+it.live("CONTROL E6 wire: actual registry compiles the probe definition once and reuses it", () =>
+  Effect.gen(function* () {
+    const fixture = yield* ModelExecutionFixture.setup
+    const before = yield* fixture.snapshot()
+    untouched()
+    const registry = Context.get(fixture.context, ToolRegistry.Service)
+    const hidden = yield* registry.materialize([], { advertisedNames: [] })
+    expect(hidden.definitions).toEqual([])
+    expect(hidden.registrationIdentity("wire_probe")).toBeDefined()
+    untouched()
+
+    const definition = hidden.definition("wire_probe")
+    if (!definition) return yield* Effect.die("Expected registered probe definition")
+    expect(definition).toMatchObject({
+      name: "wire_probe",
+      description: "Wire materialization probe",
+      // Empty structural codec is intentionally represented by the canonical
+      // object-or-array schema; materialization is measured independently.
+      inputSchema: { anyOf: [{ type: "object" }, { type: "array" }] },
+    })
+    expect(ModelExecutionFixture.state.materializations).toBe(1)
+    expect(hidden.definition("wire_probe")).toBe(definition)
+    const advertised = yield* registry.materialize([], { advertisedNames: ["wire_probe"] })
+    expect(advertised.definitions).toHaveLength(1)
+    expect(advertised.definitions[0]).toBe(definition)
+    expect(advertised.definition("wire_probe")).toBe(definition)
+    expect(advertised.registrationIdentity("wire_probe")).toBe(hidden.registrationIdentity("wire_probe"))
+    expect(ModelExecutionFixture.state.materializations).toBe(1)
+    expect({
+      streams: ModelExecutionFixture.state.streams,
+      tools: ModelExecutionFixture.state.tools,
+      provider: ModelExecutionFixture.state.provider,
+    }).toEqual({ streams: 0, tools: 0, provider: 0 })
+    expect(yield* fixture.snapshot()).toEqual(before)
+  }),
+)
 
 it.live("CONTROL E6 wire: actual TCP list/default and both imported clients keep the existing catalog contract", () =>
   Effect.gen(function* () {

@@ -1,3 +1,4 @@
+import { ContextBudget } from "../../src/session/context-budget"
 import path from "path"
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
@@ -106,6 +107,20 @@ describe("SkillGuidance", () => {
       expect(projected).not.toContain("- skill-59 —")
       const listed = baseline.slice(baseline.indexOf("<available_skills>"), baseline.indexOf("</available_skills>"))
 
+      const budget = { ...ContextBudget.plan([], 2), skills: 68, terms: new Set(["skill-59"]) }
+      const focused = yield* projectCatalogs(generation, {
+        "core/skill-guidance": (text, value) => SkillGuidance.compact(text, value, false, budget),
+      })
+      expect(focused).toContain("/instructions")
+      expect(focused).toContain("- skill-59")
+      expect(focused).not.toContain("- skill-58")
+      expect(budget.estimate(focused)).toBeLessThanOrEqual(budget.skills)
+      const mandatory = yield* projectCatalogs(generation, {
+        "core/skill-guidance": (text, value) => SkillGuidance.compact(text, value, false, { ...budget, skills: 1 }, ["skill-00", "not-admitted"]),
+      })
+      expect(mandatory).toContain("Partial skill index")
+      expect(mandatory).toContain("- skill-00")
+      expect(mandatory).not.toContain("not-admitted")
       expect(listed.length).toBeLessThanOrEqual(12_100)
       expect(listed).toContain(`<description>${"x".repeat(299)}…</description>`)
       expect(listed).not.toContain("x".repeat(300))

@@ -1,6 +1,7 @@
 export * as SkillGuidance from "./guidance"
 
 import { makeLocationNode } from "../effect/app-node"
+import { ContextBudget } from "../session/context-budget"
 import { Context, Effect, Layer, Schema } from "effect"
 import { AgentV2 } from "../agent"
 import { PermissionV2 } from "../permission"
@@ -62,9 +63,31 @@ const clip = (text: string) =>
 const summaries = Schema.is(Schema.Array(Summary))
 
 /** Only change the layout of the exact, admitted listing. Keep XML for ambiguous multi-line entries. */
-export function compact(text: string, value: Schema.Json, index = false) {
+export function compact(text: string, value: Schema.Json, index = false, budget?: ContextBudget.Plan, required: readonly string[] = []) {
   if (!summaries(value) || value.some((skill) => /[\r\n]/.test(skill.name + skill.description))) return
   if (render(value) !== text) return
+  if (budget && value.length && budget.estimate(text) > budget.skills) {
+    const header = "Partial skill index. An omitted name is not a denial. Open /instructions with discover_tools for the complete admitted listing, or load a matching skill with skill."
+    const pinned = new Set(value.filter((entry) => required.includes(entry.name)).map((entry) => entry.name))
+    const terms = budget.terms
+    // Only rank admitted names and descriptions. No parsing of arbitrary sources,
+    // no fetching bodies here and no permission derived from a relevance score.
+    const ranked = value.map(({ name, description }) => {
+      const score = ContextBudget.relevance(terms, name, description)
+      const line = "- " + name + (index ? "" : " — " + clip(description))
+      return { line, name, score }
+    }).sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    // An admitted prerequisite is an instruction, not filler: keep its name even under a tiny advisory target.
+    let result = [header, ...[...pinned].map((name) => "- " + name)].join("\n")
+    for (const item of ranked) {
+      if (pinned.has(item.name)) continue
+      const full = result + "\n" + item.line
+      const short = result + "\n- " + item.name
+      if (budget.estimate(full) <= budget.skills) result = full
+      else if (budget.estimate(short) <= budget.skills) result = short
+    }
+    return result
+  }
   if (index && value.length) return [
     "Load matching skills by exact name with skill. Open /instructions with discover_tools for descriptions.",
     ...value.map((entry) => "- " + entry.name),

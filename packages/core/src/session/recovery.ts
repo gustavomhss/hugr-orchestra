@@ -13,7 +13,7 @@ import { TurnTransitionError } from "./runner/turn-transition"
 
 type Db = Pick<Database.Interface["db"], "select" | "insert" | "update" | "transaction">
 export type Handle = { readonly id: string; readonly sessionID: SessionSchema.ID; readonly terminal: boolean }
-type Turn = { readonly type: "workflow-reconciled" | "workflow-complete" } |
+type Turn = { readonly type: "workflow-reconciled" | "workflow-complete" | "verification-stop" } |
   { readonly type: "provider-turn"; readonly step: number; readonly needsContinuation: boolean }
 
 export class RequiredError extends Schema.TaggedErrorClass<RequiredError>()("SessionRecovery.RequiredError", {

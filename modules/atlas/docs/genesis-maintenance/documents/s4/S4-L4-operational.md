@@ -102,3 +102,7 @@ Atomicidade/retries são os existentes. Driver não cria lock global, transaçã
 
 
 CI histórica 43094387837/1b5a4801: 220 casos, 22 mutações, 18 paridades, dois WARN; parsing não executou operação. CI 48223255006: 78 testes focados verdes, scanner só sintaxe. Dez holds/limites, J1/J2 e binding abertos; operação não autorizada. Calls são callbacks; tokens/modelo/custo/tentativas não expostos UNKNOWN. [P/producers/ci-c1/receipt.json; L3 § Manutenção e alcance da evidência]
+
+## Delta de robustez do Rivet
+
+Após a atribuição real, o operador define consentimento JSON exato no lançamento do host relevante; para retirar, reinicia sem grant. A tarefa precisa ter incluído o checkpoint nativo no record privado landed. Revise a prévia, escolha modelo disponível maior se o envelope conservador em bytes recusar, e distinga admissão de execução. Um objeto candidato ausente localmente só permite reconciliar registro já landed com prova do base canônico; falta ou corrupção de prova exige investigação, nunca publicação automática.

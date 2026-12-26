@@ -1,6 +1,7 @@
 import { LLM, LLMEvent, type LLMClientShape } from "@orchestra/llm"
 import { Effect, Stream } from "effect"
 import type { Database } from "../../database/database"
+import { AuxiliaryContext } from "../auxiliary-context"
 import type { SessionCompaction } from "../compaction"
 import { SessionHistory } from "../history"
 import { SessionSchema } from "../schema"
@@ -45,17 +46,20 @@ export function createAuxiliary(input: {
     yield* subagentModels.assert(session.id, SessionRunnerModel.reference(model))
     const history = yield* SessionHistory.load(db, session.id)
     const chunks: string[] = []
-    yield* llm
-      .stream(
-        LLM.request({ model, http: { headers: SessionRunnerModel.sessionHeaders(model, session.id, session.parentID) }, messages: toLLMMessages(history, model), prompt: input.prompt }),
-      )
-      .pipe(
-        Stream.runForEach((event) => {
-          if (LLMEvent.is.providerError(event)) return Effect.die(new Error(event.message))
-          if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
-          return Effect.void
-        }),
-      )
+    const request = LLM.request({
+      model,
+      http: { headers: SessionRunnerModel.sessionHeaders(model, session.id, session.parentID) },
+      messages: toLLMMessages(history, model),
+      prompt: input.prompt,
+    })
+    yield* AuxiliaryContext.observe("generate", request)
+    yield* llm.stream(request).pipe(
+      Stream.runForEach((event) => {
+        if (LLMEvent.is.providerError(event)) return Effect.die(new Error(event.message))
+        if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
+        return Effect.void
+      }),
+    )
     return chunks.join("")
   })
 

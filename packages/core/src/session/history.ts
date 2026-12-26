@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, gte, ne, or } from "drizzle-orm"
+import { and, asc, desc, eq, gt, gte, ne, or, sql } from "drizzle-orm"
 import { Buffer } from "node:buffer"
 import { Effect, Schema } from "effect"
 import { Database } from "../database/database"
@@ -20,6 +20,72 @@ export const latestCompaction = Effect.fnUntraced(function* (db: DatabaseService
     .limit(1)
     .get()
     .pipe(Effect.orDie)
+})
+
+
+type InputBudgetRow = {
+  readonly seq: number
+  readonly owner: 0 | 1
+  readonly text: string | null
+  readonly usage: string | null
+  readonly input: number | null
+  readonly output: number | null
+  readonly reasoning: number | null
+  readonly cacheRead: number | null
+  readonly cacheWrite: number | null
+}
+
+// Context budgeting needs the active input's accounting even when the runner
+// window now starts at a checkpoint. Return only the owning text and scalar
+// counters; never materialize the underlying rows or serialized transcript.
+export const currentInputBudget = Effect.fn("SessionHistory.currentInputBudget")(function* (
+  db: DatabaseService,
+  sessionID: SessionSchema.ID,
+  through?: number,
+) {
+  const tokens = (path: string) => sql`CASE WHEN json_type(m.data, ${path}) IN ('integer', 'real')
+    THEN json_extract(m.data, ${path}) END`
+  // A single statement observes one SQLite snapshot of the owner and its
+  // successors through the window's last seq, even if a newer steer gets promoted. Both scans can use session_message_session_type_seq_idx.
+  const rows = yield* db.all<InputBudgetRow>(sql`
+    WITH owner AS (
+      SELECT seq, CASE WHEN json_type(data, '$.text') = 'text' THEN json_extract(data, '$.text') END AS text
+      FROM session_message
+      WHERE session_id = ${sessionID} AND type = 'user' ${through === undefined ? sql`` : sql`AND seq <= ${through}`}
+      ORDER BY seq DESC LIMIT 1
+    )
+    SELECT owner.seq AS seq, 1 AS owner, owner.text AS text, NULL AS usage,
+      NULL AS input, NULL AS output, NULL AS reasoning, NULL AS cacheRead, NULL AS cacheWrite
+    FROM owner
+    UNION ALL
+    SELECT m.seq, 0, NULL, json_type(m.data, '$.usageKnown'),
+      ${tokens("$.tokens.input")}, ${tokens("$.tokens.output")}, ${tokens("$.tokens.reasoning")},
+      ${tokens("$.tokens.cache.read")}, ${tokens("$.tokens.cache.write")}
+    FROM owner JOIN session_message m ON m.seq > owner.seq
+    WHERE m.session_id = ${sessionID} AND m.type = 'assistant' ${through === undefined ? sql`` : sql`AND m.seq <= ${through}`}
+    ORDER BY seq
+  `).pipe(Effect.catch(() => Effect.succeed(undefined)))
+  const owner = rows?.[0]
+  if (!rows || owner?.owner !== 1 || typeof owner.text !== "string") return
+  let spent = 0
+  let unknownTurns = 0
+  for (const row of rows.slice(1)) {
+    const counts = [row.input, row.output, row.reasoning, row.cacheRead, row.cacheWrite]
+    // Legacy rows without the flag still count when their complete normalized
+    // counters are valid. Explicitly unknown or malformed counters never hide a turn.
+    if ((row.usage !== null && row.usage !== "true") ||
+      !counts.every((value): value is number => typeof value === "number" && Number.isSafeInteger(value) && value >= 0)) {
+      unknownTurns++
+      continue
+    }
+    const total = spent + counts.reduce((sum, count) => sum + count, 0)
+    if (!Number.isSafeInteger(total)) {
+      unknownTurns++
+      continue
+    }
+    spent = total
+  }
+  return { text: owner.text, spent, unknownTurns }
 })
 
 const messageRows = Effect.fnUntraced(function* (
@@ -85,6 +151,23 @@ export const load = Effect.fn("SessionHistory.load")(function* (db: DatabaseServ
 /** Every stored message of the Session in order, compacted history included. */
 export const loadAll = Effect.fn("SessionHistory.loadAll")(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
   return yield* Effect.forEach(yield* messageRows(db, sessionID, undefined), decodeMessageRow)
+})
+
+/** Explicit archive proof reads one scoped assistant row, never the
+ * transcript. SQLite applies the UTF-8 byte cap before returning JSON to JS.
+ * A malformed or over-cap historical source cannot prove an archive series. */
+export const loadAssistantBounded = Effect.fn("SessionHistory.loadAssistantBounded")(function* (
+  db: DatabaseService, sessionID: SessionSchema.ID, messageID: SessionMessage.ID,
+) {
+  const row = yield* db.select().from(SessionMessageTable).where(and(
+    eq(SessionMessageTable.id, messageID),
+    eq(SessionMessageTable.session_id, sessionID),
+    eq(SessionMessageTable.type, "assistant"),
+    sql`length(cast(${SessionMessageTable.data} as blob)) <= ${2 * 1024 * 1024}`,
+  )).get().pipe(Effect.orDie)
+  if (!row) return undefined
+  const message = yield* decodeMessageRow(row)
+  return message.type === "assistant" ? message : undefined
 })
 
 export const loadForRunner = Effect.fn("SessionHistory.loadForRunner")(function* (

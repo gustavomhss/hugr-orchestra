@@ -5,14 +5,15 @@
 // injected past the resolution this file exists to test.
 
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
-import { appendFileSync, chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { appendFileSync, chmodSync, linkSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 import { createNativeMemory, readBoundHeader } from "../src/native-memory.js"
 import type { AtlasBinding, BoundEntry } from "../src/native-memory.js"
 import { createDurableMemory } from "../src/memory-store.js"
 import { jsonlFiles } from "../src/durable-log.js"
-import { atlasDir, legacyLogPath } from "../src/layout.js"
+import { atlasDir, legacyLogPath, memberTaskMemoryPath } from "../src/layout.js"
+import { MAX_NATIVE_TASK_LOG_BYTES, nativeTaskShardPath, parseNativeTaskFold, readNativeTaskFold } from "../src/native-task-fold.js"
 import { createMemoryRead } from "../src/memory-read.js"
 import { createAwarenessStore } from "../src/awareness-store.js"
 import { createDurableOrientation } from "../src/orientation-store.js"
@@ -97,6 +98,90 @@ afterEach(() => {
   vi.unstubAllEnvs()
   rmSync(root, { recursive: true, force: true })
   rmSync(bin, { recursive: true, force: true })
+})
+
+describe("exact native task receipt shard", () => {
+  it.skipIf(process.platform === "win32")("does not depend on other members/tasks or change the exact selected fold after valid appends", () => {
+    const base = realpathSync(root)
+    const mem = createNativeMemory(binding())
+    const selected = mem.write(taskEntry("T1", "original"))
+    const other = mem.write(taskEntry("T2", "unrelated"))
+    if (!selected.ok || !other.ok) throw new Error("native write fixture refused")
+    const exact = () => readNativeTaskFold(base, "backend", "T1", selected.ref)
+    const before = exact()
+    expect(before).toMatchObject({ ok: true, record: selected.record, fold: { stoppedAt: "s-original", lesson: "l-original" } })
+    expect(nativeTaskShardPath("backend", "T1")).toBe(".atlas/members/backend/memory/task/T1.jsonl")
+    expect(nativeTaskShardPath("backend", "../foreign")).toBeUndefined()
+    const landed = readFileSync(memberTaskMemoryPath(base, "backend", "T1"), "utf8")
+    expect(parseNativeTaskFold(landed, "backend", "T1", selected.ref)).toEqual(before)
+    // Both a later distinct checkpoint and a repeated identical native event
+    // are legitimate append-only history, not ambiguous origin selection.
+    expect(mem.write(taskEntry("T1", "later")).ok).toBe(true)
+    expect(mem.write(taskEntry("T1", "original")).ok).toBe(true)
+    expect(exact()).toEqual(before)
+    expect(parseNativeTaskFold(readFileSync(memberTaskMemoryPath(base, "backend", "T1"), "utf8"),
+      "backend", "T1", selected.ref)).toEqual(before)
+    expect(parseNativeTaskFold(landed + " ".repeat(MAX_NATIVE_TASK_LOG_BYTES),
+      "backend", "T1", selected.ref)).toMatchObject({ ok: false, refusal: "store-partial" })
+    appendFileSync(memberTaskMemoryPath(base, "backend", "T2"), "{interrupted")
+    const inaccessible = memberTaskMemoryPath(base, "lucy", "FOREIGN")
+    mkdirSync(dirname(inaccessible), { recursive: true })
+    mkdirSync(inaccessible) // cannot be read as a regular log
+    expect(mem.recall({ kind: "task", taskId: "T1" }).store).not.toBe("complete")
+    expect(exact()).toEqual(before)
+  })
+
+  it.skipIf(process.platform === "win32")("rejects missing, foreign, misplaced, incomplete, malformed or oversized selected logs", () => {
+    const base = realpathSync(root)
+    const mem = createNativeMemory(binding())
+    const selected = mem.write(taskEntry("T1", "original"))
+    const other = mem.write(taskEntry("T2", "wrong-unit"))
+    const foreign = createNativeMemory(binding({ memoryOwner: "lucy" })).write(taskEntry("T1", "foreign"))
+    if (!selected.ok || !other.ok || !foreign.ok) throw new Error("native write fixture refused")
+    const log = memberTaskMemoryPath(base, "backend", "T1")
+    const original = readFileSync(log, "utf8")
+    const exact = () => readNativeTaskFold(base, "backend", "T1", selected.ref)
+    expect(exact().ok).toBe(true)
+    expect(readNativeTaskFold(base, "backend", "T1", { ...selected.ref, contentHash: "f".repeat(64) }).ok).toBe(false)
+    // A legacy record with the exact same receipt is not a direct native
+    // task shard. An origin read must not silently resolve it.
+    writeFileSync(legacyLogPath(base, "memory"), original)
+    rmSync(log)
+    expect(exact()).toMatchObject({ ok: false, refusal: "record-not-found" })
+    for (const [body, refusal] of [
+      [original.slice(0, -1), "store-partial"],
+      [original + "{interrupted\n", "store-partial"],
+      [original + readFileSync(memberTaskMemoryPath(base, "backend", "T2"), "utf8"), "unit-mismatch"],
+      [original + readFileSync(memberTaskMemoryPath(base, "lucy", "T1"), "utf8"), "foreign-owner"],
+      [original + "\n".repeat(1024), "store-partial"],
+      [original + " ".repeat(2 * 1024 * 1024), "store-unavailable"],
+    ] as const) {
+      writeFileSync(log, body)
+      expect(exact()).toMatchObject({ ok: false, refusal })
+    }
+    writeFileSync(log, original)
+    const alternate = join(base, "alternate-task-log")
+    linkSync(log, alternate)
+    expect(exact()).toMatchObject({ ok: false, refusal: "store-unavailable" })
+    rmSync(log)
+    symlinkSync(alternate, log)
+    expect(exact()).toMatchObject({ ok: false, refusal: "store-unavailable" })
+    rmSync(log)
+    rmSync(alternate)
+    writeFileSync(log, original)
+    expect(exact().ok).toBe(true)
+  })
+
+  it.skipIf(process.platform === "win32")("rejects distinct raw records sharing a normalized event identity", () => {
+    const base = realpathSync(root)
+    const mem = createNativeMemory(binding())
+    const a = mem.write(taskEntry("T1", "café"))
+    const b = mem.write(taskEntry("T1", "cafe\u0301"))
+    if (!a.ok || !b.ok) throw new Error("native write fixture refused")
+    expect(a.ref).toEqual(b.ref)
+    expect(a.record).not.toEqual(b.record)
+    expect(readNativeTaskFold(base, "backend", "T1", a.ref)).toMatchObject({ ok: false, refusal: "ambiguous" })
+  })
 })
 
 describe("clauses 1-4 — the owner is forced from the binding", () => {

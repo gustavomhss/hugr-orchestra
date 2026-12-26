@@ -319,6 +319,20 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`verification_private_transition\` (
+          \`owner_session\` text NOT NULL,
+          \`input_id\` text NOT NULL,
+          \`ordinal\` integer NOT NULL,
+          \`plan_id\` text NOT NULL,
+          \`reservation_parent_attempt_id\` text,
+          \`previous\` text NOT NULL,
+          \`payload\` text NOT NULL,
+          \`digest\` text NOT NULL,
+          \`mac\` text NOT NULL,
+          CONSTRAINT \`verification_private_transition_pk\` PRIMARY KEY(\`owner_session\`, \`input_id\`, \`ordinal\`)
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`account_state\` (
           \`id\` integer PRIMARY KEY,
           \`active_account_id\` text,
@@ -949,6 +963,12 @@ export default {
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`session_execution_open_attempt_idx\` ON \`session_execution_attempt\` (\`session_id\`) WHERE "session_execution_attempt"."phase" in ('preparing', 'dispatching', 'held');`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`verification_private_plan_ordinal_idx\` ON \`verification_private_transition\` (\`plan_id\`,\`ordinal\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`verification_private_parent_attempt_idx\` ON \`verification_private_transition\` (\`reservation_parent_attempt_id\`);`,
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`actions_operation_location_binding_client_idx\` ON \`actions_operation\` (\`location_key\`,\`binding_id\`,\`client_id\`);`,

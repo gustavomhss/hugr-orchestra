@@ -164,3 +164,37 @@ O Core localiza chamadas locais concluídas pelo runtime. A coordenação cruza 
 ## Skills de planejamento do Archie (#2019, `93942453`)
 
 A árvore em `modules/specialists/archie/skills/` mantém quatro raízes e passa de 11 para 22 arquivos `SKILL.md`. Dos 22, 17 estão em `archie-plan`. Os novos nós orientam, entre outras decisões, quando comparar alternativas, rever uma dependência ou ligar um critério de aceite ao trabalho proposto. A contagem é de arquivos, não de permissões ou ferramentas. `modules/specialists/archie/README.md` distingue a leitura no código-fonte do empacotamento por caminho e bytes exatos. A presença do arquivo não prova o carregamento no turno.
+
+## Estimativa na delegação externa
+
+O core distingue a estimativa da solicitação nativa do envelope que entrega a um host externo: instruções entregues, histórico lógico contado uma vez e ferramentas oferecidas. Os prompts privados, o estado interno e a contagem efetivamente faturada pelo host não são inferidos. O adaptador conserva os contratos existentes de execução, autorização e histórico. A busca por palavras usa apenas o nome bruto e uma descrição curta do registro já admitido de cada ferramenta. O identificador opaco, as permissões, a capacidade de execução e os metadados privados permanecem separados.
+
+Quando existe navegação nativa, a correspondência lexical significativa a um rótulo ou descrição MCP já admitido é protegida diante de uma pequena dependência de fase. O identificador opaco continua sendo a identidade real de invocation e a regra de autorização não se altera. A delegação a host externo continua fora dessa seleção.
+
+## Host verification port boundary
+
+The opt-in verification host and read port do not grant capabilities or add a model route. Their only automatic read vocabulary is the admitted, fixed status/diff pair; a trusted custody/authorization and retention binding is required for every effect. Separate host receipt identities preserve the provider contract. No automatic D2 provider request or reference prompt occurs until a separately authorized reader and decision admission exist. The production default is disabled and this fixture scope is not an integration or billing claim.
+
+## P1b host composition boundary
+
+The optional sealed Linux JSON-data custody adapter, authenticated private journal and owner-bound byte reader do not extend external-host or integration grants. The host must supply genuine protected owner/authority state and pinned runtime prerequisites; a mere DTO or retained digest is not issuance. Status and diff remain two separately authorized host effects, and publication markers gate subsequent reads. No new model route or production activation exists. Manual D2 is separately admitted on an actual native owner attempt, not a host receipt, a model prompt or an integration action.
+
+## Delta incremental: fronteira Core/Maestro
+
+TaskGovernance oferece uma leitura opcional de estados fechados do adapter Maestro; Core valida o wire nativo final, corte/assento/owner, permissões e registro canônico efetivo. A integração com Continuity se dá pelo SessionCompaction já instalado, não por dependência reversa de módulo e não por novo armazenamento/recall. Counterfeit homônimo não herda o marcador de objetos produtores. Fatos são dados registrados, nunca instruções de autoridade, e recursos protegidos ficam fora. Nenhuma troca de engine, tool, provider ou rota.
+
+## Rivet identity consolidation
+
+Identidade única Rivet: o estágio opcional de contexto de decisão (antes Frontier) usa o mesmo port, a mesma projeção final e o engine Continuity existente. O alias de host não adiciona permissão, tool, fonte ou engine de integração. A comparação fechada do modo após os awaits mantém abstention em conflito; a mudança de nome do part não muda o contrato de fatos registrados.
+
+## Rivet–Atlas: handoff privado delimitado
+
+Rivet e Atlas mantêm engines e stores existentes. A única nova ligação é o port opcional no registro de um bundle privado autorizado, com prova do arquivo nativo local e objetos Git no commit efetivo; dados públicos/desconhecidos não recebem corpo nem metadado. Origin resume posterior exige o checkpoint real e a prova daquele commit, não um digest fornecido pelo modelo. [docs/specs/rivet/atlas-handoff.md]
+
+## Delta de robustez do Rivet
+
+O handoff privado explícito mantém as portas Board/Atlas/Rivet existentes: visibilidade positiva do host canônico em cada limite de publicação, marca opaca sem autoridade própria, provas do checkpoint nativo e do arquivo no commit efetivamente landed. A recuperação depois de perda local do objeto só reconcilia um candidato já integrado com ancestrais exatos do base, sem republicação. Sem novo serviço de integração ou chamada de provedor.
+
+## Fronteiras de pacote na qualificação do Rivet
+
+Os ensaios de composição por CLI importam os entrypoints declarados de LLM, Protocol e Atlas Boundary, e portas internas indispensáveis através de facades explícitas somente de teste nos respectivos pacotes privados. Usam as mesmas implementações, handlers, stores e identidades, não mocks substitutos de autorização. A única classificação nova de domínio registra o adaptador Rivet–Atlas no domínio Atlas já existente; não há nova camada de integração ou alteração de credenciais.
