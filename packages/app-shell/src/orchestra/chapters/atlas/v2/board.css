@@ -43,6 +43,34 @@
 .ab-head small {
   margin-inline: auto var(--athome-gap);
 }
+.ab-head > span {
+  display: flex;
+  align-items: center;
+  gap: var(--atv-small);
+  font-weight: 650;
+}
+.ab-head > span .wf-ic,
+.ab-part .wf-ic:last-child {
+  transform: rotate(-90deg);
+}
+.ab-head button + button {
+  padding-inline: 0 var(--atv-small);
+}
+.ab-board .ab-part {
+  border: var(--ab-line);
+  background: var(--ab-canvas);
+  margin-block-end: var(--atv-small);
+  padding: var(--atv-gap);
+}
+.ab-part span {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  gap: var(--atv-tight);
+}
+.ab-center span:empty {
+  display: none;
+}
 .ab-groups,
 .ab-graph {
   display: grid;
