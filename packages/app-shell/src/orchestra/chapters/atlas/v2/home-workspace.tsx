@@ -10,6 +10,7 @@ import { investigationHref } from "./state"
 import type { createWorkspaceModel } from "./model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import "./home.css"
+import { AtlasBoard } from './board'
 
 const DESTINATIONS = [
   { id: "understand", icon: "graph", view: "explore", query: { surface: "map" } },
@@ -19,6 +20,7 @@ const DESTINATIONS = [
 ] as const
 
 export function AtlasHomeWorkspace(props: {
+  onSelect: (id: string) => void
   active: boolean
   model: AtlasModel
   route: AtlasRoute
@@ -62,8 +64,12 @@ export function AtlasHomeWorkspace(props: {
   return (
     <section class="atlas-v2 athome-page" data-atlas-v2="home-workspace" hidden={!props.active}>
       <header class="athome-hero">
-        <h1>{language.t("orchestra.atlas.home.title")}</h1>
-        <p>{language.t("orchestra.atlas.home.description")}</p>
+        <h1>{language.t("orchestra.atlas.v2.nav.overview")}</h1>
+      </header>
+      <Show when={props.active}>
+        <AtlasBoard workspace={props.workspace} model={props.model} onSelect={props.onSelect} />
+      </Show>
+      <div class="athome-hero">
         <form
           class="athome-search"
           onSubmit={(event) => {
@@ -112,7 +118,7 @@ export function AtlasHomeWorkspace(props: {
             onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "screens" }))}
           />
         </div>
-      </header>
+      </div>
       <Show
         when={props.model.curationCount() + props.model.stats().drifted + props.model.stats().candidates > 0}
       >

@@ -168,6 +168,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
       </Show>
       <RetainedWorkspace active={props.active !== false && props.route.view === "overview"}>
         <AtlasHomeWorkspace
+          onSelect={props.onSelect}
           active={props.active !== false && props.route.view === "overview"}
           model={props.model}
           route={props.route}
@@ -492,4 +493,3 @@ function RetainedWorkspace(props: ParentProps<{ active: boolean }>) {
   const mounted = createMemo<boolean>((previous) => previous || props.active, false)
   return <Show when={mounted()}>{props.children}</Show>
 }
-

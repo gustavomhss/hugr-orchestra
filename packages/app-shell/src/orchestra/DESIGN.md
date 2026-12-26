@@ -1,5 +1,7 @@
 # Orchestra interface specification
 
+Atlas Overview: project groups reflow from 180px columns. The relationship board uses three equal columns above 660px of usable width; below that, the focus precedes both lists. Scroll regions cap at 320px. Use the home spacing, surface and control tokens.
+
 Inbox Slack login extends only the existing Sources dialog: shared section, button, link and status styles;
 no new glass layer, palette, material token or standalone settings page. The development fixture catalog remains
 presentation-only and never mounts the real login controller. The account panel explicitly distinguishes a
