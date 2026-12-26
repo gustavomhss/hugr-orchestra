@@ -295,9 +295,9 @@
     ],
     "sources": {
       ".github/workflows/test-ci.yml": "100644:e86dd9a2db001c315c3dcf5f226b71f409cb8ce9",
-      "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
+      "packages/core/test/preload.ts": "100644:7c31d6d243ac63000b5aeab310baa1bac9766b9d"
     },
-    "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
+    "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing. Both hosted platforms exposed the same replacement Core MCP registration refusal (PR #2081, guard 51980561482); actual isolated private Linux processes independently reproduced reuse of a sealed MCP identity seed with different ephemeral keys; test preload pairs each newly generated temporary key with its own synthetic XDG data home, while explicit inherited key/data custody and all production credential rules remain unchanged. Private actual two-process reproof and twice the native Core group pass; corrected hosted both-platform qualification remains required. Historical unindexed support/hosted-CI documents remain retained."
   },
   {
     "decision": "updated",
