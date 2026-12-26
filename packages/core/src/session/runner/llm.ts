@@ -7,14 +7,18 @@ import {
   SystemPart,
   ToolChoice,
   isContextOverflowFailure,
+  type Model,
   type ProviderErrorEvent,
   type ToolCall,
 } from "@orchestra/llm"
 import { RequestAdmission } from "@orchestra/llm/route"
 import { Cause, Context, DateTime, Effect, Fiber, FiberSet, Layer, Option, Queue, Scope, Stream } from "effect"
+import { isDeepStrictEqual } from "node:util"
 import { AgentV2 } from "../../agent"
 import { CapabilityInvocation } from "../../capability/invocation"
 import { ContextHistory } from "../context-history"
+import { WorkingMemoryTurn } from "./working-memory"
+import { WorkingMemoryView } from "../working-memory-view"
 import { Config } from "../../config"
 import { Database } from "../../database/database"
 import { EventV2 } from "../../event"
@@ -23,6 +27,7 @@ import { Location } from "../../location"
 import { LocationMutation } from "../../location-mutation"
 import { ModelV2 } from "../../model"
 import { PermissionV2 } from "../../permission"
+import { Policy } from "../../policy"
 import { SessionTrace } from "../../observability/session"
 import { ProviderV2 } from "../../provider"
 import { QuestionV2 } from "../../question"
@@ -42,7 +47,6 @@ import { SessionExecution } from "../execution"
 import { SessionContextEpoch } from "../context-epoch"
 import { SessionCompaction } from "../compaction"
 import { SessionEvent } from "../event"
-import { SessionHistory } from "../history"
 import { SessionInput } from "../input"
 import { SessionRecovery } from "../recovery"
 import { SessionMessage } from "../message"
@@ -115,6 +119,7 @@ const layer = Layer.effect(
     const snapshots = yield* Snapshot.Service
     const database = yield* Database.Service
     const permissions = yield* PermissionV2.Service
+    const policy = yield* Policy.Service
     const relay = yield* Relay.Service
     const fs = yield* FSUtil.Service
     const appProcess = yield* AppProcess.Service
@@ -149,6 +154,14 @@ const layer = Layer.effect(
       currentWorkflow: (id) => RelayWorkflowSession.current(id).pipe(Effect.provide(workflowContext), Effect.orDie),
     })
 
+    const eligibleMaintenance = (fresh: SessionSchema.Info, modelRef: ModelV2.Ref | undefined) => Effect.gen(function* () {
+      return fresh.location.directory === location.directory && fresh.location.workspaceID === location.workspaceID &&
+        fresh.projectID === location.project.id && !verificationHost.port && !verificationHost.decision &&
+        !(yield* engineOf(fresh).pipe(Effect.orDie)) &&
+        !(yield* RelayWorkflowSession.current(fresh.id).pipe(Effect.provide(workflowContext), Effect.orDie)) &&
+        (yield* subagentModels.assert(fresh.id, modelRef).pipe(Effect.as(true), Effect.catch(() => Effect.succeed(false))))
+    })
+    const sourceDependencies = { db, store, agents, models, permissions, registry: tools, policy }
     const getContext = Effect.fn("SessionRunner.getContext")(function* (sessionID: SessionSchema.ID) {
       return yield* store.context(sessionID)
     })
@@ -173,6 +186,8 @@ const layer = Layer.effect(
       attempt: SessionRecovery.Handle,
       cursor: ToolDiscovery.Cursor,
       recoverOverflow?: typeof compaction.compactAfterOverflow,
+      deferMaintenance?: (source: Parameters<SessionCompaction.Interface["afterStep"]>[0]) => void,
+      maintain = true,
     ) {
       const session = yield* getSession(sessionID)
       if (session.location.directory !== location.directory || session.location.workspaceID !== location.workspaceID)
@@ -234,8 +249,6 @@ const layer = Layer.effect(
         "orchestra.engine": engine ?? "native", "orchestra.turn.step": currentStep,
       }))
       yield* subagentModels.assert(session.id, modelRef)
-      const entries = yield* SessionHistory.entriesForRunner(db, session.id, system.baselineSeq)
-      const context = entries.map((entry) => entry.message)
       // A scoped Session (SessionScope) whose tool call budget is spent gets this turn as its last.
       const scoped = yield* store.scope(session.id)
       const isLastStep =
@@ -249,7 +262,23 @@ const layer = Layer.effect(
         (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
         currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
       if (promoted || !browse) cursor.reset()
-      const plan = yield* contextPlanForTurn(db, session.id, context, entries.at(-1)?.seq, (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model)
+      const ordinaryNative = !!model && !host && !workflow && !scoped && !verificationHost.port && !verificationHost.decision
+      const authority = { session, agent, rules: effectiveRules, permissions, registry: tools }
+      const recallRegistration = yield* WorkingMemoryTurn.earlyRecall(authority,
+        ordinaryNative && !isLastStep && !attempt.terminal && !!compaction.projection && allowed("context_recall")).pipe(
+          Effect.catch(() => Effect.succeed(undefined)))
+      const memoryView = yield* WorkingMemoryTurn.prepare({
+        db, session, agent, model, baselineSeq: system.baselineSeq,
+        hook: ordinaryNative && !isLastStep && !attempt.terminal ? compaction.projection : undefined,
+        recallRegistration, fallback: ordinaryNative,
+      })
+      const entries = memoryView.entries
+      const context = entries.map((entry) => entry.message)
+      const retainedOwner = memoryView.exceptional?.projection &&
+        memoryView.exceptional.owner.seq <= memoryView.exceptional.projection.cutSeq ? memoryView.exceptional.owner : undefined
+      const rawFallback = !!memoryView.exceptional && !memoryView.exceptional.projection
+      const plan = yield* contextPlanForTurn(db, session.id, context, memoryView.through,
+        (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model, retainedOwner)
       const decision = yield* verification.manual({ session, attempt, agent, provider: !!model, hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep, browse, active: cursor.budgeting(), rules: effectiveRules })
       if (decision === false) return { type: "verification-stop" as const }
       const materialized = decision?.materialization ?? (isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
@@ -261,6 +290,10 @@ const layer = Layer.effect(
         definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
       }
       const offered = toolMaterialization?.definitions ?? []
+      const projection = memoryView.exceptional?.projection
+      const recallReach = projection ? yield* WorkingMemoryTurn.reachable(authority, projection.recallRegistration,
+        toolMaterialization, browse, cursor.budgeting()).pipe(Effect.catch(() => Effect.succeed(undefined))) : undefined
+      if (projection && !recallReach) return yield* WorkingMemoryTurn.refusal("recall is not available on the actual tool surface")
       const verificationTurn = verification.turn({ session, attempt, agent, provider: !!model,
         hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep,
         browse, active: cursor.budgeting(), offered, materialization: toolMaterialization, rules: effectiveRules, decision,
@@ -280,25 +313,59 @@ const layer = Layer.effect(
       ] : instructions
       yield* Effect.addFinalizer(() => verificationTurn.release); const earlyVerification = verificationTurn.strict ? yield* verificationTurn.prepare : undefined
       const restrictedVerification = verificationTurn.restricted(earlyVerification)
+      if (memoryView.exceptional && (restrictedVerification || verificationTurn.held(earlyVerification)))
+        return yield* WorkingMemoryTurn.refusal("restricted verification cannot consume typed memory")
       if (verificationTurn.held(earlyVerification)) return { type: "verification-stop" as const }
       const original = model
         ? [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])]
         : []
-      const messages = model && !restrictedVerification ? yield* compaction.transform({ sessionID: session.id, messages: original, model, tools: offered }) : original
+      // The registry, instructions and verification preparation can all
+      // await after history capture. Do not let the legacy transform run on
+      // a snapshot superseded by a real typed checkpoint during those awaits.
+      const nativeMaintenance = compaction.nativeMaintenance && ordinaryNative && !isLastStep && !restrictedVerification && model
+        ? yield* SummarySource.native({ session, agent, model, rules: effectiveRules, recallRegistration,
+          materialized: toolMaterialization, browse, active: cursor.budgeting(), attemptID: attempt.id },
+          { ...sourceDependencies, eligible: (fresh) => eligibleMaintenance(fresh, modelRef) })
+        : undefined
+      const recallAccess = compaction.nativeMaintenance && model && !restrictedVerification && !memoryView.exceptional
+        ? yield* SummarySource.maskAccess({ session, agent, rules: effectiveRules, materialized: toolMaterialization }, sourceDependencies)
+        : undefined
+      if (model && !restrictedVerification && !memoryView.exceptional)
+        yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
+      const messages = model && !restrictedVerification && !memoryView.exceptional ? yield* compaction.transform({
+        sessionID: session.id, messages: original, model, tools: offered, recallAccess,
+      }) : original
+      // Membership in an old archive mask map is not proof that a result is
+      // masked in this request. Typed and raw exceptional views never mask.
+      const originalResults = new Map(compaction.maskedResult && !memoryView.exceptional ? original.flatMap((message) => message.content.flatMap((part) =>
+        part.type === "tool-result" ? [[part.id, part] as const] : [])) : [])
+      const maskedIDs = new Set(originalResults.size ? messages.flatMap((message) => message.content.flatMap((part) =>
+        part.type === "tool-result" && originalResults.has(part.id) && !isDeepStrictEqual(part, originalResults.get(part.id)) ? [part.id] : [])) : [])
       const request = model && LLM.request({
         model,
         http: {
           headers: SessionRunnerModel.sessionHeaders(model, session.id, session.parentID),
         },
         providerOptions: { openai: { promptCacheKey } },
-        system: systemText.map(SystemPart.make),
-        messages: [...messages],
+        system: WorkingMemoryTurn.advisory(projection, systemText.map(SystemPart.make)),
+        messages,
         tools: offered,
         toolChoice: isLastStep ? ToolChoice.make("none") : undefined,
       })
+      const originalSystem = memoryView.exceptional && request ? {
+        prefix: JSON.stringify(request.system), prefixLength: request.system.length,
+        history: JSON.stringify(original.filter((message) => message.role === "system")),
+      } : undefined
       if (restrictedVerification && (!model || !request || !VerificationHost.contextFits(request, model))) return { type: "verification-stop" as const }
+      if (!memoryView.exceptional) yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
       yield* SessionRecovery.dispatch(db, attempt)
-      if (!restrictedVerification && model && request && (yield* compaction.compactIfNeeded({ sessionID: session.id, entries, model, request })))
+      if (!memoryView.exceptional) yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
+      const compactionInput = model && request ? {
+        sessionID: session.id, entries, model, request, workingMemory: memoryView.marker, native: nativeMaintenance, recallAccess,
+      } : undefined
+      if (maintain && !restrictedVerification && (!memoryView.exceptional || projection ||
+          memoryView.marker.kind === "inactive" && nativeMaintenance) && compactionInput &&
+        (yield* compaction.compactIfNeeded(compactionInput)))
         return yield* Effect.die(continueAfterCompaction(currentStep))
       if (isLastStep && !attempt.terminal && scoped?.prStage === "finish")
         yield* store.advancePR(session.id, "limited").pipe(Effect.orDie)
@@ -330,7 +397,10 @@ const layer = Layer.effect(
       let overflowFailure: ProviderErrorEvent | undefined
       // MCP preparation and snapshot capture may outlive a change to the ancestor's model policy.
       yield* subagentModels.assert(session.id, modelRef)
-      if (!restrictedVerification && promoted > 0) yield* nameSession(session.id)
+      if (!restrictedVerification && !memoryView.exceptional && promoted > 0) {
+        yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
+        yield* nameSession(session.id)
+      }
       const invoke = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
         CapabilityInvocation.withContext(
           {
@@ -348,7 +418,7 @@ const layer = Layer.effect(
             nativeDenyFloor: [],
           },
           Frontier.withCapture(frontier.capture, materialization.settle({ sessionID: session.id, agent: agent.id, model: modelRef, assistantMessageID, call }).pipe(
-            Effect.provideService(ContextHistory.Capture, cursor.budgeting() && call.name === "skill" ? cursor.history.capture : undefined),
+            Effect.provideService(ContextHistory.Capture, !rawFallback && cursor.budgeting() && call.name === "skill" ? cursor.history.capture : undefined),
           )),
         ).pipe(Effect.catchTag("Capability.Failure", (error) => Effect.die(error)))
       // Every Orchestra tool call of both engines passes here, so the scope's tool allow and call count hold for both.
@@ -438,21 +508,44 @@ const layer = Layer.effect(
         }, undefined, true).pipe(Effect.andThen(execution ? execution.wake(session.id) : Effect.void))
       // A transformed copy may mask the later original that justifies folding a duplicate. Keep the strategy's
       // entire view in that case, even when the copies look alike. Recovery and overflow always use the canonical request.
-      const view = model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
+      const view = !rawFallback && model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
         original.every((message, index) => message === messages[index])
         ? cursor.history.project(context, plan, agent.id) : undefined
-      const frontier = yield* Frontier.apply({ wire: request && model && view?.folded ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request,
-        eligible: browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
+      const frontier = rawFallback ? { wire: request, capture: undefined } : yield* Frontier.apply({
+        wire: request && model && view?.folded ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request,
+        eligible: (!memoryView.exceptional || !!projection) && browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
         session, agent, location, plan, epochSeq: system.baselineSeq, attemptID: attempt.id, db, agents, store, permissions, rules: effectiveRules,
-        registry: tools, materialization: toolMaterialization, provider: governance.frontier, maskedResult: compaction.maskedResult && ((callID) => compaction.maskedResult!(session.id, callID)), nativeCurrent: (fresh) => Effect.gen(function* () {
+        registry: tools, materialization: toolMaterialization, provider: governance.frontier, maskedResult: compaction.maskedResult &&
+          ((callID) => !memoryView.exceptional && maskedIDs.has(callID) ? compaction.maskedResult!(session.id, callID) : undefined), nativeCurrent: (fresh) => Effect.gen(function* () {
           return !(yield* engineOf(fresh).pipe(Effect.orDie)) && !(yield* RelayWorkflowSession.current(fresh.id).pipe(Effect.provide(workflowContext), Effect.orDie))
         }) })
-      const wire = frontier.wire
+      let wire = frontier.wire
+      // This is the trusted actual Frontier output, including any real
+      // additive facts. Freeze it now, rather than accepting later edits.
+      const approvedSystem = memoryView.exceptional && wire ? JSON.stringify(wire.system) : undefined
       const delegatedSystem = isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText
       const instructionFiles = host ? InstructionContext.agentsPaths(system.snapshot) : undefined
       yield* annotateContextEnvelope({ plan, wire, hosted: !!(host && agent.info), delegatedSystem, contextText, instructionFiles, history: context, tools: offered, view })
       const preparedVerification = verificationTurn.strict ? earlyVerification : yield* verificationTurn.prepare
       if (!(yield* verificationTurn.beforeProvider(preparedVerification)) || restrictedVerification && (!wire || !model || !VerificationHost.contextFits(wire, model)) || decision && (!(offered.length === 1 && offered[0].name === "verification_evidence") || !(yield* decision.current))) return { type: "verification-stop" as const }
+      if (memoryView.exceptional) {
+        if (!wire || !originalSystem || approvedSystem === undefined)
+          return yield* WorkingMemoryTurn.refusal("native wire is unavailable")
+        wire = yield* WorkingMemoryTurn.beforeProvider({ ...authority, db, baselineSeq: system.baselineSeq,
+          exceptional: memoryView.exceptional, store, agents, models, materialized: toolMaterialization,
+          reach: recallReach, browse, active: cursor.budgeting(), rawMessages: original,
+          system: { ...originalSystem, approved: approvedSystem }, nativeCurrent: (fresh) => Effect.gen(function* () {
+            return !(yield* engineOf(fresh).pipe(Effect.orDie)) &&
+              !(yield* RelayWorkflowSession.current(fresh.id).pipe(Effect.provide(workflowContext), Effect.orDie)) &&
+              !verificationHost.port && !verificationHost.decision &&
+              (yield* subagentModels.assert(fresh.id, modelRef).pipe(Effect.exit))._tag === "Success"
+          }),
+        }, wire).pipe(Effect.catch(() => WorkingMemoryTurn.refusal("current native authority unavailable")))
+      } else {
+        if (compaction.nativeMaintenance && maskedIDs.size > 0 && (!recallAccess || !(yield* recallAccess.current)))
+          return yield* WorkingMemoryTurn.refusal("archive recall changed before provider")
+        yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
+      }
       const source = wire
         ? llm.stream(wire)
         : host && agent.info
@@ -532,12 +625,12 @@ const layer = Layer.effect(
           const failure =
             stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
           if (
-            recoverOverflow && !restrictedVerification &&
-            model &&
-            request &&
+            recoverOverflow && maintain && !restrictedVerification &&
+            (!memoryView.exceptional || !!nativeMaintenance && (projection || memoryView.marker.kind === "inactive")) &&
+            compactionInput &&
             !publisher.hasAssistantStarted() &&
             isContextOverflowFailure(overflowFailure ?? failure) &&
-            (yield* restore(recoverOverflow({ sessionID: session.id, entries, model, request })))
+            (yield* restore(recoverOverflow(compactionInput)))
           )
             return yield* Effect.die(continueAfterOverflowCompaction(currentStep))
           if (overflowFailure) yield* publish(overflowFailure)
@@ -610,9 +703,16 @@ const layer = Layer.effect(
                 files,
               }),
             )
-            if (!restrictedVerification) yield* compaction.afterStep(SummarySource.settled(session, agent, modelRef, stepSettlement,
-              !interrupted && stream._tag === "Success" && settled._tag === "Success" ? request : undefined,
-              { store, agents, models, engineOf, scope: scoped?.scope }))
+            if (!restrictedVerification && !rawFallback) {
+              const settledSource = SummarySource.settled(session, agent, modelRef, stepSettlement,
+                !interrupted && stream._tag === "Success" && settled._tag === "Success" ? (memoryView.exceptional ? wire : request) : undefined,
+                { store, agents, models, engineOf, scope: scoped?.scope }, nativeMaintenance)
+              // Legacy/custom afterStep contracts are unchanged. Only the
+              // actual native maintenance strategy moves its pass beyond
+              // tool cleanup, scoped teardown and durable attempt finish.
+              if (deferMaintenance) deferMaintenance(settledSource)
+              else yield* compaction.afterStep(settledSource)
+            }
           }
           // Terminal failure follows accounting even when the provider already finished the step.
           if (interrupted && publisher.hasAssistantStarted())
@@ -642,10 +742,17 @@ const layer = Layer.effect(
       )
     }, Effect.scoped)
     const runTurnAttempt = (sessionID: SessionSchema.ID, promotion: SessionInput.Delivery | undefined, step: number,
-      cursor: ToolDiscovery.Cursor, recoverOverflow?: typeof compaction.compactAfterOverflow) => SessionRecovery.track(db, sessionID, step,
-        (attempt) => runTurnBody(sessionID, promotion, step, attempt, cursor, recoverOverflow).pipe(
+      cursor: ToolDiscovery.Cursor, recoverOverflow?: typeof compaction.compactAfterOverflow, maintain = true) => Effect.gen(function* () {
+      if (compaction.joinMaintenance) yield* compaction.joinMaintenance(sessionID)
+      let deferred: Parameters<SessionCompaction.Interface["afterStep"]>[0] | undefined
+      const result = yield* SessionRecovery.track(db, sessionID, step,
+        (attempt) => runTurnBody(sessionID, promotion, step, attempt, cursor, recoverOverflow,
+          compaction.nativeMaintenance ? (source) => { deferred = source } : undefined, maintain).pipe(
           Effect.provideService(RequestAdmission.Caller, sessionID),
         ))
+      if (deferred) yield* compaction.afterStep(deferred)
+      return result
+    })
     type TurnResult =
       | { readonly type: "workflow-reconciled" | "workflow-complete" | "verification-stop" }
       | { readonly type: "provider-turn"; readonly needsContinuation: boolean; readonly step: number }
@@ -657,7 +764,7 @@ const layer = Layer.effect(
     ) => Effect.Effect<TurnResult, RunError>
 
     const runAfterOverflowCompaction: RunTurn = Effect.fnUntraced(function* (sessionID, promotion, step, cursor) {
-      return yield* runTurnAttempt(sessionID, promotion, step, cursor).pipe(
+      return yield* runTurnAttempt(sessionID, promotion, step, cursor, undefined, !compaction.nativeMaintenance).pipe(
         Effect.catchDefect(
           Effect.fnUntraced(function* (defect) {
             if (!(defect instanceof TurnTransitionError)) return yield* Effect.die(defect)
@@ -676,7 +783,7 @@ const layer = Layer.effect(
           Effect.fnUntraced(function* (defect) {
             if (!(defect instanceof TurnTransitionError)) return yield* Effect.die(defect)
             yield* Effect.yieldNow
-            if (defect.transition._tag === "ContinueAfterOverflowCompaction")
+            if (defect.transition._tag === "ContinueAfterOverflowCompaction" || compaction.nativeMaintenance)
               return yield* runAfterOverflowCompaction(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
             return yield* runTurn(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
           }),
@@ -688,6 +795,7 @@ const layer = Layer.effect(
       readonly sessionID: SessionSchema.ID
       readonly force: boolean
     }) {
+      if (compaction.joinMaintenance) yield* compaction.joinMaintenance(input.sessionID)
       const continuation = yield* SessionRecovery.continuation(db, input.sessionID)
       const hasSteer = continuation?.terminal ? false : yield* SessionInput.hasPending(db, input.sessionID, "steer")
       const hasQueue = hasSteer || continuation?.terminal ? false : yield* SessionInput.hasPending(db, input.sessionID, "queue")
@@ -695,7 +803,11 @@ const layer = Layer.effect(
       // `session-idle` hooks run once the drain ends, settled, failed or interrupted; they only record, so the drain ends
       // as it would have.
       yield* Effect.addFinalizer(() => tools.session({ operation: "session-idle", sessionID: input.sessionID }).pipe(Effect.exit))
-      yield* SessionDirectCommands.failInterruptedTools({ events, store }, input.sessionID)
+      yield* SessionDirectCommands.failInterruptedTools({ events, store }, input.sessionID).pipe(
+        Effect.catchDefect((error) => error instanceof WorkingMemoryView.Refused
+          ? SessionRecovery.track(db, input.sessionID, continuation?.step ?? 1, () => Effect.die(error))
+          : Effect.die(error)),
+      )
       let promotion: SessionInput.Delivery | undefined = hasSteer ? "steer" : hasQueue ? "queue" : undefined
       let shouldRun = input.force || continuation !== undefined || hasSteer || hasQueue
       let resumedStep = continuation?.step ?? 1
@@ -757,13 +869,28 @@ const layer = Layer.effect(
           recordFailure(input.sessionID, cause).pipe(Effect.catchCause(() => Effect.void)),
         ),
         Effect.onInterrupt(() =>
-          permissions
-            .cancelSession(input.sessionID)
-            .pipe(Effect.andThen(questions.cancelSession(input.sessionID))),
+          (compaction.cancelMaintenance?.(input.sessionID) ?? Effect.void).pipe(
+            Effect.ensuring(permissions.cancelSession(input.sessionID).pipe(Effect.andThen(questions.cancelSession(input.sessionID)))),
+          ),
         ),
       )
 
-    const auxiliary = createAuxiliary({ getSession, db, llm, models, subagentModels, compaction })
+    const auxiliary = createAuxiliary({ getSession, db, llm, models, subagentModels, compaction,
+      native: Effect.fnUntraced(function* (session: SessionSchema.Info, model: Model) {
+        if (!(yield* eligibleMaintenance(session, SessionRunnerModel.reference(model))) || (yield* store.scope(session.id))) return
+        const agent = yield* agents.select(session.agent)
+        const rules = [...(agent.info?.permissions.map((rule) => ({ ...rule })) ?? []), ...(yield* store.permissions(session.id))]
+        const recallRegistration = yield* WorkingMemoryTurn.earlyRecall({ session, agent, rules, permissions, registry: tools }, true)
+          .pipe(Effect.catch(() => Effect.succeed(undefined)))
+        if (!recallRegistration) return
+        // An explicit exclusive SessionV2.compact has no model navigator;
+        // materialize exactly the real fixed recall definition.
+        const materialized = yield* tools.materialize(rules, { advertisedNames: ["context_recall"] })
+        return yield* SummarySource.native({ session, agent, model, rules, recallRegistration,
+          materialized, browse: false, active: false },
+          { ...sourceDependencies, eligible: (fresh) => eligibleMaintenance(fresh, SessionRunnerModel.reference(model)) })
+      }),
+    })
 
     return Service.of({
       run,
@@ -805,6 +932,7 @@ export const node = makeLocationNode({
     TaskGovernance.node,
     SessionCompaction.node,
     PermissionV2.node,
+    Policy.node,
     FSUtil.node,
     AppProcess.node,
     SkillV2.node,

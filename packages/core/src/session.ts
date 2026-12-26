@@ -3,7 +3,7 @@ export * from "./session/schema"
 
 import { Cause, DateTime, Effect, Layer, Option, Schema, Context, Semaphore, Stream } from "effect"
 import { ListAnchor } from "@orchestra/schema/session"
-import { and, asc, desc, eq } from "drizzle-orm"
+import { and, asc, desc, eq, sql } from "drizzle-orm"
 import { ProjectV2 } from "./project"
 import { ModelV2 } from "./model"
 import { Location } from "./location"
@@ -22,6 +22,7 @@ import { SessionStore } from "./session/store"
 import { makeRead } from "./session/read"
 import { resolvePrompt } from "./session/resolve-prompt"
 import { SessionExecution } from "./session/execution"
+import type { SessionRunCoordinator } from "./session/run-coordinator"
 import { makeGlobalNode } from "./effect/app-node"
 import { MessageDecodeError, PromptBlockedError } from "./session/error"
 import { SessionEvent } from "./session/event"
@@ -62,6 +63,7 @@ export { SessionMeeting } from "./session/meeting"
 export { MeetingConsolidation } from "./session/meeting-consolidation"
 export { SessionTodo } from "./session/todo"
 export { SessionCompaction } from "./session/compaction"
+export { SessionWorkingMemoryHost } from "./session/working-memory-host"
 export { SessionHistory } from "./session/history"
 export { SessionDiagnostics } from "./session/diagnostics"
 export { SessionEvent, SessionMessage, SessionSubagentModels }
@@ -262,8 +264,9 @@ const layer = Layer.effect(
       execution.withRunner(session.id, use)
 
     // Session operations hold the Session as a drain would, so none interleaves with a running turn.
-    const exclusive = <A, E>(session: Pick<SessionSchema.Info, "id">, effect: Effect.Effect<A, E>) =>
-      execution.exclusive(session.id, effect).pipe(
+    const exclusive = <A, E>(session: Pick<SessionSchema.Info, "id">, effect: Effect.Effect<A, E>,
+      options?: SessionRunCoordinator.ExclusiveOptions) =>
+      (options === undefined ? execution.exclusive(session.id, effect) : execution.exclusive(session.id, effect, options)).pipe(
         Effect.flatMap(
           Option.match({
             onNone: () => Effect.fail(new BusyError({ sessionID: session.id })),
@@ -568,7 +571,24 @@ const layer = Layer.effect(
         const target = input.messageID ? rows.findIndex((row) => row.id === input.messageID) : rows.length
         if (target < 0) return yield* new MessageNotFoundError({ sessionID: source.id, messageID: input.messageID! })
         const reverted = source.revert ? rows.findIndex((row) => row.id === source.revert?.messageID) : -1
-        const kept = rows.slice(0, reverted < 0 ? target : Math.min(target, reverted))
+        const kept = yield* Effect.filter(rows.slice(0, reverted < 0 ? target : Math.min(target, reverted)), (row) =>
+          Effect.gen(function* () {
+            if (row.type !== "compaction") return true
+            // A projected wrapper is never copied into a foreign Session. For
+            // nonnegative markers, confirm exact native plain event identity;
+            // a stripped .2 or unexplained marker cannot be a legacy summary.
+            if (Object.hasOwn(row.data, "workingMemory")) return false
+            if (row.seq < 0) return true
+            const genuine = yield* db.get<{ found: number }>(sql`select exists(select 1 from event where
+              aggregate_id = ${source.id} and seq = ${row.seq} and type = 'session.next.compaction.ended.1'
+              and case when json_valid(data) then json_extract(data,'$.sessionID') = ${source.id}
+                and json_extract(data,'$.messageID') = ${row.id} and json_type(data,'$.workingMemory') is null
+                and json_extract(data,'$.text') = json_extract(${JSON.stringify(row.data)},'$.summary')
+                and json_extract(data,'$.recent') = json_extract(${JSON.stringify(row.data)},'$.recent')
+                and json_extract(data,'$.reason') = json_extract(${JSON.stringify(row.data)},'$.reason')
+                and json_extract(data,'$.timestamp') = json_extract(${JSON.stringify(row.data)},'$.time.created') else 0 end) as found`).pipe(Effect.orDie)
+            return genuine?.found === 1
+          }))
         const forked = yield* create({ location: source.location, agent: source.agent, model: source.model }, undefined, source.id)
         yield* SessionLifecycle.rename(db, events, { sessionID: forked.id, title: forkedTitle(source.title) })
         // As the legacy import does: copied rows take negative sequences below every event the fork will project.
@@ -721,6 +741,7 @@ const layer = Layer.effect(
           runner(session, (runner) => runner.compact(session.id)).pipe(
             Effect.mapError((error) => new RunFailedError({ sessionID: session.id, message: messageOf(error) })),
           ),
+          { interruptOnCancel: true },
         )
       }),
       wait: Effect.fn("V2Session.wait")(function* (sessionID) {

@@ -1,31 +1,29 @@
-import { and, asc, desc, eq, gt, gte, ne, or, sql } from "drizzle-orm"
+import { and, asc, eq, gt, gte, ne, or, sql } from "drizzle-orm"
 import { Buffer } from "node:buffer"
 import { Effect, Schema } from "effect"
+import { isDeepStrictEqual } from "node:util"
 import { Database } from "../database/database"
 import { MessageDecodeError } from "./error"
 import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
 import { SessionContextEpochTable, SessionMessageTable } from "./sql"
+import { WorkingMemoryView } from "./working-memory-view"
 
-type DatabaseService = Database.Interface["db"]
+type DatabaseService = Database.Query
 
 const decode = Schema.decodeUnknownEffect(SessionMessage.Message)
 
+// Epoch replacement is an old plain-summary behavior, never a typed marker.
 export const latestCompaction = Effect.fnUntraced(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
-  return yield* db
-    .select({ seq: SessionMessageTable.seq })
-    .from(SessionMessageTable)
-    .where(and(eq(SessionMessageTable.session_id, sessionID), eq(SessionMessageTable.type, "compaction")))
-    .orderBy(desc(SessionMessageTable.seq))
-    .limit(1)
-    .get()
-    .pipe(Effect.orDie)
+  const marker = yield* WorkingMemoryView.classify(db, sessionID).pipe(
+    Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+  return marker.kind === "legacy" ? { seq: marker.seq } : undefined
 })
-
 
 type InputBudgetRow = {
   readonly seq: number
   readonly owner: 0 | 1
+  readonly messageID: string | null
   readonly text: string | null
   readonly usage: string | null
   readonly input: number | null
@@ -42,6 +40,7 @@ export const currentInputBudget = Effect.fn("SessionHistory.currentInputBudget")
   db: DatabaseService,
   sessionID: SessionSchema.ID,
   through?: number,
+  expectedOwner?: WorkingMemoryView.Owner,
 ) {
   const tokens = (path: string) => sql`CASE WHEN json_type(m.data, ${path}) IN ('integer', 'real')
     THEN json_extract(m.data, ${path}) END`
@@ -49,16 +48,16 @@ export const currentInputBudget = Effect.fn("SessionHistory.currentInputBudget")
   // successors through the window's last seq, even if a newer steer gets promoted. Both scans can use session_message_session_type_seq_idx.
   const rows = yield* db.all<InputBudgetRow>(sql`
     WITH owner AS (
-      SELECT seq, CASE WHEN json_type(data, '$.text') = 'text' THEN json_extract(data, '$.text') END AS text
+      SELECT id, seq, CASE WHEN json_type(data, '$.text') = 'text' THEN json_extract(data, '$.text') END AS text
       FROM session_message
       WHERE session_id = ${sessionID} AND type = 'user' ${through === undefined ? sql`` : sql`AND seq <= ${through}`}
       ORDER BY seq DESC LIMIT 1
     )
-    SELECT owner.seq AS seq, 1 AS owner, owner.text AS text, NULL AS usage,
+    SELECT owner.seq AS seq, 1 AS owner, owner.id AS messageID, owner.text AS text, NULL AS usage,
       NULL AS input, NULL AS output, NULL AS reasoning, NULL AS cacheRead, NULL AS cacheWrite
     FROM owner
     UNION ALL
-    SELECT m.seq, 0, NULL, json_type(m.data, '$.usageKnown'),
+    SELECT m.seq, 0, NULL, NULL, json_type(m.data, '$.usageKnown'),
       ${tokens("$.tokens.input")}, ${tokens("$.tokens.output")}, ${tokens("$.tokens.reasoning")},
       ${tokens("$.tokens.cache.read")}, ${tokens("$.tokens.cache.write")}
     FROM owner JOIN session_message m ON m.seq > owner.seq
@@ -66,7 +65,8 @@ export const currentInputBudget = Effect.fn("SessionHistory.currentInputBudget")
     ORDER BY seq
   `).pipe(Effect.catch(() => Effect.succeed(undefined)))
   const owner = rows?.[0]
-  if (!rows || owner?.owner !== 1 || typeof owner.text !== "string") return
+  if (!rows || owner?.owner !== 1 || typeof owner.text !== "string" ||
+    expectedOwner && (owner.messageID !== expectedOwner.id || owner.seq !== expectedOwner.seq)) return
   let spent = 0
   let unknownTurns = 0
   for (const row of rows.slice(1)) {
@@ -132,20 +132,28 @@ const decodeMessageRow = (row: typeof SessionMessageTable.$inferSelect) =>
     ),
   )
 
+const epochBaseline = (db: DatabaseService, sessionID: SessionSchema.ID) =>
+  db.select({ baselineSeq: SessionContextEpochTable.baseline_seq }).from(SessionContextEpochTable)
+    .where(eq(SessionContextEpochTable.session_id, sessionID)).get().pipe(Effect.orDie)
+
 export const load = Effect.fn("SessionHistory.load")(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
-  const [epoch, compaction] = yield* Effect.all(
-    [
-      db
-        .select({ baselineSeq: SessionContextEpochTable.baseline_seq })
-        .from(SessionContextEpochTable)
-        .where(eq(SessionContextEpochTable.session_id, sessionID))
-        .get()
-        .pipe(Effect.orDie),
-      latestCompaction(db, sessionID),
-    ],
-    { concurrency: "unbounded" },
-  )
-  return yield* Effect.forEach(yield* messageRows(db, sessionID, compaction, epoch?.baselineSeq), decodeMessageRow)
+  return yield* db.transaction((tx) => Effect.gen(function* () {
+    const epoch = yield* epochBaseline(tx, sessionID)
+    const marker = yield* WorkingMemoryView.classify(tx, sessionID).pipe(
+      Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+    if (marker.kind === "bound" || marker.kind === "inactive") {
+      // Store.context is the genuine context window, not the durable/UI
+      // transcript (loadAll). A queued steer is allowed on this read-only path.
+      const owner = marker.kind === "bound" ? yield* WorkingMemoryView.currentOwner(tx, sessionID, true).pipe(
+        Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason)))) : undefined
+      const view = yield* WorkingMemoryView.window(tx, sessionID, epoch?.baselineSeq ?? Number.MIN_SAFE_INTEGER,
+        marker.kind === "bound" ? marker.fence.pointer.cutSeq : null, owner).pipe(
+          Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+      return view.entries.map((entry) => entry.message)
+    }
+    return yield* Effect.forEach(yield* messageRows(tx, sessionID,
+      marker.kind === "legacy" ? { seq: marker.seq } : undefined, epoch?.baselineSeq), decodeMessageRow)
+  })).pipe(Effect.catchTag("SqlError", Effect.die))
 })
 
 /** Every stored message of the Session in order, compacted history included. */
@@ -233,26 +241,56 @@ export const entriesForRunner = Effect.fn("SessionHistory.entriesForRunner")(fun
   db: DatabaseService,
   sessionID: SessionSchema.ID,
   baselineSeq: number,
+  classified?: WorkingMemoryView.Marker,
 ) {
-  const compaction = yield* latestCompaction(db, sessionID)
-  const cached = sessionWindows(db).windows.get(sessionID)
-  const boundary = cached?.entries[cached.entries.length - 1]
-  if (cached && cached.baselineSeq === baselineSeq && cached.compactionSeq === compaction?.seq && boundary) {
-    const rows = yield* messageRows(db, sessionID, compaction, baselineSeq, boundary.seq)
-    if (rows[0]?.seq === boundary.seq) {
-      const tail = yield* decodeRunnerRows(db, rows)
-      // The durable (session, seq) key is unique and ordered. Only the last cached row is mutable;
-      // account for its replacement and the appended delta without recounting the retained prefix.
-      const entries = cached.entries.slice(0, -1).concat(tail)
-      const retainedBytes = cached.retainedBytes - (messageBytes.get(boundary.message) ?? 0)
-        + tail.reduce((sum, entry) => sum + (messageBytes.get(entry.message) ?? 0), 0)
-      rememberRunnerWindow(db, sessionID, baselineSeq, compaction?.seq, entries, retainedBytes)
-      return entries
+  // One snapshot for marker classification AND row reads. Keep the original
+  // database identity for the normal runner cache, not the ephemeral tx facade.
+  return yield* db.transaction((tx) => Effect.gen(function* () {
+    const marker = yield* WorkingMemoryView.classify(tx, sessionID).pipe(
+      Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+    if (classified && !isDeepStrictEqual(classified, marker))
+      return yield* Effect.die(new WorkingMemoryView.Refused("history marker changed"))
+    if (marker.kind === "bound" || marker.kind === "inactive") {
+      // A model caller without a validated projection may only receive
+      // bounded own raw history. Store.context uses its separate typed cut.
+      return (yield* WorkingMemoryView.window(tx, sessionID, baselineSeq, null).pipe(
+        Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))).entries
     }
-  }
-  const entries = yield* decodeRunnerRows(db, yield* messageRows(db, sessionID, compaction, baselineSeq))
-  rememberRunnerWindow(db, sessionID, baselineSeq, compaction?.seq, entries)
-  return entries
+    const compaction = marker.kind === "legacy" ? { seq: marker.seq } : undefined
+    const cached = sessionWindows(db).windows.get(sessionID)
+    const boundary = cached?.entries[cached.entries.length - 1]
+    if (cached && cached.baselineSeq === baselineSeq && cached.compactionSeq === compaction?.seq && boundary) {
+      const rows = yield* messageRows(tx, sessionID, compaction, baselineSeq, boundary.seq)
+      if (rows[0]?.seq === boundary.seq) {
+        const tail = yield* decodeRunnerRows(db, rows)
+        const entries = cached.entries.slice(0, -1).concat(tail)
+        const retainedBytes = cached.retainedBytes - (messageBytes.get(boundary.message) ?? 0)
+          + tail.reduce((sum, entry) => sum + (messageBytes.get(entry.message) ?? 0), 0)
+        rememberRunnerWindow(db, sessionID, baselineSeq, compaction?.seq, entries, retainedBytes)
+        return entries
+      }
+    }
+    const entries = yield* decodeRunnerRows(db, yield* messageRows(tx, sessionID, compaction, baselineSeq))
+    rememberRunnerWindow(db, sessionID, baselineSeq, compaction?.seq, entries)
+    return entries
+  })).pipe(Effect.catchTag("SqlError", Effect.die))
+})
+
+/** Recovery uses the actual complete native cut, never the later marker seq. */
+export const recoveryContext = Effect.fnUntraced(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
+  return yield* db.transaction((tx) => Effect.gen(function* () {
+    const marker = yield* WorkingMemoryView.classify(tx, sessionID).pipe(
+      Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+    if (marker.kind === "none" || marker.kind === "legacy") {
+      const epoch = yield* epochBaseline(tx, sessionID)
+      return yield* Effect.forEach(yield* messageRows(tx, sessionID,
+        marker.kind === "legacy" ? { seq: marker.seq } : undefined, epoch?.baselineSeq), decodeMessageRow)
+    }
+    const window = yield* WorkingMemoryView.window(tx, sessionID, Number.MIN_SAFE_INTEGER,
+      marker.kind === "bound" ? marker.fence.pointer.cutSeq : null).pipe(
+        Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+    return window.entries.map((entry) => entry.message)
+  })).pipe(Effect.catchTag("SqlError", Effect.die))
 })
 
 export * as SessionHistory from "./history"

@@ -1,7 +1,7 @@
 name: guards
 
-# Cheap tripwires over the lines and paths a PR changes. No build, so it runs on every PR rather than only with the
-# epic label. A gate finding fails the job; a warn finding is an annotation only.
+# Cheap tripwires run on every PR. The base-owned Rivet gate additionally runs
+# scoped native conformance on affected PRs; a proven ordinary-prose-only diff is N/A.
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
@@ -51,3 +51,275 @@ jobs:
             runner="$RUNNER_TEMP/guards-base/script/guards/run.ts"
           fi
           GUARDRAIL_APPROVED="${approved#,}" bun run "$runner" --cwd "$PWD" --base "$BASE"
+
+  # The repository-owned judge is selected from the exact target commit. This
+  # runs for every PR; only a positive base-owned N/A decision avoids native jobs.
+  rivet-working-memory-selection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.selection.outputs.mode }}
+      policy: ${{ steps.selection.outputs.policy }}
+      judge_tree: ${{ steps.selection.outputs.judge_tree }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-download-url: ${{ runner.os == 'Windows' && 'https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-windows-x64-baseline.zip' || 'https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip' }}
+      - name: Capture trusted judge tool identities
+        id: wm_tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          native_path() {
+            if [ "$RUNNER_OS" = Windows ]; then cygpath -m "$1"; else realpath "$1"; fi
+          }
+          # Candidate dependency setup may reinstall Bun in its standard path.
+          # Retain the exact independently provisioned executable.
+          temp="$RUNNER_TEMP"
+          if [ "$RUNNER_OS" = Windows ]; then temp=$(cygpath -u "$RUNNER_TEMP"); fi
+          tool_dir=$(mktemp -d "$temp/rivet-wm-tool.XXXXXX")
+          bun_name=bun
+          if [ "$RUNNER_OS" = Windows ]; then bun_name=bun.exe; fi
+          cp "$(command -v bun)" "$tool_dir/$bun_name"
+          chmod +x "$tool_dir/$bun_name"
+          bun_bin=$(native_path "$tool_dir/$bun_name")
+          git_bin=$(native_path "$(command -v git)")
+          if [ "$RUNNER_OS" = Windows ]; then py_bin=$(native_path "$(command -v python)"); else py_bin=$(native_path "$(command -v python3)"); fi
+          gh_bin=$(native_path "$(command -v gh)")
+          test "$("$bun_bin" --version)" = 1.3.14
+          printf 'bun=%s\ngit=%s\npython=%s\ngh=%s\ntrusted_path=%s\nbun_sha=%s\ngit_sha=%s\npython_sha=%s\n' \
+            "$bun_bin" "$git_bin" "$py_bin" "$gh_bin" "$PATH" \
+            "$(sha256sum "$bun_bin" | cut -d' ' -f1)" \
+            "$(sha256sum "$git_bin" | cut -d' ' -f1)" \
+            "$(sha256sum "$py_bin" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Resolve exact base-owned Rivet judge
+        shell: bash
+        env:
+          WM_BASE: ${{ github.event.pull_request.base.sha }}
+          WM_GIT: ${{ steps.wm_tools.outputs.git }}
+        run: |
+          set -euo pipefail
+          [[ "$WM_BASE" =~ ^[a-f0-9]{40}$ ]]
+          judge="$WM_BASE"
+          if ! "$WM_GIT" cat-file -e "$judge:script/guards/rivet-working-memory/run.ts"; then
+            test "$judge" = a1bb13436bfaf9913c05671adfc93d8e9827077a
+            judge="$GITHUB_SHA"
+            echo "Initial exact-base bootstrap; requires independent owner qualification"
+          fi
+          dir=$(mktemp -d "$RUNNER_TEMP/rivet-wm-judge.XXXXXX")
+          GIT_NO_REPLACE_OBJECTS=1 "$WM_GIT" archive "$judge" script/guards/rivet-working-memory | tar -x -C "$dir"
+          : > "$dir/bunfig.toml"
+          echo "WM_TRUSTED=$dir" >> "$GITHUB_ENV"
+      - name: Select exact candidate evidence and authorize deliberate judge change
+        id: selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WM_BASE: ${{ github.event.pull_request.base.sha }}
+          WM_HEAD: ${{ github.event.pull_request.head.sha }}
+          WM_PR: ${{ github.event.pull_request.number }}
+          WM_OWNER: ${{ github.event.repository.owner.login }}
+          WM_BUN: ${{ steps.wm_tools.outputs.bun }}
+          WM_GIT: ${{ steps.wm_tools.outputs.git }}
+          WM_PYTHON: ${{ steps.wm_tools.outputs.python }}
+          WM_GH: ${{ steps.wm_tools.outputs.gh }}
+          WM_TRUSTED_PATH: ${{ steps.wm_tools.outputs.trusted_path }}
+          BASH_ENV: ""
+          BUN_OPTIONS: ""
+          NODE_OPTIONS: ""
+          ENV: ""
+          LD_PRELOAD: ""
+          LD_LIBRARY_PATH: ""
+          DYLD_INSERT_LIBRARIES: ""
+          PYTHONPATH: ""
+          PYTHONHOME: ""
+        run: |
+          set -euo pipefail
+          cd "$WM_TRUSTED"
+          # The selector receives only its actual read-only approval and Git receipt.
+          trusted_env=(env -i "PATH=$WM_TRUSTED_PATH" "HOME=$HOME" "TMPDIR=$RUNNER_TEMP" "GITHUB_OUTPUT=$GITHUB_OUTPUT"
+            "GITHUB_SHA=$GITHUB_SHA" "GITHUB_REPOSITORY=$GITHUB_REPOSITORY" "WM_REPO=$GITHUB_WORKSPACE"
+            "WM_BASE=$WM_BASE" "WM_HEAD=$WM_HEAD" "WM_PR=$WM_PR" "WM_OWNER=$WM_OWNER" "GH_TOKEN=$GH_TOKEN"
+            "WM_BUN=$WM_BUN" "WM_GIT=$WM_GIT" "WM_PYTHON=$WM_PYTHON" "WM_GH=$WM_GH")
+          "${trusted_env[@]}" "$WM_BUN" "--config=$WM_TRUSTED/bunfig.toml" test "$WM_TRUSTED/script/guards/rivet-working-memory/contract.test.ts" --reporter=junit "--reporter-outfile=$WM_TRUSTED/contract.xml"
+          test -s "$WM_TRUSTED/contract.xml"
+          "${trusted_env[@]}" "$WM_BUN" "--config=$WM_TRUSTED/bunfig.toml" "$WM_TRUSTED/script/guards/rivet-working-memory/run.ts" select
+
+  rivet-working-memory-native:
+    needs: rivet-working-memory-selection
+    if: needs.rivet-working-memory-selection.result == 'success' && needs.rivet-working-memory-selection.outputs.mode == 'affected'
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-download-url: ${{ runner.os == 'Windows' && 'https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-windows-x64-baseline.zip' || 'https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip' }}
+      - name: Capture trusted judge tool identities
+        id: wm_tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          native_path() {
+            if [ "$RUNNER_OS" = Windows ]; then cygpath -m "$1"; else realpath "$1"; fi
+          }
+          # Candidate dependency setup may reinstall Bun in its standard path.
+          # Retain the exact independently provisioned executable.
+          temp="$RUNNER_TEMP"
+          if [ "$RUNNER_OS" = Windows ]; then temp=$(cygpath -u "$RUNNER_TEMP"); fi
+          tool_dir=$(mktemp -d "$temp/rivet-wm-tool.XXXXXX")
+          bun_name=bun
+          if [ "$RUNNER_OS" = Windows ]; then bun_name=bun.exe; fi
+          cp "$(command -v bun)" "$tool_dir/$bun_name"
+          chmod +x "$tool_dir/$bun_name"
+          bun_bin=$(native_path "$tool_dir/$bun_name")
+          git_bin=$(native_path "$(command -v git)")
+          if [ "$RUNNER_OS" = Windows ]; then py_bin=$(native_path "$(command -v python)"); else py_bin=$(native_path "$(command -v python3)"); fi
+          gh_bin=$(native_path "$(command -v gh)")
+          test "$("$bun_bin" --version)" = 1.3.14
+          printf 'bun=%s\ngit=%s\npython=%s\ngh=%s\ntrusted_path=%s\nbun_sha=%s\ngit_sha=%s\npython_sha=%s\n' \
+            "$bun_bin" "$git_bin" "$py_bin" "$gh_bin" "$PATH" \
+            "$(sha256sum "$bun_bin" | cut -d' ' -f1)" \
+            "$(sha256sum "$git_bin" | cut -d' ' -f1)" \
+            "$(sha256sum "$py_bin" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Materialize exact tracked source bytes on Windows
+        if: runner.os == 'Windows'
+        run: |
+          git config --local core.autocrlf false
+          git checkout-index --force --all
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Linux native sandbox dependencies
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap >/dev/null || ! command -v socat >/dev/null; then
+            sudo apt-get update -qq || { sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/apt-mirrors.txt; sudo apt-get update -qq; }
+            sudo apt-get install -y -qq bubblewrap socat
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Actual Windows Core runtime prerequisite
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./script/windows-core-runtime.ps1
+      - name: Actual native Rivet conformance and required mutation receipts
+        env:
+          WM_BASE: ${{ github.event.pull_request.base.sha }}
+          WM_HEAD: ${{ github.event.pull_request.head.sha }}
+          WM_JUDGE_TREE: ${{ needs.rivet-working-memory-selection.outputs.judge_tree }}
+          WM_SELECTION: ${{ needs.rivet-working-memory-selection.outputs.mode }}
+          WM_POLICY: ${{ needs.rivet-working-memory-selection.outputs.policy }}
+          WM_BUN: ${{ steps.wm_tools.outputs.bun }}
+          WM_GIT: ${{ steps.wm_tools.outputs.git }}
+          WM_PYTHON: ${{ steps.wm_tools.outputs.python }}
+          WM_TRUSTED_PATH: ${{ steps.wm_tools.outputs.trusted_path }}
+          WM_BUN_SHA: ${{ steps.wm_tools.outputs.bun_sha }}
+          WM_GIT_SHA: ${{ steps.wm_tools.outputs.git_sha }}
+          WM_PYTHON_SHA: ${{ steps.wm_tools.outputs.python_sha }}
+          BASH_ENV: ""
+          BUN_OPTIONS: ""
+          NODE_OPTIONS: ""
+          ENV: ""
+          LD_PRELOAD: ""
+          LD_LIBRARY_PATH: ""
+          DYLD_INSERT_LIBRARIES: ""
+          PYTHONPATH: ""
+          PYTHONHOME: ""
+        run: |
+          set -euo pipefail
+          # Native child tests need the actual installed ripgrep/Omni/runtime PATH.
+          native_path="$PATH"
+          export PATH="$WM_TRUSTED_PATH" GIT_NO_REPLACE_OBJECTS=1
+          if [ "$RUNNER_OS" = Windows ]; then native_path=$(cygpath -wp "$native_path"); fi
+          unset BUN_OPTIONS NODE_OPTIONS BASH_ENV BUN_CONFIG BUN_CONFIG_NO_ENV_FILE GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+          test "$(sha256sum "$WM_BUN" | cut -d' ' -f1)" = "$WM_BUN_SHA"
+          test "$(sha256sum "$WM_GIT" | cut -d' ' -f1)" = "$WM_GIT_SHA"
+          test "$(sha256sum "$WM_PYTHON" | cut -d' ' -f1)" = "$WM_PYTHON_SHA"
+          [[ "$WM_BASE" =~ ^[a-f0-9]{40}$ ]]
+          judge="$WM_BASE"
+          if ! "$WM_GIT" cat-file -e "$judge:script/guards/rivet-working-memory/run.ts"; then
+            test "$judge" = a1bb13436bfaf9913c05671adfc93d8e9827077a
+            judge="$GITHUB_SHA"
+          fi
+          test "$("$WM_GIT" rev-parse "$judge:script/guards/rivet-working-memory")" = "$WM_JUDGE_TREE"
+          invoke() (
+            revision="$1"; tree="$2"; action="$3"; replacement="$4"
+            temp="$RUNNER_TEMP"
+            if [ "$RUNNER_OS" = Windows ]; then temp=$(cygpath -u "$RUNNER_TEMP"); fi
+            dir=$(mktemp -d "$temp/rivet-wm-judge.XXXXXX")
+            # Fresh exact bytes at every use, after candidate dependency setup.
+            "$WM_GIT" -C "$GITHUB_WORKSPACE" archive "$revision" script/guards/rivet-working-memory | tar -x -C "$dir"
+            : > "$dir/bunfig.toml"
+            cd "$dir"
+            if [ "$RUNNER_OS" = Windows ]; then dir=$(cygpath -m "$dir"); fi
+            trusted_env=(env -i "PATH=$WM_TRUSTED_PATH" "WM_NATIVE_PATH=$native_path" "HOME=${HOME:-}" "USERPROFILE=${USERPROFILE:-}"
+              "TMPDIR=${TMPDIR:-$RUNNER_TEMP}" "TEMP=${TEMP:-$RUNNER_TEMP}" "TMP=${TMP:-$RUNNER_TEMP}" "SystemRoot=${SystemRoot:-${SYSTEMROOT:-}}"
+              "SystemDrive=${SystemDrive:-}" "WINDIR=${WINDIR:-}" "COMSPEC=${COMSPEC:-}" "PATHEXT=${PATHEXT:-}"
+              "APPDATA=${APPDATA:-}" "LOCALAPPDATA=${LOCALAPPDATA:-}" "ProgramFiles=${ProgramFiles:-}" "SHELL=${SHELL:-}"
+              "GITHUB_ACTIONS=true" "CI=true" "GITHUB_WORKSPACE=$GITHUB_WORKSPACE" "GITHUB_SHA=$GITHUB_SHA" "GITHUB_REPOSITORY=$GITHUB_REPOSITORY"
+              "RUNNER_TEMP=$RUNNER_TEMP" "RUNNER_OS=$RUNNER_OS" "RUNNER_ARCH=$RUNNER_ARCH" "HUGR_OMNI_ADDON=$HUGR_OMNI_ADDON"
+              "HUGR_OMNI_SUPERVISOR=$HUGR_OMNI_SUPERVISOR" "ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD=${ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD:-1}"
+              "WM_BASE=$WM_BASE" "WM_HEAD=$WM_HEAD" "WM_REPO=$GITHUB_WORKSPACE" "WM_SELECTION=$WM_SELECTION" "WM_POLICY=$WM_POLICY"
+              "WM_JUDGE_TREE=$tree" "WM_REPLACEMENT=$replacement" "WM_BUN=$WM_BUN" "WM_GIT=$WM_GIT" "WM_PYTHON=$WM_PYTHON")
+            # Pinned Bun 1.3.14 requires the single --config=<path> argument:
+            # the two-argument form may exit zero without executing the script.
+            "${trusted_env[@]}" "$WM_BUN" "--config=$dir/bunfig.toml" "$dir/script/guards/rivet-working-memory/run.ts" "$action" | tee "$dir/driver.log"
+            platform=linux
+            if [ "$RUNNER_OS" = Windows ]; then platform=win32; fi
+            case "$action" in
+              run) grep -Fxq "Rivet actual conformance passed on $platform, exact $GITHUB_SHA" "$dir/driver.log" ;;
+              mutations) grep -Fxq "Rivet actual mutation conformance passed on $platform, exact $GITHUB_SHA, 12" "$dir/driver.log" ;;
+              replacement-contract) grep -Fxq "Supplemental replacement contract passed, exact $GITHUB_SHA" "$dir/driver.log" ;;
+              *) exit 1 ;;
+            esac
+          )
+          invoke "$judge" "$WM_JUDGE_TREE" run 0
+          invoke "$judge" "$WM_JUDGE_TREE" mutations 0
+          # Supplemental replacement qualification after the base judge passes.
+          # It never substitutes candidate self-judgement for the base receipt.
+          if [ "$WM_POLICY" = owner-decision ]; then
+            replacement=$("$WM_GIT" rev-parse "$GITHUB_SHA:script/guards/rivet-working-memory")
+            invoke "$GITHUB_SHA" "$replacement" replacement-contract 1
+            invoke "$GITHUB_SHA" "$replacement" run 1
+            invoke "$GITHUB_SHA" "$replacement" mutations 1
+          fi
+
+  # This is the single stable status to require on dev. A skipped matrix is
+  # never evidence unless the independently selected scope was explicitly N/A.
+  rivet-working-memory-conformance:
+    name: rivet-working-memory-conformance
+    needs: [rivet-working-memory-selection, rivet-working-memory-native]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require actual selected host results
+        env:
+          SELECT_RESULT: ${{ needs.rivet-working-memory-selection.result }}
+          NATIVE_RESULT: ${{ needs.rivet-working-memory-native.result }}
+          WM_MODE: ${{ needs.rivet-working-memory-selection.outputs.mode }}
+          WM_POLICY: ${{ needs.rivet-working-memory-selection.outputs.policy }}
+          WM_JUDGE_TREE: ${{ needs.rivet-working-memory-selection.outputs.judge_tree }}
+        run: |
+          set -euo pipefail
+          test "$SELECT_RESULT" = success
+          [[ "$WM_JUDGE_TREE" =~ ^[a-f0-9]{40}$ ]]
+          case "$WM_MODE/$WM_POLICY/$NATIVE_RESULT" in
+            na/unchanged/skipped) echo "Base-owned scope N/A: only ordinary repo-only prose changed" ;;
+            affected/unchanged/success|affected/bootstrap/success|affected/owner-decision/success) echo "Both actual native host lanes passed" ;;
+            *) echo "Rivet conformance incomplete: $WM_MODE/$WM_POLICY/$NATIVE_RESULT"; exit 1 ;;
+          esac

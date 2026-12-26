@@ -121,6 +121,7 @@
     "./session-status-event": "./src/session-status-event.ts",
     "./session-subagent-models": "./src/session-subagent-models.ts",
     "./session-todo": "./src/session-todo.ts",
+    "./session-working-memory": "./src/session-working-memory.ts",
     "./skill": "./src/skill.ts",
     "./tui-event": "./src/tui-event.ts",
     "./upstream-attribution": "./src/upstream-attribution.ts",

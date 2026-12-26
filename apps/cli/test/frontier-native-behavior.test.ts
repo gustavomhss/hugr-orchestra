@@ -4,10 +4,17 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-type Trace = { kind: "native" | "summary"; bytes: number; action: string; facts: number; original: boolean; checkpoint: boolean }
-type Receipt = { mode: string; capability: boolean; registered: number; readCount: number; summaryCount: number;
-  beforeCompact: number; afterCompact: number; canonicalOutcome: string; decision: string; decisionSource: string;
-  compactionEnded: number; traces: Trace[] }
+type State = "ORIENT" | "CLARIFY" | "READY_TO_DRAFT"
+type Trace = { kind: "native" | "producer"; bytes: number; wireSHA256: string; action: string; facts: number;
+  original: boolean; originalCalls: number; originalResultParts: number; checkpoint: boolean;
+  ownerOccurrences: number; ownerIDOccurrences: number; ownerExact: boolean;
+  memoryState?: State; checkpointID?: string; renderSHA256?: string; factState?: State;
+  originalCallID?: string; originalMessageID?: string }
+type Receipt = { mode: string; capability: boolean; registered: number; readCount: number; producerCount: number;
+  decisionContext: { effectiveFlag: string; canonicalRecordRegistration: boolean; recordPermission: string; recallPermission: string; routeLimits: unknown };
+  beforeCompact: number; afterCompact: number; canonicalOutcome: State; decision: State; decisionSource: string;
+  compactionStarted: number; compactionEnded: number; legacyEnded: number; compactionFailed: number;
+  typed?: { eventID: string; cutSeq: number; recordSeq: number; renderSHA256: string; exactState: State }; traces: Trace[] }
 const fixture = fileURLToPath(new URL("./fixture/frontier-native-behavior.ts", import.meta.url))
 async function arm(mode: "off" | "facts" | "disabled"): Promise<Receipt> {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "frontier-product-behavior-")))
@@ -37,7 +44,9 @@ async function arm(mode: "off" | "facts" | "disabled"): Promise<Receipt> {
 }
 
 // This behavioral subprocess lane is qualified specifically on Linux CI.
-test.skipIf(process.platform !== "linux")("native product composition compares actual CCP checkpoint and canonical Maestro fact with owner recall", async () => {
+// The restored typed comparison is separate from the older V2 read/recall
+// controls. No deliberately impoverished memory to manufacture a Facts gain.
+test.skipIf(process.platform !== "linux")("native Maestro: paired restored working memory with optional canonical Facts, same task outcome", async () => {
   const off = await arm("off")
   const facts = await arm("facts")
   const disabled = await arm("disabled")
@@ -47,61 +56,96 @@ test.skipIf(process.platform !== "linux")("native product composition compares a
     totalRequests: report.traces.length,
     normalizedBytes: report.traces.reduce((total, trace) => total + trace.bytes, 0),
     beforeActions: report.traces.slice(0, report.beforeCompact).map((trace) => trace.action),
-    recallDiscoveries: report.traces.filter((trace) => trace.action === "discover:context_recall").length,
-    recallSearches: report.traces.filter((trace) => trace.action === "recall-search").length,
-    recallLookups: report.traces.filter((trace) => trace.action === "recall-lookup").length,
+    actualFactPackets: report.traces.reduce((total, trace) => total + trace.facts, 0),
+    typedValueFactOverlap: report.traces.filter((trace) => trace.checkpoint && trace.memoryState !== undefined && trace.factState !== undefined).length,
+    rawOriginalFactOverlap: report.traces.filter((trace) => (trace.originalCalls > 0 || trace.originalResultParts > 0) && trace.facts > 0).length,
+    recallActions: report.traces.filter((trace) => trace.action === "discover:context_recall" || trace.action.startsWith("recall-")).length,
   })
   const baseline = metrics(off)
   const treatment = metrics(facts)
-  // Report measurements before any assertions so a failed qualification still
-  // preserves the full observations. A discover call is navigation; it is not
-  // an actual recall acquisition. Neither kind is excluded from request/byte totals.
+  // Preserve actual ordered observations even on a failed assertion. Signed
+  // differences can be zero or negative; the identical task is already served
+  // by the exact working-memory value. Facts are independently observed, not
+  // asserted to save calls. These are normalized serialized bytes, not tokens.
   console.log("frontier-native-behavior", JSON.stringify([baseline, treatment, metrics(disabled)]))
   console.log("frontier-native-comparison", JSON.stringify({
     samePreCompactActions: JSON.stringify(baseline.beforeActions) === JSON.stringify(treatment.beforeActions),
+    sameTaskOutcome: baseline.decision === treatment.decision && baseline.canonicalOutcome === treatment.canonicalOutcome,
     nativeRequestsSaved: baseline.nativeRequests - treatment.nativeRequests,
     totalRequestsSaved: baseline.totalRequests - treatment.totalRequests,
     normalizedBytesSaved: baseline.normalizedBytes - treatment.normalizedBytes,
-    recallDiscoveriesSaved: baseline.recallDiscoveries - treatment.recallDiscoveries,
-    recallSearchesSaved: baseline.recallSearches - treatment.recallSearches,
-    recallLookupsSaved: baseline.recallLookups - treatment.recallLookups,
+    recallActionsSaved: baseline.recallActions - treatment.recallActions,
+    actualCanonicalFactPackets: treatment.actualFactPackets,
+    typedValueFactOverlap: treatment.typedValueFactOverlap,
+    rawOriginalFactOverlap: treatment.rawOriginalFactOverlap,
   }))
   for (const report of [off, facts, disabled]) {
-    // Expected outcome fixed independently from the scripted decision: actual
+    // Expected outcome fixed independently from the scripted producer: actual
     // canonical admission reducer receives a clear, work-kind assessment.
     expect(report.canonicalOutcome).toBe("READY_TO_DRAFT")
     expect(report.decision).toBe("READY_TO_DRAFT")
     expect(report.readCount).toBe(2)
     expect(report.registered).toBeGreaterThan(8)
-    expect(report.traces.every((trace) => trace.bytes > 0)).toBe(true)
+    expect(report.traces.every((trace) => trace.bytes > 0 && /^[0-9a-f]{64}$/.test(trace.wireSHA256) && trace.action.length > 0)).toBe(true)
     expect(report.traces.filter((trace) => trace.action === "record-admission")).toHaveLength(1)
+    expect(report.traces.filter((trace) => trace.action === "read:a")).toHaveLength(1)
+    expect(report.traces.filter((trace) => trace.action === "read:b")).toHaveLength(1)
     expect(report.traces.filter((trace) => trace.action === "compact")).toHaveLength(1)
-    expect(report.traces.filter((trace) => trace.original).every((trace) => trace.facts === 0)).toBe(true)
+    expect(report.traces.every((trace) => trace.originalCalls === trace.originalResultParts &&
+      trace.originalCalls === (trace.original ? 1 : 0) &&
+      (trace.original ? !!trace.originalCallID && !!trace.originalMessageID : !trace.originalCallID && !trace.originalMessageID))).toBe(true)
+    expect(report.traces.filter((trace) => trace.originalCalls > 0 || trace.originalResultParts > 0).every((trace) => trace.facts === 0)).toBe(true)
+    expect(report.traces.every((trace) => trace.facts === 0 || trace.facts === 1 && trace.factState === report.canonicalOutcome)).toBe(true)
+    expect(report.legacyEnded).toBe(0)
+    expect(report.compactionFailed).toBe(0)
   }
-  for (const enabled of [off, facts]) {
+  for (const enabled of [baseline, treatment]) {
     expect(enabled.capability).toBe(true)
-    expect(enabled.summaryCount).toBe(1)
+    expect(enabled.producerCount).toBe(1)
+    expect(enabled.compactionStarted).toBe(1)
     expect(enabled.compactionEnded).toBe(1)
-    expect(enabled.traces.filter((trace) => trace.kind === "summary")).toHaveLength(1)
-    expect(enabled.traces.some((trace) => trace.checkpoint && !trace.original)).toBe(true)
+    expect(enabled.traces.filter((trace) => trace.kind === "producer").map((trace) => trace.action)).toEqual(["typed-producer"])
+    expect(enabled.decisionSource).toBe("memory")
+    expect(enabled.recallActions).toBe(0) // honest zero-extra-recall for adequate exact memory in BOTH arms
+    expect(enabled.typed).toBeDefined()
+    const typed = enabled.typed!
+    expect(typed.exactState).toBe(enabled.canonicalOutcome)
+    expect(typed.cutSeq).toBeGreaterThanOrEqual(typed.recordSeq)
+    const restored = enabled.traces.filter((trace) => trace.checkpoint)
+    expect(restored.length).toBeGreaterThan(0)
+    expect(restored.every((trace) => trace.kind === "native" && trace.checkpointID === typed.eventID &&
+      trace.renderSHA256 === typed.renderSHA256 && trace.memoryState === typed.exactState && !trace.original &&
+      trace.originalCalls === 0 && trace.originalResultParts === 0 && trace.ownerExact && trace.ownerOccurrences === 1 && trace.ownerIDOccurrences === 1)).toBe(true)
+    expect(restored.filter((trace) => trace.action === "decision:memory")).toHaveLength(1)
+    expect(enabled.rawOriginalFactOverlap).toBe(0)
   }
-  expect(off.decisionSource).toBe("recalled")
-  expect(off.traces.every((trace) => trace.facts === 0)).toBe(true)
-  expect(off.traces.filter((trace) => trace.action === "recall-search")).toHaveLength(1)
-  expect(off.traces.filter((trace) => trace.action === "recall-lookup")).toHaveLength(1)
-  expect(facts.decisionSource).toBe("fact")
-  expect(facts.traces.some((trace) => trace.checkpoint && trace.facts === 1 && !trace.original)).toBe(true)
+  expect(baseline.decisionContext.effectiveFlag).toBe("off")
+  expect(treatment.decisionContext.effectiveFlag).toBe("facts")
+  expect(disabled.decisionContext.effectiveFlag).toBe("facts")
+  for (const enabled of [baseline, treatment]) {
+    expect(enabled.decisionContext.canonicalRecordRegistration).toBe(true)
+    expect(enabled.decisionContext.recordPermission).toBe("allow")
+    expect(enabled.decisionContext.recallPermission).toBe("allow")
+  }
+  expect(baseline.actualFactPackets).toBe(0)
+  // ON must actually exercise the native treatment, not just its configured
+  // flag. If this fails, the already printed actual receipt and policy/route
+  // observations support diagnosing eligibility, suppression or capacity.
+  // Overlap with the adequate advisory value is an observed cost, not savings.
+  expect(treatment.traces.filter((trace) => trace.checkpoint && trace.action === "decision:memory" &&
+    trace.facts === 1 && trace.factState === "READY_TO_DRAFT" && trace.originalCalls === 0 && trace.originalResultParts === 0)).toHaveLength(1)
+  expect(treatment.typedValueFactOverlap).toBeGreaterThanOrEqual(1)
   expect(treatment.beforeActions).toEqual(baseline.beforeActions)
-  // The fact can first appear after an authentic navigator or recall step.
-  // Do not manufacture a speedup by forbidding or excluding those observed
-  // actions. A neutral or negative measured saving remains visible above.
-  expect(treatment.recallSearches).toBeLessThanOrEqual(baseline.recallSearches)
-  expect(treatment.recallLookups).toBeLessThanOrEqual(baseline.recallLookups)
+  expect(treatment.decision).toBe(baseline.decision)
+  // A genuine canonical Fact may repeat the exact state stored as advisory
+  // memory: report this distinction rather than equating advisory text with
+  // authoritative native evidence or forcing a benefit/suppression assertion.
   expect(disabled.capability).toBe(false)
   expect(disabled.decisionSource).toBe("original")
-  expect(disabled.summaryCount).toBe(0)
+  expect(disabled.producerCount).toBe(0)
+  expect(disabled.compactionStarted).toBe(0)
   expect(disabled.compactionEnded).toBe(0)
+  expect(disabled.typed).toBeUndefined()
   expect(disabled.traces.every((trace) => !trace.checkpoint && trace.facts === 0)).toBe(true)
-  // This measures one scripted normalized-wire experiment, not model quality
-  // or billed tokens. The actual three-arm comparison is reported above.
+  expect(disabled.traces.filter((trace) => trace.action === "decision:original" && trace.original && trace.originalCalls === 1 && trace.originalResultParts === 1)).toHaveLength(1)
 }, 190_000)

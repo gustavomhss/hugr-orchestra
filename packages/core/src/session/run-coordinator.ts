@@ -17,6 +17,8 @@ export type RunOptions = {
 
 export type ExclusiveOptions = {
   readonly wait?: boolean
+  /** Opt-in joins interruption of the exact owned operation; by default a cancelled caller only detaches. */
+  readonly interruptOnCancel?: boolean
   /** Opt-in discards wakes during this exclusive operation; the default retains them. */
   readonly discardPending?: boolean
 }
@@ -162,7 +164,16 @@ export const make = <Key, E>(options: {
         // The caller hears the effect's own outcome; the entry only settles ownership, so it never fails.
         const owner = start(key, next, effect.pipe(Effect.onExit((exit) => Deferred.done(result, exit)), Effect.ignore))
         // Join this owner, not its entry: a pending wake can reuse the entry for a held successor drain.
-        return restore(Fiber.await(owner)).pipe(
+        const waiting = restore(Fiber.await(owner))
+        const owned = exclusiveOptions?.interruptOnCancel ? waiting.pipe(
+          Effect.onInterrupt(() => Effect.suspend(() => {
+            if (active.get(key) !== next || next.owner !== owner) return Effect.void
+            next.stopping = true
+            // Never stop a successor under the same key/entry. Retain durable pending wakes and join this owner only.
+            return Fiber.interrupt(owner)
+          })),
+        ) : waiting
+        return owned.pipe(
           Effect.andThen(Deferred.isDone(result)),
           // An interrupt before work starts completes the owner without publishing a result.
           Effect.flatMap((done) => done ? Deferred.await(result) : Effect.interrupt),

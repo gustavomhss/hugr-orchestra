@@ -1,0 +1,61 @@
+/** Base-owned, fixed package/test invocations. The future server policy must
+ * protect this directory, the judge inputs and every workflow/action path. */
+export const bootstrapBase = "a1bb13436bfaf9913c05671adfc93d8e9827077a"
+export const gateDirectory = "script/guards/rivet-working-memory"
+export const decisionPath = "docs/specs/rivet/working-memory-change-decision.json"
+export const invariants = ["WM01", "WM02", "WM03", "WM04", "WM05", "WM06", "WM07", "WM08", "WM09", "WM10", "WM11", "WM12"] as const
+export type Invariant = typeof invariants[number]
+export type Host = "linux" | "win32"
+export type Anchor = { file: string; suite: string; name: string }
+export type Group = { cwd: string; files: readonly string[]; passes: readonly Anchor[]; omni: boolean; linuxOnly?: true }
+export const groups: readonly Group[] = [
+  { cwd: "packages/schema", files: ["session-working-memory.test.ts", "event-manifest.test.ts"],
+    passes: [{ file: "test/session-working-memory.test.ts", suite: "SessionWorkingMemory parsed storage contract", name: "all seven sections and exact owner/custody receipts roundtrip without coercion or rewriting" }], omni: false },
+  { cwd: "modules/continuity", files: ["working-memory-domain/domain.test.ts", "working-memory-native.test.ts", "working-memory-projection.test.ts", "working-memory-producer-prompt.test.ts", "working-memory-conformance.test.ts", "v2-maintenance.test.ts", "v2-strategy.test.ts", "v2-tools.test.ts", "frontier-native-read-behavior.test.ts"],
+    passes: [{ file: "test/working-memory-domain/domain.test.ts", suite: "working memory domain", name: "deterministic initial seven sections, source-owned exact text and host inventory" }, { file: "test/working-memory-native.test.ts", suite: "", name: "native cut, actual raw witness and historical-only reservations survive a delta without old raw retransmission" }, { file: "test/working-memory-projection.test.ts", suite: "", name: "actual accepted checkpoint: cold/warm native projection, live child overlay, exact recall and external causal refusal" }, { file: "test/working-memory-conformance.test.ts", suite: "", name: "F4 native semantic conformance, incremental continuity and two independent restart witnesses" }, { file: "test/working-memory-conformance.test.ts", suite: "", name: "F4 WM09: actual >10012 physical rows and >36 MiB through repeated native cuts; bounded restart and warm reads" }, { file: "test/v2-maintenance.test.ts", suite: "Native Rivet maintenance", name: "actual auto threshold, settled lifecycle, join before next attempt, protected memory and unchanged covered bytes" }, { file: "test/v2-maintenance.test.ts", suite: "Native Rivet maintenance", name: "actual recall allow→deny during the final bounded source read prevents the first producer dispatch" }, { file: "test/frontier-native-read-behavior.test.ts", suite: "", name: "actual native read → Continuity threshold mask → real paginated recall within configured capacity" }], omni: false },
+  { cwd: "packages/core", files: ["session-working-memory-database.test.ts", "session-working-memory-event.test.ts", "session-working-memory-host.test.ts", "session-working-memory-view.test.ts", "event-replay-compaction-marker.test.ts", "session-history.test.ts", "session-projector.test.ts", "permission.test.ts", "session-compaction-failure.test.ts", "prompt-context-compaction.test.ts", "session-runner-stop.test.ts", "database-sqlite.test.ts", "session-subagent-models.test.ts", "session-run-coordinator-exclusive.test.ts", "session-runner-tool-registry.test.ts", "rivet-native-summary-source.test.ts", "frontier-cut.test.ts", "frontier-residency.test.ts", "frontier-runner.test.ts"],
+    passes: [{ file: "test/session-working-memory-database.test.ts", suite: "", name: "opening a fresh or unchanged database verifies the exact fence and preserves a bound local pointer" }, { file: "test/session-working-memory-database.test.ts", suite: "", name: "the generated additive migration upgrades the pre-custody layout and preserves real preexisting data" }, { file: "test/session-run-coordinator-exclusive.test.ts", suite: "SessionRunCoordinator", name: "opt-in exclusive caller cancellation joins its exact owner cleanup and retains one durable wake" }, { file: "test/session-subagent-models.test.ts", suite: "SessionSubagentModels", name: "notifies only committed policy; deferred foreign-key commit failure rolls back without notification" }, { file: "test/database-sqlite.test.ts", suite: "", name: "one-shot all query plans release the committed WAL read snapshot" }, { file: "test/database-sqlite.test.ts", suite: "", name: "one-shot values query plans release the committed WAL read snapshot" }], omni: true },
+  { cwd: "packages/server", files: ["event-stream.test.ts"],
+    passes: [{ file: "test/event-stream.test.ts", suite: "event stream", name: "skips an event the public schema cannot name and keeps the subscription" }], omni: true },
+  { cwd: "apps/cli", files: ["frontier-native-behavior.test.ts", "rivet-operator-flow.test.ts", "rivet-operator-positive.test.ts", "rivet-atlas-native-behavior.test.ts"],
+    passes: [{ file: "test/frontier-native-behavior.test.ts", suite: "", name: "native Maestro: paired restored working memory with optional canonical Facts, same task outcome" }], omni: true, linuxOnly: true },
+]
+export const files = groups.flatMap((group) => group.files.map((file) => `${group.cwd}/test/${file}`))
+const protectedFiles = new Set([
+  ...files, decisionPath, "docs/specs/rivet/working-memory.md", "AGENTS.md", "CODEOWNERS", ".github/CODEOWNERS",
+  "package.json", "bun.lock", "bunfig.toml", "tsconfig.json", "turbo.json", ".npmrc", ".bun-version", ".gitattributes", ".gitmodules",
+  "script/test-guard.ts", "script/test-omni-control.ts", "packages/script/src/test-guard.ts", "packages/core/test/omni-control.ts",
+  "modules/continuity/test/fixture.ts", "modules/continuity/test/preload.ts", "packages/core/test/preload.ts", "packages/core/test/session-runner-harness.ts",
+  "apps/cli/test/fixture/frontier-native-behavior.ts", "apps/cli/test/fixture/rivet-operator-flow.ts", "apps/cli/test/fixture/rivet-operator-positive.ts", "apps/cli/test/fixture/rivet-atlas-native-behavior.ts",
+  ...groups.map((group) => `${group.cwd}/bunfig.toml`),
+])
+const protectedPrefixes = [".github/workflows/", ".github/actions/", "script/", "packages/script/", "native/", "patches/", "tooling/", ".husky/", ...groups.map((group) => `${group.cwd}/test/`)]
+export const protectedPath = (file: string) => protectedFiles.has(file) || protectedPrefixes.some((prefix) => file.startsWith(prefix)) ||
+  /(?:^|\/)(?:package\.json|bunfig\.toml|bun\.lock|tsconfig[^/]*\.json|\.npmrc|\.bun-version|\.gitattributes|\.gitmodules)$/u.test(file) || /(?:^|\/)(?:script|scripts|\.husky)\//u.test(file)
+/** No expansive path allow-list: unknown/unusual paths run the gate. Only
+ * ordinary prose under the repo-only docs tree may prove N/A. */
+export type Change = { path: string; before: string; after: string; status: string }
+export function select(changes: readonly Change[]) {
+  const paths = changes.map((change) => change.path)
+  if (!paths.length || new Set(paths).size !== paths.length || paths.some((file) => !file || file.startsWith("/") || file.includes("\\") ||
+    file.split("/").some((part) => !part || part === "." || part === "..") || /[\x00-\x1f\x7f]/u.test(file)))
+    throw new Error("Missing or ambiguous changed-path evidence")
+  const judge = paths.filter(protectedPath).sort()
+  const na = !judge.length && changes.every(({ path: file, before, after, status }) => /^docs\/[A-Za-z0-9_./-]+\.md$/u.test(file) &&
+    !file.startsWith("docs/specs/rivet/") && (status === "M" && before === "100644" && after === "100644" ||
+      status === "A" && before === "000000" && after === "100644" || status === "D" && before === "100644" && after === "000000"))
+  return { mode: na ? "na" as const : "affected" as const, judge }
+}
+/** Raw Git status records, no rename speculation or filesystem mode inference. */
+export function parseChanges(raw: string): Change[] {
+  if (!raw.endsWith("\0")) throw new Error("Unterminated Git changed-path evidence")
+  const tokens = raw.slice(0, -1).split("\0")
+  if (tokens.length % 2 !== 0) throw new Error("Ambiguous Git mode/path evidence")
+  const changes: Change[] = []
+  for (let i = 0; i < tokens.length; i += 2) {
+    const header = /^:([0-7]{6}) ([0-7]{6}) [a-f0-9]{40} [a-f0-9]{40} ([A-Z])$/u.exec(tokens[i])
+    if (!header) throw new Error("Invalid Git raw mode evidence")
+    changes.push({ path: tokens[i + 1], before: header[1], after: header[2], status: header[3] })
+  }
+  return changes
+}

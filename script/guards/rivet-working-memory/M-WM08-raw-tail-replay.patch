@@ -1,0 +1,13 @@
+diff --git a/packages/core/src/session/working-memory-view.ts b/packages/core/src/session/working-memory-view.ts
+index 90402c652ab99f2cd9fab3a1093422eac5fb1e80..6ae5bdcad7596d5089f278439841c266e0a6df52 100644
+--- a/packages/core/src/session/working-memory-view.ts
++++ b/packages/core/src/session/working-memory-view.ts
+@@ -132,7 +132,7 @@
+     and ${sql.raw(workingMemoryMalformedSequencePredicate("m"))}) as found`).pipe(Effect.orDie)
+   if (malformed?.found !== 0) return yield* refused("invalid-row")
+   const suffix = sql`select ${physical} from session_message indexed by session_message_session_seq_idx
+-    where session_id = ${sessionID} ${cut === null ? sql`` : sql`and seq > ${cut}`}
++    where session_id = ${sessionID} ${cut === null ? sql`` : sql`and seq >= ${cut}`}
+     and type <> 'compaction' and (type <> 'system' or seq > ${baselineSeq})`
+   const relation = cut === null ? sql`from (${suffix}) order by seq` : sql`from (${suffix}
+     ${owner && owner.seq <= cut ? sql`union all select ${physical} from session_message
