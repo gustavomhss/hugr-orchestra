@@ -21,8 +21,8 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@agentclientprotocol/sdk": "0.21.0",
-    "@modelcontextprotocol/sdk": "1.32.0",
+    "@agentclientprotocol/sdk": "2.15.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@orchestra/core": "workspace:*",
     "@orchestra/llm": "workspace:*",
     "effect": "catalog:"
