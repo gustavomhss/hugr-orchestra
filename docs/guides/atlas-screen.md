@@ -6,7 +6,7 @@ For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide des
 
 ## Choose a starting point
 
-On **Overview**, search by area or file path, or open a group around the project. Dashed lines show which groups belong to the project. The arrows on the project card page through groups when there are more than eight.
+On **Overview**, type an area, file path or recorded purpose to see matches on the board. Select a match to focus it, press Escape to clear the search, or submit to search in Explore. Dashed lines show which groups belong to the project. The arrows on the project card page through groups when there are more than eight.
 
 Inside a group, the left column shows who uses it; the right shows its dependencies. If the group spans several folders, choose a folder in the side panel to see relationships inside the group, or search across the group's files. Select a file to focus its direct relationships or open its details in Explore. Use the path above the map to return to a folder, group or project.
 

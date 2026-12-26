@@ -10,7 +10,7 @@ import { investigationHref } from "./state"
 import type { createWorkspaceModel } from "./model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import "./home.css"
-import { AtlasBoard } from './board'
+import { AtlasBoard } from "./board"
 
 const DESTINATIONS = [
   { id: "understand", icon: "graph", view: "explore", query: { surface: "map" } },
@@ -63,13 +63,8 @@ export function AtlasHomeWorkspace(props: {
   }
   return (
     <section class="atlas-v2 athome-page" data-atlas-v2="home-workspace" hidden={!props.active}>
-      <header class="athome-hero">
+      <header class="athome-hero athome-board-head">
         <h1>{language.t("orchestra.atlas.v2.nav.overview")}</h1>
-      </header>
-      <Show when={props.active}>
-        <AtlasBoard workspace={props.workspace} model={props.model} onSelect={props.onSelect} />
-      </Show>
-      <div class="athome-hero">
         <form
           class="athome-search"
           onSubmit={(event) => {
@@ -85,10 +80,11 @@ export function AtlasHomeWorkspace(props: {
             placeholder={language.t(
               canSearchKnowledge()
                 ? "orchestra.atlas.genesis.knowledge.search"
-                : "orchestra.atlas.home.searchPlaceholderCompact",
+                : "orchestra.atlas.v2.board.search",
             )}
             value={form.search}
             onInput={(event) => setForm("search", event.currentTarget.value)}
+            onKeyDown={(event) => { if (event.key === "Escape") setForm("search", "") }}
           />
           <button
             type="submit"
@@ -101,6 +97,12 @@ export function AtlasHomeWorkspace(props: {
         <p id={searchHintId} class="athome-search-hint">
           {language.t(canSearchKnowledge() ? "orchestra.atlas.home.libraryHint" : "orchestra.atlas.home.codeHint")}
         </p>
+      </header>
+      <Show when={props.active}>
+        <AtlasBoard workspace={props.workspace} model={props.model} onSelect={props.onSelect}
+          query={form.search} clearSearch={() => setForm("search", "")} />
+      </Show>
+      <div class="athome-hero">
         <div class="athome-start-actions">
           <Btn
             label={language.t("orchestra.atlas.home.ask")}

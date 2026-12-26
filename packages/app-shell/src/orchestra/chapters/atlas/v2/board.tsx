@@ -12,6 +12,8 @@ export function AtlasBoard(props: {
   workspace: NonNullable<ReturnType<typeof createWorkspaceModel>>
   model: AtlasModel
   onSelect: (id: string) => void
+  query: string
+  clearSearch: () => void
 }) {
   const atlas = useAtlas()
   const language = useLanguage()
@@ -83,21 +85,27 @@ export function AtlasBoard(props: {
       ? language.t("orchestra.atlas.v2.board.root")
       : (board().groups.get(key)?.name ?? props.workspace.nodes.get(key)?.title ?? key)
   const focus = (groupId?: string, fileId?: string) => {
+    props.clearSearch()
     set({ search: "", limit: 12 })
     atlas.setQuery({ boardGroup: groupId, boardFile: fileId, boardLink: undefined, boardSide: undefined })
   }
   const count = (n: number) => language.plural("orchestra.atlas.v2.files", n, { n })
   const page = createMemo(() => board().ordered.slice(ui.page, ui.page + 8))
   const results = createMemo(() => {
-    const query = ui.search.trim().toLowerCase()
+    const query = props.query.trim().toLowerCase()
     if (group() || !query) return []
     const areas = board()
       .ordered.filter((g) => name(g.id).toLowerCase().includes(query))
       .map((g) => ({ group: g.id, file: "" }))
-    const files = Array.from(board().detail)
-      .filter(([id]) => id.toLowerCase().includes(query))
-      .map(([file, group]) => ({ file, group }))
-    return [...areas, ...files]
+    const hits = [...areas]
+    for (const [file, group] of board().detail) {
+      if (
+        file.toLowerCase().includes(query) ||
+        props.workspace.nodes.get(file)?.purpose?.text.toLowerCase().includes(query)
+      )
+        hits.push({ file, group })
+    }
+    return hits
   })
   function areas(right: boolean) {
     return (
@@ -217,54 +225,46 @@ export function AtlasBoard(props: {
   return (
     <Show when={board().ordered.length}>
       <section class="ab-board" data-atlas-v2="project-board" aria-label={language.t("orchestra.atlas.v2.map.aria")}>
-        <div class="ab-head">
-          <button type="button" onClick={() => focus()}>
-            <Icon name="graph" />
-            {props.model.R.project}
-          </button>
-          <Show when={group()?.area}>
-            {(area) => (
-              <button type="button" onClick={() => focus(area())}>
-                <Icon name="chev" />
-                {name(area())}
-              </button>
-            )}
-          </Show>
-          <Show when={group()}>
-            {(g) => (
-              <button type="button" onClick={() => focus(g().id)}>
-                <Icon name="chev" />
-                {name(g().id)}
-              </button>
-            )}
-          </Show>
-          <Show when={file()}>
-            {(id) => (
-              <span>
-                <Icon name="chev" />
-                {name(id())}
-              </span>
-            )}
-          </Show>
-          <Show when={!group()}>
-            <label class="ab-find">
-              <Icon name="search" />
-              <input
-                type="search"
-                aria-label={language.t("orchestra.atlas.v2.board.search")}
-                placeholder={language.t("orchestra.atlas.v2.board.search")}
-                value={ui.search}
-                onInput={(event) => set({ search: event.currentTarget.value, limit: 12 })}
-              />
-            </label>
-          </Show>
-          <small>{language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}</small>
-        </div>
+        <Show when={group()}>
+          <div class="ab-head">
+            <button type="button" onClick={() => focus()}>
+              <Icon name="graph" />
+              {language.t("orchestra.atlas.v2.board.project")}
+            </button>
+            <Show when={group()?.area}>
+              {(area) => (
+                <button type="button" onClick={() => focus(area())}>
+                  <Icon name="chev" />
+                  {name(area())}
+                </button>
+              )}
+            </Show>
+            <Show when={group()}>
+              {(g) => (
+                <button type="button" onClick={() => focus(g().id)}>
+                  <Icon name="chev" />
+                  {name(g().id)}
+                </button>
+              )}
+            </Show>
+            <Show when={file()}>
+              {(id) => (
+                <span>
+                  <Icon name="chev" />
+                  {name(id())}
+                </span>
+              )}
+            </Show>
+            <small>
+              {language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}
+            </small>
+          </div>
+        </Show>
         <Show
           when={group()}
           fallback={
             <Show
-              when={ui.search.trim()}
+              when={props.query.trim()}
               fallback={
                 <div class="ab-graph ab-groups" ref={(el) => createEffect(() => connect(el))}>
                   <svg class="ab-wires" aria-hidden="true" />
@@ -275,7 +275,10 @@ export function AtlasBoard(props: {
                       <Icon name="graph" />
                       {props.model.R.project}
                     </strong>
-                    <small>{count(board().membership.size)}</small>
+                    <small>
+                      {count(board().membership.size)} ·{" "}
+                      {language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}
+                    </small>
                     <Show when={board().ordered.length > 8}>
                       <div class="ab-pagination">
                         <button
@@ -366,7 +369,7 @@ export function AtlasBoard(props: {
                   >
                     {(id) => (
                       <>
-                        <code>{id()}</code>
+                        <small title={id()}>{board().groups.get(g().id)?.area ? name(g().area!) : name(g().id)}</small>
                         <span>{props.workspace.nodes.get(id())?.purpose?.text}</span>
                         <button type="button" onClick={() => props.onSelect(id())}>
                           {language.t("orchestra.atlas.v2.inspector")}
@@ -430,7 +433,10 @@ export function AtlasBoard(props: {
                                 <Icon name="fact" />
                                 <span>
                                   <small>{language.t("orchestra.atlas.v2.board.source")}</small>
-                                  <bdi>{pair.from}</bdi>
+                                  <bdi title={pair.from}>{name(pair.from)}</bdi>
+                                  <small dir="ltr" class="ab-directory">
+                                    {pair.from.slice(0, pair.from.lastIndexOf("/") + 1)}
+                                  </small>
                                 </span>
                                 <Icon name="chev" />
                               </button>
@@ -438,7 +444,10 @@ export function AtlasBoard(props: {
                                 <Icon name="fact" />
                                 <span>
                                   <small>{language.t("orchestra.atlas.v2.board.out")}</small>
-                                  <bdi>{pair.to}</bdi>
+                                  <bdi title={pair.to}>{name(pair.to)}</bdi>
+                                  <small dir="ltr" class="ab-directory">
+                                    {pair.to.slice(0, pair.to.lastIndexOf("/") + 1)}
+                                  </small>
                                 </span>
                                 <Icon name="chev" />
                               </button>

@@ -1373,7 +1373,7 @@
       "S2:s2.l4.entry"
     ],
     "sources": {
-      "docs/guides/atlas-screen.md": "100644:9a658905fd5d7cc5a481fbb9609f865857e9adec",
+      "docs/guides/atlas-screen.md": "100644:9f536281187235969cc80ee72920617c9fdae54e",
       "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts": "100644:4cdeb7679bd58302b969ae1159cb4f01c60f6eb7"
     },
     "note": "The Atlas guide and English and Brazilian Portuguese labels describe a searchable Overview project map. Dashed lines indicate group membership. Opening an area or folder distinguishes consumers from dependencies, with directed file pairs in the inspector. The URL preserves the selected connection on return from Explore. Partial coverage can omit dependencies. These navigation changes do not alter ownership, approval or execution authority."
