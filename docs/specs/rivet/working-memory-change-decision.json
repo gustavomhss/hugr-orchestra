@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "base": "d8f611178d5e3cb03cc0e98629d2dfc92c3cfca8",
+  "diffSHA256": "0d1747a909fe1781c057e8df474613df4252d3943083445ffed4d02f4c300b3c",
+  "invariants": [
+    "WM01",
+    "WM02",
+    "WM03",
+    "WM04",
+    "WM05",
+    "WM06",
+    "WM07",
+    "WM08",
+    "WM09",
+    "WM10",
+    "WM11",
+    "WM12"
+  ],
+  "reason": "Documentation-only status correction after the verified final restoration merge and required-check enforcement. All WM01–WM12 guarantees, oracle intent, test and mutation files, judge code, release and activation defaults remain unchanged; this is not formal contract ratification. The frozen base judge treats this normative document as protected even for an evidence-only correction. Both old and replacement judge must qualify the exact proposed diff before merge.",
+  "replacementEvidence": [
+    "Historical exact qualified restoration: PR #2080, head aa1a9bdf89365eec7a6e1584ac3851043b2fdc43; epic 51965478512 (114/114) and full typecheck 51965478467 (34/34).",
+    "Historical native guard 51965478604: Linux job 160668516060 (436/436) and Windows job 160668516081 (432/432), each with all 12 named mutation controls; aggregate job 160673700780 success. These do not substitute for new candidate executions.",
+    "For this exact documentation-only candidate require actual base-owned contract test, Linux and Windows normal conformance plus all 12 named mutation controls under the frozen judge, supplemental replacement contract test and replacement actual conformance and mutations on both hosts, exact aggregate success and all required checks before merge; no waiver or inherited pass."
+  ]
+}
