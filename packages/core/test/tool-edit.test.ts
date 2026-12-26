@@ -494,14 +494,24 @@ describe("EditTool", () => {
   )
 })
 
-test("keeps the locked edit schema, semantics docstring, and deferred TODOs visible", async () => {
+test("keeps the exact-edit contract alongside the symbol variant, semantics docstring, and deferred TODOs visible", async () => {
   const source = (await fs.readFile(new URL("../src/tool/edit.ts", import.meta.url), "utf8")).replaceAll("\r\n", "\n")
   const definition = await Effect.runPromise(
     withTool(path.dirname(fileURLToPath(import.meta.url)), (registry) => toolDefinitions(registry)),
   )
-  const schema = definition[0]?.inputSchema as { readonly properties?: Record<string, unknown> }
+  const schema = definition[0]?.inputSchema as {
+    readonly anyOf?: readonly { readonly properties?: Record<string, unknown>; readonly required?: readonly string[] }[]
+  }
 
-  expect(Object.keys(schema.properties ?? {}).sort()).toEqual(["newString", "oldString", "path", "replaceAll"])
+  expect(schema.anyOf).toHaveLength(2)
+  expect(schema.anyOf?.map((variant) => Object.keys(variant.properties ?? {}).sort())).toEqual([
+    ["newString", "oldString", "path", "replaceAll"],
+    ["newString", "path", "placement", "select"],
+  ])
+  expect(schema.anyOf?.map((variant) => [...(variant.required ?? [])].sort())).toEqual([
+    ["newString", "oldString", "path"],
+    ["newString", "path", "select"],
+  ])
   expect(source).toContain(
     "absolute external paths retain mutation capability through a separate\n * external_directory approval before edit approval.",
   )

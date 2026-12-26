@@ -51,6 +51,8 @@ export const DocumentSymbol = Schema.Struct({
 }).annotate({ identifier: "DocumentSymbol" })
 export type DocumentSymbol = typeof DocumentSymbol.Type
 export type DocumentSnapshot = LSPClient.DocumentSnapshot
+export type NavigationRequest = LSPClient.NavigationRequest
+export type NavigationResult = LSPClient.NavigationResult
 
 export const Status = Schema.Struct({
   id: Schema.String,
@@ -139,6 +141,8 @@ export interface Interface {
   readonly prepareCallHierarchy: (input: LocInput) => Effect.Effect<any[]>
   readonly incomingCalls: (input: LocInput) => Effect.Effect<any[]>
   readonly outgoingCalls: (input: LocInput) => Effect.Effect<any[]>
+  /** Explicit live navigation over captured text; permission remains the caller's responsibility. */
+  readonly navigate: (input: NavigationRequest) => Effect.Effect<readonly NavigationResult[]>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/LSP") {}
@@ -483,6 +487,11 @@ const layer = Layer.effect(
       return yield* callHierarchyRequest(input, "callHierarchy/outgoingCalls")
     })
 
+    const navigate = Effect.fn("LSP.navigate")(function* (input: NavigationRequest) {
+      const clients = yield* getClients(input.path)
+      return yield* Effect.promise((signal) => Promise.all(clients.map((client) => client.navigate(input, signal))))
+    })
+
     return Service.of({
       init,
       status,
@@ -499,6 +508,7 @@ const layer = Layer.effect(
       prepareCallHierarchy,
       incomingCalls,
       outgoingCalls,
+      navigate,
     })
   }),
 )

@@ -13,6 +13,11 @@ const Candidate = Schema.Struct({
   line: Schema.Number,
   depth: Schema.Number,
   ref: Schema.String,
+  kind: Schema.String.pipe(Schema.optional),
+  signature: Schema.String.pipe(Schema.optional),
+  signatureTruncated: Schema.Boolean.pipe(Schema.optional),
+  signatureBytes: Schema.Number.pipe(Schema.optional),
+  signatureUnavailable: Schema.Boolean.pipe(Schema.optional),
 })
 export const Page = Schema.Struct({
   type: Schema.Literal("selection-page"),
@@ -83,9 +88,9 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
     }
     const indexed = yield* input.symbols.inspect(source.source.canonical, source.content)
     if ("outline" in selection)
-      return outline(indexed.candidates, "outline", indexed.complete
-        ? "Symbol outline; entries are navigation, not source content."
-        : "Partial symbol outline: " + shortName(indexed.reason ?? "index unavailable", 96))
+      return outline(indexed.candidates, "outline",
+        "Symbol headers; bodies omitted. Headers: max 512 UTF-8 bytes; cuts/unavailable marked." +
+        (indexed.complete ? "" : " Partial: " + shortName(indexed.reason ?? "index unavailable", 32)))
     if (!indexed.complete)
       return yield* new ToolFailure({
         message: "Cannot prove an unambiguous symbol selection: " + (indexed.reason ?? "partial symbol index") +
@@ -148,9 +153,9 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
     const entry = operation.entries[position]!
     if (!validSpan(source.content, entry.span.start, entry.span.end))
       return yield* new ReadReferences.ReferenceError({ reason: "invalid-operation" })
-    const name = shortName(entry.name, 64)
-    const estimated = JSON.stringify({ name, line: entry.line, ref: "readref_" + "0".repeat(32) })
-    const size = Buffer.byteLength(estimated, "utf8") + (lines.length ? 1 : 0)
+    const displayed = outlineLine(entry, bodyBytes)
+    if (!displayed) break
+    const size = Buffer.byteLength(JSON.stringify(displayed), "utf8") + (lines.length ? 1 : 0)
     if (bytes + size > bodyBytes) break
     const ref = yield* input.references.prepare(input.owner, {
       ...base, kind: "span", representation: "source-span",
@@ -158,8 +163,8 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
       start: entry.span.start, end: entry.span.end, position: entry.span.start,
       limit: operation.requested.limit ?? ReadToolFileSystem.MAX_READ_LINES,
     })
-    candidates.push({ name: entry.name, line: entry.line, depth: entry.depth, ref })
-    lines.push(JSON.stringify({ name, line: entry.line, ref }))
+    candidates.push({ ...displayed, name: entry.name, ref })
+    lines.push(JSON.stringify({ ...displayed, ref }))
     bytes += size
     position++
   }
@@ -179,6 +184,42 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
   }
   return { body, acquisition, nextOperation, next, encoded: false, notice: operation.notice }
 })
+
+/** Bound the serialized row, keeping a literal Unicode prefix and an explicit cut marker instead of body text. */
+function outlineLine(entry: ReadReferences.OutlineEntry, maximum: number) {
+  const base = {
+    name: shortName(entry.name, 64), line: entry.line, depth: entry.depth, ref: "readref_" + "0".repeat(32),
+    ...(entry.symbolKind === undefined ? {} : { kind: entry.symbolKind }),
+  }
+  const whole = {
+    ...base,
+    ...(entry.signature === undefined
+      ? entry.symbolKind === undefined ? {} : { signatureUnavailable: true }
+      : {
+        signature: entry.signature,
+        ...(entry.signatureTruncated ? {
+          signatureTruncated: true,
+          signatureBytes: entry.signatureBytes ?? Buffer.byteLength(entry.signature, "utf8"),
+        } : {}),
+      }),
+  }
+  if (Buffer.byteLength(JSON.stringify(whole), "utf8") <= maximum) return whole
+  if (entry.signature === undefined) return undefined
+  const shortened = {
+    ...base, signature: "", signatureTruncated: true,
+    signatureBytes: entry.signatureBytes ?? Buffer.byteLength(entry.signature, "utf8"),
+  }
+  let bytes = Buffer.byteLength(JSON.stringify(shortened), "utf8")
+  if (bytes > maximum) return undefined
+  let length = 0
+  for (const character of entry.signature) {
+    const size = Buffer.byteLength(JSON.stringify(character), "utf8") - 2
+    if (bytes + size > maximum) break
+    bytes += size
+    length += character.length
+  }
+  return { ...shortened, signature: entry.signature.slice(0, length) }
+}
 
 function validSpan(text: string, start: number, end: number) {
   const boundary = (position: number) => position <= 0 || position >= text.length ||

@@ -29,6 +29,26 @@ export type Diagnostic = VSCodeDiagnostic
 /** Symbols returned while the client was synchronized to these exact UTF-16 source characters. */
 export type DocumentSnapshot = { readonly text: string; readonly symbols: unknown }
 
+export type NavigationOperation = "definition" | "references" | "implementation" | "callers" | "callees"
+export type NavigationRequest = {
+  readonly path: string
+  readonly text: string
+  readonly operation: NavigationOperation
+  readonly line: number
+  readonly character: number
+}
+export type NavigationResult =
+  | { readonly status: "ok"; readonly result: unknown; readonly truncated: boolean }
+  | { readonly status: "unsupported" | "unavailable" | "timeout"; readonly reason: string }
+
+const NAVIGATION = {
+  definition: { capability: "definitionProvider", method: "textDocument/definition" },
+  references: { capability: "referencesProvider", method: "textDocument/references" },
+  implementation: { capability: "implementationProvider", method: "textDocument/implementation" },
+  callers: { capability: "callHierarchyProvider", method: "callHierarchy/incomingCalls" },
+  callees: { capability: "callHierarchyProvider", method: "callHierarchy/outgoingCalls" },
+} as const
+
 export class InitializeError extends Schema.TaggedErrorClass<InitializeError>()("LSPInitializeError", {
   serverID: Schema.String,
   cause: Schema.optional(Schema.Defect()),
@@ -247,6 +267,10 @@ export async function create(input: {
           documentSymbol: {
             hierarchicalDocumentSymbolSupport: true,
           },
+          definition: { linkSupport: true, dynamicRegistration: false },
+          references: { dynamicRegistration: false },
+          implementation: { linkSupport: true, dynamicRegistration: false },
+          callHierarchy: { dynamicRegistration: false },
           diagnostic: {
             dynamicRegistration: true,
             relatedDocumentSupport: true,
@@ -649,6 +673,78 @@ export async function create(input: {
       return withTimeout(task, 3_000).catch(() => undefined).finally(() => {
         active = false
         cancellation.cancel()
+        cancellation.dispose()
+      })
+    },
+    async navigate(request: NavigationRequest, signal?: AbortSignal): Promise<NavigationResult> {
+      const file = normalize(request.path)
+      if (!liveness.connected || unverifiedDocuments.has(file) || documents.has(file) || signal?.aborted)
+        return { status: "unavailable", reason: "document-unavailable" }
+      if (!supportsSnapshots || (initialized.capabilities?.positionEncoding ?? "utf-16") !== "utf-16")
+        return { status: "unsupported", reason: "source-synchronization" }
+      const operation = NAVIGATION[request.operation]
+      if (!initialized.capabilities?.[operation.capability])
+        return { status: "unsupported", reason: "server-capability" }
+      const cancellation = new CancellationTokenSource()
+      let active = true
+      const abort = () => {
+        active = false
+        cancellation.cancel()
+      }
+      signal?.addEventListener("abort", abort, { once: true })
+      if (signal?.aborted) abort()
+      const uri = pathToFileURL(file).href
+      const task = locked(file, async (): Promise<NavigationResult> => {
+        const deadline = Date.now() + 3_000
+        const version = await withTimeout(synchronize(file, request.text), 3_000).then((value) => value, () => {
+          unverifiedDocuments.add(file)
+          return undefined
+        })
+        if (!active || version === undefined) return { status: "unavailable", reason: "source-synchronization" }
+        const position = { line: request.line, character: request.character }
+        const send = (method: string, params: unknown) =>
+          withTimeout(connection.sendRequest<unknown>(method, params, cancellation.token), Math.max(1, deadline - Date.now())).then(
+            (value) => ({ value }),
+            () => undefined,
+          )
+        const hierarchy = request.operation === "callers" || request.operation === "callees"
+        const response = await send(hierarchy ? "textDocument/prepareCallHierarchy" : operation.method, {
+          textDocument: { uri }, position,
+          ...(request.operation === "references" ? { context: { includeDeclaration: true } } : {}),
+        })
+        if (!response || !active) return { status: "unavailable", reason: "request-failed" }
+        let value = response.value
+        let truncated = false
+        if (hierarchy && value !== null) {
+          if (!Array.isArray(value)) return { status: "unavailable", reason: "invalid-response" }
+          const items = value.slice(0, 8)
+          truncated = value.length > items.length
+          // A prepared item must belong to the authorized source, never a server-selected foreign URI.
+          if (items.some((item) => !item || typeof item !== "object" || item.uri !== uri))
+            return { status: "unavailable", reason: "invalid-call-target" }
+          const calls = await Promise.all(items.map((item) => send(operation.method, { item })))
+          if (calls.some((item) => !item || (item.value !== null && !Array.isArray(item.value))))
+            return { status: "unavailable", reason: "request-failed" }
+          const locations = calls.flatMap((item) => Array.isArray(item?.value) ? item.value.slice(0, 1000) : [])
+          truncated ||= locations.length > 1000 || calls.some((item) => Array.isArray(item?.value) && item.value.length > 1000)
+          value = locations.slice(0, 1000)
+        }
+        if (!active || files[file]?.version !== version || files[file]?.text !== request.text)
+          return { status: "unavailable", reason: "source-changed" }
+        return { status: "ok", result: value, truncated }
+      })
+      // The inner deadline releases the document lock even when a server ignores cancellation.
+      const bounded = withTimeout(task, 3_000, "lsp-navigation-deadline").then(
+        (value) => value,
+        (error: unknown): NavigationResult => {
+          if (error instanceof Error && error.message === "lsp-navigation-deadline")
+            return { status: "timeout", reason: "request-deadline" }
+          throw error
+        },
+      )
+      return bounded.finally(() => {
+        abort()
+        signal?.removeEventListener("abort", abort)
         cancellation.dispose()
       })
     },

@@ -80,8 +80,20 @@ export const extract = Effect.fn("CodeIndexTreeSitter.extract")(function* (path:
 })
 
 /** Read uses exact declaration spans over its captured text, without changing the persisted index format. */
+export const MAX_READ_SIGNATURE_BYTES = 512
+
+type ReadDeclaration = {
+  readonly start: number
+  readonly end: number
+  readonly startLine: number
+  readonly endLine: number
+  readonly signature?: string
+  readonly signatureTruncated?: boolean
+  readonly signatureBytes?: number
+}
+
 export type ReadExtract = {
-  readonly definitions: ReadonlyArray<Definition & { readonly start: number; readonly end: number }>
+  readonly definitions: ReadonlyArray<Definition & ReadDeclaration>
   readonly coverage: Extract["coverage"]
 }
 
@@ -98,9 +110,9 @@ export const read = Effect.fn("CodeIndexTreeSitter.read")(function* (path: strin
   const tree = entry.parser.parse(source)
   if (!tree)
     return { definitions: [], coverage: { complete: false, reason: "partial-parse" } } satisfies ReadExtract
-  const ranges = new Map<number, { start: number; end: number; startLine: number; endLine: number }>()
+  const ranges = new Map<number, ReadDeclaration>()
   const result = {
-    definitions: definitions(entry.tags, tree.rootNode, grammar, ranges).map((definition, index) => ({
+    definitions: definitions(entry.tags, tree.rootNode, grammar, { ranges, source }).map((definition, index) => ({
       ...definition, ...ranges.get(index)!,
     })),
     coverage: tree.rootNode.hasError ? { complete: false, reason: "partial-parse" } : { complete: true },
@@ -147,7 +159,7 @@ const CALL_IMPORTS = `
 // locals inside bodies do not flood the outline.
 const SCOPES = new Set(["program", "export_statement", "statement_block", "module"])
 
-function definitions(query: Query, root: Node, grammar: Grammar, ranges?: Map<number, { start: number; end: number; startLine: number; endLine: number }>) {
+function definitions(query: Query, root: Node, grammar: Grammar, read?: { ranges: Map<number, ReadDeclaration>; source: string }) {
   const found = new Map<number, { node: Node; name: Node; kind: string }>()
   query.matches(root).forEach((match) => {
     const definition = match.captures.find((capture) => capture.name.startsWith("definition."))
@@ -167,7 +179,7 @@ function definitions(query: Query, root: Node, grammar: Grammar, ranges?: Map<nu
     const container = enclosing(item.node, index)
     const parent = container === undefined ? undefined : result[container]
     const range = span(item.node)
-    if (ranges) ranges.set(result.length, literalSpan(item.node))
+    if (read) read.ranges.set(result.length, literalSpan(item.node, item.name.text, read.source, grammar))
     result.push({
       name: item.name.text,
       qualified: parent ? `${parent.qualified}.${item.name.text}` : item.name.text,
@@ -217,17 +229,97 @@ function span(node: Node) {
 
 // A multi-binding declaration selects its own declarator. Include keywords/decorators only when they belong
 // to this whole declaration, so "const a = 1, b = 2" never silently returns b when selecting a.
-function literalSpan(node: Node) {
-  const declaration = node.type === "variable_declarator" && node.parent?.namedChildCount === 1 ? node.parent : node
+function literalSpan(node: Node, name: string, source: string, grammar: Grammar): ReadDeclaration {
+  const declaration = node.type === "variable_declarator" &&
+    node.parent?.namedChildren.filter((child) => child && !comment(child)).length === 1 ? node.parent : node
   const outer = ["export_statement", "decorated_definition"].includes(declaration.parent?.type ?? "")
     ? declaration.parent! : declaration
+  // Rust outer attributes are siblings, unlike Python's decorated_definition wrapper.
+  let header = outer
+  while (grammar === "rust" && header.previousNamedSibling?.type === "attribute_item" &&
+    adjacent(source, header.previousNamedSibling.endIndex, header.startIndex)) header = header.previousNamedSibling
+  let first = header
+  while (first.previousNamedSibling && comment(first.previousNamedSibling) &&
+    associatedComment(first.previousNamedSibling, first, name, source)) first = first.previousNamedSibling
+  const end = headerEnd(node)
+  const signature = end === undefined ? undefined : source.slice(header.startIndex, end).trimEnd()
+  const signatureBytes = signature === undefined ? undefined : Buffer.byteLength(signature, "utf8")
+  let bytes = 0
+  let length = 0
+  for (const character of signature ?? "") {
+    const size = Buffer.byteLength(character, "utf8")
+    if (bytes + size > MAX_READ_SIGNATURE_BYTES) break
+    bytes += size
+    length += character.length
+  }
   return {
-    start: outer.startIndex,
+    start: first.startIndex,
     end: outer.endIndex,
-    startLine: outer.startPosition.row + 1,
+    startLine: first.startPosition.row + 1,
     endLine: outer.endPosition.column === 0 && outer.endPosition.row > outer.startPosition.row
       ? outer.endPosition.row : outer.endPosition.row + 1,
+    ...(signature === undefined ? {} : {
+      signature: signature.slice(0, length), signatureBytes,
+      signatureTruncated: length < signature.length,
+    }),
   }
+}
+
+/** Locate the implementation through grammar fields, never the first brace (which may belong to a return type). */
+function headerEnd(node: Node): number | undefined {
+  if (node.type === "function_definition" || node.type === "class_definition")
+    return node.children.find((child) => child?.type === ":")?.endIndex
+  const body = node.childForFieldName("body")
+  if (body) return body.startIndex
+  const value = node.childForFieldName("value") ?? node.childForFieldName("right")
+  if (value && node.type !== "type_alias_declaration") {
+    if (value.type === "arrow_function") return value.children.find((child) => child?.type === "=>")?.endIndex
+    const implementation = value.childForFieldName("body")
+    return implementation?.startIndex ?? value.startIndex
+  }
+  const type = node.type === "type_spec" ? node.childForFieldName("type")
+    : node.type === "type_alias_declaration" ? value : undefined
+  if (type) {
+    const brace = type.children.find((child) => child?.type === "{")
+    return brace?.startIndex ?? node.endIndex
+  }
+  // Some grammars expose structural bodies as children rather than a named field.
+  const block = node.namedChildren.find((child) => child && [
+    "class_body", "interface_body", "enum_body", "declaration_list", "field_declaration_list",
+    "ordered_field_declaration_list", "enum_variant_list", "statement_block", "block",
+  ].includes(child.type))
+  if (block) return block.startIndex
+  if ([
+    "function_signature", "function_signature_item", "method_signature", "abstract_method_signature",
+    "method_elem", "property_signature", "field_declaration", "variable_declarator", "public_field_definition",
+    "const_spec", "var_spec", "type_item", "mod_item", "enum_variant",
+  ].includes(node.type)) return node.endIndex
+  return undefined
+}
+
+function comment(node: Node) {
+  return ["comment", "line_comment", "block_comment"].includes(node.type)
+}
+
+function adjacent(source: string, start: number, end: number) {
+  const gap = source.slice(start, end)
+  return /^\s*$/.test(gap) && (gap.match(/\r\n|\r|\n/g)?.length ?? 0) <= 1
+}
+
+/** Only contiguous, standalone documentation belongs to a declaration; file banners remain outside its ref. */
+function associatedComment(previous: Node, next: Node, name: string, source: string) {
+  if (!adjacent(source, previous.endIndex, next.startIndex)) return false
+  const line = Math.max(source.lastIndexOf("\n", previous.startIndex - 1), source.lastIndexOf("\r", previous.startIndex - 1)) + 1
+  if (source.slice(line, previous.startIndex).trim()) return false
+  const column = previous.startPosition.column - (line === 0 && source.charCodeAt(0) === 0xfeff ? 1 : 0)
+  if (previous.endPosition.row < next.startPosition.row && column !== next.startPosition.column) return false
+  if (/(?:copyright|SPDX[- ]|all rights reserved|@license|@file(?:overview)?\b|@module\b|@packageDocumentation\b|licen[cs]e\s+(?:header|notice)|(?:MIT|BSD|Apache|GNU|GPL|LGPL|MPL|ISC)\s+licen[cs]e|licensed\s+under|(?:file|module)\s+(?:header|banner|overview|documentation)|auto[- ]generated|do not edit)/i.test(previous.text)) return false
+  if (/^(?:\/\/|#|\/\*)\s*[-=*#]{3,}|^\/\*{3,}/.test(previous.text) || /^\s*(?:\/\/!|\/\*!)/.test(previous.text)) return false
+  // Unmarked comments at the start of a file are ambiguous module banners. Explicit docs or a named declaration
+  // remain eligible; a preceding import/declaration also distinguishes a local comment from a file header.
+  if (!source.slice(0, previous.startIndex).trim() && !/^(?:\/\*\*|\/\/\/)/.test(previous.text) &&
+    !previous.text.includes(name)) return false
+  return true
 }
 
 function exported(node: Node, name: string, parent: Definition | undefined, root: Node, grammar: Grammar) {
