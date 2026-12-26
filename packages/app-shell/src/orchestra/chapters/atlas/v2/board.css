@@ -1,6 +1,11 @@
 .ab-board {
   --ab-line: 1px solid var(--mx-line);
   --ab-limit: 320px;
+  --ab-accent: var(--mx-blue);
+  --ab-canvas: var(--mx-modal);
+  font-size: var(--atv-control);
+  line-height: 1.45;
+  overflow: clip;
   container: atlas-board / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -69,11 +74,17 @@
 .ab-center small:empty {
   display: none;
 }
+.ab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(264px, 28%, 340px);
+}
 .ab-graph {
   position: relative;
+  min-block-size: 540px;
+  background-color: var(--ab-canvas);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: var(--athome-section);
+  gap: 4cqi;
   max-block-size: none;
   background-image: radial-gradient(var(--mx-line) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -84,23 +95,69 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--athome-small);
 }
-.ab-files,
-.ab-pairs {
+.ab-inspector {
+  contain: size;
+  padding: var(--atv-inset);
+  border-inline-start: var(--ab-line);
+  background: var(--athome-surface);
   overflow: auto;
-  max-block-size: var(--ab-limit);
   scrollbar-width: thin;
 }
-.ab-column {
-  padding: var(--athome-tight);
+.ab-label,
+.ab-board .ab-footer,
+.ab-pagination,
+.ab-center strong {
+  display: flex;
+  align-items: center;
+  gap: var(--atv-small);
+  justify-content: space-between;
 }
-.ab-column > strong {
+.ab-label {
   color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ab-board small {
   font-size: var(--atv-meta);
+  color: var(--mx-dim);
+}
+.ab-board .ab-footer {
+  color: var(--ab-accent);
+  border-top: var(--ab-line);
+  padding: var(--atv-small) 0 0;
+  border-radius: 0;
+  font-size: var(--atv-meta);
+}
+.ab-board .ab-footer .wf-ic,
+.ab-head button + button .wf-ic,
+.ab-pair .wf-ic:last-child {
+  color: inherit;
+  transform: rotate(-90deg);
+}
+.ab-center strong {
+  justify-content: start;
+  font-size: var(--atv-body);
+}
+.ab-center strong .wf-ic {
+  background: var(--mx-enabled);
+  padding: var(--atv-small);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--orchestra-radius-md);
+}
+.ab-center .ab-label {
+  color: var(--mx-blue);
 }
 .ab-center {
   position: relative;
-  border-color: var(--mx-blue);
-  background: var(--mx-modal);
+  border-color: color-mix(in srgb, var(--mx-blue) 65%, transparent);
+  background: color-mix(in srgb, var(--mx-blue) 12%, var(--mx-modal));
+  padding: var(--atv-gap);
+}
+[data-side="incoming"]:is(.ab-link, .ab-wires path) {
+  --ab-accent: var(--mx-good);
 }
 .ab-wires {
   position: absolute;
@@ -109,47 +166,72 @@
   block-size: 100%;
   pointer-events: none;
   fill: none;
-  stroke: var(--mx-dim);
   stroke-width: 1.25;
 }
+.ab-wires path {
+  stroke: var(--ab-accent);
+  opacity: 0.65;
+}
 .ab-wires path[data-selected="true"] {
-  stroke: var(--mx-blue);
+  opacity: 1;
   stroke-width: 2.5;
 }
 .ab-board .ab-link {
   display: grid;
+  padding: var(--atv-gap);
+  background: var(--atv-canvas);
+  border-radius: var(--orchestra-radius-lg);
   gap: var(--athome-tight);
   font-size: var(--atv-control);
   position: relative;
 }
-.ab-board .ab-link[aria-pressed="true"] {
-  border-color: var(--mx-blue);
-}
-.ab-pagination,
-.ab-pair {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--athome-small);
+.ab-pagination button {
+  border: var(--ab-line);
+  padding: var(--atv-small);
 }
 .ab-pagination button:disabled {
   opacity: 0.45;
   cursor: default;
 }
-.ab-selection {
-  border-top: var(--ab-line);
-  background: var(--mx-modal);
+.ab-title {
+  display: block;
+  font-size: var(--orchestra-font-size-2xl);
+  letter-spacing: -0.025em;
+  margin-block: var(--atv-small);
 }
-.ab-selection strong {
-  margin-inline-end: auto;
-  min-inline-size: 0;
+.ab-selection p {
+  color: var(--mx-dim);
+  margin: 0;
+  line-height: 1.55;
+}
+.ab-primary + .ab-label {
+  padding-block: var(--atv-inset) var(--atv-gap);
+  border-top: var(--ab-line);
 }
 .ab-pair {
-  padding: var(--athome-small);
-  border-block-end: var(--ab-line);
+  border: var(--ab-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--ab-canvas);
+  margin-block-end: var(--atv-gap);
 }
 .ab-pair button {
+  font-size: var(--atv-meta);
+  padding: var(--atv-small);
+}
+.ab-pair button + button {
+  border-top: 1px dashed var(--mx-line);
+  color: var(--mx-blue);
+}
+.ab-pair span {
   flex: 1;
+  min-inline-size: 0;
+}
+.ab-pair small {
+  display: block;
+  font-size: var(--orchestra-font-size-xs);
+}
+.ab-pair .wf-ic {
+  color: var(--mx-dim);
 }
 .ab-board code {
   min-inline-size: 0;
@@ -159,7 +241,7 @@
 .ab-find {
   background: var(--mx-modal);
   padding: var(--athome-gap);
-  border-block-start: var(--ab-line);
+  border: var(--ab-line);
   border-radius: var(--orchestra-radius-md);
 }
 .ab-find input {
@@ -168,7 +250,7 @@
   background: transparent;
 }
 .ab-files {
-  padding: var(--athome-small);
+  padding-block: var(--atv-small);
 }
 .ab-files button,
 .ab-pairs button {
@@ -182,8 +264,40 @@
   outline: 2px solid var(--mx-blue);
   outline-offset: -2px;
 }
-@container atlas-board (max-width:660px) {
+.ab-board .ab-link:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled) {
+  background: color-mix(in srgb, var(--ab-accent) 12%, var(--mx-modal));
+  color: var(--mx-strong);
+  border-color: var(--ab-accent);
+}
+.ab-board button.ab-primary:not(:disabled) {
+  background: var(--mx-primary);
+  color: var(--mx-primary-text);
+  inline-size: 100%;
+  justify-content: center;
+  font-weight: 650;
+  min-block-size: var(--atv-touch-height);
+  margin-block: var(--atv-inset);
+}
+.ab-primary .wf-ic {
+  color: inherit;
+}
+.ab-board button.ab-primary:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--mx-blue);
+}
+@container atlas-board (max-width:860px) {
+  .ab-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-inspector {
+    contain: none;
+    max-block-size: 420px;
+    border-inline-start: none;
+    border-block-start: var(--ab-line);
+  }
+}
+@container atlas-board (max-width:580px) {
   .ab-graph {
+    min-block-size: 0;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--athome-gap);
   }
@@ -192,9 +306,5 @@
   }
   .ab-wires {
     display: none;
-  }
-  .ab-pair {
-    flex-direction: column;
-    gap: 0;
   }
 }

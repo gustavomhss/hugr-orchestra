@@ -6,7 +6,7 @@ For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide des
 
 ## Choose a starting point
 
-On **Overview**, open a project group to see consumers on the left and dependencies on the right. Expand a relationship to see the file pairs behind it. Select a file to focus its direct relationships or open its details in Explore. The project name returns to the group index. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
+On **Overview**, open a project group to see who uses it on the left and what it depends on on the right. Select a connection to replace the file list with the source and destination pairs. **Center on map** moves the selected neighbor to the center. Close the connection to return to the file list. Select a file to focus its direct relationships or open its details in Explore. The project name returns to the group index. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
 
 The main navigation contains **Overview**, **Explore**, **Facts**, **Memory** and **Responsibilities**. In **Explore**, switch between **Code map**, **Knowledge**, **Screens**, **Flows**, **Changes** and **Proposals**. Open **Tools** for **Review**, **Queries**, **Activity** and **Operations**.
 

@@ -50,6 +50,7 @@ export function AtlasBoard(props: {
         const line = document.createElementNS("http://www.w3.org/2000/svg", "path")
         line.setAttribute("d", `M${x} ${y} C${mid} ${y},${mid} ${cy},${end} ${cy}`)
         line.setAttribute("data-selected", button.getAttribute("aria-pressed") ?? "false")
+        line.setAttribute("data-side", button.getAttribute("data-side")!)
         return line
       })
       svg.replaceChildren(...lines)
@@ -97,8 +98,9 @@ export function AtlasBoard(props: {
     )
     return (
       <div class="ab-column">
-        <strong>
-          {language.t(incoming ? "orchestra.atlas.v2.consumers" : "orchestra.atlas.v2.dependencies")} · {rows().length}
+        <strong class="ab-label">
+          {language.t(incoming ? "orchestra.atlas.v2.board.in" : "orchestra.atlas.v2.board.out")}{" "}
+          <span>{rows().length}</span>
         </strong>
         <For
           each={rows().slice(offset(), offset() + pageSize)}
@@ -111,14 +113,23 @@ export function AtlasBoard(props: {
           {([key, pairs]) => (
             <button
               class="ab-link"
+              data-side={side}
               type="button"
               aria-pressed={ui.key === key && ui.side === side}
               title={file() ? key : name(key)}
-              onClick={() => set({ key: ui.key === key && ui.side === side ? "" : key, side, pairLimit: 12 })}
+              onClick={(event) => {
+                const inspector = event.currentTarget.closest(".ab-board")?.querySelector(".ab-inspector")
+                set({ key: ui.key === key && ui.side === side ? "" : key, side, pairLimit: 12 })
+                inspector?.scrollIntoView({ block: "nearest" })
+              }}
             >
               <strong>{name(key)}</strong>
               <small>
+                {file() ? name(board().membership.get(key)!) : count(board().groups.get(key)!.files.length)}
+              </small>
+              <small class="ab-footer">
                 {language.t("orchestra.atlas.exploration.canvas.connections")} · {pairs.length}
+                <Icon name="chev" />
               </small>
             </button>
           )}
@@ -185,122 +196,167 @@ export function AtlasBoard(props: {
           }
         >
           {(g) => (
-            <div class="ab-graph" ref={(el) => createEffect(() => connect(el))}>
-              <svg class="ab-wires" aria-hidden="true" />
-              {column(true)}
-              <div class="ab-center" aria-live="polite">
-                <Icon name="graph" />
-                <strong>{name(file() ?? g().id)}</strong>
-                <Show
-                  when={file()}
-                  fallback={
-                    <>
-                      <small>{g().owner}</small>
-                      <small>{count(g().files.length)}</small>
-                    </>
-                  }
-                >
-                  {(id) => (
-                    <>
-                      <code>{id()}</code>
-                      <span>{props.workspace.nodes.get(id())?.purpose?.text}</span>
-                      <button type="button" onClick={() => props.onSelect(id())}>
-                        {language.t("orchestra.atlas.v2.inspector")}
+            <div class="ab-layout">
+              <div class="ab-graph" ref={(el) => createEffect(() => connect(el))}>
+                <svg class="ab-wires" aria-hidden="true" />
+                {column(true)}
+                <div class="ab-center" aria-live="polite">
+                  <span class="ab-label">{language.t("orchestra.atlas.v2.board.center")}</span>
+                  <strong>
+                    <Icon name={file() ? "fact" : "graph"} />
+                    {name(file() ?? g().id)}
+                  </strong>
+                  <Show
+                    when={file()}
+                    fallback={
+                      <>
+                        <small>{g().owner}</small>
+                        <button
+                          type="button"
+                          class="ab-footer"
+                          onClick={(event) => {
+                            const layout = event.currentTarget.closest(".ab-layout")
+                            set("key", "")
+                            layout?.querySelector("input")?.focus()
+                          }}
+                        >
+                          {count(g().files.length)}
+                          <Icon name="chev" />
+                        </button>
+                      </>
+                    }
+                  >
+                    {(id) => (
+                      <>
+                        <code>{id()}</code>
+                        <span>{props.workspace.nodes.get(id())?.purpose?.text}</span>
+                        <button type="button" onClick={() => props.onSelect(id())}>
+                          {language.t("orchestra.atlas.v2.inspector")}
+                          <Icon name="arrow" />
+                        </button>
+                      </>
+                    )}
+                  </Show>
+                </div>
+                {column(false)}
+              </div>
+              <aside
+                class="ab-inspector"
+                ref={(el) =>
+                  createEffect(() => {
+                    selection()
+                    links()
+                    el.scrollTop = 0
+                  })
+                }
+              >
+                <Show when={selection()} keyed>
+                  {(pairs) => (
+                    <section class="ab-selection">
+                      <div class="ab-label">
+                        {language.t("orchestra.atlas.v2.board.direct")}
+                        <button
+                          type="button"
+                          aria-label={language.t("orchestra.atlas.v2.inspector.close")}
+                          onClick={() => set("key", "")}
+                        >
+                          <Icon name="close" />
+                        </button>
+                      </div>
+                      <strong class="ab-title" aria-live="polite">
+                        {name(ui.key)}
+                      </strong>
+                      <p>
+                        {language.t("orchestra.atlas.v2.board.direction", {
+                          source: ui.side === "incoming" ? name(ui.key) : name(file() ?? g().id),
+                          target: ui.side === "incoming" ? name(file() ?? g().id) : name(ui.key),
+                        })}
+                      </p>
+                      <button
+                        class="ab-primary"
+                        type="button"
+                        onClick={() => (file() ? focus(board().membership.get(ui.key), ui.key) : focus(ui.key))}
+                      >
+                        {language.t("orchestra.atlas.v2.board.focus")}
                         <Icon name="arrow" />
                       </button>
-                    </>
+                      <div class="ab-label">
+                        {language.t("orchestra.atlas.exploration.canvas.connections")} · {pairs.length}
+                      </div>
+                      <div class="ab-pairs">
+                        <For each={pairs.slice(0, ui.pairLimit)}>
+                          {(pair) => (
+                            <div class="ab-pair" dir="ltr">
+                              <button type="button" onClick={() => props.onSelect(pair.from)}>
+                                <Icon name="fact" />
+                                <span>
+                                  <small>{language.t("orchestra.atlas.v2.board.source")}</small>
+                                  <bdi>{pair.from}</bdi>
+                                </span>
+                                <Icon name="chev" />
+                              </button>
+                              <button type="button" onClick={() => props.onSelect(pair.to)}>
+                                <Icon name="fact" />
+                                <span>
+                                  <small>{language.t("orchestra.atlas.v2.board.out")}</small>
+                                  <bdi>{pair.to}</bdi>
+                                </span>
+                                <Icon name="chev" />
+                              </button>
+                            </div>
+                          )}
+                        </For>
+                        <Show when={pairs.length > ui.pairLimit}>
+                          <button type="button" onClick={() => set("pairLimit", (n) => n + 24)}>
+                            {language.plural("orchestra.atlas.v2.map.below", pairs.length - ui.pairLimit, {
+                              n: pairs.length - ui.pairLimit,
+                            })}
+                          </button>
+                        </Show>
+                      </div>
+                    </section>
                   )}
                 </Show>
-              </div>
-              {column(false)}
+                <Show when={!selection()}>
+                  <strong class="ab-title">{name(g().id)}</strong>
+                  <label class="ab-find">
+                    <Icon name="search" />
+                    <input
+                      type="search"
+                      aria-label={language.t("orchestra.atlas.v2.filter")}
+                      placeholder={language.t("orchestra.atlas.v2.filter")}
+                      value={ui.search}
+                      onInput={(e) => set({ search: e.currentTarget.value, limit: 12 })}
+                    />
+                  </label>
+                  <div class="ab-files">
+                    <For
+                      each={matches().slice(0, ui.limit)}
+                      fallback={<small>{language.t("orchestra.atlas.v2.filter.empty")}</small>}
+                    >
+                      {(id) => (
+                        <button
+                          type="button"
+                          aria-pressed={file() === id}
+                          onClick={() => focus(board().membership.get(id), id)}
+                        >
+                          <Icon name="fact" />
+                          <code>{id}</code>
+                        </button>
+                      )}
+                    </For>
+                    <Show when={matches().length > ui.limit}>
+                      <button type="button" onClick={() => set("limit", (n) => n + 24)}>
+                        {language.plural("orchestra.atlas.v2.map.below", matches().length - ui.limit, {
+                          n: matches().length - ui.limit,
+                        })}
+                      </button>
+                    </Show>
+                  </div>
+                </Show>
+              </aside>
             </div>
           )}
-        </Show>
-        <Show when={selection()}>
-          {(pairs) => (
-            <section class="ab-selection">
-              <div class="ab-head">
-                <strong aria-live="polite">
-                  {ui.side === "incoming" ? name(ui.key) : name(file() ?? group()!.id)} →{" "}
-                  {ui.side === "incoming" ? name(file() ?? group()!.id) : name(ui.key)}
-                </strong>
-                <button
-                  type="button"
-                  onClick={() => (file() ? focus(board().membership.get(ui.key), ui.key) : focus(ui.key))}
-                >
-                  {language.t("orchestra.atlas.v2.inspect", { name: name(ui.key) })}
-                  <Icon name="arrow" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={language.t("orchestra.atlas.v2.inspector.close")}
-                  onClick={() => set("key", "")}
-                >
-                  <Icon name="close" />
-                </button>
-              </div>
-              <div class="ab-pairs">
-                <For each={pairs().slice(0, ui.pairLimit)}>
-                  {(pair) => (
-                    <div class="ab-pair" dir="ltr">
-                      <button type="button" onClick={() => props.onSelect(pair.from)}>
-                        <code>{pair.from}</code>
-                      </button>
-                      →
-                      <button type="button" onClick={() => props.onSelect(pair.to)}>
-                        <code>{pair.to}</code>
-                      </button>
-                    </div>
-                  )}
-                </For>
-                <Show when={pairs().length > ui.pairLimit}>
-                  <button type="button" onClick={() => set("pairLimit", (n) => n + 24)}>
-                    {language.plural("orchestra.atlas.v2.map.below", pairs().length - ui.pairLimit, {
-                      n: pairs().length - ui.pairLimit,
-                    })}
-                  </button>
-                </Show>
-              </div>
-            </section>
-          )}
-        </Show>
-        <Show when={group()}>
-          <label class="ab-find">
-            <Icon name="search" />
-            <input
-              type="search"
-              aria-label={language.t("orchestra.atlas.v2.filter")}
-              placeholder={language.t("orchestra.atlas.v2.filter")}
-              value={ui.search}
-              onInput={(e) => set({ search: e.currentTarget.value, limit: 12 })}
-            />
-          </label>
-        </Show>
-        <Show when={group()}>
-          <div class="ab-files">
-            <For
-              each={matches().slice(0, ui.limit)}
-              fallback={<small>{language.t("orchestra.atlas.v2.filter.empty")}</small>}
-            >
-              {(id) => (
-                <button
-                  type="button"
-                  aria-pressed={file() === id}
-                  onClick={() => focus(board().membership.get(id), id)}
-                >
-                  <Icon name="fact" />
-                  <code>{id}</code>
-                </button>
-              )}
-            </For>
-            <Show when={matches().length > ui.limit}>
-              <button type="button" onClick={() => set("limit", (n) => n + 24)}>
-                {language.plural("orchestra.atlas.v2.map.below", matches().length - ui.limit, {
-                  n: matches().length - ui.limit,
-                })}
-              </button>
-            </Show>
-          </div>
         </Show>
       </section>
     </Show>
