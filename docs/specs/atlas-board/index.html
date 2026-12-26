@@ -26,6 +26,30 @@ aside{border-left:1px solid var(--line);overflow:auto;min-width:0;padding:23px;o
 #stage.area .node .meta{flex-wrap:wrap;gap:4px}
 .area .node .meta span{color:var(--accent)}
 @media(max-width:690px){#stage.area .hub{grid-area:auto;order:-1}}
+.node .meta{border-top:1px solid var(--line);padding-top:9px;gap:8px}
+.node .meta svg{flex:none}.node .meta span{overflow-wrap:anywhere}
+.node .line{flex-wrap:nowrap}.node .line b{min-width:0}
+.node.changed:after{top:7px;right:7px;width:6px;height:6px}
+.node.hub{background:color-mix(in srgb,var(--blue) 9%,var(--card));border-color:color-mix(in srgb,var(--blue) 48%,var(--line))}
+.node.hub[aria-pressed=true]{border-color:var(--blue)}
+#stage.area .node:not(.hub){align-self:stretch;height:100%}
+.area .node:not(.hub) b{display:flex;align-items:center;gap:8px}
+.area .node b svg{color:var(--blue)}
+.row small{display:block;font-size:12px;margin-top:2px}.row{padding-inline:8px}
+.row[aria-current=true]{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+aside details{border-bottom:1px solid var(--line)}aside summary{color:var(--dim);font-size:13px}aside summary:hover{color:var(--text)}
+aside h2{font-weight:620}aside h3{margin:18px 0 7px}aside .primary{overflow-wrap:anywhere}
+.path{display:block;padding-bottom:12px}.locate{background:var(--bg);border-radius:10px;padding:5px;margin:6px 0 14px}
+.locate .row{padding:6px}.locate small{padding-left:26px}
+nav .trail{display:flex;align-items:center;flex:1;min-width:0;flex-wrap:wrap;gap:3px;font-size:13px}
+.trail button{overflow-wrap:anywhere}.trail strong{padding-inline:5px}.trail svg{color:var(--dim);width:13px}
+.tools{flex:none}#canvas{overscroll-behavior:contain}.node:focus-visible{outline-offset:4px}
+#dismiss{display:inline-flex}aside>.line{position:sticky;top:-1px;z-index:1;background:var(--sheet);box-shadow:0 -24px 0 var(--sheet)}
+aside{scroll-padding-top:68px}#recent[aria-pressed=true]{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+@media(min-width:691px) and (max-height:800px){#stage{row-gap:18px;padding-block:12px 20px}.node{gap:7px;padding:12px}.node.hub{padding-block:15px}nav{padding-block:10px}}
+@media(max-width:990px){aside{top:72px;width:min(100%,390px);border-top:1px solid var(--line)}header{z-index:4}.node .line{flex-wrap:wrap}}
+@media(max-width:690px){aside,body.searching aside{top:68px}.node .line{flex-wrap:nowrap}#stage.area .node:not(.hub){height:auto}.trail button{font-size:12px}.trail strong{width:100%}#stage{padding-top:6px}.stack .node{gap:4px}.stack .node .meta{border:none;padding:0 0 0 33px}}
+@media(prefers-reduced-motion:no-preference){.node,.row,button{transition:background-color .15s,border-color .15s,box-shadow .15s}}
 </style>
 <header><button class="brand" id="home" aria-label="Início do Atlas"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M7 23 16 6l9 17-9-5zM16 6v12"/></svg>Atlas</button><span class="repo">Orchestra</span>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="Buscar áreas e arquivos" placeholder="Buscar área ou arquivo"><kbd>/</kbd></label>
@@ -87,22 +111,32 @@ const parts=Object.fromEntries(topics.flatMap((set,a)=>set.map(([name,descriptio
  const entry=items.toSorted((x,y)=>deps(y).length-deps(x).length)[0]
  return [`${a}-${i}`,{name,description,items,links,entry}]
 })))
+const category=Object.fromEntries(Object.entries(parts).flatMap(([k,p])=>p.items.map(f=>[f,k])))
 const valid=id=>Object.hasOwn(data,id)||Object.hasOwn(parts,id)||/^[0-6]$/.test(id)
+const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+function results(){
+ const q=fold(find.value.trim())
+ const sections=[['Áreas',groups.map((_,i)=>String(i))],['Funções',Object.keys(parts)],['Arquivos',files]]
+ const matches=sections.map(([name,ids])=>[name,ids.filter(k=>fold(parts[k]?parts[k].name+' '+parts[k].description:groups[k]?.slice(0,2).join(' ')||k).includes(q))])
+ const count=matches.reduce((n,[,ids])=>n+ids.length,0)
+ if(!count)return '<h2>Nenhum resultado</h2><p>Tente buscar por uma função, como “conexões”, ou por um nome de arquivo.</p>'
+ return `<h2>Resultados · ${count}</h2>`+matches.map(([name,ids])=>ids.length?`<h3>${name} · ${ids.length}</h3>`+ids.map(k=>parts[k]?`<button class="row" data-branch="${k}">${icon('layers')}<span>${parts[k].name}<small>${title(k[0])}</small></span>${icon('right')}</button>`:row(k,data[k]?`${title(k)}<small>${parts[category[k]].name}</small>`:title(k))).join(''):'').join('')
+}
 function area(id){
  const keys=topics[id].map((_,i)=>`${id}-${i}`)
  const slots=keys.length<=4?['1/1','1/3','3/1','3/3']:['1/1','1/3','2/1','2/3','3/1','3/3']
  return card(id,'',true)+keys.map((k,i)=>{
   const p=parts[k],count=p.items.length
-  return `<button class="node" data-id="${k}" style="grid-area:${slots[i]}" aria-pressed="${sel===k}"><b>${p.name}</b><small>${p.description}</small><span class="meta">${count} ${count===1?'arquivo':'arquivos'}<span>${p.links.length} ${p.links.length===1?'importação':'importações'} ↗</span></span></button>`
+  return `<button class="node ${p.items.some(f=>data[f][1])?'changed':''}" data-id="${k}" style="grid-area:${slots[i]}" aria-pressed="${sel===k}"><b>${icon(groups[id][2])}${p.name}</b><small>${p.description}</small><span class="meta">${count} ${count===1?'arquivo':'arquivos'}<span>${p.links.length?`${p.links.length} ${p.links.length===1?'importação':'importações'} ↗`:'Só referências locais'}</span></span></button>`
  }).join('')
 }
 function areaPanel(id){
  const p=parts[id],a=id[0]
  const header=`<div class="line"><span class="over">${p?title(a):'Área'}</span><button class="end" id="dismiss" aria-label="Fechar detalhes">${icon('close')}</button></div>`
- if(!p)return header+`<h2>${title(a)}</h2><p>${groups[a][1]}</p><button class="primary" data-open="${a}">Explorar área →</button><h3>Funções · ${topics[a].length}</h3>`+topics[a].map(([name],i)=>`<button class="row" data-branch="${a}-${i}">${icon('layers')}<span>${name}</span>${parts[`${a}-${i}`].items.length}${icon('right')}</button>`).join('')
+ if(!p)return header+`<h2>${title(a)}</h2><p>${groups[a][1]}</p>${a===focus?'':`<button class="primary" data-open="${a}">Explorar área →</button>`}<h3>Funções · ${topics[a].length}</h3>`+topics[a].map(([name],i)=>`<button class="row" data-branch="${a}-${i}">${icon('layers')}<span>${name}</span>${parts[`${a}-${i}`].items.length}${icon('right')}</button>`).join('')
  const targets=new Map()
  for(const [from,to] of p.links){
-  const key=Object.keys(parts).find(k=>parts[k].items.includes(to))
+  const key=category[to]
   if(!targets.has(key))targets.set(key,[])
   targets.get(key).push([from,to])
  }
@@ -117,24 +151,22 @@ function card(id,place='',hub=false){
 }
 function show(open){document.body.classList.toggle('closed',!open);$('#toggle').setAttribute('aria-expanded',String(open));wire()}
 function side(){
+ $('#recent').setAttribute('aria-pressed',String(mode==='Mudanças'))
  document.body.classList.toggle('searching',mode==='Busca')
  const id=sel||focus||'0',g=groups[id],list=g?members(id):users(id),summary=!sel&&!focus
  if(!mode&&!summary&&(g||parts[id])){panel.innerHTML=areaPanel(id);panel.scrollTop=0;return}
  const rows=ids=>ids.map(f=>row(f)).join('')||'<div class="note">Nenhum neste recorte.</div>'
- const groupBody=`<h2>${g?.[0]}</h2><p>${g?.[1]}</p><button class="primary" data-open="${g?.[3]}">Explorar ${title(g?.[3]||'')} ${icon('right')}</button><h3>Arquivos · ${list.length}</h3>${rows(list)}`
- const hits=[...groups.map((_,i)=>String(i)),...files].filter(k=>(groups[k]?.slice(0,2).join(' ')||k).toLowerCase().includes(find.value.trim().toLowerCase()))
  panel.innerHTML=`<div class="line"><span class="over">${mode|| (step>=0?'Percurso guiado':summary?'Visão geral':g?'Área':'Arquivo')}</span><button class="end" id="dismiss" aria-label="Fechar detalhes">${icon('close')}</button></div>`+(
- mode==='Busca'?`<h2>Resultados · ${hits.length}</h2>${hits.map(k=>row(k)).join('')||'<p>Nada encontrado. Tente um nome como “explorer”.</p>'}`:
+ mode==='Busca'?results():
  mode==='Mudanças'?`<h2>Arquivos alterados</h2><p>${changed.length} arquivos adicionados ou modificados desde <code>0bd38d75de</code>.</p>${rows(changed)}`:
  mode==='Fonte'?`<h2>Sobre o mapa</h2><p>Interface do Atlas em <code>packages/app-shell/src/orchestra/chapters/atlas</code> na revisão 599e594780.</p><p>As áreas e descrições foram organizadas à mão. As linhas da visão geral ligam o componente central à entrada de cada área.</p><p>Nos arquivos, cada ligação representa uma importação relativa interna de TypeScript, inclusive tipos e imports dinâmicos literais. Testes, fixtures e estilos estão fora do recorte. Dependência não comprova falha em execução.</p><p class="tag">● Adicionado ou modificado desde 0bd38d75de</p>`:
  summary?`<h2>Interface do Atlas</h2><p>Selecione uma área para ver os arquivos que fazem a tela funcionar.</p><div class="stats"><div><b>${files.length}</b><small>Arquivos</small></div><div><b>${files.reduce((a,f)=>a+deps(f).length,0)}</b><small>Importações</small></div></div><button class="primary" data-step="0">Da entrada ao inspetor →</button><h3>Explore pelo código</h3>${row('atlas-model.ts','Quem usa atlas-model.ts?')}${row('v2/state.ts','Onde fica a seleção?')}${row('v2/navigation.tsx','Como funciona o menu?')}<h3>Última comparação</h3><button class="row tag" id="diff">● ${changed.length} arquivos alterados ${icon('right')}</button>`:
- g?groupBody:`${step>=0?`<p class="highlight">${step+1} / ${tour.length} · ${desc[step]}</p><div class="line"><button data-step="${step-1}" ${!step?'disabled':''}>← Anterior</button><button class="primary" data-step="${step+1}">${step===tour.length-1?'Concluir':'Próximo →'}</button></div>`:''}<h2>${title(id)}</h2><code>${id}</code>${row(String(section(id)))}${id!==focus?`<button class="primary" data-open="${id}">Centralizar no mapa</button>`:''}<h3>Quem usa · ${list.length}</h3>${rows(list)}<h3>Importa · ${deps(id).length}</h3>${rows(deps(id))}`)
- if(g&&!summary&&!mode&&id!==focus)panel.querySelector('.primary').before(Object.assign(document.createElement('button'),{textContent:'Ver todos os arquivos →',className:'row highlight',onclick:()=>go(id)}))
+ `${step>=0?`<p class="highlight">${step+1} / ${tour.length} · ${desc[step]}</p><div class="line"><button data-step="${step-1}" ${!step?'disabled':''}>← Anterior</button><button class="primary" data-step="${step+1}">${step===tour.length-1?'Concluir':'Próximo →'}</button></div>`:''}<h2>${title(id)}</h2><code class="path">${id}</code><div class="locate"><button class="row" data-branch="${category[id]}">${icon('layers')}<span>${parts[category[id]].name}<small style="padding:0">${title(String(section(id)))}</small></span>${icon('right')}</button></div>${id!==focus?`<button class="primary" data-open="${id}">Centralizar no mapa</button>`:''}<h3>Quem usa · ${list.length}</h3>${rows(list)}<h3>Importa · ${deps(id).length}</h3>${rows(deps(id))}`)
  panel.scrollTop=0
 }
 function draw(){
  const file=data[focus],base=focus?String(section(focus)):''
- $('nav').innerHTML=`<button id="up" aria-label="Voltar um nível" ${!focus&&!sel?'disabled':''}>${icon('back')}</button>${focus?`<button data-open="">Atlas</button><span>/</span>${file?`<button data-open="${base}">${title(base)}</button><span>/</span>`:''}`:''}<strong>${focus?title(focus):'Mapa do Atlas'}</strong><div class="tools"><button id="minus" aria-label="Reduzir">−</button><output></output><button id="plus" aria-label="Ampliar">+</button><button id="fit" aria-label="Ajustar mapa">${icon('fit')}</button></div>`
+ $('nav').innerHTML=`<button id="up" aria-label="Voltar um nível" ${!focus&&!sel?'disabled':''}>${icon('back')}</button><div class="trail">${focus?`<button data-open="">Atlas</button>${icon('right')}${file?`<button data-open="${base}">${title(base)}</button>${icon('right')}<button data-branch="${category[focus]}">${parts[category[focus]].name}</button>${icon('right')}`:''}`:''}<strong>${focus?title(focus):'Mapa do Atlas'}</strong></div><div class="tools"><button id="minus" aria-label="Reduzir">−</button><output></output><button id="plus" aria-label="Ampliar">+</button><button id="fit" aria-label="Ajustar mapa">${icon('fit')}</button></div>`
  const stack=(label,ids)=>`<div class="stack"><h3>${label} · ${ids.length}</h3>${ids.slice(0,4).map(k=>card(k)).join('')||'<small>Nenhum neste recorte</small>'}${ids.length>4?`<button data-more="${label}">Ver todos (${ids.length})</button>`:''}</div>`
  stage.className=file?'detail':focus?'area':''
  stage.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+(!focus?groups.map((_,i)=>card(String(i),i?`grid-area:${(i-1)%3+1}/${i<=3?1:3}`:'',!i)).join(''):file?stack('Quem usa',users(focus))+card(focus,'',true)+stack('Importa',deps(focus)):area(focus))
@@ -158,7 +190,7 @@ function go(v='',s='',i=-1,record=true){
 function restore(){const p=new URLSearchParams(location.hash.slice(1)),v=p.get('v'),s=p.get('s'),i=Number(p.get('step')??-1);go(valid(v)&&!parts[v]?v:'',valid(s)?s:'',tour[i]===v?i:-1,false)}
 onpopstate=restore
 function openItem(id){if(parts[id])id=parts[id].entry;go(id);if(small.matches&&data[id])show(true)}
-function up(){if(sel)return go(focus);go(data[focus]?String(section(focus)):'')}
+function up(){if(sel)return go(focus);if(data[focus])return go(String(section(focus)),category[focus]);go()}
 function extra(name){mode=name;side();show(true)}
 function change(d){zoom=Math.max(.85,Math.min(2,Math.round((zoom+d)*100)/100));size()}
 $('#recent').innerHTML=icon('memory')+'<span class="words">Mudanças</span>';$('#toggle').innerHTML=icon('panel');$('#theme').innerHTML=icon('sun')
@@ -166,12 +198,17 @@ document.onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
  if(d.branch)return go(d.branch[0],d.branch)
+ if(b.id==='dismiss'||(b.id==='recent'&&mode==='Mudanças')){
+  const transient=!!mode
+  mode='';find.value='';side();show(transient&&!small.matches)
+  $('#toggle').focus({preventScroll:true});return
+ }
  if('id'in d){
   sel=d.id;mode='';find.value='';step=-1
   const p=new URLSearchParams(location.hash.slice(1));p.set('s',sel);p.delete('step')
   if(location.hash.slice(1)!==p.toString())history.pushState(null,'','#'+p.toString())
   stage.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.id===sel)))
-  side();show(true);return
+  $('#up').disabled=false;side();show(true);return
  }
  if('open'in d)return openItem(d.open)
  if('step'in d)return go(tour[d.step]||'','',tour[d.step]?Number(d.step):-1)
@@ -179,7 +216,7 @@ document.onclick=e=>{
  switch(b.id){case 'home':go();break;case 'up':up();break;case 'fit':zoom=1;size();canvas.scrollTo(0,0);break;case 'minus':change(-.15);break;case 'plus':change(.15);break;case 'toggle':show(document.body.classList.contains('closed'));break;case 'dismiss':show(false);break;case 'theme':b.innerHTML=icon(document.body.classList.toggle('light')?'moon':'sun');draw();break;case 'diff':case 'recent':extra('Mudanças');break;case 'about':extra('Fonte')}
 }
 document.ondblclick=e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)}
-find.oninput=()=>extra(find.value?'Busca':'')
+find.oninput=()=>{extra(find.value.trim()?'Busca':'');if(!mode&&small.matches)show(false)}
 document.onkeydown=e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
  if(e.key==='Escape'){find.blur();if(mode){find.value='';extra('');show(!small.matches)}else if(sel||step>=0)go(focus);else show(false);return}
