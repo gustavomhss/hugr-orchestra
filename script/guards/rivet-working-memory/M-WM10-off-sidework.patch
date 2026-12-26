@@ -1,0 +1,11 @@
+diff --git a/packages/core/src/flag/flag.ts b/packages/core/src/flag/flag.ts
+index 0fdb13632c5d1bcedd6d5680f1c506f995aa1ad1..8710607b4f27efc6ccb6eb875e14ac6792bce59a 100644
+--- a/packages/core/src/flag/flag.ts
++++ b/packages/core/src/flag/flag.ts
+@@ -51,5 +51,5 @@
+ export function rivetDecisionContext(value: string | undefined, legacy: string | undefined): RivetDecisionContext {
+   if (value !== undefined && legacy !== undefined && value !== legacy) return "off"
+-  const mode = value ?? legacy
++  const mode = value ?? legacy ?? "shadow"
+   return mode === "shadow" || mode === "facts" ? mode : "off"
+ }

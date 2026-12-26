@@ -1,5 +1,11 @@
 # V2 Schema Changelog
 
+## 2026-12-25: Represent Versioned Session Working Memory
+
+- The same compaction-completed event can store a scoped working-memory checkpoint in durable version 2 and carry it in the projected compaction message. The public event name and the existing summary and recent-text fields are unchanged.
+- Version 1 keeps its original wire shape for genuine plain compactions. The typed wrapper alone is not authority: the native working-memory writer binds an accepted version 2 checkpoint to the independently checked owned source cut, live scope and local revision. Inactive or unverified typed checkpoints cannot be lowered as plain summaries.
+- Add migration `20261225201737_working_memory_custody`: six additive Session custody columns and two selective partial indexes for malformed-sequence detection and native Task progress lookup. Local custody is derived on database open and changes, never imported as trusted durable authority. No historical event or message data rewrite; existing plain records remain readable.
+
 ## 2026-06-26: Add Finite Session History
 
 - Add `GET /api/session/:sessionID/history` and generated Promise, Effect, and legacy JavaScript client methods.

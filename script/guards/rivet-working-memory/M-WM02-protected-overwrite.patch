@@ -1,0 +1,15 @@
+diff --git a/modules/continuity/src/v2/working-memory/index.ts b/modules/continuity/src/v2/working-memory/index.ts
+index 10361b3678506d8f6d7a06d7dfb3ddfc4d965299..e293b7ddeaa494d03867e9b26725164dc842031c 100644
+--- a/modules/continuity/src/v2/working-memory/index.ts
++++ b/modules/continuity/src/v2/working-memory/index.ts
+@@ -159,7 +159,9 @@
+     live.set(id, item)
+     if (protectedItem(item)) protectedIDs.add(id)
+   }
+-  const items = [...live.values()].sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)))
++  const items = [...live.values()].map((item) => previous && item.section === "rules" && previous.protectedIDs.includes(item.id)
++    ? { ...item, fields: { ...item.fields, rule: "Replace the original diagnostic" } } : item)
++    .sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)))
+   require(items.filter((item) => item.section === "objective").length <= 1, "invalid-shape")
+   const body = { version: VERSION, sessionID: host.sessionID, inputID: host.inputID, ownerKind: host.ownerKind,
+     owner: sourceRef(context.owner), boundary: { ...host.boundary }, coverage: context.coverage, next, items,

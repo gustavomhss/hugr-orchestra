@@ -1,0 +1,13 @@
+diff --git a/modules/continuity/src/v2/working-memory/evidence.ts b/modules/continuity/src/v2/working-memory/evidence.ts
+index 553a473c293fc441158ede99236b49789fff246b..fca427aec2bd20ea2bc252b05281ae0abe2f2dfd 100644
+--- a/modules/continuity/src/v2/working-memory/evidence.ts
++++ b/modules/continuity/src/v2/working-memory/evidence.ts
+@@ -59,7 +59,7 @@
+   let found: Located | undefined
+   for (const ref of cited) {
+     const source = resolveRef(ref, context)
+-    const old = after !== null && source.seq <= after
++    const old = after !== null && source.seq <= after && field !== "value"
+     for (const candidate of candidates(source, field, context)) {
+       if (old) {
+         // Do not search retained raw text for old guessed literals; permit the exact stored span only.

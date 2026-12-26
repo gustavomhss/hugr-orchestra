@@ -1,5 +1,5 @@
 import { dirname, isAbsolute, join, relative, resolve as pathResolve, sep } from "path"
-import { realpathSync } from "fs"
+import { fstat, realpathSync, type BigIntStats } from "fs"
 import * as NFS from "fs/promises"
 import { lookup } from "mime-types"
 import { Context, Effect, FileSystem, Layer, Schema } from "effect"
@@ -28,7 +28,42 @@ export namespace FSUtil {
     readonly type: "file" | "directory" | "symlink" | "other"
   }
 
+  /** Host-only physical receipt from native BigInt stat, never a serialized permission or source DTO. */
+  export interface PhysicalIdentity {
+    readonly type: Exclude<FileSystem.File.Info["type"], "Unknown">
+    readonly dev: bigint
+    readonly ino: bigint
+    readonly birthtimeNs: bigint
+  }
+
+  const physicalTypes = new Set<string>(["File", "Directory", "SymbolicLink", "BlockDevice", "CharacterDevice", "FIFO", "Socket"])
+
+  function validPhysicalIdentity(value: unknown): value is PhysicalIdentity {
+    return typeof value === "object" && value !== null &&
+      "type" in value && typeof value.type === "string" && physicalTypes.has(value.type) &&
+      "dev" in value && typeof value.dev === "bigint" &&
+      "ino" in value && typeof value.ino === "bigint" && value.ino !== 0n &&
+      "birthtimeNs" in value && typeof value.birthtimeNs === "bigint"
+  }
+
+  /** Keep all native integer bits. Missing inode evidence cannot be repaired by a matching timestamp. */
+  export function physicalIdentityOf(stats: BigIntStats): PhysicalIdentity | undefined {
+    const type: PhysicalIdentity["type"] | undefined = stats.isFile() ? "File" : stats.isDirectory() ? "Directory"
+      : stats.isSymbolicLink() ? "SymbolicLink" : stats.isBlockDevice() ? "BlockDevice"
+      : stats.isCharacterDevice() ? "CharacterDevice" : stats.isFIFO() ? "FIFO" : stats.isSocket() ? "Socket" : undefined
+    if (type === undefined) return undefined
+    const identity = { type, dev: stats.dev, ino: stats.ino, birthtimeNs: stats.birthtimeNs }
+    return validPhysicalIdentity(identity) ? Object.freeze(identity) : undefined
+  }
+
+  export function samePhysicalIdentity(left: unknown, right: unknown) {
+    return validPhysicalIdentity(left) && validPhysicalIdentity(right) && left.type === right.type &&
+      left.dev === right.dev && left.ino === right.ino && left.birthtimeNs === right.birthtimeNs
+  }
+
   export interface Interface extends FileSystem.FileSystem {
+    /** Observe a canonical path or the actual open OS descriptor without numeric inode rounding. */
+    readonly physicalIdentity: (pathOrDescriptor: string | number) => Effect.Effect<PhysicalIdentity, Error>
     readonly isDir: (path: string) => Effect.Effect<boolean>
     readonly isFile: (path: string) => Effect.Effect<boolean>
     readonly existsSafe: (path: string) => Effect.Effect<boolean>
@@ -62,6 +97,21 @@ export namespace FSUtil {
     Service,
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem
+
+      const physicalIdentity = Effect.fn("FileSystem.physicalIdentity")(function* (pathOrDescriptor: string | number) {
+        return yield* Effect.tryPromise({
+          try: async () => {
+            const stats = typeof pathOrDescriptor === "number"
+              ? await new Promise<BigIntStats>((resolve, reject) => fstat(pathOrDescriptor, { bigint: true },
+                (error, info) => error ? reject(error) : resolve(info)))
+              : await NFS.stat(pathOrDescriptor, { bigint: true })
+            const identity = physicalIdentityOf(stats)
+            if (!identity) throw new Error("Native physical identity is unavailable")
+            return identity
+          },
+          catch: (cause) => new FileSystemError({ method: "physicalIdentity", cause }),
+        })
+      })
 
       const existsSafe = Effect.fn("FileSystem.existsSafe")(function* (path: string) {
         return yield* fs.exists(path).pipe(Effect.orElseSucceed(() => false))
@@ -240,6 +290,7 @@ export namespace FSUtil {
 
       return Service.of({
         ...fs,
+        physicalIdentity,
         existsSafe,
         readFileStringSafe,
         isDir,

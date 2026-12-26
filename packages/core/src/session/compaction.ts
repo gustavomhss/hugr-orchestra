@@ -2,6 +2,7 @@ export * as SessionCompaction from "./compaction"
 
 import { LLM, LLMClient, LLMError, LLMEvent, Message, type LLMRequest, type Model } from "@orchestra/llm"
 import { Cause, Context, DateTime, Effect, Exit, Layer, Stream } from "effect"
+import { isDeepStrictEqual } from "node:util"
 import { Config } from "../config"
 import { Flag } from "../flag/flag"
 import { makeLocationNode } from "../effect/app-node"
@@ -16,6 +17,9 @@ import { SessionSubagentModels } from "./subagent-models"
 import { SessionRunnerModel } from "./runner/model"
 import { PromptEstimate } from "./prompt-estimate"
 import type { ModelV2 } from "../model"
+import type { AgentV2 } from "../agent"
+import { WorkingMemoryView } from "./working-memory-view"
+import { Database } from "../database/database"
 
 const DEFAULT_BUFFER = 20_000
 const DEFAULT_KEEP_TOKENS = 8_000
@@ -74,6 +78,7 @@ type Settings = {
 }
 
 type Dependencies = {
+  readonly db: Database.Interface["db"]
   readonly events: EventV2.Interface
   readonly llm: {
     readonly stream: (request: LLMRequest) => Stream.Stream<LLMEvent, LLMError>
@@ -87,6 +92,12 @@ export type Input = {
   readonly entries: readonly Entry[]
   readonly model: Model
   readonly request: LLMRequest
+  /** Exceptional typed/inactive history is never eligible for a second plain summary. */
+  readonly workingMemory?: WorkingMemoryView.Marker
+  /** Only the actual native runner supplies this live maintenance receipt. */
+  readonly native?: NativeMaintenance
+  /** Actual fixed-offered recall access for ordinary archive pressure only. */
+  readonly recallAccess?: RecallAccess
 }
 
 /**
@@ -267,6 +278,18 @@ export const make = (dependencies: Dependencies) => {
   const estimate = PromptEstimate.make()
   const promptMeasures = new Map<string, PromptMeasure>()
   const summarize = Effect.fnUntraced(function* (input: Input, reason: "auto" | "manual") {
+    if (input.workingMemory?.kind === "bound" || input.workingMemory?.kind === "inactive" ||
+      input.entries.some((entry) => entry.message.type === "compaction" && entry.message.workingMemory !== undefined))
+      return false
+    const marker = yield* dependencies.db.transaction((tx) => WorkingMemoryView.classify(tx, input.sessionID)).pipe(
+      Effect.catchTag("SqlError", Effect.die), Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+    if (marker.kind !== "none" && marker.kind !== "legacy" ||
+      input.workingMemory && !isDeepStrictEqual(input.workingMemory, marker)) return false
+    const stillPlain = (insideEventTransaction = false) => (insideEventTransaction
+      ? WorkingMemoryView.classify(dependencies.db, input.sessionID)
+      : dependencies.db.transaction((tx) => WorkingMemoryView.classify(tx, input.sessionID))).pipe(
+        Effect.map((now) => isDeepStrictEqual(now, marker)),
+        Effect.catch(() => Effect.succeed(false)))
     const context = input.model.route.defaults.limits?.context
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
     const previousSummary = input.entries.find((entry) => entry.message.type === "compaction")?.message
@@ -307,6 +330,7 @@ export const make = (dependencies: Dependencies) => {
                 generation: { maxTokens: summaryOutput },
               })
               yield* AuxiliaryContext.observe("compaction", request)
+              if (!(yield* stillPlain())) return false as const
               yield* dependencies.llm.stream(request).pipe(
                 Stream.runForEach((event) => {
                   if (LLMEvent.is.providerError(event)) failures.push(event.message)
@@ -330,16 +354,21 @@ export const make = (dependencies: Dependencies) => {
             }),
           )
           if (summary === false) return false
-          // Keep the committed successful terminal and its true result masked through the onExit observer.
-          yield* dependencies.events.publish(SessionEvent.Compaction.Ended, {
-            sessionID: input.sessionID,
-            messageID,
-            timestamp: yield* DateTime.now,
-            reason,
-            text: summary,
-            recent: selected.recent,
-          })
-          return true
+          // The awaited provider may overlap a real typed checkpoint commit.
+          // Recheck the same physical plain marker inside EventV2's actual
+          // write transaction; never append v1 over typed custody.
+          return yield* dependencies.events.transact(Effect.gen(function* () {
+            if (!(yield* stillPlain(true))) return false
+            yield* dependencies.events.publish(SessionEvent.Compaction.Ended, {
+              sessionID: input.sessionID,
+              messageID,
+              timestamp: yield* DateTime.now,
+              reason,
+              text: summary,
+              recent: selected.recent,
+            })
+            return true
+          }))
         }).pipe(
           Effect.onExit((exit) => {
             if (Exit.isSuccess(exit) && exit.value) return Effect.void
@@ -371,7 +400,7 @@ export const make = (dependencies: Dependencies) => {
   /** Compacts on request, whatever the context size; false when there is nothing to summarize or the summary failed. */
   const compact = Effect.fn("SessionCompaction.compact")((input: Input) => summarize(input, "manual"))
   const compactIfNeeded = Effect.fn("SessionCompaction.compactIfNeeded")(function* (input: Input) {
-    if (!automaticEnabled()) return false
+    if (!automaticEnabled() || input.workingMemory?.kind === "bound" || input.workingMemory?.kind === "inactive") return false
     const context = input.model.route.defaults.limits?.context
     if (context === undefined || context <= 0) return false
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
@@ -394,13 +423,62 @@ export const make = (dependencies: Dependencies) => {
  * (`transform`) or react to the usage a settled step reports (`afterStep`); neither may record Session events
  * outside the summary events or fail the turn.
  */
+/** A native maintenance source is not itself authorization. The host-owned
+ * effect has to prove the currently selected route, owner and recall each time
+ * the strategy crosses an awaited boundary. */
+export type NativeMaintenance = {
+  readonly sessionID: SessionSchema.ID
+  readonly agentID: AgentV2.ID
+  readonly attemptID?: string
+  readonly currentInput: { readonly id: string; readonly seq: number }
+  readonly recallRegistration: object
+  readonly current: Effect.Effect<Pick<LLMRequest, "model" | "http"> | undefined>
+  /** Read-only authority revalidation within actual atomic publication; no resolver. */
+  readonly publicationCurrent: Effect.Effect<boolean>
+  /** Actual Catalog provider.use policy observation; never reload credentials. */
+  readonly providerCurrent: Effect.Effect<boolean>
+}
+export type RecallAccess = { readonly registration: object; readonly current: Effect.Effect<boolean> }
+export const observeProducer = (request: LLMRequest) => AuxiliaryContext.observe("compaction", request)
+
 export type NativeSource = {
   readonly request: LLMRequest
   /** Resolve the currently authorized compatible route and fresh session headers. Never dispatch the old request. */
   readonly current: Effect.Effect<Pick<LLMRequest, "model" | "http"> | undefined>
+  readonly maintenance?: NativeMaintenance
 }
 
+/** Host-vouched native advisory projection. The hook can validate already
+ * committed memory, never grant read/recall, change the current owner or activate a new store. */
+export type ProjectionInput = {
+  readonly session: SessionSchema.Info
+  readonly agent: AgentV2.Selection
+  readonly model: Model
+  readonly marker: { readonly eventID: string; readonly messageID: string; readonly seq: number }
+  readonly fence: Extract<WorkingMemoryView.Marker, { kind: "bound" }>["fence"]
+  readonly currentInput: { readonly messageID: string; readonly seq: number }
+  readonly baselineSeq: number
+  readonly recallRegistration: object
+}
+export type Projection = {
+  readonly checkpointID: string // actual durable event ID
+  readonly messageID: string
+  readonly cutSeq: number
+  readonly currentInput: ProjectionInput["currentInput"]
+  readonly block: string
+  readonly fence: ProjectionInput["fence"]
+  readonly recallRegistration: object
+  /** Bounded live inventory/causal validation; evaluated again at final wire. */
+  readonly current: (tx: Database.Query) => Effect.Effect<boolean>
+}
 export interface Interface {
+  /** Existing enabled strategy owns deferred native maintenance. */
+  readonly nativeMaintenance?: true
+  /** Join a preceding pass before opening the next native attempt. */
+  readonly joinMaintenance?: (sessionID: SessionSchema.ID) => Effect.Effect<boolean>
+  /** Stop the same Session's owned background pass and join its cleanup. */
+  readonly cancelMaintenance?: (sessionID: SessionSchema.ID) => Effect.Effect<void>
+  readonly projection?: (input: ProjectionInput) => Effect.Effect<Projection | undefined>
   readonly compact: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
   readonly compactIfNeeded: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
   readonly compactAfterOverflow: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
@@ -411,6 +489,7 @@ export interface Interface {
     readonly model: Model
     /** The tools this turn offers, after the agent's permissions; a replacement may rely on one only if listed. */
     readonly tools: LLMRequest["tools"]
+    readonly recallAccess?: RecallAccess
   }) => Effect.Effect<readonly Message[]>
   /** Optional existing Continuity mask membership: read only already-loaded
    * host state, never load archive or create session state for observation.
@@ -435,16 +514,17 @@ export const node = makeLocationNode({
   layer: Layer.effect(
     Service,
     Effect.gen(function* () {
+      const { db } = yield* Database.Service
       const events = yield* EventV2.Service
       const llm = yield* LLMClient.Service
       const subagentModels = yield* SessionSubagentModels.Service
       const config = yield* Config.Service
       return Service.of({
-        ...make({ events, llm, subagentModels, config: yield* config.entries() }),
+        ...make({ db, events, llm, subagentModels, config: yield* config.entries() }),
         transform: (input) => Effect.succeed(input.messages),
         afterStep: () => Effect.void,
       })
     }),
   ),
-  deps: [EventV2.node, llmClient, SessionSubagentModels.node, Config.node],
+  deps: [Database.node, EventV2.node, llmClient, SessionSubagentModels.node, Config.node],
 })

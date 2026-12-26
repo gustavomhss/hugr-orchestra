@@ -9,6 +9,7 @@ import { Model } from "./model"
 import { DateTimeUtcFromMillis, NonNegativeInt, RelativePath } from "./schema"
 import { FileAttachment, Prompt } from "./prompt"
 import { SessionID } from "./session-id"
+import { SessionWorkingMemory } from "./session-working-memory"
 import { Location } from "./location"
 import { SessionMessage } from "./session-message"
 import { Revert } from "./revert"
@@ -495,6 +496,14 @@ export namespace Compaction {
   })
   export type Ended = typeof Ended.Type
 
+  // One public event type, two exact durable versions. Plain producers keep publishing Ended v1.
+  export const EndedV2 = Event.define({
+    type: Ended.type,
+    durable: { aggregate: "sessionID", version: 2 },
+    schema: { ...Ended.data.fields, workingMemory: SessionWorkingMemory.Checkpoint.pipe(optional) },
+  })
+  export type EndedV2 = typeof EndedV2.Type
+
   export const Failed = Event.define({
     type: "session.next.compaction.failed",
     ...options,
@@ -521,6 +530,9 @@ export namespace RevertEvent {
     schema: { ...Base, messageID: SessionMessage.ID },
   })
 }
+
+// Only versioned replay/reads include superseded definitions; public unions dispatch by type.
+export const HistoricalDurableDefinitions = Event.inventory(Compaction.Ended)
 
 export const DurableDefinitions = Event.inventory(
   Created,
@@ -553,7 +565,7 @@ export const DurableDefinitions = Event.inventory(
   Reasoning.Ended,
   Retried,
   Compaction.Started,
-  Compaction.Ended,
+  Compaction.EndedV2,
   Compaction.Failed,
   RevertEvent.Staged,
   RevertEvent.Cleared,
@@ -595,7 +607,7 @@ export const Definitions = Event.inventory(
   Retried,
   Compaction.Started,
   Compaction.Delta,
-  Compaction.Ended,
+  Compaction.EndedV2,
   Compaction.Failed,
   RevertEvent.Staged,
   RevertEvent.Cleared,

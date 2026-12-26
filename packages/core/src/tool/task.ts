@@ -443,7 +443,8 @@ function hasVariant(model: ModelV2.Info, ref: ModelV2.Ref) {
 }
 
 // Length-delimited JSON avoids collisions between arbitrary provider call IDs.
-const identity = (domain: string, context: Tool.Context, childID?: SessionSchema.ID) =>
+type TaskIdentity = Pick<Tool.Context, "sessionID" | "assistantMessageID" | "toolCallID">
+const identity = (domain: string, context: TaskIdentity, childID?: SessionSchema.ID) =>
   createHash("sha256")
     .update(JSON.stringify([domain, context.sessionID, context.assistantMessageID, context.toolCallID, childID]))
     .digest("hex")
@@ -598,7 +599,7 @@ export function taskChildID(context: Tool.Context) {
 }
 
 /** The durable prompt a Task call admits into its child; a retry of the same call reuses it. */
-export function taskPromptID(context: Tool.Context, childID: SessionSchema.ID) {
+export function taskPromptID<C extends TaskIdentity>(context: C, childID: SessionSchema.ID) {
   return SessionMessage.ID.make(`msg_${identity("task-prompt", context, childID)}`)
 }
 

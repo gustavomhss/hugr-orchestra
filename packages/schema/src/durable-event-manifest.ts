@@ -7,13 +7,16 @@ import { ResearchEvent } from "./research-event"
 import { SessionEvent } from "./session-event"
 import { ReviewPrecisionEvent } from "./review-precision-event"
 
+const sessionDefinitions = [...SessionEvent.HistoricalDurableDefinitions, ...SessionEvent.DurableDefinitions] as const
+
 export const SessionDurable = {
-  definitions: Event.durable(SessionEvent.DurableDefinitions),
+  definitions: Event.durable(sessionDefinitions),
+  latest: Event.latest(SessionEvent.DurableDefinitions),
   schema: SessionEvent.Durable,
 } as const
 
 export const Durable = Event.durable([
-  ...SessionEvent.DurableDefinitions,
+  ...sessionDefinitions,
   ...MaestroEvent.Definitions,
   ...MaestroEvent.DurableOnlyDefinitions,
   ...RelayHook.Definitions,

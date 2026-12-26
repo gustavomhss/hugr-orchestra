@@ -2,7 +2,7 @@
 
 # Context: Rivet and Lean
 
-Rivet manages what a running session carries into the model's next request: early summaries, masking, authorized recall, and optional decision context from already acquired evidence. Lean removes output noise without discarding the retained original. They are different stages of the same session, not competing context engines.
+Rivet manages what a running session carries into the model's next request: structured working memory, authorized recall, ordinary archive masking, and optional decision context from already acquired evidence. Lean removes output noise without discarding the retained original. They are different stages of the same session, not competing context engines.
 
 <a id="context-continuity"></a>
 
@@ -10,23 +10,31 @@ Rivet manages what a running session carries into the model's next request: earl
 
 Reverting a session retains system context that the session already received. Before removing later messages, Orchestra folds their durable context updates into the session baseline and keeps the source snapshot. The next turn can still reconcile subsequent source changes. Older reverted sessions receive the same repair when their next turn prepares context, even if a source is temporarily unavailable.
 
-Long sessions are where agents degrade: the window fills, old tool output crowds out the task, and a summary loses the detail that mattered. The core session has plain compaction. Rivet's lifecycle, on by default, wraps it with the same summary prompt and checkpoint but changes when the summary is written, what old tool output is visible, and how permitted history remains reachable. Its optional final-wire stage is part of this same lifecycle, not a second engine.
+Long sessions are where agents degrade: the window fills, old tool output crowds out the task, and a summary loses the detail that mattered. On eligible native Sessions, Rivet's default lifecycle preserves the session's intent and useful evidence in a **typed Working Memory checkpoint** rather than repeatedly rewriting a prose summary. It covers a complete, host-verified safe prefix of settled native history. The current direct input, newer or unresolved records and current system context are kept separately. Older covered raw data is still available through authorized recall, not repeated in every request.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/readme/continuity-dark.png">
-  <img src="../images/readme/continuity-light.png" alt="Rivet lifecycle diagram: by default a summary begins at 40% of the window, old tool results may be masked at the 70% pressure limit, and permitted retained history is reachable by context_recall aliases or references. A separate optional final-request stage is off by default: shadow observes exact read-result visibility, while facts supplies only eligible recorded decision states.">
-</picture>
+```text
+Native Session history
+  -> complete, settled safe cut -> validated Working Memory (update by delta)
+  -> current input + newer/unresolved history + current system context
+     -> final model request (optional decision context, default OFF)
+Held original history -> authorized recall on demand
+Ordinary history without a typed checkpoint -> independent archive pressure relief
+```
 
-| | Plain compaction (`rivet.enabled: false`) | Rivet lifecycle (default) |
+| | Genuine plain compaction (Rivet disabled) | Rivet lifecycle (default, eligible native turn) |
 | --- | --- | --- |
-| When the summary is written | Only when the request no longer fits: window less the larger of the output reserve and a 20,000-token buffer, capped by the model's input limit | After the step that crosses 40% of the window (`rivet.trigger`, above 0 and below 0.7), in the background; the next turn waits for it |
-| Old tool output | Gone from the request after compaction | Eligible older tool output becomes stubs at the pressure limit, with permitted retained recall |
-| What the model sees | One checkpoint: the summary plus the last ~8,000 tokens, tool results in that tail cut to 2,000 characters | Compacted history, recent steps whole, stubs for older tool output |
-| A detail the summary dropped | Absent from the current request; history may still be available | Recoverable from permitted retained history, by alias or archive reference |
+| When compaction happens | Automatically when the request no longer fits: window less the larger of the output reserve and a 20,000-token buffer, capped by the model's input limit | After the step that crosses 40% of the window (`rivet.trigger`, above 0 and below 0.7), in the background; the next turn waits for it |
+| Old tool output | Truncated or omitted from the request by the legacy summary and recent tail | Covered raw output is omitted from the typed view; permitted exact stored sources remain recallable |
+| What the model sees | Historical prose checkpoint plus the last ~8,000 tokens, tool results in that tail cut to 2,000 characters | Validated structured memory, current direct input once, current system context and the physical suffix beyond the safe cut |
+| A detail not retained in memory | Absent from the current request; history may still be available | Recall by a currently authorized source alias, stored identity or archive reference, if available |
 
-**The summary.** Same model, no tools, at most 4,096 tokens, five fixed headings: Objective, Important Details, Work State, Next Move, Relevant Files. A repeat compaction builds on the previous summary. Under Rivet, a summary gone stale by the time it lands is dropped, and after three failures in a row the background pass stops. Automatic summaries (including the early background pass) respect `compaction.auto: false` and `ORCHESTRA_DISABLE_AUTOCOMPACT=1`. These switches do not disable independent pressure masking, explicit compaction or recovery from a provider context overflow. Early summaries use only a successfully settled native turn's still-current agent, compatible model and placement, resolving the current connection before dispatch (which can refresh credentials). Hosted engine turns start no native summary.
+**Working Memory.** Seven semantic spaces organize the session: objective, rules, decisions, findings, failures, reusable exact values, and plan. A separate Now records the current action and next move; the host derives the file-mutation and ongoing delegation inventory. Stable item IDs preserve the objective, standing rules and owner/agreed decisions across compactions. A change to protected owner intent requires new owner evidence and explicit retirement/replacement, not a silent edit. Exact quotes, values and errors reference their actual stored sources. The producer submits a bounded delta over the previous accepted checkpoint and newly covered history; the host checks source identity, coverage, evidence, permissions and budget before atomic publication. Memory is historical advisory context, not a new instruction, proof that an interpretation is correct, or a grant.
 
-**Masking.**
+The native producer uses the still-current compatible agent/model and connection, no tools, and at most 4,096 output tokens with one bounded named correction only for an eligible response rejection. A stale pass is discarded; three consecutive automatic failures stop the background circuit. Preventive compaction respects `compaction.auto: false` and `ORCHESTRA_DISABLE_AUTOCOMPACT=1`; neither disables independently authorized ordinary archive pressure relief, explicit compaction or recovery from an actual provider context overflow. Eligible explicit and overflow compaction use the typed path, not a silent plain-summary or mask-only success. Hosted engine turns start no native producer.
+
+**Legacy compatibility.** Genuine disabled/legacy plain compaction retains the five fixed headings (Objective, Important Details, Work State, Next Move, Relevant Files), summary update and recent tail. This is not a fallback format for a typed checkpoint. If a typed checkpoint cannot be validated or its use is disabled or denied, Orchestra prepares a bounded authorized raw native view or explicitly stops; it never re-labels typed summary text as a legacy checkpoint.
+
+**Ordinary archive masking.** This is independent of the typed checkpoint and automatic-compaction switch. It protects eligible ordinary history under pressure; it is not a typed commit or a way to bypass an inactive typed checkpoint.
 
 - Limit: 70% of the window, or the window less the output reserve if smaller.
 - Tool results outside the last five assistant steps become a stub naming the call, a scrubbed archive reference, and the exact stored message/call identity.
@@ -35,16 +43,16 @@ Long sessions are where agents degrade: the window fills, old tool output crowds
 - Stored messages are never rewritten. Mask membership persists, but Rivet applies it only when recall is available and the request is eligible. The exact original may be visible again while a recorded mask remains; membership alone proves neither current projection nor an ability to recall.
 - Never masked: skill loads, todo lists, recalls, delegations, review requests, provider-run results and results with file/media content. Rivet does not replace pixels with an unrecoverable text label. A seat that cannot call `context_recall` is not masked at all.
 
-**Aliases.** User messages, assistant text and tool calls get short aliases (`u12`, `a40`, `t87`), computed from the retained stored history. Compaction itself does not invalidate these aliases; deletion, unavailable records or denied access can still prevent resolution.
+**Aliases.** User messages, assistant text and tool calls get short aliases (`u12`, `a40`, `t87`). Typed memory preserves their exact stored identity and reserved ordinals across safe cuts; legacy recall uses the retained history's alias numbering. Compaction itself does not invalidate a retained alias. Deletion, unavailable records or denied access can still prevent resolution; a failed typed lookup never resolves to a different original.
 
 **Recall tools.**
 
 | Tool | What it does |
 | --- | --- |
-| `context_recall` | Reads by alias, archive reference, stored message id or text query, or searches and lists the archive. Pages are bounded to at most 8,000 characters and by response bytes, labelled as historical data. Search is lexical (phrase, title and proximity ranking), no embeddings. Recall requires current authorization and available retained records; archive chunks may be scrubbed. A first reference can page across a bounded, verified full call archive only when the exact ordered retained chunks agree with one canonical stored assistant row (up to 2 MiB). Each page rechecks at most 64 fragments / 2 MiB of archive material; it does not load the whole transcript to prove the series. Otherwise the response labels an individual fragment, not the complete series. Use the stored message/call identity for authorized historical JSON; attached media is metadata only, not recovered pixels. Archive search considers all indexed candidates (at most 512 / 16 MiB), reads each body once per query and checks actual source roles; it refuses inconsistent or over-limit input rather than presenting an incomplete ranking. |
+| `context_recall` | Reads by alias, archive reference, stored message id or text query, or searches and lists the archive. A typed alias resolves the exact stored row/part under current authorization; a typed summary is not a raw original. Pages are bounded to at most 8,000 characters and by response bytes, labelled as historical data. Search is lexical (phrase, title and proximity ranking), no embeddings. Recall requires current authorization and available retained records; archive chunks may be scrubbed. A first reference can page across a bounded, verified full call archive only when the exact ordered retained chunks agree with one canonical stored assistant row (up to 2 MiB). Each page rechecks at most 64 fragments / 2 MiB of archive material; it does not load the whole transcript to prove the series. Otherwise the response labels an individual fragment, not the complete series. Use the stored message/call identity for authorized historical JSON; attached media is metadata only, not recovered pixels. Archive search considers all indexed candidates (at most 512 / 16 MiB), reads each body once per query and checks actual source roles; it refuses inconsistent or over-limit input rather than presenting an incomplete ranking. |
 | `context_compact` | Asks for compaction before the next turn. |
 
-**Storage.** Masked tool results go to a content-addressed archive (SHA-256 chunks with at most 32 KiB of payload, credential shapes scrubbed). Compacted messages need no copy; recall reads them from the stored history. Ordinary `context_recall` is confined to the current session, even if another session of the same seat has a committed archive. If a source the summary depends on cannot be decoded or is missing, Orchestra builds a new baseline instead of guessing, which can change the visible request prefix. This is not a measured or billed cache result.
+**Storage.** The native checkpoint is stored in the existing versioned compaction event and projected message, bound to its actual source range. The original covered messages stay in the session; the checkpoint is not a second archive. Masked ordinary tool results use the existing content-addressed archive (SHA-256 chunks with at most 32 KiB of payload, credential shapes scrubbed). Recall is confined to the current session, even if another session of the same seat has a committed archive. Reopen verifies the actual checkpoint and bounded retained sources; a valid render can be reused while its binding remains current. Missing, corrupt or denied sources do not become guessed evidence. This is not a measured or billed provider cache result.
 
 ### Private task handoff to Atlas
 
@@ -80,6 +88,8 @@ Shadow mode checks exact native read-result residency using bounded process-loca
 
 Facts mode additionally permits a bounded host-authored part containing only closed recorded Maestro admission, proposed-plan and validation states for the actual same current direct input, under explicit configured allow and current read-only permission assessment (saved-only grants abstain), exact source/cut checks and no historical same-input seat, model or placement transition. These are recorded states, not current Git, a test result, an approval or an execution grant. If evidence is uncertain, the original result is already sufficiently visible, or the existing advisory/model-capacity headroom is insufficient, it abstains. The stage does not acquire evidence, call recall, launch new model requests, add a retrieval tool, write a transcript or introduce a second context engine. It does not establish model quality, actual provider token usage, billing or cache savings.
 
+**What was actually observed.** The December 24, 2026 PR #2075 comparison (prior V2 lifecycle, merge `91cf2f48f6843229a4533a83cfc37b2c3847e775`) reported 13 to 10 requests in its original scenario; that is historical, not a savings result for restored Working Memory. In the separate private Linux scripted native Maestro comparison of restored memory at `e1e73353ab9d8dcafade7b9e5104b4bc8361ce9a` (repeated unchanged at R4 `51866866e95d6613d9956e8f9ed08037cb395ec8`), both OFF and Facts ON completed the same task with eight consumer requests, one memory producer request and zero recall requests. OFF sent 281,840 normalized serialized input bytes; ON sent 282,064 (+224), including one eligible canonical Fact overlapping the already sufficient typed value. There was no incremental benefit from Facts in that scenario. The default remains OFF. These are actual captured fixture requests, not live model inference, provider tokens or costs; exact final hosted Linux/Windows qualification remains pending.
+
 ### Configure Rivet
 
 The canonical project setting is:
@@ -93,7 +103,7 @@ The canonical project setting is:
 }
 ```
 
-The lifecycle defaults to enabled at the 40% trigger. The trigger must be strictly above zero and below 0.7; an out-of-range trigger falls back to 0.4. The old `continuity` spelling remains an alias. The highest-priority document specifying either key supplies the whole lifecycle setting, with defaults filling omitted fields. If both appear in the same document, their normalized settings must agree; otherwise Rivet selects plain compaction (disabled, default trigger). Neither project setting enables the optional host decision context. The tool names `context_recall` and `context_compact`, stored history and archive formats are unchanged.
+The lifecycle defaults to enabled at the 40% trigger. The trigger must be strictly above zero and below 0.7; an out-of-range trigger falls back to 0.4. The old `continuity` spelling remains an alias. The highest-priority document specifying either key supplies the whole lifecycle setting, with defaults filling omitted fields. If both appear in the same document, their normalized settings must agree; otherwise Rivet is disabled (default trigger). Genuine legacy plain history keeps its ordinary compaction behavior; a prior typed checkpoint becomes inactive, never plain text. Neither project setting enables the optional host decision context. The tool names `context_recall` and `context_compact` are unchanged. The existing plain v1 history and archive remain readable; typed checkpoints add a versioned event/message shape.
 
 ### Rivet and the other parts of Orchestra
 
@@ -125,18 +135,23 @@ Next Move: …
 
 The full test output, exact assertion and old files are absent from the current request except for what the summary or recent tail retained. Stored historical records may still be available through authorized history access.
 
-**Rivet.** The summary pass started after the step that crossed 80,000 tokens, with half the window free. Past 140,000 tokens, older tool results become stubs while recent steps stay whole:
+**Rivet.** The native memory pass can start after the settled step that crosses 80,000 tokens. Once a complete safe cut is bound, the next request carries memory rather than replaying the old raw test logs. An illustrative, abridged example (not an actual captured checkpoint):
 
 ```text
-[masked tool result: read filePath=src/pay/submit.ts → completed, ~3100 tokens; scrubbed archive: context_recall {"reference":"9f2c…e41a"}; stored: context_recall {"message_id":"msg_example","part_id":"call_read"}]
-FAIL test/pay.test.ts > charges once on double click
-  expected 1 charge, received 2
-  at test/pay.test.ts:31:7
-… (first 20 lines of the failed run) …
-[masked 1180 more lines: bash command=bun test test/pay.test.ts → failed, ~12400 tokens; scrubbed archive: context_recall {"reference":"c07d…8b13"}; stored: context_recall {"message_id":"msg_example","part_id":"call_test"}]
+# Working memory
+## Now
+Doing: "Add an idempotency key"
+Next: "Re-run the payment test"
+Sources: a40
+## objective
+m1 · done_when: "One charge per double click" · goal: "Fix duplicate payment" · why: "Customers are charged twice" · src u3
+## failures
+m2 · cause: "Unknown" · error: "expected 1 charge, received 2" · lesson: "Verify idempotency before publishing" · tried: "Payment tests" · src t14
+## values
+m3 · name: "Payment handler" · value: "src/pay/submit.ts" · src t12
 ```
 
-`context_recall {"reference":"c07d…8b13"}` addresses the retained archive and can page through the permitted, scrubbed output; `context_recall {"reference":"u3"}` addresses the historical user message. The shortened references here are illustrative; unavailable or denied records must remain unavailable.
+The current request is carried separately even if its stored row is in the cut; newer work remains outside the checkpoint. The exact test assertion is retained; original details not shown can be requested using `context_recall {"reference":"t14"}`, if the stored source is still available and authorized. The next compaction can add the newly observed test result to memory without retelling all previous history. On ordinary history before such a typed checkpoint, a 70% pressure limit may instead produce archive-backed stubs, even if preventive compaction is off. A stub is not a typed memory checkpoint, and missing or denied originals must remain unavailable.
 
 ### In Claude mode
 
@@ -189,7 +204,7 @@ See [Context savings](context-savings.md) for a walk through the screen.
 
 ## How much context a turn starts with
 
-For each seat turn, Orchestra estimates the size of its instructions, history and tool definitions. Separate core requests to generate text, create a title, write a compaction summary or consolidate a meeting measure their own normalized input. These helper requests keep their original prompts and output allowances; their measurements are not charged to the current user-input estimate. The target is advice for choosing what to show, not a spending cap, an output limit or permission to skip work. It reserves room for the model's answer and later decisions. Measured usage from the current user input and turns whose usage is unknown are recorded separately. A checkpoint is not a new request: when it removes the user from the visible window, Orchestra reads the original input and token counters without loading old tool output. A new user input starts a new budget. A local estimate is not an invoice; for an external engine, Orchestra can see only the material it hands over, not the engine’s private prompt.
+For each seat turn, Orchestra estimates the size of its instructions, history and tool definitions. Separate core requests to generate text, create a title, produce typed working memory or a legacy compaction summary, or consolidate a meeting measure their own normalized input. These helper requests keep their original prompts and output allowances; their measurements are not charged to the current user-input estimate. The target is advice for choosing what to show, not a spending cap, an output limit or permission to skip work. It reserves room for the model's answer and later decisions. Measured usage from the current user input and turns whose usage is unknown are recorded separately. A checkpoint is not a new user request: genuine plain compaction may remove the direct input from the visible window, while a typed view carries it once. Orchestra accounts for the current input and covered usage without loading old tool output for typed budget accounting. A new user input starts a new budget. A local estimate is not an invoice; for an external engine, Orchestra can see only the material it hands over, not the engine’s private prompt.
 
 On a seat with a working `discover_tools` navigator, Orchestra usually starts with up to five relevant tools plus the navigator. Admitted tool names, short descriptions, recent successful actions and the seat’s current phase help decide which. A small admitted dependency can take priority over a broad tie to avoid another navigation turn, while explicit identities and meaningful MCP matches are protected. An MCP tool can match the words in a request even when its invocation ID is opaque. These are lexical matches, not new permissions. Open the exact admitted tool or its group for the original schemas, even if the group exceeds the target. A wide group remains fully available for the requested action; after use, the next turn can prioritize different tools. The same navigation works for installed seats and extension tools. It does not make denied tools or private host capabilities available. A fixed workflow, terminal step, constrained review or external engine keeps its own contract.
 
