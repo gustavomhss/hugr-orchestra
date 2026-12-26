@@ -111,20 +111,26 @@ const locationLayer = Layer.succeed(
   Location.Service,
   Location.Service.of(location({ directory: AbsolutePath.make(process.cwd()) })),
 )
-const mutation = Layer.succeed(
+const mutation = Layer.effect(
   LocationMutation.Service,
-  LocationMutation.Service.of({
-    resolve: (input) => {
+  FSUtil.Service.use((fs) => Effect.succeed(LocationMutation.Service.of({
+    resolve: (input) => Effect.gen(function* () {
       if (input.path === missingPath)
-        return Effect.fail(new LocationMutation.PathError({ path: input.path, reason: "non_directory_ancestor" }))
+        return yield* new LocationMutation.PathError({ path: input.path, reason: "non_directory_ancestor" })
       const canonical = path.resolve(process.cwd(), input.path)
       const external = path.isAbsolute(input.path) && !FSUtil.contains(process.cwd(), canonical)
       const resource = external ? canonical.replaceAll("\\", "/") : path.relative(process.cwd(), canonical) || "."
       const directory = path.dirname(canonical)
       const externalResource = path.join(directory, "*").replaceAll("\\", "/")
-      return Effect.succeed({
+      // This reader mock may render synthetic data for an absent path. Keep
+      // that absence explicit; any real file or directory gets its actual
+      // strong identity from the injected filesystem, not a fake witness.
+      const existing = yield* fs.stat(canonical).pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)))
+      const identity = existing ? yield* fs.physicalIdentity(canonical) : null
+      return {
         canonical,
         resource,
+        identity,
         externalDirectory: external
           ? {
               action: "external_directory" as const,
@@ -133,10 +139,10 @@ const mutation = Layer.succeed(
               save: externalResource,
             }
           : undefined,
-      })
-    },
-  }),
-)
+      }
+    }),
+  }))),
+).pipe(Layer.provide(testFileSystem))
 const unavailableImage = Layer.succeed(
   Image.Service,
   Image.Service.of({ normalize: () => Effect.fail(new Image.ResizerUnavailableError()) }),

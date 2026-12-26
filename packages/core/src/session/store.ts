@@ -13,6 +13,7 @@ import { LocationServiceMap } from "../location-service-map"
 import type { LocationServices } from "../location-services"
 import { ProjectV2 } from "../project"
 import { SessionHistory } from "./history"
+import { WorkingMemoryView } from "./working-memory-view"
 import { MessageDecodeError } from "./error"
 import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
@@ -23,6 +24,8 @@ import { fromRow } from "./info"
 export interface Interface {
   readonly get: (sessionID: SessionSchema.ID) => Effect.Effect<SessionSchema.Info | undefined>
   readonly context: (sessionID: SessionSchema.ID) => Effect.Effect<SessionMessage.Message[], MessageDecodeError>
+  /** Actual native cut/suffix for interrupted-tool recovery; old fixture stores can retain context. */
+  readonly recoveryContext?: (sessionID: SessionSchema.ID) => Effect.Effect<SessionMessage.Message[], MessageDecodeError>
   readonly runnerContext: (
     sessionID: SessionSchema.ID,
     baselineSeq: number,
@@ -216,6 +219,7 @@ const layer = Layer.effect(
       context: Effect.fn("SessionStore.context")(function* (sessionID) {
         return yield* SessionHistory.load(db, sessionID)
       }),
+      recoveryContext: (sessionID) => SessionHistory.recoveryContext(db, sessionID),
       runnerContext: Effect.fn("SessionStore.runnerContext")(function* (sessionID, baselineSeq) {
         return yield* SessionHistory.loadForRunner(db, sessionID, baselineSeq)
       }),
@@ -241,7 +245,12 @@ const layer = Layer.effect(
         )
       }),
       unsettledHiddenTools: Effect.fn("SessionStore.unsettledHiddenTools")(function* (sessionID) {
-        // session_message_session_type_seq_idx is (session_id, type, seq). Hidden means seq before the latest compaction.
+        const marker = yield* WorkingMemoryView.classify(db, sessionID).pipe(
+          Effect.catch((error) => Effect.die(new WorkingMemoryView.Refused(error.reason))))
+        // Typed custody's actual suffix (or bounded raw fallback) was read by
+        // recoveryContext, including pending tools before the marker itself.
+        if (marker.kind === "bound" || marker.kind === "inactive" || marker.kind === "none") return []
+        // session_message_session_type_seq_idx is (session_id, type, seq). Old plain hidden history only.
         const rows = yield* db
           .all<{
             assistantMessageID: string

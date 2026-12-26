@@ -351,7 +351,14 @@ const layer = Layer.effectDiscard(
     yield* events.project(SessionEvent.Reasoning.Started, (event) => run(db, event))
     yield* events.project(SessionEvent.Reasoning.Ended, (event) => run(db, event))
     // yield* events.project(SessionEvent.Retried, (event) => run(db, event))
-    yield* events.project(SessionEvent.Compaction.Ended, (event) => run(db, event))
+    yield* events.project(SessionEvent.Compaction.EndedV2, (event) =>
+      // EventV2 uses a synthetic seq=-1 for persist:false. A typed checkpoint must never
+      // enter storage as an unversioned negative copy; legitimate durable replay stays inactive.
+      event.durable?.version === 2 && event.data.workingMemory !== undefined &&
+        (!Number.isSafeInteger(event.durable.seq) || event.durable.seq < 0)
+        ? Effect.die("Typed working memory requires a durable compaction event")
+        : run(db, event),
+    )
     yield* events.project(SessionEvent.RevertEvent.Staged, (event) =>
       db
         .update(SessionTable)

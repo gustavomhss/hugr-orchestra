@@ -2,7 +2,7 @@ export * as LocationMutation from "./location-mutation"
 
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"
-import { Context, Effect, FileSystem, Layer, Option, Schema } from "effect"
+import { Context, Effect, Layer, Schema } from "effect"
 import { FSUtil } from "./fs-util"
 import { Location } from "./location"
 
@@ -51,25 +51,17 @@ export interface Target {
   readonly identity?: Identity | null
 }
 
-export type Identity = Pick<FileSystem.File.Info, "type" | "dev" | "ino" | "birthtime">
+export type Identity = FSUtil.PhysicalIdentity
 
-export function sameIdentity(left: Identity, right: Identity) {
-  if (left.type !== right.type || left.dev !== right.dev) return false
-  const birth = Option.getOrUndefined(left.birthtime)?.getTime()
-  const otherBirth = Option.getOrUndefined(right.birthtime)?.getTime()
-  const ino = Option.getOrUndefined(left.ino)
-  const otherIno = Option.getOrUndefined(right.ino)
-  if (ino || otherIno) return ino === otherIno && birth === otherBirth
-  // Some Windows filesystems omit the inode.
-  return birth !== undefined && birth > 0 && birth === otherBirth
+export function sameIdentity(left: Identity | null | undefined, right: Identity | null | undefined) {
+  return FSUtil.samePhysicalIdentity(left, right)
 }
 
 /** Compare the authorized resource and the physical target observed before and after consent. */
 export function sameTarget(approved: Target, current: Target) {
   return approved.canonical === current.canonical && approved.resource === current.resource &&
     approved.externalDirectory?.directory === current.externalDirectory?.directory &&
-    (!approved.identity ? current.identity === approved.identity
-      : !!current.identity && sameIdentity(approved.identity, current.identity))
+    (approved.identity === null ? current.identity === null : sameIdentity(approved.identity, current.identity))
 }
 
 export interface Interface {
@@ -124,11 +116,11 @@ const layer = Layer.effect(
       const absolute = yield* followDangling(requested, links)
       const existing = yield* notFound(fs.realPath(absolute))
       if (existing !== undefined) {
-        const info = yield* fs.stat(existing)
+        const identity = yield* fs.physicalIdentity(existing)
         return {
           canonical: existing,
-          identity: info,
-          directory: info.type === "Directory" ? existing : path.dirname(existing),
+          identity,
+          directory: identity.type === "Directory" ? existing : path.dirname(existing),
         } satisfies ResolvedPath
       }
 

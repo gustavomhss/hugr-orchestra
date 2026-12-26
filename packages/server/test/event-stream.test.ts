@@ -1,11 +1,22 @@
 import { describe, expect, test } from "bun:test"
 import { EventV2 } from "@orchestra/core/event"
+import { Database } from "@orchestra/core/database/database"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { Session } from "@orchestra/schema/session"
+import { SessionEvent } from "@orchestra/schema/session-event"
+import { SessionMessage } from "@orchestra/schema/session-message"
+import { SessionWorkingMemory } from "@orchestra/schema/session-working-memory"
 import { testEffect } from "@orchestra/core/test/lib/effect"
-import { Deferred, Effect, Layer, Queue, Ref, Stream } from "effect"
+import { DateTime, Deferred, Effect, Layer, Queue, Ref, Schema, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { encodeEvent, eventFrames, eventStream } from "../src/handlers/event"
 
 const it = testEffect(Layer.empty)
+const liveIt = testEffect(AppNodeBuilder.build(
+  LayerNode.group([Database.node, EventV2.node]),
+  [[Database.node, Database.layerFromPath(":memory:")]],
+))
 
 type Subscriber = Parameters<EventV2.Interface["listen"]>[0]
 
@@ -43,6 +54,54 @@ function bus() {
 }
 
 describe("event stream", () => {
+  liveIt.live("delivers historical and current compaction data through the real public SSE encoder", () =>
+    Effect.gen(function* () {
+      const events = yield* EventV2.Service
+      const pull = yield* Stream.toPull(eventStream(events))
+      const decoder = new TextDecoder()
+      const readChunk = Effect.map(pull, (chunk) => chunk.map((bytes) => decoder.decode(bytes, { stream: true })).join(""))
+      let pending = ""
+      while (!pending.includes("server.connected") || !pending.includes("\n\n")) pending += yield* readChunk
+      // The connected frame is sent only after the real bus listener is installed.
+      const sessionID = Session.ID.make("ses_sse_memory")
+      const owner = { alias: "u1", sessionID, messageID: "msg_owner", seq: 0, kind: "human", status: "closed",
+        hash: "a".repeat(64), custodyDigest: "b".repeat(64) } as const
+      // Synthetic shape fixture; these digests are not evidence of a real checkpoint.
+      const checkpoint = {
+        scope: { agentID: "backend", projectID: "global", location: { directory: "/project" } },
+        artifact: {
+          version: 1, sessionID, inputID: owner.messageID, ownerKind: "human", owner,
+          boundary: { messageID: owner.messageID, seq: owner.seq },
+          coverage: { algorithm: "sha256-chain-v1", count: 1, digest: "c".repeat(64), aliasHighWater: { u: 1, a: 0, t: 0 } },
+          next: 1, items: [], now: { doing: "Check SSE", next: "Verify shape", src: [owner] },
+          protectedIDs: [], inventory: [], retired: [], proofRefs: [], seal: "d".repeat(64),
+        },
+      } as const satisfies typeof SessionWorkingMemory.Checkpoint.Encoded
+      const workingMemory = Schema.decodeUnknownSync(SessionWorkingMemory.Checkpoint)(checkpoint)
+      const plain = { sessionID, messageID: SessionMessage.ID.make("msg_sse_v1"), reason: "auto", text: "plain summary", recent: "plain recent" } as const
+      const typed = { sessionID, messageID: SessionMessage.ID.make("msg_sse_v2"), reason: "manual", text: "typed summary", recent: "" } as const
+      const v1ID = EventV2.ID.make("evt_sse_memory_v1")
+      const v2ID = EventV2.ID.make("evt_sse_memory_v2")
+      const extension = { ...plain, timestamp: DateTime.makeUnsafe(10), workingMemory }
+      yield* events.publish(SessionEvent.Compaction.Ended, extension, { id: v1ID })
+      yield* events.publish(SessionEvent.Compaction.EndedV2, { ...typed, timestamp: DateTime.makeUnsafe(20), workingMemory }, { id: v2ID })
+      const frames: Array<unknown> = []
+      while (frames.length < 2) {
+        const complete = pending.split("\n\n")
+        pending = complete.pop()!
+        for (const frame of complete) {
+          const data = frame.split("\n").find((line) => line.startsWith("data:"))
+          if (data && (data.includes(v1ID) || data.includes(v2ID))) frames.push(JSON.parse(data.slice(5)))
+        }
+        if (frames.length < 2) pending += yield* readChunk
+      }
+      expect(frames).toEqual([
+        { id: v1ID, type: SessionEvent.Compaction.Ended.type, durable: { aggregateID: sessionID, seq: 0, version: 1 }, data: { ...plain, timestamp: 10 } },
+        { id: v2ID, type: SessionEvent.Compaction.Ended.type, durable: { aggregateID: sessionID, seq: 1, version: 2 }, data: { ...typed, timestamp: 20, workingMemory: checkpoint } },
+      ])
+    }).pipe(Effect.timeout("5 seconds")),
+  )
+
   test("skips an event the public schema cannot name and keeps the subscription", () =>
     Effect.runPromise(
       Effect.scoped(

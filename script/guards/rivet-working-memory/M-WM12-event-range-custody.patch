@@ -1,0 +1,13 @@
+diff --git a/packages/core/src/session/working-memory-host.ts b/packages/core/src/session/working-memory-host.ts
+index ce139ddaa56ce25bddacdc02d5fa1862e2f19e08..8739fa0518341bb2d18d069e2f2d8ea4ec9034d8 100644
+--- a/packages/core/src/session/working-memory-host.ts
++++ b/packages/core/src/session/working-memory-host.ts
+@@ -415,7 +415,7 @@
+ const recheckSources = Effect.fnUntraced(function* (db: Db, actual: Capture, input: CustodyInput, limits: NonNullable<ReturnType<typeof captureLimits>>, budget: ReadBudget) {
+   const fresh = yield* rangeRows(db, actual.sessionID, { ...input.fresh.range, limits: limits.fresh }, budget)
+   const old = yield* retainedRows(db, actual.sessionID, input.retained.locators, limits.retained, budget)
+-  if (!isDeepStrictEqual(fresh, input.fresh.rows) || !isDeepStrictEqual(old, input.retained.rows))
++  if (!isDeepStrictEqual(old, input.retained.rows))
+     return yield* refused("stale-capture")
+   const suffix = input.suffix ? yield* rangeRows(db, actual.sessionID, { ...input.suffix.range, limits: limits.suffix! }, budget) : []
+   if (input.suffix && !isDeepStrictEqual(suffix, input.suffix.rows)) return yield* refused("stale-capture")

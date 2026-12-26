@@ -10,6 +10,7 @@ import { readFileSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import ts from "typescript"
+import { inspectRivetAssignments as inspectRivetScope, requireScope, someNode } from "./fixture/rivet-omni-scope"
 
 const root = path.resolve(import.meta.dir, "../../..")
 const omni = JSON.stringify(path.join(root, "packages/core/src/omni.ts"))
@@ -143,6 +144,8 @@ const activityWorkflow = ".github/workflows/omni-desktop-smoke.yml"
 const atlasRuntimeWorkflow = ".github/workflows/atlas-runtime-checks.yml"
 const atlasGenesisWorkflow = ".github/workflows/atlas-genesis-bundle.yml"
 const atlasGenesisNativeWorkflow = ".github/workflows/atlas-genesis-desktop-native.yml"
+const rivetDriver = "script/guards/rivet-working-memory/run.ts"
+const rivetContract = "script/guards/rivet-working-memory/contract.ts"
 // Copied log data, recognized only at this path with every original byte intact; never an environment authorization.
 const scopeReceipt = {
   path: "docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json",
@@ -162,6 +165,7 @@ const mentions: Record<string, string> = {
   [atlasRuntimeWorkflow]: "the focused Atlas runtime and npm entrypoint proof declares enabled native spawning (pinned below)",
   [atlasGenesisWorkflow]: "the focused Genesis registry and portable-install proof declares only its selected tests (pinned below)",
   [atlasGenesisNativeWorkflow]: "the focused unsigned Desktop Genesis packaging and companion proof declares its scope (pinned below)",
+  [rivetDriver]: "the base-owned Rivet judge runs only selected native tests with an independently checked nonce-bound declared receipt (pinned below)",
   "turbo.json": "globalEnv keys cached turbo results by the scope (pinned below)",
   ".github/workflows/distribution-bundle.yml": "native qualification requires suite-wide spawns; focused ABI steps declare (pinned below)",
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "strict owned musl guest runs its declaring test (pinned below)",
@@ -185,6 +189,7 @@ const ALLOWED_ASSIGNMENTS = {
   [atlasRuntimeWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1", ORCHESTRA_OMNI_CONTROL: "declared" },
   [atlasGenesisWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   [atlasGenesisNativeWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
+  [rivetDriver]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": {
     ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     ORCHESTRA_OMNI_CONTROL: "declared",
@@ -213,6 +218,8 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
   expect(found["turbo.json"]).toBe(1)
   expect(found["apps/desktop/package.json"]).toBe(1)
   expect(found["packages/session-ui/package.json"]).toBe(1)
+  expect(found[rivetDriver]).toBe(1)
+  inspectRivetAssignments(sources[rivetDriver], readFileSync(path.join(root, rivetContract), "utf8"))
   inspectBrowserAssignments(sources)
   expect(readFileSync(path.join(root, "turbo.json"), "utf8")).toMatch(/"globalEnv":\s*\[[^\]]*"ORCHESTRA_OMNI_CONTROL"[^\]]*\]/)
   const workflow = YAML.parse(readFileSync(path.join(root, ".github/workflows/test-ci.yml"), "utf8")) as {
@@ -404,12 +411,48 @@ test("scope extraction has known-file controls and rejects empty, missing, unled
   expect(() => inspectScopeSources(renamed)).toThrow("OMNI_SCOPE_UNLEDGERED: .github/workflows/atlas-runtime-renamed.yml")
 })
 
+test("Rivet focused declared scope requires actual selected child, fresh nonce and fail-closed receipt", () => {
+  const source = readFileSync(path.join(root, rivetDriver), "utf8")
+  const contract = readFileSync(path.join(root, rivetContract), "utf8")
+  inspectRivetAssignments(source, contract)
+  const reject = (before: string, after: string) => {
+    requireScope(source.split(before).length === 2, "OMNI_MUTATION_TARGET: " + rivetDriver + ": " + before)
+    expect(() => inspectRivetAssignments(source.replace(before, after), contract)).toThrow("OMNI_RIVET_SCOPE: " + rivetDriver)
+  }
+  const scope = 'ORCHESTRA_OMNI_CONTROL: "declared"'
+  for (const value of ["suite", "off", ""]) reject(scope, 'ORCHESTRA_OMNI_CONTROL: "' + value + '"')
+  reject(scope, 'NO_SCOPE: "declared"')
+  reject(scope, scope + ", " + scope)
+  reject("ORCHESTRA_OMNI_CONTROL_NONCE: nonce", 'ORCHESTRA_OMNI_CONTROL_NONCE: "other"')
+  reject("ORCHESTRA_OMNI_CONTROL_NONCE: nonce", "NO_NONCE: nonce")
+  reject('const nonce = randomBytes(16).toString("hex")', 'const nonce = "fixed"')
+  const last = 'ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: String(process.platform === "win32")'
+  reject(last, last + ", ...process.env")
+  reject("const selectedFiles = named ? [named.file] : group.files", "const selectedFiles = group.files")
+  reject("...arguments_, ...(named", "...(named")
+  reject('cwd: path.join(cwd, group.cwd)', 'cwd')
+  reject('line.includes(`omni positive control [${nonce}]:`)', 'line.includes("omni positive control")')
+  reject("verdicts.length === 1", "verdicts.length >= 0")
+  reject("/: (pass|not applicable) /u.test(verdicts[0])", "true")
+  reject("return { code: result.exitCode, passed, failed: !!failed, omni }", "return { code: result.exitCode, passed, failed: !!failed, omni: true }")
+  for (const name of ["result", "baseline", "altered", "restored"]) reject("!" + name + ".omni", "false")
+
+  for (const cwd of ["packages/core", "packages/server", "apps/cli"]) {
+    const start = contract.indexOf('  { cwd: "' + cwd + '"')
+    const end = contract.indexOf("\n  { cwd:", start + 1)
+    const entry = contract.slice(start, end === -1 ? contract.indexOf("\n]", start) : end)
+    requireScope(start >= 0 && entry.split("omni: true").length === 2, "OMNI_MUTATION_TARGET: " + rivetContract + ": " + cwd)
+    const changed = contract.replace(entry, entry.replace("omni: true", "omni: false"))
+    expect(() => inspectRivetAssignments(source, changed)).toThrow("OMNI_RIVET_GROUPS: " + rivetContract)
+  }
+})
+
 test("only the exact mandatory historical receipt is classified as log data", () => {
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
   const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   sources[scopeReceipt.path] = receipt
   const found = inspectScopeSources(sources)
-  expect(Object.keys(found)).toHaveLength(23)
+  expect(Object.keys(found)).toHaveLength(24)
   expect(found[siteWorkflow]).toBe(8)
   expect(found[scopeReceipt.path]).toBeUndefined()
   const missing = { ...sources }
@@ -464,6 +507,11 @@ function inspectScopeSources(sources: Record<string, string>) {
   Object.keys(mentions).forEach((file) => requireScope(Object.hasOwn(found, file), `OMNI_SCOPE_STALE: ${file}`))
   expect(Object.keys(found).toSorted()).toEqual(Object.keys(mentions).toSorted())
   return found
+}
+
+function inspectRivetAssignments(source: string, contract: string) {
+  inspectRivetScope(source, contract, { rivetDriver, rivetContract, scopeVariable, spawnerVariable,
+    declaredAssignment: `ORCHESTRA_OMNI_CONTROL: "${ALLOWED_ASSIGNMENTS[rivetDriver].ORCHESTRA_OMNI_CONTROL}"` })
 }
 
 function inspectBrowserAssignments(sources: Record<string, string>) {
@@ -725,12 +773,4 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
     const first = callback.body.statements[0]
     return first && ts.isExpressionStatement(first) && ts.isCallExpression(first.expression) && ts.isIdentifier(first.expression.expression) && first.expression.expression.text === "expectSpawn" && first.expression.arguments.length === 1 && first.expression.arguments[0].getText(source) === "import.meta.path"
   }), `OMNI_MUSL_GUEST_DECLARE: ${muslGuest}`)
-}
-
-function someNode(node: ts.Node, match: (node: ts.Node) => boolean): boolean {
-  return match(node) || ts.forEachChild(node, (child) => someNode(child, match)) === true
-}
-
-function requireScope(value: unknown, failure: string): asserts value {
-  if (!value) throw new Error(failure)
 }

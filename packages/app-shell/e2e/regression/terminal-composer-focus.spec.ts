@@ -88,12 +88,34 @@ test("routes typing to the composer unless the open terminal is focused", async 
   await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
   await expectSessionTitle(page, "Terminal composer focus")
 
+  // The route handler is entered before Playwright has opened the browser-side socket.
+  const clientOpens: { readyState: number; openState: number }[] = []
+  await page.exposeFunction("recordPtySocketOpen", (readyState: number, openState: number) => {
+    clientOpens.push({ readyState, openState })
+  })
+  await page.evaluate((pathname) => {
+    const original = window.WebSocket
+    const report = Reflect.get(window, "recordPtySocketOpen")
+    if (typeof report !== "function") throw new Error("Missing PTY socket observation binding")
+    window.WebSocket = new Proxy(original, {
+      construct(target, args, newTarget) {
+        const socket: WebSocket = Reflect.construct(target, args, newTarget)
+        if (new URL(socket.url).pathname === pathname) {
+          socket.addEventListener("open", () => { void report(socket.readyState, original.OPEN) }, { once: true })
+        }
+        return socket
+      },
+    })
+  }, `/api/pty/${ptyID}/connect`)
+
   const composer = page.locator('[data-component="prompt-input"]')
   const terminal = page.locator('[data-component="terminal"]')
   await page.keyboard.press("Control+Backquote")
   await expect(terminal).toBeVisible()
   await expect.poll(() => terminal.evaluate((element) => element.contains(document.activeElement))).toBe(true)
   await expect.poll(() => sockets.length).toBe(1)
+  await expect.poll(() => clientOpens).toEqual([{ readyState: 1, openState: 1 }])
+  await expect.poll(() => terminal.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 
   await page.keyboard.type("x")
   // The keystroke reaching the terminal's socket proves it was routed there and not to the composer.

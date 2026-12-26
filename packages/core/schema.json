@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "e29650e3-2fd5-4db7-84d6-aab0291b41d7",
+  "id": "74fd4677-aba2-49a8-b9db-128104b59623",
   "prevIds": [
-    "cdc01819-ef0e-4fb1-8543-3986142b5f9d"
+    "e29650e3-2fd5-4db7-84d6-aab0291b41d7"
   ],
   "ddl": [
     {
@@ -8309,6 +8309,66 @@
       "table": "session"
     },
     {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "wm_event_id",
+      "entityType": "columns",
+      "table": "session"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "wm_message_id",
+      "entityType": "columns",
+      "table": "session"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "wm_cut_seq",
+      "entityType": "columns",
+      "table": "session"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "wm_owner_message_id",
+      "entityType": "columns",
+      "table": "session"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "wm_owner_seq",
+      "entityType": "columns",
+      "table": "session"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "name": "wm_revision",
+      "entityType": "columns",
+      "table": "session"
+    },
+    {
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -10819,6 +10879,40 @@
     {
       "columns": [
         {
+          "value": "aggregate_id",
+          "isExpression": false
+        },
+        {
+          "value": "CASE WHEN json_valid(data) THEN json_extract(data, '$.structured.sessionId') END",
+          "isExpression": true
+        },
+        {
+          "value": "CASE WHEN json_valid(data) THEN json_extract(data, '$.assistantMessageID') END",
+          "isExpression": true
+        },
+        {
+          "value": "CASE WHEN json_valid(data) THEN json_extract(data, '$.callID') END",
+          "isExpression": true
+        },
+        {
+          "value": "type",
+          "isExpression": false
+        },
+        {
+          "value": "seq",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": "type GLOB 'session.next.tool.progress.*'",
+      "origin": "manual",
+      "name": "event_wm_task_progress_idx",
+      "entityType": "indexes",
+      "table": "event"
+    },
+    {
+      "columns": [
+        {
           "value": "project_id",
           "isExpression": false
         },
@@ -11141,6 +11235,20 @@
       "where": null,
       "origin": "manual",
       "name": "session_message_session_seq_idx",
+      "entityType": "indexes",
+      "table": "session_message"
+    },
+    {
+      "columns": [
+        {
+          "value": "session_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": "NOT (typeof(seq) = 'integer' AND seq BETWEEN -9007199254740991 AND 9007199254740991)",
+      "origin": "manual",
+      "name": "session_wm_invalid_seq_idx",
       "entityType": "indexes",
       "table": "session_message"
     },

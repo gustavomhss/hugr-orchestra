@@ -21,10 +21,9 @@
     "sources": {
       "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:5318a2a76b24428da5aa6ba8f798c757efe73846",
       "packages/core/src/session/runner/max-steps.ts": "100644:de5f73cf0d95a0aaf3c48cc585ab6179ffcf5a78",
-      "packages/core/src/session/store.ts": "100644:ac3c63f1fdb25852d335c50245cdecabcee82295",
       "packages/core/test/session-runner-review-budget.test.ts": "100644:e0971e51426936e24a85fa8b7c6a7f5435d89510"
     },
-    "note": "A native quick PR lead uses a bounded entry stage and the original cumulative tool counter. The Session store records entry, finish and terminal limit without granting tools or changing public APIs. The runner retains structured output when the last turn disables tools. A limited review cannot authorize a verdict on delivery or replay. Generic limits, recovery, model settings, public admission, placement, permission checks and Atlas ownership stay unchanged. The Atlas fixture implements the extended store interface."
+    "note": "A native quick PR lead uses a bounded entry stage and the original cumulative tool counter. The Session store records entry, finish and terminal limit without granting tools or changing public APIs. The runner retains structured output when the last turn disables tools. A limited review cannot authorize a verdict on delivery or replay. Generic limits, recovery, model settings, public admission, placement, permission checks and Atlas ownership stay unchanged. The Atlas fixture implements the extended store interface. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -116,14 +115,17 @@
     "note": "Patch matching now reports stale context as a typed failure during preparation. Session recovery can record the rejection before continuing. File mutation order, provider limits and the review requirement for unknown outcomes stay unchanged. The session guide records this boundary."
   },
   {
-    "decision": "retained",
+    "decision": "updated",
     "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
       "S1:s1.subslice01.session-state-completion"
     ],
     "sources": {
-      "packages/core/test/session-runner.test.ts": "100644:eabecfe154f2f725a311772ccf23e806b24e3a6e"
+      "packages/core/test/session-runner.test.ts": "100644:a54974fc1ba71b175fbe6aaded95d96b5de18b4b",
+      "packages/core/test/session-runner-concurrency.test.ts": "100644:65940481e22ffede39f9a2889738215333c8fad9",
+      "packages/core/test/fixture/rivet-omni-scope.ts": "100644:7bdd3eba3991cf6f1cb210bf264506da6910c818"
     },
-    "note": "The default step ceiling test now isolates its provider and records the final request and count with a live clock and no test-local diagnostic spans. The same 200 real runner turns, final tool prohibition, time limit and runtime contract remain in force."
+    "note": "The default step ceiling test now isolates its provider and records the final request and count with a live clock and no test-local diagnostic spans. The same 200 real runner turns, final tool prohibition, time limit and runtime contract remain in force.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The exact PR #2080 corrective fixture now observes two distinct actual provider-start barriers, preserves the original provider failure and automatic steering successor without another wake/resume, and proves both concurrent Sessions enter while their shared gate remains unopened. Existing assertions and runtime semantics are unchanged; the existing indexed session-state evidence has a dated successor.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. The two actual concurrent provider-start cases move unchanged into session-runner-concurrency.test.ts; the earlier default 200-step ceiling case and all other existing runner case bodies remain. The existing Omni driver AST inspection helper moves into fixture/rivet-omni-scope.ts without a new raw environment assignment or a new exemption. Actual post-split private Core runner group was 93/93 with 364 assertions, including both relocated cases; the broader canonical Core selection recorded 377 passes, three existing Windows-only skips and two unchanged baseline-reproduced private sandbox setup blocks (not waived), 4,333 assertions. S1 session-state body has a source-locus successor. Unindexed historical runtime/economy completion remains scoped to historical evidence, not a fabricated body."
   },
   {
     "decision": "updated",
@@ -164,15 +166,15 @@
     "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. The first canonical four-way run observed all 127 files and passed their assertions, but one job cancelled during teardown. Its per-file Windows measurements now rebalance the same four groups; the historical Linux estimate and prioritization of actual Linux reports are preserved. The refreshed groups have only a projected time budget until qualified through the canonical wrapper."
   },
   {
-    "decision": "updated",
+    "decision": "retained",
     "documents": [
       "S1:s1.subslice03.support"
     ],
     "sources": {
-      "packages/core/test/rename-guard.test.ts": "100644:e48ba7b2c2886a3913258c362f9912eed6ed5882",
-      "packages/core/test/test-omni-control.test.ts": "100644:7cdf2df56ac595355f42f1b6745908b61b2034a3"
+      "packages/core/test/rename-guard.test.ts": "100644:bd0ca9a9e6071f5e35d1f488a4bdaea4bba6042f",
+      "packages/core/test/test-omni-control.test.ts": "100644:a4f4df23fd50ca3fa3d59858efc84b9b48d90e28"
     },
-    "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and Genesis bundle workflow remain unchanged. Site preflight now limits declared Omni scope to six Maestro and two CLI test invocations. Mutation tests reject broader assignments and changes to the commands or their working directories. Core board and budget checks retain suite scope."
+    "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and Genesis bundle workflow remain unchanged. Site preflight now limits declared Omni scope to six Maestro and two CLI test invocations. Mutation tests reject broader assignments and changes to the commands or their working directories. Core board and budget checks retain suite scope.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The exact PR #2080 correction adds only the pinned historical H1 Git SHA:path in its original evidence row (nearby references and names remain rejected). The existing Omni scope ledger admits exactly the base-owned selected native child and fresh nonce-bound declared receipt, with real driver/group negative controls and no ambient downgrade. The historical support direct key has no current Git-maintained body: retain it, do not fabricate one. Actual corrected private guard/DB pack passed 140, one existing Windows-only skip, zero failures, 1229 assertions.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. The existing exact D driver-scope AST helper moves to fixture/rivet-omni-scope.ts, retaining the declared scope literal in test-omni-control.test.ts and all prior mutation/nonce/selected-child checks. Actual unchanged guard selection passed 26/26, 286 assertions. Existing historical support disposition/entry is retained; no new scope, exemption, activation or body."
   },
   {
     "decision": "retained",
@@ -293,9 +295,9 @@
     ],
     "sources": {
       ".github/workflows/test-ci.yml": "100644:e86dd9a2db001c315c3dcf5f226b71f409cb8ce9",
-      "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
+      "packages/core/test/preload.ts": "100644:7c31d6d243ac63000b5aeab310baa1bac9766b9d"
     },
-    "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
+    "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing. Both hosted platforms exposed the same replacement Core MCP registration refusal (PR #2081, guard 51980561482); actual isolated private Linux processes independently reproduced reuse of a sealed MCP identity seed with different ephemeral keys; test preload pairs each newly generated temporary key with its own synthetic XDG data home, while explicit inherited key/data custody and all production credential rules remain unchanged. Private actual two-process reproof and twice the native Core group pass; corrected hosted both-platform qualification remains required. Historical unindexed support/hosted-CI documents remain retained."
   },
   {
     "decision": "updated",
@@ -387,19 +389,14 @@
       "S4:S4:L1:host-boundaries"
     ],
     "sources": {
-      "packages/client/src/generated/types.ts": "100644:48071860d9334ca6653cfd3867e961233a20efe2",
-      "packages/core/src/session/message-updater.ts": "100644:e7a24e997c0b530c8dde4bfd7e07a7fc078e8218",
-      "packages/core/src/session/projector.ts": "100644:7c17010d30df08c59075f524ee917e0eaeb6cd6a",
       "packages/core/src/session/runner/publish-llm-event.ts": "100644:4977e4d08d7759aaad5da78039af734daffee4e6",
       "packages/core/test/session-projector.test.ts": "100644:9c8af221ed52b4e141c4a0e74e4e2a447c742f95",
       "packages/llm/src/protocols/openai-responses.ts": "100644:8d7e1e5c8aacf805c84d60df709e971f41c8101d",
       "packages/llm/src/schema/events.ts": "100644:f785badf09b244a8debeca463be1d9abba67fc11",
       "packages/llm/test/provider/openai-responses.test.ts": "100644:2c6fc0878a8c58b26f404600bb07ff33a6671088",
-      "packages/schema/src/llm.ts": "100644:50a9dbf93903d2018cf90d075a68f0a3def2c307",
-      "packages/schema/src/session-event.ts": "100644:0b750c171ed59d6a56dc99a067c66c9060348780",
-      "packages/schema/src/session-message.ts": "100644:679f2fed82a7a6afde76c5f18573f488c054ce11"
+      "packages/schema/src/llm.ts": "100644:50a9dbf93903d2018cf90d075a68f0a3def2c307"
     },
-    "note": "OpenAI Responses retains explicit cache writes and optional component totals without item IDs or nested subtotals. The session checks inclusive totals, projects each known settlement once, and exposes optional attribution on the step, assistant and generated client. Diagnostics group counts by model and mark uncovered tokens. Trace input includes cache and trace output includes reasoning. This changes no provider authorization, tool permissions, routing or historical acceptance."
+    "note": "OpenAI Responses retains explicit cache writes and optional component totals without item IDs or nested subtotals. The session checks inclusive totals, projects each known settlement once, and exposes optional attribution on the step, assistant and generated client. Diagnostics group counts by model and mark uncovered tokens. Trace input includes cache and trace output includes reasoning. This changes no provider authorization, tool permissions, routing or historical acceptance. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -830,11 +827,10 @@
       "S3:s3-l1-relay"
     ],
     "sources": {
-      "packages/core/src/session/context-budget.ts": "100644:fc2ef929ac492991841f3652268668f543201619",
       "packages/core/src/session/runner/maestro-instructions.ts": "100644:fd0c6469decafe9955e0ae01bc7f201e18182543",
       "packages/core/src/tool/discovery.ts": "100644:19b9722332744803b7f70413e4f49be8bfc98548"
     },
-    "note": "Advisory native tool selection protects exact admitted identities and meaningful MCP labels before a narrowly contextual, budgeted dependency. Successful authenticated /instructions expansion offers the original admitted skill schema without sacrificing explicit focus, even at a tight advisory budget. Non-brief Maestro and expanded native guidance use the prior compact representation, preserving admitted names, existing owner rules and fallback. Fixed scopes, Relay settlement, external hosts, authorization and generation settings retain their contracts. See session-execution, Maestro, integrations and the guide; no claim of provider savings."
+    "note": "Advisory native tool selection protects exact admitted identities and meaningful MCP labels before a narrowly contextual, budgeted dependency. Successful authenticated /instructions expansion offers the original admitted skill schema without sacrificing explicit focus, even at a tight advisory budget. Non-brief Maestro and expanded native guidance use the prior compact representation, preserving admitted names, existing owner rules and fallback. Fixed scopes, Relay settlement, external hosts, authorization and generation settings retain their contracts. See session-execution, Maestro, integrations and the guide; no claim of provider savings. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -844,10 +840,10 @@
     ],
     "sources": {
       "packages/core/test/context-budget.test.ts": "100644:07649fc36b14dda4b333e01c6464cc14ba561bbc",
-      "packages/core/test/maestro-instructions.test.ts": "100644:21652317a0a2dba677fccae9808e322d8e63ffbf",
+      "packages/core/test/maestro-instructions.test.ts": "100644:3844cf58c71d79924b4d2e1c079201614fed701a",
       "packages/core/test/session-runner-tool-registry.test.ts": "100644:68e0ed2e9f436f82b368aef68de6015ab6fa7e75"
     },
-    "note": "Regression coverage exercises a bounded role/phase anchor, explicit and wide focus, exact and semantic MCP precedence, denial/on-demand/rebinding and genuine loader settlement on the next turn after authenticated guidance expansion. Fixed scoped surfaces, recovery and no-budget behavior are preserved. These fixtures qualify the named contracts, not a live provider bill or end-to-end model savings."
+    "note": "Regression coverage exercises a bounded role/phase anchor, explicit and wide focus, exact and semantic MCP precedence, denial/on-demand/rebinding and genuine loader settlement on the next turn after authenticated guidance expansion. Fixed scoped surfaces, recovery and no-budget behavior are preserved. These fixtures qualify the named contracts, not a live provider bill or end-to-end model savings.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The four legacy verification/advisory fixture services are represented by actual typed service objects, so unsupported optional maintenance hooks are genuinely absent and unexpected required operations fail closed. Existing transform, compaction and tampering assertions are intact. Current exact corrected private fixture pack: 169 passes, two actual sandbox setup blocks reproduced on the unchanged public base; no waiver."
   },
   {
     "decision": "updated",
@@ -866,13 +862,12 @@
       "S4:S4:L1:host-boundaries"
     ],
     "sources": {
-      "packages/core/src/session/runner/context-plan.ts": "100644:dde06f23ccc21edfb77b2ae11cee2dfcb020da24",
       "packages/core/src/session/runner/verification-continuation-ingress.ts": "100644:c3edc76bb95e61a18fbb569571dab6054f6e6df2",
       "packages/core/src/session/runner/verification-continuation.ts": "100644:e3eeb4510dfe208cba661d259d8f188ff5bd5751",
       "packages/core/src/session/runner/verification-read-port.ts": "100644:37e560bda085cad98165809b3bd1e4efb00722ca",
       "packages/core/src/tool/bash-output.ts": "100644:d0b0d9220b7c9f3508950cbaa271ec7a33c1216a"
     },
-    "note": "A default-disabled native verification continuation binds a private host-issued plan before a genuine single foreground bash test, shares the existing Bash structured/two-block lowering, requires canonical complete capture, nonzero verified test oracle and exact one-action debit, and permits only fixed status/diff reads under independent custody and authority. Guarded metadata ingress is bounded to 512 paths (4096 characters each); opaque process channels have their own byte caps, never enter model prompts or the state binder. Pure reducer emits new intent only once; accepted receipt/evidence proof binds original boundary, changed observations revalidate and cannot resurrect readiness. Private state readback precedes atomic claim, pending steer is checked, host identities and qualified failed evidence are distinct from provider receipts; uncertainty holds the attempt. Trusted pre/post per-path old/new blob IDs/modes corroborate read output incl unstaged zero; unsupported/foreign/opaque withheld; safe diagnostic bytes only with independent scope, inspection, verified readback and hash/count validated transiently. The ready candidate stops automatic continuation; absent production owner admission/custody/reader and authenticated rehydration prohibits D2 or refs in a model prompt. No repository writes or live savings claim. Existing advisory context plan/measure is moved unchanged; scopes, Relay and external hosts unchanged. See session execution, security, admission, state, tools, Maestro, Relay, integrations and host boundaries. Step-specific semantic receipt/proof metadata now rejects status diff fields, malformed OIDs/hash/ref, foreign paths or witness/binding mismatch before persistence. Invalid receipts are audited only by redacted rejection digest/reason; the host settles only accepted typed read-receipts. Opaque binder refs share strict token grammar; canonical Bash output alone does not attest noninteractive execution, which future trusted admission must prove."
+    "note": "A default-disabled native verification continuation binds a private host-issued plan before a genuine single foreground bash test, shares the existing Bash structured/two-block lowering, requires canonical complete capture, nonzero verified test oracle and exact one-action debit, and permits only fixed status/diff reads under independent custody and authority. Guarded metadata ingress is bounded to 512 paths (4096 characters each); opaque process channels have their own byte caps, never enter model prompts or the state binder. Pure reducer emits new intent only once; accepted receipt/evidence proof binds original boundary, changed observations revalidate and cannot resurrect readiness. Private state readback precedes atomic claim, pending steer is checked, host identities and qualified failed evidence are distinct from provider receipts; uncertainty holds the attempt. Trusted pre/post per-path old/new blob IDs/modes corroborate read output incl unstaged zero; unsupported/foreign/opaque withheld; safe diagnostic bytes only with independent scope, inspection, verified readback and hash/count validated transiently. The ready candidate stops automatic continuation; absent production owner admission/custody/reader and authenticated rehydration prohibits D2 or refs in a model prompt. No repository writes or live savings claim. Existing advisory context plan/measure is moved unchanged; scopes, Relay and external hosts unchanged. See session execution, security, admission, state, tools, Maestro, Relay, integrations and host boundaries. Step-specific semantic receipt/proof metadata now rejects status diff fields, malformed OIDs/hash/ref, foreign paths or witness/binding mismatch before persistence. Invalid receipts are audited only by redacted rejection digest/reason; the host settles only accepted typed read-receipts. Opaque binder refs share strict token grammar; canonical Bash output alone does not attest noninteractive execution, which future trusted admission must prove. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -906,10 +901,7 @@
       "S4:S4:L1:host-boundaries"
     ],
     "sources": {
-      "packages/core/schema.json": "100644:a1059c8d7c4fdc37d4edeb43ad5eda0fb77b0ff6",
-      "packages/core/src/database/migration.gen.ts": "100644:310d7ac17c48ccab8fc3f273937384af26037a7f",
       "packages/core/src/database/migration/20261224000000_verification_private_transition.ts": "100644:947ffa29821543197eae96f93218953095a3cb62",
-      "packages/core/src/database/schema.gen.ts": "100644:bf704c669f4b4a635e5dabe1ce131da209f17551",
       "packages/core/src/session/runner/verification-custody-image.ts": "100644:e25fefb5dcbc44b8cc013a12323c46d5cdbe4eac",
       "packages/core/src/session/runner/verification-custody-launcher.ts": "100644:edcd1281dd28ed89e9ff23d3b256b7b65961ef53",
       "packages/core/src/session/runner/verification-custody-runtime.ts": "100644:dfc952da3d7512a3e581ef3ff6af797ee6986c38",
@@ -926,7 +918,7 @@
       "packages/core/src/tool/bash.ts": "100644:7a19204de64b18346d3a09910da6776d2e8c98eb",
       "packages/core/src/tool/verification-d1.ts": "100644:58e4b9f5cfa94484c5d9d5aad8901cdfc37213c0"
     },
-    "note": "P1b optional narrow linux-sealed-json/v1 custody uses complete owner-supplied regular-file images, independently computed Git identity, sealed readonly candidate, actual fixed trusted JSON-data D1 driver, bounded private process/namespace/denial proof (no arbitrary candidate code). Optional authenticated private journal binds exact reducer witnesses and protected host-supplied key and monotonic witness; admission/reserve/cancel/publication/owner revocation and expiry are separate; no live effect resumes on reopen. Canonical native registration and actual attempt are checked before any model/provider-backed auxiliary operation; only independently witnessed absence permits ordinary fallback; restricted D1/D2 must fit or hold. Status and diff are independently actual host receipts; known joined failure can be published while closing execution authority, unknown/revoked holds. Separate explicit same-original-input owner decision port admits only the actual on-demand bounded reader and checks all retained originals, exact invocation and current scope; failed/trimmed/foreign/unavailable page halts. Reader retains and retrieves exact bytes with private bounded descriptor and content hash proof; diagnostic authorization independently scoped. No installed production trust, runtime, reader/admission, automatic D2 wake, P2 write, Relay or external-host authority, or model/billing claim. Existing historical context/budget and fixed surfaces not promoted. See maintained direct indexed bodies. R3 adds terminal absent-input promotion witness at same protected admission anchor, exact pending/prior input transactional compare, historical exact claim settlement predicate independent of shorter execution deadline, classification before any mutating compaction and suppresses afterStep/title/overflow on restricted paths, redacts unqualified final page before transcript. Clean joined nonzero Git exit may yield failed-only receipt only with true control frame and scope proof; contaminated/signal remains unknown. R4 classifies reservation in real preparing or dispatching attempt with exact original phase and fresh post-authorization absence checks; actual execution requires dispatching. Ordinary default-off/definite-absence transform remains before dispatch, preserving legacy interrupted-before-dispatch recovery. Direct exact unmonitored recovery source (not a watched-source disposition): packages/core/src/session/recovery.ts 100644:10092cf932390d4c804965e1abb323cd5c4dc800. Canonical typecheck follow-up keeps unknown non-interrupt decision-check failures redacted/held, propagates interruption, and makes exact fixture assertions type-safe without widening evidence or changing successful behavior."
+    "note": "P1b optional narrow linux-sealed-json/v1 custody uses complete owner-supplied regular-file images, independently computed Git identity, sealed readonly candidate, actual fixed trusted JSON-data D1 driver, bounded private process/namespace/denial proof (no arbitrary candidate code). Optional authenticated private journal binds exact reducer witnesses and protected host-supplied key and monotonic witness; admission/reserve/cancel/publication/owner revocation and expiry are separate; no live effect resumes on reopen. Canonical native registration and actual attempt are checked before any model/provider-backed auxiliary operation; only independently witnessed absence permits ordinary fallback; restricted D1/D2 must fit or hold. Status and diff are independently actual host receipts; known joined failure can be published while closing execution authority, unknown/revoked holds. Separate explicit same-original-input owner decision port admits only the actual on-demand bounded reader and checks all retained originals, exact invocation and current scope; failed/trimmed/foreign/unavailable page halts. Reader retains and retrieves exact bytes with private bounded descriptor and content hash proof; diagnostic authorization independently scoped. No installed production trust, runtime, reader/admission, automatic D2 wake, P2 write, Relay or external-host authority, or model/billing claim. Existing historical context/budget and fixed surfaces not promoted. See maintained direct indexed bodies. R3 adds terminal absent-input promotion witness at same protected admission anchor, exact pending/prior input transactional compare, historical exact claim settlement predicate independent of shorter execution deadline, classification before any mutating compaction and suppresses afterStep/title/overflow on restricted paths, redacts unqualified final page before transcript. Clean joined nonzero Git exit may yield failed-only receipt only with true control frame and scope proof; contaminated/signal remains unknown. R4 classifies reservation in real preparing or dispatching attempt with exact original phase and fresh post-authorization absence checks; actual execution requires dispatching. Ordinary default-off/definite-absence transform remains before dispatch, preserving legacy interrupted-before-dispatch recovery. Direct exact unmonitored recovery source (not a watched-source disposition): packages/core/src/session/recovery.ts 100644:10092cf932390d4c804965e1abb323cd5c4dc800. Canonical typecheck follow-up keeps unknown non-interrupt decision-check failures redacted/held, propagates interruption, and makes exact fixture assertions type-safe without widening evidence or changing successful behavior. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -938,15 +930,15 @@
       "packages/core/test/verification-custody-image.test.ts": "100644:1df752f1621aae11d0ae38a79e9fc352d46b4912",
       "packages/core/test/verification-custody-linux.test.ts": "100644:828eb1268696ceac50ba4b96c0ab0e046f05376a",
       "packages/core/test/verification-evidence-reader.test.ts": "100644:c9fb85ee3b20f34eb73dc4aeaa107fe0cde5cea6",
-      "packages/core/test/verification-host-runner.test.ts": "100644:c09d3bba63ab81d302c4ac9fda8b3a6c5d2f1c50",
+      "packages/core/test/verification-host-runner.test.ts": "100644:a79cf7b6acd9cb7e77e5e053892f0c8f1fd4749f",
       "packages/core/test/verification-p1b-compose.test.ts": "100644:4692375df4412b6895ff0ef7478c9634366214ee",
       "packages/core/test/verification-p1b-cost.ts": "100644:3fc23d0296757eaa14fcad4e7441191df9fe8cb0",
-      "packages/core/test/verification-p1b-gates.test.ts": "100644:cac600926dbfe629c9e4d39543c644c2d80f35a3",
-      "packages/core/test/verification-p1b-integration-linux.test.ts": "100644:19d9f55ee2d7288b5bc11daad1d28ad027f6645f",
+      "packages/core/test/verification-p1b-gates.test.ts": "100644:d59babdde7fa5ebefc2ff8991c6252a429086d32",
+      "packages/core/test/verification-p1b-integration-linux.test.ts": "100644:e563dfdd2f3943a15e08f6285394ac2408e18704",
       "packages/core/test/verification-p1b-paired.test.ts": "100644:cf73d9a09f15c4bccfdf0c33d0624fd0bb64e9b8",
       "packages/core/test/verification-private-store.test.ts": "100644:3852184b72ece07cafc010da6d8e8dda921627be"
     },
-    "note": "Deterministic tests exercise exact immutable Linux custody with real strict Omni, fixed independently computed JSON oracle, source non-alias and active revoke, per-path raw Git old/new corroboration plus full patch byte equality even with zero-stat raw OIDs, actual retained raw bytes unchanged; protected SQLite journal with fixture key/monotonic witness, rollback/reopen/cancel/absence/expiry and publication; full owner-bound retained-byte reader, denied diagnostic and peer/expiry/corruption/byte paging; strict native attempt classification before provider/auxiliary effects, actual same-original-input manual decision, explicit on-demand reader and sticky failure; native composed fixture and separate synthetic manual/serial/batched calibration report fixed evidence verdict, exact reconstructed bytes and selected normalized request/response byte costs, not real provider tokens/billing. Test fixtures do not install production authorization or prove general code testing. The exact CI receipt and independent review are separate qualification artifacts. R3 regression covers supersede-only absent witness, concurrent admission/steer, exact pending claim settlement after execution deadline, final page revocation/projection redaction, actual mutating strategy suppression, clean nonzero failure guard unit-only and native integration diagnostic. R4 covers actual preparing reservation without execution until dispatch, final asynchronous absence authority callback mutations, ordinary transform defect recovery order, and the real managed artifact FS graph for redaction negatives. Canonical typecheck follow-up keeps unknown non-interrupt decision-check failures redacted/held, propagates interruption, and makes exact fixture assertions type-safe without widening evidence or changing successful behavior. Epic requalification: exact old-dev Windows run 51732202444 reproduced ten POSIX-only retained-evidence fixture failures. Real unsupported Windows custody remains fail-closed; paired and direct reader negatives prove attempted retention/refusal, no committed retained artifact or proof, no restricted tool, and ordinary manual provider/tool behavior. The ten original POSIX positives remain. Linux/Windows 51733066990 gives 10 pass/2 platform skips and 2 pass/10 platform skips respectively, zero failures. No Windows privileged custody success claimed."
+    "note": "Deterministic tests exercise exact immutable Linux custody with real strict Omni, fixed independently computed JSON oracle, source non-alias and active revoke, per-path raw Git old/new corroboration plus full patch byte equality even with zero-stat raw OIDs, actual retained raw bytes unchanged; protected SQLite journal with fixture key/monotonic witness, rollback/reopen/cancel/absence/expiry and publication; full owner-bound retained-byte reader, denied diagnostic and peer/expiry/corruption/byte paging; strict native attempt classification before provider/auxiliary effects, actual same-original-input manual decision, explicit on-demand reader and sticky failure; native composed fixture and separate synthetic manual/serial/batched calibration report fixed evidence verdict, exact reconstructed bytes and selected normalized request/response byte costs, not real provider tokens/billing. Test fixtures do not install production authorization or prove general code testing. The exact CI receipt and independent review are separate qualification artifacts. R3 regression covers supersede-only absent witness, concurrent admission/steer, exact pending claim settlement after execution deadline, final page revocation/projection redaction, actual mutating strategy suppression, clean nonzero failure guard unit-only and native integration diagnostic. R4 covers actual preparing reservation without execution until dispatch, final asynchronous absence authority callback mutations, ordinary transform defect recovery order, and the real managed artifact FS graph for redaction negatives. Canonical typecheck follow-up keeps unknown non-interrupt decision-check failures redacted/held, propagates interruption, and makes exact fixture assertions type-safe without widening evidence or changing successful behavior. Epic requalification: exact old-dev Windows run 51732202444 reproduced ten POSIX-only retained-evidence fixture failures. Real unsupported Windows custody remains fail-closed; paired and direct reader negatives prove attempted retention/refusal, no committed retained artifact or proof, no restricted tool, and ordinary manual provider/tool behavior. The ten original POSIX positives remain. Linux/Windows 51733066990 gives 10 pass/2 platform skips and 2 pass/10 platform skips respectively, zero failures. No Windows privileged custody success claimed.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The exact PR #2080 fixture compatibility correction uses actual typed legacy fixture services with unsupported optional native hooks absent and all existing real custody/authorization/tamper controls retained. The two genuine private Linux custody setup blocks are reproduced in the unchanged public base with actual Omni spawns and remain mandatory in hosted qualification."
   },
   {
     "decision": "updated",
@@ -1005,12 +997,17 @@
       "S4:S4:L1:host-boundaries"
     ],
     "sources": {
+      "modules/maestro/coordination/src/v2/tools/review-engagement-runtime.ts": "100644:a92a64244725d533418650ef00be2f38af03452d",
+      "packages/core/src/fs-util.ts": "100644:e9eefef785573d2c4105d7a82c0a9a6eda8b711e",
+      "packages/core/src/location-mutation.ts": "100644:6cd84492bd24fd587ee77e0840c73beff6775c10",
       "packages/core/src/session/frontier-contract.ts": "100644:85596fc48041479e13bb827ff65b2f40ff66cacb",
       "packages/core/src/tool/frontier-read.ts": "100644:7ea819db56a64111e5e115eb13ae6a5f2c7ce6dc",
-      "packages/core/src/tool/read.ts": "100644:72e34f629ce073ab0060c64bf2c9bba0d6bd3041",
-      "packages/core/src/tool/registry.ts": "100644:4c1f5c5321fa260ba757039e4af5032393be6c39"
+      "packages/core/src/tool/read-filesystem.ts": "100644:4bb1d25e7178d87bb2fb7de2ad8ce1dc1a4c7637",
+      "packages/core/src/tool/read-format-git.ts": "100644:eeb52b00a9f5e5c3d1f3613e20a05dedb389a6d8",
+      "packages/core/src/tool/read.ts": "100644:6c1a3d6f7228cf2aaaa1dd2e5ca1b8cf979536f9",
+      "packages/core/test/location-mutation.test.ts": "100644:dc07ff7497487790c5e20287321d86e017e16b37"
     },
-    "note": "Default-off native final-wire extension only when enabled existing Continuity capability is installed and working discovery/profile eligible. Bounded ephemeral actual read issuance metadata, current same-input/cut/registration/policy and exact unique native settled result at the acquired revision; final batched read-only access recheck, known mask subset only of eligible nonexact originals, no archive or acquisition. Closed recorded Maestro facts and fixed bounded system part only for current direct input, exact source reread and live marked registration/policy; no new authority, progress, event, tool, model request, durable state, alternate context engine or automatic activation. Plain/disabled, fixed, hosted, terminal, scoped, Relay and verification excluded. Existing guard consumers retain their authority and operations. Direct attribution outside the frozen historical watch graph (not formal monitored stamps): docs/guides/context.md 100644:6a7efc82ae8017783c391c97adc811ac84d6d7d7, packages/core/src/observability/session.ts 100644:53e0faf4f35899ab0dd6fc00386b6aeb13ffbc10, packages/core/src/tool/task-governance.ts 100644:699dd5d5b86f8d7ef686f0a5fa58a4e03030cd44. The guide documents existing Continuity reuse, session telemetry adds only scalar keys, and TaskGovernance adds the optional closed-record read port and host-native object identity marker. Initial scope requires explicit configured allow plus actual read-only policy, saved-only grants abstain; indexed header-only historical same-input seat/model/placement transition invalidates even away-and-back. Suppression caps 4096 messages, 16384 parts, 32 candidates per gate and 256KiB canonical stored assistant payload before transfer."
+    "note": "Default-off native final-wire extension only when enabled existing Continuity capability is installed and working discovery/profile eligible. Bounded ephemeral actual read issuance metadata, current same-input/cut/registration/policy and exact unique native settled result at the acquired revision; final batched read-only access recheck, known mask subset only of eligible nonexact originals, no archive or acquisition. Closed recorded Maestro facts and fixed bounded system part only for current direct input, exact source reread and live marked registration/policy; no new authority, progress, event, tool, model request, durable state, alternate context engine or automatic activation. Plain/disabled, fixed, hosted, terminal, scoped, Relay and verification excluded. Existing guard consumers retain their authority and operations. Direct attribution outside the frozen historical watch graph (not formal monitored stamps): docs/guides/context.md 100644:6a7efc82ae8017783c391c97adc811ac84d6d7d7, packages/core/src/observability/session.ts 100644:53e0faf4f35899ab0dd6fc00386b6aeb13ffbc10, packages/core/src/tool/task-governance.ts 100644:699dd5d5b86f8d7ef686f0a5fa58a4e03030cd44. The guide documents existing Continuity reuse, session telemetry adds only scalar keys, and TaskGovernance adds the optional closed-record read port and host-native object identity marker. Initial scope requires explicit configured allow plus actual read-only policy, saved-only grants abstain; indexed header-only historical same-input seat/model/placement transition invalidates even away-and-back. Suppression caps 4096 messages, 16384 parts, 32 candidates per gate and 256KiB canonical stored assistant payload before transfer. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a. Exact native physical identity successor: reviewed private source d83cc4891083d838129f7a5b9ffe16861da23e68 (tree cc8905b44f4f0389dd774716f26ff94040c04dd9); supersedes the previous read.ts source stamp preserved in public 81e2a882792d9135a33d16110d57510429d7487b. BigInt native path and opened-descriptor receipt, recognized kind, exact device, nonzero inode and birthtimeNs; unknown evidence and rounded or timestamp-only equality refused, prospective explicit absence distinct. Existing canonical placement, resource/external boundary, content revision, permission and registration constraints unchanged. The observed prior Windows read-source red was not reproduced by the authorized diagnostic; actual timestamp tunneling and independently demonstrated old comparator precision/missing-ID weakness are distinct evidence. Private actual read/location/acquisition 63/63 (315 assertions), authority 81/81 (376), Frontier 64/64 (497), F4/pressure 6/6 (33254). Broader 197 passes and eight private jail setup failures, matched after signed socat prerequisite against exact public baseline (both nine-case packs 1 pass/8 prebehavior launch failures, no waiver). Structural guards passed; corrected full hosted both-OS and compiler qualification pending; private focused compiler attempt SIGKILL without diagnostic is inconclusive. Four affected indexed bodies updated at 8e1732dae83785e66e934df3f050725df30d260e (tree f3e5d1fce48bfedb67f04bc07f84ef5ee87d4790); s1.subslice01.session-lifecycle.l2 retained byte-identical, historic unindexed s1.core.tools has no fabricated body. No new grant, runtime activation or historical acceptance. Exact reviewed successor for the legacy Maestro caller and static comparator contract: 66d9b5c72334d16209e8c02eb6624b50980c0179 (tree d769262b0180b03841ca3fc0b27515fcbf602195), with the four existing body successors 22580311c3e6be416b6de7817bd6b5266d993d6e (tree 209fc780d89507ed8194fcbec2d6ed3f170cbb12). The prior location-mutation source/test stamps are preserved in public 942dff73d3f8c663dae2b4ad387989f4fc2377a2. Maestro captures and revalidates the same admitted repository directories through the exact native PhysicalIdentity reader; Core's public comparator type rules out the legacy numeric witness while its unchanged runtime validator still rejects malformed input. No added filesystem scope, permission, origin or Git authority. Public 942's exact epic 51890613552 ended 90 green, 22 red (21 Maestro lanes with the same placement-root regression and one separate terminal WebSocket-readiness fixture), two canceled without complete qualification. On the exact corrected source, the tests-only previous public control failed two new actual repository cases at initial placement (5 pass/2 fail), the corrected direct source pack passed 7/7 with 67 assertions/103 real Omni starts, and Core identity/read 63/63 with 316 assertions. Three complete prior failing Maestro file sets plus five independently selected previously red history and persistence files: 479 pass, one historical skip, two distinct private errors independently reproduced on public 81e2; 45585 assertions and 23486 real Omni starts, zero delegated. Original partial model catalog acquisition blockade, sanctioned offline fixture requalification and separate blocked Node toolkit acquisition retained; remaining complete fourth-sixth sets unqualified. The independent test-only terminal readiness successor at e3ae4282de04a6e816e831240915180481c71190, tree dcf896ba0bbfab54a149365338c828abba69d4a2, is outside the frozen watcher; its four actual browser cases passed three repetitions with no retry/skip on the pinned browser using the existing local loopback reuse option. Targeted actual TypeScript symbol assignability probe confirms typed strong/legacy rejected contracts, not a full compiler pass. Corrected full official Linux/Windows epic, native gates, compiler and existing guard obligations remain mandatory; no waiver, acceptance, runtime activation or paid model claim."
   },
   {
     "decision": "updated",
@@ -1222,18 +1219,10 @@
       "modules/continuity/src/masking-rules.ts": "100644:c5b91ec61b332ea2ab19616abb2a247dc57f944d",
       "modules/continuity/src/v2/archive.ts": "100644:9a59bd77c594a2e49b859248faba43eb971a1520",
       "modules/continuity/src/v2/masking.ts": "100644:e5ebac65452fd4d12b474162245d79181a4beed6",
-      "modules/continuity/src/v2/strategy.ts": "100644:727b25fe0c2dae0cea96feb5f3e42221f987782a",
-      "modules/continuity/src/v2/tools.ts": "100644:f18d5f9b772c6c909598e4fbd4bd18201bb19d39",
-      "modules/continuity/test/v2-maintenance.test.ts": "100644:a868666e7ab1c86b776771d3a7e0edbcf9206762",
-      "modules/continuity/test/v2-strategy.test.ts": "100644:f598dae4ae4c938f55f774b6b34c904583977b17",
       "modules/continuity/test/v2-tools.test.ts": "100644:ae9db319030fa3a7071643450b4e4ed93a0d53d1",
-      "packages/core/src/session/compaction.ts": "100644:c0b38821b9da20f502a8fdb9ce98fb05b96bf054",
-      "packages/core/src/session/history.ts": "100644:256865603d754d6df6fa61b0b12055862be5be72",
-      "packages/core/src/session/runner/llm.ts": "100644:4f13a875606b8f8ee5901b809bcfc7a70339d16a",
-      "packages/core/src/session/runner/summary-source.ts": "100644:384aee8193a8a447a7a56d49a32140dfbfde5b5d",
       "packages/core/test/rivet-native-summary-source.test.ts": "100644:b324b89469bf657cca2c0ec8090dfb3c1a87955f"
     },
-    "note": "Automatic native summaries obey both compaction controls and use current compatible effective agent/model/connection after a settled native turn. Pressure masking is independent and excludes rendered media; exact retained archive series/query verify source identity, body role and bounded bytes before delivery, durable mask publication precedes projection. No new tool, provider request or history schema. Current indexed bodies receive targeted documentary deltas; unindexed historical nodes remain their original pinned documents. Engineering qualification is separately recorded against the exact code and documentary source identities; no release activation or new provider usage claim. Epic requalification: exact old-dev Windows 51737186687 reproduced the intended low-level private export refusal. POSIX still checks the actual predecessor blob created in a synthetic repository, not a Git commit/landed marker. Unsupported Windows refuses before .atlas creation. Both platforms verify the foreign local session archive exactly within its own session and deny current-session tool retrieval, while own-session exact bytes are retained. Linux/Windows 51737946081: 43/1 skip and 32/12 skips, zero failures. No production guard changes."
+    "note": "Automatic native summaries obey both compaction controls and use current compatible effective agent/model/connection after a settled native turn. Pressure masking is independent and excludes rendered media; exact retained archive series/query verify source identity, body role and bounded bytes before delivery, durable mask publication precedes projection. No new tool, provider request or history schema. Current indexed bodies receive targeted documentary deltas; unindexed historical nodes remain their original pinned documents. Engineering qualification is separately recorded against the exact code and documentary source identities; no release activation or new provider usage claim. Epic requalification: exact old-dev Windows 51737186687 reproduced the intended low-level private export refusal. POSIX still checks the actual predecessor blob created in a synthetic repository, not a Git commit/landed marker. Unsupported Windows refuses before .atlas creation. Both platforms verify the foreign local session archive exactly within its own session and deny current-session tool retrieval, while own-session exact bytes are retained. Linux/Windows 51737946081: 43/1 skip and 32/12 skips, zero failures. No production guard changes. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -1251,13 +1240,12 @@
     ],
     "sources": {
       "packages/core/src/observability/logging.ts": "100644:9762bf7ed58956ca665aa4efa166d27f235a1859",
-      "packages/core/src/session.ts": "100644:a889fac571cb7fe8d9930cddeecca5c9cd49ea3d",
       "packages/core/src/session/input.ts": "100644:b938b3ff6408d4aa3b8690d522b9a0b6cccdc9a5",
       "packages/core/test/atlas-host-budget.test.ts": "100644:08e6658967fa769e438e7e83755b70b2436ca2b7",
       "packages/core/test/effect/observability.test.ts": "100644:dcd2ac002da0cffa2e773db44fce757fe5625298",
       "packages/core/test/rivet-landed-checkpoint.test.ts": "100644:75a6c5cd837aba916dd7026460d2dfdc466a2a66"
     },
-    "note": "Explicit origin-bound host execution fixes effective model and variant through unknown retries, conservatively checks historical byte envelope and exact source/destination before admission or opted-in reconciliation. Ordinary Session behavior remains unchanged. Synthetic controls distinguish preparation, durable input admission, wake and physical wire. Existing historical nodes are not reactivated. Current indexed bodies receive targeted documentary deltas; unindexed historical nodes remain their original pinned documents. Engineering qualification is separately recorded against the exact code and documentary source identities; no release activation or new provider usage claim."
+    "note": "Explicit origin-bound host execution fixes effective model and variant through unknown retries, conservatively checks historical byte envelope and exact source/destination before admission or opted-in reconciliation. Ordinary Session behavior remains unchanged. Synthetic controls distinguish preparation, durable input admission, wake and physical wire. Existing historical nodes are not reactivated. Current indexed bodies receive targeted documentary deltas; unindexed historical nodes remain their original pinned documents. Engineering qualification is separately recorded against the exact code and documentary source identities; no release activation or new provider usage claim. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a."
   },
   {
     "decision": "updated",
@@ -1341,6 +1329,30 @@
     "note": "Memory member rows and controls keep their labels aligned and on one line in the revised Atlas layout. This is a presentation-only change; memory behavior, source authority and delivery guarantees are unchanged."
   },
   {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.platform-guard-policy.source-l1"
+    ],
+    "sources": {
+      ".github/workflows/guards.yml": "100644:62dd342c2e5cf2a7ce3bc4a6417d7e7f4d6ea2dc"
+    },
+    "note": "The existing always-start PR guard is extended with exact base-owned affected selection, archived judge bytes, fixed native/JUnit proof and all 12 named clean/intended assertion failure/restore controls. The S5 direct key has no Git-maintained body: its historical evidence is retained, not fabricated or reactivated; the current source-backed contract is docs/specs/rivet/working-memory.md. Actual private pinned Bun silent no-execution was corrected and the exact D local-mutations driver passed 12/12 (36 native executions). Hosted Linux and Windows and the actual owner-required status policy remain unqualified; the existing protected-path gate intentionally requires separate approval. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S5:s5.platform-guard-policy.source-l1. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The first hosted Linux native Rivet gate actually passed all 433 cases and the twelve intended clean/red/restored mutation qualifications in job 160367476980. The Windows job failed before tests on the exact tracked checkout. Exact independent Git simulation reproduced 3106 dirty tracked paths and 84 changed CRLF-mismatched files; applying initial-checkout core.autocrlf=false yields zero dirty and exact 122 changed blobs. The correction persists the policy before setup and retains all exact tracked/index/raw evidence and fail-closed gates. Windows actual and complete corrected hosted qualification remain mandatory; no generic protected-path bypass."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S4:S4:L1:continuity-rag",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "modules/continuity/src/v2/strategy.ts": "100644:4e247d71fe11dc0f413c454e4263d1b19a0662cf",
+      "modules/continuity/src/v2/tools.ts": "100644:5a02ca05fcf28ef4b8fb4ce261c9c388c4867397",
+      "modules/continuity/test/v2-maintenance.test.ts": "100644:1fb9234e0bfc02f768fae0034c2450ab9dac9f18",
+      "modules/continuity/test/v2-strategy.test.ts": "100644:2cf5a1973d68f87acdeda74f99e2348b008b4f96"
+    },
+    "note": "The same Continuity strategy now uses a single native no-tool structured delta producer (bounded one eligible response correction), protected owner intent/decision spaces, exact source locators and incremental custody, a verified cached render and bounded current authorized typed alias recall. Ordinary independently authorized archive pressure relief is separate, works with preventive auto off, and does not publish a typed checkpoint. The exact public baseline pressure case was restored: six reads, six masks, two verified four-page archives, 17 actual normalized requests / 994086 bytes, no typed producer/Ended. The exact private integrated Continuity pack passed 179/179 including semantic and >10k-row native restart proofs; paired Facts OFF/ON preserved the same outcome and calls, ON added 224 serialized bytes, no measured savings in this case; Frontier remains optional default off. Existing private Atlas handoff authority is distinct and unchanged. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S4:S4:L1:host-boundaries. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S4:S4:L1:continuity-rag. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. The existing maintenance fixture implementation and 44 cases are structurally split into v2-maintenance.test.ts, v2-maintenance-boundaries.test.ts and v2-maintenance-fixture.ts; the existing 40 domain cases split into domain.test.ts and incremental.test.ts with the same helper and complete case bodies. Actual full private native D Continuity selection 179/179, 35,618 assertions across 11 selected files, including existing F4 semantic and long physical custody/recall proof; no new memory behavior or removed case. The updated S4 host boundaries body records the relocated source locus, historical unindexed Continuity/RAG direct key is retained."
+  },
+  {
     "decision": "updated",
     "documents": [
       "S1:s1.l3.ownership-impact-map",
@@ -1364,5 +1376,135 @@
       "docs/guides/atlas-screen.md": "100644:f798a96b0fb30727a1b5bdd201a47dc9da7c7054"
     },
     "note": "The Atlas screen guide describes Overview as the entry point, the Explore perspectives, and the Library palette command when projection is unavailable. The navigation changes do not alter ownership, approval or execution authority."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.client-projection",
+      "S1:s1.api.codegen",
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.stream-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.context",
+      "S1:s1.core.persistence",
+      "S1:s1.core.session-admission",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice03.support",
+      "S1:s1.subslice04.domains",
+      "S1:s1.subslice04.local-contracts",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "docs/specs/v2/schema-changelog.md": "100644:200c489ef247436be7bae8d3f974c1b0fbf0110f",
+      "packages/client/src/generated/types.ts": "100644:a020fcf64d02441fac794304b6a5a14009fba9ce",
+      "packages/core/src/event.ts": "100644:6da383229943c9fa69e9607838e107575538efaa",
+      "packages/schema/package.json": "100644:061e59262b05e0c5a7a9d04ee4229e579390ebf3",
+      "packages/schema/src/durable-event-manifest.ts": "100644:52bd543e1fec3d861f95cb0faf29452978f67c07",
+      "packages/schema/src/index.ts": "100644:be796324bde797df468c489ee6cfa7a5089ff61c",
+      "packages/schema/src/session-event.ts": "100644:14846cef74f57058a72dfc3158d174dfe5163177",
+      "packages/schema/src/session-message.ts": "100644:f73a3cfca9851187e5090248866916ef1ffd6d9f",
+      "packages/schema/src/session-working-memory.ts": "100644:292d31f3461936a7ac1ad7beebc38f8616155365",
+      "packages/schema/test/event-manifest.test.ts": "100644:e74b9a547a48b01a7a8a052ead99dc1d5ef14888",
+      "packages/schema/test/session-working-memory.test.ts": "100644:694a078d94d3ccc8d42c4af4a29ea3b1aeb056ee",
+      "packages/server/test/event-stream.test.ts": "100644:e089eb6dee620188abf8352f4c39b531591a2ba6"
+    },
+    "note": "The one public compaction event type gains additive versioned v2 optional typed workingMemory while retaining exact durable v1 codec/replay/live normalization and legacy readers. The existing message projection and generated SDK describe shape, not active custody or authority; no new HTTP endpoint or storage migration of old histories. Official migration/client generation and exact generated artifact commit 07a39eb0a5593c8242ca452ddd119031bc05f51b are recorded; private integrated Schema 18/18 and Server event-stream 5/5 passed. No external provider or hosted acceptance claim. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S1:s1.api.boundaries, S1:s1.api.schema-contracts, S1:s1.core.session-admission, S1:s1.subslice01.session-state-completion, S1:s1.subslice04.local-contracts. Reviewed retained mapped bodies (exact old bytes, no altered contract): S3:s3-l1-relay. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S1:s1.api.client-projection, S1:s1.api.codegen, S1:s1.api.stream-contract, S1:s1.api.surface-disposition, S1:s1.core.context, S1:s1.core.persistence, S1:s1.subslice03.support, S1:s1.subslice04.domains. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.persistence",
+      "S1:s1.core.session-admission",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice03.support",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/core/schema.json": "100644:8effd6a21a64d1c82cf2528f3cd149c21747d215",
+      "packages/core/src/database/database.ts": "100644:3230973e7be16f4eff13f24f5b978b53042a5114",
+      "packages/core/src/database/migration.gen.ts": "100644:738117387748bad478a0bf64b666e3b8a9362225",
+      "packages/core/src/database/migration/20261225201737_working_memory_custody.ts": "100644:cfb705bf18b12c4d04466d8abbc86177ce884d78",
+      "packages/core/src/database/schema.gen.ts": "100644:c9278296b11733cd08a704f82280135c04ad0e12",
+      "packages/core/src/database/sqlite.bun.ts": "100644:5d0a7b0edfb03f0104448c473656f5d5dd92cc6b",
+      "packages/core/src/event/sql.ts": "100644:e856be29a0f13263c52830fd649ac4d33c8798de",
+      "packages/core/src/session/sql.ts": "100644:38c9b3a8ed35ca0d39fb20e53705d0651124f313",
+      "packages/core/src/session/working-memory-anchor.ts": "100644:4776678bc0eeca687acf57ea5e85d0e36c5d0096",
+      "packages/core/src/session/working-memory-closures.ts": "100644:eb70b4f5698e8b400bc9d23cae7a2589ce7fb20d",
+      "packages/core/src/session/working-memory-delegations.ts": "100644:0530fd8228d7a78d4aaa7eccea911fd843f6ee87",
+      "packages/core/src/session/working-memory-fence.ts": "100644:5f4d82407af408df3a60f14754c126099f26e0c4",
+      "packages/core/src/session/working-memory-host.ts": "100644:ce139ddaa56ce25bddacdc02d5fa1862e2f19e08",
+      "packages/core/src/session/working-memory-receipts.ts": "100644:f59228d02f91c139ec5e096a4ad4793ab70194ff",
+      "packages/core/src/session/working-memory-rows.ts": "100644:801c34e82cc4cf2d288445c8f4b50781a2984a35",
+      "packages/core/test/database-sqlite.test.ts": "100644:46d7963289e050d408518f7ec81ca15a48cf1563",
+      "packages/core/test/session-working-memory-database.test.ts": "100644:e82a967dfa134833548b117fffec5858925564ef",
+      "packages/core/test/session-working-memory-event.test.ts": "100644:4e9462f1fa4662a08d195bb836121624227f5979",
+      "packages/core/test/session-working-memory-host.test.ts": "100644:41fb0d9281a0143a53d95af02ebfe751abf8551f",
+      "packages/core/src/database/migration.ts": "100644:65593bc63191ea91e3edd89dde107491e7cc7826"
+    },
+    "note": "The additive local Session custody migration adds five nullable pointer coordinates plus revision and two selective partial indexes; DB-open verifies exact query plans and invalidation triggers. Bounded raw/fresh/retained physical reads, actual native owner/tool/Task receipts and final scope/fence rechecks bind the single existing v2 terminal and projected message transactionally, with no replay-created authority or typed-to-plain downgrade. The reproduced Bun cached EXPLAIN QUERY PLAN WAL snapshot regression is corrected by one-shot finalization only; existing notification/rollback and ordinary cache semantics remain. Private exact Core pack passed 227/227 (including original policy, WAL and new custody fixtures). No second store, Node behavior change or historical rewrite. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S1:s1.core.session-admission, S1:s1.subslice01.session-state-completion, S3:s3-l1-integrations, S3:s3-l1-maestro. Reviewed retained mapped bodies (exact old bytes, no altered contract): S3:s3-l1-relay. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S1:s1.core.context, S1:s1.core.economy, S1:s1.core.persistence, S1:s1.subslice01.runtime-models-economy-completion, S1:s1.subslice03.support. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The exact PR #2080 material follow-up holds the existing process-local migration semaphore across successful migration/backup finalization and the same separate immediate native fence verification before Database service readiness. No retries or new lock, durable schema, dispatch or activation. Unchanged official concurrent initialization red reproduced privately with SQLITE_BUSY at 5.23s (unchanged a1bb baseline 236.64ms); corrected exact integrated private case passed 96.68ms and new real concurrent fresh/intact/tampered fence repair passed 457.92ms with single invalidation and exact preserved physical source. All 140 private guard/DB cases passed, one existing Windows-only skip, zero failures, 1229 assertions."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.session-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.persistence",
+      "S1:s1.core.project",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/src/permission.ts": "100644:c21d1137169b8343b008481d782bdfa6dbb12add",
+      "packages/core/src/session.ts": "100644:1d2119f20841c71ebc97855868c0376b92a6aff6",
+      "packages/core/src/session/compaction.ts": "100644:fd97814e84e08dd9ca7fd6b5cfc1b80eebfa07d7",
+      "packages/core/src/session/context-budget.ts": "100644:35ab824e6672e5f6ede6ef6dabc78f10faae84c5",
+      "packages/core/src/session/history.ts": "100644:18f646985b87c95f8c6832fc25694dc8e8f3e665",
+      "packages/core/src/session/message-updater.ts": "100644:56e5e2f9a1b3cada889e8880c5bae6b724a6188c",
+      "packages/core/src/session/projector.ts": "100644:819e348bd11c1c9944c91997460f29088d330efe",
+      "packages/core/src/session/run-coordinator.ts": "100644:85ccfae380b844466e14a7002219c1fb8df804d3",
+      "packages/core/src/session/runner/context-plan.ts": "100644:ea8d68be9cc09a2b7fcaa1f14a3be77b89f15a58",
+      "packages/core/src/session/runner/direct-commands.ts": "100644:277bd4d680406b9eba2145739a9324efb7bbdb36",
+      "packages/core/src/session/runner/llm.ts": "100644:3c8b4c4540fd3a29697af9f9f3fa7a0e08e24f86",
+      "packages/core/src/session/runner/summary-source.ts": "100644:e95272be2127f68ef040c2ab370038d8aac46fe0",
+      "packages/core/src/session/runner/to-llm-message.ts": "100644:51f50a0999bc261bfbfd81e6fe6865bda15da96f",
+      "packages/core/src/session/runner/working-memory.ts": "100644:9efe510160eabbc863712532432884796d4802ce",
+      "packages/core/src/session/store.ts": "100644:685812c7c937973bb1f57de4acba6679a995a466",
+      "packages/core/src/session/working-memory-view.ts": "100644:90402c652ab99f2cd9fab3a1093422eac5fb1e80",
+      "packages/core/src/tool/registry.ts": "100644:464d7fa47123e579c96159ea5b41176639e65a65",
+      "packages/core/test/prompt-context-compaction.test.ts": "100644:9041d952a28904740bc627a1680d0bc4e0e15198",
+      "packages/core/test/session-runner-governance.test.ts": "100644:5f884082006f38e36dd44e5aeaa02c720bd5aade",
+      "packages/core/test/session-subagent-models.test.ts": "100644:0e1a47027069f23a21b7c4c72dda7c97a2317c32",
+      "packages/core/test/session-working-memory-view.test.ts": "100644:5ca7364f70fce7cc1bc727c2edd8a9016655b687",
+      "packages/core/src/session/fork.ts": "100644:bc209b0f524e756eca39f7a33406e2f2319cafbf",
+      "packages/core/src/session/runner/llm-turn.ts": "100644:3be347d2e81a870e8f670d30d8c44390bb31b61f"
+    },
+    "note": "Native safe cut is an actual settled assistant boundary with complete source/receipt proof; current direct owner appears once, current privileged system and newer/unsettled suffix remain raw, final actual normalized wire/reach/permission/capacity are rechecked. Inactive/invalid typed view may use bounded raw or explicit stop, never legacy text or mask/fold downgrade. The existing canonical registration and actual policy-versus-explicit recall grant remain scoped and are rechecked; exact captured manual owner interruption joins cleanup without cancelling a successor. Settled completion timestamps and scalar usage/accounting preserve covered source identity without historical raw reload. Task identity hash/dispatch, project scope, Economy/model policy, Relay/Maestro/workflow/hosted authority and existing private Atlas handoff have not expanded. Private Core/Continuity native packs passed; two unrelated CLI operator scanner acquisition errors were reproduced unchanged on public a1bb under the same private environment, so actual hosted operator qualification remains required. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S1:s1.core.project, S1:s1.core.security, S1:s1.core.session-admission, S1:s1.core.session-execution, S1:s1.subslice01.config-project-supplement, S1:s1.subslice01.session-lifecycle.l2, S1:s1.subslice01.session-state-completion, S1:s1.subslice02.authority.l2, S1:s1.subslice02.tools-security-completion, S3:s3-l1-integrations, S3:s3-l1-maestro, S4:S4:L1:host-boundaries. Reviewed retained mapped bodies (exact old bytes, no altered contract): S3:s3-l1-relay, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S1:s1.api.session-contract, S1:s1.api.surface-disposition, S1:s1.core.context, S1:s1.core.economy, S1:s1.core.persistence, S1:s1.core.tools, S1:s1.subslice01.runtime-models-economy-completion. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. Existing Session fork is delegated synchronously through session/fork.ts using the same acquired services, source callbacks, projection filtering, negative native order and transactions. The complete scoped native/hosted turn body moves to session/runner/llm-turn.ts using already acquired services; session/runner/llm.ts retains ownership, queue, wake, attempt/drain and cancellation. All prior body behavior, exact final-wire gate before native provider call, host/permission/recall boundaries, project config and existing signed custody remain. The private exact native Core runner, fork/placement, view/host/events and DB qualification passed (93/93 runner, 83/83 fork/placement/view/host group, 86 pass with one existing platform skip database/policy group); actual full D selected Core 230/230, 2,435 assertions. Updated 5 mapped bodies identify source loci and actual evidence; the other indexed direct body references are historical snapshots or unchanged contracts (S1 core.security, core.session-admission, subslice02.tools-security-completion; S3 integrations, Maestro, Relay). Historical unindexed direct keys remain as source-backed dispositions only, no invented body or activation. Actual static spawn-import and module-boundary gates exited zero; Godfile actual 7,215 sources, 346 existing warnings, zero errors. The complete corrected hosted both-OS epic and required check enforcement are still pending; no live provider, cost, or deployment claim."
   }
 ]

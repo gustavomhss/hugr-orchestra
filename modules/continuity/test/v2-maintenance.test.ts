@@ -1,269 +1,429 @@
 import { describe, expect, test } from "bun:test"
-import { HttpOptions, LLM, Message, Model } from "@orchestra/llm"
+import { LLM, LLMEvent, Message, Model } from "@orchestra/llm"
 import { Auth } from "@orchestra/llm/route"
-import { DateTime, Deferred, Effect, Scope } from "effect"
+import { DateTime, Deferred, Effect, Fiber, Schema, Scope } from "effect"
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
-import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
-import { LayerNode } from "@orchestra/core/effect/layer-node"
-import { EventV2 } from "@orchestra/core/event"
+import { SessionCompaction, SessionHistory, SessionWorkingMemoryHost as Host } from "@orchestra/core/session"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { Tool } from "@orchestra/core/tool/tool"
+import { WORKING_MEMORY_PRODUCER_PROMPT, workingMemoryCorrectionPrompt } from "../src/v2/working-memory/producer-prompt"
+import { model } from "./fixture"
 import {
-  SessionCompaction,
-  SessionEvent,
-  SessionHistory,
-  SessionMessage,
-  SessionStore,
-  SessionSubagentModels,
-  SessionV2,
-} from "@orchestra/core/session"
-import { Prompt } from "@orchestra/core/session/prompt"
-import { SessionProjector } from "@orchestra/core/session/projector"
-import { ContinuityStrategy } from "../src/v2/strategy"
-import { config, llm, model, recallTools, run, seed, step } from "./fixture"
+  sessionID, target, rule, covered, tail, startedType, failedType, endedType,
+  ordinary, reply, carrier, accept, fixture, run, tags, checkpoint,
+} from "./v2-maintenance-fixture"
 
-const it = run(
-  AppNodeBuilder.build(
-    LayerNode.group([Database.node, EventV2.node, SessionProjector.node, SessionSubagentModels.node, SessionStore.node]),
-  ),
-)
+const protect = (f: ReturnType<typeof fixture>) => Effect.gen(function* () {
+  const anchor = yield* checkpoint(f)
+  expect(anchor.checkpoint.artifact.items).toContainEqual(expect.objectContaining({ id: "m1", section: "rules",
+    fields: { kind: "must", rule: "Preserve original diagnostic", quote: rule } }))
+  expect(anchor.render).not.toContain(covered)
+  return anchor
+})
 
-const sessionID = SessionV2.ID.make("ses_maintenance")
-const SUMMARY = "## Objective\n- Continue the stored work"
-// A 20k window: the background summary starts at 8000 tokens (0.4), the hard limit is 14000.
-const target = model(20_000)
-const entries = config({ compaction: { buffer: 1_000, keep: { tokens: 200 } } })
-const tokens = (input: number) => ({ input, output: 0, reasoning: 0, cache: { read: 0, write: 0 } })
-
-const fixture = (summary: () => string | undefined, gate: Effect.Effect<void> = Effect.void, documents = entries) =>
-  Effect.gen(function* () {
-    yield* seed(sessionID)
-    const database = yield* Database.Service
-    const events = yield* EventV2.Service
-    const client = llm(summary, gate)
-    const shared = ContinuityStrategy.state(ContinuityStrategy.settings(documents))
-    const compaction = ContinuityStrategy.make({
-      events,
-      llm: client,
-      subagentModels: yield* SessionSubagentModels.Service,
-      store: yield* SessionStore.Service,
-      config: documents,
-      state: shared,
-      scope: yield* Scope.Scope,
-    })
-    let order = 0
-    const prompt = (id: string, text: string) =>
-      events.publish(SessionEvent.Prompted, {
-        sessionID,
-        messageID: SessionMessage.ID.make(id),
-        timestamp: DateTime.makeUnsafe(++order),
-        prompt: Prompt.make({ text }),
-        delivery: "steer",
-      })
-    yield* prompt("msg_one", `ONE ${"work ".repeat(1_500)}`)
-    yield* prompt("msg_two", `TWO ${"work ".repeat(1_500)}`)
-    const input = (messages: readonly Message[] = [Message.user("next")]) =>
-      SessionHistory.entriesForRunner(database.db, sessionID, 0).pipe(
-        Effect.map((stored) => ({
-          sessionID,
-          entries: stored,
-          model: target,
-          request: LLM.request({ model: target, messages: [...messages], tools: recallTools }),
-        })),
-      )
-    // A successfully settled native turn supplies its own request, not cached state.
-    yield* compaction.transform({ sessionID, messages: [], model: target, tools: recallTools })
-    expect(yield* compaction.compactIfNeeded(yield* input())).toBe(false)
-    const session = shared.session(sessionID)
-    // Captures the running summary now: once released it may finish, and clear `running`, before the test resumes.
-    const pending = () => {
-      const running = session.running
-      return running ? Deferred.await(running) : Effect.succeed(false)
-    }
-    const history = SessionHistory.load(database.db, sessionID)
-    const afterStep = (usage: number, allowed = Effect.succeed(true), selected = target,
-      current: SessionCompaction.NativeSource["current"] = allowed.pipe(Effect.map((ready) =>
-        ready ? { model: selected, http: undefined } : undefined))) =>
-      input().pipe(Effect.flatMap((source) => compaction.afterStep({ sessionID, tokens: tokens(usage), model: undefined,
-        native: { request: LLM.updateRequest(source.request, { model: selected }), current },
-      })))
-    return { compaction, client, session, pending, input, prompt, history, afterStep }
+describe("Native Rivet maintenance", () => {
+  test("actual auto threshold, settled lifecycle, join before next attempt, protected memory and unchanged covered bytes", () => {
+    const f = fixture()
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize
+      const { original, owner } = yield* f.seed()
+      const { db } = yield* Database.Service
+      const before = yield* Host.retained(db, sessionID, [original], Host.RAW_LIMITS)
+      // Real provider usage below the trigger does not start memory.
+      yield* f.runTurn(ordinary("below trigger", 39_000))
+      expect(f.producers).toHaveLength(0)
+      const gate = yield* Deferred.make<void>()
+      f.pause(Deferred.await(gate))
+      yield* f.runTurn(ordinary("above trigger", 40_000))
+      yield* f.entered().pipe(Effect.timeout("5 seconds"))
+      expect(f.phases).toEqual(["settled"])
+      expect(tags(yield* f.terminals)).toEqual([startedType])
+      const next = yield* f.runTurn(ordinary("After checkpoint")).pipe(Effect.forkChild)
+      // The actual runner must join the outstanding pass before opening
+      // the next recovery attempt and reading its native model history.
+      yield* Effect.yieldNow
+      expect(f.normal).toHaveLength(2)
+      yield* Deferred.succeed(gate, undefined)
+      yield* Fiber.join(next)
+      expect(f.producers).toHaveLength(1)
+      expect(f.normal).toHaveLength(3)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType])
+      const anchor = yield* protect(f)
+      expect(anchor.checkpoint.artifact.boundary.messageID).toBe(original.id)
+      expect<string | undefined>(anchor.checkpoint.artifact.owner.messageID).toBe(owner)
+      expect(carrier(f.producers[0]).owner.outsideCut).toBe(true)
+      expect(JSON.stringify(carrier(f.producers[0]))).not.toContain(tail)
+      const wire = f.normal[2]
+      expect(wire.system.filter((part) => part.metadata?.contextMemory === true)).toHaveLength(1)
+      expect(wire.messages.filter((message) => message.id === owner)).toHaveLength(1)
+      expect(JSON.stringify(wire.messages)).not.toContain(covered)
+      // Real next StepStarted used a new timestamp; previously completed
+      // assistant bytes and the validated checkpoint's fence remain exact.
+      expect(yield* Host.retained(db, sessionID, [original], Host.RAW_LIMITS)).toEqual(before)
+      expect((yield* Host.fence(db, sessionID)).pointer?.eventID).toBe(anchor.eventID)
+      expect((yield* f.state).running).toBeUndefined()
+    }))
   })
 
-describe("ContinuityStrategy background summary", () => {
-  test("starts at the trigger share and lands before the next turn", () =>
-    it(
-      Effect.gen(function* () {
-        const f = yield* fixture(() => SUMMARY)
-        yield* f.afterStep(7_000)
-        expect(f.session.running).toBeUndefined()
-        const before = yield* f.input()
-        yield* f.afterStep(8_000)
-        // The turn that read its context before the summary landed restarts on the compacted history, once.
-        expect(yield* f.compaction.compactIfNeeded(before)).toBe(true)
-        expect(f.client.requests).toHaveLength(1)
-        expect(yield* f.history).toMatchObject([{ type: "compaction", reason: "auto", summary: SUMMARY }])
-        expect(yield* f.compaction.compactIfNeeded(yield* f.input())).toBe(false)
-      }),
-    ))
+  test("manual exclusive compaction closes short history and typed delta keeps protected item ID", () => {
+    const f = fixture({ auto: false, keep: 8_000 })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize
+      const { original } = yield* f.seed(false)
+      expect(yield* f.compact).toBe(true)
+      const first = yield* protect(f)
+      expect(first.checkpoint.artifact.boundary.messageID).toBe(original.id)
+      yield* f.prompt("Continue verified work", DateTime.makeUnsafe(200))
+      const next = yield* f.assistant("Fresh closed work", DateTime.makeUnsafe(201))
+      expect(yield* f.compact).toBe(true)
+      const second = yield* protect(f)
+      expect(second.checkpoint.artifact.boundary.messageID).toBe(next.id)
+      expect(second.checkpoint.artifact.items).toEqual(first.checkpoint.artifact.items)
+      expect(f.producers).toHaveLength(2)
+      const delta = carrier(f.producers[1])
+      expect(delta.prior).not.toBeNull()
+      expect(JSON.stringify(delta.sources)).not.toContain(covered)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType, startedType, endedType])
+    }))
+  })
 
-  for (const disable of ["config", "host"] as const) {
-    test("honors the " + disable + " preventive disable, retaining manual and overflow", () =>
-      it(Effect.gen(function* () {
-        const previous = process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
-        yield* Effect.addFinalizer(() => Effect.sync(() => {
-          if (previous === undefined) delete process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
-          else process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = previous
-        }))
-        if (disable === "host") process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = "1"
-        else delete process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
-        const f = yield* fixture(() => SUMMARY, Effect.void,
-          config({ compaction: { auto: disable !== "config", buffer: 1_000, keep: { tokens: 200 } } }))
-        const oversized = yield* f.input([Message.user("x".repeat(90_000))])
-        // No recall offered: isolate automatic summarization from ordinary masking.
-        const request = LLM.updateRequest(oversized.request, { tools: [] })
-        expect(yield* f.compaction.compactIfNeeded({ ...oversized, request })).toBe(false)
-        yield* f.afterStep(8_000)
-        expect(yield* f.pending()).toBe(false)
-        expect(f.client.requests).toHaveLength(0)
-        f.session.requested = true
-        expect(yield* f.compaction.compactIfNeeded(yield* f.input())).toBe(true)
-        expect(f.client.requests).toHaveLength(1)
-        yield* f.prompt("msg_overflow", "More " + "work ".repeat(1_500))
-        expect(yield* f.compaction.compactAfterOverflow(yield* f.input())).toBe(true)
-        expect(f.client.requests).toHaveLength(2)
-      })))
+  test("the actual context_compact tool requests a manual pass after its real settlement, never promises success", () => {
+    const f = fixture({ auto: false })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize
+      yield* f.seed()
+      const call = [LLMEvent.stepStart({ index: 0 }), LLMEvent.toolCall({ id: "compact-request", name: "context_compact", input: {} }),
+        LLMEvent.stepFinish({ index: 0, reason: "tool-calls", usage: { nonCachedInputTokens: 10, cacheReadInputTokens: 0,
+          cacheWriteInputTokens: 0, outputTokens: 1 } }), LLMEvent.finish({ reason: "tool-calls" })]
+      yield* f.runTurn(call, ordinary("Context request settled"))
+      expect(f.producers).toHaveLength(1)
+      expect(f.phases).toEqual(["settled"])
+      expect(f.normal).toHaveLength(2)
+      expect((yield* f.state).requested).toBe(false)
+      expect((yield* checkpoint(f)).row.decoded).toMatchObject({ type: "compaction", reason: "manual" })
+      expect(JSON.stringify(f.normal[1])).toContain("rivet-working-memory/v1")
+      const history = yield* SessionHistory.loadAll((yield* Database.Service).db, sessionID)
+      expect(JSON.stringify(history)).toContain("This request is not a committed checkpoint.")
+    }))
+  })
+
+  test("provider overflow gets one typed pass and one rebuilt native attempt, no legacy masking success", () => {
+    const f = fixture()
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed()
+      yield* f.runTurn([LLMEvent.providerError({ message: "context length exceeded", classification: "context-overflow" })], ordinary("recovered"))
+      expect(f.normal).toHaveLength(2)
+      expect(f.producers).toHaveLength(1)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType])
+      expect(f.normal[1].system.some((part) => part.metadata?.contextMemory === true)).toBe(true)
+      expect((yield* f.state).masks.size).toBe(0)
+    }))
+  })
+
+  test("one genuine response rejection invokes exactly one named correction using identical carrier", () => {
+    const f = fixture({ auto: false })
+    let attempts = 0
+    f.respond((request) => ++attempts === 1 ? reply("{") : accept(request))
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      expect(yield* f.compact).toBe(true)
+      expect(f.producers).toHaveLength(2)
+      expect(f.producers[0].system[0].text).toBe(WORKING_MEMORY_PRODUCER_PROMPT)
+      expect(f.producers[1].system[0].text).toBe(WORKING_MEMORY_PRODUCER_PROMPT + "\n\n" + workingMemoryCorrectionPrompt("invalid-json"))
+      expect(f.producers[1].messages).toEqual(f.producers[0].messages)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType])
+      yield* protect(f)
+    }))
+  })
+
+  for (const [name, malformed] of [
+    ["provider error", () => [LLMEvent.providerError({ message: "transport failed" })]],
+    ["unfinished stream", () => [LLMEvent.stepStart({ index: 0 }), LLMEvent.textStart({ id: "x" }), LLMEvent.textDelta({ id: "x", text: "{" })]],
+    ["tool action", () => [LLMEvent.stepStart({ index: 0 }), LLMEvent.toolCall({ id: "not-allowed", name: "context_compact", input: {} })]],
+    ["duplicate terminal", () => [...reply("{}"), LLMEvent.finish({ reason: "stop" })]],
+    ["retracted text", () => [LLMEvent.stepStart({ index: 0 }), LLMEvent.retract({ ids: ["x"] })]],
+  ] as const) {
+    test(name + " is not a correction-phase rejection; one failed terminal, zero checkpoint or tool action", () => {
+      const f = fixture({ auto: false }); f.respond(() => malformed())
+      return run(f, Effect.gen(function* () {
+        yield* f.initialize; yield* f.seed(false)
+        expect(yield* f.compact).toBe(false)
+        expect(f.producers).toHaveLength(1)
+        expect(tags(yield* f.terminals)).toEqual([startedType, failedType])
+        expect((yield* f.anchor).anchor.kind).toBe("none")
+        expect((yield* f.state).requested).toBe(false)
+        expect((yield* f.state).masks.size).toBe(0)
+      }))
+    })
   }
 
-  test("a hosted settlement or stale selection cannot reuse another native model request", () =>
-    it(Effect.gen(function* () {
-      const f = yield* fixture(() => SUMMARY)
-      yield* f.afterStep(7_999)
-      expect(f.client.requests).toHaveLength(0)
-      // The hosted transport's successful high usage contains no native source.
-      yield* f.compaction.afterStep({ sessionID, tokens: tokens(18_000), model: undefined })
-      expect(yield* f.pending()).toBe(false)
-      expect(f.client.requests).toHaveLength(0)
-      yield* f.afterStep(8_000, Effect.succeed(false))
-      expect(yield* f.pending()).toBe(false)
-      expect(f.client.requests).toHaveLength(0)
-      expect(f.session.failures).toBe(0)
-      const selected = Model.update(target, { id: "native-second",
-        route: target.route.with({ id: "native-second-route", endpoint: { baseURL: "https://inert-second.invalid" } }) })
-      // Only the next real native settlement may trigger, on its own exact route.
-      yield* f.afterStep(8_000, Effect.succeed(true), selected)
-      expect(yield* f.compaction.compactIfNeeded(yield* f.input())).toBe(true)
-      expect(f.client.requests).toHaveLength(1)
-      expect(f.client.requests[0]?.model).toBe(selected)
-      expect(f.session.failures).toBe(0)
-    })))
+  test("two explicit response rejections stop without a third request and preserve earlier checkpoint", () => {
+    const f = fixture({ auto: false })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      expect(yield* f.compact).toBe(true)
+      const prior = yield* checkpoint(f)
+      yield* f.prompt("fresh input"); yield* f.assistant("fresh answer")
+      f.respond(() => reply("{"))
+      expect(yield* f.compact).toBe(false)
+      expect(f.producers).toHaveLength(3)
+      expect((yield* checkpoint(f)).eventID).toBe(prior.eventID)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType, startedType, failedType])
+    }))
+  })
 
-  test("a connection refreshed at dispatch replaces the old compatible model and headers", () =>
-    it(Effect.gen(function* () {
-      const f = yield* fixture(() => SUMMARY)
-      const old = Model.update(target, { route: target.route.with({ auth: Auth.bearer(Auth.value("fixture-a")), headers: { "x-inert-connection": "connection-a" } }) })
-      const refreshed = Model.update(target, { route: target.route.with({ auth: Auth.bearer(Auth.value("fixture-b")), headers: { "x-inert-connection": "connection-b" } }) })
-      let checks = 0
-      const current = Effect.sync(() => {
-        checks++
-        return checks === 1 ? { model: old, http: HttpOptions.make({ headers: { "x-inert-affinity": "session-a" } }) }
-          : { model: refreshed, http: HttpOptions.make({ headers: { "x-inert-affinity": "session-b" } }) }
-      })
-      yield* f.afterStep(8_000, Effect.succeed(true), old, current)
-      expect(yield* f.compaction.compactIfNeeded(yield* f.input())).toBe(true)
-      expect(f.client.requests).toHaveLength(1)
-      expect(f.client.requests[0]?.model).toBe(refreshed)
-      expect(f.client.requests[0]?.model.route.auth).toBe(refreshed.route.auth)
-      expect(f.client.requests[0]?.model.route.auth).not.toBe(old.route.auth)
-      expect(f.client.requests[0]?.model.route.defaults.headers?.["x-inert-connection"]).toBe("connection-b")
-      expect(f.client.requests[0]?.http?.headers?.["x-inert-affinity"]).toBe("session-b")
-      expect(checks).toBeGreaterThanOrEqual(3)
-    })))
+  test("a newer steer while the producer is running prevents commit and does not trigger a correction", () => {
+    const f = fixture({ auto: false })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      const gate = yield* Deferred.make<void>(); f.pause(Deferred.await(gate))
+      const compacting = yield* f.compact.pipe(Effect.forkChild)
+      yield* f.entered().pipe(Effect.timeout("5 seconds"))
+      yield* f.prompt("New actual owner", DateTime.makeUnsafe(200))
+      yield* Deferred.succeed(gate, undefined)
+      expect(yield* Fiber.join(compacting)).toBe(false)
+      expect(f.producers).toHaveLength(1)
+      expect((yield* f.anchor).anchor.kind).toBe("none")
+      expect((yield* f.state).failures).toBe(0)
+      expect(tags(yield* f.terminals)).toEqual([startedType, failedType])
+    }))
+  })
 
-  test("withdrawn automatic permission discards a pending summary without circuit failure", () =>
-    it(Effect.gen(function* () {
-      const previous = process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
+  test("late real permission change during atomic publication rolls back prior candidate", () => {
+    const f = fixture({ auto: false, permissionRace: true })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      expect(yield* f.compact).toBe(true)
+      const prior = yield* checkpoint(f)
+      yield* f.prompt("new input"); yield* f.assistant("new work")
+      const agents = yield* AgentV2.Service
+      const { db } = yield* Database.Service
+      const scope = yield* Scope.Scope
+      f.beforePublication(Effect.gen(function* () {
+        // The second actual publication check runs after the new durable
+        // event and projection exist *inside* the still-owned transaction.
+        // The candidate must disappear on refusal, not become inactive.
+        const rows = yield* db.get<{ count: number }>("select count(*) as count from event where aggregate_id = '" +
+          sessionID + "' and type = '" + endedType + "'").pipe(Effect.orDie)
+        expect(rows?.count).toBe(2)
+        yield* agents.transform((draft) => draft.update(AgentV2.defaultID, (agent) => {
+          agent.permissions = [{ action: "context_recall", resource: "*", effect: "deny" }]
+        }))
+      }).pipe(Effect.provideService(Scope.Scope, scope)))
+      expect(yield* f.compact).toBe(false)
+      expect(f.publicationRaces()).toBe(1)
+      expect(f.producers).toHaveLength(2)
+      expect((yield* checkpoint(f)).eventID).toBe(prior.eventID)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType, startedType, failedType])
+    }))
+  })
+
+  test("refreshes compatible route/auth, then rejects incompatible route or revoked canonical registration", () => {
+    const original = Model.update(target, { route: target.route.with({ auth: Auth.bearer(Auth.value("fixture-a")), headers: { "x-inert-route": "a" } }) })
+    const refresh = Model.update(target, { route: target.route.with({ auth: Auth.bearer(Auth.value("fixture-b")), headers: { "x-inert-route": "b" } }) })
+    const f = fixture({ auto: false, selected: original })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      f.onResolve((count) => Effect.sync(() => { if (count >= 2) f.select(refresh) }))
+      expect(yield* f.compact).toBe(true)
+      expect(f.producers[0].model.route.auth).toBe(refresh.route.auth)
+      expect(f.producers[0].model.route.auth).not.toBe(original.route.auth)
+      expect(f.producers[0].http?.headers?.["X-Session-Id"]).toBe(sessionID)
+      const prior = yield* checkpoint(f)
+      yield* f.prompt("new input"); yield* f.assistant("new answer")
+      const gate = yield* Deferred.make<void>(); f.pause(Deferred.await(gate))
+      const compacting = yield* f.compact.pipe(Effect.forkChild)
+      yield* f.entered().pipe(Effect.timeout("5 seconds"))
+      f.onResolve(undefined)
+      f.select(Model.update(refresh, { route: refresh.route.with({ id: "changed-route", limits: { context: 80_000, output: 8_000 } }) }))
+      yield* Deferred.succeed(gate, undefined)
+      expect(yield* Fiber.join(compacting)).toBe(false)
+      expect((yield* checkpoint(f)).eventID).toBe(prior.eventID)
+      f.select(refresh)
+      const registry = yield* ToolRegistry.Service
+      yield* registry.register({ context_recall: Tool.make({ description: "Wrong registration", input: Schema.Struct({}), output: Schema.String,
+        execute: () => Effect.succeed("impostor") }) })
+      expect(yield* f.compact).toBe(false)
+      expect(f.producers).toHaveLength(2)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType, startedType, failedType])
+    }))
+  })
+
+  test("automatic refusal circuit opens after three actual failed streams; manual still explicit", () => {
+    const f = fixture(); f.respond(() => [LLMEvent.providerError({ message: "fixture failed" })])
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed()
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        yield* f.runTurn(ordinary("actual native turn", 40_001))
+        yield* f.join
+        expect((yield* f.state).failures).toBe(attempt)
+      }
+      yield* f.runTurn(ordinary("circuit remains open", 40_001)); yield* f.join
+      expect(f.producers).toHaveLength(3)
+      expect(tags(yield* f.terminals)).toEqual([startedType, failedType, startedType, failedType, startedType, failedType])
+      f.respond(accept)
+      expect(yield* f.compact).toBe(true)
+      expect((yield* f.state).failures).toBe(0)
+    }))
+  })
+
+  test("interrupting the actual manual producer cleans the pending pass and publishes Failed once", () => {
+    const f = fixture({ auto: false })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      f.pause(Effect.never)
+      const pending = yield* f.compact.pipe(Effect.forkChild)
+      yield* f.entered().pipe(Effect.timeout("5 seconds"))
+      yield* Fiber.interrupt(pending)
+      expect(tags(yield* f.terminals)).toEqual([startedType, failedType])
+      expect((yield* f.state).running).toBeUndefined()
+      expect((yield* f.anchor).anchor.kind).toBe("none")
+      f.pause(Effect.void)
+      expect(yield* f.compact).toBe(true)
+    }))
+  })
+
+  test("enabled strategy without actual native recall authority cannot summarize or impersonate success", () => {
+    const f = fixture({ denied: true })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed()
+      yield* f.runTurn(ordinary("no authorized recall", 40_001))
+      expect(yield* f.compact).toBe(false)
+      expect(f.producers).toHaveLength(0)
+      const compaction = yield* SessionCompaction.Service
+      const input = { sessionID, entries: [], model: target, request: LLM.request({ model: target, messages: [Message.user("x".repeat(100_000))] }) }
+      expect(yield* compaction.compactIfNeeded(input)).toBe(false)
+      expect(yield* compaction.compactAfterOverflow(input)).toBe(false)
+      expect(yield* f.terminals).toEqual([])
+      expect((yield* f.state).masks.size).toBe(0)
+    }))
+  })
+
+  test("withdrawn automatic flag after actual producer dispatch refuses terminal; manual still works", () => {
+    const previous = process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
+    const f = fixture()
+    return run(f, Effect.gen(function* () {
       yield* Effect.addFinalizer(() => Effect.sync(() => {
         if (previous === undefined) delete process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
         else process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = previous
       }))
       delete process.env.ORCHESTRA_DISABLE_AUTOCOMPACT
-      const gate = yield* Deferred.make<void>()
-      const f = yield* fixture(() => SUMMARY, Deferred.await(gate))
-      yield* f.afterStep(9_000)
-      const done = f.pending()
+      yield* f.initialize; yield* f.seed()
+      const gate = yield* Deferred.make<void>(); f.pause(Deferred.await(gate))
+      yield* f.runTurn(ordinary("trigger", 40_001)); yield* f.entered().pipe(Effect.timeout("5 seconds"))
       process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = "1"
-      yield* Deferred.succeed(gate, undefined)
-      expect(yield* done).toBe(false)
-      expect(f.session.failures).toBe(0)
-      expect((yield* f.history).map((message) => message.type)).toEqual(["user", "user"])
-    })))
+      yield* Deferred.succeed(gate, undefined); yield* f.join
+      expect(tags(yield* f.terminals)).toEqual([startedType, failedType])
+      expect((yield* f.state).failures).toBe(0)
+      expect(yield* f.compact).toBe(true)
+      expect(f.producers).toHaveLength(2)
+    }))
+  })
 
-  test("runs once per Session at a time", () =>
-    it(
-      Effect.gen(function* () {
-        const gate = yield* Deferred.make<void>()
-        const f = yield* fixture(() => SUMMARY, Deferred.await(gate))
-        yield* f.afterStep(9_000)
-        const done = f.pending()
-        yield* f.afterStep(9_000)
-        yield* Deferred.succeed(gate, undefined)
-        expect(yield* done).toBe(true)
-        expect(f.client.requests).toHaveLength(1)
-      }),
-    ))
+  test("actual uncovered source mutation between a complete rejection and correction refuses before a second request", () => {
+    const f = fixture({ auto: false })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize
+      const source = yield* f.seed(false)
+      const { db } = yield* Database.Service
+      f.pause(db.run("update session_message set data=json_set(data,'$.content[0].text','MUTATED_BETWEEN_RESPONSES') where id='" +
+        source.original.id + "'").pipe(Effect.orDie, Effect.asVoid))
+      f.respond(() => reply("{"))
+      expect(yield* f.compact).toBe(false)
+      expect(f.producers).toHaveLength(1)
+      expect(tags(yield* f.terminals)).toEqual([startedType, failedType])
+      expect((yield* f.anchor).anchor.kind).toBe("none")
+    }))
+  })
 
-  test("drops a summary whose Session changed while it ran", () =>
-    it(
-      Effect.gen(function* () {
-        const gate = yield* Deferred.make<void>()
-        const f = yield* fixture(() => SUMMARY, Deferred.await(gate))
-        yield* f.afterStep(9_000)
-        const done = f.pending()
-        expect(f.session.running).toBeDefined()
-        yield* f.prompt("msg_three", "THREE")
-        yield* Deferred.succeed(gate, undefined)
-        expect(yield* done).toBe(false)
-        expect(f.client.requests).toHaveLength(1)
-        expect((yield* f.history).map((message) => message.type)).toEqual(["user", "user", "user"])
-        expect(f.session.failures).toBe(0)
-      }),
-    ))
+  test("a fake completed projected assistant and a known undersized producer capacity cannot dispatch", () => {
+    const fake = fixture({ auto: false })
+    const tiny = fixture({ auto: false, selected: model(2_000, 1_000) })
+    return (async () => {
+      await run(fake, Effect.gen(function* () {
+        yield* fake.initialize; const original = yield* fake.seed(false)
+        const { db } = yield* Database.Service
+        // Preserve the visible projected completion, remove its actual
+        // native terminal custody event only. Never trust projected shape.
+        yield* db.run("delete from event where aggregate_id='" + sessionID +
+          "' and type='session.next.step.ended.2' and json_extract(data,'$.assistantMessageID')='" + original.original.id + "'")
+        expect(yield* fake.compact).toBe(false)
+        expect(fake.producers).toHaveLength(0)
+        expect(yield* fake.terminals).toEqual([])
+      }))
+      await run(tiny, Effect.gen(function* () {
+        yield* tiny.initialize; yield* tiny.seed(false)
+        expect(yield* tiny.compact).toBe(false)
+        expect(tiny.producers).toHaveLength(0)
+        expect(yield* tiny.terminals).toEqual([])
+      }))
+    })()
+  })
 
-  test("stops after three consecutive failures", () =>
-    it(
-      Effect.gen(function* () {
-        const f = yield* fixture(() => undefined)
-        for (const attempt of [1, 2, 3]) {
-          yield* f.afterStep(9_000)
-          expect(yield* f.pending()).toBe(false)
-          expect(f.session.failures).toBe(attempt)
-        }
-        yield* f.afterStep(9_000)
-        expect(f.session.running).toBeUndefined()
-        expect(f.client.requests).toHaveLength(3)
-      }),
-    ))
-})
+  test("actual database restart reuses the validated checkpoint and disabled location refuses typed-as-plain", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "rivet-native-maintenance-"))
+    const filename = path.join(root, "session.sqlite")
+    try {
+      const first = fixture({ auto: false, filename })
+      const stored = await run(first, Effect.gen(function* () {
+        yield* first.initialize; yield* first.seed(false)
+        expect(yield* first.compact).toBe(true)
+        return yield* protect(first)
+      }))
+      const reopened = fixture({ auto: false, filename })
+      await run(reopened, Effect.gen(function* () {
+        yield* reopened.initialize
+        yield* reopened.runTurn(ordinary("actual reopened native request"))
+        expect(reopened.producers).toHaveLength(0)
+        expect(reopened.normal).toHaveLength(1)
+        expect(reopened.normal[0].system.some((part) => part.metadata?.checkpointID === stored.eventID)).toBe(true)
+        expect(JSON.stringify(reopened.normal[0].messages)).not.toContain(covered)
+        expect((yield* checkpoint(reopened)).eventID).toBe(stored.eventID)
+      }))
+      const disabled = fixture({ enabled: false, auto: false, filename })
+      await run(disabled, Effect.gen(function* () {
+        yield* disabled.initialize
+        expect(yield* disabled.compact).toBe(false)
+        yield* disabled.runTurn(ordinary("disabled raw fallback"))
+        expect(disabled.producers).toHaveLength(0)
+        expect(disabled.normal[0].system.some((part) => part.metadata?.contextMemory === true)).toBe(false)
+        expect(JSON.stringify(disabled.normal[0].messages)).toContain(covered)
+        expect(tags(yield* disabled.terminals)).toEqual([startedType, endedType])
+      }))
+    } finally { await rm(root, { recursive: true, force: true }) }
+  })
 
-describe("ContinuityStrategy compaction", () => {
-  test("a requested compaction summarizes before the next turn", () =>
-    it(
-      Effect.gen(function* () {
-        const f = yield* fixture(() => SUMMARY)
-        f.session.requested = true
-        expect(yield* f.compaction.compactIfNeeded(yield* f.input())).toBe(true)
-        expect(f.session.requested).toBe(false)
-        expect(yield* f.history).toMatchObject([{ type: "compaction", reason: "manual", summary: SUMMARY }])
-      }),
-    ))
+  test("genuine disabled location retains the old plain compaction path", () => {
+    const f = fixture({ enabled: false, auto: false, keep: 8_000 })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize; yield* f.seed(false)
+      expect(yield* f.compact).toBe(true)
+      expect(f.producers).toHaveLength(0)
+      expect(f.normal).toHaveLength(1)
+      expect(tags(yield* f.terminals)).toEqual([startedType, "session.next.compaction.ended.1"])
+      expect((yield* f.anchor).anchor.kind).toBe("legacy")
+    }))
+  })
 
-  test("a failed summary after an overflow falls back to masking", () =>
-    it(
-      Effect.gen(function* () {
-        const f = yield* fixture(() => undefined)
-        const messages = [1, 2, 3].flatMap((index) => step(index, "bash", `OUT${index} ${"x".repeat(800)}`))
-        expect(yield* f.compaction.compactAfterOverflow(yield* f.input(messages))).toBe(true)
-        expect([...f.session.masks.keys()]).toEqual(["call_1", "call_2"])
-        expect((yield* f.history).map((message) => message.type)).toEqual(["user", "user"])
-      }),
-    ))
+
+  for (const disabled of ["configuration", "host flag"] as const) {
+    test("preventive " + disabled + " stops auto, but actual provider overflow recovery is still explicit", () => {
+      const f = fixture({ auto: disabled !== "configuration" })
+      return run(f, Effect.gen(function* () {
+        yield* f.initialize; yield* f.seed()
+        if (disabled === "host flag") process.env.ORCHESTRA_DISABLE_AUTOCOMPACT = "1"
+        yield* f.runTurn(ordinary("no preventive pass", 40_001))
+        expect(f.producers).toHaveLength(0)
+        yield* f.runTurn([LLMEvent.providerError({ message: "context overflow", classification: "context-overflow" })], ordinary("recovered"))
+        expect(f.producers).toHaveLength(1)
+        expect(tags(yield* f.terminals)).toEqual([startedType, endedType])
+        expect(f.normal.at(-1)?.system.some((part) => part.metadata?.contextMemory === true)).toBe(true)
+      }))
+    })
+  }
+
 })

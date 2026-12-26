@@ -1,4 +1,6 @@
 import { sqliteTable, text, integer, index, primaryKey, real, uniqueIndex } from "drizzle-orm/sqlite-core"
+import { sql } from "drizzle-orm"
+import { workingMemoryMalformedSequenceIndex, workingMemoryMalformedSequencePredicate } from "./working-memory-fence"
 import * as DatabasePath from "../database/path"
 import { ProjectTable } from "../project/sql"
 import type { SessionMessage } from "./message"
@@ -58,6 +60,13 @@ export const SessionTable = sqliteTable(
     // Keep JSON text raw so invalid JSON (including JSON null) cannot masquerade as SQL NULL.
     subagent_models: text(),
     ...Timestamps,
+    // Local working-memory custody only; never copied or serialized as replay authority.
+    wm_event_id: text(),
+    wm_message_id: text(),
+    wm_cut_seq: integer(),
+    wm_owner_message_id: text(),
+    wm_owner_seq: integer(),
+    wm_revision: integer().notNull().default(0),
     time_compacting: integer(),
     time_archived: integer(),
   },
@@ -145,6 +154,7 @@ export const SessionMessageTable = sqliteTable(
   },
   (table) => [
     uniqueIndex("session_message_session_seq_idx").on(table.session_id, table.seq),
+    index(workingMemoryMalformedSequenceIndex).on(table.session_id).where(sql.raw(workingMemoryMalformedSequencePredicate())),
     index("session_message_session_type_seq_idx").on(table.session_id, table.type, table.seq),
     index("session_message_session_time_created_id_idx").on(table.session_id, table.time_created, table.id),
     index("session_message_time_created_idx").on(table.time_created),

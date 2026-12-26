@@ -6,17 +6,19 @@ import { ContextBudget } from "../context-budget"
 import { SessionHistory } from "../history"
 import type { SessionMessage } from "../message"
 import type { SessionSchema } from "../schema"
+import { WorkingMemoryView } from "../working-memory-view"
 
 export const contextPlanForTurn = Effect.fnUntraced(function* (
   db: Database.Interface["db"], sessionID: SessionSchema.ID, history: readonly SessionMessage.Message[],
-  cutoff: number | undefined, turns: number, model: Model | undefined,
+  cutoff: number | undefined, turns: number, model: Model | undefined, typedOwner?: WorkingMemoryView.Owner,
 ) {
   // A configured output allowance informs the input target; never write it back to generation options.
   const defaults = model?.defaults
   const route = model?.route.defaults
   // A checkpoint can remove the current user's message without ending that input's accounting.
-  const persisted = cutoff !== undefined && !history.some((message) => message.type === "user")
-    ? yield* SessionHistory.currentInputBudget(db, sessionID, cutoff) : undefined
+  const persisted = cutoff !== undefined && (typedOwner || !history.some((message) => message.type === "user"))
+    ? yield* SessionHistory.currentInputBudget(db, sessionID, cutoff, typedOwner) : undefined
+  if (typedOwner && !persisted) return yield* Effect.die(new WorkingMemoryView.Refused("current input accounting unavailable"))
   return ContextBudget.plan(history, turns, model && {
     context: defaults?.limits?.context ?? route?.limits?.context,
     input: defaults?.limits?.input ?? route?.limits?.input,

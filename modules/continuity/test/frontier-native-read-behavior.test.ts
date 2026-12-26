@@ -25,6 +25,7 @@ import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ContinuityArchive } from "../src/v2/archive"
 import { ContinuityStrategy } from "../src/v2/strategy"
 import { ContinuityTools } from "../src/v2/tools"
+import { WORKING_MEMORY_PRODUCER_PROMPT } from "../src/v2/working-memory/producer-prompt"
 import { estimate } from "../src/masking-rules"
 import { Harness } from "@orchestra/core/test/session-runner-harness"
 import { tmpdir } from "@orchestra/core/test/fixture/tmpdir"
@@ -411,8 +412,11 @@ function behavior(input: { readonly directory: string; readonly sessionID: Sessi
       expect(yield* permissions.evaluate({ sessionID: input.sessionID, agent: AgentV2.defaultID, action: "read", resources: ["revoked-only.txt"] })).toBe("deny")
     }
     const retained = yield* ContinuityArchive.list(input.sessionID)
+    const storedEvents = input.full && input.continuity ? yield* sessions.history({ sessionID: input.sessionID, limit: 1_024 }) : undefined
+    if (storedEvents) expect(storedEvents.hasMore).toBe(false)
+    const compactionEvents = storedEvents?.events.filter((event) => event.type.startsWith("session.next.compaction.")) ?? []
     const membership = acquired.filter((item) => compaction.maskedResult?.(input.sessionID, item.callID) === true).length
-    return { rows, requests, physicalBodies, spans, acquired, targets, observed, journal, messages, retained, membership, verdict, denied, policyWitness }
+    return { rows, requests, physicalBodies, spans, acquired, targets, observed, journal, messages, retained, membership, verdict, denied, policyWitness, compactionEvents }
   // The coordinator owns a FiberSet runtime captured *during* layer build.
   // Install the real tracer around both construction and execution, not just
   // the caller awaiting a background coordinator-owned fiber.
@@ -436,6 +440,9 @@ test("actual native read → Continuity threshold mask → real paginated recall
   const id = newSession()
   const outcome = yield* behavior({ directory: repo.path, sessionID: id, mode: "shadow", continuity: true, full: true })
   expect(outcome.verdict).toBe("verified archived pages")
+  // Full-envelope archive pressure is not a typed or legacy memory pass.
+  expect(outcome.compactionEvents).toEqual([])
+  expect(outcome.requests.every((request) => request.system.every((part) => !part.text.startsWith(WORKING_MEMORY_PRODUCER_PROMPT)))).toBe(true)
   expect(outcome.acquired.length).toBeGreaterThanOrEqual(6)
   expect(outcome.acquired.length).toBeLessThanOrEqual(sources.length)
   expect(outcome.acquired.map((item) => item.file)).toEqual(sources.slice(0, outcome.acquired.length).map((item) => item.name))

@@ -84,7 +84,7 @@ const setup = (
     const capture = Logger.make((options) => {
       logged.push(`${options.logLevel} ${JSON.stringify(options.message)}`)
     })
-    const compaction = SessionCompaction.make({ events, llm: { stream: () => summary }, subagentModels, config })
+    const compaction = SessionCompaction.make({ db: database.db, events, llm: { stream: () => summary }, subagentModels, config })
     const attempt = { sessionID, entries, model, request, ...input }
     const compact = (reason === "manual" ? compaction.compact(attempt) : compaction.compactIfNeeded(attempt)).pipe(
       Effect.provide(Logger.layer([capture])),

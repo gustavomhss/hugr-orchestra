@@ -566,6 +566,10 @@ export function update(adapter: Adapter, event: SessionEvent.Event) {
             reason: event.data.reason,
             summary: event.data.text,
             recent: event.data.recent,
+            // Only an explicitly versioned event can carry the stored wrapper. Shape is not authority.
+            ...(event.durable?.version === 2 && event.data.workingMemory !== undefined
+              ? { workingMemory: event.data.workingMemory }
+              : {}),
             time: { created: event.data.timestamp },
           }),
         )
