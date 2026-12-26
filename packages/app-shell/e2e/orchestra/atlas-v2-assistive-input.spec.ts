@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test"
+import { readFileSync } from "node:fs"
+import { Schema } from "effect"
+import { AtlasSnapshot } from "@orchestra/schema/atlas-screen"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
-import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { SYNTHETIC, syntheticNodes, syntheticSnapshot } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { blankGestureArea, cameraState, captureAssistive, observeObjectFocusReturn, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
 
@@ -9,6 +12,58 @@ test.beforeEach(async ({}, info) => {
   if (!process.env.CI) throw new Error("Run Atlas assistive qualification through GitHub Actions Linux, not locally")
   expect(process.platform).toBe("linux")
   expect(info.config.metadata.bundle).toBe("production")
+})
+
+test("Atlas board pages consumers without losing an outgoing selection @production-channel", async ({ page }, info) => {
+  // Use only the prototype's frozen import data. Area assignments are synthetic, not native ownership evidence.
+  const html = readFileSync("../../docs/specs/atlas-board/index.html", "utf8")
+  const raw = html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)?.[1]
+  if (!raw) throw new Error("Missing Atlas board reference data")
+  const files = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Record(Schema.String,
+    Schema.Tuple([Schema.Number, Schema.Number, Schema.Array(Schema.String)]))))(raw)
+  const names = ["Navegação", "Mapa de código", "Fatos e revisão", "Memória", "Biblioteca", "Impacto e consultas", "Responsabilidades"]
+  const path = (file: string) => `${SYNTHETIC.scope}/${file}`
+  const directories = new Set(syntheticNodes.filter(n => n.kind !== "file" && SYNTHETIC.scope.startsWith(n.id)).map(n => n.id))
+  directories.add(".")
+  for (const file of Object.keys(files)) {
+    const segments = file.split("/")
+    for (let i = 1; i < segments.length; i++) directories.add(path(segments.slice(0, i).join("/")))
+  }
+  const nodes = [...directories, ...Object.keys(files).map(path)].map(id => {
+    const item = files[id.slice(SYNTHETIC.scope.length + 1)]
+    return { id, path: id, label: id.split("/").at(-1), kind: item ? "file" : id === "." ? "repo" : "directory",
+      parentId: id === "." ? null : id.split("/").slice(0, -1).join("/") || ".", tracked: true, indexed: !!item,
+      dependencyId: item ? id : null, territoryIndex: item?.[0] ?? null }
+  })
+  const edges = Object.entries(files).flatMap(([file, item]) => item[2].map(to => ({
+    from: path(file), to: path(to), relation: "depends-on", source: "code-index",
+  })))
+  const variant = { width: 1440, height: 960, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  fixture.setSnapshot(Schema.decodeUnknownSync(AtlasSnapshot)({ ...syntheticSnapshot,
+    territories: names.map(name => ({ name, owner: "atlas-ui-reviewer", globs: [SYNTHETIC.scope + "/**"], tier: "T1" })),
+    catalog: { ...syntheticSnapshot.catalog, nodes, edges },
+  }))
+  const h = createCaptureHarness(page, info, fixture, variant)
+  await h.go("overview")
+  const board = h.surface("project-board")
+  await expect(board.getByText(/115 arquivos/)).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-areas")
+  await board.getByRole("button", { name: /^Fatos e revisão/ }).click()
+  const target = board.getByRole("button", { name: /^Navegação.*84$/ })
+  await expect(target).toBeEnabled()
+  await captureAssistive(page, info, "synthetic-board-folders")
+  await target.click()
+  const direction = board.getByText("Fatos e revisão depende de Navegação.", { exact: true })
+  await expect(direction).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-dense")
+  await board.getByRole("button", {name:"Próxima página"}).click()
+  await expect(board.getByText("5–6 / 6")).toBeVisible()
+  await expect(target).toHaveAttribute("aria-pressed", "true")
+  await expect(direction).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-page")
+  h.healthy([])
 })
 
 test("Atlas board returns from Explore to the selected incoming connection @production-channel", async ({ page }, info) => {
@@ -22,6 +77,8 @@ test("Atlas board returns from Explore to the selected incoming connection @prod
   await expect(search).toBeEditable()
   await captureAssistive(page, info, "synthetic-board-project")
   await search.fill("atlas-route.ts")
+  await expect(board.getByRole("button").filter({ hasText: SYNTHETIC.anchor })).toBeEnabled()
+  await captureAssistive(page, info, "synthetic-board-search")
   await board.getByRole("button").filter({ hasText: SYNTHETIC.anchor }).click()
   const consumer = board.getByRole("button", { name: /^atlas\.tsx\b/ })
   await expect(consumer).toHaveAttribute("aria-pressed", "false")
@@ -34,6 +91,7 @@ test("Atlas board returns from Explore to the selected incoming connection @prod
   await expect(source.getByTitle(SYNTHETIC.component)).toHaveText("atlas.tsx")
   await source.click()
   await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.component)
+  await captureAssistive(page, info, "synthetic-board-explore")
   await page.goBack()
   await expect(connection).toBeVisible()
   await expect(consumer).toHaveAttribute("aria-pressed", "true")
