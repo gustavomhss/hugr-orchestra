@@ -68,6 +68,46 @@ describe("working memory domain", () => {
     ]) expect(apply(nextHost(), [invalid], prior, "a2").ok).toBe(false)
     expect(JSON.stringify(prior)).toBe(before)
   })
+
+  for (const scenario of [
+    { by: "user", id: "m3", stale: "u1", oldQuote: "Keep the isolated branch.", withdrawal: "Withdraw the isolated branch choice.",
+      replacement: "Use the named review branch.", decision: "Use the named review branch", protectedIDs: ["m1", "m2", "m6", "m9", "m10"] },
+    { by: "agreed", id: "m9", stale: "u2", oldQuote: "Agreed: sort notes by title.", withdrawal: "Withdraw the earlier ordering agreement.",
+      replacement: "Sort notes by date.", decision: "Sort notes by date", protectedIDs: ["m1", "m2", "m3", "m6", "m10"] },
+  ]) test(`guarded ${scenario.by} decision retirement requires fresh owner evidence and allocates a replacement ID`, () => {
+    const proposal = witness({ alias: "a2", kind: "assistant", messageID: "assistant-2", seq: 12, status: "closed", text: "I propose sorting notes by title." })
+    const agreement = human(2, 13, "Agreed: sort notes by title.")
+    const rows = [...baseRows, proposal, agreement, assistant(3, 24)]
+    const prior = ok(apply(host(rows, "user-2"), [...initialOps,
+      add("decisions", { decision: "Sort notes by title", why: "Owner accepted it", by: "agreed", quote: "Agreed: sort notes by title." }, ["a2", "u2"]),
+    ], undefined, "a3"))
+    const before = JSON.stringify(prior)
+    expect(prior.items.find((item) => item.id === scenario.id)?.fields.by).toBe(scenario.by)
+    expect(prior.protectedIDs).toEqual(["m1", "m2", "m3", "m6", "m9"])
+    const h = host([...rows, human(3, 31, `${scenario.withdrawal} ${scenario.replacement}`), assistant(4, 42)], "user-3")
+    const retire = { op: "retire", id: scenario.id, reason: "Owner changed the choice", src: ["u3"], quote: scenario.withdrawal }
+    const newDecision = add("decisions", { decision: scenario.decision, why: "Owner selected it", by: "user", quote: scenario.replacement }, ["u3"])
+    const actual = ok(apply(h, [retire, newDecision], prior, "a4"))
+    expect(actual.items.some((item) => item.id === scenario.id)).toBe(false)
+    expect(actual.items.slice(0, -1)).toEqual(prior.items.filter((item) => item.id !== scenario.id))
+    expect(actual.items.at(-1)).toMatchObject({ id: "m10", section: "decisions",
+      fields: { decision: scenario.decision, why: "Owner selected it", by: "user", quote: scenario.replacement } })
+    expect(actual.protectedIDs).toEqual(scenario.protectedIDs)
+    expect(actual.retired).toHaveLength(1)
+    expect(actual.retired[0]).toMatchObject({ id: scenario.id, guarded: true, afterSeq: prior.boundary.seq,
+      quote: { source: { alias: "u3", seq: 31 }, field: "text", start: 0, end: scenario.withdrawal.length } })
+    expect(actual.retired[0].src).toEqual([actual.retired[0].quote!.source])
+    expect(validateWorkingMemory(actual, h).ok).toBe(true)
+    expect(renderWorkingMemory(actual)).not.toContain(`${scenario.id} ·`)
+    for (const invalid of [
+      { ...retire, src: [scenario.stale], quote: scenario.oldQuote },
+      { ...retire, src: [scenario.stale, "u3"], quote: scenario.oldQuote },
+      { ...retire, src: ["a4"], quote: "Inspection complete." },
+      { op: "update", id: scenario.id, fields: { decision: "Use a different choice", by: "agent" }, src: ["u3"] },
+    ]) expect(apply(h, [invalid], prior, "a4")).toEqual({ ok: false, reason: "protected-item" })
+    expect(JSON.stringify(prior)).toBe(before)
+  })
+
   test("host critical exact values require new evidence, extra prior critical IDs persist without re-designation", () => {
     const prior = baseline(), h = { ...nextHost(), protectedIDs: ["m4"] }
     const changed = ok(apply(h, [{ op: "update", id: "m6", fields: { use: "Verify after build" }, src: ["t2"] }], prior, "a2"))
