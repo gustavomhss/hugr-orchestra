@@ -92,6 +92,7 @@ const layer = Layer.effectDiscard(
         description: [
           "Read files, selections, or one directory.",
           "",
+          "- Path-only reads of substantial, well-structured source may return a symbol outline instead of bodies. Use offset:1 to force literal lines; explicit pagination never auto-collapses.",
           "- Use path with optional offset/limit. Offset is a 1-based text line/directory entry; limit caps rendered lines/entries, never pages/cells.",
           "- Select one {symbol:\"name\"}, {heading:\"Title\"}, {pointer:\"/key/0\"}, or {outline:true}. Headings match exactly; JSON Pointer escapes ~0/~1, empty selects root.",
           "- Formats: {rows:{from:1,to:100}} excludes the CSV header; {cells:{sheet:\"Sheet1\",range:\"A1:C10\"}}; {pages:{from:1,to:2}}; {log:{tail:100}}; {git:{revision:\"commit\",path:\"file\"}} with repository-root path. XLSX/PDF start with useful content; outline discovers ranges. Formulas/cache stay separate; PDF extraction does not imply OCR.",
@@ -417,6 +418,36 @@ const layer = Layer.effectDiscard(
             }
             if (type === "file" && observed)
               yield* reads.stage({ ...owner, path: target.canonical, digest: observed.digest })
+            // Progressive disclosure is a payload choice, not a second tool or a hidden UI.
+            // Explicit offsets/limits and continuation refs always retain the literal read contract.
+            if (type === "file" && !operation && input.select === undefined &&
+              input.offset === undefined && input.limit === undefined &&
+              acquisition?.representation === "utf8" && "encoding" in content && content.encoding === "utf8" &&
+              /\.(?:ts|tsx|js|jsx|mjs|cjs|py|rs|go)$/i.test(target.resource) &&
+              acquisition.content.split(/\r\n|\r|\n/).length >= 180) {
+              const indexed = yield* symbols.inspect(target.canonical, acquisition.content)
+              if (indexed.complete && indexed.candidates.filter((candidate) => candidate.depth <= 1 &&
+                ["function", "method", "class", "constructor"].includes(candidate.symbolKind ?? "")).length >= 3) {
+                const selected = yield* ReadStructure.render({
+                  path: target.resource, acquisition, select: { outline: true }, maximum,
+                  owner, references, symbols, indexed,
+                })
+                const presentation: Presentation = {
+                  body: selected.body,
+                  notice: selected.notice + " Automatic outline for a structured source file; " +
+                    "read with offset:1 for the literal full file, or use a supplied symbol ref to expand.",
+                  ...(selected.next ? { next: { ref: selected.next } } : {}),
+                }
+                const projected = project(presentation)
+                yield* ReadEvidence.stage(owner, {
+                  acquisition: selected.acquisition, projectedText: projected.text,
+                  bodyStart: projected.bodyStart, encoded: selected.encoded,
+                  view: { start: 0, end: selected.acquisition.content.length },
+                  maximum, nextOperation: selected.nextOperation, next: selected.next,
+                })
+                return presentation
+              }
+            }
             if ("encoding" in content && content.encoding === "base64") {
               if (!SUPPORTED_IMAGE_MIMES.has(content.mime))
                 return yield* new ReadToolFileSystem.BinaryFileError({ resource: target.resource })

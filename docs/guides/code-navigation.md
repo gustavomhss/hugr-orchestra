@@ -1,6 +1,6 @@
 # Code navigation
 
-Use `read` to inspect a file or declaration. Its `select: { outline: true }` view discovers symbols, and `select: { symbol: "Service.run" }` opens a known declaration. Copy a returned read reference to open an ambiguous candidate or continue a bounded result.
+Use `read` to inspect a file or declaration. A path-only read of a substantial, well-structured source file may automatically return a symbol outline without bodies. Use `read({path,offset:1})` to force literal source lines; explicit offsets, limits and supplied refs never switch to auto-outline. Its `select: { outline: true }` view discovers symbols, and `select: { symbol: "Service.run" }` opens a known declaration. Copy a returned read reference to open an ambiguous candidate or continue a bounded result.
 
 Use the native `lsp` tool to follow a symbol in the current working tree:
 
@@ -22,7 +22,7 @@ The optional `limit` defaults to 50 and accepts up to 200. Results contain autho
 
 ## Behavior and limits
 
-An explicit `lsp` call may start the configured language server through Orchestra's existing process lifecycle. Project trust, process confinement and Omni rules remain in force. Ordinary `read` calls do not start a language server.
+An explicit `lsp` call may start the configured language server through Orchestra's existing process lifecycle. Project trust, process confinement and Omni rules remain in force. Small, explicitly paged and ordinary literal `read` calls do not require a language server. Automatic structural detection prefers the local parser; a partial parse may consult the existing configured LSP fallback.
 
 Before acquisition or startup, the call follows native source-path policy and requires both `lsp` and `read` permission for the source, plus `external_directory` approval for an external source. The UTF-8 acquisition is bounded to 4 MiB and uses the existing credential-output inspector. The client synchronizes that captured text under its existing document lock before requesting navigation. The response identifies the capture's SHA-256 revision.
 
