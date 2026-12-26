@@ -72,7 +72,7 @@ export const discover = Effect.fn("ReadFormatGit.discover")(function* (
     const directories = yield* Effect.forEach(new Set([repository, placement.gitDir, placement.commonDir, placement.objectDir]),
       (directory) => Effect.gen(function* () {
         const identity = yield* directoryIdentity(fs, directory)
-        if (root && directory === repository && !LocationMutation.sameIdentity(root, identity))
+        if (root && directory === repository && !LocationMutation.sameIdentity(root.physicalIdentity, identity))
           return yield* placementError()
         return { path: directory, identity }
       }))
@@ -234,8 +234,10 @@ const resolveRevision = Effect.fnUntraced(function* (query: ReturnType<typeof co
 const directoryIdentity = Effect.fnUntraced(function* (fs: FSUtil.Interface, directory: string) {
   if (!samePath(directory, yield* physicalPath(fs, directory))) return yield* placementError()
   const info = yield* fs.stat(directory)
-  if (info.type !== "Directory" || !samePath(directory, yield* physicalPath(fs, directory))) return yield* placementError()
-  return info
+  const identity = yield* fs.physicalIdentity(directory)
+  if (!LocationMutation.sameIdentity(identity, identity) || info.type !== "Directory" || info.type !== identity.type ||
+    !samePath(directory, yield* physicalPath(fs, directory))) return yield* placementError()
+  return identity
 })
 
 const verifyDirectories = Effect.fnUntraced(function* (fs: FSUtil.Interface, placement: Placement) {
@@ -314,7 +316,7 @@ const marker = (file: string) => Effect.tryPromise({
 })
 
 function sameMarker(left: BigIntStats, right: BigIntStats) {
-  return right.isFile() && left.dev === right.dev && left.ino === right.ino &&
+  return right.isFile() && FSUtil.samePhysicalIdentity(FSUtil.physicalIdentityOf(left), FSUtil.physicalIdentityOf(right)) &&
     left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs
 }
 

@@ -81,17 +81,101 @@ describe("LocationMutation", () => {
           resource: "src/new.txt",
           identity: null,
         })
+        const current = yield* (yield* LocationMutation.Service).resolve({ path: path.join("src", "new.txt") })
+        expect(LocationMutation.sameTarget(target, current)).toBe(true)
+        expect(LocationMutation.sameTarget({ ...target, identity: undefined }, { ...current, identity: undefined })).toBe(false)
+        expect(LocationMutation.sameTarget(target, { ...current, identity: undefined })).toBe(false)
       }).pipe(provide(directory)),
     ),
   )
 
-  test("verifies identity using birthtime when the filesystem omits the inode", () => {
-    const source = { type: "File" as const, dev: 1, ino: Option.none<number>(), birthtime: Option.some(new Date(1_000)) }
-    expect(LocationMutation.sameIdentity(source, { ...source, birthtime: Option.some(new Date(1_000)) })).toBe(true)
-    expect(LocationMutation.sameIdentity(source, { ...source, birthtime: Option.some(new Date(2_000)) })).toBe(false)
-    const noIdentity = { ...source, birthtime: Option.none<Date>() }
+  test("requires lossless known physical identity, never rounded or timestamp-only identity", () => {
+    // Captured NTFS directory replacement pair also pinned by the sandbox parent custody regression.
+    const source = { type: "Directory" as const, dev: 1422631540n, ino: 37154696926115890n, birthtimeNs: 1794487583363679600n }
+    const replacement = { ...source, ino: 37154696926115891n }
+    expect(Number(source.ino)).toBe(Number(replacement.ino))
+    expect(LocationMutation.sameIdentity(source, replacement)).toBe(false)
+    expect(LocationMutation.sameIdentity(source, { ...source })).toBe(true)
+    const later = { ...source, birthtimeNs: source.birthtimeNs + 1n }
+    expect(Number(source.birthtimeNs)).toBe(Number(later.birthtimeNs))
+    expect(LocationMutation.sameIdentity(source, later)).toBe(false)
+    // A file can retain its nonzero native ID while Windows rename tunneling
+    // changes creation time. Equal IDs do not waive the exact birth witness.
+    const beforeRename = { type: "File" as const, dev: 1888613853n, ino: 1688849861676848n, birthtimeNs: 1798251535414004800n }
+    const afterRename = { ...beforeRename, birthtimeNs: 1798251535413247500n }
+    expect(afterRename.ino).toBe(beforeRename.ino)
+    expect(LocationMutation.sameIdentity(beforeRename, afterRename)).toBe(false)
+    expect(LocationMutation.sameIdentity(source, { ...source, type: "File" })).toBe(false)
+    expect(LocationMutation.sameIdentity(source, { ...source, dev: source.dev + 1n })).toBe(false)
+    const { ino: _ino, ...missingInode } = source
+    const { birthtimeNs: _time, ...missingBirthtime } = source
+    const { dev: _dev, ...missingDevice } = source
+    const zeroInode = { ...source, ino: 0n }
+    for (const invalid of [missingInode, missingBirthtime, missingDevice, zeroInode,
+      { ...source, dev: Number(source.dev) }, { ...source, ino: Number(source.ino) },
+      { ...source, birthtimeNs: Number(source.birthtimeNs) }, { ...source, type: "not-a-kind" }, { ...source, type: "Unknown" }, null, undefined]) {
+      expect(LocationMutation.sameIdentity(invalid, invalid)).toBe(false)
+      expect(LocationMutation.sameIdentity(source, invalid)).toBe(false)
+      expect(LocationMutation.sameIdentity(invalid, source)).toBe(false)
+    }
+    const legacy = { type: "File" as const, dev: 1, ino: Option.none<number>(), birthtime: Option.some(new Date(1_000)) }
+    expect(LocationMutation.sameIdentity(legacy, { ...legacy, birthtime: Option.some(new Date(1_000)) })).toBe(false)
+    expect(LocationMutation.sameIdentity(legacy, { ...legacy, birthtime: Option.some(new Date(2_000)) })).toBe(false)
+    const knownNumeric = { ...legacy, ino: Option.some(Number(source.ino)) }
+    expect(LocationMutation.sameIdentity(knownNumeric, knownNumeric)).toBe(false)
+    const noIdentity = { ...legacy, birthtime: Option.none<Date>() }
     expect(LocationMutation.sameIdentity(noIdentity, noIdentity)).toBe(false)
   })
+
+  it.live("binds an actual same-content path replacement to distinct native identities", () =>
+    withTmp((directory) =>
+      Effect.gen(function* () {
+        const file = path.join(directory, "approved.txt")
+        const replacement = path.join(directory, "replacement.txt")
+        const retained = path.join(directory, "previous.txt")
+        yield* Effect.promise(async () => {
+          await fs.writeFile(file, "same synthetic bytes", { flag: "wx" })
+          await fs.writeFile(replacement, "same synthetic bytes", { flag: "wx" })
+        })
+        const mutation = yield* LocationMutation.Service
+        const approved = yield* mutation.resolve({ path: "approved.txt" })
+        const next = yield* mutation.resolve({ path: "replacement.txt" })
+        const [rawApproved, rawNext] = yield* Effect.promise(() => Promise.all([
+          fs.stat(file, { bigint: true }), fs.stat(replacement, { bigint: true }),
+        ]))
+        expect(rawApproved.ino).not.toBe(0n)
+        expect(rawNext.ino).not.toBe(0n)
+        expect([rawApproved.dev, rawApproved.ino]).not.toEqual([rawNext.dev, rawNext.ino])
+        expect(approved.identity).toEqual({ type: "File", dev: rawApproved.dev, ino: rawApproved.ino, birthtimeNs: rawApproved.birthtimeNs })
+        expect(next.identity).toEqual({ type: "File", dev: rawNext.dev, ino: rawNext.ino, birthtimeNs: rawNext.birthtimeNs })
+        expect(LocationMutation.sameTarget(approved, yield* mutation.resolve({ path: "approved.txt" }))).toBe(true)
+        yield* Effect.promise(async () => {
+          await fs.rename(file, retained)
+          await fs.rename(replacement, file)
+        })
+        const current = yield* mutation.resolve({ path: "approved.txt" })
+        const previous = yield* mutation.resolve({ path: "previous.txt" })
+        expect(current.canonical).toBe(approved.canonical)
+        expect(current.resource).toBe(approved.resource)
+        const [rawCurrent, rawPrevious] = yield* Effect.promise(() => Promise.all([
+          fs.stat(file, { bigint: true }), fs.stat(retained, { bigint: true }),
+        ]))
+        // Rename continuity is established by the independently observed kind,
+        // device and inode. NTFS can transfer a filename's creation time.
+        expect(rawCurrent.isFile()).toBe(true)
+        expect(rawPrevious.isFile()).toBe(true)
+        expect([rawCurrent.dev, rawCurrent.ino]).toEqual([rawNext.dev, rawNext.ino])
+        expect([rawPrevious.dev, rawPrevious.ino]).toEqual([rawApproved.dev, rawApproved.ino])
+        // At each new observation the complete strong witness must still be exact.
+        expect(current.identity).toEqual({ type: "File", dev: rawCurrent.dev, ino: rawCurrent.ino, birthtimeNs: rawCurrent.birthtimeNs })
+        expect(previous.identity).toEqual({ type: "File", dev: rawPrevious.dev, ino: rawPrevious.ino, birthtimeNs: rawPrevious.birthtimeNs })
+        expect(LocationMutation.sameIdentity(approved.identity, previous.identity)).toBe(rawApproved.birthtimeNs === rawPrevious.birthtimeNs)
+        expect(LocationMutation.sameIdentity(next.identity, current.identity)).toBe(rawNext.birthtimeNs === rawCurrent.birthtimeNs)
+        expect(LocationMutation.sameTarget(approved, current)).toBe(false)
+        expect(LocationMutation.sameTarget(current, yield* mutation.resolve({ path: "approved.txt" }))).toBe(true)
+      }).pipe(provide(directory)),
+    ),
+  )
 
   it.live("rejects a relative lexical escape instead of promoting it to external authority", () =>
     withTmp((directory) =>

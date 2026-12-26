@@ -1,6 +1,8 @@
 import { describe, expect } from "bun:test"
 import path from "path"
 import { createHash } from "node:crypto"
+import { fstat, type BigIntStats } from "node:fs"
+import { stat } from "node:fs/promises"
 import { Effect, FileSystem, Option } from "effect"
 import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -26,7 +28,7 @@ describe("ReadToolFileSystem acquisition", () => {
       yield* files.writeFileString(approved, "approved fixture")
       yield* files.writeFileString(other, "different fixture")
       const canonical = yield* files.realPath(approved)
-      const scope = { resource: "approved.txt", identity: yield* files.stat(canonical) }
+      const scope = { resource: "approved.txt", identity: yield* fs.physicalIdentity(canonical) }
 
       const stable = yield* ReadToolFileSystem.read(fs, canonical, scope.resource, {}, undefined, undefined, undefined, scope)
       expect(stable.content).toBe("approved fixture")
@@ -50,6 +52,70 @@ describe("ReadToolFileSystem acquisition", () => {
       expect(reads).toBe(0)
     }),
   )
+
+  it.effect("matches actual path and opened descriptor witnesses to lossless native stat", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "stable-physical.txt")
+      yield* files.writeFileString(input, "stable fixture")
+      const canonical = yield* files.realPath(input)
+      const rawPath = yield* Effect.promise(() => stat(canonical, { bigint: true }))
+      expect(rawPath.ino).not.toBe(0n)
+      const identity = yield* fs.physicalIdentity(canonical)
+      expect(identity).toEqual({ type: "File", dev: rawPath.dev, ino: rawPath.ino, birthtimeNs: rawPath.birthtimeNs })
+      const acquired = yield* ReadToolFileSystem.openFile(fs, canonical, { resource: "stable-physical.txt", identity })
+      const rawDescriptor = yield* Effect.promise(() => new Promise<BigIntStats>((resolve, reject) => {
+        fstat(acquired.file.fd, { bigint: true }, (error, info) => error ? reject(error) : resolve(info))
+      }))
+      expect(typeof rawDescriptor.ino).toBe("bigint")
+      expect(rawDescriptor.ino).not.toBe(0n)
+      const descriptorIdentity = yield* fs.physicalIdentity(acquired.file.fd)
+      expect(descriptorIdentity).toEqual({ type: "File", dev: rawDescriptor.dev, ino: rawDescriptor.ino, birthtimeNs: rawDescriptor.birthtimeNs })
+      expect(descriptorIdentity).toEqual(identity)
+      expect(acquired.physicalIdentity).toEqual(identity)
+      const stable = yield* ReadToolFileSystem.read(fs, canonical, "stable-physical.txt", {}, undefined, undefined, undefined,
+        { resource: "stable-physical.txt", identity })
+      expect(stable.content).toBe("stable fixture")
+    }),
+  )
+
+  for (const at of ["path", "descriptor"] as const) {
+    it.effect("refuses an unknown " + at + " identity before reading any bytes", () =>
+      Effect.gen(function* () {
+        const { fs, files, directory } = yield* fixture
+        const input = path.join(directory, "unknown-identity.txt")
+        yield* files.writeFileString(input, "must not read")
+        const canonical = yield* files.realPath(input)
+        const scope = { resource: "unknown-identity.txt", identity: yield* fs.physicalIdentity(canonical) }
+        expect(scope.identity.ino).not.toBe(0n)
+        let opens = 0, reads = 0, unknowns = 0
+        const missing = FSUtil.Service.of({
+          ...fs,
+          physicalIdentity: (target) => fs.physicalIdentity(target).pipe(Effect.map((identity) => {
+            if ((typeof target === "number") !== (at === "descriptor")) return identity
+            unknowns++
+            return { ...identity, ino: 0n }
+          })),
+          open: (file, options) => fs.open(file, options).pipe(Effect.map((opened) => {
+            opens++
+            const readAlloc = opened.readAlloc.bind(opened)
+            return Object.assign(opened, {
+              readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.sync(() => { reads++ }).pipe(
+                Effect.andThen(readAlloc(size)),
+              ),
+            })
+          })),
+        })
+        const refused = yield* ReadToolFileSystem.read(missing, canonical, scope.resource, {}, undefined, undefined, undefined, scope)
+          .pipe(Effect.flip)
+        expect(refused).toBeInstanceOf(ReadEvidence.RevisionError)
+        expect(refused).toMatchObject({ reason: "source", resource: scope.resource })
+        expect(unknowns).toBeGreaterThan(0)
+        expect(opens).toBe(at === "path" ? 0 : 1)
+        expect(reads).toBe(0)
+      }),
+    )
+  }
 
   it.effect("checks the expected acquisition before offset, binary and encoding errors", () =>
     Effect.gen(function* () {

@@ -537,7 +537,7 @@
     {
       "id": "S1:s1.core.project",
       "path": "documents/s1/s1.core.project.md",
-      "git_blob": "f6f2f4e5ae4d9767c6e9ed806b8459185818a1c0",
+      "git_blob": "d19b8d01621e306703da0a97ca8856e9c3dcc6bf",
       "disposition": "updated_body"
     },
     {
@@ -609,7 +609,7 @@
     {
       "id": "S1:s1.subslice01.config-project-supplement",
       "path": "documents/s1/s1.subslice01.config-project-supplement.md",
-      "git_blob": "92a12f0ba147bc0f22266f16fcff0dd477ed6e51",
+      "git_blob": "4bb12bd504c39c2826921decaa073ae2c672bd19",
       "disposition": "updated_body"
     },
     {
@@ -627,7 +627,7 @@
     {
       "id": "S1:s1.subslice02.authority.l2",
       "path": "documents/s1/s1.subslice02.authority.l2.md",
-      "git_blob": "60bc97d1c5d8a4f948c970991d1233d8ccc41375",
+      "git_blob": "15099836c2ee5de5f6abac7957498be2f99ad6cb",
       "disposition": "updated_body"
     },
     {
@@ -645,7 +645,7 @@
     {
       "id": "S1:s1.subslice02.tools-security-completion",
       "path": "documents/s1/s1.subslice02.tools-security-completion.md",
-      "git_blob": "0ef58361d3a7c2b87404d221387ea4143eca9b59",
+      "git_blob": "73d7f8329cb56be03a5dd4b7286ca58e01c74746",
       "disposition": "updated_body"
     },
     {
