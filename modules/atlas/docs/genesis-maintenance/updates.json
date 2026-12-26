@@ -1373,9 +1373,10 @@
       "S2:s2.l4.entry"
     ],
     "sources": {
-      "docs/guides/atlas-screen.md": "100644:f798a96b0fb30727a1b5bdd201a47dc9da7c7054"
+      "docs/guides/atlas-screen.md": "100644:655dd7498f7c849793ff6d44861d56456958eab3",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts": "100644:4cdeb7679bd58302b969ae1159cb4f01c60f6eb7"
     },
-    "note": "The Atlas screen guide describes Overview as the entry point, the Explore perspectives, and the Library palette command when projection is unavailable. The navigation changes do not alter ownership, approval or execution authority."
+    "note": "At 3fe54aaa0f the Atlas guide and English and Brazilian Portuguese labels describe a searchable Overview project map. Dashed lines indicate group membership. Opening an area or folder distinguishes consumers from dependencies, with directed file pairs in the inspector. Partial coverage can omit dependencies. Explore and the Library palette command remain available as described in the guide. These navigation changes do not alter ownership, approval or execution authority."
   },
   {
     "decision": "updated",
