@@ -117,7 +117,14 @@ const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 function results(){
  const q=fold(find.value.trim())
  const sections=[['Áreas',groups.map((_,i)=>String(i))],['Funções',Object.keys(parts)],['Arquivos',files]]
- const matches=sections.map(([name,ids])=>[name,ids.filter(k=>fold(parts[k]?parts[k].name+' '+parts[k].description:groups[k]?.slice(0,2).join(' ')||k).includes(q))])
+ const rank=k=>{
+  const label=fold(parts[k]?.name||title(k))
+  if(label===q)return 0
+  if(label.startsWith(q))return 1
+  if(label.includes(q))return 2
+  return fold(parts[k]?.description||groups[k]?.[1]||k).includes(q)?3:4
+ }
+ const matches=sections.map(([name,ids])=>[name,ids.filter(k=>rank(k)<4).sort((a,b)=>rank(a)-rank(b))]).sort((a,b)=>(a[1].length?rank(a[1][0]):5)-(b[1].length?rank(b[1][0]):5))
  const count=matches.reduce((n,[,ids])=>n+ids.length,0)
  if(!count)return '<h2>Nenhum resultado</h2><p>Tente buscar por uma função, como “conexões”, ou por um nome de arquivo.</p>'
  return `<h2>Resultados · ${count}</h2>`+matches.map(([name,ids])=>ids.length?`<h3>${name} · ${ids.length}</h3>`+ids.map(k=>parts[k]?`<button class="row" data-branch="${k}">${icon('layers')}<span>${parts[k].name}<small>${title(k[0])}</small></span>${icon('right')}</button>`:row(k,data[k]?`${title(k)}<small>${parts[category[k]].name}</small>`:title(k))).join(''):'').join('')
