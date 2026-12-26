@@ -20,6 +20,12 @@ aside{border-left:1px solid var(--line);overflow:auto;min-width:0;padding:23px;o
 @media(max-width:990px){body.searching aside{top:72px}body.searching header{z-index:4}.row{min-height:44px}}
 @media(max-width:690px){.node.hub{order:-1}header{gap:2px}#find{font-size:12px}}
 .node.hub{height:auto;align-self:center}.detail .hub:before{content:'ARQUIVO CENTRAL'}
+#stage.area .hub:before{content:'ÁREA · CONTÉM'}
+#stage.area .hub{grid-area:2/2}
+#stage.area .node:not(.hub){height:auto;align-self:center}
+#stage.area .node .meta{flex-wrap:wrap;gap:4px}
+.area .node .meta span{color:var(--accent)}
+@media(max-width:690px){#stage.area .hub{grid-area:auto;order:-1}}
 </style>
 <header><button class="brand" id="home" aria-label="Início do Atlas"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M7 23 16 6l9 17-9-5zM16 6v12"/></svg>Atlas</button><span class="repo">Orchestra</span>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="Buscar áreas e arquivos" placeholder="Buscar área ou arquivo"><kbd>/</kbd></label>
@@ -43,7 +49,66 @@ const title=id=>groups[id]?.[0]||id.split('/').pop(),section=id=>data[id]?.[0]??
 const tour=['atlas.tsx','v2/workspace.tsx','v2/workspace-content.tsx','v2/explorer.tsx','v2/exploration-inspector.tsx']
 const desc=['O Atlas recebe a rota e carrega os dados.','A área de trabalho resolve a seleção atual.','A rota determina qual componente mostrar.','O explorador desenha o mapa de código.','O inspetor exibe o arquivo selecionado.']
 let focus='',sel='',mode='',zoom=1,step=-1
-const valid=id=>Object.hasOwn(data,id)||/^[0-6]$/.test(id)
+// A branch describes a responsibility. Membership is editorial; dependencies come from the snapshot.
+const topics=[
+ [ ['Entrada e início','Carrega o projeto e abre a visão geral.',/^(atlas\.tsx|views\/setup|v2\/home)/],
+   ['Rotas e atalhos','Liga os menus, a busca e o histórico.',/route|palette|navigation|reading-location|\/state/],
+   ['Dados do projeto','Traz os dados do servidor e organiza a leitura.',/api|wire|model|controller|types|atlas-context/],
+   ['Controles visuais','Reúne botões, ícones, avisos e diálogos.',/^kit/],
+   ['Área de trabalho','Coordena as telas e o foco dos painéis.',/.*/] ],
+ [ ['Desenho do mapa','Posiciona os cartões e ajusta a câmera.',/layout|exploration-map|object-focus|node-card/],
+   ['Conexões','Traça as linhas e detalha cada relação.',/wire|relations/],
+   ['Detalhes do objeto','Mostra identidade, fontes e ações.',/identity|inspector/],
+   ['Telas do produto','Localiza o código por trás de cada tela.',/screen/],
+   ['Percursos','Explica uma sequência passo a passo.',/flow|narrative/],
+   ['Exploração','Coordena o mapa, a lista e a descoberta.',/.*/] ],
+ [ ['Leitura de fatos','Explica as afirmações e suas evidências.',/\/fact-/],
+   ['Fila de revisão','Recebe propostas e registra decisões.',/review|promote/],
+   ['Diálogos e gravação','Abre formulários e salva as alterações.',/^sheets/],
+   ['Consultas salvas','Organiza resultados que podem ser reabertos.',/query/],
+   ['Acervo de fatos','Lista, filtra e organiza o conhecimento.',/.*/] ],
+ [ ['Memória dos agentes','Recupera regras e pontos de retomada.',/memory/],
+   ['Histórico de trabalho','Organiza as atividades registradas.',/history|activity-data|activity-workspace/],
+   ['Comprovantes','Mostra o resultado e a hora das operações.',/.*/] ],
+ [ ['Leitura de documentos','Abre documentos e navega pelas seções.',/^reading/],
+   ['Tradução','Apresenta a tradução junto do original.',/translation/],
+   ['Fontes e índice','Localiza documentos e verifica suas origens.',/.*/] ],
+ [ ['Comparação','Investiga mudanças e as partes afetadas.',/impact|change-intent/],
+   ['Propostas','Compara o plano proposto com o código.',/proposal/],
+   ['Consultas','Prepara perguntas e recupera consultas.',/query/],
+   ['Respostas','Mostra resultados e o contexto da leitura.',/.*/] ],
+ [ ['Documento da área','Descreve quem responde por cada parte.',/ownership/],
+   ['Preparação','Permite revisar a ação antes de executar.',/preparation|action-summary/],
+   ['Execução e recuperação','Acompanha operações e restaura o estado.',/.*/] ]
+]
+const parts=Object.fromEntries(topics.flatMap((set,a)=>set.map(([name,description],i)=>{
+ const items=members(a).filter(f=>set.findIndex(t=>t[2].test(f))===i)
+ const links=items.flatMap(f=>deps(f).filter(t=>!items.includes(t)).map(t=>[f,t]))
+ const entry=items.toSorted((x,y)=>deps(y).length-deps(x).length)[0]
+ return [`${a}-${i}`,{name,description,items,links,entry}]
+})))
+const valid=id=>Object.hasOwn(data,id)||Object.hasOwn(parts,id)||/^[0-6]$/.test(id)
+function area(id){
+ const keys=topics[id].map((_,i)=>`${id}-${i}`)
+ const slots=keys.length<=4?['1/1','1/3','3/1','3/3']:['1/1','1/3','2/1','2/3','3/1','3/3']
+ return card(id,'',true)+keys.map((k,i)=>{
+  const p=parts[k],count=p.items.length
+  return `<button class="node" data-id="${k}" style="grid-area:${slots[i]}" aria-pressed="${sel===k}"><b>${p.name}</b><small>${p.description}</small><span class="meta">${count} ${count===1?'arquivo':'arquivos'}<span>${p.links.length} ${p.links.length===1?'importação':'importações'} ↗</span></span></button>`
+ }).join('')
+}
+function areaPanel(id){
+ const p=parts[id],a=id[0]
+ const header=`<div class="line"><span class="over">${p?title(a):'Área'}</span><button class="end" id="dismiss" aria-label="Fechar detalhes">${icon('close')}</button></div>`
+ if(!p)return header+`<h2>${title(a)}</h2><p>${groups[a][1]}</p><button class="primary" data-open="${a}">Explorar área →</button><h3>Funções · ${topics[a].length}</h3>`+topics[a].map(([name],i)=>`<button class="row" data-branch="${a}-${i}">${icon('layers')}<span>${name}</span>${parts[`${a}-${i}`].items.length}${icon('right')}</button>`).join('')
+ const targets=new Map()
+ for(const [from,to] of p.links){
+  const key=Object.keys(parts).find(k=>parts[k].items.includes(to))
+  if(!targets.has(key))targets.set(key,[])
+  targets.get(key).push([from,to])
+ }
+ return header+`<h2>${p.name}</h2><p>${p.description}</p><button class="primary" data-open="${p.entry}">Explorar ${title(p.entry)} →</button><h3>Arquivos · ${p.items.length}</h3>${p.items.map(f=>row(f)).join('')}<h3>Importa de outros grupos · ${p.links.length}</h3>`+
+ ([...targets].map(([k,pairs])=>`<details><summary style="cursor:pointer;padding:9px 0">${parts[k].name} · ${pairs.length}</summary>${pairs.map(([from,to])=>row(to,`${title(from)} → ${title(to)}`)).join('')}</details>`).join('')||'<p>Sem importações externas ao grupo neste recorte.</p>')
+}
 const row=(id,label=title(id),action='open')=>`<button class="row" data-${action}="${id}">${icon(data[id]?'file':groups[id][2])}<span>${label}</span>${data[id]?.[1]?'<i class="tag">●</i>':''}${icon('right')}</button>`
 function card(id,place='',hub=false){
  const g=groups[id],accent={teal:'var(--green)',amber:document.body.classList.contains('light')?'#935703':'#ffbd70',violet:document.body.classList.contains('light')?'#7051b0':'#c2a3ff'}[g?.[4]]||'var(--blue)'
@@ -54,6 +119,7 @@ function show(open){document.body.classList.toggle('closed',!open);$('#toggle').
 function side(){
  document.body.classList.toggle('searching',mode==='Busca')
  const id=sel||focus||'0',g=groups[id],list=g?members(id):users(id),summary=!sel&&!focus
+ if(!mode&&!summary&&(g||parts[id])){panel.innerHTML=areaPanel(id);panel.scrollTop=0;return}
  const rows=ids=>ids.map(f=>row(f)).join('')||'<div class="note">Nenhum neste recorte.</div>'
  const groupBody=`<h2>${g?.[0]}</h2><p>${g?.[1]}</p><button class="primary" data-open="${g?.[3]}">Explorar ${title(g?.[3]||'')} ${icon('right')}</button><h3>Arquivos · ${list.length}</h3>${rows(list)}`
  const hits=[...groups.map((_,i)=>String(i)),...files].filter(k=>(groups[k]?.slice(0,2).join(' ')||k).toLowerCase().includes(find.value.trim().toLowerCase()))
@@ -70,8 +136,8 @@ function draw(){
  const file=data[focus],base=focus?String(section(focus)):''
  $('nav').innerHTML=`<button id="up" aria-label="Voltar um nível" ${!focus&&!sel?'disabled':''}>${icon('back')}</button>${focus?`<button data-open="">Atlas</button><span>/</span>${file?`<button data-open="${base}">${title(base)}</button><span>/</span>`:''}`:''}<strong>${focus?title(focus):'Mapa do Atlas'}</strong><div class="tools"><button id="minus" aria-label="Reduzir">−</button><output></output><button id="plus" aria-label="Ampliar">+</button><button id="fit" aria-label="Ajustar mapa">${icon('fit')}</button></div>`
  const stack=(label,ids)=>`<div class="stack"><h3>${label} · ${ids.length}</h3>${ids.slice(0,4).map(k=>card(k)).join('')||'<small>Nenhum neste recorte</small>'}${ids.length>4?`<button data-more="${label}">Ver todos (${ids.length})</button>`:''}</div>`
- stage.className=focus?'detail':''
- stage.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+(!focus?groups.map((_,i)=>card(String(i),i?`grid-area:${(i-1)%3+1}/${i<=3?1:3}`:'',!i)).join(''):file?stack('Quem usa',users(focus))+card(focus,'',true)+stack('Importa',deps(focus)):members(focus).map(k=>card(k)).join(''))
+ stage.className=file?'detail':focus?'area':''
+ stage.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+(!focus?groups.map((_,i)=>card(String(i),i?`grid-area:${(i-1)%3+1}/${i<=3?1:3}`:'',!i)).join(''):file?stack('Quem usa',users(focus))+card(focus,'',true)+stack('Importa',deps(focus)):area(focus))
  side();size();canvas.scrollTo(0,0)
 }
 function wire(){
@@ -89,9 +155,9 @@ function go(v='',s='',i=-1,record=true){
  if(record&&location.hash.slice(1)!==params.toString())history.pushState(null,'','#'+params.toString())
  draw();show(!small.matches||!!sel||i>=0)
 }
-function restore(){const p=new URLSearchParams(location.hash.slice(1)),v=p.get('v'),s=p.get('s'),i=Number(p.get('step')??-1);go(valid(v)?v:'',valid(s)?s:'',tour[i]===v?i:-1,false)}
+function restore(){const p=new URLSearchParams(location.hash.slice(1)),v=p.get('v'),s=p.get('s'),i=Number(p.get('step')??-1);go(valid(v)&&!parts[v]?v:'',valid(s)?s:'',tour[i]===v?i:-1,false)}
 onpopstate=restore
-function openItem(id){go(id);if(small.matches&&data[id])show(true)}
+function openItem(id){if(parts[id])id=parts[id].entry;go(id);if(small.matches&&data[id])show(true)}
 function up(){if(sel)return go(focus);go(data[focus]?String(section(focus)):'')}
 function extra(name){mode=name;side();show(true)}
 function change(d){zoom=Math.max(.85,Math.min(2,Math.round((zoom+d)*100)/100));size()}
@@ -99,6 +165,7 @@ $('#recent').innerHTML=icon('memory')+'<span class="words">Mudanças</span>';$('
 document.onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
+ if(d.branch)return go(d.branch[0],d.branch)
  if('id'in d){
   sel=d.id;mode='';find.value='';step=-1
   const p=new URLSearchParams(location.hash.slice(1));p.set('s',sel);p.delete('step')
