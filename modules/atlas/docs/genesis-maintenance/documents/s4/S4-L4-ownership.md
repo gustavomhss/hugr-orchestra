@@ -34,7 +34,7 @@ Antes de mascarar, confirme context_recall materializado e economia estimada. Ar
 
 M protege: `skill`, `todowrite`, `todoread`, `context_recall`, `task`, `maestro_request_review`. Preserve a proteção. Stub aponta ao primeiro chunk; anexos ficam como nomes, sem seus binários. Índice, Markdown por hash e memory.json ficam em `<data>/continuity/<sha256(sessionID)>`. Hash/tamanho são conferidos; flush/rename/mutex não provam atomicidade da Session. Falha de carga deixa máscaras vazias e loaded definido, sem retentativa: não conclua que o arquivo recuperável está vazio. [M:PROTECTED; C § Mascaramento preserva uma cauda recuperável]
 
-Recall exige permissão, busca/lista são locais/lexicais e referência pode alcançar outra sessão do mesmo seat. Missing não equivale a “sem match”. Mantenha `modules/continuity/src/v2/strategy.ts`, `masking.ts`, `archive.ts` e `tools.ts`. [C § Mascaramento preserva uma cauda recuperável]
+Recall exige permissão; busca/lista/referência ordinária são locais à sessão atual. Missing não equivale a “sem match”. Handoff privado e resume de checkpoint são caminhos explícitos do host, com prova da tentativa/tarefa/seat/sessão, não acesso implícito por hash. Mantenha `modules/continuity/src/v2/strategy.ts`, `masking.ts`, `archive.ts` e `tools.ts`; Atlas conserva a propriedade do log de contexto e a fila do commit. [C § Mascaramento preserva uma cauda recuperável; docs/specs/rivet/atlas-handoff.md]
 
 ## RAG separa fonte, chunk, revisão e prova
 
@@ -57,3 +57,7 @@ Retrieval ativo histórico usa adapter-io/src/retrieval-model.ts; mudar só pack
 Fronteiras para o dono externo: em `packages/core/src/session/`, `compaction.ts` e `runner/llm.ts`; `packages/server/src/handlers/rag-studio-session.ts` e `packages/core/src/rag-studio/sql.ts`. [C § Diagnóstico e percurso de manutenção; B § Localizadores]
 
 Fixe release/código/scope/recibos, sem transplantar R2. Porta CLI de F requer binding e publicação autorizados; HOLD não autoriza fallback bruto. Outro L4 é consulta. Dez holds herdados e J1/J2, binding e consumo pendentes; sem execução. Tokens/cobrança não expostos: UNKNOWN. [L § Manutenção e alcance da evidência]
+
+## Delta de robustez do Rivet
+
+Rivet e Atlas preservam a divisão: Board/host detêm publicação e admissão; Rivet conserva recuperação autorizada da sessão; Atlas comprova o checkpoint/arquivo já landed. A testemunha privada do modelo não muda o material nem a autoridade de tool. O leitor local continua no domínio de confiança do projeto single-owner e a retirada de grant não revoga retroativamente a leitura de uma prévia histórica pelo mesmo dono.

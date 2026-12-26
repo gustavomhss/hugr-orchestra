@@ -526,7 +526,7 @@ const layer = Layer.effect(
               if (closing.has(input.sessionID)) return yield* new NotFoundError({ sessionID: input.sessionID })
               yield* result.get(input.sessionID)
               // Reconcile an exact retry before touching staged history.
-              if ((yield* SessionInput.find(db, messageID)) || (yield* store.message(messageID))) return yield* admit
+              if ((yield* SessionInput.find(db, messageID)) || (yield* store.message(messageID))) return yield* SessionInput.reconcileAdmission(admit, options)
               const session = yield* result.get(input.sessionID)
               if (approval && !SessionStore.samePlacement(approval.session, session)) {
                 return yield* new PromptBlockedError({

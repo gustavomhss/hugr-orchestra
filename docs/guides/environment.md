@@ -5,10 +5,11 @@ Switches that change what Orchestra does on the network or what it writes to dis
 | Variable | Effect |
 | --- | --- |
 | `ORCHESTRA_DISABLE_AUTOUPDATE` | The desktop app never checks for updates: no polling, no update menu entry. |
-| `ORCHESTRA_DISABLE_AUTOCOMPACT` | Orchestra never compacts a session on its own before a turn, whatever `compaction.auto` says. Compacting on request and recovering from a context overflow still work. |
+| `ORCHESTRA_DISABLE_AUTOCOMPACT` | Disables automatic summaries, including Rivet's early background summary, whatever `compaction.auto` says. Compacting on request, recovering from a context overflow and Rivet's independent pressure masking still work. |
 | `ORCHESTRA_DISABLE_MODELS_FETCH` | The model catalog is not fetched from the network; the bundled snapshot or `ORCHESTRA_MODELS_PATH` is used. |
 | `ORCHESTRA_SERVER_PASSWORD` | Basic-auth password for `serve` and `web`. Read once at startup and then removed from the process environment, so MCP servers, language servers and terminals the server starts never see it. |
 | `ORCHESTRA_LOG_LEVEL` | `DEBUG`, `INFO` (default), `WARN` or `ERROR`. |
+| `ORCHESTRA_RIVET_ATLAS_CONTEXT` | Default-off host-only, compact JSON consent for exactly one private Board task attempt and session. Set it at the relevant host's launch after assignment; withdraw by restarting that host without the grant. No live editor. This is not a Boolean switch; `1` and `true` do not authorize export. See [Rivet's task handoff](context.md#private-task-handoff-to-atlas). |
 
 ## Environment inherited by tool commands
 

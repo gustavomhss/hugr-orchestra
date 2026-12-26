@@ -7,6 +7,7 @@ import { Flag } from "../flag/flag"
 import { makeLocationNode } from "../effect/app-node"
 import { llmClient } from "../effect/app-node-platform"
 import { EventV2 } from "../event"
+import { AuxiliaryContext } from "./auxiliary-context"
 import { SessionEvent } from "./event"
 import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
@@ -141,7 +142,7 @@ const serialize = (message: SessionMessage.Message) => {
   return ""
 }
 
-const settings = (documents: readonly Config.Entry[]) => {
+export const settings = (documents: readonly Config.Entry[]) => {
   const configured = documents
     .filter((entry): entry is Config.Document => entry.type === "document")
     .flatMap((entry) => (entry.info.compaction ? [entry.info.compaction] : []))
@@ -262,6 +263,7 @@ function fullPromptMeasure(
 
 export const make = (dependencies: Dependencies) => {
   const config = settings(dependencies.config)
+  const automaticEnabled = () => config.auto && !Flag.ORCHESTRA_DISABLE_AUTOCOMPACT
   const estimate = PromptEstimate.make()
   const promptMeasures = new Map<string, PromptMeasure>()
   const summarize = Effect.fnUntraced(function* (input: Input, reason: "auto" | "manual") {
@@ -297,24 +299,22 @@ export const make = (dependencies: Dependencies) => {
               // Typed LLM failures and provider error events are collected for the existing warning/false path.
               const failures: string[] = []
               yield* dependencies.subagentModels.assert(input.sessionID, SessionRunnerModel.reference(input.model))
-              yield* dependencies.llm
-                .stream(
-                  LLM.request({
-                    model: input.model,
-                    http: input.request.http,
-                    messages: [Message.user(summaryPrompt)],
-                    tools: [],
-                    generation: { maxTokens: summaryOutput },
-                  }),
-                )
-                .pipe(
-                  Stream.runForEach((event) => {
-                    if (LLMEvent.is.providerError(event)) failures.push(event.message)
-                    if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
-                    return Effect.void
-                  }),
-                  Effect.catchTag("LLM.Error", (error) => Effect.sync(() => void failures.push(error.message))),
-                )
+              const request = LLM.request({
+                model: input.model,
+                http: input.request.http,
+                messages: [Message.user(summaryPrompt)],
+                tools: [],
+                generation: { maxTokens: summaryOutput },
+              })
+              yield* AuxiliaryContext.observe("compaction", request)
+              yield* dependencies.llm.stream(request).pipe(
+                Stream.runForEach((event) => {
+                  if (LLMEvent.is.providerError(event)) failures.push(event.message)
+                  if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
+                  return Effect.void
+                }),
+                Effect.catchTag("LLM.Error", (error) => Effect.sync(() => void failures.push(error.message))),
+              )
               const summary = chunks.join("")
               if (failures.length > 0 || !summary.trim()) {
                 // A false result lets the turn go on with the over-budget request, so the cause is recorded here: the provider
@@ -371,7 +371,7 @@ export const make = (dependencies: Dependencies) => {
   /** Compacts on request, whatever the context size; false when there is nothing to summarize or the summary failed. */
   const compact = Effect.fn("SessionCompaction.compact")((input: Input) => summarize(input, "manual"))
   const compactIfNeeded = Effect.fn("SessionCompaction.compactIfNeeded")(function* (input: Input) {
-    if (!config.auto || Flag.ORCHESTRA_DISABLE_AUTOCOMPACT) return false
+    if (!automaticEnabled()) return false
     const context = input.model.route.defaults.limits?.context
     if (context === undefined || context <= 0) return false
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
@@ -385,6 +385,7 @@ export const make = (dependencies: Dependencies) => {
     compact,
     compactIfNeeded,
     compactAfterOverflow,
+    automaticEnabled,
   }
 }
 
@@ -393,6 +394,12 @@ export const make = (dependencies: Dependencies) => {
  * (`transform`) or react to the usage a settled step reports (`afterStep`); neither may record Session events
  * outside the summary events or fail the turn.
  */
+export type NativeSource = {
+  readonly request: LLMRequest
+  /** Resolve the currently authorized compatible route and fresh session headers. Never dispatch the old request. */
+  readonly current: Effect.Effect<Pick<LLMRequest, "model" | "http"> | undefined>
+}
+
 export interface Interface {
   readonly compact: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
   readonly compactIfNeeded: (input: Input) => Effect.Effect<boolean, SessionSubagentModels.Error>
@@ -405,6 +412,10 @@ export interface Interface {
     /** The tools this turn offers, after the agent's permissions; a replacement may rely on one only if listed. */
     readonly tools: LLMRequest["tools"]
   }) => Effect.Effect<readonly Message[]>
+  /** Optional existing Continuity mask membership: read only already-loaded
+   * host state, never load archive or create session state for observation.
+   * A known mask is not evidence that an original is absent or retrievable. */
+  readonly maskedResult?: (sessionID: SessionSchema.ID, callID: string) => true | undefined
   /** Runs after a step settled with its token usage. */
   readonly afterStep: (input: {
     readonly sessionID: SessionSchema.ID
@@ -412,6 +423,8 @@ export interface Interface {
     readonly model: ModelV2.Ref | undefined
     /** The context window the provider or host reported with the step, when it did. */
     readonly contextWindow?: number
+    /** Only a successful native provider turn with known usage has this source. */
+    readonly native?: NativeSource
   }) => Effect.Effect<void>
 }
 

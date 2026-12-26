@@ -164,3 +164,39 @@ O Maestro mantém as regras permanentes e os limites de delegação. O índice d
 `modules/maestro/arsenal/src/registry.ts` registra cinco operações com efeitos declarados vazios e imports explícitos. `plan-wind-tunnel` calcula impacto no grafo fornecido. `plan-revision-diff` preserva os caminhos de cada revisão separadamente. `plan-option-core` procura um conjunto mínimo de restrições que bloqueie todas as opções declaradas; uma matriz parcial não certifica o bloqueio. `plan-handoff` compõe uma proposta para Task ou Relay e `plan-proof-map` compara instruções e verificações com os critérios fornecidos, sem executá-las.
 
 A lista de autoria em `packages/core/src/tool/upstream-arsenal.ts` passa de 13 para 18 operações. O host em `packages/core/src/tool/maestro-arsenal.ts` confere o resultado serializado das cinco novas operações contra os limites de linhas e bytes UTF-8 antes de chamar `afterExecute`. Se não couber, recusa o resultado em vez de admitir uma versão truncada.
+
+## Orçamento de contexto por turno
+
+O papel, a fase e os nomes admitidos orientam a seleção local de ferramentas; um pedido explícito por uma folha do navegador mantém os esquemas originais, mesmo acima da meta indicativa. O Maestro continua sujeito às regras de autorização, ferramentas da etapa e limites já existentes. A estimativa não amplia esses direitos nem impõe teto de geração. A tela fixa de uma revisão por etapas ou de um fluxo Relay não é substituída por uma navegação que gastaria a única chamada necessária. A expansão de instruções considera o catálogo realmente admitido, não apenas os cinco esquemas visíveis. Abrir uma página ampla garante os esquemas originais para a ação pedida; depois do uso, o foco volta a ser avaliado. A ausência de um nome em índice parcial não é uma recusa.
+
+A expansão autenticada de /instructions no turno nativo com orçamento materializa também o schema original de skill se admitido, sem retirar a folha ou grupo aberto. Uma dependência de fase pequena pode evitar uma segunda navegação; identidades explícitas e correspondências MCP significativas conservam prioridade. A orientação fixa e a expandida conservam o layout compacto não limitado do catálogo admitido. Nenhuma dessas decisões mexe em permissão, regras do dono, aceite, identidade de recibos ou superfície fixa.
+
+## Continuação de verificação tipada (desativada por padrão)
+
+O Maestro nativo e de nível superior pode entregar a partir de um teste bash efetivamente concluído apenas se existir um plano independente, pré-admitido e durável. A fronteira opcional permite status e diff somente leitura com recibos do host, orçamento e custódia próprios. Não inventa etapas de inferência, não altera autorizações do Maestro, não faz add/commit e não publica candidato. Esta fase termina no candidato com evidências retidas: não dispara uma segunda inferência nem coloca referências em um prompt. A decisão posterior exige leitor autorizado e admissão própria, ainda não implementados. Ainda não existe adaptador produtivo habilitando essa continuação.
+
+## Continuação P1b de custódia e decisão (opt-in, desativada por padrão)
+
+Esta etapa implementa a composição opcional que faltava na fase anterior: perfil Linux de imagem selada, oráculo fixo que lê JSON como dados (não executa código do candidato), journal autenticado com testemunha monotônica fornecida pelo host e leitor do dono. O D1 exige a identidade do Bash genuíno e o recibo emitido pelo custódio; status/diff são leituras do host, cada uma com claim e publicação comprovadas. A decisão D2 não é disparada automaticamente: exige autorização explícita do dono, mesmo input original, tentativa nativa real e apenas o leitor efetivamente admitido. Páginas recuperam os bytes originais com hashes; falhas, revogações e incertezas mantêm HOLD. O perfil não cobre suites arbitrárias nem concede escrita, merge ou publicação. Nenhuma infraestrutura produtiva de confiança, key ou runtime é instalada. Economia de inferências e do payload é uma medição de fixture, não garantia universal nem faturamento.
+
+## Delta incremental: fatos de controle registrados (default off)
+
+O adaptador opcional de Frontier lê apenas registros já existentes, canônicos, com limite em SQL e vínculo ao input direto corrente do Maestro nativo: decisão de admission recalculada, plano PROPOSED unívoco e validação V3 ligada a plano/contexto/card/ator. O hash do contexto é vínculo registrado; não se recompõe evidência não persistida nem se consulta Git, Atlas ou FS. Estado VALID significa redução de checks registrados, não teste, revisão independente, Git atual, aprovação, grant ou autorização de dispatch. IDs, texto e bytes de evidência não entram no novo part. Token da ferramenta produtora precisa vir do objeto nativo canônico vigente, além de permissão somente leitura e revalidação do corte. Ausência/ambiguidade/revogação não cria autoridade. O mecanismo existente de Continuity continua único; não se cria retrieval, nova tool ou turno de inferência.
+
+Smoke comportamental de composição: contribuições reais Maestro+Continuity em processo isolado, dados sintéticos, producer admission real, leitura nativa e compaction/recall reais; decisão scriptada condicionada ao wire atual (original, record fechado ou recuperação autorizada). Medidas de requests e bytes normalizados não constituem inferência/benchmark live ou billing. Recibo CI exato separado.
+
+## Rivet identity consolidation
+
+Rivet é a identidade pública única do ciclo de contexto e do estágio antes chamado Frontier. O fixture de runner usa a flag canônica e o prefixo Rivet; continua verificando o produtor real, permissões e resultado registrado. Fatos admissíveis continuam fechados, somente leitura e off por padrão. Nenhuma autorização, execução, nova coleta ou evidência original é inferida do nome.
+
+## Rivet–Atlas: handoff privado delimitado
+
+O handoff Rivet–Atlas não concede autoridade ao Maestro nem ao modelo: o host opta por identidade exata do Board, tentativa nativa e seat, policy configurada/live e destino privado. Um checkpoint de memória deve ter sido produzido/admitido pelo tool canônico e estar realmente no repositório landed. Preview e preparação não são prova de entrega. [docs/specs/rivet/atlas-handoff.md]
+
+## Delta de robustez do Rivet
+
+O Maestro continua dono da atribuição e fila do Board, não recebe nova autorização implícita do digest. A publicação candidata exige a visibilidade e grant atuais; o fechamento do base e a recuperação distinguem novo push de registro já landed. Um checkpoint origin-bound precisa ter sido deliberadamente incluído no commit privado da tarefa, sem staging automático de Memory pelo handoff.
+
+## Qualificação da navegação nativa de Task
+
+A jornada determinística do Task de planejamento não presume que a primeira seleção de tools exponha `task`. Quando ausente, usa o `discover_tools` realmente oferecido, abre o nome exato, verifica a página recebida e que o nome exato de Task foi anunciado no pedido seguinte, e só então executa o único Task. Os recibos nativos do pai, o filho único, as raízes de escrita vazias e a ausência de adoção ou dispatch indevido continuam exigidos. A projeção de fatos usa o mesmo `SessionEvent` reexportado pelo entrypoint público de Session; não muda a cadeia de evidência ou o catálogo de tools.

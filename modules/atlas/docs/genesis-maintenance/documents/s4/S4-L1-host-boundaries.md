@@ -38,7 +38,7 @@ Linhas H salvo prefixo P/. `artifact-v2.json`/`source-provenance-v2.json` vincul
 
 **Ligação com Continuity.** `V/index.ts:3–17` declara a substituição e ferramentas (exports P:340–357), sem demonstrar instalação global. Habilitada, a estratégia arquiva conteúdo antes de persistir máscaras e exige recall disponível para mascarar. A sumarização em segundo plano descarta resultado se o contexto mudou e limita falhas consecutivas. Os gatilhos dependem do modelo e da última entrada guardados pelos hooks. [V/strategy.ts:122–180,183–300]
 
-O recall autoriza a ferramenta e chama `SessionHistory.loadAll` com a sessão do contexto; a API não recebe outra sessão. Distingue busca sem resultado, referência ausente e arquivo indisponível; pagina em UTF-16 com limite de bytes. O arquivo local usa `<data>/continuity/<sha256(sessionID)>`, índice, Markdown por hash e máscaras em `memory.json`. Exportação ao repositório é função separada, com opção `commit`, sem execução demonstrada. [V/tools.ts:22–55,77–152,154–219,248–286; V/archive.ts:76–177]
+O recall autoriza a ferramenta e chama `SessionHistory.loadAll` com a sessão do contexto; não recebe outra sessão e não procura arquivos de outra sessão por hash. Distingue busca sem resultado, referência ausente e arquivo indisponível; pagina em UTF-16 com limite de bytes. O arquivo local usa `<data>/continuity/<sha256(sessionID)>`, índice, Markdown por hash e máscaras em `memory.json`. O host liga o port opcional Rivet–Atlas ao commit de registro da fila; host grant exato, visibilidade privada conhecida, origem nativa atual, artefatos limitados/verificados e falha fechada são requisitos. Resume histórico no Atlas exige origem landed e checkpoint explícitos, não autoridade de preview/ID de hash. A opção low-level de metadado sem blob não é utilizada pelo novo caminho do produto. Sem ativação ou inferência adicional no turno normal. [V/tools.ts; V/archive.ts; packages/core/src/rivet-atlas.ts; docs/specs/rivet/atlas-handoff.md]
 
 **Outros caminhos H.** Engine hospedada usa histórico sem os hooks normais de compactação; memory.archive emite evento sintético. afterStep isolado não comprova arquivo Continuity. generate não usa o ciclo de ferramentas; compact manual resolve modelo. P introduz contexto hosted e `createHostedMemory`; reavaliar seus helpers antes de herdar as garantias H. [H L:231–272,358–383,427–448,559–564,684–717; I:33–39; V/strategy.ts:257–300; P L:151–155,348–354]
 
@@ -89,3 +89,52 @@ Fontes D: [surface/index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/
 Pinned sources: [packages/core/src/atlas-file-index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-file-index.ts); [packages/core/src/atlas-module-resolver.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-module-resolver.ts); [packages/core/src/atlas-resource-links.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-resource-links.ts); [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/docs/guides/atlas-screen.md). Original historical evidence and scope are preserved; no new approval or native publication.
 
 **Manutenção:** AH para rotas/modelos; AC para raiz, falhas e processos; origens Atlas para revisão/mineração; B para empacotamento. A unidade sustenta essas ligações estáticas, preservando lacunas de composição, atomicidade, autenticação e paridade. Aceite independente e vinculação em runtime permanecem pendentes; este corpo não confere autoridade para publicar ou ratificar.
+
+## Verification host boundary
+
+The new location port is default-disabled and admits only a trusted native verification continuation, not an external execution host or model proxy. Its optional host status/diff receipts remain separate from provider messages and usage. A durable private state binder, independently exclusive read-only workspace custody, fresh authority and retained output proof are necessary; unresolved work holds the existing recovery attempt. A qualified candidate stops the automatic routine; no next provider request or prompt notice is emitted before the separately implemented authorized evidence reader. There is no write operation, live adapter or native activation claim.
+
+## Optional P1b boundary
+
+The successor provides host-only composition interfaces for a restricted sealed Linux JSON-data oracle, protected private journal, verified retained bytes and explicit owner-authorized manual decision. It does not install production trust, runtime, reader or decision admission; the existing default stays disabled. Protected state requires an external monotonic witness and key supplied outside SQLite, while actual receipt issuance comes from the live custodian. Sealed images and namespaces are not an assertion of isolation from the trusted host/OS administrator. A manual native D2 admission may recover exact original bytes only through the genuine bounded reader under the owner's current scope; no automatic provider wake, external route, P2 write or billing claim follows.
+
+## Delta incremental: observação passiva no Continuity existente
+
+SessionCompaction ganha capability opcional somente leitura de membership de máscara, implementada pela estratégia Continuity habilitada na Map da Session já carregada com sucesso. Ausência/erro/disabled devolvem desconhecido, sem criar Session, ler arquivo, chamar recall ou expor referência. Esse é o único mecanismo de compactação/arquivo/máscaras. O observador opcional de wire final não transforma membership em prova de original, presença/ausência por causa da máscara, retenção atual ou autorização. O original exato lido permanece qualificado quando comprovadamente visível mesmo com máscara histórica; sem novo engine ou native activation.
+
+## Rivet identity consolidation
+
+Rivet é a identidade pública do engine Continuity já existente, incluindo a observação final opcional. O resolver de settings reconhece `rivet` e `continuity` no documento prioritário; conflitos normalizados desabilitam a estratégia, preservando compactação simples. A ferramenta `context_compact` mantém ID, schema e política; apenas a mensagem de desabilitado usa Rivet. `context_recall`, archive, aliases, registro, storage e membership mantêm seus contratos. A decisão de mask persistida só é aplicada com recall disponível no wire; não é garantia de restore ou de visibilidade.
+
+## Rivet–Atlas: handoff privado delimitado
+
+O origin proof verifica ainda o marcador opaco e a mesma identidade do bundle Board merged; cada byte atual selecionado do log/chunk precisa corresponder ao objeto Git regular literal daquele commit. Consultas locais limitadas sem lazy fetch/replacement objects, recheck do grant/owner e checkpoint antes da exposição/admissão. Bytes locais coerentes mas substituídos não certificam origem. [docs/specs/rivet/atlas-handoff.md]
+
+### Atribuição direta fora do watch histórico
+
+- `apps/cli/test/fixture/rivet-atlas-native-behavior.ts`: `100644:9dbd3f3e782a1351c530c8df5c2e009b3e50874d`
+- `apps/cli/test/rivet-atlas-native-behavior.test.ts`: `100644:7e8deb643c4725df765b422148354c18e1e56479`
+- `docs/guides/atlas.md`: `100644:117919f43b19c887d3dcef6b071e76585c8995aa`
+- `docs/guides/context.md`: `100644:785181fc1c31090d82918873b216fefbf3b0d304`
+- `docs/specs/rivet/atlas-handoff.md`: `100644:aa3999321fb41d4721e56e2a13e1a4ea8bf38079`
+- `modules/atlas/boundary/src/generated/context.d.ts`: `100644:7999d2b44b0c3df0ed9197922dc15f027d1c20f4`
+- `modules/atlas/boundary/src/generated/context.js`: `100644:a7289e475719fd2f745d0e4dcbffff9fbe35d81c`
+- `modules/atlas/boundary/src/generated/mine.js`: `100644:3bb5b0fdc89d73493bf2b3fd8710b4d7bf757b66`
+- `modules/atlas/packages/adapter-io/src/respawn-brief.ts`: `100644:24e908b42415e84e739dd32b42737058b58a99d1`
+- `modules/atlas/packages/adapter-io/test/context-log.test.ts`: `100644:e7d07a4edf5897f375c888695b9c630a26d69431`
+- `modules/atlas/packages/adapter-io/test/respawn-brief.test.ts`: `100644:fef250d831edfebfb98add335fc722058a28e41a`
+- `modules/continuity/src/v2/atlas-export.ts`: `100644:a6dbd63145b3246ae0a26b9a71777c8b80eb12a6`
+- `modules/continuity/test/rivet-atlas-export.test.ts`: `100644:655ae82c181f6d1b6c050301fe1952912aea6010`
+- `packages/core/src/atlas-host-memory.ts`: `100644:07df007d1b1f65d9e2e9caff5da8fa74c138674e`
+- `packages/core/test/atlas-host-memory.test.ts`: `100644:d68b69eab9cc92ca31371d3694c5bc69b7308e8a`
+
+R1 preserva os fatos da qualificação R0 e corrige diagnóstico tipado, isolamento explícito e prova estrita do wire, mantendo a preparação/limpeza do record no owner de queue-record. As falhas R0 permanecem registradas; a evidência de execução da revisão atual é separada.
+
+## Delta de robustez do Rivet
+
+O host vincula a autorização de origem ao mesmo head/marca landed, ao registro nativo de checkpoint exato no Git e no shard atual, às referências de contexto verificadas, à sessão nativa anterior e à permissão atual. O modelo/variante histórico integra o digest privado da preparação, não o digest material nem o prompt. O orçamento conservador em bytes e a intenção de destino são verificados na admissão/reconciliação opt-in. O consentimento é do lançamento do host; a retirada veda novas ações autorizadas, não apaga o histórico local ou material já publicado. O manifesto de leitura global e a fronteira single-owner existentes permanecem.
+
+## Qualificação dos limites de composição
+
+Os fixtures de CLI passam pelas fronteiras de pacote declaradas e por facades somente de teste que reexportam as implementações reais do host e do store. Os controles de autorização, checkpoint, byte exato no Git, variante de modelo, admissão durável e revogação por reinício continuam a usar o mesmo graph de execução. Não se cria porta pública de runtime, implantação, permissão ou caminho alternativo de recuperação.
+O fixture de recall mantém a prova do blob de predecessor produzido pelo adaptador no repositório sintético POSIX, sem confundi-la com um commit Git ou um handoff landed. Em Windows, a tentativa real de publicação privada de baixo nível é recusada antes de criar `.atlas`. Em ambas as plataformas, o arquivo local de uma sessão estrangeira é verificável no seu próprio escopo e não pode ser recuperado pelo tool da sessão corrente; a recuperação local da própria sessão conserva os bytes exatos.

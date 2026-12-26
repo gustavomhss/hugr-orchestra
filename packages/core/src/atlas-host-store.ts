@@ -1,6 +1,7 @@
 import { readDigest } from "@orchestra/atlas-boundary/surface"
 import { AtlasHostExecuteInput, AtlasHostPrepareInput, AtlasHostPreview, AtlasHostReceipt } from "@orchestra/schema/atlas-host"
 import type { AtlasReadArtifact } from "@orchestra/schema/atlas-read"
+import { Model } from "@orchestra/schema/model"
 import { Effect, Schema } from "effect"
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -10,10 +11,15 @@ import { Flock } from "./util/flock"
 const Prepared = Schema.Struct({
   schemaVersion: Schema.Literal(1), projectId: Schema.String, accessContextId: Schema.String,
   request: AtlasHostPrepareInput, preview: AtlasHostPreview,
+  // Optional private checkpoint witness; covered by preparedDigest, not the
+  // memory material digest or any provider prompt.
+  originModel: Schema.optional(Model.Ref),
 })
 const Operation = Schema.Struct({
   schemaVersion: Schema.Literal(1), projectId: Schema.String, accessContextId: Schema.String,
   request: AtlasHostExecuteInput, receipt: AtlasHostReceipt,
+  // Optional internal intent, never a credential or provider request.
+  originModel: Schema.optional(Model.Ref),
 })
 export type Operation = typeof Operation.Type
 export type Prepared = typeof Prepared.Type
@@ -61,12 +67,15 @@ export function hostStore(binding: AtlasWorkspace.Binding) {
     const { preparedDigest, ...preview } = stored.preview
     if (preparedDigest !== digest || readDigest({ ...stored, preview }) !== digest)
       throw new Error("Atlas preparation digest mismatch")
+    if (stored.originModel && (stored.request.kind !== "resume" || stored.request.mode !== "origin-bound"))
+      throw new Error("Atlas preparation origin model witness mismatch")
     return stored
   }
   return {
-    prepare: (request: AtlasHostPrepareInput, value: Omit<AtlasHostPreview, "preparedDigest">) => Effect.gen(function* () {
+    prepare: (request: AtlasHostPrepareInput, value: Omit<AtlasHostPreview, "preparedDigest">, originModel?: Model.Ref) => Effect.gen(function* () {
       const location = yield* directory("prepared", true)
-      const body = { schemaVersion: 1 as const, projectId: binding.projectId, accessContextId: binding.accessContextId, request, preview: value }
+      const body = { schemaVersion: 1 as const, projectId: binding.projectId, accessContextId: binding.accessContextId, request, preview: value,
+        ...(originModel ? { originModel } : {}) }
       const preview = { ...value, preparedDigest: readDigest(body) }
       yield* io(() => AtlasWorkspace.publish(path.join(location.target, `${preview.preparedDigest}.json`),
         AtlasWorkspace.canonical({ ...body, preview }), false, 8 * 1024 * 1024))
@@ -94,7 +103,7 @@ export function hostStore(binding: AtlasWorkspace.Binding) {
     }),
     operate: <A, E>(request: AtlasHostExecuteInput, use: (input: {
       readonly existing: Operation | undefined
-      readonly write: (receipt: AtlasHostReceipt) => Effect.Effect<void, AtlasWorkspace.Unavailable>
+      readonly write: (receipt: AtlasHostReceipt, originModel?: Model.Ref) => Effect.Effect<void, AtlasWorkspace.Unavailable>
     }) => Effect.Effect<A, E>) => Effect.scoped(Effect.gen(function* () {
       const location = yield* directory("operations", true)
       yield* Flock.exclusive(`atlas-host:${binding.projectId}:${request.operationId}`, { dir: path.join(location.root, "locks"), timeoutMs: 15_000 }).pipe(
@@ -111,8 +120,9 @@ export function hostStore(binding: AtlasWorkspace.Binding) {
         if (raw === undefined) return undefined
         return operation(raw, path.basename(filename))
       })
-      return yield* use({ existing, write: (receipt) => io(() => AtlasWorkspace.publish(filename, AtlasWorkspace.canonical({
+      return yield* use({ existing, write: (receipt, originModel) => io(() => AtlasWorkspace.publish(filename, AtlasWorkspace.canonical({
         schemaVersion: 1, projectId: binding.projectId, accessContextId: binding.accessContextId, request, receipt,
+        ...(existing?.originModel || originModel ? { originModel: existing?.originModel ?? originModel } : {}),
       }), true, 1024 * 1024)) })
     })),
     activity: () => Effect.gen(function* () {
@@ -264,6 +274,9 @@ function validateLink(binding: AtlasWorkspace.Binding, stored: Operation, prepar
   if (receipt.kind !== preview.kind || (preview.kind === "ownership"
     ? request.destination !== "worktree" || request.start : request.destination !== "session"))
     throw new Error("Atlas operation preparation mismatch")
+  if (stored.originModel && (preview.kind !== "resume" || preview.mode !== "origin-bound" ||
+    (request.model && (request.model.id !== stored.originModel.id || request.model.providerID !== stored.originModel.providerID))))
+    throw new Error("Atlas origin model intent mismatch")
   if (receipt.state !== "delivered") return
   const identity = readDigest({ projectId: binding.projectId, operationId: request.operationId, preparedDigest: request.preparedDigest })
   if (preview.kind === "ownership" || !preview.member || receipt.sessionId !== `ses_atlas_${identity}` ||

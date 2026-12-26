@@ -1,7 +1,7 @@
 export * as ContinuityStrategy from "./strategy"
 
-import { LLMClient, type LLMError, type LLMEvent, type LLMRequest, type Message, type Model } from "@orchestra/llm"
-import { Context, Deferred, Effect, Layer, Scope, type Stream } from "effect"
+import { LLM, LLMClient, type LLMError, type LLMEvent, type LLMRequest, type Message, type Model } from "@orchestra/llm"
+import { Context, Deferred, Effect, Layer, Scope, Stream } from "effect"
 import { Config } from "@orchestra/core/config"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { llmClient } from "@orchestra/core/effect/app-node-platform"
@@ -23,9 +23,20 @@ export const MAX_FAILURES = 3
 
 export type Settings = { readonly enabled: boolean; readonly trigger: number }
 
-/** Resolve `continuity` settings; an invalid trigger falls back to the default. */
+/** Both names identify the same engine. The latest document specifying
+ * either wins wholesale; disagreement within that document disables it. */
 export function settings(entries: readonly Config.Entry[]): Settings {
-  const value = Config.latest(entries, "continuity")
+  const info = entries.findLast((entry): entry is Config.Document =>
+    entry.type === "document" && (entry.info.rivet !== undefined || entry.info.continuity !== undefined))?.info
+  if (info?.rivet === undefined) return normalize(info?.continuity)
+  const current = normalize(info.rivet)
+  if (info.continuity === undefined) return current
+  const legacy = normalize(info.continuity)
+  return current.enabled === legacy.enabled && current.trigger === legacy.trigger
+    ? current : { enabled: false, trigger: DEFAULT_TRIGGER }
+}
+
+function normalize(value: Config.Info["continuity"]): Settings {
   const trigger = value?.trigger
   return {
     enabled: value?.enabled !== false,
@@ -58,9 +69,9 @@ export function tokenCount(tokens: EventV2.Data<typeof SessionEvent.Step.Ended>[
 export type Session = {
   readonly masks: Map<string, string>
   loaded: boolean
-  model?: Model
-  /** The latest provider turn's compaction input; a background summary reuses its model and transport. */
-  last?: SessionCompaction.Input
+  /** Successful existing archive-mask acquisition, separate from the
+   * historical attempted-load flag (which also trips on unavailable data). */
+  masksLoaded: boolean
   /** The running background summary; it resolves true when it recorded a summary. */
   running?: Deferred.Deferred<boolean>
   /** A background summary landed since the last turn check: that turn restarts on the compacted history. */
@@ -73,6 +84,9 @@ export type Session = {
 export interface Interface {
   readonly settings: Settings
   readonly session: (sessionID: SessionV2.ID) => Session
+  /** Only membership of already-loaded local state; no creation, archive
+   * acquisition, reference disclosure, freshness or recall authorization. */
+  readonly maskedResult: (sessionID: SessionV2.ID, callID: string) => true | undefined
 }
 
 /** Per-Location continuity state shared by the compaction strategy and the context tools. */
@@ -83,10 +97,14 @@ export function state(value: Settings): Interface {
   const sessions = new Map<SessionV2.ID, Session>()
   return {
     settings: value,
+    maskedResult: (sessionID, callID) => {
+      const found = sessions.get(sessionID)
+      return value.enabled && found?.masksLoaded && found.masks.has(callID) ? true : undefined
+    },
     session: (sessionID) => {
       const found = sessions.get(sessionID)
       if (found) return found
-      const created: Session = { masks: new Map(), loaded: false, failures: 0, requested: false, landed: false }
+      const created: Session = { masks: new Map(), loaded: false, masksLoaded: false, failures: 0, requested: false, landed: false }
       sessions.set(sessionID, created)
       return created
     },
@@ -129,11 +147,14 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     if (session.loaded) return
     session.loaded = true
     const stored = yield* ContinuityArchive.readMasks(sessionID).pipe(
+      Effect.map((masks) => ({ masks, available: true })),
       Effect.catch((error) =>
-        Effect.logWarning("continuity masks unavailable", { sessionID, reason: error.reason }).pipe(Effect.as([])),
+        Effect.logWarning("continuity masks unavailable", { sessionID, reason: error.reason })
+          .pipe(Effect.as({ masks: [], available: false })),
       ),
     )
-    for (const [call, reference] of stored) session.masks.set(call, reference)
+    for (const [call, reference] of stored.masks) session.masks.set(call, reference)
+    session.masksLoaded = stored.available
   })
 
   // Archive every selected result before its mask exists: a mask always points at recoverable output.
@@ -146,15 +167,19 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     const found = select(messages, session.masks)
     if (found.length === 0) return 0
     const written = found.map((candidate) => ({ candidate, chunks: ContinuityMaskingV2.chunks(sessionID, candidate) }))
+      .filter(({ chunks }) => chunks.length > 0 && chunks.length <= ContinuityArchive.MAX_SERIES_CHUNKS &&
+        chunks.reduce((bytes, chunk) => bytes + chunk.bytes, 0) <= ContinuityArchive.MAX_SERIES_BYTES)
+    if (!written.length) return 0
+    const next = new Map(session.masks)
+    for (const item of written) next.set(item.candidate.result.id, item.chunks[0]!.id)
     return yield* ContinuityArchive.publish(
       sessionID,
       written.flatMap((item) => item.chunks),
+      written.map((item) => item.chunks),
     ).pipe(
-      Effect.andThen(
-        Effect.sync(() => written.forEach((item) => session.masks.set(item.candidate.result.id, item.chunks[0].id))),
-      ),
-      Effect.andThen(Effect.suspend(() => ContinuityArchive.writeMasks(sessionID, [...session.masks]))),
-      Effect.as(found.length),
+      Effect.andThen(ContinuityArchive.writeMasks(sessionID, [...next])),
+      Effect.andThen(Effect.sync(() => written.forEach((item) => session.masks.set(item.candidate.result.id, item.chunks[0]!.id)))),
+      Effect.as(written.length),
       Effect.catch((error) =>
         Effect.logWarning("continuity masking skipped", { sessionID, reason: error.reason }).pipe(Effect.as(0)),
       ),
@@ -199,7 +224,14 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
       return compacted
     })
 
-  const background = Effect.fnUntraced(function* (sessionID: SessionV2.ID, last: SessionCompaction.Input) {
+  const current = (native: SessionCompaction.NativeSource) => Effect.gen(function* () {
+    if (!core.automaticEnabled()) return
+    const fresh = yield* native.current
+    return core.automaticEnabled() ? fresh : undefined
+  })
+  const background = Effect.fnUntraced(function* (sessionID: SessionV2.ID, native: SessionCompaction.NativeSource) {
+    const fresh = yield* current(native)
+    if (!fresh) return "stale" as const
     const messages = yield* dependencies.store.context(sessionID)
     const snapshot = JSON.stringify(messages)
     // The summary replaces everything before it: record it only if the Session did not change while it ran.
@@ -208,28 +240,28 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
       publish: (definition, data, options) =>
         definition.type !== SessionEvent.Compaction.Ended.type
           ? dependencies.events.publish(definition, data, options)
-          : dependencies.store.context(sessionID).pipe(
-              Effect.orDie,
-              Effect.flatMap((current) =>
-                JSON.stringify(current) === snapshot
-                  ? dependencies.events.publish(definition, data, options)
-                  : Effect.die(new Stale()),
-              ),
-            ),
+          : Effect.gen(function* () {
+              if (!(yield* current(native)) || JSON.stringify(yield* dependencies.store.context(sessionID).pipe(Effect.orDie)) !== snapshot)
+                return yield* Effect.die(new Stale())
+              return yield* dependencies.events.publish(definition, data, options)
+            }),
     }
-    const pass = SessionCompaction.make({ ...dependencies, events })
+    const pass = SessionCompaction.make({ ...dependencies, events, llm: {
+      stream: (request) => Stream.unwrap(current(native).pipe(Effect.flatMap((resolved) =>
+        resolved ? Effect.succeed(dependencies.llm.stream(LLM.updateRequest(request, resolved))) : Effect.die(new Stale())))),
+    } })
     const compacted = yield* pass.compactAfterOverflow({
-      ...last,
+      sessionID, model: fresh.model, request: LLM.updateRequest(native.request, fresh),
       entries: messages.map((message, seq) => ({ seq, message })),
     })
     return compacted ? ("committed" as const) : ("failed" as const)
   })
 
-  const start = (sessionID: SessionV2.ID, session: Session, last: SessionCompaction.Input) =>
+  const start = (sessionID: SessionV2.ID, session: Session, native: SessionCompaction.NativeSource) =>
     Effect.gen(function* () {
       const done = Deferred.makeUnsafe<boolean>()
       session.running = done
-      yield* background(sessionID, last).pipe(
+      yield* background(sessionID, native).pipe(
         Effect.catchDefect((defect) => (defect instanceof Stale ? Effect.succeed("stale" as const) : Effect.die(defect))),
         Effect.catch(() => Effect.succeed("failed" as const)),
         Effect.tap((outcome) =>
@@ -254,6 +286,7 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     })
 
   return {
+    maskedResult: dependencies.state.maskedResult,
     compact: Effect.fn("ContinuityStrategy.compact")(function* (input) {
       const session = dependencies.state.session(input.sessionID)
       if (yield* landed(session)) return true
@@ -262,7 +295,6 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     }),
     compactIfNeeded: Effect.fn("ContinuityStrategy.compactIfNeeded")(function* (input) {
       const session = dependencies.state.session(input.sessionID)
-      session.last = input
       if (yield* landed(session)) return true
       if (session.requested) {
         session.requested = false
@@ -281,7 +313,6 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
     }),
     transform: Effect.fn("ContinuityStrategy.transform")(function* (input) {
       const session = dependencies.state.session(input.sessionID)
-      session.model = input.model
       // The tool set already honours the agent's permissions (denied tools are not materialized), so a seat that
       // cannot call context_recall keeps its full history instead of stubs it cannot expand.
       if (!canRecall(input.tools)) return input.messages
@@ -293,16 +324,17 @@ export function make(dependencies: Dependencies): SessionCompaction.Interface {
       return ContinuityMaskingV2.apply(input.messages, session.masks)
     }),
     afterStep: Effect.fn("ContinuityStrategy.afterStep")(function* (input) {
+      if (!input.native || !core.automaticEnabled()) return
+      const context = input.native.request.model.route.defaults.limits?.context
+      if (context === undefined || context <= 0 || tokenCount(input.tokens) < context * trigger) return
       const session = dependencies.state.session(input.sessionID)
-      const context = session.model?.route.defaults.limits?.context
-      if (context === undefined || context <= 0 || !session.last || session.running) return
-      if (session.failures >= MAX_FAILURES || tokenCount(input.tokens) < context * trigger) return
-      yield* start(input.sessionID, session, session.last)
+      if (session.running || session.failures >= MAX_FAILURES) return
+      yield* start(input.sessionID, session, input.native)
     }),
   }
 }
 
-/** Replaces core `SessionCompaction.node`; with `continuity.enabled: false` it behaves exactly as the core default. */
+/** Replaces core `SessionCompaction.node`; with Rivet disabled it behaves exactly as the core default. */
 export const node = makeLocationNode({
   service: SessionCompaction.Service,
   layer: Layer.effect(
