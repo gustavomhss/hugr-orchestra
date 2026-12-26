@@ -10,34 +10,23 @@ import { investigationHref } from "./state"
 import "./workspace.css"
 
 type CopyKey = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
-const INVESTIGATIONS = ["screens", "flows", "changes", "proposals"] as const
-type Investigation = (typeof INVESTIGATIONS)[number]
-type DestinationId = AtlasViewId | "code-map" | Investigation
-type Destination = { view: DestinationId; icon: AtlasIconName; label: CopyKey }
+type Destination = { view: AtlasViewId; icon: AtlasIconName; label: CopyKey }
 
+// Five places to understand the project. Screens, flows, changes, proposals and the
+// library are perspectives inside Explore, not destinations of their own.
 const PRIMARY: readonly Destination[] = [
   { view: "overview", icon: "overview", label: "orchestra.atlas.v2.nav.overview" },
-  { view: "explore", icon: "fact", label: "orchestra.atlas.reading.nav" },
-  { view: "memory", icon: "memory", label: "orchestra.atlas.v2.nav.memory" },
+  { view: "explore", icon: "graph", label: "orchestra.atlas.frame.nav.explore" },
   { view: "facts", icon: "checkc", label: "orchestra.atlas.v2.inspector.facts" },
+  { view: "memory", icon: "memory", label: "orchestra.atlas.v2.nav.memory" },
   { view: "ownership", icon: "territory", label: "orchestra.atlas.v2.ownership" },
-  { view: "code-map", icon: "graph", label: "orchestra.atlas.narrative.surface.map" },
 ]
 
 const TOOLS: readonly Destination[] = [
-  { view: "screens", icon: "dock", label: "orchestra.atlas.narrative.surface.screens" },
-  { view: "flows", icon: "workflow", label: "orchestra.atlas.narrative.surface.flows" },
-  { view: "changes", icon: "drift", label: "orchestra.atlas.narrative.surface.changes" },
-  { view: "proposals", icon: "stack", label: "orchestra.atlas.narrative.surface.proposals" },
-  { view: "queries", icon: "search", label: "orchestra.atlas.v2.queries" },
   { view: "review", icon: "inbox", label: "orchestra.atlas.v2.nav.review" },
+  { view: "queries", icon: "search", label: "orchestra.atlas.v2.queries" },
   { view: "activity", icon: "history", label: "orchestra.atlas.v2.nav.activity" },
-]
-
-const MORE: readonly Destination[] = [
   { view: "genesis", icon: "settings", label: "orchestra.atlas.v2.nav.operations" },
-  { view: "how", icon: "fact", label: "orchestra.atlas.v2.nav.how" },
-  { view: "architecture", icon: "stack", label: "orchestra.atlas.v2.nav.architecture" },
 ]
 
 export type AtlasNavigationProps = {
@@ -52,17 +41,12 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
   const sectionsId = createUniqueId()
   const [menu, setMenu] = createStore({ expanded: false })
   const elements: { toggle?: HTMLButtonElement } = {}
-  const library = () =>
-    props.route.view === "explore" &&
-    (props.route.query.surface === "knowledge" || (!props.route.query.surface && props.route.query.corpus === "genesis"))
   const current = () => {
-    if (props.route.view === "explore" && !library())
-      return INVESTIGATIONS.find((surface) => surface === props.route.query.surface) ?? "code-map"
-    if (props.route.view === "unit") return "code-map"
+    if (["explore", "unit", "how", "architecture"].includes(props.route.view)) return "explore"
     return props.route.view === "fact" ? "facts" : props.route.view
   }
   const activeDestination = () =>
-    [...PRIMARY, ...TOOLS, ...MORE].find((item) => item.view === current()) ?? PRIMARY[0]
+    [...PRIMARY, ...TOOLS].find((item) => item.view === current()) ?? PRIMARY[0]
   createEffect(() => {
     current()
     setMenu("expanded", false)
@@ -70,20 +54,9 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
   const pending = () => props.model?.curationCount() ?? 0
   // The investigation adapter preserves scope, selection, reading and preparation.
   // A selected object is never converted into a destination's scope or filter.
-  const href = (view: DestinationId) => {
-    if (view === "code-map") return investigationHref(props.route, "explore", atlasExploreQuery("map"))
-    if (view === "screens" || view === "flows" || view === "changes" || view === "proposals")
-      return investigationHref(props.route, "explore", { surface: view })
-    if (view === "explore")
-      return investigationHref(
-        props.route,
-        view,
-        library() ? props.route.query : atlasExploreQuery("knowledge"),
-      )
-    return investigationHref(props.route, view)
-  }
-  const toolsActive = () =>
-    TOOLS.some((item) => item.view === current()) || ["genesis", "how", "architecture"].includes(props.route.view)
+  const href = (view: AtlasViewId) =>
+    investigationHref(props.route, view, view === "explore" ? atlasExploreQuery("map") : undefined)
+  const toolsActive = () => TOOLS.some((item) => item.view === current())
 
   function navigate(event: MouseEvent, path: string) {
     if (
@@ -116,7 +89,6 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
         href={href(item.view)}
         aria-current={current() === item.view ? "page" : undefined}
         data-atlas-destination={item.view}
-        data-atlas-perspective={item.view === "code-map" ? "map" : undefined}
         onClick={(event) => navigate(event, href(item.view))}
       >
         <Icon name={item.icon} />
@@ -195,9 +167,6 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
             </summary>
             <div class="atw-nav-help-content">
               <For each={TOOLS}>{destination}</For>
-              {destination(MORE[0])}
-              <span>{language.t("orchestra.atlas.v2.nav.understand")}</span>
-              <For each={MORE.slice(1)}>{destination}</For>
             </div>
           </details>
         </div>

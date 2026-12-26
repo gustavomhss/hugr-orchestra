@@ -10,6 +10,7 @@ import { investigationHref } from "./state"
 import type { createWorkspaceModel } from "./model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import "./home.css"
+import { AtlasBoard } from "./board"
 
 const DESTINATIONS = [
   { id: "understand", icon: "graph", view: "explore", query: { surface: "map" } },
@@ -19,6 +20,7 @@ const DESTINATIONS = [
 ] as const
 
 export function AtlasHomeWorkspace(props: {
+  onSelect: (id: string) => void
   active: boolean
   model: AtlasModel
   route: AtlasRoute
@@ -61,9 +63,8 @@ export function AtlasHomeWorkspace(props: {
   }
   return (
     <section class="atlas-v2 athome-page" data-atlas-v2="home-workspace" hidden={!props.active}>
-      <header class="athome-hero">
-        <h1>{language.t("orchestra.atlas.home.title")}</h1>
-        <p>{language.t("orchestra.atlas.home.description")}</p>
+      <header class="athome-hero athome-board-head">
+        <h1>{language.t("orchestra.atlas.v2.nav.overview")}</h1>
         <form
           class="athome-search"
           onSubmit={(event) => {
@@ -79,10 +80,11 @@ export function AtlasHomeWorkspace(props: {
             placeholder={language.t(
               canSearchKnowledge()
                 ? "orchestra.atlas.genesis.knowledge.search"
-                : "orchestra.atlas.home.searchPlaceholderCompact",
+                : "orchestra.atlas.v2.board.search",
             )}
             value={form.search}
             onInput={(event) => setForm("search", event.currentTarget.value)}
+            onKeyDown={(event) => { if (event.key === "Escape") setForm("search", "") }}
           />
           <button
             type="submit"
@@ -95,6 +97,12 @@ export function AtlasHomeWorkspace(props: {
         <p id={searchHintId} class="athome-search-hint">
           {language.t(canSearchKnowledge() ? "orchestra.atlas.home.libraryHint" : "orchestra.atlas.home.codeHint")}
         </p>
+      </header>
+      <Show when={props.active}>
+        <AtlasBoard workspace={props.workspace} model={props.model} onSelect={props.onSelect}
+          query={form.search} clearSearch={() => setForm("search", "")} />
+      </Show>
+      <div class="athome-hero">
         <div class="athome-start-actions">
           <Btn
             label={language.t("orchestra.atlas.home.ask")}
@@ -112,7 +120,42 @@ export function AtlasHomeWorkspace(props: {
             onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "screens" }))}
           />
         </div>
-      </header>
+      </div>
+      <Show
+        when={props.model.curationCount() + props.model.stats().drifted + props.model.stats().candidates > 0}
+      >
+        <section class="athome-attention" aria-label={language.t("orchestra.atlas.home.attention")}>
+        <button
+          type="button"
+          class="athome-attention-item"
+          onClick={() => atlas.go(investigationHref(props.route, "review"))}
+        >
+          <Icon name="inbox" />
+          <strong>{language.plural("orchestra.atlas.home.reviewCount", props.model.curationCount(), { count: props.model.curationCount() })}</strong>
+          <Icon name="arrow" />
+        </button>
+        <button
+          type="button"
+          class="athome-attention-item"
+          onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "drifted" }))}
+        >
+          <Icon name="drift" />
+          <strong>{language.plural("orchestra.atlas.home.driftedCount", props.model.stats().drifted, { count: props.model.stats().drifted })}</strong>
+          <Icon name="arrow" />
+        </button>
+        <button
+          type="button"
+          class="athome-attention-item"
+          onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "candidate" }))}
+        >
+          <Icon name="fact" />
+          <strong>
+            {language.plural("orchestra.atlas.home.candidatesCount", props.model.stats().candidates, { count: props.model.stats().candidates })}
+          </strong>
+          <Icon name="arrow" />
+        </button>
+        </section>
+      </Show>
       <div class="athome-main">
         <section class="athome-intents">
           <h2>{language.t("orchestra.atlas.home.choose")}</h2>
@@ -136,31 +179,6 @@ export function AtlasHomeWorkspace(props: {
           </For>
         </section>
         <aside class="athome-aside">
-          <section class="athome-learning">
-            <span class="athome-learning-mark">
-              <Icon name="workflow" />
-            </span>
-            <h2>{language.t("orchestra.atlas.home.learnTitle")}</h2>
-            <p>{language.t("orchestra.atlas.home.learnDescription")}</p>
-            <Btn
-              label={language.t("orchestra.atlas.home.learn")}
-              icon="arrow"
-              onClick={() =>
-                atlas.go(
-                  investigationHref(props.route, "explore", { surface: "flows", flow: undefined, step: undefined }),
-                )
-              }
-            />
-            <button
-              type="button"
-              class="athome-screen-link"
-              onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "screens" }))}
-            >
-              <Icon name="dock" />
-              {language.t("orchestra.atlas.home.screens")}
-              <Icon name="arrow" />
-            </button>
-          </section>
           <section class="athome-read">
             <span class="atw-eyebrow">{language.t("orchestra.atlas.home.reading")}</span>
             <div>
@@ -180,13 +198,6 @@ export function AtlasHomeWorkspace(props: {
                   : language.t("orchestra.atlas.workspace.unknown")}
               </dd>
             </dl>
-            <Show when={props.model.curationCount() > 0}>
-              <button type="button" onClick={() => atlas.go(investigationHref(props.route, "review"))}>
-                <Icon name="inbox" />
-                {language.t("orchestra.atlas.home.reviewCount", { count: props.model.curationCount() })}
-                <Icon name="arrow" />
-              </button>
-            </Show>
           </section>
         </aside>
       </div>

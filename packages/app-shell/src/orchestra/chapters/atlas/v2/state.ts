@@ -59,9 +59,41 @@ export function investigationState(route: AtlasRoute) {
   }
 }
 
+// View-local keys travel only to the view that owns them. The investigation core
+// (scope, selection, target, reading, impact and any open preparation) travels
+// everywhere; map/screen/flow state stays in Explore, query state in Queries.
+const EXPLORE_LOCAL = [
+  "surface",
+  "screenMap",
+  "screen",
+  "screenSection",
+  "base",
+  "head",
+  "impactScope",
+  "comparison",
+  "flow",
+  "step",
+  "proposal",
+  "element",
+  "dataContext",
+  "mapFilter",
+  "mapMode",
+  "mapDetail",
+  "relation",
+] as const
+const QUERY_LOCAL = ["saved", "execution", "queryScope", "queryText", "mode", "collection"] as const
+const EXPLORE_VIEWS: readonly AtlasViewId[] = ["explore", "unit", "how", "architecture"]
+const exploreLocal = new Set<string>(EXPLORE_LOCAL)
+const queryLocal = new Set<string>(QUERY_LOCAL)
+
 export function investigationHref(route: AtlasRoute, view: AtlasViewId, patch: AtlasQueryPatch = {}, param = "") {
+  const carried = CONTEXT.filter(
+    (key) =>
+      !(exploreLocal.has(key) && !EXPLORE_VIEWS.includes(view)) &&
+      !(queryLocal.has(key) && view !== "queries"),
+  )
   return atlasHref(view, param, {
-    ...Object.fromEntries(CONTEXT.flatMap((key) => (route.query[key] ? [[key, route.query[key]]] : []))),
+    ...Object.fromEntries(carried.flatMap((key) => (route.query[key] ? [[key, route.query[key]]] : []))),
     experience: "2",
     scope: investigationState(route).scope,
     ...patch,

@@ -271,9 +271,8 @@ export async function openAtlas(page: Page, suffix = "") {
   await page.goto("/orchestra/atlas" + suffix, { waitUntil: "domcontentloaded" })
   await expect(page.locator('[data-component="orchestra-atlas"]')).toHaveAttribute("data-atlas-experience", "2")
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
-  if (!suffix) await expect(page).toHaveURL((url) => url.pathname === "/orchestra/atlas/explore"
-    && url.searchParams.get("experience") === "2" && url.searchParams.get("surface") === "knowledge"
-    && url.searchParams.get("corpus") === "genesis")
+  if (!suffix) await expect(page).toHaveURL((url) => url.pathname === "/orchestra/atlas/overview"
+    && url.searchParams.get("experience") === "2")
 }
 export async function navigate(page: Page, destination: string) {
   const nav = page.locator('[data-atlas-v2="navigation"]')

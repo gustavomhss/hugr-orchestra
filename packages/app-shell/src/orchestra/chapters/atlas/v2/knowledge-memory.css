@@ -112,8 +112,9 @@
 }
 .atk-members {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--atm-space-xs);
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: var(--atm-space-xs) var(--atm-space-md);
 }
 .atk-members > button {
   display: flex;
@@ -183,10 +184,9 @@
   background: var(--mx-soft);
 }
 .atk-memory-controls .atk-tabs > button {
-  flex: 1;
+  flex: none;
   min-inline-size: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   min-block-size: var(--atm-control);
   padding: var(--atm-space-sm) var(--atm-space-md);
   border-radius: var(--orchestra-radius-sm);
@@ -320,6 +320,7 @@
   margin-block-end: var(--atm-space-xl);
 }
 .atlas-v2 .atk-memory-record h2 {
+  justify-self: start;
   font: 600 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
   overflow-wrap: anywhere;
 }

@@ -6,7 +6,7 @@ export function migrateAtlasHref(current: AtlasRoute, href: string) {
   if (!(href === ATLAS_BASE || href.startsWith(`${ATLAS_BASE}/`) || href.startsWith(`${ATLAS_BASE}?`))) return href
   const parsed = new URL(href, "https://atlas.invalid")
   if ((parsed.pathname === ATLAS_BASE || parsed.pathname === `${ATLAS_BASE}/`) && !parsed.search)
-    return atlasHref("explore", "", { experience: "2", surface: "knowledge", corpus: "genesis" })
+    return atlasHref("overview", "", { experience: "2" })
   const target = parseAtlasRoute(parsed.pathname, parsed.search)
   const legacyMap = target.view === "explore" && ["map", "list"].includes(target.query.view)
   const health = target.view === "overview" && target.query.show === "health"

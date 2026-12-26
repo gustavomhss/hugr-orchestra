@@ -1,5 +1,9 @@
 # Orchestra interface specification
 
+Atlas Explore: at 420px of map width or less, the search summary and results share one scroll region so increased text spacing cannot squeeze the result into a single line.
+
+Atlas Overview: up to eight groups surround the project on a 420px minimum-height map. Dashed lines indicate membership. The shared project search occupies 48% of the heading row, stacking at 700px, and returns a scrollable list capped at 320px. Above 860px the relationship board reserves 28% (264–340px) for a scrolling inspector beside a 540px minimum-height graph. Below that the inspector follows the graph and caps at 420px. At 580px and below the focus precedes both lists. Green marks consumers and blue marks dependencies, with direction also named on each column.
+
 Inbox Slack login extends only the existing Sources dialog: shared section, button, link and status styles;
 no new glass layer, palette, material token or standalone settings page. The development fixture catalog remains
 presentation-only and never mounts the real login controller. The account panel explicitly distinguishes a

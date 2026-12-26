@@ -85,7 +85,8 @@ for (const variant of [
     let completed = false
     let factNavigation: Record<string, unknown> | undefined
     try {
-      await h.go("explore", { surface: "knowledge", corpus: "genesis" })
+      await h.go("explore", { surface: "map" })
+      await h.workspace.getByRole("button", { name: "Conhecimento", exact: true }).click()
       const library = page.locator('[data-atlas-reading="library"]')
       await expect(library.getByRole("status")).toContainText("Nenhum corpus aprovado")
       await expect(library.getByText(
@@ -365,7 +366,8 @@ for (const variant of [
     const h = createCaptureHarness(page, testInfo, fixture, { ...variant, locale: "en" })
     let completed = false
     try {
-      await h.go("explore", { surface: "knowledge", corpus: "genesis" })
+      await h.go("explore", { surface: "map" })
+      await h.workspace.getByRole("button", { name: "Knowledge", exact: true }).click()
       const library = page.locator('[data-atlas-reading="library"]')
       await expect(library.getByRole("status")).toHaveText("No approved Genesis corpus is configured for this workspace.")
       await expect(library.getByText(

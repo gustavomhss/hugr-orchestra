@@ -641,7 +641,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
           try { checkpoint() } catch (error) { failures.push(error) }
         }
       })
-      await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="code-map"]').click()
+      await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="explore"]').click()
       await expect(page).toHaveURL((url) => url.searchParams.get("surface") === "map")
       const tools = page.locator('[data-atlas-v2="navigation"] details.atw-nav-help')
       await tools.locator("summary").click()

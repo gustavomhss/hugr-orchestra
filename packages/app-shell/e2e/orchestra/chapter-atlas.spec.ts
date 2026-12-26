@@ -109,7 +109,7 @@ test("every Atlas view renders the store", async ({ page, atlas }) => {
     await expect(main.locator(`[data-atlas-v2="review-workspace"] [data-fact-key="${drifted.key}"]`)).toContainText(drifted.claim)
   })
   await test.step("Architecture and fact-to-context preserve source, reading and progression", async () => {
-    await navigate(page, "architecture")
+    await page.goto("/orchestra/atlas/architecture?experience=2", { waitUntil: "domcontentloaded" })
     const flow = main.locator('[data-atlas-v2="flow-workspace"]')
     await expect(flow.getByRole("heading", { name: "One clear path at a time.", exact: true })).toBeVisible()
     await flow.getByRole("button", { name: /From a fact to working context/ }).click()
@@ -122,7 +122,7 @@ test("every Atlas view renders the store", async ({ page, atlas }) => {
     await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
     await expect(ownership.locator(".atk-ownership-responsibility")).toContainText("atlas-ui-reviewer")
     await expect(ownership.locator('[data-document-rule="' + SYNTHETIC.fact + '"]')).toContainText(original.claim)
-    await navigate(page, "how")
+    await page.goto("/orchestra/atlas/how?experience=2", { waitUntil: "domcontentloaded" })
     await expect(flow.getByRole("heading", { name: "Record a claim", exact: true })).toBeVisible()
     await flow.getByRole("button", { name: "Next step", exact: true }).click()
     await expect(page).toHaveURL((url) => url.searchParams.get("flow") === "fact-to-context"
@@ -280,17 +280,17 @@ test("a server without the atlas routes says so", async ({ page, atlas }) => {
   const projectReads = () => atlas.requests.filter((request) => request.method === "GET"
     && ["/api/atlas/snapshot", "/api/atlas/review"].includes(request.path))
   const genesisReads = () => atlas.requests.filter((request) => request.path === "/api/atlas/genesis/knowledge")
-  await navigate(page, "code-map")
+  await navigate(page, "explore")
   await expect(main).toContainText("This server does not provide Atlas.")
   expect(projectReads().map((request) => request.path).sort()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
-  await navigate(page, "explore")
+  await page.goto("/orchestra/atlas/explore?experience=2&surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
   const library = main.locator('[data-atlas-reading="library"]')
   await expect(library.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
   atlas.setGenesis(genesisFixture("c", "Independent Genesis corpus"))
   await library.getByRole("button", { name: "Try again", exact: true }).click()
   await expect(library.getByRole("link", { name: /Independent Genesis corpus/ })).toBeVisible()
   await expect.poll(() => genesisReads().length).toBe(2)
-  await navigate(page, "code-map")
+  await navigate(page, "explore")
   await expect(main).toContainText("This server does not provide Atlas.")
   expect(projectReads().map((request) => request.path).sort()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
   for (const request of projectReads()) expect(new URL(request.url).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
@@ -301,10 +301,13 @@ test("Genesis Home preserves facts and Explore reads the approved body and revie
   await openAtlas(page)
   const main = page.locator(".atlas-main")
   const library = main.locator('[data-atlas-reading="library"]')
+  await navigate(page, "explore")
+  const projectReads = () => atlas.requests.filter((request) =>
+    ["/api/atlas/snapshot", "/api/atlas/review"].includes(request.path))
+  const beforeLibrary = projectReads().length
+  await main.locator('[data-atlas-perspective="knowledge"]').click()
   await expect(library.getByRole("link", { name: /Approved entry/ })).toBeVisible()
-  expect(atlas.requests.filter((request) =>
-    ["/api/atlas/snapshot", "/api/atlas/review"].includes(request.path),
-  )).toEqual([])
+  expect(projectReads()).toHaveLength(beforeLibrary)
   await navigate(page, "overview")
   const home = main.locator('[data-atlas-v2="home-workspace"]')
   await expect(home.locator("dt").filter({ hasText: "Recorded facts" }).locator("xpath=following-sibling::dd[1]"))
@@ -317,6 +320,7 @@ test("Genesis Home preserves facts and Explore reads the approved body and revie
   await detail.locator("[data-fact-identity] > summary").click()
   await expect(detail.locator(".atv-identity-code").filter({ hasText: original.hash })).toHaveText(original.hash)
   await navigate(page, "explore")
+  await main.locator('[data-atlas-perspective="knowledge"]').click()
   await library.getByRole("searchbox", { name: "Search Genesis documents and observations" }).fill("search phrase")
   await library.getByRole("link", { name: /Approved entry/ }).click()
   const reader = library.locator('[data-atlas-reading="reader"]')

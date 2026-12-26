@@ -1,17 +1,23 @@
 # The Atlas screen
 
-Open **Atlas** in the Orchestra sidebar to understand the current project, follow its sources and prepare work with explicit context. The normal entry opens **Library**. Its **New to Atlas?** invitation leads to **Atlas overview**, where you can choose a goal, ask a question or find a familiar screen's implementation.
+Open **Atlas** in the Orchestra sidebar to understand the current project, follow its sources and prepare work with explicit context. **Overview** shows what needs attention and lets you choose a goal, ask a question or find a familiar screen's implementation.
 
 For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide describes the current interface.
 
 ## Choose a starting point
 
-The main navigation keeps Overview, Library, Memory, Facts, Responsibilities and Code map close at hand. **Overview** always returns to the goals and first-use orientation. **Tools** opens the other investigation and operational destinations and guided **Paths**:
+On **Overview**, type an area, file path or recorded purpose to see matches on the board. Select a match to focus it, press Escape to clear the search, or submit to search in Explore. Dashed lines show which groups belong to the project. The arrows on the project card page through groups when there are more than eight.
+
+Inside a group, the left column shows who uses it; the right shows its dependencies. If the group spans several folders, choose a folder in the side panel to see relationships inside the group, or search across the group's files. Select a file to focus its direct relationships or open its details in Explore. Use the path above the map to return to a folder, group or project.
+
+Select a connection to see its source and destination pairs. Open either file in **Explore**, then use **Back** to return to the same connection. **Center on map** moves the selected neighbor to the center. Close the connection to return to the previous list. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
+
+The main navigation contains **Overview**, **Explore**, **Facts**, **Memory** and **Responsibilities**. In **Explore**, switch between **Code map**, **Knowledge**, **Screens**, **Flows**, **Changes** and **Proposals**. Open **Tools** for **Review**, **Queries**, **Activity** and **Operations**.
 
 | Destination    | Use it to                                                                                                     |
 | -------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Library**    | Read approved Genesis documents, observations and the source excerpts supporting them.                       |
-| **Code map**   | Inspect code objects and relationships in a map or list.                                                       |
+| **Explore → Knowledge** | Read approved Genesis documents, observations and the source excerpts supporting them in the Library. |
+| **Explore → Code map** | Inspect code objects and relationships in a map or list. |
 | **Facts**      | Search recorded knowledge and inspect its authority, proof, source and history.                               |
 | **Responsibilities** | Read the responsibility and briefing for a scope, inspect policy, and prepare local ownership files.          |
 | **Queries**    | Run a supported reading or verification, inspect its result, and save an investigation.                       |
@@ -26,13 +32,15 @@ In a narrow window, the navigation shows the current section. Open that control 
 
 ## Read the Library
 
+Choose **Explore → Knowledge**, or press **/** and select **Library**. The **g** then **k** shortcut also opens the Library when the project map is unavailable.
+
 On Desktop, Home can start reading the selected trusted project's approved Library in the background. The built-in server keeps one successful reading in the window for up to a minute. Opening the Library can reuse that work while the project stays selected. **Refresh** requests a new verification. The Library can open before Atlas loads Facts, the code graph or the review queue.
 
 Choose a document, observation or source excerpt. An observation shows the document it belongs to beside its text; its kind and source path supply additional context. Excerpts belong to the source record as a whole; the original record does not assign them to individual observations. Use subjects, tabs and search to narrow the available collection, then return from the reader to continue browsing.
 
 If a search or subject returns no results, **Clear filter** restores the available collection and returns keyboard focus to search. It clears the search text, subject and result page while keeping the selected Documents or Observations tab and the investigation's scope and context target.
 
-**Find where to start** opens the overview's goals and guided paths. This invitation also remains available when Library knowledge is unavailable. It does not create or approve documents.
+**Find where to start** returns to Overview. This invitation also appears when no approved corpus is configured.
 
 ## Find code and read the graph
 
@@ -70,7 +78,7 @@ Select an object and choose **Impact**. The impact view follows known consumers 
 
 Read coverage alongside the result. The map scope's coverage disclosure shows its keyboard focus inside the rounded surface; expand it with Enter or Space. A completed traversal means that Atlas followed the known relationships; missing extraction or unresolved references can still leave the result partial. Hiding an intermediate node in the view does not remove it from a witness path.
 
-Use **Tools → Changes** to compare a base and destination revision. Inspect changed and removed objects, relation changes, affected knowledge and the code diff. Each explanation belongs to one side of the comparison. A path assembled from an edge in the base and a different edge in the destination is not an observed dependency path.
+Use **Explore → Changes** to compare a base and destination revision. Inspect changed and removed objects, relation changes, affected knowledge and the code diff. Each explanation belongs to one side of the comparison. A path assembled from an edge in the base and a different edge in the destination is not an observed dependency path.
 
 An explicit association with a plan or work package adds its declared intent to the comparison. That association does not establish that the implementation satisfies the plan. See [Atlas impact](atlas-impact.md) for coverage and revision-specific evidence.
 
@@ -132,11 +140,11 @@ Native Atlas forms provide a **Close** action in the header. Close, Cancel and E
 
 ## Start from a screen, a path or a proposal
 
-**Tools → By screen** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.
+**Explore → Screens** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.
 
 From Responsibilities, **Code of this section** opens the corresponding section in **By screen**. It follows the chapter's literal import, observed component imports and JSX, and the separate document-data adapter call in the selected project's current files. Expand the chain for paths and observed line numbers; expand each captured source for its complete text and SHA-256. An unavailable or ambiguous link is reported as a gap. Registry counts cover the supported chapter registry, not every nested screen or backend call.
 
-**Paths** explains one sequence at a time. The built-in Orchestra guides follow a fact into context, code into review, ownership into publication, and a checkpoint into a session. They are available when their real source objects exist in the current catalogue. Pause at a step, inspect its implementation, and return to continue.
+**Explore → Flows** explains one sequence at a time. The built-in Orchestra guides follow a fact into context, code into review, ownership into publication, and a checkpoint into a session. They are available when their real source objects exist in the current catalogue. Pause at a step, inspect its implementation, and return to continue.
 
 An explanatory path describes how the implementation fits together. An observed execution needs a corresponding native receipt. Saving a path does not turn a declaration into execution evidence.
 

@@ -1311,6 +1311,24 @@
     "note": "Epic package-boundary correction uses existing named exports and three exact private test-only re-export facades for real Maestro, Core and Server implementations. CLI adds three existing workspace development dependency declarations and the matching canonical lock workspace stanza; existing resolved packages and versions are unchanged. No widened runtime surface, no waiver or ledger exemption. Exact ownership assigns the Rivet platform adapter to existing Atlas domain; Core README contract line is generated from that owner. Reviewed indexed technical bodies record the delta; unindexed historical documents and Platform200 locators remain original pinned evidence (no historical coverage or activation claim). Full static boundary gate: 7254 files, 7719 edges, zero violations/new/stale; three inherited dynamic analysis limits. Canonical lock manifest and generated README checks pass. Exact frozen-install code-only composed CLI 51735957635 four cases/zero failures; integrated official guard and full matrix are pending. Public code-and-body commit e58ee7bbb640cd88ef883eb7c2a312cebc8653f8."
   },
   {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.app-session",
+      "S2:s2.l2.app-session",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry"
+    ],
+    "sources": {
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css": "100644:bc04ec149d808049fad34bb260b1ef59bd9aaa9e"
+    },
+    "note": "Memory member rows and controls keep their labels aligned and on one line in the revised Atlas layout. This is a presentation-only change; memory behavior, source authority and delivery guarantees are unchanged."
+  },
+  {
     "decision": "retained",
     "documents": [
       "S5:s5.platform-guard-policy.source-l1"
@@ -1333,6 +1351,32 @@
       "modules/continuity/test/v2-strategy.test.ts": "100644:2cf5a1973d68f87acdeda74f99e2348b008b4f96"
     },
     "note": "The same Continuity strategy now uses a single native no-tool structured delta producer (bounded one eligible response correction), protected owner intent/decision spaces, exact source locators and incremental custody, a verified cached render and bounded current authorized typed alias recall. Ordinary independently authorized archive pressure relief is separate, works with preventive auto off, and does not publish a typed checkpoint. The exact public baseline pressure case was restored: six reads, six masks, two verified four-page archives, 17 actual normalized requests / 994086 bytes, no typed producer/Ended. The exact private integrated Continuity pack passed 179/179 including semantic and >10k-row native restart proofs; paired Facts OFF/ON preserved the same outcome and calls, ON added 224 serialized bytes, no measured savings in this case; Frontier remains optional default off. Existing private Atlas handoff authority is distinct and unchanged. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S4:S4:L1:host-boundaries. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S4:S4:L1:continuity-rag. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. The existing maintenance fixture implementation and 44 cases are structurally split into v2-maintenance.test.ts, v2-maintenance-boundaries.test.ts and v2-maintenance-fixture.ts; the existing 40 domain cases split into domain.test.ts and incremental.test.ts with the same helper and complete case bodies. Actual full private native D Continuity selection 179/179, 35,618 assertions across 11 selected files, including existing F4 semantic and long physical custody/recall proof; no new memory behavior or removed case. The updated S4 host boundaries body records the relocated source locus, historical unindexed Continuity/RAG direct key is retained.\n\nRivet protected-decision test-only successor: exact independently reviewed private test commit 34ed6068955d1173cf09fb3a3a13e7dfbdf7eff5 (tree a06add0f2d54d06b4f7e82240bf1e0c2047964e5). Four added deterministic cases exercise user and agreed retirement/replacement with fresh owner evidence and unchanged independent guarded items, actual native compaction and SQLite reopen, one current outgoing memory carrier, and absence of the retired choice/source sentence. Exact two-file selection 54/54, 762 assertions before and after restoring five transient adverse faults; user-only and agreed-only omissions fail only their respective two new cases, while synthetic fixture-boundary duplicate-checkpoint and choice/quote echoes fail both native cases. Existing historical receipts remain tied to their source revisions. The refreshed stamp records only the expanded test evidence; no runtime, policy, guard, existing document body, native activation, hosted qualification or real-model behavioral claim is changed."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
+      "S1:s1.subslice05.ownership.l4",
+      "S2:s2.l1.app-session",
+      "S2:s2.l2.app-session",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry"
+    ],
+    "sources": {
+      "docs/guides/atlas-screen.md": "100644:9f536281187235969cc80ee72920617c9fdae54e",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts": "100644:4cdeb7679bd58302b969ae1159cb4f01c60f6eb7"
+    },
+    "note": "The Atlas guide and English and Brazilian Portuguese labels describe a searchable Overview project map. Dashed lines indicate group membership. Opening an area or folder distinguishes consumers from dependencies, with directed file pairs in the inspector. The URL preserves the selected connection on return from Explore. Partial coverage can omit dependencies. These navigation changes do not alter ownership, approval or execution authority."
   },
   {
     "decision": "updated",

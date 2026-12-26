@@ -474,6 +474,16 @@
   }
 }
 @container atlas-map (max-width: 420px) {
+  /* Let the summary scroll away when enlarged text fills the search pane. */
+  .atv-explorer-search {
+    overflow: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  .atv-explorer-search-results {
+    flex: none;
+    overflow: visible;
+  }
   .atv-explorer-controls {
     gap: 4px 8px;
     padding-inline: 9px;
