@@ -56,3 +56,7 @@ Abra outro leitor sobre o mesmo estado publicado. Use `ownership.index/read` via
 ## Classificar evidência e encerrar o registro
 
 CI histórica 43094387837/1b5a4801: 220 casos, 22 mutações, 18 outputs, dois WARN; driver NOT_RUN. CI 48223255006: typecheck e 78 testes focados verdes, scanner só sintaxe. Nenhuma comprova novo binding ou operação. Dez holds/limites herdados continuam; custo/modelo/tokens/tentativas físicas não expostos UNKNOWN. [P/producers/ci-c1/receipt.json; L3 § Manutenção e alcance da evidência]
+
+## Delta de robustez do Rivet
+
+Na manutenção do Rivet, diferencie controles de resumo automático, máscara de pressão e recuperação explícita. Verifique o conteúdo nativo ou a série de arquivo por identidade exata; compare o checkpoint escolhido com o blob landed e o shard válido atual. Leituras selecionadas e joins de validação foram estreitados, mas a composição do manifesto Atlas ainda observa todo o projeto. Para comparar desempenho, separe bytes/tokens estimados, chamadas, SQL, I/O e latência medida; não deduza cobrança ou qualidade a partir de fixtures.

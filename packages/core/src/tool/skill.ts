@@ -1,5 +1,6 @@
 export * as SkillTool from "./skill"
 
+import { ContextHistory } from "../session/context-history"
 import path from "path"
 import { ToolFailure } from "@orchestra/llm"
 import { Effect, Layer, Option, Schema } from "effect"
@@ -37,9 +38,15 @@ export const Output = Schema.Struct({
 
 export const description = ToolText.skill
 
-export const toModelOutput = (skill: SkillV2.Info, files: ReadonlyArray<string>, next: ReadonlyArray<Node> = []) => {
+type Attest = (guide: { text: string; body: string }) => void
+
+export const toModelOutput = (
+  skill: SkillV2.Info, files: ReadonlyArray<string>, next: ReadonlyArray<Node> = [], attest?: Attest,
+) => {
   const directory = path.dirname(skill.location)
-  return [
+  // Child descriptions and when/not-when routes are authored instructions too. The
+  // only removable suffix is this renderer's sample list, never a heading found in the skill.
+  const body = [
     `<skill_content name="${skill.name}">`,
     `# Skill: ${skill.name}`,
     "",
@@ -63,6 +70,9 @@ export const toModelOutput = (skill: SkillV2.Info, files: ReadonlyArray<string>,
         ]),
     `Base directory for this skill: ${directory}`,
     "Relative paths in this skill (e.g., scripts/, reference/) are relative to this base directory.",
+  ].join("\n")
+  const text = [
+    body,
     "Note: file list is sampled.",
     "",
     "<skill_files>",
@@ -70,6 +80,8 @@ export const toModelOutput = (skill: SkillV2.Info, files: ReadonlyArray<string>,
     "</skill_files>",
     "</skill_content>",
   ].join("\n")
+  attest?.({ body, text })
+  return text
 }
 
 /** A child node as its parent's "Next level" index shows it. */
@@ -94,6 +106,7 @@ export const load = Effect.fn("SkillTool.load")(function* (
   fs: FSUtil.Interface,
   skill: SkillV2.Info,
   children: ReadonlyArray<SkillV2.Info> = [],
+  attest?: Attest,
 ) {
   const files = path.basename(skill.location) === "SKILL.md" ? yield* sampleFiles(fs, path.dirname(skill.location)) : []
   const next = yield* Effect.forEach(children, (child) =>
@@ -106,7 +119,7 @@ export const load = Effect.fn("SkillTool.load")(function* (
       }),
     ),
   )
-  return toModelOutput(skill, files, next)
+  return toModelOutput(skill, files, next, attest)
 })
 
 /**
@@ -263,13 +276,11 @@ const layer = Layer.effectDiscard(
                 const decision = yield* store.charge(context.sessionID, { type: "skill", name: skill.name })
                 if (!decision.admitted) return yield* new ToolFailure({ message: decision.deviation.detail })
               }
-              return {
-                name: skill.name,
-                directory: path.dirname(skill.location),
-                output: yield* load(fs, skill, scoped(SkillV2.children(current, skill), state?.scope)).pipe(
-                  Effect.mapError((error) => unableToLoad(input.name, error)),
-                ),
-              }
+              const capture = yield* ContextHistory.Capture
+              const output = yield* load(fs, skill, scoped(SkillV2.children(current, skill), state?.scope),
+                capture ? (guide) => capture({ message: context.assistantMessageID, call: context.toolCallID, ...guide }) : undefined,
+              ).pipe(Effect.mapError((error) => unableToLoad(input.name, error)))
+              return { name: skill.name, directory: path.dirname(skill.location), output }
             }),
         }),
       })

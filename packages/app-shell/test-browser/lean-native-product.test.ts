@@ -61,8 +61,13 @@ function proof() {
     const workspaceBin = path.join(unsafeProject, "bin")
     const shell = path.join(scratch, "configured-shell")
     const globalConfig = path.join(scratch, "global-config")
-    const hits: { messages: { role: string; tool_call_id?: string; content: string }[] }[] = []
+    const hits: {
+      messages: { role: string; tool_call_id?: string; content: string; tool_calls?: { id?: string; function?: { name?: string } }[] }[]
+      tools?: { function?: { name?: string } }[]
+    }[] = []
     const requests: string[] = []
+    const opened = new Set<string>()
+    const confirmed = new Set<string>()
     const turn = { callID: "call_enabled", directory: project, command: "go test -v ." }
     const provider = http.createServer((req, res) => {
       requests.push(req.url ?? "(missing route)")
@@ -72,14 +77,36 @@ function proof() {
         if (!req.url?.endsWith("/chat/completions")) return void res.writeHead(400).end("unexpected provider route")
         const body = JSON.parse(Buffer.concat(bytes).toString("utf8"))
         hits.push(body)
-        const complete = body.messages.some((message: { role: string; tool_call_id?: string }) => message.role === "tool" && message.tool_call_id === turn.callID)
-        const invoke = !complete && body.tools?.some((tool: { function?: { name?: string } }) => tool.function?.name === "bash")
-        const delta = invoke ? { tool_calls: [{ index: 0, id: turn.callID, type: "function", function: {
+        const received = (id: string) => body.messages.filter((message: { role: string; tool_call_id?: string }) => message.role === "tool" && message.tool_call_id === id)
+        const complete = received(turn.callID).length > 0
+        const offered = (body.tools ?? []).map((tool: { function?: { name?: string } }) => tool.function?.name)
+        const discoverID = turn.callID + "_discover"
+        const invoke = !complete && offered.includes("bash")
+        const discover = !complete && !invoke && offered.includes("discover_tools") && !opened.has(turn.callID)
+        // Naming has no tool surface. The actual task must either use admitted Bash
+        // or open that exact tool through the real discovery navigator first.
+        if (!complete && offered.length && !invoke && !discover)
+          return void res.writeHead(400).end("Fixture Bash was not admitted after discovery")
+        if (discover) opened.add(turn.callID)
+        if (invoke && opened.has(turn.callID)) {
+          const pages = received(discoverID)
+          let admitted = false
+          try {
+            const page = pages.length === 1 ? JSON.parse(pages[0].content) : undefined
+            admitted = Array.isArray(page?.children) && page.children.length === 0 &&
+              Array.isArray(page?.tools) && page.tools.length === 1 && page.tools[0] === "bash"
+          } catch {}
+          if (!admitted) return void res.writeHead(400).end("Fixture did not receive actual Bash discovery evidence")
+          confirmed.add(turn.callID)
+        }
+        const delta = discover ? { tool_calls: [{ index: 0, id: discoverID, type: "function", function: {
+          name: "discover_tools", arguments: JSON.stringify({ path: "bash" }),
+        } }] } : invoke ? { tool_calls: [{ index: 0, id: turn.callID, type: "function", function: {
           name: "bash", arguments: JSON.stringify({ command: turn.command, workdir: turn.directory, timeout: 120000 }),
         } }] } : { content: "done" }
         res.writeHead(200, { "content-type": "text/event-stream" })
         res.end([{ role: "assistant", ...delta }, {}].map((delta, index) => `data: ${JSON.stringify({ id: "completion", object: "chat.completion.chunk", created: 1,
-          model: "test-model", choices: [{ index: 0, delta, finish_reason: index ? (invoke ? "tool_calls" : "stop") : null }] })}\n\n`).join("") + "data: [DONE]\n\n")
+          model: "test-model", choices: [{ index: 0, delta, finish_reason: index ? (invoke || discover ? "tool_calls" : "stop") : null }] })}\n\n`).join("") + "data: [DONE]\n\n")
       })
     })
     yield* Effect.acquireRelease(
@@ -204,6 +231,8 @@ function proof() {
     }
     const dashboard = async (directory = project) => (await call<{ data: LeanDashboard.Info }>("/api/lean", "GET", undefined, directory)).data
     const invokeTool = async (callID: string, directory = project, command = "go test -v .") => {
+      const hitStart = hits.length
+      const requestStart = requests.length
       turn.callID = callID
       turn.directory = directory
       turn.command = command
@@ -220,7 +249,46 @@ function proof() {
         throw cause
       }
       const received = hits.flatMap((hit) => hit.messages).filter((message) => message.role === "tool" && message.tool_call_id === callID)
+      if (received.length !== 1) {
+        // This subprocess/server/project graph is disposable and synthetic.
+        // Diagnostics are best-effort and can never replace the original assertion.
+        try {
+          const record = (value: unknown): Record<string, unknown> =>
+            value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {}
+          const list = (value: unknown, max: number) => Array.isArray(value) ? value.slice(0, max) : []
+          const redact = (value: string) => value.replaceAll(authorization, "[fixture authorization]")
+            .replaceAll(password, "[fixture password]").replaceAll("synthetic-key", "[fixture key]")
+          const label = (value: unknown) => typeof value === "string" ? redact(value).slice(0, 96) : undefined
+          const wire = hits.slice(hitStart, hitStart + 8).map((entry) => {
+            const hit = record(entry)
+            return {
+              tools: list(hit.tools, 20).map((tool) => label(record(record(tool).function).name)),
+              messages: list(hit.messages, 20).map((entry) => {
+                const message = record(entry)
+                return { role: label(message.role), result: label(message.tool_call_id),
+                  calls: list(message.tool_calls, 8).map((tool) => ({ id: label(record(tool).id),
+                    name: label(record(record(tool).function).name) })) }
+              }),
+            }
+          })
+          const [context, history] = await Promise.all([
+            call<unknown>(`/api/session/${session.id}/context`, "GET", undefined, directory, 5_000).catch(() => ({ unavailable: true })),
+            call<unknown>(`/api/session/${session.id}/history?limit=60`, "GET", undefined, directory, 5_000).catch(() => ({ unavailable: true })),
+          ])
+          const diagnostic = { callID, expected: 1, received: received.length,
+            requestCount: requests.length - requestStart, hitCount: hits.length - hitStart,
+            requests: requests.slice(requestStart, requestStart + 12).map(label), wire,
+            context: redact(JSON.stringify(context)).slice(0, 6_000),
+            history: { unavailable: record(history).unavailable === true, hasMore: record(history).hasMore === true,
+              events: list(record(history).data, 60).map((event) => ({ type: label(record(event).type), seq: typeof record(event).seq === "number" ? record(event).seq : undefined })) },
+            server: logs.slice(-20).map((line) => redact(line).slice(0, 240)) }
+          console.error("Lean native synthetic failure: " + JSON.stringify(diagnostic))
+        } catch {
+          console.error("Lean native synthetic failure diagnostics unavailable: " + callID)
+        }
+      }
       expect(received).toHaveLength(1)
+      if (opened.has(callID)) expect(confirmed.has(callID)).toBe(true)
       return received[0]!.content
     }
 

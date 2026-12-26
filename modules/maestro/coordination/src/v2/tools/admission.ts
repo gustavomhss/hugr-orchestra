@@ -108,7 +108,7 @@ const recordAdmission = Effect.fn("MaestroAdmissionTools.record")(function* (
   return (yield* services.events.publish(MaestroEvent.Admission.Decided, wanted, { id: eventID(input) })).data
 })
 
-function eventID(input: Key) {
+export function eventID(input: Key) {
   const key = [input.sessionID, input.messageID, input.methodVersion].join("\u0000")
   return EventV2.ID.make(`evt_maestro_admission_${createHash("sha256").update(key).digest("hex")}`)
 }

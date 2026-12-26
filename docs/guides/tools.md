@@ -15,7 +15,7 @@ Everything an agent can call: the built-in file, shell and web tools, Maestro's 
 | `task` | Delegates to a child session: durable, resumable, can run in the background, up to eight levels deep |
 | `todowrite`, `question`, `skill` | Task lists, structured questions to you, skill loading |
 | `team_message` | Channel between Maestro and the meeting copilot |
-| `context_recall`, `context_compact`, `lean_recall` | [Continuity](context.md#context-continuity) and [Lean](context.md#lean) recall |
+| `context_recall`, `context_compact`, `lean_recall` | [Rivet](context.md#context-continuity) context lifecycle and [Lean](context.md#lean) recall |
 
 Every tool result goes through safety inspection and the size bound before the model sees it. In a session, tool and error details retain their distinct status markers and wrap long output. Copy controls appear on keyboard focus or hover, and remain visible on touch devices that have no hover.
 

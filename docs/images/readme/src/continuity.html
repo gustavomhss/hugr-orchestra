@@ -12,31 +12,32 @@
   .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rim); }
   .zone { position: absolute; top: 16px; font-size: 13px; color: var(--body); padding-left: 16px; }
   .scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
   .alias { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 </style></head>
 <body><div class="canvas">
   <div class="head">
-    <div class="eyebrow">Context continuity</div>
-    <h1>Long sessions keep their thread, and nothing said is out of reach.</h1>
-    <div class="sub">Orchestra watches how full the model's context window is. It starts the summary early, hides old bulky tool output before anything else, and gives every step an address the model can recall word for word.</div>
+    <div class="eyebrow">Rivet · context lifecycle</div>
+    <h1>Keep active context useful without inventing evidence.</h1>
+    <div class="sub">Rivet starts summaries early, masks eligible older output under pressure, keeps permitted retained history addressable, and can observe bounded decision context at the final request. One lifecycle; no new retrieval engine.</div>
   </div>
 
   <div class="bar" id="bar">
     <div class="seg s1"></div><div class="seg s2"></div><div class="seg s3"></div>
     <div class="tick" style="left:40%"></div><div class="tick" style="left:70%"></div>
-    <div class="zone" style="left:0">Full history</div>
+    <div class="zone" style="left:0">Earlier context</div>
     <div class="zone" style="left:40%">Summary starts early</div>
-    <div class="zone" style="left:70%">Old tool output masked</div>
+    <div class="zone" style="left:70%">Eligible older output masked</div>
   </div>
   <div class="scale"><span>0%</span><span class="at" style="left:40%">40%</span><span class="at" style="left:70%">70%</span><span style="margin-left:auto">context window full</span></div>
 
   <div class="cols">
-    <div class="card"><h3>Summary at 40%</h3><p>A summary pass starts after the step that crosses 40%. The next turn waits for it, then runs on the compacted history.</p></div>
-    <div class="card"><h3>Masking at 70%</h3><p>Old tool results outside the last five steps become one-line stubs with an archive reference. Failed runs keep their first 20 lines.</p></div>
-    <div class="card key"><h3>Aliases and recall</h3><p>Every message and tool call keeps a short alias that survives compaction. <code>context_recall</code> fetches it back word for word.</p>
+    <div class="card"><h3>Summary · default 40%</h3><p>A summary starts after the step that crosses 40%. The next turn waits; only successful summaries replace the visible checkpoint.</p></div>
+    <div class="card"><h3>Masking · pressure limit</h3><p>At 70% (or the smaller available limit), eligible older tool output becomes recall stubs. Failed runs keep their first 20 lines.</p></div>
+    <div class="card key"><h3>Aliases and recall</h3><p>Aliases and references address retained history across compactions. <code>context_recall</code> pages through authorized, available retained records.</p>
       <div class="alias"><span class="id">u12</span><span class="id">a40</span><span class="id">t87</span></div>
-      <div class="meta">u = your message · a = assistant · t = tool result</div></div>
+      <div class="meta">u = user · a = assistant · t = tool call</div></div>
+    <div class="card"><h3>Decision context · optional</h3><p>Off by default. Shadow observes exact native read visibility; facts can supply bounded, eligible recorded states. No new acquisition or authority.</p></div>
   </div>
 </div>
 <script>wire([])</script>

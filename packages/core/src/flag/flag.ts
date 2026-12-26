@@ -44,7 +44,31 @@ function enabledByExperimental(key: string) {
   return process.env[key] === undefined ? truthy("ORCHESTRA_EXPERIMENTAL") : truthy(key)
 }
 
+export type RivetDecisionContext = "off" | "shadow" | "facts"
+
+/** Host-only opt-in. The legacy flag is an alias, not a second activation path.
+ * If both are present, disagreement (including empty or invalid values) fails closed. */
+export function rivetDecisionContext(value: string | undefined, legacy: string | undefined): RivetDecisionContext {
+  if (value !== undefined && legacy !== undefined && value !== legacy) return "off"
+  const mode = value ?? legacy
+  return mode === "shadow" || mode === "facts" ? mode : "off"
+}
+
+const decisionContextMode = () => rivetDecisionContext(process.env.ORCHESTRA_RIVET_DECISION_CONTEXT, process.env.ORCHESTRA_FRONTIER)
+
 export const Flag = {
+  /** Explicit single task-attempt host consent; not a project setting or model-supplied input. */
+  get ORCHESTRA_RIVET_ATLAS_CONTEXT(): string | undefined {
+    return process.env.ORCHESTRA_RIVET_ATLAS_CONTEXT
+  },
+  // Independent of the global experimental toggle; read live on every access.
+  get ORCHESTRA_RIVET_DECISION_CONTEXT(): RivetDecisionContext {
+    return decisionContextMode()
+  },
+  // Historical host flag; same resolver and conflict behavior as the canonical getter.
+  get ORCHESTRA_FRONTIER(): RivetDecisionContext {
+    return decisionContextMode()
+  },
   // Terminal epic (docs/specs/terminal). Both stay opt-in and read the environment on each use, so a test can flip them.
   // Agent terminal: the bash tool's foreground command runs in a visible PTY tab. Stays off until a real session with a
   // model has been checked end to end; the unit and tool-level tests already pass.

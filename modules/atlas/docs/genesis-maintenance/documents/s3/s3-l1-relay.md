@@ -142,3 +142,23 @@ RESULTS histórico: agregado N500 M não é sweep/comparação R/D ou first-pass
 ## Catálogo no passo publicado
 
 O vínculo Relay avalia cada resposta do assistente. Nesse contrato o runner entrega diretamente o conjunto permitido pelo passo. Não cria uma resposta intermediária de navegação que poderia consumir uma tentativa ou ser confundida com uma entrega. As verificações de ferramentas, comandos e permissões continuam no caminho de execução.
+
+## Limite da continuação nativa
+
+A continuação de verificação tipada não se aplica a etapas de workflow Relay, sessões de escopo fixo, sessões filhas ou execution hosts. A entrega, a autorização, o conjunto de ferramentas por etapa e os recibos do Relay não são reinterpretados como atos mecânicos do Maestro.
+
+## Exclusões do P1b
+
+A composição opcional de custódia Linux e o leitor de decisão do dono permanecem restritos ao Maestro nativo e de nível superior, fora de workflows Relay publicados, sessões filhas, escopos fixos e execution hosts. Uma admissão explícita e restrita para D2 não reinterpreta o contrato do passo Relay, seus recibos, regras, orçamento ou permissões. Nenhuma ativação produtiva ou ampliação da superfície Relay foi adicionada.
+
+## Rivet identity consolidation
+
+Rivet unifica a identidade de continuidade e contexto de decisão, sem alterar o workflow Relay, sua autoridade, passos, guardas, recibos ou exclusão de execução protegida. Um fato registrado recuperável não é uma autorização nem conclusão do Relay.
+
+## Rivet–Atlas: handoff privado delimitado
+
+O handoff privado não é novo hook Relay nem fase de workflow. Histórico protegido de WorkflowBound é excluído deste perfil; nenhum turno normal chama Atlas, e os gates governados do Relay permanecem separados. [docs/specs/rivet/atlas-handoff.md]
+
+## Delta de robustez do Rivet
+
+O record e os gates existentes de Relay/Board continuam separados de uma futura origem Atlas: um gate verde não concede o handoff; a prova privada e a permissão atual são verificadas nas fronteiras. A falta de objeto do candidato local pode ser reconciliada somente pela prova do base canônico com ancestralidade/marca exatas; nenhum marcador inválido ou candidato desconhecido ganha nova publicação.

@@ -27,6 +27,7 @@ import { drift } from "./queue-drift"
 import { capacity, global, lanes } from "./queue-lanes"
 import type { Lane } from "./queue-lanes"
 import { makeRecord } from "./queue-record"
+import { effectivePrivatePushDestination, rivetGitEnv, type Member } from "./queue-rivet"
 import { BoardReviewReceipts } from "./review-receipts"
 import { makeRed } from "./queue-red"
 import { makeSettle } from "./queue-settle"
@@ -67,7 +68,7 @@ export function make(deps: Deps) {
   const moved = record.moved
   const note = record.note
   const describe = record.describe
-  const recordBundle = record.recordBundle
+  const prepareBundle = record.prepareBundle
   const recordOf = record.recordOf
   const settle = settlement.settle
   const dissolve = settlement.dissolve
@@ -595,7 +596,7 @@ export function make(deps: Deps) {
     if (added.code !== 0) return
     const ejections: Array<{ readonly card: string; readonly cause: string }> = []
     const members = yield* Effect.gen(function* () {
-      const taken: Array<{ readonly issue: IssueRow; readonly head: string; readonly labels: ReadonlyArray<string> }> = []
+      const taken: Array<Member & { readonly labels: ReadonlyArray<string> }> = []
       for (const card of fix ? [fix] : alone ? [alone] : queued.cards) {
         if (taken.length >= cap) break
         if (card.queue.hold === "held") continue
@@ -619,7 +620,8 @@ export function make(deps: Deps) {
         ].join("\n")
         const merged = yield* git(scratch, [...AUTHOR, "merge", "--no-ff", "--quiet", "-m", message, card.queue.head_sha])
         if (merged.code === 0) {
-          taken.push({ issue: card.issue, head: card.queue.head_sha, labels: current.labels })
+          taken.push({ issue: card.issue, head: card.queue.head_sha, labels: current.labels,
+            queuedAt: card.queue.queued_at, attempt })
           continue
         }
         const files = (yield* git(scratch, ["diff", "--name-only", "--diff-filter=U"])).out.split("\n").filter(Boolean)
@@ -630,14 +632,15 @@ export function make(deps: Deps) {
       return taken
     })
     const n = yield* deps.quiet((tx) => nextBundle(tx, row.id))
-    if (members.length > 0) yield* recordBundle(row, scratch, members.map((member) => member.issue), `${row.key}-B${n}`)
-    const bundleHead = (yield* git(scratch, ["rev-parse", "HEAD"])).out
-    const tree = (yield* git(scratch, ["rev-parse", "HEAD^{tree}"])).out
-    yield* git(directory, ["worktree", "remove", "--force", scratch])
-    if (members.length === 0) return
+    const prepared = yield* prepareBundle(row, directory, scratch, members, `${row.key}-B${n}`)
+    if (!prepared) return
+    const { bundleHead, tree, current, destination, grant } = prepared
     const branch = `bundle-${row.key}-${n}`
     const lanePackages = lane?.packages && dispatched({ packages: lane.packages }, contract) ? lane.packages : null
-    const pushed = yield* git(directory, ["push", "--quiet", "--force", "origin", `${bundleHead}:refs/heads/${branch}`])
+    if (destination && (!grant || (yield* effectivePrivatePushDestination({ deps, git }, directory, grant.repo)) !== destination)) return
+    if (current && !(yield* current)) return
+    const pushed = yield* git(directory, ["push", "--quiet", "--force", destination ?? "origin", `${bundleHead}:refs/heads/${branch}`],
+      destination ? rivetGitEnv : undefined)
     if (pushed.code !== 0) return
     const records = deps.record
       ? (yield* Effect.forEach(members, (member) => recordOf(row, member.issue.id, base))).filter((item) => item !== undefined)

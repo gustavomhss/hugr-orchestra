@@ -550,5 +550,14 @@ export type ProjectRuleDecision = {
  *  receipt then publishes both review and Memory, with no second append. Discard publishes no Memory record.
  *  Same-intent receipt retries precede scanner/cap; legacy decisions retain their historical closed semantics. */
 export declare function decideProjectRule(input: AtlasBinding, decision: ProjectRuleDecision, at: string): DecisionVerdict;
+export declare const MAX_NATIVE_TASK_LOG_BYTES: number;
+/** The existing layout supplies the one literal repository-relative Git path; no alternate task shard. */
+export declare function nativeTaskShardPath(owner: string, taskId: string): string | undefined;
+/** Resolve one exact native task checkpoint, after a verified direct emit receipt.
+ * No other member/task, legacy log or proposal receipt is read. */
+export declare function readNativeTaskFold(root: string, owner: string, taskId: string, ref: RecordRef): FoldVerdict;
+/** The current file and the already-landed immutable Git blob use this same strict parser.
+ * Every row must be valid; an idempotent repeated identical record is allowed. */
+export declare function parseNativeTaskFold(raw: string, owner: string, taskId: string, ref: RecordRef): FoldVerdict;
 
 export {};

@@ -1,0 +1,127 @@
+{
+  "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
+  "deletion_commit": "fade879b12b5fd96772608e2cd0cff0457316992",
+  "deletion_parent": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+  "lane": "S5",
+  "observed_head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "prior_candidate_id": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+  "replacement_context": [
+    {
+      "commit": "91cf2f48f6843229a4533a83cfc37b2c3847e775",
+      "git_blob_sha": "ccd5977c1fe1f1dbc2543d122b9e1cb959148665",
+      "mode": "100644",
+      "path": ".github/workflows/fabric-sync.yml",
+      "sha256": "853eb04d9b1669d045f78225770515d3a090e4d1ae39fa9becfc66c9109ac096"
+    },
+    {
+      "commit": "91cf2f48f6843229a4533a83cfc37b2c3847e775",
+      "git_blob_sha": "6b3295cb0fd3621466f6b9f8b23d9b3035d6036f",
+      "mode": "100644",
+      "path": "native/omni-source.json",
+      "sha256": "e3e8b32c25e8df1aaec1c16fbb21fdbc9c58e0feec3e393c4589ec5b8397c765"
+    },
+    {
+      "commit": "91cf2f48f6843229a4533a83cfc37b2c3847e775",
+      "git_blob_sha": "248ea42ce85cf7416c1c2359c5c0d4fc83248f8d",
+      "mode": "100755",
+      "path": "script/fabric-sync.sh",
+      "sha256": "575f0b14ebf281508f4132b6707e357bb015dbbb17dd22d54e124194abbd2c02"
+    }
+  ],
+  "retirements": [
+    {
+      "artifact_key": "platform200:a-02",
+      "input_key": "file:.github/workflows/omni-mirror.yml",
+      "last_regular": {
+        "git_blob_sha": "ddafb7c038f4f74e52e09123f13e48a47c09577b",
+        "mode": "100644",
+        "sha256": "c00e04bb0e0a9483ad5182c798e7249138c366e6bdb169fb48a453cf000822bb"
+      },
+      "source_ref": {
+        "commit": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+        "git_blob_sha": "a5f49902f668f8722b56b695687bfcc6eba34e78",
+        "path": ".github/workflows/omni-mirror.yml",
+        "sha256": "bab4f346e1470812a5452d4103ddc895413a6a15fc6ea204af3ca65e6ade5070"
+      }
+    },
+    {
+      "artifact_key": "platform200:b-04",
+      "input_key": "file:packages/script/test/omni-mirror.test.ts",
+      "last_regular": {
+        "git_blob_sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "mode": "100644",
+        "sha256": "20459484eb41730977a0ce69bc41859f1e94141a3c9457ad55e37761ed8accd9"
+      },
+      "source_ref": {
+        "commit": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+        "git_blob_sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "path": "packages/script/test/omni-mirror.test.ts",
+        "sha256": "20459484eb41730977a0ce69bc41859f1e94141a3c9457ad55e37761ed8accd9"
+      }
+    },
+    {
+      "artifact_key": "platform200:b-04",
+      "input_key": "file:script/omni-mirror.sh",
+      "last_regular": {
+        "git_blob_sha": "2057c6977efad5625a0360875004d30eacf2719a",
+        "mode": "100755",
+        "sha256": "b3d7e37a0a8b158cea5aa6f1b5460b0f9078098906bea97c9ff663448e4ed8dd"
+      },
+      "source_ref": {
+        "commit": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+        "git_blob_sha": "2057c6977efad5625a0360875004d30eacf2719a",
+        "path": "script/omni-mirror.sh",
+        "sha256": "b3d7e37a0a8b158cea5aa6f1b5460b0f9078098906bea97c9ff663448e4ed8dd"
+      }
+    },
+    {
+      "artifact_key": "platform200:manifest",
+      "input_key": "file:.github/workflows/omni-mirror.yml",
+      "last_regular": {
+        "git_blob_sha": "ddafb7c038f4f74e52e09123f13e48a47c09577b",
+        "mode": "100644",
+        "sha256": "c00e04bb0e0a9483ad5182c798e7249138c366e6bdb169fb48a453cf000822bb"
+      },
+      "source_ref": {
+        "commit": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+        "git_blob_sha": "a5f49902f668f8722b56b695687bfcc6eba34e78",
+        "path": ".github/workflows/omni-mirror.yml",
+        "sha256": "bab4f346e1470812a5452d4103ddc895413a6a15fc6ea204af3ca65e6ade5070"
+      }
+    },
+    {
+      "artifact_key": "platform200:manifest",
+      "input_key": "file:packages/script/test/omni-mirror.test.ts",
+      "last_regular": {
+        "git_blob_sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "mode": "100644",
+        "sha256": "20459484eb41730977a0ce69bc41859f1e94141a3c9457ad55e37761ed8accd9"
+      },
+      "source_ref": {
+        "commit": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+        "git_blob_sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "path": "packages/script/test/omni-mirror.test.ts",
+        "sha256": "20459484eb41730977a0ce69bc41859f1e94141a3c9457ad55e37761ed8accd9"
+      }
+    },
+    {
+      "artifact_key": "platform200:manifest",
+      "input_key": "file:script/omni-mirror.sh",
+      "last_regular": {
+        "git_blob_sha": "2057c6977efad5625a0360875004d30eacf2719a",
+        "mode": "100755",
+        "sha256": "b3d7e37a0a8b158cea5aa6f1b5460b0f9078098906bea97c9ff663448e4ed8dd"
+      },
+      "source_ref": {
+        "commit": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+        "git_blob_sha": "2057c6977efad5625a0360875004d30eacf2719a",
+        "path": "script/omni-mirror.sh",
+        "sha256": "b3d7e37a0a8b158cea5aa6f1b5460b0f9078098906bea97c9ff663448e4ed8dd"
+      }
+    }
+  ],
+  "review_target": "91cf2f48f6843229a4533a83cfc37b2c3847e775",
+  "schema": "orchestra.genesis.transport-retirement/v1",
+  "scope": "s5-isolated-20261129",
+  "source_revision": "e9daeb27191678757a94a1a4ae026ef81b4e22e4"
+}

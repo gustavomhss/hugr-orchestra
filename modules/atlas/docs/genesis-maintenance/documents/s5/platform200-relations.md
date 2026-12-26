@@ -127,3 +127,7 @@ Os links anteriores localizam as bases; os pins abaixo identificam seus bytes. T
 [original-c-08-md]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/c-08.md
 [original-manifest-json]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/manifest.json
 [original-ownership-input-ts]: https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/modules/atlas/packages/adapter-io/src/ownership-input.ts
+
+## Delta de robustez do Rivet
+
+A atualização do guia de ambiente registra o consentimento no lançamento/restart do host e os controles automáticos do Rivet. Trata-se de uma atualização de localização e limite operacional do documento público existente, não uma nova geração instalada nem uma alteração de autoridade nativa.
