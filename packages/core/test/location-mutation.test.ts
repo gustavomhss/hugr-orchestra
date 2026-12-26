@@ -111,20 +111,34 @@ describe("LocationMutation", () => {
     const { birthtimeNs: _time, ...missingBirthtime } = source
     const { dev: _dev, ...missingDevice } = source
     const zeroInode = { ...source, ino: 0n }
+    // Untyped runtime callers may still provide malformed objects. Exercise
+    // the actual public function without widening its typed input contract.
+    const compareMalformed = (left: unknown, right: unknown) => Reflect.apply(LocationMutation.sameIdentity, undefined, [left, right])
     for (const invalid of [missingInode, missingBirthtime, missingDevice, zeroInode,
       { ...source, dev: Number(source.dev) }, { ...source, ino: Number(source.ino) },
-      { ...source, birthtimeNs: Number(source.birthtimeNs) }, { ...source, type: "not-a-kind" }, { ...source, type: "Unknown" }, null, undefined]) {
-      expect(LocationMutation.sameIdentity(invalid, invalid)).toBe(false)
-      expect(LocationMutation.sameIdentity(source, invalid)).toBe(false)
-      expect(LocationMutation.sameIdentity(invalid, source)).toBe(false)
+      { ...source, birthtimeNs: Number(source.birthtimeNs) }, { ...source, type: "not-a-kind" }, { ...source, type: "Unknown" }]) {
+      expect(compareMalformed(invalid, invalid)).toBe(false)
+      expect(compareMalformed(source, invalid)).toBe(false)
+      expect(compareMalformed(invalid, source)).toBe(false)
+    }
+    for (const absent of [null, undefined]) {
+      expect(LocationMutation.sameIdentity(absent, absent)).toBe(false)
+      expect(LocationMutation.sameIdentity(source, absent)).toBe(false)
+      expect(LocationMutation.sameIdentity(absent, source)).toBe(false)
     }
     const legacy = { type: "File" as const, dev: 1, ino: Option.none<number>(), birthtime: Option.some(new Date(1_000)) }
-    expect(LocationMutation.sameIdentity(legacy, { ...legacy, birthtime: Option.some(new Date(1_000)) })).toBe(false)
-    expect(LocationMutation.sameIdentity(legacy, { ...legacy, birthtime: Option.some(new Date(2_000)) })).toBe(false)
+    // Compile-time proof: the old numeric/Option witness must not be accepted
+    // by either parameter (widening them back to unknown fails this assignment).
+    type ParametersOfComparison = Parameters<typeof LocationMutation.sameIdentity>
+    const legacyAccepted: [typeof legacy extends ParametersOfComparison[0] ? true : false,
+      typeof legacy extends ParametersOfComparison[1] ? true : false] = [false, false]
+    expect(legacyAccepted).toEqual([false, false])
+    expect(compareMalformed(legacy, { ...legacy, birthtime: Option.some(new Date(1_000)) })).toBe(false)
+    expect(compareMalformed(legacy, { ...legacy, birthtime: Option.some(new Date(2_000)) })).toBe(false)
     const knownNumeric = { ...legacy, ino: Option.some(Number(source.ino)) }
-    expect(LocationMutation.sameIdentity(knownNumeric, knownNumeric)).toBe(false)
+    expect(compareMalformed(knownNumeric, knownNumeric)).toBe(false)
     const noIdentity = { ...legacy, birthtime: Option.none<Date>() }
-    expect(LocationMutation.sameIdentity(noIdentity, noIdentity)).toBe(false)
+    expect(compareMalformed(noIdentity, noIdentity)).toBe(false)
   })
 
   it.live("binds an actual same-content path replacement to distinct native identities", () =>

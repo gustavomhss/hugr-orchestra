@@ -53,7 +53,7 @@ export interface Target {
 
 export type Identity = FSUtil.PhysicalIdentity
 
-export function sameIdentity(left: unknown, right: unknown) {
+export function sameIdentity(left: Identity | null | undefined, right: Identity | null | undefined) {
   return FSUtil.samePhysicalIdentity(left, right)
 }
 
