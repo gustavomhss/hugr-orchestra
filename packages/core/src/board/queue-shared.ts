@@ -6,6 +6,7 @@ import { Clock, Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Board } from "@orchestra/schema/board"
 import type { AppProcess } from "../process"
+import type { RivetAtlas } from "../rivet-atlas"
 import { which } from "../util/which"
 import type { BoardCi } from "./ci"
 import type { BoardGithub } from "./github"
@@ -23,6 +24,10 @@ export interface Deps {
   readonly publish: (changed: Changed) => Effect.Effect<void>
   /** Atlas's record renderer and trailer writer; `Board.layer` binds it, tests may leave it unbound. */
   readonly record?: BoardRecord.Port
+  /** Optional real host-bound Rivet port. Absence leaves the ordinary Board commit unchanged. */
+  readonly rivet?: RivetAtlas.Port
+  /** Explicit test fixture mapping only; the production host requires canonical GitHub destination. */
+  readonly rivetDestination?: (url: string, repo: string) => boolean
   /** Replaces `turbo`'s affected set; tests bind it so they need no installed workspace. */
   readonly affected?: (directory: string, from: string, to: string) => Effect.Effect<ReadonlyArray<string> | undefined>
 }

@@ -25,7 +25,6 @@ export type ContextEvent = {
 	readonly call: string;
 	readonly at: string;
 };
-/** A local archive as the host offers it: each reference with its markdown, and the current masks. */
 export interface ContextArchive {
 	readonly references: readonly (ContextReference & {
 		readonly markdown: string;
@@ -34,6 +33,22 @@ export interface ContextArchive {
 		call: string,
 		reference: string
 	])[];
+}
+export interface ContextFileProof {
+	readonly path: string;
+	readonly bytes: number;
+	readonly gitSHA1: string;
+	readonly gitSHA256: string;
+}
+export interface ContextChunk {
+	readonly session: string;
+	readonly reference: ContextReference;
+	readonly markdown: string;
+}
+export interface ContextSelection {
+	readonly archive: ContextRead;
+	readonly chunks: readonly ContextChunk[];
+	readonly files: readonly ContextFileProof[];
 }
 export interface ContextRead {
 	readonly seat?: string;
@@ -44,29 +59,45 @@ export interface ContextRead {
 	])[];
 	readonly rejected: number;
 }
-/** Scrub credential shapes out of text before it is hashed, the same pass the transcript store applies. */
-export declare function scrubText(text: string): string;
+/** Same credential scrub pass, not a freshness, ownership or privacy grant. */
+export declare function scrubText(value: string): string;
 /**
- * Append what the local archive holds and the committed file lacks: the open event once, each new reference, and the
- * mask events that turn the committed masks into the current ones. With `commit`, each chunk is written to `blobs/`
- * once; a chunk whose markdown does not hash to its id is refused. Running it twice appends nothing.
+ * Existing low-level metadata-only (commit:false) export is retained. A
+ * host-private record commit calls commit:true only after authority checks.
+ * Validate every incumbent and prospective record before writing anything;
+ * stage bodies and the full candidate append log, publish bodies first,
+ * then atomically replace the exact append-only log in exclusive scratch.
+ * Any I/O failure is fatal to the caller's record commit; no recovery grant.
  */
+export declare function exportContext(repoPath: string, seat: string, session: string, archive: ContextArchive, opts: {
+	readonly commit: true;
+	readonly at: string;
+}): {
+	readonly appended: number;
+	readonly files: readonly ContextFileProof[];
+};
 export declare function exportContext(repoPath: string, seat: string, session: string, archive: ContextArchive, opts: {
 	readonly commit: boolean;
 	readonly at: string;
 }): {
 	readonly appended: number;
+	readonly files?: readonly ContextFileProof[];
 };
-/** The committed archive of `session`: its seat, references and current masks. */
 export declare function readContext(repoPath: string, seat: string, session: string): ContextRead;
-/**
- * One committed chunk of `seat`'s archives, found by reference id in any of its sessions, with the session that
- * archived it. Undefined when no session names it, its blob is not committed, or the blob does not match.
- */
-export declare function readContextChunk(repoPath: string, seat: string, reference: string): {
+/** Exact origin path only. Complete log, consistent ref and verified regular
+ * bytes; caller still must prove current authorization independently. */
+export declare function readContextChunk(repoPath: string, seat: string, session: string, ref: string): {
 	readonly session: string;
 	readonly reference: ContextReference;
 	readonly markdown: string;
 } | undefined;
+/** Capture one verified log and one exact copy of each selected body.
+ * Derive every proof from the bytes actually returned; recheck the exact
+ * complete log at the end. The host must independently prove committed
+ * custody and reselect/revalidate at each authorization boundary. */
+export declare function readContextSelection(repoPath: string, seat: string, session: string, select: (references: readonly ContextReference[]) => readonly string[] | undefined): ContextSelection | undefined;
+/** Exact existing context log plus selected verified reference bodies, with
+ * no scan of other sessions. A content identifier is not committed custody. */
+export declare function contextFileProofs(repoPath: string, seat: string, session: string, referenceIDs: readonly string[]): readonly ContextFileProof[] | undefined;
 
 export {};

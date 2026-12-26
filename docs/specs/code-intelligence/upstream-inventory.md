@@ -349,4 +349,3 @@ The contracts below govern the implementation and its further qualification. The
 Prefer native adaptation of the MIT-final behaviors and selective permissive components. Keep language servers and IDE integration behind explicit capability discovery. Reuse Atlas and the existing process/project runtime instead of installing parallel memory, shell, dashboard and agent orchestration systems.
 
 This inventory deliberately leaves missing operations visible. A documented upstream feature is not an Orchestra feature until its implementation, authorization path and validation evidence exist.
-

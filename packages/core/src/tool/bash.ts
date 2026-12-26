@@ -18,6 +18,7 @@ import { PermissionV2 } from "../permission"
 import { PositiveInt } from "../schema"
 import { ToolRegistry } from "./registry"
 import { Tool } from "./tool"
+import { BashOutput } from "./bash-output"
 import { Option } from "effect"
 import { Tools } from "./tools"
 import { ToolSafety } from "../tool-safety"
@@ -27,6 +28,7 @@ import { ToolSafetyGit } from "../tool-safety-git"
 import { OutputInspector } from "../output-inspector"
 import { Pty } from "../pty"
 import { AgentTerminal } from "./agent-terminal"
+import * as VerificationD1 from "./verification-d1"
 import { OutputWindow } from "./output-window"
 import { ToolPermissionFailure } from "./permission-failure"
 
@@ -50,21 +52,6 @@ export const Input = Schema.Struct({
     }),
 })
 
-const StructuredOutput = Schema.Struct({
-  exit: Schema.Number.pipe(Schema.optional),
-  truncated: Schema.Boolean,
-  timeout: Schema.Boolean.pipe(Schema.optional),
-})
-
-const Output = Schema.Struct({
-  ...StructuredOutput.fields,
-  output: Schema.String,
-  warnings: Schema.Array(Schema.String).pipe(Schema.optional),
-  processID: Schema.String.pipe(Schema.optional),
-})
-
-type Output = typeof Output.Type
-
 const shellSetting = (entries: ReadonlyArray<Config.Entry>): string | undefined =>
   Object.assign({}, ...entries.flatMap((entry) => (entry.type === "document" ? [entry.info] : []))).shell
 
@@ -75,14 +62,6 @@ export const configuredShell = (entries: ReadonlyArray<Config.Entry>): string =>
 // cmd.exe, the default shell on Windows, does not treat single quotes as quoting.
 const commitExample =
   process.platform === "win32" ? `git commit -m "subject" -m "body"` : "git commit -m 'subject' -m 'body'"
-
-const modelOutput = (output: Output) => {
-  const warnings = output.warnings?.length
-    ? `\n\nWarnings:\n${output.warnings.map((warning) => `- ${warning}`).join("\n")}`
-    : ""
-  if (output.timeout) return `${warnings.trimStart()}${warnings ? "\n\n" : ""}Command timed out before completion.`
-  return `${warnings.trimStart()}${warnings ? "\n\n" : ""}Command exited with code ${output.exit}.`
-}
 
 type TimedOut = { readonly timedOut: true; readonly output: string; readonly truncated: boolean }
 
@@ -140,7 +119,7 @@ const layer = Layer.effectDiscard(
 
     yield* tools
       .register({
-        [name]: Tool.make({
+        [name]: VerificationD1.nativeBash(Tool.make({
           description: `Run a command in a fresh, non-interactive process with the configured shell. On Unix, ordinary foreground calls use \`sh\` from the host PATH when safe and fall back to \`/bin/sh\`. The Windows default is \`cmd.exe\`.
 
 - \`cd\`, variables and other shell state do not carry over between calls. Commands run in the working directory; to run one elsewhere, set \`workdir\` rather than starting with \`cd\`. A \`workdir\` outside the working directory asks the owner first.
@@ -158,17 +137,10 @@ const layer = Layer.effectDiscard(
 - If a hook rejects a commit, fix the cause and commit again rather than amending the previous commit, and leave git config unchanged.
 - Use \`gh\` for pull requests, issues, checks and releases. Before opening a pull request, review every commit it includes against the base branch, and return its URL.`,
           input: Input,
-          output: Output,
-          structured: StructuredOutput,
-          toStructuredOutput: ({ output }) => ({
-            truncated: output.truncated,
-            ...(output.exit === undefined ? {} : { exit: output.exit }),
-            ...(output.timeout === undefined ? {} : { timeout: output.timeout }),
-          }),
-          toModelOutput: ({ output }) => [
-            { type: "text", text: output.output },
-            { type: "text", text: modelOutput(output) },
-          ],
+          output: BashOutput.Output,
+          structured: BashOutput.StructuredOutput,
+          toStructuredOutput: ({ output }) => BashOutput.structured(output),
+          toModelOutput: ({ output }) => BashOutput.content(output),
           modelCapture: ({ input, output }) => ({
             textIndex: 0,
             observation: {
@@ -183,6 +155,9 @@ const layer = Layer.effectDiscard(
           }),
           execute: (input, context) =>
             Effect.gen(function* () {
+              const reserved = yield* VerificationD1.Current
+              if (reserved && (input.background || reserved.sessionID !== context.sessionID || reserved.callID !== context.toolCallID ||
+                reserved.messageID !== context.assistantMessageID)) return yield* new ToolFailure({ message: "Reserved verification D1 refused" })
               const source = {
                 type: "tool" as const,
                 messageID: context.assistantMessageID,
@@ -257,6 +232,15 @@ const layer = Layer.effectDiscard(
                 : undefined
               if (toolkit?.blocked) return yield* new ToolFailure({ message: toolkit.blocked })
 
+              if (reserved) {
+                // Keep permission, native ToolSafety, git guard and toolkit refusal above. The dedicated custodian
+                // owns the only launch authority for this invocation; no ordinary shell or PTY fallback.
+                if (warnings.length || AgentTerminal.enabled(command) || toolkit || input.background)
+                  return yield* new ToolFailure({ message: "Reserved verification D1 requires the confined noninteractive profile" })
+                const output = yield* reserved.run(input, target.canonical)
+                if (!output) return yield* new ToolFailure({ message: "Reserved verification D1 unavailable; manual review required" })
+                return output
+              }
               if (input.background && Option.isSome(sessionProcess)) {
                 // The same confinement and environment scrub as a foreground call, kept open for the process's life.
                 const launched = yield* sessionProcess.value.launch({
@@ -361,7 +345,7 @@ const layer = Layer.effectDiscard(
                }).pipe(Effect.provideService(ToolSafety.NativeContext, { directory: location.directory, projectID: location.project.id }),
                  Effect.mapError((error) => error instanceof ToolFailure ? error
                    : ToolPermissionFailure.of(error) ?? new ToolFailure({ message: `Unable to execute command: ${input.command}` }))),
-        }),
+        })),
       })
       .pipe(Effect.orDie)
   }),

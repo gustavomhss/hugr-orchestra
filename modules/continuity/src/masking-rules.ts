@@ -30,10 +30,10 @@ export function estimate(value: unknown) {
     const source = object.source && typeof object.source === "object" && !Array.isArray(object.source) ? Object.fromEntries(Object.entries(object.source)) : undefined
     const media = (place === "part" || place === "root") && (object.type === "image" && (object.image !== undefined || object.data !== undefined && typeof mime === "string" && mime.startsWith("image/") ||
       source?.data !== undefined && typeof source.media_type === "string" && source.media_type.startsWith("image/")) ||
-      ["file", "media"].includes(String(object.type)) && typeof mime === "string" && /^(image\/|application\/pdf$|audio\/|video\/)/.test(mime) && (object.url !== undefined || object.data !== undefined))
+      ["file", "media"].includes(String(object.type)) && typeof mime === "string" && /^(image\/|application\/pdf$|audio\/|video\/)/.test(mime) && (object.url !== undefined || object.data !== undefined || object.uri !== undefined))
     if (media) {
       files++
-      return Object.fromEntries(Object.entries(object).filter(([key]) => !["image", "data", "url", "source"].includes(key)).map(([key, entry]) => [key, visit(entry, "plain")]))
+      return Object.fromEntries(Object.entries(object).filter(([key]) => !["image", "data", "url", "uri", "source"].includes(key)).map(([key, entry]) => [key, visit(entry, "plain")]))
     }
     const info = object.info && typeof object.info === "object" ? Object.fromEntries(Object.entries(object.info)) : undefined
     return Object.fromEntries(Object.entries(object).map(([key, entry]) => {
@@ -44,7 +44,7 @@ export function estimate(value: unknown) {
         (place === "native" || place === "message" && ["user", "assistant", "tool"].includes(String(object.role))) && key === "content" ? "part" :
         place === "part" && object.type === "tool" && key === "state" ? "state" :
         place === "state" && key === "attachments" ? "part" :
-        place === "part" && object.type === "tool-result" && key === "output" ? "output" :
+        place === "part" && object.type === "tool-result" && (key === "output" || key === "result") ? "output" :
         place === "part" && object.type === "tool_result" && key === "content" ? "part" :
         place === "output" && object.type === "content" && key === "value" ? "part" : "plain"
       return [key, visit(entry, next)]
