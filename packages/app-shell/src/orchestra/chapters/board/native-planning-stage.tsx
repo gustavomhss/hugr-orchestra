@@ -1,0 +1,58 @@
+import { createSignal, createResource, onCleanup, Show, For } from "solid-js"
+import { useLanguage } from "@/context/language"
+import { useServerSDK } from "@/context/server-sdk"
+import { ServerConnection } from "@/context/server"
+import type { ChapterPageProps } from "../../chapter-route"
+import { refusal } from "./model"
+import type { Card, Snapshot, Preparation } from "./native-model"
+
+export default function NativePlanningStage(p: { card: Card; board: Snapshot; server: ChapterPageProps["server"]; onRefresh: () => void }) {
+    const t = useLanguage().t
+    const sdk = useServerSDK()
+    const api = () => sdk().orchestra["server.board"]
+    const [authority,setAuthority]=createSignal(''),[pending,setPending]=createSignal(''),[busy,setBusy]=createSignal(false),[problem,setProblem]=createSignal(''),[saved,setSaved]=createSignal<Preparation|null>(null)
+    let readAbort:AbortController|undefined,writeAbort:AbortController|undefined
+    const key=()=>JSON.stringify([ServerConnection.key(p.server),p.board.coreProjectID,p.board.project.id,p.card.issue.id,p.card.native?.revision??-1,p.board.through])
+    const identity=()=>JSON.stringify([ServerConnection.key(p.server),p.board.coreProjectID,p.board.project.id,p.card.issue.id])
+    const [available,actions]=createResource(key,async()=>{
+      readAbort?.abort();const controller=new AbortController();readAbort=controller
+      const {coreProjectID,project}=p.board,issueID=p.card.issue.id
+      const result=await api().nativePlanning({coreProjectID,issueID},{signal:controller.signal})
+      if(result.coreProjectID!==coreProjectID||result.issueID!==issueID||(result.availability!=='disabled'&&result.projectID!==project.id))throw new Error('Planning authority scope mismatch')
+      return result
+    })
+    const current=()=>{if(available.loading||available.error)return undefined;const a=available();return a?.coreProjectID===p.board.coreProjectID&&a.issueID===p.card.issue.id&&(a.projectID===p.board.project.id||a.availability==='disabled')?a:undefined}
+    const picked=()=>pending()||authority()||(current()?.authorities.length===1?current()!.authorities[0]!.sessionID:'')
+    const preparation=()=>{const observed=current();if(!observed||observed.availability==='unavailable'||observed.availability==='disabled')return null;const p=observed?.preparation;return p?.authorityInputID?p:saved()??p}
+    const both=()=>{const p=preparation();return !!p?.planningInputID&&!!p.authorityInputID&&p.planningStatus!=='not-prepared'&&(p.authorityStatus==='queued'||p.authorityStatus==='promoted')}
+    const statusText=()=>{const p=preparation();if(!p)return '';return p.admissionOutcome==='READY_TO_DRAFT'?t('orchestra.board.native.admissionReady'):p.admissionOutcome==='CLARIFY'?t('orchestra.board.native.admissionClarify'):p.admissionOutcome==='ORIENT'?t('orchestra.board.native.admissionOrient'):p.authorityStatus==='promoted'?t('orchestra.board.native.admissionUnknown'):both()?t('orchestra.board.native.stageSaved'):p.planningInputID||p.authorityStatus==='request-recorded'?t('orchestra.board.native.stagePartial'):''}
+
+    const submit=async()=>{
+      const choice=picked(),a=current(),scope=identity();if(busy()||!choice||(!pending()&&!a?.authorities.some(item=>item.sessionID===choice)))return
+      const {coreProjectID,project}=p.board,issueID=p.card.issue.id
+      setPending(choice);setBusy(true);setProblem('');const controller=new AbortController();writeAbort=controller
+      try{const result=await api().nativeStage({coreProjectID,issueID,projectID:project.id,authoritySessionID:choice},{signal:controller.signal});if(controller.signal.aborted||identity()!==scope)return
+        if(result.coreProjectID!==coreProjectID||result.projectID!==project.id||result.issueID!==issueID||result.authoritySessionID!==choice||!result.sessionID||!result.inputID||!result.dispatchEventID||!result.authorityInputID||(result.authorityStatus!=='queued'&&result.authorityStatus!=='promoted'))throw new Error('Planning stage receipt mismatch')
+        setSaved({planningInputID:result.inputID,planningStatus:result.status,authorityInputID:result.authorityInputID,authorityStatus:result.authorityStatus,admissionOutcome:result.admissionOutcome});setPending('');p.onRefresh();void actions.refetch()
+      }catch(e){if(!controller.signal.aborted&&identity()===scope){setProblem(refusal(e)??t('orchestra.board.native.stageUnconfirmed'));p.onRefresh()}}
+      finally{if(writeAbort===controller)setBusy(false)}
+    }
+    onCleanup(()=>{readAbort?.abort();writeAbort?.abort()})
+    return <Show when={current()?.availability!=='disabled'&&(!current()||current()!.availability!=='disabled')}>
+      <section class="native-section native-planning-stage">
+        <h3>{t('orchestra.board.native.stageTitle')}</h3>
+        <Show when={available.loading&&!current()}><p role="status" class="board-quiet">{t('orchestra.board.loading')}</p></Show>
+        <Show when={available.error}><button type="button" class="mx-btn" onClick={()=>void actions.refetch()}>{t('orchestra.board.retry')}</button></Show>
+        <Show when={both()&&!pending()} fallback={<>
+          <Show when={current()?.availability==='unavailable'}><p class="board-quiet">{current()?.reason==='Owner WP acceptance policy requires the tasks-v3 planning method.'?t('orchestra.board.native.policy.methodUnavailable'):current()?.reason}</p></Show>
+          <Show when={statusText()}><p role="status" class="board-quiet">{statusText()}</p></Show>
+          <Show when={current()?.availability==='available'}>
+            <label>{t('orchestra.board.native.stageAuthority')}<select value={picked()} disabled={busy()||!!pending()} onChange={e=>setAuthority(e.currentTarget.value)}><option value="" disabled>{t('orchestra.board.native.chooseAuthority')}</option><For each={current()?.authorities}>{item=><option value={item.sessionID}>{item.title} · {item.model.providerID}/{item.model.id}{item.model.variant?' · '+item.model.variant:''}</option>}</For></select></label>
+          </Show>
+          <p class="board-quiet">{t('orchestra.board.native.stageHint')}</p>
+          <Show when={problem()}><p role="alert">{problem()}</p></Show>
+          <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
+        </>}><p role="status" class="native-accepted">{statusText()}</p><button type="button" class="mx-btn" onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button></Show>
+      </section>
+    </Show>
+  }

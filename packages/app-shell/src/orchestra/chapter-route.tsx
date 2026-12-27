@@ -11,6 +11,7 @@ import { ServerSyncProvider } from "@/context/server-sync"
 import { ModelsProvider } from "@/context/models"
 import { showWip } from "@/orchestra/navigation"
 import { pathKey } from "@/utils/path-key"
+import { nativeBoardEnabled } from "./chapters/board/feature"
 
 export type ChapterPageProps = { server: ServerConnection.Any; directory: string }
 
@@ -19,8 +20,6 @@ type ChapterPage = Component<ChapterPageProps> & { preload?: () => Promise<unkno
 
 // Implemented chapters register their page here (lazy). Navigation opens a page only for
 // registered chapters.
-const nativeBoard = import.meta.env.DEV && import.meta.env.VITE_ORCHESTRA_NATIVE_BOARD === "1"
-
 export const chapterPages: Partial<Record<string, ChapterPage>> = {
   inbox: lazy(() => import("./chapters/inbox/inbox")),
   "flight-engineer": lazy(() => import("./chapters/flight-engineer/flight-engineer")),
@@ -45,7 +44,7 @@ export const chapterPages: Partial<Record<string, ChapterPage>> = {
   atlas: lazy(() => import("./chapters/atlas/atlas")),
   activity: lazy(() => import("./chapters/activity/page")),
   "rag-studio": lazy(() => import("./chapters/rag-studio/page")),
-  board: nativeBoard ? lazy(() => import("./chapters/board/native-page")) : lazy(() => import("./chapters/board/board")),
+  board: lazy(() => import("./chapters/board/route")),
 }
 
 // These chapters span the whole server, so they render without a project (with an empty directory).
@@ -54,7 +53,7 @@ const serverWideChapters = [
   "settings",
   "providers",
   "shortcuts",
-  ...(!nativeBoard ? ["board"] : []),
+  ...(!nativeBoardEnabled ? ["board"] : []),
   "flight-engineer",
   "inbox",
   "activity",

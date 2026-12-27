@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test"
 import { setupCompactNavigation } from "./compact-navigation.fixture"
+import { nativeBoardReadHost } from "./native-board-read-host"
+
+let host: Awaited<ReturnType<typeof nativeBoardReadHost>>
+test.beforeAll(async () => {
+  test.setTimeout(200_000)
+  host = await nativeBoardReadHost()
+})
+test.afterAll(async () => { await host?.stop() })
 test("selected native Board reads actual HTTP and journal", async ({ page }) => {
   await setupCompactNavigation(page, { selected: true })
   const seen: string[] = []
@@ -25,7 +33,7 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     if (route.request().method() === "POST") writes.push(route.request().postDataJSON())
     seen.push(u.pathname + u.search)
     const response = await route.fetch({
-      url: "http://127.0.0.1:" + String(process.env.BOARD_NATIVE_UI_PORT ?? 4398) + u.pathname + u.search,
+      url: "http://127.0.0.1:" + String(host.boardPort) + u.pathname + u.search,
       headers: {
         ...route.request().headers(),
         authorization: "Basic " + Buffer.from("orchestra:secret").toString("base64"),
@@ -42,7 +50,7 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } })
   })
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto("/")
+  await page.goto(host.baseURL + "/")
   await page
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Project Board", exact: true })
@@ -193,7 +201,7 @@ test("selected profile rejects late project response", async ({ page }) => {
     expect(route.request().method()).toBe("GET")
     seen.push(u.pathname)
     const response = await route.fetch({
-      url: "http://127.0.0.1:" + String(process.env.BOARD_NATIVE_UI_PORT ?? 4398) + u.pathname + u.search,
+      url: "http://127.0.0.1:" + String(host.boardPort) + u.pathname + u.search,
       headers: { authorization: "Basic " + Buffer.from("orchestra:secret").toString("base64") },
     })
     if (holdA && u.pathname === "/api/board/native/project/compact-project") {
@@ -209,7 +217,7 @@ test("selected profile rejects late project response", async ({ page }) => {
     }
     await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } })
   })
-  await page.goto("/")
+  await page.goto(host.baseURL + "/")
   const sidebar = page.locator('[data-component="orchestra-sidebar"]')
   await sidebar.getByRole("button", { name: "Project Board", exact: true }).click()
   const panel = page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
