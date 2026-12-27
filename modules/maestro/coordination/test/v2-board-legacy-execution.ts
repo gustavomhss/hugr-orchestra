@@ -403,13 +403,30 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
               .pipe(Effect.orDie)).find((r) => r.data.commandID === "backend-ready-code")
             if (!backendReadyRow) return yield* Effect.die("missing code dispatch event")
             __incoming.reviewPhase = "code"
+            const foreignRoot = yield* worktree
+            const pathCheckedReview: Pick<typeof reviewRuntime, "governed"> = {
+              governed: (p, id, origin, host) => reviewRuntime.governed(p, id, origin && {
+                ...origin,
+                bindLead: x => Effect.gen(function* () {
+                  const before = yield* board.nativeState("NAT", 1).pipe(Effect.orDie), drains = __incoming.reviewDrains
+                  for (const worktree of [foreignRoot, "."]) {
+                    const rejected = yield* Effect.exit(origin.bindLead({...x, artifact: {...x.artifact, worktree}}))
+                    expect(Exit.isFailure(rejected)).toBe(true)
+                    if (Exit.isFailure(rejected)) expect(String(rejected.cause)).toContain("Review artifact differs from original held bytes")
+                    expect(yield* board.nativeState("NAT", 1).pipe(Effect.orDie)).toEqual(before)
+                    expect(__incoming.reviewDrains).toBe(drains)
+                  }
+                  return yield* origin.bindLead({...x, artifact: {...x.artifact, worktree: x.artifact.worktree + path.sep + "."}})
+                }),
+              }, host),
+            }
             const codeReview = yield* BoardNativeReview.request(
               {
                 ...planServices,
                 board,
                 sessions: reviewSessions,
                 models: reviewModels,
-                review: reviewRuntime,
+                review: pathCheckedReview,
                 workflow,
               },
               { eventID: backendReadyRow.id, validationRecordID: validation.id, model: reviewModel, tier: "quick" },

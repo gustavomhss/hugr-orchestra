@@ -4,6 +4,7 @@ import { BoardNativeValidation } from "./board-native-validation"
 import {BoardNativePlanning} from "./board-native-planning"
 export * as BoardNativeReview from "./board-native-review"
 import { isDeepStrictEqual } from "node:util"
+import { isAbsolute } from "node:path"
 import { and, eq } from "drizzle-orm"
 import { BoardNative } from "@orchestra/core/board/native"
 import { Effect, Schema } from "effect"
@@ -228,13 +229,15 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
           !input.model.id
         )
           return yield* deny("Native review request changed")
+        // Git may spell the same physical root differently; all held byte identities remain exact.
+        const artifactRoot = codeHold && isAbsolute(artifact.worktree) ? yield* services.atlas.fs.realPath(artifact.worktree).pipe(Effect.orElseSucceed(() => undefined)) : undefined
         if (
           codeHold &&
           (!isDeepStrictEqual([...artifact.changedPaths].sort(), [...codeHold.data.candidate.changedPaths].sort()) ||
             artifact.headSHA !== codeHold.data.candidate.tree ||
             artifact.sha256 !== codeHold.data.candidate.sha256 ||
             artifact.baseSHA !== codeHold.data.candidate.base ||
-            artifact.worktree !== codeHold.data.candidate.worktree)
+            artifactRoot !== codeHold.data.candidate.worktree)
         )
           return yield* deny("Review artifact differs from original held bytes")
         const s = yield* live

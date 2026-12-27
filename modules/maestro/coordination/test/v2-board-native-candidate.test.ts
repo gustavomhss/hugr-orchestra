@@ -187,8 +187,10 @@ test(
     Effect.runPromise(
       Effect.scoped(
         Effect.gen(function* () {
-          const env = yield* Effect.promise(scratch),
-            directory = env.work
+          const allocated = yield* Effect.promise(scratch),
+            directory = yield* Effect.promise(() => fs.realpath(allocated.work)),
+            env = { ...allocated, work: directory }
+          expect(path.relative(yield* Effect.promise(() => fs.realpath(allocated.dir)), directory)).toBe("work")
           const [base] = yield* Effect.promise(() => repo(env, [{ "src/a.ts": "export const a = 1\n" }]))
           const transport = fixtureGit(directory)
           const git = Effect.fnUntraced(function* (...args: string[]) {
