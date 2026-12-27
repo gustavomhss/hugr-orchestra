@@ -283,7 +283,7 @@ test("a server without the atlas routes says so", async ({ page, atlas }) => {
   await navigate(page, "explore")
   await expect(main).toContainText("This server does not provide Atlas.")
   expect(projectReads().map((request) => request.path).sort()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
-  await page.goto("/orchestra/atlas/explore?experience=2&surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
+  await main.getByRole("button", { name: "Library", exact: true }).click()
   const library = main.locator('[data-atlas-reading="library"]')
   await expect(library.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
   atlas.setGenesis(genesisFixture("c", "Independent Genesis corpus"))
@@ -415,4 +415,3 @@ test("a failed reasoning read says so and offers a retry", async ({ page, atlas 
   expect(atlas.responses.filter((response) => response.path === `/api/atlas/reasoning/${REASONING_ID}`)
     .map((response) => response.status)).toEqual([500, 200])
 })
-

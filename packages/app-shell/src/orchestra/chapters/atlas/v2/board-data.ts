@@ -32,9 +32,8 @@ export function projectBoard(
       parents.push(parent)
       id = parent.parentId
     }
-    const index = [file, ...parents].find(
-      (n) => n.territoryIndex != null && territories[n.territoryIndex],
-    )?.territoryIndex
+    // The catalogue resolves globs per path. A directory match need not cover its children.
+    const index = file.territoryIndex
     const territory = index == null ? undefined : territories[index]
     const root = parents.at(-1)?.id
     const unit =

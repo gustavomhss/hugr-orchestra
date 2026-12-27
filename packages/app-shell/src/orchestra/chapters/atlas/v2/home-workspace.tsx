@@ -6,7 +6,7 @@ import type { AtlasModel } from "../atlas-model"
 import type { AtlasRoute } from "../atlas-route"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
-import { investigationHref } from "./state"
+import { investigationHref, investigationState } from "./state"
 import type { createWorkspaceModel } from "./model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import "./home.css"
@@ -53,6 +53,14 @@ export function AtlasHomeWorkspace(props: {
       : []
   }
   const canSearchKnowledge = () => !atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "knowledge"
+  const openAttention = (factState?: "drifted" | "candidate") => {
+    // The Overview totals cover the whole project, even after a scoped investigation.
+    atlas.go(investigationHref(props.route, factState ? "facts" : "review", {
+      scope: ".",
+      target: investigationState(props.route).preparationTarget,
+      factState,
+    }))
+  }
   const search = () => {
     const text = form.search.trim()
     if (!text) return
@@ -128,7 +136,7 @@ export function AtlasHomeWorkspace(props: {
         <button
           type="button"
           class="athome-attention-item"
-          onClick={() => atlas.go(investigationHref(props.route, "review"))}
+          onClick={() => openAttention()}
         >
           <Icon name="inbox" />
           <strong>{language.plural("orchestra.atlas.home.reviewCount", props.model.curationCount(), { count: props.model.curationCount() })}</strong>
@@ -137,7 +145,7 @@ export function AtlasHomeWorkspace(props: {
         <button
           type="button"
           class="athome-attention-item"
-          onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "drifted" }))}
+          onClick={() => openAttention("drifted")}
         >
           <Icon name="drift" />
           <strong>{language.plural("orchestra.atlas.home.driftedCount", props.model.stats().drifted, { count: props.model.stats().drifted })}</strong>
@@ -146,7 +154,7 @@ export function AtlasHomeWorkspace(props: {
         <button
           type="button"
           class="athome-attention-item"
-          onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "candidate" }))}
+          onClick={() => openAttention("candidate")}
         >
           <Icon name="fact" />
           <strong>

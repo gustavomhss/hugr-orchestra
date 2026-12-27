@@ -124,6 +124,19 @@ test("Atlas board pages consumers without losing an outgoing selection @producti
   h.healthy([])
 })
 
+test("Atlas project totals reach candidates outside the current scope without retargeting @production-channel", async ({ page }, info) => {
+  const variant = { width: 1440, height: 960, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  await h.go("overview", { scope: "packages/server", target: SYNTHETIC.anchor })
+  await h.surface("home-workspace").getByRole("button", { name: "2 fatos candidatos", exact: true }).click()
+  await expect(page).toHaveURL(url => url.searchParams.get("scope") === "." && url.searchParams.get("target") === SYNTHETIC.anchor)
+  const library = h.surface("knowledge-library")
+  for (const candidate of syntheticSnapshot.candidates) await expect(library.getByText(candidate.claim, {exact: true})).toBeVisible()
+  h.healthy([])
+})
+
 test("Atlas board returns from Explore to the selected incoming connection @production-channel", async ({ page }, info) => {
   const variant = { width: 1440, height: 960, theme: "dark" as const }
   await page.setViewportSize({ width: variant.width, height: variant.height })
@@ -138,6 +151,8 @@ test("Atlas board returns from Explore to the selected incoming connection @prod
   await expect(board.getByRole("button").filter({ hasText: SYNTHETIC.anchor })).toBeEnabled()
   await captureAssistive(page, info, "synthetic-board-search")
   await board.getByRole("button").filter({ hasText: SYNTHETIC.anchor }).click()
+  await expect(search).toBeHidden()
+  await expect(board.getByRole("searchbox", { name: "Encontrar dentro deste escopo" })).toBeEditable()
   const consumer = board.getByRole("button", { name: /^atlas\.tsx\b.*Conexões/ })
   await expect(consumer).toHaveAttribute("aria-pressed", "false")
   await consumer.click()

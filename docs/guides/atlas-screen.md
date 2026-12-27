@@ -36,7 +36,7 @@ In a narrow window, the navigation shows the current section. Open that control 
 
 ## Read the Library
 
-Choose **Explore → Knowledge**, or press **/** and select **Library**. The **g** then **k** shortcut also opens the Library when the project map is unavailable.
+Choose **Explore → Knowledge**, or press **/** and select **Library**. When the project map is unavailable, use the **Library** button or press **g** then **k**. The Library checks its own sources independently of the map.
 
 On Desktop, Home can start reading the selected trusted project's approved Library in the background. The built-in server keeps one successful reading in the window for up to a minute. Opening the Library can reuse that work while the project stays selected. **Refresh** requests a new verification. The Library can open before Atlas loads Facts, the code graph or the review queue.
 
@@ -58,7 +58,7 @@ The map separates **Consumers**, the contents of the current scope, and **Depend
 
 Switch to **List** for a linear reading of the same objects. The detail controls change how much a card shows. Pagination, grouping and scrolling affect the presentation; they do not shrink the analytical result. **Relationships** remains available when an arrow or endpoint is outside the visible map.
 
-Read counts with their labels. A card's fact count concerns non-retired facts; the inspector's **Facts and candidates** can also include candidates and retired records attached to the object or its descendants. Relationship totals include containment and dependencies, while the side counts concern consumer and dependency objects.
+Read counts with their labels. The Overview review, changed fact and candidate totals open project-wide lists while preserving the context target. A card's fact count concerns non-retired facts; the inspector's **Facts and candidates** can also include candidates and retired records attached to the object or its descendants. Relationship totals include containment and dependencies, while the side counts concern consumer and dependency objects.
 
 Selection, scope, impact origin and context target have separate roles. Inspecting a consumer does not silently make it the origin of your impact analysis or the recipient of prepared work. Browser back and forward preserve the investigation's URL state. See [Explore with Atlas 2](atlas-exploration.md) for the map, relationship inspector and keyboard controls.
 

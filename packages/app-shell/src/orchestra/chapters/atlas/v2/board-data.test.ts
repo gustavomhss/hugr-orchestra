@@ -1,6 +1,25 @@
 import { expect, test } from "bun:test"
 import { projectBoard } from "./board-data"
 
+test("a directory match does not assign its owner to an unmatched file", () => {
+  const board = projectBoard(
+    {
+      nodes: [
+        { id: "src", parentId: null, kind: "directory" },
+        { id: "src/internal", parentId: "src", kind: "directory", territoryIndex: 0 },
+        { id: "src/internal/private.ts", parentId: "src/internal", kind: "file", territoryIndex: null },
+        { id: "src/public.ts", parentId: "src", kind: "file", territoryIndex: 0 },
+      ],
+      edges: [{ from: "src/internal/private.ts", to: "src/public.ts", relation: "depends-on" }],
+    },
+    [{ name: "Public", owner: "api" }],
+  )
+  expect(board.groups.get("territory:Public")?.files).toEqual(["src/public.ts"])
+  expect(board.groups.get("unit:src")?.files).toEqual(["src/internal/private.ts"])
+  expect(board.groups.get("unit:src")?.owner).toBeUndefined()
+  expect(board.around("territory:Public", false).incoming.get("unit:src")?.length).toBe(1)
+})
+
 test("feature folders partition files, revealing internal dependencies only after drill-down", () => {
   const board = projectBoard(
     {

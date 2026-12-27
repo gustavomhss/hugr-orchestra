@@ -23,7 +23,7 @@ import { createAtlasController, createAtlasWarm } from "./atlas-controller"
 import { GENESIS_READ_FRESH_MS, readAtlasGenesis, releaseAtlasGenesisRead } from "./genesis-read"
 import { createAtlasModel } from "./atlas-model"
 import { AtlasKeys, AtlasPalette, AtlasShortcuts } from "./atlas-palette"
-import { atlasHref, parseAtlasRoute, withQuery } from "./atlas-route"
+import { atlasExploreQuery, atlasHref, parseAtlasRoute, withQuery } from "./atlas-route"
 import { Btn } from "./kit/controls"
 import { Icon } from "./kit/chips"
 import { num } from "./kit/format"
@@ -319,6 +319,14 @@ function AtlasProject(props: { server: ServerSDK; directory: string }) {
                 </details>
               </div>
             )}
+          </Show>
+          <Show when={!libraryView() && (controller.state.empty || controller.state.unavailable || withoutCatalog() || (!model() && controller.state.error))}>
+            <div class="at-banner">
+              <Btn
+                label={language.t("orchestra.atlas.reading.nav")}
+                onClick={() => go(atlasHref("explore", "", { experience: "2", ...atlasExploreQuery("knowledge") }))}
+              />
+            </div>
           </Show>
           <Switch
             fallback={
