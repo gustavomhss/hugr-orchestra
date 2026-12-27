@@ -34,6 +34,7 @@ import { guardrailScenarios } from "./guardrail"
 import { inboxScenarios } from "./inbox"
 import { meetingScenarios } from "./meeting"
 import { boardScenarios } from "./board"
+import { nativeBoardScenarios } from "./board-native"
 import { catalogScenarios } from "./catalog"
 import { researchArtifactScenarios } from "./research-artifact"
 import { actionsBindingScenarios } from "./actions-binding"
@@ -69,6 +70,7 @@ export const scenarios: Scenario[] = [
   ...meetingScenarios,
   ...inboxScenarios,
   ...boardScenarios,
+  ...nativeBoardScenarios,
   ...catalogScenarios,
   ...researchArtifactScenarios,
   ...actionsBindingScenarios,

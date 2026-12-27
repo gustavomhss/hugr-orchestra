@@ -12,6 +12,7 @@ import type { ActiveScenario, BackendApp, CallResult, CaptureMode, RequestSpec }
 export type ExerciseApp = BackendApp & {
   readonly dispose: () => Promise<void>
   readonly holdRecovery: ReturnType<typeof recoveryFixture>["hold"]
+  readonly seedBoard: ReturnType<typeof recoveryFixture>["seedBoard"]
   ready?: Promise<void>
 }
 
@@ -66,6 +67,7 @@ export function makeApp(options: { auth: boolean; docker?: boolean }): ExerciseA
   return {
     dispose: web.dispose,
     holdRecovery: recovery.hold,
+    seedBoard: recovery.seedBoard,
     request: (input, init) =>
       web.handler(
         input instanceof Request ? input : new Request(new URL(input, "http://localhost"), init),

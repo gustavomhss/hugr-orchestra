@@ -68,6 +68,7 @@ export type ScenarioContext = {
     auth?: "missing" | "invalid") => Effect.Effect<CallResult>
   /** Leave a dispatched tool without a result in this application's real journal; never invent a success receipt. */
   holdRecovery: (sessionID: string) => Effect.Effect<{ attemptID: string; callID: string }>
+  seedBoard: (coreProjectID: string) => Effect.Effect<{ coreProjectID: string; projectID: string }>
   /** Resolves the scenario directory's project (`GET /api/location`). */
   project: () => Effect.Effect<ProjectInfo>
 }

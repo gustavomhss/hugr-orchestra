@@ -49,7 +49,8 @@ const testBoard = makeGlobalNode({
   deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
 })
 
-if (process.env.ORCHESTRA_LOCAL_TESTS !== "1") throw new Error("Local fixture only")
+if (process.env.ORCHESTRA_LOCAL_TESTS !== "1" && process.env.BOARD_NATIVE_UI_FIXTURE !== "1")
+  throw new Error("Native Board test fixture only")
 await Effect.runPromise(
   Effect.scoped(
     Effect.gen(function* () {
