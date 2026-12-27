@@ -8,6 +8,8 @@ import {realpath} from "node:fs/promises"
 
 import type {GitCli} from "../git-cli"
 
+import {FSUtil} from "../fs-util"
+
 import {ToolSafetySandbox} from "../tool-safety-sandbox"
 
 import {ReviewGit} from "../review-toolkit/git"
@@ -415,6 +417,29 @@ type AcceptedArtifactScope={worktree:string;commonDirectory:string;proof:typeof 
 
 const acceptedArtifactWitnesses=new WeakMap<object,AcceptedArtifactScope>()
 
+// Git for Windows reports forward-slash paths; only equivalent spelling of the retained canonical location is valid.
+export function acceptedRepoSpelling(observed:string,expected:string,dialect:'win32'|'posix'){
+ if(dialect==='posix')return path.posix.isAbsolute(observed)&&observed===expected
+ const p=path.win32
+ if(!p.isAbsolute(observed)||!p.isAbsolute(expected))return false
+ const root=p.parse(observed).root
+ if(!/^(?:[A-Za-z]:[\\/]|[\\/]{2}[^\\/]+[\\/][^\\/]+[\\/]?)$/.test(root))return false
+ const tail=observed.slice(root.length)
+ if(tail&&tail.split(/[\\/]/).some(x=>!x||x==='.'||x==='..'))return false
+ return p.relative(expected,observed)===''
+}
+
+const acceptedRepoPath=Effect.fnUntraced(function*(r:GitCli.Result,expected:string){
+ if(r.exitCode||r.truncated)return false
+ const raw=r.stdout.toString('utf8')
+ if(!Buffer.from(raw,'utf8').equals(r.stdout)||!raw.endsWith('\n'))return false
+ const text=raw.replace(/\r?\n$/,'')
+ if(!text||/[\r\n\0]/.test(text))return false
+ const observed=FSUtil.windowsPath(text)
+ if(!acceptedRepoSpelling(observed,expected,process.platform==='win32'?'win32':'posix'))return false
+ return yield* Effect.tryPromise(()=>realpath(observed)).pipe(Effect.map(x=>x===expected),Effect.orElseSucceed(()=>false))
+})
+
 /** Host-only physical proof, never parsed from an action, token or claimed Git object name. */
 export const verifyTaskAcceptedArtifact=Effect.fnUntraced(function*(git:Pick<GitCli.Interface,'run'>,scope:AcceptedArtifactScope){
  const p=scope.proof,cwd=scope.worktree,expected=taskAcceptedCommit({tree:p.tree,baseSHA:p.baseSHA,gradeEventID:p.gradeEventID,occurredAt:scope.occurredAt})
@@ -423,7 +448,11 @@ export const verifyTaskAcceptedArtifact=Effect.fnUntraced(function*(git:Pick<Git
  if(paths[0]!==cwd||paths[1]!==scope.commonDirectory)return yield* refused('Accepted Task repository differs')
  const run=(args:string[])=>git.run(['--no-replace-objects',...args],{cwd,extendEnv:false,env:{...ToolSafetySandbox.environment(),...ReviewGit.environment,GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'}})
  const root=yield* run(['rev-parse','--show-toplevel']),common=yield* run(['rev-parse','--path-format=absolute','--git-common-dir']),symbolic=yield* run(['symbolic-ref','-q',p.acceptedRef]),ref=yield* run(['rev-parse','--verify',p.acceptedRef]),raw=yield* run(['cat-file','commit',p.commitSHA]),tree=yield* run(['cat-file','-t',p.tree]),base=yield* run(['cat-file','-t',p.baseSHA])
- if(root.exitCode||root.truncated||root.text().trim()!==cwd||common.exitCode||common.truncated||common.text().trim()!==scope.commonDirectory||symbolic.exitCode!==1||symbolic.truncated||ref.exitCode||ref.truncated||ref.text().trim()!==p.commitSHA||raw.exitCode||raw.truncated||!raw.stdout.equals(expected.bytes)||tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* refused('Exact accepted Git artifact missing')
+ if(!(yield* acceptedRepoPath(root,cwd)))return yield* refused('Exact accepted Git root differs')
+ if(!(yield* acceptedRepoPath(common,scope.commonDirectory)))return yield* refused('Exact accepted Git common directory differs')
+ if(symbolic.exitCode!==1||symbolic.truncated||ref.exitCode||ref.truncated||ref.text().trim()!==p.commitSHA)return yield* refused('Exact accepted Git direct ref missing')
+ if(raw.exitCode||raw.truncated||!raw.stdout.equals(expected.bytes))return yield* refused('Exact accepted Git commit bytes differ')
+ if(tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* refused('Exact accepted Git object types differ')
  const witness=Object.freeze({});acceptedArtifactWitnesses.set(witness,JSON.parse(JSON.stringify(scope)));return witness
 },Effect.catchDefect(()=>Effect.fail(refused('Accepted Task artifact acquisition failed'))))
 
