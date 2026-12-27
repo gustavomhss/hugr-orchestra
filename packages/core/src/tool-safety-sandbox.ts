@@ -126,7 +126,14 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-domain-policy-unenforceable" })
   if (grants.length && profile?.sandbox?.allowedDomains?.length)
     return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-domain-policy-unenforceable" })
-  const discovered = grants.length || endpointGrants.length ? undefined : yield* (readyPinned&&process.platform==="darwin"?available("/usr/bin/sandbox-exec").pipe(Effect.map(binary=>binary?{kind:"seatbelt" as const,binary}:{kind:"none" as const,reason:"sandbox-seatbelt-unavailable"})):pick(acquire, readyPinned, command)).pipe(
+  const discovery = Effect.gen(function* () {
+    if (readyPinned && process.platform === "darwin") {
+      const binary = yield* available("/usr/bin/sandbox-exec")
+      return binary ? { kind: "seatbelt" as const, binary } : { kind: "none" as const, reason: "sandbox-seatbelt-unavailable" }
+    }
+    return yield* pick(acquire, readyPinned, command)
+  })
+  const discovered = grants.length || endpointGrants.length ? undefined : yield* discovery.pipe(
     // Confined reads may wait for default acquisition; an explicit opt-out never joins another caller's preparation.
     Effect.repeat({
       while: (picked) => acquire && reads !== undefined && picked.kind === "none" && picked.reason === "sandbox-runtime-acquiring",

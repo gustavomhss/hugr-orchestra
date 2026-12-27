@@ -194,7 +194,7 @@ export const checkLocalTool=Effect.fnUntraced(function*(db:Db,id:string,name:str
  if(!permit||permit.mode!=='local-tools'||!(BoardNative.taskQualifiedLocalTools as readonly string[]).includes(name))return yield* held('RUN_LOCAL_TOOL_UNQUALIFIED')
  const w=yield* current(db,permit.bound);if(w.run.phase!=='queued')return yield* held('RUN_SCOPE_CHANGED')
  const q=yield* SessionInput.find(db,permit.bound.origin.promptID);if(!q||q.sessionID!==id||q.promotedSeq===undefined||q.admittedSeq!==w.run.admittedSeq||q.delivery!=='queue'||!same(Schema.encodeSync(Prompt)(q.prompt),Schema.encodeSync(Prompt)(Prompt.make({text:w.run.prompt}))))return yield* held('RUN_INPUT_CHANGED')
- const users=yield* db.select().from(SessionMessageTable).where(and(eq(SessionMessageTable.session_id,id),eq(SessionMessageTable.type,'user'))).limit(2).all().pipe(Effect.orDie)
+ const users=yield* db.select().from(SessionMessageTable).where(and(eq(SessionMessageTable.session_id,q.sessionID),eq(SessionMessageTable.type,'user'))).limit(2).all().pipe(Effect.orDie)
  if(users.length!==1||users[0]!.id!==q.id||users[0]!.seq!==q.promotedSeq)return yield* held('RUN_USER_CHANGED')
  yield* permit.physical;const view=yield* runView(permit.relay,permit.bound,w.child.directory);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
  yield* current(db,permit.bound)
