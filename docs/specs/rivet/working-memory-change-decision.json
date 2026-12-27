@@ -1,14 +1,15 @@
 {
   "version": 1,
-  "base": "cbb62a3745d61dc3e029e82ed74e44b53975f223",
-  "diffSHA256": "e40bb0f50c42eb55e2bf5c214adcdbbcddfa438b169866cf7181f74d16b8cb3c",
+  "base": "6aaf188469c0cc5949bb79930ac7714dcb41d424",
+  "diffSHA256": "a4426eccc97b968df036cd8410ca175587665bbae1d48eeab19e32b85ec04028",
   "invariants": [
+    "WM05",
     "WM11",
     "WM12"
   ],
-  "reason": "Proposal for owner review: retain the pinned Genesis baseline after its seed artifact expires. The two protected workflow paths are atlas-freshness.yml and genesis-retention.yml. Neither replaces the Rivet native execution or durable custody checks. This record does not grant approval.",
+  "reason": "Combined scope of #1850 and #1860 after #2036: symbol navigation, structural read expansion, symbol editing, LSP support and automatic source outlines. Protected Core fixtures and tests supplement the native checks for permission, authorized recall and durable ranges.",
   "replacementEvidence": [
-    "The existing Genesis freshness workflow adds test_genesis_baseline.py to check the archive contract, expired seed, incorrect bytes and malformed envelopes. The preparation step delegates archive retrieval to genesis_baseline.py; the scope comparison and two preparation passes remain in place.",
-    "GitHub Actions 52165325998 verified Genesis freshness on a84b5e32f2. This does not prove scheduled renewal or native memory conformance. Retain the complete base-owned Rivet checks on Linux and Windows before merge."
+    "The added outline renderer, symbol edit, LSP and safety cases supplement the existing Rivet suites. The Omni mutation cases now target the top-level permissions line. The outline test helper accepts ReadSelect.Structural to match the renderer.",
+    "The structural read cases cover body-free automatic outlines, explicit pagination, literal fallback and revision-bound expansion. Scoped Linux run 52174252995 passed 56 cases. The combined change still requires both native Rivet hosts."
   ]
 }

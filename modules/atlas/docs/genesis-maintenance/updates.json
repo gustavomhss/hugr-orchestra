@@ -171,8 +171,7 @@
       "S1:s1.subslice03.support"
     ],
     "sources": {
-      "packages/core/test/rename-guard.test.ts": "100644:bd0ca9a9e6071f5e35d1f488a4bdaea4bba6042f",
-      "packages/core/test/test-omni-control.test.ts": "100644:a4f4df23fd50ca3fa3d59858efc84b9b48d90e28"
+      "packages/core/test/rename-guard.test.ts": "100644:bd0ca9a9e6071f5e35d1f488a4bdaea4bba6042f"
     },
     "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and Genesis bundle workflow remain unchanged. Site preflight now limits declared Omni scope to six Maestro and two CLI test invocations. Mutation tests reject broader assignments and changes to the commands or their working directories. Core board and budget checks retain suite scope.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The exact PR #2080 correction adds only the pinned historical H1 Git SHA:path in its original evidence row (nearby references and names remain rejected). The existing Omni scope ledger admits exactly the base-owned selected native child and fresh nonce-bound declared receipt, with real driver/group negative controls and no ambient downgrade. The historical support direct key has no current Git-maintained body: retain it, do not fabricate one. Actual corrected private guard/DB pack passed 140, one existing Windows-only skip, zero failures, 1229 assertions.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. The existing exact D driver-scope AST helper moves to fixture/rivet-omni-scope.ts, retaining the declared scope literal in test-omni-control.test.ts and all prior mutation/nonce/selected-child checks. Actual unchanged guard selection passed 26/26, 286 assertions. Existing historical support disposition/entry is retained; no new scope, exemption, activation or body."
   },
@@ -1004,7 +1003,6 @@
       "packages/core/src/tool/frontier-read.ts": "100644:7ea819db56a64111e5e115eb13ae6a5f2c7ce6dc",
       "packages/core/src/tool/read-filesystem.ts": "100644:4bb1d25e7178d87bb2fb7de2ad8ce1dc1a4c7637",
       "packages/core/src/tool/read-format-git.ts": "100644:eeb52b00a9f5e5c3d1f3613e20a05dedb389a6d8",
-      "packages/core/src/tool/read.ts": "100644:6c1a3d6f7228cf2aaaa1dd2e5ca1b8cf979536f9",
       "packages/core/test/location-mutation.test.ts": "100644:dc07ff7497487790c5e20287321d86e017e16b37"
     },
     "note": "Default-off native final-wire extension only when enabled existing Continuity capability is installed and working discovery/profile eligible. Bounded ephemeral actual read issuance metadata, current same-input/cut/registration/policy and exact unique native settled result at the acquired revision; final batched read-only access recheck, known mask subset only of eligible nonexact originals, no archive or acquisition. Closed recorded Maestro facts and fixed bounded system part only for current direct input, exact source reread and live marked registration/policy; no new authority, progress, event, tool, model request, durable state, alternate context engine or automatic activation. Plain/disabled, fixed, hosted, terminal, scoped, Relay and verification excluded. Existing guard consumers retain their authority and operations. Direct attribution outside the frozen historical watch graph (not formal monitored stamps): docs/guides/context.md 100644:6a7efc82ae8017783c391c97adc811ac84d6d7d7, packages/core/src/observability/session.ts 100644:53e0faf4f35899ab0dd6fc00386b6aeb13ffbc10, packages/core/src/tool/task-governance.ts 100644:699dd5d5b86f8d7ef686f0a5fa58a4e03030cd44. The guide documents existing Continuity reuse, session telemetry adds only scalar keys, and TaskGovernance adds the optional closed-record read port and host-native object identity marker. Initial scope requires explicit configured allow plus actual read-only policy, saved-only grants abstain; indexed header-only historical same-input seat/model/placement transition invalidates even away-and-back. Suppression caps 4096 messages, 16384 parts, 32 candidates per gate and 256KiB canonical stored assistant payload before transfer. Source stamps superseded by the later Rivet Working Memory restoration dispositions below retain their historical provenance in the official public base a1bb13436bfaf9913c05671adfc93d8e9827077a. Exact native physical identity successor: reviewed private source d83cc4891083d838129f7a5b9ffe16861da23e68 (tree cc8905b44f4f0389dd774716f26ff94040c04dd9); supersedes the previous read.ts source stamp preserved in public 81e2a882792d9135a33d16110d57510429d7487b. BigInt native path and opened-descriptor receipt, recognized kind, exact device, nonzero inode and birthtimeNs; unknown evidence and rounded or timestamp-only equality refused, prospective explicit absence distinct. Existing canonical placement, resource/external boundary, content revision, permission and registration constraints unchanged. The observed prior Windows read-source red was not reproduced by the authorized diagnostic; actual timestamp tunneling and independently demonstrated old comparator precision/missing-ID weakness are distinct evidence. Private actual read/location/acquisition 63/63 (315 assertions), authority 81/81 (376), Frontier 64/64 (497), F4/pressure 6/6 (33254). Broader 197 passes and eight private jail setup failures, matched after signed socat prerequisite against exact public baseline (both nine-case packs 1 pass/8 prebehavior launch failures, no waiver). Structural guards passed; corrected full hosted both-OS and compiler qualification pending; private focused compiler attempt SIGKILL without diagnostic is inconclusive. Four affected indexed bodies updated at 8e1732dae83785e66e934df3f050725df30d260e (tree f3e5d1fce48bfedb67f04bc07f84ef5ee87d4790); s1.subslice01.session-lifecycle.l2 retained byte-identical, historic unindexed s1.core.tools has no fabricated body. No new grant, runtime activation or historical acceptance. Exact reviewed successor for the legacy Maestro caller and static comparator contract: 66d9b5c72334d16209e8c02eb6624b50980c0179 (tree d769262b0180b03841ca3fc0b27515fcbf602195), with the four existing body successors 22580311c3e6be416b6de7817bd6b5266d993d6e (tree 209fc780d89507ed8194fcbec2d6ed3f170cbb12). The prior location-mutation source/test stamps are preserved in public 942dff73d3f8c663dae2b4ad387989f4fc2377a2. Maestro captures and revalidates the same admitted repository directories through the exact native PhysicalIdentity reader; Core's public comparator type rules out the legacy numeric witness while its unchanged runtime validator still rejects malformed input. No added filesystem scope, permission, origin or Git authority. Public 942's exact epic 51890613552 ended 90 green, 22 red (21 Maestro lanes with the same placement-root regression and one separate terminal WebSocket-readiness fixture), two canceled without complete qualification. On the exact corrected source, the tests-only previous public control failed two new actual repository cases at initial placement (5 pass/2 fail), the corrected direct source pack passed 7/7 with 67 assertions/103 real Omni starts, and Core identity/read 63/63 with 316 assertions. Three complete prior failing Maestro file sets plus five independently selected previously red history and persistence files: 479 pass, one historical skip, two distinct private errors independently reproduced on public 81e2; 45585 assertions and 23486 real Omni starts, zero delegated. Original partial model catalog acquisition blockade, sanctioned offline fixture requalification and separate blocked Node toolkit acquisition retained; remaining complete fourth-sixth sets unqualified. The independent test-only terminal readiness successor at e3ae4282de04a6e816e831240915180481c71190, tree dcf896ba0bbfab54a149365338c828abba69d4a2, is outside the frozen watcher; its four actual browser cases passed three repetitions with no retry/skip on the pinned browser using the existing local loopback reuse option. Targeted actual TypeScript symbol assignability probe confirms typed strong/legacy rejected contracts, not a full compiler pass. Corrected full official Linux/Windows epic, native gates, compiler and existing guard obligations remain mandatory; no waiver, acceptance, runtime activation or paid model claim."
@@ -1510,5 +1508,368 @@
       "packages/core/src/session/runner/llm-turn.ts": "100644:3be347d2e81a870e8f670d30d8c44390bb31b61f"
     },
     "note": "Native safe cut is an actual settled assistant boundary with complete source/receipt proof; current direct owner appears once, current privileged system and newer/unsettled suffix remain raw, final actual normalized wire/reach/permission/capacity are rechecked. Inactive/invalid typed view may use bounded raw or explicit stop, never legacy text or mask/fold downgrade. The existing canonical registration and actual policy-versus-explicit recall grant remain scoped and are rechecked; exact captured manual owner interruption joins cleanup without cancelling a successor. Settled completion timestamps and scalar usage/accounting preserve covered source identity without historical raw reload. Task identity hash/dispatch, project scope, Economy/model policy, Relay/Maestro/workflow/hosted authority and existing private Atlas handoff have not expanded. Private Core/Continuity native packs passed; two unrelated CLI operator scanner acquisition errors were reproduced unchanged on public a1bb under the same private environment, so actual hosted operator qualification remains required. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S1:s1.core.project, S1:s1.core.security, S1:s1.core.session-admission, S1:s1.core.session-execution, S1:s1.subslice01.config-project-supplement, S1:s1.subslice01.session-lifecycle.l2, S1:s1.subslice01.session-state-completion, S1:s1.subslice02.authority.l2, S1:s1.subslice02.tools-security-completion, S3:s3-l1-integrations, S3:s3-l1-maestro, S4:S4:L1:host-boundaries. Reviewed retained mapped bodies (exact old bytes, no altered contract): S3:s3-l1-relay, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S1:s1.api.session-contract, S1:s1.api.surface-disposition, S1:s1.core.context, S1:s1.core.economy, S1:s1.core.persistence, S1:s1.core.tools, S1:s1.subslice01.runtime-models-economy-completion. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. Existing Session fork is delegated synchronously through session/fork.ts using the same acquired services, source callbacks, projection filtering, negative native order and transactions. The complete scoped native/hosted turn body moves to session/runner/llm-turn.ts using already acquired services; session/runner/llm.ts retains ownership, queue, wake, attempt/drain and cancellation. All prior body behavior, exact final-wire gate before native provider call, host/permission/recall boundaries, project config and existing signed custody remain. The private exact native Core runner, fork/placement, view/host/events and DB qualification passed (93/93 runner, 83/83 fork/placement/view/host group, 86 pass with one existing platform skip database/policy group); actual full D selected Core 230/230, 2,435 assertions. Updated 5 mapped bodies identify source loci and actual evidence; the other indexed direct body references are historical snapshots or unchanged contracts (S1 core.security, core.session-admission, subslice02.tools-security-completion; S3 integrations, Maestro, Relay). Historical unindexed direct keys remain as source-backed dispositions only, no invented body or activation. Actual static spawn-import and module-boundary gates exited zero; Godfile actual 7,215 sources, 346 existing warnings, zero errors. The complete corrected hosted both-OS epic and required check enforcement are still pending; no live provider, cost, or deployment claim."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "docs/guides/code-navigation.md": "100644:a7ddec45c1d7defd76fcc03f02697b5dceda10ee"
+    },
+    "note": "New user guide for declaration outlines, expansion and native LSP navigation. It documents the existing read boundaries only; no behavior, authority or support guarantee changes. The guide documents the automatic body-free outline a path-only read may return for a substantial structured source, with offset:1 as the literal escape hatch. Documentation-only; no behavior, authority or support guarantee changes."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "docs/guides/symbol-editing.md": "100644:49282836db5f30ae057af8f4ff14248076ecdb6f"
+    },
+    "note": "New user guide for exact symbol-span edits with literal insertion. It documents the existing edit boundaries only; no behavior, authority or support guarantee changes."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change"
+    ],
+    "sources": {
+      "packages/core/src/lsp/client.ts": "100644:4f770b83702b411f13c7ea6f9d4c37901c59a879"
+    },
+    "note": "The native LSP client synchronizes the captured source and returns validated document-symbol snapshots for outlines and navigation. Server lifecycle, transport limits and credential boundaries are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.runtime",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change"
+    ],
+    "sources": {
+      "packages/core/src/lsp/lsp.ts": "100644:9ec9c0d7609871c13162eabebe663f8029b9a72d"
+    },
+    "note": "The LSP service exposes a synchronized document-symbol snapshot beside its existing operations. Server selection, startup policy and producer limits are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.research",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice03.entry",
+      "S1:s1.subslice03.research-flow",
+      "S1:s1.subslice03.research-impact",
+      "S1:s1.subslice03.research-maintenance"
+    ],
+    "sources": {
+      "packages/core/src/research-toolkit/code-index/tree-sitter.ts": "100644:8e725dcdad3bd183cde937fc5c06e6ec7f7d091c"
+    },
+    "note": "Local grammars now emit bounded literal declaration headers (signature, kind, nesting) with explicit truncation and coverage marks instead of synthesized server details. Parsing limits and coverage reporting are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.security",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.ownership.l4"
+    ],
+    "sources": {
+      "packages/core/src/tool-safety.ts": "100644:fbc18b5523f25a513133b097921196da6e97acd0"
+    },
+    "note": "A readPath check lets the symbol-edit and LSP leaves validate a result path under the active call's profile without repeating approvals or granting access. The permission model, sandboxing and deny rules are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.ownership.l4"
+    ],
+    "sources": {
+      "packages/core/src/tool/builtins.ts": "100644:4e7bd54809b0ab083976c9989954c3c7f0aa0f43"
+    },
+    "note": "The native lsp tool joins the static built-in tool list beside read and edit. Registration order and permission wiring are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "packages/core/src/tool/edit-symbol.ts": "100644:c57232cdd973480d79d32d560d9da59243dd44fe"
+    },
+    "note": "Symbol edits select an exact parser span with literal before/after insertion through the existing FileMutation boundary, reusing read/edit permissions and Session revision observations. No new write path opens."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.ownership.l4"
+    ],
+    "sources": {
+      "packages/core/src/tool/edit.ts": "100644:96df44d56e546e417b019736d2f711d82af9fcab"
+    },
+    "note": "The edit tool accepts a symbol-span selector beside exact text replacement; the revision guard and conditional writes are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "packages/core/src/tool/lsp.ts": "100644:f4457d3765e63c3255ffd715064f8c3784e7ac5c"
+    },
+    "note": "One native lsp tool offers definition, references, implementation, callers and callees with explicit unsupported, timeout and partial states. Result paths stay under the existing source-read policy; no new external process policy."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.project",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.ownership.l4"
+    ],
+    "sources": {
+      "packages/core/src/tool/read-references.ts": "100644:0f8000a4d783abb4181237db2893db88f076d317"
+    },
+    "note": "Outline references now carry bounded literal signature metadata for symbol navigation. Reference activation, permission rechecks and expiry semantics are unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/fixture/lsp-navigation-server.js": "100644:af823c75ab584645f891c835f120f4399bf4a293"
+    },
+    "note": "An in-process navigation fixture serves deterministic LSP responses and fails when the client deviates from the synchronized-source contract. Test-only; no product behavior changes."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice03.support",
+      "S1:s1.subslice03.entry"
+    ],
+    "sources": {
+      "packages/core/test/test-omni-control.test.ts": "100644:2aefe656aa84255c61c1c2ecf767831d19d60b0a"
+    },
+    "note": "The omni scope control keeps matching the workflow env block after its formatting moved. Test-only; spawn policy is unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/tool-edit-symbol.test.ts": "100644:d57e465b8344b4036875533c5e213d0ee4814442"
+    },
+    "note": "New tests exercise symbol edits through the real settlement path. Test-only; they change no product behavior and fail if the boundary they protect regresses."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/tool-lsp-client.test.ts": "100644:ac23214fb60aab119541b22ba8f0eac279ff841e"
+    },
+    "note": "New tests exercise the live LSP transport against the fixture server. Test-only; they change no product behavior and fail if the synchronized-source contract regresses."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/tool-lsp.test.ts": "100644:2a0ba35d9df770ad0faa657c2bc261f63e7c6308"
+    },
+    "note": "New tests exercise native LSP navigation authorization and projection. Test-only; they change no product behavior and fail if the permission boundary regresses."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/tool-read-outline-rich-render.test.ts": "100644:6b49361aa33033d3c49f08bce629df7812c39793"
+    },
+    "note": "New tests exercise rich outline pages and revision-bound expansion. Test-only; they change no product behavior and fail if the rendering boundary regresses."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/tool-read-outline-rich.test.ts": "100644:774dca3673d97c7fda8360f4e6340ab05005c892"
+    },
+    "note": "New tests exercise literal code outlines and attached documentation. Test-only; they change no product behavior and fail if the literal-header contract regresses."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2"
+    ],
+    "sources": {
+      "packages/core/test/tool-safety-symbol-edit.test.ts": "100644:dec7d2e1fb8b14e758632163f49a5cadb2bd8885"
+    },
+    "note": "New tests prove symbol edits enforce read restrictions and physical write roots. Test-only; they change no product behavior and fail if the safety boundary regresses."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.project",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
+      "S1:s1.subslice05.ownership.l4"
+    ],
+    "sources": {
+      "packages/core/src/tool/read.ts": "100644:435b1c2a9fc224445804a110f8bfb9ee358647e8"
+    },
+    "note": "A path-only read of a substantial, well-structured source may return a body-free symbol outline instead of bodies; explicit offset/limit and supplied refs keep the literal read contract. Acquisition, permission, credential-scan and budget boundaries are unchanged; no new tool or model-facing parameter is introduced."
   }
 ]
