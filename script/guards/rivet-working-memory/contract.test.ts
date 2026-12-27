@@ -80,3 +80,20 @@ test("Rivet requires exact native copied-history cases on both hosts", () => {
       .toEqual([{ file, suite: "Native copied Rivet history", name }])
   }
 })
+
+test("Rivet requires exact guarded consumer projection cases on both hosts", () => {
+  const continuity = groups.filter((group) => group.cwd === "modules/continuity" && !group.linuxOnly)
+  expect(continuity).toHaveLength(1)
+  const diagnostic = "test/working-memory-semantic-display-diagnostic.test.ts"
+  expect(continuity[0].files.filter((entry) => "test/" + entry === diagnostic)).toEqual(["working-memory-semantic-display-diagnostic.test.ts"])
+  expect(files.filter((entry) => entry === "modules/continuity/" + diagnostic)).toHaveLength(1)
+  const nativeCases = ["matching", "contradictory"].map((scenario) => ({
+    file: diagnostic, suite: "Native Rivet guarded consumer projection",
+    name: `native ${scenario} owner paraphrase preserves legacy custody and displays only exact owner quotes on cold and warm consumer turns`,
+  }))
+  const overlay = { file: "test/working-memory-projection.test.ts", suite: "", name: "native guarded quote-only projection preserves canonical receipt across cold and warm live delegation overlay" }
+  for (const anchor of [...nativeCases, overlay]) {
+    expect(continuity[0].passes.filter((entry) => entry.name === anchor.name)).toEqual([anchor])
+    expect(groups.flatMap((group) => group.passes).filter((entry) => entry.name === anchor.name)).toEqual([anchor])
+  }
+})
