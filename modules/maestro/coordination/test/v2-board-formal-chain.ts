@@ -44,7 +44,7 @@ export const prepare=(__incoming:PlanPrepared)=>Effect.gen(function*(){
  const toolMandate=yield* BoardNativeTaskMandate.propose(svcTask,base),toolDirectory=BoardNative.taskPlacementDirectory(directory,toolMandate.id)
  managed.add(toolDirectory)
  const toolPlacement=yield* BoardNativeTaskMandate.place(svcTask,{...base,mandateID:toolMandate.id})
- expect(toolPlacement.placement.directory).toBe(toolDirectory)
+ expect(toolPlacement.placement.directory).toBe(AbsolutePath.make(toolDirectory))
  const toolAuth=yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,{...base,mandateID:toolMandate.id})
  expect(toolAuth.authority.scopeEventID).toBe(campaignReceipt.eventID)
  const toolRequest={...base,mandateID:toolMandate.id,authorizationID:toolAuth.id},toolReserved=yield* BoardNativeTaskMandate.reserve(svcTask,toolRequest)
