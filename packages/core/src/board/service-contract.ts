@@ -9,6 +9,8 @@ export type Error = NotFoundError | RefusedError | BudgetPausedError
 
 export interface Interface {
   /** Internal, opt-in Board-native host interface; never exposed as an agent tool. */
+  readonly nativeScopeOptions:(coreProjectID:string)=>Effect.Effect<Board.NativeScopeOptions,Error>
+  readonly nativeScope:(coreProjectID:string,input:Board.NativeScopeWriteInput)=>Effect.Effect<Board.NativeScopeReceipt,Error>
   readonly nativeCapture:(coreProjectID:string,input:Board.NativeCaptureInput)=>Effect.Effect<Board.WriteResult,Error>
   readonly nativeProject:(coreProjectID:string)=>Effect.Effect<Board.NativeProjectRead,Error>
   readonly nativeJournal:(coreProjectID:string,issueID:string,options?:{readonly after?:number;readonly through?:number})=>Effect.Effect<Board.NativeJournalPage,Error>

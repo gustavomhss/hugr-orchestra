@@ -296,8 +296,14 @@ import type {
   ServerTrustApproveOutput,
   ServerTrustRevokeInput,
   ServerTrustRevokeOutput,
+  ServerBoardNativeScopeOptionsInput,
+  ServerBoardNativeScopeOptionsOutput,
+  ServerBoardNativeScopeInput,
+  ServerBoardNativeScopeOutput,
   ServerBoardNativeCaptureInput,
   ServerBoardNativeCaptureOutput,
+  ServerBoardNativeInsightsInput,
+  ServerBoardNativeInsightsOutput,
   ServerBoardNativePlanInput,
   ServerBoardNativePlanOutput,
   ServerBoardNativePlanningInput,
@@ -2654,6 +2660,29 @@ export function make(options: ClientOptions) {
         ),
     },
     "server.board": {
+      nativeScopeOptions: (input: ServerBoardNativeScopeOptionsInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeScopeOptionsOutput>(
+          {
+            method: "GET",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/scope`,
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeScope: (input: ServerBoardNativeScopeInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeScopeOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/scope`,
+            body: { projectID: input["projectID"], commandID: input["commandID"], action: input["action"] },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
       nativeCapture: (input: ServerBoardNativeCaptureInput, requestOptions?: RequestOptions) =>
         request<ServerBoardNativeCaptureOutput>(
           {
@@ -2665,6 +2694,25 @@ export function make(options: ClientOptions) {
               title: input["title"],
               body: input["body"],
               epic: input["epic"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeInsights: (input: ServerBoardNativeInsightsInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeInsightsOutput>(
+          {
+            method: "GET",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/insights`,
+            query: {
+              period: input["period"],
+              timezone: input["timezone"],
+              fromDate: input["fromDate"],
+              toDate: input["toDate"],
+              scope: input["scope"],
+              scopeID: input["scopeID"],
             },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],

@@ -32,7 +32,8 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
   )
   if (admission.record.sessionID !== plan.sessionID) return yield* refuse("Admission authority mismatch")
   yield* WorkflowAdmissionV2.upstream(s, plan)
-  const workCard = yield* MaestroPlanningTools.readBoardWorkCard(s, plan)
+  const definition=yield* MaestroPlanningTools.readBoardDefinition(s,plan)
+  const workCard=definition.workCard
   const session = yield* s.store.get(plan.upstreamAttribution.parentSessionID)
   if (
     !session ||
@@ -91,6 +92,7 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
       status: "PASS",
       detail: "Five required nonempty sections; exact WorkCard " + MaestroReviewRecords.workCardHash(workCard),
     },
+    ...(definition.tasks!==null?[{id:"task-contracts",status:"PASS" as const,detail:"Exact Task contracts and acyclic dependencies "+GovernanceRecordsV2.hash(definition.tasks)}]:[]),
     {
       id: "workflow-binding",
       status: "PASS",

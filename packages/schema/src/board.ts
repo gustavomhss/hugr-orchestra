@@ -821,6 +821,13 @@ export const NativeOutcome = Schema.Literals([
 ])
 export type NativeOutcome = typeof NativeOutcome.Type
 
+export const NativeTaskID=Schema.String.check(Schema.isPattern(/^btk_[a-f0-9]{64}$/))
+export const NativeTaskGraph=Schema.Struct({
+  validationRef:Schema.NonEmptyString,
+  workCardHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),
+  tasks:Schema.Array(Schema.Struct({id:NativeTaskID,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),dependsOn:Schema.Array(NativeTaskID)})).check(Schema.isMinLength(1),Schema.isMaxLength(256)),
+})
+export interface NativeTaskGraph extends Schema.Schema.Type<typeof NativeTaskGraph>{}
 export const NativeAction = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("adopt"), template: Schema.Literals(["standard","report-test-only"]).pipe(optional), policyDecisionID: DecisionID.pipe(optional) }),
   Schema.Struct({ kind: Schema.Literal("bind"), seat: Schema.String, sessionID: Schema.String, model: Model.Ref }),
@@ -838,6 +845,7 @@ export const NativeAction = Schema.Union([
     candidateRef: Schema.String.pipe(optional),
     requiresMandate:Schema.Boolean.pipe(optional),
     feedback:Schema.NonEmptyString.pipe(optional),
+    taskGraph:NativeTaskGraph.pipe(optional),
   }),
   Schema.Struct({ kind: Schema.Literal("decision-request"), questionID: QuestionID, text: Schema.String }),
   Schema.Struct({ kind: Schema.Literal("decision-resolve"), questionID: QuestionID, decisionID: DecisionID, text: Schema.String }),
@@ -856,20 +864,37 @@ const NativeEvent = define({
     revision: Schema.Int,
     actor: Writer,
     action: NativeAction,
+    occurredAt: NonNegativeInt.pipe(optional),
     from: Schema.NullOr(NativeColumn),
     to: NativeColumn,
   },
 })
 export type NativeEventData = typeof NativeEvent.data.Type
-export const Event = { Changed, NativeEvent, Definitions: inventory(Changed), DurableOnlyDefinitions: inventory(NativeEvent) }
+export const CampaignID=Schema.String.pipe(Schema.brand('Board.CampaignID'));export type CampaignID=typeof CampaignID.Type
+export const SprintID=Schema.String.pipe(Schema.brand('Board.SprintID'));export type SprintID=typeof SprintID.Type
+export const NativeScopeAction=Schema.Union([
+ Schema.Struct({kind:Schema.Literal('campaign-create'),campaignID:CampaignID,title:Schema.NonEmptyString,authoritySessionID:Schema.NonEmptyString,memberWPIDs:Schema.Array(IssueID),acquiredWPIDs:Schema.Array(IssueID),budgetUsd:Schema.NullOr(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0)))}),
+ Schema.Struct({kind:Schema.Literal('sprint-set'),sprintID:SprintID,title:Schema.NonEmptyString,memberWPIDs:Schema.Array(IssueID),revision:NonNegativeInt})
+]);export type NativeScopeAction=typeof NativeScopeAction.Type
+const NativeScopeEvent=define({type:'board.native.scope.changed',durable:{version:1,aggregate:'aggregateID'},schema:{aggregateID:Schema.String,projectID:ProjectID,commandID:Schema.String,actor:Writer,action:NativeScopeAction,occurredAt:NonNegativeInt.pipe(optional)}})
+export type NativeScopeEventData=typeof NativeScopeEvent.data.Type
+export const Event = { Changed, NativeEvent, NativeScopeEvent, Definitions: inventory(Changed), DurableOnlyDefinitions: inventory(NativeEvent,NativeScopeEvent) }
 
 export const NativeReadState = Schema.Struct({ column:NativeColumn, revision:NonNegativeInt, seat:Schema.NullOr(Schema.String), decisionID:Schema.NullOr(Schema.String), planRef:Schema.NullOr(Schema.String), candidateRef:Schema.NullOr(Schema.String), planReviewRef:Schema.NullOr(Schema.String), backendRef:Schema.NullOr(Schema.String), reviewedRef:Schema.NullOr(Schema.String), integrationRef:Schema.NullOr(Schema.String), closureRef:Schema.NullOr(Schema.String), mandateWaiting:Schema.Boolean }).annotate({identifier:'Board.NativeReadState'})
 export interface NativeReadState extends Schema.Schema.Type<typeof NativeReadState> {}
 export const NativeCardRead = Schema.Struct({issue:Issue,kind:Schema.Literals(['entry','native','legacy']),native:Schema.NullOr(NativeReadState)}).annotate({identifier:'Board.NativeCardRead'})
 export interface NativeCardRead extends Schema.Schema.Type<typeof NativeCardRead> {}
-export const NativeProjectRead = Schema.Union([Schema.Struct({kind:Schema.Literals(['missing','conflict']),coreProjectID:Schema.String}),Schema.Struct({kind:Schema.Literal('bound'),coreProjectID:Schema.String,project:Project,epics:Schema.Array(Epic),cards:Schema.Array(NativeCardRead),questions:Schema.Array(Question),through:Schema.NullOr(NonNegativeInt)})]).annotate({identifier:'Board.NativeProjectRead'})
+export const NativeCampaignScope=Schema.Struct({campaignID:CampaignID,title:Schema.String,authoritySessionID:Schema.String,memberWPIDs:Schema.Array(IssueID),acquiredWPIDs:Schema.Array(IssueID),activeWPIDs:Schema.Array(IssueID),budgetUsd:Schema.NullOr(Schema.Finite),createdSeq:NonNegativeInt})
+export const NativeSprintScope=Schema.Struct({sprintID:SprintID,title:Schema.String,memberWPIDs:Schema.Array(IssueID),revision:NonNegativeInt})
+export const NativeScopeOptions=Schema.Struct({coreProjectID:Schema.String,projectID:Schema.NullOr(ProjectID),through:Schema.NullOr(NonNegativeInt),availability:Schema.Literals(['disabled','unavailable','available']),reason:Schema.NullOr(Schema.String),authorities:Schema.Array(Schema.Struct({sessionID:Schema.String,title:Schema.String})),candidates:Schema.Array(Schema.Struct({issueID:IssueID,claimable:Schema.Boolean,reason:Schema.NullOr(Schema.String),claimCampaignID:Schema.NullOr(CampaignID)}))}).annotate({identifier:'Board.NativeScopeOptions'})
+export interface NativeScopeOptions extends Schema.Schema.Type<typeof NativeScopeOptions>{}
+export const NativeScopeWriteInput=Schema.Struct({projectID:ProjectID,commandID:Schema.String.check(Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)),action:Schema.Union([Schema.Struct({kind:Schema.Literal('campaign-create'),title:Schema.Trim.check(Schema.isNonEmpty()),authoritySessionID:Schema.NonEmptyString,memberWPIDs:Schema.Array(IssueID),acquiredWPIDs:Schema.Array(IssueID),budgetUsd:Schema.NullOr(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0)))}),Schema.Struct({kind:Schema.Literal('sprint-set'),sprintID:Schema.NullOr(SprintID),expectedRevision:Schema.Int,title:Schema.Trim.check(Schema.isNonEmpty()),memberWPIDs:Schema.Array(IssueID)})])}).annotate({identifier:'Board.NativeScopeWriteInput'})
+export interface NativeScopeWriteInput extends Schema.Schema.Type<typeof NativeScopeWriteInput>{}
+export const NativeScopeReceipt=Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,scopeID:Schema.String,kind:Schema.Literals(['campaign','sprint']),eventID:Schema.String,through:NonNegativeInt}).annotate({identifier:'Board.NativeScopeReceipt'})
+export interface NativeScopeReceipt extends Schema.Schema.Type<typeof NativeScopeReceipt>{}
+export const NativeProjectRead = Schema.Union([Schema.Struct({kind:Schema.Literals(['missing','conflict']),coreProjectID:Schema.String}),Schema.Struct({kind:Schema.Literal('bound'),coreProjectID:Schema.String,project:Project,epics:Schema.Array(Epic),cards:Schema.Array(NativeCardRead),questions:Schema.Array(Question),campaigns:Schema.Array(NativeCampaignScope),sprints:Schema.Array(NativeSprintScope),through:Schema.NullOr(NonNegativeInt)})]).annotate({identifier:'Board.NativeProjectRead'})
 export type NativeProjectRead = typeof NativeProjectRead.Type
-export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','reserve-seat','mandate','mandate-authorize','mandate-revoke','message','result','decision-request','decision-resolve','close']),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
+export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,occurredAt:Schema.NullOr(NonNegativeInt),actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','reserve-seat','mandate','mandate-authorize','mandate-revoke','message','result','decision-request','decision-resolve','close']),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
 export interface NativeJournalEntry extends Schema.Schema.Type<typeof NativeJournalEntry> {}
 export const NativeJournalPage = Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:Schema.NullOr(NonNegativeInt),next:Schema.NullOr(NonNegativeInt),entries:Schema.Array(NativeJournalEntry)}).annotate({identifier:'Board.NativeJournalPage'})
 export interface NativeJournalPage extends Schema.Schema.Type<typeof NativeJournalPage> {}
@@ -890,9 +915,44 @@ export interface NativeStageReceipt extends Schema.Schema.Type<typeof NativeStag
 const PlanField=Schema.Struct({value:Schema.String,source:Schema.Literals(['stakeholder','maestro','orientation','upstream'])})
 const PlanSection=Schema.Struct({title:Schema.Literals(['Definition of Done','Invariants','Quality Standards','Completeness Criteria','Success Criteria']),body:Schema.String})
 const PlanProjectionScope={coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:NonNegativeInt}
+const NativeTaskDefinition=Schema.Struct({id:Schema.String,key:Schema.String,title:Schema.String,goal:Schema.String,dependsOn:Schema.Array(Schema.String),sections:Schema.Array(PlanSection),definitionStatus:Schema.Literals(['proposed','plan-approved','repair-requested']),executionReadiness:Schema.Literals(['graph-unqualified','awaiting-plan-review','changes-required','dependencies-satisfied','waiting-for-closure']).pipe(optional)})
 export const NativePlanRead=Schema.Union([
  Schema.Struct({coreProjectID:Schema.String,projectID:Schema.NullOr(ProjectID),issueID:Schema.String,through:NonNegativeInt,kind:Schema.Literal('unsupported')}),
  Schema.Struct({...PlanProjectionScope,kind:Schema.Literal('not-planned')}),
- Schema.Struct({...PlanProjectionScope,kind:Schema.Literal('verified'),planRef:Schema.String,planEventID:Schema.String,revisionHash:Schema.String,goal:PlanField,acceptance:Schema.Array(PlanField),scope:Schema.Array(PlanField),constraints:Schema.Array(PlanField),assumptions:Schema.Array(PlanField),risks:Schema.Array(PlanField),reviewRequirement:PlanField,sections:Schema.Array(PlanSection),readiness:Schema.Struct({validationID:Schema.String,workCardHash:Schema.String,version:Schema.String,checks:Schema.Array(Schema.Struct({id:Schema.String,status:Schema.Literals(['PASS','FAIL','HOLD']),detail:Schema.String}))}),review:Schema.Struct({status:Schema.Literals(['pending','blocked','changes-requested','recorded-approval']),eventID:Schema.NullOr(Schema.String),receiptID:Schema.NullOr(Schema.String),blockers:Schema.Array(Schema.Struct({kind:Schema.String,reason:Schema.String,ref:Schema.NullOr(Schema.String)})),findings:Schema.Array(Schema.Struct({path:Schema.String,line:PositiveInt,message:Schema.String,severity:Schema.NullOr(Schema.Literals(['P0','P1','P2','P3']))}))})})
+ Schema.Struct({...PlanProjectionScope,kind:Schema.Literal('verified'),planRef:Schema.String,planEventID:Schema.String,revisionHash:Schema.String,goal:PlanField,acceptance:Schema.Array(PlanField),scope:Schema.Array(PlanField),constraints:Schema.Array(PlanField),assumptions:Schema.Array(PlanField),risks:Schema.Array(PlanField),reviewRequirement:PlanField,sections:Schema.Array(PlanSection),tasks:Schema.NullOr(Schema.Array(NativeTaskDefinition)),readiness:Schema.Struct({validationID:Schema.String,workCardHash:Schema.String,version:Schema.String,checks:Schema.Array(Schema.Struct({id:Schema.String,status:Schema.Literals(['PASS','FAIL','HOLD']),detail:Schema.String}))}),review:Schema.Struct({status:Schema.Literals(['pending','blocked','changes-requested','recorded-approval']),eventID:Schema.NullOr(Schema.String),receiptID:Schema.NullOr(Schema.String),blockers:Schema.Array(Schema.Struct({kind:Schema.String,reason:Schema.String,ref:Schema.NullOr(Schema.String)})),findings:Schema.Array(Schema.Struct({path:Schema.String,line:PositiveInt,message:Schema.String,severity:Schema.NullOr(Schema.Literals(['P0','P1','P2','P3']))}))})})
 ]).annotate({identifier:'Board.NativePlanRead'})
 export type NativePlanRead=typeof NativePlanRead.Type
+
+const NativeMetricPeriod = Schema.Literals(["day","week","month","quarter","semester","year","custom"])
+const NativeMetricScope = Schema.Literals(["project","epic","campaign","sprint","wp","unassigned"])
+export const NativeInsightsQuery = Schema.Struct({
+  period: NativeMetricPeriod, timezone: Schema.NonEmptyString,
+  fromDate: Schema.String.pipe(optional), toDate: Schema.String.pipe(optional),
+  scope: NativeMetricScope, scopeID: Schema.String.pipe(optional),
+}).annotate({identifier:"Board.NativeInsightsQuery"})
+export interface NativeInsightsQuery extends Schema.Schema.Type<typeof NativeInsightsQuery> {}
+export const NativeMetricTotals = Schema.Struct({
+  started:NonNegativeInt, settled:NonNegativeInt, errors:NonNegativeInt, toolCalls:NonNegativeInt,
+  toolErrors:NonNegativeInt, unmatchedToolErrors:NonNegativeInt, incomplete:NonNegativeInt,
+  knownUsage:NonNegativeInt, knownCost:NonNegativeInt, unknownUsage:NonNegativeInt, unknownCost:NonNegativeInt,
+  usd:Schema.NullOr(Schema.Finite), durationMs:Schema.NullOr(NonNegativeInt),
+  tokens:Schema.NullOr(Schema.Struct({input:NonNegativeInt,output:NonNegativeInt,reasoning:NonNegativeInt,cacheRead:NonNegativeInt,cacheWrite:NonNegativeInt})),
+  partial:Schema.Boolean,
+}).annotate({identifier:"Board.NativeMetricTotals"})
+export interface NativeMetricTotals extends Schema.Schema.Type<typeof NativeMetricTotals> {}
+export const NativeInsightsRead = Schema.Union([
+  Schema.Struct({kind:Schema.Literal("unsupported"),coreProjectID:Schema.String}),
+  Schema.Struct({
+    kind:Schema.Literal("bound"),coreProjectID:Schema.String,projectID:ProjectID,through:Schema.NullOr(NonNegativeInt),
+    period:NativeMetricPeriod,timezone:Schema.String,from:Schema.Int,to:Schema.Int,asOf:NonNegativeInt,
+    scope:NativeMetricScope,scopeID:Schema.NullOr(Schema.String),membership:Schema.Literals(["current-membership","campaign-acquired"]),
+    title:Schema.String,memberCount:NonNegativeInt,attributedWPCount:NonNegativeInt,legacyWPCount:NonNegativeInt,sharedWPCount:NonNegativeInt,
+    totals:NativeMetricTotals,unallocatedRootActivity:Schema.NullOr(NativeMetricTotals),
+    byModel:Schema.Array(Schema.Struct({seat:Schema.String,provider:Schema.String,model:Schema.String,variant:Schema.NullOr(Schema.String),metrics:NativeMetricTotals})),
+    byWP:Schema.Array(Schema.Struct({issueID:IssueID,ref:Schema.String,title:Schema.String,metrics:NativeMetricTotals})),
+    delivery:Schema.Struct({acceptedWP:NonNegativeInt,reviewFixes:NonNegativeInt,undatedAcceptances:NonNegativeInt,undatedReviewFixes:NonNegativeInt}),
+    coverage:Schema.Struct({invalidMetadata:NonNegativeInt,unavailableAttribution:NonNegativeInt,ambiguousFacts:NonNegativeInt,
+      taskExecution:Schema.Literal("unqualified"),relayRetries:Schema.Literal("unqualified"),infrastructureCosts:Schema.Literal("unqualified"),budgetEnforcement:Schema.Literal("unqualified")}),
+  }),
+]).annotate({identifier:"Board.NativeInsightsRead"})
+export type NativeInsightsRead = typeof NativeInsightsRead.Type

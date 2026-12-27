@@ -661,14 +661,16 @@ export const layerWith = (options: {
       })
 
       return Service.of({
+        nativeScope:native.scopeCommand,
+        nativeScopeOptions:native.scopeOptions,
         nativeCapture: Effect.fn('Board.nativeCapture')(function* (coreProjectID,input){const checked=Schema.decodeUnknownOption(Board.NativeCaptureInput)(input);if(Option.isNone(checked))return yield* new RefusedError({message:'Invalid work intention.'});const payload=checked.value;const done=yield* quiet(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length!==1)return yield* new RefusedError({message:'Select a uniquely associated Orchestra project.'});const project=projects[0]!;if(project.id!==payload.projectID)return yield* new RefusedError({message:'The selected Board association changed.'});const prior=yield* tx.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,project.id),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),sql`json_extract(${BoardActivityTable.after}, '$.nativeIntent.commandID') = ${payload.commandID}`)).limit(2).all();if(prior.length>1)return yield* new RefusedError({message:'Ambiguous intention command.'});if(prior.length===1){const recorded=prior[0]!,meta=recorded.after?.nativeIntent;if(!recorded.issue_id||recorded.after?.title!==payload.title||recorded.after?.body!==payload.body||typeof meta!=='object'||meta===null||!('epic' in meta)||meta.epic!==payload.epic)return yield* new RefusedError({message:'Intention command already exists with different content.'});const replay=yield* issueResult(tx,project,recorded.issue_id,recorded.id);if(!replay.result.issue)return yield* new RefusedError({message:'Previously captured intention is unavailable.'});return {...replay,replayed:true}}if(project.github_repo!==null)return yield* new RefusedError({message:'Native intention capture is not enabled for a mirrored Board.'});const owner:Board.Writer={kind:'owner',seat:null,sessionID:null,messageID:null,callID:null,model:null};yield* requireActive(project,undefined,owner);const epic=payload.epic===null?null:(yield* loadEpic(tx,project,payload.epic)).id;const now=yield* Clock.currentTimeMillis;const created=yield* createIssueRow(tx,project,{project:project.key,title:payload.title,body:payload.body,epic:payload.epic,reason:'Captured by the owner.'},owner,epic,now,{commandID:payload.commandID,epic:payload.epic});yield* BoardMoney.evaluate(tx,created.changed.project);return {...created,replayed:false}}));if(!done.replayed)yield* events.publish(Board.Event.Changed,done.changed);return done.result}),
 
         nativeState: native.state,
         nativeCommand: native.command,
         nativeCommandWithHost:(input,writer,ports)=>BoardNative.make(db,events,ports.verify,ports.verifyClose,ports.verifyMandate,ports.planningStage).command(input,writer),
 
-        nativeProject: Effect.fn('Board.nativeProject')(function* (coreProjectID){return yield* reading(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length!==1)return {kind:projects.length===0?'missing':'conflict',coreProjectID} satisfies Board.NativeProjectRead;const project=projects[0]!;const snapshot=yield* snapshotOf(tx,project);const history=yield* BoardNative.readJournalEntries(tx,project.id);const states=BoardNative.projectedStates(history);const ids=new Set(snapshot.issues.map(issue=>issue.id));if([...states.keys()].some(id=>!ids.has(id)))return yield* new RefusedError({message:'Native Board journal references a missing issue.'});return {kind:'bound',coreProjectID,project:snapshot.project,epics:snapshot.epics,questions:snapshot.questions,through:history.at(-1)?.seq??null,cards:snapshot.issues.map(issue=>{const state=states.get(issue.id);return {issue,kind:state?'native':issue.stage==='backlog'?'entry':'legacy',native:state?BoardNative.publicState(state):null} satisfies Board.NativeCardRead})} satisfies Board.NativeProjectRead}))}),
-        nativeJournal: Effect.fn('Board.nativeJournal')(function* (coreProjectID,issueID,options){return yield* reading(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length>1)return yield* new RefusedError({message:'More than one Board is mapped to the selected Orchestra project.'});const project=projects[0];if(!project)return yield* new NotFoundError({message:'No Board for the selected Orchestra project.'});const issue=yield* tx.select({id:BoardIssueTable.id}).from(BoardIssueTable).where(and(eq(BoardIssueTable.project_id,project.id),eq(BoardIssueTable.id,Board.IssueID.make(issueID)))).get();if(!issue)return yield* new NotFoundError({message:'Issue not found in the selected Orchestra project.'});const history=yield* BoardNative.readJournalEntries(tx,project.id,options?.through);const through=history.at(-1)?.seq??null;if((options?.through!==undefined&&options.through!==through)||(options?.after!==undefined&&(through===null||options.after>through)))return yield* new RefusedError({message:'Native Board journal cursor is outside its available prefix.'});BoardNative.projectedStates(history);const entries=history.filter(row=>row.event.issueID===issue.id&&(options?.after===undefined||row.seq>options.after));const page=entries.slice(0,64);return {coreProjectID,projectID:project.id,issueID:issue.id,through,next:entries.length>page.length?page.at(-1)!.seq:null,entries:page.map(BoardNative.publicJournalEntry)} satisfies Board.NativeJournalPage}))}),
+        nativeProject: Effect.fn('Board.nativeProject')(function* (coreProjectID){return yield* reading(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length!==1)return {kind:projects.length===0?'missing':'conflict',coreProjectID} satisfies Board.NativeProjectRead;const project=projects[0]!;const snapshot=yield* snapshotOf(tx,project);const projectHistory=yield* BoardNative.readProjectJournalEntries(tx,project.id);const history=BoardNative.cardJournalEntries(projectHistory);const projection=BoardNative.projectedProject(projectHistory);const states=projection.cards;const ids=new Set(snapshot.issues.map(issue=>issue.id));if([...states.keys()].some(id=>!ids.has(id)))return yield* new RefusedError({message:'Native Board journal references a missing issue.'});return {kind:'bound',coreProjectID,project:snapshot.project,epics:snapshot.epics,questions:snapshot.questions,...BoardNative.publicScopes(projection),through:projectHistory.at(-1)?.seq??null,cards:snapshot.issues.map(issue=>{const state=states.get(issue.id);return {issue,kind:state?'native':issue.stage==='backlog'?'entry':'legacy',native:state?BoardNative.publicState(state):null} satisfies Board.NativeCardRead})} satisfies Board.NativeProjectRead}))}),
+        nativeJournal: Effect.fn('Board.nativeJournal')(function* (coreProjectID,issueID,options){return yield* reading(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length>1)return yield* new RefusedError({message:'More than one Board is mapped to the selected Orchestra project.'});const project=projects[0];if(!project)return yield* new NotFoundError({message:'No Board for the selected Orchestra project.'});const issue=yield* tx.select({id:BoardIssueTable.id}).from(BoardIssueTable).where(and(eq(BoardIssueTable.project_id,project.id),eq(BoardIssueTable.id,Board.IssueID.make(issueID)))).get();if(!issue)return yield* new NotFoundError({message:'Issue not found in the selected Orchestra project.'});const projectHistory=yield* BoardNative.readProjectJournalEntries(tx,project.id,options?.through);const history=BoardNative.cardJournalEntries(projectHistory);const through=projectHistory.at(-1)?.seq??null;if((options?.through!==undefined&&options.through!==through)||(options?.after!==undefined&&(through===null||options.after>through)))return yield* new RefusedError({message:'Native Board journal cursor is outside its available prefix.'});BoardNative.projectedProject(projectHistory);const entries=history.filter(row=>row.event.issueID===issue.id&&(options?.after===undefined||row.seq>options.after));const page=entries.slice(0,64);return {coreProjectID,projectID:project.id,issueID:issue.id,through,next:entries.length>page.length?page.at(-1)!.seq:null,entries:page.map(BoardNative.publicJournalEntry)} satisfies Board.NativeJournalPage}))}),
         summaries: Effect.fn("Board.summaries")(function* (options) {
           return yield* reading((tx) =>
             Effect.gen(function* () {
@@ -959,7 +961,7 @@ export const layerWith = (options: {
               }
               if (input.number === undefined) return yield* createIssueRow(tx,project,input,writer,epic,now)
               const issue = yield* loadIssue(tx, project, input.number)
-              if (yield* native.forIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
+              if (yield* native.ownsIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
               yield* requireActive(project, issue, writer)
               if (issue.stage === "review" && input.pr === null)
                 return yield* new RefusedError({
@@ -1017,6 +1019,7 @@ export const layerWith = (options: {
           const done = yield* write((tx) => Effect.gen(function* () {
             const project = yield* loadProject(tx, input.project)
             const issue = yield* loadIssue(tx, project, input.number)
+            if (yield* native.ownsIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
             if (project.status === "archived") return yield* archived(project)
             const activity = yield* log(tx, {
               project: project.id, issue: issue.id,
@@ -1053,7 +1056,7 @@ export const layerWith = (options: {
             Effect.gen(function* () {
               const project = yield* loadProject(tx, input.project)
               const issue = yield* loadIssue(tx, project, input.number)
-              if (yield* native.forIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
+              if (yield* native.ownsIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
               yield* requireActive(project, issue, writer)
               if (issue.stage === "intake")
                 return yield* new RefusedError({ message: `${ref} is in Intake; the owner accepts or declines it first.` })
@@ -1119,7 +1122,7 @@ export const layerWith = (options: {
             Effect.gen(function* () {
               const project = yield* loadProject(tx, input.project)
               const issue = yield* loadIssue(tx, project, input.number)
-              if (yield* native.forIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
+              if (yield* native.ownsIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
               yield* requireActive(project, issue)
               const before = yield* stepsOf(tx, issue.id)
               const after = input.steps.map((step): Board.Step => ({ title: step.title, status: step.status, now: step.now ?? null }))
@@ -1289,7 +1292,7 @@ export const layerWith = (options: {
                 .where(and(eq(BoardActivityTable.id, id as Board.ActivityID), eq(BoardActivityTable.project_id, project.id)))
                 .get()
               if (!target) return yield* new NotFoundError({ message: `Activity ${id} is not on ${key}.` })
-              if (target.issue_id && (yield* native.forIssue(project.id, target.issue_id))) return yield* new RefusedError({ message: "Native execution owns this card." })
+              if (target.issue_id && (yield* native.ownsIssue(project.id, target.issue_id))) return yield* new RefusedError({ message: "Native execution owns this card." })
               const undoable =
                 target.action === "github.overwrite" || (target.actor === "maestro" && UNDOABLE.includes(target.action))
               if (!undoable)
@@ -1384,13 +1387,13 @@ export const layerWith = (options: {
         }),
 
         ciRun: Effect.fn("Board.ciRun")(function* (input) {
-          if (yield* native.state(input.project, input.issue)) return yield* new RefusedError({ message: "Native execution owns this card." })
+          if (yield* native.ownsNumber(input.project, input.issue)) return yield* new RefusedError({ message: "Native execution owns this card." })
           return yield* ci.run(input)
         }),
 
         snapshotPush: Effect.fn("Board.snapshotPush")(function* (key, number) {
           const issue = yield* reading((tx) => loadProject(tx, key).pipe(Effect.flatMap((project) => loadIssue(tx, project, number))))
-          if (yield* native.forIssue(issue.project_id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
+          if (yield* native.ownsIssue(issue.project_id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
           return yield* snapshots.push(issue.id)
         }),
 
@@ -1404,12 +1407,12 @@ export const layerWith = (options: {
         }),
 
         queue: Effect.fn("Board.queue")(function* (input) {
-          if (yield* native.state(input.project, input.number)) return yield* new RefusedError({ message: "Native execution owns this card." })
+          if (yield* native.ownsNumber(input.project, input.number)) return yield* new RefusedError({ message: "Native execution owns this card." })
           return yield* queue.enqueue(input).pipe(dieOnStorage)
         }),
 
         dequeue: Effect.fn("Board.dequeue")(function* (input) {
-          if (yield* native.state(input.project, input.number)) return yield* new RefusedError({ message: "Native execution owns this card." })
+          if (yield* native.ownsNumber(input.project, input.number)) return yield* new RefusedError({ message: "Native execution owns this card." })
           return yield* queue.dequeue(input).pipe(dieOnStorage)
         }),
 

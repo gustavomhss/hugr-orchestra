@@ -17,6 +17,7 @@ import { SessionExecution } from "@orchestra/core/session/execution"
 import { BoardNativeAdmission } from "./board-native-admission"
 import { MaestroPlanningTools } from "./tools/planning"
 import { BoardNativeEvidence } from "./board-native-evidence"
+import { BoardNativeTaskPlan } from "./board-native-task-plan"
 import { BoardNativeValidation } from "./board-native-validation"
 import { GovernanceRecordsV2 } from "./governance/records"
 import {
@@ -44,6 +45,8 @@ export type Input = {
   readonly authoritySessionID: SessionV2.ID
   readonly model: Model.Ref
   readonly experimentalStage?:true
+  readonly expectedCampaignID?:BoardSchema.CampaignID|null
+  readonly planningMethod?:BoardNative.PlanningMethod
 }
 const refuse = (message: string) => new ToolFailure({ message: "Board planning HOLD: " + message })
 const same = (a: unknown, b: unknown) =>
@@ -109,7 +112,11 @@ const scope = Effect.fn("BoardNativePlanning.scope")(function* (s: Services, inp
     if(project.budget_usd!==null)return yield* refuse("Native budget accounting is not yet qualified for this capped project")
     const associations=yield* s.db.select({id:BoardProjectTable.id}).from(BoardProjectTable).where(eq(BoardProjectTable.repo_project_id,project.repo_project_id)).limit(2).all().pipe(Effect.orDie)
     if(associations.length!==1||associations[0]!.id!==project.id)return yield* refuse("Selected Board association changed")
-    const initial=(yield* BoardNative.readJournalEntries(s.db,project.id)).find(r=>r.event.issueID===issue.id&&r.event.action.kind==="adopt")
+    const history=yield* BoardNative.readProjectJournalEntries(s.db,project.id)
+    const projection=BoardNative.projectedProject(history),claim=projection.claims.get(issue.id)
+    if((claim??null)!==(input.expectedCampaignID??null))return yield* refuse("Campaign planning scope changed")
+    if(claim){const campaign=projection.campaigns.get(claim);if(!campaign||campaign.authoritySessionID!==parent.id||campaign.budgetUsd!==null)return yield* refuse("Campaign authority or resource gate refuses planning")}
+    const initial=BoardNative.cardJournalEntries(history).find(r=>r.event.issueID===issue.id&&r.event.action.kind==="adopt")
     if(initial&&(initial.event.actor.sessionID!==parent.id||!same(initial.event.actor.model,parent.model)))return yield* refuse("Original Maestro authority model changed")
   }
   const blocking = yield* s.db
@@ -132,9 +139,13 @@ const scope = Effect.fn("BoardNativePlanning.scope")(function* (s: Services, inp
 export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Services, input: Input) {
   const { project, issue, parent } = yield* scope(s, input)
   const original = yield* capture(s, input)
+  if(input.experimentalStage&&(original.title!==issue.title||original.body!==issue.body))return yield* refuse("Current work package differs from original captured intention")
   yield* s.models.assertChild(parent.id, input.model).pipe(Effect.mapError((e) => refuse(String(e))))
   const id = SessionV2.ID.make(BoardNative.planningSessionID(project.id, issue.id, parent.id))
-  const prompt = BoardNative.planningPrompt(original.title, original.body)
+  const existing=(yield* s.board.nativeState(project.key,issue.number).pipe(Effect.mapError(e=>refuse(e.message))))?.reservedSeats.archie
+  const frozenMethod=existing?BoardNative.planningMethod(original.title,original.body,existing.prompt):undefined
+  if(existing&&(!frozenMethod||(input.planningMethod!==undefined&&frozenMethod!==input.planningMethod)))return yield* refuse("Original planning method differs")
+  const prompt = BoardNative.planningPrompt(original.title, original.body, frozenMethod??input.planningMethod??"legacy-v1")
   const reservation = { sessionID: id, model: input.model, captureActivityID: input.captureActivityID, prompt }
   const writer: BoardSchema.Writer = {
     kind: "seat",
@@ -150,7 +161,7 @@ export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Se
       .nativeCommandWithHost(
         { project: project.key, number: issue.number, action, expectedRevision, commandID: commandID(part) },
         writer,
-        { verify: () => Effect.fail(new Board.RefusedError({ message: "Planning assembly cannot settle evidence" })), ...(input.experimentalStage?{planningStage:{coreProjectID:parent.projectID,captureActivityID:input.captureActivityID}}:{}) },
+        { verify: () => Effect.fail(new Board.RefusedError({ message: "Planning assembly cannot settle evidence" })), ...(input.experimentalStage?{planningStage:{coreProjectID:parent.projectID,captureActivityID:input.captureActivityID,campaignID:input.expectedCampaignID??null}}:{}) },
       )
       .pipe(Effect.mapError((e) => refuse(e.message)))
   const read = () => s.board.nativeState(project.key, issue.number).pipe(Effect.mapError((e) => refuse(e.message)))
@@ -169,6 +180,7 @@ export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Se
   const current = Effect.gen(function* () {
     const live = yield* scope(s, input)
     const captured = yield* capture(s, input)
+    if(input.experimentalStage&&(captured.title!==live.issue.title||captured.body!==live.issue.body))return yield* refuse("Current work package differs from original captured intention")
     const now = yield* read()
     if (
       !same(live.parent.location, parent.location) ||
@@ -267,7 +279,7 @@ export const stage = Effect.fn("BoardNativePlanning.stage")(function* (s: Servic
   const prepared = yield* prepare(s, input)
   const admitted = yield* NativeSession.admit(s.sessions, s.store, prepared.route.intent, prepared.route.guard, {
     resume: false,
-    before:input.experimentalStage?Effect.gen(function*(){yield* scope(s,input);const cap=yield* capture(s,input);if(BoardNative.planningPrompt(cap.title,cap.body)!==prepared.route.intent.body)return yield* refuse("Captured intention changed before input admission")}).pipe(Effect.asVoid,Effect.orDie):undefined,
+    before:input.experimentalStage?Effect.gen(function*(){const live=yield* scope(s,input);const cap=yield* capture(s,input);if(cap.title!==live.issue.title||cap.body!==live.issue.body||!BoardNative.planningMethod(cap.title,cap.body,prepared.route.intent.body))return yield* refuse("Captured intention changed before input admission")}).pipe(Effect.asVoid,Effect.orDie):undefined,
   }).pipe(Effect.mapError((e) => refuse(String(e))))
   return { ...prepared, admitted }
 })
@@ -390,6 +402,11 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
     const { state } = yield* BoardNative.readStateAt(s.db, e.projectID, e.issueID, found.seq)
     if (!state || state.column !== "lucy-plan" || state.planRef !== plan.id)
       return yield* refuse("Historical settlement projection differs")
+    if(a.taskGraph){
+      const validation=yield* BoardNativeValidation.verifyHistorical(s,plan.id,a.taskGraph.validationRef)
+      const taskGraph=yield* BoardNativeTaskPlan.commitment(s,{dispatchEventID:eventID,projectID:e.projectID,issueID:e.issueID,authorSessionID:b.id,validation})
+      if(!same(taskGraph,a.taskGraph)||!same(state.taskGraph,a.taskGraph))return yield* refuse("Historical committed Task graph differs")
+    }
     return { planRef: plan.id, eventID: found.id, state, replayed: true }
   }
   const route = yield* NativeSession.committedDelivery(s.db, s.board, s.store, eventID).pipe(
@@ -407,6 +424,7 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
   })
   const planRef = planned.record.planRevisionID
   const validation = yield* BoardNativeValidation.qualify(s, planRef, route.guard)
+  const taskGraph=yield* BoardNativeTaskPlan.commitment(s,{dispatchEventID:eventID,projectID:original.scope.projectID,issueID:original.scope.issueID,authorSessionID:b.id,validation})
   const action: Extract<BoardSchema.NativeAction, { kind: "result" }> = {
     kind: "result",
     outcome: "plan-ready",
@@ -414,6 +432,7 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
     receiptRef: planRef,
     candidateRef: planRef,
     requiresMandate: true,
+    ...(taskGraph?{taskGraph}:{}),
   }
   yield* route.guard
   const state = yield* s.board

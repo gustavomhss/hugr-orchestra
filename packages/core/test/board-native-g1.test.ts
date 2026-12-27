@@ -1,3 +1,4 @@
+import {Board as BoardSchema} from "@orchestra/schema/board"
 import { afterAll, expect } from "bun:test"
 import path from "node:path"
 import { createHash } from "node:crypto"
@@ -296,6 +297,11 @@ f.it.live(
         projectID = snapshot.project.id,
         cardID = snapshot.issues.find((i) => i.number === 1)!.id
       const aggregate = `board-native:${projectID}`
+      const campaignID=BoardSchema.CampaignID.make("bcp_g1_closure_fixture"),dependentID=snapshot.issues.find(i=>i.number===2)!.id
+      // Controlled scope seed; actual signed closure path below remains unchanged.
+      yield* ev.publish(BoardSchema.Event.NativeScopeEvent,{aggregateID:aggregate,projectID,commandID:"g1-controlled-campaign-scope",actor:owner,action:{kind:"campaign-create",campaignID,title:"Bounded fixture",authoritySessionID:parent.id,memberWPIDs:[cardID,dependentID],acquiredWPIDs:[cardID],budgetUsd:null}})
+      expect(BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID)).claims.get(cardID)).toBe(campaignID)
+
       let n = 0
       const command = Effect.fnUntraced(function* (action: NativeAction, writer: Writer, number = 1) {
         const current = yield* board.nativeState("NAT", number)
@@ -609,11 +615,16 @@ f.it.live(
           ),
         ),
       ).toBe(true)
+      expect(BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID)).claims.get(cardID)).toBe(campaignID)
       const closed = yield* command(
         { kind: "close", candidateRef: cb.ref, receiptRef: integrated.reply.replyID },
         owner,
       )
       expect(closed.state.column).toBe("finished")
+      const closedProjection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID))
+      expect(closedProjection.claims.has(cardID)).toBe(false)
+      expect(closedProjection.campaigns.get(campaignID)?.acquiredWPIDs).toEqual([cardID])
+
       expect((yield* command({ kind: "adopt" }, maestro, 2)).state.column).toBe("archie-plan")
       expect((yield* sessions.messages({ sessionID: parent.id })).filter((m) => m.type === "user")).toHaveLength(0)
       expect(
@@ -653,6 +664,10 @@ f.it.live(
       yield* ev.replayAll(serialized, { publish: false })
       yield* ev.replayAll(serialized, { publish: false })
       expect(yield* board.nativeState("NAT", 1)).toEqual(closed.state)
+      const replayProjection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID))
+      expect(replayProjection.claims.has(cardID)).toBe(false)
+      expect(replayProjection.campaigns.get(campaignID)).toEqual(closedProjection.campaigns.get(campaignID))
+
       expect(f.requests.length).toBe(requestCount)
       expect((yield* ev.verifySealWindow({ aggregateID: aggregate, fromSeq: 0, toSeq: rows.length - 1 })).status).toBe(
         "VERIFIED_WINDOW",

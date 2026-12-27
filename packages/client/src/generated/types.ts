@@ -8137,6 +8137,98 @@ export type ServerTrustRevokeInput = { readonly directory: { readonly directory:
 
 export type ServerTrustRevokeOutput = void
 
+export type ServerBoardNativeScopeOptionsInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+}
+
+export type ServerBoardNativeScopeOptionsOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string | null
+  readonly through: number | null
+  readonly availability: "disabled" | "unavailable" | "available"
+  readonly reason: string | null
+  readonly authorities: ReadonlyArray<{ readonly sessionID: string; readonly title: string }>
+  readonly candidates: ReadonlyArray<{
+    readonly issueID: string
+    readonly claimable: boolean
+    readonly reason: string | null
+    readonly claimCampaignID: string | null
+  }>
+}
+
+export type ServerBoardNativeScopeInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+  }["projectID"]
+  readonly commandID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+  }["commandID"]
+  readonly action: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+  }["action"]
+}
+
+export type ServerBoardNativeScopeOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly scopeID: string
+  readonly kind: "campaign" | "sprint"
+  readonly eventID: string
+  readonly through: number
+}
+
 export type ServerBoardNativeCaptureInput = {
   readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
   readonly projectID: {
@@ -8214,6 +8306,198 @@ export type ServerBoardNativeCaptureOutput = {
   }
 }
 
+export type ServerBoardNativeInsightsInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly period: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["period"]
+  readonly timezone: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["timezone"]
+  readonly fromDate?: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["fromDate"]
+  readonly toDate?: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["toDate"]
+  readonly scope: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["scope"]
+  readonly scopeID?: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["scopeID"]
+}
+
+export type ServerBoardNativeInsightsOutput =
+  | { readonly kind: "unsupported"; readonly coreProjectID: string }
+  | {
+      readonly kind: "bound"
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly through: number | null
+      readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+      readonly timezone: string
+      readonly from: number
+      readonly to: number
+      readonly asOf: number
+      readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+      readonly scopeID: string | null
+      readonly membership: "current-membership" | "campaign-acquired"
+      readonly title: string
+      readonly memberCount: number
+      readonly attributedWPCount: number
+      readonly legacyWPCount: number
+      readonly sharedWPCount: number
+      readonly totals: {
+        readonly started: number
+        readonly settled: number
+        readonly errors: number
+        readonly toolCalls: number
+        readonly toolErrors: number
+        readonly unmatchedToolErrors: number
+        readonly incomplete: number
+        readonly knownUsage: number
+        readonly knownCost: number
+        readonly unknownUsage: number
+        readonly unknownCost: number
+        readonly usd: number | null
+        readonly durationMs: number | null
+        readonly tokens: {
+          readonly input: number
+          readonly output: number
+          readonly reasoning: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        } | null
+        readonly partial: boolean
+      }
+      readonly unallocatedRootActivity: {
+        readonly started: number
+        readonly settled: number
+        readonly errors: number
+        readonly toolCalls: number
+        readonly toolErrors: number
+        readonly unmatchedToolErrors: number
+        readonly incomplete: number
+        readonly knownUsage: number
+        readonly knownCost: number
+        readonly unknownUsage: number
+        readonly unknownCost: number
+        readonly usd: number | null
+        readonly durationMs: number | null
+        readonly tokens: {
+          readonly input: number
+          readonly output: number
+          readonly reasoning: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        } | null
+        readonly partial: boolean
+      } | null
+      readonly byModel: ReadonlyArray<{
+        readonly seat: string
+        readonly provider: string
+        readonly model: string
+        readonly variant: string | null
+        readonly metrics: {
+          readonly started: number
+          readonly settled: number
+          readonly errors: number
+          readonly toolCalls: number
+          readonly toolErrors: number
+          readonly unmatchedToolErrors: number
+          readonly incomplete: number
+          readonly knownUsage: number
+          readonly knownCost: number
+          readonly unknownUsage: number
+          readonly unknownCost: number
+          readonly usd: number | null
+          readonly durationMs: number | null
+          readonly tokens: {
+            readonly input: number
+            readonly output: number
+            readonly reasoning: number
+            readonly cacheRead: number
+            readonly cacheWrite: number
+          } | null
+          readonly partial: boolean
+        }
+      }>
+      readonly byWP: ReadonlyArray<{
+        readonly issueID: string
+        readonly ref: string
+        readonly title: string
+        readonly metrics: {
+          readonly started: number
+          readonly settled: number
+          readonly errors: number
+          readonly toolCalls: number
+          readonly toolErrors: number
+          readonly unmatchedToolErrors: number
+          readonly incomplete: number
+          readonly knownUsage: number
+          readonly knownCost: number
+          readonly unknownUsage: number
+          readonly unknownCost: number
+          readonly usd: number | null
+          readonly durationMs: number | null
+          readonly tokens: {
+            readonly input: number
+            readonly output: number
+            readonly reasoning: number
+            readonly cacheRead: number
+            readonly cacheWrite: number
+          } | null
+          readonly partial: boolean
+        }
+      }>
+      readonly delivery: {
+        readonly acceptedWP: number
+        readonly reviewFixes: number
+        readonly undatedAcceptances: number
+        readonly undatedReviewFixes: number
+      }
+      readonly coverage: {
+        readonly invalidMetadata: number
+        readonly unavailableAttribution: number
+        readonly ambiguousFacts: number
+        readonly taskExecution: "unqualified"
+        readonly relayRetries: "unqualified"
+        readonly infrastructureCosts: "unqualified"
+        readonly budgetEnforcement: "unqualified"
+      }
+    }
+
 export type ServerBoardNativePlanInput = {
   readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
   readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
@@ -8278,6 +8562,29 @@ export type ServerBoardNativePlanOutput =
           | "Success Criteria"
         readonly body: string
       }>
+      readonly tasks: ReadonlyArray<{
+        readonly id: string
+        readonly key: string
+        readonly title: string
+        readonly goal: string
+        readonly dependsOn: ReadonlyArray<string>
+        readonly sections: ReadonlyArray<{
+          readonly title:
+            | "Definition of Done"
+            | "Invariants"
+            | "Quality Standards"
+            | "Completeness Criteria"
+            | "Success Criteria"
+          readonly body: string
+        }>
+        readonly definitionStatus: "proposed" | "plan-approved" | "repair-requested"
+        readonly executionReadiness?:
+          | "graph-unqualified"
+          | "awaiting-plan-review"
+          | "changes-required"
+          | "dependencies-satisfied"
+          | "waiting-for-closure"
+      }> | null
       readonly readiness: {
         readonly validationID: string
         readonly workCardHash: string
@@ -8462,6 +8769,22 @@ export type ServerBoardNativeProjectOutput =
         readonly answeredAt: number | null
         readonly timeCreated: number
       }>
+      readonly campaigns: ReadonlyArray<{
+        readonly campaignID: string
+        readonly title: string
+        readonly authoritySessionID: string
+        readonly memberWPIDs: ReadonlyArray<string>
+        readonly acquiredWPIDs: ReadonlyArray<string>
+        readonly activeWPIDs: ReadonlyArray<string>
+        readonly budgetUsd: number | null
+        readonly createdSeq: number
+      }>
+      readonly sprints: ReadonlyArray<{
+        readonly sprintID: string
+        readonly title: string
+        readonly memberWPIDs: ReadonlyArray<string>
+        readonly revision: number
+      }>
       readonly through: number | null
     }
 
@@ -8482,6 +8805,7 @@ export type ServerBoardNativeJournalOutput = {
     readonly id: string
     readonly seq: number
     readonly revision: number
+    readonly occurredAt: number | null
     readonly actor: { readonly kind: "owner" | "seat" | "github"; readonly seat: string | null }
     readonly kind:
       | "adopt"

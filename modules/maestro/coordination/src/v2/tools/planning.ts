@@ -1,3 +1,4 @@
+import {BoardNativeTaskPlan} from "../board-native-task-plan"
 export * as MaestroPlanningTools from "./planning"
 
 import { isDeepStrictEqual } from "node:util"
@@ -67,7 +68,7 @@ const PlanInput = Schema.Struct({
 })
 
 const { upstream: _, ...boardFields } = PlanInput.fields
-const BoardPlanInput = Schema.Struct({ ...boardFields,admissionMessageID:Schema.optional(Schema.String),workCard:Schema.optional(Schema.NonEmptyString),workflow: WorkflowPlan })
+const BoardPlanInput = Schema.Struct({ ...boardFields,admissionMessageID:Schema.optional(Schema.String),workCard:Schema.optional(Schema.NonEmptyString),tasks:Schema.optional(BoardNativeTaskPlan.Inputs),workflow: WorkflowPlan })
 
 const PlanConflict = (admissionMessageID: string) =>
   new Tool.Failure({
@@ -360,6 +361,11 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
   )
     return yield* refusal("Board plan must record Archie attribution, not impersonate stakeholder/Maestro")
   if(BoardNative.isPlanningSession(b.id)&&(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID"))return yield* refusal("Native planning proposal must supply all five work-contract axioms")
+  if(BoardNative.isPlanningSession(b.id)){
+    const method=yield* BoardNativeTaskPlan.methodAt(services,input.eventID,route.scope.projectID,route.scope.issueID,b.id)
+    if(method==="tasks-v2"&&proposal.workCard?.includes(BoardNativeTaskPlan.reservedHeading))return yield* refusal("Native WorkCard contains reserved host decomposition heading")
+    yield* BoardNativeTaskPlan.normalize(method,route.scope.projectID,route.scope.issueID,proposal.tasks)
+  }else if(proposal.tasks!==undefined)return yield* refusal("Native Task contracts require retained planning method")
   const admissionRef=BoardNative.isPlanningSession(b.id)?(yield* BoardNativeAdmission.verifyForDispatch(services,input.eventID)).id:proposal.admissionMessageID
   if(!admissionRef||(BoardNative.isPlanningSession(b.id)&&proposal.admissionMessageID!==undefined&&proposal.admissionMessageID!==admissionRef))return yield* refusal("Exact applicable Board admission reference required")
   const currentGuard = Effect.gen(function* () {
@@ -505,7 +511,7 @@ function held(reason: string, detail?: string) {
   return new Tool.Failure({ message: error.message, metadata: { status: "HOLD", reason } })
 }
 /** Read the exact five-axiom WorkCard from the immutable retained author reply, not a new caller payload. */
-export const readBoardWorkCard=Effect.fn("MaestroPlanningTools.readBoardWorkCard")(function*(s:Pick<MaestroChainTools.Services,"db"|"store">,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){
+export const readBoardDefinition=Effect.fn("MaestroPlanningTools.readBoardDefinition")(function*(s:Pick<MaestroChainTools.Services,"db"|"store">,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){
   const a=plan.upstreamAttribution
   if(!BoardNative.isPlanningSession(a.authorSessionID))return yield* new Tool.Failure({message:"Reserved native WorkCard required"})
   const h=yield* NativeSession.historicalDelivery(s.db,s.store,a.dispatch.eventID).pipe(Effect.mapError(e=>new Tool.Failure({message:String(e)})),Effect.catchDefect(()=>Effect.fail(new Tool.Failure({message:"Native WorkCard source missing"}))))
@@ -516,5 +522,11 @@ export const readBoardWorkCard=Effect.fn("MaestroPlanningTools.readBoardWorkCard
   if(!raw)return yield* new Tool.Failure({message:"Exact native plan proposal missing"})
   const proposal=yield* Schema.decodeUnknownEffect(Schema.fromJsonString(BoardPlanInput))(raw,{onExcessProperty:"error"}).pipe(Effect.mapError(()=>new Tool.Failure({message:"Malformed native plan proposal"})))
   if(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID")return yield* new Tool.Failure({message:"Native five-axiom WorkCard required"})
-  return proposal.workCard
+  const method=yield* BoardNativeTaskPlan.methodAt(s,a.dispatch.eventID,h.scope.projectID,h.scope.issueID,a.authorSessionID)
+  if(method==="tasks-v2"&&proposal.workCard.includes(BoardNativeTaskPlan.reservedHeading))return yield* new Tool.Failure({message:"Native WorkCard contains reserved host decomposition heading"})
+  const tasks=yield* BoardNativeTaskPlan.normalize(method,h.scope.projectID,h.scope.issueID,proposal.tasks)
+  return {workCard:BoardNativeTaskPlan.composite(proposal.workCard,tasks),tasks}
+})
+export const readBoardWorkCard=Effect.fn("MaestroPlanningTools.readBoardWorkCard")(function*(s:Pick<MaestroChainTools.Services,"db"|"store">,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){
+  return (yield* readBoardDefinition(s,plan)).workCard
 })

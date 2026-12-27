@@ -1,3 +1,4 @@
+import {BoardNativeTaskPlan} from "../src/v2/board-native-task-plan"
 import {BoardNativePlanRead} from "../src/v2/board-native-plan-read"
 import { MaestroWorkflowHostV2 } from "../src/v2/workflow/host"
 import { WorkflowSettlementV2 } from "../src/v2/workflow/settlement"
@@ -1911,10 +1912,7 @@ for (const mode of ["revoke", "complete"] as const) test(
   30000,
 )
 
-test(
-  "reserved Board author binds formal plan to exact native Maestro admission",
-  () =>
-    Effect.runPromise(
+const formalPlan=(tasksV2:boolean)=>Effect.runPromise(
       Effect.scoped(
         Effect.gen(function* () {
           const directory = yield* worktree
@@ -2029,6 +2027,7 @@ test(
               captureActivityID: cap.activity,
               authoritySessionID: authority,
               model,
+              ...(tasksV2?{planningMethod:"tasks-v2" as const}:{}),
             })
             const frame = yield* BoardNativeAdmission.stageAuthority(services, prepared.route.intent.eventID)
             const insertReply = Effect.fnUntraced(function* (
@@ -2110,7 +2109,12 @@ test(
             }
             const publication = () => Effect.succeed(port)
             const field = (value: string) => ({ value, source: "upstream" as const })
+const fixtureTasks=[
+ {key:'schema',title:'Specify CSV schema',goal:'Define accepted column order',workCard:"## Completeness Criteria\nSpecify every column.\n## Success Criteria\nColumn order exact.\n## Invariants\nExisting API preserved.\n## Quality Standards\nExplicit typed schema.\n## Definition of Done\nSchema reviewed.",dependsOn:[]},
+ {key:'export',title:'Implement CSV export',goal:'Export using accepted schema',workCard:"## Completeness Criteria\nExport all rows.\n## Success Criteria\nCSV matches schema.\n## Invariants\nNo API regressions.\n## Quality Standards\nDeterministic output.\n## Definition of Done\nExport tests pass.",dependsOn:['schema']}
+]
             const proposal = {
+              ...(tasksV2?{tasks:fixtureTasks}:{}),
               workCard:"## Completeness Criteria\nCSV export included.\n## Success Criteria\nCSV matches accepted columns.\n## Invariants\nExisting API preserved.\n## Quality Standards\nTyped deterministic output.\n## Definition of Done\nRequired tests and receipts pass.",
               methodVersion: "plan-v1",
               goal: field("CSV export"),
@@ -2153,6 +2157,23 @@ test(
               const {id:_,type:__,...data}=Schema.encodeSync(SessionMessage.Message)(malformed)
               yield* db.update(SessionMessageTable).set({data}).where(eq(SessionMessageTable.id,assistant.id)).run().pipe(Effect.orDie)
               expect(Exit.isFailure(yield* Effect.exit(record()))).toBe(true)
+            }
+            if(tasksV2){
+              const [schemaTask,exportTask]=fixtureTasks
+              const invalid=[undefined,[schemaTask,schemaTask],[schemaTask,{...exportTask,dependsOn:["missing"]}],[{...schemaTask,dependsOn:["export"]},exportTask],[{...schemaTask,workCard:schemaTask.workCard.replace("## Definition of Done","## Missing")},exportTask]]
+              for(const tasks of invalid){
+                const malformed=SessionMessage.Assistant.make({...assistant,content:[{type:"text",id:"txt_fixture",text:planText({...proposal,tasks})}]})
+                const {id:_,type:__,...data}=Schema.encodeSync(SessionMessage.Message)(malformed)
+                yield* db.update(SessionMessageTable).set({data}).where(eq(SessionMessageTable.id,assistant.id)).run().pipe(Effect.orDie)
+                expect(Exit.isFailure(yield* Effect.exit(record()))).toBe(true)
+              }
+              for(const fake of [{...proposal,workCard:proposal.workCard+"\n\n## Task decomposition (host-bound)\nFake host content."},{...proposal,tasks:fixtureTasks.map(t=>({...t,workCard:t.workCard+"\n\n## Task decomposition (host-bound)\nFake section."}))}]){
+                const malformed=SessionMessage.Assistant.make({...assistant,content:[{type:"text",id:"txt_fixture",text:planText(fake)}]})
+                const {id:_,type:__,...data}=Schema.encodeSync(SessionMessage.Message)(malformed)
+                yield* db.update(SessionMessageTable).set({data}).where(eq(SessionMessageTable.id,assistant.id)).run().pipe(Effect.orDie)
+                expect(Exit.isFailure(yield* Effect.exit(record()))).toBe(true)
+              }
+              expect((yield* board.nativeState("PLN",cap.issue!.number))?.column).toBe("archie-plan")
             }
             // Controlled fixture correction only: replace untrusted model output with valid proposal, never used as host evidence until validation below.
             const corrected = SessionMessage.Assistant.make({
@@ -2202,6 +2223,16 @@ test(
             const firstSeq=yield* pin(initial.eventID)
             const firstPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)
             expect(firstPublic).toMatchObject({kind:"verified",planRef:initial.planRef,review:{status:"pending"}})
+            if(firstPublic.kind!=="verified")return yield* Effect.die("Expected first public plan")
+            if(tasksV2){
+              const schemaID=BoardNativeTaskPlan.taskID(snap.project.id,cap.issue!.id,"schema"),exportID=BoardNativeTaskPlan.taskID(snap.project.id,cap.issue!.id,"export")
+              expect(firstPublic.tasks).toMatchObject([{id:schemaID,key:"schema",definitionStatus:"proposed",dependsOn:[]},{id:exportID,key:"export",definitionStatus:"proposed",dependsOn:[schemaID]}])
+              expect(validation.workCard).toContain("Task decomposition (host-bound)")
+              expect(validation.checks.map(c=>c.id)).toContain("task-contracts")
+              expect(initial.state.taskGraph).toMatchObject({validationRef:validation.id,workCardHash:validation.workCardHash,tasks:[{id:schemaID,dependsOn:[]},{id:exportID,dependsOn:[schemaID]}]})
+              expect(firstPublic.tasks?.map(t=>t.executionReadiness)).toEqual(["awaiting-plan-review","awaiting-plan-review"])
+            }else {expect(firstPublic.tasks).toBeNull();expect(initial.state.taskGraph).toBeUndefined()}
+
 
             const reviewModel={id:ModelV2.ID.make("repair-review-fixture"),providerID:model.providerID}
             // Controlled review analyzer and assistant fixture follows. It cannot certify actual sandbox execution.
@@ -2209,7 +2240,7 @@ const reviewPermission=PermissionV2.Service.of({evaluate:()=>Effect.die('unused'
 const appendAssistant=Effect.fnUntraced(function*(sid:SessionV2.ID,msg:SessionMessage.Assistant){const entries=yield* store.entries(sid);const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(msg);yield* db.insert(SessionMessageTable).values({id:msg.id,session_id:sid,type,seq:(entries.at(-1)?.seq??0)+1,time_created:DateTime.toEpochMillis(time.created),data}).run().pipe(Effect.orDie)})
 let reviewRuntime:ReturnType<typeof MaestroReviewTools.runtime>
 let repairDrains=0
-let reviewValidation=validation,reviewWorkCard=proposal.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'='FIX_FIRST'
+let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'='FIX_FIRST'
 const controlled:SessionExecution.Interface={...noExec,resume:sid=>Effect.gen(function*(){
  const pending=(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,sid)).all().pipe(Effect.orDie)).filter(x=>x.promoted_seq===null);if(pending.length!==1)return yield* Effect.die('Expected exact controlled Lucy turn');const next=pending[0]!;repairDrains++
  expect((yield* BoardReviewSession.checkInbox(db,sid))?.turn.promptID).toBe(next.id);expect(yield* SessionInput.promoteNextQueued(db,events,sid)).toBe(true);yield* BoardReviewSession.checkPromoted(db,sid)
@@ -2230,6 +2261,8 @@ expect(repair.state.column).toBe('archie-plan');expect(repair.action.feedback).t
 const fixSeq=yield* pin(repair.eventID)
 const fixedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)
 expect(fixedPublic).toMatchObject({kind:'verified',planRef:initial.planRef,review:{status:'changes-requested',receiptID:repair.receiptID,findings:[{path:'docs/plan.md',line:1,message:'Fixture CSV plan omits explicit column ordering.',severity:'P1'}]}})
+if(tasksV2&&fixedPublic.kind==='verified'){expect(fixedPublic.tasks?.map(t=>t.definitionStatus)).toEqual(['repair-requested','repair-requested']);expect(fixedPublic.tasks?.map(t=>t.executionReadiness)).toEqual(['changes-required','changes-required']);expect(repair.state.taskGraph).toEqual(initial.state.taskGraph)}
+
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
 
 const beforeReworkDrains=repairDrains
@@ -2244,7 +2277,7 @@ expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:old
 expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:newPrompt,prompt:{text:'forged feedback'},delivery:'queue',resume:false})))).toBe(true)
 expect(Exit.isFailure(yield* Effect.exit(sessions.resume(child)))).toBe(true)
 expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
-const repairedProposal={...proposal,acceptance:[field('CSV downloads with exact accepted column order')],workCard:proposal.workCard.replace('CSV matches accepted columns.','CSV matches accepted columns in the specified order.')}
+const repairedProposal={...proposal,acceptance:[field('CSV downloads with exact accepted column order')],workCard:proposal.workCard.replace('CSV matches accepted columns.','CSV matches accepted columns in the specified order.'),...(tasksV2?{tasks:fixtureTasks.map(t=>t.key==='export'?{...t,goal:'Export rows in explicit column order',workCard:t.workCard.replace('CSV matches schema.','CSV matches schema in the specified order.')}:t)}:{})}
 const repaired=yield* insertReply(child,newPrompt,'archie',planText(repairedProposal))
 const nextPlan=yield* BoardNativePlanning.settlePlanning(full,publication,repair.eventID)
 expect(nextPlan.state.column).toBe('lucy-plan');expect(nextPlan.planRef).not.toBe(initial.planRef)
@@ -2257,19 +2290,42 @@ const newPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.iss
 expect(newPublic).toMatchObject({kind:'verified',planRef:nextPlan.planRef,review:{status:'pending'}})
 if(newPublic.kind!=='verified')return yield* Effect.die('New exact plan missing')
 expect(newPublic.sections.find(s=>s.title==='Success Criteria')?.body).toContain('specified order')
+if(tasksV2){
+ expect(newPublic.tasks?.map(t=>t.id)).toEqual(firstPublic.tasks?.map(t=>t.id))
+ expect(newPublic.tasks?.map(t=>t.definitionStatus)).toEqual(['proposed','proposed'])
+ const a=initial.state.taskGraph,b=nextPlan.state.taskGraph
+ if(!a||!b)return yield* Effect.die('Expected immutable graph revisions')
+ expect(a.validationRef).not.toBe(b.validationRef);expect(a.workCardHash).not.toBe(b.workCardHash)
+ expect(a.tasks.map(t=>[t.id,t.dependsOn])).toEqual(b.tasks.map(t=>[t.id,t.dependsOn]))
+ expect(a.tasks[0]!.definitionHash).toBe(b.tasks[0]!.definitionHash)
+ expect(a.tasks[1]!.definitionHash).not.toBe(b.tasks[1]!.definitionHash)
+ expect(newPublic.tasks?.map(t=>t.executionReadiness)).toEqual(['awaiting-plan-review','awaiting-plan-review'])
+ expect(newPublic.tasks?.find(t=>t.key==='export')?.goal).toBe('Export rows in explicit column order')
+ expect(newPublic.tasks?.find(t=>t.key==='export')?.sections.find(x=>x.title==='Success Criteria')?.body).toContain('specified order')
+}else expect(newPublic.tasks).toBeNull()
+
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
 
 // Controlled second reviewer/analyzer only: actual native APPROVE receipt in fixture, not real sandbox qualification.
 const newValidation=yield* GovernanceRecordsV2.readValidation(db,nextPlan.validationRef!)
 if(!newValidation)return yield* Effect.die("Second exact validation missing")
-reviewValidation=newValidation;reviewWorkCard=repairedProposal.workCard;reviewVerdict="APPROVE"
+reviewValidation=newValidation;reviewWorkCard=newValidation.workCard;reviewVerdict="APPROVE"
 const approved=yield* BoardNativeReview.settle(reviewSvc,{eventID:nextPlan.eventID,validationRecordID:newValidation.id,model:reviewModel,tier:"quick"})
 if(approved.disposition!=="pass"||!("state" in approved))return yield* Effect.die("Expected controlled native approval")
 expect(approved.state.column).toBe("backend");expect(approved.actor.sessionID).not.toBe(repair.actor.sessionID)
 const passSeq=yield* pin(approved.eventID)
 const approvedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)
 expect(approvedPublic).toMatchObject({kind:"verified",planRef:nextPlan.planRef,review:{status:"recorded-approval",receiptID:approved.receiptID,findings:[]}})
+if(tasksV2&&approvedPublic.kind==="verified"){
+ expect(approvedPublic.tasks?.map(t=>t.definitionStatus)).toEqual(["plan-approved","plan-approved"])
+ expect(approvedPublic.tasks?.map(t=>t.executionReadiness)).toEqual(["dependencies-satisfied","waiting-for-closure"])
+ expect(approved.state.taskGraph).toEqual(nextPlan.state.taskGraph)
+ const authorityWriter:Writer={kind:"seat",seat:"maestro",sessionID:authority,messageID:null,callID:null,model}
+ expect(Exit.isFailure(yield* Effect.exit(board.nativeCommandWithHost({project:"PLN",number:cap.issue!.number,commandID:"task-proof-unqualified",expectedRevision:approved.state.revision,action:{kind:"mandate",planRef:nextPlan.planRef,validationRef:newValidation.id,reviewRef:approved.receiptID,model,prompt:"Fixture execution not authorized"}},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:"No result"}))})))).toBe(true)
+ expect(yield* board.nativeState("PLN",cap.issue!.number)).toEqual(approved.state)
+}
+
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,nextSeq)).toEqual(newPublic)
@@ -2286,6 +2342,6 @@ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,ne
           )
         }),
       ),
-    ),
-  30000,
-)
+    )
+test("reserved Board author binds formal plan to exact native Maestro admission",()=>formalPlan(false),30000)
+test("tasks-v2 exact Task contracts survive actual controlled FIX_FIRST and fresh approval",()=>formalPlan(true),30000)
