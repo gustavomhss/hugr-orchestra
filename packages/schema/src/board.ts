@@ -8,6 +8,7 @@ import { NonNegativeInt, optional, PositiveInt, statics } from "./schema"
 import { Ledger, PrRecord, PushState, QueueState } from "./board-queue"
 import { Writer } from "./board-execution"
 import { Model } from "./model"
+import {BoardTaskPlacement} from "./board-task-placement"
 export * from "./board-queue"
 export * from "./board-execution"
 
@@ -825,10 +826,18 @@ export const NativeTaskID=Schema.String.check(Schema.isPattern(/^btk_[a-f0-9]{64
 export const NativeTaskGraph=Schema.Struct({
   validationRef:Schema.NonEmptyString,
   workCardHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),
-  tasks:Schema.Array(Schema.Struct({id:NativeTaskID,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),dependsOn:Schema.Array(NativeTaskID)})).check(Schema.isMinLength(1),Schema.isMaxLength(256)),
+  tasks:Schema.Array(Schema.Struct({id:NativeTaskID,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),dependsOn:Schema.Array(NativeTaskID),executionBindingHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)).pipe(optional)})).check(Schema.isMinLength(1),Schema.isMaxLength(256)),
 })
 export interface NativeTaskGraph extends Schema.Schema.Type<typeof NativeTaskGraph>{}
+export const NativeTaskMandate=Schema.Struct({kind:Schema.Literal('task-mandate'),taskID:NativeTaskID,expectedTaskRevision:Schema.Int,planRef:Schema.NonEmptyString,validationRef:Schema.NonEmptyString,reviewRef:Schema.NonEmptyString,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),campaignID:Schema.NullOr(Schema.String),model:Model.Ref,prompt:Schema.NonEmptyString})
+export const NativeTaskRevoke=Schema.Struct({kind:Schema.Literal('task-revoke'),taskID:NativeTaskID,expectedTaskRevision:NonNegativeInt,planRef:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,reason:Schema.NonEmptyString})
+export const NativeTaskAuthorize=Schema.Struct({kind:Schema.Literal('task-authorize'),taskID:NativeTaskID,expectedTaskRevision:NonNegativeInt,planRef:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,authorizationID:Schema.NonEmptyString,sessionID:Schema.NonEmptyString,reservationID:Schema.NonEmptyString})
+export const NativeTaskBind=Schema.Struct({kind:Schema.Literal('task-bind'),taskID:NativeTaskID,expectedTaskRevision:NonNegativeInt,planRef:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,sessionID:Schema.NonEmptyString,model:Model.Ref})
+export const NativeTaskQueued=Schema.Struct({kind:Schema.Literal('task-queued'),taskID:NativeTaskID,expectedTaskRevision:NonNegativeInt,planRef:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,sessionID:Schema.NonEmptyString,workflowEventID:Schema.NonEmptyString,promptID:Schema.NonEmptyString,admittedSeq:NonNegativeInt})
+export const NativeTaskPlaceRequest=Schema.Struct({kind:Schema.Literal('task-place-request'),taskID:NativeTaskID,expectedTaskRevision:NonNegativeInt,planRef:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,placement:BoardTaskPlacement.Request})
+export const NativeTaskPlaced=Schema.Struct({kind:Schema.Literal('task-placed'),taskID:NativeTaskID,expectedTaskRevision:NonNegativeInt,planRef:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,placement:BoardTaskPlacement.Receipt})
 export const NativeAction = Schema.Union([
+  NativeTaskMandate,NativeTaskRevoke,NativeTaskAuthorize,NativeTaskBind,NativeTaskQueued,NativeTaskPlaceRequest,NativeTaskPlaced,
   Schema.Struct({ kind: Schema.Literal("adopt"), template: Schema.Literals(["standard","report-test-only"]).pipe(optional), policyDecisionID: DecisionID.pipe(optional) }),
   Schema.Struct({ kind: Schema.Literal("bind"), seat: Schema.String, sessionID: Schema.String, model: Model.Ref }),
   Schema.Struct({kind:Schema.Literal('reserve-seat'),seat:Schema.Literal('archie'),sessionID:Schema.String,model:Model.Ref,captureActivityID:ActivityID,prompt:Schema.NonEmptyString}),
@@ -894,7 +903,7 @@ export const NativeScopeReceipt=Schema.Struct({coreProjectID:Schema.String,proje
 export interface NativeScopeReceipt extends Schema.Schema.Type<typeof NativeScopeReceipt>{}
 export const NativeProjectRead = Schema.Union([Schema.Struct({kind:Schema.Literals(['missing','conflict']),coreProjectID:Schema.String}),Schema.Struct({kind:Schema.Literal('bound'),coreProjectID:Schema.String,project:Project,epics:Schema.Array(Epic),cards:Schema.Array(NativeCardRead),questions:Schema.Array(Question),campaigns:Schema.Array(NativeCampaignScope),sprints:Schema.Array(NativeSprintScope),through:Schema.NullOr(NonNegativeInt)})]).annotate({identifier:'Board.NativeProjectRead'})
 export type NativeProjectRead = typeof NativeProjectRead.Type
-export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,occurredAt:Schema.NullOr(NonNegativeInt),actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','reserve-seat','mandate','mandate-authorize','mandate-revoke','message','result','decision-request','decision-resolve','close']),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
+export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,occurredAt:Schema.NullOr(NonNegativeInt),actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','reserve-seat','mandate','mandate-authorize','mandate-revoke','task-mandate','task-place-request','task-placed','task-authorize','task-bind','task-queued','task-revoke','message','result','decision-request','decision-resolve','close']),taskID:Schema.NullOr(NativeTaskID),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
 export interface NativeJournalEntry extends Schema.Schema.Type<typeof NativeJournalEntry> {}
 export const NativeJournalPage = Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:Schema.NullOr(NonNegativeInt),next:Schema.NullOr(NonNegativeInt),entries:Schema.Array(NativeJournalEntry)}).annotate({identifier:'Board.NativeJournalPage'})
 export interface NativeJournalPage extends Schema.Schema.Type<typeof NativeJournalPage> {}
@@ -915,7 +924,7 @@ export interface NativeStageReceipt extends Schema.Schema.Type<typeof NativeStag
 const PlanField=Schema.Struct({value:Schema.String,source:Schema.Literals(['stakeholder','maestro','orientation','upstream'])})
 const PlanSection=Schema.Struct({title:Schema.Literals(['Definition of Done','Invariants','Quality Standards','Completeness Criteria','Success Criteria']),body:Schema.String})
 const PlanProjectionScope={coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:NonNegativeInt}
-const NativeTaskDefinition=Schema.Struct({id:Schema.String,key:Schema.String,title:Schema.String,goal:Schema.String,dependsOn:Schema.Array(Schema.String),sections:Schema.Array(PlanSection),definitionStatus:Schema.Literals(['proposed','plan-approved','repair-requested']),executionReadiness:Schema.Literals(['graph-unqualified','awaiting-plan-review','changes-required','dependencies-satisfied','waiting-for-closure']).pipe(optional)})
+const NativeTaskDefinition=Schema.Struct({id:Schema.String,key:Schema.String,title:Schema.String,goal:Schema.String,dependsOn:Schema.Array(Schema.String),sections:Schema.Array(PlanSection),definitionStatus:Schema.Literals(['proposed','plan-approved','repair-requested']),executionReadiness:Schema.Literals(['graph-unqualified','awaiting-plan-review','changes-required','dependencies-satisfied','waiting-for-closure']).pipe(optional),taskMandateStatus:Schema.Literals(['proposed','placement-reserved','placed','authorized','bound','queued','revoked']).pipe(optional),taskAdmission:Schema.Struct({eventID:Schema.String,promptID:Schema.String,admittedSeq:NonNegativeInt}).pipe(optional),executionWorkflow:Schema.Struct({documentID:Schema.String,versionID:Schema.String,materializationDigest:Schema.String,writePaths:Schema.Array(Schema.String)}).pipe(optional)})
 export const NativePlanRead=Schema.Union([
  Schema.Struct({coreProjectID:Schema.String,projectID:Schema.NullOr(ProjectID),issueID:Schema.String,through:NonNegativeInt,kind:Schema.Literal('unsupported')}),
  Schema.Struct({...PlanProjectionScope,kind:Schema.Literal('not-planned')}),

@@ -8584,6 +8584,21 @@ export type ServerBoardNativePlanOutput =
           | "changes-required"
           | "dependencies-satisfied"
           | "waiting-for-closure"
+        readonly taskMandateStatus?:
+          | "proposed"
+          | "placement-reserved"
+          | "placed"
+          | "authorized"
+          | "bound"
+          | "queued"
+          | "revoked"
+        readonly taskAdmission?: { readonly eventID: string; readonly promptID: string; readonly admittedSeq: number }
+        readonly executionWorkflow?: {
+          readonly documentID: string
+          readonly versionID: string
+          readonly materializationDigest: string
+          readonly writePaths: ReadonlyArray<string>
+        }
       }> | null
       readonly readiness: {
         readonly validationID: string
@@ -8814,11 +8829,19 @@ export type ServerBoardNativeJournalOutput = {
       | "mandate"
       | "mandate-authorize"
       | "mandate-revoke"
+      | "task-mandate"
+      | "task-place-request"
+      | "task-placed"
+      | "task-authorize"
+      | "task-bind"
+      | "task-queued"
+      | "task-revoke"
       | "message"
       | "result"
       | "decision-request"
       | "decision-resolve"
       | "close"
+    readonly taskID: string | null
     readonly from:
       | "archie-plan"
       | "jimmy-discovery"

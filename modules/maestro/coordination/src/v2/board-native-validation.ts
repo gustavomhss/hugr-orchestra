@@ -93,6 +93,7 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
       detail: "Five required nonempty sections; exact WorkCard " + MaestroReviewRecords.workCardHash(workCard),
     },
     ...(definition.tasks!==null?[{id:"task-contracts",status:"PASS" as const,detail:"Exact Task contracts and acyclic dependencies "+GovernanceRecordsV2.hash(definition.tasks)}]:[]),
+    ...(plan.taskWorkflowBindings&&definition.tasks?.every(t=>"execution" in t)?[{id:"task-execution-bindings",status:"PASS" as const,detail:"Exact independently materialized Task workflow bindings "+GovernanceRecordsV2.hash(plan.taskWorkflowBindings)}]:[]),
     {
       id: "workflow-binding",
       status: "PASS",

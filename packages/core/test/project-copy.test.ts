@@ -18,7 +18,7 @@ import { tmpdir } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(
-  AppNodeBuilder.build(LayerNode.group([ProjectCopy.node, Database.node, EventV2.node, ProjectDirectories.node])),
+  AppNodeBuilder.build(LayerNode.group([ProjectCopy.node, Database.node, EventV2.node, ProjectDirectories.node, Git.node])),
 )
 
 function abs(input: string) {
@@ -114,6 +114,32 @@ describe("ProjectCopy", () => {
       }),
     process.platform === "win32" ? 30_000 : 5_000,
   )
+
+  it.live("exact host copy uses pinned base and recovers one registration without suffix",()=>Effect.gen(function*(){
+    const input=yield* setup(),copies=yield* ProjectCopy.Service,git=yield* Git.Service,registrations=yield* ProjectDirectories.Service
+    const repository=yield* git.repo.discover(input.sourceDirectory)
+    if(!repository)return yield* Effect.die("Fixture repo missing")
+    const base=yield* git.history.head(repository)
+    if(!base)return yield* Effect.die("Fixture base missing")
+    yield* Effect.promise(()=> $`git commit --allow-empty -m next`.cwd(input.sourceDirectory).quiet())
+    const later=yield* git.history.head(repository)
+    if(!later||later===base)return yield* Effect.die("Distinct moving head required")
+    const parent=abs(path.join(input.root.path,"managed")),target=abs(path.join(parent,"exact-task"))
+    const args={projectID:input.projectID,strategy:gitWorktree,sourceDirectory:input.sourceDirectory,directory:parent,name:"exact-task"}
+    const options={exactName:true as const,pinnedCommit:base}
+    expect(yield* copies.create(args,options)).toEqual({directory:target})
+    const opened=yield* git.repo.discover(target);if(!opened)return yield* Effect.die("Exact worktree missing")
+    expect(yield* git.history.head(opened)).toBe(base);expect(yield* git.history.branch(opened)).toBeUndefined()
+    const first=yield* registrations.getRegistration({projectID:input.projectID,directory:target})
+    expect(first?.strategy).toBe("git_worktree")
+    expect(yield* copies.create(args,options).pipe(Effect.flip)).toBeInstanceOf(ProjectCopy.DestinationExistsError)
+    expect(yield* copies.create(args,{...options,reconcile:true})).toEqual({directory:target})
+    expect(yield* registrations.getRegistration({projectID:input.projectID,directory:target})).toEqual(first)
+    expect(yield* copies.create(args,{exactName:true,pinnedCommit:later,reconcile:true}).pipe(Effect.flip)).toBeInstanceOf(ProjectCopy.InvalidDirectoryError)
+    expect(yield* git.history.head(opened)).toBe(base)
+    expect(yield* Effect.promise(()=>fs.readdir(parent))).toEqual(["exact-task"])
+    yield* copies.remove({projectID:input.projectID,directory:target,force:false})
+  }),30000)
 
   // Real Git worktree setup and teardown can exceed Bun's 5s default on Windows runners.
   it.live(

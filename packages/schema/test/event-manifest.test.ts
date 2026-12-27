@@ -148,7 +148,13 @@ describe("public event manifest", () => {
     // the host review-precision observation one, and the upstream second durable compaction version one.
     // Plus the Board-native private project journal and the v2 candidate-bound review hold.
     // Plus two private Board admission request/decision events.
-    expect(EventManifest.Durable.size).toBe(90)
+    expect(EventManifest.Durable.size).toBe(93)
+    expect(EventManifest.Durable.get("maestro.authorization.granted.2")).toBe(MaestroEvent.Authorization.GrantedV2)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Authorization.GrantedV2)
+    expect(EventManifest.Durable.get("maestro.task.workflow_bound.3")).toBe(MaestroEvent.Task.WorkflowBoundV3)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Task.WorkflowBoundV3)
+    expect(EventManifest.Durable.get("maestro.dispatch.reserved.4")).toBe(MaestroEvent.Dispatch.ReservedV4)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Dispatch.ReservedV4)
     expect(EventManifest.Durable.get("maestro.review.board_session_reserved.1")).toBe(MaestroEvent.Review.BoardSessionReserved)
     expect(EventManifest.Durable.get("maestro.review.board_turn_authorized.1")).toBe(MaestroEvent.Review.BoardTurnAuthorized)
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.BoardSessionReserved)

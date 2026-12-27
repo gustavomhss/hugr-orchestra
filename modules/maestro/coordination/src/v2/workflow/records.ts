@@ -37,6 +37,16 @@ export const read = Effect.fn("WorkflowRecordsV2.read")(function* (db: Db, execu
   return bound
 })
 
+/** Private Task binding; ordinary workflow reader deliberately does not decode V3. */
+export const readTask=Effect.fn('WorkflowRecordsV2.readTask')(function*(db:Db,executionSessionID:string){
+ const found=yield* GovernanceRecordsV2.row(db,WorkflowGateV2.eventID(executionSessionID))
+ if(!found)return undefined
+ if(found.aggregate_id!==executionSessionID||found.type!==EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV3.type,3))return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_BINDING_MISMATCH'})
+ const bound=Option.getOrUndefined(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowBoundV3.data)(found.data))
+ if(!bound||bound.executionSessionID!==executionSessionID||bound.binding.executionSessionID!==executionSessionID)return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_BINDING_MISMATCH'})
+ return bound
+})
+
 /** Records that one settlement held for a code review before the arm graded it; the same reply at the same position records once. */
 export type HeldCandidate = Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowReviewHeldV2.data>["candidate"]
 export const reviewHoldID = (input:{readonly executionSessionID:string;readonly token:RelayArm.Token;readonly settlement:RelayArm.WorkflowSettlement}) =>
@@ -100,6 +110,7 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
         inArray(EventV2.EventTable.type, [
           EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type, 1),
           EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV2.type,2),
+          EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV3.type,3),
           EventV2.versionedType(MaestroEvent.Task.WorkflowRebound.type, 1),
         ]),
         sql`json_extract(${EventV2.EventTable.data}, '$.token') = ${token}`,
@@ -107,6 +118,7 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
     )
     .all()
     .pipe(Effect.orDie)
+  if(found.some(row=>row.type===EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV3.type,3)))return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_HOLDER_REQUIRES_NATIVE_ADMISSION"})
   const moves = found.flatMap((row) =>
     row.type === EventV2.versionedType(MaestroEvent.Task.WorkflowRebound.type, 1)
       ? Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowRebound.data)(row.data))

@@ -69,6 +69,20 @@ export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,cor
  const expected=authored.tasks?BoardNative.taskGraphFromWorkCard(project.project.id,card.issue.id,validation.id,validation.workCard):undefined
  if(action.taskGraph&&(!expected||!same(action.taskGraph,expected)||!same(state.taskGraph,action.taskGraph)))return yield* refuse()
  if(!action.taskGraph&&state.taskGraph)return yield* refuse()
- const tasks=authored.tasks?.map(({workCard:_,...task})=>({...task,definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.length?'waiting-for-closure' as const:'dependencies-satisfied' as const}))??null
+ const tasks:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number][]|null=authored.tasks?[]:null
+ for(const t of authored.tasks??[]){
+  const {workCard:_,workflow:__,...task}=t
+  const execution="execution" in task?task.execution:undefined
+  const publicTask={id:task.id,key:task.key,title:task.title,goal:task.goal,dependsOn:task.dependsOn,sections:task.sections}
+  const executionWorkflow=execution?{documentID:execution.publication.documentID,versionID:execution.publication.activeVersionID,materializationDigest:execution.materialization.digest,writePaths:execution.writePaths}:undefined
+  const run=action.taskGraph?state.taskRuns?.[task.id]:undefined
+  let taskAdmission: {eventID:string;promptID:string;admittedSeq:number}|undefined
+  if(run?.promptID!==undefined&&run.admittedSeq!==undefined){
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-queued'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.promptID===run.promptID&&r.event.action.admittedSeq===run.admittedSeq)
+   if(rows.length!==1)return yield* refuse()
+   taskAdmission={eventID:rows[0]!.id,promptID:run.promptID,admittedSeq:run.admittedSeq}
+  }
+  tasks!.push({...publicTask,...(executionWorkflow?{executionWorkflow}:{}),...(run?{taskMandateStatus:run.phase}:{}),...(taskAdmission?{taskAdmission}:{}),definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.length?'waiting-for-closure' as const:'dependencies-satisfied' as const})
+ }
  return {...base,kind:'verified' as const,planRef:plan.id,planEventID:ready.id,revisionHash:plan.revisionHash,goal:plan.goal,acceptance:plan.acceptance,scope:plan.scope,constraints:plan.constraints,assumptions:plan.assumptions,risks:plan.risks,reviewRequirement:plan.reviewRequirement,sections:workContractSections.map(title=>({title,body:contract.sections[title]})),tasks,readiness:{validationID:validation.id,workCardHash:validation.workCardHash,version:validation.validatorVersion,checks:validation.checks},review} satisfies S.NativePlanRead
 },Effect.catchDefect(()=>Effect.fail(refuse())))

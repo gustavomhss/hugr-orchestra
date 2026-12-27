@@ -8,6 +8,7 @@ import { Review } from "./maestro-review"
 import { RelayArm } from "./relay-arm"
 import { UpstreamAttribution } from "./upstream-attribution"
 import { Model } from "./model"
+import {BoardTaskPlacement} from "./board-task-placement"
 
 export { Review }
 
@@ -296,6 +297,7 @@ export namespace PlanRevision {
       revision: Schema.Literal("v4"),
       upstreamAttribution: UpstreamAttribution.BoardNative,
       workflowBinding: RelayArm.WorkflowDefinition,
+      taskWorkflowBindings:optional(Schema.Array(Schema.Struct({taskID:Schema.NonEmptyString,definition:RelayArm.WorkflowDefinition})).check(Schema.isMinLength(1),Schema.isMaxLength(256))),
     },
   })
   export type RecordedV4 = typeof RecordedV4.Type
@@ -494,6 +496,10 @@ export namespace Validation {
   export type RecordedV3 = typeof RecordedV3.Type
 }
 
+const BoardTaskOrigin=Schema.Struct({
+  boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,planRevisionID:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,
+  taskID:Schema.NonEmptyString,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),validationRef:Schema.NonEmptyString,reviewRef:Schema.NonEmptyString,taskMandateRevision:NonNegativeInt,campaignID:Schema.NullOr(Schema.String),placement:optional(BoardTaskPlacement.Origin),
+})
 export namespace Authorization {
   export const Granted = Event.define({
     type: "maestro.authorization.granted",
@@ -519,6 +525,12 @@ export namespace Authorization {
     },
   })
   export type Granted = typeof Granted.Type
+  const {approvalMessageID:_,...commonGrantFields}=Granted.data.fields
+  export const GrantedV2=Event.define({type:Granted.type,durable:{version:2,aggregate:'sessionID'},schema:{
+    ...commonGrantFields,methodVersion:Schema.Literal('board-task-delegation-v1'),boardOrigin:BoardTaskOrigin,
+    authority:Schema.Struct({kind:Schema.Literal('campaign-acquisition'),scopeEventID:Schema.NonEmptyString,campaignID:Schema.NonEmptyString})
+  }})
+  export type GrantedV2=typeof GrantedV2.Type
 }
 
 export namespace Dispatch {
@@ -564,6 +576,11 @@ export namespace Dispatch {
     })}
   })
   export type ReservedV3 = typeof ReservedV3.Type
+  export const ReservedV4=Event.define({
+    type:ReservedV2.type,durable:{version:4,aggregate:'sessionID'},
+    schema:{...ReservedV2.data.fields,boardOrigin:BoardTaskOrigin}
+  })
+  export type ReservedV4=typeof ReservedV4.Type
 }
 
 export namespace Task {
@@ -587,6 +604,11 @@ export namespace Task {
     }
   })
   export type WorkflowBoundV2=typeof WorkflowBoundV2.Type
+  export const WorkflowBoundV3=Event.define({type:WorkflowBound.type,durable:{version:3,aggregate:'executionSessionID'},schema:{
+    executionSessionID:WorkflowBoundV2.data.fields.executionSessionID,token:RelayArm.Token,binding:RelayArm.WorkflowBinding,
+    origin:Schema.Struct({...WorkflowBoundV2.data.fields.origin.fields,kind:Schema.Literal('board-native-task'),taskID:Schema.NonEmptyString,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),taskMandateRevision:NonNegativeInt,campaignID:Schema.NullOr(Schema.String)})
+  }})
+  export type WorkflowBoundV3=typeof WorkflowBoundV3.Type
   export const WorkflowBindingRecord=Schema.Union([WorkflowBound.data,WorkflowBoundV2.data])
   export type WorkflowBindingRecord=typeof WorkflowBindingRecord.Type
 
@@ -823,7 +845,10 @@ export const DurableOnlyDefinitions = Event.inventory(
   Integration.Recorded,
   PlanRevision.RecordedV4,
   Dispatch.ReservedV3,
+  Dispatch.ReservedV4,
+  Authorization.GrantedV2,
   Task.WorkflowBoundV2,
+  Task.WorkflowBoundV3,
   Review.BoardOriginRecorded,
   Review.BoardSessionReserved,
   Review.BoardTurnAuthorized,

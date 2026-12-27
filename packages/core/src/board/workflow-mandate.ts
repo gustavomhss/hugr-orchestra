@@ -182,9 +182,17 @@ export const current = Effect.fn("BoardWorkflowMandate.current")(
   },
   Effect.catchDefect(() => Effect.fail(held("WORKFLOW_BOARD_MANDATE_ACQUISITION"))),
 )
+/** Fast lifecycle fence for exact deterministic Task reservation, no provider access. */
+export const isTaskReserved=Effect.fnUntraced(function*(db:Db,sessionID:string){
+  if(!sessionID.startsWith("ses_maestro_dispatch_"))return false
+  const row=yield* db.select({id:EventV2.EventTable.id}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.type,EventV2.versionedType(MaestroEvent.Dispatch.ReservedV4.type,4)),sql`json_extract(${EventV2.EventTable.data}, '$.childSessionID') = ${sessionID}`)).limit(1).get().pipe(Effect.orDie)
+  return !!row
+})
 /** Reserved Board child is fenced even before WorkflowBoundV2 exists. */
 export const boundForSession = Effect.fn("BoardWorkflowMandate.boundForSession")(
   function* (db: Db, sessionID: string) {
+    const taskReserved=yield* db.select({id:EventV2.EventTable.id}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.type,EventV2.versionedType(MaestroEvent.Dispatch.ReservedV4.type,4)),sql`json_extract(${EventV2.EventTable.data}, '$.childSessionID') = ${sessionID}`)).limit(1).get().pipe(Effect.orDie)
+    if(taskReserved)return yield* held("WORKFLOW_BOARD_TASK_NATIVE_ADMISSION_REQUIRED")
     const reserved = yield* db
       .select({ id: EventV2.EventTable.id })
       .from(EventV2.EventTable)

@@ -115,6 +115,7 @@ export interface Interface {
     readonly create: (input: {
       repository: Repository
       directory: AbsolutePath
+      pinnedCommit?: string
     }) => Effect.Effect<Repository, WorktreeError>
     readonly remove: (input: {
       repository: Repository
@@ -885,11 +886,13 @@ const layer = Layer.effect(
     const worktreeCreate = Effect.fn("Git.worktree.create")(function* (input: {
       repository: Repository
       directory: AbsolutePath
+      pinnedCommit?: string
     }) {
+      if(input.pinnedCommit!==undefined&&!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(input.pinnedCommit))return yield* new WorktreeError({operation:"create",directory:input.directory,message:"Invalid pinned worktree commit"})
       yield* worktreeRun(
         "create",
         input.repository,
-        ["worktree", "add", "--detach", input.directory, "HEAD"],
+        ["worktree", "add", "--detach", input.directory, input.pinnedCommit??"HEAD"],
         input.directory,
       )
       const repository = yield* discover(input.directory)

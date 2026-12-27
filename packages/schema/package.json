@@ -33,6 +33,7 @@
     "./atlas-screen": "./src/atlas-screen.ts",
     "./atlas-setup": "./src/atlas-setup.ts",
     "./behavior": "./src/behavior.ts",
+    "./board-task-placement": "./src/board-task-placement.ts",
     "./board": "./src/board.ts",
     "./board-execution": "./src/board-execution.ts",
     "./board-queue": "./src/board-queue.ts",

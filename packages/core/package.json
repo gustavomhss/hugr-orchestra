@@ -180,6 +180,7 @@
     "./board/native-session": "./src/board/native-session.ts",
     "./board/planning-session": "./src/board/planning-session.ts",
     "./board/planning-host": "./src/board/planning-host.ts",
+    "./board/task-workflow-mandate": "./src/board/task-workflow-mandate.ts",
     "./board/workflow-mandate": "./src/board/workflow-mandate.ts",
     "./board/review-session":"./src/board/review-session.ts",
     "./board/tools": "./src/board/tools.ts",
