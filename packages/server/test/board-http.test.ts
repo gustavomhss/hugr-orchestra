@@ -1,3 +1,7 @@
+import {ModelV2} from "@orchestra/core/model"
+import {ProviderV2} from "@orchestra/core/provider"
+import { BoardNative } from "@orchestra/core/board/native"
+import { Board as BoardSchema } from "@orchestra/schema/board"
 import { describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import os from "os"
@@ -46,7 +50,7 @@ describe("board routes", () => {
             (directory) => Effect.promise(() => fs.rm(directory, { recursive: true, force: true })),
           )
           const context = yield* Layer.build(
-            AppNodeBuilder.build(LayerNode.group([Board.node,Database.node]), [
+            AppNodeBuilder.build(LayerNode.group([Board.node,Database.node,EventV2.node]), [
               [Database.node, Database.layerFromPath(":memory:")],
               [Global.node, Global.layerWith({ config: directory })],
               [Board.node,testBoard],
@@ -171,6 +175,118 @@ describe("board routes", () => {
           expect((yield* request(routeA+'/issue/'+saved.body.issue.id+'/journal')).body.entries).toEqual([])
 
           expect((yield* postIntent({...intent,commandID:'bad'})).status).toBe(400)
+          const events=Context.get(context,EventV2.Service)
+          const projectID=BoardSchema.ProjectID.make(selected.body.project.id)
+          const aggregateID='board-native:'+projectID
+          const oldHistory=yield* BoardNative.readJournalEntries(db,projectID)
+          const oldTail=oldHistory.at(-1)!.seq
+          const exactOldPage=(yield* request(journal+'?through='+pinned)).body
+          expect(exactOldPage).toEqual(first.body)
+          const oldCard=yield* board.nativeState('NAT',card.number)
+          const ownerWriter={kind:'owner',seat:null,sessionID:null,messageID:null,callID:null,model:null} as const
+          const sprintID=BoardSchema.SprintID.make('bsp_mixed_fixture')
+          const scope=(commandID:string,revision:number)=>events.publish(BoardSchema.Event.NativeScopeEvent,{aggregateID,projectID,commandID,actor:ownerWriter,action:{kind:'sprint-set',sprintID,title:'Mixed fixture sprint',memberWPIDs:[card.id],revision}})
+          const scopeFirst=yield* scope('mixed-scope',0)
+          expect(scopeFirst.durable?.seq).toBe(oldTail+1)
+          const atScope=yield* BoardNative.readStateAt(db,projectID,card.id,oldTail+1)
+          expect(atScope.state).toEqual(oldCard);expect(atScope.event).toBeUndefined()
+          expect((yield* request(routeA)).body.through).toBe(oldTail+1)
+          expect((yield* request(journal+'?through='+String(oldTail+1))).body.through).toBe(oldTail+1)
+          expect(yield* BoardNative.readJournalEntries(db,projectID,oldTail)).toEqual(oldHistory)
+          const collided=yield* Effect.exit(board.nativeCommand({project:'NAT',number:card.number,commandID:'mixed-scope',expectedRevision:oldCard!.revision,action:{kind:'message',toSeat:'archie',text:'Conflict'}},writer))
+          expect(collided._tag).toBe('Failure')
+          yield* board.nativeCommand({project:'NAT',number:card.number,commandID:'mixed-after-card',expectedRevision:oldCard!.revision,action:{kind:'message',toSeat:'archie',text:'After project scope'}},writer)
+          const scopeTail=yield* scope('mixed-tail',1)
+          expect(scopeTail.durable?.seq).toBe(oldTail+3)
+          const full=yield* BoardNative.readProjectJournalEntries(db,projectID)
+          expect(full.map(r=>r.seq)).toEqual(Array.from({length:oldTail+4},(_,i)=>i))
+          expect(full.slice(-3).map(r=>r.kind)).toEqual(['scope','card','scope'])
+          const sparse=yield* request(journal+'?after='+oldTail+'&through='+(oldTail+3))
+          expect(sparse.body.through).toBe(oldTail+3);expect(sparse.body.entries.map((e:{seq:number})=>e.seq)).toEqual([oldTail+2]);expect(sparse.body.entries[0].text).toBe('After project scope')
+          expect((yield* request(routeA)).body.through).toBe(oldTail+3)
+          expect((yield* BoardNative.readStateAt(db,projectID,card.id,oldTail+3)).event).toBeUndefined()
+          expect(yield* BoardNative.readJournalEntries(db,projectID,oldTail)).toEqual(oldHistory)
+          expect((yield* request(journal+'?through='+pinned)).body).toEqual(exactOldPage)
+          const otherID=BoardSchema.ProjectID.make((yield* request(routeB)).body.project.id)
+          const scopeOnly=yield* events.publish(BoardSchema.Event.NativeScopeEvent,{aggregateID:'board-native:'+otherID,projectID:otherID,commandID:'scope-only-other',actor:ownerWriter,action:{kind:'sprint-set',sprintID:BoardSchema.SprintID.make('bsp_scope_only'),title:'Other scope',memberWPIDs:[foreign.id],revision:0}})
+          expect(scopeOnly.durable?.seq).toBe(0);expect((yield* request(routeB)).body.through).toBe(0)
+          expect((yield* request(routeB+'/issue/'+foreign.id+'/journal')).body).toMatchObject({through:0,entries:[],next:null})
+          expect((yield* BoardNative.readStateAt(db,otherID,foreign.id,0)).state).toBeUndefined()
+          const projC=Project.ID.make('native-http-c');yield* db.insert(ProjectTable).values({id:projC,worktree:AbsolutePath.make(path.join(directory,'c')),sandboxes:[]}).run().pipe(Effect.orDie)
+          expect((yield* Effect.exit(board.project({key:'OTH',repo:projC,name:'Same name',reason:'Scope-only repoint refusal'})))._tag).toBe('Failure')
+          const stageModel={providerID:ProviderV2.ID.make('fixture-provider'),id:ModelV2.ID.make('fixture-model')}
+          yield* db.update(SessionTable).set({model:stageModel}).where(eq(SessionTable.id,authority)).run().pipe(Effect.orDie)
+          const alternate=SessionV2.ID.make('ses_native_http_alternate'),foreignAuthority=SessionV2.ID.make('ses_native_http_foreign')
+          yield* db.insert(SessionTable).values([{id:alternate,project_id:projA,slug:alternate,directory:path.join(directory,'a'),title:'Alternative authority',version:'test',agent:'maestro',model:stageModel},{id:foreignAuthority,project_id:projB,slug:foreignAuthority,directory:path.join(directory,'b'),title:'Foreign authority',version:'test',agent:'maestro',model:stageModel}]).run().pipe(Effect.orDie)
+          const savedID=BoardSchema.IssueID.make(saved.body.issue.id),otherSavedID=BoardSchema.IssueID.make(concurrent[0].body.issue.id)
+          const firstCampaign={kind:'campaign-create',title:'Campaign A',authoritySessionID:authority,memberWPIDs:[savedID,otherSavedID,card.id],acquiredWPIDs:[savedID],budgetUsd:null} as const
+          const scopePayload=(action:unknown,commandID=crypto.randomUUID())=>({projectID,commandID,action})
+          const campaignPayload=scopePayload(firstCampaign)
+          const postScope=(payload:unknown,route=routeA)=>request(route+'/scope',{method:'POST',body:JSON.stringify(payload)})
+          const flag=process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE
+          yield* Effect.acquireUseRelease(Effect.sync(()=>{delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE}),()=>Effect.gen(function*(){
+            expect((yield* postScope(campaignPayload)).status).toBe(409)
+            expect((yield* request(routeA+'/scope')).body).toMatchObject({availability:'disabled',authorities:[],candidates:[]})
+            process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE='1'
+            const a=yield* postScope(campaignPayload);expect(a.status).toBe(200)
+            const b=yield* postScope(scopePayload({...firstCampaign,title:'Campaign B',authoritySessionID:alternate,memberWPIDs:[savedID,otherSavedID],acquiredWPIDs:[otherSavedID]}));expect(b.status).toBe(200)
+            expect((yield* postScope(campaignPayload)).body).toEqual(a.body)
+            expect((yield* postScope({...campaignPayload,action:{...firstCampaign,title:'Changed same command'}})).status).toBe(409)
+            const scopeBefore=(yield* request(routeA)).body.through
+            const rejects=[{...firstCampaign,title:'Conflict title'},
+              {...firstCampaign,authoritySessionID:foreignAuthority},
+              {...firstCampaign,memberWPIDs:[foreign.id],acquiredWPIDs:[foreign.id]},
+              {...firstCampaign,memberWPIDs:[savedID,savedID]},
+              {...firstCampaign,memberWPIDs:[otherSavedID],acquiredWPIDs:[savedID]}]
+            for(const action of rejects)expect((yield* postScope(scopePayload(action))).status).toBe(409)
+            const grouped=(yield* request(routeA)).body
+            const opts=(yield* request(routeA+'/scope')).body
+            expect(opts.availability).toBe('available');expect(opts.through).toBe(scopeBefore)
+            expect(opts.authorities.map((r:{sessionID:string})=>r.sessionID).sort()).toEqual([authority,alternate].sort())
+            expect(opts.candidates.find((c:{issueID:string})=>c.issueID===savedID)).toMatchObject({claimable:false,claimCampaignID:a.body.scopeID})
+            expect(opts.candidates.find((c:{issueID:string})=>c.issueID===otherSavedID)).toMatchObject({claimable:false,claimCampaignID:b.body.scopeID})
+            expect(opts.candidates.find((c:{issueID:string})=>c.issueID===card.id)).toMatchObject({claimable:false,claimCampaignID:null})
+            expect(opts.candidates.find((c:{issueID:string})=>c.issueID===entry.id)).toMatchObject({claimable:false,claimCampaignID:null})
+
+            expect(grouped.through).toBe(scopeBefore);expect(grouped.campaigns).toMatchObject([{campaignID:a.body.scopeID,memberWPIDs:firstCampaign.memberWPIDs,acquiredWPIDs:[savedID],activeWPIDs:[savedID]},{campaignID:b.body.scopeID,memberWPIDs:[savedID,otherSavedID],acquiredWPIDs:[otherSavedID],activeWPIDs:[otherSavedID]}])
+            expect(grouped.cards.filter((c:{issue:{id:string}})=>c.issue.id===savedID)).toHaveLength(1)
+            const altWriter={...writer,sessionID:alternate,model:stageModel},actualWriter={...writer,model:stageModel}
+            const cannot=(effect:Effect.Effect<unknown,unknown>)=>Effect.exit(effect).pipe(Effect.map(e=>e._tag==='Failure'))
+            expect(yield* cannot(board.nativeCommand({project:'NAT',number:saved.body.issue.number,commandID:'wrong-campaign-authority',expectedRevision:-1,action:{kind:'adopt'}},altWriter))).toBe(true)
+            expect((yield* board.nativeCommand({project:'NAT',number:saved.body.issue.number,commandID:'correct-campaign-authority',expectedRevision:-1,action:{kind:'adopt'}},actualWriter)).column).toBe('archie-plan')
+            const otherNum=concurrent[0].body.issue.number
+            expect(yield* cannot(board.issue({project:'NAT',number:otherNum,title:'Wrong legacy edit',reason:'Fixture'}))).toBe(true)
+            expect(yield* cannot(board.move({project:'NAT',number:otherNum,stage:'ready',reason:'Fixture'},altWriter))).toBe(true)
+            expect(yield* cannot(board.steps({project:'NAT',number:otherNum,steps:[],reason:'Fixture'}))).toBe(true)
+            expect(yield* cannot(board.requestMove({project:'NAT',number:otherNum,stage:'ready',reason:'Fixture'},altWriter))).toBe(true)
+            yield* board.hold('NAT',otherNum,{hold:true});yield* board.hold('NAT',otherNum,{hold:false})
+            expect((yield* request(routeA)).body.campaigns.find((c:{campaignID:string})=>c.campaignID===b.body.scopeID).activeWPIDs).toEqual([otherSavedID])
+            const cappedCapture=yield* postIntent({...intent,commandID:crypto.randomUUID(),title:'Capped acquisition'})
+            const capID=BoardSchema.IssueID.make(cappedCapture.body.issue.id)
+            expect((yield* request(routeA+'/scope')).body.candidates.find((c:{issueID:string})=>c.issueID===capID)).toMatchObject({claimable:true,claimCampaignID:null})
+
+            const cap=yield* postScope(scopePayload({...firstCampaign,title:'Capped campaign',memberWPIDs:[capID],acquiredWPIDs:[capID],budgetUsd:0}));expect(cap.status).toBe(200)
+            expect(yield* cannot(board.nativeCommand({project:'NAT',number:cappedCapture.body.issue.number,commandID:'blocked-capped-adopt',expectedRevision:-1,action:{kind:'adopt'}},actualWriter))).toBe(true)
+            expect(yield* board.nativeState('NAT',cappedCapture.body.issue.number)).toBeUndefined()
+            const sprintPayload=scopePayload({kind:'sprint-set',sprintID:null,expectedRevision:-1,title:'New flow sprint',memberWPIDs:[savedID,otherSavedID]})
+            const created=yield* postScope(sprintPayload);expect(created.status).toBe(200)
+            const revision=scopePayload({kind:'sprint-set',sprintID:created.body.scopeID,expectedRevision:0,title:'Revised flow sprint',memberWPIDs:[otherSavedID]})
+            const rev=yield* postScope(revision);expect(rev.status).toBe(200)
+            expect((yield* postScope({...revision,commandID:crypto.randomUUID()})).status).toBe(409)
+            expect((yield* postScope(sprintPayload)).body).toEqual(created.body)
+            expect((yield* postScope(revision)).body).toEqual(rev.body)
+            const editedCapture=yield* postIntent({...intent,commandID:crypto.randomUUID(),title:'Edited capture'})
+            yield* board.issue({project:'NAT',number:editedCapture.body.issue.number,body:'Changed legacy text',reason:'Fixture'})
+            expect((yield* request(routeA+'/scope')).body.candidates.find((c:{issueID:string})=>c.issueID===editedCapture.body.issue.id)).toMatchObject({claimable:false,claimCampaignID:null})
+            const competition=yield* postIntent({...intent,commandID:crypto.randomUUID(),title:'Concurrent acquisition'})
+            const competitionID=BoardSchema.IssueID.make(competition.body.issue.id)
+            const competing=(title:string,authoritySessionID:string)=>scopePayload({kind:'campaign-create',title,authoritySessionID,memberWPIDs:[competitionID],acquiredWPIDs:[competitionID],budgetUsd:null})
+            const results=yield* Effect.all([postScope(competing('First competitor',authority)),postScope(competing('Second competitor',alternate))],{concurrency:2})
+            expect(results.map(r=>r.status).sort()).toEqual([200,409])
+            const end=(yield* request(routeA)).body
+            expect(end.campaigns.filter((c:{activeWPIDs:string[]})=>c.activeWPIDs.includes(competitionID))).toHaveLength(1)
+            expect(end.sprints).toContainEqual({sprintID:created.body.scopeID,title:'Revised flow sprint',memberWPIDs:[otherSavedID],revision:1})
+          }),()=>Effect.sync(()=>{if(flag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE=flag}))
           yield* board.project({key:'DUP',name:'Ambiguous',repo:projA,reason:'Fixture'})
           expect((yield* request(routeA)).body.kind).toBe('conflict');expect((yield* request(journal)).status).toBe(409)
 

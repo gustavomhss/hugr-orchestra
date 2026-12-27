@@ -22,9 +22,10 @@ export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,cor
  if(project.kind!=='bound')return yield* new Board.NotFoundError({message:'No Board for selected Orchestra project.'})
  const card=project.cards.find(c=>c.issue.id===issueID);if(!card)return yield* new Board.NotFoundError({message:'Work package is not in the selected project.'})
  const base={coreProjectID,projectID:project.project.id,issueID:card.issue.id,through}
- const history=yield* BoardNative.readJournalEntries(s.db,project.project.id,through)
- if(history.at(-1)?.seq!==through)return yield* new Board.RefusedError({message:'Plan cursor outside available project prefix.'})
- const state=BoardNative.projectedStates(history).get(card.issue.id)
+ const projectHistory=yield* BoardNative.readProjectJournalEntries(s.db,project.project.id,through)
+ const history=BoardNative.cardJournalEntries(projectHistory)
+ if(projectHistory.at(-1)?.seq!==through)return yield* new Board.RefusedError({message:'Plan cursor outside available project prefix.'})
+ const state=BoardNative.projectedProject(projectHistory).cards.get(card.issue.id)
  if(!state?.planRef)return {...base,kind:'not-planned' as const}
  const candidate=state.planRef
  const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,candidate).pipe(Effect.mapError(()=>refuse()))

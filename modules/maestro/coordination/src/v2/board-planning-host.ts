@@ -35,15 +35,19 @@ export function make(s:Services):BoardPlanningHost.Interface {
   if(read.kind!=='bound')return yield* missing()
   const card=read.cards.find(c=>c.issue.id===issueID);if(!card)return yield* missing()
   const current=yield* s.board.nativeState(read.project.key,card.issue.number)
-  const unavailable=(reason:string)=>({read,card,current,reason,capture:undefined})
+  const claim=read.campaigns.find(c=>c.activeWPIDs.includes(card.issue.id))
+  if(current&&claim&&current.authoritySessionID!==claim.authoritySessionID)return yield* refuse('Current campaign authority differs from card')
+  const unavailable=(reason:string)=>({read,card,current,claim,reason,capture:undefined})
   if(read.project.status!=='active'||read.project.githubRepo!==null||card.issue.paused||card.issue.holdBeforeMerge)return unavailable('Project or work package is held.')
+  if(claim&&claim.budgetUsd!==null)return unavailable('Campaign resource accounting is not yet qualified for this cap.')
   if(read.project.budgetUsd!==null)return unavailable('Native budget accounting is not yet qualified for this capped project.')
   if(card.kind==='legacy'||(current&&(current.column!=='archie-plan'||current.template!=='standard'||current.decisionID||current.revision>2)))return unavailable('This work package is not in initial native planning.')
   const captures=(yield* s.db.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,read.project.id),eq(BoardActivityTable.issue_id,card.issue.id),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),isNull(BoardActivityTable.undone_by))).all().pipe(Effect.orDie)).filter(r=>{const m=r.after?.nativeIntent;return typeof m==='object'&&m!==null&&'commandID' in m&&typeof m.commandID==='string'})
   if(captures.length!==1)return unavailable('Exact captured native intention required.')
   const capture=captures[0]!
+  if(capture.after?.title!==card.issue.title||capture.after?.body!==card.issue.body)return unavailable('Current work package differs from original captured intention.')
   if(current?.reservedSeats.archie&&current.reservedSeats.archie.captureActivityID!==capture.id)return unavailable('Original planning capture differs.')
-  return {read,card,current,capture,reason:null}
+  return {read,card,current,claim,capture,reason:null}
  })
  const progress=Effect.fn('BoardPlanningHost.progress')(function*(x:Effect.Success<ReturnType<typeof scope>>){
   const blank:S.NativePlanningPreparation={planningInputID:null,planningStatus:'not-prepared',authorityInputID:null,authorityStatus:'not-prepared',admissionOutcome:null}
@@ -86,6 +90,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
   const authorities:Array<S.NativePlanningOptions['authorities'][number]>=[]
   const initial=x.current?(yield* BoardNative.readJournalEntries(s.db,x.read.project.id)).find(r=>r.event.issueID===x.card.issue.id&&r.event.action.kind==='adopt'):undefined
   for(const row of rows){
+   if(x.claim&&row.id!==x.claim.authoritySessionID)continue
    if(x.current&&row.id!==x.current.authoritySessionID)continue
    const parent=yield* s.store.get(row.id);if(!parent||parent.parentID||parent.agent!=='maestro'||parent.time.archived!==undefined||parent.projectID!==coreProjectID)continue
    if(initial&&(initial.event.actor.sessionID!==parent.id||!isDeepStrictEqual(initial.event.actor.model,parent.model)))continue
@@ -99,10 +104,10 @@ export function make(s:Services):BoardPlanningHost.Interface {
   const x=yield* scope(coreProjectID,issueID);if(x.reason||!x.capture)return yield* refuse(x.reason??'Exact captured intention required.')
   if(input.projectID!==x.read.project.id)return yield* refuse('Selected Board association changed.')
   const parent=yield* s.store.get(SessionV2.ID.make(input.authoritySessionID))
-  if(!parent||parent.parentID||parent.agent!=='maestro'||parent.time.archived!==undefined||parent.projectID!==coreProjectID||(x.current&&x.current.authoritySessionID!==parent.id))return yield* refuse('Choose the exact active Maestro authority of this project.')
+  if(!parent||parent.parentID||parent.agent!=='maestro'||parent.time.archived!==undefined||parent.projectID!==coreProjectID||(x.current&&x.current.authoritySessionID!==parent.id)||(x.claim&&x.claim.authoritySessionID!==parent.id))return yield* refuse('Choose the exact active Maestro authority of this project.')
   const chosen=yield* model(parent,x.current?.reservedSeats.archie?.model)
-  const y=yield* scope(coreProjectID,issueID);if(y.reason||y.read.project.id!==x.read.project.id||y.capture?.id!==x.capture.id||(y.current&&y.current.authoritySessionID!==parent.id))return yield* refuse('Planning scope changed.')
-  const prepared=yield* BoardNativePlanning.stage(s,{boardProjectID:x.read.project.id,issueID:x.card.issue.id,captureActivityID:x.capture.id,authoritySessionID:parent.id,model:chosen,experimentalStage:true}).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Planning scope changed before input admission.'))))
+  const y=yield* scope(coreProjectID,issueID);if(y.reason||y.read.project.id!==x.read.project.id||y.capture?.id!==x.capture.id||(y.current&&y.current.authoritySessionID!==parent.id)||y.claim?.campaignID!==x.claim?.campaignID)return yield* refuse('Planning scope changed.')
+  const prepared=yield* BoardNativePlanning.stage(s,{boardProjectID:x.read.project.id,issueID:x.card.issue.id,captureActivityID:x.capture.id,authoritySessionID:parent.id,model:chosen,experimentalStage:true,expectedCampaignID:x.claim?.campaignID??null}).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Planning scope changed before input admission.'))))
   const inputID=NativeSession.promptID(prepared.route.intent)
   const admitted=yield* s.db.select().from(SessionInputTable).where(eq(SessionInputTable.id,inputID)).get().pipe(Effect.orDie)
   if(!admitted||admitted.session_id!==prepared.child.id||admitted.wake_requested)return yield* refuse('Exact staged input receipt missing or unexpectedly scheduled.')
@@ -111,6 +116,10 @@ export function make(s:Services):BoardPlanningHost.Interface {
     if(!project||project.repo_project_id!==coreProjectID||project.budget_usd!==null||project.status!=='active'||project.github_repo!==null)return yield* Effect.die('Experimental admission preparation changed')
     const matches=yield* s.db.select({id:BoardProjectTable.id}).from(BoardProjectTable).where(eq(BoardProjectTable.repo_project_id,project.repo_project_id)).limit(2).all().pipe(Effect.orDie)
     if(matches.length!==1||matches[0]!.id!==project.id)return yield* Effect.die('Experimental admission project association changed')
+    const p=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,project.id)),claim=p.claims.get(x.card.issue.id)
+    if((claim??null)!==(x.claim?.campaignID??null))return yield* Effect.die('Experimental admission campaign changed')
+    if(claim){const c=p.campaigns.get(claim);if(!c||c.authoritySessionID!==parent.id||c.budgetUsd!==null)return yield* Effect.die('Campaign resource or authority changed')}
+
   }).pipe(Effect.asVoid)}).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Admission preparation interrupted; confirm the same authority.'))))
   const assessment=yield* BoardNativeAdmission.inspectPreparation(s,prepared.route.intent.eventID).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Admission preparation verification failed.'))))
   if(assessment.inputID!==frame.messageID||(assessment.status!=='queued'&&assessment.status!=='promoted'))return yield* refuse('Exact authority preparation receipt missing.')

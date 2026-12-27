@@ -78,7 +78,9 @@ await Effect.runPromise(Effect.scoped(Effect.gen(function*(){
  yield* board.project({key:'NAT',name:'Native staging',repo:a.projectID,reason:'Disposable UI fixture'})
  const snap=yield* board.snapshot('NAT')
  const cap=yield* board.nativeCapture(a.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:'Actual staged WP',body:'Full real intention for staging; no inference authorized.',epic:null});if(!cap.issue)throw Error('Missing intent')
-   fixture={coreID:a.projectID,boardID:snap.project.id,issueID:cap.issue.id,authority:a.id,secondary:b.id,directory}
+   const second=yield* board.nativeCapture(a.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:'Second captured WP',body:'Second captured intention',epic:null});if(!second.issue)throw Error('Missing second intent')
+   const refCard=(yield* board.issue({project:'NAT',title:'Shared reference WP',reason:'Reference-only fixture'})).issue;if(!refCard)throw Error('Missing shared reference')
+   fixture={coreID:a.projectID,boardID:snap.project.id,issueID:cap.issue.id,secondIssueID:second.issue.id,referenceID:refCard.id,authority:a.id,secondary:b.id,directory}
  }
  if(Option.isNone(Context.getOption(context,BoardPlanningHost.Service)))throw Error('Actual host contribution not exported')
  const routes=HttpApiBuilder.layer(api).pipe(Layer.provide(BoardHandler),Layer.provide(authorizationLayer),Layer.provide(schemaErrorLayer),Layer.provide(ServerAuth.Config.configLayer({username:'orchestra',password:Option.some('secret')})),Layer.provide(Layer.succeedContext(context)),Layer.provide(HttpServer.layerServices))

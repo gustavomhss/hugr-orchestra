@@ -27,6 +27,8 @@ const doc = (identifier: string, summary: string, description: string) =>
   OpenApi.annotations({ identifier: `v2.board.${identifier}`, summary, description })
 
 export const BoardGroup = HttpApiGroup.make("server.board")
+  .add(HttpApiEndpoint.get('board.nativeScopeOptions','/api/board/native/project/:coreProjectID/scope',{params:{coreProjectID:Schema.String},success:Board.NativeScopeOptions,error:errors}).annotateMerge(doc('nativeScopeOptions','Read available campaign scope','Exact selected project candidates and eligible root authorities; no inference.')))
+  .add(HttpApiEndpoint.post('board.nativeScope','/api/board/native/project/:coreProjectID/scope',{params:{coreProjectID:Schema.String},payload:Board.NativeScopeWriteInput,success:Board.NativeScopeReceipt,error:errors}).annotateMerge(doc('nativeScope','Record a campaign or sprint scope','Explicit owner scope selection only; no provider turn, execution or approval.')))
   .add(HttpApiEndpoint.post('board.nativeCapture','/api/board/native/project/:coreProjectID/intent',{params:{coreProjectID:Schema.String},payload:Board.NativeCaptureInput,success:Board.WriteResult,error:errors}).annotateMerge(doc('nativeCapture','Capture a work intention','Owner proposal only, scoped to the selected project and replay-safe; no planning, admission or execution.')))
 
   .add(HttpApiEndpoint.get('board.nativePlan','/api/board/native/project/:coreProjectID/issue/:issueID/plan',{params:{coreProjectID:Schema.String,issueID:Schema.String},query:Schema.Struct({through:JournalSeq}),success:Board.NativePlanRead,error:errors}).annotateMerge(doc('nativePlan','Read exact qualified plan','Historical scoped plan and readiness proof. No inference or workspace mutation.')))

@@ -2,15 +2,16 @@ export * as BoardNative from "./native"
 
 import { isDeepStrictEqual } from "node:util"
 import { createHash } from "node:crypto"
-import { and, asc, eq, lte } from "drizzle-orm"
-import { Effect, Schema } from "effect"
+import { and, asc, eq, isNull, lte } from "drizzle-orm"
+import { Effect, Option, Schema } from "effect"
 import { Board } from "@orchestra/schema/board"
+import { Project as CoreProject } from "@orchestra/schema/project"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { Model } from "@orchestra/schema/model"
 import type { Database } from "../database/database"
 import { EventV2 } from "../event"
 import { SessionTable } from "../session/sql"
-import { BoardActivityTable, BoardIssueTable, BoardProjectTable, BoardDependencyTable, BoardQuestionTable, BoardDecisionTable } from "./sql"
+import { BoardActivityTable, BoardAttemptTable, BoardIssueTable, BoardProjectTable, BoardDependencyTable, BoardQuestionTable, BoardDecisionTable } from "./sql"
 import { NotFoundError, RefusedError } from "./shared"
 
 export type NativeInput = {
@@ -34,7 +35,7 @@ export type NativeClosureVerifier = (
   writer: Board.Writer,
   state: NativeState,
 ) => Effect.Effect<NativeClose, RefusedError>
-export type PlanningStageFence={readonly coreProjectID:string;readonly captureActivityID:Board.ActivityID}
+export type PlanningStageFence={readonly coreProjectID:string;readonly captureActivityID:Board.ActivityID;readonly campaignID:Board.CampaignID|null}
 export type NativeHostPorts={readonly verify:NativeVerifier;readonly verifyClose?:NativeClosureVerifier;readonly verifyMandate?:NativeMandateVerifier;readonly planningStage?:PlanningStageFence}
 export type NativeState = {
   readonly template: "standard" | "report-test-only"
@@ -301,7 +302,7 @@ const resultDestination = (s: NativeState, a: VerifiedResult): Board.NativeColum
   }
 }
 
-export const readJournalEntries = Effect.fnUntraced(function* (
+export const readProjectJournalEntries = Effect.fnUntraced(function* (
   db: Pick<Database.Interface['db'],'select'>,
   projectID: Board.ProjectID,
   through?: number,
@@ -319,16 +320,51 @@ export const readJournalEntries = Effect.fnUntraced(function* (
     .all()
     .pipe(Effect.orDie)
   return rows.map((row, i) => {
-    if (row.seq !== i || row.type !== EventV2.versionedType(Board.Event.NativeEvent.type, 1))
-      throw new Error("Unknown or incomplete native journal history")
-    const event = Schema.decodeUnknownSync(Board.Event.NativeEvent.data)(row.data)
-    if (event.aggregateID !== aggregateID || event.projectID !== projectID)
-      throw new Error("Invalid native journal scope")
-    return {id:row.id,seq:row.seq,event}
+    if(row.seq!==i)throw new Error("Unknown or incomplete native journal history")
+    if(row.type===EventV2.versionedType(Board.Event.NativeEvent.type,1)){
+      const event=Schema.decodeUnknownSync(Board.Event.NativeEvent.data)(row.data)
+      if(event.aggregateID!==aggregateID||event.projectID!==projectID)throw new Error("Invalid native journal scope")
+      return {kind:"card" as const,id:row.id,seq:row.seq,event}
+    }
+    if(row.type===EventV2.versionedType(Board.Event.NativeScopeEvent.type,1)){
+      const event=Schema.decodeUnknownSync(Board.Event.NativeScopeEvent.data)(row.data)
+      if(event.aggregateID!==aggregateID||event.projectID!==projectID)throw new Error("Invalid native journal scope")
+      return {kind:"scope" as const,id:row.id,seq:row.seq,event}
+    }
+    throw new Error("Unknown or incomplete native journal history")
   })
 })
+export type ProjectJournalEntry=Effect.Success<ReturnType<typeof readProjectJournalEntries>>[number]
+export function cardJournalEntries(history:readonly ProjectJournalEntry[]){return history.flatMap(row=>row.kind==="card"?[{id:row.id,seq:row.seq,event:row.event}]:[])}
+export const readJournalEntries=Effect.fnUntraced(function*(db:Pick<Database.Interface["db"],"select">,projectID:Board.ProjectID,through?:number){return cardJournalEntries(yield* readProjectJournalEntries(db,projectID,through))})
 export const readJournal = Effect.fnUntraced(function* (db: Pick<Database.Interface['db'],'select'>, projectID:Board.ProjectID, through?:number){return (yield* readJournalEntries(db,projectID,through)).map(row=>row.event)})
 export function projectedStates(history:ReadonlyArray<{readonly event:Board.NativeEventData}>){const states=new Map<Board.IssueID,NativeState>();for(const row of history){const event=row.event;states.set(event.issueID,fold(states.get(event.issueID),event))}return states}
+export type CampaignScope={readonly campaignID:Board.CampaignID;readonly title:string;readonly authoritySessionID:string;readonly memberWPIDs:readonly Board.IssueID[];readonly acquiredWPIDs:readonly Board.IssueID[];readonly budgetUsd:number|null;readonly createdSeq:number}
+export type SprintScope={readonly sprintID:Board.SprintID;readonly title:string;readonly memberWPIDs:readonly Board.IssueID[];readonly revision:number}
+export type ProjectProjection={readonly cards:Map<Board.IssueID,NativeState>;readonly campaigns:Map<Board.CampaignID,CampaignScope>;readonly sprints:Map<Board.SprintID,SprintScope>;readonly claims:Map<Board.IssueID,Board.CampaignID>}
+const unique=(ids:readonly string[])=>new Set(ids).size===ids.length
+export function projectedProject(history:readonly ProjectJournalEntry[]):ProjectProjection{
+ const cards=new Map<Board.IssueID,NativeState>(),campaigns=new Map<Board.CampaignID,CampaignScope>(),sprints=new Map<Board.SprintID,SprintScope>(),claims=new Map<Board.IssueID,Board.CampaignID>(),commands=new Set<string>()
+ for(const row of history){if(!row.event.commandID.trim()||commands.has(row.event.commandID))throw Error('Conflicting project journal command');commands.add(row.event.commandID)
+  if(row.kind==='card'){const a=row.event.action,before=cards.get(row.event.issueID),claim=claims.get(row.event.issueID),owner=claim?campaigns.get(claim):undefined
+   if(claim&&!owner)throw Error('Missing campaign claim')
+   if(a.kind==='adopt'&&owner&&row.event.actor.sessionID!==owner.authoritySessionID)throw Error('Campaign claim authority differs')
+   const next=fold(before,row.event);cards.set(row.event.issueID,next)
+   if(a.kind==='close'&&owner){if(next.column!=='finished'||!next.closureRef||next.authoritySessionID!==owner.authoritySessionID)throw Error('Campaign closure proof binding differs');claims.delete(row.event.issueID)}
+   continue
+  }
+  const e=row.event
+  if(e.actor.kind!=='owner'||e.actor.seat!==null||e.actor.sessionID!==null||e.actor.messageID!==null||e.actor.callID!==null||e.actor.model!==null)throw Error('Unsupported scope writer')
+  const a=e.action
+  if(!a.title.trim()||!unique(a.memberWPIDs))throw Error('Invalid scope selection')
+  if(a.kind==='campaign-create'){
+   if(campaigns.has(a.campaignID)||!a.acquiredWPIDs.length||!unique(a.acquiredWPIDs)||a.acquiredWPIDs.some(id=>!a.memberWPIDs.includes(id)||cards.has(id)||claims.has(id)))throw Error('Invalid campaign acquisition')
+   const campaign={...a,createdSeq:row.seq};campaigns.set(a.campaignID,campaign);for(const id of a.acquiredWPIDs)claims.set(id,a.campaignID)
+  }else{const prior=sprints.get(a.sprintID);if(a.revision!==(prior?prior.revision+1:0))throw Error('Invalid sprint revision');sprints.set(a.sprintID,a)}
+ }
+ return {cards,campaigns,sprints,claims}
+}
+export function publicScopes(p:ProjectProjection){return {campaigns:[...p.campaigns.values()].map(c=>({campaignID:c.campaignID,title:c.title,authoritySessionID:c.authoritySessionID,memberWPIDs:c.memberWPIDs,acquiredWPIDs:c.acquiredWPIDs,activeWPIDs:c.acquiredWPIDs.filter(id=>p.claims.get(id)===c.campaignID),budgetUsd:c.budgetUsd,createdSeq:c.createdSeq})),sprints:[...p.sprints.values()].map(x=>({sprintID:x.sprintID,title:x.title,memberWPIDs:x.memberWPIDs,revision:x.revision}))}}
 export function publicState(s:NativeState):Board.NativeReadState {if(s.column==='finished'&&!s.closureRef)throw new Error('Native closure receipt is missing');return {column:s.column,revision:s.revision,seat:seatForColumn(s.column)??null,decisionID:s.decisionID??null,planRef:s.planRef??null,candidateRef:s.candidateRef??null,planReviewRef:s.planReviewRef??null,backendRef:s.backendRef??null,reviewedRef:s.reviewedRef??null,integrationRef:s.integrationRef??null,closureRef:s.closureRef??null,mandateWaiting:executionColumn(s)&&!activeMandate(s)}}
 export function publicJournalEntry(row:{readonly id:string;readonly seq:number;readonly event:Board.NativeEventData}):Board.NativeJournalEntry{const e=row.event,a=e.action;return {id:row.id,seq:row.seq,revision:e.revision,actor:{kind:e.actor.kind,seat:e.actor.seat},kind:a.kind,from:e.from,to:e.to,outcome:a.kind==='result'?a.outcome:null,text:a.kind==='message'||a.kind==='decision-request'||a.kind==='decision-resolve'?a.text:a.kind==='mandate-revoke'?a.reason:a.kind==='result'?a.feedback??null:null,toSeat:a.kind==='message'?a.toSeat:null,receiptRef:a.kind==='result'||a.kind==='close'?a.receiptRef:null,candidateRef:a.kind==='result'||a.kind==='close'?a.candidateRef??null:null,questionID:a.kind==='decision-request'||a.kind==='decision-resolve'?a.questionID:null,decisionID:a.kind==='decision-resolve'?a.decisionID:null}}
 export const readStateAt = Effect.fnUntraced(function* (
@@ -337,12 +373,11 @@ export const readStateAt = Effect.fnUntraced(function* (
   issueID: Board.IssueID,
   seq: number,
 ) {
-  const history = yield* readJournal(db, projectID, seq)
-  if (history.length !== seq + 1) return yield* Effect.die("Incomplete native journal prefix")
-  return {
-    state: history.filter((e) => e.issueID === issueID).reduce<NativeState | undefined>(fold, undefined),
-    event: history.at(-1)!,
-  }
+  const projectHistory=yield* readProjectJournalEntries(db,projectID,seq)
+  if(projectHistory.length!==seq+1)return yield* Effect.die("Incomplete native journal prefix")
+  const tail=projectHistory.at(-1)
+  return {state:projectedProject(projectHistory).cards.get(issueID),event:tail?.kind==="card"?tail.event:undefined}
+
 })
 
 export function make(
@@ -355,7 +390,7 @@ export function make(
 ) {
   const journal = (projectID: Board.ProjectID) => readJournal(db, projectID)
   const hasProject = (projectID: Board.ProjectID) =>
-    journal(projectID).pipe(Effect.map((history) => history.length > 0))
+    readProjectJournalEntries(db,projectID).pipe(Effect.map(history=>history.length>0))
   const forIssue = Effect.fnUntraced(function* (projectID: Board.ProjectID, issueID: Board.IssueID) {
     const history = yield* journal(projectID)
     return history.filter((e) => e.issueID === issueID).reduce<NativeState | undefined>(fold, undefined)
@@ -376,11 +411,15 @@ export function make(
       .pipe(Effect.orDie)
     if (!issue) return yield* new NotFoundError({ message: `${projectKey}-${number} does not exist.` })
     const aggregateID = `board-native:${project.id}`
-    const history = yield* journal(project.id)
+    const projectHistory=yield* readProjectJournalEntries(db,project.id)
+    const history=cardJournalEntries(projectHistory).map(r=>r.event)
     const cardHistory = history.filter((e) => e.issueID === issue.id)
-    const state = cardHistory.reduce<NativeState | undefined>(fold, undefined)
-    return { project, issue, aggregateID, history, cardHistory, state }
+    const projection=projectedProject(projectHistory)
+    const state=projection.cards.get(issue.id)
+    return { project, issue, aggregateID, projectHistory, projection, history, cardHistory, state }
   })
+  const ownsIssue=Effect.fnUntraced(function*(projectID:Board.ProjectID,issueID:Board.IssueID){const p=projectedProject(yield* readProjectJournalEntries(db,projectID));return p.cards.has(issueID)||p.claims.has(issueID)})
+  const ownsNumber=Effect.fnUntraced(function*(key:string,number:number){const {projection,issue}=yield* load(key,number);return projection.cards.has(issue.id)||projection.claims.has(issue.id)})
   const state = Effect.fnUntraced(function* (project: string, number: number) {
     return (yield* load(project, number)).state
   })
@@ -396,6 +435,7 @@ export function make(
     if (!verify) return yield* refused("Board-native host's verified-result adapter is not installed")
     // Immutable host evidence is checked outside the write lock; current preconditions are checked again in the commit.
     const previous = yield* load(input.project, input.number)
+    if(previous.projectHistory.some(r=>r.kind==="scope"&&r.event.commandID===input.commandID))return yield* refused("Conflicting native project command id")
     const oldEvent = previous.history.find((e) => e.commandID === input.commandID)
     if (
       input.action.kind === "result" &&
@@ -451,16 +491,20 @@ export function make(
         : undefined
     const committed = yield* events.transact(
       Effect.gen(function* () {
-        const { project, issue, aggregateID, history, cardHistory, state: s } = yield* load(input.project, input.number)
+        const { project, issue, aggregateID, projectHistory, projection, history, cardHistory, state: s } = yield* load(input.project, input.number)
+        if(projectHistory.some(r=>r.kind==="scope"&&r.event.commandID===input.commandID))return yield* refused("Conflicting native project command id")
         const a = input.action
+        const campaignID=projection.claims.get(issue.id),campaign=campaignID?projection.campaigns.get(campaignID):undefined
+        if(campaign&&(a.kind==="adopt"||(planningStage&&(a.kind==="reserve-seat"||a.kind==="bind")))&&(writer.sessionID!==campaign.authoritySessionID||campaign.budgetUsd!==null))return yield* refused("Active campaign authority or resource gate refuses this start")
         if(planningStage){
+          if((campaignID??null)!==planningStage.campaignID||(campaign&&(campaign.authoritySessionID!==writer.sessionID||campaign.budgetUsd!==null)))return yield* refused("Campaign planning stage scope changed")
           if(!project.repo_project_id||project.repo_project_id!==planningStage.coreProjectID||project.budget_usd!==null||!["adopt","reserve-seat","bind"].includes(a.kind))return yield* refused("Experimental planning stage scope or resource policy changed")
           const associations=yield* db.select({id:BoardProjectTable.id}).from(BoardProjectTable).where(eq(BoardProjectTable.repo_project_id,project.repo_project_id)).limit(2).all().pipe(Effect.orDie)
           if(associations.length!==1||associations[0]!.id!==project.id)return yield* refused("Selected Board association changed")
           const initial=cardHistory.find(e=>e.action.kind==="adopt")
           if(s&&(!initial||initial.actor.sessionID!==writer.sessionID||!equal(initial.actor.model,writer.model)))return yield* refused("Original Maestro authority model changed")
           const capture=yield* db.select().from(BoardActivityTable).where(eq(BoardActivityTable.id,planningStage.captureActivityID)).get().pipe(Effect.orDie);const m=capture?.after?.nativeIntent
-          if(!capture||capture.project_id!==project.id||capture.issue_id!==issue.id||capture.actor!=="owner"||capture.action!=="issue.create"||capture.undone_by!==null||typeof capture.after?.title!=="string"||typeof capture.after.body!=="string"||typeof m!=="object"||m===null||!("commandID" in m)||typeof m.commandID!=="string")return yield* refused("Native captured intention changed")
+          if(!capture||capture.project_id!==project.id||capture.issue_id!==issue.id||capture.actor!=="owner"||capture.action!=="issue.create"||capture.undone_by!==null||typeof capture.after?.title!=="string"||typeof capture.after.body!=="string"||capture.after.title!==issue.title||capture.after.body!==issue.body||typeof m!=="object"||m===null||!("commandID" in m)||typeof m.commandID!=="string")return yield* refused("Native captured intention changed")
           if(a.kind==="reserve-seat"&&(a.captureActivityID!==capture.id||a.prompt!==planningPrompt(capture.after.title,capture.after.body)))return yield* refused("Reservation capture mismatch")
           if(a.kind==="bind"&&(a.seat!=="archie"||s?.reservedSeats.archie?.captureActivityID!==capture.id||s.reservedSeats.archie.prompt!==planningPrompt(capture.after.title,capture.after.body)))return yield* refused("Planning binding capture mismatch")
         }
@@ -890,5 +934,51 @@ if (a.outcome==="plan-ready" && writer.sessionID && isPlanningSession(writer.ses
       })
     return committed.state
   })
-  return { state, command, forIssue, hasProject }
+  const scopeCandidates=Effect.fnUntraced(function*(projectID:Board.ProjectID,p:ProjectProjection,rows:readonly (typeof BoardIssueTable.$inferSelect)[]){
+   const attempts=yield* db.select({id:BoardAttemptTable.issue_id}).from(BoardAttemptTable).innerJoin(BoardIssueTable,eq(BoardAttemptTable.issue_id,BoardIssueTable.id)).where(eq(BoardIssueTable.project_id,projectID)).all().pipe(Effect.orDie)
+   const attempted=new Set(attempts.map(a=>a.id))
+   const captures=(yield* db.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,projectID),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),isNull(BoardActivityTable.undone_by))).all().pipe(Effect.orDie)).filter(r=>{const m=r.after?.nativeIntent;return r.issue_id!==null&&typeof m==='object'&&m!==null&&'commandID' in m&&typeof m.commandID==='string'})
+   const byIssue=Map.groupBy(captures,r=>r.issue_id!)
+   return rows.map(card=>{const claimCampaignID=p.claims.get(card.id)??null,original=byIssue.get(card.id)??[];const reason=claimCampaignID?'Already claimed by an active campaign.':p.cards.has(card.id)?'Existing native work is reference only.':card.stage!=='backlog'||card.seat!==null||card.session_id!==null||card.branch!==null||card.pr_number!==null||card.attempts!==0||card.record!==null||attempted.has(card.id)?'Existing legacy execution is reference only.':original.length!==1||original[0]!.after?.title!==card.title||original[0]!.after?.body!==card.body?'Exact captured intention required.':null;return {issueID:card.id,claimable:reason===null,reason,claimCampaignID}})
+  })
+  const scopeOptions=Effect.fnUntraced(function*(coreProjectID:string){return yield* db.transaction(()=>Effect.gen(function*(){
+   const unavailable=(reason:string,projectID:Board.ProjectID|null=null,through:number|null=null):Board.NativeScopeOptions=>({coreProjectID,projectID,through,availability:'unavailable',reason,authorities:[],candidates:[]})
+   if(!coreProjectID||coreProjectID===CoreProject.ID.global)return unavailable('Select an exact Orchestra project.')
+   const projects=yield* db.select().from(BoardProjectTable).where(eq(BoardProjectTable.repo_project_id,CoreProject.ID.make(coreProjectID))).limit(2).all().pipe(Effect.orDie);const project=projects[0];if(projects.length!==1||!project)return unavailable('No unique selected Board association.')
+   const history=yield* readProjectJournalEntries(db,project.id),p=projectedProject(history),through=history.at(-1)?.seq??null
+   if(project.status!=='active'||project.github_repo!==null)return unavailable('Project not eligible for scope changes.',project.id,through)
+   const roots=yield* db.select({sessionID:SessionTable.id,title:SessionTable.title,model:SessionTable.model}).from(SessionTable).where(and(eq(SessionTable.project_id,CoreProject.ID.make(coreProjectID)),eq(SessionTable.agent,'maestro'),isNull(SessionTable.parent_id),isNull(SessionTable.time_archived))).orderBy(asc(SessionTable.id)).all().pipe(Effect.orDie)
+   const rows=yield* db.select().from(BoardIssueTable).where(eq(BoardIssueTable.project_id,project.id)).all().pipe(Effect.orDie)
+   return {coreProjectID,projectID:project.id,through,availability:'available' as const,reason:null,authorities:roots.filter(r=>r.model?.id&&r.model.providerID).map(({sessionID,title})=>({sessionID,title})),candidates:yield* scopeCandidates(project.id,p,rows)} satisfies Board.NativeScopeOptions
+  })).pipe(Effect.catchTag('SqlError',Effect.die))})
+  const scopeCommand=Effect.fnUntraced(function*(coreProjectID:string,input:Board.NativeScopeWriteInput){
+   const decoded=Schema.decodeUnknownOption(Board.NativeScopeWriteInput)(input);if(Option.isNone(decoded))return yield* refused('Invalid native scope command')
+   const x=decoded.value,a=x.action,commandID='scope-'+x.commandID
+   if(!coreProjectID||coreProjectID===CoreProject.ID.global)return yield* refused('Exact selected Orchestra project required')
+   const outcome=yield* events.transact(Effect.gen(function*(){
+    const projects=yield* db.select().from(BoardProjectTable).where(eq(BoardProjectTable.repo_project_id,CoreProject.ID.make(coreProjectID))).limit(2).all().pipe(Effect.orDie);const project=projects[0]
+    if(projects.length!==1||!project||project.id!==x.projectID)return yield* refused('Selected Board association changed')
+    const history=yield* readProjectJournalEntries(db,project.id),p=projectedProject(history),aggregateID='board-native:'+project.id
+    const idHash=createHash('sha256').update(JSON.stringify([project.id,commandID,a.kind])).digest('hex')
+    const wanted:Board.NativeScopeAction=a.kind==='campaign-create'?{...a,campaignID:Board.CampaignID.make('bcp_'+idHash)}:{kind:'sprint-set',sprintID:a.sprintID??Board.SprintID.make('bsp_'+idHash),revision:a.expectedRevision+1,title:a.title,memberWPIDs:a.memberWPIDs}
+    const writer:Board.Writer={kind:'owner',seat:null,sessionID:null,messageID:null,callID:null,model:null}
+    const receipt=(eventID:string,through:number):Board.NativeScopeReceipt=>({coreProjectID,projectID:project.id,scopeID:wanted.kind==='campaign-create'?wanted.campaignID:wanted.sprintID,kind:wanted.kind==='campaign-create'?'campaign':'sprint',eventID,through})
+    const prior=history.find(r=>r.event.commandID===commandID);if(prior){if(prior.kind!=='scope'||!equal(prior.event.actor,writer)||!equal(prior.event.action,wanted))return yield* refused('Conflicting scope command id');return {receipt:receipt(prior.id,prior.seq),changed:false}}
+    if(project.status!=='active'||project.github_repo!==null)return yield* refused('Project is not eligible for native scope writes')
+    if(!unique(a.memberWPIDs))return yield* refused('Duplicate WP in scope')
+    const rows=yield* db.select().from(BoardIssueTable).where(eq(BoardIssueTable.project_id,project.id)).all().pipe(Effect.orDie);const byID=new Map(rows.map(row=>[row.id,row]));if(a.memberWPIDs.some(id=>!byID.has(id)))return yield* refused('Scope contains WPs outside selected project')
+    if(wanted.kind==='campaign-create'){
+     const authority=yield* session(wanted.authoritySessionID);if(!authority||authority.parent_id!==null||authority.agent!=='maestro'||authority.time_archived!==null||authority.project_id!==project.repo_project_id||!authority.model?.id||!authority.model.providerID)return yield* refused('Exact active project Maestro with recorded model required')
+     if(!wanted.acquiredWPIDs.length||!unique(wanted.acquiredWPIDs)||wanted.acquiredWPIDs.some(id=>!wanted.memberWPIDs.includes(id)||p.claims.has(id)||p.cards.has(id)))return yield* refused('Campaign acquisition conflict; refresh frozen selection')
+     const candidates=new Map((yield* scopeCandidates(project.id,p,rows)).map(c=>[c.issueID,c]))
+     for(const id of wanted.acquiredWPIDs){const candidate=candidates.get(id);if(!candidate?.claimable)return yield* refused(candidate?.reason??'Exact eligible WP required')}
+    }else{if(a.kind!=='sprint-set')return yield* refused('Scope kind mismatch');const old=p.sprints.get(wanted.sprintID);if(a.sprintID===null?(a.expectedRevision!==-1||old!==undefined):(!old||old.revision!==a.expectedRevision))return yield* refused('Sprint revision changed')}
+    const event={aggregateID,projectID:project.id,commandID,actor:writer,action:wanted} satisfies Board.NativeScopeEventData
+    const published=yield* events.publish(Board.Event.NativeScopeEvent,event);const seq=(published.durable?.seq);if(seq===undefined||seq!==(history.at(-1)?.seq??-1)+1)return yield* Effect.die('Scope event was not durably committed in project sequence')
+    return {receipt:receipt(published.id,seq),changed:true}
+   }))
+   if(outcome.changed)yield* events.publish(Board.Event.Changed,{project:outcome.receipt.projectID,activity:outcome.receipt.eventID})
+   return outcome.receipt
+  })
+  return { state, command, forIssue, hasProject, ownsIssue, ownsNumber, scopeCommand, scopeOptions }
 }

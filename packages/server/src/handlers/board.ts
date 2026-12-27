@@ -11,6 +11,8 @@ export const BoardHandler = HttpApiBuilder.group(Api, "server.board", (handlers)
     const planning=yield* Effect.serviceOption(BoardPlanningHost.Service)
 
     return handlers
+      .handle('board.nativeScopeOptions',ctx=>process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE!=='1'?Effect.succeed({coreProjectID:ctx.params.coreProjectID,projectID:null,through:null,availability:'disabled' as const,reason:null,authorities:[],candidates:[]}):board.nativeScopeOptions(ctx.params.coreProjectID).pipe(mapErrors))
+      .handle('board.nativeScope',ctx=>process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE!=='1'?Effect.fail(new BoardRefusedError({message:'Native campaign and sprint scope is disabled.'})):board.nativeScope(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
       .handle('board.nativeCapture',ctx=>board.nativeCapture(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
 
       .handle('board.nativePlan',ctx=>Option.isNone(planning)?Effect.succeed({coreProjectID:ctx.params.coreProjectID,issueID:ctx.params.issueID,through:ctx.query.through,projectID:null,kind:'unsupported' as const}):planning.value.readPlan(ctx.params.coreProjectID,ctx.params.issueID,ctx.query.through).pipe(mapErrors))

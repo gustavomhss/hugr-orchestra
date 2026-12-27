@@ -8137,6 +8137,98 @@ export type ServerTrustRevokeInput = { readonly directory: { readonly directory:
 
 export type ServerTrustRevokeOutput = void
 
+export type ServerBoardNativeScopeOptionsInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+}
+
+export type ServerBoardNativeScopeOptionsOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string | null
+  readonly through: number | null
+  readonly availability: "disabled" | "unavailable" | "available"
+  readonly reason: string | null
+  readonly authorities: ReadonlyArray<{ readonly sessionID: string; readonly title: string }>
+  readonly candidates: ReadonlyArray<{
+    readonly issueID: string
+    readonly claimable: boolean
+    readonly reason: string | null
+    readonly claimCampaignID: string | null
+  }>
+}
+
+export type ServerBoardNativeScopeInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+  }["projectID"]
+  readonly commandID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+  }["commandID"]
+  readonly action: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+  }["action"]
+}
+
+export type ServerBoardNativeScopeOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly scopeID: string
+  readonly kind: "campaign" | "sprint"
+  readonly eventID: string
+  readonly through: number
+}
+
 export type ServerBoardNativeCaptureInput = {
   readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
   readonly projectID: {
@@ -8461,6 +8553,22 @@ export type ServerBoardNativeProjectOutput =
         readonly answerText: string | null
         readonly answeredAt: number | null
         readonly timeCreated: number
+      }>
+      readonly campaigns: ReadonlyArray<{
+        readonly campaignID: string
+        readonly title: string
+        readonly authoritySessionID: string
+        readonly memberWPIDs: ReadonlyArray<string>
+        readonly acquiredWPIDs: ReadonlyArray<string>
+        readonly activeWPIDs: ReadonlyArray<string>
+        readonly budgetUsd: number | null
+        readonly createdSeq: number
+      }>
+      readonly sprints: ReadonlyArray<{
+        readonly sprintID: string
+        readonly title: string
+        readonly memberWPIDs: ReadonlyArray<string>
+        readonly revision: number
       }>
       readonly through: number | null
     }

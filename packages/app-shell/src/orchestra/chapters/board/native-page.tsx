@@ -1,14 +1,16 @@
-import { createMemo, createResource, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
+import { createEffect, createMemo, createResource, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ServerBoardNativeProjectOutput, ServerBoardNativeJournalOutput, ServerBoardNativePlanningOutput, ServerBoardNativePlanOutput } from "@orchestra/client"
 import { useGlobal } from "@/context/global"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
+import {ServerConnection} from "@/context/server"
 import type { ChapterPageProps } from "../../chapter-route"
 import { IssueTabs, type IssueArea } from "./issue-tabs"
 import { Ring } from "./parts"
 import { credential, refusal } from "./model"
 import BoardDocument from "./document"
+import NativeScopeForm from "./native-scope-form"
 import "./discussion.css"
 import "./board.css"
 import "./issue-detail.css"
@@ -55,7 +57,10 @@ export default function NativePage(props: ChapterPageProps) {
   const api = () => sdk().orchestra["server.board"]
   const [state, setState] = createStore({
     view: "overview" as View,
-    epic: undefined as number | undefined,
+    epic: undefined as number | null | undefined,
+    campaign:undefined as string|undefined,
+    sprint:undefined as string|undefined,
+    scopeForm:undefined as {kind:"campaign"|"sprint";sprintID?:string}|undefined,
     selected: undefined as string | undefined,
     area: "overview" as IssueArea,
     stage: "entry" as Lane,
@@ -109,9 +114,15 @@ export default function NativePage(props: ChapterPageProps) {
     const result = read.error ? undefined : read()
     return result?.kind === "bound" && result.coreProjectID === coreID() ? result : undefined
   })
-  const cards = createMemo(() =>
-    (bound()?.cards ?? []).filter((card) => state.epic === undefined || card.issue.epic === state.epic),
-  )
+  const scopeWritable=import.meta.env.DEV&&import.meta.env.VITE_ORCHESTRA_NATIVE_BOARD_SCOPE==='1'
+  const selectedCampaign=()=>bound()?.campaigns?.find(x=>x.campaignID===state.campaign)
+  const selectedSprint=()=>bound()?.sprints?.find(x=>x.sprintID===state.sprint)
+  const cards=createMemo(()=>(bound()?.cards??[]).filter(c=>(state.epic===undefined||c.issue.epic===state.epic)&&(!state.campaign||!!selectedCampaign()?.memberWPIDs.includes(c.issue.id))&&(!state.sprint||!!selectedSprint()?.memberWPIDs.includes(c.issue.id))))
+  const scopeActive=()=>state.epic!==undefined||!!state.campaign||!!state.sprint
+  const scopeTitle=()=>selectedCampaign()?.title??selectedSprint()?.title??(state.epic===null?t('orchestra.board.native.unassigned'):bound()?.epics.find(e=>e.number===state.epic)?.title)
+  let lastProfile:string|undefined
+  createEffect(()=>{const project=bound();if(!project)return;const id=JSON.stringify([ServerConnection.key(props.server),project.project.id]);if(lastProfile&&lastProfile!==id)setState({epic:undefined,campaign:undefined,sprint:undefined,scopeForm:undefined,selected:undefined});lastProfile=id})
+
   const selected = createMemo(() => bound()?.cards.find((card) => card.issue.id === state.selected))
   const journalSource = createMemo(() => {
     const board = bound(),
@@ -264,6 +275,7 @@ export default function NativePage(props: ChapterPageProps) {
       <Show when={props.card.kind === "legacy"}>
         <span class="board-quiet">{t("orchestra.board.native.legacy")}</span>
       </Show>
+      <Show when={bound()?.campaigns?.find(c=>c.activeWPIDs.includes(props.card.issue.id))}>{c=><span class="board-quiet">{state.campaign&&state.campaign!==c().campaignID?t('orchestra.board.native.scopeShared')+': ':''}{c().title}</span>}</Show>
       <Show when={props.card.native?.seat}>
         {(seat) => <span class="board-now">{t("orchestra.board.seat", { seat: seat() })}</span>}
       </Show>
@@ -323,6 +335,7 @@ export default function NativePage(props: ChapterPageProps) {
         captureOpen: false,
         view: "backlog",
         epic: pending.epic ?? undefined,
+        campaign:undefined,sprint:undefined,
       })
       void readActions.refetch()
     } catch (error) {
@@ -626,12 +639,10 @@ export default function NativePage(props: ChapterPageProps) {
                         )}
                       </For>
                     </nav>
-                    <Show when={state.epic !== undefined}>
+                    <Show when={scopeActive()}>
                       <div class="native-board-tools">
-                        <span>{board().epics.find((epic) => epic.number === state.epic)?.title}</span>
-                        <button class="mx-btn" onClick={() => setState("epic", undefined)}>
-                          {t("orchestra.board.native.clearScope")}
-                        </button>
+                        <span>{scopeTitle()}</span>
+                        <button class="mx-btn" onClick={()=>setState({epic:undefined,campaign:undefined,sprint:undefined,view:'overview'})}>{t("orchestra.board.native.clearScope")}</button>
                       </div>
                     </Show>
                     <Show when={state.captureSaved}>
@@ -679,10 +690,11 @@ export default function NativePage(props: ChapterPageProps) {
                         </div>
                       </form>
                     </Show>
+                    <Show when={state.scopeForm} keyed>{form=><NativeScopeForm server={ServerConnection.key(props.server)} board={board()} kind={form.kind} initialIDs={scopeActive()?cards().map(c=>c.issue.id):[]} sprint={form.sprintID?board().sprints?.find(s=>s.sprintID===form.sprintID):undefined} onClose={()=>setState('scopeForm',undefined)} onSaved={r=>{if(bound()?.project.id!==r.projectID)return;setState('scopeForm',undefined);void (async()=>{await readActions.refetch();if(bound()?.project.id!==r.projectID)return;setState({epic:undefined,campaign:r.kind==='campaign'?r.scopeID:undefined,sprint:r.kind==='sprint'?r.scopeID:undefined,view:'overview'})})()}}/>}</Show>
                     <Switch>
                       <Match when={state.view === "overview"}>
                         <section class="board-rail native-section">
-                          <h2>{t("orchestra.board.native.progress")}</h2>
+                          <h2>{t(scopeActive()?"orchestra.board.native.scopeProgress":"orchestra.board.native.progress")}</h2>
                           <b>
                             {t("orchestra.board.native.closedCount", {
                               closed: String(cards().filter(isClosed).length),
@@ -694,26 +706,23 @@ export default function NativePage(props: ChapterPageProps) {
                             {t("orchestra.board.native.view.execution")}
                           </button>
                         </section>
-                        <section class="native-section">
-                          <h2>{t("orchestra.board.native.scope")}</h2>
-                          <For
-                            each={board().epics}
-                            fallback={<p class="board-quiet">{t("orchestra.board.native.noEpics")}</p>}
-                          >
-                            {(epic) => (
-                              <button
-                                type="button"
-                                class="board-row native-scope-row"
-                                onClick={() => setState({ epic: epic.number, view: "execution" })}
-                              >
-                                <span class="board-row-title">{epic.title}</span>
-                                <span class="board-quiet">
-                                  {board().cards.filter((card) => card.issue.epic === epic.number).length}
-                                </span>
-                              </button>
-                            )}
-                          </For>
+                        <Show when={scopeActive()} fallback={<>
+                        <section class="native-section native-scope-map">
+                          <h2>{t('orchestra.board.native.scope')}</h2><h3>{t('orchestra.board.native.epics')}</h3>
+                          <For each={board().epics} fallback={<p class="board-quiet">{t('orchestra.board.native.noEpics')}</p>}>{epic=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:epic.number,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{epic.title}</span><span class="board-quiet">{t('orchestra.board.native.closedCount',{closed:String(board().cards.filter(c=>c.issue.epic===epic.number&&isClosed(c)).length),total:String(board().cards.filter(c=>c.issue.epic===epic.number).length)})}</span></button>}</For>
+                          <Show when={board().cards.some(c=>c.issue.epic===null)}><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:null,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{t('orchestra.board.native.unassigned')}</span><span class="board-quiet">{board().cards.filter(c=>c.issue.epic===null).length}</span></button></Show>
+                          <div class="native-board-tools"><h3>{t('orchestra.board.native.campaigns')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'campaign'})}>{t('orchestra.board.native.newCampaign')}</button></Show></div>
+                          <For each={board().campaigns??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noCampaigns')}</p>}>{campaign=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:campaign.campaignID,sprint:undefined,view:'overview'})}><span class="board-row-title">{campaign.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(campaign.memberWPIDs.length)})} · {t('orchestra.board.native.scopeActiveClaims',{count:String(campaign.activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(campaign.memberWPIDs.length-campaign.acquiredWPIDs.length)})}</span><Show when={campaign.budgetUsd!==null}><small class="board-quiet">{t('orchestra.board.native.scopeCap',{amount:String(campaign.budgetUsd)})}</small></Show></button>}</For>
+                          <div class="native-board-tools"><h3>{t('orchestra.board.native.sprints')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint'})}>{t('orchestra.board.native.newSprint')}</button></Show></div>
+                          <For each={board().sprints??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noSprints')}</p>}>{sprint=><div class="native-board-tools native-scope-sprint"><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:undefined,sprint:sprint.sprintID,view:'overview'})}><span class="board-row-title">{sprint.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(sprint.memberWPIDs.length)})}</span></button><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint',sprintID:sprint.sprintID})}>{t('orchestra.board.native.editSprint')}</button></Show></div>}</For>
                         </section>
+                        </>}>
+                          <section class="native-section native-scope-overview">
+                            <div class="native-board-tools"><h2>{t("orchestra.board.native.workPackages")}</h2><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(cards().length)})}</span></div>
+                            <Show when={selectedCampaign()}>{c=><p class="board-quiet">{t('orchestra.board.native.scopeActiveClaims',{count:String(c().activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(c().memberWPIDs.length-c().acquiredWPIDs.length)})}</p>}</Show>
+                            <div class="native-row-list"><For each={cards()} fallback={<p class="board-quiet">{t('orchestra.board.col.empty')}</p>}>{card=><CardRow card={card}/>}</For></div>
+                          </section>
+                        </Show>
                       </Match>
                       <Match when={state.view === "backlog"}>
                         <div class="native-section">
