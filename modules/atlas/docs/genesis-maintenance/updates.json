@@ -1373,10 +1373,10 @@
       "S2:s2.l4.entry"
     ],
     "sources": {
-      "docs/guides/atlas-screen.md": "100644:3084e8169f6b95112366e77b77fd0b304f01d967",
-      "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts": "100644:b7614c877b48b8acd4992516f9df30964c2f3951"
+      "docs/guides/atlas-screen.md": "100644:1ae187bb67d4921f8b4ec2632a9ffb34f9629635",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts": "100644:9ff7244b4a588fa401fa9409a7c2b05111cc7cf5"
     },
-    "note": "The Atlas guide and English and Brazilian Portuguese labels describe a searchable Overview project map. Dashed lines indicate membership, including location-based navigation when direct dependencies are unavailable. Chapter, domain and feature groups distinguish top-level files from nested folders without asserting ownership. Recorded consumers and dependencies have directed file pairs in the inspector. The URL preserves the connection on return from Explore. Partial coverage can omit dependencies. No approval or execution authority changes."
+    "note": "The Atlas guide and English and Brazilian Portuguese labels describe a searchable Overview project map. Dashed lines indicate membership, including location-based navigation when direct dependencies are unavailable. Chapter, domain and feature groups distinguish top-level files from nested folders without asserting ownership. The connection filter searches both directions across pages. Recorded consumers and dependencies have directed file pairs in the inspector. The URL preserves the connection on return from Explore. Partial coverage can omit dependencies. No approval or execution authority changes."
   },
   {
     "decision": "updated",

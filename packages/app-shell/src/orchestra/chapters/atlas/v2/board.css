@@ -334,6 +334,23 @@
   min-inline-size: 0;
   background: transparent;
 }
+.ab-head .ab-connection-filter {
+  margin-inline-start: auto;
+  padding: var(--atv-small) var(--atv-gap);
+  inline-size: min(100%, 224px);
+}
+.ab-connection-filter + small {
+  margin-inline-start: var(--atv-small);
+}
+.ab-connection-filter:focus-within {
+  border-color: var(--mx-blue);
+}
+@container atlas-board (max-width:580px) {
+  .ab-head .ab-connection-filter {
+    inline-size: 100%;
+    order: 1;
+  }
+}
 .ab-files {
   padding-block: var(--atv-small);
 }

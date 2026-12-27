@@ -18,8 +18,10 @@ export function AtlasBoard(props: {
   const atlas = useAtlas()
   const language = useLanguage()
   const board = createMemo(() => projectBoard(props.workspace.catalog, props.model.R.territories))
+  const pageSize = 4
   const [ui, set] = createStore({
     search: "",
+    connection: "",
     page: 0,
     limit: 12,
     incoming: 0,
@@ -45,7 +47,7 @@ export function AtlasBoard(props: {
   }
   createEffect(() => {
     links()
-    set({ search: "", limit: 12, incoming: 0, outgoing: 0, pairLimit: 12, page: 0 })
+    set({ search: "", connection: "", limit: 12, incoming: 0, outgoing: 0, pairLimit: 12, page: 0 })
   })
   function connect(graph: HTMLDivElement) {
     const svg = graph.querySelector("svg.ab-wires")!
@@ -75,6 +77,7 @@ export function AtlasBoard(props: {
       ui.incoming
       ui.outgoing
       ui.page
+      ui.connection
       board()
       selection()
       const frame = requestAnimationFrame(() => {
@@ -194,17 +197,28 @@ export function AtlasBoard(props: {
       (id) => id.toLowerCase().includes(q) || props.workspace.nodes.get(id)?.purpose?.text.toLowerCase().includes(q),
     )
   })
+  const normalize = (text: string) => text.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+  const connectionQuery = createMemo(() => normalize(ui.connection))
+  const matchesConnection = (key: string) => {
+    const q = connectionQuery()
+    if (!q) return true
+    if (file()) return normalize(key).includes(q)
+    const entry = board().groups.get(key)
+    return (
+      normalize(name(key)).includes(q) ||
+      normalize(entry?.path ?? "").includes(q) ||
+      !!(entry?.area && normalize(name(entry.area)).includes(q))
+    )
+  }
   function column(incoming: boolean) {
     const side = incoming ? "incoming" : "outgoing"
     const offset = () => ui[side]
-    const pageSize = 4
     const move = (delta: number) => {
       set(side, offset() + delta)
       if (selection() && sideOfSelection() === side) inspect()
     }
-    const rows = createMemo(() =>
-      [...(links()?.[incoming ? "incoming" : "outgoing"] ?? [])].sort((a, b) => b[1].length - a[1].length),
-    )
+    const all = createMemo(() => [...(links()?.[side] ?? [])].sort((a, b) => b[1].length - a[1].length))
+    const rows = createMemo(() => (connectionQuery() ? all().filter(([key]) => matchesConnection(key)) : all()))
     createEffect(() => {
       if (!selection() || sideOfSelection() !== side) return
       const index = rows().findIndex(([key]) => key === neighbor())
@@ -214,13 +228,22 @@ export function AtlasBoard(props: {
       <div class="ab-column">
         <strong class="ab-label">
           {language.t(incoming ? "orchestra.atlas.v2.board.in" : "orchestra.atlas.v2.board.out")}{" "}
-          <span>{rows().length}</span>
+          <span>
+            {rows().length}
+            {connectionQuery() && ` / ${all().length}`}
+          </span>
         </strong>
         <For
           each={rows().slice(offset(), offset() + pageSize)}
           fallback={
             <small>
-              {language.t(incoming ? "orchestra.atlas.v2.noConsumers" : "orchestra.atlas.v2.noDependencies")}
+              {language.t(
+                all().length
+                  ? "orchestra.atlas.v2.filter.empty"
+                  : incoming
+                    ? "orchestra.atlas.v2.noConsumers"
+                    : "orchestra.atlas.v2.noDependencies",
+              )}
             </small>
           }
         >
@@ -241,7 +264,7 @@ export function AtlasBoard(props: {
               <strong>{name(key)}</strong>
               <small>
                 {file()
-                  ? name(board().detail.get(key)!)
+                  ? (key.split("/").at(-2) ?? language.t("orchestra.atlas.v2.board.root"))
                   : board().groups.get(key)?.area
                     ? name(board().groups.get(key)!.area!)
                     : count(board().groups.get(key)!.files.length)}
@@ -264,7 +287,8 @@ export function AtlasBoard(props: {
               <Icon name="back" />
             </button>
             <small>
-              {offset() + 1}–{Math.min(offset() + pageSize, rows().length)} / {rows().length}
+              {offset() + 1}
+              {rows().length > offset() + 1 && `–${Math.min(offset() + pageSize, rows().length)}`} / {rows().length}
             </small>
             <button
               type="button"
@@ -322,6 +346,21 @@ export function AtlasBoard(props: {
                   {name(id())}
                 </span>
               )}
+            </Show>
+            <Show when={Math.max(links()?.incoming.size ?? 0, links()?.outgoing.size ?? 0) > pageSize}>
+              <label class="ab-find ab-connection-filter">
+                <Icon name="search" />
+                <input
+                  type="search"
+                  aria-label={language.t("orchestra.atlas.v2.board.filterConnections")}
+                  placeholder={language.t("orchestra.atlas.v2.board.filterConnections")}
+                  value={ui.connection}
+                  onInput={(event) => {
+                    set({ connection: event.currentTarget.value, incoming: 0, outgoing: 0 })
+                    if (selection() && !matchesConnection(neighbor())) inspect()
+                  }}
+                />
+              </label>
             </Show>
             <small>
               {language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}
