@@ -7,7 +7,7 @@
     "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
     "historical_count": 200
   },
-  "target": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+  "target": "b1ee42b7aebe4c161f8e11cf7d1e39125f214126",
   "entries": [
     {
       "path": ".github/workflows/distribution-bundle.yml",
@@ -142,10 +142,76 @@
         "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
       },
       "material_claim_scope": "Distribution and original artifact qualification only"
+    },
+    {
+      "path": "README.md",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/69",
+      "historical_record": {
+        "id": "P070",
+        "path": "README.md",
+        "git_blob_sha": "16e36fecddd898e1eeac5f33371088a9c4ec07df",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 8555,
+        "batch": "C",
+        "sha256": "46831bd9b919fea2164f6177e079f157b79027aba62731dd006b3c91d5bd48c4",
+        "line_count": 138
+      },
+      "current": {
+        "commit": "fd65febe3f85dcddea8f95cb948351cb6f9cca25",
+        "path": "README.md",
+        "git_blob": "37ffd750a8b4717514f8a193f47330b64a7f6924"
+      },
+      "material_claim_scope": "Rivet public context identity and guide navigation only; no native acceptance."
+    },
+    {
+      "path": "docs/guides/README.md",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/97",
+      "historical_record": {
+        "id": "P098",
+        "path": "docs/guides/README.md",
+        "git_blob_sha": "783edb92da8d64af84ea991f4d132a0bfb90f2f1",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 2448,
+        "batch": "C",
+        "sha256": "e015b6b2c8613b83b6370e749c37db869ec27df4318adafbbc1b326c6dd55404",
+        "line_count": 54
+      },
+      "current": {
+        "commit": "fd65febe3f85dcddea8f95cb948351cb6f9cca25",
+        "path": "docs/guides/README.md",
+        "git_blob": "c25eab3c11e6facd3014b81b226a3a338aa58b71"
+      },
+      "material_claim_scope": "Rivet public context identity and guide navigation only; no native acceptance."
+    },
+    {
+      "path": "docs/guides/environment.md",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/99",
+      "historical_record": {
+        "id": "P100",
+        "path": "docs/guides/environment.md",
+        "git_blob_sha": "3c9dd8068f73c9a21b35728f603f35da68f81157",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 3239,
+        "batch": "C",
+        "sha256": "9890ee2bca81d3af403470297432c5a71d29278b632f4e47f194290d21279226",
+        "line_count": 41
+      },
+      "current": {
+        "commit": "b1ee42b7aebe4c161f8e11cf7d1e39125f214126",
+        "path": "docs/guides/environment.md",
+        "git_blob": "423d724bc72876ce6eaf45e827f31886c39492cc"
+      },
+      "material_claim_scope": "Exact launch-scope optional host grant and automatic-summary controls; no new project configuration, live grant editor or ordinary-turn Atlas retrieval."
     }
   ],
   "limits": [
     "Original historical manifest stays byte-identical. Do not mix source revisions in its 200-entry inventory.",
-    "The five historical pointers retain their original records. P034 now points to the replacement consumer workflow. The two additional evidence paths remain outside the historical inventory. A locator does not confer acceptance."
+    "The seven historical pointers retain their original records, including P070 and P098. P034 points to the replacement consumer workflow. The two additional evidence paths remain outside the historical inventory. A locator does not confer acceptance."
   ]
 }

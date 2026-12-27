@@ -1,28 +1,17 @@
-import {
-  LLM,
-  LLMClient,
-  LLMError,
-  LLMEvent,
-  Message,
-  SystemPart,
-  ToolChoice,
-  isContextOverflowFailure,
-  type ProviderErrorEvent,
-  type ToolCall,
-} from "@orchestra/llm"
+import { LLMClient, LLMError, type Model } from "@orchestra/llm"
 import { RequestAdmission } from "@orchestra/llm/route"
-import { Cause, Context, DateTime, Effect, Fiber, FiberSet, Layer, Option, Queue, Scope, Stream } from "effect"
+import { Cause, Context, DateTime, Effect, Layer, Option } from "effect"
 import { AgentV2 } from "../../agent"
-import { CapabilityInvocation } from "../../capability/invocation"
+import { WorkingMemoryTurn } from "./working-memory"
+import { WorkingMemoryView } from "../working-memory-view"
 import { Config } from "../../config"
 import { Database } from "../../database/database"
 import { EventV2 } from "../../event"
-import { InstructionContext } from "../../instruction-context"
 import { Location } from "../../location"
 import { LocationMutation } from "../../location-mutation"
 import { ModelV2 } from "../../model"
 import { PermissionV2 } from "../../permission"
-import { SessionTrace } from "../../observability/session"
+import { Policy } from "../../policy"
 import { ProviderV2 } from "../../provider"
 import { QuestionV2 } from "../../question"
 import { Relay } from "../../relay"
@@ -36,39 +25,28 @@ import { ToolRegistry } from "../../tool/registry"
 import { ToolSafety } from "../../tool-safety"
 import { TaskGovernance } from "../../tool/task-governance"
 import { Mcp } from "../../mcp"
-import { ToolOutputStore } from "../../tool-output-store"
 import { SessionExecution } from "../execution"
-import { SessionContextEpoch } from "../context-epoch"
 import { SessionCompaction } from "../compaction"
 import { SessionEvent } from "../event"
-import { SessionHistory } from "../history"
 import { SessionInput } from "../input"
 import { SessionRecovery } from "../recovery"
 import { SessionMessage } from "../message"
 import { SessionSchema } from "../schema"
 import { SessionStore } from "../store"
-import { SessionScope } from "../scope"
-import { SessionTodo } from "../todo"
 import { SessionSubagentModels } from "../subagent-models"
-import { INTERRUPTED_TURN, type RunError, Service } from "./index"
+import { type RunError, Service } from "./index"
 import { SessionRunnerModel } from "./model"
+import { SummarySource } from "./summary-source"
 import { ModelExecution } from "../../model-execution"
-import { createLLMEventPublisher } from "./publish-llm-event"
-import { createJournalPublisher } from "./journal-publisher"
-import { validateHostedStream } from "./hosted-stream"
-import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
-import { instructionsForTurn, supportsDiscovery } from "./maestro-instructions"
-import { toLLMMessages } from "./to-llm-message"
+import { VerificationHost } from "./verification-host"
+import { Frontier } from "./frontier"
 import { SessionTitle } from "./title"
 import { ReadToolFileSystem } from "../../tool/read-filesystem"
 import { SessionDirectCommands } from "./direct-commands"
 import { createAuxiliary } from "./auxiliary"
-import { createHostedAuthorization } from "./host-authorization"
-import { createHostedMemory } from "./host-memory"
-import { STEP_TOOL_REFUSAL, narrowStepTools } from "./step-tools"
-import { TurnTransitionError, continueAfterCompaction, continueAfterOverflowCompaction } from "./turn-transition"
-import { DEFAULT_MAX_STEPS, limitPrompt, RECOVERY_SUMMARY_PROMPT } from "./max-steps"
+import { createTurnBody } from "./llm-turn"
+import { TurnTransitionError } from "./turn-transition"
 import { Snapshot } from "../../snapshot"
 import { makeLocationNode } from "../../effect/app-node"
 import { llmClient, requestAdmission } from "../../effect/app-node-platform"
@@ -83,13 +61,7 @@ import { SkillV2 } from "../../skill"
  * Keep this as orchestration over smaller collaborators rather than rebuilding the legacy monolith.
  * Historical implementation checklist: `docs/specs/v2/session-runner-backlog.md`.
  * Runtime-context parity: `docs/specs/v2/session.md`.
- *
- * Use `llm.stream(request)` for each provider turn. Keep tool execution and continuation here.
  * Recovery uses per-attempt evidence and explicit holds; see `docs/specs/v2/session-recovery.md`.
- *
- * The current slice loads V2 history, translates it, resolves a model through a core service, and persists one
- * provider turn. Registry definitions are advertised, local tool calls are settled durably, and an
- * explicit loop starts the next provider turn after local settlement. Configured agent step limits bound the loop.
  */
 
 const layer = Layer.effect(
@@ -116,11 +88,13 @@ const layer = Layer.effect(
     const snapshots = yield* Snapshot.Service
     const database = yield* Database.Service
     const permissions = yield* PermissionV2.Service
+    const policy = yield* Policy.Service
     const relay = yield* Relay.Service
     const fs = yield* FSUtil.Service
     const appProcess = yield* AppProcess.Service
     const skills = yield* SkillV2.Service
     const questions = yield* QuestionV2.Service
+    const verificationHost = yield* VerificationHost.Service
     // The process-global execution, for the wake a host's own event asks for; absent where nothing drains Sessions.
     const execution = Option.getOrUndefined(yield* Effect.serviceOption(SessionExecution.Service))
     const workflowHosts = yield* RelayWorkflowSession.Service
@@ -145,13 +119,21 @@ const layer = Layer.effect(
 
     const hosts = yield* ExecutionHost.Service
     const engineOf = ExecutionHost.engineOf(agents, store, hosts)
+    const verification = VerificationHost.bindRunner({ host: verificationHost, db, events, store, agents, tools, location, engineOf,
+      currentWorkflow: (id) => RelayWorkflowSession.current(id).pipe(Effect.provide(workflowContext), Effect.orDie),
+    })
 
+    const eligibleMaintenance = (fresh: SessionSchema.Info, modelRef: ModelV2.Ref | undefined) => Effect.gen(function* () {
+      return fresh.location.directory === location.directory && fresh.location.workspaceID === location.workspaceID &&
+        fresh.projectID === location.project.id && !verificationHost.port && !verificationHost.decision &&
+        !(yield* engineOf(fresh).pipe(Effect.orDie)) &&
+        !(yield* RelayWorkflowSession.current(fresh.id).pipe(Effect.provide(workflowContext), Effect.orDie)) &&
+        (yield* subagentModels.assert(fresh.id, modelRef).pipe(Effect.as(true), Effect.catch(() => Effect.succeed(false))))
+    })
+    const sourceDependencies = { db, store, agents, models, permissions, registry: tools, policy }
     const getContext = Effect.fn("SessionRunner.getContext")(function* (sessionID: SessionSchema.ID) {
       return yield* store.context(sessionID)
     })
-    const awaitToolFibers = (fibers: FiberSet.FiberSet<void, ToolOutputStore.Error>) =>
-      Effect.raceFirst(FiberSet.join(fibers), FiberSet.awaitEmpty(fibers))
-
     const loadSystemContext = (sessionID: SessionSchema.ID, agent: AgentV2.Selection, hosted: boolean) =>
       Effect.all(
         [
@@ -163,459 +145,25 @@ const layer = Layer.effect(
         { concurrency: "unbounded" },
       ).pipe(Effect.map(SystemContext.combine))
 
-    const runTurnBody = Effect.fn("SessionRunner.runTurn")(function* (
-      sessionID: SessionSchema.ID,
-      promotion: SessionInput.Delivery | undefined,
-      step: number,
-      attempt: SessionRecovery.Handle,
-      cursor: ToolDiscovery.Cursor,
-      recoverOverflow?: typeof compaction.compactAfterOverflow,
-    ) {
-      const session = yield* getSession(sessionID)
-      if (session.location.directory !== location.directory || session.location.workspaceID !== location.workspaceID)
-        return yield* Effect.interrupt
-      yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
-        "session.id": session.id, "gen_ai.conversation.id": session.id, "orchestra.parent_session.id": session.parentID,
-      }))
-      // Before agent selection and promotion: a refused turn leaves pending input pending.
-      yield* governance.beforeTurn(session)
-      const workflow = attempt.terminal ? undefined
-        : yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie)
-      if (workflow?.view.pending || (workflow?.view.human && workflow.view.state === "active")) {
-        const advances = yield* RelayWorkflowSession.reconcile(workflow).pipe(Effect.provide(workflowContext), Effect.orDie)
-        if (advances || workflow.view.human || !promotion) return { type: advances ? "workflow-reconciled" : "workflow-complete" } as const
-      }
-      if (workflow?.view.state === "complete" && !promotion) return { type: "workflow-complete" as const }
-      const agent = yield* agents.select(session.agent)
-      // A Session's own permission rules, after its agent's as the earlier runtime merged them, so a Session rule wins over the agent's.
-      const effectiveRules = [
-        ...(agent.info?.permissions.map((rule) => ({ ...rule })) ?? []),
-        ...(yield* store.permissions(session.id)),
-      ]
-      const engine = yield* engineOf(session)
-      // A hosted input stays in the inbox until this turn can run, so restoring access can wake the same input.
-      const hosted = engine ? yield* modelExecution.assertHost({ session, agent, engine }) : undefined
-      const host = hosted?.host
-      const orchestraTools = !host || ExecutionHost.supports(host, "orchestra-tools")
-      const nativeTools = ExecutionHost.supports(host, "native-tools")
-      const systemContextForTurn = loadSystemContext(session.id, agent, ExecutionHost.supports(host, "native-environment"))
-      const initialized = yield* SessionContextEpoch.initialize(db, systemContextForTurn, session.id)
-      const toolFibers = yield* FiberSet.make<void, ToolOutputStore.Error>()
-      let needsContinuation = false
-      let currentStep = step
-      let promoted = 0
-      if (promotion) {
-        const cutoff = yield* EventV2.latestSequence(db, session.id)
-        yield* events.transact(Effect.gen(function* () {
-          if (promotion === "steer") promoted = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
-          if (promotion === "queue") {
-            // A steer that landed while this turn was prepared stays ahead of the queue.
-            const steered = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
-            promoted += steered
-            if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db, events, session.id))
-          }
-          if (promoted > 0) yield* SessionRecovery.step(db, attempt, 1)
-        }))
-        if (promoted > 0) {
-          currentStep = 1
-          // Attachments are read once, as they are promoted; the admitted prompt keeps its URIs.
-          yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, yield* SessionInput.promotedAfter(db, session.id, cutoff))
-        }
-      }
-      const system =
-        initialized ?? (yield* SessionContextEpoch.prepare(db, events, systemContextForTurn, session.id))
-      const model = host ? undefined : yield* models.resolve(session)
-      const modelRef = model ? SessionRunnerModel.reference(model) : hosted?.ref
-      yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
-        "orchestra.agent.id": agent.id,
-        "gen_ai.provider.name": modelRef?.providerID, "gen_ai.request.model": modelRef?.id,
-        "orchestra.engine": engine ?? "native", "orchestra.turn.step": currentStep,
-      }))
-      yield* subagentModels.assert(session.id, modelRef)
-      const entries = yield* SessionHistory.entriesForRunner(db, session.id, system.baselineSeq)
-      const context = entries.map((entry) => entry.message)
-      // A scoped Session (SessionScope) whose tool call budget is spent gets this turn as its last.
-      const scoped = yield* store.scope(session.id)
-      const isLastStep =
-        attempt.terminal || currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
-      const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
-      if (!isLastStep && orchestraTools) yield* mcp.ready()
-      const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
-      // A fixed call budget or a Relay settlement per response cannot pay an
-      // extra navigation turn. Hosts also own their native tool surface.
-      const allowed = (id: string) => stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
-      const browse = !host && !workflow && !isLastStep && allowed(ToolDiscovery.name) &&
-        (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
-        currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
-      if (promoted || !browse) cursor.reset()
-      const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
-        [...effectiveRules, ...stepTools.hidden],
-        browse ? { discovery: { seat: agent.id, cursor, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
-      )
-      // The scope narrows what is advertised; `settle` and `authorize` refuse the rest.
-      const toolMaterialization = materialized && {
-        ...materialized,
-        definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
-      }
-      const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const { system: systemText, context: contextText } = yield* instructionsForTurn({
-        agent, system, phase: cursor.guidance(), prStage: scoped?.prStage, tools: toolMaterialization?.definitions ?? [], history: context,
-        workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
-      })
-      // Only provider-model turns pass through the compaction transform; a hosted engine receives its history as is.
-      const messages = model
-        ? yield* compaction.transform({
-            sessionID: session.id,
-            messages: [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])],
-            model,
-            tools: toolMaterialization?.definitions ?? [],
-          })
-        : []
-      const request = model && LLM.request({
-        model,
-        http: {
-          headers: SessionRunnerModel.sessionHeaders(model, session.id, session.parentID),
-        },
-        providerOptions: { openai: { promptCacheKey } },
-        system: systemText.map(SystemPart.make),
-        messages: [...messages],
-        tools: toolMaterialization?.definitions ?? [],
-        toolChoice: isLastStep ? ToolChoice.make("none") : undefined,
-      })
-      // Compaction can itself call a provider. Its write-ahead boundary precedes both that path and the main stream.
-      yield* SessionRecovery.dispatch(db, attempt)
-      if (model && request && (yield* compaction.compactIfNeeded({ sessionID: session.id, entries, model, request })))
-        return yield* Effect.die(continueAfterCompaction(currentStep))
-      if (isLastStep && !attempt.terminal && scoped?.prStage === "finish")
-        yield* store.advancePR(session.id, "limited").pipe(Effect.orDie)
-      // Capture overlaps the provider stream. A host can write during authorize, so that path still joins first.
-      // The provider path joins before the first write and again at step end, so the file list revert uses is not dropped.
-      let captured = Option.none<Snapshot.ID | undefined>()
-      const captureFiber = yield* snapshots.capture().pipe(
-        Effect.tap((snapshot) => Effect.sync(() => { captured = Option.some(snapshot) })),
-        Effect.forkChild,
-      )
-      // A pending capture must be cancellable. An already captured snapshot stays available to masked accounting.
-      const snapshotReady = Effect.suspend(() => Option.isSome(captured)
-        ? Effect.succeed(captured.value)
-        : Fiber.join(captureFiber).pipe(Effect.interruptible))
-      const startSnapshot = host ? yield* snapshotReady : undefined
-      const modelVariant = host ? modelRef?.variant : session.model?.variant
-      const publisher = createLLMEventPublisher(events, {
-        sessionID: session.id,
-        agent: agent.id,
-        model: {
-          id: model ? ModelV2.ID.make(model.id) : (modelRef?.id ?? ModelV2.ID.make("default")),
-          providerID: model ? ProviderV2.ID.make(model.provider) : (modelRef?.providerID ?? ExecutionHost.providerFor(host?.id, hosts) ?? ProviderV2.ID.make("unknown")),
-          ...(modelVariant === undefined ? {} : { variant: modelVariant }),
-        },
-        snapshot: startSnapshot,
-        snapshotReady: host ? undefined : snapshotReady,
-      })
-      const { publish, withPublication } = createJournalPublisher({ db, events, attempt, publisher,
-        hosted: host !== undefined, snapshotReady })
-      let overflowFailure: ProviderErrorEvent | undefined
-      // MCP preparation and snapshot capture may outlive a change to the ancestor's model policy.
-      yield* subagentModels.assert(session.id, modelRef)
-      // Title generation can send the admitted prompt to a provider, so wait until the turn is eligible.
-      if (promoted > 0) yield* nameSession(session.id)
-      const invoke = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
-        CapabilityInvocation.withContext(
-          {
-            issuer: "core",
-            owner: {
-              projectID: location.project.id,
-              location: Location.Ref.make({ directory: location.directory, workspaceID: location.workspaceID }),
-              sessionID: session.id,
-              agentID: agent.id,
-            },
-            invocation: { sessionID: session.id, agentID: agent.id, assistantMessageID, callID: call.id },
-            rootToolName: call.name,
-            effectiveRules,
-            // Core selection has configured permissions, not a separate native Permission floor.
-            nativeDenyFloor: [],
-          },
-          materialization.settle({ sessionID: session.id, agent: agent.id, model: modelRef, assistantMessageID, call }),
-        ).pipe(Effect.catchTag("Capability.Failure", (error) => Effect.die(error)))
-      // Every Orchestra tool call of both engines passes here, so the scope's tool allow and call count hold for both.
-      const settle = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
-        Effect.gen(function* () {
-          if (stepTools.refuses(call.name, call.input)) return STEP_TOOL_REFUSAL
-          if (!scoped) return yield* invoke(call, assistantMessageID, materialization)
-          const decision = yield* store.charge(session.id, { type: "tool", name: call.name })
-          if (decision.admitted) return yield* invoke(call, assistantMessageID, materialization)
-          const refusal: ToolRegistry.Settlement = { result: { type: "error", value: decision.deviation.detail } }
-          return refusal
-        })
-      // An Orchestra tool the host's engine invokes: recorded before side effects, settled through the registry like a
-      // local call, persisted provider-executed so no continuation turn is scheduled for it.
-      const execute: ExecutionHost.Turn["execute"] = (input) =>
-        Effect.gen(function* () {
-          if (!orchestraTools) return { result: { type: "error" as const, value: "Host has no qualified Orchestra tool support" } }
-          if (!toolMaterialization) return { result: { type: "error" as const, value: "Tools are disabled after the maximum agent steps" } }
-          const call = LLMEvent.toolCall({ ...input, providerExecuted: true, providerMetadata: { orchestra: { executor: "orchestra" } } })
-          yield* publish(call)
-          const settled = yield* settle(call, yield* publisher.assistantMessageID(call.id), toolMaterialization).pipe(Effect.exit)
-          const settlement: ToolRegistry.Settlement =
-            settled._tag === "Success"
-              ? settled.value
-              : { result: { type: "error", value: `Tool execution failed: ${messageOf(Cause.squash(settled.cause))}` } }
-          yield* publish(
-            LLMEvent.toolResult({ id: call.id, name: call.name, result: settlement.result, output: settlement.output, providerExecuted: true }),
-            settlement.outputPaths ?? [],
-            settled._tag === "Success",
-          )
-          return settlement
-        })
-      const authorizeNative = createHostedAuthorization({ isLastStep, stepTools, scoped, store, sessionID: session.id,
-        agentID: agent.id, toolkit: agent.info?.toolkit, mutations, permissions, tools, location, fs, scope: yield* Scope.Scope, relay,
-        beforeAllow: (input) => SessionRecovery.tool(db, attempt, { callID: input.callID,
-          name: input.projectedName ?? input.safety?.tool ?? input.tool, executor: "host" }),
-        refused: (input) => SessionRecovery.settleTool(db, attempt, input.callID, "failed", "Authorization refused before engine handoff"),
-      })
-      const authorize: ExecutionHost.Turn["authorize"] = (input) => nativeTools
-        ? authorizeNative(input)
-        : Effect.fail(new ToolSafety.Denied({ reason: "host-native-tools-unqualified" }))
-      const memory = createHostedMemory(db, events, session.id)
-      // Steers promoted live and not yet reported consumed; any left when the host stream ends get a turn of their own.
-      const liveSteers = new Set<string>()
-      const steers: ExecutionHost.Turn["steers"] = Stream.callback<void>(
-        (queue) =>
-          Effect.gen(function* () {
-            const stop = yield* events.listen((event) => {
-              const data = event.data as { sessionID?: unknown; delivery?: unknown }
-              return event.type === SessionEvent.PromptAdmitted.type &&
-                data.sessionID === session.id &&
-                data.delivery === "steer"
-                ? Queue.offer(queue, undefined).pipe(Effect.asVoid)
-                : Effect.void
-            })
-            yield* Effect.addFinalizer(() => stop)
-            // Steers admitted since the drain's last promotion, now that none can slip between it and the listener.
-            yield* Queue.offer(queue, undefined)
-          }),
-        { bufferSize: 1, strategy: "sliding" },
-      ).pipe(
-        Stream.mapEffect(() =>
-          Effect.gen(function* () {
-            const before = yield* EventV2.latestSequence(db, session.id)
-            if (attempt.terminal) return []
-            yield* events.transact(SessionInput.promoteSteers(db, events, session.id, before).pipe(
-              Effect.tap((count) => count > 0 ? SessionRecovery.step(db, attempt, 1) : Effect.void),
-            ))
-            const promoted = yield* SessionInput.promotedAfter(db, session.id, before)
-            if (promoted.length === 0) return []
-            // New user input resets the agent's provider-turn allowance (AGENTS "V2 Session Core").
-            currentStep = 1
-            yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, promoted)
-            promoted.forEach((input) => liveSteers.add(input.id))
-            return promoted.map((input) => ({ id: input.id, text: input.prompt.text }))
-          }),
-        ),
-        Stream.flatMap((items) => Stream.fromIterable(items)),
-      )
-      // An event the host's engine sends on its own, after the turn: a steer prompt that wakes the Session.
-      const notify: ExecutionHost.Turn["notify"] = (event) =>
-        SessionInput.admit(db, events, {
-          id: SessionMessage.ID.make(event.id.startsWith("msg_") ? event.id : `msg_${event.id}`),
-          sessionID: session.id,
-          prompt: Prompt.make({ text: event.text }),
-          delivery: "steer",
-        }, undefined, true).pipe(Effect.andThen(execution ? execution.wake(session.id) : Effect.void))
-      const source = request
-        ? llm.stream(request)
-        : host && agent.info
-          ? host.stream({
-              session,
-              agent: agent.info,
-              model: modelRef,
-              system: isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText,
-              context: contextText,
-              instructionFiles: InstructionContext.agentsPaths(system.snapshot),
-              history: context,
-              historyEntries: entries,
-              tools: toolMaterialization?.definitions ?? [],
-              terminal: isLastStep,
-              ...(scoped ? { scope: scoped.scope } : {}),
-              execute,
-              authorize,
-              ...ExecutionHost.optionalPorts(host, {
-                question: (input) => questions.ask({ sessionID: session.id, questions: input.questions }),
-                memory,
-                steers,
-                consumed: (id) => Effect.sync(() => void liveSteers.delete(id)),
-                notify,
-                todos: (list) => SessionTodo.write(db, events, { sessionID: session.id, todos: list }),
-              }),
-              state: ExecutionHost.state(db, session.id, host.stateKey),
-            })
-          : Stream.die("SessionRunner: no provider for this turn")
-      const providerStream = RequestAdmission.gate(host ? validateHostedStream(host.id, source, nativeTools) : source, admission,
-        host ? { provider: host.id, url: "https://hosted-engine.local", headers: {} } : undefined).pipe(
-        Stream.runForEach((event) =>
-          Effect.gen(function* () {
-            if (overflowFailure || publisher.hasProviderError()) return
-            if (LLMEvent.is.providerError(event)) {
-              if (isContextOverflowFailure(event) && !publisher.hasAssistantStarted()) {
-                overflowFailure = event
-                return
-              }
-            }
-            yield* publish(event)
-            if (event.type !== "tool-call" || event.providerExecuted) return
-            if (host || !toolMaterialization) {
-              yield* withPublication(
-                events.transact(publisher.failUnsettledTools(
-                  host ? "Execution host emitted an unsettled call" : "Tools are disabled after the maximum agent steps",
-                ).pipe(Effect.andThen(SessionRecovery.settleTool(db, attempt, event.id, "failed", "Execution refused before tool dispatch")))),
-              )
-              return
-            }
-            needsContinuation = true
-            const assistantMessageID = yield* publisher.assistantMessageID(event.id)
-            yield* Effect.uninterruptibleMask((restore) =>
-              restore(settle(event, assistantMessageID, toolMaterialization)
-              ).pipe(
-                Effect.flatMap((settlement) =>
-                  publish(
-                    LLMEvent.toolResult({
-                      id: event.id,
-                      name: event.name,
-                      result: settlement.result,
-                      output: settlement.output,
-                    }),
-                    settlement.outputPaths ?? [],
-                  ),
-                ),
-              ),
-            ).pipe(FiberSet.run(toolFibers))
-          }),
-        ),
-        Effect.ensuring(withPublication(publisher.flush())),
-      )
-
-      return yield* Effect.uninterruptibleMask((restore) =>
-        Effect.gen(function* () {
-          const stream = yield* restore(providerStream).pipe(Effect.exit)
-          if (liveSteers.size > 0) needsContinuation = true
-          const failure =
-            stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
-          if (
-            recoverOverflow &&
-            model &&
-            request &&
-            !publisher.hasAssistantStarted() &&
-            isContextOverflowFailure(overflowFailure ?? failure) &&
-            (yield* restore(recoverOverflow({ sessionID: session.id, entries, model, request })))
-          )
-            return yield* Effect.die(continueAfterOverflowCompaction(currentStep))
-          if (overflowFailure) yield* publish(overflowFailure)
-          const llmFailure = failure instanceof LLMError ? failure : undefined
-          if (llmFailure && !publisher.hasProviderError()) {
-            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", true))
-            yield* withPublication(publisher.failAssistant(llmFailure.reason.message))
-          }
-          if (stream._tag === "Failure" && Cause.hasInterrupts(stream.cause)) yield* FiberSet.clear(toolFibers)
-          const settled = yield* restore(awaitToolFibers(toolFibers)).pipe(Effect.exit)
-          if (settled._tag === "Failure" && SessionDirectCommands.isUserDeclined(settled.cause)) {
-            yield* FiberSet.clear(toolFibers)
-            yield* withPublication(publisher.failUnsettledTools("Tool execution interrupted"))
-            // The app goes idle on step.failed, not on a tool-calls step.ended. The provider has usually finished the step by
-            // now, so the assistant is no longer active, yet the step still needs its terminal event.
-            yield* withPublication(publisher.failAssistant(INTERRUPTED_TURN))
-            return yield* Effect.interrupt
-          }
-          const interrupted =
-            (stream._tag === "Failure" && Cause.hasInterrupts(stream.cause)) ||
-            (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
-          if (interrupted) {
-            yield* FiberSet.clear(toolFibers)
-            yield* withPublication(publisher.failUnsettledTools("Tool execution interrupted"))
-          }
-          if (settled._tag === "Failure" && !Cause.hasInterrupts(settled.cause)) {
-            yield* withPublication(publisher.failUnsettledTools(`Tool execution failed: ${messageOf(Cause.squash(settled.cause))}`))
-          }
-          const stepSettlement = publisher.stepSettlement()
-          if (stepSettlement && !publisher.hasProviderError()) {
-            const estimate = model && stepSettlement.usageKnown
-              ? SessionRunnerModel.estimate(SessionRunnerModel.pricing(model), stepSettlement.tokens) : undefined
-            const cost = stepSettlement.cost ?? estimate ?? 0
-            const costSource = host ? "unavailable" : stepSettlement.cost !== undefined ? "provider"
-              : estimate !== undefined ? "catalog" : "unavailable"
-            yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
-              "orchestra.usage.known": stepSettlement.usageKnown,
-              ...(stepSettlement.usageKnown ? {
-                "gen_ai.usage.input_tokens": stepSettlement.tokens.input + stepSettlement.tokens.cache.read + stepSettlement.tokens.cache.write,
-                "gen_ai.usage.output_tokens": stepSettlement.tokens.output + stepSettlement.tokens.reasoning,
-                "orchestra.usage.reasoning_tokens": stepSettlement.tokens.reasoning,
-                "orchestra.usage.cache_read_tokens": stepSettlement.tokens.cache.read,
-                "orchestra.usage.cache_write_tokens": stepSettlement.tokens.cache.write,
-              } : {}),
-              "orchestra.cost.source": costSource,
-              ...(costSource === "provider" || (costSource === "catalog" && stepSettlement.usageKnown)
-                ? { "orchestra.cost.usd": cost } : {}),
-            }))
-            const started = startSnapshot ?? (yield* snapshotReady)
-            const endSnapshot = yield* snapshots.capture()
-            const files =
-              started && endSnapshot
-                ? yield* snapshots
-                    .files({ from: started, to: endSnapshot })
-                    .pipe(Effect.catch(() => Effect.succeed(undefined)))
-                : undefined
-            yield* withPublication(
-              events.publish(SessionEvent.Step.Ended, {
-                sessionID: session.id,
-                timestamp: yield* DateTime.now,
-                assistantMessageID: yield* publisher.startAssistant(),
-                finish: stepSettlement.finish,
-                // What the provider or host reported, else the model's price list over the settled tokens.
-                cost,
-                costSource,
-                tokens: stepSettlement.tokens,
-                usageKnown: stepSettlement.usageKnown,
-                attribution: stepSettlement.attribution,
-                snapshot: endSnapshot,
-                files,
-              }),
-            )
-            yield* compaction.afterStep({
-              sessionID: session.id,
-              tokens: stepSettlement.tokens,
-              model: modelRef,
-              ...(stepSettlement.contextWindow === undefined ? {} : { contextWindow: stepSettlement.contextWindow }),
-            })
-          }
-          // Terminal failure follows accounting even when the provider already finished the step.
-          if (interrupted && publisher.hasAssistantStarted())
-            yield* withPublication(publisher.failAssistant(INTERRUPTED_TURN))
-          if (publisher.hasProviderError())
-            yield* withPublication(publisher.failUnsettledTools("Tool execution interrupted"))
-          if (stream._tag === "Success" && !publisher.hasProviderError())
-            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", true))
-          if (stream._tag === "Failure") return yield* Effect.failCause(stream.cause)
-          if (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
-            return yield* Effect.failCause(settled.cause)
-          const workflowContinues = workflow ? yield* RelayWorkflowSession.settle({
-            current: workflow, assistantMessageID: yield* publisher.startAssistant(),
-            succeeded: settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
-              !["unknown", "error", "content-filter"].includes(stepSettlement.finish),
-          }).pipe(Effect.provide(workflowContext), Effect.orDie) : false
-          return {
-            type: "provider-turn" as const,
-            needsContinuation: workflow ? workflowContinues : !publisher.hasProviderError() && needsContinuation,
-            step: currentStep,
-          }
-        }),
-      )
-    }, Effect.scoped)
+    const runTurnBody = createTurnBody({
+      db, events, llm, admission, agents, tools, mcp, reader, models, modelExecution, subagentModels, store, location,
+      mutations, snapshots, permissions, relay, fs, questions, verificationHost, execution, workflowContext, governance, compaction,
+      hosts, engineOf, verification, getSession, eligibleMaintenance, sourceDependencies, nameSession, loadSystemContext,
+    })
     const runTurnAttempt = (sessionID: SessionSchema.ID, promotion: SessionInput.Delivery | undefined, step: number,
-      cursor: ToolDiscovery.Cursor, recoverOverflow?: typeof compaction.compactAfterOverflow) => SessionRecovery.track(db, sessionID, step,
-        (attempt) => runTurnBody(sessionID, promotion, step, attempt, cursor, recoverOverflow).pipe(
+      cursor: ToolDiscovery.Cursor, recoverOverflow?: typeof compaction.compactAfterOverflow, maintain = true) => Effect.gen(function* () {
+      if (compaction.joinMaintenance) yield* compaction.joinMaintenance(sessionID)
+      let deferred: Parameters<SessionCompaction.Interface["afterStep"]>[0] | undefined
+      const result = yield* SessionRecovery.track(db, sessionID, step,
+        (attempt) => runTurnBody(sessionID, promotion, step, attempt, cursor, recoverOverflow,
+          compaction.nativeMaintenance ? (source) => { deferred = source } : undefined, maintain).pipe(
           Effect.provideService(RequestAdmission.Caller, sessionID),
         ))
+      if (deferred) yield* compaction.afterStep(deferred)
+      return result
+    })
     type TurnResult =
-      | { readonly type: "workflow-reconciled" | "workflow-complete" }
+      | { readonly type: "workflow-reconciled" | "workflow-complete" | "verification-stop" }
       | { readonly type: "provider-turn"; readonly needsContinuation: boolean; readonly step: number }
     type RunTurn = (
       sessionID: SessionSchema.ID,
@@ -625,7 +173,7 @@ const layer = Layer.effect(
     ) => Effect.Effect<TurnResult, RunError>
 
     const runAfterOverflowCompaction: RunTurn = Effect.fnUntraced(function* (sessionID, promotion, step, cursor) {
-      return yield* runTurnAttempt(sessionID, promotion, step, cursor).pipe(
+      return yield* runTurnAttempt(sessionID, promotion, step, cursor, undefined, !compaction.nativeMaintenance).pipe(
         Effect.catchDefect(
           Effect.fnUntraced(function* (defect) {
             if (!(defect instanceof TurnTransitionError)) return yield* Effect.die(defect)
@@ -644,7 +192,7 @@ const layer = Layer.effect(
           Effect.fnUntraced(function* (defect) {
             if (!(defect instanceof TurnTransitionError)) return yield* Effect.die(defect)
             yield* Effect.yieldNow
-            if (defect.transition._tag === "ContinueAfterOverflowCompaction")
+            if (defect.transition._tag === "ContinueAfterOverflowCompaction" || compaction.nativeMaintenance)
               return yield* runAfterOverflowCompaction(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
             return yield* runTurn(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
           }),
@@ -656,6 +204,7 @@ const layer = Layer.effect(
       readonly sessionID: SessionSchema.ID
       readonly force: boolean
     }) {
+      if (compaction.joinMaintenance) yield* compaction.joinMaintenance(input.sessionID)
       const continuation = yield* SessionRecovery.continuation(db, input.sessionID)
       const hasSteer = continuation?.terminal ? false : yield* SessionInput.hasPending(db, input.sessionID, "steer")
       const hasQueue = hasSteer || continuation?.terminal ? false : yield* SessionInput.hasPending(db, input.sessionID, "queue")
@@ -663,7 +212,11 @@ const layer = Layer.effect(
       // `session-idle` hooks run once the drain ends, settled, failed or interrupted; they only record, so the drain ends
       // as it would have.
       yield* Effect.addFinalizer(() => tools.session({ operation: "session-idle", sessionID: input.sessionID }).pipe(Effect.exit))
-      yield* SessionDirectCommands.failInterruptedTools({ events, store }, input.sessionID)
+      yield* SessionDirectCommands.failInterruptedTools({ events, store }, input.sessionID).pipe(
+        Effect.catchDefect((error) => error instanceof WorkingMemoryView.Refused
+          ? SessionRecovery.track(db, input.sessionID, continuation?.step ?? 1, () => Effect.die(error))
+          : Effect.die(error)),
+      )
       let promotion: SessionInput.Delivery | undefined = hasSteer ? "steer" : hasQueue ? "queue" : undefined
       let shouldRun = input.force || continuation !== undefined || hasSteer || hasQueue
       let resumedStep = continuation?.step ?? 1
@@ -678,7 +231,7 @@ const layer = Layer.effect(
             if (execution && (yield* SessionRecovery.hasWake(db, input.sessionID))) yield* execution.wake(input.sessionID)
             return
           }
-          if (result.type === "workflow-complete") return
+          if (result.type === "workflow-complete" || result.type === "verification-stop") return
           // Reconciliation has not consumed a provider turn or carried out the requested promotion.
           if (result.type !== "provider-turn") continue
           needsContinuation = result.needsContinuation
@@ -720,18 +273,33 @@ const layer = Layer.effect(
 
     // Stop interrupts the drain. The turn ends, so its open permission and question requests end with it.
     const run = (input: { readonly sessionID: SessionSchema.ID; readonly force: boolean }) =>
-      drain(input).pipe(
+      Frontier.drain(drain(input), !!compaction.maskedResult).pipe(
         Effect.tapCause((cause) =>
           recordFailure(input.sessionID, cause).pipe(Effect.catchCause(() => Effect.void)),
         ),
         Effect.onInterrupt(() =>
-          permissions
-            .cancelSession(input.sessionID)
-            .pipe(Effect.andThen(questions.cancelSession(input.sessionID))),
+          (compaction.cancelMaintenance?.(input.sessionID) ?? Effect.void).pipe(
+            Effect.ensuring(permissions.cancelSession(input.sessionID).pipe(Effect.andThen(questions.cancelSession(input.sessionID)))),
+          ),
         ),
       )
 
-    const auxiliary = createAuxiliary({ getSession, db, llm, models, subagentModels, compaction })
+    const auxiliary = createAuxiliary({ getSession, db, llm, models, subagentModels, compaction,
+      native: Effect.fnUntraced(function* (session: SessionSchema.Info, model: Model) {
+        if (!(yield* eligibleMaintenance(session, SessionRunnerModel.reference(model))) || (yield* store.scope(session.id))) return
+        const agent = yield* agents.select(session.agent)
+        const rules = [...(agent.info?.permissions.map((rule) => ({ ...rule })) ?? []), ...(yield* store.permissions(session.id))]
+        const recallRegistration = yield* WorkingMemoryTurn.earlyRecall({ session, agent, rules, permissions, registry: tools }, true)
+          .pipe(Effect.catch(() => Effect.succeed(undefined)))
+        if (!recallRegistration) return
+        // An explicit exclusive SessionV2.compact has no model navigator;
+        // materialize exactly the real fixed recall definition.
+        const materialized = yield* tools.materialize(rules, { advertisedNames: ["context_recall"] })
+        return yield* SummarySource.native({ session, agent, model, rules, recallRegistration,
+          materialized, browse: false, active: false },
+          { ...sourceDependencies, eligible: (fresh) => eligibleMaintenance(fresh, SessionRunnerModel.reference(model)) })
+      }),
+    })
 
     return Service.of({
       run,
@@ -773,14 +341,12 @@ export const node = makeLocationNode({
     TaskGovernance.node,
     SessionCompaction.node,
     PermissionV2.node,
+    Policy.node,
     FSUtil.node,
     AppProcess.node,
     SkillV2.node,
     QuestionV2.node,
     ToolSafety.node,
+    VerificationHost.node,
   ],
 })
-
-function messageOf(failure: unknown) {
-  return failure instanceof Error ? failure.message : String(failure)
-}

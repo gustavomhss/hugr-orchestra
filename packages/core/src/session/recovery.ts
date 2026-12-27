@@ -9,11 +9,12 @@ import { SessionSchema } from "./schema"
 import type { SessionMessage } from "./message"
 import { SessionInputTable, SessionMessageTable } from "./sql"
 import { SessionExecutionAttemptTable, SessionExecutionStateTable, SessionExecutionToolTable } from "./recovery.sql"
+import { WorkingMemoryView } from "./working-memory-view"
 import { TurnTransitionError } from "./runner/turn-transition"
 
 type Db = Pick<Database.Interface["db"], "select" | "insert" | "update" | "transaction">
 export type Handle = { readonly id: string; readonly sessionID: SessionSchema.ID; readonly terminal: boolean }
-type Turn = { readonly type: "workflow-reconciled" | "workflow-complete" } |
+type Turn = { readonly type: "workflow-reconciled" | "workflow-complete" | "verification-stop" } |
   { readonly type: "provider-turn"; readonly step: number; readonly needsContinuation: boolean }
 
 export class RequiredError extends Schema.TaggedErrorClass<RequiredError>()("SessionRecovery.RequiredError", {
@@ -126,7 +127,8 @@ export const finish = Effect.fnUntraced(function* <A extends Turn, E>(db: Db, at
     const terminalContinuation = attempt.terminal && failure instanceof TurnTransitionError
     yield* tx.update(SessionExecutionAttemptTable).set({ phase: held ? "held" : "settled", finished_at: Date.now(),
       reason: held ? "tool-outcome-unknown" : Exit.isFailure(exit) ?
-        failure instanceof TurnTransitionError ? "context-transition" : Cause.hasInterrupts(exit.cause) ? "interrupted" : "failed" : null,
+        failure instanceof TurnTransitionError ? "context-transition" : failure instanceof WorkingMemoryView.Refused ? "working-memory-context-refused" :
+        Cause.hasInterrupts(exit.cause) ? "interrupted" : "failed" : null,
     }).where(eq(SessionExecutionAttemptTable.id, attempt.id)).run()
     yield* tx.update(SessionExecutionStateTable).set({ next_step: held || attempt.terminal && !terminalContinuation ? null : next,
       next_terminal: !held && terminalContinuation })

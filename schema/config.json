@@ -1363,9 +1363,13 @@
           "$ref": "#/$defs/ConfigV2.Compaction",
           "description": "Conversation compaction behavior"
         },
+        "rivet": {
+          "$ref": "#/$defs/ConfigV2.Continuity",
+          "description": "Rivet context lifecycle: tool-output masking and background summaries"
+        },
         "continuity": {
           "$ref": "#/$defs/ConfigV2.Continuity",
-          "description": "Context continuity: tool-output masking and background summaries"
+          "description": "Legacy alias for rivet context lifecycle settings"
         },
         "skills": {
           "type": "array",

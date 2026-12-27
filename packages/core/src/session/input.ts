@@ -25,8 +25,17 @@ export interface CommitOptions {
 }
 
 export interface PromptCommitOptions extends CommitOptions {
+  /** Opt-in host authorization for exact historical/admitted retries, before
+   * they can request a new wake. Ordinary durable reconciliation is unchanged. */
+  readonly beforeReconcile?: Effect.Effect<void>
   /** Confirm in-process admission state after commit or exact reconciliation, before returning or waking execution. */
   readonly afterCommit?: (admitted: Admitted) => Effect.Effect<void>
+}
+
+/** Existing durable input reconciliation can request a fresh wake. A trusted
+ * host may reauthorize that wake without changing ordinary retry semantics. */
+export function reconcileAdmission<A, E, R>(admit: Effect.Effect<A, E, R>, options?: PromptCommitOptions) {
+  return options?.beforeReconcile ? options.beforeReconcile.pipe(Effect.andThen(admit)) : admit
 }
 
 const decodePrompt = Schema.decodeUnknownSync(Prompt)

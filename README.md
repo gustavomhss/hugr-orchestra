@@ -61,7 +61,7 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 | Agents | Maestro plus product and architecture, backend, research, code review and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
 | Workflows and Relay | Procedures you write once; each step opens only after its checks pass, and every outcome is ledgered | [Workflows and Relay](docs/guides/relay.md), [running workflows](docs/guides/workflows.md) |
 | Coordination | Project board, checks and merge queue, Guardrails | [Coordination](docs/guides/coordination.md), [merge queue](docs/guides/merge-queue.md) |
-| Context | Continuity (early summaries, masking, recall) and Lean (shorter tool output) | [Context](docs/guides/context.md) |
+| Context | Rivet (context lifecycle, recall, optional decision context) and Lean (zero-loss noise reduction) | [Context](docs/guides/context.md) |
 | Tools | Built-in tools, MCP Dock, toolkit, skills, plugins and hooks | [Tools](docs/guides/tools.md), [skills](docs/guides/skills.md), [hooks](docs/guides/hooks.md) |
 | Atlas | Project knowledge versioned in git, and what each task cost | [Atlas](docs/guides/atlas.md) |
 | Omni | Native layer that owns every child process tree | [Omni](docs/guides/omni.md) |

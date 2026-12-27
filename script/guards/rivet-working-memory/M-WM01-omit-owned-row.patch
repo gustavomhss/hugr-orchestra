@@ -1,0 +1,12 @@
+diff --git a/packages/core/src/session/working-memory-rows.ts b/packages/core/src/session/working-memory-rows.ts
+index 801c34e82cc4cf2d288445c8f4b50781a2984a35..6cce0e7dba83815522f3fc4bf76836cdf4c14384 100644
+--- a/packages/core/src/session/working-memory-rows.ts
++++ b/packages/core/src/session/working-memory-rows.ts
+@@ -106,5 +106,6 @@
+   const after = range.after === null ? sql`` : sql`and seq > ${range.after}`
+-  return yield* readMessages(db, sessionID,
++  const rows = yield* readMessages(db, sessionID,
+     sql`from session_message indexed by session_message_session_seq_idx where session_id = ${sessionID} and
+       seq <= ${range.through} ${after} order by session_message.seq`, range.limits, budget)
++  return rows.length > 2 ? rows.filter((_, index) => index !== 1) : rows
+ })

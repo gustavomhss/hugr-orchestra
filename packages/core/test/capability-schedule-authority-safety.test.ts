@@ -153,6 +153,22 @@ describe("H8 direct safety", () => {
     expect(f.state.provider).toEqual([])
   }), 30_000)
 
+  it.live("an opt-in prompt reconciliation guard refuses a new wake without altering the existing durable input", () => Effect.gen(function* () {
+    const f = yield* ScheduleAuthorityFixture.make()
+    const id = SessionMessage.ID.create()
+    const input = { id, sessionID: f.owner.sessionID, prompt: { text: "recorded origin" }, resume: false }
+    const admitted = yield* f.sessions.prompt(input)
+    const before = yield* f.rows
+    let guardCalls = 0
+    const guard = Effect.sync(() => { guardCalls++ }).pipe(Effect.andThen(Effect.die("origin authority changed")))
+    const outcome = yield* f.sessions.prompt({ ...input, resume: true }, { beforeReconcile: guard }).pipe(Effect.exit)
+    expect(outcome._tag).toBe("Failure")
+    expect(guardCalls).toBe(1)
+    expect((yield* f.rows).inputs).toEqual(before.inputs)
+    expect(f.state.provider).toEqual([])
+    expect(yield* f.sessions.prompt(input)).toEqual(admitted)
+  }), 30_000)
+
   it.live("enabled resume performs no SQL update but still checks valid and revoked authority", () => Effect.gen(function* () {
     const f = yield* ScheduleAuthorityFixture.make()
     const task = yield* f.createTask()

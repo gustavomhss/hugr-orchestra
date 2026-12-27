@@ -197,14 +197,17 @@ const seed = makeLocationNode({
         command.model = ref("anthropic", "wire-model", "high")
       }))
       const tools = yield* ToolRegistry.Service
+      const probeInput = Schema.Struct({})
       yield* tools
         .register({
           wire_probe: Tool.make({
-            get description() {
+            description: "Wire materialization probe",
+            // Tool.make reads bounded description metadata during registration; only
+            // definition materialization reads the input codec to compile JSON Schema.
+            get input() {
               state.materializations++
-              return "Wire materialization probe"
+              return probeInput
             },
-            input: Schema.Struct({}),
             output: Schema.Struct({}),
             toModelOutput: () => [],
             execute: () =>

@@ -102,7 +102,7 @@ export interface DurableLog {
  * without it one bad byte would make a whole log unreadable, which is the amplification the knowledge
  * sidecar was rewritten to end.
  */
-function parseLine(line: string, keyed: LineKeyed): Event | undefined {
+export function parseLine(line: string, keyed: LineKeyed): Event | undefined {
   const trimmed = line.trim()
   if (trimmed.length === 0) return undefined
   let parsed: unknown
@@ -144,9 +144,9 @@ export function createDurableLog(path: string, keyed: LineKeyed = isContentKeyed
         rejected += 1
         continue
       }
-      // `combine` is the content-keyed set-union (KERNEL-9): a duplicated line — which a git line-merge can
-      // legitimately produce — folds to one record, first-seen-wins.
-      snapshot = combine(snapshot, appender.append(ev))
+      // The kernel appender returns a fresh snapshot of the SAME cumulative first-seen set, not a
+      // one-event delta. Recombining it with the preceding snapshot only copies that set again.
+      snapshot = appender.append(ev)
     }
     return { log: snapshot, rejected }
   }

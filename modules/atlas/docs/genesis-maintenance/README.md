@@ -42,3 +42,17 @@ python3 -B modules/atlas/harness/gates/genesis_prepare.py \
 ```
 
 Keep the work directory private. Only the JSON files inside its `review` directory are for review. Changed runtime pins, missing inputs, unexpected tuple changes and unstable replay require reconciliation. A replacement baseline needs the verified generation, product commit, capture and archive digests to move together.
+
+## Explicit reviewed transport retirement
+
+A removed source still referenced by an installed transport requires an explicit transport review; a Git documentary tombstone alone never grants replacement or removal. The narrow [S5 Omni retirement record](transport-reviews/s5-omni-retirement.json) binds the pinned prior operator candidate, exact six retired source/input pairs, literal retirement proof and current contextual Fabric consumer sources. Other bound deletions still stop. Preserved historical records are not reconstructed current files, and no replay equivalence is asserted.
+
+For a reviewed feature branch, the existing Atlas Genesis freshness workflow can be dispatched with `prepare_review=true` and `review_previous` set to its full ancestor commit. This runs the same pinned archive preparer twice and uploads only neutral binding requests and impact report, never a publication or activation. The normal PR freshness gate and automatic dev preparation remain unchanged. A fresh exact candidate still requires the existing independent binding decisions and governed activation separately.
+
+### Superseded documentary disposition
+
+The active change-note list has one disposition per source, not an archive of prior stamps. The obsolete Windows qualification row for `.github/workflows/test.yml` at historical blob `ecec142d764e822779caeaea5283b90a866a6195` has been removed from the active list; its exact [historical workflow and rationale](https://github.com/gustavomhss/hugr-orchestra/blob/b83924684f46e0724e7a9c895341057812ceddbf/modules/atlas/docs/genesis-maintenance/updates.json) remain recorded. The historical note for `S5:platform200:a-03` and `S5:platform200:manifest` was:
+
+> The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged. Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing.
+
+This is history, not a current source disposition. The single current `test.yml` row (blob `04dc9a8a0ee343e96403029431fb33ec09039ca2`) retains all its affected keys and its existing rationale. The native preparer continues to require every active disposition to match the current Git tree. This reconciliation does not change the test workflow or any native policy.

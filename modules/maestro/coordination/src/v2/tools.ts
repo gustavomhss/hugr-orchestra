@@ -28,6 +28,7 @@ import { SkillV2 } from "@orchestra/core/skill"
 import { ApplicationTools } from "@orchestra/core/tool/application-tools"
 import { ReadToolFileSystem } from "@orchestra/core/tool/read-filesystem"
 import { MaestroArsenal } from "@orchestra/core/tool/maestro-arsenal"
+import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Tools } from "@orchestra/core/tool/tools"
 import { Tool } from "@orchestra/core/tool/tool"
@@ -98,7 +99,7 @@ const layer = Layer.effectDiscard(
       WorkflowRelayV2.publication(relay, placement, { store, seats, atlas: services.atlas })
     yield* tools
       .register({
-        ...MaestroAdmissionTools.tools({ db: database.db, events, store, gate }),
+        ...TaskGovernance.frontierTools(MaestroAdmissionTools.tools({ db: database.db, events, store, gate })),
         ...MaestroApprovalTools.tools({
           services,
           gate,
@@ -116,8 +117,8 @@ const layer = Layer.effectDiscard(
               ),
             ),
         }),
-        ...MaestroPlanningTools.tools({ services, gate, publication }),
-        ...MaestroReviewTools.tools({
+        ...TaskGovernance.frontierTools(MaestroPlanningTools.tools({ services, gate, publication })),
+        ...TaskGovernance.frontierTools(MaestroReviewTools.tools({
           services,
           database,
           global,
@@ -126,7 +127,7 @@ const layer = Layer.effectDiscard(
           sessions: yield* GovernanceBackgroundV2.Sessions,
           execution: yield* MaestroReviewTools.Execution,
           processes: yield* AppProcess.Service,
-        }),
+        })),
         ...MaestroReviewCheckTools.tools({ gate, permission, processes: yield* AppProcess.Service }),
         ...MaestroReviewEvidenceTools.tools({ gate, permission, store, database, global, fs: services.atlas.fs }),
         ...MaestroResultTools.tools({ gate }),

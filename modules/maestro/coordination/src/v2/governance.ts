@@ -95,6 +95,10 @@ export const make = Effect.gen(function* () {
   return TaskGovernance.Service.of({
     input: GovernanceInputV2.fields,
     roster,
+    frontier: (query) => Effect.gen(function* () {
+      const { MaestroFrontierFacts } = yield* Effect.tryPromise(() => import("./governance/frontier"))
+      return yield* MaestroFrontierFacts.make({ db: database.db, location })(query)
+    }).pipe(Effect.catch(() => Effect.succeed([]))),
     admit: (admission) =>
       Effect.gen(function* () {
         const decoded = decode(admission.input)

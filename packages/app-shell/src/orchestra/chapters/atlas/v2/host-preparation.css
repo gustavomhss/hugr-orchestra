@@ -29,7 +29,7 @@
 .ath-summary-actions .mx-btn { color: var(--mx-blue); font-size: var(--orchestra-font-size-sm); max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 .ath-preparation-status { justify-self: start; padding: var(--ath-small-gap) var(--ath-compact-gap); border-radius: var(--orchestra-radius-sm); background: var(--mx-soft); color: var(--mx-strong); font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans); max-inline-size: 100%; overflow-wrap: anywhere; }
 .ath-target-label { margin-block-start: var(--ath-small-gap); color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.5; overflow-wrap: anywhere; }
-.ath-target-path { display: block; min-inline-size: 0; overflow-wrap: anywhere; color: var(--mx-dim); font: 400 var(--orchestra-font-size-sm) / 1.6 var(--mx-mono); user-select: all; }
+.ath-target-path { display: block; min-inline-size: 0; overflow-wrap: break-word; color: var(--mx-dim); font: 400 var(--orchestra-font-size-sm) / 1.6 var(--mx-mono); user-select: all; }
 .ath-execution-actions { display: grid; gap: var(--ath-section-gap); min-inline-size: 0; }
 .ath-next-action { min-inline-size: 0; border-radius: var(--orchestra-radius-sm); }
 .ath-next-action:focus-visible { outline: var(--ath-focus-width) solid var(--mx-blue); outline-offset: var(--ath-small-gap); }

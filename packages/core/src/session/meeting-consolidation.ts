@@ -8,6 +8,7 @@ import { Database } from "../database/database"
 import { makeLocationNode } from "../effect/app-node"
 import { llmClient } from "../effect/app-node-platform"
 import { Identifier } from "../util/identifier"
+import { AuxiliaryContext } from "./auxiliary-context"
 import PROMPT from "./meeting-consolidation.txt"
 import { MeetingItemTable, MeetingPersonTable, MeetingProposalTable } from "./meeting-memory.sql"
 import { MeetingSegmentTable, MeetingTable } from "./meeting.sql"
@@ -160,30 +161,28 @@ const ask = (
   model: Model,
   sessionID: SessionSchema.ID,
   segments: SegmentRow[],
-) => {
+) => Effect.gen(function* () {
   const chunks: string[] = []
-  return llm
-    .stream(
-      LLM.request({
-        model,
-        http: { headers: SessionRunnerModel.sessionHeaders(model, sessionID) },
-        system: [SystemPart.make(PROMPT)],
-        messages: [
-          Message.user(segments.map((segment) => `[${segment.start_ms}] ${segment.track}: ${segment.text}`).join("\n")),
-        ],
-        generation: { maxTokens: OUTPUT_TOKENS },
-      }),
-    )
-    .pipe(
-      Stream.runForEach((event) => {
-        if (LLMEvent.is.providerError(event)) return Effect.fail("provider_error" as const)
-        if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
-        return Effect.void
-      }),
-      Effect.map((): string | undefined => chunks.join("").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim()),
-      Effect.catch(() => Effect.succeed(undefined)),
-    )
-}
+  const request = LLM.request({
+    model,
+    http: { headers: SessionRunnerModel.sessionHeaders(model, sessionID) },
+    system: [SystemPart.make(PROMPT)],
+    messages: [
+      Message.user(segments.map((segment) => `[${segment.start_ms}] ${segment.track}: ${segment.text}`).join("\n")),
+    ],
+    generation: { maxTokens: OUTPUT_TOKENS },
+  })
+  yield* AuxiliaryContext.observe("meeting", request)
+  return yield* llm.stream(request).pipe(
+    Stream.runForEach((event) => {
+      if (LLMEvent.is.providerError(event)) return Effect.fail("provider_error" as const)
+      if (LLMEvent.is.textDelta(event)) chunks.push(event.text)
+      return Effect.void
+    }),
+    Effect.map((): string | undefined => chunks.join("").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim()),
+    Effect.catch(() => Effect.succeed(undefined)),
+  )
+})
 
 // Strict: unknown fields, a missing field or a kind outside the card's kinds reject the whole answer.
 const decodeOutput = (text: string) =>

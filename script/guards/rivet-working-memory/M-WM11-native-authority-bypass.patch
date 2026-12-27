@@ -1,0 +1,22 @@
+diff --git a/modules/continuity/src/v2/working-memory/native-producer.ts b/modules/continuity/src/v2/working-memory/native-producer.ts
+index 4782a71d3b3e3fe857b11c9e04e780a2fa6dd6a2..e606d1bcc6f2ed2f38b2efcc2e3e26be8ae272e3 100644
+--- a/modules/continuity/src/v2/working-memory/native-producer.ts
++++ b/modules/continuity/src/v2/working-memory/native-producer.ts
+@@ -197,7 +197,7 @@
+     return yield* Effect.uninterruptibleMask((restore) => {
+       const run = Effect.gen(function* () {
+         let correction: ProducerCorrectionReason | undefined
+-        for (let attempt = 0; attempt < 2; attempt++) {
++        for (let attempt = 0; attempt < 3; attempt++) {
+           const selected = attempt === 0 ? undefined : yield* resolve
+           let request = attempt === 0 ? initialRequest : selected && make(selected, correction)
+           if (!request) return "stale" as const
+@@ -216,7 +216,7 @@
+           if (!candidate.ok) {
+             // Only a genuine complete producer response passed into the
+             // already-authorized reducer can name this one correction.
+-            if (attempt !== 0 || !PRODUCER_CORRECTION_REASONS.includes(candidate.reason as ProducerCorrectionReason))
++            if (attempt >= 2 || !PRODUCER_CORRECTION_REASONS.includes(candidate.reason as ProducerCorrectionReason))
+               return "failed" as const
+             correction = candidate.reason as ProducerCorrectionReason
+             continue

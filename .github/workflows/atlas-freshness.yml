@@ -7,6 +7,15 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      prepare_review:
+        description: Explicitly prepare neutral binding requests for a reviewed feature branch; never publish
+        type: boolean
+        default: false
+      review_previous:
+        description: Full ancestor commit for the explicit review-only comparison
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -36,8 +45,13 @@ jobs:
       - name: Compare against the installed generation
         id: delta
         env:
-          PREVIOUS: ${{ github.event_name == 'push' && github.event.before || '' }}
+          PREVIOUS: ${{ github.event_name == 'push' && github.event.before || (github.event_name == 'workflow_dispatch' && inputs.prepare_review && inputs.review_previous) || '' }}
+          PREPARE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.prepare_review }}
         run: |
+          if [ "$PREPARE_REVIEW" = "true" ]; then
+            [[ "$GITHUB_REF" == refs/heads/* ]] || { echo "Explicit review requires a branch"; exit 1; }
+            [[ "$PREVIOUS" =~ ^[0-9a-f]{40}$ ]] || { echo "Explicit review requires a full previous commit"; exit 1; }
+          fi
           python3 -B modules/atlas/harness/gates/genesis_delta.py --previous "$PREVIOUS" \
             --out "$RUNNER_TEMP/genesis-plan.json" --github-output "$GITHUB_OUTPUT"
       - name: Preserve affected keys even on stale changes
@@ -54,7 +68,7 @@ jobs:
   prepare:
     name: Prepare changed Genesis scopes
     needs: freshness
-    if: github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.freshness.outputs.prepare == 'yes'
+    if: needs.freshness.outputs.prepare == 'yes' && ((github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || (github.event_name == 'workflow_dispatch' && inputs.prepare_review && startsWith(github.ref, 'refs/heads/')))
     permissions:
       contents: read
       actions: read
@@ -75,8 +89,13 @@ jobs:
         run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/baseline.zip"
       - name: Prepare twice and compare every tuple without publishing
         env:
-          PREVIOUS: ${{ github.event_name == 'push' && github.event.before || '' }}
+          PREVIOUS: ${{ github.event_name == 'push' && github.event.before || (github.event_name == 'workflow_dispatch' && inputs.prepare_review && inputs.review_previous) || '' }}
+          PREPARE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.prepare_review }}
         run: |
+          if [ "$PREPARE_REVIEW" = "true" ]; then
+            [[ "$GITHUB_REF" == refs/heads/* ]] || { echo "Explicit review requires a branch"; exit 1; }
+            [[ "$PREVIOUS" =~ ^[0-9a-f]{40}$ ]] || { echo "Explicit review requires a full previous commit"; exit 1; }
+          fi
           python3 -B modules/atlas/harness/gates/genesis_prepare.py --previous "$PREVIOUS" \
             --archive "$RUNNER_TEMP/baseline.zip" --work "$RUNNER_TEMP/atlas-five"
       - name: Keep only neutral binding requests and the impact report

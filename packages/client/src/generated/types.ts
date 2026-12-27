@@ -1381,6 +1381,744 @@ export type SessionsContextOutput = {
         readonly reason: "auto" | "manual"
         readonly summary: string
         readonly recent: string
+        readonly workingMemory?: {
+          readonly artifact: {
+            readonly version: 1
+            readonly sessionID: string
+            readonly inputID: string
+            readonly ownerKind: "human" | "delegator"
+            readonly owner:
+              | {
+                  readonly alias?: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "tool"
+                  readonly status: "completed"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "other"
+                  readonly status: "closed"
+                  readonly hash: string
+                }
+            readonly boundary: { readonly messageID: string; readonly seq: number }
+            readonly coverage: {
+              readonly algorithm: "sha256-chain-v1"
+              readonly count: number
+              readonly digest: string
+              readonly aliasHighWater: { readonly u: number; readonly a: number; readonly t: number }
+            }
+            readonly next: number
+            readonly items: ReadonlyArray<{
+              readonly id: string
+              readonly section: "objective" | "rules" | "decisions" | "findings" | "failures" | "values" | "plan"
+              readonly fields: { readonly [x: string]: string | ReadonlyArray<string> }
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly exact: {
+                readonly quote?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+                readonly error?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+                readonly value?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+              }
+            }>
+            readonly now: {
+              readonly doing: string
+              readonly next: string
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+            }
+            readonly protectedIDs: ReadonlyArray<string>
+            readonly inventory: ReadonlyArray<
+              | { readonly kind: "artifact"; readonly path: string; readonly src: string }
+              | {
+                  readonly kind: "delegation"
+                  readonly taskID: string
+                  readonly member: string
+                  readonly status: "queued" | "running" | "waiting" | "unknown"
+                  readonly src: string
+                }
+            >
+            readonly retired: ReadonlyArray<{
+              readonly id: string
+              readonly guarded: boolean
+              readonly afterSeq: number
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly quote?: {
+                readonly source:
+                  | {
+                      readonly alias?: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "tool"
+                      readonly status: "completed"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "other"
+                      readonly status: "closed"
+                      readonly hash: string
+                    }
+                readonly field:
+                  | "text"
+                  | "output"
+                  | "error"
+                  | "filePath"
+                  | "path"
+                  | "command"
+                  | "pattern"
+                  | "url"
+                  | "query"
+                  | "include"
+                  | "description"
+                readonly start: number
+                readonly end: number
+              }
+            }>
+            readonly proofRefs: ReadonlyArray<
+              | {
+                  readonly alias?: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "tool"
+                  readonly status: "completed"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "other"
+                  readonly status: "closed"
+                  readonly hash: string
+                }
+            >
+            readonly seal: string
+          }
+          readonly scope: {
+            readonly agentID: string
+            readonly projectID: string
+            readonly location: { readonly directory: string; readonly workspaceID?: string }
+          }
+        }
         readonly id: string
         readonly metadata?: { readonly [x: string]: JsonValue }
         readonly time: { readonly created: number }
@@ -1912,6 +2650,744 @@ export type SessionsHistoryOutput = {
           readonly reason: "auto" | "manual"
           readonly text: string
           readonly recent: string
+          readonly workingMemory?: {
+            readonly artifact: {
+              readonly version: 1
+              readonly sessionID: string
+              readonly inputID: string
+              readonly ownerKind: "human" | "delegator"
+              readonly owner:
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              readonly boundary: { readonly messageID: string; readonly seq: number }
+              readonly coverage: {
+                readonly algorithm: "sha256-chain-v1"
+                readonly count: number
+                readonly digest: string
+                readonly aliasHighWater: { readonly u: number; readonly a: number; readonly t: number }
+              }
+              readonly next: number
+              readonly items: ReadonlyArray<{
+                readonly id: string
+                readonly section: "objective" | "rules" | "decisions" | "findings" | "failures" | "values" | "plan"
+                readonly fields: { readonly [x: string]: string | ReadonlyArray<string> }
+                readonly src: ReadonlyArray<
+                  | {
+                      readonly alias?: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "tool"
+                      readonly status: "completed"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "other"
+                      readonly status: "closed"
+                      readonly hash: string
+                    }
+                >
+                readonly exact: {
+                  readonly quote?: {
+                    readonly source:
+                      | {
+                          readonly alias?: string
+                          readonly reservedAlias?: never
+                          readonly reservedAnswerAlias?: never
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID?: string
+                          readonly seq: number
+                          readonly kind:
+                            | "human"
+                            | "answer"
+                            | "delegator"
+                            | "assistant"
+                            | "tool"
+                            | "system"
+                            | "synthetic"
+                            | "other"
+                          readonly status: "closed" | "completed" | "error"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias?: never
+                          readonly reservedAlias: string
+                          readonly reservedAnswerAlias?: never
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID?: string
+                          readonly seq: number
+                          readonly kind:
+                            | "human"
+                            | "answer"
+                            | "delegator"
+                            | "assistant"
+                            | "tool"
+                            | "system"
+                            | "synthetic"
+                            | "other"
+                          readonly status: "closed" | "completed" | "error"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias: string
+                          readonly reservedAlias?: never
+                          readonly reservedAnswerAlias: string
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID: string
+                          readonly seq: number
+                          readonly kind: "tool"
+                          readonly status: "completed"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias?: never
+                          readonly reservedAlias: string
+                          readonly reservedAnswerAlias: string
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID: string
+                          readonly seq: number
+                          readonly kind: "other"
+                          readonly status: "closed"
+                          readonly hash: string
+                        }
+                    readonly field:
+                      | "text"
+                      | "output"
+                      | "error"
+                      | "filePath"
+                      | "path"
+                      | "command"
+                      | "pattern"
+                      | "url"
+                      | "query"
+                      | "include"
+                      | "description"
+                    readonly start: number
+                    readonly end: number
+                  }
+                  readonly error?: {
+                    readonly source:
+                      | {
+                          readonly alias?: string
+                          readonly reservedAlias?: never
+                          readonly reservedAnswerAlias?: never
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID?: string
+                          readonly seq: number
+                          readonly kind:
+                            | "human"
+                            | "answer"
+                            | "delegator"
+                            | "assistant"
+                            | "tool"
+                            | "system"
+                            | "synthetic"
+                            | "other"
+                          readonly status: "closed" | "completed" | "error"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias?: never
+                          readonly reservedAlias: string
+                          readonly reservedAnswerAlias?: never
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID?: string
+                          readonly seq: number
+                          readonly kind:
+                            | "human"
+                            | "answer"
+                            | "delegator"
+                            | "assistant"
+                            | "tool"
+                            | "system"
+                            | "synthetic"
+                            | "other"
+                          readonly status: "closed" | "completed" | "error"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias: string
+                          readonly reservedAlias?: never
+                          readonly reservedAnswerAlias: string
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID: string
+                          readonly seq: number
+                          readonly kind: "tool"
+                          readonly status: "completed"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias?: never
+                          readonly reservedAlias: string
+                          readonly reservedAnswerAlias: string
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID: string
+                          readonly seq: number
+                          readonly kind: "other"
+                          readonly status: "closed"
+                          readonly hash: string
+                        }
+                    readonly field:
+                      | "text"
+                      | "output"
+                      | "error"
+                      | "filePath"
+                      | "path"
+                      | "command"
+                      | "pattern"
+                      | "url"
+                      | "query"
+                      | "include"
+                      | "description"
+                    readonly start: number
+                    readonly end: number
+                  }
+                  readonly value?: {
+                    readonly source:
+                      | {
+                          readonly alias?: string
+                          readonly reservedAlias?: never
+                          readonly reservedAnswerAlias?: never
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID?: string
+                          readonly seq: number
+                          readonly kind:
+                            | "human"
+                            | "answer"
+                            | "delegator"
+                            | "assistant"
+                            | "tool"
+                            | "system"
+                            | "synthetic"
+                            | "other"
+                          readonly status: "closed" | "completed" | "error"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias?: never
+                          readonly reservedAlias: string
+                          readonly reservedAnswerAlias?: never
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID?: string
+                          readonly seq: number
+                          readonly kind:
+                            | "human"
+                            | "answer"
+                            | "delegator"
+                            | "assistant"
+                            | "tool"
+                            | "system"
+                            | "synthetic"
+                            | "other"
+                          readonly status: "closed" | "completed" | "error"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias: string
+                          readonly reservedAlias?: never
+                          readonly reservedAnswerAlias: string
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID: string
+                          readonly seq: number
+                          readonly kind: "tool"
+                          readonly status: "completed"
+                          readonly hash: string
+                        }
+                      | {
+                          readonly alias?: never
+                          readonly reservedAlias: string
+                          readonly reservedAnswerAlias: string
+                          readonly custodyDigest: string
+                          readonly sessionID: string
+                          readonly messageID: string
+                          readonly partID: string
+                          readonly seq: number
+                          readonly kind: "other"
+                          readonly status: "closed"
+                          readonly hash: string
+                        }
+                    readonly field:
+                      | "text"
+                      | "output"
+                      | "error"
+                      | "filePath"
+                      | "path"
+                      | "command"
+                      | "pattern"
+                      | "url"
+                      | "query"
+                      | "include"
+                      | "description"
+                    readonly start: number
+                    readonly end: number
+                  }
+                }
+              }>
+              readonly now: {
+                readonly doing: string
+                readonly next: string
+                readonly src: ReadonlyArray<
+                  | {
+                      readonly alias?: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "tool"
+                      readonly status: "completed"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "other"
+                      readonly status: "closed"
+                      readonly hash: string
+                    }
+                >
+              }
+              readonly protectedIDs: ReadonlyArray<string>
+              readonly inventory: ReadonlyArray<
+                | { readonly kind: "artifact"; readonly path: string; readonly src: string }
+                | {
+                    readonly kind: "delegation"
+                    readonly taskID: string
+                    readonly member: string
+                    readonly status: "queued" | "running" | "waiting" | "unknown"
+                    readonly src: string
+                  }
+              >
+              readonly retired: ReadonlyArray<{
+                readonly id: string
+                readonly guarded: boolean
+                readonly afterSeq: number
+                readonly src: ReadonlyArray<
+                  | {
+                      readonly alias?: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "tool"
+                      readonly status: "completed"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "other"
+                      readonly status: "closed"
+                      readonly hash: string
+                    }
+                >
+                readonly quote?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+              }>
+              readonly proofRefs: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly seal: string
+            }
+            readonly scope: {
+              readonly agentID: string
+              readonly projectID: string
+              readonly location: { readonly directory: string; readonly workspaceID?: string }
+            }
+          }
         }
       }
     | {
@@ -2161,6 +3637,744 @@ export type SessionsMessageOutput = {
         readonly reason: "auto" | "manual"
         readonly summary: string
         readonly recent: string
+        readonly workingMemory?: {
+          readonly artifact: {
+            readonly version: 1
+            readonly sessionID: string
+            readonly inputID: string
+            readonly ownerKind: "human" | "delegator"
+            readonly owner:
+              | {
+                  readonly alias?: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "tool"
+                  readonly status: "completed"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "other"
+                  readonly status: "closed"
+                  readonly hash: string
+                }
+            readonly boundary: { readonly messageID: string; readonly seq: number }
+            readonly coverage: {
+              readonly algorithm: "sha256-chain-v1"
+              readonly count: number
+              readonly digest: string
+              readonly aliasHighWater: { readonly u: number; readonly a: number; readonly t: number }
+            }
+            readonly next: number
+            readonly items: ReadonlyArray<{
+              readonly id: string
+              readonly section: "objective" | "rules" | "decisions" | "findings" | "failures" | "values" | "plan"
+              readonly fields: { readonly [x: string]: string | ReadonlyArray<string> }
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly exact: {
+                readonly quote?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+                readonly error?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+                readonly value?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+              }
+            }>
+            readonly now: {
+              readonly doing: string
+              readonly next: string
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+            }
+            readonly protectedIDs: ReadonlyArray<string>
+            readonly inventory: ReadonlyArray<
+              | { readonly kind: "artifact"; readonly path: string; readonly src: string }
+              | {
+                  readonly kind: "delegation"
+                  readonly taskID: string
+                  readonly member: string
+                  readonly status: "queued" | "running" | "waiting" | "unknown"
+                  readonly src: string
+                }
+            >
+            readonly retired: ReadonlyArray<{
+              readonly id: string
+              readonly guarded: boolean
+              readonly afterSeq: number
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly quote?: {
+                readonly source:
+                  | {
+                      readonly alias?: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "tool"
+                      readonly status: "completed"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "other"
+                      readonly status: "closed"
+                      readonly hash: string
+                    }
+                readonly field:
+                  | "text"
+                  | "output"
+                  | "error"
+                  | "filePath"
+                  | "path"
+                  | "command"
+                  | "pattern"
+                  | "url"
+                  | "query"
+                  | "include"
+                  | "description"
+                readonly start: number
+                readonly end: number
+              }
+            }>
+            readonly proofRefs: ReadonlyArray<
+              | {
+                  readonly alias?: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "tool"
+                  readonly status: "completed"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "other"
+                  readonly status: "closed"
+                  readonly hash: string
+                }
+            >
+            readonly seal: string
+          }
+          readonly scope: {
+            readonly agentID: string
+            readonly projectID: string
+            readonly location: { readonly directory: string; readonly workspaceID?: string }
+          }
+        }
         readonly id: string
         readonly metadata?: { readonly [x: string]: JsonValue }
         readonly time: { readonly created: number }
@@ -2387,6 +4601,744 @@ export type MessagesListOutput = {
         readonly reason: "auto" | "manual"
         readonly summary: string
         readonly recent: string
+        readonly workingMemory?: {
+          readonly artifact: {
+            readonly version: 1
+            readonly sessionID: string
+            readonly inputID: string
+            readonly ownerKind: "human" | "delegator"
+            readonly owner:
+              | {
+                  readonly alias?: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "tool"
+                  readonly status: "completed"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "other"
+                  readonly status: "closed"
+                  readonly hash: string
+                }
+            readonly boundary: { readonly messageID: string; readonly seq: number }
+            readonly coverage: {
+              readonly algorithm: "sha256-chain-v1"
+              readonly count: number
+              readonly digest: string
+              readonly aliasHighWater: { readonly u: number; readonly a: number; readonly t: number }
+            }
+            readonly next: number
+            readonly items: ReadonlyArray<{
+              readonly id: string
+              readonly section: "objective" | "rules" | "decisions" | "findings" | "failures" | "values" | "plan"
+              readonly fields: { readonly [x: string]: string | ReadonlyArray<string> }
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly exact: {
+                readonly quote?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+                readonly error?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+                readonly value?: {
+                  readonly source:
+                    | {
+                        readonly alias?: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias?: never
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID?: string
+                        readonly seq: number
+                        readonly kind:
+                          | "human"
+                          | "answer"
+                          | "delegator"
+                          | "assistant"
+                          | "tool"
+                          | "system"
+                          | "synthetic"
+                          | "other"
+                        readonly status: "closed" | "completed" | "error"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias: string
+                        readonly reservedAlias?: never
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "tool"
+                        readonly status: "completed"
+                        readonly hash: string
+                      }
+                    | {
+                        readonly alias?: never
+                        readonly reservedAlias: string
+                        readonly reservedAnswerAlias: string
+                        readonly custodyDigest: string
+                        readonly sessionID: string
+                        readonly messageID: string
+                        readonly partID: string
+                        readonly seq: number
+                        readonly kind: "other"
+                        readonly status: "closed"
+                        readonly hash: string
+                      }
+                  readonly field:
+                    | "text"
+                    | "output"
+                    | "error"
+                    | "filePath"
+                    | "path"
+                    | "command"
+                    | "pattern"
+                    | "url"
+                    | "query"
+                    | "include"
+                    | "description"
+                  readonly start: number
+                  readonly end: number
+                }
+              }
+            }>
+            readonly now: {
+              readonly doing: string
+              readonly next: string
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+            }
+            readonly protectedIDs: ReadonlyArray<string>
+            readonly inventory: ReadonlyArray<
+              | { readonly kind: "artifact"; readonly path: string; readonly src: string }
+              | {
+                  readonly kind: "delegation"
+                  readonly taskID: string
+                  readonly member: string
+                  readonly status: "queued" | "running" | "waiting" | "unknown"
+                  readonly src: string
+                }
+            >
+            readonly retired: ReadonlyArray<{
+              readonly id: string
+              readonly guarded: boolean
+              readonly afterSeq: number
+              readonly src: ReadonlyArray<
+                | {
+                    readonly alias?: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias?: never
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID?: string
+                    readonly seq: number
+                    readonly kind:
+                      | "human"
+                      | "answer"
+                      | "delegator"
+                      | "assistant"
+                      | "tool"
+                      | "system"
+                      | "synthetic"
+                      | "other"
+                    readonly status: "closed" | "completed" | "error"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias: string
+                    readonly reservedAlias?: never
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "tool"
+                    readonly status: "completed"
+                    readonly hash: string
+                  }
+                | {
+                    readonly alias?: never
+                    readonly reservedAlias: string
+                    readonly reservedAnswerAlias: string
+                    readonly custodyDigest: string
+                    readonly sessionID: string
+                    readonly messageID: string
+                    readonly partID: string
+                    readonly seq: number
+                    readonly kind: "other"
+                    readonly status: "closed"
+                    readonly hash: string
+                  }
+              >
+              readonly quote?: {
+                readonly source:
+                  | {
+                      readonly alias?: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias?: never
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID?: string
+                      readonly seq: number
+                      readonly kind:
+                        | "human"
+                        | "answer"
+                        | "delegator"
+                        | "assistant"
+                        | "tool"
+                        | "system"
+                        | "synthetic"
+                        | "other"
+                      readonly status: "closed" | "completed" | "error"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias: string
+                      readonly reservedAlias?: never
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "tool"
+                      readonly status: "completed"
+                      readonly hash: string
+                    }
+                  | {
+                      readonly alias?: never
+                      readonly reservedAlias: string
+                      readonly reservedAnswerAlias: string
+                      readonly custodyDigest: string
+                      readonly sessionID: string
+                      readonly messageID: string
+                      readonly partID: string
+                      readonly seq: number
+                      readonly kind: "other"
+                      readonly status: "closed"
+                      readonly hash: string
+                    }
+                readonly field:
+                  | "text"
+                  | "output"
+                  | "error"
+                  | "filePath"
+                  | "path"
+                  | "command"
+                  | "pattern"
+                  | "url"
+                  | "query"
+                  | "include"
+                  | "description"
+                readonly start: number
+                readonly end: number
+              }
+            }>
+            readonly proofRefs: ReadonlyArray<
+              | {
+                  readonly alias?: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias?: never
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID?: string
+                  readonly seq: number
+                  readonly kind:
+                    | "human"
+                    | "answer"
+                    | "delegator"
+                    | "assistant"
+                    | "tool"
+                    | "system"
+                    | "synthetic"
+                    | "other"
+                  readonly status: "closed" | "completed" | "error"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias: string
+                  readonly reservedAlias?: never
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "tool"
+                  readonly status: "completed"
+                  readonly hash: string
+                }
+              | {
+                  readonly alias?: never
+                  readonly reservedAlias: string
+                  readonly reservedAnswerAlias: string
+                  readonly custodyDigest: string
+                  readonly sessionID: string
+                  readonly messageID: string
+                  readonly partID: string
+                  readonly seq: number
+                  readonly kind: "other"
+                  readonly status: "closed"
+                  readonly hash: string
+                }
+            >
+            readonly seal: string
+          }
+          readonly scope: {
+            readonly agentID: string
+            readonly projectID: string
+            readonly location: { readonly directory: string; readonly workspaceID?: string }
+          }
+        }
         readonly id: string
         readonly metadata?: { readonly [x: string]: JsonValue }
         readonly time: { readonly created: number }

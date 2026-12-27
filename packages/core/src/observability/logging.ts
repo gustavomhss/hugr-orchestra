@@ -1,7 +1,8 @@
-import { Formatter, Logger, type LogLevel } from "effect"
+import { Effect, Formatter, Logger, References, type LogLevel } from "effect"
 import { chmodSync, closeSync, openSync, renameSync, statSync } from "fs"
 import path from "path"
 import { Global } from "../global"
+import type { ExportSkipReason } from "../rivet-atlas"
 import { runID } from "./shared"
 
 function formatter(id: string = runID) {
@@ -76,8 +77,31 @@ export function minimumLogLevel() {
   return value && value in levels ? levels[value as keyof typeof levels] : levels.INFO
 }
 
-export function loggers() {
-  return process.env.ORCHESTRA_PRINT_LOGS === "1" ? [fileLogger(), stderrLogger] : [fileLogger()]
+// Membership is attached to the actual configured sink instance, never to
+// its name, formatting, or the ambient collection of application loggers.
+const localSinks = new WeakSet<object>()
+function registered<L extends object>(sink: L): L {
+  localSinks.add(sink)
+  return sink
 }
+
+export function loggers(file?: string) {
+  const localFile = fileLogger(file).pipe(Effect.map(registered))
+  return process.env.ORCHESTRA_PRINT_LOGS === "1" ? [localFile, registered(stderrLogger)] : [localFile]
+}
+
+/** The explicit Rivet export diagnostic must never enter an OTLP/custom
+ * sink or inherit another operation's annotations/spans. No configured
+ * local sink means no event; never fall back to a default logger. */
+export const localWarning = Effect.fnUntraced(function* (reason: ExportSkipReason | "unspecified") {
+  const active = yield* Logger.CurrentLoggers
+  const local = new Set([...active].filter((sink) => localSinks.has(sink)))
+  if (!local.size) return
+  yield* Effect.logWarning("rivet: explicit context export skipped", { reason }).pipe(
+    Effect.provideService(Logger.CurrentLoggers, local),
+    Effect.provideService(References.CurrentLogAnnotations, {}),
+    Effect.provideService(References.CurrentLogSpans, []),
+  )
+})
 
 export * as Logging from "./logging"

@@ -14,6 +14,7 @@ import { SessionStore } from "../session/store"
 import { ToolOutputStore } from "../tool-output-store"
 import { AbsolutePath } from "../schema"
 import { FileReads } from "./file-reads"
+import { FrontierRead } from "./frontier-read"
 import { ToolPermissionFailure } from "./permission-failure"
 import { ReadEvidence } from "./read-evidence"
 import { ReadBaselines } from "./read-baselines"
@@ -87,7 +88,7 @@ const layer = Layer.effectDiscard(
     const formats = yield* ReadFormats.Service
 
     yield* tools.register({
-      [name]: Tool.make({
+      [name]: FrontierRead.nativeRead(Tool.make({
         description: [
           "Read files, selections, or one directory.",
           "",
@@ -144,11 +145,7 @@ const layer = Layer.effectDiscard(
               const resolved = yield* mutation.resolve({ path: requested, kind: "directory" }).pipe(
                 Effect.catchTag("LocationMutation.PathError", () => Effect.fail(changed)),
               )
-              if (resolved.canonical !== approved.canonical || resolved.resource !== approved.resource ||
-                resolved.externalDirectory?.directory !== approved.externalDirectory?.directory ||
-                (!approved.identity ? resolved.identity !== approved.identity
-                  : !resolved.identity || !LocationMutation.sameIdentity(approved.identity, resolved.identity)))
-                return yield* changed
+              if (!LocationMutation.sameTarget(approved, resolved)) return yield* changed
             })
             if (target.externalDirectory) {
               // A retained rendering keeps the external permission boundary of the acquired source.
@@ -452,7 +449,7 @@ const layer = Layer.effectDiscard(
             }
             if (acquisition) {
               const projected = project(presentation)
-              yield* ReadEvidence.stage(owner, {
+              const candidate = {
                 acquisition: { ...acquisition, ...(comparable ? { baseline: comparable } : {}) },
                 projectedText: projected.text,
                 bodyStart: projected.bodyStart,
@@ -460,7 +457,11 @@ const layer = Layer.effectDiscard(
                 maximum,
                 nextOperation,
                 next,
-              })
+              }
+              yield* ReadEvidence.stage(owner, candidate)
+              if (!operation && input.path !== undefined && input.ref === undefined && input.select === undefined &&
+                input.offset === undefined && input.limit === undefined)
+                yield* FrontierRead.stage(candidate, target, location.directory, input.path)
             }
             return presentation
           }).pipe(
@@ -496,7 +497,7 @@ const layer = Layer.effectDiscard(
                 : "Unable to read " + input.path })
             }),
           ),
-      }),
+      })),
     }).pipe(Effect.orDie)
   }),
 )

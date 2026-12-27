@@ -96,6 +96,15 @@ export function plannedBins(timings: Timings, directory: string, platform: Platf
     UNTIMED_FLOOR,
     timings.reserves?.[`${directory}:${platform}`],
   )
+  // The measured Boundary build producer has its own Windows bin. New
+  // unmeasured files must not migrate ordinary work onto that clock.
+  if (directory === "modules/atlas/boundary" && platform === "windows") {
+    const producer = weights.find((entry) => entry.name === "test/build.test.ts")
+    const remaining = weights.filter((entry) => entry.name !== "test/build.test.ts")
+    if (!producer || remaining.length !== weights.length - 1 || !remaining.length)
+      throw new Error("Windows Boundary requires one build producer and a nonempty complement")
+    return [{ seconds: producer.weight, names: [producer.name] }, ...balance(remaining, 1)]
+  }
   const count = packageShards(timings, directory, platform)
   if (directory !== "modules/maestro/coordination") return balance(weights, count)
   // Windows is handled above. Seed each Linux bin with a test that declares a real Omni spawn.

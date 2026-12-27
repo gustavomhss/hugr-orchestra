@@ -82,8 +82,11 @@ export class Info extends Schema.Class<Info>("Config.Info")({
   compaction: ConfigCompaction.Info.pipe(Schema.optional).annotate({
     description: "Conversation compaction behavior",
   }),
+  rivet: ConfigContinuity.Info.pipe(Schema.optional).annotate({
+    description: "Rivet context lifecycle: tool-output masking and background summaries",
+  }),
   continuity: ConfigContinuity.Info.pipe(Schema.optional).annotate({
-    description: "Context continuity: tool-output masking and background summaries",
+    description: "Legacy alias for rivet context lifecycle settings",
   }),
   skills: Schema.String.pipe(Schema.Array, Schema.optional).annotate({
     description: "Additional paths or URLs to discover skills from",

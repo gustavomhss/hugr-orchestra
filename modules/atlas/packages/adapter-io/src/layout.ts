@@ -41,10 +41,14 @@ export const memoryDecisionsDir = (repoPath: string): string => join(atlasDir(re
 
 export const membersDir = (repoPath: string): string => join(atlasDir(repoPath), "members")
 
+/** Direct native task checkpoint shard; never a global Memory lookup. */
+export const memberTaskMemoryPath = (repoPath: string, owner: string, taskId: string): string =>
+  join(membersDir(repoPath), segment(owner), "memory", "task", `${segment(taskId)}.jsonl`)
+
 /** The file one memory record is appended to: its owner's seat, then its kind, then its subject. */
 export function memberMemoryPath(repoPath: string, record: MemoryRecord): string {
   const dir = join(membersDir(repoPath), segment(record.owner), "memory")
-  if (record.kind === "task") return join(dir, "task", `${segment((record.entry as { taskId: string }).taskId)}.jsonl`)
+  if (record.kind === "task") return memberTaskMemoryPath(repoPath, record.owner, (record.entry as { taskId: string }).taskId)
   if (record.kind === "pr") return join(dir, "pr", `${segment((record.entry as { prId: string }).prId)}.jsonl`)
   return join(dir, `${segment(record.kind)}.jsonl`)
 }

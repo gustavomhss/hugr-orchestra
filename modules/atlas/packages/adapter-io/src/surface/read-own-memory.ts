@@ -64,11 +64,17 @@ export function readMemoryState(repoPath: string) {
     const record = memoryRecord(event.payload)
     return record === undefined ? [] : [{ ...display(record), eventId: String(event.id), seq: event.seq }]
   })
+  const memory: Record<string, AtlasMemoryRecord[]> = {}
+  for (const record of records) {
+    // The groups and their arrays are private to this read. Keep ordinary object key ordering,
+    // property descriptors and the old inherited-key refusal; never push into an inherited array.
+    if (Object.hasOwn(memory, record.member)) memory[record.member]!.push(record)
+    else Object.defineProperty(memory, record.member, {
+      value: [...(memory[record.member] ?? []), record], enumerable: true, writable: true, configurable: true,
+    })
+  }
   return {
-    memory: records.reduce<Record<string, AtlasMemoryRecord[]>>(
-      (groups, record) => ({ ...groups, [record.member]: [...(groups[record.member] ?? []), record] }),
-      {},
-    ),
+    memory,
     digest: readDigest({ events, rejected: read.rejected, unreadable: read.unreadable === true }),
     eventIds: events.map((event) => String(event.id)),
     rejected: read.rejected,

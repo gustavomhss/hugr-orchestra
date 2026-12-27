@@ -4,6 +4,7 @@ import { createStore } from "solid-js/store"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
+import { PathText } from "../kit/text"
 import { FactList, NodeKind, OwnerRead, SourceLink, SourceList } from "./read-context"
 import { AtlasIdentityValue } from "./exploration-identity"
 import type { ExplorerReaderState } from "./exploration"
@@ -153,7 +154,9 @@ export function ExplorerObjectInspector(props: {
           <h2 id={titleId} tabindex="-1" ref={props.registerHeading}>
             {node().title}
           </h2>
-          <code class="atv-inspector-path">{node().path || node().id}</code>
+          <code class="atv-inspector-path">
+            <PathText text={node().path || node().id} />
+          </code>
           <details class="atv-identity" data-object-identity>
             <summary>{language.t("orchestra.atlas.v2.reader.identity")}</summary>
             <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={node().path || node().id} />

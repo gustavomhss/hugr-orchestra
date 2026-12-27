@@ -18,7 +18,7 @@ Máscaras alteram cópias do pedido, não o histórico. Exigem `context_recall` 
 
 Cada candidato é arquivado antes da máscara; depois persistem-se máscaras. O stub aponta ao primeiro chunk; anexos viram nomes, sem binários. Seleção/formato em `modules/continuity/src/v2/masking.ts`, `strategy.ts`, `archive.ts` afeta economia e recuperação. Índice, Markdown por hash e `memory.json` ficam em `<data>/continuity/<sha256(sessionID)>`. Hash/tamanho são conferidos; flush/rename/mutex não provam atomicidade da Session. Falha na carga deixa máscaras vazias e `loaded` definido, sem retentativa. [CR-C; HB-S]
 
-Recall exige permissão; busca/lista são locais/lexicais, referência pode alcançar outra sessão do mesmo seat no repositório selecionado. `missing` não equivale a ausência de match. Na exportação, eventos precedem blobs; `commit` não executa commit Git. Scrubbing, retenção e visibilidade/exportação têm limites em `archive.ts`/`tools.ts`. [CR-C; CR-M]
+Recall exige permissão; busca/lista são locais/lexicais e referência ordinária é restrita à sessão atual, sem fallback por hash para outra sessão do mesmo seat. `missing` não equivale a ausência de match. O handoff Rivet–Atlas é opt-in do host para projeto/repositório/tarefa/tentativa/seat/sessão exatos. O registro da fila usa apenas a tentativa nativa selecionada e settleada, visibilidade privada conhecida e autorização atual; não exporta corpo nem metadado para público/desconhecido. Verifica arquivo existente, origem, hashes, bytes, limites e resultado nativo persistido; blob verificado precede o log visível. Erro incerto após escrita impede publicar o bundle. Resume histórico exige checkpoint/attempt landed explícito e lê somente a sessão selecionada, com permissão atual. Não há consulta Atlas no turno normal, engine/store novo ou promessa de apagar bytes já entregues/committed. [CR-C; CR-M; docs/specs/rivet/atlas-handoff.md]
 
 ## RAG cruza leitura e persistência por requisição
 
@@ -65,3 +65,17 @@ P ask combina ranks lexical/vetorial, mantém hits com texto literal e K; sense 
 ## Localizadores
 
 CR=`S4:L1:continuity-rag`: CR-C “Continuity: recoverable request reduction around the Session core”; CR-R “RAG Studio: admitted-document diagnostics, optional named embeddings”; CR-M “Maintenance impact and evidence limits”. HB=`S4:L1:host-boundaries`: HB-S seção 1; HB-R seção 2. RV/CP=`modules/rag-studio/src/{revision,compare}.ts`: histórico `1cde2ff7a71bcf7aecb5d030917b577165135d38`; P `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Demais paths via L1.
+
+## Delta incremental: visibilidade não é recuperação
+
+O modo opcional default-off de Frontier reutiliza o Continuity habilitado, após o transform existente e a projeção final de ContextHistory. A observação consulta apenas membership de máscaras já carregadas; um resultado atual idêntico/qualificado tem precedência sobre membership, e um resultado não exato com máscara conhecida não prova recuperação/arquivo íntegro/uso pelo modelo. Nenhum recall ou compaction é disparado pela observação. As provas de emissão, identidade, acesso e digest do read nativo vêm da fronteira própria Core, não do alias ou stub. Fatos de controle registrados são um pequeno part opcional, sem grant e sem novo armazenamento. Economia, atenção do modelo ou billing não inferidos.
+
+Smoke comportamental: Runner e estratégia/ferramentas Continuity reais, read local nativo, pressão real de contexto, páginas por referências realmente observadas, bytes/extent/hash do material sintético com scrub esperado, permissão revogada e interrupção/reabertura explícita sem replay. Não se substitui a implementação por fixtures de máscara no smoke; provedor scriptado e transporte inerte, métricas somente do ensaio. Recibo CI separado.
+
+## Rivet identity consolidation
+
+Rivet names the existing context lifecycle and optional previous Frontier stage; an old mask membership is not a guarantee of an observed mask in a request without permitted recall. Tool IDs, archive and policy remain stable. Naming/aliases do not install a new retrieval engine or change native activation.
+
+## Rivet–Atlas: handoff privado delimitado
+
+O export recebe somente conjunto inteiro válido do arquivo local; os recibos de objetos Git com tamanho e OIDs SHA-1/SHA-256 são conferidos contra stage e commit. A leitura selecionada do log/chunks em origin resume confere o commit Board efetivo, não apenas o hash fornecido em texto. O caminho novo é POSIX estrito; arquivo incompleto/host revogado abstém ou descarta scratch. [docs/specs/rivet/atlas-handoff.md]

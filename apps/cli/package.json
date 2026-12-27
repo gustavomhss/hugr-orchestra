@@ -39,7 +39,10 @@
     "@orchestra/engine-glm": "workspace:*"
   },
   "devDependencies": {
+    "@orchestra/atlas-boundary": "workspace:*",
+    "@orchestra/llm": "workspace:*",
     "@orchestra/omni-campaign": "workspace:*",
+    "@orchestra/protocol": "workspace:*",
     "@orchestra/script": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",

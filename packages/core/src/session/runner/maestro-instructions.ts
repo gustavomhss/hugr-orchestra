@@ -1,3 +1,4 @@
+import type { ContextBudget } from "../context-budget"
 import { Effect } from "effect"
 import { AgentV2 } from "../../agent"
 import { AgentPrompt } from "../../agent/prompt"
@@ -10,6 +11,9 @@ import type { SessionMessage } from "../message"
 import { GOVERNED_PLAYBOOK } from "./execution-host"
 
 type Turn = {
+  readonly budget?: ContextBudget.Plan
+  // Available only from the runner's current, authentic navigator. This is guidance input, never a tool grant.
+  readonly instructionNames?: readonly string[]
   readonly agent: AgentV2.Selection
   readonly system: SystemContext.Generation
   readonly tools: readonly { readonly name: string }[]
@@ -35,25 +39,51 @@ export function supportsDiscovery(agent: AgentV2.Selection) {
   return !!agent.info?.native && !!prompt && agent.instructions?.original === prompt
 }
 
-function available(tools: ReadonlySet<string>, system: SystemContext.Generation, brief: boolean) {
+// A tool with the same name is not a navigator: the runner issues a phase only for its live, authorized cursor.
+function liveNavigator(turn: Turn) {
+  return !!turn.phase && !turn.workflow && !turn.prStage &&
+    !turn.hosted && !turn.terminal && !turn.recovery && turn.tools.some((tool) => tool.name === "discover_tools")
+}
+
+function navigable(turn: Turn) {
+  return liveNavigator(turn) && turn.phase !== "expanded"
+}
+
+// If skill is deferred, absence from the short schema list does not mean it was denied.
+const deferredSkill = "The skill tool is admitted but not offered on this turn. Open the exact name skill with discover_tools to load its original schema. Open /instructions for the complete admitted skill list before concluding a required playbook is unavailable. A partial list is not a refusal. Honor any actual denial or HOLD."
+
+function instructionNames(turn: Turn) {
+  return liveNavigator(turn) && turn.instructionNames ? new Set(turn.instructionNames) : undefined
+}
+
+function available(tools: ReadonlySet<string>, system: SystemContext.Generation, brief: boolean, skillAdmitted: boolean, budget?: ContextBudget.Plan) {
   return projectCatalogs(system, {
     "maestro/team": () => tools.has("task") ? undefined : "",
     "maestro/guide": () => {
-      if (!tools.has("skill")) return ""
+      if (!skillAdmitted) return ""
       if (brief) return "For Orchestra questions, open /instructions with discover_tools for the guide index, then load the matching guide leaf with skill before answering."
     },
-    "core/skill-guidance": (text, value) => tools.has("skill") ? SkillGuidance.compact(text, value, brief) : "",
+    "core/skill-guidance": (text, value) => {
+      if (!skillAdmitted) return ""
+      // Non-brief guidance retains every admitted name/description in the pre-budget compact representation.
+      return brief ? SkillGuidance.compact(text, value, true, budget, ["maestro-run"])
+        : SkillGuidance.compact(text, value, false)
+    },
   })
 }
 
 const layers = Effect.fnUntraced(function* (turn: Turn) {
-  // Use exactly the definitions that survived permission, workflow, step and scope filtering.
-  const tools = new Set(turn.terminal || turn.recovery ? [] : turn.tools.map((tool) => tool.name))
+  // Normally use the offered definitions. An explicit /instructions request restores guidance for the same
+  // admitted catalog, even when focused schemas leave skill or task out of the wire request.
+  const admitted = instructionNames(turn)
+  const offered = new Set(turn.terminal || turn.recovery ? [] : turn.tools.map((tool) => tool.name))
+  const tools = turn.phase === "expanded" && admitted ? admitted : offered
   const has = (name: string) => tools.has(name)
   const family = (prefix: string) => [...tools].some((name) => name.startsWith(prefix))
   // Never shorten a fixed surface. Only the runner's live navigator can
   // restore deferred guidance without widening the seat's permissions.
-  const brief = !!turn.phase && turn.phase !== "expanded" && has("discover_tools") && !turn.workflow
+  const brief = navigable(turn)
+  const skillAdmitted = has("skill") || (brief && admitted?.has("skill") === true)
   const dispatch = has("task")
   const engineering = (!brief && dispatch) || has("bash") || has("edit") || has("write") || has("apply_patch")
   const governed = !!turn.workflow || family("maestro_")
@@ -90,9 +120,12 @@ const layers = Effect.fnUntraced(function* (turn: Turn) {
   if (brief && !planning && (dispatch || governed)) {
     active.push("Before planning or assigning an epic, open /instructions with discover_tools for the full brief and work procedures. Keep upstream authorship, packet boundaries and existing approval gates. A WP step is not a Task. Preserve unrelated work, never revert or stash it, and require passing checks or report missing proof.")
   }
+  if (skillAdmitted && !offered.has("skill")) active.push(deferredSkill)
+  if (turn.phase === "expanded" && admitted && [...admitted].some((name) => !offered.has(name)))
+    active.push("Guidance may describe admitted tools that are not offered on this turn. Open their exact names with discover_tools to get their original schemas. Guidance is not a grant and never overrides a refusal.")
   if (turn.workflow) state.push(turn.workflow)
   // The existing terminal / recovery message remains in its original role, exactly once.
-  return [core.join("\n\n"), yield* available(tools, turn.system, brief), active.join("\n\n"), ...state].filter(Boolean)
+  return [core.join("\n\n"), yield* available(tools, turn.system, brief, skillAdmitted, turn.budget), active.join("\n\n"), ...state].filter(Boolean)
 })
 
 export const instructionsForTurn = Effect.fnUntraced(function* (turn: Turn) {
@@ -107,13 +140,20 @@ export const instructionsForTurn = Effect.fnUntraced(function* (turn: Turn) {
       if (turn.agent.id === "lucy" && turn.prStage === "entry" && seat.working)
         return { context, system: [seat.working, ...context] }
       const tools = new Set(turn.tools.map((tool) => tool.name))
-      if (turn.phase && turn.phase !== "expanded" && tools.has("discover_tools")) {
+      const admitted = instructionNames(turn)
+      const brief = navigable(turn)
+      if (brief || (turn.phase === "expanded" && admitted)) {
+        const skillAdmitted = tools.has("skill") || admitted?.has("skill") === true
         const working = turn.phase === "working"
         const text = yield* projectCatalogs(turn.system, {
-          "core/skill-guidance": (text, value) => tools.has("skill") ? SkillGuidance.compact(text, value, working) : "",
+          "core/skill-guidance": (text, value) => {
+            if (!skillAdmitted) return ""
+            return brief ? SkillGuidance.compact(text, value, working, turn.budget)
+              : SkillGuidance.compact(text, value, false)
+          },
         })
         const body = working && turn.agent.id === "backend" ? seat.working ?? seat.original : seat.original
-        return { context, system: [body, text].filter(Boolean) }
+        return { context, system: [body, text, skillAdmitted && !tools.has("skill") ? deferredSkill : ""].filter(Boolean) }
       }
     }
   }

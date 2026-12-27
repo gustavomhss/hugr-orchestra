@@ -74,3 +74,7 @@ A lista anunciada após as restrições do turno determina os procedimentos apre
 ## Do cenário à decisão (#2019, `93942453`)
 
 Quando a pergunta é o que muda se uma dependência falhar, o playbook `maestro-plan` pede o cenário anterior e a alteração delimitada. O prompt de `archie` pede um caminho concreto, os limites da análise e a próxima decisão. Um item fora do impacto declarado não está comprovadamente livre de risco. Um `upstream-result` com `outcome: done` indica que a proposta foi produzida. A adoção, a aprovação e o despacho continuam separados. Fontes: `modules/maestro/coordination/playbooks/maestro-plan/SKILL.md` e `modules/maestro/coordination/src/seats/prompt/archie.txt`.
+
+## Delta incremental: representação não concede autoridade
+
+O estado fechado registrado de admission/plano/validation pode aparecer como dado host opt-in no wire final de Maestro corrente, se a fonte canônica, o input/corte e a permissão continuarem válidos. A presença do record não prova que o modelo leu o original nem que ainda há autorização ou evidência de Git atual. Nenhum grant, review, lease, work result ou progressão é inferido. Relay, workflow, verification P1b, hosted e scoped não passam por esse caminho. O opt-in depende do Continuity habilitado existente; mantém seus hooks e não cria um motor alternativo.

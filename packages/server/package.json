@@ -28,6 +28,7 @@
     "./web-ui": "./src/web-ui.ts",
     "./test/capability-connections-fixture": "./test/capability-connections-fixture.ts",
     "./test/capability-setup-http-fixture": "./test/capability-setup-http-fixture.ts",
+    "./test/rivet-operator-handlers": "./test/rivet-operator-handlers.ts",
     "./handlers/capability-connections": "./src/handlers/capability-connections.ts"
   },
   "scripts": {

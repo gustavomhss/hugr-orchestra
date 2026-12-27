@@ -68,17 +68,28 @@ test("Atlas 2 preserves the reopened chapter when its previous instance receives
     const advanced = sidebar.getByRole("button", { name: "Mais", exact: true })
     if ((await advanced.getAttribute("aria-expanded")) !== "true") await advanced.click()
     await expect(advanced).toHaveAttribute("aria-expanded", "true")
-    const reloadedCatalog = page.waitForRequest(
-      (request) => request.method() === "GET" && new URL(request.url()).pathname === "/api/atlas/snapshot",
+    const reloadedCatalog = page.waitForResponse(
+      (response) => response.request().method() === "GET" && new URL(response.url()).pathname === "/api/atlas/snapshot",
     )
     await sidebar.getByRole("button", { name: "Atlas", exact: true }).click()
-    expect(new URL((await reloadedCatalog).url()).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
+    const catalogResponse = await reloadedCatalog
+    expect(new URL(catalogResponse.url()).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
+    expect(catalogResponse.status()).toBe(200)
+    expect(await catalogResponse.json()).toMatchObject({
+      location: { directory: SYNTHETIC.directory, project: { id: SYNTHETIC.projectId, directory: SYNTHETIC.directory } },
+      data: { readManifest: { manifestId: SYNTHETIC.manifest } },
+    })
     await expect(settings).toHaveCount(0)
-    await expect(h.workspace).toHaveAttribute("data-manifest-id", SYNTHETIC.manifest)
+    // The default chapter entry is the standalone Genesis Library, even when the project projection has loaded.
+    await expect(page).toHaveURL(/\/orchestra\/atlas\/explore\?experience=2&surface=knowledge&corpus=genesis$/)
+    const library = page.locator('[data-component="orchestra-atlas"] [data-atlas-reading="library"]')
+    await expect(library).toBeVisible()
+    await expect(library).toHaveAttribute("aria-busy", "false")
     await expect(profile.locator("small")).toHaveAttribute("title", SYNTHETIC.directory)
     const navigation = page.getByRole("navigation", { name: "Navegação do Atlas", exact: true })
     await navigation.locator("summary", { hasText: "Ferramentas" }).click()
     await navigation.getByRole("link", { name: "Atividade", exact: true }).click()
+    await expect(h.workspace).toHaveAttribute("data-manifest-id", SYNTHETIC.manifest)
     const activity = h.surface("activity-workspace")
     await expect(activity.getByRole("heading", { name: "Atividade", exact: true })).toBeVisible()
     const secondId = "synthetic-recorded-operation-b"

@@ -319,6 +319,20 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`verification_private_transition\` (
+          \`owner_session\` text NOT NULL,
+          \`input_id\` text NOT NULL,
+          \`ordinal\` integer NOT NULL,
+          \`plan_id\` text NOT NULL,
+          \`reservation_parent_attempt_id\` text,
+          \`previous\` text NOT NULL,
+          \`payload\` text NOT NULL,
+          \`digest\` text NOT NULL,
+          \`mac\` text NOT NULL,
+          CONSTRAINT \`verification_private_transition_pk\` PRIMARY KEY(\`owner_session\`, \`input_id\`, \`ordinal\`)
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`account_state\` (
           \`id\` integer PRIMARY KEY,
           \`active_account_id\` text,
@@ -885,6 +899,12 @@ export default {
           \`subagent_models\` text,
           \`time_created\` integer NOT NULL,
           \`time_updated\` integer NOT NULL,
+          \`wm_event_id\` text,
+          \`wm_message_id\` text,
+          \`wm_cut_seq\` integer,
+          \`wm_owner_message_id\` text,
+          \`wm_owner_seq\` integer,
+          \`wm_revision\` integer DEFAULT 0 NOT NULL,
           \`time_compacting\` integer,
           \`time_archived\` integer,
           CONSTRAINT \`fk_session_project_id_project_id_fk\` FOREIGN KEY (\`project_id\`) REFERENCES \`project\`(\`id\`) ON DELETE CASCADE
@@ -951,6 +971,12 @@ export default {
         `CREATE UNIQUE INDEX \`session_execution_open_attempt_idx\` ON \`session_execution_attempt\` (\`session_id\`) WHERE "session_execution_attempt"."phase" in ('preparing', 'dispatching', 'held');`,
       )
       yield* tx.run(
+        `CREATE UNIQUE INDEX \`verification_private_plan_ordinal_idx\` ON \`verification_private_transition\` (\`plan_id\`,\`ordinal\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`verification_private_parent_attempt_idx\` ON \`verification_private_transition\` (\`reservation_parent_attempt_id\`);`,
+      )
+      yield* tx.run(
         `CREATE UNIQUE INDEX \`actions_operation_location_binding_client_idx\` ON \`actions_operation\` (\`location_key\`,\`binding_id\`,\`client_id\`);`,
       )
       yield* tx.run(
@@ -965,6 +991,9 @@ export default {
       )
       yield* tx.run(`CREATE UNIQUE INDEX \`event_aggregate_seq_idx\` ON \`event\` (\`aggregate_id\`,\`seq\`);`)
       yield* tx.run(`CREATE INDEX \`event_aggregate_type_seq_idx\` ON \`event\` (\`aggregate_id\`,\`type\`,\`seq\`);`)
+      yield* tx.run(
+        `CREATE INDEX \`event_wm_task_progress_idx\` ON \`event\` (\`aggregate_id\`,CASE WHEN json_valid(data) THEN json_extract(data, '$.structured.sessionId') END,CASE WHEN json_valid(data) THEN json_extract(data, '$.assistantMessageID') END,CASE WHEN json_valid(data) THEN json_extract(data, '$.callID') END,\`type\`,\`seq\`) WHERE type GLOB 'session.next.tool.progress.*';`,
+      )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`permission_project_action_resource_idx\` ON \`permission\` (\`project_id\`,\`action\`,\`resource\`);`,
       )
@@ -1002,6 +1031,9 @@ export default {
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`session_message_session_seq_idx\` ON \`session_message\` (\`session_id\`,\`seq\`);`,
+      )
+      yield* tx.run(
+        `CREATE INDEX \`session_wm_invalid_seq_idx\` ON \`session_message\` (\`session_id\`) WHERE NOT (typeof(seq) = 'integer' AND seq BETWEEN -9007199254740991 AND 9007199254740991);`,
       )
       yield* tx.run(
         `CREATE INDEX \`session_message_session_type_seq_idx\` ON \`session_message\` (\`session_id\`,\`type\`,\`seq\`);`,

@@ -66,6 +66,7 @@ export function migrate(info: typeof ConfigUpgradeSource.Info.Type) {
       },
       buffer: info.compaction.reserved,
     },
+    ...(info.rivet === undefined ? {} : { rivet: info.rivet }),
     continuity: info.continuity,
     skills: info.skills && [...(info.skills.paths ?? []), ...(info.skills.urls ?? [])],
     commands: info.command,

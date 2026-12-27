@@ -5,7 +5,7 @@
 //
 // - the attempt file, which names the card, seat, session, engine and model;
 // - the seat's own closing fold for the card, read from its memory folder by `makeRespawn` (MEM-13);
-// - the session's context archive, so `context_recall` can quote the prior run;
+// - historical context references for explicit authorized Atlas-origin inspection, never an ordinary recall grant;
 // - whether the transcript blob is committed.
 //
 // Starting the new V2 Session with this brief is the host's step: Atlas has no Orchestra dependency.
@@ -42,7 +42,8 @@ export function respawnBrief(repoPath: string, card: string, n: number): Respawn
   const m = entry.metering
   const spawned = createMemoryRead({ store: createDurableMemory(repoPath), actor: m.seat }).spawnFold({ kind: "task", id: card })
   const fold = spawned.ok ? spawned.fold : undefined
-  const context = readContext(repoPath, m.seat, m.session).references
+  const archived = readContext(repoPath, m.seat, m.session)
+  const context = archived.references
   const transcript = transcriptCommitted(repoPath, m.transcriptSha)
   return {
     card,
@@ -51,7 +52,7 @@ export function respawnBrief(repoPath: string, card: string, n: number): Respawn
     ...(fold === undefined ? {} : { fold }),
     context,
     transcript,
-    text: renderBrief(card, n, m, fold, context, transcript),
+    text: renderBrief(card, n, m, fold, context, archived.rejected > 0, transcript),
   }
 }
 
@@ -71,6 +72,7 @@ function renderBrief(
   m: AttemptMetering,
   fold: ClosingFold | undefined,
   context: readonly ContextReference[],
+  contextRejected: boolean,
   transcript: boolean,
 ): string {
   const lines = [
@@ -88,11 +90,11 @@ function renderBrief(
         `- stopped at: ${fold.stoppedAt}`,
         `- lesson: ${fold.lesson}`,
       ]
-  const archive = context.length === 0
-    ? ["", "The prior session archived no context."]
+  const archive = contextRejected ? ["", "Historical context is unavailable because the archive is incomplete or rejected."]
+    : context.length === 0 ? ["", "The prior session archived no context."]
     : [
         "",
-        "Context the prior session archived (recall a chunk with `context_recall` and its id):",
+        "Historical context references from the prior session. Use explicit authorized Atlas origin resume to read retained prior-session material; ordinary context_recall is current-session only.",
         ...context.map((ref) => `- ${ref.id.slice(0, 12)} ${ref.title} (${ref.bytes} bytes)`),
       ]
   const trail = transcript
