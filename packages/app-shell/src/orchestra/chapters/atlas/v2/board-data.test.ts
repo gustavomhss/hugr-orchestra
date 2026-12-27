@@ -32,7 +32,7 @@ test("feature folders partition files, revealing internal dependencies only afte
   expect(board.groups.get(board.folders.get("view")!)?.name).toBe("ui")
   expect([...board.around(feature, false).outgoing.keys()]).toEqual(["territory:Shared"])
   expect([...board.around(board.folders.get("view")!, false).outgoing.keys()]).toEqual([
-    board.folders.get("store"),
+    board.folders.get("store")!,
     "territory:Shared",
   ])
   expect(board.folders.has("shared")).toBe(false)
