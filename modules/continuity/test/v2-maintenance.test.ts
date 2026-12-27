@@ -555,4 +555,110 @@ describe("Native Rivet maintenance", () => {
     })
   }
 
+  for (const order of ["valid then invalid", "invalid then valid"] as const) {
+    test(`native mixed ${order} exact delta preserves the prior checkpoint without partial coverage`, async () => {
+      const directory = await mkdtemp(path.join(tmpdir(), "rivet-mixed-delta-"))
+      const filename = path.join(directory, "subject.sqlite")
+      const controls = (["valid-only", "located"] as const).map((mode) => {
+        const copy = path.join(directory, mode + ".sqlite")
+        return { mode, copy, f: fixture({ auto: false, filename: copy }) }
+      })
+      const source = "I verified the blue queue. The current reference is REAL-17."
+      const finding = "Blue queue verified", unlocated = "GHOST-99"
+      const response = (request: Parameters<typeof carrier>[0], mode: "valid-only" | "located" | "unlocated") => {
+        const input = carrier(request)
+        const owners = input.sources.filter((item) => item.text === source)
+        expect(owners).toHaveLength(1)
+        const alias = owners[0].alias
+        if (!alias) throw new Error("Expected the fresh owner in the actual producer carrier")
+        const valid = { op: "add", section: "findings", fields: {
+          finding, why: "Owner completed the inspection", status: "confirmed",
+        }, src: [alias] }
+        const exact = { op: "add", section: "values", fields: { name: "Reference",
+          value: mode === "located" ? "REAL-17" : unlocated }, src: [alias] }
+        return reply(JSON.stringify({ now: { doing: "Checking the delta", next: "Wait for the owner", src: input.boundary.src },
+          ops: mode === "valid-only" ? [valid] : order === "valid then invalid" ? [valid, exact] : [exact, valid] }))
+      }
+      const snapshot = (f: ReturnType<typeof fixture>) => Effect.gen(function* () {
+        const { db } = yield* Database.Service
+        const messages = yield* db.all<{ id: string; seq: number; type: string; data: string }>(
+          "select id,seq,type,data from session_message where session_id='" + sessionID + "' order by seq")
+        const events = yield* db.all<{ id: string; seq: number; type: string; data: string }>(
+          "select id,seq,type,data from event where aggregate_id='" + sessionID + "' order by seq")
+        return { anchor: yield* checkpoint(f), messages, events }
+      })
+      try {
+        const seed = fixture({ auto: false, filename })
+        const before = await run(seed, Effect.gen(function* () {
+          yield* seed.initialize; yield* seed.seed(false)
+          expect(yield* seed.compact).toBe(true)
+          yield* protect(seed)
+          yield* seed.prompt(source)
+          yield* seed.assistant("Queue inspection recorded.")
+          const { db } = yield* Database.Service
+          // Independent snapshots of this exact cut: remove the bad op, or repair only its literal.
+          for (const control of controls) yield* db.run("VACUUM INTO '" + control.copy.replaceAll("'", "''") + "'")
+          return yield* snapshot(seed)
+        }))
+        for (const { f, mode } of controls) {
+          await run(f, Effect.gen(function* () {
+            yield* f.initialize
+            expect(yield* snapshot(f)).toEqual(before)
+            f.respond((request) => response(request, mode))
+            expect(yield* f.compact).toBe(true)
+            const result = yield* checkpoint(f), baseline = before.anchor.checkpoint.artifact.items
+            expect(result.eventID).not.toBe(before.anchor.eventID)
+            expect(baseline).toEqual(result.checkpoint.artifact.items.slice(0, baseline.length))
+            const added = result.checkpoint.artifact.items.slice(baseline.length)
+            const sections = mode === "valid-only" ? ["findings"]
+              : order === "valid then invalid" ? ["findings", "values"] : ["values", "findings"]
+            expect(sections).toEqual(added.map((item) => item.section))
+            expect(added.find((item) => item.section === "findings")?.fields).toEqual({
+              finding, why: "Owner completed the inspection", status: "confirmed",
+            })
+            if (mode === "located") {
+              const value = added.find((item) => item.section === "values")
+              expect(value?.fields).toEqual({ name: "Reference", value: "REAL-17" })
+              expect(value?.exact.value).toMatchObject({ field: "text", start: source.indexOf("REAL-17"),
+                end: source.indexOf("REAL-17") + "REAL-17".length, source: { kind: "human", messageID: result.checkpoint.artifact.owner.messageID } })
+            }
+            expect(f.producers).toHaveLength(1)
+          }))
+        }
+        const subject = fixture({ auto: false, filename })
+        const after = await run(subject, Effect.gen(function* () {
+          yield* subject.initialize
+          expect(yield* snapshot(subject)).toEqual(before)
+          subject.respond((request) => response(request, "unlocated"))
+          const accepted = yield* subject.compact
+          const actual = yield* snapshot(subject)
+          expect({ accepted, current: actual.anchor.eventID === before.anchor.eventID,
+            hasPartial: actual.anchor.checkpoint.artifact.items.some((item) => item.fields.finding === finding),
+            endings: actual.events.filter((event) => event.type === endedType).length,
+          }).toEqual({ accepted: false, current: true, hasPartial: false, endings: 1 })
+          expect(actual.anchor).toEqual(before.anchor) // pointer, boundary, coverage, protected IDs, literal bytes and render
+          expect(actual.messages).toEqual(before.messages)
+          expect(actual.events.slice(0, before.events.length)).toEqual(before.events)
+          expect(tags(actual.events.slice(before.events.length))).toEqual([startedType, failedType])
+          expect(subject.producers).toHaveLength(2)
+          expect(subject.normal).toHaveLength(0)
+          const [first, retry] = subject.producers
+          for (const { f } of controls) expect(carrier(first)).toEqual(carrier(f.producers[0]))
+          expect(first.system[0].text).toBe(WORKING_MEMORY_PRODUCER_PROMPT)
+          expect(retry.system[0].text).toBe(WORKING_MEMORY_PRODUCER_PROMPT + "\n\n" + workingMemoryCorrectionPrompt("invalid-evidence"))
+          expect(first).toEqual({ ...retry, system: retry.system.map((part) => ({ ...part, text: first.system[0].text })) })
+          expect(JSON.stringify(retry.messages)).not.toContain(unlocated)
+          expect(JSON.stringify(actual.events)).not.toContain(unlocated)
+          return actual
+        }))
+        const reopened = fixture({ auto: false, filename })
+        await run(reopened, Effect.gen(function* () {
+          yield* reopened.initialize
+          expect(yield* snapshot(reopened)).toEqual(after)
+          expect(reopened.producers).toHaveLength(0)
+        }))
+      } finally { await rm(directory, { recursive: true, force: true }) }
+    }, 30_000)
+  }
+
 })

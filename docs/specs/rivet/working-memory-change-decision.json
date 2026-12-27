@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "base": "3c9584653a6982adf49e76a1a5a45c7232f42c11",
-  "diffSHA256": "e2e1a62a20b7f27ab81cc601d3b36acc5ec397f18e8203f4274ab0fa30352a8b",
+  "base": "18420bd815fb84a09a4c97be4b662840e4fcafed",
+  "diffSHA256": "b8153ab6119eef3e7c328db1f0db25d33fc28312d20418f3aa047b827f12626c",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,12 +16,10 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED exact owner review; this record does not represent approval. PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing the complete native Board stack as one aggregate candidate. This record is not an owner approval. Atlas Genesis documentary reconciliation is carried with the source stack; no gate, native activation, production qualification or runtime semantics changed.",
+  "reason": "PROPOSED exact owner review for the refreshed aggregate Board integration only. Prior approved aggregate and four stacked review boundaries passed authenticated official Rivet conformance; concurrent dev PR #2084 strengthened the frozen required-name anchors and Continuity atomicity tests. Preserve the new base-owned judge, all normative WM01–WM12 controls and upstream test bytes without modification; reconcile the single upstream Genesis evidence row with Board maintenance. Board code and SDK are unchanged from the previously approved candidate. No waiver, production activation, release, provider inference or representation of new-base hosted qualification.",
   "replacementEvidence": [
-    "Exact candidate source tree bcf4d7e7c0e447bccc6cc2a1f92833077e8b9447; original tested code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; unchanged frozen Rivet judge tree 401a85a21b883eac12c911ba8916614c275b302d. Only Atlas documentary sources and this proposed exact decision differ from the previously published boundary.",
-    "Exact source tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; 17 protected paths; frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d.",
-    "Rebased aggregate controlled Board suite: 1095 assertions; focused Rivet: 511 assertions; schema/SDK/guard checks passed locally. These are aggregate diagnostic results, not a hosted required-check receipt or proof of per-boundary conformance.",
-    "Official native conformance and mandatory checks remain pending; production sandbox activation remains held.",
-    "Actual local aggregate Atlas Genesis freshness: 190 documents, 434 changed sources, 0 pending; 30 documentary files; git diff --check clean."
+    "Exact new dev 18420bd815fb84a09a4c97be4b662840e4fcafed; prior approved aggregate 12a6dd6f5e37f370be7cacc9d54a17964a369daf and original eight logical source commits retained as ancestry. Reconciled pre-decision tree 79d1ae27ce98a248dfbe4c2cf8e493997a32abb7; exact full source diff excluding companion b8153ab6119eef3e7c328db1f0db25d33fc28312d20418f3aa047b827f12626c; new immutable base-owned judge fd23b206fbf033b71315a5fe063b832ccf8c89e8. The three upstream test/judge blobs are preserved exactly and Atlas update row from #2084 is retained. No judge change relative to the new base.",
+    "Previously authenticated owner seal wm-approved:c297ec8971658554b31b4c0b8a6b028c covered the former base 3c9584653a6982adf49e76a1a5a45c7232f42c11, not this candidate. Hosted native Linux and Windows plus required Rivet selection/conformance passed on all five prior review candidates, aggregate run 52046186670. Those receipts are historical and do not qualify this new base.",
+    "Actual local staged aggregate Atlas Genesis freshness: 190 documents, 434 changed sources, zero pending. Foundation proposal separately passed 190/409/0; only aggregate integrates. Exact old aggregate-to-refreshed differences excluding companion: three upstream test/judge files and a single Atlas updates.json row. Prior exact Board controlled 1095 assertions, focused Rivet 511 assertions, schema/SDK/guards passed on the originally tested Board source. No repeat of the heavy epic CI. New-base full native required gates, explicit owner seal and one aggregate epic CI remain pending."
   ]
 }
