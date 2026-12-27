@@ -6,5 +6,5 @@ import {runPhase as run} from "./v2-board-formal-outer"
 afterAll(cleanup)
 test("tasks-v3 root native local result, candidate, cold review, signed grade and official acceptance adversarial matrix",()=>{
   expectSpawn(import.meta.path)
-  return Effect.runPromise(Effect.scoped(run(true,true,true,false,false,false,undefined,false,'root-evidence-matrix')))
+  return Effect.runPromise(Effect.scoped(run(true,true,true,false,false,false,undefined,false,'root-evidence-matrix','initial-approved')))
 },600000)

@@ -103,7 +103,8 @@ import type {Prepared as PriorPrepared} from './v2-board-formal-outer'
 import {runPhase as runChild} from './v2-board-formal-task'
 import {runPhase as runFreshChain,runMatrix as runRootMatrix} from './v2-board-formal-chain'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
-const {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,entries,policyDrift}=__incoming
+const {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,approvalFixture,entries,policyDrift}=__incoming
+ if(approvalFixture==='initial-approved'&&(!tasksV2||(!delegated&&tasksV3)||rejectOnly||planDrift||qualification==='repair-proof'))return yield* Effect.die('Initial approved fixture is only for downstream Task proofs')
 
 
             const database=yield* Database.Service
@@ -298,6 +299,7 @@ const fixtureTasks=[
               risks: [],
               workflow: { documentID: saved.id, parameters: {}, writePaths: ["src"] },
             }
+            const correctedProposal={...proposal,acceptance:[field('CSV downloads with exact accepted column order')],workCard:proposal.workCard.replace('CSV matches accepted columns.','CSV matches accepted columns in the specified order.'),...(tasksV2?{tasks:fixtureTasks.map(t=>t.key==='export'?{...t,goal:'Export rows in explicit column order',workCard:t.workCard.replace('CSV matches schema.','CSV matches schema in the specified order.')}:t)}:{})}
             const planText = (p: unknown) =>
               [
                 "Draft only.",
@@ -314,7 +316,7 @@ const fixtureTasks=[
               child,
               NativeSession.promptID(prepared.route.intent),
               "archie",
-              planText({ ...proposal, admissionMessageID: "msg_unrelated_legacy" }),
+              planText(approvalFixture==='initial-approved'?correctedProposal:{ ...proposal, admissionMessageID: "msg_unrelated_legacy" }),
             )
             const planServices = { ...services, atlas: { git: cli, fs: filesystem, config, skills } }
             const record = () =>
@@ -322,6 +324,7 @@ const fixtureTasks=[
                 eventID: prepared.route.intent.eventID,
                 authorMessageID: assistant.id,
               })
+            if(approvalFixture==='repair-proof'){
             expect(Exit.isFailure(yield* Effect.exit(record()))).toBe(true)
             for(const workCard of [undefined,proposal.workCard+"\n## Invariants\nDuplicate section."]){
               const malformed=SessionMessage.Assistant.make({...assistant,content:[{type:"text",id:"txt_fixture",text:planText({...proposal,workCard})}]})
@@ -361,6 +364,7 @@ const fixtureTasks=[
               .where(eq(SessionMessageTable.id, assistant.id))
               .run()
               .pipe(Effect.orDie)
+            }
             const planned = yield* record()
             expect(yield* record()).toEqual(planned)
             const revision = yield* GovernanceRecordsV2.readWorkflowRevision(db, planned.record.planRevisionID)
@@ -437,7 +441,7 @@ const reviewPermission=PermissionV2.Service.of({evaluate:()=>Effect.die('unused'
 const appendAssistant=Effect.fnUntraced(function*(sid:SessionV2.ID,msg:SessionMessage.Assistant){const entries=yield* store.entries(sid);const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(msg);yield* db.insert(SessionMessageTable).values({id:msg.id,session_id:sid,type,seq:(entries.at(-1)?.seq??0)+1,time_created:DateTime.toEpochMillis(time.created),data}).run().pipe(Effect.orDie)})
 let reviewRuntime:ReturnType<typeof MaestroReviewTools.runtime>
 let repairDrains=0
-let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'|'REJECT'=rejectOnly?'REJECT':'FIX_FIRST',reviewStage:'plan'|'code'='plan'
+let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'|'REJECT'=rejectOnly?'REJECT':approvalFixture==='initial-approved'?'APPROVE':'FIX_FIRST',reviewStage:'plan'|'code'='plan'
 const controlled:SessionExecution.Interface={...noExec,resume:sid=>Effect.gen(function*(){
  const pending=(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,sid)).all().pipe(Effect.orDie)).filter(x=>x.promoted_seq===null);if(pending.length!==1)return yield* Effect.die('Expected exact controlled Lucy turn');const next=pending[0]!;repairDrains++
  expect((yield* BoardReviewSession.checkInbox(db,sid))?.turn.promptID).toBe(next.id);expect(yield* SessionInput.promoteNextQueued(db,events,sid)).toBe(true);yield* BoardReviewSession.checkPromoted(db,sid)
@@ -482,6 +486,24 @@ if(rejectOnly){
  const rejectedState=yield* board.nativeState('PLN',cap.issue!.number);expect(rejectedState?.column).toBe('lucy-plan');expect(rejectedState?.planReviewRef).toBeUndefined();expect(rejectedState?.mandate).toBeUndefined();expect(rejectedState?.decisionID).toBeUndefined()
  expect(repairDrains).toBe(drains);expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(inputs);return
 }
+ if(approvalFixture==='initial-approved'){
+  expect(seeded.disposition).toBe('pass')
+  if(seeded.disposition!=='pass')return yield* Effect.die('Exact controlled initial native approval required')
+  const approvedDTO=yield* reconcileReview(initial)
+  expect(approvedDTO).toMatchObject({kind:'plan-review-recorded',disposition:'pass',receiptID:seeded.receiptID})
+  const approved=yield* BoardNativeReview.readRecordedPlanOutcome(full,yield* BoardNativeReview.recordedPlanSource(full,reviewScope(initial)))
+  if(!approved||approved.disposition!=='pass'||!('state' in approved))return yield* Effect.die('Expected actual initial native approval')
+  expect(yield* reconcileReview(initial)).toEqual(approvedDTO)
+  expect(repairDrains).toBe(drains)
+  expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(inputs)
+  expect(approved.state.column).toBe('backend');expect(approved.state.mandate).toBeUndefined();expect(approved.actor.sessionID).not.toBe(child)
+  const passSeq=yield* pin(approved.eventID),approvedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)
+  expect(approvedPublic).toMatchObject({kind:'verified',planRef:initial.planRef,review:{status:'recorded-approval',receiptID:approved.receiptID,findings:[]}})
+  expect(firstPublic.sections.find(s=>s.title==='Success Criteria')?.body).toContain('specified order')
+  expect(firstPublic.tasks?.find(t=>t.key==='export')?.goal).toBe('Export rows in explicit column order')
+  expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
+  return {tasksV2,approvedPublic,approved,nextPlan:initial,authority,board,cap,newValidation:validation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,get repairDrains(){return repairDrains},set repairDrains(value){repairDrains=value},managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,qualification,nextRevision:revision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq:undefined,fixedPublic:undefined,nextSeq:firstSeq,newPublic:firstPublic}
+ }
 expect(seeded.disposition).toBe('repair');if(seeded.disposition!=='repair')return yield* Effect.die('Exact controlled repair required')
 if(tasksV2&&!delegated){
  raceReviewCommit=true
@@ -513,7 +535,7 @@ expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:old
 expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:newPrompt,prompt:{text:'forged feedback'},delivery:'queue',resume:false})))).toBe(true)
 expect(Exit.isFailure(yield* Effect.exit(sessions.resume(child)))).toBe(true)
 expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
-const repairedProposal={...proposal,acceptance:[field('CSV downloads with exact accepted column order')],workCard:proposal.workCard.replace('CSV matches accepted columns.','CSV matches accepted columns in the specified order.'),...(tasksV2?{tasks:fixtureTasks.map(t=>t.key==='export'?{...t,goal:'Export rows in explicit column order',workCard:t.workCard.replace('CSV matches schema.','CSV matches schema in the specified order.')}:t)}:{})}
+const repairedProposal=correctedProposal
 const repaired=yield* insertReply(child,newPrompt,'archie',planText(repairedProposal))
 const nextPlan=yield* BoardNativePlanning.settlePlanning(full,publication,repair.eventID)
 expect(nextPlan.state.column).toBe('lucy-plan');expect(nextPlan.planRef).not.toBe(initial.planRef)
@@ -570,7 +592,7 @@ return {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidati
 export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
 export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){const __next=yield* prepare(...args);if(!__next)return;const {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,qualification,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}=__next
 
-if(tasksV2&&approvedPublic.kind==="verified"){
+ if(qualification!=='repair-proof'&&tasksV2&&approvedPublic.kind==="verified"){
  if(tasksV3&&delegated&&!authorityRace&&!prepareOnly&&qualification!=='admission-matrix'){
   if(qualification==='root-evidence-matrix'){if(!(yield* runRootMatrix(__next)))return}
   else if(!(yield* runFreshChain(__next)))return
@@ -579,7 +601,8 @@ if(tasksV2&&approvedPublic.kind==="verified"){
 }
 
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
-expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
+if(fixSeq!==undefined)expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
+else expect(fixedPublic).toBeUndefined()
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,nextSeq)).toEqual(newPublic)
 
 

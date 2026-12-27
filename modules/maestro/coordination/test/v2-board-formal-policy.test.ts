@@ -7,5 +7,5 @@ afterAll(cleanup)
 const formalPlan=(...args:Parameters<typeof run>)=>Effect.runPromise(Effect.scoped(run(...args)))
 test("tasks-v3 exact owner policy drift holds official closure even after restored content",() => {
   expectSpawn(import.meta.path)
-  return formalPlan(true,true,true,true)
+  return formalPlan(true,true,true,true,false,false,undefined,false,'continuous','initial-approved')
 },600000)

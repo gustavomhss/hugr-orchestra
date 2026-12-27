@@ -6,5 +6,5 @@ import {runPhase as run} from "./v2-board-formal-outer"
 afterAll(cleanup)
 test("tasks-v3 physical admission, revoked generations and exact native successful or uncertain first turns",()=>{
   expectSpawn(import.meta.path)
-  return Effect.runPromise(Effect.scoped(run(true,true,true,false,false,false,undefined,false,'admission-matrix')))
+  return Effect.runPromise(Effect.scoped(run(true,true,true,false,false,false,undefined,false,'admission-matrix','initial-approved')))
 },600000)

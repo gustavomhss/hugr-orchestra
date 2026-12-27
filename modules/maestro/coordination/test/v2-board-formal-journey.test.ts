@@ -7,5 +7,5 @@ afterAll(cleanup)
 const formalPlan=(...args:Parameters<typeof run>)=>Effect.runPromise(Effect.scoped(run(...args)))
 test("tasks-v3 exact reviewed selected workflow and physical Task scope with delegated stage",() => {
   expectSpawn(import.meta.path)
-  return formalPlan(true,true,true)
+  return formalPlan(true,true,true,false,false,false,undefined,false,'continuous','repair-proof')
 },600000)

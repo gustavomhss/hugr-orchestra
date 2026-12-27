@@ -100,7 +100,7 @@ import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixture/v2-governance"
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import {runPhase as runChild} from './v2-board-formal-plan'
-export const prepare=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=false,planDrift=false,rejectOnly=false,authorityRace?:'grant'|'reserve'|'create'|'proof',prepareOnly=false,qualification:'continuous'|'admission-matrix'|'root-evidence-matrix'='continuous')=>Effect.gen(function*(){
+export const prepare=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=false,planDrift=false,rejectOnly=false,authorityRace?:'grant'|'reserve'|'create'|'proof',prepareOnly=false,qualification:'continuous'|'admission-matrix'|'root-evidence-matrix'|'repair-proof'='continuous',approvalFixture:'repair-proof'|'initial-approved'='repair-proof')=>Effect.gen(function*(){
 
 
           const directory = yield* worktree
@@ -150,7 +150,7 @@ export const prepare=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=
           })
           const configLayer = Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })
           const skillsLayer = Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })
-return {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,entries,policyDrift,gitLayer,configLayer,skillsLayer}
+return {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,approvalFixture,entries,policyDrift,gitLayer,configLayer,skillsLayer}
 })
 export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
 export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){const __next=yield* prepare(...args);if(!__next)return;const {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,entries,policyDrift,gitLayer,configLayer,skillsLayer}=__next
