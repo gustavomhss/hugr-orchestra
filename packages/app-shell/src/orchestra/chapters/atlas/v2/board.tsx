@@ -28,13 +28,15 @@ export function AtlasBoard(props: {
     outgoing: 0,
     pairLimit: 12,
   })
-  const file = () => (board().membership.has(atlas.route().query.boardFile) ? atlas.route().query.boardFile : undefined)
-  const group = () => {
+  const file = createMemo(() =>
+    board().membership.has(atlas.route().query.boardFile) ? atlas.route().query.boardFile : undefined,
+  )
+  const group = createMemo(() => {
     const id = file()
     return board().groups.get(
       id ? (board().folders.get(id) ?? board().detail.get(id)!) : atlas.route().query.boardGroup,
     )
-  }
+  })
   const links = createMemo(() => (group() ? board().around(file() ?? group()!.id, !!file()) : undefined))
   const structural = () => !links()?.incoming.size && !links()?.outgoing.size
   // When the map already shows folders, reserve the inspector for direct file access.
@@ -45,8 +47,10 @@ export function AtlasBoard(props: {
   function inspect(key?: string, side?: "incoming" | "outgoing") {
     atlas.setQuery({ boardLink: key, boardSide: side }, true)
   }
+  // Closing an inspector updates the route without changing the map's focus.
+  const focusKey = createMemo(() => file() ?? group()?.id)
   createEffect(() => {
-    links()
+    focusKey()
     set({ search: "", connection: "", limit: 12, incoming: 0, outgoing: 0, pairLimit: 12, page: 0 })
   })
   function connect(graph: HTMLDivElement) {
