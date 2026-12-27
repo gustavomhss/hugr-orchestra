@@ -100,7 +100,7 @@ import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixture/v2-governance"
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import {runPhase as runChild} from './v2-board-formal-plan'
-export const prepare=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=false,planDrift=false,rejectOnly=false,authorityRace?:'grant'|'reserve'|'create'|'proof'|'review-proof',prepareOnly=false,qualification:'continuous'|'admission-matrix'|'root-evidence-matrix'|'repair-proof'='continuous',approvalFixture:'repair-proof'|'initial-approved'='repair-proof')=>Effect.gen(function*(){
+export const prepare=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=false,planDrift=false,rejectOnly=false,authorityRace?:'grant'|'reserve'|'create'|'proof'|'review-proof',prepareOnly=false,qualification:'continuous'|'admission-matrix'|'root-evidence-matrix'|'repair-proof'|'v2-campaign-proposal-matrix'|'v2-campaign-grant-reserve-matrix'|'v2-campaign-queue-generation-matrix'='continuous',approvalFixture:'repair-proof'|'initial-approved'='repair-proof')=>Effect.gen(function*(){
 
 
           const directory = yield* worktree

@@ -6,6 +6,10 @@ afterAll(cleanup)
 const formalPlan=(...args:Parameters<typeof run>)=>Effect.runPromise(Effect.scoped(run(...args)))
 test("campaign delegated Task native grant to pristine Relay arm without direct owner approval",()=>formalPlan(true,true,false,false,false,false,undefined,false,'continuous','initial-approved'),30000)
 
+test("tasks-v2 campaign proposal guards, generation and exact replay before authorization",()=>formalPlan(true,true,false,false,false,false,undefined,false,'v2-campaign-proposal-matrix','initial-approved'),30000)
+test("tasks-v2 campaign grant and reservation custody, interrupted child binding and pristine arm controls",()=>formalPlan(true,true,false,false,false,false,undefined,false,'v2-campaign-grant-reserve-matrix','initial-approved'),30000)
+test("tasks-v2 campaign native queued admission, revocation and stale-generation refusal",()=>formalPlan(true,true,false,false,false,false,undefined,false,'v2-campaign-queue-generation-matrix','initial-approved'),30000)
+
 test("tasks-v2 owner compatibility authorizes exact Task reservation and pristine Relay arm",()=>formalPlan(true,false,false,false,false,false,undefined,false,'continuous','initial-approved'),30000)
 
 for(const race of ['grant','reserve','create'] as const)test('tasks-v3 owner revision fences '+race,()=>formalPlan(true,true,true,false,false,false,race,false,'continuous','initial-approved'),30000)

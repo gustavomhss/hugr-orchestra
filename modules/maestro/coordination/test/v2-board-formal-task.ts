@@ -102,7 +102,7 @@ import {runProof} from './v2-board-formal-proof'
 import {runReviewProof} from './v2-board-formal-review-proof'
 import {runPhase as runChild} from './v2-board-formal-delegated'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
-const {approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,tasksV2}=__incoming
+const {approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,tasksV2,qualification}=__incoming
 if(!tasksV2||approvedPublic.kind!=="verified")return yield* Effect.die("Formal task scope changed")
 
  expect(approvedPublic.tasks?.map(t=>t.definitionStatus)).toEqual(["plan-approved","plan-approved"])
@@ -257,42 +257,66 @@ if(prepareOnly){
  return
 }
 
- expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,{...base,taskID:dependent!.id}))).toBe(true)
- yield* board.settings('PLN',{budget_usd:0,reason:'Fixture cap'},'owner');expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.settings('PLN',{budget_usd:null,reason:'Restore fixture'},'owner')
- yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
  const beforeChildren=(yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='backend').length
  if(nextRevision.revision!=='v4')return yield* Effect.die('Exact V4 plan required')
  const wanted=BoardNative.taskMandateIntent({projectID:snap.project.id,issueID:cap.issue!.id,taskID:rootTask!.id,expectedTaskRevision:-1,campaignID:campaignReceipt?.scopeID??null,graph:approved.state.taskGraph!,reviewRef:approved.receiptID,plan:nextRevision,workCard:newValidation.workCard,model})
- const forged={...wanted.action,prompt:wanted.action.prompt+'\nDo another Task'}
- expect(yield* denied(board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:wanted.id,expectedRevision:approved.state.revision,action:forged},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'})),verifyTask:()=>Effect.succeed(forged)}))).toBe(true)
- expect(yield* denied(board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:wanted.id,expectedRevision:approved.state.revision,action:wanted.action},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'})),verifyTask:()=>board.settings('PLN',{budget_usd:0,reason:'Concurrent resource gate'},'owner').pipe(Effect.as(wanted.action),Effect.mapError(e=>new Board.RefusedError({message:e.message})))}))).toBe(true)
- yield* board.settings('PLN',{budget_usd:null,reason:'Restore resource qualification'},'owner')
 
- const competing=yield* Effect.all([BoardNativeTaskMandate.propose(svcTask,base),BoardNativeTaskMandate.propose(svcTask,base)],{concurrency:2})
- const proposed=competing[0]!
- expect(competing[1]!.id).toBe(proposed.id);expect(competing[1]!.state).toEqual(proposed.state)
- expect(competing.some(x=>!x.replayed)).toBe(true);expect(proposed.id).toBe(wanted.id);expect(proposed.state.taskRuns?.[rootTask!.id]).toMatchObject({revision:0,phase:'proposed',mandateID:wanted.id,planRef:nextPlan.planRef});expect(proposed.state.column).toBe('backend');expect(proposed.state.mandate).toBeUndefined()
- expect(yield* denied(board.nativeCommand({project:'PLN',number:cap.issue!.number,commandID:proposed.id,expectedRevision:approved.state.revision,action:proposed.action},authorityWriter))).toBe(true)
- expect((yield* BoardNativeTaskMandate.propose(svcTask,base)).replayed).toBe(true)
- expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,{...base,taskID:dependent!.id}))).toBe(true)
- const proposedAt=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
- const projectedProposal=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,proposedAt)
- expect(projectedProposal).toMatchObject({kind:'verified',review:{status:'recorded-approval'},tasks:[{taskMandateStatus:'proposed',executionReadiness:'dependencies-satisfied'},{executionReadiness:'waiting-for-closure'}]})
- const note=yield* board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:'task-annotation',expectedRevision:proposed.state.revision,action:{kind:'message',toSeat:'maestro',text:'Independent observation; no new work'}},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'}))})
- expect(note.taskRuns?.[rootTask!.id]?.revision).toBe(0)
- const replay=yield* board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:proposed.id,expectedRevision:note.revision,action:proposed.action},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'})),verifyTask:()=>Effect.die('Exact replay cannot reauthorize')})
- expect(replay.revision).toBe(proposed.state.revision);expect((yield* board.nativeState('PLN',cap.issue!.number))?.revision).toBe(note.revision)
- yield* board.hold('PLN',cap.issue!.number,{hold:true});const revokedInput={project:'PLN',number:cap.issue!.number,taskID:rootTask!.id,mandateID:proposed.id,reason:'Owner hold observed by Maestro'}
- const stopped=yield* BoardNativeTaskMandate.revoke(svcTask,revokedInput);expect(stopped.taskRuns?.[rootTask!.id]).toMatchObject({revision:1,phase:'revoked'});expect(yield* BoardNativeTaskMandate.revoke(svcTask,revokedInput)).toEqual(stopped)
- const stoppedAt=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
- expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,stoppedAt)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'revoked'},{executionReadiness:'waiting-for-closure'}]})
- expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
- const again=yield* BoardNativeTaskMandate.propose(svcTask,base);expect(again.id).not.toBe(proposed.id);expect(again.state.taskRuns?.[rootTask!.id]).toMatchObject({revision:2,phase:'proposed'});expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='backend')).toHaveLength(beforeChildren)
- expect(yield* denied(BoardNativeTaskMandate.revoke(svcTask,revokedInput))).toBe(true)
- const taskJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
- expect(taskJournal.entries.filter(e=>e.kind==='task-mandate'||e.kind==='task-revoke').map(e=>[e.kind,e.taskID])).toEqual([['task-mandate',rootTask!.id],['task-revoke',rootTask!.id],['task-mandate',rootTask!.id]])
- expect(JSON.stringify(taskJournal)).not.toContain('Execute only the named canonical Task')
- expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,proposedAt)).toEqual(projectedProposal)
+ const v2Campaign=!tasksV3&&delegated
+ if(qualification.startsWith('v2-campaign-')&&!v2Campaign)return yield* Effect.die('Expected exact v2 campaign proof scope')
+ const grantMatrix=!v2Campaign||qualification==='v2-campaign-grant-reserve-matrix'
+ const again=yield* (v2Campaign&&qualification!=='v2-campaign-proposal-matrix'
+  ? Effect.gen(function*(){
+    // Actual native first generation. Exhaustive pre-grant proposal controls live in
+    // the separately discovered v2 campaign proposal matrix (same initial approval).
+    const proposal=yield* BoardNativeTaskMandate.propose(svcTask,base)
+    expect(proposal.id).toBe(wanted.id)
+    expect(proposal.action).toEqual(wanted.action)
+    expect(proposal.state.taskRuns?.[rootTask!.id]).toMatchObject({revision:0,phase:'proposed',mandateID:wanted.id,planRef:nextPlan.planRef})
+    expect(proposal.state.column).toBe('backend');expect(proposal.state.mandate).toBeUndefined()
+    expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='backend')).toHaveLength(beforeChildren)
+    return proposal
+  })
+  : Effect.gen(function*(){
+   expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,{...base,taskID:dependent!.id}))).toBe(true)
+   yield* board.settings('PLN',{budget_usd:0,reason:'Fixture cap'},'owner');expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.settings('PLN',{budget_usd:null,reason:'Restore fixture'},'owner')
+   yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
+   const forged={...wanted.action,prompt:wanted.action.prompt+'\nDo another Task'}
+   expect(yield* denied(board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:wanted.id,expectedRevision:approved.state.revision,action:forged},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'})),verifyTask:()=>Effect.succeed(forged)}))).toBe(true)
+   expect(yield* denied(board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:wanted.id,expectedRevision:approved.state.revision,action:wanted.action},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'})),verifyTask:()=>board.settings('PLN',{budget_usd:0,reason:'Concurrent resource gate'},'owner').pipe(Effect.as(wanted.action),Effect.mapError(e=>new Board.RefusedError({message:e.message})))}))).toBe(true)
+   yield* board.settings('PLN',{budget_usd:null,reason:'Restore resource qualification'},'owner')
+
+   const competing=yield* Effect.all([BoardNativeTaskMandate.propose(svcTask,base),BoardNativeTaskMandate.propose(svcTask,base)],{concurrency:2})
+   const proposed=competing[0]!
+   expect(competing[1]!.id).toBe(proposed.id);expect(competing[1]!.state).toEqual(proposed.state)
+   expect(competing.some(x=>!x.replayed)).toBe(true);expect(proposed.id).toBe(wanted.id);expect(proposed.state.taskRuns?.[rootTask!.id]).toMatchObject({revision:0,phase:'proposed',mandateID:wanted.id,planRef:nextPlan.planRef});expect(proposed.state.column).toBe('backend');expect(proposed.state.mandate).toBeUndefined()
+   expect(yield* denied(board.nativeCommand({project:'PLN',number:cap.issue!.number,commandID:proposed.id,expectedRevision:approved.state.revision,action:proposed.action},authorityWriter))).toBe(true)
+   expect((yield* BoardNativeTaskMandate.propose(svcTask,base)).replayed).toBe(true)
+   expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,{...base,taskID:dependent!.id}))).toBe(true)
+   const proposedAt=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+   const projectedProposal=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,proposedAt)
+   expect(projectedProposal).toMatchObject({kind:'verified',review:{status:'recorded-approval'},tasks:[{taskMandateStatus:'proposed',executionReadiness:'dependencies-satisfied'},{executionReadiness:'waiting-for-closure'}]})
+   const note=yield* board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:'task-annotation',expectedRevision:proposed.state.revision,action:{kind:'message',toSeat:'maestro',text:'Independent observation; no new work'}},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'}))})
+   expect(note.taskRuns?.[rootTask!.id]?.revision).toBe(0)
+   const replay=yield* board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:proposed.id,expectedRevision:note.revision,action:proposed.action},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No WP result'})),verifyTask:()=>Effect.die('Exact replay cannot reauthorize')})
+   expect(replay.revision).toBe(proposed.state.revision);expect((yield* board.nativeState('PLN',cap.issue!.number))?.revision).toBe(note.revision)
+   yield* board.hold('PLN',cap.issue!.number,{hold:true});const revokedInput={project:'PLN',number:cap.issue!.number,taskID:rootTask!.id,mandateID:proposed.id,reason:'Owner hold observed by Maestro'}
+   const stopped=yield* BoardNativeTaskMandate.revoke(svcTask,revokedInput);expect(stopped.taskRuns?.[rootTask!.id]).toMatchObject({revision:1,phase:'revoked'});expect(yield* BoardNativeTaskMandate.revoke(svcTask,revokedInput)).toEqual(stopped)
+   const stoppedAt=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+   expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,stoppedAt)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'revoked'},{executionReadiness:'waiting-for-closure'}]})
+   expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
+   const again=yield* BoardNativeTaskMandate.propose(svcTask,base);expect(again.id).not.toBe(proposed.id);expect(again.state.taskRuns?.[rootTask!.id]).toMatchObject({revision:2,phase:'proposed'});expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='backend')).toHaveLength(beforeChildren)
+   expect(yield* denied(BoardNativeTaskMandate.revoke(svcTask,revokedInput))).toBe(true)
+   const taskJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+   expect(taskJournal.entries.filter(e=>e.kind==='task-mandate'||e.kind==='task-revoke').map(e=>[e.kind,e.taskID])).toEqual([['task-mandate',rootTask!.id],['task-revoke',rootTask!.id],['task-mandate',rootTask!.id]])
+   expect(JSON.stringify(taskJournal)).not.toContain('Execute only the named canonical Task')
+   expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,proposedAt)).toEqual(projectedProposal)
+   return again
+  }))
+ if(qualification==='v2-campaign-proposal-matrix'){
+  expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)).toEqual(approvedPublic)
+  expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='backend')).toHaveLength(beforeChildren)
+  return
+ }
  const placement=tasksV3&&placementPorts?yield* Effect.gen(function*(){
   const input={...base,mandateID:again.id},destination=BoardNative.taskPlacementDirectory(directory,again.id)
   expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true)
@@ -337,23 +361,29 @@ if(prepareOnly){
  const intent={subagentType:'backend',prompt:again.action.prompt,model:`${model.providerID}/${model.id}`}
  const auth=yield* (delegated?Effect.gen(function*(){
    const input={...base,mandateID:again.id}
-   yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
-   yield* board.settings('PLN',{budget_usd:0,reason:'Delegated cap fixture'},'owner');expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true);yield* board.settings('PLN',{budget_usd:null,reason:'Restore delegated fixture'},'owner')
-   const dependencyWP=(yield* board.issue({project:'PLN',title:'Unclosed grant prerequisite',reason:'Fixture grant dependency'})).issue!
-   yield* db.insert(BoardDependencyTable).values({issue_id:cap.issue!.id,depends_on_id:dependencyWP.id}).run().pipe(Effect.orDie)
-   expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true)
-   yield* db.delete(BoardDependencyTable).where(and(eq(BoardDependencyTable.issue_id,cap.issue!.id),eq(BoardDependencyTable.depends_on_id,dependencyWP.id))).run().pipe(Effect.orDie)
+ if(grantMatrix){
+    yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
+    yield* board.settings('PLN',{budget_usd:0,reason:'Delegated cap fixture'},'owner');expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true);yield* board.settings('PLN',{budget_usd:null,reason:'Restore delegated fixture'},'owner')
+    const dependencyWP=(yield* board.issue({project:'PLN',title:'Unclosed grant prerequisite',reason:'Fixture grant dependency'})).issue!
+    yield* db.insert(BoardDependencyTable).values({issue_id:cap.issue!.id,depends_on_id:dependencyWP.id}).run().pipe(Effect.orDie)
+    expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,input))).toBe(true)
+    yield* db.delete(BoardDependencyTable).where(and(eq(BoardDependencyTable.issue_id,cap.issue!.id),eq(BoardDependencyTable.depends_on_id,dependencyWP.id))).run().pipe(Effect.orDie)
+ }
    const a=yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,input)
    expect(a).toMatchObject({methodVersion:'board-task-delegation-v1',authority:{kind:'campaign-acquisition',scopeEventID:campaignReceipt!.eventID,campaignID:campaignReceipt!.scopeID},boardOrigin:{taskID:rootTask!.id,mandateID:again.id,campaignID:campaignReceipt!.scopeID}})
    expect('approvalMessageID' in a).toBe(false)
-   expect(yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,input)).toEqual(a)
+ if(grantMatrix){
+    expect(yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,input)).toEqual(a)
+ }
    expect(yield* GovernanceRecordsV2.readAuthorization(db,a.id,x=>x)).toBeUndefined()
    const approvalRows=yield* db.select({id:EventV2.EventTable.id}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,authority),inArray(EventV2.EventTable.type,[EventV2.versionedType(MaestroEvent.Approval.Presented.type,1),EventV2.versionedType(MaestroEvent.Approval.Decided.type,1)]))).all().pipe(Effect.orDie)
    expect(approvalRows).toHaveLength(0)
 
-   const other=SessionMessage.ID.create()
-   yield* sessions.prompt({sessionID:authority,id:other,prompt:{text:'Separate user conversation, no decision on this Task'},delivery:'queue',resume:false});expect(yield* SessionInput.promoteNextQueued(db,events,authority)).toBe(true)
-   expect((yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,input)).id).toBe(a.id)
+ if(grantMatrix){
+    const other=SessionMessage.ID.create()
+    yield* sessions.prompt({sessionID:authority,id:other,prompt:{text:'Separate user conversation, no decision on this Task'},delivery:'queue',resume:false});expect(yield* SessionInput.promoteNextQueued(db,events,authority)).toBe(true)
+    expect((yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,input)).id).toBe(a.id)
+ }
    return a
  }):Effect.gen(function*(){
  expect(yield* denied(BoardNativeTaskMandate.delegateAuthorization(svcTask,{...base,mandateID:again.id}))).toBe(true)
@@ -373,7 +403,7 @@ if(prepareOnly){
  }))
  expect(auth.taskIntentHash).toBe(GovernanceDispatchV2.taskIntentHash(intent))
  const request={...base,mandateID:again.id,authorizationID:auth.id}
- if(delegated){
+ if(delegated&&grantMatrix){
   const authRow=yield* GovernanceRecordsV2.row(db,auth.id)
   if(!authRow)return yield* Effect.die('Exact delegated grant row missing')
   const data=Schema.decodeUnknownSync(MaestroEvent.Authorization.GrantedV2.data)(authRow.data)
@@ -381,31 +411,40 @@ if(prepareOnly){
   expect(yield* denied(BoardNativeTaskMandate.reserve(svcTask,request))).toBe(true)
   yield* db.update(EventV2.EventTable).set({data:authRow.data}).where(eq(EventV2.EventTable.id,authRow.id)).run().pipe(Effect.orDie)
  }
- expect(yield* denied(GovernanceDispatchV2.reserve(svcTask,{sessionID:authority,authorizationID:auth.id,permission:[],requireCurrent:true}))).toBe(true)
- const raceBoard={...board,nativeCommandWithHost:(input:Parameters<typeof board.nativeCommandWithHost>[0],writer:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>board.settings('PLN',{budget_usd:0,reason:'Reservation commit race'},'owner').pipe(Effect.andThen(board.nativeCommandWithHost(input,writer,ports)))}
- expect(yield* denied(BoardNativeTaskMandate.reserve({...svcTask,board:raceBoard},request))).toBe(true)
- const pendingReservation=yield* GovernanceRecordsV2.row(db,GovernanceDispatchV2.reservationID(auth.id))
- expect(pendingReservation?.type).toBe(EventV2.versionedType(MaestroEvent.Dispatch.ReservedV4.type,4))
- expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[rootTask!.id]?.phase).toBe(tasksV3?'placed':'proposed')
- yield* board.settings('PLN',{budget_usd:null,reason:'Restore exact reservation retry'},'owner')
+ const pendingReservation=grantMatrix?yield* Effect.gen(function*(){
+  expect(yield* denied(GovernanceDispatchV2.reserve(svcTask,{sessionID:authority,authorizationID:auth.id,permission:[],requireCurrent:true}))).toBe(true)
+  const raceBoard={...board,nativeCommandWithHost:(input:Parameters<typeof board.nativeCommandWithHost>[0],writer:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>board.settings('PLN',{budget_usd:0,reason:'Reservation commit race'},'owner').pipe(Effect.andThen(board.nativeCommandWithHost(input,writer,ports)))}
+  expect(yield* denied(BoardNativeTaskMandate.reserve({...svcTask,board:raceBoard},request))).toBe(true)
+  const pendingReservation=yield* GovernanceRecordsV2.row(db,GovernanceDispatchV2.reservationID(auth.id))
+  expect(pendingReservation?.type).toBe(EventV2.versionedType(MaestroEvent.Dispatch.ReservedV4.type,4))
+  expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[rootTask!.id]?.phase).toBe(tasksV3?'placed':'proposed')
+  yield* board.settings('PLN',{budget_usd:null,reason:'Restore exact reservation retry'},'owner')
+  return pendingReservation
+ }):undefined
  const granted=yield* BoardNativeTaskMandate.reserve(svcTask,request)
  expect(granted.state.taskRuns?.[rootTask!.id]).toMatchObject({phase:'authorized',authorizationID:auth.id,sessionID:granted.reservation.childSessionID,reservationID:granted.reservation.id,mandateRevision:again.state.taskRuns?.[rootTask!.id]?.revision});expect(granted.state.column).toBe('backend');expect(granted.state.mandate).toBeUndefined()
- expect<unknown>(granted.reservation.id).toBe(pendingReservation?.id)
- expect((yield* BoardNativeTaskMandate.reserve(svcTask,request)).reservation).toEqual(granted.reservation)
+ if(grantMatrix){
+  expect<unknown>(granted.reservation.id).toBe(pendingReservation?.id)
+  expect((yield* BoardNativeTaskMandate.reserve(svcTask,request)).reservation).toEqual(granted.reservation)
+ }
  expect(yield* store.get(SessionV2.ID.make(granted.reservation.childSessionID))).toBeUndefined()
- expect(yield* denied(BoardWorkflowMandate.boundForSession(db,granted.reservation.childSessionID))).toBe(true)
- expect(yield* denied(BoardWorkflowMandate.checkPrompt(db,{sessionID:granted.reservation.childSessionID,messageID:'msg_adversarial_task',prompt:Prompt.make({text:'Execute now'}),delivery:'queue'}))).toBe(true)
- expect(yield* denied(BoardNativeTaskMandate.reserve(svcTask,{...request,taskID:dependent!.id}))).toBe(true)
+ if(grantMatrix){
+  expect(yield* denied(BoardWorkflowMandate.boundForSession(db,granted.reservation.childSessionID))).toBe(true)
+  expect(yield* denied(BoardWorkflowMandate.checkPrompt(db,{sessionID:granted.reservation.childSessionID,messageID:'msg_adversarial_task',prompt:Prompt.make({text:'Execute now'}),delivery:'queue'}))).toBe(true)
+  expect(yield* denied(BoardNativeTaskMandate.reserve(svcTask,{...request,taskID:dependent!.id}))).toBe(true)
+ }
  const countBefore=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).entries.filter(e=>e.kind==='task-authorize').length;expect(countBefore).toBe(1)
  const taskExec={...svcTask,sessions,models}
  const reservedID=SessionV2.ID.make(granted.reservation.childSessionID)
- expect(yield* denied(sessions.create({id:reservedID,parentID:authority,agent:AgentV2.ID.make('backend'),model,location:(yield* store.get(authority))!.location},{inheritParentPlacement:true}))).toBe(true)
- const interruptedBind={...board,nativeCommandWithHost:(input:Parameters<typeof board.nativeCommandWithHost>[0],writer:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>board.hold('PLN',cap.issue!.number,{hold:true}).pipe(Effect.andThen(board.nativeCommandWithHost(input,writer,ports)))}
- expect(yield* denied(BoardNativeTaskMandate.prepareExecution({...taskExec,board:interruptedBind},request))).toBe(true)
- expect((yield* store.get(reservedID))?.id).toBe(reservedID)
- expect(yield* sessions.context(reservedID)).toHaveLength(0)
- expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[rootTask!.id]?.phase).toBe('authorized')
- yield* board.hold('PLN',cap.issue!.number,{hold:false})
+ if(grantMatrix){
+  expect(yield* denied(sessions.create({id:reservedID,parentID:authority,agent:AgentV2.ID.make('backend'),model,location:(yield* store.get(authority))!.location},{inheritParentPlacement:true}))).toBe(true)
+  const interruptedBind={...board,nativeCommandWithHost:(input:Parameters<typeof board.nativeCommandWithHost>[0],writer:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>board.hold('PLN',cap.issue!.number,{hold:true}).pipe(Effect.andThen(board.nativeCommandWithHost(input,writer,ports)))}
+  expect(yield* denied(BoardNativeTaskMandate.prepareExecution({...taskExec,board:interruptedBind},request))).toBe(true)
+  expect((yield* store.get(reservedID))?.id).toBe(reservedID)
+  expect(yield* sessions.context(reservedID)).toHaveLength(0)
+  expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[rootTask!.id]?.phase).toBe('authorized')
+  yield* board.hold('PLN',cap.issue!.number,{hold:false})
+ }
  const taskChild=yield* BoardNativeTaskMandate.prepareExecution(taskExec,request)
  const taskChildId=taskChild.child.id
  expect<unknown>(taskChildId).toBe(granted.reservation.childSessionID)
@@ -415,7 +454,9 @@ if(prepareOnly){
  expect(taskChild.bound.origin).toMatchObject({kind:'board-native-task',taskID:rootTask!.id,mandateID:again.id,authorizationID:auth.id,reservationID:granted.reservation.id})
  if(tasksV3){expect(taskChild.bound.binding.definition.writePaths).toEqual(['src/schema']);expect(nextRevision.workflowBinding.writePaths).toEqual(['src']);expect(WriteRootsV2.read(yield* store.permissions(taskChildId))).toEqual([path.join(placement!.directory,'src/schema')]);expect(taskChild.child.location.directory).toBe(placement!.directory)}
  expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[rootTask!.id]).toMatchObject({phase:'bound',sessionID:taskChildId,authorizationRevision:granted.state.taskRuns?.[rootTask!.id]?.revision})
- expect((yield* BoardNativeTaskMandate.prepareExecution(taskExec,request)).bound).toEqual(taskChild.bound)
+ if(grantMatrix){
+  expect((yield* BoardNativeTaskMandate.prepareExecution(taskExec,request)).bound).toEqual(taskChild.bound)
+ }
  expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='backend')).toHaveLength(beforeChildren+1)
  expect(yield* denied(sessions.prompt({id:SessionMessage.ID.make(taskChild.bound.origin.promptID),sessionID:taskChildId,prompt:{text:again.action.prompt},delivery:'queue',resume:false}))).toBe(true)
  const env=yield* Effect.promise(scratch)
@@ -426,18 +467,32 @@ if(prepareOnly){
  const armView=yield* BoardArmV2.admitTask(armServices,taskChild.bound)
  expect(armView).toMatchObject({state:'active',ledgerSeq:-1,attempt:0})
  expect(Option.getOrUndefined(yield* relay.holder(taskChild.bound.token))).toBe(taskChildId)
- expect(yield* BoardArmV2.admitTask(armServices,taskChild.bound)).toEqual(armView)
+ if(grantMatrix){
+  expect(yield* BoardArmV2.admitTask(armServices,taskChild.bound)).toEqual(armView)
+ }
  expect(yield* WorkflowRecordsV2.readTask(db,taskChildId)).toEqual(taskChild.bound)
- expect(yield* denied(WorkflowRecordsV2.read(db,taskChildId))).toBe(true)
- expect(yield* denied(WorkflowRecordsV2.holders(db,taskChild.bound.token))).toBe(true)
- expect(yield* denied(BoardWorkflowMandate.boundForSession(db,taskChildId))).toBe(true)
- expect(yield* denied(sessions.prompt({id:SessionMessage.ID.make(taskChild.bound.origin.promptID),sessionID:taskChildId,prompt:{text:again.action.prompt},delivery:'queue',resume:false}))).toBe(true)
- expect(yield* denied(sessions.resume(taskChildId))).toBe(true);expect(yield* denied(sessions.generate({sessionID:taskChildId,prompt:'must not run'}))).toBe(true);expect(yield* denied(sessions.compact({sessionID:taskChildId}))).toBe(true);expect(yield* denied(sessions.shell({sessionID:taskChildId,command:'printf no'}))).toBe(true);expect(yield* denied(sessions.synthetic({sessionID:taskChildId,text:'must not change task context',resume:false}))).toBe(true)
+ if(grantMatrix){
+  expect(yield* denied(WorkflowRecordsV2.read(db,taskChildId))).toBe(true)
+  expect(yield* denied(WorkflowRecordsV2.holders(db,taskChild.bound.token))).toBe(true)
+  expect(yield* denied(BoardWorkflowMandate.boundForSession(db,taskChildId))).toBe(true)
+  expect(yield* denied(sessions.prompt({id:SessionMessage.ID.make(taskChild.bound.origin.promptID),sessionID:taskChildId,prompt:{text:again.action.prompt},delivery:'queue',resume:false}))).toBe(true)
+  expect(yield* denied(sessions.resume(taskChildId))).toBe(true);expect(yield* denied(sessions.generate({sessionID:taskChildId,prompt:'must not run'}))).toBe(true);expect(yield* denied(sessions.compact({sessionID:taskChildId}))).toBe(true);expect(yield* denied(sessions.shell({sessionID:taskChildId,command:'printf no'}))).toBe(true);expect(yield* denied(sessions.synthetic({sessionID:taskChildId,text:'must not change task context',resume:false}))).toBe(true)
+ }
  expect(yield* sessions.context(taskChildId)).toHaveLength(0)
  expect(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,taskChildId)).all().pipe(Effect.orDie)).toHaveLength(0)
  const taskAt=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
  expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,taskAt)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'bound'},{executionReadiness:'waiting-for-closure'}]})
- expect(yield* denied(BoardTaskWorkflowMandate.pristine(db,{...taskChild.bound,origin:{...taskChild.bound.origin,definitionHash:'0'.repeat(64)}}))).toBe(true)
+ if(grantMatrix){
+  expect(yield* denied(BoardTaskWorkflowMandate.pristine(db,{...taskChild.bound,origin:{...taskChild.bound.origin,definitionHash:'0'.repeat(64)}}))).toBe(true)
+ }
+ if(v2Campaign&&qualification!=='v2-campaign-queue-generation-matrix'){
+  // The named original and grant boundary case both reach the genuine pristine
+  // native arm with no input/promotion. A separate same-authority case runs the
+  // entire queued admission/revoke/new-generation stale proof below.
+  expect((yield* relay.currentStep(taskChild.bound.token,taskChild.bound.binding)).ledgerSeq).toBe(-1)
+  expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)).toEqual(approvedPublic)
+  return
+ }
  const stageSvc={...taskExec,relay}
  const exactPrompt={sessionID:taskChildId,id:SessionMessage.ID.make(taskChild.bound.origin.promptID),prompt:{text:again.action.prompt},delivery:'queue' as const,resume:false}
  expect(yield* denied(sessions.prompt(exactPrompt,{beforeCommit:Effect.void,beforeReconcile:Effect.void}))).toBe(true)
