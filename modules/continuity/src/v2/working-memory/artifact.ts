@@ -34,6 +34,17 @@ export function renderWorkingMemory(artifact: WorkingMemoryArtifact, liveInvento
     "## Ongoing delegations", ...(delegations.length ? delegations.map((entry) => `${literal(entry.member)} · task_id ${literal(entry.taskID)} · ${entry.status} (${entry.src})`) : ["(none)"]),
     "Source aliases refer to host-selected records; use authorized recall for exact source material. Re-read volatile files before use. Current direct input and newer records follow separately."].join("\n")
 }
+/** Only the native consumer view narrows producer commentary on exact owner intent.
+ * Keep the original artifact, legacy renderer and persisted evidence seal intact. */
+export function renderConsumerWorkingMemory(artifact: WorkingMemoryArtifact, liveInventory: readonly InventoryEntry[] = artifact.inventory): string {
+  const items = artifact.items.map((item) => {
+    if (item.section === "rules") return { ...item, fields: { quote: item.fields.quote } }
+    if (item.section === "decisions" && (item.fields.by === "user" || item.fields.by === "agreed"))
+      return { ...item, fields: { by: item.fields.by, quote: item.fields.quote } }
+    return item
+  })
+  return renderWorkingMemory({ ...artifact, items }, liveInventory)
+}
 export function seal(artifact: Omit<WorkingMemoryArtifact, "seal">): WorkingMemoryArtifact {
   return { ...artifact, seal: sha(artifact) }
 }
