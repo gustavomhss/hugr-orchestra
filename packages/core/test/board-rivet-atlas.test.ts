@@ -17,6 +17,7 @@ import { SessionExecutionAttemptTable, SessionExecutionToolTable } from "../src/
 import { SessionInputTable, SessionMessageTable, SessionTable } from "../src/session/sql"
 import { card, commit, observeExportReason, origin, repository, rivetIt, rivetRestoreLayer, row, seedRivetNativeAttempt } from "./fixture/board-queue"
 import { git } from "./fixture/git"
+import { isolatedRivetIt } from "./fixture/board-rivet-isolated-effect"
 import { parseMarker } from "../src/board/queue-rivet"
 
 const KEY = "ORCHESTRA_RIVET_ATLAS_CONTEXT"
@@ -93,7 +94,7 @@ const rivet = {
       files: [fileProof(log, logBytes), fileProof(chunkPath, fixtureChunk)] }
   }),
 } satisfies RivetAtlas.Port
-const it = rivetIt(rivet)
+const it = isolatedRivetIt(rivetIt(rivet), import.meta.path)
 
 function scopedGrant<A, E, R>(grant: RivetAtlas.Grant | undefined, work: Effect.Effect<A, E, R>) {
   return Effect.acquireUseRelease(Effect.sync(() => {
@@ -549,7 +550,7 @@ describe("Rivet Atlas Board-owned commit", () => {
       }
     }))
 
-  test.skipIf(process.platform === "win32")("persisted Board restores a missing marked candidate from canonical landed base without replay", async () => {
+  it.async.skipIf(process.platform === "win32")("persisted Board restores a missing marked candidate from canonical landed base without replay", async () => {
     const temp = await fs.mkdtemp(path.join(tmpdir(), "rivet-board-restore-"))
     const filename = path.join(temp, "board.sqlite")
     try {
