@@ -429,12 +429,14 @@ export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {d
               eventID: event.id,
               authorMessageID: replyID,
             })
-            expect(
-              yield* MaestroPlanningTools.recordBoardPlan(planServices, publication, {
-                eventID: event.id,
-                authorMessageID: replyID,
-              }),
-            ).toEqual(planned)
+            if (mode === "revoke") {
+              expect(
+                yield* MaestroPlanningTools.recordBoardPlan(planServices, publication, {
+                  eventID: event.id,
+                  authorMessageID: replyID,
+                }),
+              ).toEqual(planned)
+            }
             const revision = yield* GovernanceRecordsV2.readWorkflowRevision(db, planned.record.planRevisionID)
             expect(revision.revision).toBe("v4")
             expect(Exit.isFailure(yield* Effect.exit(WorkflowAdmissionV2.assertLegacyRevision(revision)))).toBe(true)

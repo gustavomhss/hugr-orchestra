@@ -411,14 +411,16 @@ export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {n
                 ),
               ),
             ).toBe(true)
-            const beforePlanReplay = reviewDrains
-            const planReplay = yield* BoardNativeReview.request(
-              { ...planServices, board, sessions: reviewSessions, models: reviewModels, review: reviewRuntime },
-              { eventID: planDispatch.id, validationRecordID: validation.id, model: reviewModel, tier: "quick" },
-            )
-            if(planReplay.disposition==="blocked")return yield* Effect.die("Exact retained review receipt expected")
-            expect(planReplay.receiptID).toBe(reviewResult.receiptID)
-            expect(reviewDrains).toBe(beforePlanReplay)
+            if (mode === "revoke") {
+              const beforePlanReplay = reviewDrains
+              const planReplay = yield* BoardNativeReview.request(
+                { ...planServices, board, sessions: reviewSessions, models: reviewModels, review: reviewRuntime },
+                { eventID: planDispatch.id, validationRecordID: validation.id, model: reviewModel, tier: "quick" },
+              )
+              if(planReplay.disposition==="blocked")return yield* Effect.die("Exact retained review receipt expected")
+              expect(planReplay.receiptID).toBe(reviewResult.receiptID)
+              expect(reviewDrains).toBe(beforePlanReplay)
+            }
 
             let state = (yield* board.nativeState("NAT", 1))!
             yield* board.nativeCommand(
@@ -445,35 +447,37 @@ export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {n
               validationRef: validation.id,
               model,
             })
-            expect(
-              yield* BoardNativeMandate.propose(servicesM, {
-                planRef: revision.id,
-                validationRef: validation.id,
-                model,
-              }),
-            ).toEqual(mandate)
-            expect(
-              Exit.isFailure(
-                yield* Effect.exit(
-                  BoardNativeMandate.verifyPresentation(servicesM, {
-                    planRef: revision.id,
-                    validationRef: validation.id,
-                    intent: { ...mandate.intent, prompt: "different prompt" },
-                  }),
+            if (mode === "revoke") {
+              expect(
+                yield* BoardNativeMandate.propose(servicesM, {
+                  planRef: revision.id,
+                  validationRef: validation.id,
+                  model,
+                }),
+              ).toEqual(mandate)
+              expect(
+                Exit.isFailure(
+                  yield* Effect.exit(
+                    BoardNativeMandate.verifyPresentation(servicesM, {
+                      planRef: revision.id,
+                      validationRef: validation.id,
+                      intent: { ...mandate.intent, prompt: "different prompt" },
+                    }),
+                  ),
                 ),
-              ),
-            ).toBe(true)
-            expect(
-              Exit.isFailure(
-                yield* Effect.exit(
-                  BoardNativeMandate.verifyPresentation(servicesM, {
-                    planRef: revision.id,
-                    validationRef: validation.id,
-                    intent: { ...mandate.intent, model: "other/model" },
-                  }),
+              ).toBe(true)
+              expect(
+                Exit.isFailure(
+                  yield* Effect.exit(
+                    BoardNativeMandate.verifyPresentation(servicesM, {
+                      planRef: revision.id,
+                      validationRef: validation.id,
+                      intent: { ...mandate.intent, model: "other/model" },
+                    }),
+                  ),
                 ),
-              ),
-            ).toBe(true)
+              ).toBe(true)
+            }
             const approvalTools = MaestroApprovalTools.tools({
               services: planServices,
               gate,
@@ -568,7 +572,9 @@ export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {n
               authorizationID: grant.id,
             }
             const reserved = yield* BoardNativeMandate.reserve(servicesM, request)
-            expect((yield* BoardNativeMandate.reserve(servicesM, request)).reservation).toEqual(reserved.reservation)
+            if (mode === "revoke") {
+              expect((yield* BoardNativeMandate.reserve(servicesM, request)).reservation).toEqual(reserved.reservation)
+            }
 return {get mandateWitness(){return __incoming.mandateWitness},set mandateWitness(value){__incoming.mandateWitness=value},servicesM,reserved,mandate,board,grant,authoritySessionID,request,db,events,port,directory,store,revision,cli,filesystem,get state(){return state},set state(value){state=value},validation,noopExecution,get workflowEvidence(){return __incoming.workflowEvidence},set workflowEvidence(value){__incoming.workflowEvidence=value},snap,get reviewPhase(){return reviewPhase},set reviewPhase(value){reviewPhase=value},planServices,reviewSessions,reviewModels,reviewRuntime,reviewModel,reviewResult,get reviewDrains(){return reviewDrains},set reviewDrains(value){reviewDrains=value},mode,governance,get codeDecision(){return codeDecision},set codeDecision(value){codeDecision=value},maestro,get localArtifactPolicy(){return __incoming.localArtifactPolicy},set localArtifactPolicy(value){__incoming.localArtifactPolicy=value},get nativeEvidence(){return __incoming.nativeEvidence},set nativeEvidence(value){__incoming.nativeEvidence=value},get nativeClosure(){return __incoming.nativeClosure},set nativeClosure(value){__incoming.nativeClosure=value}}
 })
 export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>

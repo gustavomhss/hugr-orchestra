@@ -117,20 +117,22 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
             expect((yield* board.nativeState("NAT", 1))?.mandate?.sessionID).toBe(
               GovernanceDispatchV2.childSessionID(grant.id),
             )
-            const replayState = yield* board.nativeState("NAT", 1)
-            if (!replayState) return yield* Effect.die("missing authorized state")
-            expect(yield* board.nativeCommand(command, reserved.writer)).toEqual(replayState)
-            expect(
-              Exit.isFailure(
-                yield* Effect.exit(
-                  GovernanceDispatchV2.reserve(servicesM, {
-                    sessionID: authoritySessionID,
-                    authorizationID: grant.id,
-                    permission: reserved.reservation.permission,
-                  }),
+            if (mode === "revoke") {
+              const replayState = yield* board.nativeState("NAT", 1)
+              if (!replayState) return yield* Effect.die("missing authorized state")
+              expect(yield* board.nativeCommand(command, reserved.writer)).toEqual(replayState)
+              expect(
+                Exit.isFailure(
+                  yield* Effect.exit(
+                    GovernanceDispatchV2.reserve(servicesM, {
+                      sessionID: authoritySessionID,
+                      authorizationID: grant.id,
+                      permission: reserved.reservation.permission,
+                    }),
+                  ),
                 ),
-              ),
-            ).toBe(true)
+              ).toBe(true)
+            }
             const sessions = yield* SessionV2.Service,
               models = yield* SessionSubagentModels.Service
             const prepared = yield* BoardNativeMandate.prepareExecution({ ...servicesM, sessions, models }, request)
@@ -141,9 +143,11 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
             expect(child).toBe(SessionV2.ID.make(reserved.reservation.childSessionID))
             expect(backendRoute.intent.body).toBe(mandate.intent.prompt)
             expect(backendRoute.intent.mandateID).toBe(mandate.id)
-            expect(
-              (yield* BoardNativeMandate.prepareExecution({ ...servicesM, sessions, models }, request)).bound,
-            ).toEqual(bound)
+            if (mode === "revoke") {
+              expect(
+                (yield* BoardNativeMandate.prepareExecution({ ...servicesM, sessions, models }, request)).bound,
+              ).toEqual(bound)
+            }
             const oldLogical = yield* LogicalTaskV2.read(servicesM, child)
             expect(oldLogical?.taskId).toBe(bound.binding.logicalTaskID)
             expect(
@@ -196,7 +200,9 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
             const view = yield* BoardArmV2.admit(armServices, bound)
             expect(view.state).toBe("active")
             expect(view.ledgerSeq).toBe(-1)
-            expect(yield* BoardArmV2.admit(armServices, bound)).toEqual(view)
+            if (mode === "revoke") {
+              expect(yield* BoardArmV2.admit(armServices, bound)).toEqual(view)
+            }
             expect(yield* WorkflowRecordsV2.read(db, child)).toEqual(bound)
             const admitted = yield* NativeSession.admitBoard(
               db,
@@ -207,12 +213,14 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
               { resume: false },
             )
             expect(admitted.id).toBe(prompt)
-            expect(
-              (yield* NativeSession.admitBoard(db, sessions, store, backendRoute.intent, backendRoute.guard, {
-                resume: false,
-              })).id,
-            ).toBe(prompt)
-            yield* WorkflowAdmissionV2.boardAuthority(servicesM, bound, false, true)
+            if (mode === "revoke") {
+              expect(
+                (yield* NativeSession.admitBoard(db, sessions, store, backendRoute.intent, backendRoute.guard, {
+                  resume: false,
+                })).id,
+              ).toBe(prompt)
+              yield* WorkflowAdmissionV2.boardAuthority(servicesM, bound, false, true)
+            }
             for (const bad of [
               { id: SessionMessage.ID.create(), text: backendRoute.intent.body, delivery: "queue" as const },
               { id: prompt, text: "tampered", delivery: "queue" as const },
@@ -403,8 +411,9 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
               .pipe(Effect.orDie)).find((r) => r.data.commandID === "backend-ready-code")
             if (!backendReadyRow) return yield* Effect.die("missing code dispatch event")
             __incoming.reviewPhase = "code"
-            const foreignRoot = yield* worktree
-            const pathCheckedReview: Pick<typeof reviewRuntime, "governed"> = {
+            const pathCheckedReview: Pick<typeof reviewRuntime, "governed"> = mode === "revoke" ? yield* Effect.gen(function*(){
+              const foreignRoot = yield* worktree
+              return {
               governed: (p, id, origin, host) => reviewRuntime.governed(p, id, origin && {
                 ...origin,
                 bindLead: x => Effect.gen(function* () {
@@ -419,7 +428,8 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
                   return yield* origin.bindLead({...x, artifact: {...x.artifact, worktree: x.artifact.worktree + path.sep + "."}})
                 }),
               }, host),
-            }
+              } satisfies Pick<typeof reviewRuntime, "governed">
+            }) : reviewRuntime
             const codeReview = yield* BoardNativeReview.request(
               {
                 ...planServices,
@@ -444,22 +454,24 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
             expect(repaired.ledgerSeq).toBe(resolvedProof.evaluation.ledgerSeq)
             expect(resolvedProof.codeReviewID).toBe(codeReview.receiptID)
             expect(resolvedProof.holdID).toBe(holdID)
-            const beforeCodeReplay = __incoming.reviewDrains
-            const codeReplay = yield* BoardNativeReview.request(
-              {
-                ...planServices,
-                board,
-                sessions: reviewSessions,
-                models: reviewModels,
-                review: reviewRuntime,
-                workflow,
-              },
-              { eventID: backendReadyRow.id, validationRecordID: validation.id, model: reviewModel, tier: "quick" },
-            )
-            if(codeReplay.disposition==="blocked")return yield* Effect.die("Exact retained review receipt expected")
-            expect(codeReplay.receiptID).toBe(codeReview.receiptID)
-            expect(__incoming.reviewDrains).toBe(beforeCodeReplay)
-            expect(yield* relay.currentStep(bound.token, bound.binding)).toEqual(repaired)
+            if (mode === "revoke") {
+              const beforeCodeReplay = __incoming.reviewDrains
+              const codeReplay = yield* BoardNativeReview.request(
+                {
+                  ...planServices,
+                  board,
+                  sessions: reviewSessions,
+                  models: reviewModels,
+                  review: reviewRuntime,
+                  workflow,
+                },
+                { eventID: backendReadyRow.id, validationRecordID: validation.id, model: reviewModel, tier: "quick" },
+              )
+              if(codeReplay.disposition==="blocked")return yield* Effect.die("Exact retained review receipt expected")
+              expect(codeReplay.receiptID).toBe(codeReview.receiptID)
+              expect(__incoming.reviewDrains).toBe(beforeCodeReplay)
+              expect(yield* relay.currentStep(bound.token, bound.binding)).toEqual(repaired)
+            }
 
             expect(yield* WorkflowRecordsV2.read(db, child)).toEqual(bound)
             __incoming.state = (yield* board.nativeState("NAT", 1))!
@@ -488,25 +500,29 @@ export const runPhase=(__incoming:PriorPrepared)=>Effect.gen(function*(){const {
               return {token:b.token,binding:b.binding,view}
             })}}
             const repairRequest = {eventID:repairRow.id,executionSessionID:child}
-            const reworkLedgerFile=path.join(env.arms,bound.token,"ledger.jsonl")
-            const reworkLedger=yield* Effect.promise(()=>fs.readFile(reworkLedgerFile,"utf8"))
-            yield* Effect.promise(()=>fs.writeFile(path.join(directory,"src/alpha.ts"),"export const alpha = 9\n"))
-            expect(Exit.isFailure(yield* Effect.exit(BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})))).toBe(true)
-            expect(Exit.isFailure(yield* Effect.exit(BoardWorkflowMandate.checkInbox(db,bound)))).toBe(true)
-            expect(yield* Effect.promise(()=>fs.readFile(reworkLedgerFile,"utf8"))).toBe(reworkLedger)
-            yield* Effect.promise(()=>fs.writeFile(path.join(directory,"src/alpha.ts"),"export const alpha = 3\n// fixture defect\n"))
-            const tamperedLines=reworkLedger.trimEnd().split("\n"),tampered=JSON.parse(tamperedLines.at(-1)!)
-            tampered.h="0".repeat(64)
-            tamperedLines[tamperedLines.length-1]=JSON.stringify(tampered)
-            yield* Effect.promise(()=>fs.writeFile(reworkLedgerFile,tamperedLines.join("\n")+"\n"))
-            expect(Exit.isFailure(yield* Effect.exit(BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})))).toBe(true)
-            expect(Exit.isFailure(yield* Effect.exit(BoardWorkflowMandate.checkInbox(db,bound)))).toBe(true)
-            yield* Effect.promise(()=>fs.writeFile(reworkLedgerFile,reworkLedger))
+            if (mode === "revoke") {
+              const reworkLedgerFile=path.join(env.arms,bound.token,"ledger.jsonl")
+              const reworkLedger=yield* Effect.promise(()=>fs.readFile(reworkLedgerFile,"utf8"))
+              yield* Effect.promise(()=>fs.writeFile(path.join(directory,"src/alpha.ts"),"export const alpha = 9\n"))
+              expect(Exit.isFailure(yield* Effect.exit(BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})))).toBe(true)
+              expect(Exit.isFailure(yield* Effect.exit(BoardWorkflowMandate.checkInbox(db,bound)))).toBe(true)
+              expect(yield* Effect.promise(()=>fs.readFile(reworkLedgerFile,"utf8"))).toBe(reworkLedger)
+              yield* Effect.promise(()=>fs.writeFile(path.join(directory,"src/alpha.ts"),"export const alpha = 3\n// fixture defect\n"))
+              const tamperedLines=reworkLedger.trimEnd().split("\n"),tampered=JSON.parse(tamperedLines.at(-1)!)
+              tampered.h="0".repeat(64)
+              tamperedLines[tamperedLines.length-1]=JSON.stringify(tampered)
+              yield* Effect.promise(()=>fs.writeFile(reworkLedgerFile,tamperedLines.join("\n")+"\n"))
+              expect(Exit.isFailure(yield* Effect.exit(BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})))).toBe(true)
+              expect(Exit.isFailure(yield* Effect.exit(BoardWorkflowMandate.checkInbox(db,bound)))).toBe(true)
+              yield* Effect.promise(()=>fs.writeFile(reworkLedgerFile,reworkLedger))
+            }
             const repairInput = yield* BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})
             expect(repairInput.bound).toEqual(bound)
             const repairPrompt = NativeSession.promptID(repairInput.route.intent)
             expect(repairPrompt).not.toBe(prompt)
-            expect((yield* BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})).admitted).toEqual(repairInput.admitted)
+            if (mode === "revoke") {
+              expect((yield* BoardNativeMandate.resumeExecution(resumeServices,repairRequest,{resume:false})).admitted).toEqual(repairInput.admitted)
+            }
             expect((yield* BoardWorkflowMandate.checkInbox(db,bound)).pendingDispatch).toBe(true)
             expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
             expect((yield* BoardWorkflowMandate.checkPromoted(db,bound)).currentDispatch.promptID).toBe(repairPrompt)
