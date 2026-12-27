@@ -364,6 +364,135 @@ describe("Native Rivet maintenance", () => {
     })()
   })
 
+
+  for (const scenario of [
+    { by: "user", id: "m3", oldChoice: "Use plain text", oldQuote: "Select plain text for the report.",
+      withdrawal: "Withdraw the plain-text format choice.", replacement: "Select Markdown for the report.", choice: "Use Markdown",
+      current: "Show the current report format.", protectedIDs: ["m1", "m2", "m4", "m5"] },
+    { by: "agreed", id: "m4", oldChoice: "Sort entries by identifier", oldQuote: "Agreed: sort entries by identifier.",
+      withdrawal: "Withdraw the earlier ordering agreement.", replacement: "Sort entries by date.", choice: "Sort entries by date",
+      current: "Show the current report ordering.", protectedIDs: ["m1", "m2", "m3", "m5"] },
+  ]) test(`native ${scenario.by} decision replacement survives a database reopen without altering independent guarded items`, async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "rivet-native-decision-"))
+    const filename = path.join(root, "session.sqlite")
+    const origin = "Prepare one report. Keep the report local. Select plain text for the report."
+    const proposal = "I propose sorting entries by identifier."
+    const agreement = "Agreed: sort entries by identifier."
+    const correction = `${scenario.withdrawal} ${scenario.replacement}`
+    // Independent semantic gold is not constructed from the submitted producer operations.
+    type GoldItem = { id: string; section: "objective" | "rules" | "decisions"; fields: Record<string, string> }
+    const initialGold: GoldItem[] = [
+      { id: "m1", section: "objective", fields: { goal: "Prepare one report", why: "Owner requested it", done_when: "One local report is ready" } },
+      { id: "m2", section: "rules", fields: { kind: "must", rule: "Keep report local", quote: "Keep the report local." } },
+      { id: "m3", section: "decisions", fields: { decision: "Use plain text", why: "Owner selected the format", by: "user", quote: "Select plain text for the report." } },
+      { id: "m4", section: "decisions", fields: { decision: "Sort entries by identifier", why: "Owner agreed to the proposal", by: "agreed", quote: agreement } },
+    ]
+    const newGold: GoldItem = { id: "m5", section: "decisions", fields: { decision: scenario.choice, why: "Owner selected the new choice", by: "user", quote: scenario.replacement } }
+    const expectedGold = [...initialGold.filter((item) => item.id !== scenario.id), newGold]
+    const alias = (input: ReturnType<typeof carrier>, text: string) => {
+      const matches = input.sources.filter((source) => source.text === text)
+      expect(matches).toHaveLength(1)
+      const value = matches[0].alias
+      if (!value) throw new Error("Missing actual owner or assistant alias")
+      return value
+    }
+    const add = (section: string, fields: Record<string, string>, src: string[]) => ({ op: "add", section, fields, src })
+    try {
+      const first = fixture({ auto: false, filename })
+      const stored = await run(first, Effect.gen(function* () {
+        yield* first.initialize
+        yield* first.prompt(origin)
+        yield* first.runTurn(ordinary(proposal))
+        yield* first.prompt(agreement)
+        yield* first.runTurn(ordinary("Report format and ordering recorded."))
+        first.respond((request) => {
+          const input = carrier(request)
+          expect(input.prior).toBeNull()
+          const owner = alias(input, origin), accepted = alias(input, agreement)
+          return reply(JSON.stringify({ now: { doing: "Settings recorded", next: "Await further work", src: input.boundary.src },
+            ops: [
+              add("objective", { goal: "Prepare one report", why: "Owner requested it", done_when: "One local report is ready" }, [owner]),
+              add("rules", { kind: "must", rule: "Keep report local", quote: "Keep the report local." }, [owner]),
+              add("decisions", { decision: "Use plain text", why: "Owner selected the format", by: "user", quote: "Select plain text for the report." }, [owner]),
+              add("decisions", { decision: "Sort entries by identifier", why: "Owner agreed to the proposal", by: "agreed", quote: agreement }, [alias(input, proposal), accepted]),
+            ],
+          }))
+        })
+        expect(yield* first.compact).toBe(true)
+        const before = yield* checkpoint(first), old = before.checkpoint.artifact
+        expect(old.items.map(({ id, section, fields }) => ({ id, section, fields }))).toEqual(initialGold)
+        expect(old.protectedIDs).toEqual(["m1", "m2", "m3", "m4"])
+        const decisionOwner = yield* first.prompt(correction)
+        yield* first.runTurn(ordinary("Report choice change recorded."))
+        first.respond((request) => {
+          const input = carrier(request)
+          expect(input.prior).not.toBeNull()
+          expect(JSON.stringify(input.sources)).not.toContain(origin)
+          const matches = (input.prior?.items ?? []).filter((item): item is GoldItem => {
+            const candidate = item as Partial<GoldItem> | null
+            return candidate?.section === "decisions" && candidate.fields?.decision === scenario.oldChoice &&
+              candidate.fields.by === scenario.by && typeof candidate.id === "string"
+          })
+          expect(matches).toHaveLength(1)
+          const fresh = alias(input, correction)
+          return reply(JSON.stringify({ now: { doing: "Choice changed", next: "Await further work", src: input.boundary.src },
+            ops: [
+              { op: "retire", id: matches[0].id, reason: "Owner changed the choice", src: [fresh], quote: scenario.withdrawal },
+              add("decisions", { decision: scenario.choice, why: "Owner selected the new choice", by: "user", quote: scenario.replacement }, [fresh]),
+            ],
+          }))
+        })
+        expect(yield* first.compact).toBe(true)
+        const after = yield* checkpoint(first), actual = after.checkpoint.artifact
+        expect(actual.items.some((item) => item.id === scenario.id)).toBe(false)
+        expect(actual.items.map(({ id, section, fields }) => ({ id, section, fields }))).toEqual(expectedGold)
+        expect(actual.items.slice(0, -1)).toEqual(old.items.filter((item) => item.id !== scenario.id))
+        expect(actual.protectedIDs).toEqual(scenario.protectedIDs)
+        expect(actual.retired).toHaveLength(1)
+        const retired = actual.retired[0]
+        expect(retired).toMatchObject({ id: scenario.id, guarded: true, afterSeq: old.boundary.seq,
+          quote: { source: { messageID: decisionOwner, kind: "human" }, field: "text", start: 0, end: scenario.withdrawal.length } })
+        expect(retired.src).toEqual([retired.quote!.source])
+        expect(retired.quote!.source.seq).toBeGreaterThan(old.boundary.seq)
+        expect(actual.items.at(-1)?.exact.quote?.source.messageID).toBe(decisionOwner)
+        expect(actual.items.at(-1)?.exact.quote?.start).toBe(scenario.withdrawal.length + 1)
+        expect(first.producers).toHaveLength(2)
+        expect(tags(yield* first.terminals)).toEqual([startedType, endedType, startedType, endedType])
+        return after
+      }))
+      const reopened = fixture({ auto: false, filename })
+      await run(reopened, Effect.gen(function* () {
+        yield* reopened.initialize
+        const current = yield* reopened.prompt(scenario.current)
+        yield* reopened.runTurn(ordinary("Report choice query settled."))
+        expect(reopened.producers).toHaveLength(0)
+        expect(reopened.normal).toHaveLength(1)
+        const request = reopened.normal[0]
+        const marked = (part: { readonly metadata?: Readonly<Record<string, unknown>> }) =>
+          part.metadata?.contextMemory === true || part.metadata?.checkpointID !== undefined
+        const memory = request.system.filter(marked)
+        expect(memory).toHaveLength(1)
+        expect(memory[0].metadata).toMatchObject({ contextMemory: true, checkpointID: stored.eventID })
+        expect(request.messages.filter(marked)).toHaveLength(0)
+        expect(request.messages.flatMap((message) => message.content).filter(marked)).toHaveLength(0)
+        expect(memory[0].text).toBe(stored.render)
+        const lines = memory[0].text.split("\n")
+        expect(lines.some((line) => line.startsWith(`${scenario.id} · `))).toBe(false)
+        for (const item of expectedGold) {
+          const matching = lines.filter((line) => line.startsWith(`${item.id} · `))
+          expect(matching).toHaveLength(1)
+          for (const [field, value] of Object.entries(item.fields)) expect(matching[0]).toContain(`${field}: ${JSON.stringify(value)}`)
+        }
+        const allText = JSON.stringify({ system: request.system, messages: request.messages })
+        for (const stale of [scenario.oldChoice, scenario.oldQuote, origin, ...(scenario.by === "agreed" ? [proposal] : [])])
+          expect(allText).not.toContain(stale)
+        expect(request.messages.filter((message) => message.id === current)).toHaveLength(1)
+        expect((yield* checkpoint(reopened)).checkpoint).toEqual(stored.checkpoint)
+        expect(tags(yield* reopened.terminals)).toEqual([startedType, endedType, startedType, endedType])
+      }))
+    } finally { await rm(root, { recursive: true, force: true }) }
+  }, 30_000)
+
   test("actual database restart reuses the validated checkpoint and disabled location refuses typed-as-plain", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "rivet-native-maintenance-"))
     const filename = path.join(root, "session.sqlite")
