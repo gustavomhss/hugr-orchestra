@@ -197,7 +197,7 @@ export const lineage = Effect.fnUntraced(function* (
       projectID: sql<string | null>`json_extract(${E.data},'$.projectID')`,
       issueID: sql<string | null>`json_extract(${E.data},'$.issueID')`,
       aggregateID: E.aggregate_id,
-    }).from(E).where(and(eq(E.type, type(S.Event.NativeEvent)), inArray(sql<string>`json_extract(${E.data},'$.action.kind')`,['bind','task-bind','task-review-bind']), inArray(sql<string>`CASE WHEN json_extract(${E.data},'$.action.kind')='task-review-bind' THEN json_extract(${E.data},'$.action.reviewerSessionID') ELSE json_extract(${E.data},'$.action.sessionID') END`, ids.slice(i, i + 200)))).all().pipe(Effect.orDie)
+    }).from(E).where(and(eq(E.type, type(S.Event.NativeEvent)), inArray(sql<string>`json_extract(${E.data},'$.action.kind')`,['bind','task-bind','task-review-bind','wp-chain-bind']), inArray(sql<string>`CASE WHEN json_extract(${E.data},'$.action.kind')='task-review-bind' THEN json_extract(${E.data},'$.action.reviewerSessionID') ELSE json_extract(${E.data},'$.action.sessionID') END`, ids.slice(i, i + 200)))).all().pipe(Effect.orDie)
     for (const hit of hits) {
       if (!hit.sessionID) continue
       if (hit.projectID !== boardProjectID || hit.aggregateID !== "board-native:" + boardProjectID || !hit.issueID || validRoots.has(hit.sessionID)) { foreign.add(hit.sessionID); continue }

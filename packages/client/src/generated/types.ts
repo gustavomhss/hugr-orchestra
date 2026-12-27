@@ -8154,6 +8154,19 @@ export type ServerBoardNativeScopeOptionsOutput = {
     readonly reason: string | null
     readonly claimCampaignID: string | null
   }>
+  readonly wpPolicies?: ReadonlyArray<{
+    readonly issueID: string
+    readonly revision: number
+    readonly eventID: string
+    readonly selection: {
+      readonly mode: "local-maestro-linear-named-v1"
+      readonly requiredCases: ReadonlyArray<{
+        readonly file: string
+        readonly name: string
+        readonly minAssertions: number
+      }>
+    } | null
+  }>
 }
 
 export type ServerBoardNativeScopeInput = {
@@ -8177,6 +8190,19 @@ export type ServerBoardNativeScopeInput = {
           readonly title: string
           readonly memberWPIDs: ReadonlyArray<string>
         }
+      | {
+          readonly kind: "wp-acceptance-policy-set"
+          readonly issueID: string
+          readonly expectedRevision: number
+          readonly selection: {
+            readonly mode: "local-maestro-linear-named-v1"
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          } | null
+        }
   }["projectID"]
   readonly commandID: {
     readonly projectID: string
@@ -8196,6 +8222,19 @@ export type ServerBoardNativeScopeInput = {
           readonly expectedRevision: number
           readonly title: string
           readonly memberWPIDs: ReadonlyArray<string>
+        }
+      | {
+          readonly kind: "wp-acceptance-policy-set"
+          readonly issueID: string
+          readonly expectedRevision: number
+          readonly selection: {
+            readonly mode: "local-maestro-linear-named-v1"
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          } | null
         }
   }["commandID"]
   readonly action: {
@@ -8217,6 +8256,19 @@ export type ServerBoardNativeScopeInput = {
           readonly title: string
           readonly memberWPIDs: ReadonlyArray<string>
         }
+      | {
+          readonly kind: "wp-acceptance-policy-set"
+          readonly issueID: string
+          readonly expectedRevision: number
+          readonly selection: {
+            readonly mode: "local-maestro-linear-named-v1"
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          } | null
+        }
   }["action"]
 }
 
@@ -8224,9 +8276,10 @@ export type ServerBoardNativeScopeOutput = {
   readonly coreProjectID: string
   readonly projectID: string
   readonly scopeID: string
-  readonly kind: "campaign" | "sprint"
+  readonly kind: "campaign" | "sprint" | "wp-acceptance-policy"
   readonly eventID: string
   readonly through: number
+  readonly policyRevision?: number
 }
 
 export type ServerBoardNativeCaptureInput = {
@@ -8750,6 +8803,13 @@ export type ServerBoardNativePlanOutput =
             readonly policy: "local-immutable-task-v1"
           }
         }
+        readonly taskDependencyBasis?: {
+          readonly taskID: string
+          readonly acceptanceEventID: string
+          readonly commitSHA: string
+          readonly tree: string
+          readonly acceptedRef: string
+        }
         readonly executionWorkflow?: {
           readonly documentID: string
           readonly versionID: string
@@ -8757,6 +8817,67 @@ export type ServerBoardNativePlanOutput =
           readonly writePaths: ReadonlyArray<string>
         }
       }> | null
+      readonly wpAcceptancePin?: {
+        readonly policy: {
+          readonly kind: "named-package-cases-v1"
+          readonly policyRef: string
+          readonly requiredCases: ReadonlyArray<{
+            readonly file: string
+            readonly name: string
+            readonly minAssertions: number
+          }>
+        }
+        readonly policyHash: string
+      }
+      readonly wpAssessment?: {
+        readonly eventID: string
+        readonly replyID: string
+        readonly reportHash: string
+        readonly report: {
+          readonly candidateRef: string
+          readonly verdict: "ready" | "blocked"
+          readonly axioms: ReadonlyArray<{
+            readonly name:
+              | "Completeness Criteria"
+              | "Success Criteria"
+              | "Invariants"
+              | "Quality Standards"
+              | "Definition of Done"
+            readonly status: "satisfied" | "blocked"
+            readonly evidence: ReadonlyArray<string>
+            readonly note: string
+          }>
+          readonly notes: ReadonlyArray<string>
+        }
+        readonly coverage: "declared-controls-only"
+      }
+      readonly wpClosure?: {
+        readonly eventID: string
+        readonly receiptRef: string
+        readonly proof: {
+          readonly chainEventID: string
+          readonly assessmentEventID: string
+          readonly assessmentReplyID: string
+          readonly assessmentHash: string
+          readonly gradeEventID: string
+          readonly gradeAnchor: string
+          readonly packageObservationID: string
+          readonly packageReportHash: string
+          readonly commitSHA: string
+          readonly tree: string
+          readonly acceptedRef: string
+          readonly policy: {
+            readonly kind: "named-package-cases-v1"
+            readonly policyRef: string
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          }
+          readonly policyHash: string
+        }
+      }
       readonly readiness: {
         readonly validationID: string
         readonly workCardHash: string
@@ -8999,6 +9120,11 @@ export type ServerBoardNativeJournalOutput = {
       | "task-review-recorded"
       | "task-grade-recorded"
       | "task-accepted"
+      | "wp-chain-ready"
+      | "wp-chain-bind"
+      | "wp-chain-queued"
+      | "wp-chain-assessment"
+      | "wp-chain-close"
       | "task-revoke"
       | "message"
       | "result"
@@ -9025,6 +9151,7 @@ export type ServerBoardNativeJournalOutput = {
       | "backend-ready"
       | "integration-ready"
       | null
+    readonly assessmentVerdict?: "ready" | "blocked"
     readonly text: string | null
     readonly toSeat: string | null
     readonly receiptRef: string | null

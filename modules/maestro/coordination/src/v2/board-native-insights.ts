@@ -55,7 +55,7 @@ const readSnapshot = Effect.fn("BoardNativeInsights.readSnapshot")(function* (s:
   for (const r of history) {
     const e = r.event, a = e.action
     if (a.kind === "adopt" && e.actor.sessionID) roots.add(e.actor.sessionID)
-    if (a.kind !== "bind" && a.kind !== "task-bind" && a.kind!=="task-review-bind") continue
+    if (a.kind !== "bind" && a.kind !== "task-bind" && a.kind!=="task-review-bind" && a.kind!=="wp-chain-bind") continue
     const sessionID=a.kind==="task-review-bind"?a.reviewerSessionID:a.sessionID
     const ids = direct.get(sessionID) ?? new Set<string>(); ids.add(e.issueID); direct.set(sessionID, ids)
     if (a.kind==="bind" && a.seat === "archie" && BoardNative.isPlanningSession(a.sessionID)) {

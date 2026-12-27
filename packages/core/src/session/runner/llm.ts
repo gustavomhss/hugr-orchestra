@@ -214,6 +214,7 @@ const layer = Layer.effect(
       const continuation = yield* SessionRecovery.continuation(db, input.sessionID)
       const steerID=continuation?.terminal?undefined:yield* SessionInput.firstPendingID(db,input.sessionID,"steer")
       const queueID=steerID||continuation?.terminal?undefined:yield* SessionInput.firstPendingID(db,input.sessionID,"queue")
+      if(planningLease?.kind==="general"&&(continuation||steerID||queueID!==planningLease.promptID))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_WP_INTEGRATION_HELD"}))
       if(taskLease&&(continuation||steerID||queueID!==taskLease.promptID))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_RUN_QUEUE_CHANGED"}))
       const hasSteer=steerID!==undefined
       const hasQueue=queueID!==undefined

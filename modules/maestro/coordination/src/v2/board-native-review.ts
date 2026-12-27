@@ -22,6 +22,7 @@ import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { MaestroChainTools } from "./tools/chain"
 import { MaestroReviewRecords } from "./tools/review-records"
 import { MaestroReviewTools } from "./tools/review"
+import {MaestroPlanningTools} from "./tools/planning"
 import { GovernanceRecordsV2 } from "./governance/records"
 import { WorkflowAdmissionV2 } from "./governance/workflow-admission"
 import { ReviewPRConcurrencyV2 } from "./tools/review-pr-concurrency"
@@ -136,6 +137,8 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
     plan.upstreamAttribution.dispatch.issueID !== issue.id
   )
     return yield* deny("Plan/card mismatch")
+  const policyGuard=stage==="plan"&&BoardNative.isPlanningSession(plan.upstreamAttribution.authorSessionID)?MaestroPlanningTools.verifyCurrentWPPolicyPin(services,plan).pipe(Effect.mapError(e=>deny(e.message))):Effect.void
+  yield* policyGuard
   yield* WorkflowAdmissionV2.upstream(services, plan)
   const validation = yield* GovernanceRecordsV2.readValidation(services.db, input.validationRecordID),
     parent = yield* services.store.get(plan.upstreamAttribution.parentSessionID)
@@ -183,6 +186,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
   const makeGuard = (lead: SessionV2.ID) =>
     Effect.gen(function* () {
       const current = yield* live
+      yield* policyGuard
       if (
         current.bindings.lucy !== lead ||
         current.reviewCandidate !== candidateRef ||

@@ -9,6 +9,7 @@ import { RelayArm } from "./relay-arm"
 import { UpstreamAttribution } from "./upstream-attribution"
 import { Model } from "./model"
 import {BoardTaskPlacement} from "./board-task-placement"
+import {NativeWPAcceptancePin} from "./board"
 
 export { Review }
 
@@ -298,6 +299,7 @@ export namespace PlanRevision {
       upstreamAttribution: UpstreamAttribution.BoardNative,
       workflowBinding: RelayArm.WorkflowDefinition,
       taskWorkflowBindings:optional(Schema.Array(Schema.Struct({taskID:Schema.NonEmptyString,definition:RelayArm.WorkflowDefinition})).check(Schema.isMinLength(1),Schema.isMaxLength(256))),
+      wpAcceptancePin:optional(NativeWPAcceptancePin),
     },
   })
   export type RecordedV4 = typeof RecordedV4.Type
@@ -584,6 +586,8 @@ export namespace Dispatch {
 }
 
 export namespace Task {
+  const PackageHash=Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/));const PackageSHA=Schema.String.check(Schema.isPattern(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/));
+  export const PackageObserved=Event.define({type:'maestro.task.package_observed',durable:{version:1,aggregate:'sessionID'},schema:{sessionID:Schema.NonEmptyString,projectID:Schema.NonEmptyString,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,executionSessionID:Schema.NonEmptyString,taskID:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,definitionHash:PackageHash,planRevisionID:Schema.NonEmptyString,validationRecordID:Schema.NonEmptyString,reviewReceiptID:Schema.NonEmptyString,candidateEventID:Schema.NonEmptyString,candidateRef:Schema.NonEmptyString,baseSHA:PackageSHA,tree:PackageSHA,sha256:PackageHash,settlement:RelayArm.WorkflowSettlement,runner:Schema.Literal('bun-test-junit-unfiltered-v1'),reportHash:PackageHash,caseInventory:Schema.Array(Schema.Struct({file:Schema.NonEmptyString,name:Schema.NonEmptyString,assertions:NonNegativeInt,blobSHA:PackageSHA})).check(Schema.isMinLength(1),Schema.isMaxLength(4096))}})
   export const WorkflowBound = Event.define({
     type: "maestro.task.workflow_bound",
     durable: { version: 1, aggregate: "executionSessionID" },
@@ -849,6 +853,7 @@ export const DurableOnlyDefinitions = Event.inventory(
   Authorization.GrantedV2,
   Task.WorkflowBoundV2,
   Task.WorkflowBoundV3,
+  Task.PackageObserved,
   Review.BoardOriginRecorded,
   Review.TaskReceived,
   Review.BoardSessionReserved,

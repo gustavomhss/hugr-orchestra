@@ -184,12 +184,62 @@ test("native Workroom shows exact recorded Task response without implying accept
   const panel=page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
   await expect(panel.getByRole("heading",{name:"Native formal plan",exact:true})).toBeVisible()
   await panel.locator(".native-view-tabs").getByRole("button",{name:"Execution",exact:true}).click()
+  const wpClosed=process.env.BOARD_NATIVE_EXPECT_WP_CLOSURE==="1",wpAssessment=process.env.BOARD_NATIVE_EXPECT_WP_ASSESSMENT==="1"||wpClosed,wpGeneral=process.env.BOARD_NATIVE_EXPECT_WP_GENERAL==="1"||wpAssessment,wpChain=process.env.BOARD_NATIVE_EXPECT_WP_CHAIN==="1"||wpGeneral,bothAccepted=process.env.BOARD_NATIVE_EXPECT_BOTH_TASKS==="1"||wpChain
+  if(bothAccepted)await expect(panel.locator('[data-native-lane="'+(wpClosed?"finished":wpChain?"integration":"backend")+'"] [data-native-card-id="'+fixture.issueID+'"]')).toHaveCount(1)
+  if(wpChain&&!wpClosed)await expect(panel.locator('[data-native-lane="finished"] [data-native-card-id="'+fixture.issueID+'"]')).toHaveCount(0)
   await panel.locator('[data-native-card-id="'+fixture.issueID+'"]').click()
   const proof=panel.locator(".native-plan-proof");await expect(proof).toBeVisible()
+  const policyPinned=process.env.BOARD_NATIVE_EXPECT_WP_POLICY_PIN==="1"
+  if(policyPinned){
+    const pin=responsePlan?.wpAcceptancePin;expect(pin?.policy.requiredCases).toHaveLength(2)
+    if(wpClosed)expect(responsePlan?.wpClosure?.proof.policyHash).toBe(pin!.policyHash)
+    else{
+      const policy=proof.locator("[data-native-wp-policy]");await expect(policy.locator("summary")).toHaveText("Acceptance policy · 2")
+      await policy.locator("summary").click()
+      for(const c of pin!.policy.requiredCases){const row=policy.locator(".native-journal-row").filter({hasText:c.name});await expect(row.getByText(c.name,{exact:true})).toBeVisible();await expect(row.getByText(c.file+" · Assertions required: "+c.minAssertions,{exact:true})).toBeVisible()}
+      await expect(policy.getByText(pin!.policy.policyRef,{exact:true})).toBeVisible();await expect(policy.getByText(pin!.policyHash,{exact:true})).toBeVisible()
+      await policy.scrollIntoViewIfNeeded();await page.screenshot({path:"test-results/native-wp-policy-desktop.png",fullPage:true})
+      await page.setViewportSize({width:390,height:844});await policy.scrollIntoViewIfNeeded();expect(await policy.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBe(true);await page.screenshot({path:"test-results/native-wp-policy-mobile.png",fullPage:true})
+      await page.setViewportSize({width:1280,height:800});await policy.locator("summary").click()
+    }
+  }else expect(responsePlan?.wpAcceptancePin).toBeUndefined()
+  if(wpAssessment){
+    const assessment=proof.locator(".native-wp-assessment");await expect(assessment.getByRole("heading",{name:"Integration assessment",exact:true})).toBeVisible()
+    await expect(assessment.getByText("Advisory: ready",{exact:true})).toBeVisible()
+    await expect(assessment.getByText("Assessment only. Declared controls recorded; named test coverage not verified. Not official acceptance.",{exact:true})).toBeVisible()
+    expect(responsePlan?.wpAssessment).toMatchObject({coverage:"declared-controls-only",report:{verdict:"ready"}})
+    for(const name of ["Completeness Criteria","Success Criteria","Invariants","Quality Standards","Definition of Done"])await expect(assessment.getByText(name+" · Criterion satisfied",{exact:true})).toBeVisible()
+    await assessment.scrollIntoViewIfNeeded();await page.screenshot({path:"test-results/native-wp-assessment-desktop.png",fullPage:true})
+    await page.setViewportSize({width:390,height:844});await assessment.scrollIntoViewIfNeeded();await page.screenshot({path:"test-results/native-wp-assessment-mobile.png",fullPage:true})
+    await page.setViewportSize({width:1280,height:800})
+  }
+
+  if(wpClosed){
+    const closed=proof.locator("[data-native-wp-closure]");await expect(closed.getByRole("heading",{name:"Official WP closure",exact:true})).toBeVisible()
+    await expect(closed.getByText("Closed by Maestro",{exact:true})).toBeVisible()
+    await expect(closed.getByText("2 required named cases satisfied under the recorded policy.",{exact:true})).toBeVisible()
+    const close=responsePlan?.wpClosure
+    expect(close?.proof.policy.requiredCases).toHaveLength(2)
+    await expect(closed.locator("code").filter({hasText:close!.proof.commitSHA.slice(0,12)}).first()).toHaveAttribute("title",close!.proof.commitSHA)
+    await closed.getByText("Required cases · 2",{exact:true}).click()
+    for(const c of close!.proof.policy.requiredCases){
+      const row=closed.locator(".native-journal-row").filter({hasText:c.name})
+      await expect(row.getByText(c.name,{exact:true})).toBeVisible()
+      await expect(row.getByText(c.file+" · Assertions required: "+c.minAssertions,{exact:true})).toBeVisible()
+    }
+    await closed.getByText("Required cases · 2",{exact:true}).click()
+    await closed.locator("details").last().locator("summary").click()
+    if(policyPinned)await expect(closed.getByText(responsePlan!.wpAcceptancePin!.policyHash,{exact:true})).toBeVisible()
+    for(const ref of [close!.receiptRef,close!.proof.commitSHA,close!.proof.acceptedRef,close!.proof.policy.policyRef,close!.proof.packageObservationID])
+      await expect(closed.getByText(ref,{exact:true})).toBeVisible()
+    await closed.locator("details").last().locator("summary").click()
+    await closed.scrollIntoViewIfNeeded();await page.screenshot({path:"test-results/native-wp-closure-desktop.png",fullPage:true})
+    await page.setViewportSize({width:390,height:844});await closed.scrollIntoViewIfNeeded();expect(await closed.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBe(true);await page.screenshot({path:"test-results/native-wp-closure-mobile.png",fullPage:true});await page.setViewportSize({width:1280,height:800})
+  }else await expect(proof.locator("[data-native-wp-closure]")).toHaveCount(0)
   const root=responsePlan?.tasks?.find(t=>t.title==="Specify CSV schema"),exported=responsePlan?.tasks?.find(t=>t.title==="Implement CSV export")
   expect(root?.id).toBeDefined();expect(exported?.id).toBeDefined()
-  const task=panel.locator('[data-native-task-id="'+root!.id+'"]');await task.locator("summary").first().click()
-  const accepted=process.env.BOARD_NATIVE_EXPECT_TASK_ACCEPTANCE==="1",graded=process.env.BOARD_NATIVE_EXPECT_TASK_GRADE==="1"||accepted,reviewed=process.env.BOARD_NATIVE_EXPECT_TASK_REVIEW==="1"||graded
+  const task=panel.locator('[data-native-task-id="'+root!.id+'"]');if(wpClosed)await expect(task.locator("summary").first()).toHaveText("Specify CSV schema · Accepted");await task.locator("summary").first().click()
+  const dependentQueued=process.env.BOARD_NATIVE_EXPECT_TASK_DEPENDENT==="1",accepted=process.env.BOARD_NATIVE_EXPECT_TASK_ACCEPTANCE==="1"||dependentQueued||bothAccepted,graded=process.env.BOARD_NATIVE_EXPECT_TASK_GRADE==="1"||accepted,reviewed=process.env.BOARD_NATIVE_EXPECT_TASK_REVIEW==="1"||graded
   await expect(task.getByText(accepted?"Officially accepted":graded?"Verification passed; official closure pending":reviewed?"Review approved; acceptance pending":"Response recorded; evaluation pending",{exact:true})).toBeVisible()
   await expect(task.getByText("Sibling dependencies satisfied",{exact:true})).toBeVisible()
   await expect(task.locator(".native-task-evidence")).not.toHaveAttribute("open","")
@@ -217,13 +267,64 @@ test("native Workroom shows exact recorded Task response without implying accept
     await expect(task.getByText(record!.taskAcceptance!.proof.commitSHA,{exact:false})).toBeVisible()
     await expect(task.getByText(record!.taskAcceptance!.proof.acceptedRef,{exact:false})).toBeVisible()
   }
+  if(dependentQueued||bothAccepted){
+    expect(exported?.taskMandateStatus).toBe(bothAccepted?"accepted":"queued")
+    expect(exported?.taskDependencyBasis?.commitSHA).toBe(record!.taskAcceptance!.proof.commitSHA)
+    expect(exported?.taskDependencyBasis?.acceptanceEventID).toBe(record!.taskAcceptance!.eventID)
+    await expect(dependent.getByText(bothAccepted?"Officially accepted":"Input queued",{exact:true})).toBeVisible()
+    await dependent.locator(".native-task-evidence summary").click()
+    await expect(dependent.getByText(exported!.taskDependencyBasis!.commitSHA,{exact:false})).toBeVisible()
+    await expect(dependent.getByText(exported!.taskDependencyBasis!.acceptanceEventID,{exact:false})).toBeVisible()
+    if(bothAccepted){
+      expect(exported?.taskAcceptance?.proof.baseSHA).toBe(record!.taskAcceptance!.proof.commitSHA)
+      expect(exported?.taskAcceptance?.proof.commitSHA).toBeDefined()
+      expect(exported?.taskAcceptance?.proof.commitSHA).not.toBe(record!.taskAcceptance!.proof.commitSHA)
+      await expect(dependent.getByText(exported!.taskAcceptance!.proof.commitSHA,{exact:false})).toBeVisible()
+      await expect(dependent.getByText(exported!.taskAcceptance!.proof.acceptedRef,{exact:false})).toBeVisible()
+    }
+    await dependent.locator(".native-task-evidence summary").click()
+  }
   expect(responsePlan?.review.status).toBe("recorded-approval")
   expect(JSON.stringify(responsePlan)).not.toContain("Controlled isolated Task reply")
   await task.locator(".native-task-evidence summary").click()
   await task.scrollIntoViewIfNeeded()
-  await page.screenshot({path:accepted?"test-results/native-task-accepted-desktop.png":graded?"test-results/native-task-grade-desktop.png":reviewed?"test-results/native-task-review-desktop.png":"test-results/native-task-turn-desktop.png",fullPage:true})
+  await page.screenshot({path:wpGeneral?"test-results/native-wp-general-desktop.png":wpChain?"test-results/native-wp-chain-desktop.png":bothAccepted?"test-results/native-task-both-accepted-desktop.png":dependentQueued?"test-results/native-task-dependent-desktop.png":accepted?"test-results/native-task-accepted-desktop.png":graded?"test-results/native-task-grade-desktop.png":reviewed?"test-results/native-task-review-desktop.png":"test-results/native-task-turn-desktop.png",fullPage:true})
   await page.setViewportSize({width:390,height:844})
   expect(await panel.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2)
-  await page.screenshot({path:accepted?"test-results/native-task-accepted-mobile.png":graded?"test-results/native-task-grade-mobile.png":reviewed?"test-results/native-task-review-mobile.png":"test-results/native-task-turn-mobile.png",fullPage:true})
+  await page.screenshot({path:wpGeneral?"test-results/native-wp-general-mobile.png":wpChain?"test-results/native-wp-chain-mobile.png":bothAccepted?"test-results/native-task-both-accepted-mobile.png":dependentQueued?"test-results/native-task-dependent-mobile.png":accepted?"test-results/native-task-accepted-mobile.png":graded?"test-results/native-task-grade-mobile.png":reviewed?"test-results/native-task-review-mobile.png":"test-results/native-task-turn-mobile.png",fullPage:true})
+  if(wpChain){
+    await panel.getByRole("tab",{name:"History",exact:true}).click()
+    const chain=panel.locator(".native-journal-row").filter({hasText:"Task chain ready for integration"})
+    await expect(chain).toHaveCount(1)
+    await expect(chain.getByText(exported!.taskAcceptance!.proof.commitSHA,{exact:false})).toBeVisible()
+    await expect(chain.getByText(/wp-chain-[a-f0-9]{64}/)).toBeVisible()
+    await expect(panel.locator(".native-journal-row").filter({hasText:"Officially closed"})).toHaveCount(0)
+    if(wpAssessment){
+      const assessment=panel.locator(".native-journal-row").filter({hasText:"Integration assessment recorded"})
+      await expect(assessment).toHaveCount(1)
+      await expect(assessment.getByText("Advisory: ready; official closure pending",{exact:true})).toBeVisible()
+      await expect(assessment.getByText(responsePlan!.wpAssessment!.replyID,{exact:false})).toBeVisible()
+      await expect(assessment.getByText(responsePlan!.wpAssessment!.report.candidateRef,{exact:false})).toBeVisible()
+    }
+    if(wpClosed){
+      const closure=panel.locator(".native-journal-row").filter({hasText:"Official WP closure"})
+      await expect(closure).toHaveCount(1)
+      await expect(closure.getByText(responsePlan!.wpClosure!.receiptRef,{exact:false})).toBeVisible()
+      await expect(closure.getByText(responsePlan!.wpAssessment!.report.candidateRef,{exact:false})).toBeVisible()
+      await closure.scrollIntoViewIfNeeded();await page.screenshot({path:"test-results/native-wp-closure-history-mobile.png",fullPage:true})
+      await page.setViewportSize({width:1280,height:800});await closure.scrollIntoViewIfNeeded();await page.screenshot({path:"test-results/native-wp-closure-history-desktop.png",fullPage:true})
+    }
+    if(wpGeneral){
+      const bound=panel.locator(".native-journal-row").filter({hasText:"Integrator bound to Task chain"}),queued=panel.locator(".native-journal-row").filter({hasText:"Integration input queued"})
+      await expect(bound).toHaveCount(1);await expect(queued).toHaveCount(1)
+      await expect(bound.getByText(/ses_board_wp_integrate_[a-f0-9]{64}/)).toBeVisible()
+      await expect(queued.getByText(/msg_[a-f0-9]{64}/)).toBeVisible()
+      await queued.scrollIntoViewIfNeeded()
+      await page.screenshot({path:"test-results/native-wp-general-history-mobile.png",fullPage:true})
+      await page.setViewportSize({width:1280,height:800});await queued.scrollIntoViewIfNeeded()
+      await page.screenshot({path:"test-results/native-wp-general-history-desktop.png",fullPage:true})
+    }
+
+  }
   expect(errors).toEqual([])
 })

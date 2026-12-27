@@ -7,6 +7,8 @@ import { and, eq, sql } from "drizzle-orm"
 import { Effect, Layer, Option, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Board } from "@orchestra/core/board/board"
+import {BoardNative} from "@orchestra/core/board/native"
+import {BoardPlanningSession} from "@orchestra/core/board/planning-session"
 import { Config } from "@orchestra/core/config"
 import { Database } from "@orchestra/core/database/database"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
@@ -325,6 +327,7 @@ export const make = Effect.gen(function* () {
       }),
     beforeTurn: (session) =>
       Effect.gen(function* () {
+        if(BoardNative.isWPIntegrationSession(session.id)){const permit=yield* BoardPlanningSession.checkRun(database.db,session.id).pipe(Effect.mapError(e=>new ToolFailure({message:e.message})));if(permit?.kind!=="general")return yield* new ToolFailure({message:"WP General integration authority missing"});return}
         if(yield* BoardWorkflowMandate.isTaskReserved(database.db,session.id)){yield* WorkflowAdmissionV2.taskTurn(services,session);return}
         if (Option.isSome(sessions)) yield* background.start(sessions.value, session.id)
         if (!session.parentID) return

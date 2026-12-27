@@ -210,6 +210,10 @@ const live = Effect.fn("BoardReviewSession.live")(function* (
     validation.type !== EventV2.versionedType(MaestroEvent.Validation.RecordedV3.type, 3)
   )
     return yield* held()
+  if(r.stage==='plan'&&s.bindings.archie&&BoardNative.isPlanningSession(s.bindings.archie)){
+   const revision=Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV4.data)(plan.data),projection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,p.id))
+   if(revision.id!==s.planRef||revision.sessionID!==r.authoritySessionID||plan.aggregate_id!==r.authoritySessionID||revision.upstreamAttribution.dispatch.boardProjectID!==p.id||revision.upstreamAttribution.dispatch.issueID!==i.id||!BoardNative.ownerWPPolicyPinMatches(projection,i.id,revision.wpAcceptancePin))return yield* held('BOARD_REVIEW_WP_POLICY_PIN_STALE')
+  }
   const v = Schema.decodeUnknownSync(MaestroEvent.Validation.RecordedV3.data)(validation.data)
   if (
     v.sessionID !== r.authoritySessionID ||
@@ -530,4 +534,6 @@ export const checkTaskTransport=Effect.fnUntraced(function*(db:Db,id:string){
  if(!permit?.physical||!r?.data.task)return yield* held('BOARD_TASK_REVIEW_HOST_REQUIRED')
  yield* permit.physical
  yield* checkPromoted(db,id)
+ yield* live(db,r.data)
 })
+export const checkPlanTransport=Effect.fnUntraced(function*(db:Db,id:string){const r=yield* reservation(db,id);if(!r||r.data.task||r.data.stage!=='plan')return yield* held('BOARD_PLAN_REVIEW_HOST_REQUIRED');yield* checkPromoted(db,id);yield* live(db,r.data)})
