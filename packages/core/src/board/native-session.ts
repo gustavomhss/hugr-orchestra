@@ -68,7 +68,7 @@ export const admit = (
       !entry ||
       entry.guard !== current ||
       !isDeepStrictEqual(intent, entry.snapshot) ||
-      (entry.snapshot.mandateID && entry.snapshot.binding.agent === "backend")
+      (entry.snapshot.mandateID && entry.snapshot.binding.agent === "backend") || BoardNative.isWPIntegrationSession(entry.snapshot.binding.id)
     )
       return yield* mismatch()
     const snapshot = entry.snapshot
@@ -160,7 +160,7 @@ export const completed = (
 
 function deliveryTarget(event: Board.NativeEventData) {
   const action = event.action
-  return action.kind === "message"
+  return action.kind === "wp-chain-bind" ? "general" : action.kind === "message"
     ? action.toSeat
     : action.kind === "bind"
       ? action.seat
@@ -208,6 +208,7 @@ export const committedDelivery = (
     const state = yield* board.nativeState(project.key, issue.number).pipe(Effect.orDie)
     if (
       !state ||
+      (state.wpChain&&target==="general"&&event.action.kind!=="wp-chain-bind") ||
       state.revision !== event.revision ||
       BoardNative.seatForColumn(state.column) !== target ||
       !state.bindings[target] ||
@@ -322,6 +323,7 @@ export const committedDelivery = (
         )
           return yield* mismatch()
       }
+      if(now.wpChain&&target==="general")yield* BoardNative.currentWPChain(db,{boardProjectID:p.id,issueID:i.id,chainRef:now.wpChain.chainRef}).pipe(Effect.orDie)
       yield* check(store, binding)
     })
     yield* guard
@@ -364,6 +366,7 @@ export const historicalDelivery = (db: Database.Interface["db"], store: SessionS
     const target = deliveryTarget(event)
     if (
       !state ||
+      (state.wpChain&&target==="general"&&event.action.kind!=="wp-chain-bind") ||
       !isDeepStrictEqual(event, checkpoint) ||
       !target ||
       state.revision !== event.revision ||

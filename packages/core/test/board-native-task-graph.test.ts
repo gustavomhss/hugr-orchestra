@@ -31,3 +31,23 @@ test("official Task commit identity is byte-deterministic across Git object form
  expect(()=>N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(40),gradeEventID:"fixture\nforged"})).toThrow()
  expect(()=>N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(40),occurredAt:-1})).toThrow()
 })
+
+test("prerequisite basis holds missing or multiply-parented Tasks; root requires no basis",()=>{
+ const graph=N.taskGraphFromWorkCard(p,w,"validation",work(tasks))!
+ const rootState={template:"standard",revision:0,column:"backend",authoritySessionID:"maestro",bindings:{},bindingModels:{},reservedSeats:{},planRef:"plan",planReviewRef:"review",taskGraph:graph,taskRuns:{}} as N.NativeState
+ expect(N.taskDependencyBasis(rootState,[],w as never,id)).toBeUndefined()
+ expect(()=>N.taskDependencyBasis(rootState,[],w as never,other)).toThrow("Required Task not officially accepted")
+ const third=N.taskID(p,w,"third"),multi=N.taskGraphFromWorkCard(p,w,"validation",work([...tasks,{id:third,key:"third",title:"Third",goal:"C",dependsOn:[id,other],workCard:"Five axioms C"}]))!
+ expect(()=>N.taskDependencyBasis({...rootState,taskGraph:multi},[],w as never,third)).toThrow("Multiple predecessor integration is not qualified")
+})
+
+test("WP composition accepts only one executable linear Task chain",()=>{
+ const g=N.taskGraphFromWorkCard(p,w,"validation",work(tasks))!
+ const exec={...g,tasks:g.tasks.map(t=>({...t,executionBindingHash:"a".repeat(64)}))}
+ expect(N.linearTaskOrder({...exec,tasks:[...exec.tasks].reverse()}).map(t=>t.id)).toEqual([id,other])
+ expect(()=>N.linearTaskOrder(g)).toThrow("Reviewed executable linear Task chain required")
+ const third=N.taskID(p,w,"third"),t={...exec.tasks[1]!,id:third,dependsOn:[id]}
+ expect(()=>N.linearTaskOrder({...exec,tasks:[...exec.tasks,t]})).toThrow("Branching Task integration is not qualified")
+ expect(()=>N.linearTaskOrder({...exec,tasks:[...exec.tasks,{...t,dependsOn:[id,other]}]})).toThrow("Reviewed executable linear Task chain required")
+ expect(()=>N.linearTaskOrder({...exec,tasks:[...exec.tasks,{...t,dependsOn:[]}]})).toThrow("Reviewed executable linear Task chain required")
+})

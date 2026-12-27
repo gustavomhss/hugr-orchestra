@@ -99,6 +99,7 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
       status: "PASS",
       detail: "Immutable published workflow binding " + GovernanceRecordsV2.hash(plan.workflowBinding),
     },
+    ...(plan.wpAcceptancePin?[BoardNative.wpAcceptanceCheck(plan.wpAcceptancePin)]:[]),
   ]
   const workCardID = "board-wp-" + plan.revisionHash
   return { plan, session, context, workCard, workCardID, checks }

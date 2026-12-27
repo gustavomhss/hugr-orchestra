@@ -23,7 +23,7 @@ type Body=typeof MaestroEvent.Integration.Recorded.data.Type
 export type Services=MaestroChainTools.Services&{
   board:Pick<Board.Interface,"nativeState">
   workflow:Pick<MaestroWorkflowHostV2.Interface,"verifyIntegratedCandidate">
-  localArtifactPolicy?:(scope:{boardProjectID:string;issueID:string;candidateRef:string} )=>Effect.Effect<{closureAuthority:"maestro"|"owner"},ToolFailure>
+  localArtifactPolicy?:(scope:{boardProjectID:string;issueID:string;candidateRef:string} )=>Effect.Effect<{closureAuthority:"maestro"|"owner";linearTaskChain?:"general-after-reviewed-deltas-v1";wpAcceptance?:import("@orchestra/core/board/native").WPCoveragePolicy},ToolFailure>
 }
 type Result=Extract<NativeAction,{kind:"result"}>
 type Close=Extract<NativeAction,{kind:"close"}>

@@ -145,7 +145,9 @@ export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Se
   const existing=(yield* s.board.nativeState(project.key,issue.number).pipe(Effect.mapError(e=>refuse(e.message))))?.reservedSeats.archie
   const frozenMethod=existing?BoardNative.planningMethod(original.title,original.body,existing.prompt):undefined
   if(existing&&(!frozenMethod||(input.planningMethod!==undefined&&frozenMethod!==input.planningMethod)))return yield* refuse("Original planning method differs")
-  const prompt = BoardNative.planningPrompt(original.title, original.body, frozenMethod??input.planningMethod??"legacy-v1")
+  const method=frozenMethod??input.planningMethod??"legacy-v1"
+  if(method!=='tasks-v3'&&BoardNative.ownerWPAcceptancePolicy(BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,project.id)),issue.id))return yield* refuse('Owner WP acceptance policy requires tasks-v3 planning')
+  const prompt = BoardNative.planningPrompt(original.title, original.body, method)
   const reservation = { sessionID: id, model: input.model, captureActivityID: input.captureActivityID, prompt }
   const writer: BoardSchema.Writer = {
     kind: "seat",
@@ -342,13 +344,11 @@ export const resumeRework=Effect.fn("BoardNativePlanning.resumeRework")(function
 })
 type SettleServices = BoardNativeEvidence.Services & {
   readonly board: Pick<Board.Interface, "nativeState" | "nativeCommandWithHost">
+  readonly wpAcceptancePolicy?:MaestroPlanningTools.WPPolicySource
 }
 /** Settle the exact retained planning proposal into one native plan-ready receipt; never approves it. */
-export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(function* (
-  s: SettleServices,
-  publication: Parameters<typeof MaestroPlanningTools.recordBoardPlan>[1],
-  eventID: string,
-) {
+type RecordedPlanningServices=Pick<SettleServices,'db'|'events'|'store'>
+const recordedPlanningSource=Effect.fnUntraced(function*(s:RecordedPlanningServices,eventID:string){
   const original = yield* NativeSession.historicalDelivery(s.db, s.store, eventID).pipe(
     Effect.mapError((e) => refuse(String(e))),
     Effect.catchDefect(() => Effect.fail(refuse("Original planning dispatch missing"))),
@@ -366,6 +366,10 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
     model: b.model,
   }
   const commandID = "board-plan-ready-" + eventID
+  return {original,b,reply,writer,commandID}
+})
+const readSettledAt=Effect.fnUntraced(function*(s:RecordedPlanningServices,eventID:string,source:Effect.Success<ReturnType<typeof recordedPlanningSource>>){
+ const {original,b,reply,writer,commandID}=source
   const prior = (yield* BoardNative.readJournalEntries(s.db, original.scope.projectID)).filter(
     (r) => r.event.commandID === commandID,
   )
@@ -399,16 +403,31 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
       plan.sessionID !== b.parentID
     )
       return yield* refuse("Historical plan settlement differs")
+    const p=BoardNative.projectedProject((yield* BoardNative.readProjectJournalEntries(s.db,e.projectID,found.seq)).filter(r=>r.seq<found.seq))
+    if((plan.wpAcceptancePin&&BoardNative.isOwnerWPPolicyRef(plan.wpAcceptancePin.policy.policyRef)||p.wpPolicies.has(e.issueID))&&!BoardNative.ownerWPPolicyPinMatches(p,e.issueID,plan.wpAcceptancePin))return yield* refuse('Historical owner WP acceptance policy differs')
+
     const { state } = yield* BoardNative.readStateAt(s.db, e.projectID, e.issueID, found.seq)
     if (!state || state.column !== "lucy-plan" || state.planRef !== plan.id)
       return yield* refuse("Historical settlement projection differs")
+    const validation=yield* BoardNativeValidation.verifyHistorical(s,plan.id,'evt_maestro_validation_'+MaestroReviewRecords.hash([b.parentID,'board-wp-'+plan.revisionHash]))
     if(a.taskGraph){
-      const validation=yield* BoardNativeValidation.verifyHistorical(s,plan.id,a.taskGraph.validationRef)
+      if(a.taskGraph.validationRef!==validation.id)return yield* refuse('Historical validation differs')
       const taskGraph=yield* BoardNativeTaskPlan.commitment(s,{dispatchEventID:eventID,projectID:e.projectID,issueID:e.issueID,authorSessionID:b.id,validation})
       if(!same(taskGraph,a.taskGraph)||!same(state.taskGraph,a.taskGraph))return yield* refuse("Historical committed Task graph differs")
     }
     return { planRef: plan.id, eventID: found.id, state, replayed: true }
   }
+ return undefined
+})
+export const readSettledPlanning=Effect.fn('BoardNativePlanning.readSettledPlanning')(function*(s:RecordedPlanningServices,eventID:string){return yield* readSettledAt(s,eventID,yield* recordedPlanningSource(s,eventID))})
+export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(function* (
+  s: SettleServices,
+  publication: Parameters<typeof MaestroPlanningTools.recordBoardPlan>[1],
+  eventID: string,
+  before:Effect.Effect<void>=Effect.void,
+) {
+  const source=yield* recordedPlanningSource(s,eventID),{original,b,reply,writer,commandID}=source
+  const prior=yield* readSettledAt(s,eventID,source);if(prior)return prior
   const route = yield* NativeSession.committedDelivery(s.db, s.board, s.store, eventID).pipe(
     Effect.catchDefect(() => Effect.fail(refuse("Planning dispatch no longer current"))),
   )
@@ -418,12 +437,17 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
     route.scope.revision !== original.scope.revision
   )
     return yield* refuse("Current dispatch differs")
+  const guard=route.guard.pipe(Effect.andThen(before));yield* guard
   const planned = yield* MaestroPlanningTools.recordBoardPlan(s, publication, {
     eventID,
     authorMessageID: reply.replyID,
-  })
+  },before)
   const planRef = planned.record.planRevisionID
-  const validation = yield* BoardNativeValidation.qualify(s, planRef, route.guard)
+  const pinnedPlan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,planRef).pipe(Effect.mapError(e=>refuse(e.reason)))
+  if(pinnedPlan.revision!=='v4')return yield* refuse("Exact native reviewed policy revision missing")
+  yield* MaestroPlanningTools.verifyCurrentWPPolicyPin(s,pinnedPlan)
+  const validation = yield* BoardNativeValidation.qualify(s, planRef, guard)
+  yield* MaestroPlanningTools.verifyCurrentWPPolicyPin(s,pinnedPlan)
   const taskGraph=yield* BoardNativeTaskPlan.commitment(s,{dispatchEventID:eventID,projectID:original.scope.projectID,issueID:original.scope.issueID,authorSessionID:b.id,validation})
   const action: Extract<BoardSchema.NativeAction, { kind: "result" }> = {
     kind: "result",
@@ -434,7 +458,8 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
     requiresMandate: true,
     ...(taskGraph?{taskGraph}:{}),
   }
-  yield* route.guard
+  yield* guard
+  yield* MaestroPlanningTools.verifyCurrentWPPolicyPin(s,pinnedPlan)
   const state = yield* s.board
     .nativeCommandWithHost(
       {
@@ -447,7 +472,8 @@ export const settlePlanning = Effect.fn("BoardNativePlanning.settlePlanning")(fu
       writer,
       {
         verify: (input, actor) =>
-          BoardNativeEvidence.verify(s, input, actor).pipe(
+          guard.pipe(Effect.andThen(MaestroPlanningTools.verifyCurrentWPPolicyPin(s,pinnedPlan)),
+            Effect.andThen(BoardNativeEvidence.verify(s,input,actor)),
             Effect.mapError((e) => new Board.RefusedError({ message: e.message })),
           ),
       },

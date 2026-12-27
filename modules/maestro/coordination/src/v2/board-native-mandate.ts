@@ -24,6 +24,7 @@ import type { Model } from "@orchestra/schema/model"
 import type { NativeAction, Writer } from "@orchestra/schema/board"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { MaestroApprovalTools } from "./tools/approval"
+import {MaestroPlanningTools} from "./tools/planning"
 import type { MaestroChainTools } from "./tools/chain"
 import { MaestroReviewRecords } from "./tools/review-records"
 import { GovernanceRecordsV2 } from "./governance/records"
@@ -123,6 +124,7 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
     parent.projectID !== services.location.project.id
   )
     return yield* refuse("Authority placement mismatch")
+  if(mode==='task'&&method==='tasks-v3'){if(!revision.wpAcceptancePin||!BoardNative.isOwnerWPPolicyRef(revision.wpAcceptancePin.policy.policyRef))return yield* refuse('Exact owner-authorized WP policy required');yield* MaestroPlanningTools.verifyCurrentWPPolicyPin(services,revision).pipe(Effect.mapError(e=>refuse(e.message)))}
   yield* WorkflowAdmissionV2.upstream(services, revision)
   const validation = yield* GovernanceRecordsV2.readValidation(services.db, validationRef)
   if(revision.revision==="v4"&&BoardNative.isPlanningSession(revision.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,revision.id,validationRef,true)

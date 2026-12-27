@@ -336,6 +336,10 @@ const layer = Layer.effect(
         const beforeCommit = options?.beforeCommit
         const inheritParentPlacement = options?.inheritParentPlacement === true
         const sessionID = input.id ?? SessionSchema.ID.create()
+        if(BoardNative.isWPIntegrationSession(sessionID)){
+          if(forkSource||!options)return yield* new NotFoundError({sessionID})
+          yield* BoardPlanningSession.checkWPIntegrationCreate(db,sessionID,input,options).pipe(Effect.mapError(()=>new NotFoundError({sessionID})))
+        }
         if(BoardNative.isTaskReviewSession(sessionID)){
           if(!beforeCommit)return yield* new NotFoundError({sessionID})
           yield* BoardReviewSession.checkTaskCreation(db,sessionID,input).pipe(Effect.mapError(()=>new NotFoundError({sessionID})))
@@ -491,7 +495,7 @@ const layer = Layer.effect(
               topology.withPermit(Effect.gen(function* () {
                 yield* result.get(sessionID)
                 const covered = [...new Set([...ids, ...(yield* SessionLifecycle.descendants(db, sessionID))])]
-                if(covered.some(id=>BoardNative.isPlanningSession(id)))return yield* new NotFoundError({sessionID})
+                if(covered.some(id=>BoardNative.isNoToolBoardSession(id)))return yield* new NotFoundError({sessionID})
                 for(const id of covered)if(BoardNative.isTaskReviewSession(id)||(yield* BoardWorkflowMandate.isTaskReserved(db,id)))return yield* new NotFoundError({sessionID})
                 if (covered.some((id) => closing.has(id) && closing.get(id) !== token))
                   return yield* new NotFoundError({ sessionID })
@@ -529,12 +533,14 @@ const layer = Layer.effect(
             const taskStage=BoardTaskWorkflowMandate.isStageOptions(options)
             if((taskStage||messageID.startsWith('msg_board_task_'))&&(!taskStage||input.resume!==false||delivery!=='queue'))return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_TASK_HOST_STAGE_REQUIRED',detail:'Task inputs are admitted only by the exact authorized Board host.'})
             const expected = { sessionID: input.sessionID, messageID, prompt, delivery }
+            const wpStage=BoardPlanningSession.isWPIntegrationStageOptions(options)
+            if((wpStage||BoardNative.isWPIntegrationSession(input.sessionID))&&(!wpStage||input.resume!==false||delivery!=='queue'))return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_PLANNING_WP_INTEGRATION_HELD',detail:'Exact WP integration host staging required.'})
             if(BoardNative.isTaskReviewSession(input.sessionID)&&(!BoardReviewSession.isTaskStageOptions(options)||input.resume!==false||delivery!=="queue"))return yield* new PromptBlockedError({sessionID:input.sessionID,reason:"BOARD_TASK_REVIEW_HOST_REQUIRED",detail:"Task reviewer requires exact native host authorization."})
-            const checkMandate = (taskStage?BoardTaskWorkflowMandate.checkStage(db,expected,options):BoardWorkflowMandate.checkPrompt(db,expected)).pipe(Effect.andThen(BoardNative.isTaskReviewSession(input.sessionID)?BoardReviewSession.checkTaskStage(db,expected,options):BoardReviewSession.checkPrompt(db,expected)),Effect.andThen(BoardPlanningSession.checkPrompt(db,{...expected,resume:input.resume})),Effect.andThen(BoardPlanningSession.checkFramePrompt(db,{...expected,resume:input.resume})),Effect.mapError(error=>new PromptBlockedError({sessionID:input.sessionID,reason:error.reason,detail:"Board mandate does not authorize this input."})))
+            const checkMandate = (taskStage?BoardTaskWorkflowMandate.checkStage(db,expected,options):BoardWorkflowMandate.checkPrompt(db,expected)).pipe(Effect.andThen(BoardNative.isTaskReviewSession(input.sessionID)?BoardReviewSession.checkTaskStage(db,expected,options):BoardReviewSession.checkPrompt(db,expected)),Effect.andThen(BoardPlanningSession.checkPrompt(db,{...expected,resume:input.resume})),Effect.andThen(BoardPlanningSession.checkFramePrompt(db,{...expected,resume:input.resume})),Effect.andThen(wpStage?BoardPlanningSession.checkWPIntegrationStage(db,expected,options):Effect.void),Effect.mapError(error=>new PromptBlockedError({sessionID:input.sessionID,reason:error.reason,detail:"Board mandate does not authorize this input."})))
             yield* checkMandate
             const approval = yield* restore(hooks.prompt({ ...input, id: messageID }))
             const notes = approval?.notes ?? []
-            if((taskStage||BoardNative.isTaskReviewSession(input.sessionID))&&notes.length)return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_TASK_HOOK_CONTEXT_CHANGED',detail:'Task input must match its frozen review context.'})
+            if((wpStage||taskStage||BoardNative.isTaskReviewSession(input.sessionID))&&notes.length)return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_TASK_HOOK_CONTEXT_CHANGED',detail:'Task input must match its frozen review context.'})
             const admit = SessionInput.admit(db, events, {
               id: messageID,
               sessionID: input.sessionID,
@@ -725,7 +731,7 @@ const layer = Layer.effect(
       }),
       active: execution.active,
       resume: Effect.fn("V2Session.resume")(function* (sessionID) {
-        if(BoardNative.isTaskReviewSession(sessionID)||BoardNative.isPlanningSession(sessionID)||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new RunFailedError({sessionID,message:"Board work is staged only"})
+        if(BoardNative.isTaskReviewSession(sessionID)||BoardNative.isNoToolBoardSession(sessionID)||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new RunFailedError({sessionID,message:"Board work is staged only"})
         yield* topology.withPermit(
           Effect.gen(function* () {
             if (closing.has(sessionID)) return yield* new NotFoundError({ sessionID })

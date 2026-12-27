@@ -1,6 +1,6 @@
 export * as WorkflowSettlementV2 from "./settlement"
 
-import { randomUUID } from "node:crypto"
+import { randomUUID, createHash } from "node:crypto"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { ToolFailure } from "@orchestra/llm"
@@ -345,14 +345,24 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     const wrapped=ToolSafetySandbox.wrap(ChildProcess.make(process.execPath,args,{cwd:directory,extendEnv:false}),taskConfinement?{acquire:false}:undefined)
     const command=yield* (taskConfinement?wrapped.pipe(Effect.provideService(ToolSafety.NativeContext,{directory,projectID:taskConfinement.projectID}),Effect.provideService(ToolSafety.RuntimeProfile,{...taskConfinement.profile,writeRoots:[temporary]})):wrapped)
     const result = yield* processes.run(command, { timeout: "55 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 })
-    const refused = (status: "missing" | "acquisition-error", reason: string) => ({ outcome: { status }, reason })
+    const refused = (status: "missing" | "acquisition-error", reason: string) => ({ outcome: { status }, reason, report:undefined })
     if (result.stdoutTruncated || result.stderrTruncated) return refused("acquisition-error", "RUNNER_OUTPUT_OVERFLOW")
     const info = yield* fs.stat(file).pipe(Effect.orElseSucceed(() => undefined))
     if (!info) return refused("missing", "RUNNER_REPORT_MISSING")
     if (info.type !== "File" || info.size > 512 * 1024) return refused("acquisition-error", "RUNNER_REPORT_OVERFLOW_OR_TYPE")
     if ((yield* fs.realPath(file)) !== file) return refused("acquisition-error", "RUNNER_REPORT_SYMLINK")
-    const bytes = yield* fs.readFileString(file)
-    if (Buffer.byteLength(bytes, "utf8") !== Number(info.size)) return refused("acquisition-error", "RUNNER_REPORT_CHANGED")
+    const raw=yield* fs.readFile(file)
+    if(raw.byteLength!==Number(info.size)||raw.byteLength>512*1024)return refused("acquisition-error","RUNNER_REPORT_CHANGED")
+    const bytes=yield* Effect.try({try:()=>new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(raw),catch:()=>new RelayWorkflowBinding.Held({reason:"RUNNER_REPORT_INVALID_ENCODING"})})
+    return yield* parsePackageReport(bytes,result.exitCode)
+  },
+  Effect.scoped,
+)
+
+/** Strict, unfiltered Bun JUnit report: retain exact case identities, not raw XML. */
+export const parsePackageReport=Effect.fn("WorkflowSettlementV2.parsePackageReport")(function*(bytes:string,exitCode:number){
+    const refused = (status: "missing" | "acquisition-error", reason: string) => ({ outcome: { status }, reason, report:undefined })
+    if(Buffer.byteLength(bytes,"utf8")>512*1024||!Number.isSafeInteger(exitCode))return refused("acquisition-error","RUNNER_REPORT_OVERFLOW_OR_TYPE")
     const document = yield* Effect.gen(function* () {
       const { XMLParser, XMLValidator } = yield* Effect.tryPromise(() => import("fast-xml-parser"))
       if (XMLValidator.validate(bytes, { allowBooleanAttributes: false }) !== true) return undefined
@@ -375,8 +385,10 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     const suites = document.testsuite
     const cases = suites.flatMap((suite) =>
       (suite.testcase ?? []).map((item) => ({
+        file: item["@file"],
+        name: item["@name"],
         assertions: item["@assertions"],
-        status: "skipped" in item ? "skip" : "failure" in item || "error" in item ? "fail" : "pass",
+        status: ("skipped" in item ? "skip" : "failure" in item || "error" in item ? "fail" : "pass") as "pass"|"fail"|"skip",
       })),
     )
     const skipped = cases.filter((item) => item.status === "skip").length
@@ -399,15 +411,13 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     )
       return refused("acquisition-error", "RUNNER_COUNTS_EMPTY_OR_CONTRADICTORY")
     const outcome: Outcome =
-      failed || result.exitCode !== 0
-        ? { status: "fail", exitCode: result.exitCode === 0 ? 1 : Math.min(255, Math.max(1, result.exitCode)) }
+      failed || exitCode !== 0
+        ? { status: "fail", exitCode: exitCode === 0 ? 1 : Math.min(255, Math.max(1, exitCode)) }
         : skipped
           ? { status: "skip" }
           : { status: "pass", exitCode: 0 }
-    return { outcome, reason: skipped ? "RUNNER_SKIPPED_CASES" : undefined }
-  },
-  Effect.scoped,
-)
+    return { outcome, reason: skipped ? "RUNNER_SKIPPED_CASES" : undefined, report:{sha256:createHash("sha256").update(bytes,"utf8").digest("hex"),cases} }
+})
 
 /**
  * Maestro may request the release of a parked arm, but only the owner's answer to the approval releases it. Approving

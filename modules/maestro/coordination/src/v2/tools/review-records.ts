@@ -508,7 +508,7 @@ const verifyReviewFinish=Effect.fn('MaestroReviewRecords.verifyReviewFinish')(fu
   if(promptIndex<0)return yield* reviewRejected("board-review-turn-mismatch")
   const later=messages.slice(promptIndex+1),boundary=later.findIndex(msg=>msg.type==="user"),within=boundary<0?later:later.slice(0,boundary)
   const final=TaskTool.completedReply(messages,SessionMessage.ID.make(origin.promptID))
-  if(!within.some(msg=>msg.id===origin.assistantMessageID)||!final||(task&&(final.agent!=="lucy"||!isDeepStrictEqual(final.model,origin.model)||final.id===origin.assistantMessageID||final.finish!=="stop"||final.error)))return yield* reviewRejected("board-review-turn-incomplete")
+  if(!within.some(msg=>msg.id===origin.assistantMessageID)||!final||final.agent!=="lucy"||!isDeepStrictEqual(final.model,origin.model)||final.finish!=="stop"||final.error||(task&&final.id===origin.assistantMessageID))return yield* reviewRejected("board-review-turn-incomplete")
   const entry=yield* services.store.message(SessionMessage.ID.make(origin.assistantMessageID))
   if(!entry||entry.sessionID!==child.id||entry.message.type!=="assistant"||entry.message.agent!=="lucy"||!entry.message.time.completed||entry.message.error||!isDeepStrictEqual(entry.message.model,origin.model)||!entry.message.content.some(part=>part.type==="tool"&&part.id===origin.toolCallID&&part.name==="maestro_record_review"&&part.state.status==="completed"&&part.state.structured?.reviewReceiptID===receiptID&&(!task||isDeepStrictEqual(part.state.structured,expectedToolRecord))))return yield* reviewRejected("board-review-tool-reply-mismatch")
   return origin

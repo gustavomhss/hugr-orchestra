@@ -14,6 +14,7 @@ import { Board } from "@orchestra/core/board/board"
 import { BoardNative } from "@orchestra/core/board/native"
 import { BoardMetricFacts } from "@orchestra/core/board/metric-facts"
 import { NativeSession } from "@orchestra/core/board/native-session"
+import {BoardPlanningSession} from "@orchestra/core/board/planning-session"
 import { atlas,units } from "./fixture/native-board-atlas"
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -566,6 +567,26 @@ const planServices={db,events,store,board,governance,atlas:{git:cli,fs:filesyste
     expect(yield* BoardNativeAdmission.metricFrame(svc,fifo.dispatchEventID)).toMatchObject({sessionID:second.id,issueID:fifoCap.issue!.id,fromSeq:expect.any(Number),toSeq:null})
     expect(requests).toHaveLength(0)
 
+    const policyFlag=process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN
+    yield* Effect.acquireUseRelease(Effect.sync(()=>{delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN}),()=>Effect.gen(function*(){
+     const policyCap=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:'Owner configured planning',body:'Named case policy fixture',epic:null})
+     if(!policyCap.issue)return yield* Effect.die('Expected policy fixture capture')
+     const policyRoot=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model}),policyPayload={projectID:snap.project.id,authoritySessionID:policyRoot.id}
+     const policy=yield* board.nativeScope(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),action:{kind:'wp-acceptance-policy-set',issueID:policyCap.issue.id,expectedRevision:-1,selection:{mode:'local-maestro-linear-named-v1',requiredCases:[{file:'test/policy.test.ts',name:'fixture case',minAssertions:1}]}}})
+     expect(policy.policyRevision).toBe(0)
+     expect(yield* stageHost.options(coreProjectID,policyCap.issue.id)).toMatchObject({availability:'unavailable',reason:'Owner WP acceptance policy requires the tasks-v3 planning method.',authorities:[],preparation:null})
+     const denied=yield* Effect.exit(stageHost.stage(coreProjectID,policyCap.issue.id,policyPayload));expect(Exit.isFailure(denied)).toBe(true);if(Exit.isFailure(denied))expect(String(denied.cause)).toContain('Owner WP acceptance policy requires the tasks-v3 planning method.')
+     expect(yield* board.nativeState('PLN',policyCap.issue.number)).toBeUndefined();expect((yield* board.nativeJournal(coreProjectID,policyCap.issue.id)).entries).toEqual([]);expect(requests).toHaveLength(0)
+     process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN='1'
+     expect((yield* stageHost.options(coreProjectID,policyCap.issue.id)).availability).toBe('available')
+     const policyStage=yield* stageHost.stage(coreProjectID,policyCap.issue.id,policyPayload)
+     const policyState=yield* board.nativeState('PLN',policyCap.issue.number)
+     expect(BoardNative.planningMethod(policyCap.issue.title,policyCap.issue.body,policyState!.reservedSeats.archie!.prompt)).toBe('tasks-v3')
+     expect(policyStage.status).toBe('queued');expect(policyStage.authorityStatus).toBe('queued')
+     for(const id of [policyStage.inputID,policyStage.authorityInputID]){const q=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(id))).get().pipe(Effect.orDie);expect(q?.promoted_seq).toBeNull();expect(q?.wake_requested).toBe(false)}
+     delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN
+     expect((yield* stageHost.options(coreProjectID,policyCap.issue.id)).availability).toBe('available');expect(yield* stageHost.stage(coreProjectID,policyCap.issue.id,policyPayload)).toEqual(policyStage);expect(requests).toHaveLength(0)
+    }),()=>Effect.sync(()=>{if(policyFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN=policyFlag}))
     return receipt
   }),()=>Effect.sync(()=>{if(stageFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE=stageFlag;if(taskFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN=taskFlag}))
   const prepared=yield* BoardNativePlanning.stage(svc,input)
@@ -588,7 +609,33 @@ const planServices={db,events,store,board,governance,atlas:{git:cli,fs:filesyste
   const frame2=yield* BoardNativeAdmission.stageAuthority(svc,p2.route.intent.eventID)
   expect(yield* refused(BoardNativeAdmission.runAuthority(svc,p2.route.intent.eventID))).toBe(true)
   expect(requests).toHaveLength(0)
-  const readyReceipt=yield* BoardNativeAdmission.runAuthority(svc,prepared.route.intent.eventID)
+  const checkpointHost=MaestroBoardPlanningHost.make({...svc,withLocation:()=>Effect.die('Recorded checkpoint must not acquire model catalog'),withSettlement:(p,use)=>p.id===parent.id?use(planServices,publication):Effect.fail('Wrong fixture parent')})
+  const checkpointInput={projectID:snap.project.id,dispatchEventID:prepared.route.intent.eventID,expectedRevision:prepared.route.scope.revision,checkpoint:'admission' as const}
+  const withReconcile=<A,E>(operation:Effect.Effect<A,E>)=>Effect.acquireUseRelease(Effect.sync(()=>{const previous=[process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE,process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE] as const;process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE='1';process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE='1';return previous}),()=>operation,previous=>Effect.sync(()=>{for(const [i,key] of ['ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE','ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE'].entries()){const value=previous[i];if(value===undefined)delete process.env[key];else process.env[key]=value}}))
+  const reconcile=(issueID:string,input:Parameters<typeof checkpointHost.reconcile>[2])=>withReconcile(checkpointHost.reconcile(coreProjectID,issueID,input))
+  expect(yield* refused(Effect.acquireUseRelease(Effect.sync(()=>{const prior=process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE;delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE;return prior}),()=>checkpointHost.reconcile(coreProjectID,cap.issue!.id,checkpointInput),prior=>Effect.sync(()=>{if(prior!==undefined)process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE=prior})))).toBe(true)
+  expect(yield* refused(reconcile(cap.issue.id,checkpointInput))).toBe(true)
+  expect(yield* refused(reconcile(cap.issue.id,{...checkpointInput,expectedRevision:checkpointInput.expectedRevision+1}))).toBe(true)
+  expect(yield* refused(reconcile(cap2.issue.id,checkpointInput))).toBe(true)
+  expect(yield* refused(reconcile(cap.issue.id,{...checkpointInput,checkpoint:'plan'}))).toBe(true);expect(requests).toHaveLength(0)
+  const drained=yield* exec.exclusive(parent.id,exec.withRunner(parent.id,r=>BoardPlanningSession.withFrameRun(db,parent.id,frame.messageID,r.run({sessionID:parent.id,force:false}))),{discardPending:false})
+  expect(Option.isSome(drained)).toBe(true)
+  expect(yield* BoardNativeAdmission.readRecorded(svc,prepared.route.intent.eventID)).toBeUndefined()
+  const modelRace=yield* Effect.exit(BoardNativeAdmission.settle(svc,prepared.route.intent.eventID,db.update(SessionTable).set({model:{providerID:model.providerID,id:ModelV2.ID.make('cold-review-fixture')}}).where(eq(SessionTable.id,parent.id)).run().pipe(Effect.orDie,Effect.asVoid)))
+  expect(Exit.isFailure(modelRace)).toBe(true);expect((yield* store.get(parent.id))?.model).toEqual(model)
+  expect(yield* BoardNativeAdmission.readRecorded(svc,prepared.route.intent.eventID)).toBeUndefined();expect(requests).toHaveLength(1)
+  const beforeAdmissionInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeAdmissionFacts=yield* BoardMetricFacts.read(db,[parent.id,prepared.child.id])
+  yield* board.settings('PLN',{budget_usd:0,reason:'Checkpoint cap'},'owner')
+  expect(yield* refused(reconcile(cap.issue.id,checkpointInput))).toBe(true)
+  expect(yield* BoardNativeAdmission.readRecorded(svc,prepared.route.intent.eventID)).toBeUndefined()
+  yield* board.settings('PLN',{budget_usd:null,reason:'Restore checkpoint cap'},'owner')
+  const ready=yield* reconcile(cap.issue.id,checkpointInput)
+  expect(ready).toMatchObject({kind:'admission-recorded',outcome:'READY_TO_DRAFT',receiptID:frame.receiptID})
+  expect(yield* reconcile(cap.issue.id,checkpointInput)).toEqual(ready)
+  expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(beforeAdmissionInputs)
+  expect(yield* BoardMetricFacts.read(db,[parent.id,prepared.child.id])).toEqual(beforeAdmissionFacts)
+  const readyReceipt=yield* BoardNativeAdmission.verify(svc,prepared.route.intent.eventID)
+
   expect(readyReceipt.record.outcome).toBe("READY_TO_DRAFT")
   expect(yield* BoardNativeAdmission.inspectPreparation(svc,prepared.route.intent.eventID)).toMatchObject({inputID:frame.messageID,status:"promoted",outcome:"READY_TO_DRAFT"})
   expect(readyReceipt.record.messageID).toBe(frame.messageID)
@@ -616,7 +663,7 @@ const bogus={kind:"result" as const,outcome:"plan-ready" as const,sessionID:prep
 expect(yield* refused(board.nativeCommandWithHost({project:"PLN",number:cap.issue.number,commandID:"negative-unproven-plan",expectedRevision:prepared.route.scope.revision,action:bogus},writer,{verify:()=>Effect.succeed(bogus)}))).toBe(true)
 const dirtyPath=path.join(directory,"dirty-native-validation.txt")
 yield* Effect.promise(()=>fs.writeFile(dirtyPath,"Dirty readiness control."))
-expect(yield* refused(BoardNativePlanning.settlePlanning(planServices,publication,prepared.route.intent.eventID))).toBe(true)
+expect(yield* refused(reconcile(cap.issue.id,{...checkpointInput,checkpoint:'plan'}))).toBe(true)
 expect((yield* board.nativeState("PLN",cap.issue.number))?.column).toBe("archie-plan")
 expect((yield* board.nativeJournal(coreProjectID,cap.issue.id)).entries.filter(e=>e.kind==="result")).toHaveLength(0)
 yield* Effect.promise(()=>fs.rm(dirtyPath))
@@ -633,12 +680,23 @@ for(const [index,action] of [unqualified,{...unqualified,taskGraph:{...graph,tas
  expect(yield* refused(board.nativeCommandWithHost({project:"PLN",number:cap.issue.number,commandID:"negative-graph-"+index,expectedRevision:prepared.route.scope.revision,action},writer,{verify:()=>Effect.succeed(action)}))).toBe(true)
 }
 expect((yield* board.nativeState("PLN",cap.issue.number))?.column).toBe("archie-plan")
-const settlement=yield* BoardNativePlanning.settlePlanning(planServices,publication,prepared.route.intent.eventID)
+const beforeSettleInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeSettleFacts=yield* BoardMetricFacts.read(db,[parent.id,prepared.child.id])
+const planCheckpoint=yield* reconcile(cap.issue.id,{...checkpointInput,checkpoint:'plan'})
+expect(planCheckpoint.kind).toBe('plan-ready')
+const settlement=yield* BoardNativePlanning.readSettledPlanning(planServices,prepared.route.intent.eventID)
+if(!settlement)return yield* Effect.die('Expected actual reconciled plan-ready receipt')
+expect(planCheckpoint).toMatchObject({planRef:settlement.planRef,eventID:settlement.eventID})
+expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(beforeSettleInputs)
+expect(yield* BoardMetricFacts.read(db,[parent.id,prepared.child.id])).toEqual(beforeSettleFacts)
+yield* board.settings('PLN',{budget_usd:0,reason:'Historical replay cap'},'owner')
+expect(yield* reconcile(cap.issue.id,{...checkpointInput,checkpoint:'plan'})).toEqual(planCheckpoint)
+expect(yield* reconcile(cap.issue.id,checkpointInput)).toEqual(ready)
+yield* board.settings('PLN',{budget_usd:null,reason:'Restore cap'},'owner')
 expect(settlement.state.column).toBe("lucy-plan")
 expect(settlement.state.planRef).toBe(settlement.planRef)
 expect(settlement.state.mandateRequired).toBe(true)
 expect(settlement.state.taskGraph).toEqual(graph)
-expect(settlement.replayed).toBe(false)
+expect(settlement.replayed).toBe(true)
 const replayed=yield* BoardNativePlanning.settlePlanning(planServices,publication,prepared.route.intent.eventID)
 expect(replayed.replayed).toBe(true)
 expect(replayed.planRef).toBe(settlement.planRef)
@@ -646,7 +704,7 @@ expect(replayed.eventID).toBe(settlement.eventID)
 expect(replayed.state.taskGraph).toEqual(graph)
 const plan=yield* GovernanceRecordsV2.readWorkflowRevision(db,settlement.planRef)
 const validationID="evt_maestro_validation_"+MaestroReviewRecords.hash([parent.id,"board-wp-"+plan.revisionHash])
-expect(settlement.validationRef).toBe(validationID)
+expect(settlement.state.taskGraph?.validationRef).toBe(validationID)
 const qualified=yield* BoardNativeValidation.verify(planServices,plan.id,validationID,true)
 expect(qualified.outcome).toBe("VALID")
 expect(qualified.checks.map(c=>[c.id,c.status])).toEqual(["admission","atlas-context","author-provenance","contract-sections","task-contracts","workflow-binding"].map(id=>[id,"PASS"]))
@@ -698,8 +756,15 @@ expect((yield* board.nativeJournal(coreProjectID,cap.issue.id)).entries.filter(e
 expect(requests).toHaveLength(2)
 
   // Second independent queued frame is assessed next, but material blocker never opens its planning provider.
-  const r2=yield* BoardNativeAdmission.runAuthority(svc,p2.route.intent.eventID)
-  expect(r2.record.outcome).toBe("CLARIFY")
+  const drain2=yield* exec.exclusive(parent.id,exec.withRunner(parent.id,r=>BoardPlanningSession.withFrameRun(db,parent.id,frame2.messageID,r.run({sessionID:parent.id,force:false}))),{discardPending:false})
+  expect(Option.isSome(drain2)).toBe(true)
+  const secondCheckpoint={projectID:snap.project.id,dispatchEventID:p2.route.intent.eventID,expectedRevision:p2.route.scope.revision,checkpoint:'admission' as const}
+  const clarify=yield* reconcile(cap2.issue.id,secondCheckpoint)
+  expect(clarify).toMatchObject({kind:'admission-recorded',outcome:'CLARIFY'})
+  const r2=yield* BoardNativeAdmission.readRecorded(svc,p2.route.intent.eventID)
+  expect(r2?.record.outcome).toBe("CLARIFY")
+  expect(yield* reconcile(cap2.issue.id,secondCheckpoint)).toEqual(clarify)
+  expect(yield* refused(reconcile(cap2.issue.id,{...secondCheckpoint,checkpoint:'plan'}))).toBe(true)
   expect(yield* BoardNativeAdmission.inspectPreparation(svc,p2.route.intent.eventID)).toMatchObject({inputID:frame2.messageID,status:"promoted",outcome:"CLARIFY"})
   expect((yield* SessionInput.find(db,frame2.messageID))?.promotedSeq).not.toBeUndefined()
   expect(yield* refused(BoardNativePlanning.run(svc,input2))).toBe(true)
@@ -779,6 +844,13 @@ const reviewerServices={...planServices,sessions,models,review:actualReviewRunti
 const reviewReq={eventID:settlement.eventID,validationRecordID:validated.id,model:reviewModel,tier:'quick'}
 const beforeReview=requests.length
 expect(yield* refused(BoardNativeReview.request(reviewerServices,{...reviewReq,validationRecordID:'evt_wrong'}))).toBe(true);expect(requests).toHaveLength(beforeReview)
+const reviewCheckpoint={projectID:snap.project.id,dispatchEventID:settlement.eventID,expectedRevision:settlement.state.revision,checkpoint:'plan-review' as const}
+const sessionsBefore=yield* sessions.list()
+expect(yield* refused(reconcile(cap.issue!.id,reviewCheckpoint))).toBe(true)
+expect(requests).toHaveLength(beforeReview)
+expect(yield* sessions.list()).toEqual(sessionsBefore)
+expect(yield* refused(reconcile(cap2.issue!.id,reviewCheckpoint))).toBe(true)
+expect(yield* refused(reconcile(cap.issue!.id,{...reviewCheckpoint,expectedRevision:reviewCheckpoint.expectedRevision+1}))).toBe(true)
 const cold=yield* BoardNativeReview.request(reviewerServices,reviewReq);
 if(cold.disposition==='blocked'){
   console.log('Actual host blockers:',JSON.stringify(cold.blockers))
@@ -793,9 +865,22 @@ if(cold.disposition==='blocked'){
   const afterReview=requests.length;expect(afterReview).toBeGreaterThan(beforeReview)
   expect(yield* BoardNativeReview.request(reviewerServices,reviewReq)).toEqual(cold);expect(requests).toHaveLength(afterReview)
   const beforeHold=(yield* BoardNative.readJournalEntries(db,snap.project.id)).length
-  const hold=yield* BoardNativeReview.settle(reviewerServices,reviewReq);expect(hold.disposition).toBe('blocked');expect(hold.replayed).toBe(false)
+  const inputBefore=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),factsBefore=yield* BoardMetricFacts.read(db,[parent.id,prepared.child.id,cold.actor.sessionID!]),seatsBefore=yield* sessions.list()
+  yield* board.settings('PLN',{budget_usd:0,reason:'Recorded review cap'},'owner')
+  expect(yield* refused(reconcile(cap.issue!.id,reviewCheckpoint))).toBe(true)
+  expect((yield* BoardNative.readJournalEntries(db,snap.project.id))).toHaveLength(beforeHold)
+  yield* board.settings('PLN',{budget_usd:null,reason:'Restore recorded review cap'},'owner')
+  const hold=yield* reconcile(cap.issue!.id,reviewCheckpoint)
+  expect(hold).toMatchObject({kind:'plan-review-recorded',disposition:'blocked',sourceReplyID:cold.sourceReplyID,planRef:settlement.planRef})
+  if(hold.kind!=='plan-review-recorded')return yield* Effect.die('Exact review result missing')
   expect(yield* refused(BoardNativePlanning.stageRework(svc,hold.eventID))).toBe(true)
-  const holdReplay=yield* BoardNativeReview.settle(reviewerServices,reviewReq);expect(holdReplay.eventID).toBe(hold.eventID);expect(holdReplay.replayed).toBe(true)
+  expect(yield* reconcile(cap.issue!.id,reviewCheckpoint)).toEqual(hold)
+  yield* board.settings('PLN',{budget_usd:0,reason:'Historical review replay cap'},'owner')
+  expect(yield* reconcile(cap.issue!.id,reviewCheckpoint)).toEqual(hold)
+  yield* board.settings('PLN',{budget_usd:null,reason:'Restore recorded review cap'},'owner')
+  expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(inputBefore)
+  expect(yield* BoardMetricFacts.read(db,[parent.id,prepared.child.id,cold.actor.sessionID!])).toEqual(factsBefore)
+  expect(yield* sessions.list()).toEqual(seatsBefore)
   const journal=yield* BoardNative.readJournalEntries(db,snap.project.id);expect(journal).toHaveLength(beforeHold+1)
   expect(journal.at(-1)?.event.action).toMatchObject({kind:'message',toSeat:'maestro'});expect(journal.at(-1)?.event.actor).toEqual(cold.actor)
   expect(requests).toHaveLength(afterReview)
@@ -816,9 +901,12 @@ const reviewedSession=yield* sessions.get(SessionV2.ID.make(cold.actor.sessionID
 const reviewMessages=yield* sessions.messages({sessionID:reviewedSession.id,order:'asc'});expect(reviewMessages.some(m=>m.type==='assistant'&&m.id===cold.actor.messageID&&m.content.some(p=>p.type==='tool'&&p.id===cold.actor.callID&&p.state.status==='completed'&&p.state.structured?.reviewReceiptID===cold.receiptID))).toBe(true)
 expect(requests.length).toBeGreaterThan(beforeReview);const afterReview=requests.length;expect(yield* BoardNativeReview.request(reviewerServices,reviewReq)).toEqual(cold);expect(requests).toHaveLength(afterReview)
 const cur=yield* board.nativeState('PLN',cap.issue.number);if(!cur||cur.column!=='lucy-plan')return yield* Effect.die('Review receipt must not advance uncommitted card')
-const actual=yield* BoardNativeReview.settle(reviewerServices,reviewReq);if(!('state' in actual))return yield* Effect.die('Missing actual review settlement')
-const resultState=actual.state
-const replay=yield* BoardNativeReview.settle(reviewerServices,reviewReq);expect(replay.eventID).toBe(actual.eventID);expect(replay.replayed).toBe(true)
+const reviewInputBefore=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+const actual=yield* reconcile(cap.issue!.id,reviewCheckpoint)
+expect(actual).toMatchObject({kind:'plan-review-recorded',disposition:'pass',receiptID:cold.receiptID,planRef:settlement.planRef})
+const resultState=yield* board.nativeState('PLN',cap.issue.number);if(!resultState)return yield* Effect.die('Missing actual review settlement')
+expect(yield* reconcile(cap.issue!.id,reviewCheckpoint)).toEqual(actual)
+expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(reviewInputBefore)
 expect(resultState.column).toBe('backend');expect(resultState.planReviewRef).toBe(cold.receiptID);expect(resultState.mandateRequired).toBe(true);expect(resultState.mandate).toBeUndefined();expect(requests).toHaveLength(afterReview)
   expect((yield* coordinator.active).size).toBe(0)
   return

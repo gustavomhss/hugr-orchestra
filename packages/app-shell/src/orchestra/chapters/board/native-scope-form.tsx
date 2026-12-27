@@ -5,14 +5,14 @@ import {useServerSDK} from '@/context/server-sdk'
 import {refusal} from './model'
 type Project=Extract<ServerBoardNativeProjectOutput,{kind:'bound'}>
 type Kind='campaign'|'sprint'
-type Draft=ServerBoardNativeScopeInput
+type Draft=Omit<ServerBoardNativeScopeInput,'action'>&{action:Extract<ServerBoardNativeScopeInput['action'],{kind:'campaign-create'|'sprint-set'}>}
 const cacheKey=(server:string,p:Project,kind:Kind,sprintID?:string)=>'orchestra.nativeScope.pending:'+JSON.stringify([server,p.coreProjectID,p.project.id,kind,sprintID??'new'])
 function restore(server:string,p:Project,kind:Kind,sprintID?:string):Draft|undefined{
   try{
     const d=JSON.parse(sessionStorage.getItem(cacheKey(server,p,kind,sprintID))??'null') as Draft|null
     const a=d?.action
     const ids=(v:unknown):v is string[]=>Array.isArray(v)&&v.every(id=>typeof id==='string')
-    if(!d||d.coreProjectID!==p.coreProjectID||d.projectID!==p.project.id||typeof d.commandID!=='string'||!a||typeof a.title!=='string'||!ids(a.memberWPIDs))return
+    if(!d||d.coreProjectID!==p.coreProjectID||d.projectID!==p.project.id||typeof d.commandID!=='string'||!a||!['campaign-create','sprint-set'].includes(a.kind)||typeof a.title!=='string'||!ids(a.memberWPIDs))return
     if(kind==='campaign'&&a.kind==='campaign-create'&&ids(a.acquiredWPIDs)&&typeof a.authoritySessionID==='string'&&(a.budgetUsd===null||Number.isFinite(a.budgetUsd)&&a.budgetUsd>=0))return d
     if(kind==='sprint'&&a.kind==='sprint-set'&&(a.sprintID===(sprintID??null))&&Number.isInteger(a.expectedRevision))return d
   }catch{return undefined}

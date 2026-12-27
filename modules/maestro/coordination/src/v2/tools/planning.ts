@@ -5,6 +5,7 @@ import {BoardNativeTaskPlan} from "../board-native-task-plan"
 export * as MaestroPlanningTools from "./planning"
 
 import { isDeepStrictEqual } from "node:util"
+import {and,eq,sql} from "drizzle-orm"
 import { Effect, Schema } from "effect"
 import type { Board } from "@orchestra/core/board/board"
 import { NativeSession } from "@orchestra/core/board/native-session"
@@ -174,6 +175,21 @@ export function tools(input: {
 }
 
 type PlanPublication = (placement: { readonly projectID: ProjectID }) => ReturnType<typeof WorkflowRelayV2.publication>
+export type WPPolicyScope={coreProjectID:string;boardProjectID:string;issueID:string;authoritySessionID:string;dispatchEventID:string}
+/** Trusted project policy lookup, read-only/DB-bound; never model authored or an approval request. */
+export type WPPolicySource=(scope:WPPolicyScope)=>Effect.Effect<BoardNative.WPCoveragePolicy|undefined,Tool.Failure>
+type WPPolicyPort=Pick<MaestroChainTools.Services,'db'>&{readonly wpAcceptancePolicy?:WPPolicySource}
+const readWPPolicyPin=Effect.fnUntraced(function*(s:WPPolicyPort,scope:WPPolicyScope){
+ const value=yield* s.db.transaction(()=>BoardNative.readOwnerWPPolicy(s.db,scope)).pipe(Effect.mapError(()=>held('WORKFLOW_WP_POLICY_SOURCE_UNAVAILABLE')))
+ const pin=yield* Effect.try({try:()=>value===undefined?undefined:BoardNative.makeWPAcceptancePin(value),catch:()=>held('WORKFLOW_WP_POLICY_INVALID')})
+ if(s.wpAcceptancePolicy){const extra=yield* s.wpAcceptancePolicy(scope);const asserted=yield* Effect.try({try:()=>extra===undefined?undefined:BoardNative.makeWPAcceptancePin(extra),catch:()=>held('WORKFLOW_WP_POLICY_INVALID')});if(!isDeepStrictEqual(asserted,pin))return yield* held('WORKFLOW_WP_POLICY_PIN_CHANGED')}
+ return pin
+})
+export const verifyCurrentWPPolicyPin=Effect.fnUntraced(function*(s:WPPolicyPort,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){
+ const d=plan.upstreamAttribution.dispatch,scope={coreProjectID:plan.upstreamAttribution.projectID,boardProjectID:d.boardProjectID,issueID:d.issueID,authoritySessionID:plan.sessionID,dispatchEventID:d.eventID},observed=yield* readWPPolicyPin(s,scope)
+ if(!plan.taskWorkflowBindings){if(plan.wpAcceptancePin||observed)return yield* held('WORKFLOW_WP_POLICY_METHOD_MISMATCH');return}
+ if(!isDeepStrictEqual(observed,plan.wpAcceptancePin))return yield* held('WORKFLOW_WP_POLICY_PIN_CHANGED')
+})
 const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   services: MaestroChainTools.Services,
   publication: PlanPublication,
@@ -182,6 +198,7 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   boardOrigin?: UpstreamAttribution.BoardNative,
   guard?: Effect.Effect<void, Tool.Failure>,
   taskDefinitions?:readonly BoardNativeTaskPlan.Definition[],
+  wpAcceptancePin?:BoardNative.WPAcceptancePin,
 ) {
   if (params.workflow && !params.upstream && !boardOrigin)
     return yield* held(
@@ -189,6 +206,7 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
       "A workflow plan is authored upstream: dispatch archie with task for the plan, then record this revision in this Session with upstream naming that Task.",
     )
   const reservedBoard=boardOrigin&&BoardNative.isPlanningSession(boardOrigin.authorSessionID)
+  if(wpAcceptancePin&&(!reservedBoard||!taskDefinitions?.length))return yield* held('WORKFLOW_WP_POLICY_METHOD_MISMATCH')
   const admissionGuard=reservedBoard?BoardNativeAdmission.verifyForDispatch(services,boardOrigin.dispatch.eventID,params.admissionMessageID).pipe(Effect.flatMap(r=>r.record.sessionID===sessionID?Effect.void:Effect.fail(PlanConflict(params.admissionMessageID)))):Effect.gen(function*(){const a=yield* MaestroAdmissionTools.read(services.db,{sessionID,messageID:params.admissionMessageID,methodVersion:MaestroAdmissionTools.methodVersion});if(a?.outcome!=="READY_TO_DRAFT")return yield* PlanConflict(params.admissionMessageID)})
   yield* admissionGuard
   const fields = [
@@ -271,7 +289,7 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   if (boardOrigin && !workflowBinding) return yield* held("WORKFLOW_PLAN_BINDING_MISSING")
   const revision =
     boardOrigin && workflowBinding
-      ? { ...body, revision: "v4" as const, upstreamAttribution: boardOrigin, workflowBinding, ...(taskWorkflowBindings?{taskWorkflowBindings}:{}) }
+      ? { ...body, revision: "v4" as const, upstreamAttribution: boardOrigin, workflowBinding, ...(taskWorkflowBindings?{taskWorkflowBindings}:{}), ...(wpAcceptancePin?{wpAcceptancePin}:{}) }
       : upstreamAttribution && upstreamAttribution.schema !== "maestro-upstream-board-v1"
         ? { ...body, revision: "v3" as const, upstreamAttribution, ...(workflowBinding ? { workflowBinding } : {}) }
         : { ...body, revision: "v2" as const }
@@ -298,6 +316,10 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   const persist = Effect.gen(function* () {
     if (guard) yield* guard
     if(reservedBoard)yield* admissionGuard
+    if(next.revision==='v4'&&reservedBoard){
+      const prior=yield* services.db.select({id:EventV2.EventTable.id,data:EventV2.EventTable.data}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,sessionID),eq(EventV2.EventTable.type,EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV4.type,4)),sql`json_extract(${EventV2.EventTable.data},'$.upstreamAttribution.dispatch.eventID') = ${next.upstreamAttribution.dispatch.eventID}`,...(next.wpAcceptancePin?[]:[sql`json_type(${EventV2.EventTable.data},'$.wpAcceptancePin') IS NOT NULL`]))).limit(2).all().pipe(Effect.orDie)
+      if(prior.length>1||(prior.length===1&&prior[0]!.id!==next.id))return yield* held('WORKFLOW_WP_POLICY_PIN_CONFLICT')
+    }
     const existing = yield* GovernanceRecordsV2.readPlanRevision(services.db, next.id)
     return existing
       ? isDeepStrictEqual({ ...existing, createdAt: 0 }, { ...next, createdAt: 0 })
@@ -335,16 +357,17 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
 
 /** Host only: takes fields from the exact completed Board Archie reply, not a caller-created plan. */
 export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")(function* (
-  services: MaestroChainTools.Services & { readonly board: Pick<Board.Interface, "nativeState"> },
+  services: MaestroChainTools.Services & { readonly board: Pick<Board.Interface, "nativeState"> } & WPPolicyPort,
   publication: PlanPublication,
   input: { eventID: string; authorMessageID: string },
+  before:Effect.Effect<void>=Effect.void,
 ) {
   const refusal = (message: string) => new Tool.Failure({ message })
   const route = yield* NativeSession.committedDelivery(services.db, services.board, services.store, input.eventID).pipe(
     Effect.catchDefect(() => Effect.fail(refusal("Board author dispatch stale"))),
   )
   const b = route.intent.binding
-  const guard = route.guard.pipe(
+  const guard = route.guard.pipe(Effect.andThen(before),
     Effect.catchDefect(() => Effect.fail(refusal("Board author dispatch no longer current"))),
   )
   const reply = yield* NativeSession.completed(services.db, services.store, route.intent, route.guard).pipe(
@@ -379,11 +402,21 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
     return yield* refusal("Board plan must record Archie attribution, not impersonate stakeholder/Maestro")
   if(BoardNative.isPlanningSession(b.id)&&(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID"))return yield* refusal("Native planning proposal must supply all five work-contract axioms")
   let taskDefinitions:readonly BoardNativeTaskPlan.Definition[]|undefined
+  let wpAcceptancePin:BoardNative.WPAcceptancePin|undefined
+  let policyGuard:Effect.Effect<void,Tool.Failure>=Effect.void
   if(BoardNative.isPlanningSession(b.id)){
     const method=yield* BoardNativeTaskPlan.methodAt(services,input.eventID,route.scope.projectID,route.scope.issueID,b.id)
+    const policyScope={coreProjectID:b.projectID,boardProjectID:route.scope.projectID,issueID:route.scope.issueID,authoritySessionID:b.parentID,dispatchEventID:input.eventID}
+    if(method!=='tasks-v3'&&(yield* readWPPolicyPin(services,policyScope)))return yield* held('WORKFLOW_WP_POLICY_METHOD_MISMATCH')
     if(method!=="legacy-v1"&&proposal.workCard?.includes(BoardNativeTaskPlan.reservedHeading))return yield* refusal("Native WorkCard contains reserved host decomposition heading")
     const normalized=yield* BoardNativeTaskPlan.normalize(method,route.scope.projectID,route.scope.issueID,proposal.tasks)
-    if(method==="tasks-v3"&&normalized)taskDefinitions=normalized
+    if(method==="tasks-v3"&&normalized){
+      taskDefinitions=normalized
+      if(proposal.workCard?.includes(BoardNative.wpAcceptanceHeading)||normalized.some(t=>t.workCard.includes(BoardNative.wpAcceptanceHeading)))return yield* refusal("Native WorkCard contains reserved host WP acceptance heading")
+      const read=readWPPolicyPin(services,policyScope)
+      wpAcceptancePin=yield* read
+      policyGuard=Effect.gen(function*(){if(!isDeepStrictEqual(yield* read,wpAcceptancePin))return yield* held('WORKFLOW_WP_POLICY_PIN_CHANGED')})
+    }
   }else if(proposal.tasks!==undefined)return yield* refusal("Native Task contracts require retained planning method")
   const admissionRef=BoardNative.isPlanningSession(b.id)?(yield* BoardNativeAdmission.verifyForDispatch(services,input.eventID)).id:proposal.admissionMessageID
   if(!admissionRef||(BoardNative.isPlanningSession(b.id)&&proposal.admissionMessageID!==undefined&&proposal.admissionMessageID!==admissionRef))return yield* refusal("Exact applicable Board admission reference required")
@@ -396,8 +429,9 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
       authorMessageID: input.authorMessageID,
     }).pipe(Effect.mapError((e) => held(e.code, e.message)))
     if (!isDeepStrictEqual(observed, attribution)) return yield* refusal("Board author proof changed")
+    yield* policyGuard
   })
-  return yield* recordPlan(services,publication,{...proposal,admissionMessageID:admissionRef},b.parentID,attribution,currentGuard,taskDefinitions)
+  return yield* recordPlan(services,publication,{...proposal,admissionMessageID:admissionRef},b.parentID,attribution,currentGuard,taskDefinitions,wpAcceptancePin)
 })
 
 /** The earlier runtime's `recordContext(planRevisionID, sessionID, true)`: only a grounded plan revision takes a context. */
@@ -545,7 +579,9 @@ export const readBoardDefinition=Effect.fn("MaestroPlanningTools.readBoardDefini
   if(method!=="legacy-v1"&&proposal.workCard.includes(BoardNativeTaskPlan.reservedHeading))return yield* new Tool.Failure({message:"Native WorkCard contains reserved host decomposition heading"})
   const normalized=yield* BoardNativeTaskPlan.normalize(method,h.scope.projectID,h.scope.issueID,proposal.tasks)
   const tasks=yield* BoardNativeTaskPlan.attachExecutions(method,plan.workflowBinding.publication.projectID,normalized,plan.taskWorkflowBindings)
-  return {workCard:BoardNativeTaskPlan.composite(proposal.workCard,tasks),tasks}
+  if(plan.wpAcceptancePin&&(method!=='tasks-v3'||normalized?.some(t=>t.workCard.includes(BoardNative.wpAcceptanceHeading))))return yield* held('WORKFLOW_WP_POLICY_METHOD_MISMATCH')
+  const workCard=yield* Effect.try({try:()=>BoardNative.withWPAcceptancePin(proposal.workCard!,plan.wpAcceptancePin),catch:()=>held('WORKFLOW_WP_POLICY_INVALID')})
+  return {workCard:BoardNativeTaskPlan.composite(workCard,tasks),tasks}
 })
 export const readBoardWorkCard=Effect.fn("MaestroPlanningTools.readBoardWorkCard")(function*(s:Pick<MaestroChainTools.Services,"db"|"store">,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){
   return (yield* readBoardDefinition(s,plan)).workCard

@@ -48,10 +48,10 @@ import { worktree } from "./v2-governance"
 
 type Shared={database:Database.Interface;events:EventV2.Interface;store:SessionStore.Interface;models:SessionSubagentModels.Interface;board:Board.Interface;projects:ProjectV2.Interface;child:SessionV2.Info;commonDirectory:string;entries:Config.Entry[]}
 type ReviewFixturePorts={tools:Tools.Interface;gate:MaestroToolGate.Gate;permission:PermissionV2.Interface;processes:AppProcess.Interface}
-export const withTaskRunner=<A,E>(s:Shared,stream:(r:LLMRequest)=>Stream.Stream<LLMEvent,LLMError>,use:(runner:SessionRunner.Interface,execution:SessionExecution.Interface,reviewPorts?:ReviewFixturePorts)=>Effect.Effect<A,E>,mode:"backend"|"task-review"="backend")=>Effect.scoped(Effect.gen(function*(){
+export const withTaskRunner=<A,E>(s:Shared,stream:(r:LLMRequest)=>Stream.Stream<LLMEvent,LLMError>,use:(runner:SessionRunner.Interface,execution:SessionExecution.Interface,reviewPorts?:ReviewFixturePorts)=>Effect.Effect<A,E>,mode:"backend"|"task-review"|"general"="backend")=>Effect.scoped(Effect.gen(function*(){
  const directory=s.child.location.directory,coreProjectID=s.child.projectID,data=yield* worktree
  const ready=yield* Deferred.make<SessionRunner.Interface>()
- const permitted=(id:SessionV2.ID)=>mode==="backend"?Effect.succeed(id===s.child.id):Effect.gen(function*(){
+ const permitted=(id:SessionV2.ID)=>mode!=="task-review"?Effect.succeed(id===s.child.id):Effect.gen(function*(){
   if(!BoardNative.isTaskReviewSession(id))return false
   const got=yield* s.store.get(id)
   return !!got&&got.agent==="lucy"&&got.projectID===coreProjectID&&got.location.directory===directory&&got.location.workspaceID===s.child.location.workspaceID&&isDeepStrictEqual(got.model,s.child.model)&&(id===s.child.id||got.parentID===s.child.id)
@@ -72,9 +72,13 @@ export const withTaskRunner=<A,E>(s:Shared,stream:(r:LLMRequest)=>Stream.Stream<
  ])
  return yield* Effect.gen(function*(){
   const runner=yield* SessionRunner.Service;yield* Deferred.succeed(ready,runner)
-  const role=mode==='task-review'?'lucy':'backend',agents=yield* AgentV2.Service,delegate=AgentV2.ID.make(role),member=roster.find(x=>x.memberId===delegate)
-  if(!member||!s.child.model)return yield* Effect.die('Missing native seat fixture')
-  yield* agents.transform(draft=>draft.update(delegate,agent=>{agent.mode='subagent';agent.native=true;agent.system=renderPrompt(member,member.displayName);agent.description=Seats.all[role].description;agent.permissions=[...MaestroSeatsV2.floor(nativeProfiles[delegate]),...MaestroSeatsV2.visibility(delegate)]}))
+  const agents=yield* AgentV2.Service
+  if(!s.child.model)return yield* Effect.die('Missing native seat fixture model')
+  if(mode!=='general'){
+    const role=mode==='task-review'?'lucy':'backend',delegate=AgentV2.ID.make(role),member=roster.find(x=>x.memberId===delegate)
+    if(!member)return yield* Effect.die('Missing native seat fixture')
+    yield* agents.transform(draft=>draft.update(delegate,agent=>{agent.mode='subagent';agent.native=true;agent.system=renderPrompt(member,member.displayName);agent.description=Seats.all[role].description;agent.permissions=[...MaestroSeatsV2.floor(nativeProfiles[delegate]),...MaestroSeatsV2.visibility(delegate)]}))
+  }
   const catalog=yield* Catalog.Service,{providerID,id}=s.child.model
   yield* catalog.transform(draft=>{draft.model.update(providerID,id,m=>{m.enabled=true;m.status='active';m.api={type:'aisdk',package:'@ai-sdk/openai',id};m.limit={context:100_000,output:2_000}});draft.model.default.set(providerID,id)})
   const reviewPorts=mode==="task-review"?{tools:yield* Tools.Service,gate:MaestroToolGate.make(agents,yield* MaestroSeats.Service),permission:yield* PermissionV2.Service,processes:yield* AppProcess.Service}:undefined

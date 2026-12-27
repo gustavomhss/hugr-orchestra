@@ -172,6 +172,7 @@ describe("board routes", () => {
           const stageURL=routeA+'/issue/'+saved.body.issue.id+'/planning'
           expect(yield* request(stageURL)).toMatchObject({status:200,body:{availability:'disabled',coreProjectID:projA,issueID:saved.body.issue.id,authorities:[]}})
           expect((yield* request(stageURL,{method:'POST',body:JSON.stringify({projectID:selected.body.project.id,authoritySessionID:authority})})).status).toBe(409)
+          expect((yield* request(stageURL+'/reconcile',{method:'POST',body:JSON.stringify({projectID:selected.body.project.id,dispatchEventID:'evt_missing_checkpoint',expectedRevision:0,checkpoint:'admission'})})).status).toBe(409)
           expect((yield* request(routeA+'/issue/'+saved.body.issue.id+'/journal')).body.entries).toEqual([])
 
           expect((yield* postIntent({...intent,commandID:'bad'})).status).toBe(400)
@@ -222,10 +223,15 @@ describe("board routes", () => {
           const firstCampaign={kind:'campaign-create',title:'Campaign A',authoritySessionID:authority,memberWPIDs:[savedID,otherSavedID,card.id],acquiredWPIDs:[savedID],budgetUsd:null} as const
           const scopePayload=(action:unknown,commandID=crypto.randomUUID())=>({projectID,commandID,action})
           const campaignPayload=scopePayload(firstCampaign)
+          const selectionAB={mode:'local-maestro-linear-named-v1',requiredCases:[{file:'test/wp.test.ts',name:'B',minAssertions:1},{file:'test/wp.test.ts',name:'A',minAssertions:2}]} as const
+          const selectionA={...selectionAB,requiredCases:[selectionAB.requiredCases[1]]}
+          const setPolicy=(issueID:string,expectedRevision:number,selection:unknown)=>scopePayload({kind:'wp-acceptance-policy-set',issueID,expectedRevision,selection})
+
           const postScope=(payload:unknown,route=routeA)=>request(route+'/scope',{method:'POST',body:JSON.stringify(payload)})
           const flag=process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE
           yield* Effect.acquireUseRelease(Effect.sync(()=>{delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE}),()=>Effect.gen(function*(){
             expect((yield* postScope(campaignPayload)).status).toBe(409)
+            expect((yield* postScope(setPolicy(savedID,-1,selectionAB))).status).toBe(409)
             expect((yield* request(routeA+'/scope')).body).toMatchObject({availability:'disabled',authorities:[],candidates:[]})
             process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE='1'
             const a=yield* postScope(campaignPayload);expect(a.status).toBe(200)
@@ -286,6 +292,69 @@ describe("board routes", () => {
             const end=(yield* request(routeA)).body
             expect(end.campaigns.filter((c:{activeWPIDs:string[]})=>c.activeWPIDs.includes(competitionID))).toHaveLength(1)
             expect(end.sprints).toContainEqual({sprintID:created.body.scopeID,title:'Revised flow sprint',memberWPIDs:[otherSavedID],revision:1})
+            const policyOptions=(id:string)=>request(routeA+'/scope').pipe(Effect.map(r=>{expect(r.status).toBe(200);return r.body.candidates.find((c:{issueID:string})=>c.issueID===id)?.wpPolicy}))
+            expect(yield* policyOptions(savedID)).toEqual({canSet:true,canRevoke:false,reason:null})
+            expect(yield* policyOptions(foreign.id)).toBeUndefined()
+            for(const id of [entry.id,editedCapture.body.issue.id])expect(yield* policyOptions(id)).toMatchObject({canSet:false,canRevoke:false,reason:expect.any(String)})
+            const cardState=yield* board.nativeState('NAT',saved.body.issue.number)
+            const cardEvents=yield* BoardNative.readJournalEntries(db,projectID)
+            const policyPayload=setPolicy(savedID,-1,selectionAB),policy0=yield* postScope(policyPayload)
+            expect(yield* policyOptions(savedID)).toEqual({canSet:true,canRevoke:true,reason:null})
+            expect(policy0.status).toBe(200);expect(policy0.body).toMatchObject({kind:'wp-acceptance-policy',policyRevision:0,scopeID:savedID});expect(policy0.body.eventID).toMatch(/^evt_board_wp_policy_[a-f0-9]{64}$/)
+            expect((yield* postScope(policyPayload)).body).toEqual(policy0.body)
+            const reserveLegacy=yield* Effect.exit(board.nativeCommand({project:'NAT',number:saved.body.issue.number,commandID:'wrong-policy-method',expectedRevision:cardState!.revision,action:{kind:'reserve-seat',seat:'archie',sessionID:BoardNative.planningSessionID(projectID,savedID,authority),captureActivityID:saved.body.activity,model:stageModel,prompt:BoardNative.planningPrompt(saved.body.issue.title,saved.body.issue.body,'legacy-v1')}},actualWriter));expect(reserveLegacy._tag).toBe('Failure');if(reserveLegacy._tag==='Failure')expect(String(reserveLegacy.cause)).toContain('Owner WP policy requires exact Task execution plan')
+            const genericArchie=SessionV2.ID.make('ses_native_http_generic_archie'),genericArchie2=SessionV2.ID.make('ses_native_http_generic_archie_2')
+            yield* db.insert(SessionTable).values([genericArchie,genericArchie2].map(id=>({id,project_id:projA,parent_id:authority,slug:id,directory:path.join(directory,'a'),title:'Archie fixture',version:'test',agent:'archie',model:stageModel}))).run().pipe(Effect.orDie)
+            const invalidBind=yield* Effect.exit(board.nativeCommand({project:'NAT',number:saved.body.issue.number,commandID:'wrong-policy-generic-bind',expectedRevision:cardState!.revision,action:{kind:'bind',seat:'archie',sessionID:genericArchie,model:stageModel}},actualWriter));expect(invalidBind._tag).toBe('Failure');if(invalidBind._tag==='Failure')expect(String(invalidBind.cause)).toContain('Owner WP acceptance policy requires tasks-v3 binding')
+
+            expect((yield* postScope({...policyPayload,action:{...(policyPayload.action as object),selection:selectionA}})).status).toBe(409)
+            expect((yield* postScope(setPolicy(savedID,0,selectionAB))).status).toBe(409)
+            expect((yield* postScope(setPolicy(savedID,-1,selectionA))).status).toBe(409)
+            expect((yield* postScope(setPolicy(savedID,0,selectionA),routeB)).status).toBe(409)
+            for(const id of [foreign.id,entry.id,editedCapture.body.issue.id])expect((yield* postScope(setPolicy(id,-1,selectionAB))).status).toBe(409)
+            for(const selection of [{...selectionAB,requiredCases:[{file:'../outside.test.ts',name:'A',minAssertions:1}]},{...selectionAB,requiredCases:[selectionAB.requiredCases[0],selectionAB.requiredCases[0]]}])expect((yield* postScope(setPolicy(savedID,0,selection))).status).toBe(409)
+            const selected=(yield* request(routeA+'/scope')).body.wpPolicies.find((p:{issueID:string})=>p.issueID===savedID)
+            expect(selected).toEqual({issueID:savedID,revision:0,eventID:policy0.body.eventID,selection:{...selectionAB,requiredCases:[selectionAB.requiredCases[1],selectionAB.requiredCases[0]]}})
+            const prefix=yield* BoardNative.readProjectJournalEntries(db,projectID,policy0.body.through)
+            const pin0=BoardNative.ownerWPAcceptancePolicy(BoardNative.projectedProject(prefix),savedID)!
+            expect(pin0.policyRef).toBe(policy0.body.eventID)
+            const row=prefix.at(-1)!;expect(row).toMatchObject({kind:'scope',event:{actor:ownerWriter,action:{kind:'wp-acceptance-policy-set',issueID:savedID,revision:0}}})
+            if(row.kind!=='scope'||row.event.action.kind!=='wp-acceptance-policy-set')return yield* Effect.die('Missing actual owner policy row')
+            expect(()=>BoardNative.projectedProject([...prefix.slice(0,-1),{...row,id:'evt_board_wp_policy_'+'f'.repeat(64)}])).toThrow()
+            const p1=yield* postScope(setPolicy(savedID,0,selectionA)),p2=yield* postScope(setPolicy(savedID,1,selectionAB));expect([p1.status,p2.status]).toEqual([200,200]);expect([p1.body.policyRevision,p2.body.policyRevision]).toEqual([1,2]);expect(new Set([policy0.body.eventID,p1.body.eventID,p2.body.eventID]).size).toBe(3)
+            expect((yield* postScope(policyPayload)).body).toEqual(policy0.body)
+            const current=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID))
+            expect(BoardNative.ownerWPAcceptancePolicy(current,savedID)?.policyRef).toBe(p2.body.eventID)
+            const revoke=yield* postScope(setPolicy(savedID,2,null));expect(revoke.status).toBe(200);expect(revoke.body.policyRevision).toBe(3)
+            expect(BoardNative.ownerWPAcceptancePolicy(BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID)),savedID)).toBeUndefined()
+            expect(BoardNative.ownerWPAcceptancePolicy(BoardNative.projectedProject(prefix),savedID)).toEqual(pin0)
+            expect((yield* postScope(setPolicy(savedID,3,null))).status).toBe(409)
+            expect(yield* policyOptions(savedID)).toEqual({canSet:true,canRevoke:false,reason:null})
+            const capPolicy=yield* postScope(setPolicy(capID,-1,selectionAB));expect(capPolicy.status).toBe(200);expect(yield* board.nativeState('NAT',cappedCapture.body.issue.number)).toBeUndefined()
+            expect(yield* policyOptions(capID)).toEqual({canSet:true,canRevoke:true,reason:null})
+            const policyRace=yield* Effect.all([postScope(setPolicy(competitionID,-1,selectionAB)),postScope(setPolicy(competitionID,-1,selectionA))],{concurrency:2});expect(policyRace.map(r=>r.status).sort()).toEqual([200,409])
+            expect(yield* board.nativeState('NAT',saved.body.issue.number)).toEqual(cardState);expect(yield* BoardNative.readJournalEntries(db,projectID)).toEqual(cardEvents)
+            expect((yield* request(routeA)).body.campaigns).toEqual(end.campaigns);expect((yield* postScope(revision)).body).toEqual(rev.body)
+            const unclaimed=yield* postIntent({...intent,commandID:crypto.randomUUID(),title:'Unclaimed protected policy'}),unclaimedID=BoardSchema.IssueID.make(unclaimed.body.issue.id)
+            expect(yield* policyOptions(unclaimedID)).toEqual({canSet:true,canRevoke:false,reason:null})
+            const protectedPayload=setPolicy(unclaimedID,-1,selectionAB),protectedPolicy=yield* postScope(protectedPayload);expect(protectedPolicy.status).toBe(200);expect(yield* policyOptions(unclaimedID)).toEqual({canSet:true,canRevoke:true,reason:null})
+            expect(yield* cannot(board.issue({project:'NAT',number:unclaimed.body.issue.number,title:'Legacy edit',reason:'Fixture'}))).toBe(true)
+            expect(yield* cannot(board.move({project:'NAT',number:unclaimed.body.issue.number,stage:'cut',reason:'Fixture'},actualWriter))).toBe(true)
+            expect(yield* cannot(board.steps({project:'NAT',number:unclaimed.body.issue.number,steps:[],reason:'Fixture'}))).toBe(true)
+            expect(yield* board.nativeState('NAT',unclaimed.body.issue.number)).toBeUndefined();expect((yield* BoardNative.readJournalEntries(db,projectID)).filter(r=>r.event.issueID===unclaimedID)).toHaveLength(0)
+            expect((yield* postScope(setPolicy(unclaimedID,0,null))).status).toBe(200);expect((yield* postScope(protectedPayload)).body).toEqual(protectedPolicy.body)
+            expect(yield* policyOptions(unclaimedID)).toEqual({canSet:true,canRevoke:false,reason:null})
+            yield* board.issue({project:'NAT',number:unclaimed.body.issue.number,title:'Legacy edit after revocation',reason:'Fixture'})
+            expect(yield* policyOptions(unclaimedID)).toMatchObject({canSet:false,canRevoke:false,reason:expect.any(String)})
+            const legacyCaptured=yield* postIntent({...intent,commandID:crypto.randomUUID(),title:'Already bound legacy capture'})
+            const legacyAdopted=yield* board.nativeCommand({project:'NAT',number:legacyCaptured.body.issue.number,commandID:'legacy-adopt-before-policy',expectedRevision:-1,action:{kind:'adopt'}},actualWriter)
+            yield* board.nativeCommand({project:'NAT',number:legacyCaptured.body.issue.number,commandID:'legacy-bind-before-policy',expectedRevision:legacyAdopted.revision,action:{kind:'bind',seat:'archie',sessionID:genericArchie2,model:stageModel}},actualWriter)
+            expect((yield* postScope(setPolicy(legacyCaptured.body.issue.id,-1,selectionAB))).status).toBe(409)
+            expect(yield* policyOptions(legacyCaptured.body.issue.id)).toEqual({canSet:false,canRevoke:false,reason:'Owner WP policy requires exact Task execution plan'})
+            const exactOptions=yield* request(routeA+'/scope');expect((yield* request(routeA+'/scope')).body).toEqual(exactOptions.body);expect((yield* request(routeA)).body.through).toBe(exactOptions.body.through)
+
+
+
           }),()=>Effect.sync(()=>{if(flag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE=flag}))
           yield* board.project({key:'DUP',name:'Ambiguous',repo:projA,reason:'Fixture'})
           expect((yield* request(routeA)).body.kind).toBe('conflict');expect((yield* request(journal)).status).toBe(409)
