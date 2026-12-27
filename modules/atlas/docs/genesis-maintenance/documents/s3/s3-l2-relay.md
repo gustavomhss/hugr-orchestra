@@ -76,3 +76,9 @@ Pinned sources: [modules/maestro/coordination/src/v2/workflow/host.ts](https://g
 Para blank output ou aparente completion: localizar token/WP, conferir state, stderr, ledger/verify e a prova dos artefatos atuais. Para busy: não contornar lock. Para revision drift: comparar bytes/revisão vinculados. Para judge unavailable: registrar indisponibilidade; stub/calibração não substitui revisão. Para host_check ausente ou schema inválido: falha nomeada, não pass.
 
 Este L2 é candidato estático; não executou arm, gate, audit, Python ou workflow. Runtime/CI `NOT_RUN`, custo não medido `UNKNOWN`, J1/J2 e binding pendentes. Preflight, catálogo e integridade não equivalem a aprovação.
+
+## Native Board — scoped source maintenance (foundation)
+
+Existing Relay workflow/arm transition remains signed and bound to its current native backend session. Board review holds and rework preserve the exact workflow cursor and do not create a parallel execution state machine.
+
+Foundation source slice only (native journal, selected-project Workroom and retained planning; later canonical Task/Insights/closure work not part of this slice). Source code tree `1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7`. Direct source anchors: `modules/maestro/coordination/src/v2/governance/workflow-admission.ts`; `modules/maestro/coordination/src/v2/workflow/host.ts`; `packages/core/src/relay-workflow-session.ts`; `packages/core/src/relay.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

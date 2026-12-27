@@ -125,3 +125,9 @@ O host envia as verificações locais na entrada da revisão de PR e nos fatos d
 ## Da proposta à admissão (#2019, `93942453`)
 
 `modules/maestro/arsenal/test/planning-decision-progression.test.ts` acompanha uma mudança de dependência até a proposta de Relay. Alterar o comando de um passo muda a identidade do artefato e a correspondência com o critério de aceite. Em `modules/maestro/coordination/test/`, `v2-upstream-journey.test.ts` distingue devolver uma proposta de despachá-la; `v2-upstream-relay-admission.test.ts` verifica a preservação dos controles por passo e a rejeição de uma proposta ainda legível, mas sem o comando exigido. São contratos de teste distintos. A admissão do rascunho não demonstra execução do fluxo.
+
+## Native Board — scoped source maintenance (foundation)
+
+Foundation vertical flow: exact owner intent capture, retained Maestro/Archie queue (no wake), controlled native admission/plan, independent Lucy plan review; read and replay show original prefix. Legacy bounded backend evidence stays separately governed and is not an end-to-end production qualification.
+
+Foundation source slice only (native journal, selected-project Workroom and retained planning; later canonical Task/Insights/closure work not part of this slice). Source code tree `1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-plan-read.ts`; `modules/maestro/coordination/src/v2/board-native-planning.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

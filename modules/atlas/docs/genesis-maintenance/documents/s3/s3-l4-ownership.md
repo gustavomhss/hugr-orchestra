@@ -86,3 +86,9 @@ Não transfira ownership porque um diretório tem muitos arquivos, um documento 
 ## Evidência local de testes na revisão de PR
 
 O Core mantém os comprovantes. O Maestro seleciona os que pertencem à revisão e a Lucy avalia a evidência. A verificação local registra o resultado de um comando anterior. Os controles obrigatórios do repositório mantêm autoridade própria. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Native Board — scoped source maintenance (foundation)
+
+Maestro remains the governing selected-project/card authority; Archie authors planning, Lucy independently reviews, backend Relay owns execution evidence only. View, prompt, or model claim does not create authority or release a dependency.
+
+Foundation source slice only (native journal, selected-project Workroom and retained planning; later canonical Task/Insights/closure work not part of this slice). Source code tree `1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-plan-read.ts`; `modules/maestro/coordination/src/v2/board-native-planning.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

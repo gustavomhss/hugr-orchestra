@@ -1,7 +1,7 @@
 {
   "version": 1,
   "base": "3c9584653a6982adf49e76a1a5a45c7232f42c11",
-  "diffSHA256": "7bb00b4e46b848a9e8e0479515e67eac20df4d7e2fc26b43a36149f26a2bb83a",
+  "diffSHA256": "520c980c52de6e9768331f92aac6fac45453f7437327e6d0930293bae46565ab",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,10 +16,12 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED exact owner review; this record does not represent approval. Add the native project Board journal and read/workroom/planning integration. Protected manifests, package exports and fixtures change only to represent actual private Board/Maestro events and exercise exact native project/session admission. Preserve all ratified Rivet invariants, native stored identity, public event compatibility, existing test requirements and the frozen judge. No default activation, provider calls, release or waiver. Actual owner seal is separately required.",
+  "reason": "PROPOSED exact owner review; this record does not represent approval. Add the native project Board journal and read/workroom/planning integration. Protected manifests, package exports and fixtures change only to represent actual private Board/Maestro events and exercise exact native project/session admission. Preserve all ratified Rivet invariants, native stored identity, public event compatibility, existing test requirements and the frozen judge. No default activation, provider calls, release or waiver. Actual owner seal is separately required. Atlas Genesis documentary reconciliation is carried with the source stack; no gate, native activation, production qualification or runtime semantics changed.",
   "replacementEvidence": [
+    "Exact candidate source tree bd87be300fc2818361a42c76895d62dd0061c10b; original tested code tree 1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7; unchanged frozen Rivet judge tree 401a85a21b883eac12c911ba8916614c275b302d. Only Atlas documentary sources and this proposed exact decision differ from the previously published boundary.",
     "Exact proposed code-only tree 1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7; 9 protected changed paths selected by the unchanged base-owned judge. Frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d. WM01-WM12 remain unchanged; no controls removed or waived.",
     "Historical G2k controlled old-base regression 12/737 and actual Workroom historical proof; not a green rebased PR.",
-    "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending."
+    "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending.",
+    "Actual local foundation Atlas Genesis freshness: 190 documents, 409 changed sources, 0 pending; 29 documentary files; git diff --check clean."
   ]
 }

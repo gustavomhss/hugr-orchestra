@@ -162,3 +162,9 @@ O handoff privado não é novo hook Relay nem fase de workflow. Histórico prote
 ## Delta de robustez do Rivet
 
 O record e os gates existentes de Relay/Board continuam separados de uma futura origem Atlas: um gate verde não concede o handoff; a prova privada e a permissão atual são verificadas nas fronteiras. A falta de objeto do candidato local pode ser reconciliada somente pela prova do base canônico com ancestralidade/marca exatas; nenhum marcador inválido ou candidato desconhecido ganha nova publicação.
+
+## Native Board — scoped source maintenance (foundation)
+
+Relay remains the existing backend linear workflow/evidence authority, not the Board or multi-seat coordinator. Native Board binding requires exact current workflow/mandate and signed settlement; retained planning and Lucy review use native Session paths outside Relay.
+
+Foundation source slice only (native journal, selected-project Workroom and retained planning; later canonical Task/Insights/closure work not part of this slice). Source code tree `1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7`. Direct source anchors: `modules/maestro/coordination/src/v2/governance/workflow-admission.ts`; `modules/maestro/coordination/src/v2/workflow/host.ts`; `packages/core/src/board/native-session.ts`; `packages/core/src/board/native.ts`; `packages/core/src/board/planning-host.ts`; `packages/core/src/board/planning-session.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.
