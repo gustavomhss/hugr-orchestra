@@ -1808,7 +1808,7 @@
       "S1:s1.subslice01.session-lifecycle.l2"
     ],
     "sources": {
-      "packages/core/test/tool-read-outline-rich-render.test.ts": "100644:933cb530e437a44fc4dadf19ae4ae36c0d5c5ab6"
+      "packages/core/test/tool-read-outline-rich-render.test.ts": "100644:6b49361aa33033d3c49f08bce629df7812c39793"
     },
     "note": "New tests exercise rich outline pages and revision-bound expansion. Test-only; they change no product behavior and fail if the rendering boundary regresses."
   },
