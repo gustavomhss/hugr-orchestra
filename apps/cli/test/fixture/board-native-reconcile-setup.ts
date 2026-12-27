@@ -1,3 +1,5 @@
+import { Board as BoardSchema } from "@orchestra/schema/board"
+import { checkedHTTP, verifiedPlan } from "./board-native-reconcile-http"
 /** Disposable real CLI host checkpoint qualification; scripted native turns only, no external provider. */
 import assert from "node:assert/strict"
 import fs from "node:fs/promises"
@@ -14,7 +16,7 @@ const wpAssessmentPositive=process.env.BOARD_NATIVE_WP_ASSESSMENT_RECONCILE_POSI
 const wpIntegrationPositive=process.env.BOARD_NATIVE_WP_INTEGRATION_PREPARE_POSITIVE_FIXTURE==='1'||wpAssessmentPositive
 const singleTaskWP=wpIntegrationPositive
 const taskAcceptancePositive=process.env.BOARD_NATIVE_TASK_ACCEPT_POSITIVE_FIXTURE==='1'||wpIntegrationPositive
-const assertTaskShape=(p:{tasks:{executionReadiness:string}[]},afterAcceptance=false)=>{assert.equal(p.tasks.length,singleTaskWP?1:2);if(!singleTaskWP)assert.equal(p.tasks[1]!.executionReadiness,afterAcceptance?'dependencies-satisfied':'waiting-for-closure')}
+const assertTaskShape=(p:{readonly tasks:readonly {readonly executionReadiness?:string}[]},afterAcceptance=false)=>{assert.equal(p.tasks.length,singleTaskWP?1:2);if(!singleTaskWP)assert.equal(p.tasks[1]!.executionReadiness,afterAcceptance?'dependencies-satisfied':'waiting-for-closure')}
 const taskGradeReconcilePositive=process.env.BOARD_NATIVE_TASK_GRADE_RECONCILE_POSITIVE_FIXTURE==='1'||taskAcceptancePositive
 const taskReviewReconcileBlocked=process.env.BOARD_NATIVE_TASK_REVIEW_RECONCILE_BLOCKED_FIXTURE==='1'
 if(taskReviewReconcileBlocked&&(process.env.BOARD_NATIVE_TASK_REVIEW_RECONCILE_POSITIVE_FIXTURE==='1'||taskGradeReconcilePositive))throw Error('Separate blocked native review fixture required')
@@ -119,7 +121,7 @@ let generalSeed:{model:import('@orchestra/schema/model').Model.Ref;prompt:string
 let taskSeed=false,taskCalls=0
 let taskLucySeed:{model:import('@orchestra/schema/model').Model.Ref;validationID:string;workCard:string;artifact:{baseSHA:string;headSHA:string;changedPaths:readonly string[];sha256:string;worktree:string}}|undefined,taskLucyCalls=0,taskLucyAnalyzerCalls=0,taskLucyRecordReturned=0
 const block=()=>{transportAttempts++;return Effect.die('Provider metadata or generation forbidden in reconcile fixture')}
-const client=Layer.succeed(LLMClient.Service,LLMClient.Service.of({prepare:block,generate:block,stream:request=>Stream.unwrap(Effect.sync(()=>{
+const client=Layer.succeed(LLMClient.Service,LLMClient.Service.of({prepare:block,generate:block,stream:request=>Stream.unwrap(Effect.sync(():import("effect").Stream.Stream<import("@orchestra/llm").LLMEvent,import("@orchestra/llm").LLMError>=>{
   transportAttempts++
 if(generalSeed){
  generalCalls++;assert.equal(generalCalls,1);assert.equal(request.model.id,generalSeed.model.id);assert.equal(request.model.provider,generalSeed.model.providerID);assert.equal(request.tools.length,0)
@@ -255,13 +257,13 @@ if(coldRecover){
  const url='http://127.0.0.1:'+server.port+'/api/board/native/project/'+source.id+'/issue/'+expected.issueID+'/task/prepare'
  const post=(body=requestBody)=>Effect.promise(async()=>{
   const r=await fetch(url,{method:'POST',headers:{authorization:'Basic '+Buffer.from('orchestra:secret').toString('base64'),'content-type':'application/json'},body:JSON.stringify(body)})
-  return {status:r.status,body:await r.json()}
+  return {status:r.status,body:await r.json() as unknown}
  })
  assert.equal((yield* post({...requestBody,expectedTaskRevision:requestBody.expectedTaskRevision+1})).status,409)
-const recovered=yield* post();assert.equal(recovered.status,200,JSON.stringify(recovered.body))
+const recovered=checkedHTTP(yield* post(),BoardSchema.NativeTaskPrepareReceipt);assert.equal(recovered.status,200,JSON.stringify(recovered.body))
 if(preSealRecover){
  assert.equal(recovered.body.kind,'task-queue-recorded');assert.equal(recovered.body.status,'queued');assert.equal(recovered.body.wakeRequested,false);assert.ok(recovered.body.eventID)
- for(const [k,v] of Object.entries(expected))assert.deepEqual(recovered.body[k],v)
+ assert.deepEqual(Object.fromEntries(Object.entries(recovered.body).filter(([k])=>Object.hasOwn(expected,k))),expected)
 }else assert.deepEqual(recovered.body,expected)
 assert.deepEqual((yield* post()).body,recovered.body)
 const after=yield* snapshot
@@ -276,7 +278,7 @@ assert.deepEqual(yield* verify,prior)
 assert.equal(after.journal.entries.filter(e=>e.kind==='task-queued').length,1)
 assert.equal(transportAttempts,0);assert.equal(calls,0)
  if(preSealRecover){
-   const historical=yield* Effect.promise(async()=>{const r=await fetch('http://127.0.0.1:'+server.port+'/api/board/native/project/'+source.id+'/issue/'+expected.issueID+'/plan?through='+cold.through,{headers:{authorization:'Basic '+Buffer.from('orchestra:secret').toString('base64')}});return {status:r.status,body:await r.json()}})
+   const historical=verifiedPlan(yield* Effect.promise(async()=>{const r=await fetch('http://127.0.0.1:'+server.port+'/api/board/native/project/'+source.id+'/issue/'+expected.issueID+'/plan?through='+cold.through,{headers:{authorization:'Basic '+Buffer.from('orchestra:secret').toString('base64')}});return {status:r.status,body:await r.json()}}))
    assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'bound');assert.equal(historical.body.tasks[0].taskAdmission,undefined)
  }
  console.log(JSON.stringify({coldRecovery:true,preSealRecover,actualHost:true,http:true,firstSuccessfulQueueResponse:recovered.body,zeroNewTransportAttempts:transportAttempts,zeroNewSessions:true,zeroNewInputs:true,unchangedArmLedger:true,unchangedRegistration:true,taskWakeRequested:false}))
@@ -320,22 +322,22 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  const server=yield* Effect.acquireRelease(Effect.sync(()=>Bun.serve({hostname:'127.0.0.1',port:0,fetch:async req=>{
   const response=await web.handler(req)
  if(dropKind&&req.method==='POST'&&(/\/(planning\/reconcile|task\/(prepare|reconcile|review\/(prepare|reconcile)|grade\/reconcile|accept)|integration\/(prepare|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
-   const body=await response.clone().json()
-   if(body.kind===dropKind){dropped=body;dropKind=undefined;return Response.json({message:'Controlled lost acknowledgment after actual commit'},{status:503})}
+   const body:unknown=await response.clone().json()
+   if(typeof body==="object"&&body!==null&&"kind" in body&&body.kind===dropKind){dropped=body;dropKind=undefined;return Response.json({message:'Controlled lost acknowledgment after actual commit'},{status:503})}
   }
   return response
  }})),s=>Effect.sync(()=>s.stop(true)))
  const base='http://127.0.0.1:'+server.port+'/api/board/native/project/'+parent.projectID,route='/issue/'+cap.issue.id+'/planning'
  const request=(url:string,method='GET',data?:unknown)=>Effect.promise(async()=>{
   const r=await fetch(base+url,{method,headers:{authorization:'Basic '+Buffer.from('orchestra:secret').toString('base64'),'content-type':'application/json'},...(data===undefined?{}:{body:JSON.stringify(data)})})
-  return {status:r.status,body:await r.json()}
+  return {status:r.status,body:await r.json() as unknown}
  })
- const stage=yield* request(route,'POST',{projectID:snap.project.id,authoritySessionID:parent.id})
+ const stage=checkedHTTP(yield* request(route,'POST',{projectID:snap.project.id,authoritySessionID:parent.id}),BoardSchema.NativeStageReceipt)
  assert.equal(stage.status,200,JSON.stringify(stage.body));assert.equal(stage.body.status,'queued');assert.equal(calls,0)
  const state=yield* board.nativeState('REC',cap.issue.number)
  assert.ok(state)
  const checkpoint={projectID:snap.project.id,dispatchEventID:stage.body.dispatchEventID,expectedRevision:state.revision,checkpoint:'admission'}
- const post=(x=checkpoint)=>request(route+'/reconcile','POST',x)
+ const post=(x:unknown=checkpoint)=>request(route+'/reconcile','POST',x)
  const flag=process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE
  yield* Effect.acquireUseRelease(Effect.sync(()=>{delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE}),()=>Effect.gen(function*(){assert.equal((yield* post()).status,409)}),()=>Effect.sync(()=>{if(flag!==undefined)process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE=flag}))
  assert.equal((yield* post()).status,409);assert.equal((yield* post({...checkpoint,expectedRevision:checkpoint.expectedRevision+1})).status,409)
@@ -356,7 +358,7 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  assert.equal((yield* post()).status,409)
  yield* board.settings('REC',{budget_usd:null,reason:'Fixture restore'},'owner')
  dropKind='admission-recorded';assert.equal((yield* post()).status,503);const droppedAdmission=dropped
- const admitted=yield* post();assert.deepEqual(admitted.body,droppedAdmission);assert.equal(admitted.status,200,JSON.stringify(admitted.body));assert.equal(admitted.body.kind,'admission-recorded');assert.equal(admitted.body.outcome,'READY_TO_DRAFT')
+ const admittedResponse=checkedHTTP(yield* post(),BoardSchema.NativePlanningReconcileReceipt);assert.ok(admittedResponse.body.kind==="admission-recorded");const admitted={...admittedResponse,body:admittedResponse.body};assert.deepEqual(admitted.body,droppedAdmission);assert.equal(admitted.status,200,JSON.stringify(admitted.body));assert.equal(admitted.body.kind,'admission-recorded');assert.equal(admitted.body.outcome,'READY_TO_DRAFT')
  assert.deepEqual((yield* post()).body,admitted.body)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),noNewAdmission);assert.deepEqual(yield* BoardMetricFacts.read(db,[parent.id,stage.body.sessionID]),admissionFacts);assert.equal(calls,1)
  assert.equal((yield* post({...checkpoint,checkpoint:'plan'})).status,409)
@@ -376,7 +378,7 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'archie-plan')
  dropKind='plan-ready';const lostPlan=yield* post({...checkpoint,checkpoint:'plan'});assert.equal(lostPlan.status,503,JSON.stringify(lostPlan.body));const droppedPlan=dropped
  assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'lucy-plan')
- const settled=yield* post({...checkpoint,checkpoint:'plan'});assert.deepEqual(settled.body,droppedPlan)
+ const settledResponse=checkedHTTP(yield* post({...checkpoint,checkpoint:'plan'}),BoardSchema.NativePlanningReconcileReceipt);assert.ok(settledResponse.body.kind==='plan-ready');const settled={...settledResponse,body:settledResponse.body};assert.deepEqual(settled.body,droppedPlan)
  assert.equal(settled.status,200,JSON.stringify(settled.body));assert.equal(settled.body.kind,'plan-ready')
  assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'lucy-plan')
  yield* board.settings('REC',{budget_usd:0,reason:'Historical replay fixture cap'},'owner')
@@ -386,17 +388,17 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  yield* board.settings('REC',{budget_usd:null,reason:'Fixture restore'},'owner')
  yield* Effect.promise(()=>fs.rm(dirty))
  const read=yield* board.nativeProject(parent.projectID);if(read.kind!=='bound')throw Error('Actual native project unavailable')
- const plan=yield* request('/issue/'+cap.issue.id+'/plan?through='+read.through)
+ const plan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+read.through))
  assert.equal(plan.status,200,JSON.stringify(plan.body));assert.equal(plan.body.kind,'verified');assert.equal(plan.body.planRef,settled.body.planRef);assert.equal(plan.body.review.status,'pending');assert.equal(plan.body.tasks.length,singleTaskWP?1:2);if(singleTaskWP)assert.deepEqual(plan.body.tasks[0].dependsOn,[]);else assert.deepEqual(plan.body.tasks[1].dependsOn,[plan.body.tasks[0].id])
  if(preparePositive){
   assert.ok(ownerPolicy&&campaign)
-  assert.equal(plan.body.wpAcceptancePin.policy.policyRef,ownerPolicy.eventID)
+  assert.ok(plan.body.wpAcceptancePin);assert.equal(plan.body.wpAcceptancePin.policy.policyRef,ownerPolicy.eventID)
   assert.equal(plan.body.readiness.checks.map((c:{id:string})=>c.id).join(','),BoardNative.boardPlanGateCheckIDs('tasks-v3',plan.body.wpAcceptancePin))
-  assert.deepEqual(plan.body.tasks.map((t:{executionWorkflow:{writePaths:string[]}})=>t.executionWorkflow.writePaths),singleTaskWP?[['src/schema']]:[['src/schema'],['src/export']])
+  assert.deepEqual(plan.body.tasks.map(t=>{assert.ok(t.executionWorkflow);return t.executionWorkflow.writePaths}),singleTaskWP?[['src/schema']]:[['src/schema'],['src/export']])
  }else assert.equal(plan.body.readiness.checks.length,6)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforePlan);assert.deepEqual(yield* BoardMetricFacts.read(db,[parent.id,childID]),planFacts);assert.equal(calls,2);assert.equal(transportAttempts,2)
  const readyState=yield* board.nativeState('REC',cap.issue.number);assert.equal(readyState?.column,'lucy-plan')
- const reviewCheckpoint={...checkpoint,dispatchEventID:settled.body.eventID,expectedRevision:readyState!.revision,checkpoint:'plan-review'}
+ const reviewCheckpoint={...checkpoint,dispatchEventID:settled.body.eventID,expectedRevision:readyState!.revision,checkpoint:'plan-review' as const}
  const beforeReviewSeats=yield* sessions.list()
  assert.equal((yield* post(reviewCheckpoint)).status,409)
  assert.equal((yield* post({...reviewCheckpoint,expectedRevision:reviewCheckpoint.expectedRevision+1})).status,409)
@@ -406,5 +408,5 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  yield* skills.transform(d=>d.source(SkillV2.DirectorySource.make({type:'directory',path:AbsolutePath.make(path.resolve(import.meta.dir,'../../../../modules/maestro/specialists/lucy/skills'))}),{first:true}))
  const reviewerRuntime=Context.getOption(lc,MaestroToolsV2.ReviewRuntime);assert.ok(Option.isSome(reviewerRuntime),'Actual Maestro ReviewRuntime unavailable')
  const reviewerServices={db,events:Context.get(context,EventV2.Service),store:Context.get(context,SessionStore.Service),board,atlas:{git:cli,fs:Context.get(context,FSUtil.Service),config:Context.get(lc,Config.Service),skills},sessions,models:Context.get(context,SessionSubagentModels.Service),review:reviewerRuntime.value,host:{sessions,execution:exec}}
-return {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controlledBoardPlanApproval,reviewerServices,sessions,exec,reviewModel,Context,context,AppProcess,BoardNativeReview,settled,SessionInputTable,post,reviewCheckpoint,board,cap,snap,request,singleTaskWP,preSealSeed,SessionV2,SessionStore,WorkflowRecordsV2,SessionInput,eq,Git,ProjectDirectories,parent,locations,Relay,Option,fs,coldPath,coldSeed,directory,ProjectV2,Location,assertTaskShape,other,taskOutcomePositive,taskOutcomeHeld,EventV2,atlas,loc,canonicalMemberId,lc,ProjectCopy,BoardNativeTaskMandate,Exit,path,BoardMetricFacts,taskReviewPreparePositive,BoardNative,cli,AgentV2,BoardReviewSession,taskReviewReconcilePositive,Tools,SkillV2,skills,AbsolutePath,MaestroReviewTools,Config,Database,Global,MaestroToolGate,MaestroSeats,PermissionV2,taskReviewReconcileBlocked,TaskGovernance,MaestroReviewRecords,taskGradeReconcilePositive,relay,pinnedFile,root,taskAcceptancePositive,BoardPlanningSession,wpAssessmentPositive,fenced,wpClosePositive,progressPositive,requiredCases,childID,dirty,admitted,get transportAttempts(){return transportAttempts}, set transportAttempts(value){transportAttempts=value},get calls(){return calls}, set calls(value){calls=value},get dropKind(){return dropKind}, set dropKind(value){dropKind=value},get dropped(){return dropped}, set dropped(value){dropped=value},get lostPreSeal(){return lostPreSeal}, set lostPreSeal(value){lostPreSeal=value},get taskSeed(){return taskSeed}, set taskSeed(value){taskSeed=value},get taskCalls(){return taskCalls}, set taskCalls(value){taskCalls=value},get taskLucyAnalyzerCalls(){return taskLucyAnalyzerCalls}, set taskLucyAnalyzerCalls(value){taskLucyAnalyzerCalls=value},get taskLucySeed(){return taskLucySeed}, set taskLucySeed(value){taskLucySeed=value},get taskLucyCalls(){return taskLucyCalls}, set taskLucyCalls(value){taskLucyCalls=value},get taskLucyRecordReturned(){return taskLucyRecordReturned}, set taskLucyRecordReturned(value){taskLucyRecordReturned=value},get generalCalls(){return generalCalls}, set generalCalls(value){generalCalls=value},get generalSeed(){return generalSeed}, set generalSeed(value){generalSeed=value},get reviewSeed(){return reviewSeed}, set reviewSeed(value){reviewSeed=value},get reviewCalls(){return reviewCalls}, set reviewCalls(value){reviewCalls=value}}
+return {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controlledBoardPlanApproval,reviewerServices,sessions,exec,reviewModel,Context,context,AppProcess,BoardNativeReview,settled,SessionInputTable,post,reviewCheckpoint,board,cap:{...cap,issue:cap.issue},snap,request,singleTaskWP,preSealSeed,SessionV2,SessionStore,WorkflowRecordsV2,SessionInput,eq,Git,ProjectDirectories,parent,locations,Relay,Option,fs,coldPath,coldSeed,directory,ProjectV2,Location,assertTaskShape,other:{...other,issue:other.issue},taskOutcomePositive,taskOutcomeHeld,EventV2,atlas,loc,canonicalMemberId,lc,ProjectCopy,BoardNativeTaskMandate,Exit,path,BoardMetricFacts,taskReviewPreparePositive,BoardNative,cli,AgentV2,BoardReviewSession,taskReviewReconcilePositive,Tools,SkillV2,skills,AbsolutePath,MaestroReviewTools,Config,Database,Global,MaestroToolGate,MaestroSeats,PermissionV2,taskReviewReconcileBlocked,TaskGovernance,MaestroReviewRecords,taskGradeReconcilePositive,relay,pinnedFile,root,taskAcceptancePositive,BoardPlanningSession,wpAssessmentPositive,fenced,wpClosePositive,progressPositive,requiredCases,childID,dirty,admitted,get transportAttempts(){return transportAttempts}, set transportAttempts(value){transportAttempts=value},get calls(){return calls}, set calls(value){calls=value},get dropKind(){return dropKind}, set dropKind(value){dropKind=value},get dropped(){return dropped}, set dropped(value){dropped=value},get lostPreSeal(){return lostPreSeal}, set lostPreSeal(value){lostPreSeal=value},get taskSeed(){return taskSeed}, set taskSeed(value){taskSeed=value},get taskCalls(){return taskCalls}, set taskCalls(value){taskCalls=value},get taskLucyAnalyzerCalls(){return taskLucyAnalyzerCalls}, set taskLucyAnalyzerCalls(value){taskLucyAnalyzerCalls=value},get taskLucySeed(){return taskLucySeed}, set taskLucySeed(value){taskLucySeed=value},get taskLucyCalls(){return taskLucyCalls}, set taskLucyCalls(value){taskLucyCalls=value},get taskLucyRecordReturned(){return taskLucyRecordReturned}, set taskLucyRecordReturned(value){taskLucyRecordReturned=value},get generalCalls(){return generalCalls}, set generalCalls(value){generalCalls=value},get generalSeed(){return generalSeed}, set generalSeed(value){generalSeed=value},get reviewSeed(){return reviewSeed}, set reviewSeed(value){reviewSeed=value},get reviewCalls(){return reviewCalls}, set reviewCalls(value){reviewCalls=value}}
 })

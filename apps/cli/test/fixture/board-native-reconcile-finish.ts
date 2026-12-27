@@ -1,3 +1,5 @@
+import { Board as BoardSchema } from "@orchestra/schema/board"
+import { checkedBody, checkedHTTP, verifiedPlan } from "./board-native-reconcile-http"
 import assert from "node:assert/strict"
 import {Effect} from "effect"
 import type {prepare} from "./board-native-reconcile-setup"
@@ -17,7 +19,7 @@ const {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controll
   const beforeReconcileInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
   const beforeReconcileSeats=yield* sessions.list()
   ctx.dropKind='plan-review-recorded';assert.equal((yield* post(reviewCheckpoint)).status,503);const droppedApproval=ctx.dropped
-  const approval=yield* post(reviewCheckpoint);assert.equal(approval.status,200,JSON.stringify(approval.body));assert.deepEqual(approval.body,droppedApproval);assert.equal(approval.body.kind,'plan-review-recorded');assert.equal(approval.body.disposition,'pass');assert.equal(approval.body.receiptID,review.receiptID)
+  const approval=checkedHTTP(yield* post(reviewCheckpoint),BoardSchema.NativePlanningReconcileReceipt);assert.equal(approval.status,200,JSON.stringify(approval.body));assert.deepEqual(approval.body,droppedApproval);assert.equal(approval.body.kind,'plan-review-recorded');assert.equal(approval.body.disposition,'pass');assert.ok(approval.body.kind==='plan-review-recorded'&&approval.body.disposition==='pass');assert.equal(approval.body.receiptID,review.receiptID)
   assert.deepEqual((yield* post(reviewCheckpoint)).body,approval.body)
   assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeReconcileInputs);assert.deepEqual(yield* sessions.list(),beforeReconcileSeats);assert.deepEqual(seed.counts(),seedCounts);assert.equal(ctx.transportAttempts,2)
   const reviewed=yield* board.nativeState('REC',cap.issue.number);assert.equal(reviewed?.column,'backend');assert.equal(reviewed?.planReviewRef,review.receiptID);assert.equal(reviewed?.decisionID,undefined)
@@ -44,7 +46,7 @@ if(preSealSeed){
  const childLC=yield* locations.contextEffect(child.location),relay=Context.get(childLC,Relay.Service);assert.equal(Option.getOrUndefined(yield* relay.holder(bound.token)),taskSession)
  const cursor=yield* relay.currentStep(bound.token,bound.binding,child.location.directory);assert.equal(cursor.state,'active');assert.equal(cursor.ledgerSeq,-1);assert.equal(cursor.attempt,0);assert.equal(cursor.pending,undefined)
  const journal=yield* board.nativeJournal(parent.projectID,cap.issue.id);assert.equal(journal.entries.filter(e=>e.kind==='task-queued').length,0)
- const historical=yield* request('/issue/'+cap.issue.id+'/plan?through='+journal.through);assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'bound')
+ const historical=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+journal.through));assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'bound')
  const sessionIDs=(yield* sessions.list()).map(s=>s.id).sort(),inputIDs=(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).map(r=>r.id).sort(),registrationIDs=(yield* directories.listRegistrations(parent.projectID)).map(r=>r.registrationID).sort()
  const partial={coreProjectID:parent.projectID,projectID:snap.project.id,issueID:cap.issue.id,taskID:prepareInput.taskID,planRef:settled.body.planRef,planReviewEventID:approval.body.eventID,campaignID:campaign.scopeID,expectedTaskRevision:prepareInput.expectedTaskRevision,mandateID:run.mandateID,sessionID:taskSession,promptID:pending.id,admittedSeq:pending.admittedSeq}
  yield* Effect.promise(()=>fs.writeFile(coldPath,JSON.stringify({partial,request:prepareInput,sessionIDs,inputIDs,registrationIDs,through:journal.through,childDirectory:child.location.directory,registrationID:registration.registrationID,headSHA:storedContext.headSHA,armToken:bound.token}),{flag:'wx',mode:0o600}))
@@ -56,7 +58,7 @@ if(preSealSeed){
   const lost=yield* prepare();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedQueue=ctx.dropped
   const received=coldSeed?undefined:yield* prepare()
 if(received){assert.equal(received.status,200,JSON.stringify(received.body));assert.deepEqual(received.body,droppedQueue)}
-const queue=received?received.body:droppedQueue as import('@orchestra/schema/board').Board.NativeTaskPrepareReceipt
+const queue=received?checkedHTTP(received,BoardSchema.NativeTaskPrepareReceipt).body:checkedBody(droppedQueue,BoardSchema.NativeTaskPrepareReceipt)
 assert.ok(queue)
 
   assert.equal(queue.kind,'task-queue-recorded');assert.equal(queue.status,'queued');assert.equal(queue.wakeRequested,false);assert.equal(queue.campaignID,campaign.scopeID);assert.equal(queue.taskID,prepareInput.taskID);assert.equal(queue.planReviewEventID,approval.body.eventID)
@@ -86,7 +88,7 @@ assert.ok(queue)
   const cursor=yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory);assert.equal(cursor.state,'active');assert.equal(cursor.ledgerSeq,-1);assert.equal(cursor.attempt,0);assert.equal(cursor.pending,undefined)
   const journal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
   assert.deepEqual(journal.entries.filter(e=>e.kind==='task-queued').map(e=>({id:e.id,taskID:e.taskID,receiptRef:e.receiptRef})),[{id:queue.eventID,taskID:prepareInput.taskID,receiptRef:queue.promptID}])
-  const publicPlan=yield* request('/issue/'+cap.issue.id+'/plan?through='+journal.through)
+  const publicPlan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+journal.through))
   assert.equal(publicPlan.status,200,JSON.stringify(publicPlan.body));assert.equal(publicPlan.body.tasks[0].taskMandateStatus,'queued');assertTaskShape(publicPlan.body)
   if(!coldSeed){
    const reconcileRoute='/issue/'+cap.issue.id+'/task/reconcile',reconcileInput={projectID:snap.project.id,taskID:queue.taskID,queueEventID:queue.eventID,expectedTaskRevision:taskRun.revision}
@@ -137,12 +139,12 @@ if(taskOutcomePositive||taskOutcomeHeld){
  yield* board.settings('REC',{budget_usd:null,reason:'Restore recorded Task fixture'},'owner')
  assert.equal((yield* rec({...recInput,queueEventID:'evt_wrong_queue'})).status,409)
  ctx.dropKind=outcomeKind;assert.equal((yield* rec()).status,503);const lostReceipt=ctx.dropped
- const recorded=yield* rec();assert.equal(recorded.status,200,JSON.stringify(recorded.body));assert.deepEqual(recorded.body,lostReceipt);assert.equal(recorded.body.kind,outcomeKind);assert.equal(recorded.body.status,outcomeStatus);assert.equal(recorded.body.queueEventID,queue.eventID);assert.equal(recorded.body.sessionID,taskSession);if(!taskOutcomeHeld)assert.equal(recorded.body.promptID,bound.origin.promptID)
+ const recorded=checkedHTTP(yield* rec(),BoardSchema.NativeTaskReconcileReceipt);assert.equal(recorded.status,200,JSON.stringify(recorded.body));assert.deepEqual(recorded.body,lostReceipt);assert.equal(recorded.body.kind,outcomeKind);assert.equal(recorded.body.status,outcomeStatus);assert.equal(recorded.body.queueEventID,queue.eventID);assert.equal(recorded.body.sessionID,taskSession);if(!taskOutcomeHeld){assert.ok(recorded.body.kind==='task-turn-recorded');assert.equal(recorded.body.promptID,bound.origin.promptID)}else assert.ok(recorded.body.kind==='task-turn-held')
  assert.deepEqual((yield* rec()).body,recorded.body)
  const journalAfter=yield* board.nativeJournal(parent.projectID,cap.issue.id)
  assert.deepEqual(journalAfter.entries.filter(e=>e.kind===outcomeKind).map(e=>e.id),[recorded.body.eventID])
- const oldPlan=yield* request('/issue/'+cap.issue.id+'/plan?through='+before.through);assert.equal(oldPlan.status,200);assert.equal(oldPlan.body.tasks[0].taskMandateStatus,'queued')
- const resultPlan=yield* request('/issue/'+cap.issue.id+'/plan?through='+journalAfter.through);assert.equal(resultPlan.status,200);assert.equal(resultPlan.body.tasks[0].taskMandateStatus,taskOutcomeHeld?'turn-held':'turn-recorded');assert.equal((taskOutcomeHeld?resultPlan.body.tasks[0].taskHeld:resultPlan.body.tasks[0].taskTurn).eventID,recorded.body.eventID);assertTaskShape(resultPlan.body)
+ const oldPlan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+before.through));assert.equal(oldPlan.status,200);assert.equal(oldPlan.body.tasks[0].taskMandateStatus,'queued')
+ const resultPlan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+journalAfter.through));assert.equal(resultPlan.status,200);assert.equal(resultPlan.body.tasks[0].taskMandateStatus,taskOutcomeHeld?'turn-held':'turn-recorded');const turn=taskOutcomeHeld?resultPlan.body.tasks[0].taskHeld:resultPlan.body.tasks[0].taskTurn;assert.ok(turn);assert.equal(turn.eventID,recorded.body.eventID);assertTaskShape(resultPlan.body)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeInputs);assert.deepEqual((yield* sessions.list()).map(s=>s.id).sort(),beforeSessions);assert.deepEqual(yield* BoardMetricFacts.read(db,[taskSession]),beforeFacts)
  assert.equal((yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory)).ledgerSeq,-1)
  assert.equal(ctx.taskCalls,expectedTaskCalls);assert.equal(ctx.transportAttempts,2+expectedTaskCalls);assert.equal(ctx.calls,2);assert.deepEqual(seed.counts(),seedCounts)
@@ -168,7 +170,7 @@ if(taskReviewPreparePositive){
  assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),beforeReviewJournal)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeReviewInputs)
  ctx.dropKind='task-review-prepared';const lost=yield* prepareReview();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedPrepared=ctx.dropped
- const prepared=yield* prepareReview();assert.equal(prepared.status,200,JSON.stringify(prepared.body));assert.deepEqual(prepared.body,droppedPrepared)
+ const prepared=checkedHTTP(yield* prepareReview(),BoardSchema.NativeTaskReviewPrepareReceipt);assert.equal(prepared.status,200,JSON.stringify(prepared.body));assert.deepEqual(prepared.body,droppedPrepared)
  const value=prepared.body;assert.equal(value.kind,'task-review-prepared');assert.equal(value.status,'review-bound');assert.equal(value.taskID,queue.taskID);assert.equal(value.sessionID,taskSession);assert.equal(value.turnEventID,recorded.body.eventID);assert.equal(value.expectedTaskRevision,turnRun.revision);assert.equal(value.mandateID,queue.mandateID)
  assert.deepEqual((yield* prepareReview()).body,value)
  const state=yield* board.nativeState('REC',cap.issue.number),run=state?.taskRuns?.[queue.taskID];assert.ok(run?.candidate&&run.review);assert.equal(run.phase,'review-bound')
@@ -196,8 +198,8 @@ if(taskReviewPreparePositive){
  const afterReviewJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
  assert.deepEqual(afterReviewJournal.entries.slice(0,beforeReviewJournal.entries.length),beforeReviewJournal.entries)
  assert.deepEqual(afterReviewJournal.entries.slice(beforeReviewJournal.entries.length).map(e=>[e.kind,e.id]),[['task-candidate-recorded',value.candidateEventID],['task-review-bind',value.eventID]])
- const historic=yield* request('/issue/'+cap.issue.id+'/plan?through='+beforeReviewJournal.through);assert.equal(historic.status,200);assert.deepEqual(historic.body,resultPlan.body)
- const afterPlan=yield* request('/issue/'+cap.issue.id+'/plan?through='+afterReviewJournal.through);assert.equal(afterPlan.status,200);assert.equal(afterPlan.body.tasks[0].taskMandateStatus,'review-bound');assert.equal(afterPlan.body.tasks[0].taskCandidate.eventID,value.candidateEventID);assert.equal(afterPlan.body.tasks[0].taskReview.eventID,value.eventID);assertTaskShape(afterPlan.body)
+ const historic=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+beforeReviewJournal.through));assert.equal(historic.status,200);assert.deepEqual(historic.body,resultPlan.body)
+ const afterPlan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+afterReviewJournal.through));assert.equal(afterPlan.status,200);assert.equal(afterPlan.body.tasks[0].taskMandateStatus,'review-bound');assert.ok(afterPlan.body.tasks[0].taskCandidate&&afterPlan.body.tasks[0].taskReview);assert.equal(afterPlan.body.tasks[0].taskCandidate.eventID,value.candidateEventID);assert.equal(afterPlan.body.tasks[0].taskReview.eventID,value.eventID);assertTaskShape(afterPlan.body)
  // Fixture-only interference: new uncommitted bytes cannot substitute the frozen candidate or produce a new reviewer.
  const contract=path.join(taskChild.location.directory,'src/schema/contract.txt'),original=yield* Effect.promise(()=>fs.readFile(contract))
  yield* Effect.promise(()=>fs.writeFile(contract,Buffer.concat([original,Buffer.from('unexpected drift\n')])))
@@ -232,15 +234,16 @@ if(taskReviewReconcilePositive){
  assert.equal(Context.get(again,Tools.Service),actualReviewTools)
  const actualReviewSkills=Context.get(reviewLC,SkillV2.Service)
  if(actualReviewSkills!==skills)yield* actualReviewSkills.transform(d=>d.source(SkillV2.DirectorySource.make({type:'directory',path:AbsolutePath.make(path.resolve(import.meta.dir,'../../../../modules/maestro/specialists/lucy/skills'))}),{first:true}))
+ const reviewSeats=Context.getOption(reviewLC,MaestroSeats.Service);assert.ok(Option.isSome(reviewSeats),"Native Lucy seats unavailable")
  const runtime=MaestroReviewTools.runtime({
   services:{...reviewerServices,atlas:{...reviewerServices.atlas,config:Context.get(reviewLC,Config.Service),skills:actualReviewSkills}},database:Context.get(context,Database.Service),global:Context.get(context,Global.Service),
-  gate:MaestroToolGate.make(Context.get(reviewLC,AgentV2.Service),Context.get(reviewLC,MaestroSeats.Service)),
+  gate:MaestroToolGate.make(Context.get(reviewLC,AgentV2.Service),reviewSeats.value),
   permission:Context.get(reviewLC,PermissionV2.Service),sessions:Option.some(sessions),execution:Option.some(exec),processes:Context.get(context,AppProcess.Service),
   analyze:step=>Effect.sync(()=>{
    ctx.taskLucyAnalyzerCalls++
    assert.equal(step.worktree,taskChild.location.directory);assert.equal(step.base,candidate.baseSHA);assert.equal(step.head,candidate.tree)
    if(taskReviewReconcileBlocked)assert.ok(step.packs.some(p=>p.id==='gitleaks'),'Expected actual routed controlled required pack')
-return {checks:step.packs.map(p=>taskReviewReconcileBlocked&&p.id==='gitleaks'?{id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-cli-native-task-review',status:'check-unavailable' as const,reason:'Controlled fixture unavailable; analyzer not executed',workspaceExecuted:false}:{id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-cli-native-task-review',status:'pass' as const,workspaceExecuted:false}),items:{},retained:{uri:'fixture:controlled-cli-native-task-review',total:0,unread:{}}}
+return {checks:step.packs.map(p=>taskReviewReconcileBlocked&&p.id==='gitleaks'?{id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-cli-native-task-review',status:'not-run' as const,reason:'Controlled fixture unavailable; analyzer not executed',workspaceExecuted:false}:{id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-cli-native-task-review',status:'pass' as const,workspaceExecuted:false}),items:{},retained:{uri:'fixture:controlled-cli-native-task-review',total:0,unread:{}}}
   })
  })
  // Exact prior controlled native receipt seeded in a scoped registered runtime, not a projected answer/inserted receipt.
@@ -270,13 +273,13 @@ if(taskReviewReconcileBlocked){
  assert.deepEqual(yield* BoardNative.taskReviewBlockedNativeProof(db,scope),proof)
  yield* board.settings('REC',{budget_usd:0,reason:'Retained blocked Lucy cap'},'owner');assert.equal((yield* recReview()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore blocked Lucy cap'},'owner')
  ctx.dropKind='task-review-blocked';const lost=yield* recReview();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedBlocked=ctx.dropped
- const verified=yield* recReview();assert.equal(verified.status,200,JSON.stringify(verified.body));assert.deepEqual(verified.body,droppedBlocked)
- assert.equal(verified.body.kind,'task-review-blocked');assert.equal(verified.body.status,'review-blocked');assert.equal(verified.body.sourceReplyID,proof.replyID);assert.equal(verified.body.reviewBindEventID,value.eventID);assert.equal(verified.body.reviewerSessionID,reviewerID);assert.equal(verified.body.candidateEventID,value.candidateEventID);assert.equal(verified.body.verdict,undefined);assert.equal(verified.body.receiptID,undefined)
+ const verified=checkedHTTP(yield* recReview(),BoardSchema.NativeTaskReviewReconcileReceipt);assert.equal(verified.status,200,JSON.stringify(verified.body));assert.deepEqual(verified.body,droppedBlocked);assert.ok(verified.body.kind==='task-review-blocked')
+ assert.equal(verified.body.kind,'task-review-blocked');assert.equal(verified.body.status,'review-blocked');assert.equal(verified.body.sourceReplyID,proof.replyID);assert.equal(verified.body.reviewBindEventID,value.eventID);assert.equal(verified.body.reviewerSessionID,reviewerID);assert.equal(verified.body.candidateEventID,value.candidateEventID);assert.equal('verdict' in verified.body,false);assert.equal('receiptID' in verified.body,false)
  assert.deepEqual((yield* recReview()).body,verified.body)
  const lastJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
  assert.deepEqual(lastJournal.entries.slice(0,beforeReceipt.entries.length),beforeReceipt.entries);assert.deepEqual(lastJournal.entries.slice(beforeReceipt.entries.length).map(e=>[e.kind,e.id]),[['task-review-blocked',verified.body.eventID]])
- const historical=yield* request('/issue/'+cap.issue.id+'/plan?through='+beforeReceipt.through);assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'review-bound');assert.equal(historical.body.tasks[0].taskReviewBlocked,undefined);assert.equal(historical.body.tasks[0].taskReviewResult,undefined)
- const currentRead=yield* request('/issue/'+cap.issue.id+'/plan?through='+lastJournal.through);assert.equal(currentRead.status,200);assert.equal(currentRead.body.tasks[0].taskMandateStatus,'review-bound');assert.deepEqual(currentRead.body.tasks[0].taskReviewBlocked,{eventID:verified.body.eventID,candidateEventID:value.candidateEventID,reviewerSessionID:reviewerID,receipt:proof});assert.equal(currentRead.body.tasks[0].taskReviewResult,undefined);assertTaskShape(currentRead.body)
+ const historical=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+beforeReceipt.through));assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'review-bound');assert.equal(historical.body.tasks[0].taskReviewBlocked,undefined);assert.equal(historical.body.tasks[0].taskReviewResult,undefined)
+ const currentRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+lastJournal.through));assert.equal(currentRead.status,200);assert.equal(currentRead.body.tasks[0].taskMandateStatus,'review-bound');assert.deepEqual(currentRead.body.tasks[0].taskReviewBlocked,{eventID:verified.body.eventID,candidateEventID:value.candidateEventID,reviewerSessionID:reviewerID,receipt:proof});assert.equal(currentRead.body.tasks[0].taskReviewResult,undefined);assertTaskShape(currentRead.body)
  // Actual existing internal reviewer entry must HOLD before governed runtime, now blocked sidecar is committed.
  const againReview=yield* Effect.exit(BoardNativeTaskMandate.reviewTaskCandidate({...services,board,sessions,review:{governed:()=>Effect.die('Blocked review must not redispatch')},reviewHost:{sessions,execution:exec}},reviewReq))
  assert.ok(Exit.isFailure(againReview));if(Exit.isFailure(againReview))assert.ok(String(againReview.cause).includes('BOARD_TASK_REVIEW_ALREADY_BLOCKED'),String(againReview.cause))
@@ -299,12 +302,12 @@ if(taskReviewReconcileBlocked){
  yield* board.settings('REC',{budget_usd:0,reason:'Retained Lucy verdict cap'},'owner');assert.equal((yield* recReview()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore retained Lucy verdict cap'},'owner')
  yield* board.settings('REC',{review_tier:'deep',reason:'Retained Lucy review settings drift'},'owner');assert.equal((yield* recReview()).status,409);yield* board.settings('REC',{review_tier:'quick',reason:'Restore exact fixture review settings'},'owner')
  ctx.dropKind='task-review-recorded';const lost=yield* recReview();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedVerdict=ctx.dropped
- const verified=yield* recReview();assert.equal(verified.status,200,JSON.stringify(verified.body));assert.deepEqual(verified.body,droppedVerdict)
+ const verified=checkedHTTP(yield* recReview(),BoardSchema.NativeTaskReviewReconcileReceipt);assert.equal(verified.status,200,JSON.stringify(verified.body));assert.deepEqual(verified.body,droppedVerdict);assert.ok(verified.body.kind==='task-review-recorded')
  assert.equal(verified.body.kind,'task-review-recorded');assert.equal(verified.body.status,'review-recorded-ungraded');assert.equal(verified.body.receiptID,priorReview.receiptID);assert.equal(verified.body.verdict,'APPROVE');assert.equal(verified.body.reviewBindEventID,value.eventID);assert.equal(verified.body.reviewerSessionID,reviewerID);assert.equal(verified.body.candidateEventID,value.candidateEventID)
  assert.deepEqual((yield* recReview()).body,verified.body)
  const lastJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id);assert.deepEqual(lastJournal.entries.slice(0,beforeReceipt.entries.length),beforeReceipt.entries);assert.deepEqual(lastJournal.entries.slice(beforeReceipt.entries.length).map(e=>[e.kind,e.id]),[['task-review-recorded',verified.body.eventID]])
- const historical=yield* request('/issue/'+cap.issue.id+'/plan?through='+beforeReceipt.through);assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'review-bound');assert.equal(historical.body.tasks[0].taskReviewResult,undefined)
- const currentRead=yield* request('/issue/'+cap.issue.id+'/plan?through='+lastJournal.through);assert.equal(currentRead.status,200);assert.equal(currentRead.body.tasks[0].taskMandateStatus,'review-recorded');assert.deepEqual(currentRead.body.tasks[0].taskReviewResult,{eventID:verified.body.eventID,reviewReceiptID:priorReview.receiptID,verdict:'APPROVE',receipt:proof});assertTaskShape(currentRead.body)
+ const historical=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+beforeReceipt.through));assert.equal(historical.status,200);assert.equal(historical.body.tasks[0].taskMandateStatus,'review-bound');assert.equal(historical.body.tasks[0].taskReviewResult,undefined)
+ const currentRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+lastJournal.through));assert.equal(currentRead.status,200);assert.equal(currentRead.body.tasks[0].taskMandateStatus,'review-recorded');assert.deepEqual(currentRead.body.tasks[0].taskReviewResult,{eventID:verified.body.eventID,reviewReceiptID:priorReview.receiptID,verdict:'APPROVE',receipt:proof});assertTaskShape(currentRead.body)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),inputsAfterSeed);assert.deepEqual((yield* sessions.list()).map(s=>s.id).sort(),sessionsAfterSeed);assert.deepEqual(yield* BoardMetricFacts.read(db,[taskSession,reviewerID]),factsAfterSeed)
  assert.equal((yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory)).ledgerSeq,-1)
  assert.equal(ctx.transportAttempts,attemptsAfterSeed);assert.equal(ctx.taskLucyCalls,lucyAfterSeed);assert.equal(ctx.taskLucyAnalyzerCalls,analyzesAfterSeed);assert.equal(ctx.taskLucyRecordReturned,1)
@@ -345,7 +348,8 @@ if(taskGradeReconcilePositive){
  // Controlled prior grade only in disposable fixture. Existing native HMAC evaluator and actual exact binding/settlement;
  // test-only GateShell responds to a single exact authored 'true' command without spawning it.
  const placement=taskChild.location.directory,settlement=runGrade.reviewResult.settlement
- const publication=yield* WorkflowRelayV2.publication(relay,parent,{store,seats:Context.get(lc,MaestroSeats.Service),atlas:reviewerServices.atlas})
+ const authoritySeats=Context.getOption(lc,MaestroSeats.Service);assert.ok(Option.isSome(authoritySeats),"Native Maestro seats unavailable")
+ const publication=yield* WorkflowRelayV2.publication(relay,parent,{store,seats:authoritySeats.value,atlas:reviewerServices.atlas})
  const materialized=yield* RelayWorkflowBinding.revalidate(publication,bound.binding.definition)
  assert.equal(materialized.sprint.work_packages.length,1)
  assert.deepEqual(materialized.sprint.work_packages[0]!.checklist?.filter(x=>!x.host_check).map(x=>x.cmd),['true'])
@@ -412,13 +416,13 @@ if(singleTaskWP){
  yield* Effect.gen(function*(){assert.equal((yield* recGrade()).status,409)}).pipe(Effect.ensuring(Effect.promise(()=>fs.writeFile(ledgerPath,ledger))))
  yield* board.settings('REC',{budget_usd:0,reason:'Retained grade cap'},'owner');assert.equal((yield* recGrade()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore retained grade cap'},'owner')
  ctx.dropKind='task-grade-recorded';const lost=yield* recGrade();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedGrade=ctx.dropped
- const actual=yield* recGrade();assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedGrade)
+ const actual=checkedHTTP(yield* recGrade(),BoardSchema.NativeTaskGradeReconcileReceipt);assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedGrade)
  assert.equal(actual.body.kind,'task-grade-recorded');assert.equal(actual.body.status,'grade-recorded-not-accepted');assert.equal(actual.body.anchor,signed.anchor);assert.equal(actual.body.outcome,'complete');assert.equal(actual.body.reviewReceiptID,priorReview.receiptID);assert.equal(actual.body.reviewEventID,verified.body.eventID)
  assert.deepEqual((yield* recGrade()).body,actual.body)
  const finalJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
  assert.deepEqual(finalJournal.entries.slice(0,journalBefore.entries.length),journalBefore.entries);assert.deepEqual(finalJournal.entries.slice(journalBefore.entries.length).map(e=>[e.kind,e.id]),[['task-grade-recorded',actual.body.eventID]])
  assert.deepEqual((yield* request('/issue/'+cap.issue.id+'/plan?through='+journalBefore.through)).body,currentRead.body)
- const current=yield* request('/issue/'+cap.issue.id+'/plan?through='+finalJournal.through);assert.equal(current.status,200);assert.equal(current.body.tasks[0].taskMandateStatus,'grade-recorded');assert.equal(current.body.tasks[0].taskGradeResult.eventID,actual.body.eventID);assert.equal(current.body.tasks[0].taskGradeResult.proof.anchor,signed.anchor);assert.equal(current.body.tasks[0].taskAcceptance,undefined);assertTaskShape(current.body)
+ const current=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+finalJournal.through));assert.equal(current.status,200);assert.equal(current.body.tasks[0].taskMandateStatus,'grade-recorded');assert.ok(current.body.tasks[0].taskGradeResult);assert.equal(current.body.tasks[0].taskGradeResult.eventID,actual.body.eventID);assert.equal(current.body.tasks[0].taskGradeResult.proof.anchor,signed.anchor);assert.equal(current.body.tasks[0].taskAcceptance,undefined);assertTaskShape(current.body)
  assert.deepEqual(yield* childRelay.currentStep(bound.token,bound.binding,placement),signed.view)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),inputsAfterSeed);assert.deepEqual((yield* sessions.list()).map(s=>s.id).sort(),sessionsAfterSeed);assert.deepEqual(yield* BoardMetricFacts.read(db,[taskSession,reviewerID]),factsAfterSeed)
  assert.deepEqual([seedPrepared,seedCommands,seedPackage,seedCold],[1,1,1,1]);assert.equal(ctx.taskLucyCalls,lucyAfterSeed);assert.equal(ctx.taskLucyAnalyzerCalls,analyzesAfterSeed);assert.equal(ctx.transportAttempts,attemptsAfterSeed)
@@ -452,7 +456,7 @@ if(taskAcceptancePositive){
  assert.equal((yield* sourceGit(['show-ref','--verify','--quiet',ref])).exitCode,1)
  assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),finalJournal)
  ctx.dropKind='task-accepted';const lostAcceptance=yield* accept();assert.equal(lostAcceptance.status,503,JSON.stringify(lostAcceptance.body));const droppedAcceptance=ctx.dropped
- const official=yield* accept();assert.equal(official.status,200,JSON.stringify(official.body));assert.deepEqual(official.body,droppedAcceptance)
+ const official=checkedHTTP(yield* accept(),BoardSchema.NativeTaskAcceptReceipt);assert.equal(official.status,200,JSON.stringify(official.body));assert.deepEqual(official.body,droppedAcceptance)
  assert.equal(official.body.kind,'task-accepted');assert.equal(official.body.status,'accepted');assert.equal(official.body.commitSHA,expected.commitSHA);assert.equal(official.body.acceptedRef,ref);assert.equal(official.body.gradeEventID,actual.body.eventID)
  assert.deepEqual((yield* accept()).body,official.body)
  const object=yield* sourceGit(['cat-file','commit',expected.commitSHA]);assert.equal(object.exitCode,0);assert.deepEqual(object.stdout,expected.bytes)
@@ -462,8 +466,8 @@ if(taskAcceptancePositive){
  const acceptedJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
  assert.deepEqual(acceptedJournal.entries.slice(0,finalJournal.entries.length),finalJournal.entries);assert.deepEqual(acceptedJournal.entries.slice(finalJournal.entries.length).map(e=>[e.kind,e.id]),[['task-accepted',official.body.eventID]])
  assert.deepEqual((yield* request('/issue/'+cap.issue.id+'/plan?through='+finalJournal.through)).body,current.body)
- const acceptedRead=yield* request('/issue/'+cap.issue.id+'/plan?through='+acceptedJournal.through)
- assert.equal(acceptedRead.status,200);assert.equal(acceptedRead.body.tasks[0].taskMandateStatus,'accepted');assert.equal(acceptedRead.body.tasks[0].taskAcceptance.eventID,official.body.eventID);assert.equal(acceptedRead.body.tasks[0].taskAcceptance.proof.commitSHA,expected.commitSHA);assertTaskShape(acceptedRead.body,true)
+ const acceptedRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+acceptedJournal.through))
+ assert.equal(acceptedRead.status,200);assert.equal(acceptedRead.body.tasks[0].taskMandateStatus,'accepted');assert.ok(acceptedRead.body.tasks[0].taskAcceptance);assert.equal(acceptedRead.body.tasks[0].taskAcceptance.eventID,official.body.eventID);assert.equal(acceptedRead.body.tasks[0].taskAcceptance.proof.commitSHA,expected.commitSHA);assertTaskShape(acceptedRead.body,true)
  assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'backend')
  // Historical acceptance does not inspect mutable child bytes or reaccept. Source immutable direct ref is essential.
  yield* Effect.promise(()=>fs.writeFile(actualFile,Buffer.concat([bytes,Buffer.from('later child drift\n')])))
@@ -497,7 +501,7 @@ if(singleTaskWP||process.env.BOARD_NATIVE_WP_INTEGRATION_PREPARE_NEGATIVE_FIXTUR
   assert.equal(ctx.transportAttempts,attemptsAfterSeed);console.log(JSON.stringify({actualHost:true,wpPreparationHeldMissingSibling:true,officialTaskAcceptance:official.body,dependentReady:true,dependentStarted:false}));return
  }
  ctx.dropKind='wp-integration-queued';const lostWP=yield* prepareWP();assert.equal(lostWP.status,503,JSON.stringify(lostWP.body));const droppedWP=ctx.dropped
- const prepared=yield* prepareWP();assert.equal(prepared.status,200,JSON.stringify(prepared.body));assert.deepEqual(prepared.body,droppedWP);assert.equal(prepared.body.kind,'wp-integration-queued');assert.equal(prepared.body.status,'queued');assert.equal(prepared.body.wakeRequested,false);assert.equal(prepared.body.acceptanceEventID,official.body.eventID)
+ const prepared=checkedHTTP(yield* prepareWP(),BoardSchema.NativeWPIntegrationPrepareReceipt);assert.equal(prepared.status,200,JSON.stringify(prepared.body));assert.deepEqual(prepared.body,droppedWP);assert.equal(prepared.body.kind,'wp-integration-queued');assert.equal(prepared.body.status,'queued');assert.equal(prepared.body.wakeRequested,false);assert.equal(prepared.body.acceptanceEventID,official.body.eventID)
  assert.deepEqual((yield* prepareWP()).body,prepared.body)
  const integrationState=yield* board.nativeState('REC',cap.issue.number)
  assert.equal(integrationState?.column,'integration');assert.equal(integrationState?.integrationRef,undefined);assert.equal(integrationState?.closureRef,undefined);assert.ok(integrationState?.wpChain&&integrationState.wpChainGeneral?.queued)
@@ -541,13 +545,13 @@ if(wpAssessmentPositive){
  assert.ok(Exit.isFailure(interrupted));if(Exit.isFailure(interrupted))assert.ok(String(interrupted.cause).includes('Controlled lost General assessment seal'),String(interrupted.cause))
  assert.equal(assessmentSealLost,1);assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1);assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),integratedJournal)
  const generalAfter=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,generalID)).all().pipe(Effect.orDie);assert.equal(generalAfter.length,1);assert.ok(generalAfter[0]!.promoted_seq!==null)
- const beforeGeneralPlan=yield* request('/issue/'+cap.issue.id+'/plan?through='+integratedJournal.through);assert.equal(beforeGeneralPlan.status,200);assert.equal(beforeGeneralPlan.body.wpAssessment,undefined)
+ const beforeGeneralPlan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+integratedJournal.through));assert.equal(beforeGeneralPlan.status,200);assert.equal(beforeGeneralPlan.body.wpAssessment,undefined)
  ctx.dropKind='wp-assessment-recorded';const lostAdvisory=yield* reconcileAssessment();assert.equal(lostAdvisory.status,503,JSON.stringify(lostAdvisory.body));const lostAdvisoryBody=ctx.dropped
- const assessment=yield* reconcileAssessment();assert.equal(assessment.status,200,JSON.stringify(assessment.body));assert.deepEqual(assessment.body,lostAdvisoryBody);assert.equal(assessment.body.verdict,'ready');assert.equal(assessment.body.coverage,'declared-controls-only')
+ const assessment=checkedHTTP(yield* reconcileAssessment(),BoardSchema.NativeWPAssessmentReconcileReceipt);assert.equal(assessment.status,200,JSON.stringify(assessment.body));assert.deepEqual(assessment.body,lostAdvisoryBody);assert.equal(assessment.body.verdict,'ready');assert.equal(assessment.body.coverage,'declared-controls-only')
  assert.deepEqual((yield* reconcileAssessment()).body,assessment.body)
  const assessmentJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id);assert.deepEqual(assessmentJournal.entries.slice(0,integratedJournal.entries.length),integratedJournal.entries);assert.deepEqual(assessmentJournal.entries.slice(integratedJournal.entries.length).map(e=>[e.kind,e.id]),[['wp-chain-assessment',assessment.body.eventID]])
  assert.deepEqual((yield* request('/issue/'+cap.issue.id+'/plan?through='+integratedJournal.through)).body,beforeGeneralPlan.body)
- const advisoryRead=yield* request('/issue/'+cap.issue.id+'/plan?through='+assessmentJournal.through);assert.equal(advisoryRead.status,200);assert.deepEqual(advisoryRead.body.wpAssessment.report,report);assert.equal(advisoryRead.body.wpAssessment.eventID,assessment.body.eventID);assert.equal(advisoryRead.body.wpClosure,undefined);assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'integration');assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1)
+ const advisoryRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+assessmentJournal.through));assert.equal(advisoryRead.status,200);assert.ok(advisoryRead.body.wpAssessment);assert.deepEqual(advisoryRead.body.wpAssessment.report,report);assert.equal(advisoryRead.body.wpAssessment.eventID,assessment.body.eventID);assert.equal(advisoryRead.body.wpClosure,undefined);assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'integration');assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1)
  if(wpClosePositive){
   const afterAssessment=yield* board.nativeState('REC',cap.issue.number);assert.ok(afterAssessment?.wpChainGeneral?.assessment)
   const closeRoute='/issue/'+cap.issue.id+'/integration/close',closeInput={projectID:snap.project.id,assessmentEventID:assessment.body.eventID,expectedRevision:afterAssessment.revision}
@@ -559,21 +563,21 @@ if(wpAssessmentPositive){
   yield* board.settings('REC',{budget_usd:0,reason:'Official WP cap'},'owner');assert.equal((yield* close()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore official WP cap'},'owner')
   assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),assessmentJournal)
   const consumer=progressPositive?yield* board.nativeCapture(parent.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:'Consumer of accepted schema',body:'Use the officially closed schema contract. Plan only; do not execute.',epic:null}):undefined
-  if(progressPositive){assert.ok(consumer?.issue);yield* board.issue({project:'REC',number:consumer.issue.number,depends_on:['REC-'+cap.issue.number],reason:'Fixture consumer depends on official schema closure'});yield* board.nativeScope(parent.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),action:{kind:'wp-acceptance-policy-set',issueID:consumer.issue.id,expectedRevision:-1,selection:{mode:'local-maestro-linear-named-v1',requiredCases}}});yield* board.nativeScope(parent.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),action:{kind:'campaign-create',title:'Fixture successor mandate',authoritySessionID:parent.id,memberWPIDs:[consumer.issue.id],acquiredWPIDs:[consumer.issue.id],budgetUsd:null}});const beforeDependency=yield* request('/issue/'+consumer.issue.id+'/planning');assert.equal(beforeDependency.status,200);assert.equal(beforeDependency.body.availability,'unavailable');assert.ok(String(beforeDependency.body.reason).includes('dependency'));yield* board.pauseIssue('REC',consumer.issue.number);process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_PROGRESS_NO_WAKE='1'}
+  if(progressPositive){assert.ok(consumer?.issue);yield* board.issue({project:'REC',number:consumer.issue.number,depends_on:['REC-'+cap.issue.number],reason:'Fixture consumer depends on official schema closure'});yield* board.nativeScope(parent.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),action:{kind:'wp-acceptance-policy-set',issueID:consumer.issue.id,expectedRevision:-1,selection:{mode:'local-maestro-linear-named-v1',requiredCases}}});yield* board.nativeScope(parent.projectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),action:{kind:'campaign-create',title:'Fixture successor mandate',authoritySessionID:parent.id,memberWPIDs:[consumer.issue.id],acquiredWPIDs:[consumer.issue.id],budgetUsd:null}});const beforeDependency=checkedHTTP(yield* request('/issue/'+consumer.issue.id+'/planning'),BoardSchema.NativePlanningOptions);assert.equal(beforeDependency.status,200);assert.equal(beforeDependency.body.availability,'unavailable');assert.ok(String(beforeDependency.body.reason).includes('dependency'));yield* board.pauseIssue('REC',consumer.issue.number);process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_PROGRESS_NO_WAKE='1'}
   const beforeProgressSessions=(yield* sessions.list()).map(s=>s.id).sort(),beforeProgressInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
   ctx.dropKind='wp-officially-closed';const lostClose=yield* close();assert.equal(lostClose.status,503,JSON.stringify(lostClose.body));const droppedClose=ctx.dropped
-  const closed=yield* close();assert.equal(closed.status,200,JSON.stringify(closed.body));assert.deepEqual(closed.body,droppedClose);assert.equal(closed.body.kind,'wp-officially-closed');assert.equal(closed.body.commitSHA,official.body.commitSHA);assert.equal(closed.body.packageObservationID,namedObservation?.id)
+  const closed=checkedHTTP(yield* close(),BoardSchema.NativeWPCloseReceipt);assert.equal(closed.status,200,JSON.stringify(closed.body));assert.deepEqual(closed.body,droppedClose);assert.equal(closed.body.kind,'wp-officially-closed');assert.equal(closed.body.commitSHA,official.body.commitSHA);assert.equal(closed.body.packageObservationID,namedObservation?.id)
   assert.deepEqual((yield* close()).body,closed.body);const closedJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id);assert.deepEqual(closedJournal.entries.slice(0,assessmentJournal.entries.length),assessmentJournal.entries);assert.deepEqual(closedJournal.entries.slice(assessmentJournal.entries.length).map(e=>[e.kind,e.id]),[['wp-chain-close',closed.body.eventID]])
   const closedState=yield* board.nativeState('REC',cap.issue.number);assert.equal(closedState?.column,'finished');assert.equal(closedState?.integrationRef,closed.body.receiptRef);assert.equal(closedState?.closureRef,closed.body.receiptRef)
   assert.deepEqual((yield* request('/issue/'+cap.issue.id+'/plan?through='+assessmentJournal.through)).body,advisoryRead.body)
-  const closedRead=yield* request('/issue/'+cap.issue.id+'/plan?through='+closedJournal.through);assert.equal(closedRead.status,200);assert.equal(closedRead.body.wpClosure.eventID,closed.body.eventID);assert.equal(closedRead.body.wpClosure.proof.packageObservationID,namedObservation?.id)
+  const closedRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+closedJournal.through));assert.equal(closedRead.status,200);assert.ok(closedRead.body.wpClosure);assert.equal(closedRead.body.wpClosure.eventID,closed.body.eventID);assert.equal(closedRead.body.wpClosure.proof.packageObservationID,namedObservation?.id)
   assert.deepEqual((yield* accept()).body,official.body);assert.deepEqual((yield* reconcileAssessment()).body,assessment.body)
   assert.deepEqual((yield* sourceGit(['rev-parse','HEAD'])).stdout,sourceHead.stdout);assert.deepEqual((yield* sourceGit(['status','--porcelain=v1','-z'])).stdout,sourceStatus.stdout)
   assert.deepEqual((yield* childGit(['rev-parse','HEAD'])).stdout,childHead.stdout);assert.deepEqual((yield* childGit(['status','--porcelain=v1','-z'])).stdout,childStatus.stdout)
   assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1);assert.deepEqual([seedPrepared,seedCommands,seedPackage,seedCold],[1,1,1,1])
   if(progressPositive){
    assert.ok(consumer?.issue);const dep=consumer.issue
-   const pausedOptions=yield* request('/issue/'+dep.id+'/planning');assert.equal(pausedOptions.status,200);assert.equal(pausedOptions.body.availability,'unavailable')
+   const pausedOptions=checkedHTTP(yield* request('/issue/'+dep.id+'/planning'),BoardSchema.NativePlanningOptions);assert.equal(pausedOptions.status,200);assert.equal(pausedOptions.body.availability,'unavailable')
    assert.equal(yield* board.nativeState('REC',dep.number),undefined)
    // Real unrelated committed Board event while the consumer is still held. No eligible dispatch.
    yield* board.pauseIssue('REC',other.issue.number);yield* Effect.sleep('150 millis')
@@ -582,7 +586,7 @@ if(wpAssessmentPositive){
    yield* board.resumeIssue('REC',dep.number)
    // Bounded polling is fixture observation only. Product uses actual Changed events, not a timer.
    let nextOptions:boolean=false
-   for(let i=0;i<300;i++){const o=yield* request('/issue/'+dep.id+'/planning');if(o.status===200&&o.body.preparation?.planningStatus==='queued'&&o.body.preparation?.authorityStatus==='queued'){nextOptions=true;break}yield* Effect.sleep('100 millis')}
+   for(let i=0;i<300;i++){const o=yield* request('/issue/'+dep.id+'/planning');if(o.status===200){const opt=checkedHTTP(o,BoardSchema.NativePlanningOptions);if(opt.body.preparation?.planningStatus==='queued'&&opt.body.preparation?.authorityStatus==='queued'){nextOptions=true;break}}yield* Effect.sleep('100 millis')}
    assert.ok(nextOptions,'Actual committed resume event did not stage eligible consumer')
    const nextState=yield* board.nativeState('REC',dep.number);assert.equal(nextState?.column,'archie-plan');const nextJournal=yield* board.nativeJournal(parent.projectID,dep.id)
    const nowInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),newInputs=nowInputs.filter(x=>!beforeProgressInputs.some(y=>y.id===x.id));assert.equal(newInputs.length,2);assert.ok(newInputs.every(x=>x.wake_requested===false&&x.promoted_seq===null))
@@ -637,7 +641,7 @@ if(coldSeed){
  assert.equal((yield* post(reviewCheckpoint)).status,409)
  yield* board.settings('REC',{budget_usd:null,reason:'Restore review cap'},'owner')
  ctx.dropKind='plan-review-recorded';assert.equal((yield* post(reviewCheckpoint)).status,503);const droppedReview=ctx.dropped
- const recordedReview=yield* post(reviewCheckpoint);assert.equal(recordedReview.status,200,JSON.stringify(recordedReview.body));assert.deepEqual(recordedReview.body,droppedReview)
+ const recordedReview=checkedHTTP(yield* post(reviewCheckpoint),BoardSchema.NativePlanningReconcileReceipt);assert.equal(recordedReview.status,200,JSON.stringify(recordedReview.body));assert.deepEqual(recordedReview.body,droppedReview);assert.ok(recordedReview.body.kind==='plan-review-recorded'&&recordedReview.body.disposition==='blocked')
  assert.equal(recordedReview.body.kind,'plan-review-recorded');assert.equal(recordedReview.body.disposition,'blocked');assert.equal(recordedReview.body.sourceReplyID,review.sourceReplyID)
  yield* board.settings('REC',{budget_usd:0,reason:'Recorded review historical replay cap'},'owner')
  yield* Effect.promise(()=>fs.writeFile(dirty,'Historical review dirty source'))
@@ -645,7 +649,7 @@ if(coldSeed){
  yield* Effect.promise(()=>fs.rm(dirty));yield* board.settings('REC',{budget_usd:null,reason:'Restore review cap'},'owner')
  const held=yield* board.nativeState('REC',cap.issue.number);assert.equal(held?.column,'lucy-plan');assert.equal(held?.planReviewRef,undefined);assert.equal(held?.mandate,undefined);assert.equal(held?.decisionID,undefined)
  const heldProject=yield* board.nativeProject(parent.projectID);assert.equal(heldProject.kind,'bound');if(heldProject.kind!=='bound')throw Error('Actual project unavailable')
- const heldPlan=yield* request('/issue/'+cap.issue.id+'/plan?through='+heldProject.through);assert.equal(heldPlan.status,200,JSON.stringify(heldPlan.body));assert.equal(heldPlan.body.review.status,'blocked');assert.equal(heldPlan.body.review.receiptID,null);assert.equal(heldPlan.body.review.eventID,recordedReview.body.eventID)
+ const heldPlan=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+heldProject.through));assert.equal(heldPlan.status,200,JSON.stringify(heldPlan.body));assert.equal(heldPlan.body.review.status,'blocked');assert.equal(heldPlan.body.review.receiptID,null);assert.equal(heldPlan.body.review.eventID,recordedReview.body.eventID)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),reviewInputRows);assert.deepEqual(yield* BoardMetricFacts.read(db,[parent.id,childID,review.actor.sessionID!]),reviewFacts);assert.deepEqual(yield* sessions.list(),reviewSeats)
  assert.equal(ctx.transportAttempts,reviewAttempts)
  const prepareRoute='/issue/'+cap.issue.id+'/task/prepare',prepareInput={projectID:snap.project.id,taskID:heldPlan.body.tasks[0].id,planReviewEventID:recordedReview.body.eventID,expectedTaskRevision:-1}
