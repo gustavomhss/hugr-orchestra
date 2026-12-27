@@ -289,6 +289,13 @@ jobs:
         with:
           seed-release-tests: "true"
           node-version: ${{ env.WINDOWS_TEST_NODE }}
+      # Only this run's exact Windows unit jobs may restore the seeded dependency tree.
+      - name: Seed Windows epic test dependencies
+        if: runner.os == 'Windows' && github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'epic'
+        uses: ./.github/actions/setup-bun
+        with:
+          qualification-cache: "seed"
+          node-version: ${{ env.WINDOWS_TEST_NODE }}
       - name: Exact-source omni binaries
         uses: ./.github/actions/omni-binaries
       - name: Share binaries with consuming test jobs
@@ -334,7 +341,8 @@ jobs:
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
         with:
-          node-version: ${{ runner.os == 'Windows' && startsWith(github.ref, 'refs/heads/release-') && env.WINDOWS_TEST_NODE || '24' }}
+          node-version: ${{ runner.os == 'Windows' && (startsWith(github.ref, 'refs/heads/release-') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'epic')) && env.WINDOWS_TEST_NODE || '24' }}
+          qualification-cache: ${{ runner.os == 'Windows' && github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'epic' && 'require' || 'none' }}
 
       # The Arsenal source tests load through Bun, which needs prebuilds/win32-x64 even when
       # a lifecycle build left a valid binding only under build/Release.

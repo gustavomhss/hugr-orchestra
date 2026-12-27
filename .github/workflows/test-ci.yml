@@ -13,8 +13,45 @@ on:
 permissions:
   contents: read
 
+env:
+  WINDOWS_TEST_NODE: "24.24.0"
+
 jobs:
+  windows-dependencies:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'ci-run-windows-seeded-')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact diagnostic snapshot
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+      - name: Setup request validator Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.WINDOWS_TEST_NODE }}
+      - name: Validate seeded Windows Bun request
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, realpathSync, statSync } from 'node:fs'
+          import path from 'node:path'
+          import { validateRequest } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          const request = validateRequest(JSON.parse(readFileSync('.ci-run.json', 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          if (request.runner !== 'bun') throw new Error('SEEDED_DIAGNOSTIC_REQUIRES_BUN')
+          NODE
+      - name: Seed exact diagnostic dependencies
+        uses: ./.github/actions/setup-bun
+        with:
+          qualification-cache: "seed"
+          node-version: ${{ env.WINDOWS_TEST_NODE }}
   test:
+    needs: windows-dependencies
+    if: ${{ !cancelled() && ((startsWith(github.ref_name, 'ci-run-windows-seeded-') && needs.windows-dependencies.result == 'success') || (!startsWith(github.ref_name, 'ci-run-windows-seeded-') && needs.windows-dependencies.result == 'skipped')) }}
     name: test (${{ matrix.host }})
     strategy:
       fail-fast: false
@@ -103,6 +140,9 @@ jobs:
       - name: Setup Bun
         if: steps.request.outputs.runner != 'pytest'
         uses: ./.github/actions/setup-bun
+        with:
+          node-version: ${{ startsWith(github.ref_name, 'ci-run-windows-seeded-') && env.WINDOWS_TEST_NODE || '24' }}
+          qualification-cache: ${{ startsWith(github.ref_name, 'ci-run-windows-seeded-') && 'require' || 'none' }}
 
       - name: Setup Go for the Lean native CLI and sandbox proofs
         if: runner.os == 'macOS' && steps.request.outputs.needs_go == 'true'

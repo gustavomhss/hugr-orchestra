@@ -24,7 +24,7 @@ test("cold release jobs share frozen Windows dependencies while still executing 
   expect(producer.with["seed-release-tests"]).toBe("true")
   expect(workflow.env.WINDOWS_TEST_NODE).toMatch(/^24\.\d+\.\d+$/)
   expect(producer.with["node-version"]).toBe("${{ env.WINDOWS_TEST_NODE }}")
-  expect(setup.with["node-version"]).toBe("${{ runner.os == 'Windows' && startsWith(github.ref, 'refs/heads/release-') && env.WINDOWS_TEST_NODE || '24' }}")
+  expect(setup.with["node-version"]).toBe("${{ runner.os == 'Windows' && (startsWith(github.ref, 'refs/heads/release-') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'epic')) && env.WINDOWS_TEST_NODE || '24' }}")
   expect(units["timeout-minutes"]).toBe("${{ matrix.budget || 10 }}")
   expect(source).toContain("if: matrix.turbo && !inputs.cold")
   expect(source).toContain("COLD: ${{ inputs.cold }}")
