@@ -64,9 +64,13 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 | Context | Rivet (context lifecycle, recall, optional decision context) and Lean (zero-loss noise reduction) | [Context](docs/guides/context.md) |
 | Tools | Built-in tools, MCP Dock, toolkit, skills, plugins and hooks | [Tools](docs/guides/tools.md), [skills](docs/guides/skills.md), [hooks](docs/guides/hooks.md) |
 | Atlas | Project knowledge versioned in git, and what each task cost | [Atlas](docs/guides/atlas.md) |
-| Omni | Native layer that owns every child process tree | [Omni](docs/guides/omni.md) |
+| Fabric (formerly Omni) | Native layer that owns every child process tree | [Omni guide](docs/guides/omni.md), [native/omni](native/omni) |
 | Models | About 30 providers, or Plugin Mode with Claude Code, Gemini and GLM; Gemini/GLM setup covers Linux source/server builds | [Models and engines](docs/guides/models.md), [Claude Code](docs/guides/claude-mode.md), [Gemini](docs/guides/gemini-plugin-mode.md), [GLM](docs/guides/plugin-mode.md) |
 | Architecture and security | Layers, sessions, sandbox, interfaces (desktop, CLI, ACP, HTTP API) and the security model | [Architecture and security](docs/guides/architecture.md), [permissions](docs/guides/permissions.md) |
+
+**Source layout.** This is one monorepo on purpose: the parts share contracts (plans, ledgers, knowledge anchors, process supervision), and atomic changes across them are the point. The map: planning in [`modules/maestro`](modules/maestro), acceptance gate and ledger in [`modules/relay`](modules/relay), project knowledge in [`modules/atlas`](modules/atlas), the Fabric runtime in [`native/omni`](native/omni), desktop in [`packages/app-shell`](packages/app-shell), shared core (incl. Lean integration) in [`packages/core`](packages/core). Full map: [repository map](docs/architecture/source-paths.md).
+
+**Using one part standalone.** HuGR Lean is a separate open-source project ([hugr-lean on npm](https://www.npmjs.com/package/hugr-lean); this repo consumes pinned releases). Fabric also lives standalone at [hugr-fabric](https://github.com/gustavomhss/hugr-fabric). Relay and Atlas are modules in this repo today; standalone packages will only be cut when an external consumer needs one — no premature splits.
 
 When something fails: [desktop startup](docs/guides/desktop-startup.md), [app error messages](docs/guides/app-error-messages.md), [config errors](docs/guides/config-errors.md), [MCP and CLI failures](docs/guides/mcp-and-cli-failures.md). Every guide is listed in [`docs/guides`](docs/guides/README.md).
 
@@ -124,8 +128,12 @@ sh install.sh \
 Needs Bun 1.3.14, the version pinned in `package.json`.
 
 ```bash
+git clone --depth 1 https://github.com/gustavomhss/hugr-orchestra.git
+cd hugr-orchestra
 bun install
 ```
+
+The shallow clone is enough to look around and build; the full history is large. Users who only want to run Orchestra should use [Install](#install) instead of cloning.
 
 ```bash
 bun run dev:desktop
