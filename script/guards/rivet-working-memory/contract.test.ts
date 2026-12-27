@@ -68,3 +68,15 @@ test("Rivet requires exact native response correction and host refusal cases on 
   requireCase("corrupt wider native closure duplicate hits its fixed local cap and does not fall back to a valid minimum")
   requireCase("actual recall revocation during correction custody prevents second provider and preserves previous checkpoint")
 })
+
+test("Rivet requires exact native copied-history cases on both hosts", () => {
+  const continuity = groups.filter((group) => group.cwd === "modules/continuity" && !group.linuxOnly)
+  expect(continuity).toHaveLength(1)
+  const file = "test/working-memory-copied-history.test.ts"
+  expect(continuity[0].files.filter((entry) => "test/" + entry === file)).toEqual(["working-memory-copied-history.test.ts"])
+  for (const origin of ["fork", "legacy import"]) {
+    const name = `native ${origin} retains negative local coverage but never copies owner authority into a new checkpoint`
+    expect(continuity[0].passes.filter((entry) => entry.name === name))
+      .toEqual([{ file, suite: "Native copied Rivet history", name }])
+  }
+})
