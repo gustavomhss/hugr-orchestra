@@ -807,7 +807,7 @@
     {
       "id": "S3:s3-l2-maestro",
       "path": "documents/s3/s3-l2-maestro.md",
-      "git_blob": "2063776d6178fd050d1c59481eb1f325e5191ceb",
+      "git_blob": "b8d24e93a293febe3452ae8013485d63331b5a52",
       "disposition": "updated_body"
     },
     {
@@ -843,7 +843,7 @@
     {
       "id": "S3:s3-l4-ownership",
       "path": "documents/s3/s3-l4-ownership.md",
-      "git_blob": "4b9eca19af1a7aa5ce802377ea6566e4892f92e6",
+      "git_blob": "ac1a98ea214df1e2efad7a1b7a8f9a762cea646c",
       "disposition": "updated_body"
     },
     {
