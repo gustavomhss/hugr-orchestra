@@ -100,7 +100,6 @@ import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixture/v2-governance"
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import type {Prepared as PriorPrepared} from './v2-board-formal-delegated'
-import {runPhase as runChild} from './v2-board-formal-backend-run'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
 const {relay,next,database,events,store,models,board,placementPorts,newReserved,entries,newMandate,stageSvc,denied,db,cap,nextRequest,coreProjectID,base,authorityWriter,planReader,policyDrift,svcTask,directory,managed,taskExec,armServices,port,snap,dependent,cli,reviewModel,sessions,authority,processes,newValidation,full,skills,approved,env,arm,pinnedFile,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt,tasksV3}=__incoming
 if(!tasksV3||!placementPorts)return yield* Effect.die("Formal physical task scope changed")
@@ -182,31 +181,6 @@ if(!tasksV3||!placementPorts)return yield* Effect.die("Formal physical task scop
     expect(yield* BoardNativeTaskMandate.recordLocalExecution(stageSvc,lostRequest)).toEqual(observed);expect(lostCalls).toBe(1)
    }))
    yield* BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:lostMandate.id,reason:'Controlled uncertain generation retained'})
-   const toolMandate=yield* BoardNativeTaskMandate.propose(svcTask,base),toolDirectory=BoardNative.taskPlacementDirectory(directory,toolMandate.id)
-   managed.add(toolDirectory)
-   const toolPlacement=yield* BoardNativeTaskMandate.place(svcTask,{...base,mandateID:toolMandate.id})
-   const toolAuth=yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,{...base,mandateID:toolMandate.id})
-   const toolRequest={...base,mandateID:toolMandate.id,authorizationID:toolAuth.id},toolReserved=yield* BoardNativeTaskMandate.reserve(svcTask,toolRequest)
-   const toolChild=yield* BoardNativeTaskMandate.prepareExecution(taskExec,toolRequest)
-   const toolArm={...armServices,directory:toolChild.child.location.directory,authorize:BoardNativeTaskMandate.verifyArmAuthorization(taskExec,toolRequest,toolChild.bound).pipe(Effect.mapError(error=>new RelayWorkflowBinding.Held({reason:error.message}))),materialized:RelayWorkflowBinding.revalidate(port,toolChild.bound.binding.definition).pipe(Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:'WORKFLOW_BINDING_ACQUISITION'})))}
-   yield* BoardArmV2.admitTask(toolArm,toolChild.bound);yield* BoardNativeTaskMandate.stageExecution(stageSvc,toolRequest)
-   const approvedFile=path.join(toolDirectory,'src/schema/contract.txt'),foreignFile=path.join(toolDirectory,'src/export/forbidden.txt'),fileText='columns: id,name\n'
-   let toolCalls=0
-return {runInput,toolChild,toolReserved,get toolCalls(){return toolCalls},set toolCalls(value){toolCalls=value},fileText,stageSvc,denied,toolRequest,board,cap,base,coreProjectID,db,toolDirectory,relay,snap,dependent,planReader,approvedFile,foreignFile,directory,placementPorts,toolPlacement,toolMandate,cli,authorityWriter,reviewModel,sessions,models,authority,store,events,processes,newValidation,full,skills,database,approved,policyDrift,env,arm,port,svcTask,managed,taskExec,armServices,pinnedFile,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}
-})
-export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
-export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){const __next=yield* prepare(...args);if(!__next)return;const {runInput,toolChild,toolReserved,fileText,stageSvc,denied,toolRequest,board,cap,base,coreProjectID,db,toolDirectory,relay,snap,dependent,planReader,approvedFile,foreignFile,directory,placementPorts,toolPlacement,toolMandate,cli,authorityWriter,reviewModel,sessions,models,authority,store,events,processes,newValidation,full,skills,database,approved,policyDrift,env,arm,port,svcTask,managed,taskExec,armServices,pinnedFile,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__next
-
-   yield* withTaskRunner({...runInput,child:toolChild.child,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(():Stream.Stream<LLMEvent,LLMError>=>{
-    __next.toolCalls++
-    expect<unknown>(req.model.id).toBe(model.id);expect<unknown>(req.model.provider).toBe(model.providerID)
-    expect(req.tools.map(t=>t.name)).toContain('write');expect(req.tools.every(t=>['read','write','edit'].includes(t.name))).toBe(true)
-    if(__next.toolCalls===1)return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id:'schema-write',name:'write',input:{path:'src/schema/contract.txt',content:fileText}}),LLMEvent.toolCall({id:'foreign-write',name:'write',input:{path:'src/export/forbidden.txt',content:'must not exist'}}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
-    const tools=req.messages.flatMap(m=>m.role==='tool'?m.content:[]).filter(p=>p.type==='tool-result')
-    const ok=tools.find(t=>t.id==='schema-write'),bad=tools.find(t=>t.id==='foreign-write')
-    expect(ok?.result.type).not.toBe('error');expect(ok).toBeDefined();expect(bad?.result.type).toBe('error')
-    return taskAnswer('Controlled Task wrote the reviewed schema only.')
-   })),(runner,execution)=>Effect.gen(function*(){yield* runChild(__next,runner,execution)}))
-
 return true
 })
+export const runPhase=prepare

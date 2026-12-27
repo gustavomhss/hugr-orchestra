@@ -99,8 +99,9 @@ import { ProviderV2 } from "@orchestra/core/provider"
 import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixture/v2-governance"
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
-import type {Prepared as PriorPrepared} from './v2-board-formal-backend'
-import {runPhase as runChild} from './v2-board-formal-lucy'
+import type {Prepared as PriorPrepared} from './v2-board-formal-chain'
+import {runMatrix as runMatrixRoot} from './v2-board-formal-lucy'
+import {runPhase as runHappyRoot} from './v2-board-formal-lucy-happy'
 export const prepare=(__incoming:PriorPrepared,...__args:Parameters<Parameters<typeof withTaskRunner>[2]>)=>Effect.gen(function*(){
 const {stageSvc,denied,toolChild,toolRequest,board,cap,base,coreProjectID,db,toolDirectory,relay,snap,dependent,planReader,approvedFile,fileText,foreignFile,directory,placementPorts,toolPlacement,toolMandate,cli,authorityWriter,reviewModel,sessions,models,authority,store,events,processes,newValidation,runInput,toolReserved,full,skills,database,approved,policyDrift,env,arm,port,svcTask,managed,taskExec,armServices,pinnedFile,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__incoming
 const [runner,execution]=__args
@@ -290,7 +291,40 @@ const [runner,execution]=__args
 return {runInput,reviewLead,toolReserved,get nativeCalls(){return nativeCalls},set nativeCalls(value){nativeCalls=value},reviewModel,get recordReturned(){return recordReturned},set recordReturned(value){recordReturned=value},frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,get analyzes(){return analyzes},set analyzes(value){analyzes=value},reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}
 })
 export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
-export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){const __next=yield* prepare(...args);if(!__next)return;const {runInput,reviewLead,toolReserved,reviewModel,frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__next
+const prepareHappy=(__incoming:PriorPrepared,...__args:Parameters<Parameters<typeof withTaskRunner>[2]>)=>Effect.gen(function*(){
+const {stageSvc,denied,toolChild,toolRequest,board,cap,base,coreProjectID,db,toolDirectory,relay,snap,dependent,planReader,approvedFile,fileText,foreignFile,directory,placementPorts,toolPlacement,toolMandate,cli,authorityWriter,reviewModel,sessions,models,authority,store,events,processes,newValidation,runInput,toolReserved,full,skills,database,approved,policyDrift,env,arm,port,svcTask,managed,taskExec,armServices,pinnedFile,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__incoming
+const [runner,execution]=__args
+ const op={...stageSvc,execution}
+ const receipt=yield* BoardNativeTaskMandate.runLocalExecution(op,toolRequest)
+ if(receipt.status!=='recorded-ungraded')return yield* Effect.die('Exact actual local Task receipt required')
+ expect(__incoming.toolCalls).toBe(2)
+ expect(yield* Effect.promise(()=>fs.readFile(approvedFile,'utf8'))).toBe(fileText)
+ expect(yield* Effect.promise(()=>fs.stat(foreignFile).then(()=>true,()=>false))).toBe(false)
+ expect(yield* Effect.promise(()=>fs.stat(path.join(directory,'src/schema/contract.txt')).then(()=>true,()=>false))).toBe(false)
+ const recorded=(yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]
+ if(!recorded||recorded.phase!=='turn-recorded')return yield* Effect.die('Exact recorded local result required')
+ expect(recorded.turn?.receipt.continuations?.[0]?.tools.map(x=>[x.callID,x.outcome]).sort()).toEqual([['foreign-write','failed'],['schema-write','succeeded']])
+ const candidate=yield* BoardNativeTaskMandate.inspectTaskCandidate(op,toolRequest)
+ expect(candidate).toMatchObject({baseSHA:toolPlacement.placement.baseSHA,worktree:toolDirectory,changedPaths:['src/schema/contract.txt'],turnEventID:receipt.eventID})
+ const targetGit=Effect.fnUntraced(function*(args:string[]){return yield* cli.run(args,{cwd:toolDirectory})})
+ const indexPath=(yield* targetGit(['rev-parse','--path-format=absolute','--git-path','index'])).text().trim()
+ const beforeIndex=yield* Effect.promise(()=>fs.readFile(indexPath))
+ const frozen=yield* BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest)
+ expect(frozen).toMatchObject({status:'candidate-recorded',receipt:{turnEventID:receipt.eventID,tree:candidate.tree,sha256:candidate.sha256}})
+ expect(yield* Effect.promise(()=>fs.readFile(indexPath))).toEqual(beforeIndex)
+ const reviewRequest={...toolRequest,reviewModel},reviewOp={...op,sessions,models}
+ const lead=SessionV2.ID.make(BoardNative.taskReviewSessionID(frozen.eventID,reviewModel))
+ const review=yield* BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest)
+ expect(review).toMatchObject({status:'review-bound',reviewerSessionID:lead,candidateEventID:frozen.eventID,model:reviewModel})
+ const taskScope={taskID:base.taskID,mandateID:toolMandate.id,definitionHash:recorded.definitionHash,candidateEventID:frozen.eventID}
+ yield* db.update(BoardProjectTable).set({review_tier:'quick'}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
+ const reviewLead=yield* store.get(lead);if(!reviewLead)return yield* Effect.die('Native Lucy lead missing')
+ expect<unknown>(reviewLead.location.directory).toBe(directory);expect<unknown>(reviewLead.agent).toBe('lucy');expect(reviewLead.parentID).toBe(authority)
+ let nativeCalls=0,analyzes=0,recordReturned=0
+ const emit=(id:string,name:string,input:Record<string,unknown>)=>Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id,name,input}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
+return {runInput,reviewLead,toolReserved,get nativeCalls(){return nativeCalls},set nativeCalls(value){nativeCalls=value},reviewModel,get recordReturned(){return recordReturned},set recordReturned(value){recordReturned=value},frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,get analyzes(){return analyzes},set analyzes(value){analyzes=value},reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}
+})
+const runNativeLucy=<A,E>(__next:Prepared,finish:(p:Prepared,...args:Parameters<Parameters<typeof withTaskRunner>[2]>)=>Effect.Effect<A,E>)=>Effect.gen(function*(){const {runInput,reviewLead,toolReserved,reviewModel,frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__next
 
     yield* withTaskRunner({...runInput,child:reviewLead,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(():Stream.Stream<LLMEvent,LLMError>=>{
      __next.nativeCalls++;expect<unknown>(req.model.id).toBe(reviewModel.id);expect<unknown>(req.model.provider).toBe(reviewModel.providerID);expect(req.tools.every(t=>['code_locate','code_query','code_search','review_history','review_analyze','review_probe','maestro_record_review','skill','discover_tools'].includes(t.name))).toBe(true)
@@ -305,10 +339,20 @@ export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*
      if(!req.tools.some(t=>t.name===MaestroReviewTools.names.review)){if(req.tools.some(t=>t.name==='discover_tools')&&!results.some(t=>t.id==='task-lucy-discover'))return emit('task-lucy-discover','discover_tools',{path:MaestroReviewTools.names.review});throw Error('Actual native finish record tool not advertised')}
      const outcomes=brief.indexOf(HOST_OUTCOMES);if(outcomes<0)throw Error('Host outcomes absent')
      return emit('task-lucy-record',MaestroReviewTools.names.review,{validationRecordID:newValidation.id,workCard:newValidation.workCard,stage:'code',verdict:'APPROVE',findings:[],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(outcomes+HOST_OUTCOMES.length).split('\n')[0]),artifact,checks:JSON.parse(line(brief,'checks JSON: ')!)})
-    })),(runner,execution,ports)=>Effect.scoped(Effect.gen(function*(){yield* runChild(__next,runner,execution,ports)})),'task-review')
+    })),(runner,execution,ports)=>Effect.scoped(Effect.gen(function*(){yield* finish(__next,runner,execution,ports)})),'task-review')
 
 
 
 
 
+})
+
+export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){
+ const prepared:Prepared=yield* prepareHappy(...args)
+ yield* runNativeLucy(prepared,runHappyRoot)
+})
+export const runMatrix=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){
+ const prepared=yield* prepare(...args)
+ if(!prepared)return
+ yield* runNativeLucy(prepared,runMatrixRoot)
 })

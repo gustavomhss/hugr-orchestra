@@ -101,8 +101,9 @@ import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixtu
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import type {Prepared as PriorPrepared} from './v2-board-formal-outer'
 import {runPhase as runChild} from './v2-board-formal-task'
+import {runPhase as runFreshChain,runMatrix as runRootMatrix} from './v2-board-formal-chain'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
-const {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,entries,policyDrift}=__incoming
+const {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,entries,policyDrift}=__incoming
 
 
             const database=yield* Database.Service
@@ -564,12 +565,18 @@ if(!tasksV3){expect(Exit.isFailure(yield* Effect.exit(setPolicy(-1,ownerSelectio
 const passSeq=yield* pin(approved.eventID)
 const approvedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)
 expect(approvedPublic).toMatchObject({kind:"verified",planRef:nextPlan.planRef,review:{status:"recorded-approval",receiptID:approved.receiptID,findings:[]}})
-return {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,get repairDrains(){return repairDrains},set repairDrains(value){repairDrains=value},managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}
+return {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,get repairDrains(){return repairDrains},set repairDrains(value){repairDrains=value},managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,qualification,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}
 })
 export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
-export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){const __next=yield* prepare(...args);if(!__next)return;const {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}=__next
+export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){const __next=yield* prepare(...args);if(!__next)return;const {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,qualification,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}=__next
 
-if(tasksV2&&approvedPublic.kind==="verified"){if(!(yield* runChild(__next)))return}
+if(tasksV2&&approvedPublic.kind==="verified"){
+ if(tasksV3&&delegated&&!authorityRace&&!prepareOnly&&qualification!=='admission-matrix'){
+  if(qualification==='root-evidence-matrix'){if(!(yield* runRootMatrix(__next)))return}
+  else if(!(yield* runFreshChain(__next)))return
+ }
+ else if(!(yield* runChild(__next)))return
+}
 
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)

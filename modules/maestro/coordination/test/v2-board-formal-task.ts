@@ -46,7 +46,6 @@ import { BoardArmV2 } from "../src/v2/workflow/board-arm"
 import { WorkflowRecordsV2 } from "../src/v2/workflow/records"
 import { LogicalTaskV2 } from "../src/v2/governance/logical-task"
 import { BoardNative } from "@orchestra/core/board/native"
-import { BoardNativeMandate } from "../src/v2/board-native-mandate"
 import { WriteRootsV2 } from "../src/v2/governance/write-roots"
 import { BoardNativeTaskMandate } from "../src/v2/board-native-task-mandate"
 import { MaestroReviewRecords } from "../src/v2/tools/review-records"
@@ -58,7 +57,6 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { Config } from "@orchestra/core/config"
-import { GitCli } from "@orchestra/core/git-cli"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { SkillV2 } from "@orchestra/core/skill"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -100,6 +98,7 @@ import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixture/v2-governance"
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import type {Prepared as PriorPrepared} from './v2-board-formal-plan'
+import {runProof} from './v2-board-formal-proof'
 import {runPhase as runChild} from './v2-board-formal-delegated'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
 const {approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,tasksV2}=__incoming
@@ -114,6 +113,7 @@ if(!tasksV2||approvedPublic.kind!=="verified")return yield* Effect.die("Formal t
  const svcTask={...full,models,placementPorts,location:{directory:AbsolutePath.make(directory),project:{id:coreProjectID,directory:AbsolutePath.make(directory)}},canonical:(id:string)=>id}
  const [rootTask,dependent]=approvedPublic.tasks!;const base={planRef:nextPlan.planRef,validationRef:newValidation.id,taskID:rootTask!.id,model}
  const denied=(op:Effect.Effect<unknown,unknown,never>)=>Effect.exit(op).pipe(Effect.map(Exit.isFailure))
+if(authorityRace==='proof'){yield* runProof(__incoming,svcTask,base);return}
 if(authorityRace){
  if(!tasksV3||!delegated||!placementPorts||!ownerReceipt||!campaignReceipt)return yield* Effect.die('Exact v3 owner campaign fixture required')
  const inputBefore=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),drainsBefore=__incoming.repairDrains
