@@ -3,9 +3,13 @@ export * as BoardNative from "./native"
 import { isDeepStrictEqual } from "node:util"
 import { createHash } from "node:crypto"
 import path from "node:path"
+import {realpath} from "node:fs/promises"
+import type {GitCli} from "../git-cli"
+import {ToolSafetySandbox} from "../tool-safety-sandbox"
+import {ReviewGit} from "../review-toolkit/git"
 import {BoardTaskPlacement} from "@orchestra/schema/board-task-placement"
 import {ProjectTable,ProjectDirectoryTable} from "../project/sql"
-import { and, asc, desc, eq, inArray, isNull, lte, sql } from "drizzle-orm"
+import { and, asc, desc, eq, inArray, isNull, isNotNull, lte, sql } from "drizzle-orm"
 import { Clock, Effect, Option, Schema } from "effect"
 import { Board } from "@orchestra/schema/board"
 import { Project as CoreProject } from "@orchestra/schema/project"
@@ -17,9 +21,12 @@ import type { Database } from "../database/database"
 import { EventV2 } from "../event"
 import { Prompt } from "../session/prompt"
 import { SessionSchema } from "../session/schema"
+import {SessionMessage} from "../session/message"
+import {SessionExecutionAttemptTable,SessionExecutionToolTable} from "../session/recovery.sql"
 import { SessionTable, SessionMessageTable, SessionInputTable } from "../session/sql"
 import { BoardActivityTable, BoardAttemptTable, BoardIssueTable, BoardProjectTable, BoardDependencyTable, BoardQuestionTable, BoardDecisionTable } from "./sql"
 import { NotFoundError, RefusedError } from "./shared"
+import { ReviewSettings } from "../review/settings"
 
 export type NativeInput = {
   readonly project: string
@@ -43,11 +50,12 @@ export type NativeClosureVerifier = (
   state: NativeState,
 ) => Effect.Effect<NativeClose, RefusedError>
 export type PlanningStageFence={readonly coreProjectID:string;readonly captureActivityID:Board.ActivityID;readonly campaignID:Board.CampaignID|null}
-export type TaskAction=Extract<Board.NativeAction,{kind:'task-mandate'|'task-revoke'|'task-authorize'|'task-bind'|'task-queued'|'task-place-request'|'task-placed'}>
-export const isTaskAction=(a:Board.NativeAction):a is TaskAction=>a.kind==='task-mandate'||a.kind==='task-revoke'||a.kind==='task-authorize'||a.kind==='task-bind'||a.kind==='task-queued'||a.kind==='task-place-request'||a.kind==='task-placed'
-export type TaskRun={readonly revision:number;readonly phase:'proposed'|'placement-reserved'|'placed'|'authorized'|'bound'|'queued'|'revoked';readonly mandateID:string;readonly mandateRevision:number;readonly placementRequest?:BoardTaskPlacement.Request;readonly placement?:BoardTaskPlacement.Receipt;readonly placementRevision?:number;readonly authorizationRevision?:number;readonly authorizationID?:string;readonly sessionID?:string;readonly reservationID?:string;readonly promptID?:string;readonly admittedSeq?:number;readonly workflowEventID?:string;readonly planRef:string;readonly definitionHash:string;readonly campaignID:string|null;readonly model:Model.Ref;readonly prompt:string}
+export type TaskAction=Extract<Board.NativeAction,{kind:'task-mandate'|'task-revoke'|'task-authorize'|'task-bind'|'task-queued'|'task-turn-recorded'|'task-turn-held'|'task-candidate-recorded'|'task-review-bind'|'task-review-recorded'|'task-grade-recorded'|'task-accepted'|'task-place-request'|'task-placed'}>
+export const isTaskAction=(a:Board.NativeAction):a is TaskAction=>a.kind==='task-mandate'||a.kind==='task-revoke'||a.kind==='task-authorize'||a.kind==='task-bind'||a.kind==='task-queued'||a.kind==='task-turn-recorded'||a.kind==='task-turn-held'||a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'||a.kind==='task-place-request'||a.kind==='task-placed'
+const requiresTaskVerifier=(a:Board.NativeAction)=>isTaskAction(a)&&a.kind!=='task-revoke'
+export type TaskRun={readonly revision:number;readonly phase:'proposed'|'placement-reserved'|'placed'|'authorized'|'bound'|'queued'|'turn-recorded'|'turn-held'|'candidate-recorded'|'review-bound'|'review-recorded'|'grade-recorded'|'accepted'|'revoked';readonly mandateID:string;readonly mandateRevision:number;readonly placementRequest?:BoardTaskPlacement.Request;readonly placement?:BoardTaskPlacement.Receipt;readonly placementRevision?:number;readonly authorizationRevision?:number;readonly authorizationID?:string;readonly sessionID?:string;readonly reservationID?:string;readonly promptID?:string;readonly admittedSeq?:number;readonly workflowEventID?:string;readonly turn?:{readonly position:string;readonly receipt:typeof Board.NativeTaskTurnProof.Type};readonly turnRevision?:number;readonly held?:{readonly position:string;readonly receipt:typeof Board.NativeTaskTurnHeldProof.Type};readonly heldRevision?:number;readonly candidate?:{readonly position:string;readonly receipt:typeof Board.NativeTaskCandidateProof.Type};readonly candidateRevision?:number;readonly review?:{readonly candidateEventID:string;readonly reviewerSessionID:string;readonly model:Model.Ref};readonly reviewRevision?:number;readonly reviewResult?:{readonly reviewReceiptID:string;readonly verdict:'APPROVE'|'FIX_FIRST'|'REJECT';readonly settlement:RelayArm.WorkflowSettlement;readonly receipt:typeof Board.NativeTaskReviewNativeProof.Type};readonly reviewResultRevision?:number;readonly gradeResult?:{readonly candidateEventID:string;readonly reviewEventID:string;readonly reviewReceiptID:string;readonly settlement:RelayArm.WorkflowSettlement;readonly proof:typeof Board.NativeTaskGradeProof.Type};readonly gradeResultRevision?:number;readonly acceptance?:typeof Board.NativeTaskAcceptanceProof.Type;readonly acceptanceRevision?:number;readonly planRef:string;readonly definitionHash:string;readonly campaignID:string|null;readonly model:Model.Ref;readonly prompt:string}
 export type NativeTaskVerifier=(input:NativeInput,writer:Board.Writer,state:NativeState)=>Effect.Effect<TaskAction,RefusedError>
-export type NativeHostPorts={readonly verifyTask?:NativeTaskVerifier;readonly verify:NativeVerifier;readonly verifyClose?:NativeClosureVerifier;readonly verifyMandate?:NativeMandateVerifier;readonly planningStage?:PlanningStageFence}
+export type NativeHostPorts={readonly taskGradeWitness?:object;readonly taskAcceptanceWitness?:object;readonly verifyTask?:NativeTaskVerifier;readonly verify:NativeVerifier;readonly verifyClose?:NativeClosureVerifier;readonly verifyMandate?:NativeMandateVerifier;readonly planningStage?:PlanningStageFence}
 export type NativeState = {
   readonly template: "standard" | "report-test-only"
   readonly policyDecisionID?: Board.DecisionID
@@ -201,6 +209,47 @@ const current = (s: NativeState, w: Board.Writer) =>
   equal(s.bindingModels[w.seat], w.model)
 
 export const taskPlacementDirectory=(sourceDirectory:string,mandateID:string)=>path.join(sourceDirectory,'.worktrees','board-task-'+createHash('sha256').update(mandateID,'utf8').digest('hex'))
+export const taskCandidateRef=(x:{boardProjectID:string;issueID:string;taskID:string;mandateID:string;turnEventID:string})=>'refs/orchestra/board/task-candidate/'+createHash('sha256').update(JSON.stringify([x.boardProjectID,x.issueID,x.taskID,x.mandateID,x.turnEventID]),'utf8').digest('hex')
+export const taskReviewReceiptID=(x:{sessionID:string;validationRecordID:string;workCardHash:string;reviewPolicyHash:string;taskID:string;mandateID:string;definitionHash:string;candidateEventID:string;artifactRef:string;baseSHA:string;tree:string;sha256:string;reviewerSessionID:string;model:Model.Ref;reviewSettings:typeof MaestroEvent.Review.TaskReviewSettings.Type})=>'evt_maestro_task_review_'+createHash('sha256').update(JSON.stringify([x.sessionID,x.validationRecordID,x.workCardHash,x.reviewPolicyHash,x.taskID,x.mandateID,x.definitionHash,x.candidateEventID,x.artifactRef,x.baseSHA,x.tree,x.sha256,x.reviewerSessionID,x.model.providerID,x.model.id,x.model.variant??null,x.reviewSettings.tier,x.reviewSettings.acceptedUnavailable])).digest('hex')
+export const taskReviewSessionID=(candidateEventID:string,m:Model.Ref)=>'ses_board_task_review_'+createHash('sha256').update(JSON.stringify([candidateEventID,m.providerID,m.id,m.variant??null])).digest('hex')
+export const taskReviewFanoutID=(lead:string,key:string)=>'ses_board_task_review_'+createHash('sha256').update(JSON.stringify([lead,key])).digest('hex')
+export const isTaskReviewSession=(id:string)=>/^ses_board_task_review_[a-f0-9]{64}$/.test(id)
+/** Static meaning of the authenticated native grade; actual HMAC verification belongs to the Relay host reader. */
+export function taskGradeProofValid(p:typeof Board.NativeTaskGradeProof.Type,r:TaskRun,authoritySessionID:string,projectID?:string){
+ const e=p.evaluation,checks=p.checklist,hosts=e.capture?.results??[],expected=r.reviewResult?.settlement.expected
+ if(!r.placement||!r.reviewResult||!expected||!e.wp||!e.capture?.complete||hosts.length!==2||e.ledgerSeq<=expected.ledgerSeq||new Set(checks.map(x=>x.item)).size!==checks.length||new Set(checks.map(x=>x.seq)).size!==checks.length||checks.some((x,i)=>x.seq<=expected.ledgerSeq||x.seq>=e.ledgerSeq||(i>0&&checks[i-1]!.seq>=x.seq)))return false
+ const failed=checks.filter(x=>x.verdict==='fail').map(x=>x.item).sort()
+ if(!equal(failed,[...e.failing].sort())||!(e.outcome==='complete'&&!failed.length||e.outcome==='gate-fail'&&failed.length>0))return false
+ const hostRows=checks.filter(x=>x.host_check),cold=hostRows.filter(x=>x.host_check==='cold-review'),pkg=hostRows.filter(x=>x.host_check==='package-verification')
+ if(hostRows.length!==2||cold.length!==1||pkg.length!==1||cold[0]!.verdict!=='pass'||cold[0]!.event_id!==r.reviewResult.reviewReceiptID||checks.some(c=>!c.host_check&&(c.event_id!==undefined||c.revision!==undefined)))return false
+ return hostRows.every(c=>{const matches=hosts.filter(h=>h.name===c.item),h=matches[0];return matches.length===1&&!!h&&h.status===c.verdict&&h.provenance.source==='host-check'&&h.provenance.sessionID===authoritySessionID&&(!projectID||h.provenance.projectID===projectID)&&h.provenance.projectID===hosts[0]!.provenance.projectID&&h.provenance.eventID===c.event_id&&h.provenance.revision===r.placement!.baseSHA&&h.provenance.revisionKind==='git'&&c.revision===r.placement!.baseSHA})
+}
+export const taskAcceptedRef=(x:{boardProjectID:string;issueID:string;taskID:string;mandateID:string;gradeEventID:string})=>'refs/orchestra/board/task-accepted/'+createHash('sha256').update(JSON.stringify([x.boardProjectID,x.issueID,x.taskID,x.mandateID,x.gradeEventID]),'utf8').digest('hex')
+/** Canonical Git commit object: no configured author, date, signing, filter, HEAD or index dependency. */
+export function taskAcceptedCommit(x:{tree:string;baseSHA:string;gradeEventID:string;occurredAt:number}){
+ if(!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(x.tree)||x.baseSHA.length!==x.tree.length||! /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(x.baseSHA)||!x.gradeEventID||/[\r\n\0]/.test(x.gradeEventID)||!Number.isSafeInteger(x.occurredAt)||x.occurredAt<0)throw Error('Invalid exact Task accepted commit identity')
+ const seconds=Math.floor(x.occurredAt/1000),identity='Orchestra <orchestra@local.invalid>'
+ const bytes=Buffer.from(`tree ${x.tree}\nparent ${x.baseSHA}\nauthor ${identity} ${seconds} +0000\ncommitter ${identity} ${seconds} +0000\n\norchestra task acceptance ${x.gradeEventID}\n`,'utf8')
+ return {commitSHA:createHash(x.tree.length===40?'sha1':'sha256').update(Buffer.from(`commit ${bytes.length}\0`,'ascii')).update(bytes).digest('hex'),bytes}
+}
+type AcceptedArtifactScope={worktree:string;commonDirectory:string;proof:typeof Board.NativeTaskAcceptanceProof.Type;occurredAt:number}
+const acceptedArtifactWitnesses=new WeakMap<object,AcceptedArtifactScope>()
+/** Host-only physical proof, never parsed from an action, token or claimed Git object name. */
+export const verifyTaskAcceptedArtifact=Effect.fnUntraced(function*(git:Pick<GitCli.Interface,'run'>,scope:AcceptedArtifactScope){
+ const p=scope.proof,cwd=scope.worktree,expected=taskAcceptedCommit({tree:p.tree,baseSHA:p.baseSHA,gradeEventID:p.gradeEventID,occurredAt:scope.occurredAt})
+ if(expected.commitSHA!==p.commitSHA||!path.isAbsolute(cwd)||!path.isAbsolute(scope.commonDirectory)||!/^refs\/orchestra\/board\/task-accepted\/[a-f0-9]{64}$/.test(p.acceptedRef))return yield* refused('Accepted Task commit identity differs')
+ const paths=yield* Effect.tryPromise({try:()=>Promise.all([realpath(cwd),realpath(scope.commonDirectory)]),catch:()=>refused('Accepted Task repository unavailable')})
+ if(paths[0]!==cwd||paths[1]!==scope.commonDirectory)return yield* refused('Accepted Task repository differs')
+ const run=(args:string[])=>git.run(['--no-replace-objects',...args],{cwd,extendEnv:false,env:{...ToolSafetySandbox.environment(),...ReviewGit.environment,GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'}})
+ const root=yield* run(['rev-parse','--show-toplevel']),common=yield* run(['rev-parse','--path-format=absolute','--git-common-dir']),symbolic=yield* run(['symbolic-ref','-q',p.acceptedRef]),ref=yield* run(['rev-parse','--verify',p.acceptedRef]),raw=yield* run(['cat-file','commit',p.commitSHA]),tree=yield* run(['cat-file','-t',p.tree]),base=yield* run(['cat-file','-t',p.baseSHA])
+ if(root.exitCode||root.truncated||root.text().trim()!==cwd||common.exitCode||common.truncated||common.text().trim()!==scope.commonDirectory||symbolic.exitCode!==1||symbolic.truncated||ref.exitCode||ref.truncated||ref.text().trim()!==p.commitSHA||raw.exitCode||raw.truncated||!raw.stdout.equals(expected.bytes)||tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* refused('Exact accepted Git artifact missing')
+ const witness=Object.freeze({});acceptedArtifactWitnesses.set(witness,JSON.parse(JSON.stringify(scope)));return witness
+},Effect.catchDefect(()=>Effect.fail(refused('Accepted Task artifact acquisition failed'))))
+export const taskAcceptedArtifactMatches=(witness:object|undefined,scope:AcceptedArtifactScope)=>!!witness&&equal(acceptedArtifactWitnesses.get(witness),scope)
+const taskAcceptanceValid=(p:typeof Board.NativeTaskAcceptanceProof.Type,r:TaskRun,authoritySessionID:string,projectID?:string)=>{
+ const g=r.gradeResult,c=r.candidate?.receipt
+ return !!g&&!!c&&!!r.reviewResult&&r.reviewResult.verdict==='APPROVE'&&g.proof.evaluation.outcome==='complete'&&!g.proof.evaluation.failing.length&&taskGradeProofValid(g.proof,r,authoritySessionID,projectID)&&p.candidateEventID===g.candidateEventID&&p.reviewReceiptID===g.reviewReceiptID&&p.gradeAnchor===g.proof.anchor&&p.baseSHA===c.baseSHA&&p.tree===c.tree&&p.sha256===c.sha256&&p.candidateRef===c.artifactRef&&p.policy==='local-immutable-task-v1'
+}
 const taskTransition=(s:NativeState,a:TaskAction,commandID:string):TaskRun=>{
  const old=s.taskRuns?.[a.taskID],def=s.taskGraph?.tasks.find(t=>t.id===a.taskID)
  if(!def||s.planRef!==a.planRef||s.column!=='backend'||!s.planReviewRef||!s.taskGraph||(old?.revision??-1)!==a.expectedTaskRevision)throw Error('Stale Task scope')
@@ -213,6 +262,30 @@ const taskTransition=(s:NativeState,a:TaskAction,commandID:string):TaskRun=>{
   const {registrationID:_,requestEventID:__,workspaceID:___,...request}=a.placement
   if(!equal(old.placementRequest,request))throw Error('Task placement request differs')
   return {...old,revision:old.revision+1,phase:'placed',placement:a.placement,placementRevision:old.revision+1}
+ }
+ if(a.kind==='task-accepted'){
+  if(!old||old.phase!=='grade-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!taskAcceptanceValid(a.proof,old,s.authoritySessionID))throw Error('Stale Task official acceptance')
+  return {...old,revision:old.revision+1,phase:'accepted',acceptance:a.proof,acceptanceRevision:old.revision+1}
+ }
+ if(a.kind==='task-grade-recorded'){
+  if(!old||old.phase!=='review-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!old.review||old.review.candidateEventID!==a.candidateEventID||!old.reviewResult||old.reviewResult.verdict!=='APPROVE'||old.reviewResult.reviewReceiptID!==a.reviewReceiptID||!equal(old.reviewResult.settlement,a.settlement)||!taskGradeProofValid(a.proof,old,s.authoritySessionID))throw Error('Stale Task signed grade')
+  return {...old,revision:old.revision+1,phase:'grade-recorded',gradeResult:{candidateEventID:a.candidateEventID,reviewEventID:a.reviewEventID,reviewReceiptID:a.reviewReceiptID,settlement:a.settlement,proof:a.proof},gradeResultRevision:old.revision+1}
+ }
+ if(a.kind==='task-review-recorded'){
+  if(!old||old.phase!=='review-bound'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.candidate||!old.review||!old.turn||old.review.candidateEventID!==a.candidateEventID||old.review.reviewerSessionID!==a.reviewerSessionID||!equal(a.settlement,{assistantMessageID:old.turn.receipt.replyID,expected:{position:old.candidate.position,attempt:0,ledgerSeq:-1}}))throw Error('Stale Task review result')
+  return {...old,revision:old.revision+1,phase:'review-recorded',reviewResult:{reviewReceiptID:a.reviewReceiptID,verdict:a.verdict,settlement:a.settlement,receipt:a.receipt},reviewResultRevision:old.revision+1}
+ }
+ if(a.kind==='task-review-bind'){
+  if(!old||old.phase!=='candidate-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.candidate||a.reviewerSessionID!==taskReviewSessionID(a.candidateEventID,a.model)||a.reviewerSessionID===a.sessionID)throw Error('Stale Task reviewer binding')
+  return {...old,revision:old.revision+1,phase:'review-bound',review:{candidateEventID:a.candidateEventID,reviewerSessionID:a.reviewerSessionID,model:a.model},reviewRevision:old.revision+1}
+ }
+ if(a.kind==='task-candidate-recorded'){
+  if(!old||old.phase!=='turn-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!old.turn?.receipt.continuations?.length||!def.executionBindingHash||a.position!==old.turn.position||a.receipt.baseSHA!==old.placement.baseSHA)throw Error('Stale Task candidate receipt')
+  return {...old,revision:old.revision+1,phase:'candidate-recorded',candidate:{position:a.position,receipt:a.receipt},candidateRevision:old.revision+1}
+ }
+ if(a.kind==='task-turn-recorded'||a.kind==='task-turn-held'){
+  if(!old||old.phase!=='queued'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!def.executionBindingHash||old.promptID!==a.receipt.promptID||old.admittedSeq!==a.receipt.admittedSeq||a.receipt.promotedSeq<=a.receipt.admittedSeq||!a.position.trim())throw Error('Stale Task turn receipt')
+  return a.kind==='task-turn-recorded'?{...old,revision:old.revision+1,phase:'turn-recorded',turn:{position:a.position,receipt:a.receipt},turnRevision:old.revision+1}:{...old,revision:old.revision+1,phase:'turn-held',held:{position:a.position,receipt:a.receipt},heldRevision:old.revision+1}
  }
  if(a.kind==='task-queued'){
   if(!old||old.phase!=='bound'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID)throw Error('Stale Task queue checkpoint')
@@ -227,10 +300,10 @@ const taskTransition=(s:NativeState,a:TaskAction,commandID:string):TaskRun=>{
   return {...old,revision:old.revision+1,phase:'authorized',authorizationRevision:old.revision+1,authorizationID:a.authorizationID,sessionID:a.sessionID,reservationID:a.reservationID}
  }
  if(a.kind==='task-revoke'){
-  if(!old||old.phase==='revoked'||old.mandateID!==a.mandateID||!a.reason.trim())throw Error('Stale Task mandate revocation')
+  if(!old||old.phase==='revoked'||old.phase==='accepted'||old.mandateID!==a.mandateID||!a.reason.trim())throw Error('Stale Task mandate revocation')
   return {...old,revision:old.revision+1,phase:'revoked'}
  }
- if(a.validationRef!==s.taskGraph.validationRef||a.reviewRef!==s.planReviewRef||a.definitionHash!==def.definitionHash||(old&&old.phase!=='revoked')||def.dependsOn.length!==0||Object.entries(s.taskRuns??{}).some(([id,r])=>id!==a.taskID&&r.phase!=='revoked'))throw Error('Task prerequisites or exclusive initial WP lease absent')
+ if(a.validationRef!==s.taskGraph.validationRef||a.reviewRef!==s.planReviewRef||a.definitionHash!==def.definitionHash||(old&&old.phase!=='revoked')||def.dependsOn.length!==0||Object.entries(s.taskRuns??{}).some(([id,r])=>id!==a.taskID&&r.phase!=='revoked'&&r.phase!=='accepted'))throw Error('Task prerequisites or exclusive initial WP lease absent')
  // Initial qualification: no official task closure yet; only a dependency root may be proposed.
  return {revision:a.expectedTaskRevision+1,phase:'proposed',mandateID:commandID,mandateRevision:a.expectedTaskRevision+1,planRef:a.planRef,definitionHash:a.definitionHash,campaignID:a.campaignID,model:a.model,prompt:a.prompt}
 }
@@ -476,7 +549,7 @@ export function projectedProject(history:readonly ProjectJournalEntry[]):Project
    if(claim&&!owner)throw Error('Missing campaign claim')
    if(a.kind==='adopt'&&owner&&row.event.actor.sessionID!==owner.authoritySessionID)throw Error('Campaign claim authority differs')
    if(a.kind==='task-mandate'&&((claim??null)!==a.campaignID||(owner&&row.event.actor.sessionID!==owner.authoritySessionID)))throw Error('Task campaign scope differs')
-   if((a.kind==='task-revoke'||a.kind==='task-authorize'||a.kind==='task-bind'||a.kind==='task-queued'||a.kind==='task-place-request'||a.kind==='task-placed')&&(before?.taskRuns?.[a.taskID]?.campaignID!==(claim??null)))throw Error('Task revoke campaign scope differs')
+   if((isTaskAction(a)&&a.kind!=='task-mandate')&&(before?.taskRuns?.[a.taskID]?.campaignID!==(claim??null)))throw Error('Task revoke campaign scope differs')
    const next=fold(before,row.event);cards.set(row.event.issueID,next)
    if(a.kind==='close'&&owner){if(next.column!=='finished'||!next.closureRef||next.authoritySessionID!==owner.authoritySessionID)throw Error('Campaign closure proof binding differs');claims.delete(row.event.issueID)}
    continue
@@ -501,6 +574,158 @@ export function taskCampaignAuthority(history:readonly ProjectJournalEntry[],iss
  return r
 }
 export const taskDelegatedAuthorizationID=(mandateID:string,scopeEventID:string)=>'evt_maestro_board_task_authorization_'+createHash('sha256').update(JSON.stringify([mandateID,scopeEventID,'board-task-delegation-v1']),'utf8').digest('hex')
+
+type FirstTaskInput={sessionID:string;promptID:string;admittedSeq:number;prompt:string;model:Model.Ref}
+const taskPromotedInput=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,all=false){
+ const inputs=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionSchema.ID.make(x.sessionID))).limit(2).all().pipe(Effect.orDie);const q=inputs[0],encoded=Schema.encodeSync(Prompt)(Prompt.make({text:x.prompt}))
+ if(inputs.length!==1||!q||q.id!==x.promptID||q.admitted_seq!==x.admittedSeq||q.promoted_seq===null||q.promoted_seq<=q.admitted_seq||q.delivery!=='queue'||q.wake_requested||q.prompt_context!==null||!equal(q.prompt,encoded))return yield* refused('Exact promoted Task input missing')
+ const at=(seq:number)=>db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.seq,seq))).get().pipe(Effect.orDie)
+ const a=yield* at(q.admitted_seq),p=yield* at(q.promoted_seq)
+ if(!a||a.type!==EventV2.versionedType(SessionEvent.PromptAdmitted.type,SessionEvent.PromptAdmitted.durable!.version)||!p||p.type!==EventV2.versionedType(SessionEvent.Prompted.type,SessionEvent.Prompted.durable!.version))return yield* refused('Exact durable Task input missing')
+ for(const v of [Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(a.data),Schema.decodeUnknownSync(SessionEvent.Prompted.data)(p.data)])if(v.sessionID!==x.sessionID||v.messageID!==x.promptID||v.delivery!=='queue'||v.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(v.prompt),encoded))return yield* refused('Exact durable Task input differs')
+ const selection=db.select().from(SessionMessageTable).where(eq(SessionMessageTable.session_id,SessionSchema.ID.make(x.sessionID))).orderBy(asc(SessionMessageTable.seq))
+ const messages=yield* (all?selection:selection.limit(3)).all().pipe(Effect.orDie)
+ if(!messages[0]||messages[0].type!=='user'||messages[0].id!==q.id||messages[0].seq!==q.promoted_seq)return yield* refused('Exact Task promoted projection missing')
+ const user=Schema.decodeUnknownSync(SessionMessage.User)({...messages[0].data,id:messages[0].id,type:'user'})
+ if(user.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(Prompt.fromUserMessage(user)),encoded))return yield* refused('Exact Task promoted projection differs')
+ return {q,messages}
+},Effect.catchDefect(()=>Effect.fail(refused('Task promoted input acquisition failed'))))
+/** First native Task turn: exact queue, promoted projection, settled dispatch and provider accounting. */
+export const taskFirstTurnProof=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput){
+ const {q,messages}=yield* taskPromotedInput(db,x)
+ if(messages.length!==2||messages[1]!.type!=='assistant')return yield* refused('Exact Task first-turn transcript missing')
+ const reply=Schema.decodeUnknownSync(SessionMessage.Assistant)({...messages[1]!.data,id:messages[1]!.id,type:'assistant'})
+ if(reply.agent!=='backend'||!reply.time.completed||reply.finish!=='stop'||reply.error||reply.content.some(v=>v.type==='tool')||reply.model.providerID!==x.model.providerID||reply.model.id!==x.model.id||reply.model.variant!==x.model.variant)return yield* refused('Exact successful native first-turn reply missing')
+ const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).limit(2).all().pipe(Effect.orDie),attempt=attempts[0]
+ if(attempts.length!==1||!attempt||attempt.phase!=='settled'||attempt.reason!==null||attempt.terminal||attempt.step!==1||attempt.dispatched_at===null||attempt.finished_at===null)return yield* refused('Exact settled dispatch attempt missing')
+ const steps=(type:string)=>db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.type,type),sql`json_extract(${EventV2.EventTable.data},'$.assistantMessageID') = ${reply.id}`)).limit(2).all().pipe(Effect.orDie)
+ const starts=yield* steps(EventV2.versionedType(SessionEvent.Step.Started.type,SessionEvent.Step.Started.durable!.version)),ends=yield* steps(EventV2.versionedType(SessionEvent.Step.Ended.type,SessionEvent.Step.Ended.durable!.version)),failures=yield* steps(EventV2.versionedType(SessionEvent.Step.Failed.type,SessionEvent.Step.Failed.durable!.version))
+ if(starts.length!==1||ends.length!==1||failures.length||starts[0]!.seq<=q.promoted_seq!||starts[0]!.seq>=ends[0]!.seq)return yield* refused('Exact Task provider accounting missing')
+ const started=Schema.decodeUnknownSync(SessionEvent.Step.Started.data)(starts[0]!.data),ended=Schema.decodeUnknownSync(SessionEvent.Step.Ended.data)(ends[0]!.data)
+ if(started.sessionID!==x.sessionID||started.assistantMessageID!==reply.id||started.agent!=='backend'||started.model.providerID!==x.model.providerID||started.model.id!==x.model.id||started.model.variant!==x.model.variant||ended.sessionID!==x.sessionID||ended.assistantMessageID!==reply.id||ended.finish!=='stop')return yield* refused('Exact Task accounting provenance differs')
+ return {promptID:x.promptID,admittedSeq:q.admitted_seq,promotedSeq:q.promoted_seq!,replyID:reply.id,stepStartedEventID:starts[0]!.id,stepEndedEventID:ends[0]!.id,executionAttemptID:attempt.id}
+},Effect.catchDefect(()=>Effect.fail(refused('Task first-turn evidence acquisition failed'))))
+
+/** Initial private native tool qualification; product policy remains bound to the approved workflow. */
+export const taskQualifiedLocalTools=['read','write','edit'] as const
+export const taskLocalTranscript=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,complete:boolean){
+ const {q,messages}=yield* taskPromotedInput(db,x,true),assistants=messages.slice(1)
+ if(complete&&assistants.length<2||assistants.some(m=>m.type!=='assistant'))return yield* refused('Exact native Tool continuation transcript missing')
+ const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).orderBy(asc(SessionExecutionAttemptTable.step)).all().pipe(Effect.orDie)
+ const previous=attempts.filter(a=>a.phase==='settled'),active=attempts.filter(a=>a.phase!=='settled')
+ if(previous.length!==assistants.length||active.length>(complete?0:1)||active.some(a=>a.phase!=='dispatching'||a.step!==assistants.length+1||a.terminal)||previous.some((a,i)=>a.step!==i+1||a.terminal||a.reason!==null||a.finished_at===null||a.dispatched_at===null))return yield* refused('Native Tool continuation attempt differs')
+ const prior:Array<typeof Board.NativeTaskLocalStep.Type>=[];let final:Omit<typeof Board.NativeTaskTurnProof.Type,'continuations'>|undefined,previousSeq=q.promoted_seq!
+ for(const [i,m] of assistants.entries()){
+  const reply=Schema.decodeUnknownSync(SessionMessage.Assistant)({...m.data,id:m.id,type:'assistant'}),attempt=previous[i]!,last=complete&&i===assistants.length-1
+  if(reply.agent!=='backend'||reply.model.providerID!==x.model.providerID||reply.model.id!==x.model.id||reply.model.variant!==x.model.variant||!reply.time.completed||reply.error||reply.finish!==(last?'stop':'tool-calls'))return yield* refused('Incomplete or wrong native Tool continuation')
+  const steps=(def:{type:string;durable?:{version:number}})=>db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.type,EventV2.versionedType(def.type,def.durable!.version)),sql`json_extract(${EventV2.EventTable.data},'$.assistantMessageID') = ${reply.id}`)).limit(2).all().pipe(Effect.orDie)
+  const starts=yield* steps(SessionEvent.Step.Started),ends=yield* steps(SessionEvent.Step.Ended),failed=yield* steps(SessionEvent.Step.Failed)
+  if(starts.length!==1||ends.length!==1||failed.length||starts[0]!.seq<=previousSeq||ends[0]!.seq<=starts[0]!.seq)return yield* refused('Native continuation accounting missing')
+  const start=Schema.decodeUnknownSync(SessionEvent.Step.Started.data)(starts[0]!.data),end=Schema.decodeUnknownSync(SessionEvent.Step.Ended.data)(ends[0]!.data)
+  if(start.sessionID!==x.sessionID||start.assistantMessageID!==reply.id||start.agent!=='backend'||start.model.providerID!==x.model.providerID||start.model.id!==x.model.id||start.model.variant!==x.model.variant||end.sessionID!==x.sessionID||end.assistantMessageID!==reply.id||end.finish!==reply.finish)return yield* refused('Native continuation accounting identity differs');previousSeq=ends[0]!.seq
+  for(const part of reply.content){
+   if(part.type==='tool')continue
+   const definition=part.type==='text'?SessionEvent.Text.Ended:SessionEvent.Reasoning.Ended,key=part.type==='text'?'$.textID':'$.reasoningID'
+   const exact=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.type,EventV2.versionedType(definition.type,definition.durable!.version)),sql`json_extract(${EventV2.EventTable.data},'$.assistantMessageID') = ${reply.id}`,sql`json_extract(${EventV2.EventTable.data},${key}) = ${part.id}`)).limit(2).all().pipe(Effect.orDie)
+   if(exact.length!==1||exact[0]!.seq<=starts[0]!.seq||exact[0]!.seq>=ends[0]!.seq)return yield* refused('Native continuation text evidence missing')
+   const data=part.type==='text'?Schema.decodeUnknownSync(SessionEvent.Text.Ended.data)(exact[0]!.data):Schema.decodeUnknownSync(SessionEvent.Reasoning.Ended.data)(exact[0]!.data)
+   if(data.sessionID!==x.sessionID||data.assistantMessageID!==reply.id||data.text!==part.text)return yield* refused('Native continuation text projection differs')
+  }
+  const parts=reply.content.filter(v=>v.type==='tool'),receipts=yield* db.select().from(SessionExecutionToolTable).where(eq(SessionExecutionToolTable.attempt_id,attempt.id)).all().pipe(Effect.orDie)
+  if(parts.length!==receipts.length||new Set(parts.map(p=>p.id)).size!==parts.length)return yield* refused('Exact native Tool receipts missing')
+  if(last){if(parts.length)return yield* refused('Final native Task reply cannot leave tool calls');final={promptID:x.promptID,admittedSeq:q.admitted_seq,promotedSeq:q.promoted_seq!,replyID:reply.id,stepStartedEventID:starts[0]!.id,stepEndedEventID:ends[0]!.id,executionAttemptID:attempt.id};continue}
+  if(!parts.length)return yield* refused('Continuation requires genuine tool calls')
+  const toolProofs:Array<(typeof Board.NativeTaskLocalStep.Type)['tools'][number]>=[]
+  for(const part of parts){
+   if(part.state.status!=='completed'&&part.state.status!=='error')return yield* refused('Native tool not settled')
+   const receipt=receipts.find(r=>r.call_id===part.id),outcome=part.state.status==='completed'?'succeeded':'failed'
+   if(!receipt||receipt.assistant_message_id!==reply.id||receipt.name!==part.name||receipt.executor!=='orchestra'||receipt.source!=='runtime'||receipt.outcome!==outcome||part.provider?.executed||outcome==='succeeded'&&!(taskQualifiedLocalTools as readonly string[]).includes(part.name))return yield* refused('Unqualified or unresolved native tool receipt')
+   const events=(def:{type:string;durable?:{version:number}})=>db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.type,EventV2.versionedType(def.type,def.durable!.version)),sql`json_extract(${EventV2.EventTable.data},'$.assistantMessageID') = ${reply.id}`,sql`json_extract(${EventV2.EventTable.data},'$.callID') = ${part.id}`)).limit(2).all().pipe(Effect.orDie)
+   const called=yield* events(SessionEvent.Tool.Called),ok=yield* events(SessionEvent.Tool.Success),bad=yield* events(SessionEvent.Tool.Failed),settled=outcome==='succeeded'?ok:bad
+   if(called.length!==1||settled.length!==1||(outcome==='succeeded'?bad:ok).length||called[0]!.seq<=starts[0]!.seq||settled[0]!.seq<=called[0]!.seq||settled[0]!.seq>=ends[0]!.seq)return yield* refused('Native tool accounting differs')
+   const call=Schema.decodeUnknownSync(SessionEvent.Tool.Called.data)(called[0]!.data),done=outcome==='succeeded'?Schema.decodeUnknownSync(SessionEvent.Tool.Success.data)(settled[0]!.data):Schema.decodeUnknownSync(SessionEvent.Tool.Failed.data)(settled[0]!.data)
+   if(call.sessionID!==x.sessionID||call.assistantMessageID!==reply.id||call.callID!==part.id||call.tool!==part.name||call.provider.executed||!equal(call.input,part.state.input)||done.sessionID!==x.sessionID||done.assistantMessageID!==reply.id||done.callID!==part.id||done.provider.executed)return yield* refused('Native tool call identity differs')
+   if(part.state.status==='completed'){
+    const result=Schema.decodeUnknownSync(SessionEvent.Tool.Success.data)(settled[0]!.data)
+    if(!equal(result.structured,part.state.structured)||!equal(result.content,part.state.content)||!equal(result.outputPaths??[],part.state.outputPaths??[])||!equal(result.result,part.state.result))return yield* refused('Native tool success projection differs')
+   }else{
+    const result=Schema.decodeUnknownSync(SessionEvent.Tool.Failed.data)(settled[0]!.data)
+    const progressRow=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.type,EventV2.versionedType(SessionEvent.Tool.Progress.type,SessionEvent.Tool.Progress.durable!.version)),sql`json_extract(${EventV2.EventTable.data},'$.assistantMessageID') = ${reply.id}`,sql`json_extract(${EventV2.EventTable.data},'$.callID') = ${part.id}`,sql`${EventV2.EventTable.seq} > ${called[0]!.seq} AND ${EventV2.EventTable.seq} < ${settled[0]!.seq}`)).orderBy(desc(EventV2.EventTable.seq)).limit(1).get().pipe(Effect.orDie)
+    const progress=progressRow?Schema.decodeUnknownSync(SessionEvent.Tool.Progress.data)(progressRow.data):undefined
+    if(!equal(result.error,part.state.error)||!equal(result.result,part.state.result)||!equal(progress?.content??[],part.state.content)||!equal(progress?.structured??{},part.state.structured))return yield* refused('Native tool failure projection differs')
+   }
+   toolProofs.push({callID:part.id,name:part.name,calledEventID:called[0]!.id,settledEventID:settled[0]!.id,outcome})
+  }
+  prior.push({replyID:reply.id,stepStartedEventID:starts[0]!.id,stepEndedEventID:ends[0]!.id,executionAttemptID:attempt.id,tools:toolProofs})
+ }
+ if(complete&&!final)return yield* refused('Exact final native Task reply absent')
+ return {prior,final}
+},Effect.catchDefect(()=>Effect.fail(refused('Native Tool transcript acquisition failed'))))
+export const taskLocalTurnProof=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput){const p=yield* taskLocalTranscript(db,x,true);if(!p.final||!p.prior.length)return yield* refused('Exact native Tool turn missing');return {...p.final,continuations:p.prior} satisfies typeof Board.NativeTaskTurnProof.Type})
+
+
+/** Historical native Task Lucy finish. A projected receipt alone never proves execution or authorizes grade. */
+export const taskReviewNativeProof=Effect.fnUntraced(function*(db:Database.Interface['db'],receiptID:string){
+ const digest=(v:unknown)=>createHash('sha256').update(JSON.stringify(v),'utf8').digest('hex')
+ const row=(id:string)=>db.select().from(EventV2.EventTable).where(eq(EventV2.EventTable.id,EventV2.ID.make(id))).get().pipe(Effect.orDie)
+ const versioned=(d:{type:string;durable?:{version:number}})=>EventV2.versionedType(d.type,d.durable!.version)
+ const received=yield* row(receiptID)
+ if(!received||received.type!==versioned(MaestroEvent.Review.TaskReceived))return yield* refused('Exact Task review receipt missing')
+ const receipt=Schema.decodeUnknownSync(MaestroEvent.Review.TaskReceived.data)(received.data),o=receipt.taskOrigin,sid=SessionSchema.ID.make(o.reviewerSessionID),promptID=SessionMessage.ID.make(o.promptID)
+ if(received.aggregate_id!==receipt.sessionID||receipt.stage!=='code'||receipt.reviewerID!=='lucy'||!receipt.hostRound||!receipt.routingDigest||!receipt.catalogDigest||!receipt.items||taskReviewReceiptID({sessionID:receipt.sessionID,validationRecordID:receipt.validationRecordID,workCardHash:receipt.workCardHash,reviewPolicyHash:receipt.reviewPolicyHash,...o.task,artifactRef:o.candidateRef,baseSHA:receipt.artifact.baseSHA,tree:receipt.artifact.headSHA,sha256:receipt.artifact.sha256,reviewerSessionID:o.reviewerSessionID,model:o.model,reviewSettings:o.reviewSettings})!==receiptID)return yield* refused('Exact Task review identity differs')
+ const reservationID='evt_board_review_session_'+digest(sid),turnID='evt_board_review_turn_'+digest([sid,promptID]),rr=yield* row(reservationID),tr=yield* row(turnID)
+ if(!rr||!tr||rr.aggregate_id!==sid||tr.aggregate_id!==sid||rr.type!==versioned(MaestroEvent.Review.BoardSessionReserved)||tr.type!==versioned(MaestroEvent.Review.BoardTurnAuthorized)||rr.seq>=tr.seq)return yield* refused('Exact Task Lucy authorization missing')
+ const r=Schema.decodeUnknownSync(MaestroEvent.Review.BoardSessionReserved.data)(rr.data),t=Schema.decodeUnknownSync(MaestroEvent.Review.BoardTurnAuthorized.data)(tr.data)
+ if(r.sessionID!==sid||r.leadSessionID!==sid||r.parentSessionID!==receipt.sessionID||r.authoritySessionID!==receipt.sessionID||r.projectID!==receipt.projectID||r.boardProjectID!==o.boardProjectID||r.issueID!==o.issueID||r.validationRecordID!==receipt.validationRecordID||r.dispatchEventID!==o.dispatchEventID||r.candidateRef!==o.candidateRef||r.stage!=='code'||!equal(r.task,o.task)||!equal(r.model,o.model)||t.reservationID!==reservationID||t.sessionID!==sid||t.promptID!==promptID||!t.finish||promptID!=='msg_lucy_review_'+createHash('sha256').update(sid+'\0'+t.turnKey,'utf8').digest('hex'))return yield* refused('Task review finish authorization differs')
+ const q=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,promptID)).get().pipe(Effect.orDie),encoded=Schema.encodeSync(Prompt)(t.prompt)
+ if(!q||q.session_id!==sid||q.promoted_seq===null||q.promoted_seq<=q.admitted_seq||tr.seq>=q.admitted_seq||q.delivery!=='queue'||q.wake_requested||q.prompt_context!==null||!equal(q.prompt,encoded))return yield* refused('Exact Task Lucy promoted input absent')
+ const rows=yield* db.select().from(EventV2.EventTable).where(eq(EventV2.EventTable.aggregate_id,sid)).orderBy(asc(EventV2.EventTable.seq)).all().pipe(Effect.orDie)
+ const bySeq=new Map(rows.map(e=>[e.seq,e])),a=bySeq.get(q.admitted_seq),p=bySeq.get(q.promoted_seq)
+ if(!a||a.type!==versioned(SessionEvent.PromptAdmitted)||!p||p.type!==versioned(SessionEvent.Prompted))return yield* refused('Task Lucy durable input missing')
+ for(const ev of [Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(a.data),Schema.decodeUnknownSync(SessionEvent.Prompted.data)(p.data)])if(ev.sessionID!==sid||ev.messageID!==promptID||ev.delivery!=='queue'||ev.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(ev.prompt),encoded))return yield* refused('Task Lucy durable input differs')
+ const messages=yield* db.select().from(SessionMessageTable).where(eq(SessionMessageTable.session_id,sid)).orderBy(asc(SessionMessageTable.seq)).all().pipe(Effect.orDie),pi=messages.findIndex(m=>m.id===promptID&&m.type==='user'&&m.seq===q.promoted_seq)
+ if(pi<0)return yield* refused('Task Lucy prompted projection absent')
+ const u=Schema.decodeUnknownSync(SessionMessage.User)({...messages[pi]!.data,id:promptID,type:'user'});if(u.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(Prompt.fromUserMessage(u)),encoded))return yield* refused('Task Lucy prompted projection differs')
+ const after=messages.slice(pi+1),boundary=after.findIndex(m=>m.type==='user'),within=boundary<0?after:after.slice(0,boundary),callRow=within.find(m=>m.id===o.assistantMessageID&&m.type==='assistant'),last=within.at(-1)
+ if(!callRow||!last||last.type!=='assistant'||last.id===callRow.id)return yield* refused('Task Lucy final reply missing')
+ const assistant=Schema.decodeUnknownSync(SessionMessage.Assistant)({...callRow.data,id:callRow.id,type:'assistant'}),final=Schema.decodeUnknownSync(SessionMessage.Assistant)({...last.data,id:last.id,type:'assistant'})
+ if([assistant,final].some(m=>m.agent!=='lucy'||!m.time.completed||m.error||!equal(m.model,o.model))||assistant.finish!=='tool-calls'||final.finish!=='stop'||final.content.some(v=>v.type==='tool'))return yield* refused('Task Lucy exact successful finish absent')
+ const part=assistant.content.find(v=>v.type==='tool'&&v.id===o.toolCallID),structured={schema:'maestro-review-result-v1',reviewReceiptID:receiptID,childSessionID:sid,verdict:receipt.verdict,findings:receipt.findings,routingDigest:receipt.routingDigest,catalogDigest:receipt.catalogDigest,items:receipt.items}
+ if(!part||part.type!=='tool'||part.name!=='maestro_record_review'||part.state.status!=='completed'||part.provider?.executed||!equal(part.state.structured,structured))return yield* refused('Task Lucy exact completed record tool absent')
+ const matching=(d:{type:string;durable?:{version:number}},assistant?:string,call?:string)=>rows.filter(e=>e.type===versioned(d)&&(assistant===undefined||(e.data as {assistantMessageID?:string}).assistantMessageID===assistant)&&(call===undefined||(e.data as {callID?:string}).callID===call))
+ const step=(m:SessionMessage.Assistant)=>Effect.gen(function*(){
+  const start=matching(SessionEvent.Step.Started,m.id),end=matching(SessionEvent.Step.Ended,m.id)
+  if(start.length!==1||end.length!==1||matching(SessionEvent.Step.Failed,m.id).length||start[0]!.seq<=q.promoted_seq!||end[0]!.seq<=start[0]!.seq)return yield* refused('Task Lucy provider accounting missing')
+  const x=Schema.decodeUnknownSync(SessionEvent.Step.Started.data)(start[0]!.data),y=Schema.decodeUnknownSync(SessionEvent.Step.Ended.data)(end[0]!.data)
+  if(x.sessionID!==sid||x.assistantMessageID!==m.id||x.agent!=='lucy'||!equal(x.model,o.model)||y.sessionID!==sid||y.assistantMessageID!==m.id||y.finish!==m.finish)return yield* refused('Task Lucy provider accounting differs')
+  return {start:start[0]!,end:end[0]!}
+ })
+ const first=yield* step(assistant),finished=yield* step(final),called=matching(SessionEvent.Tool.Called,assistant.id,part.id),success=matching(SessionEvent.Tool.Success,assistant.id,part.id)
+ if(called.length!==1||success.length!==1||matching(SessionEvent.Tool.Failed,assistant.id,part.id).length||called[0]!.seq<=first.start.seq||success[0]!.seq<=called[0]!.seq||success[0]!.seq>=first.end.seq||finished.start.seq<=first.end.seq)return yield* refused('Task Lucy native tool accounting differs')
+ const call=Schema.decodeUnknownSync(SessionEvent.Tool.Called.data)(called[0]!.data),done=Schema.decodeUnknownSync(SessionEvent.Tool.Success.data)(success[0]!.data)
+ if(call.sessionID!==sid||call.assistantMessageID!==assistant.id||call.callID!==part.id||call.tool!==part.name||call.provider.executed||!equal(call.input,part.state.input)||done.sessionID!==sid||done.assistantMessageID!==assistant.id||done.callID!==part.id||done.provider.executed||!equal(done.structured,structured)||!equal(done.content,part.state.content)||!equal(done.outputPaths??[],part.state.outputPaths??[])||!equal(done.result,part.state.result))return yield* refused('Task Lucy native tool receipt differs')
+ for(const text of final.content){
+  if(text.type==='tool')return yield* refused('Unexpected final Lucy tool')
+  const def=text.type==='text'?SessionEvent.Text.Ended:SessionEvent.Reasoning.Ended,key=text.type==='text'?'textID':'reasoningID',m=matching(def,final.id).filter(e=>(e.data as Record<string,unknown>)[key]===text.id)
+  if(m.length!==1||m[0]!.seq<=finished.start.seq||m[0]!.seq>=finished.end.seq)return yield* refused('Task Lucy final text evidence missing')
+  const value=text.type==='text'?Schema.decodeUnknownSync(SessionEvent.Text.Ended.data)(m[0]!.data):Schema.decodeUnknownSync(SessionEvent.Reasoning.Ended.data)(m[0]!.data)
+  if(value.sessionID!==sid||value.assistantMessageID!==final.id||value.text!==text.text)return yield* refused('Task Lucy final text differs')
+ }
+ const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(eq(SessionExecutionAttemptTable.session_id,sid)).all().pipe(Effect.orDie),dispatched=attempts.filter(v=>v.dispatched_at!==null),tools=yield* db.select().from(SessionExecutionToolTable).where(and(eq(SessionExecutionToolTable.assistant_message_id,assistant.id),eq(SessionExecutionToolTable.call_id,part.id))).all().pipe(Effect.orDie),tool=tools[0],attempt=tool?dispatched.find(v=>v.id===tool.attempt_id):undefined
+ if(dispatched.length!==matching(SessionEvent.Step.Started).length||dispatched.length!==matching(SessionEvent.Step.Ended).length||matching(SessionEvent.Step.Failed).length||attempts.some(v=>v.phase==='held'||v.phase==='dispatching')||dispatched.some(v=>v.phase!=='settled'||v.reason!==null||v.terminal||v.finished_at===null)||tools.length!==1||!tool||!attempt||tool.name!==part.name||tool.executor!=='orchestra'||tool.source!=='runtime'||tool.outcome!=='succeeded')return yield* refused('Task Lucy actual settled provider/tool attempt missing')
+ return {promptID,admittedSeq:q.admitted_seq,promotedSeq:q.promoted_seq!,assistantMessageID:assistant.id,toolCallID:part.id,stepStartedEventID:first.start.id,stepEndedEventID:first.end.id,calledEventID:called[0]!.id,successEventID:success[0]!.id,executionAttemptID:attempt.id,finalReplyID:final.id,finalStepStartedEventID:finished.start.id,finalStepEndedEventID:finished.end.id}
+},Effect.catchDefect(()=>Effect.fail(refused('Task Lucy native finish acquisition failed'))))
+
+/** A terminal native interrupted dispatch is an observed uncertainty, never a successful outcome. */
+export const taskTurnHeldProof=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput){
+ const {q,messages}=yield* taskPromotedInput(db,x)
+ if(messages.length>2||messages.length===2&&messages[1]!.type!=='assistant')return yield* refused('Unexpected Task interrupted transcript')
+ const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).limit(2).all().pipe(Effect.orDie)
+ const a=attempts[0]
+ if(attempts.length!==1||!a||(a.phase!=='settled'&&a.phase!=='held')||a.terminal||a.step!==1||a.dispatched_at===null||a.finished_at===null||!(a.reason==='failed'||a.reason==='interrupted'||a.reason==='provider-outcome-unknown'||a.reason==='tool-outcome-unknown'))return yield* refused('No exact interrupted Task dispatch evidence')
+ if(messages[1]){const reply=Schema.decodeUnknownSync(SessionMessage.Assistant)({...messages[1].data,id:messages[1].id,type:'assistant'});if(reply.agent!=='backend'||reply.model.providerID!==x.model.providerID||reply.model.id!==x.model.id||reply.model.variant!==x.model.variant)return yield* refused('Interrupted Task transcript differs')}
+ return {promptID:x.promptID,admittedSeq:q.admitted_seq,promotedSeq:q.promoted_seq!,executionAttemptID:a.id,attemptPhase:a.phase,nativeReason:a.reason} satisfies typeof Board.NativeTaskTurnHeldProof.Type
+},Effect.catchDefect(()=>Effect.fail(refused('Interrupted Task evidence acquisition failed'))))
 
 /** Shared Task authorization source proof, preserving direct compatibility and real owner campaign delegation. */
 export const readTaskGrantSource=Effect.fnUntraced(function*(db:Database.Interface['db'],x:{authorizationID:string;authoritySessionID:string;origin:Schema.Schema.Type<typeof MaestroEvent.Dispatch.ReservedV4.data.fields.boardOrigin>;history:readonly ProjectJournalEntry[];prompt:string;model:Model.Ref}){
@@ -528,7 +753,7 @@ export const readTaskGrantSource=Effect.fnUntraced(function*(db:Database.Interfa
 })
 export function publicScopes(p:ProjectProjection){return {campaigns:[...p.campaigns.values()].map(c=>({campaignID:c.campaignID,title:c.title,authoritySessionID:c.authoritySessionID,memberWPIDs:c.memberWPIDs,acquiredWPIDs:c.acquiredWPIDs,activeWPIDs:c.acquiredWPIDs.filter(id=>p.claims.get(id)===c.campaignID),budgetUsd:c.budgetUsd,createdSeq:c.createdSeq})),sprints:[...p.sprints.values()].map(x=>({sprintID:x.sprintID,title:x.title,memberWPIDs:x.memberWPIDs,revision:x.revision}))}}
 export function publicState(s:NativeState):Board.NativeReadState {if(s.column==='finished'&&!s.closureRef)throw new Error('Native closure receipt is missing');return {column:s.column,revision:s.revision,seat:seatForColumn(s.column)??null,decisionID:s.decisionID??null,planRef:s.planRef??null,candidateRef:s.candidateRef??null,planReviewRef:s.planReviewRef??null,backendRef:s.backendRef??null,reviewedRef:s.reviewedRef??null,integrationRef:s.integrationRef??null,closureRef:s.closureRef??null,mandateWaiting:executionColumn(s)&&!activeMandate(s)}}
-export function publicJournalEntry(row:{readonly id:string;readonly seq:number;readonly event:Board.NativeEventData}):Board.NativeJournalEntry{const e=row.event,a=e.action;return {id:row.id,seq:row.seq,revision:e.revision,occurredAt:e.occurredAt??null,actor:{kind:e.actor.kind,seat:e.actor.seat},kind:a.kind,taskID:isTaskAction(a)?a.taskID:null,from:e.from,to:e.to,outcome:a.kind==='result'?a.outcome:null,text:a.kind==='message'||a.kind==='decision-request'||a.kind==='decision-resolve'?a.text:(a.kind==='mandate-revoke'||a.kind==='task-revoke')?a.reason:a.kind==='result'?a.feedback??null:null,toSeat:a.kind==='message'?a.toSeat:null,receiptRef:a.kind==='task-placed'?a.placement.registrationID:a.kind==='task-authorize'?a.reservationID:a.kind==='task-queued'?a.promptID:a.kind==='result'||a.kind==='close'?a.receiptRef:null,candidateRef:a.kind==='result'||a.kind==='close'?a.candidateRef??null:null,questionID:a.kind==='decision-request'||a.kind==='decision-resolve'?a.questionID:null,decisionID:a.kind==='decision-resolve'?a.decisionID:null}}
+export function publicJournalEntry(row:{readonly id:string;readonly seq:number;readonly event:Board.NativeEventData}):Board.NativeJournalEntry{const e=row.event,a=e.action;return {id:row.id,seq:row.seq,revision:e.revision,occurredAt:e.occurredAt??null,actor:{kind:e.actor.kind,seat:e.actor.seat},kind:a.kind,taskID:isTaskAction(a)?a.taskID:null,from:e.from,to:e.to,outcome:a.kind==='result'?a.outcome:null,text:a.kind==='message'||a.kind==='decision-request'||a.kind==='decision-resolve'?a.text:(a.kind==='mandate-revoke'||a.kind==='task-revoke')?a.reason:a.kind==='result'?a.feedback??null:null,toSeat:a.kind==='message'?a.toSeat:null,receiptRef:a.kind==='task-accepted'?a.proof.commitSHA:a.kind==='task-grade-recorded'?a.proof.anchor:a.kind==='task-review-recorded'?a.reviewReceiptID:a.kind==='task-review-bind'?a.reviewerSessionID:a.kind==='task-candidate-recorded'?a.receipt.turnEventID:a.kind==='task-turn-held'?a.receipt.executionAttemptID:a.kind==='task-turn-recorded'?a.receipt.stepEndedEventID:a.kind==='task-placed'?a.placement.registrationID:a.kind==='task-authorize'?a.reservationID:a.kind==='task-queued'?a.promptID:a.kind==='result'||a.kind==='close'?a.receiptRef:null,candidateRef:a.kind==='task-candidate-recorded'?a.receipt.tree:a.kind==='result'||a.kind==='close'?a.candidateRef??null:null,questionID:a.kind==='decision-request'||a.kind==='decision-resolve'?a.questionID:null,decisionID:a.kind==='decision-resolve'?a.decisionID:null}}
 export const readStateAt = Effect.fnUntraced(function* (
   db: Database.Interface["db"],
   projectID: Board.ProjectID,
@@ -550,6 +775,8 @@ export function make(
   verifyMandate?: NativeMandateVerifier,
   planningStage?: PlanningStageFence,
   verifyTask?: NativeTaskVerifier,
+  taskGradeWitness?:object,
+  taskAcceptanceWitness?:object,
 ) {
   const journal = (projectID: Board.ProjectID) => readJournal(db, projectID)
   const hasProject = (projectID: Board.ProjectID) =>
@@ -601,7 +828,7 @@ export function make(
     const previous = yield* load(input.project, input.number)
     if(previous.projectHistory.some(r=>r.kind==="scope"&&r.event.commandID===input.commandID))return yield* refused("Conflicting native project command id")
     const oldEvent = previous.history.find((e) => e.commandID === input.commandID)
-    const verifiedTask=(input.action.kind==="task-mandate"||input.action.kind==="task-authorize"||input.action.kind==="task-bind"||input.action.kind==="task-queued"||input.action.kind==="task-place-request"||input.action.kind==="task-placed")&&!oldEvent&&previous.state&&verifyTask?yield* verifyTask(input,writer,previous.state):undefined
+    const verifiedTask=requiresTaskVerifier(input.action)&&!oldEvent&&previous.state&&verifyTask?yield* verifyTask(input,writer,previous.state):undefined
     if (
       input.action.kind === "result" &&
       !oldEvent &&
@@ -703,7 +930,7 @@ export function make(
           a.kind === "result" ||
           a.kind === "close" ||
           a.kind === "mandate" ||
-          a.kind === "mandate-authorize" || a.kind==="task-mandate" || a.kind==="task-authorize" || a.kind==="task-bind" || a.kind==="task-queued" || a.kind==="task-place-request" || a.kind==="task-placed"
+          a.kind === "mandate-authorize" || requiresTaskVerifier(a)
         ) {
           const blocking = yield* db
             .select()
@@ -810,7 +1037,7 @@ export function make(
             )
               return yield* refused("Report policy no longer current")
           }
-          if (s.resolvedDecisionID && (a.kind === "result" || a.kind === "close" || a.kind==="task-mandate" || a.kind==="task-authorize" || a.kind==="task-bind" || a.kind==="task-queued" || a.kind==="task-place-request" || a.kind==="task-placed")) {
+          if (s.resolvedDecisionID && (a.kind === "result" || a.kind === "close" || requiresTaskVerifier(a))) {
             const decision = yield* db
               .select()
               .from(BoardDecisionTable)
@@ -826,6 +1053,13 @@ export function make(
             case 'task-place-request':
             case 'task-placed':
             case 'task-queued':
+            case 'task-turn-recorded':
+            case 'task-turn-held':
+            case 'task-candidate-recorded':
+            case 'task-accepted':
+            case 'task-grade-recorded':
+            case 'task-review-recorded':
+            case 'task-review-bind':
             case 'task-bind':
             case 'task-authorize':
             case 'task-mandate':{
@@ -833,6 +1067,12 @@ export function make(
               const proposalRow=a.kind!=='task-mandate'?cardHistory.find(e=>e.commandID===a.mandateID):undefined
               const proposal=a.kind==='task-mandate'?a:proposalRow?.action
               if(!proposal||proposal.kind!=='task-mandate'||proposal.taskID!==a.taskID)return yield* refused('Exact Task proposal missing')
+              if(a.kind==='task-accepted'&&(!run||run.phase!=='grade-recorded'||!run.candidate||!run.review||!run.reviewResult||!run.gradeResult||!run.placement||!run.turn?.receipt.continuations?.length||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID||!taskAcceptanceValid(a.proof,run,s.authoritySessionID,project.repo_project_id??undefined)))return yield* refused('Exact Task official acceptance required')
+              if(a.kind==='task-grade-recorded'&&(!run||run.phase!=='review-recorded'||!run.candidate||!run.review||!run.reviewResult||run.reviewResult.verdict!=='APPROVE'||!run.placement||!run.turn?.receipt.continuations?.length||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID||run.review.candidateEventID!==a.candidateEventID||run.reviewResult.reviewReceiptID!==a.reviewReceiptID||!equal(run.reviewResult.settlement,a.settlement)))return yield* refused('Exact Task signed grade required')
+              if(a.kind==='task-review-recorded'&&(!run||run.phase!=='review-bound'||!run.candidate||!run.review||!run.placement||!run.turn?.receipt.continuations?.length||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID||run.review.candidateEventID!==a.candidateEventID||run.review.reviewerSessionID!==a.reviewerSessionID||!equal(a.settlement,{assistantMessageID:run.turn.receipt.replyID,expected:{position:run.candidate.position,attempt:0,ledgerSeq:-1}})))return yield* refused('Exact Task review result required')
+              if(a.kind==='task-review-bind'&&(!run||run.phase!=='candidate-recorded'||!run.candidate||!run.placement||!run.turn?.receipt.continuations?.length||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID||a.reviewerSessionID!==taskReviewSessionID(a.candidateEventID,a.model)))return yield* refused('Exact Task candidate and reviewer required')
+              if(a.kind==='task-candidate-recorded'&&(!run||run.phase!=='turn-recorded'||!run.placement||!run.turn?.receipt.continuations?.length||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID))return yield* refused('Current exact local Task turn required')
+              if((a.kind==='task-turn-recorded'||a.kind==='task-turn-held')&&(!run||run.phase!=='queued'||!run.placement||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID||run.promptID!==a.receipt.promptID||run.admittedSeq!==a.receipt.admittedSeq))return yield* refused('Current exact Task queued checkpoint required')
               if(a.kind==='task-queued'&&(!run||run.phase!=='bound'||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID))return yield* refused('Current exact Task bind required')
               if(a.kind==='task-bind'&&(!run||run.phase!=='authorized'||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1||!run.authorizationID||!run.reservationID||run.sessionID!==a.sessionID||!equal(run.model,a.model)))return yield* refused('Current exact Task reservation required')
               if(a.kind==='task-authorize'&&(!run||(run.phase!=='proposed'&&run.phase!=='placed')||run.revision!==a.expectedTaskRevision||run.planRef!==a.planRef||run.mandateID!==a.mandateID||run.mandateRevision!==proposal.expectedTaskRevision+1))return yield* refused('Current exact Task proposal required')
@@ -881,11 +1121,11 @@ export function make(
               if(a.kind==='task-authorize'&&(plan.taskWorkflowBindings?run?.phase!=='placed'||!run.placement:run?.phase!=='proposed'||!!run.placement))return yield* refused('Executable Task isolated placement required')
               const deps=yield* db.select().from(BoardDependencyTable).where(eq(BoardDependencyTable.issue_id,issue.id)).all().pipe(Effect.orDie)
               for(const dep of deps){const upstream=yield* db.select().from(BoardIssueTable).where(eq(BoardIssueTable.id,dep.depends_on_id)).get().pipe(Effect.orDie);if(!upstream||(yield* forIssue(upstream.project_id,upstream.id))?.column!=='finished')return yield* refused('Required WP dependency not officially closed')}
-              if(a.kind==='task-authorize'||a.kind==='task-bind'||a.kind==='task-queued'){
+              if(a.kind==='task-authorize'||a.kind==='task-bind'||a.kind==='task-queued'||a.kind==='task-turn-recorded'||a.kind==='task-turn-held'||a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
                 const authID=a.kind==='task-authorize'?a.authorizationID:run?.authorizationID,reservationID=a.kind==='task-authorize'?a.reservationID:run?.reservationID
                 if(!authID||!reservationID)return yield* refused('Exact Task reservation missing')
                 const digest=(v:string)=>createHash('sha256').update(v,'utf8').digest('hex')
-                if(input.commandID!==(a.kind==='task-queued'?'task-queued-':a.kind==='task-bind'?'task-bind-':'task-authorize-')+a.mandateID||reservationID!=='evt_maestro_dispatch_'+digest(authID)||a.sessionID!=='ses_maestro_dispatch_'+digest(authID))return yield* refused('Task authorization identity differs')
+                if(input.commandID!==a.kind+'-'+a.mandateID||reservationID!=='evt_maestro_dispatch_'+digest(authID)||a.sessionID!=='ses_maestro_dispatch_'+digest(authID))return yield* refused('Task authorization identity differs')
                 const resRow=yield* row(reservationID)
                 if(!resRow||resRow.type!==EventV2.versionedType(MaestroEvent.Dispatch.ReservedV4.type,4)||resRow.aggregate_id!==parent.id)return yield* refused('Exact Task reservation missing')
                 const placement=run?taskPlacementOrigin(projectHistory,issue.id,a.taskID,run):undefined
@@ -894,26 +1134,82 @@ export function make(
                 const expectedOrigin={boardProjectID:project.id,issueID:issue.id,planRevisionID:proposal.planRef,mandateID:a.mandateID,taskID:a.taskID,definitionHash:proposal.definitionHash,validationRef:proposal.validationRef,reviewRef:proposal.reviewRef,taskMandateRevision:proposal.expectedTaskRevision+1,campaignID:proposal.campaignID,...(placement?{placement}:{})}
                 const reservation=Schema.decodeUnknownSync(MaestroEvent.Dispatch.ReservedV4.data)(resRow.data),auth=yield* readTaskGrantSource(db,{authorizationID:authID,authoritySessionID:parent.id,origin:expectedOrigin,history:projectHistory,prompt:proposal.prompt,model:proposal.model}),intentHash=digest('backend\0'+proposal.prompt+'\0'+proposal.model.providerID+'/'+proposal.model.id)
                 if(auth.sessionID!==parent.id||auth.projectID!==parent.project_id||auth.validationRecordID!==proposal.validationRef||auth.workCardHash!==v.workCardHash||auth.rosterHash!==v.rosterHash||auth.grantHash!==v.grantHash||auth.reviewPolicyHash!==v.reviewPolicyHash||!equal(auth.actor,v.actor)||auth.routedMemberID!=='backend'||auth.reviewerID!=='lucy'||auth.taskIntentHash!==intentHash||reservation.sessionID!==parent.id||reservation.projectID!==parent.project_id||reservation.authorizationID!==authID||reservation.childSessionID!==a.sessionID||reservation.routedMemberID!=='backend'||reservation.taskIntentHash!==intentHash||!equal(reservation.boardOrigin,expectedOrigin))return yield* refused('Task origin/grant mismatch')
-                if(a.kind==='task-bind'||a.kind==='task-queued'){
+                if(a.kind==='task-bind'||a.kind==='task-queued'||a.kind==='task-turn-recorded'||a.kind==='task-turn-held'||a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
                   const child=yield* session(a.sessionID)
                   if(!child||child.parent_id!==parent.id||child.project_id!==parent.project_id||child.directory!==(placement?.directory??parent.directory)||child.workspace_id!==(placement?null:parent.workspace_id)||child.agent!=='backend'||child.time_archived!==null||!equal(child.model,proposal.model)||!equal(child.permission??[],reservation.permission))return yield* refused('Task Session placement or permission differs')
                   const pending=yield* db.select({id:SessionInputTable.id}).from(SessionInputTable).where(eq(SessionInputTable.session_id,child.id)).limit(1).get().pipe(Effect.orDie)
                   const transcript=yield* db.select({id:SessionMessageTable.id}).from(SessionMessageTable).where(eq(SessionMessageTable.session_id,child.id)).limit(1).get().pipe(Effect.orDie)
-                  if(transcript||a.kind==='task-bind'&&pending)return yield* refused('Task Session must be pristine before native bind or queued checkpoint')
+                  if(a.kind!=='task-turn-recorded'&&a.kind!=='task-turn-held'&&a.kind!=='task-candidate-recorded'&&a.kind!=='task-review-bind'&&a.kind!=='task-review-recorded'&&a.kind!=='task-grade-recorded'&&a.kind!=='task-accepted'&&(transcript||a.kind==='task-bind'&&pending))return yield* refused('Task Session must be pristine before native bind or queued checkpoint')
                   const lRow=yield* row('evt_maestro_task_bound_'+digest(child.id))
                   if(!lRow||lRow.type!==EventV2.versionedType(MaestroEvent.Task.Bound.type,1)||lRow.aggregate_id!==child.id)return yield* refused('Exact native logical Task binding missing')
                   const logical=Schema.decodeUnknownSync(MaestroEvent.Task.Bound.data)(lRow.data)
                   if(logical.executionSessionID!==child.id||logical.authoritySessionID!==parent.id||logical.projectID!==parent.project_id||logical.memberID!=='backend'||logical.source!=='dispatch'||logical.taskId!=='tsk_'+digest(authID))return yield* refused('Native Task binding differs')
                   const previousUses=yield* db.select({id:EventV2.EventTable.id}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.type,EventV2.versionedType(Board.Event.NativeEvent.type,1)),sql`json_extract(${EventV2.EventTable.data},'$.action.sessionID') = ${child.id}`,inArray(sql<string>`json_extract(${EventV2.EventTable.data},'$.action.kind')`,['bind','reserve-seat','task-bind']))).limit(1).get().pipe(Effect.orDie)
                   if(a.kind==='task-bind'&&previousUses)return yield* refused('Task Session already bound elsewhere')
-                  if(a.kind==='task-queued'){
+                  if(a.kind==='task-queued'||a.kind==='task-turn-recorded'||a.kind==='task-turn-held'||a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
+                    const workflowEventID=a.kind==='task-queued'?a.workflowEventID:run!.workflowEventID,promptID=a.kind==='task-queued'?a.promptID:(a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted')?run!.promptID!:a.receipt.promptID,admittedSeq=a.kind==='task-queued'?a.admittedSeq:(a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted')?run!.admittedSeq!:a.receipt.admittedSeq
                     const bindRow=projectHistory.find(r=>r.kind==='card'&&r.event.commandID==='task-bind-'+a.mandateID&&r.event.issueID===issue.id)
                     if(!bindRow||bindRow.kind!=='card'||bindRow.event.action.kind!=='task-bind'||bindRow.event.action.taskID!==a.taskID||bindRow.event.action.sessionID!==child.id)return yield* refused('Exact Task bind checkpoint missing')
                     const workflowID='evt_maestro_workflow_bound_'+digest(child.id),bRow=yield* row(workflowID)
-                    if(a.workflowEventID!==workflowID||!bRow||bRow.aggregate_id!==child.id||bRow.type!==EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV3.type,3))return yield* refused('Exact Task arm binding missing')
+                    if(workflowEventID!==workflowID||!bRow||bRow.aggregate_id!==child.id||bRow.type!==EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV3.type,3))return yield* refused('Exact Task arm binding missing')
                     const b=Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(bRow.data),o=b.origin
                     const expectedToken='board-task-'+digest(JSON.stringify([a.taskID,a.mandateID,authID,child.id])),expectedPromptID='msg_board_task_'+digest(JSON.stringify([a.taskID,a.mandateID,authID,child.id,bindRow.id]))
-                    if(b.executionSessionID!==child.id||b.binding.executionSessionID!==child.id||b.binding.authoritySessionID!==parent.id||b.binding.logicalTaskID!==logical.taskId||b.binding.planRevisionID!==proposal.planRef||!equal(b.binding.definition,taskWorkflowBinding(plan,graph,a.taskID))||b.token!==expectedToken||o.promptID!==expectedPromptID||a.promptID!==expectedPromptID||o.bindEventID!==bindRow.id||o.taskID!==a.taskID||o.mandateID!==a.mandateID||o.authorizationID!==authID||o.reservationID!==reservationID||o.validationRecordID!==proposal.validationRef||o.boardProjectID!==project.id||o.issueID!==issue.id||o.definitionHash!==proposal.definitionHash||o.taskMandateRevision!==proposal.expectedTaskRevision+1||o.campaignID!==proposal.campaignID)return yield* refused('Task arm dispatch identity differs')
+                    if(b.executionSessionID!==child.id||b.binding.executionSessionID!==child.id||b.binding.authoritySessionID!==parent.id||b.binding.logicalTaskID!==logical.taskId||b.binding.planRevisionID!==proposal.planRef||!equal(b.binding.definition,taskWorkflowBinding(plan,graph,a.taskID))||b.token!==expectedToken||o.promptID!==expectedPromptID||promptID!==expectedPromptID||o.bindEventID!==bindRow.id||o.taskID!==a.taskID||o.mandateID!==a.mandateID||o.authorizationID!==authID||o.reservationID!==reservationID||o.validationRecordID!==proposal.validationRef||o.boardProjectID!==project.id||o.issueID!==issue.id||o.definitionHash!==proposal.definitionHash||o.taskMandateRevision!==proposal.expectedTaskRevision+1||o.campaignID!==proposal.campaignID)return yield* refused('Task arm dispatch identity differs')
+                    if(a.kind==='task-turn-recorded'||a.kind==='task-turn-held'||a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
+                      const queue=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-queued-'+a.mandateID&&r.event.action.kind==='task-queued'&&r.event.action.taskID===a.taskID&&r.event.action.sessionID===child.id&&r.event.action.promptID===promptID&&r.event.action.admittedSeq===admittedSeq&&r.event.action.workflowEventID===workflowEventID)
+                      if(queue.length!==1||!placement||!plan.taskWorkflowBindings||child.revert!==null)return yield* refused('Exact Task queue provenance missing')
+                      if(a.kind==='task-candidate-recorded'||a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
+                       const position=a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'?run!.candidate!.position:a.position
+                       if(!run?.turn?.receipt.continuations?.length||!placement||position!==run.turn.position)return yield* refused('Exact native local Task turn required')
+                       const turns=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-turn-recorded-'+run.mandateID&&r.event.action.kind==='task-turn-recorded'&&r.event.action.taskID===a.taskID&&equal(r.event.action.receipt,run.turn!.receipt)&&r.event.action.position===run.turn!.position)
+                       const currentProof=yield* taskLocalTurnProof(db,{sessionID:child.id,promptID:run.promptID!,admittedSeq:run.admittedSeq!,prompt:proposal.prompt,model:proposal.model})
+                       const receipt=a.kind==='task-review-bind'||a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'?run!.candidate!.receipt:a.receipt,scope=taskWorkflowBinding(plan,graph,a.taskID).writePaths
+                       if(turns.length!==1||receipt.turnEventID!==turns[0]!.id||!equal(currentProof,run.turn.receipt)||receipt.placementEventID!==placement.placementEventID||receipt.baseSHA!==placement.baseSHA||receipt.artifactRef!==taskCandidateRef({boardProjectID:project.id,issueID:issue.id,taskID:a.taskID,mandateID:a.mandateID,turnEventID:receipt.turnEventID})||!equal([...new Set(receipt.changedPaths)].sort(),receipt.changedPaths)||receipt.changedPaths.some(file=>!file.trim()||file.includes('\0')||path.isAbsolute(file)||path.win32.isAbsolute(file)||path.posix.normalize(file)!==file||file.split(/[\\/]/).some(segment=>segment==='.'||segment==='..')||!scope.some(root=>{const rel=path.relative(path.resolve(placement.directory,root),path.resolve(placement.directory,file));return rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel)})))return yield* refused('Task candidate receipt or scope differs')
+                       if(a.kind==='task-review-bind'){
+                        const candidates=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-candidate-recorded-'+a.mandateID&&r.event.action.kind==='task-candidate-recorded'&&r.event.action.taskID===a.taskID&&r.event.action.sessionID===child.id&&r.event.action.expectedTaskRevision+1===run!.candidateRevision&&equal(r.event.action.receipt,receipt)&&r.event.action.position===position)
+                        if(candidates.length!==1||candidates[0]!.id!==a.candidateEventID)return yield* refused('Exact frozen Task candidate event missing')
+                        const reviewID='evt_board_review_session_'+digest(JSON.stringify(a.reviewerSessionID)),reviewRow=yield* row(reviewID),reviewer=yield* session(a.reviewerSessionID)
+                        if(!reviewRow||reviewRow.aggregate_id!==a.reviewerSessionID||reviewRow.type!==EventV2.versionedType(MaestroEvent.Review.BoardSessionReserved.type,MaestroEvent.Review.BoardSessionReserved.durable!.version)||!reviewer||reviewer.parent_id!==parent.id||reviewer.project_id!==parent.project_id||reviewer.agent!=='lucy'||reviewer.directory!==parent.directory||reviewer.workspace_id!==parent.workspace_id||reviewer.time_archived!==null||reviewer.revert!==null||!equal(reviewer.model,a.model))return yield* refused('Exact independent Task reviewer reservation missing')
+                        const reserved=Schema.decodeUnknownSync(MaestroEvent.Review.BoardSessionReserved.data)(reviewRow.data)
+                        if(!equal(reserved,{sessionID:a.reviewerSessionID,leadSessionID:a.reviewerSessionID,parentSessionID:parent.id,authoritySessionID:parent.id,projectID:parent.project_id,boardProjectID:project.id,issueID:issue.id,dispatchEventID:a.candidateEventID,validationRecordID:proposal.validationRef,candidateRef:receipt.artifactRef,stage:'code',model:a.model,task:{taskID:a.taskID,mandateID:a.mandateID,definitionHash:proposal.definitionHash,candidateEventID:a.candidateEventID}}))return yield* refused('Task reviewer provenance differs')
+                        const reviewInput=yield* db.select({id:SessionInputTable.id}).from(SessionInputTable).where(eq(SessionInputTable.session_id,reviewer.id)).limit(1).get().pipe(Effect.orDie)
+                        const reviewMessage=yield* db.select({id:SessionMessageTable.id}).from(SessionMessageTable).where(eq(SessionMessageTable.session_id,reviewer.id)).limit(1).get().pipe(Effect.orDie)
+                        const used=yield* db.select({id:EventV2.EventTable.id}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.type,EventV2.versionedType(Board.Event.NativeEvent.type,1)),sql`(json_extract(${EventV2.EventTable.data},'$.action.kind')='bind' AND json_extract(${EventV2.EventTable.data},'$.action.sessionID')=${reviewer.id}) OR (json_extract(${EventV2.EventTable.data},'$.action.kind')='task-review-bind' AND json_extract(${EventV2.EventTable.data},'$.action.reviewerSessionID')=${reviewer.id})`)).limit(1).get().pipe(Effect.orDie)
+                        if(reviewInput||reviewMessage||used)return yield* refused('Task reviewer is not independently pristine')
+                       }else if(a.kind==='task-review-recorded'||a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
+                        const reviewerID=a.kind==='task-review-recorded'?a.reviewerSessionID:run!.review!.reviewerSessionID,verdict=a.kind==='task-review-recorded'?a.verdict:run!.reviewResult!.verdict,candidateEventID=a.kind==='task-accepted'?a.proof.candidateEventID:a.candidateEventID,reviewReceiptID=a.kind==='task-accepted'?a.proof.reviewReceiptID:a.reviewReceiptID
+                        const candidates=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-candidate-recorded-'+a.mandateID&&r.event.action.kind==='task-candidate-recorded'&&r.event.action.taskID===a.taskID&&r.event.action.sessionID===child.id&&r.event.action.expectedTaskRevision+1===run!.candidateRevision&&equal(r.event.action.receipt,receipt)&&r.event.action.position===position)
+                        const binds=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-review-bind-'+a.mandateID&&r.event.action.kind==='task-review-bind'&&r.event.action.taskID===a.taskID&&r.event.action.mandateID===a.mandateID&&r.event.action.sessionID===child.id&&r.event.action.candidateEventID===candidateEventID&&r.event.action.reviewerSessionID===reviewerID&&equal(r.event.action.model,run!.review!.model))
+                        if(candidates.length!==1||candidates[0]!.id!==candidateEventID||binds.length!==1)return yield* refused('Exact Task review checkpoints missing')
+                        const raw=yield* row(reviewReceiptID),reviewer=yield* session(reviewerID)
+                        if(!raw||raw.aggregate_id!==parent.id||raw.type!==EventV2.versionedType(MaestroEvent.Review.TaskReceived.type,1)||!reviewer||reviewer.parent_id!==parent.id||reviewer.project_id!==parent.project_id||reviewer.agent!=='lucy'||reviewer.directory!==parent.directory||reviewer.workspace_id!==parent.workspace_id||reviewer.time_archived!==null||reviewer.revert!==null||!equal(reviewer.model,run!.review!.model))return yield* refused('Exact independent Task review receipt required')
+                        const review=Schema.decodeUnknownSync(MaestroEvent.Review.TaskReceived.data)(raw.data),origin=review.taskOrigin
+                        const currentSettings=ReviewSettings.read({review:{tier:project.review_tier,acceptedUnavailable:project.review_accepted_unavailable}}),settings={tier:currentSettings.tier??null,acceptedUnavailable:[...new Set(currentSettings.acceptedUnavailable)].sort()}
+                        const bytes=JSON.stringify({memberId:'lucy',projectId:parent.project_id,sessionId:parent.id}),actor={version:'rfc8785-v1',bytes,sha256:digest(bytes)}
+                        if(review.sessionID!==parent.id||review.projectID!==parent.project_id||review.validationRecordID!==proposal.validationRef||review.workCardHash!==v.workCardHash||review.rosterHash!==v.rosterHash||review.grantHash!==v.grantHash||review.reviewPolicyHash!==v.reviewPolicyHash||review.routedMemberID!==v.routedMemberID||review.reviewerID!=='lucy'||!equal(review.actor,actor)||review.stage!=='code'||review.verdict!==verdict||!equal(review.artifact,{workCardHash:v.workCardHash,worktree:placement.directory,baseSHA:receipt.baseSHA,headSHA:receipt.tree,sha256:receipt.sha256,changedPaths:receipt.changedPaths})||origin.boardProjectID!==project.id||origin.issueID!==issue.id||origin.dispatchEventID!==candidateEventID||origin.bindEventID!==binds[0]!.id||origin.reviewerSessionID!==reviewerID||!equal(origin.model,run!.review!.model)||origin.candidateRef!==receipt.artifactRef||!equal(origin.task,{taskID:a.taskID,mandateID:a.mandateID,definitionHash:proposal.definitionHash,candidateEventID:candidateEventID})||!equal(origin.reviewSettings,settings))return yield* refused('Task review receipt authority differs')
+                        const proof=yield* taskReviewNativeProof(db,reviewReceiptID)
+                        if(!equal(proof,a.kind==='task-review-recorded'?a.receipt:run!.reviewResult!.receipt))return yield* refused('Exact Task Lucy native proof differs')
+                        if(a.kind==='task-grade-recorded'||a.kind==='task-accepted'){
+                         const gradeProof=a.kind==='task-grade-recorded'?a.proof:run!.gradeResult!.proof,reviewEventID=a.kind==='task-grade-recorded'?a.reviewEventID:run!.gradeResult!.reviewEventID,settlement=a.kind==='task-grade-recorded'?a.settlement:run!.gradeResult!.settlement
+                         const history=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-review-recorded-'+a.mandateID&&r.event.action.kind==='task-review-recorded'&&r.event.action.taskID===a.taskID&&r.event.action.mandateID===a.mandateID&&r.event.action.planRef===a.planRef&&r.event.action.sessionID===child.id&&r.event.action.expectedTaskRevision+1===run!.reviewResultRevision&&r.event.action.candidateEventID===candidateEventID&&r.event.action.reviewerSessionID===reviewerID&&r.event.actor.kind==='seat'&&r.event.actor.seat==='maestro'&&r.event.actor.sessionID===parent.id&&equal({reviewReceiptID:r.event.action.reviewReceiptID,verdict:r.event.action.verdict,settlement:r.event.action.settlement,receipt:r.event.action.receipt},run!.reviewResult))
+                         if(history.length!==1||history[0]!.id!==reviewEventID||!taskGradeProofValid(gradeProof,run!,parent.id,parent.project_id))return yield* refused('Exact Task signed grade scope differs')
+                         const {RelayWorkflowEvaluator}=yield* Effect.promise(()=>import("../relay-workflow-evaluator"))
+                         if(!RelayWorkflowEvaluator.receiptMatches(taskGradeWitness,{token:b.token,binding:b.binding,settlement,worktree:placement.directory,proof:gradeProof}))return yield* refused('Actual signed native Task grade witness required')
+                         if(a.kind==='task-accepted'){
+                          const gradeRows=projectHistory.filter(r=>r.kind==='card'&&r.event.issueID===issue.id&&r.event.commandID==='task-grade-recorded-'+a.mandateID&&r.event.action.kind==='task-grade-recorded'&&r.event.action.taskID===a.taskID&&r.event.action.sessionID===child.id&&r.event.action.mandateID===a.mandateID&&r.event.action.expectedTaskRevision+1===run!.gradeResultRevision&&r.event.action.candidateEventID===candidateEventID&&r.event.action.reviewEventID===reviewEventID&&r.event.action.reviewReceiptID===reviewReceiptID&&equal(r.event.action.settlement,settlement)&&equal(r.event.action.proof,gradeProof)&&r.event.actor.kind==='seat'&&r.event.actor.seat==='maestro'&&r.event.actor.sessionID===parent.id)
+                          if(gradeRows.length!==1||gradeRows[0]!.id!==a.proof.gradeEventID||gradeRows[0]!.event.occurredAt===undefined||a.proof.acceptedRef!==taskAcceptedRef({boardProjectID:project.id,issueID:issue.id,taskID:a.taskID,mandateID:a.mandateID,gradeEventID:a.proof.gradeEventID})||a.proof.baseSHA!==placement.baseSHA||a.proof.commitSHA!==taskAcceptedCommit({tree:a.proof.tree,baseSHA:a.proof.baseSHA,gradeEventID:a.proof.gradeEventID,occurredAt:gradeRows[0]!.event.occurredAt}).commitSHA)return yield* refused('Task accepted immutable commit identity differs')
+                          if(!taskAcceptedArtifactMatches(taskAcceptanceWitness,{worktree:placement.directory,commonDirectory:placement.commonDirectory,proof:a.proof,occurredAt:gradeRows[0]!.event.occurredAt!}))return yield* refused('Actual accepted Task Git artifact witness required')
+                         }
+
+
+                        }
+                       }
+
+                      }else{
+                      const received=yield* (a.kind==='task-turn-recorded'?(a.receipt.continuations?taskLocalTurnProof:taskFirstTurnProof):taskTurnHeldProof)(db,{sessionID:child.id,promptID,admittedSeq,prompt:proposal.prompt,model:proposal.model})
+                      if(!equal(received,a.receipt)||!a.position.trim())return yield* refused('Exact Task turn receipt differs')
+                      }
+                    }else{
                     const inputs=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,child.id)).limit(2).all().pipe(Effect.orDie)
                     if(inputs.length!==1)return yield* refused('Exact sole Task input absent');const q=inputs[0]!
                     if(q.id!==a.promptID||q.admitted_seq!==a.admittedSeq||q.delivery!=='queue'||q.wake_requested||q.promoted_seq!==null||q.prompt_context!==null||!equal(Schema.encodeSync(Prompt)(Schema.decodeUnknownSync(Prompt)(q.prompt)),Schema.encodeSync(Prompt)(Prompt.make({text:proposal.prompt}))))return yield* refused('Task queued receipt differs')
@@ -921,6 +1217,7 @@ export function make(
                     if(!admitted)return yield* refused('Durable Task prompt admission missing')
                     const admission=Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(admitted.data)
                     if(admission.sessionID!==child.id||admission.messageID!==a.promptID||admission.delivery!=='queue'||admission.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(admission.prompt),Schema.encodeSync(Prompt)(Prompt.make({text:proposal.prompt}))))return yield* refused('Durable Task prompt admission differs')
+                    }
 
                   }
                 }
@@ -990,7 +1287,7 @@ export function make(
             }
             case 'reserve-seat': {const parent=yield* session(s.authoritySessionID);const capture=yield* db.select().from(BoardActivityTable).where(eq(BoardActivityTable.id,a.captureActivityID)).get().pipe(Effect.orDie);if(!capture||capture.project_id!==project.id||capture.issue_id!==issue.id||capture.actor!=='owner'||capture.action!=='issue.create'||capture.undone_by!==null||typeof capture.after?.title!=='string'||typeof capture.after?.body!=='string'||typeof capture.after.nativeIntent!=='object'||capture.after.nativeIntent===null||!('commandID' in capture.after.nativeIntent)||typeof capture.after.nativeIntent.commandID!=='string'||!planningMethod(capture.after.title,capture.after.body,a.prompt))return yield* refused('Invalid native planning intention');if(!authority||writer.kind!=='seat'||writer.seat!=='maestro'||s.column!=='archie-plan'||a.seat!=='archie'||s.bindings.archie||s.reservedSeats.archie||!parent||parent.agent!=='maestro'||parent.time_archived!==null||!project.repo_project_id||parent.project_id!==project.repo_project_id||a.sessionID!==planningSessionID(project.id,issue.id,parent.id)||!a.model.id||!a.model.providerID||(yield* session(a.sessionID)))return yield* refused('Invalid native planning seat reservation');break}
             case "bind": {
-              if (!authority || !a.sessionID || !knownSeats.has(a.seat) || seats[s.column] !== a.seat)
+              if (!authority || !a.sessionID || isTaskReviewSession(a.sessionID) || !knownSeats.has(a.seat) || seats[s.column] !== a.seat)
                 return yield* refused("Invalid binding authority or destination")
               const reserved=s.reservedSeats[a.seat]; if((reserved||isPlanningSession(a.sessionID))&&(!reserved||reserved.sessionID!==a.sessionID||!equal(reserved.model,a.model))) return yield* refused('Native seat binding requires its exact reservation')
               if (

@@ -336,6 +336,12 @@ const layer = Layer.effect(
         const beforeCommit = options?.beforeCommit
         const inheritParentPlacement = options?.inheritParentPlacement === true
         const sessionID = input.id ?? SessionSchema.ID.create()
+        if(BoardNative.isTaskReviewSession(sessionID)){
+          if(!beforeCommit)return yield* new NotFoundError({sessionID})
+          yield* BoardReviewSession.checkTaskCreation(db,sessionID,input).pipe(Effect.mapError(()=>new NotFoundError({sessionID})))
+        }
+        if((input.parentID&&BoardNative.isTaskReviewSession(input.parentID)&&!BoardNative.isTaskReviewSession(sessionID))||(forkSource&&BoardNative.isTaskReviewSession(forkSource)))return yield* new NotFoundError({sessionID})
+
         if (((BoardNative.isPlanningSession(sessionID)||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))&&!beforeCommit) || (input.parentID&&((yield* BoardPlanningSession.isReserved(db,input.parentID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.parentID)))) || (forkSource&&((yield* BoardPlanningSession.isReserved(db,forkSource))||(yield* BoardWorkflowMandate.isTaskReserved(db,forkSource))))) return yield* new NotFoundError({sessionID})
 
         const placementID = forkSource ?? (inheritParentPlacement ? input.parentID : undefined)
@@ -456,7 +462,7 @@ const layer = Layer.effect(
         return session
       }),
       archive: Effect.fn("V2Session.archive")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID)))return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID)))return yield* new NotFoundError({sessionID:input.sessionID})
         // An archived Session is hidden from every client, so nobody could answer a permission prompt of its run.
         if (!input.archived) {
           if (!(yield* SessionArchive.set(db, events, input)))
@@ -486,7 +492,7 @@ const layer = Layer.effect(
                 yield* result.get(sessionID)
                 const covered = [...new Set([...ids, ...(yield* SessionLifecycle.descendants(db, sessionID))])]
                 if(covered.some(id=>BoardNative.isPlanningSession(id)))return yield* new NotFoundError({sessionID})
-                for(const id of covered)if(yield* BoardWorkflowMandate.isTaskReserved(db,id))return yield* new NotFoundError({sessionID})
+                for(const id of covered)if(BoardNative.isTaskReviewSession(id)||(yield* BoardWorkflowMandate.isTaskReserved(db,id)))return yield* new NotFoundError({sessionID})
                 if (covered.some((id) => closing.has(id) && closing.get(id) !== token))
                   return yield* new NotFoundError({ sessionID })
                 covered.forEach((id) => { closing.set(id, token); marked.add(id) })
@@ -523,11 +529,12 @@ const layer = Layer.effect(
             const taskStage=BoardTaskWorkflowMandate.isStageOptions(options)
             if((taskStage||messageID.startsWith('msg_board_task_'))&&(!taskStage||input.resume!==false||delivery!=='queue'))return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_TASK_HOST_STAGE_REQUIRED',detail:'Task inputs are admitted only by the exact authorized Board host.'})
             const expected = { sessionID: input.sessionID, messageID, prompt, delivery }
-            const checkMandate = (taskStage?BoardTaskWorkflowMandate.checkStage(db,expected,options):BoardWorkflowMandate.checkPrompt(db,expected)).pipe(Effect.andThen(BoardReviewSession.checkPrompt(db,expected)),Effect.andThen(BoardPlanningSession.checkPrompt(db,{...expected,resume:input.resume})),Effect.andThen(BoardPlanningSession.checkFramePrompt(db,{...expected,resume:input.resume})),Effect.mapError(error=>new PromptBlockedError({sessionID:input.sessionID,reason:error.reason,detail:"Board mandate does not authorize this input."})))
+            if(BoardNative.isTaskReviewSession(input.sessionID)&&(!BoardReviewSession.isTaskStageOptions(options)||input.resume!==false||delivery!=="queue"))return yield* new PromptBlockedError({sessionID:input.sessionID,reason:"BOARD_TASK_REVIEW_HOST_REQUIRED",detail:"Task reviewer requires exact native host authorization."})
+            const checkMandate = (taskStage?BoardTaskWorkflowMandate.checkStage(db,expected,options):BoardWorkflowMandate.checkPrompt(db,expected)).pipe(Effect.andThen(BoardNative.isTaskReviewSession(input.sessionID)?BoardReviewSession.checkTaskStage(db,expected,options):BoardReviewSession.checkPrompt(db,expected)),Effect.andThen(BoardPlanningSession.checkPrompt(db,{...expected,resume:input.resume})),Effect.andThen(BoardPlanningSession.checkFramePrompt(db,{...expected,resume:input.resume})),Effect.mapError(error=>new PromptBlockedError({sessionID:input.sessionID,reason:error.reason,detail:"Board mandate does not authorize this input."})))
             yield* checkMandate
             const approval = yield* restore(hooks.prompt({ ...input, id: messageID }))
             const notes = approval?.notes ?? []
-            if(taskStage&&notes.length)return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_TASK_HOOK_CONTEXT_CHANGED',detail:'Task input must match its frozen review context.'})
+            if((taskStage||BoardNative.isTaskReviewSession(input.sessionID))&&notes.length)return yield* new PromptBlockedError({sessionID:input.sessionID,reason:'BOARD_TASK_HOOK_CONTEXT_CHANGED',detail:'Task input must match its frozen review context.'})
             const admit = SessionInput.admit(db, events, {
               id: messageID,
               sessionID: input.sessionID,
@@ -579,14 +586,14 @@ const layer = Layer.effect(
         ),
       ),
       fork: Effect.fn("V2Session.fork")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         return yield* makeFork({
         db, events, get: (id) => result.get(id), decode: reads.decode,
         create: (source) => create({ location: source.location, agent: source.agent, model: source.model }, undefined, source.id),
         })(input)
       }),
       move: Effect.fn("V2Session.move")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         const sessionID = input.sessionID
         const location = input.location
         const destination = { subdirectory: RelativePath.make("") }
@@ -610,7 +617,7 @@ const layer = Layer.effect(
         }))))))
       }),
       shell: Effect.fn("V2Session.shell")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         const session = yield* result.get(input.sessionID)
         // An interrupt aborts the command, which the runner records as its end; the request itself still succeeds.
         yield* exclusive(
@@ -625,7 +632,7 @@ const layer = Layer.effect(
         )
       }),
       skill: Effect.fn("V2Session.skill")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         const session = yield* result.get(input.sessionID)
         const found = yield* exclusive(
           session,
@@ -638,7 +645,7 @@ const layer = Layer.effect(
         if (input.resume !== false) yield* resumeDetached(session.id)
       }),
       synthetic: Effect.fn("V2Session.synthetic")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         const session = yield* result.get(input.sessionID)
         const messageID = input.id ?? SessionMessage.ID.create()
         yield* exclusive(
@@ -656,14 +663,14 @@ const layer = Layer.effect(
         return messageID
       }),
       generate: Effect.fn("V2Session.generate")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new RunFailedError({sessionID:input.sessionID,message:"Board work is staged only"})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new RunFailedError({sessionID:input.sessionID,message:"Board work is staged only"})
         const session = yield* result.get(input.sessionID)
         return yield* runner(session, (runner) => runner.generate({ sessionID: session.id, prompt: input.prompt })).pipe(
           Effect.mapError((error) => new RunFailedError({ sessionID: session.id, message: messageOf(error) })),
         )
       }),
       switchAgent: Effect.fn("V2Session.switchAgent")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         // As a model switch: choosing the agent the Session already has records nothing.
         if ((yield* result.get(input.sessionID)).agent === input.agent) return
         yield* events.publish(SessionEvent.AgentSwitched, {
@@ -674,7 +681,7 @@ const layer = Layer.effect(
         })
       }),
       switchModel: Effect.fn("V2Session.switchModel")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         const session = yield* result.get(input.sessionID)
         if (
           session.model?.providerID === input.model.providerID &&
@@ -695,14 +702,14 @@ const layer = Layer.effect(
         return row?.permission ?? []
       }),
       setPermission: Effect.fn("V2Session.setPermission")(function* (input) {
-        if(yield* BoardPlanningSession.isReserved(db,input.sessionID)) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         yield* result.get(input.sessionID)
         const permission = [...input.permission]
         yield* events.publish(SessionEvent.PermissionChanged, { sessionID: input.sessionID, timestamp: yield* DateTime.now, permission })
         return permission
       }),
       compact: Effect.fn("V2Session.compact")(function* (input) {
-        if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
+        if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))) return yield* new NotFoundError({sessionID:input.sessionID})
         const session = yield* result.get(input.sessionID)
         return yield* exclusive(
           session,
@@ -718,7 +725,7 @@ const layer = Layer.effect(
       }),
       active: execution.active,
       resume: Effect.fn("V2Session.resume")(function* (sessionID) {
-        if(BoardNative.isPlanningSession(sessionID)||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new RunFailedError({sessionID,message:"Board work is staged only"})
+        if(BoardNative.isTaskReviewSession(sessionID)||BoardNative.isPlanningSession(sessionID)||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new RunFailedError({sessionID,message:"Board work is staged only"})
         yield* topology.withPermit(
           Effect.gen(function* () {
             if (closing.has(sessionID)) return yield* new NotFoundError({ sessionID })
@@ -747,7 +754,7 @@ const layer = Layer.effect(
       }),
       revert: {
         stage: Effect.fn("V2Session.revert.stage")(function* (input) {
-          if((yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID)))return yield* new NotFoundError({sessionID:input.sessionID})
+          if(BoardNative.isTaskReviewSession(input.sessionID)||(yield* BoardPlanningSession.isReserved(db,input.sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID)))return yield* new NotFoundError({sessionID:input.sessionID})
           return yield* exclusiveRevert(input.sessionID, (session) =>
             placement.provideLocation(session, SessionRevert.stage({ session, messageID: input.messageID, files: input.files }).pipe(
               Effect.provideService(Database.Service, database),
@@ -760,7 +767,7 @@ const layer = Layer.effect(
           )
         }),
         clear: Effect.fn("V2Session.revert.clear")(function* (sessionID) {
-          if((yield* BoardPlanningSession.isReserved(db,sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new NotFoundError({sessionID:sessionID})
+          if(BoardNative.isTaskReviewSession(sessionID)||(yield* BoardPlanningSession.isReserved(db,sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new NotFoundError({sessionID:sessionID})
           return yield* exclusiveRevert(sessionID, (session) =>
             (session.revert ? placement.provideLocation(session, SessionRevert.clear(session).pipe(
               Effect.provideService(EventV2.Service, events),
@@ -772,7 +779,7 @@ const layer = Layer.effect(
           )
         }),
         commit: Effect.fn("V2Session.revert.commit")(function* (sessionID) {
-          if((yield* BoardPlanningSession.isReserved(db,sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new NotFoundError({sessionID:sessionID})
+          if(BoardNative.isTaskReviewSession(sessionID)||(yield* BoardPlanningSession.isReserved(db,sessionID))||(yield* BoardWorkflowMandate.isTaskReserved(db,sessionID)))return yield* new NotFoundError({sessionID:sessionID})
           return yield* exclusiveRevert(sessionID, (session) =>
             SessionRevert.commit(session).pipe(Effect.provideService(EventV2.Service, events)),
           )

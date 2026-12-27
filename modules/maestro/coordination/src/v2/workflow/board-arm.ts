@@ -71,7 +71,7 @@ const admitNative=Effect.fn("BoardArmV2.admitNative")(function* (
     .pipe(Effect.mapError(() => hold("WORKFLOW_ARM_BINDING_MISMATCH")))
   if (Option.getOrUndefined(holder) !== bound.executionSessionID) return yield* hold("WORKFLOW_ARM_BINDING_MISMATCH")
   const view = yield* services.relay
-    .currentStep(bound.token, binding)
+    .currentStep(bound.token, binding,services.directory)
     .pipe(
       Effect.mapError((error) =>
         error instanceof RelayWorkflowBinding.Held ? error : hold("WORKFLOW_STATE_ACQUISITION"),

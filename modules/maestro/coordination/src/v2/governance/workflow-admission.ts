@@ -11,6 +11,7 @@ import { FSUtil } from "@orchestra/core/fs-util"
 import type { Location } from "@orchestra/core/location"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { SessionInput, type SessionSchema } from "@orchestra/core/session"
+import { BoardTaskWorkflowMandate } from "@orchestra/core/board/task-workflow-mandate"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
 import { BoardNative } from "@orchestra/core/board/native"
 import { BoardNativeAdmission } from "../board-native-admission"
@@ -377,3 +378,14 @@ function hold(reason: string, detail?: string) {
 function held(error: RelayWorkflowBinding.Held | ToolFailure) {
   return error instanceof RelayWorkflowBinding.Held ? hold(error.reason, error.detail) : error
 }
+
+/** Explicit scoped V4 Task qualification; generic workflow admission stays closed. */
+export const taskTurn=Effect.fn('WorkflowAdmissionV2.taskTurn')(function*(s:Services,session:SessionSchema.Info){
+ const w=yield* BoardTaskWorkflowMandate.checkRun(s.db,session.id).pipe(Effect.mapError(held))
+ const mismatches=[['session',session.id!==w.child.id],['parent',session.parentID!==w.parent.id],['project',session.projectID!==w.parent.project_id],['agent',session.agent!=='backend'],['directory',session.location.directory!==w.child.directory],['workspace',session.location.workspaceID!==undefined],['service-directory',s.location.directory!==w.child.directory],['service-project-directory',s.location.project.directory!==w.child.directory],['service-project',s.location.project.id!==session.projectID],['model',!isDeepStrictEqual(session.model,w.run.model)]].filter(x=>x[1]).map(x=>x[0])
+ if(mismatches.length)return yield* hold('WORKFLOW_BOARD_TASK_LOCATION_MISMATCH',mismatches.join(', '))
+
+ const actual=yield* s.store.permissions(session.id),approved=WriteRootsV2.read(yield* WriteRootsV2.bind(s.atlas.fs,s.location,w.bound.binding.definition.writePaths,[])),reserved=w.reservation.permission.map(r=>({action:r.permission,resource:r.pattern,effect:r.action}))
+ if(!approved||!isDeepStrictEqual(WriteRootsV2.read(actual),approved)||!isDeepStrictEqual(actual,reserved))return yield* hold('WORKFLOW_BOARD_TASK_SCOPE_MISMATCH')
+ yield* upstream(s,w.plan)
+})

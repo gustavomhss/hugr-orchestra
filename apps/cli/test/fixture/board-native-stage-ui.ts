@@ -64,7 +64,7 @@ await Effect.runPromise(Effect.scoped(Effect.gen(function*(){
  const sessions=Context.get(context,SessionV2.Service),board=Context.get(context,Board.Service),locations=Context.get(context,LocationServiceMap.Service)
  let fixture:Record<string,unknown>
  if(planFixture){
-   const project=yield* board.nativeProject('board-runner-fixture');if(project.kind!=='bound')throw Error('Captured actual project missing')
+   const project=yield* board.nativeProject(process.env.BOARD_NATIVE_PLAN_FIXTURE_CORE_ID??'board-runner-fixture');if(project.kind!=='bound')throw Error('Captured actual project missing')
    const card=project.cards.find(c=>c.native?.planRef);if(!card)throw Error('Captured plan missing')
    fixture={coreID:project.coreProjectID,boardID:project.project.id,issueID:card.issue.id,planRef:card.native?.planRef,through:project.through}
  }else{

@@ -1,3 +1,5 @@
+import { BoardNative } from "../../board/native"
+import { BoardTaskWorkflowMandate } from "../../board/task-workflow-mandate"
 import { BoardPlanningSession } from "../../board/planning-session"
 import { BoardReviewSession } from "../../board/review-session"
 import { BoardWorkflowMandate } from "../../board/workflow-mandate"
@@ -6,6 +8,7 @@ import {
   LLM,
   LLMError,
   LLMEvent,
+  TransportReason,
   Message,
   SystemPart,
   ToolChoice,
@@ -14,8 +17,8 @@ import {
   type ProviderErrorEvent,
   type ToolCall,
 } from "@orchestra/llm"
-import { RequestAdmission } from "@orchestra/llm/route"
-import { Cause, DateTime, Effect, Fiber, FiberSet, Option, Queue, Schema, Scope, Stream, type Context } from "effect"
+import { RequestAdmission, RequestExecutor } from "@orchestra/llm/route"
+import { Cause, DateTime, Effect, Exit, Fiber, FiberSet, Option, Queue, Schema, Scope, Stream, type Context } from "effect"
 import { isDeepStrictEqual } from "node:util"
 import type { AgentV2 } from "../../agent"
 import { CapabilityInvocation } from "../../capability/invocation"
@@ -129,13 +132,17 @@ export function createTurnBody(dependencies: Dependencies) {
   ) {
     const session = yield* getSession(sessionID)
     const boardPlanning=BoardPlanningSession.requiresCheck(db,session.id,session.parentID)?yield* BoardPlanningSession.checkRun(db,session.id).pipe(Effect.orDie):undefined
+    const boardTask=(yield* BoardWorkflowMandate.isTaskReserved(db,session.id))?yield* BoardTaskWorkflowMandate.checkRun(db,session.id).pipe(Effect.orDie):undefined
+    const boardNoTools=!!(boardPlanning||boardTask?.mode==='qualification')
+    let boardNoAuxiliary=!!(boardPlanning||boardTask)
+    if(boardTask&&attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_OUTCOME_UNKNOWN'}))
     if(boardPlanning&&attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_RECOVERY_HOLD"}))
     if (session.location.directory !== location.directory || session.location.workspaceID !== location.workspaceID)
       return yield* Effect.interrupt
     yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
       "session.id": session.id, "gen_ai.conversation.id": session.id, "orchestra.parent_session.id": session.parentID,
     }))
-    const boardBound=yield* BoardWorkflowMandate.boundForSession(db,session.id).pipe(Effect.orDie)
+    const boardBound=boardTask?undefined:yield* BoardWorkflowMandate.boundForSession(db,session.id).pipe(Effect.orDie)
     const boardWitness=boardBound?yield* BoardWorkflowMandate.checkInbox(db,boardBound).pipe(Effect.orDie):undefined
     if(boardBound&&boardWitness){
       if(attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_RECOVERY_HOLD"}))
@@ -144,10 +151,12 @@ export function createTurnBody(dependencies: Dependencies) {
       if(session.parentID!==boardBound.binding.authoritySessionID||session.agent!=="backend"||session.projectID!==boardBound.binding.definition.publication.projectID||!isDeepStrictEqual(session.model,witness.mandate.model)||!isDeepStrictEqual(yield* store.permissions(session.id),permission))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_SESSION_BINDING_MISMATCH"}))
     }
     const reviewTurn=yield* BoardReviewSession.checkInbox(db,session.id).pipe(Effect.orDie)
+    const taskReview=!!reviewTurn?.reservation.task;boardNoAuxiliary=boardNoAuxiliary||taskReview
     if(reviewTurn&&attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_REVIEW_RECOVERY_HOLD"}))
-    yield* governance.beforeTurn(session)
-    const workflow = attempt.terminal ? undefined
-      : yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie)
+    yield* (boardTask?governance.beforeTurn(session).pipe(Effect.mapError(error=>new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_GOVERNANCE",detail:String(error)})),Effect.orDie):governance.beforeTurn(session))
+    const workflow = boardTask?.current??(attempt.terminal ? undefined
+      : yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie))
+    if(taskReview&&workflow)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_TASK_REVIEW_NO_WORKFLOW"}))
     if(boardBound&&!workflow)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_NATIVE_HOST_UNBOUND"}))
     if(boardBound&&workflow){
       const expected=boardWitness?.currentDispatch.expected
@@ -166,6 +175,8 @@ export function createTurnBody(dependencies: Dependencies) {
       ...(yield* store.permissions(session.id)),
     ]
     const engine = yield* engineOf(session)
+    if(taskReview&&engine)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_TASK_REVIEW_NATIVE_ONLY"}))
+    if(boardTask&&engine)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_NATIVE_ONLY'}))
     if(boardPlanning&&engine)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_NATIVE_ONLY"}))
     // A hosted input stays in the inbox until this turn can run, so restoring access can wake the same input.
     const hosted = engine ? yield* modelExecution.assertHost({ session, agent, engine }) : undefined
@@ -186,16 +197,17 @@ export function createTurnBody(dependencies: Dependencies) {
           // A steer that landed while this turn was prepared stays ahead of the queue.
           const steered = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
           promoted += steered
-          if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db,events,session.id,id=>{if(BoardPlanningSession.isFrameID(id)&&boardPlanning?.promptID!==id)throw new RelayWorkflowBinding.Held({reason:"BOARD_FRAME_HOST_REQUIRED"})}))
+          if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db,events,session.id,id=>{if(boardTask&&boardTask.promptID!==id)throw new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_PROMPT_MISMATCH'});if(BoardPlanningSession.isFrameID(id)&&boardPlanning?.promptID!==id)throw new RelayWorkflowBinding.Held({reason:"BOARD_FRAME_HOST_REQUIRED"})}))
         }
         if (promoted > 0) yield* SessionRecovery.step(db, attempt, 1)
       })))) return { type: "verification-stop" as const }
       if (promoted > 0) {
         currentStep = 1
         // Attachments are read once, as they are promoted; the admitted prompt keeps its URIs.
-        if(!boardPlanning)yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, yield* SessionInput.promotedAfter(db, session.id, cutoff))
+        if(!boardNoAuxiliary)yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, yield* SessionInput.promotedAfter(db, session.id, cutoff))
       }
     }
+    if(boardTask)yield* BoardTaskWorkflowMandate.checkPromoted(db,session.id).pipe(Effect.orDie)
     if(boardPlanning)yield* BoardPlanningSession.checkPromoted(db,session.id).pipe(Effect.orDie)
     if(reviewTurn)yield* BoardReviewSession.checkPromoted(db,session.id).pipe(Effect.orDie)
     if(boardBound)yield* BoardWorkflowMandate.checkPromoted(db,boardBound).pipe(Effect.orDie)
@@ -203,6 +215,8 @@ export function createTurnBody(dependencies: Dependencies) {
       initialized ?? (yield* SessionContextEpoch.prepare(db, events, systemContextForTurn, session.id))
     const model = host ? undefined : yield* models.resolve(session)
     const modelRef = model ? SessionRunnerModel.reference(model) : hosted?.ref
+    if(taskReview&&(!modelRef||!isDeepStrictEqual(Schema.encodeSync(ModelV2.Ref)(modelRef),Schema.encodeSync(ModelV2.Ref)(reviewTurn!.reservation.model))))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_TASK_REVIEW_MODEL_MISMATCH"}))
+    if(boardTask&&(!modelRef||!isDeepStrictEqual(Schema.encodeSync(ModelV2.Ref)(modelRef),Schema.encodeSync(ModelV2.Ref)(boardTask.run.model))))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_MODEL_MISMATCH'}))
     if(boardPlanning&&(!modelRef||!isDeepStrictEqual(Schema.encodeSync(ModelV2.Ref)(modelRef),Schema.encodeSync(ModelV2.Ref)(boardPlanning.model))))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_MODEL_MISMATCH"}))
     yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
       "orchestra.agent.id": agent.id,
@@ -212,18 +226,19 @@ export function createTurnBody(dependencies: Dependencies) {
     yield* subagentModels.assert(session.id, modelRef)
     // A scoped Session (SessionScope) whose tool call budget is spent gets this turn as its last.
     const scoped = yield* store.scope(session.id)
+    if(taskReview&&!scoped)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_TASK_REVIEW_SCOPE_REQUIRED"}))
     const isLastStep =
       attempt.terminal || currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
     const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
-    if (!boardPlanning && !isLastStep && orchestraTools) yield* mcp.ready()
-    const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
+    if (!boardNoAuxiliary && !isLastStep && orchestraTools) yield* mcp.ready()
+    const stepTools = narrowStepTools(workflow?.view.tools, !boardNoAuxiliary&&workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
     // Hosts and fixed/scoped seats retain their existing tool surface.
-    const allowed = (id: string) => !boardPlanning && stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
+    const allowed = (id: string) => !boardNoTools && (!taskReview||["code_locate","code_query","code_search","review_history","review_analyze","review_probe","maestro_record_review","skill","discover_tools"].includes(id)) && (!boardTask||(BoardNative.taskQualifiedLocalTools as readonly string[]).includes(id)) && stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
     const browse = !host && !workflow && !isLastStep && allowed(ToolDiscovery.name) &&
       (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
       currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
     if (promoted || !browse) cursor.reset()
-    const ordinaryNative = !boardPlanning && !!model && !host && !workflow && !scoped && !verificationHost.port && !verificationHost.decision
+    const ordinaryNative = !boardNoAuxiliary && !!model && !host && !workflow && !scoped && !verificationHost.port && !verificationHost.decision
     const authority = { session, agent, rules: effectiveRules, permissions, registry: tools }
     const recallRegistration = yield* WorkingMemoryTurn.earlyRecall(authority,
       ordinaryNative && !isLastStep && !attempt.terminal && !!compaction.projection && allowed("context_recall")).pipe(
@@ -243,8 +258,10 @@ export function createTurnBody(dependencies: Dependencies) {
       (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model, retainedOwner)
     const decision = yield* verification.manual({ session, attempt, agent, provider: !!model, hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep, browse, active: cursor.budgeting(), rules: effectiveRules })
     if (decision === false) return { type: "verification-stop" as const }
+    if(taskReview&&decision)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_TASK_REVIEW_AUXILIARY_UNQUALIFIED"}))
+    if(boardTask&&decision)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_VERIFICATION_RESTRICTED'}))
     if(boardPlanning&&decision)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_VERIFICATION_RESTRICTED"}))
-    const materialized = boardPlanning?undefined:decision?.materialization ?? (isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
+    const materialized = boardNoTools?undefined:decision?.materialization ?? (isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
       [...effectiveRules, ...stepTools.hidden],
       browse ? { discovery: { seat: agent.id, cursor, budget: scoped ? undefined : plan, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
     ))
@@ -290,12 +307,12 @@ export function createTurnBody(dependencies: Dependencies) {
         materialized: toolMaterialization, browse, active: cursor.budgeting(), attemptID: attempt.id },
         { ...sourceDependencies, eligible: (fresh) => eligibleMaintenance(fresh, modelRef) })
       : undefined
-    const recallAccess = !boardPlanning && compaction.nativeMaintenance && model && !restrictedVerification && !memoryView.exceptional
+    const recallAccess = !boardNoAuxiliary && compaction.nativeMaintenance && model && !restrictedVerification && !memoryView.exceptional
       ? yield* SummarySource.maskAccess({ session, agent, rules: effectiveRules, materialized: toolMaterialization }, sourceDependencies)
       : undefined
     if (model && !restrictedVerification && !memoryView.exceptional)
       yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
-    const messages = !boardPlanning && model && !restrictedVerification && !memoryView.exceptional ? yield* compaction.transform({
+    const messages = !boardNoAuxiliary && model && !restrictedVerification && !memoryView.exceptional ? yield* compaction.transform({
       sessionID: session.id, messages: original, model, tools: offered, recallAccess,
     }) : original
     // Membership in an old archive mask map is not proof that a result is
@@ -313,7 +330,7 @@ export function createTurnBody(dependencies: Dependencies) {
       system: WorkingMemoryTurn.advisory(projection, systemText.map(SystemPart.make)),
       messages,
       tools: offered,
-      toolChoice: isLastStep ? ToolChoice.make("none") : undefined,
+      toolChoice: isLastStep||boardTask?.mode==='qualification' ? ToolChoice.make("none") : undefined,
     })
     const originalSystem = memoryView.exceptional && request ? {
       prefix: JSON.stringify(request.system), prefixLength: request.system.length,
@@ -321,12 +338,13 @@ export function createTurnBody(dependencies: Dependencies) {
     } : undefined
     if (restrictedVerification && (!model || !request || !VerificationHost.contextFits(request, model))) return { type: "verification-stop" as const }
     if (!memoryView.exceptional) yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
+    if(boardTask)yield* BoardTaskWorkflowMandate.checkPromoted(db,session.id).pipe(Effect.orDie)
     yield* SessionRecovery.dispatch(db, attempt)
     if (!memoryView.exceptional) yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
     const compactionInput = model && request ? {
       sessionID: session.id, entries, model, request, workingMemory: memoryView.marker, native: nativeMaintenance, recallAccess,
     } : undefined
-    if (!boardPlanning && maintain && !restrictedVerification && (!memoryView.exceptional || projection ||
+    if (!boardNoAuxiliary && maintain && !restrictedVerification && (!memoryView.exceptional || projection ||
         memoryView.marker.kind === "inactive" && nativeMaintenance) && compactionInput &&
       (yield* compaction.compactIfNeeded(compactionInput)))
       return yield* Effect.die(continueAfterCompaction(currentStep))
@@ -360,7 +378,7 @@ export function createTurnBody(dependencies: Dependencies) {
     let overflowFailure: ProviderErrorEvent | undefined
     // MCP preparation and snapshot capture may outlive a change to the ancestor's model policy.
     yield* subagentModels.assert(session.id, modelRef)
-    if (!boardPlanning && !restrictedVerification && !memoryView.exceptional && promoted > 0) {
+    if (!boardNoAuxiliary && !restrictedVerification && !memoryView.exceptional && promoted > 0) {
       yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
       yield* nameSession(session.id)
     }
@@ -387,6 +405,8 @@ export function createTurnBody(dependencies: Dependencies) {
     // Every Orchestra tool call of both engines passes here, so the scope's tool allow and call count hold for both.
     const settle = (call: ToolCall, assistantMessageID: SessionMessage.ID, materialization: ToolRegistry.Materialization) =>
       Effect.gen(function* () {
+        if(taskReview){if(!allowed(call.name))return STEP_TOOL_REFUSAL;const permitted=yield* Effect.exit(BoardReviewSession.checkTaskTransport(db,session.id));if(Exit.isFailure(permitted))return STEP_TOOL_REFUSAL}
+        if(boardTask){const permitted=yield* Effect.exit(BoardTaskWorkflowMandate.checkLocalTool(db,session.id,call.name));if(Exit.isFailure(permitted))return STEP_TOOL_REFUSAL}
         if (stepTools.refuses(call.name, call.input)) return STEP_TOOL_REFUSAL
         if (!scoped) return yield* invoke(call, assistantMessageID, materialization)
         const decision = yield* store.charge(session.id, { type: "tool", name: call.name })
@@ -471,12 +491,12 @@ export function createTurnBody(dependencies: Dependencies) {
       }, undefined, true).pipe(Effect.andThen(execution ? execution.wake(session.id) : Effect.void))
     // A transformed copy may mask the later original that justifies folding a duplicate. Keep the strategy's
     // entire view in that case, even when the copies look alike. Recovery and overflow always use the canonical request.
-    const view = !boardPlanning && !rawFallback && model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
+    const view = !boardNoAuxiliary && !rawFallback && model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
       original.every((message, index) => message === messages[index])
       ? cursor.history.project(context, plan, agent.id) : undefined
     const frontier = rawFallback ? { wire: request, capture: undefined } : yield* Frontier.apply({
       wire: request && model && view?.folded ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request,
-      eligible: !boardPlanning && (!memoryView.exceptional || !!projection) && browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
+      eligible: !boardNoAuxiliary && (!memoryView.exceptional || !!projection) && browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
       session, agent, location, plan, epochSeq: system.baselineSeq, attemptID: attempt.id, db, agents, store, permissions, rules: effectiveRules,
       registry: tools, materialization: toolMaterialization, provider: governance.frontier, maskedResult: compaction.maskedResult &&
         ((callID) => !memoryView.exceptional && maskedIDs.has(callID) ? compaction.maskedResult!(session.id, callID) : undefined), nativeCurrent: (fresh) => Effect.gen(function* () {
@@ -509,6 +529,8 @@ export function createTurnBody(dependencies: Dependencies) {
         return yield* WorkingMemoryTurn.refusal("archive recall changed before provider")
       yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
     }
+    if(boardTask)yield* BoardTaskWorkflowMandate.checkTransport(db,session.id).pipe(Effect.orDie)
+    if(taskReview)yield* BoardReviewSession.checkTaskTransport(db,session.id).pipe(Effect.orDie)
     if(boardPlanning){yield* BoardPlanningSession.checkRun(db,session.id).pipe(Effect.orDie);yield* BoardPlanningSession.checkPromoted(db,session.id).pipe(Effect.orDie)}
     const source = wire
       ? llm.stream(wire)
@@ -549,6 +571,7 @@ export function createTurnBody(dependencies: Dependencies) {
               return
             }
           }
+          if((boardTask||taskReview)&&event.type==="tool-call"&&event.providerExecuted)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_PROVIDER_TOOL_UNQUALIFIED"}))
           yield* publish(event)
           if (event.type !== "tool-call" || event.providerExecuted) return
           if (host || !toolMaterialization) {
@@ -584,12 +607,12 @@ export function createTurnBody(dependencies: Dependencies) {
 
     return yield* Effect.uninterruptibleMask((restore) =>
       Effect.gen(function* () {
-        const stream = yield* restore(providerStream).pipe(Effect.exit)
+        const stream = yield* restore(boardTask||taskReview?providerStream.pipe(Effect.provideService(RequestExecutor.NoRetry,true),Effect.provideService(RequestAdmission.BeforeTransport,(boardTask?BoardTaskWorkflowMandate.checkTransport(db,session.id):BoardReviewSession.checkTaskTransport(db,session.id)).pipe(Effect.asVoid,Effect.mapError(e=>new LLMError({module:"BoardTask",method:"transport",reason:new TransportReason({message:e.reason,kind:"admission"})}))))):providerStream).pipe(Effect.exit)
         if (liveSteers.size > 0) needsContinuation = true
         const failure =
           stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
         if (
-          !boardPlanning && recoverOverflow && maintain && !restrictedVerification &&
+          !boardNoAuxiliary && recoverOverflow && maintain && !restrictedVerification &&
           (!memoryView.exceptional || !!nativeMaintenance && (projection || memoryView.marker.kind === "inactive")) &&
           compactionInput &&
           !publisher.hasAssistantStarted() &&
@@ -667,7 +690,7 @@ export function createTurnBody(dependencies: Dependencies) {
               files,
             }),
           )
-          if (!boardPlanning && !restrictedVerification && !rawFallback) {
+          if (!boardNoAuxiliary && !restrictedVerification && !rawFallback) {
             const settledSource = SummarySource.settled(session, agent, modelRef, stepSettlement,
               !interrupted && stream._tag === "Success" && settled._tag === "Success" ? (memoryView.exceptional ? wire : request) : undefined,
               { store, agents, models, engineOf, scope: scoped?.scope }, nativeMaintenance)
@@ -692,6 +715,7 @@ export function createTurnBody(dependencies: Dependencies) {
           stepSettlement?.finish === "tool-calls" && needsContinuation
           ? yield* restore(verificationTurn.complete(preparedVerification)) : undefined
         if (restrictedVerification && (verifiedContinuation === false || publisher.hasProviderError() || settled._tag !== "Success" || stepSettlement?.finish !== "tool-calls")) return { type: "verification-stop" as const }
+        if(boardTask)return {type:"provider-turn" as const,needsContinuation:boardTask.mode==='local-tools'&&settled._tag==='Success'&&!publisher.hasProviderError()&&stepSettlement?.finish==='tool-calls'&&needsContinuation,step:currentStep}
         const workflowContinues = workflow ? yield* RelayWorkflowSession.settle({
           current: workflow, assistantMessageID: yield* publisher.startAssistant(),
           succeeded: settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&

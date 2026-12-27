@@ -1,3 +1,5 @@
+import {ReviewScratch} from "@orchestra/core/review-toolkit/scratch-copy"
+import {withTaskRunner,taskAnswer} from "./fixture/board-task-runner"
 import { Git } from "@orchestra/core/git"
 import { ProjectCopy } from "@orchestra/core/project-copy"
 import { ProjectDirectories } from "@orchestra/core/project/directories"
@@ -15,11 +17,13 @@ import { BoardNativeIntegration } from "../src/v2/board-native-integration"
 import { BoardNativePlanning } from "../src/v2/board-native-planning"
 import { BoardNativeAdmission } from "../src/v2/board-native-admission"
 import { ProjectTable,ProjectDirectoryTable } from "@orchestra/core/project/sql"
-import { ToolFailure } from "@orchestra/llm"
+import { ToolFailure,LLMError,TransportReason,LLMEvent } from "@orchestra/llm"
 import { BoardNativeEvidence } from "../src/v2/board-native-evidence"
 import { BoardNativeReview } from "../src/v2/board-native-review"
-import { HOST_OUTCOMES, line, eligibleEntry } from "./fixture/lucy-governed-data"
+import { HOST_OUTCOMES, HOST_FACTS, line, eligibleEntry } from "./fixture/lucy-governed-data"
 import { PermissionV2 } from "@orchestra/core/permission"
+import { ToolSafety } from "@orchestra/core/tool-safety"
+import { GateShell } from "@orchestra/relay/gate/shell"
 import { ArmCreate } from "@orchestra/relay/arm/create"
 import { ArmState } from "@orchestra/relay/arm/state"
 import { scratch, run, cleanup } from "@orchestra/relay/test/arm-harness"
@@ -27,6 +31,9 @@ import { RelayArm } from "@orchestra/schema/relay-arm"
 import { RelayWorkflowCurrentStep } from "@orchestra/core/relay-workflow-currentstep"
 import { BoardReviewSession } from "@orchestra/core/board/review-session"
 import { Prompt } from "@orchestra/schema/prompt"
+import { SessionEvent } from "@orchestra/schema/session-event"
+import { TaskTool } from "@orchestra/core/tool/task"
+import { SessionExecutionAttemptTable,SessionExecutionToolTable } from "@orchestra/core/session/recovery.sql"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { BoardTaskWorkflowMandate } from "@orchestra/core/board/task-workflow-mandate"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
@@ -65,13 +72,15 @@ import { WorkflowRelayV2 } from "../src/v2/workflow/relay"
 import type { NativeAction } from "@orchestra/schema/board"
 import { afterAll, expect, test } from "bun:test"
 import { DateTime, Effect, Exit, Layer, Option, Schema, Stream } from "effect"
-import { and, eq, inArray } from "drizzle-orm"
+import { and, eq, inArray, sql } from "drizzle-orm"
 import { AppProcess } from "@orchestra/core/process"
 import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { Database } from "@orchestra/core/database/database"
 import { SessionV2, SessionStore, SessionSubagentModels, SessionInput } from "@orchestra/core/session"
 import { Board } from "@orchestra/core/board/board"
-import { BoardDependencyTable } from "@orchestra/core/board/sql"
+import { WorkflowReviewV2 } from "../src/v2/workflow/review"
+import { WorkflowSettlementV2 } from "../src/v2/workflow/settlement"
+import { BoardDependencyTable, BoardProjectTable } from "@orchestra/core/board/sql"
 import { EventV2 } from "@orchestra/core/event"
 import { Credential } from "@orchestra/core/credential"
 import { Global } from "@orchestra/core/global"
@@ -248,7 +257,9 @@ test(
 function fixtureGit(directory: string,managed=new Set<string>()): Pick<GitCli.Interface, "run"> {
   return {
     run: (args, opts) =>
-      Effect.promise(async () => {
+      Effect.gen(function*(){
+        const input=Stream.isStream(opts.stdin)?Buffer.concat((yield* Stream.runCollect(opts.stdin).pipe(Effect.orDie)).map(x=>Buffer.from(x))):"ignore" as const
+        return yield* Effect.promise(async () => {
         if (opts.cwd !== directory && (!managed.has(opts.cwd)||await fs.realpath(opts.cwd)!==opts.cwd)) throw Error("non-fixture Git cwd")
         const proc = Bun.spawn(
           ["git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "core.autocrlf=false", ...args],
@@ -262,7 +273,7 @@ function fixtureGit(directory: string,managed=new Set<string>()): Pick<GitCli.In
               GIT_OPTIONAL_LOCKS: "0",
               ...opts.env,
             },
-            stdin: "ignore",
+            stdin: input,
             stdout: "pipe",
             stderr: "pipe",
           },
@@ -277,6 +288,7 @@ function fixtureGit(directory: string,managed=new Set<string>()): Pick<GitCli.In
           truncated = opts.maxOutputBytes !== undefined && stdout.length > opts.maxOutputBytes
         const capped = truncated ? stdout.subarray(0, opts.maxOutputBytes) : stdout
         return { exitCode, stdout: capped, stderr, truncated, text: () => capped.toString("utf8") }
+        })
       }),
   }
 }
@@ -1973,7 +1985,8 @@ const formalPlan=(tasksV2:boolean,delegated=false,tasksV3=false)=>Effect.runProm
           const configLayer = Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })
           const skillsLayer = Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })
           yield* Effect.gen(function* () {
-            const { db } = yield* Database.Service,
+            const database=yield* Database.Service
+            const {db}=database,
               board = yield* Board.Service,
               store = yield* SessionStore.Service,
               events = yield* EventV2.Service,
@@ -2276,13 +2289,13 @@ const reviewPermission=PermissionV2.Service.of({evaluate:()=>Effect.die('unused'
 const appendAssistant=Effect.fnUntraced(function*(sid:SessionV2.ID,msg:SessionMessage.Assistant){const entries=yield* store.entries(sid);const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(msg);yield* db.insert(SessionMessageTable).values({id:msg.id,session_id:sid,type,seq:(entries.at(-1)?.seq??0)+1,time_created:DateTime.toEpochMillis(time.created),data}).run().pipe(Effect.orDie)})
 let reviewRuntime:ReturnType<typeof MaestroReviewTools.runtime>
 let repairDrains=0
-let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'='FIX_FIRST'
+let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'='FIX_FIRST',reviewStage:'plan'|'code'='plan'
 const controlled:SessionExecution.Interface={...noExec,resume:sid=>Effect.gen(function*(){
  const pending=(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,sid)).all().pipe(Effect.orDie)).filter(x=>x.promoted_seq===null);if(pending.length!==1)return yield* Effect.die('Expected exact controlled Lucy turn');const next=pending[0]!;repairDrains++
  expect((yield* BoardReviewSession.checkInbox(db,sid))?.turn.promptID).toBe(next.id);expect(yield* SessionInput.promoteNextQueued(db,events,sid)).toBe(true);yield* BoardReviewSession.checkPromoted(db,sid)
  const brief=next.prompt.text,messageID=SessionMessage.ID.create(),callID='call_repair_fixture_'+messageID
  if(brief.includes('artifact JSON:')&&!brief.includes('entry stage returned no eligible record')){
-  const reviewInput={validationRecordID:reviewValidation.id,workCard:reviewWorkCard,stage:'plan',verdict:reviewVerdict,findings:reviewVerdict==='APPROVE'?[]:[{id:'Q1',path:'docs/plan.md',line:1,message:'Fixture CSV plan omits explicit column ordering.',severity:'P1',confidence:'high',lens:'correctness-logic',class:'logic.invariant',node:'lucy-review-prove-quote',rule:'logic.invariant',trigger:'Column ordering not specified',rungs:['quote'],evidence:{kind:'quote',path:'docs/plan.md',startLine:1,endLine:1},status:'open'}],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(brief.indexOf(HOST_OUTCOMES)+HOST_OUTCOMES.length).split('\n')[0]),artifact:JSON.parse(line(brief,'artifact JSON: ')!),checks:JSON.parse(line(brief,'checks JSON: ')!)}
+  const reviewInput={validationRecordID:reviewValidation.id,workCard:reviewWorkCard,stage:reviewStage,verdict:reviewVerdict,findings:reviewVerdict==='APPROVE'?[]:[{id:'Q1',path:'docs/plan.md',line:1,message:'Fixture CSV plan omits explicit column ordering.',severity:'P1',confidence:'high',lens:'correctness-logic',class:'logic.invariant',node:'lucy-review-prove-quote',rule:'logic.invariant',trigger:'Column ordering not specified',rungs:['quote'],evidence:{kind:'quote',path:'docs/plan.md',startLine:1,endLine:1},status:'open'}],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(brief.indexOf(HOST_OUTCOMES)+HOST_OUTCOMES.length).split('\n')[0]),artifact:JSON.parse(line(brief,'artifact JSON: ')!),checks:JSON.parse(line(brief,'checks JSON: ')!)}
   const running=SessionMessage.Assistant.make({id:messageID,type:'assistant',agent:'lucy',model:reviewModel,time:{created:time.created},content:[{type:'tool',id:callID,name:MaestroReviewTools.names.review,time:{created:time.created},state:{status:'running',input:reviewInput,structured:{},content:[]}}]});yield* appendAssistant(sid,running)
   const out=yield* Tool.settle(reviewRuntime.toolset[MaestroReviewTools.names.review],{type:'tool-call',id:callID,name:MaestroReviewTools.names.review,input:reviewInput},{sessionID:sid,agent:AgentV2.ID.make('lucy'),assistantMessageID:messageID,toolCallID:callID,model:reviewModel})
   const done=SessionMessage.Assistant.make({id:messageID,type:'assistant',agent:'lucy',model:reviewModel,time,finish:'tool-calls',content:[{type:'tool',id:callID,name:MaestroReviewTools.names.review,time,state:{status:'completed',input:reviewInput,structured:Schema.decodeUnknownSync(Schema.Record(Schema.String,Schema.Unknown))(out.structured),content:out.content}}]});const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(done);yield* db.update(SessionMessageTable).set({type,data}).where(eq(SessionMessageTable.id,messageID)).run().pipe(Effect.orDie)
@@ -2525,7 +2538,7 @@ if(tasksV2&&approvedPublic.kind==="verified"){
  expect(yield* denied(sessions.prompt({id:SessionMessage.ID.make(taskChild.bound.origin.promptID),sessionID:taskChildId,prompt:{text:again.action.prompt},delivery:'queue',resume:false}))).toBe(true)
  const env=yield* Effect.promise(scratch)
  const arm=<A,E>(effect:Effect.Effect<A,E,ArmState.Store>)=>Effect.promise(()=>run(env,Effect.result(effect),{key:'board-task-arm-fixture'})).pipe(Effect.flatMap(r=>r._tag==='Success'?Effect.succeed(r.success):Effect.fail(r.failure)))
- const relay={create:(input:ArmCreate.Input)=>arm(ArmCreate.create(input)),holder:(token:RelayArm.Token)=>arm(ArmCreate.holder(token)),currentStep:(token:RelayArm.Token,binding:RelayArm.WorkflowBinding)=>arm(RelayWorkflowCurrentStep.read(token,binding)).pipe(Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:'WORKFLOW_STATE_ACQUISITION'})))}
+ const relay={create:(input:ArmCreate.Input)=>arm(ArmCreate.create(input)),holder:(token:RelayArm.Token)=>arm(ArmCreate.holder(token)),currentStep:(token:RelayArm.Token,binding:RelayArm.WorkflowBinding,expectedDirectory?:string)=>arm(RelayWorkflowCurrentStep.read(token,binding,expectedDirectory)).pipe(Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:'WORKFLOW_STATE_ACQUISITION'})))}
  const armServices={db,events,relay,authorize:BoardNativeTaskMandate.verifyArmAuthorization(taskExec,request,taskChild.bound).pipe(Effect.mapError(error=>new RelayWorkflowBinding.Held({reason:error.message}))),materialized:RelayWorkflowBinding.revalidate(port,taskChild.bound.binding.definition).pipe(Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:'WORKFLOW_BINDING_ACQUISITION'}))),directory:taskChild.child.location.directory,checks:new Set(WorkflowRelayV2.GLOBAL_ACCEPTANCE)}
  if(tasksV3)expect(yield* denied(BoardArmV2.admitTask({...armServices,directory},taskChild.bound))).toBe(true)
  const armView=yield* BoardArmV2.admitTask(armServices,taskChild.bound)
@@ -2609,6 +2622,519 @@ if(tasksV2&&approvedPublic.kind==="verified"){
   expect(yield* WorkflowRecordsV2.readTask(db,taskChildId)).toEqual(taskChild.bound)
   expect((yield* relay.currentStep(taskChild.bound.token,taskChild.bound.binding)).ledgerSeq).toBe(-1)
   expect((yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,taskChildId)).all().pipe(Effect.orDie))).toEqual(inbox)
+  if(tasksV3&&placementPorts){
+   let calls=0
+   const instructions=(yield* relay.currentStep(next.bound.token,next.bound.binding,next.child.location.directory)).instructions
+   const runInput={database,events,store,models,board,projects:placementPorts.projects,child:next.child,commonDirectory:newReserved.reservation.boardOrigin.placement!.commonDirectory,entries}
+   yield* withTaskRunner(runInput,req=>Stream.unwrap(Effect.sync(()=>{
+    calls++;expect(req.tools).toHaveLength(0);expect(req.model.id).toBe(model.id);expect(req.model.provider).toBe(model.providerID)
+    expect(JSON.stringify(req.messages)).toContain(newMandate.action.prompt.slice(0,80));expect(JSON.stringify(req.system)).toContain(instructions.slice(0,60))
+    return taskAnswer('Controlled isolated Task reply; no acceptance or grading.')
+   })),(runner,execution)=>Effect.gen(function*(){
+    const op={...stageSvc,execution}
+    expect(yield* denied(runner.run({sessionID:next.child.id,force:false}))).toBe(true);expect(calls).toBe(0)
+    expect((yield* SessionInput.find(db,next.bound.origin.promptID))?.promotedSeq).toBeUndefined()
+    yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardNativeTaskMandate.runExecution(op,nextRequest))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
+    expect(calls).toBe(0)
+    const queued=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+    const loseSeal={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-turn-recorded'?Effect.die('controlled lost Board turn seal'):board.nativeCommandWithHost(req,actor,ports)}
+    expect(yield* denied(BoardNativeTaskMandate.runExecution({...op,board:loseSeal},nextRequest))).toBe(true)
+    expect(calls).toBe(1)
+    expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('queued')
+    const state=(yield* board.nativeState('PLN',cap.issue!.number))!,r=state.taskRuns![base.taskID]!
+    const proof=yield* BoardNative.taskFirstTurnProof(db,{sessionID:next.child.id,promptID:r.promptID!,admittedSeq:r.admittedSeq!,prompt:r.prompt,model:r.model})
+    const badAction={kind:'task-turn-recorded' as const,taskID:base.taskID,expectedTaskRevision:r.revision,planRef:nextRequest.planRef,mandateID:r.mandateID,sessionID:next.child.id,position:(yield* relay.currentStep(next.bound.token,next.bound.binding,next.child.location.directory)).position,receipt:{...proof,stepEndedEventID:'evt_forged_receipt'}}
+    const badReq={project:'PLN',number:cap.issue!.number,commandID:'task-turn-recorded-'+r.mandateID,expectedRevision:state.revision,action:badAction}
+    expect(yield* denied(board.nativeCommandWithHost(badReq,authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No result'})),verifyTask:()=>Effect.succeed(badAction)}))).toBe(true)
+    const reply=yield* BoardNativeTaskMandate.runExecution(op,nextRequest)
+    expect(reply).toMatchObject({sessionID:next.child.id,taskID:base.taskID,promptID:next.bound.origin.promptID,status:'recorded-ungraded',stepEventID:proof.stepEndedEventID})
+    expect(calls).toBe(1);expect(yield* BoardNativeTaskMandate.runExecution(op,nextRequest)).toEqual(reply);expect(calls).toBe(1)
+    expect(yield* denied(BoardNativeTaskMandate.observeTurnHeld(op,nextRequest))).toBe(true)
+    const sealed=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+    expect(sealed.entries.filter(e=>e.kind==='task-turn-recorded')).toHaveLength(1)
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,queued)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'queued'},{executionReadiness:'waiting-for-closure'}]})
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,sealed.through!)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'turn-recorded',taskTurn:{eventID:reply.eventID,receipt:proof}},{executionReadiness:'waiting-for-closure'}]})
+
+    expect(yield* denied(runner.run({sessionID:next.child.id,force:false}))).toBe(true)
+    expect((yield* relay.currentStep(next.bound.token,next.bound.binding,next.child.location.directory)).ledgerSeq).toBe(-1)
+    expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('turn-recorded')
+    // Explicit disposable SQLite fixture for real HTTP/Chromium UI observation; never production DB.
+    if(process.env.ORCHESTRA_LOCAL_TESTS==='1'&&process.env.BOARD_NATIVE_TASK_TURN_FIXTURE_DB){
+     const snapshotPath=process.env.BOARD_NATIVE_TASK_TURN_FIXTURE_DB
+     if(!path.isAbsolute(snapshotPath))return yield* Effect.die('Task turn fixture path must be absolute')
+     yield* db.run(sql`VACUUM INTO ${snapshotPath}`).pipe(Effect.orDie)
+    }
+
+   }))
+   yield* BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:newMandate.id,reason:'Controlled successful qualification retained'})
+   const lostMandate=yield* BoardNativeTaskMandate.propose(svcTask,base)
+   const lostDirectory=BoardNative.taskPlacementDirectory(directory,lostMandate.id);managed.add(lostDirectory)
+   yield* BoardNativeTaskMandate.place(svcTask,{...base,mandateID:lostMandate.id})
+   const lostAuth=yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,{...base,mandateID:lostMandate.id})
+   const lostRequest={...base,mandateID:lostMandate.id,authorizationID:lostAuth.id}
+   const lostReserved=yield* BoardNativeTaskMandate.reserve(svcTask,lostRequest)
+   const lostChild=yield* BoardNativeTaskMandate.prepareExecution(taskExec,lostRequest)
+   const lostArm={...armServices,directory:lostChild.child.location.directory,authorize:BoardNativeTaskMandate.verifyArmAuthorization(taskExec,lostRequest,lostChild.bound).pipe(Effect.mapError(error=>new RelayWorkflowBinding.Held({reason:error.message}))),materialized:RelayWorkflowBinding.revalidate(port,lostChild.bound.binding.definition).pipe(Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:'WORKFLOW_BINDING_ACQUISITION'})))}
+   yield* BoardArmV2.admitTask(lostArm,lostChild.bound);yield* BoardNativeTaskMandate.stageExecution(stageSvc,lostRequest)
+   let lostCalls=0
+   yield* withTaskRunner({...runInput,child:lostChild.child,commonDirectory:lostReserved.reservation.boardOrigin.placement!.commonDirectory},()=>Stream.unwrap(Effect.sync(()=>{
+     lostCalls++;return Stream.fail(new LLMError({module:'fixture',method:'transport',reason:new TransportReason({message:'Controlled uncertain dispatch',kind:'connection'})}))
+   })),(runner,execution)=>Effect.gen(function*(){
+    const op={...stageSvc,execution}
+    const preHeld=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+    expect(yield* denied(BoardNativeTaskMandate.observeTurnHeld(op,lostRequest))).toBe(true)
+    expect(yield* denied(BoardNativeTaskMandate.runExecution(op,lostRequest))).toBe(true)
+    expect(lostCalls).toBe(1)
+    expect((yield* SessionInput.find(db,lostChild.bound.origin.promptID))?.promotedSeq).toBeDefined()
+    expect(yield* denied(BoardNativeTaskMandate.runExecution(op,lostRequest))).toBe(true);expect(lostCalls).toBe(1)
+    expect(yield* denied(runner.run({sessionID:lostChild.child.id,force:false}))).toBe(true)
+    expect((yield* relay.currentStep(lostChild.bound.token,lostChild.bound.binding,lostChild.child.location.directory)).ledgerSeq).toBe(-1)
+    expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('turn-held')
+    const heldJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+    expect(heldJournal.entries.filter(e=>e.kind==='task-turn-held')).toHaveLength(1)
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,preHeld)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'queued'},{executionReadiness:'waiting-for-closure'}]})
+    const observed=yield* BoardNativeTaskMandate.observeTurnHeld(op,lostRequest)
+    expect(observed.status).toBe('outcome-unconfirmed');expect(observed.receipt).toMatchObject({attemptPhase:'settled',nativeReason:'failed'})
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,heldJournal.through!)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'turn-held',taskHeld:{eventID:observed.eventID,receipt:observed.receipt}},{executionReadiness:'waiting-for-closure'}]})
+    expect(yield* BoardNativeTaskMandate.observeTurnHeld(op,lostRequest)).toEqual(observed);expect(lostCalls).toBe(1)
+   }))
+   yield* BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:lostMandate.id,reason:'Controlled uncertain generation retained'})
+   const toolMandate=yield* BoardNativeTaskMandate.propose(svcTask,base),toolDirectory=BoardNative.taskPlacementDirectory(directory,toolMandate.id)
+   managed.add(toolDirectory)
+   const toolPlacement=yield* BoardNativeTaskMandate.place(svcTask,{...base,mandateID:toolMandate.id})
+   const toolAuth=yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,{...base,mandateID:toolMandate.id})
+   const toolRequest={...base,mandateID:toolMandate.id,authorizationID:toolAuth.id},toolReserved=yield* BoardNativeTaskMandate.reserve(svcTask,toolRequest)
+   const toolChild=yield* BoardNativeTaskMandate.prepareExecution(taskExec,toolRequest)
+   const toolArm={...armServices,directory:toolChild.child.location.directory,authorize:BoardNativeTaskMandate.verifyArmAuthorization(taskExec,toolRequest,toolChild.bound).pipe(Effect.mapError(error=>new RelayWorkflowBinding.Held({reason:error.message}))),materialized:RelayWorkflowBinding.revalidate(port,toolChild.bound.binding.definition).pipe(Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:'WORKFLOW_BINDING_ACQUISITION'})))}
+   yield* BoardArmV2.admitTask(toolArm,toolChild.bound);yield* BoardNativeTaskMandate.stageExecution(stageSvc,toolRequest)
+   const approvedFile=path.join(toolDirectory,'src/schema/contract.txt'),foreignFile=path.join(toolDirectory,'src/export/forbidden.txt'),fileText='columns: id,name\n'
+   let toolCalls=0
+   yield* withTaskRunner({...runInput,child:toolChild.child,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(()=>{
+    toolCalls++
+    expect(req.model.id).toBe(model.id);expect(req.model.provider).toBe(model.providerID)
+    expect(req.tools.map(t=>t.name)).toContain('write');expect(req.tools.every(t=>['read','write','edit'].includes(t.name))).toBe(true)
+    if(toolCalls===1)return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id:'schema-write',name:'write',input:{path:'src/schema/contract.txt',content:fileText}}),LLMEvent.toolCall({id:'foreign-write',name:'write',input:{path:'src/export/forbidden.txt',content:'must not exist'}}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
+    const tools=req.messages.flatMap(m=>m.role==='tool'?m.content:[]).filter(p=>p.type==='tool-result')
+    const ok=tools.find(t=>t.id==='schema-write'),bad=tools.find(t=>t.id==='foreign-write')
+    expect(ok?.result.type).not.toBe('error');expect(ok).toBeDefined();expect(bad?.result.type).toBe('error')
+    return taskAnswer('Controlled Task wrote the reviewed schema only.')
+   })),(runner,execution)=>Effect.gen(function*(){
+    const op={...stageSvc,execution}
+    expect(yield* denied(runner.run({sessionID:toolChild.child.id,force:false}))).toBe(true)
+    const started=Date.now(),receipt=yield* BoardNativeTaskMandate.runLocalExecution(op,toolRequest)
+    console.log('G2Z native controlled local run wall ms',Date.now()-started)
+    expect(receipt.status).toBe('recorded-ungraded');expect(toolCalls).toBe(2)
+    expect(yield* Effect.promise(()=>fs.readFile(approvedFile,'utf8'))).toBe(fileText)
+    expect(yield* Effect.promise(()=>fs.stat(foreignFile).then(()=>true,()=>false))).toBe(false)
+    expect(yield* Effect.promise(()=>fs.stat(path.join(directory,'src/schema/contract.txt')).then(()=>true,()=>false))).toBe(false)
+    expect((yield* placementPorts.git.history.head((yield* placementPorts.git.repo.discover(AbsolutePath.make(toolDirectory)))!))).toBe(toolPlacement.placement.baseSHA)
+    const recorded=(yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]
+    expect(recorded?.phase).toBe('turn-recorded')
+    expect(recorded?.turn?.receipt.continuations?.[0]?.tools.map(x=>[x.callID,x.outcome]).sort()).toEqual([['foreign-write','failed'],['schema-write','succeeded']])
+    expect(yield* BoardNativeTaskMandate.runLocalExecution(op,toolRequest)).toEqual(receipt);expect(toolCalls).toBe(2)
+    const candidate=yield* BoardNativeTaskMandate.inspectTaskCandidate(op,toolRequest)
+    expect(candidate).toMatchObject({baseSHA:toolPlacement.placement.baseSHA,worktree:toolDirectory,changedPaths:['src/schema/contract.txt'],turnEventID:receipt.eventID})
+    expect(candidate.tree).not.toBe(candidate.baseSHA);expect(candidate.sha256).toHaveLength(64)
+    expect((yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).ledgerSeq).toBe(-1)
+    const old=fileText;yield* Effect.promise(()=>fs.writeFile(approvedFile,old+'test-only new bytes'))
+    expect((yield* BoardNativeTaskMandate.inspectTaskCandidate(op,toolRequest)).tree).not.toBe(candidate.tree)
+    yield* Effect.promise(()=>fs.writeFile(approvedFile,old))
+    expect((yield* BoardNativeTaskMandate.inspectTaskCandidate(op,toolRequest)).tree).toBe(candidate.tree)
+    // Disposable fixture-only external interference: a foreign sibling change cannot become a Task candidate.
+    yield* Effect.promise(async()=>{await fs.mkdir(path.dirname(foreignFile),{recursive:true});await fs.writeFile(foreignFile,'foreign fixture bytes')})
+    expect(yield* denied(BoardNativeTaskMandate.inspectTaskCandidate(op,toolRequest))).toBe(true)
+    expect(yield* Effect.promise(()=>fs.readFile(foreignFile,'utf8'))).toBe('foreign fixture bytes')
+    yield* Effect.promise(()=>fs.unlink(foreignFile))
+    expect((yield* BoardNativeTaskMandate.inspectTaskCandidate(op,toolRequest)).tree).toBe(candidate.tree)
+    const beforeCandidate=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+    const ref=BoardNative.taskCandidateRef({boardProjectID:snap.project.id,issueID:cap.issue!.id,taskID:base.taskID,mandateID:toolMandate.id,turnEventID:receipt.eventID})
+    const targetGit=Effect.fnUntraced(function*(args:string[]){const x=yield* cli.run(args,{cwd:toolDirectory});return x})
+    const indexPath=(yield* targetGit(['rev-parse','--path-format=absolute','--git-path','index'])).text().trim()
+    const beforeIndex=yield* Effect.promise(()=>fs.readFile(indexPath))
+    const loseCandidate={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-candidate-recorded'?Effect.die('controlled lost candidate checkpoint'):board.nativeCommandWithHost(req,actor,ports)}
+    expect(yield* denied(BoardNativeTaskMandate.freezeTaskCandidate({...op,board:loseCandidate},toolRequest))).toBe(true)
+    expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('turn-recorded')
+    expect((yield* targetGit(['--no-replace-objects','rev-parse','--verify',ref])).text().trim()).toBe(candidate.tree)
+    yield* Effect.promise(()=>fs.writeFile(approvedFile,old+'replacement candidate'))
+    expect(yield* denied(BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest))).toBe(true)
+    expect((yield* targetGit(['--no-replace-objects','rev-parse','--verify',ref])).text().trim()).toBe(candidate.tree)
+    yield* Effect.promise(()=>fs.writeFile(approvedFile,old))
+    const state=(yield* board.nativeState('PLN',cap.issue!.number))!,r=state.taskRuns![base.taskID]!
+    const badAction={kind:'task-candidate-recorded' as const,taskID:base.taskID,expectedTaskRevision:r.revision,planRef:toolRequest.planRef,mandateID:r.mandateID,sessionID:toolChild.child.id,position:candidate.position,receipt:{turnEventID:'evt_forged_turn',placementEventID:toolPlacement.placement.placementEventID,baseSHA:candidate.baseSHA,tree:candidate.tree,sha256:candidate.sha256,changedPaths:candidate.changedPaths,artifactRef:ref}}
+    expect(yield* denied(board.nativeCommandWithHost({project:'PLN',number:cap.issue!.number,commandID:'task-candidate-recorded-'+r.mandateID,expectedRevision:state.revision,action:badAction},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:'No result'})),verifyTask:()=>Effect.succeed(badAction)}))).toBe(true)
+    const frozen=yield* BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest)
+    expect(frozen).toMatchObject({status:'candidate-recorded',receipt:{turnEventID:receipt.eventID,tree:candidate.tree,sha256:candidate.sha256,artifactRef:ref}})
+    expect(yield* BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest)).toEqual(frozen)
+    expect(yield* BoardNativeTaskMandate.verifyFrozenTaskCandidate(op,toolRequest)).toEqual(frozen)
+    const journal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+    expect(journal.entries.filter(e=>e.kind==='task-candidate-recorded')).toHaveLength(1)
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,beforeCandidate)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'turn-recorded'},{executionReadiness:'waiting-for-closure'}]})
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,journal.through!)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'candidate-recorded',taskCandidate:{eventID:frozen.eventID,receipt:frozen.receipt}},{executionReadiness:'waiting-for-closure'}]})
+    expect((yield* targetGit(['update-ref','--no-deref',ref,candidate.baseSHA,candidate.tree])).exitCode).toBe(0)
+    expect(yield* denied(BoardNativeTaskMandate.verifyFrozenTaskCandidate(op,toolRequest))).toBe(true)
+    expect(yield* denied(BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest))).toBe(true)
+    expect((yield* targetGit(['update-ref','--no-deref',ref,candidate.tree,candidate.baseSHA])).exitCode).toBe(0)
+    expect((yield* targetGit(['update-ref','--no-deref','-d',ref,candidate.tree])).exitCode).toBe(0)
+    expect(yield* denied(BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest))).toBe(true)
+    expect((yield* targetGit(['show-ref','--verify','--quiet',ref])).exitCode).toBe(1)
+    // Test-only repair of known fixture ref, not a product retry or overwrite.
+    expect((yield* targetGit(['update-ref','--no-deref',ref,candidate.tree,'0'.repeat(candidate.tree.length)])).exitCode).toBe(0)
+    expect(yield* BoardNativeTaskMandate.verifyFrozenTaskCandidate(op,toolRequest)).toEqual(frozen)
+    expect(yield* Effect.promise(()=>fs.readFile(indexPath))).toEqual(beforeIndex)
+    expect(toolCalls).toBe(2);expect((yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).ledgerSeq).toBe(-1)
+    const beforeReview=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+    const reviewRequest={...toolRequest,reviewModel},reviewOp={...op,sessions,models}
+    const lead=SessionV2.ID.make(BoardNative.taskReviewSessionID(frozen.eventID,reviewModel))
+    const beforeLucy=(yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='lucy').length
+    const rawCreate={id:lead,parentID:authority,agent:AgentV2.ID.make('lucy'),model:reviewModel,location:(yield* store.get(authority))!.location}
+    expect(yield* denied(sessions.create(rawCreate,{inheritParentPlacement:true}))).toBe(true)
+    expect(yield* denied(sessions.create(rawCreate,{inheritParentPlacement:true,beforeCommit:Effect.void}))).toBe(true)
+    const lostReview={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-review-bind'?Effect.die('controlled lost Task reviewer binding'):board.nativeCommandWithHost(req,actor,ports)}
+    expect(yield* denied(BoardNativeTaskMandate.prepareTaskReview({...reviewOp,board:lostReview},reviewRequest))).toBe(true)
+    expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('candidate-recorded')
+    expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='lucy')).toHaveLength(beforeLucy+1)
+    const review=yield* BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest)
+    expect(review).toMatchObject({status:'review-bound',reviewerSessionID:lead,candidateEventID:frozen.eventID,model:reviewModel})
+    expect(yield* BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest)).toEqual(review)
+    const reviewer=yield* store.get(lead)
+    expect(reviewer?.location.directory).toBe(directory);expect(reviewer?.agent).toBe('lucy');expect(reviewer?.parentID).toBe(authority)
+    expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='lucy')).toHaveLength(beforeLucy+1)
+    expect(yield* denied(BoardNativeTaskMandate.prepareTaskReview(reviewOp,{...reviewRequest,reviewModel:model}))).toBe(true)
+    expect(yield* denied(sessions.prompt({sessionID:lead,prompt:{text:'forged raw review'},delivery:'queue',resume:false}))).toBe(true)
+    expect(yield* denied(sessions.resume(lead))).toBe(true);expect(yield* denied(sessions.switchModel({sessionID:lead,model}))).toBe(true);expect(yield* denied(sessions.setPermission({sessionID:lead,permission:[]}))).toBe(true)
+    const turnKey='fixture-raw-task-review',promptID=BoardReviewSession.promptID(lead,turnKey),rawPrompt={text:'exact authorized but host stage unavailable'}
+    yield* BoardReviewSession.authorize(db,events,{sessionID:lead,promptID,turnKey,prompt:Prompt.make(rawPrompt),finish:false})
+    expect(yield* denied(sessions.prompt({id:promptID,sessionID:lead,prompt:rawPrompt,delivery:'queue',resume:false},{beforeCommit:Effect.void,beforeReconcile:Effect.void}))).toBe(true)
+    expect(yield* sessions.context(lead)).toHaveLength(0);expect(yield* SessionInput.find(db,promptID)).toBeUndefined()
+    const reviewJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+    expect(reviewJournal.entries.filter(e=>e.kind==='task-review-bind')).toHaveLength(1)
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,beforeReview)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'candidate-recorded'},{executionReadiness:'waiting-for-closure'}]})
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,reviewJournal.through!)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'review-bound',taskReview:{eventID:review.eventID,candidateEventID:frozen.eventID,reviewerSessionID:lead,model:reviewModel}},{executionReadiness:'waiting-for-closure'}]})
+    yield* Effect.promise(()=>fs.writeFile(approvedFile,old+'review candidate drift'))
+    yield* Effect.scoped(Effect.gen(function*(){
+     const scratch=yield* ReviewScratch.create({worktree:toolDirectory,revision:frozen.receipt.tree})
+     expect(scratch.revision).toBe(frozen.receipt.tree);expect(ReviewScratch.pristine(scratch,frozen.receipt.tree)).toBe(true)
+     const reviewed=path.join(scratch.root,'src/schema/contract.txt')
+     expect(yield* Effect.promise(()=>fs.readFile(reviewed,'utf8'))).toBe(old)
+     if(process.platform!=='win32')expect((yield* Effect.promise(()=>fs.lstat(reviewed))).mode&0o777).toBe(0o644)
+    })).pipe(Effect.provideService(AppProcess.Service,processes))
+    expect(yield* denied(BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest))).toBe(true)
+    expect(yield* denied(BoardNativeTaskMandate.verifyFrozenTaskCandidate(op,toolRequest))).toBe(true)
+    yield* Effect.promise(()=>fs.writeFile(approvedFile,old))
+    expect(yield* BoardNativeTaskMandate.verifyFrozenTaskCandidate(op,toolRequest)).toEqual(frozen)
+    expect(yield* BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest)).toEqual(review)
+    // Fixture-only reserved lens, independent of the lead's future real review round.
+    const lens=SessionV2.ID.make(BoardNative.taskReviewFanoutID(lead,'fixture-stage-only'))
+    const taskScope={taskID:base.taskID,mandateID:toolMandate.id,definitionHash:recorded!.definitionHash,candidateEventID:frozen.eventID}
+    const lensScope={sessionID:lens,leadSessionID:lead,parentSessionID:lead,authoritySessionID:authority,projectID:coreProjectID,boardProjectID:snap.project.id,issueID:cap.issue!.id,dispatchEventID:frozen.eventID,validationRecordID:newValidation.id,candidateRef:frozen.receipt.artifactRef,stage:'code' as const,model:reviewModel,task:taskScope}
+    yield* BoardReviewSession.reserve(db,events,lensScope)
+    const physical=BoardNativeTaskMandate.verifyFrozenTaskCandidate(op,toolRequest).pipe(Effect.asVoid,Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'BOARD_TASK_REVIEW_ARTIFACT',detail:e.message})))
+    const lensSession=yield* sessions.create({id:lens,parentID:lead,agent:AgentV2.ID.make('lucy'),model:reviewModel,location:reviewer!.location},{inheritParentPlacement:true,beforeCommit:physical.pipe(Effect.orDie)})
+    expect(lensSession.parentID).toBe(lead);expect(lensSession.location.directory).toBe(directory)
+    const lensKey='fixture-stage',lensPromptID=BoardReviewSession.promptID(lens,lensKey),lensPrompt=Prompt.make({text:'Inspect this exact frozen Task candidate; fixture staging only'})
+    yield* BoardReviewSession.authorize(db,events,{sessionID:lens,promptID:lensPromptID,turnKey:lensKey,prompt:lensPrompt,finish:false})
+    const stageOptions=yield* BoardReviewSession.authorizeTaskStage(db,lens,lensPromptID,physical)
+    const lensInput={id:lensPromptID,sessionID:lens,prompt:{text:lensPrompt.text},delivery:'queue' as const,resume:false}
+    expect(yield* denied(sessions.prompt(lensInput,{...stageOptions}))).toBe(true)
+    expect(yield* denied(sessions.prompt({...lensInput,prompt:{text:'changed fixture'}},stageOptions))).toBe(true)
+    expect(yield* denied(sessions.prompt({...lensInput,resume:true},stageOptions))).toBe(true)
+    const stagedLens=yield* sessions.prompt(lensInput,stageOptions)
+    expect(stagedLens.id).toBe(lensPromptID);expect((yield* sessions.prompt(lensInput,stageOptions)).id).toBe(lensPromptID)
+    const lensRow=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,lensPromptID)).get().pipe(Effect.orDie)
+    expect(lensRow).toMatchObject({session_id:lens,promoted_seq:null,wake_requested:false,prompt_context:null})
+    expect(yield* denied(BoardReviewSession.checkInbox(db,lens))).toBe(true)
+    expect(yield* denied(BoardReviewSession.withTurn(db,lens,lensPromptID,Effect.void))).toBe(true)
+    yield* BoardReviewSession.withTurn(db,lens,lensPromptID,Effect.gen(function*(){
+      expect((yield* BoardReviewSession.checkInbox(db,lens))?.turn.promptID).toBe(lensPromptID)
+      expect(yield* denied(BoardReviewSession.checkTaskTransport(db,lens))).toBe(true)
+    }),physical)
+    yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardReviewSession.withTurn(db,lens,lensPromptID,Effect.void,physical))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
+    yield* Effect.promise(()=>fs.writeFile(approvedFile,old+'stage drift'));expect(yield* denied(BoardReviewSession.withTurn(db,lens,lensPromptID,Effect.void,physical))).toBe(true);yield* Effect.promise(()=>fs.writeFile(approvedFile,old))
+    expect(yield* sessions.context(lens)).toHaveLength(0);expect((yield* SessionInput.find(db,lensPromptID))?.promotedSeq).toBeUndefined()
+    // Real native Lucy runner with scripted provider and explicit controlled analyzer only.
+    yield* db.update(BoardProjectTable).set({review_tier:'quick'}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
+    const reviewLead=yield* store.get(lead);if(!reviewLead)return yield* Effect.die('Native Lucy lead missing')
+    let nativeCalls=0,analyzes=0,recordReturned=0
+    const emit=(id:string,name:string,input:Record<string,unknown>)=>Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id,name,input}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
+    yield* withTaskRunner({...runInput,child:reviewLead,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(()=>{
+     nativeCalls++;expect(req.model.id).toBe(reviewModel.id);expect(req.model.provider).toBe(reviewModel.providerID);expect(req.tools.every(t=>['code_locate','code_query','code_search','review_history','review_analyze','review_probe','maestro_record_review','skill','discover_tools'].includes(t.name))).toBe(true)
+     const results=req.messages.flatMap(m=>m.role==='tool'?m.content:[]).filter(p=>p.type==='tool-result'),done=results.find(t=>t.id==='task-lucy-record')
+     if(done){expect(done.result.type).not.toBe('error');expect(JSON.stringify(done.result)).toContain('APPROVE');recordReturned++;return taskAnswer('Native Task review receipt recorded.')}
+     const brief=req.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n')??''
+     if(brief.includes('Stage: entry.'))return taskAnswer(eligibleEntry())
+     if(!brief.includes('artifact JSON:')||brief.includes('entry stage returned no eligible record'))throw Error('Unexpected native Task review stage: '+brief.slice(0,240))
+     expect(brief).toContain('Specify CSV schema');expect(brief).toContain('Schema reviewed.');expect(brief).toContain('Task decomposition (host-bound)')
+     const artifact=JSON.parse(line(brief,'artifact JSON: ')!);expect(artifact).toEqual({baseSHA:frozen.receipt.baseSHA,headSHA:frozen.receipt.tree,changedPaths:frozen.receipt.changedPaths,sha256:frozen.receipt.sha256,worktree:toolDirectory})
+     const marker=brief.indexOf(HOST_FACTS);if(marker<0)throw Error('Native host checks absent');expect(JSON.parse(brief.slice(marker+HOST_FACTS.length).split('\n')[0]).blockers).toEqual([])
+     if(!req.tools.some(t=>t.name===MaestroReviewTools.names.review)){if(req.tools.some(t=>t.name==='discover_tools')&&!results.some(t=>t.id==='task-lucy-discover'))return emit('task-lucy-discover','discover_tools',{path:MaestroReviewTools.names.review});throw Error('Actual native finish record tool not advertised')}
+     const outcomes=brief.indexOf(HOST_OUTCOMES);if(outcomes<0)throw Error('Host outcomes absent')
+     return emit('task-lucy-record',MaestroReviewTools.names.review,{validationRecordID:newValidation.id,workCard:newValidation.workCard,stage:'code',verdict:'APPROVE',findings:[],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(outcomes+HOST_OUTCOMES.length).split('\n')[0]),artifact,checks:JSON.parse(line(brief,'checks JSON: ')!)})
+    })),(runner,execution,ports)=>Effect.scoped(Effect.gen(function*(){
+     if(!ports)return yield* Effect.die('Native Lucy fixture ports absent')
+     const runtime=MaestroReviewTools.runtime({services:{...full,atlas:{...full.atlas,skills:{...skills,list:()=>Effect.succeed(reviewSkills())}}},sessions:Option.some(sessions),execution:Option.some(execution),database,gate:ports.gate,permission:ports.permission,processes:ports.processes,analyze:step=>Effect.sync(()=>{analyzes++;expect(step.worktree).toBe(toolDirectory);expect(step.base).toBe(frozen.receipt.baseSHA);expect(step.head).toBe(frozen.receipt.tree);return {checks:step.packs.map(p=>({id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-native-task-review',status:'pass' as const,workspaceExecuted:false})),items:{},retained:{uri:'fixture:controlled-native-task-review',total:0,unread:{}}}})})
+     yield* ports.tools.register(TaskGovernance.frontierTools(runtime.toolset)).pipe(Effect.orDie)
+     const taskReviewSvc={...reviewOp,review:runtime,reviewHost:{sessions,execution}}
+     const taskReview=yield* BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest)
+     expect(taskReview.status).toBe('review-receipt-recorded-not-graded')
+     if(taskReview.status!=='review-receipt-recorded-not-graded')return yield* Effect.die('Expected actual scripted native Task receipt')
+     expect(taskReview.verdict).toBe('APPROVE');expect(taskReview.reviewerSessionID).toBe(lead);expect(taskReview.candidateEventID).toBe(frozen.eventID);expect(nativeCalls).toBeGreaterThanOrEqual(3);expect(analyzes).toBeGreaterThan(0);expect(recordReturned).toBe(1)
+     const taskReceipt=yield* MaestroReviewRecords.readTaskReview(db,taskReview.receiptID)
+     expect(taskReceipt).toMatchObject({stage:'code',verdict:'APPROVE',artifact:{worktree:toolDirectory,baseSHA:frozen.receipt.baseSHA,headSHA:frozen.receipt.tree,sha256:frozen.receipt.sha256,changedPaths:frozen.receipt.changedPaths},taskOrigin:{task:taskScope,reviewerSessionID:lead,dispatchEventID:frozen.eventID,bindEventID:review.eventID,reviewSettings:{tier:'quick',acceptedUnavailable:[]}}})
+     if(!taskReceipt)return yield* Effect.die('Exact native Task receipt absent')
+     const o=taskReceipt.taskOrigin,admitted=yield* SessionInput.find(db,SessionMessage.ID.make(o.promptID));expect(admitted?.promotedSeq).toBeDefined();expect(admitted?.delivery).toBe('queue')
+     const turns=yield* BoardReviewSession.recordedTurn(db,lead,o.promptID);expect(turns.reservation.task).toEqual(taskScope);expect(turns.turn.finish).toBe(true)
+     const msgs=(yield* store.entries(lead)).map(x=>x.message),final=TaskTool.completedReply(msgs,SessionMessage.ID.make(o.promptID));if(!final)return yield* Effect.die('Native final reply absent');expect(final.agent).toBe('lucy');expect(final.model).toEqual(reviewModel);expect(final.finish).toBe('stop');expect(final.id).not.toBe(o.assistantMessageID)
+     const rows=yield* db.select().from(EventV2.EventTable).where(eq(EventV2.EventTable.aggregate_id,lead)).orderBy(EventV2.EventTable.seq).all().pipe(Effect.orDie)
+     const eventsFor=(def:{type:string;durable?:{version:number}},assistant?:string,call?:string)=>rows.filter(e=>e.type===EventV2.versionedType(def.type,def.durable!.version)&&(assistant===undefined||(e.data as {assistantMessageID?:string}).assistantMessageID===assistant)&&(call===undefined||(e.data as {callID?:string}).callID===call))
+     const a=eventsFor(SessionEvent.PromptAdmitted).find(e=>e.seq===admitted!.admittedSeq),p=eventsFor(SessionEvent.Prompted).find(e=>e.seq===admitted!.promotedSeq);expect(a).toBeDefined();expect(p).toBeDefined()
+     const starts=eventsFor(SessionEvent.Step.Started,o.assistantMessageID),ends=eventsFor(SessionEvent.Step.Ended,o.assistantMessageID),called=eventsFor(SessionEvent.Tool.Called,o.assistantMessageID,o.toolCallID),success=eventsFor(SessionEvent.Tool.Success,o.assistantMessageID,o.toolCallID)
+     expect([starts.length,ends.length,called.length,success.length]).toEqual([1,1,1,1]);expect(eventsFor(SessionEvent.Step.Failed,o.assistantMessageID)).toHaveLength(0);expect(eventsFor(SessionEvent.Tool.Failed,o.assistantMessageID,o.toolCallID)).toHaveLength(0);expect(starts[0]!.seq).toBeGreaterThan(p!.seq);expect(called[0]!.seq).toBeGreaterThan(starts[0]!.seq);expect(success[0]!.seq).toBeGreaterThan(called[0]!.seq);expect(ends[0]!.seq).toBeGreaterThan(success[0]!.seq)
+     expect(Schema.decodeUnknownSync(SessionEvent.Step.Started.data)(starts[0]!.data)).toMatchObject({sessionID:lead,agent:'lucy',model:reviewModel,assistantMessageID:o.assistantMessageID});expect(Schema.decodeUnknownSync(SessionEvent.Tool.Called.data)(called[0]!.data)).toMatchObject({tool:MaestroReviewTools.names.review,callID:o.toolCallID,provider:{executed:false}})
+     const actual=Schema.decodeUnknownSync(SessionEvent.Tool.Success.data)(success[0]!.data);expect(actual.provider.executed).toBe(false);expect(actual.structured).toMatchObject({schema:'maestro-review-result-v1',reviewReceiptID:taskReceipt.id,childSessionID:lead,verdict:'APPROVE',findings:taskReceipt.findings})
+     const finalStarts=eventsFor(SessionEvent.Step.Started,final.id),finalEnds=eventsFor(SessionEvent.Step.Ended,final.id);expect([finalStarts.length,finalEnds.length]).toEqual([1,1]);expect(finalStarts[0]!.seq).toBeGreaterThan(ends[0]!.seq);expect(eventsFor(SessionEvent.Step.Failed,final.id)).toHaveLength(0);expect(Schema.decodeUnknownSync(SessionEvent.Step.Ended.data)(finalEnds[0]!.data).finish).toBe('stop')
+     const tool=yield* db.select().from(SessionExecutionToolTable).where(and(eq(SessionExecutionToolTable.assistant_message_id,SessionMessage.ID.make(o.assistantMessageID)),eq(SessionExecutionToolTable.call_id,o.toolCallID))).all().pipe(Effect.orDie);expect(tool).toHaveLength(1);expect(tool[0]).toMatchObject({name:MaestroReviewTools.names.review,executor:'orchestra',source:'runtime',outcome:'succeeded'})
+     const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(eq(SessionExecutionAttemptTable.session_id,lead)).all().pipe(Effect.orDie),nativeAttempts=attempts.filter(a=>a.dispatched_at!==null);expect(nativeAttempts).toHaveLength(eventsFor(SessionEvent.Step.Started).length);expect(nativeAttempts.every(a=>a.phase==='settled'&&a.reason===null&&!a.terminal&&a.finished_at!==null)).toBe(true);expect(nativeAttempts.find(a=>a.id===tool[0]!.attempt_id)).toBeDefined();expect(attempts.some(a=>a.phase==='held'||a.phase==='dispatching')).toBe(false)
+     const proof=yield* BoardNative.taskReviewNativeProof(db,taskReceipt.id)
+     expect(proof).toMatchObject({promptID:o.promptID,admittedSeq:admitted!.admittedSeq,promotedSeq:admitted!.promotedSeq,assistantMessageID:o.assistantMessageID,toolCallID:o.toolCallID,stepStartedEventID:starts[0]!.id,stepEndedEventID:ends[0]!.id,calledEventID:called[0]!.id,successEventID:success[0]!.id,executionAttemptID:tool[0]!.attempt_id,finalReplyID:final.id,finalStepStartedEventID:finalStarts[0]!.id,finalStepEndedEventID:finalEnds[0]!.id})
+     // Deliberate test-only evidence corruption: never accept projected approval without actual native settlement.
+     yield* db.update(EventV2.EventTable).set({data:{...success[0]!.data,structured:{...actual.structured,reviewReceiptID:'forged-receipt'}}}).where(eq(EventV2.EventTable.id,success[0]!.id)).run().pipe(Effect.orDie)
+     expect(yield* denied(BoardNative.taskReviewNativeProof(db,taskReceipt.id))).toBe(true)
+     yield* db.update(EventV2.EventTable).set({data:success[0]!.data}).where(eq(EventV2.EventTable.id,success[0]!.id)).run().pipe(Effect.orDie)
+     yield* db.update(SessionExecutionToolTable).set({source:'operator'}).where(and(eq(SessionExecutionToolTable.attempt_id,tool[0]!.attempt_id),eq(SessionExecutionToolTable.call_id,o.toolCallID))).run().pipe(Effect.orDie)
+     expect(yield* denied(BoardNative.taskReviewNativeProof(db,taskReceipt.id))).toBe(true)
+     yield* db.update(SessionExecutionToolTable).set({source:'runtime'}).where(and(eq(SessionExecutionToolTable.attempt_id,tool[0]!.attempt_id),eq(SessionExecutionToolTable.call_id,o.toolCallID))).run().pipe(Effect.orDie)
+     expect(yield* BoardNative.taskReviewNativeProof(db,taskReceipt.id)).toEqual(proof)
+     expect(yield* WorkflowReviewV2.receipt(db,authority,newValidation.id,frozen.receipt.tree)).toBeUndefined()
+     expect((yield* MaestroReviewRecords.findReview({db},authority,newValidation.id))?.id).toBe(approved.receiptID)
+     const beforeReplay=nativeCalls,beforeAnalyzerReplay=analyzes
+     const original=yield* GovernanceRecordsV2.row(db,taskReceipt.id);if(!original)return yield* Effect.die('Private receipt event absent')
+     yield* db.update(EventV2.EventTable).set({data:{...original.data,artifact:{...taskReceipt.artifact,sha256:'0'.repeat(64)}}}).where(eq(EventV2.EventTable.id,original.id)).run().pipe(Effect.orDie)
+     expect(yield* denied(BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest))).toBe(true);expect(nativeCalls).toBe(beforeReplay);expect(analyzes).toBe(beforeAnalyzerReplay)
+     yield* db.update(EventV2.EventTable).set({data:original.data}).where(eq(EventV2.EventTable.id,original.id)).run().pipe(Effect.orDie)
+
+     expect(yield* BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest)).toEqual(taskReview);expect(nativeCalls).toBe(beforeReplay);expect(analyzes).toBe(beforeAnalyzerReplay)
+     yield* db.update(BoardProjectTable).set({review_tier:'quick',review_accepted_unavailable:['unexpected-new-policy']}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
+     expect(yield* denied(BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest))).toBe(true);expect(nativeCalls).toBe(beforeReplay)
+     yield* db.update(BoardProjectTable).set({review_accepted_unavailable:null}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
+     expect(yield* BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest)).toEqual(taskReview)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-bound')
+     expect((yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).ledgerSeq).toBe(-1)
+     const recordRequest={...toolRequest,reviewReceiptID:taskReceipt.id}
+     const beforeVerdict=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+     const originalPrefix=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,beforeVerdict)
+     expect(originalPrefix).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'review-bound'},{executionReadiness:'waiting-for-closure'}]})
+     const forgedBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>{
+      if(req.action.kind!=='task-review-recorded')return board.nativeCommandWithHost(req,actor,ports)
+      const forged={...req.action,receipt:{...req.action.receipt,successEventID:'forged-native-success'}}
+      return board.nativeCommandWithHost({...req,action:forged},actor,{...ports,verifyTask:()=>Effect.succeed(forged)})
+     }}
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskReview({...reviewOp,board:forgedBoard},recordRequest))).toBe(true)
+     expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through).toBe(beforeVerdict)
+     const lostBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-review-recorded'?Effect.die('controlled lost Board review seal'):board.nativeCommandWithHost(req,actor,ports)}
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskReview({...reviewOp,board:lostBoard},recordRequest))).toBe(true)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-bound')
+     const recordedReview=yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)
+     expect(recordedReview).toMatchObject({status:'review-recorded-ungraded',receiptID:taskReceipt.id,verdict:'APPROVE'})
+     expect(yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)).toEqual(recordedReview)
+     const recordedJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+     expect(recordedJournal.entries.filter(e=>e.kind==='task-review-recorded')).toMatchObject([{id:recordedReview.eventID,receiptRef:taskReceipt.id,taskID:base.taskID,from:'backend',to:'backend'}])
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
+     const recordedPlan=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,recordedJournal.through!)
+     expect(recordedPlan).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'review-recorded',taskReviewResult:{eventID:recordedReview.eventID,reviewReceiptID:taskReceipt.id,verdict:'APPROVE',receipt:proof}},{executionReadiness:'waiting-for-closure'}]})
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,beforeVerdict)).toEqual(originalPrefix)
+     expect(yield* denied(BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.freezeTaskCandidate(op,toolRequest))).toBe(true)
+     yield* db.update(BoardProjectTable).set({review_accepted_unavailable:['future-review-policy']}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest))).toBe(true)
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,recordedJournal.through!)).toEqual(recordedPlan)
+     yield* db.update(BoardProjectTable).set({review_accepted_unavailable:null}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
+     expect(yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)).toEqual(recordedReview)
+     expect(nativeCalls).toBe(beforeReplay);expect(analyzes).toBe(beforeAnalyzerReplay)
+     expect((yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).ledgerSeq).toBe(-1)
+     if(process.env.ORCHESTRA_LOCAL_TESTS==='1'&&process.env.BOARD_NATIVE_TASK_REVIEW_FIXTURE_DB){
+      const snapshotPath=process.env.BOARD_NATIVE_TASK_REVIEW_FIXTURE_DB
+      if(!path.isAbsolute(snapshotPath))return yield* Effect.die('Task review fixture path must be absolute')
+      yield* db.run(sql`VACUUM INTO ${snapshotPath}`).pipe(Effect.orDie)
+     }
+
+     // Native signed boundary is real; unavailable mandatory sandbox must refuse before grade.
+     let packageTransports=0,deterministicCommands=0,transitions=0
+     const taskTransition=(input:RelayWorkflowTransition.Input)=>Effect.gen(function*(){
+      const profile=yield* ToolSafety.RuntimeProfile,native=yield* ToolSafety.NativeContext,gradeCapability=yield* BoardTaskWorkflowMandate.GradeCapability
+      expect(gradeCapability).toBeDefined()
+      expect(profile).toMatchObject({requireSandbox:true,writeRoots:[],sandbox:{enabled:true,readRoots:[toolDirectory],readyPinned:true,unconfinedFallback:false}})
+      expect(native?.directory).toBe(toolDirectory)
+      transitions++
+      return yield* Effect.promise(()=>run(env,Effect.result(Effect.gen(function*(){
+       const context=yield* Effect.context<Requirements>()
+       const evaluator:RelayWorkflowTransition.Evaluator={evaluate:(plain,boundary)=>RelayWorkflowEvaluator.native.evaluate({...plain,binding:input.binding,settlement:input.settlement},boundary).pipe(Effect.provide(context),Effect.provideService(BoardTaskWorkflowMandate.GradeCapability,gradeCapability),Effect.provideService(GateShell.Service,{run:()=>Effect.sync(()=>{deterministicCommands++}).pipe(Effect.andThen(Effect.die('Native Task preflight should stop before deterministic commands')))})),reconcile:(pending,checkpoint)=>RelayWorkflowEvaluator.native.reconcile(pending,checkpoint).pipe(Effect.provide(context))}
+       return yield* RelayWorkflowTransition.transition(input).pipe(Effect.provideService(RelayWorkflowTransition.NativeEvaluator,evaluator),Effect.provideService(ToolSafety.RuntimeProfile,profile),Effect.provideService(ToolSafety.NativeContext,native),Effect.provideService(BoardTaskWorkflowMandate.GradeCapability,gradeCapability))
+      })),{key:'board-task-arm-fixture'})).pipe(Effect.flatMap(r=>r._tag==='Success'?Effect.succeed(r.success):Effect.fail(r.failure)),Effect.mapError(e=>e instanceof RelayWorkflowBinding.Held?e:new RelayWorkflowBinding.Held({reason:'WORKFLOW_ARM_STATE_ACQUISITION'})))
+     })
+     const gradeRelay={...relay,transition:taskTransition,settledReceipt:(x:Parameters<typeof RelayWorkflowEvaluator.settledReceipt>[0])=>arm(RelayWorkflowEvaluator.settledReceipt(x))}
+     const observedProcesses={...processes,run:(command:Parameters<AppProcess.Interface['run']>[0],options?:Parameters<AppProcess.Interface['run']>[1])=>Effect.sync(()=>{packageTransports++}).pipe(Effect.andThen(processes.run(command,options)))}
+     const gradeServices={...reviewOp,execution:op.execution,relay:gradeRelay,publication:port,permission:{evaluate:()=>Effect.succeed('allow' as const)},processes:observedProcesses}
+     const beforeGrade=yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)
+     const result=yield* Effect.exit(BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest))
+     expect(Exit.isFailure(result)).toBe(true)
+     console.log('Actual Task grade preflight result:',Exit.isFailure(result)?String(result.cause):result.value)
+     expect(transitions).toBe(1);expect(packageTransports).toBe(0);expect(deterministicCommands).toBe(0)
+     expect(yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).toEqual(beforeGrade)
+     expect(beforeGrade.ledgerSeq).toBe(-1);expect(beforeGrade.attempt).toBe(0);expect(beforeGrade.pending).toBeUndefined()
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
+     if(!Exit.isFailure(result))return yield* Effect.die('Actual native sandbox unexpectedly ran')
+     expect(String(result.cause)).toContain('sandbox')
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade(gradeServices,recordRequest))).toBe(true)
+     expect([transitions,packageTransports,deterministicCommands]).toEqual([1,0,0])
+
+     // Synthetic controlled CHECK RESULTS in a disposable fixture only; no real test/shell is executed outside the sandbox.
+     const recordedRun=(yield* board.nativeState('PLN',cap.issue!.number))!.taskRuns![base.taskID]!
+     const settlement=recordedRun.reviewResult!.settlement
+     const exactMaterialized=yield* RelayWorkflowBinding.revalidate(port,toolChild.bound.binding.definition)
+     expect(exactMaterialized.sprint.work_packages).toHaveLength(1)
+     expect(exactMaterialized.sprint.work_packages[0]!.checklist?.filter(x=>!x.host_check).map(x=>x.cmd)).toEqual(['true'])
+     let controlledPrepared=0,controlledCommands=0,controlledPackage=0,controlledCold=0
+     const fixtureInput:RelayWorkflowTransition.Input={token:toolChild.bound.token,binding:toolChild.bound.binding,settlement,agentID:toolChild.bound.executionSessionID,
+      revalidate:()=>Effect.gen(function*(){yield* BoardTaskWorkflowMandate.current(db,toolChild.bound);expect(yield* BoardNativeTaskMandate.verifyFrozenTaskCandidate(reviewOp,toolRequest)).toEqual(frozen);expect(yield* BoardNative.taskReviewNativeProof(db,taskReceipt.id)).toEqual(proof);expect((yield* RelayWorkflowBinding.revalidate(port,toolChild.bound.binding.definition)).definition).toEqual(exactMaterialized.definition)}).pipe(Effect.mapError(e=>e instanceof RelayWorkflowBinding.Held?e:new RelayWorkflowBinding.Held({reason:'CONTROLLED_FIXTURE_REVALIDATION'}))),
+      prepare:()=>Effect.sync(()=>{controlledPrepared++}),
+      hostChecks:new Map([
+       ['package-verification',WorkflowSettlementV2.adapt(Effect.sync(()=>{controlledPackage++;return {status:'pass' as const,exitCode:0}}),{projectID:coreProjectID,sessionID:authority},'controlled-test-fixture-package-verification')],
+       ['cold-review',WorkflowSettlementV2.adapt(BoardNative.taskReviewNativeProof(db,taskReceipt.id).pipe(Effect.tap(p=>Effect.sync(()=>{expect(p).toEqual(proof);controlledCold++})),Effect.as({status:'pass' as const,exitCode:0})),{projectID:coreProjectID,sessionID:authority},taskReceipt.id)]
+      ])}
+     const rawGrade=yield* Effect.promise(()=>run(env,Effect.result(RelayWorkflowTransition.transition(fixtureInput)),{key:'board-task-arm-fixture'}))
+     expect(rawGrade._tag).toBe('Failure')
+     const copiedGrade=yield* Effect.promise(()=>run(env,Effect.result(RelayWorkflowTransition.transition(fixtureInput).pipe(Effect.provideService(BoardTaskWorkflowMandate.GradeCapability,{}))),{key:'board-task-arm-fixture'}))
+     expect(copiedGrade._tag).toBe('Failure')
+     expect([controlledPrepared,controlledCommands,controlledPackage,controlledCold]).toEqual([0,0,0,0])
+     const controlledGrade=yield* Effect.promise(()=>run(env,Effect.result(BoardTaskWorkflowMandate.withGrade(db,toolChild.bound,settlement,fixtureInput.revalidate(),Effect.gen(function*(){
+      const context=yield* Effect.context<Requirements>()
+      const evaluator:RelayWorkflowTransition.Evaluator={evaluate:(plain,boundary)=>RelayWorkflowEvaluator.native.evaluate({...plain,binding:fixtureInput.binding,settlement:fixtureInput.settlement},boundary).pipe(Effect.provideService(GateShell.Service,{run:x=>Effect.sync(()=>{expect(x.program).toBe('true');expect(x.cwd).toBe(toolDirectory);expect(x.env).toEqual(toolChild.bound.binding.definition.parameters);controlledCommands++;return {exitCode:0,output:'controlled fixture only'}})}),Effect.provide(context)),reconcile:(pending,checkpoint)=>RelayWorkflowEvaluator.native.reconcile(pending,checkpoint).pipe(Effect.provide(context))}
+      return yield* RelayWorkflowTransition.transition(fixtureInput).pipe(Effect.provideService(RelayWorkflowTransition.NativeEvaluator,evaluator))
+     }))),{key:'board-task-arm-fixture'})).pipe(Effect.flatMap(r=>r._tag==='Success'?Effect.succeed(r.success):Effect.fail(r.failure)))
+     expect(controlledGrade).toMatchObject({outcome:'complete',failing:[],capture:{complete:true}})
+     expect([controlledPrepared,controlledCommands,controlledPackage,controlledCold]).toEqual([1,1,1,1])
+     const grade=yield* BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest)
+     expect(grade).toMatchObject({status:'signed-terminal-grade-not-accepted',evaluation:controlledGrade,reviewEventID:recordedReview.eventID,reviewReceiptID:taskReceipt.id})
+     const gradeView=yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)
+     expect(gradeView.state).toBe('complete');expect(gradeView.ledgerSeq).toBe(controlledGrade.ledgerSeq)
+     const signed=yield* gradeRelay.settledReceipt({token:toolChild.bound.token,binding:toolChild.bound.binding,settlement,worktree:toolDirectory,anchor:grade.anchor})
+     expect(signed.checklist).toHaveLength(3);expect(signed.checklist.every(x=>x.verdict==='pass'&&x.graded_by==='deterministic')).toBe(true)
+     expect(yield* BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest)).toEqual(grade)
+     yield* Effect.promise(()=>fs.writeFile(approvedFile,fileText+'tampered-after-grade'))
+     expect(yield* denied(BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest))).toBe(true)
+     yield* Effect.promise(()=>fs.writeFile(approvedFile,fileText))
+     const armDirectory=yield* arm(ArmState.dir(toolChild.bound.token)),ledgerPath=path.join(armDirectory,RelayArm.Files.ledger),originalLedger=yield* Effect.promise(()=>fs.readFile(ledgerPath))
+     yield* Effect.gen(function*(){
+      const mutated=originalLedger.toString('utf8').replace('"verdict":"pass"','"verdict":"fail"')
+      expect(mutated).not.toBe(originalLedger.toString('utf8'))
+      yield* Effect.promise(()=>fs.writeFile(ledgerPath,mutated))
+      expect(yield* denied(BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest))).toBe(true)
+     }).pipe(Effect.ensuring(Effect.promise(()=>fs.writeFile(ledgerPath,originalLedger))))
+     expect(yield* BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest)).toEqual(grade)
+     expect([transitions,packageTransports,deterministicCommands]).toEqual([1,0,0]);expect([controlledPrepared,controlledCommands,controlledPackage,controlledCold]).toEqual([1,1,1,1]);expect(nativeCalls).toBe(beforeReplay);expect(analyzes).toBe(beforeAnalyzerReplay)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
+     expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through).toBe(recordedJournal.through)
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,recordedJournal.through!)).toEqual(recordedPlan)
+     const lostGradeBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-grade-recorded'?Effect.die('controlled lost Task grade checkpoint'):board.nativeCommandWithHost(req,actor,ports)}
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade({...gradeServices,board:lostGradeBoard},recordRequest))).toBe(true)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
+     const copiedWitnessBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-grade-recorded'?board.nativeCommandWithHost(req,actor,{...ports,taskGradeWitness:{...ports.taskGradeWitness}}):board.nativeCommandWithHost(req,actor,ports)}
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade({...gradeServices,board:copiedWitnessBoard},recordRequest))).toBe(true)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
+     const gradeRecorded=yield* BoardNativeTaskMandate.recordTaskGrade(gradeServices,recordRequest)
+     expect(gradeRecorded).toMatchObject({status:'grade-recorded-not-accepted',proof:{anchor:grade.anchor,evaluation:controlledGrade}})
+     expect(gradeRecorded.proof.checklist).toHaveLength(3)
+     expect(yield* BoardNativeTaskMandate.recordTaskGrade(gradeServices,recordRequest)).toEqual(gradeRecorded)
+     expect(yield* BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest)).toEqual(grade)
+     expect(yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)).toEqual(recordedReview)
+     const gradeJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+     expect(gradeJournal.entries.filter(e=>e.kind==='task-grade-recorded')).toMatchObject([{id:gradeRecorded.eventID,receiptRef:grade.anchor,taskID:base.taskID,from:'backend',to:'backend'}])
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('grade-recorded')
+     const gradePlan=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,gradeJournal.through!)
+     expect(gradePlan).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'grade-recorded',taskGradeResult:{eventID:gradeRecorded.eventID,reviewEventID:recordedReview.eventID,reviewReceiptID:taskReceipt.id,proof:gradeRecorded.proof}},{executionReadiness:'waiting-for-closure'}]})
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,recordedJournal.through!)).toEqual(recordedPlan)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.column).toBe('backend')
+     expect([transitions,packageTransports,deterministicCommands]).toEqual([1,0,0]);expect([controlledPrepared,controlledCommands,controlledPackage,controlledCold]).toEqual([1,1,1,1])
+     expect(yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).toEqual(gradeView)
+     if(process.env.ORCHESTRA_LOCAL_TESTS==='1'&&process.env.BOARD_NATIVE_TASK_GRADE_FIXTURE_DB){
+      const snapshotPath=process.env.BOARD_NATIVE_TASK_GRADE_FIXTURE_DB
+      if(!path.isAbsolute(snapshotPath))return yield* Effect.die('Task grade fixture path must be absolute')
+      yield* db.run(sql`VACUUM INTO ${snapshotPath}`).pipe(Effect.orDie)
+     }
+     // The official local Task closure is separate from its signed grade. Explicit fixture policy only.
+     const acceptRequest={...recordRequest,gradeEventID:gradeRecorded.eventID}
+     const gradeEvent=(yield* BoardNative.readJournalEntries(db,snap.project.id)).find(x=>x.id===gradeRecorded.eventID)!
+     const expectedObject=BoardNative.taskAcceptedCommit({tree:frozen.receipt.tree,baseSHA:frozen.receipt.baseSHA,gradeEventID:gradeRecorded.eventID,occurredAt:gradeEvent.event.occurredAt!})
+     const acceptedRef=BoardNative.taskAcceptedRef({boardProjectID:snap.project.id,issueID:cap.issue!.id,taskID:base.taskID,mandateID:toolMandate.id,gradeEventID:gradeRecorded.eventID})
+     const hash=yield* targetGit(['rev-parse','HEAD']);expect(hash.text().trim()).toBe(frozen.receipt.baseSHA)
+     const computed=yield* cli.run(['hash-object','-t','commit','--stdin'],{cwd:toolDirectory,stdin:Stream.make(expectedObject.bytes)});expect(computed.exitCode).toBe(0);expect(computed.text().trim()).toBe(expectedObject.commitSHA)
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask(gradeServices,acceptRequest))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask({...gradeServices,localArtifactPolicy:()=>Effect.succeed({closureAuthority:'owner' as const})},acceptRequest))).toBe(true)
+     expect((yield* targetGit(['show-ref','--verify','--quiet',acceptedRef])).exitCode).toBe(1)
+     const policy= (scope:{boardProjectID:string;issueID:string;candidateRef:string})=>Effect.sync(()=>{expect(scope).toEqual({boardProjectID:snap.project.id,issueID:cap.issue!.id,candidateRef:frozen.receipt.artifactRef});return {closureAuthority:'maestro' as const}})
+     const acceptSvc={...gradeServices,localArtifactPolicy:policy}
+     const beforeAcceptance=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,gradeJournal.through!)
+     expect(beforeAcceptance).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'grade-recorded'},{executionReadiness:'waiting-for-closure'}]})
+     const lostAcceptedBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-accepted'?Effect.die('controlled lost official Task acceptance seal'):board.nativeCommandWithHost(req,actor,ports)}
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask({...acceptSvc,board:lostAcceptedBoard},acceptRequest))).toBe(true)
+     expect((yield* targetGit(['rev-parse','--verify',acceptedRef])).text().trim()).toBe(expectedObject.commitSHA)
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,gradeJournal.through!)).toEqual(beforeAcceptance)
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('grade-recorded')
+     const forgedAcceptedBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>{
+      if(req.action.kind!=='task-accepted')return board.nativeCommandWithHost(req,actor,ports)
+      const forged={...req.action,proof:{...req.action.proof,commitSHA:'0'.repeat(req.action.proof.commitSHA.length)}}
+      return board.nativeCommandWithHost({...req,action:forged},actor,{...ports,verifyTask:()=>Effect.succeed(forged)})
+     }}
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask({...acceptSvc,board:forgedAcceptedBoard},acceptRequest))).toBe(true)
+     const copiedAcceptBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-accepted'?board.nativeCommandWithHost(req,actor,{...ports,taskGradeWitness:{...ports.taskGradeWitness}}):board.nativeCommandWithHost(req,actor,ports)}
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask({...acceptSvc,board:copiedAcceptBoard},acceptRequest))).toBe(true)
+     const copiedArtifactBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-accepted'?board.nativeCommandWithHost(req,actor,{...ports,taskAcceptanceWitness:{...ports.taskAcceptanceWitness}}):board.nativeCommandWithHost(req,actor,ports)}
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask({...acceptSvc,board:copiedArtifactBoard},acceptRequest))).toBe(true)
+
+     expect((yield* targetGit(['update-ref','--no-deref',acceptedRef,frozen.receipt.baseSHA,expectedObject.commitSHA])).exitCode).toBe(0)
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest))).toBe(true)
+     expect((yield* targetGit(['rev-parse','--verify',acceptedRef])).text().trim()).toBe(frozen.receipt.baseSHA)
+     expect((yield* targetGit(['update-ref','--no-deref',acceptedRef,expectedObject.commitSHA,frozen.receipt.baseSHA])).exitCode).toBe(0)
+
+     const accepted=yield* BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest)
+     expect(accepted).toMatchObject({status:'accepted',taskID:base.taskID,commitSHA:expectedObject.commitSHA,acceptedRef})
+     expect((yield* targetGit(['cat-file','commit',accepted.commitSHA])).stdout).toEqual(expectedObject.bytes)
+     expect((yield* targetGit(['rev-parse','--verify',acceptedRef])).text().trim()).toBe(accepted.commitSHA)
+     expect((yield* targetGit(['rev-parse','HEAD'])).text().trim()).toBe(frozen.receipt.baseSHA)
+     expect(yield* Effect.promise(()=>fs.readFile(indexPath))).toEqual(beforeIndex)
+     const closedJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+     expect(closedJournal.entries.filter(e=>e.kind==='task-accepted')).toMatchObject([{id:accepted.eventID,receiptRef:accepted.commitSHA,taskID:base.taskID,from:'backend',to:'backend'}])
+     expect((yield* board.nativeState('PLN',cap.issue!.number))?.column).toBe('backend')
+     const closedPlan=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closedJournal.through!)
+     expect(closedPlan).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'accepted',taskAcceptance:{eventID:accepted.eventID,proof:{commitSHA:accepted.commitSHA,acceptedRef,gradeEventID:gradeRecorded.eventID}}},{executionReadiness:'dependencies-satisfied'}]})
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,gradeJournal.through!)).toEqual(beforeAcceptance)
+     expect(yield* BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest)).toEqual(accepted)
+     yield* Effect.promise(()=>fs.writeFile(approvedFile,fileText+'fixture changed after official acceptance'))
+     expect(yield* BoardNativeTaskMandate.acceptTask({...gradeServices,localArtifactPolicy:undefined},acceptRequest)).toEqual(accepted)
+     yield* Effect.promise(()=>fs.writeFile(approvedFile,fileText))
+     expect((yield* targetGit(['update-ref','--no-deref','-d',acceptedRef,accepted.commitSHA])).exitCode).toBe(0)
+     expect(yield* denied(BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest))).toBe(true)
+     expect((yield* targetGit(['show-ref','--verify','--quiet',acceptedRef])).exitCode).toBe(1)
+     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closedJournal.through!)).toEqual(closedPlan)
+     expect((yield* targetGit(['update-ref','--no-deref',acceptedRef,accepted.commitSHA,'0'.repeat(accepted.commitSHA.length)])).exitCode).toBe(0)
+     expect(yield* BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest)).toEqual(accepted)
+     expect(yield* denied(BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:toolMandate.id,reason:'must not revoke accepted Task'}))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest))).toBe(true)
+     expect([transitions,packageTransports,deterministicCommands]).toEqual([1,0,0]);expect([controlledPrepared,controlledCommands,controlledPackage,controlledCold]).toEqual([1,1,1,1])
+     expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through).toBe(closedJournal.through)
+     if(process.env.ORCHESTRA_LOCAL_TESTS==='1'&&process.env.BOARD_NATIVE_TASK_ACCEPTANCE_FIXTURE_DB){
+      const snapshotPath=process.env.BOARD_NATIVE_TASK_ACCEPTANCE_FIXTURE_DB
+      if(!path.isAbsolute(snapshotPath))return yield* Effect.die('Task acceptance fixture path must be absolute')
+      yield* db.run(sql`VACUUM INTO ${snapshotPath}`).pipe(Effect.orDie)
+     }
+
+    })),'task-review')
+
+
+
+
+   }))
+  }
  }
 
 }
@@ -2635,4 +3161,4 @@ test("tasks-v2 exact Task contracts survive actual controlled FIX_FIRST and fres
 
 test("campaign delegated Task native grant to pristine Relay arm without direct owner approval",()=>formalPlan(true,true),30000)
 
-test("tasks-v3 exact reviewed selected workflow and physical Task scope with delegated stage",()=>formalPlan(true,true,true),45000)
+test("tasks-v3 exact reviewed selected workflow and physical Task scope with delegated stage",()=>formalPlan(true,true,true),240000)

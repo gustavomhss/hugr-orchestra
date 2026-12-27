@@ -2,11 +2,15 @@ export * as BoardTaskWorkflowMandate from "./task-workflow-mandate"
 import {createHash} from "node:crypto"
 import {isDeepStrictEqual as same} from "node:util"
 import {and,eq} from "drizzle-orm"
-import {Effect,Option,Schema} from "effect"
+import {Context,Effect,Option,Schema} from "effect"
 import {Board} from "@orchestra/schema/board"
+import {RelayArm} from "@orchestra/schema/relay-arm"
+import {SessionEvent} from "@orchestra/schema/session-event"
+import type {RelayWorkflowCurrentStep} from "../relay-workflow-currentstep"
 import {MaestroEvent} from "@orchestra/schema/maestro-event"
 import {Prompt} from "../session/prompt"
 import {SessionInput} from "../session/input"
+import {SessionMessage} from "../session/message"
 import type {Relay} from "../relay"
 import {SessionSchema} from "../session/schema"
 import {SessionInputTable,SessionMessageTable,SessionTable} from "../session/sql"
@@ -32,9 +36,9 @@ export const current=Effect.fn("BoardTaskWorkflowMandate.current")(function*(db:
  const issue=yield* db.select().from(BoardIssueTable).where(and(eq(BoardIssueTable.project_id,projectID),eq(BoardIssueTable.id,issueID))).get().pipe(Effect.orDie)
  if(!issue||issue.paused||issue.hold_before_merge||["intake","queue","shipped","cut"].includes(issue.stage))return yield* held("CARD_HELD")
  const history=yield* BoardNative.readProjectJournalEntries(db,projectID),projection=BoardNative.projectedProject(history),state=projection.cards.get(issueID),run=state?.taskRuns?.[o.taskID],def=state?.taskGraph?.tasks.find(t=>t.id===o.taskID),claim=projection.claims.get(issueID),campaign=claim?projection.campaigns.get(claim):undefined
- if(!state||state.column!=="backend"||state.authoritySessionID!==b.authoritySessionID||state.planRef!==b.planRevisionID||state.planReviewRef===undefined||state.decisionID||state.taskGraph?.validationRef!==o.validationRecordID||!def||def.dependsOn.length||def.definitionHash!==o.definitionHash||!run||(run.phase!=="bound"&&run.phase!=="queued")||run.planRef!==b.planRevisionID||run.mandateID!==o.mandateID||run.mandateRevision!==o.taskMandateRevision||run.definitionHash!==o.definitionHash||run.authorizationID!==o.authorizationID||run.reservationID!==o.reservationID||run.sessionID!==bound.executionSessionID||bound.executionSessionID!==b.executionSessionID||run.campaignID!==o.campaignID||(claim??null)!==o.campaignID||(campaign&&(campaign.authoritySessionID!==state.authoritySessionID||campaign.budgetUsd!==null)))return yield* held("MANDATE_STALE")
+ if(!state||state.column!=="backend"||state.authoritySessionID!==b.authoritySessionID||state.planRef!==b.planRevisionID||state.planReviewRef===undefined||state.decisionID||state.taskGraph?.validationRef!==o.validationRecordID||!def||def.dependsOn.length||def.definitionHash!==o.definitionHash||!run||(run.phase!=="bound"&&run.phase!=="queued"&&run.phase!=="turn-recorded"&&run.phase!=="turn-held"&&run.phase!=="candidate-recorded"&&run.phase!=="review-bound"&&run.phase!=="review-recorded"&&run.phase!=="grade-recorded")||run.planRef!==b.planRevisionID||run.mandateID!==o.mandateID||run.mandateRevision!==o.taskMandateRevision||run.definitionHash!==o.definitionHash||run.authorizationID!==o.authorizationID||run.reservationID!==o.reservationID||run.sessionID!==bound.executionSessionID||bound.executionSessionID!==b.executionSessionID||run.campaignID!==o.campaignID||(claim??null)!==o.campaignID||(campaign&&(campaign.authoritySessionID!==state.authoritySessionID||campaign.budgetUsd!==null)))return yield* held("MANDATE_STALE")
  const ids=identity({taskID:o.taskID,mandateID:o.mandateID,authorizationID:o.authorizationID,sessionID:bound.executionSessionID,bindEventID:o.bindEventID})
- if(ids.token!==bound.token||ids.promptID!==o.promptID||(run.phase==="queued"&&(run.promptID!==o.promptID||run.workflowEventID!=="evt_maestro_workflow_bound_"+hash(bound.executionSessionID))))return yield* held("IDENTITY_MISMATCH")
+ if(ids.token!==bound.token||ids.promptID!==o.promptID||((run.phase==="queued"||run.phase==="turn-recorded"||run.phase==="turn-held"||run.phase==="candidate-recorded"||run.phase==="review-bound"||run.phase==="review-recorded"||run.phase==="grade-recorded")&&(run.promptID!==o.promptID||run.workflowEventID!=="evt_maestro_workflow_bound_"+hash(bound.executionSessionID))))return yield* held("IDENTITY_MISMATCH")
  const bind=history.find(r=>r.id===o.bindEventID)
  if(!bind||bind.kind!=="card"||bind.event.issueID!==issueID||bind.event.action.kind!=="task-bind"||bind.event.action.taskID!==o.taskID||bind.event.action.mandateID!==o.mandateID||bind.event.action.sessionID!==bound.executionSessionID||!same(bind.event.action.model,run.model))return yield* held("BIND_MISMATCH")
  const historical=BoardNative.projectedProject(history.filter(r=>r.seq<=bind.seq)).cards.get(issueID)?.taskRuns?.[o.taskID]
@@ -105,7 +109,7 @@ export const authorizeStage=Effect.fn("BoardTaskWorkflowMandate.authorizeStage")
   const witness=yield* current(db,snapshot);yield* checkQueued(db,snapshot,exact(witness))
   const holder=yield* relay.holder(snapshot.token).pipe(Effect.mapError(()=>held("ARM_HOLDER_MISMATCH")))
   if(Option.getOrUndefined(holder)!==snapshot.executionSessionID)return yield* held("ARM_HOLDER_MISMATCH")
-  const view=yield* relay.currentStep(snapshot.token,snapshot.binding).pipe(Effect.mapError(()=>held("ARM_CURSOR_MISMATCH")))
+  const view=yield* relay.currentStep(snapshot.token,snapshot.binding,witness.child.directory).pipe(Effect.mapError(()=>held("ARM_CURSOR_MISMATCH")))
   if(view.state!=="active"||view.pending||view.attempt!==0||view.ledgerSeq!==-1)return yield* held("ARM_NOT_PRISTINE")
   return {witness,view}
  })
@@ -114,4 +118,88 @@ export const authorizeStage=Effect.fn("BoardTaskWorkflowMandate.authorizeStage")
  const options:StageOptions=Object.freeze({beforeCommit:guard,beforeReconcile:guard})
  staged.set(options,{bound:snapshot})
  return {messageID:snapshot.origin.promptID,prompt:exact(witness).prompt,options,view}
+})
+
+/** Scoped first-turn qualification; the durable queue is the sole admissible input. */
+export type RunMode='qualification'|'local-tools'
+type RunPermit={readonly mode:RunMode;readonly bound:Bound;readonly view:RelayWorkflowCurrentStep.View;readonly relay:Pick<Relay.Interface,'holder'|'currentStep'>;readonly physical:Effect.Effect<void,RelayWorkflowBinding.Held>;readonly transport:Effect.Effect<void,RelayWorkflowBinding.Held>}
+const runPermits=new WeakMap<Db,Map<string,RunPermit>>()
+const runWitness=Effect.fn('BoardTaskWorkflowMandate.runWitness')(function*(db:Db,bound:Bound,replyID?:string,mode:RunMode='qualification'){
+ const stored=yield* readTaskBound(db,bound.executionSessionID);if(!same(stored,bound))return yield* held('RUN_BINDING_CHANGED')
+ const w=yield* current(db,bound),id=bound.executionSessionID,run=w.run
+ if((run.phase!=='queued'&&!(replyID&&run.phase==='turn-recorded'))||!run.placement||!w.plan.taskWorkflowBindings||!run.promptID||run.admittedSeq===undefined||run.workflowEventID!==bindingsEventID(id)||w.child.revert!==null)return yield* held('RUN_PLACEMENT_OR_QUEUE_UNQUALIFIED')
+ const history=yield* BoardNative.readProjectJournalEntries(db,Board.ProjectID.make(bound.origin.boardProjectID)),queue=history.filter(r=>r.kind==='card'&&r.event.issueID===bound.origin.issueID&&r.event.commandID==='task-queued-'+run.mandateID&&r.event.action.kind==='task-queued'&&r.event.action.taskID===bound.origin.taskID&&r.event.action.promptID===run.promptID&&r.event.action.admittedSeq===run.admittedSeq&&r.event.action.workflowEventID===run.workflowEventID&&r.event.action.sessionID===id)
+ if(queue.length!==1)return yield* held('RUN_QUEUE_CHECKPOINT_MISSING')
+ const rows=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,id)).limit(2).all().pipe(Effect.orDie),q=rows[0],encoded=Schema.encodeSync(Prompt)(Prompt.make({text:run.prompt}))
+ if(rows.length!==1||!q||q.id!==run.promptID||q.admitted_seq!==run.admittedSeq||q.delivery!=='queue'||q.wake_requested||q.prompt_context!==null||!same(q.prompt,encoded))return yield* held('RUN_INBOX_CHANGED')
+ const durable=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,id),eq(EventV2.EventTable.seq,q.admitted_seq),eq(EventV2.EventTable.type,EventV2.versionedType(SessionEvent.PromptAdmitted.type,1)))).get().pipe(Effect.orDie)
+ if(!durable)return yield* held('RUN_ADMISSION_MISSING');const admitted=Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(durable.data)
+ if(admitted.sessionID!==id||admitted.messageID!==q.id||admitted.delivery!=='queue'||admitted.promptContext!==undefined||!same(Schema.encodeSync(Prompt)(admitted.prompt),encoded))return yield* held('RUN_ADMISSION_CHANGED')
+ const messages=yield* db.select().from(SessionMessageTable).where(eq(SessionMessageTable.session_id,id)).orderBy(SessionMessageTable.seq).limit(3).all().pipe(Effect.orDie)
+ if(q.promoted_seq===null){if(messages.length)return yield* held('RUN_TRANSCRIPT_NOT_PRISTINE')}
+ else{
+  if((mode==='qualification'&&messages.length!==(replyID?2:1))||!messages[0]||messages[0]!.type!=='user'||messages[0]!.id!==q.id||messages[0]!.seq!==q.promoted_seq||(replyID&&(messages[1]!.type!=='assistant'||messages[1]!.id!==replyID)))return yield* held('RUN_PROMOTION_CHANGED')
+  const u=Schema.decodeUnknownSync(SessionMessage.User)({...messages[0]!.data,id:messages[0]!.id,type:'user'})
+  if(!same(Schema.encodeSync(Prompt)(Prompt.fromUserMessage(u)),encoded)||u.promptContext!==undefined)return yield* held('RUN_USER_PROJECTION_CHANGED')
+  const event=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,id),eq(EventV2.EventTable.seq,q.promoted_seq),eq(EventV2.EventTable.type,EventV2.versionedType(SessionEvent.Prompted.type,1)))).get().pipe(Effect.orDie)
+  if(!event)return yield* held('RUN_PROMOTION_MISSING');const p=Schema.decodeUnknownSync(SessionEvent.Prompted.data)(event.data)
+  if(p.sessionID!==id||p.messageID!==q.id||p.delivery!=='queue'||p.promptContext!==undefined||!same(Schema.encodeSync(Prompt)(p.prompt),encoded))return yield* held('RUN_PROMOTION_CHANGED')
+  if(mode==='local-tools'&&!replyID)yield* BoardNative.taskLocalTranscript(db,{sessionID:id,promptID:q.id,admittedSeq:q.admitted_seq,prompt:run.prompt,model:run.model},false).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_LOCAL_CONTINUATION_PROOF',detail:e.message})))
+ }
+ return {...w,bound,queueEventID:queue[0]!.id,promptID:q.id,promoted:q.promoted_seq!==null}
+},Effect.catchDefect(()=>Effect.fail(held('RUN_EVIDENCE_ACQUISITION'))))
+export const verifyRecordedInput=Effect.fnUntraced(function*(db:Db,bound:Bound,replyID:string){const w=yield* runWitness(db,bound,replyID);if(!w.promoted)return yield* held('RUN_PROMOTION_MISSING');return w})
+const runView=Effect.fnUntraced(function*(relay:RunPermit['relay'],bound:Bound,directory:string){
+ const holder=yield* relay.holder(bound.token).pipe(Effect.mapError(()=>held('RUN_ARM_HOLDER')));if(Option.getOrUndefined(holder)!==bound.executionSessionID)return yield* held('RUN_ARM_HOLDER')
+ const view=yield* relay.currentStep(bound.token,bound.binding,directory).pipe(Effect.mapError(()=>held('RUN_ARM_CURSOR')))
+ if(view.state!=='active'||view.pending||view.human||view.attempt!==0||view.ledgerSeq!==-1)return yield* held('RUN_ARM_NOT_PRISTINE')
+ return view
+})
+export const withRun=<A,E,R>(db:Db,bound:Bound,relay:RunPermit['relay'],physical:RunPermit['physical'],work:Effect.Effect<A,E,R>,mode:RunMode='qualification',transport=physical)=>Effect.acquireUseRelease(Effect.gen(function*(){
+ const snapshot=Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(JSON.parse(JSON.stringify(bound))),w=yield* runWitness(db,snapshot,undefined,mode)
+ if(w.promoted)return yield* held('RUN_OUTCOME_UNKNOWN')
+ yield* physical;const view=yield* runView(relay,snapshot,w.child.directory)
+ let map=runPermits.get(db);if(!map){map=new Map();runPermits.set(db,map)}
+ if(map.has(snapshot.executionSessionID))return yield* held('RUN_BUSY')
+ const permit:RunPermit=Object.freeze({bound:snapshot,view,relay,physical,mode,transport});map.set(snapshot.executionSessionID,permit);return {map,permit}
+}),()=>work,({map,permit})=>Effect.sync(()=>{if(map.get(permit.bound.executionSessionID)===permit)map.delete(permit.bound.executionSessionID)}))
+export const checkRun=Effect.fn('BoardTaskWorkflowMandate.checkRun')(function*(db:Db,id:string){
+ const permit=runPermits.get(db)?.get(id);if(!permit)return yield* held('RUN_HOST_REQUIRED')
+ const w=yield* runWitness(db,permit.bound,undefined,permit.mode);yield* permit.physical
+ const view=yield* runView(permit.relay,permit.bound,w.child.directory);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
+ return {...w,mode:permit.mode,current:{token:permit.bound.token,binding:permit.bound.binding,view}}
+})
+export const checkPromoted=Effect.fnUntraced(function*(db:Db,id:string){const w=yield* checkRun(db,id);if(!w.promoted)return yield* held('RUN_PROMOTION_MISSING');return w})
+
+export const checkTransport=Effect.fnUntraced(function*(db:Db,id:string){const permit=runPermits.get(db)?.get(id);if(!permit)return yield* held('RUN_HOST_REQUIRED');yield* permit.transport;return yield* checkPromoted(db,id)})
+export const checkLocalTool=Effect.fnUntraced(function*(db:Db,id:string,name:string){
+ const permit=runPermits.get(db)?.get(id)
+ if(!permit||permit.mode!=='local-tools'||!(BoardNative.taskQualifiedLocalTools as readonly string[]).includes(name))return yield* held('RUN_LOCAL_TOOL_UNQUALIFIED')
+ const w=yield* current(db,permit.bound);if(w.run.phase!=='queued')return yield* held('RUN_SCOPE_CHANGED')
+ const q=yield* SessionInput.find(db,permit.bound.origin.promptID);if(!q||q.sessionID!==id||q.promotedSeq===undefined||q.admittedSeq!==w.run.admittedSeq||q.delivery!=='queue'||!same(Schema.encodeSync(Prompt)(q.prompt),Schema.encodeSync(Prompt)(Prompt.make({text:w.run.prompt}))))return yield* held('RUN_INPUT_CHANGED')
+ const users=yield* db.select().from(SessionMessageTable).where(and(eq(SessionMessageTable.session_id,id),eq(SessionMessageTable.type,'user'))).limit(2).all().pipe(Effect.orDie)
+ if(users.length!==1||users[0]!.id!==q.id||users[0]!.seq!==q.promotedSeq)return yield* held('RUN_USER_CHANGED')
+ yield* permit.physical;const view=yield* runView(permit.relay,permit.bound,w.child.directory);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
+ yield* current(db,permit.bound)
+})
+
+// Only a host holding this exact current Task proof can mutate its reserved native Relay arm.
+export const GradeCapability=Context.Reference<object|undefined>('@orchestra/BoardTaskGradeCapability',{defaultValue:()=>undefined})
+const gradeCapabilities=new WeakMap<object,{db:Db;bound:Bound;settlement:RelayArm.WorkflowSettlement;guard:Effect.Effect<void,RelayWorkflowBinding.Held>}>()
+const gradeAuthority=Effect.fnUntraced(function*(x:{db:Db;bound:Bound;settlement:RelayArm.WorkflowSettlement;guard:Effect.Effect<void,RelayWorkflowBinding.Held>}){
+ const w=yield* current(x.db,x.bound),r=w.run
+ if(r.phase!=='review-recorded'||!r.reviewResult||r.reviewResult.verdict!=='APPROVE'||!same(r.reviewResult.settlement,x.settlement))return yield* held('GRADE_SCOPE_CHANGED')
+ const proof=yield* BoardNative.taskReviewNativeProof(x.db,r.reviewResult.reviewReceiptID).pipe(Effect.mapError(()=>held('GRADE_REVIEW_PROOF_CHANGED')))
+ if(!same(proof,r.reviewResult.receipt))return yield* held('GRADE_REVIEW_PROOF_CHANGED')
+ yield* x.guard
+})
+export const withGrade=<A,E,R>(db:Db,bound:Bound,settlement:RelayArm.WorkflowSettlement,guard:Effect.Effect<void,RelayWorkflowBinding.Held>,operation:Effect.Effect<A,E,R>)=>Effect.gen(function*(){
+ const scope={db,bound:Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(JSON.parse(JSON.stringify(bound))),settlement:Schema.decodeUnknownSync(RelayArm.WorkflowSettlement)(JSON.parse(JSON.stringify(settlement))),guard},cap={};yield* gradeAuthority(scope);gradeCapabilities.set(cap,scope)
+ return yield* operation.pipe(Effect.provideService(GradeCapability,cap),Effect.ensuring(Effect.sync(()=>{gradeCapabilities.delete(cap)})))
+})
+export const requireGrade=Effect.fnUntraced(function*(input:{token:RelayArm.Token;binding:RelayArm.WorkflowBinding;settlement:RelayArm.WorkflowSettlement|RelayArm.WorkflowApproval;agentID?:string}){
+ if(!input.token.startsWith('board-task-'))return
+ const cap=yield* GradeCapability,scope=cap?gradeCapabilities.get(cap):undefined
+ if(!scope||scope.bound.token!==input.token||input.agentID!==scope.bound.executionSessionID||!same(scope.bound.binding,input.binding)||!same(scope.settlement,input.settlement))return yield* held('GRADE_CAPABILITY_REQUIRED')
+ yield* gradeAuthority(scope)
 })

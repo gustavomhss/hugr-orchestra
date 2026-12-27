@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { Schema } from "effect"
 import { FileSystem, Integration, MaestroEvent, Permission, Project, Reference, Session, Workspace } from "../src"
 import { EventManifest } from "../src/event-manifest"
 import { Board } from "../src/board"
@@ -148,13 +149,20 @@ describe("public event manifest", () => {
     // the host review-precision observation one, and the upstream second durable compaction version one.
     // Plus the Board-native private project journal and the v2 candidate-bound review hold.
     // Plus two private Board admission request/decision events.
-    expect(EventManifest.Durable.size).toBe(93)
+    expect(EventManifest.Durable.size).toBe(94)
     expect(EventManifest.Durable.get("maestro.authorization.granted.2")).toBe(MaestroEvent.Authorization.GrantedV2)
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Authorization.GrantedV2)
     expect(EventManifest.Durable.get("maestro.task.workflow_bound.3")).toBe(MaestroEvent.Task.WorkflowBoundV3)
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Task.WorkflowBoundV3)
     expect(EventManifest.Durable.get("maestro.dispatch.reserved.4")).toBe(MaestroEvent.Dispatch.ReservedV4)
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Dispatch.ReservedV4)
+    expect(EventManifest.Durable.get("maestro.review.task_received.1")).toBe(MaestroEvent.Review.TaskReceived)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.TaskReceived)
+    const settings=Schema.decodeUnknownSync(MaestroEvent.Review.TaskReviewSettings)
+    expect(settings({tier:null,acceptedUnavailable:[]})).toEqual({tier:null,acceptedUnavailable:[]})
+    expect(settings({tier:'quick',acceptedUnavailable:['pack-x']})).toEqual({tier:'quick',acceptedUnavailable:['pack-x']})
+    expect(()=>settings({tier:null})).toThrow()
+    expect(()=>settings({acceptedUnavailable:[]})).toThrow()
     expect(EventManifest.Durable.get("maestro.review.board_session_reserved.1")).toBe(MaestroEvent.Review.BoardSessionReserved)
     expect(EventManifest.Durable.get("maestro.review.board_turn_authorized.1")).toBe(MaestroEvent.Review.BoardTurnAuthorized)
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.BoardSessionReserved)

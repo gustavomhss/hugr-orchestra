@@ -1,7 +1,7 @@
 export * as BoardReviewSession from "./review-session"
 import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
-import { and, desc, eq, sql } from "drizzle-orm"
+import { and, desc, eq, sql,inArray } from "drizzle-orm"
 import { Effect, Schema } from "effect"
 import { Board } from "@orchestra/schema/board"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -10,8 +10,11 @@ import { EventV2 } from "../event"
 import { RelayWorkflowBinding } from "../relay-workflow-binding"
 import { Prompt } from "../session/prompt"
 import { SessionSchema } from "../session/schema"
+import type {SessionInput} from "../session/input"
+import {SessionEvent} from "@orchestra/schema/session-event"
 import { SessionMessage } from "../session/message"
 import { SessionInputTable, SessionMessageTable, SessionTable } from "../session/sql"
+import { BoardTaskWorkflowMandate } from "./task-workflow-mandate"
 import { BoardNative } from "./native"
 import { BoardIssueTable, BoardProjectTable, BoardQuestionTable, BoardDecisionTable } from "./sql"
 type Db = Database.Interface["db"]
@@ -98,6 +101,15 @@ const live = Effect.fn("BoardReviewSession.live")(function* (
     return yield* held()
   const d = Schema.decodeUnknownSync(Board.Event.NativeEvent.data)(dispatch.data),
     column = r.stage === "plan" ? "lucy-plan" : "lucy-code"
+  if(r.task){
+   const t=r.task,run=s?.taskRuns?.[t.taskID],action=d.action
+   if(!s||!run||s.column!=='backend'||s.authoritySessionID!==r.authoritySessionID||s.decisionID||s.planRef!==run.planRef||s.taskGraph?.validationRef!==r.validationRecordID||run.mandateID!==t.mandateID||run.definitionHash!==t.definitionHash||!run.sessionID||!run.candidate||!run.candidateRevision||r.stage!=='code'||r.dispatchEventID!==t.candidateEventID||d.projectID!==p.id||d.issueID!==i.id||d.from!=='backend'||d.to!=='backend'||action.kind!=='task-candidate-recorded'||action.taskID!==t.taskID||action.mandateID!==t.mandateID||action.sessionID!==run.sessionID||action.planRef!==run.planRef||action.expectedTaskRevision+1!==run.candidateRevision||!equal(action.receipt,run.candidate.receipt)||action.position!==run.candidate.position||r.candidateRef!==action.receipt.artifactRef||r.leadSessionID!==BoardNative.taskReviewSessionID(t.candidateEventID,r.model)||!BoardNative.isTaskReviewSession(r.sessionID))return yield* held('BOARD_TASK_REVIEW_SCOPE')
+   const bound=yield* BoardTaskWorkflowMandate.readTaskBound(db,run.sessionID),witness=yield* BoardTaskWorkflowMandate.current(db,bound)
+   if(witness.state.revision!==s.revision||witness.run.mandateID!==t.mandateID)return yield* held('BOARD_TASK_REVIEW_SCOPE')
+   if(requireBound||run.phase==='review-bound'){
+    if(run.phase!=='review-bound'||!run.review||run.review.candidateEventID!==t.candidateEventID||run.review.reviewerSessionID!==r.leadSessionID||!equal(run.review.model,r.model))return yield* held('BOARD_TASK_REVIEW_BINDING')
+   }else if(run.phase!=='candidate-recorded'||r.sessionID!==r.leadSessionID)return yield* held('BOARD_TASK_REVIEW_BINDING')
+  }else{
   if (
     !s ||
     s.authoritySessionID !== r.authoritySessionID ||
@@ -131,6 +143,7 @@ const live = Effect.fn("BoardReviewSession.live")(function* (
     (s.reviewCandidate === r.candidateRef && s.bindings.lucy !== r.leadSessionID)
   )
     return yield* held()
+  }
   const q = yield* db
     .select()
     .from(BoardQuestionTable)
@@ -266,9 +279,11 @@ const bornFromBoard = Effect.fn("BoardReviewSession.bornFromBoard")(function* (d
 const reservation = Effect.fn("BoardReviewSession.reservation")(function* (db: Db, id: string) {
   const r = yield* existing(db, id)
   if (r) return r
+  if(BoardNative.isTaskReviewSession(id))return yield* held("BOARD_REVIEW_RESERVATION_REQUIRED")
   const child = yield* session(db, id)
   if (child?.agent === "lucy" && (yield* bornFromBoard(db, id))) return yield* held("BOARD_REVIEW_RESERVATION_REQUIRED")
   if (child?.parent_id) {
+    if(BoardNative.isTaskReviewSession(child.parent_id))return yield* held("BOARD_REVIEW_RESERVATION_REQUIRED")
     const parent = yield* session(db, child.parent_id)
     if (
       parent?.agent === "lucy" &&
@@ -277,6 +292,11 @@ const reservation = Effect.fn("BoardReviewSession.reservation")(function* (db: D
       return yield* held("BOARD_REVIEW_RESERVATION_REQUIRED")
   }
   return undefined
+})
+export const checkTaskCreation=Effect.fnUntraced(function*(db:Db,id:string,input:{parentID?:string;agent?:string;model?:unknown}){
+ const r=yield* existing(db,id)
+ if(!BoardNative.isTaskReviewSession(id)||!r?.data.task||r.data.parentSessionID!==input.parentID||input.agent!=='lucy'||!equal(r.data.model,input.model))return yield* held('BOARD_TASK_REVIEW_CREATION_UNAUTHORIZED')
+ yield* live(db,r.data,id!==r.data.leadSessionID,false)
 })
 const turn = Effect.fn("BoardReviewSession.turn")(function* (db: Db, sessionID: string, id: string) {
   const r = yield* row(db, turnID(sessionID, id))
@@ -337,30 +357,50 @@ export const checkPrompt = Effect.fn("BoardReviewSession.checkPrompt")(
   },
   Effect.catchDefect(() => Effect.fail(held())),
 )
-const running = new WeakMap<Db, Map<string, string>>()
-export function withTurn<A, E, R>(db: Db, sessionID: string, id: string, work: Effect.Effect<A, E, R>) {
-  return Effect.acquireUseRelease(
-    Effect.gen(function* () {
-      const r = yield* reservation(db, sessionID)
-      if (!r) return yield* held()
-      yield* live(db, r.data)
-      const t = yield* turn(db, sessionID, id)
-      if (t.reservationID !== r.id) return yield* held()
-      let map = running.get(db)
-      if (!map) {
-        map = new Map()
-        running.set(db, map)
-      }
-      if (map.has(sessionID)) return yield* held("BOARD_REVIEW_BUSY")
-      map.set(sessionID, id)
-      return map
-    }),
-    () => work,
-    (map) =>
-      Effect.sync(() => {
-        if (map.get(sessionID) === id) map.delete(sessionID)
-      }),
-  )
+type TaskStageOptions=SessionInput.PromptCommitOptions
+const taskStages=new WeakMap<TaskStageOptions,{db:Db;id:string;promptID:string;reservationID:string}>()
+export const isTaskStageOptions=(options:TaskStageOptions|undefined)=>!!options&&taskStages.has(options)
+/** Opaque, exact, host-held stage capability; alternate callbacks cannot authorize the Task reviewer. */
+export const authorizeTaskStage=Effect.fn('BoardReviewSession.authorizeTaskStage')(function*(db:Db,id:string,inputPromptID:string,physical:Effect.Effect<void,RelayWorkflowBinding.Held>){
+ const r=yield* reservation(db,id);if(!r?.data.task)return yield* held('BOARD_TASK_REVIEW_SCOPE')
+ const t=yield* turn(db,id,inputPromptID);if(t.reservationID!==r.id)return yield* held('BOARD_TASK_REVIEW_TURN')
+ const check=Effect.gen(function*(){yield* physical;yield* live(db,r.data);const now=yield* turn(db,id,inputPromptID);if(!equal(now,t))return yield* held('BOARD_TASK_REVIEW_TURN')})
+ yield* check
+ const guard=check.pipe(Effect.orDie)
+ const options:TaskStageOptions=Object.freeze({beforeCommit:guard,beforeReconcile:guard})
+ taskStages.set(options,{db,id,promptID:inputPromptID,reservationID:r.id})
+ return options
+})
+export const checkTaskStage=Effect.fn('BoardReviewSession.checkTaskStage')(function*(db:Db,input:{sessionID:string;messageID:string;prompt:Prompt;delivery:string},options:TaskStageOptions|undefined){
+ const cap=options?taskStages.get(options):undefined
+ if(!cap||cap.db!==db||cap.id!==input.sessionID||cap.promptID!==input.messageID)return yield* held('BOARD_TASK_REVIEW_HOST_REQUIRED')
+ const reserved=yield* reservation(db,input.sessionID);if(!reserved?.data.task||reserved.id!==cap.reservationID)return yield* held('BOARD_TASK_REVIEW_SCOPE')
+ yield* checkPrompt(db,input)
+})
+type ReviewPermit={readonly promptID:string;readonly physical?:Effect.Effect<void,RelayWorkflowBinding.Held>}
+const running = new WeakMap<Db, Map<string, ReviewPermit>>()
+export function withTurn<A, E, R>(db: Db, sessionID: string, id: string, work: Effect.Effect<A, E, R>,physical?:Effect.Effect<void,RelayWorkflowBinding.Held>) {
+ return Effect.acquireUseRelease(
+  Effect.gen(function* () {
+   const r = yield* reservation(db, sessionID)
+   if (!r) return yield* held()
+   yield* live(db, r.data)
+   const t = yield* turn(db, sessionID, id)
+   if (t.reservationID !== r.id) return yield* held()
+   if(r.data.task){
+    if(!physical)return yield* held('BOARD_TASK_REVIEW_HOST_REQUIRED')
+    const q=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(id))).get().pipe(Effect.orDie)
+    if(!q||q.session_id!==sessionID||q.promoted_seq!==null||q.wake_requested||q.prompt_context!==null||q.delivery!=='queue'||!samePrompt(Schema.decodeUnknownSync(Prompt)(q.prompt),t.prompt))return yield* held('BOARD_TASK_REVIEW_STAGED_INPUT_REQUIRED')
+    yield* physical;yield* live(db,r.data)
+   }
+   let map = running.get(db)
+   if (!map) {map = new Map();running.set(db, map)}
+   if (map.has(sessionID)) return yield* held("BOARD_REVIEW_BUSY")
+   const permit:ReviewPermit=Object.freeze({promptID:id,physical})
+   map.set(sessionID,permit)
+   return {map,permit}
+  }),()=>work,({map,permit})=>Effect.sync(()=>{if(map.get(sessionID)===permit)map.delete(sessionID)})
+ )
 }
 export const checkInbox = Effect.fn("BoardReviewSession.checkInbox")(
   function* (db: Db, id: string) {
@@ -382,12 +422,33 @@ export const checkInbox = Effect.fn("BoardReviewSession.checkInbox")(
         t.reservationID !== r.id ||
         x.delivery !== "queue" ||
         !samePrompt(Schema.decodeUnknownSync(Prompt)(x.prompt), t.prompt) ||
-        (x.id !== active && x.promoted_seq === null)
+        (x.id !== active.promptID && x.promoted_seq === null) ||
+        (r.data.task&&(x.wake_requested||x.prompt_context!==null))
       )
         return yield* held("BOARD_REVIEW_INBOX_NOT_AUTHORIZED")
-      if (x.id === active) current = t
+      if (x.id === active.promptID) current = t
     }
     if (!current) return yield* held("BOARD_REVIEW_INPUT_MISSING")
+    if(r.data.task){
+     if(!active.physical)return yield* held('BOARD_TASK_REVIEW_HOST_REQUIRED')
+     const admittedType=EventV2.versionedType(SessionEvent.PromptAdmitted.type,SessionEvent.PromptAdmitted.durable!.version),promotedType=EventV2.versionedType(SessionEvent.Prompted.type,SessionEvent.Prompted.durable!.version)
+     const durable=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,id),inArray(EventV2.EventTable.type,[admittedType,promotedType]))).all().pipe(Effect.orDie)
+     if(durable.length!==rows.length+rows.filter(x=>x.promoted_seq!==null).length)return yield* held('BOARD_TASK_REVIEW_DURABLE_INPUT_CHANGED')
+     for(const q of rows){
+      const prior=durable.find(e=>e.type===admittedType&&e.seq===q.admitted_seq),promotion=q.promoted_seq===null?undefined:durable.find(e=>e.type===promotedType&&e.seq===q.promoted_seq)
+      if(!prior||(q.promoted_seq!==null&&!promotion))return yield* held('BOARD_TASK_REVIEW_DURABLE_INPUT_CHANGED')
+      const decoded=[Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(prior.data),...(promotion?[Schema.decodeUnknownSync(SessionEvent.Prompted.data)(promotion.data)]:[])]
+      if(decoded.some(e=>e.sessionID!==id||e.messageID!==q.id||e.delivery!=='queue'||e.promptContext!==undefined||!samePrompt(e.prompt,Schema.decodeUnknownSync(Prompt)(q.prompt))))return yield* held('BOARD_TASK_REVIEW_DURABLE_INPUT_CHANGED')
+     }
+     const users=yield* db.select().from(SessionMessageTable).where(and(eq(SessionMessageTable.session_id,SessionSchema.ID.make(id)),eq(SessionMessageTable.type,'user'))).orderBy(SessionMessageTable.seq).all().pipe(Effect.orDie)
+     const promoted=rows.filter(x=>x.promoted_seq!==null)
+     if(users.length!==promoted.length)return yield* held('BOARD_TASK_REVIEW_USER_CONTEXT_CHANGED')
+     for(const user of users){
+      const q=promoted.find(x=>x.id===user.id&&x.promoted_seq===user.seq)
+      const actual=Schema.decodeUnknownSync(SessionMessage.User)({...user.data,id:user.id,type:'user'})
+      if(!q||actual.promptContext!==undefined||!samePrompt(Prompt.fromUserMessage(actual),Schema.decodeUnknownSync(Prompt)(q.prompt)))return yield* held('BOARD_TASK_REVIEW_USER_CONTEXT_CHANGED')
+     }
+    }
     return { reservation: r.data, turn: current }
   },
   Effect.catchDefect(() => Effect.fail(held())),
@@ -462,4 +523,11 @@ export const checkPromoted = Effect.fn("BoardReviewSession.checkPromoted")(funct
     .pipe(Effect.orDie)
   if (latest?.id !== current.turn.promptID || input?.promoted_seq == null)
     return yield* held("BOARD_REVIEW_PROMOTED_TURN_MISMATCH")
+})
+
+export const checkTaskTransport=Effect.fnUntraced(function*(db:Db,id:string){
+ const permit=running.get(db)?.get(id),r=yield* reservation(db,id)
+ if(!permit?.physical||!r?.data.task)return yield* held('BOARD_TASK_REVIEW_HOST_REQUIRED')
+ yield* permit.physical
+ yield* checkPromoted(db,id)
 })

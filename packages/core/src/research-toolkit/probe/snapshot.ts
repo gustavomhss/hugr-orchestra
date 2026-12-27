@@ -51,10 +51,10 @@ export const create = Effect.fn("ProbeSnapshot.create")(function* (input: {
 
 /** Literal blobs of a commit or tree: archive attributes must not omit or rewrite reviewed bytes. */
 const commit = Effect.fnUntraced(function* (repo: string, root: string, revision: string, input: { maxBytes: number }) {
-  const hash = (yield* ResearchProcess.git(repo, ["rev-parse", "--verify", "--end-of-options", `${revision}^{tree}`]).pipe(
+  const hash = (yield* ResearchProcess.git(repo, ["rev-parse", "--verify", "--end-of-options", `${revision}^{tree}`],{literal:true}).pipe(
     Effect.mapError(() => denied(`snapshot-revision-unknown: ${revision}`)))).toString("utf8").trim()
   if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(hash)) return yield* denied("snapshot-tree-invalid")
-  const listed = yield* ResearchProcess.git(repo, ["ls-tree", "-r", "-l", "-z", hash]).pipe(Effect.mapError(fail))
+  const listed = yield* ResearchProcess.git(repo, ["ls-tree", "-r", "-l", "-z", hash],{literal:true}).pipe(Effect.mapError(fail))
   const records = listed.toString("utf8").split("\0")
   if (!Buffer.from(listed.toString("utf8")).equals(listed) || records.at(-1) !== "")
     return yield* denied("snapshot-tree-list-invalid")
@@ -86,7 +86,7 @@ const commit = Effect.fnUntraced(function* (repo: string, root: string, revision
   yield* Effect.forEach(entries.filter((entry) => !entry.gitlink), (entry) =>
     Effect.promise(() => mkdir(path.dirname(entry.target), { recursive: true })), { concurrency: 8, discard: true })
   const materialize = (entry: (typeof entries)[number]) => Effect.gen(function* () {
-    const blob = yield* ResearchProcess.git(repo, ["cat-file", "blob", entry.hash]).pipe(Effect.mapError(fail))
+    const blob = yield* ResearchProcess.git(repo, ["cat-file", "blob", entry.hash],{literal:true}).pipe(Effect.mapError(fail))
     if (blob.length !== entry.size) return yield* denied(`snapshot-blob-size-mismatch: ${entry.path}`)
     if (entry.mode === "120000" && (blob.length === 0 || blob.includes(0)))
       return yield* denied(`snapshot-symlink-invalid: ${entry.path}`)

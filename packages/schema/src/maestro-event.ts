@@ -850,6 +850,7 @@ export const DurableOnlyDefinitions = Event.inventory(
   Task.WorkflowBoundV2,
   Task.WorkflowBoundV3,
   Review.BoardOriginRecorded,
+  Review.TaskReceived,
   Review.BoardSessionReserved,
   Review.BoardTurnAuthorized,
   Task.WorkflowReviewHeld,

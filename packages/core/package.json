@@ -444,6 +444,7 @@
     "./schema": "./src/schema.ts",
     "./session": "./src/session.ts",
     "./session-process": "./src/session-process.ts",
+    "./session/recovery.sql": "./src/session/recovery.sql.ts",
     "./session/activity": "./src/session/activity.ts",
     "./session/compaction": "./src/session/compaction.ts",
     "./session/diagnostics": "./src/session/diagnostics.ts",

@@ -35,6 +35,8 @@ export class Service extends Context.Service<Service, Interface>()("@orchestra/L
 
 const BODY_LIMIT = 16_384
 const MAX_RETRIES = 2
+/** A scoped qualification cannot retry an uncertain provider dispatch. */
+export const NoRetry=Context.Reference<boolean>("@orchestra/LLM/NoRetry",{defaultValue:()=>false})
 const BASE_DELAY_MS = 500
 const MAX_DELAY_MS = 10_000
 const REDACTED = "<redacted>"
@@ -393,7 +395,7 @@ export const layer: Layer.Layer<Service, never, HttpClient.HttpClient> = Layer.e
           .pipe(Effect.mapError(toHttpError(redactedNames)), Effect.flatMap(statusError(request, redactedNames)))
       })
     return Service.of({
-      execute: (request) => retryStatusFailures(executeOnce(request)),
+      execute: (request) => Effect.gen(function*(){return yield* retryStatusFailures(executeOnce(request),(yield* NoRetry)?0:MAX_RETRIES)}),
     })
   }),
 )

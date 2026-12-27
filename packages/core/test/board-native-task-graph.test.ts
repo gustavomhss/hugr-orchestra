@@ -17,3 +17,17 @@ test("host graph commitment binds canonical normalized task bytes and sibling DA
   expect(()=>N.taskGraphFromWorkCard(p,w,"validation",work(tasks).slice(0,-end.length))).toThrow()
   expect(()=>N.taskGraphFromWorkCard(p,w,"validation",work([tasks[0],tasks[0]]))).toThrow()
 })
+
+// Golden hashes from actual Git hash-object in separate SHA-1 and SHA-256 repositories.
+test("official Task commit identity is byte-deterministic across Git object formats",()=>{
+ const base={gradeEventID:"fixture-grade",occurredAt:1766784000000}
+ const a=N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(40)})
+ const b=N.taskAcceptedCommit({...base,tree:"1".repeat(64),baseSHA:"2".repeat(64)})
+ expect(a.commitSHA).toBe("5dc1519d6adfd6cb172c171fac09a32399df8b2b")
+ expect(b.commitSHA).toBe("3b571d065128f9cea478b3640d7edb0d8e57de83c38a27c78fa7626152160ac0")
+ expect(a.bytes.toString()).toContain("author Orchestra <orchestra@local.invalid> 1766784000 +0000")
+ expect(N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(40)})).toEqual(a)
+ expect(()=>N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(64)})).toThrow()
+ expect(()=>N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(40),gradeEventID:"fixture\nforged"})).toThrow()
+ expect(()=>N.taskAcceptedCommit({...base,tree:"1".repeat(40),baseSHA:"2".repeat(40),occurredAt:-1})).toThrow()
+})

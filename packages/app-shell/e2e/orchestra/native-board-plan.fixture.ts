@@ -3,6 +3,7 @@ import type {ServerBoardNativeInsightsOutput} from "@orchestra/client"
 import { setupCompactNavigation } from "./compact-navigation.fixture"
 
 test("native Workroom reads actual qualified historical plan and drops stale card response",async({page,request})=>{
+  test.skip(process.env.BOARD_NATIVE_EXPECT_TASK_TURN==="1","Historical plan fixture only")
   if(!process.env.BOARD_NATIVE_STAGE_UI)throw Error("Requires actual persisted native plan fixture")
   const fixture=JSON.parse(process.env.BOARD_NATIVE_STAGE_UI) as {coreID:string;boardID:string;issueID:string;planRef:string;through:number;port:number}
   await setupCompactNavigation(page,{selected:true})
@@ -85,6 +86,7 @@ test("native Workroom reads actual qualified historical plan and drops stale car
 })
 
 test("native Insights measures actual persisted step facts and does not charge shared campaign references",async({page})=>{
+  test.skip(process.env.BOARD_NATIVE_EXPECT_TASK_TURN==="1","Historical insights fixture only")
   if(!process.env.BOARD_NATIVE_STAGE_UI)throw Error("Requires actual persisted native insights fixture")
   const fixture=JSON.parse(process.env.BOARD_NATIVE_STAGE_UI) as {coreID:string;boardID:string;issueID:string;port:number}
   await setupCompactNavigation(page,{selected:true})
@@ -154,5 +156,74 @@ test("native Insights measures actual persisted step facts and does not charge s
   await expect(grid).toBeVisible()
   expect(await insights.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBe(true)
   await page.screenshot({path:"/tmp/hugr-native-insights-mobile.png"})
+  expect(errors).toEqual([])
+})
+
+
+test("native Workroom shows exact recorded Task response without implying acceptance",async({page})=>{
+  test.skip(process.env.BOARD_NATIVE_EXPECT_TASK_TURN!=="1","Requires actual sealed Task turn fixture")
+  const fixture=JSON.parse(process.env.BOARD_NATIVE_STAGE_UI!) as {coreID:string;boardID:string;issueID:string;port:number}
+  await setupCompactNavigation(page,{selected:true})
+  const cors={"access-control-allow-origin":"*","content-type":"application/json"}
+  const auth="Basic "+Buffer.from("orchestra:secret").toString("base64")
+  const project={id:fixture.coreID,name:"Native formal plan",worktree:"/work/compact-navigation",vcs:"git",time:{created:1,updated:1},sandboxes:[]}
+  await page.route(u=>u.pathname==="/api/project"||u.pathname==="/project",route=>route.fulfill({status:200,headers:cors,json:[project]}))
+  await page.route(u=>u.pathname==="/api/location"||u.pathname==="/project/current",route=>route.fulfill({status:200,headers:cors,json:new URL(route.request().url()).pathname==="/api/location"?{directory:project.worktree,project:{id:project.id,directory:project.worktree}}:project}))
+  const errors:string[]=[];let responsePlan:Extract<import("@orchestra/client").ServerBoardNativePlanOutput,{kind:"verified"}>|undefined
+  page.on("pageerror",e=>errors.push(e.message))
+  await page.route("**/api/board/native/**",async route=>{
+    const u=new URL(route.request().url())
+    if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers:{...cors,"access-control-allow-methods":"GET, OPTIONS","access-control-allow-headers":"*"}})
+    expect(route.request().method()).toBe("GET")
+    const response=await route.fetch({url:"http://127.0.0.1:"+fixture.port+u.pathname+u.search,headers:{...route.request().headers(),authorization:auth}})
+    if(u.pathname.endsWith("/plan")){expect(response.status()).toBe(200);responsePlan=await response.json()}
+    await route.fulfill({response,headers:{...response.headers(),"access-control-allow-origin":"*"}})
+  })
+  await page.setViewportSize({width:1280,height:800});await page.goto("/")
+  await page.locator('[data-component="orchestra-sidebar"]').getByRole("button",{name:"Project Board",exact:true}).click()
+  const panel=page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
+  await expect(panel.getByRole("heading",{name:"Native formal plan",exact:true})).toBeVisible()
+  await panel.locator(".native-view-tabs").getByRole("button",{name:"Execution",exact:true}).click()
+  await panel.locator('[data-native-card-id="'+fixture.issueID+'"]').click()
+  const proof=panel.locator(".native-plan-proof");await expect(proof).toBeVisible()
+  const root=responsePlan?.tasks?.find(t=>t.title==="Specify CSV schema"),exported=responsePlan?.tasks?.find(t=>t.title==="Implement CSV export")
+  expect(root?.id).toBeDefined();expect(exported?.id).toBeDefined()
+  const task=panel.locator('[data-native-task-id="'+root!.id+'"]');await task.locator("summary").first().click()
+  const accepted=process.env.BOARD_NATIVE_EXPECT_TASK_ACCEPTANCE==="1",graded=process.env.BOARD_NATIVE_EXPECT_TASK_GRADE==="1"||accepted,reviewed=process.env.BOARD_NATIVE_EXPECT_TASK_REVIEW==="1"||graded
+  await expect(task.getByText(accepted?"Officially accepted":graded?"Verification passed; official closure pending":reviewed?"Review approved; acceptance pending":"Response recorded; evaluation pending",{exact:true})).toBeVisible()
+  await expect(task.getByText("Sibling dependencies satisfied",{exact:true})).toBeVisible()
+  await expect(task.locator(".native-task-evidence")).not.toHaveAttribute("open","")
+  await task.locator(".native-task-evidence summary").click()
+  await expect(task.getByText(/Execution receipt · step/)).toBeVisible()
+  const dependent=panel.locator('[data-native-task-id="'+exported!.id+'"]');await dependent.locator("summary").first().click()
+  await expect(dependent.getByText(accepted?"Sibling dependencies satisfied":"Awaits official sibling closure",{exact:true})).toBeVisible()
+  const record=responsePlan?.tasks?.find(t=>t.taskMandateStatus===(accepted?"accepted":graded?"grade-recorded":reviewed?"review-recorded":"turn-recorded"))
+  expect(record?.taskTurn).toBeDefined()
+  await expect(task.getByText(record!.taskTurn!.receipt.stepEndedEventID,{exact:false})).toBeVisible()
+  if(reviewed){
+    expect(record?.taskReviewResult?.verdict).toBe("APPROVE")
+    expect(record?.taskReviewResult?.receipt.successEventID).toBeDefined()
+    await expect(task.getByText(record!.taskReviewResult!.reviewReceiptID,{exact:false})).toBeVisible()
+    await expect(task.getByText(record!.taskReviewResult!.receipt.successEventID,{exact:false})).toBeVisible()
+  }
+  if(graded){
+    expect(record?.taskGradeResult?.proof.evaluation.outcome).toBe("complete")
+    expect(record?.taskGradeResult?.proof.checklist).toHaveLength(3)
+    await expect(task.getByText(record!.taskGradeResult!.proof.anchor,{exact:false})).toBeVisible()
+    await expect(task.getByText(record!.taskGradeResult!.proof.checklist[0]!.oracle,{exact:false})).toBeVisible()
+  }
+  if(accepted){
+    expect(record?.taskAcceptance?.proof.commitSHA).toBeDefined()
+    await expect(task.getByText(record!.taskAcceptance!.proof.commitSHA,{exact:false})).toBeVisible()
+    await expect(task.getByText(record!.taskAcceptance!.proof.acceptedRef,{exact:false})).toBeVisible()
+  }
+  expect(responsePlan?.review.status).toBe("recorded-approval")
+  expect(JSON.stringify(responsePlan)).not.toContain("Controlled isolated Task reply")
+  await task.locator(".native-task-evidence summary").click()
+  await task.scrollIntoViewIfNeeded()
+  await page.screenshot({path:accepted?"test-results/native-task-accepted-desktop.png":graded?"test-results/native-task-grade-desktop.png":reviewed?"test-results/native-task-review-desktop.png":"test-results/native-task-turn-desktop.png",fullPage:true})
+  await page.setViewportSize({width:390,height:844})
+  expect(await panel.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2)
+  await page.screenshot({path:accepted?"test-results/native-task-accepted-mobile.png":graded?"test-results/native-task-grade-mobile.png":reviewed?"test-results/native-task-review-mobile.png":"test-results/native-task-turn-mobile.png",fullPage:true})
   expect(errors).toEqual([])
 })
