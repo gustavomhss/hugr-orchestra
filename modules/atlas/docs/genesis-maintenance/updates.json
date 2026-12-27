@@ -94,8 +94,7 @@
     ],
     "sources": {
       "packages/core/test/board-tools.test.ts": "100644:a5d2621d6ff9ed870edd04f7016da6430491a8fe",
-      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md": "100644:e6df771d069a67cb28210e0ec937625043cc47c7",
-      "packages/schema/src/board.ts": "100644:f1eec43c7f0daec64ac877770a2bda8db312f47e"
+      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md": "100644:e6df771d069a67cb28210e0ec937625043cc47c7"
     },
     "note": "Maestro can use the same KEY-N card reference for board_read and task. The tool resolves the project and safe integer internally and exposes the input fields at the schema root. The project and integer issue form still works. Quoted numbers and mixed selectors fail. The registry and chat stream tests cover this handoff. Board.read and public HTTP routes retain their existing contracts."
   },
@@ -308,7 +307,6 @@
     ],
     "sources": {
       "packages/llm/src/route/client.ts": "100644:f8e3b135a5c952086a621276e2566c767194ceda",
-      "packages/llm/src/route/executor.ts": "100644:16c994a58fd8537c5e85820dc30a122e9f2addb5",
       "packages/llm/src/route/protocol.ts": "100644:0769b5c14a0d7959b52b50ea18513150ab994677",
       "packages/llm/src/route/transport/http.ts": "100644:84e519134c3ca8580012cec8a864f9c0d80ca3b2",
       "packages/llm/src/route/transport/index.ts": "100644:811a13bbc3982e3eaf3621478a9d003e7649ee52"
@@ -607,7 +605,6 @@
     ],
     "sources": {
       "docs/guides/agents.md": "100644:170c2bc25b4175cfe6352d474a9fd609fed369b9",
-      "modules/maestro/coordination/src/v2/seats.ts": "100644:a9c33bd6e2b2bc8b5283a2822d3d23c0e7aa5737",
       "modules/maestro/coordination/test/v2-seats.test.ts": "100644:4acfdcb8decabf0879009ceb3372c6d0161072b8",
       "packages/core/src/agent.ts": "100644:fc1a953e35fa1062bb57c512114447241355de2b"
     },
@@ -674,7 +671,6 @@
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "modules/maestro/coordination/test/v2-upstream-journey.test.ts": "100644:771f4832a3eb008f109a879b1874749a01f314b2",
       "modules/maestro/coordination/test/v2-upstream-relay-admission.test.ts": "100644:1dfee094a27df7cdd95bb4fe7c48a37e6803ce8a"
     },
     "note": "The planning journey and Relay admission tests separate returning a proposal from executing it. They distinguish a changed digest from missing step controls. They are not live-provider or downstream execution receipts. Epic requalification: the scripted parent now uses the actual offered discovery tool for exact Task when needed, checks the exact returned page and next wire advertisement, and verifies durable parent receipts. Original proposal/adoption/child authority and stale dispatch checks remain. Old-dev Linux reproduction 51734163315; corrected Linux + Windows 51735627669 (2/0 each)."
@@ -954,10 +950,7 @@
       "S3:s3-l4-ownership"
     ],
     "sources": {
-      "modules/maestro/coordination/src/v2/governance.ts": "100644:8966d13d04ad843d84f5fddb5b411408a49ddd21",
       "modules/maestro/coordination/src/v2/governance/frontier.ts": "100644:2e1fcf4686ec745f72374b3b323043a0eda041b6",
-      "modules/maestro/coordination/src/v2/tools.ts": "100644:fdeef62ea4a8bd2668dca24076d71ca88c52034c",
-      "modules/maestro/coordination/src/v2/tools/admission.ts": "100644:95944d23410165a0d214fd1941899898d38cf472",
       "modules/maestro/coordination/test/frontier-facts.test.ts": "100644:a7597ff8c24c878fc8fcaa4d16bb325c64fb2cad"
     },
     "note": "Three bounded recorded control gates use the existing canonical current direct Maestro input/aggregate/lineage/record schema and independent exact hash/outcome links. Validation is recorded checks, not fresh Git or independent review. The actual canonical constructor object marker binds effective native registration; no grant or producer execution from the reader. Tests target real producer registry and the actual native runner with real permission, genuine admission and B source, scripted local provider plus explicitly trusted CCP transformation fixture (real strategy separately tested). Include ambiguity, foreign/corrupt/oversized/outdated records, changed input and same-name counterfeit replacement. No private corpus, new API, grant, engine or activation. Epic boundary correction: import SessionEvent through the existing Core session entry, resolving to the same implementation binding; no governance contract or runtime behavior changes. Exact full local static guard 0 violations/0 new/0 stale (three inherited dynamic-entrypoint analysis limits). Integrated official guard is pending."
@@ -1099,8 +1092,6 @@
     ],
     "sources": {
       "modules/continuity/src/v2/index.ts": "100644:17a3f7f27be4160887544a1fc5f5a2fcca989247",
-      "packages/core/package.json": "100644:b4f6acc57998322a05e4ac66a657288a64f52fc0",
-      "packages/core/src/board/board.ts": "100644:a57da61e164342021f2c75df8cfcab0ef3824366",
       "packages/core/src/board/queue-shared.ts": "100644:63214b26012761523b3f5a4d226d1a4dd491c147",
       "packages/core/src/flag/flag.ts": "100644:0fdb13632c5d1bcedd6d5680f1c506f995aa1ad1",
       "packages/core/test/rivet-atlas-contract.test.ts": "100644:4e884112cc55ad492f755d223d66fa994b803c23"
@@ -1240,7 +1231,6 @@
     ],
     "sources": {
       "packages/core/src/observability/logging.ts": "100644:9762bf7ed58956ca665aa4efa166d27f235a1859",
-      "packages/core/src/session/input.ts": "100644:b938b3ff6408d4aa3b8690d522b9a0b6cccdc9a5",
       "packages/core/test/atlas-host-budget.test.ts": "100644:08e6658967fa769e438e7e83755b70b2436ca2b7",
       "packages/core/test/effect/observability.test.ts": "100644:dcd2ac002da0cffa2e773db44fce757fe5625298",
       "packages/core/test/rivet-landed-checkpoint.test.ts": "100644:75a6c5cd837aba916dd7026460d2dfdc466a2a66"
@@ -1354,15 +1344,11 @@
     ],
     "sources": {
       "docs/specs/v2/schema-changelog.md": "100644:200c489ef247436be7bae8d3f974c1b0fbf0110f",
-      "packages/client/src/generated/types.ts": "100644:a020fcf64d02441fac794304b6a5a14009fba9ce",
       "packages/core/src/event.ts": "100644:6da383229943c9fa69e9607838e107575538efaa",
-      "packages/schema/package.json": "100644:061e59262b05e0c5a7a9d04ee4229e579390ebf3",
-      "packages/schema/src/durable-event-manifest.ts": "100644:52bd543e1fec3d861f95cb0faf29452978f67c07",
       "packages/schema/src/index.ts": "100644:be796324bde797df468c489ee6cfa7a5089ff61c",
       "packages/schema/src/session-event.ts": "100644:14846cef74f57058a72dfc3158d174dfe5163177",
       "packages/schema/src/session-message.ts": "100644:f73a3cfca9851187e5090248866916ef1ffd6d9f",
       "packages/schema/src/session-working-memory.ts": "100644:292d31f3461936a7ac1ad7beebc38f8616155365",
-      "packages/schema/test/event-manifest.test.ts": "100644:e74b9a547a48b01a7a8a052ead99dc1d5ef14888",
       "packages/schema/test/session-working-memory.test.ts": "100644:694a078d94d3ccc8d42c4af4a29ea3b1aeb056ee",
       "packages/server/test/event-stream.test.ts": "100644:e089eb6dee620188abf8352f4c39b531591a2ba6"
     },
@@ -1439,7 +1425,6 @@
     ],
     "sources": {
       "packages/core/src/permission.ts": "100644:c21d1137169b8343b008481d782bdfa6dbb12add",
-      "packages/core/src/session.ts": "100644:1d2119f20841c71ebc97855868c0376b92a6aff6",
       "packages/core/src/session/compaction.ts": "100644:fd97814e84e08dd9ca7fd6b5cfc1b80eebfa07d7",
       "packages/core/src/session/context-budget.ts": "100644:35ab824e6672e5f6ede6ef6dabc78f10faae84c5",
       "packages/core/src/session/history.ts": "100644:18f646985b87c95f8c6832fc25694dc8e8f3e665",
@@ -1448,7 +1433,6 @@
       "packages/core/src/session/run-coordinator.ts": "100644:85ccfae380b844466e14a7002219c1fb8df804d3",
       "packages/core/src/session/runner/context-plan.ts": "100644:ea8d68be9cc09a2b7fcaa1f14a3be77b89f15a58",
       "packages/core/src/session/runner/direct-commands.ts": "100644:277bd4d680406b9eba2145739a9324efb7bbdb36",
-      "packages/core/src/session/runner/llm.ts": "100644:3c8b4c4540fd3a29697af9f9f3fa7a0e08e24f86",
       "packages/core/src/session/runner/summary-source.ts": "100644:e95272be2127f68ef040c2ab370038d8aac46fe0",
       "packages/core/src/session/runner/to-llm-message.ts": "100644:51f50a0999bc261bfbfd81e6fe6865bda15da96f",
       "packages/core/src/session/runner/working-memory.ts": "100644:9efe510160eabbc863712532432884796d4802ce",
@@ -1459,9 +1443,543 @@
       "packages/core/test/session-runner-governance.test.ts": "100644:5f884082006f38e36dd44e5aeaa02c720bd5aade",
       "packages/core/test/session-subagent-models.test.ts": "100644:0e1a47027069f23a21b7c4c72dda7c97a2317c32",
       "packages/core/test/session-working-memory-view.test.ts": "100644:5ca7364f70fce7cc1bc727c2edd8a9016655b687",
-      "packages/core/src/session/fork.ts": "100644:bc209b0f524e756eca39f7a33406e2f2319cafbf",
-      "packages/core/src/session/runner/llm-turn.ts": "100644:3be347d2e81a870e8f670d30d8c44390bb31b61f"
+      "packages/core/src/session/fork.ts": "100644:bc209b0f524e756eca39f7a33406e2f2319cafbf"
     },
     "note": "Native safe cut is an actual settled assistant boundary with complete source/receipt proof; current direct owner appears once, current privileged system and newer/unsettled suffix remain raw, final actual normalized wire/reach/permission/capacity are rechecked. Inactive/invalid typed view may use bounded raw or explicit stop, never legacy text or mask/fold downgrade. The existing canonical registration and actual policy-versus-explicit recall grant remain scoped and are rechecked; exact captured manual owner interruption joins cleanup without cancelling a successor. Settled completion timestamps and scalar usage/accounting preserve covered source identity without historical raw reload. Task identity hash/dispatch, project scope, Economy/model policy, Relay/Maestro/workflow/hosted authority and existing private Atlas handoff have not expanded. Private Core/Continuity native packs passed; two unrelated CLI operator scanner acquisition errors were reproduced unchanged on public a1bb under the same private environment, so actual hosted operator qualification remains required. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S1:s1.core.project, S1:s1.core.security, S1:s1.core.session-admission, S1:s1.core.session-execution, S1:s1.subslice01.config-project-supplement, S1:s1.subslice01.session-lifecycle.l2, S1:s1.subslice01.session-state-completion, S1:s1.subslice02.authority.l2, S1:s1.subslice02.tools-security-completion, S3:s3-l1-integrations, S3:s3-l1-maestro, S4:S4:L1:host-boundaries. Reviewed retained mapped bodies (exact old bytes, no altered contract): S3:s3-l1-relay, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S1:s1.api.session-contract, S1:s1.api.surface-disposition, S1:s1.core.context, S1:s1.core.economy, S1:s1.core.persistence, S1:s1.core.tools, S1:s1.subslice01.runtime-models-economy-completion. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. Existing Session fork is delegated synchronously through session/fork.ts using the same acquired services, source callbacks, projection filtering, negative native order and transactions. The complete scoped native/hosted turn body moves to session/runner/llm-turn.ts using already acquired services; session/runner/llm.ts retains ownership, queue, wake, attempt/drain and cancellation. All prior body behavior, exact final-wire gate before native provider call, host/permission/recall boundaries, project config and existing signed custody remain. The private exact native Core runner, fork/placement, view/host/events and DB qualification passed (93/93 runner, 83/83 fork/placement/view/host group, 86 pass with one existing platform skip database/policy group); actual full D selected Core 230/230, 2,435 assertions. Updated 5 mapped bodies identify source loci and actual evidence; the other indexed direct body references are historical snapshots or unchanged contracts (S1 core.security, core.session-admission, subslice02.tools-security-completion; S3 integrations, Maestro, Relay). Historical unindexed direct keys remain as source-backed dispositions only, no invented body or activation. Actual static spawn-import and module-boundary gates exited zero; Godfile actual 7,215 sources, 346 existing warnings, zero errors. The complete corrected hosted both-OS epic and required check enforcement are still pending; no live provider, cost, or deployment claim."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.app-session",
+      "S2:s2.l2.app-session"
+    ],
+    "sources": {
+      "packages/app-shell/src/orchestra/chapter-route.tsx": "100644:f65ceaacf3d79c7c796ee6367c8a6d9df07f2349"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; actual selected-project shell route. Affected direct claims: Native Board chapter stays within selected Orchestra project. Actual Workroom exposes canonical Task definitions/dependencies, exact plan/readiness/review/grade/acceptance and scope/Insights, with no fake live action state. Owner policy editor is explicit and feature-gated; no claim of final premium UI or activation. Scoped Workroom/Insights preserve selected project and exact native history, including stale delayed proof refusal and retained recorded state. Official Task/WP acceptance displays exact receipts rather than inferred success; explicit owner policy changes hold stale authorization. Controlled real browser tests are not production UX qualification. Existing indexed bodies revised: S2:s2.l1.app-session, S2:s2.l2.app-session. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.automation"
+    ],
+    "sources": {
+      "packages/core/src/board/board.ts": "100644:e5a46d2da28de98d6433ac5854436f1dc52dbc7c"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; canonical Board project journal, scope and retained custody. Affected direct claims: Actual committed Board event progression derives eligible successors from exact official closure, dependencies, current owner policy and resources. It stages one retained Archie child and native inputs without wake; duplicate/unrelated events do not dispatch, held consumers wait until the condition clears. No date trigger or new generic scheduler. Historical-only direct keys (no Git-maintained body): S1:s1.core.automation. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/core/src/board/metric-facts.ts": "100644:1ca7b95a860c168b44ed388ffd89a50bfd0cae87",
+      "packages/core/src/board/metric-period.ts": "100644:df8dcd10b7733689599fe18f9a09507046ed82d3",
+      "packages/core/src/board/native-session.ts": "100644:f12dafb474325aa4130897a4147051f98d0d2d5f",
+      "packages/core/src/board/native.ts": "100644:594a585f98aaf82f704a9f1962dc4260d6ed1351",
+      "packages/core/src/board/planning-host.ts": "100644:fbffa431bcd3e2a3d3a77bb6dac8670f311306c8",
+      "packages/core/src/board/planning-session.ts": "100644:6c478040db412299c5e2c3589482eb2fe5c58864",
+      "packages/core/src/board/review-session.ts": "100644:faa1d916f7b808fea3fadd18b45b1319b58bba7f",
+      "packages/core/src/board/task-workflow-mandate.ts": "100644:9ed683497f523bbfb08ecaa80bada37e571be0df",
+      "packages/core/src/board/workflow-mandate.ts": "100644:20472d4b7adc3063ec2a5664e0d6cfa0eec73ad8"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; canonical Board project journal, scope and retained custody. Affected direct claims: Native Board metrics derive from actual durable Session step and tool facts, distinguish started/ended/failed and unknown usage/cost, and attribute exact canonical project/WP/Task/campaign acquire scope and reporting period. Overlapping references do not duplicate spend. Resource caps fail closed when evidence is unknown; scoped controlled fixtures are not billing. Native controlled tests track exact Step, tool, retained response, review, signed grade, official acceptance and authorized staged successor separately. Native step facts drive historical period/seat/model/scope Insights with unknown cost/usage explicit and no overlaps double-counted. No live model or billing claim. Actual composed host joins Board journal, Maestro authority, native planning/readiness, Task placement/session/Relay, independent Lucy, signed grade/immutable artifact and General/official WP closure. Retained-only HTTP reconciliation observes exact prior evidence; preparation queues without wake. No live provider/analyzer/package execution claim. Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Existing indexed bodies revised: S3:s3-l1-integrations, S3:s3-l1-maestro, S3:s3-l1-relay. Historical-only direct keys (no Git-maintained body): S1:s1.core.economy, S1:s1.subslice01.runtime-models-economy-completion. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.surface-disposition"
+    ],
+    "sources": {
+      "packages/server/test/board-native-ui-bridge.ts": "100644:eefa52983eac5eb05d6417c9f9d2b2c23916b29c"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Additive native Board HTTP contracts bind the existing selected core project, canonical issue/Task and exact revision. Scoped reads/capture, campaign/sprint/Insights and owner acceptance-policy controls coexist with retained-only host reconciliation. Preparation queues exact work with no wake; recorded proof reads never run a provider. Cross-project, current-policy, resource and stale-identity refusals remain explicit. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Existing indexed bodies revised: S1:s1.api.boundaries. Historical-only direct keys (no Git-maintained body): S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.surface-disposition"
+    ],
+    "sources": {
+      "packages/schema/test/event-manifest.test.ts": "100644:95246e70de777bb815bb3e8dc68e04695cfab3ec"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Private Board project journal/scope/policy, native Maestro admission/reservation/review/task/package observations and versioned Task definitions/placement are distinct durable contracts. Historical public Session compaction versions remain; exact current public event inventory is unchanged by private Board records. Historical readers distinguish queued, recorded, graded and official acceptance; no automatic legacy migration. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Existing indexed bodies revised: S1:s1.api.schema-contracts. Historical-only direct keys (no Git-maintained body): S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries"
+    ],
+    "sources": {
+      "packages/core/test/relay-workflow-evaluator.test.ts": "100644:b7c452432170927acbcc1ab841be16faa016ede0"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. Existing indexed bodies revised: S1:s1.core.boundaries. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_recording.l1"
+    ],
+    "sources": {
+      "packages/llm/test/executor.test.ts": "100644:d967394785a09d60077dee3f8c2ad4195ab338e1"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: The executor controlled test proves a retryable 503 retains retryable metadata while scoped NoRetry produces exactly one counted request. This is deterministic transport test evidence, not live provider billing or acceptance. Historical-only direct keys (no Git-maintained body): S1:s1.runtime.llm_recording.l1. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.config-project-supplement"
+    ],
+    "sources": {
+      "packages/core/test/project-copy.test.ts": "100644:6679f836d5af942bd9dda0c354bbc465c5f06d79"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Native Board configuration remains opt-in, selected project and owner-pinned WP policy explicit. Managed ProjectCopy placement pins exact context HEAD, canonical project and accepted predecessor commit, actual registration/location; no ambient branch or scope can substitute for the approved basis. Existing indexed bodies revised: S1:s1.subslice01.config-project-supplement. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/board-journal-g0-spike.test.ts": "100644:8c2601fbf8b1cfd7f451836e3b49d2d9e13a4ed8",
+      "packages/core/test/board-metric-facts.test.ts": "100644:76e6a799aecac540e6175039b4fa812dab359466",
+      "packages/core/test/board-native-g1.test.ts": "100644:293a1da3d6c60ba6de3506f8436cf28c1fabd6cd",
+      "packages/core/test/board-native-metric-period.test.ts": "100644:805b86e237e3964e4c8063a08650119be56ab350",
+      "packages/core/test/board-native-task-graph.test.ts": "100644:7f2a765c9de9a3f515d560458181424066d1ed37"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Native controlled tests track exact Step, tool, retained response, review, signed grade, official acceptance and authorized staged successor separately. Native step facts drive historical period/seat/model/scope Insights with unknown cost/usage explicit and no overlaps double-counted. No live model or billing claim. Native journal seals one authoritative progression after corresponding actual durable input/turn/review/grade/accepted artifact. Lost acknowledgments and cold exact retry recover original queue or observation once, without redispatch. Official Task/WP closure is distinct from grade/review and controls the exact dependent readiness. Existing indexed bodies revised: S1:s1.subslice01.session-state-completion. Historical-only direct keys (no Git-maintained body): S1:s1.subslice01.runtime-models-economy-completion. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/board-package-observation.test.ts": "100644:ddb1fbaabd76d742e4f7b9113d2c4e45bd81614e",
+      "modules/maestro/coordination/test/fixture/board-task-runner.ts": "100644:8dd33bcabdd83398688bc025b7761cc39866915b",
+      "modules/maestro/coordination/test/fixture/controlled-board-plan-approval.ts": "100644:394be03e090bae9ffd863f66bdb89fabec730585",
+      "modules/maestro/coordination/test/fixture/native-board-atlas.ts": "100644:a1a6cff06ae8bed9588010366b5480b870165923",
+      "modules/maestro/coordination/test/v2-board-native-candidate.test.ts": "100644:3fe354a5518e4611609fba2f5a3dd14673d7535b",
+      "modules/maestro/coordination/test/v2-board-native-planning.test.ts": "100644:b312fbcb0459086983682c0afd50f27129884d7f",
+      "modules/maestro/coordination/test/v2-board-native-settlement.test.ts": "100644:94f3cc47075aa9cf6a6ac6fa324418b14b52b7a1",
+      "modules/maestro/coordination/test/v2-upstream-journey.test.ts": "100644:768d180f4d102f74dd20596930252f2138e0bfe4"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Actual composed host joins Board journal, Maestro authority, native planning/readiness, Task placement/session/Relay, independent Lucy, signed grade/immutable artifact and General/official WP closure. Retained-only HTTP reconciliation observes exact prior evidence; preparation queues without wake. No live provider/analyzer/package execution claim. Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Existing indexed bodies revised: S3:s3-l1-integrations, S3:s3-l1-maestro. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/fixture/v2-governance.ts": "100644:a6be9c4609241ce465210ac7909f167a7b239ba2",
+      "modules/maestro/coordination/test/v2-upstream-provenance.test.ts": "100644:2f5181f084b515f17d5b9a8b7ab394bac8cfce1b",
+      "modules/maestro/coordination/test/v2-workflow-admission.test.ts": "100644:dacad16928d31514a3bf0679d2098b215f189504"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; controlled regression fixtures and contract assertions. Affected direct claims: Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Existing indexed bodies revised: S3:s3-l1-maestro. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.security"
+    ],
+    "sources": {
+      "packages/core/src/tool-safety-sandbox.ts": "100644:eb21a194d1c2ca0475d54858b283149b7378c912"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; core exports, project and sandbox custody. Affected direct claims: Exact grant/generation, owner policy, model, location/registration, tool/write-root custody and actual pretransport checks govern native Tasks. Independent reviewer evidence, real frozen literal Git tree, signed grade and exact immutable accepted artifact remain separate. Real unavailable sandbox holds before commands; no fallback or provider retry. Existing indexed bodies revised: S1:s1.core.security. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.config-project-supplement"
+    ],
+    "sources": {
+      "packages/core/src/git.ts": "100644:364aa2e0d02a965aa5497074b7c6aec259ee228d"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; core exports, project and sandbox custody. Affected direct claims: Native Board configuration remains opt-in, selected project and owner-pinned WP policy explicit. Managed ProjectCopy placement pins exact context HEAD, canonical project and accepted predecessor commit, actual registration/location; no ambient branch or scope can substitute for the approved basis. Existing indexed bodies revised: S1:s1.subslice01.config-project-supplement. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice03.support",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/package.json": "100644:cae4dc4fbe7d764e3fa359194fb85edf877ace0a"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; core exports, project and sandbox custody. Affected direct claims: Core/schema exports carry native Board scope, Task placement, Session and host interfaces. Existing contribution graph composes actual services; helper export does not confer public authority, install generation or activate provider dispatch. Board native host composes existing Location/Session, Atlas context, retained scoped proof and explicit owner policy without changing native Genesis ownership or generation publication. Reserved Board turns keep ordinary Rivet working-memory host protections separate. No live provider/analyzer, native Genesis activation or replacement generation is implied. Existing indexed bodies revised: S4:S4:L1:host-boundaries. Historical-only direct keys (no Git-maintained body): S1:s1.subslice03.support. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice02.authority.l2",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay"
+    ],
+    "sources": {
+      "packages/core/src/relay-workflow-transition.ts": "100644:17c4910a68bb07266de057367af7865d83d7727f"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; existing backend-only Relay binding and signed evidence. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. Canonical Task generation binds exact native grant, reservation, managed ProjectCopy, child/arm and queued input. Independent candidate-specific Lucy and WP General use separate reserved identities. Raw create/fork/move/remove/prompt, stale-generation and drift paths hold; exact historical records remain readable after revocation. One Maestro authority per acquired canonical WP/campaign mandate; shared reference never delegates. Task generation and owner-pinned WP acceptance policy are checked at grant/admission/transport/closure. Owner exception and explicit reserved authority remain distinct; no default human approval or agent-created grant. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Canonical Task definitions and workflow bind from exact reviewed Archie plan. Delegated approved campaign scope grants one generation, isolated Charlie child and independent Lucy; native grade/accepted artifact and General/advisory/package coverage remain separate. Exact Maestro WP closure releases only eligible dependents under authority/resources; no automatic human fallback. Native Task generation binds distinct retained child/worktree/arm and exact signed ledger. Scope/model/physical/drift checks and actual no-retry transport hold uncertain outcomes. Controlled prior signed grade/acceptance is verified read-only before separate official checkpoint; no missing sandbox bypass. Existing indexed bodies revised: S1:s1.core.boundaries, S1:s1.subslice01.session-lifecycle.l2, S1:s1.subslice02.authority.l2, S3:s3-l1-relay, S3:s3-l2-maestro, S3:s3-l2-relay. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-relay"
+    ],
+    "sources": {
+      "packages/core/src/relay-workflow-session.ts": "100644:4b329726975bb42baf2a664ef9905c7d9bd5a1b6"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; existing backend-only Relay binding and signed evidence. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. Canonical Task generation binds exact native grant, reservation, managed ProjectCopy, child/arm and queued input. Independent candidate-specific Lucy and WP General use separate reserved identities. Raw create/fork/move/remove/prompt, stale-generation and drift paths hold; exact historical records remain readable after revocation. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Native Task generation binds distinct retained child/worktree/arm and exact signed ledger. Scope/model/physical/drift checks and actual no-retry transport hold uncertain outcomes. Controlled prior signed grade/acceptance is verified read-only before separate official checkpoint; no missing sandbox bypass. Existing indexed bodies revised: S1:s1.core.boundaries, S1:s1.subslice01.session-lifecycle.l2, S3:s3-l1-relay, S3:s3-l2-relay. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/core/src/relay-workflow-currentstep.ts": "100644:f7708851a823687484b647c81ca19a1f6310d206",
+      "packages/core/src/relay-workflow-evaluator.ts": "100644:3bdb6380c3487f28e3548581078ffb5c69286624"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; existing backend-only Relay binding and signed evidence. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Existing indexed bodies revised: S1:s1.core.boundaries, S3:s3-l1-relay. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "packages/core/src/relay.ts": "100644:85130bbde2463e6c1c07311010b73074fc6aa8bc"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; existing backend-only Relay binding and signed evidence. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Native Task generation binds distinct retained child/worktree/arm and exact signed ledger. Scope/model/physical/drift checks and actual no-retry transport hold uncertain outcomes. Controlled prior signed grade/acceptance is verified read-only before separate official checkpoint; no missing sandbox bypass. Actual controlled vertical: capture → retained Maestro/Archie and formal reviewed plan → isolated canonical Task generation/staging → recorded scoped backend outcome/frozen candidate → independent Lucy receipt → controlled signed grade → official Task immutable artifact → composed WP/General advisory/named package evidence → Maestro official WP closure. Only eligible prereq/resource consumers stage once with no wake. User enters existing selected project; empty intent capture, canonical scopes and explicit owner/campaign policy determine eligible work. Feature flags preserve legacy; no default execution, ungranted authority or live model activation. Native Task/General preparation and scope changes remain independently constrained. Preserve native private event version/history, exact Task generation, physical custody, owner policy and signed receipts. Lost ACK/cold restart reconcile durable input or retained checkpoint once; stale policy/generation/ref/receipt holds. Use original evidence and explicit controlled-vs-live limits; no native Atlas activation or retroactive rewriting. Current actual controlled host routes stage, read and reconcile expert evidence from retained sessions. Genuine holds (including missing sandbox) are visible and cannot be converted into verdict/grade/closure. Exact signed grade and immutable Task acceptance separate; WP closure requires General/named coverage/pinned policy; paused or resource-held consumers remain staged only when eligible. Project owner supplies explicit campaign scope and versioned acceptance policy; one Maestro controls each acquired canonical WP. Archie plans, independent Lucy reviews, Charlie Relay executes/grades, General advisory does not close. Exact Maestro official Task/WP acceptance and resource/predecessor gates govern successor preparation; no default human decision or duplicated execution. Existing indexed bodies revised: S1:s1.core.boundaries, S3:s3-l1-relay, S3:s3-l2-relay, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.client-projection",
+      "S1:s1.api.stream-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.local-contracts"
+    ],
+    "sources": {
+      "packages/client/src/generated/client.ts": "100644:1c9c20af55307a8e7de8f45563b7387f5cba1b47"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; generated native API projections. Affected direct claims: Additive native Board HTTP contracts bind the existing selected core project, canonical issue/Task and exact revision. Scoped reads/capture, campaign/sprint/Insights and owner acceptance-policy controls coexist with retained-only host reconciliation. Preparation queues exact work with no wake; recorded proof reads never run a provider. Cross-project, current-policy, resource and stale-identity refusals remain explicit. Regenerated client/effect client expose exact native scope, historical plan/Task/grade/closure DTOs, Insights and retained-only host commands. The wire projection does not fabricate authority or evidence; canonical project/Task IDs and exact revision/prefix determine the same record. Native project-sequence journal/history, scope and retained receipt reads are additive scoped Board contracts; internal durable journal/approval/task/package events are not a new public Session event stream. Generated client shapes and exact historical prefix do not confer current execution authority. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Server/protocol/client bind exact selected project, canonical WP/Task, revision and scope for read/capture/prepare/reconcile. Read-only historical proof is separate from live authority; mismatch, missing native evidence, policy/resource holds and stale callbacks refuse. Actual route does not execute the model. Existing indexed bodies revised: S1:s1.api.boundaries, S1:s1.subslice04.local-contracts. Historical-only direct keys (no Git-maintained body): S1:s1.api.client-projection, S1:s1.api.stream-contract, S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.client-projection",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.local-contracts"
+    ],
+    "sources": {
+      "packages/client/src/generated-effect/client.ts": "100644:d925090798f04f4a91e1fc917942d0e53712fd11"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; generated native API projections. Affected direct claims: Additive native Board HTTP contracts bind the existing selected core project, canonical issue/Task and exact revision. Scoped reads/capture, campaign/sprint/Insights and owner acceptance-policy controls coexist with retained-only host reconciliation. Preparation queues exact work with no wake; recorded proof reads never run a provider. Cross-project, current-policy, resource and stale-identity refusals remain explicit. Regenerated client/effect client expose exact native scope, historical plan/Task/grade/closure DTOs, Insights and retained-only host commands. The wire projection does not fabricate authority or evidence; canonical project/Task IDs and exact revision/prefix determine the same record. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Server/protocol/client bind exact selected project, canonical WP/Task, revision and scope for read/capture/prepare/reconcile. Read-only historical proof is separate from live authority; mismatch, missing native evidence, policy/resource holds and stale callbacks refuse. Actual route does not execute the model. Existing indexed bodies revised: S1:s1.api.boundaries, S1:s1.subslice04.local-contracts. Historical-only direct keys (no Git-maintained body): S1:s1.api.client-projection, S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.client-projection",
+      "S1:s1.api.codegen",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.local-contracts"
+    ],
+    "sources": {
+      "packages/client/src/generated/types.ts": "100644:f0f55ca8f1a6956e97ae8046c3a8897a186e4264"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; generated native API projections. Affected direct claims: Regenerated client/effect client expose exact native scope, historical plan/Task/grade/closure DTOs, Insights and retained-only host commands. The wire projection does not fabricate authority or evidence; canonical project/Task IDs and exact revision/prefix determine the same record. Generated client/runtime shapes follow exact current protocol and schema; scoped Task placement/protected proof remains durable-only where specified. Generated types do not constitute installation, permission, native review or generation authority. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Server/protocol/client bind exact selected project, canonical WP/Task, revision and scope for read/capture/prepare/reconcile. Read-only historical proof is separate from live authority; mismatch, missing native evidence, policy/resource holds and stale callbacks refuse. Actual route does not execute the model. Existing indexed bodies revised: S1:s1.subslice04.local-contracts. Historical-only direct keys (no Git-maintained body): S1:s1.api.client-projection, S1:s1.api.codegen, S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.research"
+    ],
+    "sources": {
+      "packages/core/src/research-toolkit/probe/snapshot.ts": "100644:077b885a559049d022a526242bfdc20def93c122",
+      "packages/core/src/research-toolkit/process.ts": "100644:758d8d008bcced2c8c9c4968b17e6c02cc25664c"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; literal frozen Git snapshot reads. Affected direct claims: Research snapshot Git reads opt into literal object identity with no replacements, no lazy fetch or protocol, preserve actual object bytes/mode and require size/tree validation. This supports frozen candidate evidence; it is not new analyzer approval or permission to access live foreign content. Historical-only direct keys (no Git-maintained body): S1:s1.core.research. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.stream-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.domains",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/schema/src/board-task-placement.ts": "100644:398619ea0e63fcd5701063b9f03eb2d67feb233d"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native API/schema/protocol boundaries. Affected direct claims: Additive native Board HTTP contracts bind the existing selected core project, canonical issue/Task and exact revision. Scoped reads/capture, campaign/sprint/Insights and owner acceptance-policy controls coexist with retained-only host reconciliation. Preparation queues exact work with no wake; recorded proof reads never run a provider. Cross-project, current-policy, resource and stale-identity refusals remain explicit. Private Board project journal/scope/policy, native Maestro admission/reservation/review/task/package observations and versioned Task definitions/placement are distinct durable contracts. Historical public Session compaction versions remain; exact current public event inventory is unchanged by private Board records. Historical readers distinguish queued, recorded, graded and official acceptance; no automatic legacy migration. Native project-sequence journal/history, scope and retained receipt reads are additive scoped Board contracts; internal durable journal/approval/task/package events are not a new public Session event stream. Generated client shapes and exact historical prefix do not confer current execution authority. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Native project Board adds scoped campaign/sprint/Task and historical evidence/Insights, explicit acceptance-policy controls, retained-only reconciliation and no-wake preparation in the existing domain. Private records/DTO projections are not a second state store or authority, and legacy compatibility remains. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Existing indexed bodies revised: S1:s1.api.boundaries, S1:s1.api.schema-contracts, S3:s3-l1-relay. Historical-only direct keys (no Git-maintained body): S1:s1.api.stream-contract, S1:s1.api.surface-disposition, S1:s1.subslice04.domains. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.surface-disposition"
+    ],
+    "sources": {
+      "packages/schema/package.json": "100644:163b5e0cd15055d8410c268519fc455570756583"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native API/schema/protocol boundaries. Affected direct claims: Additive native Board HTTP contracts bind the existing selected core project, canonical issue/Task and exact revision. Scoped reads/capture, campaign/sprint/Insights and owner acceptance-policy controls coexist with retained-only host reconciliation. Preparation queues exact work with no wake; recorded proof reads never run a provider. Cross-project, current-policy, resource and stale-identity refusals remain explicit. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Existing indexed bodies revised: S1:s1.api.boundaries. Historical-only direct keys (no Git-maintained body): S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.stream-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.persistence"
+    ],
+    "sources": {
+      "packages/schema/src/durable-event-manifest.ts": "100644:064bae1318ea0584085872688dfe04592789554c"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native API/schema/protocol boundaries. Affected direct claims: Private Board project journal/scope/policy, native Maestro admission/reservation/review/task/package observations and versioned Task definitions/placement are distinct durable contracts. Historical public Session compaction versions remain; exact current public event inventory is unchanged by private Board records. Historical readers distinguish queued, recorded, graded and official acceptance; no automatic legacy migration. Native project-sequence journal/history, scope and retained receipt reads are additive scoped Board contracts; internal durable journal/approval/task/package events are not a new public Session event stream. Generated client shapes and exact historical prefix do not confer current execution authority. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. One native project EventV2 sequence stores versioned card/scope/owner policy and exact private receipt/claim checkpoints. Historical prefix, exact replay, stable canonical Task ID and durable states distinguish unsealed native input from committed journal checkpoint, grade from official acceptance. No reconstruction of missing records or migration activation. Existing indexed bodies revised: S1:s1.api.schema-contracts. Historical-only direct keys (no Git-maintained body): S1:s1.api.stream-contract, S1:s1.api.surface-disposition, S1:s1.core.persistence. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.domains"
+    ],
+    "sources": {
+      "packages/schema/src/board.ts": "100644:88cafa35eb4ffad5c819e8d017093dcd22a8e065",
+      "packages/schema/src/maestro-event.ts": "100644:b44690959631e5d3c2104529eedbaf60841d84db",
+      "packages/schema/src/upstream-attribution.ts": "100644:2e244c0c598fb74c13ae3b53efe8a9bc8104d427"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native API/schema/protocol boundaries. Affected direct claims: Private Board project journal/scope/policy, native Maestro admission/reservation/review/task/package observations and versioned Task definitions/placement are distinct durable contracts. Historical public Session compaction versions remain; exact current public event inventory is unchanged by private Board records. Historical readers distinguish queued, recorded, graded and official acceptance; no automatic legacy migration. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Native project Board adds scoped campaign/sprint/Task and historical evidence/Insights, explicit acceptance-policy controls, retained-only reconciliation and no-wake preparation in the existing domain. Private records/DTO projections are not a second state store or authority, and legacy compatibility remains. Existing indexed bodies revised: S1:s1.api.schema-contracts. Historical-only direct keys (no Git-maintained body): S1:s1.api.surface-disposition, S1:s1.subslice04.domains. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.domains"
+    ],
+    "sources": {
+      "packages/protocol/src/groups/board.ts": "100644:c3bb92e8f7e360a2ef0518a9a5c44a412004344a",
+      "packages/server/src/handlers/board.ts": "100644:12db07790788317510a48fe7782774f8e0047c7e"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native API/schema/protocol boundaries. Affected direct claims: Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Native project Board adds scoped campaign/sprint/Task and historical evidence/Insights, explicit acceptance-policy controls, retained-only reconciliation and no-wake preparation in the existing domain. Private records/DTO projections are not a second state store or authority, and legacy compatibility remains. Historical-only direct keys (no Git-maintained body): S1:s1.api.surface-disposition, S1:s1.subslice04.domains. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries",
+      "S1:s1.subslice02.authority.l2",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/workflow/host.ts": "100644:367c266311fedec185ddf2043fd234c6baa88e80"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Maestro/Board host evidence and authority. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. One Maestro authority per acquired canonical WP/campaign mandate; shared reference never delegates. Task generation and owner-pinned WP acceptance policy are checked at grant/admission/transport/closure. Owner exception and explicit reserved authority remain distinct; no default human approval or agent-created grant. Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Native contribution graph composes exact scoped preparation, retained-only reconciliation, immutable frozen Task candidate and candidate-specific Lucy. General assessment is native no-tools advisory and named package evidence is distinct; official WP closure is guarded by exact owner-pinned policy. These are controlled host qualifications, no dispatch authority from read path. Canonical Task definitions and workflow bind from exact reviewed Archie plan. Delegated approved campaign scope grants one generation, isolated Charlie child and independent Lucy; native grade/accepted artifact and General/advisory/package coverage remain separate. Exact Maestro WP closure releases only eligible dependents under authority/resources; no automatic human fallback. Native Task generation binds distinct retained child/worktree/arm and exact signed ledger. Scope/model/physical/drift checks and actual no-retry transport hold uncertain outcomes. Controlled prior signed grade/acceptance is verified read-only before separate official checkpoint; no missing sandbox bypass. Actual controlled vertical: capture → retained Maestro/Archie and formal reviewed plan → isolated canonical Task generation/staging → recorded scoped backend outcome/frozen candidate → independent Lucy receipt → controlled signed grade → official Task immutable artifact → composed WP/General advisory/named package evidence → Maestro official WP closure. Only eligible prereq/resource consumers stage once with no wake. User enters existing selected project; empty intent capture, canonical scopes and explicit owner/campaign policy determine eligible work. Feature flags preserve legacy; no default execution, ungranted authority or live model activation. Native Task/General preparation and scope changes remain independently constrained. Preserve native private event version/history, exact Task generation, physical custody, owner policy and signed receipts. Lost ACK/cold restart reconcile durable input or retained checkpoint once; stale policy/generation/ref/receipt holds. Use original evidence and explicit controlled-vs-live limits; no native Atlas activation or retroactive rewriting. Current actual controlled host routes stage, read and reconcile expert evidence from retained sessions. Genuine holds (including missing sandbox) are visible and cannot be converted into verdict/grade/closure. Exact signed grade and immutable Task acceptance separate; WP closure requires General/named coverage/pinned policy; paused or resource-held consumers remain staged only when eligible. Project owner supplies explicit campaign scope and versioned acceptance policy; one Maestro controls each acquired canonical WP. Archie plans, independent Lucy reviews, Charlie Relay executes/grades, General advisory does not close. Exact Maestro official Task/WP acceptance and resource/predecessor gates govern successor preparation; no default human decision or duplicated execution. Existing indexed bodies revised: S1:s1.core.boundaries, S1:s1.subslice02.authority.l2, S3:s3-l1-maestro, S3:s3-l1-relay, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l2-relay, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.boundaries",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/governance/workflow-admission.ts": "100644:c95059dccd76869083ac9a6dcaa4dbb091f3c541"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Maestro/Board host evidence and authority. Affected direct claims: Existing native EventV2 Board coordination, Maestro authority, Session admission and Relay backend execution remain separate. Canonical Tasks use isolated exact ProjectCopy custody, real child session, independent Lucy and signed Relay grade; General advisory and official WP closure use separate frozen evidence and owner policy. Retained-only host reconciliation does not replay effects or dispatch provider calls. Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Native contribution graph composes exact scoped preparation, retained-only reconciliation, immutable frozen Task candidate and candidate-specific Lucy. General assessment is native no-tools advisory and named package evidence is distinct; official WP closure is guarded by exact owner-pinned policy. These are controlled host qualifications, no dispatch authority from read path. Canonical Task definitions and workflow bind from exact reviewed Archie plan. Delegated approved campaign scope grants one generation, isolated Charlie child and independent Lucy; native grade/accepted artifact and General/advisory/package coverage remain separate. Exact Maestro WP closure releases only eligible dependents under authority/resources; no automatic human fallback. Native Task generation binds distinct retained child/worktree/arm and exact signed ledger. Scope/model/physical/drift checks and actual no-retry transport hold uncertain outcomes. Controlled prior signed grade/acceptance is verified read-only before separate official checkpoint; no missing sandbox bypass. Actual controlled vertical: capture → retained Maestro/Archie and formal reviewed plan → isolated canonical Task generation/staging → recorded scoped backend outcome/frozen candidate → independent Lucy receipt → controlled signed grade → official Task immutable artifact → composed WP/General advisory/named package evidence → Maestro official WP closure. Only eligible prereq/resource consumers stage once with no wake. User enters existing selected project; empty intent capture, canonical scopes and explicit owner/campaign policy determine eligible work. Feature flags preserve legacy; no default execution, ungranted authority or live model activation. Native Task/General preparation and scope changes remain independently constrained. Preserve native private event version/history, exact Task generation, physical custody, owner policy and signed receipts. Lost ACK/cold restart reconcile durable input or retained checkpoint once; stale policy/generation/ref/receipt holds. Use original evidence and explicit controlled-vs-live limits; no native Atlas activation or retroactive rewriting. Current actual controlled host routes stage, read and reconcile expert evidence from retained sessions. Genuine holds (including missing sandbox) are visible and cannot be converted into verdict/grade/closure. Exact signed grade and immutable Task acceptance separate; WP closure requires General/named coverage/pinned policy; paused or resource-held consumers remain staged only when eligible. Project owner supplies explicit campaign scope and versioned acceptance policy; one Maestro controls each acquired canonical WP. Archie plans, independent Lucy reviews, Charlie Relay executes/grades, General advisory does not close. Exact Maestro official Task/WP acceptance and resource/predecessor gates govern successor preparation; no default human decision or duplicated execution. Existing indexed bodies revised: S1:s1.core.boundaries, S3:s3-l1-maestro, S3:s3-l1-relay, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l2-relay, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/board-native-admission.ts": "100644:a623067940d3e55c50bb27ecf5c9f2bc71a884a5",
+      "modules/maestro/coordination/src/v2/board-native-evidence.ts": "100644:95dfc694a07ef22aa271da166f50e5dad5ab2d01",
+      "modules/maestro/coordination/src/v2/board-native-insights.ts": "100644:388de066e04e38657d0a92b4d743538d66960bb4",
+      "modules/maestro/coordination/src/v2/board-native-integration.ts": "100644:e264737314ae26940febf2b045e0777572c83838",
+      "modules/maestro/coordination/src/v2/board-native-mandate.ts": "100644:ef1b0ca66611cb2e646853116171de0c6be4f4bf",
+      "modules/maestro/coordination/src/v2/board-native-package.ts": "100644:08d4d1bbf9463a08573493d7247d9d982c2fec79",
+      "modules/maestro/coordination/src/v2/board-native-plan-read.ts": "100644:132a23632039f90950fd2a6770eb3f3859f50374",
+      "modules/maestro/coordination/src/v2/board-native-planning.ts": "100644:b901f68ab780f7b86c83e83a1c078b0f77e6cd22",
+      "modules/maestro/coordination/src/v2/board-native-progression.ts": "100644:90cd66bf7959ce212b64df610bd36a7d8ea9e45f",
+      "modules/maestro/coordination/src/v2/board-native-review-blocked.ts": "100644:86a971d542639a5997da5e7703072bed8129df0f",
+      "modules/maestro/coordination/src/v2/board-native-review.ts": "100644:88424d17e50070763b06d945ad701333a60f98d4",
+      "modules/maestro/coordination/src/v2/board-native-settlement.ts": "100644:323fd29e8cdf2ca471b0fad69ec9d07ed838daf9",
+      "modules/maestro/coordination/src/v2/board-native-task-mandate.ts": "100644:fb593f79d63aefa9b83eba6e183a1f123839661f",
+      "modules/maestro/coordination/src/v2/board-native-task-plan.ts": "100644:ecfa50e4a87b527177514d194ebc04862ddef503",
+      "modules/maestro/coordination/src/v2/board-native-task-preparation.ts": "100644:47d7c9b74ffbd96d4c410fe322d34572dde45058",
+      "modules/maestro/coordination/src/v2/board-native-validation.ts": "100644:e7a9a18b93804ec33aef89368aa2e4527e97c78a",
+      "modules/maestro/coordination/src/v2/board-planning-host.ts": "100644:c1b652e0c15b2883b8446cd11159cbaf818af3d9",
+      "modules/maestro/coordination/src/v2/seats.ts": "100644:b0a9f6c1d9f622c1b03956110a582b6f8572be83",
+      "modules/maestro/coordination/src/v2/workflow/board-arm.ts": "100644:350bf4ad988d07a9e126813ed5f43328b3512ae4"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Maestro/Board host evidence and authority. Affected direct claims: Actual composed host joins Board journal, Maestro authority, native planning/readiness, Task placement/session/Relay, independent Lucy, signed grade/immutable artifact and General/official WP closure. Retained-only HTTP reconciliation observes exact prior evidence; preparation queues without wake. No live provider/analyzer/package execution claim. Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Native contribution graph composes exact scoped preparation, retained-only reconciliation, immutable frozen Task candidate and candidate-specific Lucy. General assessment is native no-tools advisory and named package evidence is distinct; official WP closure is guarded by exact owner-pinned policy. These are controlled host qualifications, no dispatch authority from read path. Canonical Task definitions and workflow bind from exact reviewed Archie plan. Delegated approved campaign scope grants one generation, isolated Charlie child and independent Lucy; native grade/accepted artifact and General/advisory/package coverage remain separate. Exact Maestro WP closure releases only eligible dependents under authority/resources; no automatic human fallback. Actual controlled vertical: capture → retained Maestro/Archie and formal reviewed plan → isolated canonical Task generation/staging → recorded scoped backend outcome/frozen candidate → independent Lucy receipt → controlled signed grade → official Task immutable artifact → composed WP/General advisory/named package evidence → Maestro official WP closure. Only eligible prereq/resource consumers stage once with no wake. User enters existing selected project; empty intent capture, canonical scopes and explicit owner/campaign policy determine eligible work. Feature flags preserve legacy; no default execution, ungranted authority or live model activation. Native Task/General preparation and scope changes remain independently constrained. Preserve native private event version/history, exact Task generation, physical custody, owner policy and signed receipts. Lost ACK/cold restart reconcile durable input or retained checkpoint once; stale policy/generation/ref/receipt holds. Use original evidence and explicit controlled-vs-live limits; no native Atlas activation or retroactive rewriting. Current actual controlled host routes stage, read and reconcile expert evidence from retained sessions. Genuine holds (including missing sandbox) are visible and cannot be converted into verdict/grade/closure. Exact signed grade and immutable Task acceptance separate; WP closure requires General/named coverage/pinned policy; paused or resource-held consumers remain staged only when eligible. Project owner supplies explicit campaign scope and versioned acceptance policy; one Maestro controls each acquired canonical WP. Archie plans, independent Lucy reviews, Charlie Relay executes/grades, General advisory does not close. Exact Maestro official Task/WP acceptance and resource/predecessor gates govern successor preparation; no default human decision or duplicated execution. Existing indexed bodies revised: S3:s3-l1-integrations, S3:s3-l1-maestro, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/upstream-result.ts": "100644:8bf03b31e7d6111f44e1592b496e3d65f4baadeb",
+      "modules/maestro/coordination/src/v2/governance/evidence.ts": "100644:61c0db13fd3adbde0858ea9d3b8d0de3531df6cb",
+      "modules/maestro/coordination/src/v2/governance/workflow.ts": "100644:3b225d0669db6c45adf29c116039c5e80e39b0da",
+      "modules/maestro/coordination/src/v2/tools/admission.ts": "100644:a84eb716f070894c9313af326eb65403ce958f45",
+      "modules/maestro/coordination/src/v2/tools/approval.ts": "100644:2821a36fc32026c5b49b8e7a09cc6f8bd8398d7e",
+      "modules/maestro/coordination/src/v2/tools/planning.ts": "100644:6a12a71a8642fadeaa694496f46d74302ffd706e",
+      "modules/maestro/coordination/src/v2/tools/review-records.ts": "100644:4eda06cc2a03014e6d1352d0625f2e8b61435769",
+      "modules/maestro/coordination/src/v2/tools/review.ts": "100644:e5a5e3fae55b9abb2528e59326e30801e65453fa",
+      "modules/maestro/coordination/src/v2/workflow/records.ts": "100644:c5043a8133ab7138607dbfe92b16295dbf6195fa",
+      "modules/maestro/coordination/src/v2/workflow/review.ts": "100644:32a25cd04a2cc87e8d9c338d05d4d327fc58dddc",
+      "modules/maestro/coordination/src/v2/workflow/upstream-provenance.ts": "100644:af78ad48263622392e02ecd00e9dcffe98677466"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Maestro/Board host evidence and authority. Affected direct claims: Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Existing indexed bodies revised: S3:s3-l1-maestro. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/governance.ts": "100644:2c91914d75d882db9408f51b02c53fe19b9e815b",
+      "modules/maestro/coordination/src/v2/governance/dispatch.ts": "100644:ed33014769af317c4943174f8435322518416754",
+      "modules/maestro/coordination/src/v2/governance/records.ts": "100644:ac7bf4b569b8f088f9cb861e9063f00c9306d255",
+      "modules/maestro/coordination/src/v2/governance/reservation.ts": "100644:3c81c8d3f4610d976b5f435f540a7c49e08ba817",
+      "modules/maestro/coordination/src/v2/governance/write-roots.ts": "100644:db07b39c2a50bed266e4043fc7255f16fffb8b19",
+      "modules/maestro/coordination/src/v2/tools.ts": "100644:9cb0fba1991c5d78f3bc22387b672a106579bce4",
+      "modules/maestro/coordination/src/v2/workflow/settlement.ts": "100644:7fc5d3a5a40b407dd5eb3d93ec353ccd7a9d15c1"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Maestro/Board host evidence and authority. Affected direct claims: Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Native contribution graph composes exact scoped preparation, retained-only reconciliation, immutable frozen Task candidate and candidate-specific Lucy. General assessment is native no-tools advisory and named package evidence is distinct; official WP closure is guarded by exact owner-pinned policy. These are controlled host qualifications, no dispatch authority from read path. Canonical Task definitions and workflow bind from exact reviewed Archie plan. Delegated approved campaign scope grants one generation, isolated Charlie child and independent Lucy; native grade/accepted artifact and General/advisory/package coverage remain separate. Exact Maestro WP closure releases only eligible dependents under authority/resources; no automatic human fallback. Actual controlled vertical: capture → retained Maestro/Archie and formal reviewed plan → isolated canonical Task generation/staging → recorded scoped backend outcome/frozen candidate → independent Lucy receipt → controlled signed grade → official Task immutable artifact → composed WP/General advisory/named package evidence → Maestro official WP closure. Only eligible prereq/resource consumers stage once with no wake. User enters existing selected project; empty intent capture, canonical scopes and explicit owner/campaign policy determine eligible work. Feature flags preserve legacy; no default execution, ungranted authority or live model activation. Native Task/General preparation and scope changes remain independently constrained. Preserve native private event version/history, exact Task generation, physical custody, owner policy and signed receipts. Lost ACK/cold restart reconcile durable input or retained checkpoint once; stale policy/generation/ref/receipt holds. Use original evidence and explicit controlled-vs-live limits; no native Atlas activation or retroactive rewriting. Current actual controlled host routes stage, read and reconcile expert evidence from retained sessions. Genuine holds (including missing sandbox) are visible and cannot be converted into verdict/grade/closure. Exact signed grade and immutable Task acceptance separate; WP closure requires General/named coverage/pinned policy; paused or resource-held consumers remain staged only when eligible. Project owner supplies explicit campaign scope and versioned acceptance policy; one Maestro controls each acquired canonical WP. Archie plans, independent Lucy reviews, Charlie Relay executes/grades, General advisory does not close. Exact Maestro official Task/WP acceptance and resource/predecessor gates govern successor preparation; no default human decision or duplicated execution. Existing indexed bodies revised: S3:s3-l1-maestro, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.session-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.project",
+      "S1:s1.core.session-admission",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.session-state-completion",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/src/session.ts": "100644:0d24e9ca2d3066bee1140d045aaa110f06a6fc48"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Session/runner exact input custody. Affected direct claims: Reserved Board planning, General, backend Task and independent Lucy identity checks fence native Session lifecycle, prompt, exact model, parent/location and physical worktree. No ordinary direct lifecycle/prompt/resume creates authority. No-wake queue and retained-only settlement remain distinct from dispatch. Feature-gated native selected-project lifecycle covers canonical cards/Tasks, campaign/sprint views, Insights, explicit policy and native proof read/preparation/reconciliation. Legacy path remains. Retained-only commands verify actual already-produced evidence; staging is no wake, not live provider start. No production activation. Existing core-project association remains canonical. Campaign/sprint overlap uses references; only exact acquired campaign authority can execute. Task placement uses actual selected project, pinned immutable accepted predecessor/base and a distinct managed local worktree registration; Generic displacement/drift is held. No separate portfolio. Native planning/Task/review/General preparation retains deterministic session/input identity, exact project, original authority, current policy and generation. SessionInput is admitted once with no wake; journal seal can recover the actual durable unsealed queue after restart. Raw prompts, mismatched child/generation, revocation and stale scope are refused. Native Board configuration remains opt-in, selected project and owner-pinned WP policy explicit. Managed ProjectCopy placement pins exact context HEAD, canonical project and accepted predecessor commit, actual registration/location; no ambient branch or scope can substitute for the approved basis. Native journal seals one authoritative progression after corresponding actual durable input/turn/review/grade/accepted artifact. Lost acknowledgments and cold exact retry recover original queue or observation once, without redispatch. Official Task/WP closure is distinct from grade/review and controls the exact dependent readiness. Board native host composes existing Location/Session, Atlas context, retained scoped proof and explicit owner policy without changing native Genesis ownership or generation publication. Reserved Board turns keep ordinary Rivet working-memory host protections separate. No live provider/analyzer, native Genesis activation or replacement generation is implied. Existing indexed bodies revised: S1:s1.core.project, S1:s1.core.session-admission, S1:s1.subslice01.config-project-supplement, S1:s1.subslice01.session-state-completion, S4:S4:L1:host-boundaries. Historical-only direct keys (no Git-maintained body): S1:s1.api.session-contract, S1:s1.api.surface-disposition. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/core/src/session/runner/llm.ts": "100644:a6698a35fe763239bd6d74a13a0c467f5da1c9ad"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Session/runner exact input custody. Affected direct claims: The rebased runner retains upstream physical Rivet working-memory custody, exact wire and ordinary lifecycle. Reserved Board planning, General, Task and Task reviewer use exact frozen prompt/model/lease, no auxiliary title/compaction/Frontier effects, and explicit approved tool/transport checks. Existing typed marker on an unqualified reserved turn holds; never strip or fabricate a history. Exact grant/generation, owner policy, model, location/registration, tool/write-root custody and actual pretransport checks govern native Tasks. Independent reviewer evidence, real frozen literal Git tree, signed grade and exact immutable accepted artifact remain separate. Real unavailable sandbox holds before commands; no fallback or provider retry. Native planning/Task/review/General preparation retains deterministic session/input identity, exact project, original authority, current policy and generation. SessionInput is admitted once with no wake; journal seal can recover the actual durable unsealed queue after restart. Raw prompts, mismatched child/generation, revocation and stale scope are refused. Native runner scopes no-tool planning/General, qualified Task local tools and reviewer tools precisely; current permit/model/location and transport checks enforce no retry for uncertain Task/review/General dispatch. Ordinary Rivet protections remain. Retained-only result reconciliation verifies actual session/tool/attempt/receipt without running a provider or grade; no automatic acceptance. Native controlled tests track exact Step, tool, retained response, review, signed grade, official acceptance and authorized staged successor separately. Native step facts drive historical period/seat/model/scope Insights with unknown cost/usage explicit and no overlaps double-counted. No live model or billing claim. Native journal seals one authoritative progression after corresponding actual durable input/turn/review/grade/accepted artifact. Lost acknowledgments and cold exact retry recover original queue or observation once, without redispatch. Official Task/WP closure is distinct from grade/review and controls the exact dependent readiness. Reserved Task runner allowlists exact qualified tools and checks current lease, physical write roots and actual transport. Candidate-specific Lucy has independently scoped read-only review tool surface; General no-tools advisory. The sandbox is mandatory for real package/grade work; unavailable dependency is held, controlled receipts explicitly labeled. Board native host composes existing Location/Session, Atlas context, retained scoped proof and explicit owner policy without changing native Genesis ownership or generation publication. Reserved Board turns keep ordinary Rivet working-memory host protections separate. No live provider/analyzer, native Genesis activation or replacement generation is implied. Existing indexed bodies revised: S1:s1.core.security, S1:s1.core.session-admission, S1:s1.core.session-execution, S1:s1.subslice01.session-state-completion, S1:s1.subslice02.tools-security-completion, S4:S4:L1:host-boundaries. Historical-only direct keys (no Git-maintained body): S1:s1.core.context, S1:s1.subslice01.runtime-models-economy-completion. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/core/src/session/runner/llm-turn.ts": "100644:cf2125d11f038d2f9e51e835913f4e0cc03901c4"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Session/runner exact input custody. Affected direct claims: Native Board metrics derive from actual durable Session step and tool facts, distinguish started/ended/failed and unknown usage/cost, and attribute exact canonical project/WP/Task/campaign acquire scope and reporting period. Overlapping references do not duplicate spend. Resource caps fail closed when evidence is unknown; scoped controlled fixtures are not billing. Native controlled tests track exact Step, tool, retained response, review, signed grade, official acceptance and authorized staged successor separately. Native step facts drive historical period/seat/model/scope Insights with unknown cost/usage explicit and no overlaps double-counted. No live model or billing claim. Actual composed host joins Board journal, Maestro authority, native planning/readiness, Task placement/session/Relay, independent Lucy, signed grade/immutable artifact and General/official WP closure. Retained-only HTTP reconciliation observes exact prior evidence; preparation queues without wake. No live provider/analyzer/package execution claim. Maestro governs canonical WP/campaign authority and reviewed Task DAG. Archie authors exact five-axiom Task plan/workflow; independent Lucy review/grade and immutable artifact are evidence, not authority. Exact owner-pinned policy, General advisory and named package coverage are required for official WP closure; model claims cannot release dependencies. Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held. Existing indexed bodies revised: S3:s3-l1-integrations, S3:s3-l1-maestro, S3:s3-l1-relay. Historical-only direct keys (no Git-maintained body): S1:s1.core.economy, S1:s1.subslice01.runtime-models-economy-completion. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.session-admission",
+      "S1:s1.subslice01.session-state-completion",
+      "S2:s2.l1.app-session",
+      "S2:s2.l2.app-session"
+    ],
+    "sources": {
+      "packages/core/src/session/input.ts": "100644:efaa1b14ebf709e31989762d5b68d15c10e3b5f4"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; native Session/runner exact input custody. Affected direct claims: Native planning/Task/review/General preparation retains deterministic session/input identity, exact project, original authority, current policy and generation. SessionInput is admitted once with no wake; journal seal can recover the actual durable unsealed queue after restart. Raw prompts, mismatched child/generation, revocation and stale scope are refused. Native journal seals one authoritative progression after corresponding actual durable input/turn/review/grade/accepted artifact. Lost acknowledgments and cold exact retry recover original queue or observation once, without redispatch. Official Task/WP closure is distinct from grade/review and controls the exact dependent readiness. Native Board chapter stays within selected Orchestra project. Actual Workroom exposes canonical Task definitions/dependencies, exact plan/readiness/review/grade/acceptance and scope/Insights, with no fake live action state. Owner policy editor is explicit and feature-gated; no claim of final premium UI or activation. Scoped Workroom/Insights preserve selected project and exact native history, including stale delayed proof refusal and retained recorded state. Official Task/WP acceptance displays exact receipts rather than inferred success; explicit owner policy changes hold stale authorization. Controlled real browser tests are not production UX qualification. Existing indexed bodies revised: S1:s1.core.session-admission, S1:s1.subslice01.session-state-completion, S2:s2.l1.app-session, S2:s2.l2.app-session. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_turns.l1"
+    ],
+    "sources": {
+      "packages/llm/src/route/executor.ts": "100644:32beb1927239d50f25bc20c39eb250bf2fbb2d7d"
+    },
+    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; scoped provider transport retry boundary. Affected direct claims: The existing RequestExecutor adds scoped NoRetry Context reference, default false. Qualified Task/review/General host paths supply true and check current authority at actual transport; retryable HTTP status is still accurately described, but no automatic replay. Ordinary routing/retry policy remains unchanged. Scoped NoRetry prevents automatic repeat of uncertain qualified native Task/review/General dispatch while the existing ordinary default remains. Actual native turn/attempt proof and explicit held outcome govern recovery; no failed request is restated as completion. Existing indexed bodies revised: S1:s1.runtime.llm_providers.l1. Historical-only direct keys (no Git-maintained body): S1:s1.runtime.llm_turns.l1. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
   }
 ]

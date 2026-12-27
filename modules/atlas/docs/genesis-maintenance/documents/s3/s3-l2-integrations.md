@@ -83,3 +83,9 @@ Este L2 candidato mantém regras H de retry/unknown e limita deltas P ao estáti
 ## Evidência local de testes na revisão de PR
 
 A revisão de PR só associa um teste ao código quando as árvores capturadas no início e no fim do turno coincidem com a árvore do commit. Isso cobre testes anteriores ao commit. Sem as duas capturas, a execução fica fora da evidência. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Native Board — scoped source maintenance (aggregate)
+
+Native contribution graph composes exact scoped preparation, retained-only reconciliation, immutable frozen Task candidate and candidate-specific Lucy. General assessment is native no-tools advisory and named package evidence is distinct; official WP closure is guarded by exact owner-pinned policy. These are controlled host qualifications, no dispatch authority from read path.
+
+Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. Source code tree `0322eedcb40dbbb9958bd20f6d6f8cf9977ab301`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-insights.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-package.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

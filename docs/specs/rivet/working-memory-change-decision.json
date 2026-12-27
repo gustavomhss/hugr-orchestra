@@ -1,7 +1,7 @@
 {
   "version": 1,
   "base": "3c9584653a6982adf49e76a1a5a45c7232f42c11",
-  "diffSHA256": "aa567d402592e891fb3942eb260affb33f1416976325102f801575d05dcc3131",
+  "diffSHA256": "e2e1a62a20b7f27ab81cc601d3b36acc5ec397f18e8203f4274ab0fa30352a8b",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,10 +16,12 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing the complete native Board stack as one aggregate candidate. This record is not an owner approval.",
+  "reason": "PROPOSED exact owner review; this record does not represent approval. PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing the complete native Board stack as one aggregate candidate. This record is not an owner approval. Atlas Genesis documentary reconciliation is carried with the source stack; no gate, native activation, production qualification or runtime semantics changed.",
   "replacementEvidence": [
+    "Exact candidate source tree bcf4d7e7c0e447bccc6cc2a1f92833077e8b9447; original tested code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; unchanged frozen Rivet judge tree 401a85a21b883eac12c911ba8916614c275b302d. Only Atlas documentary sources and this proposed exact decision differ from the previously published boundary.",
     "Exact source tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; 17 protected paths; frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d.",
     "Rebased aggregate controlled Board suite: 1095 assertions; focused Rivet: 511 assertions; schema/SDK/guard checks passed locally. These are aggregate diagnostic results, not a hosted required-check receipt or proof of per-boundary conformance.",
-    "Official native conformance and mandatory checks remain pending; production sandbox activation remains held."
+    "Official native conformance and mandatory checks remain pending; production sandbox activation remains held.",
+    "Actual local aggregate Atlas Genesis freshness: 190 documents, 434 changed sources, 0 pending; 30 documentary files; git diff --check clean."
   ]
 }
