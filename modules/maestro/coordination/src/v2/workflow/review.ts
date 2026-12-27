@@ -55,13 +55,23 @@ export const result = Effect.fn("WorkflowReviewV2.result")(function* (
   const run=(input.strictWritePaths?literalGit(git):git).run
   return yield* Effect.gen(function* () {
     if(input.strictWritePaths){const filters=yield* run(["config","--get-regexp","^filter\\."],{cwd});if(filters.truncated||filters.exitCode!==1)return {status:"unsupported-filter" as const}}
-    const head = yield* run(["rev-parse", "HEAD"], { cwd })
-    if (head.exitCode || head.text().trim() !== input.base) return { status: "head-moved" as const }
+    // The native Task path can observe adjacent HEAD and index location in one literal Git invocation.
+    const paired=input.strictWritePaths?yield* run(['rev-parse','HEAD','--path-format=absolute','--git-path','index'],{cwd}):undefined
+    const raw=paired?.stdout.toString('utf8')??''
+    const matched=paired&&!paired.exitCode&&!paired.truncated&&Buffer.from(raw,'utf8').equals(paired.stdout)?/^([0-9a-f]{40}|[0-9a-f]{64})\r?\n([^\r\n\0]+)\r?\n(?![\s\S])/.exec(raw):null
+    let source:string
+    if(matched&&path.isAbsolute(matched[2]!)&&matched[2]===matched[2]!.trim()){
+      if(matched[1]!==input.base)return {status:'head-moved' as const}
+      source=matched[2]!
+    }else{
+      const head=yield* run(['rev-parse','HEAD'],{cwd})
+      if(head.exitCode||head.text().trim()!==input.base)return {status:'head-moved' as const}
+      const shared=yield* run(['rev-parse','--path-format=absolute','--git-path','index'],{cwd})
+      if(shared.exitCode||shared.truncated)return {status:'unavailable' as const}
+      source=shared.text().trim()
+    }
     // Git's racy-index check uses the index timestamp. The clone must not make cached entries look older.
-    const shared = yield* run(["rev-parse", "--path-format=absolute", "--git-path", "index"], { cwd })
-    if (shared.exitCode || shared.truncated) return { status: "unavailable" as const }
     const copied = yield* Effect.tryPromise(async () => {
-      const source = shared.text().trim()
       // Observe before copying: a concurrently replaced index can only require a more conservative check.
       const timestamp = Math.floor((await stat(source)).mtimeMs / 1000)
       await copyFile(source, index)

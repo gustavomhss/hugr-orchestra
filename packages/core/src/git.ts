@@ -181,6 +181,14 @@ const layer = Layer.effect(
 
       const cwd = path.dirname(dotgit)
       const git = run(cwd, proc)
+      // Observe adjacent repository paths together; unusual or unsupported output retains the original discovery path.
+      const paired=yield* git(['rev-parse','--show-toplevel','--git-dir','--git-common-dir'])
+      const match=paired.exitCode===0?/^([^\r\n\0\uFFFD]+)\r?\n([^\r\n\0\uFFFD]+)\r?\n([^\r\n\0\uFFFD]+)\r?\n(?![\s\S])/.exec(paired.text):null
+      if(match)return new Repository({
+        worktree:AbsolutePath.make(resolvePath(cwd,match[1]!)),
+        gitDirectory:AbsolutePath.make(resolvePath(cwd,match[2]!)),
+        commonDirectory:AbsolutePath.make(resolvePath(cwd,match[3]!)),
+      })
       const topLevel = yield* git(["rev-parse", "--show-toplevel"])
       const gitDir = yield* git(["rev-parse", "--git-dir"])
       const commonDir = yield* git(["rev-parse", "--git-common-dir"])

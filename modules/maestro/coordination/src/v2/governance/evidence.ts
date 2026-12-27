@@ -26,11 +26,22 @@ export type Services = {
 }
 
 export const current = Effect.fn("GovernanceEvidenceV2.current")(function* (git: GitCli.Interface, directory: string) {
-  const root = yield* git.run(["rev-parse", "--show-toplevel"], { cwd: directory })
-  const worktree = root.text().replace(/\r?\n$/, "")
-  if (root.exitCode !== 0 || !worktree) return undefined
-  const head = yield* git.run(["rev-parse", "HEAD"], { cwd: worktree })
-  if (head.exitCode !== 0) return undefined
+  // One observation is equivalent only when the requested cwd is already the literal Git root.
+  const paired=yield* git.run(['rev-parse','--show-toplevel','--verify','HEAD'],{cwd:directory})
+  const raw=paired.stdout.toString('utf8')
+  const match=(!paired.exitCode&&!paired.truncated&&Buffer.from(raw,'utf8').equals(paired.stdout))?/^([^\r\n\0]+)\r?\n([0-9a-f]{40}|[0-9a-f]{64})\r?\n(?![\s\S])/.exec(raw):null
+  const sameRoot=(a:string,b:string)=>path.isAbsolute(a)&&path.isAbsolute(b)&&(process.platform==='win32'?a.replaceAll('\\','/')===b.replaceAll('\\','/'):a===b)
+  let worktree:string,headSHA:string
+  if(match&&sameRoot(directory,match[1]!)){
+    worktree=match[1]!;headSHA=match[2]!
+  }else{
+    const root=yield* git.run(['rev-parse','--show-toplevel'],{cwd:directory})
+    worktree=root.text().replace(/\r?\n$/,'')
+    if(root.exitCode!==0||!worktree)return undefined
+    const head=yield* git.run(['rev-parse','HEAD'],{cwd:worktree})
+    if(head.exitCode!==0)return undefined
+    headSHA=head.text().trim()
+  }
   // Atlas Memory logs are versioned with the code but are not task output: a Memory write never makes a context stale.
   const diff = yield* git.run(["diff", "--binary", "--no-ext-diff", "HEAD", "--", ".", ...MEMORY], { cwd: worktree })
   const untracked = yield* git.run(["ls-files", "--others", "--exclude-standard", "-z", "--", ".", ...MEMORY], {
@@ -45,7 +56,7 @@ export const current = Effect.fn("GovernanceEvidenceV2.current")(function* (git:
   return {
     directory,
     branch: (yield* git.branch(worktree)) ?? "DETACHED",
-    headSHA: head.text().trim(),
+    headSHA,
     changedPaths: (yield* git.status(worktree))
       .map((item) => item.file)
       .filter((file) => !MEMORY_LOGS.includes(file) && !MEMORY_TREE.test(file))

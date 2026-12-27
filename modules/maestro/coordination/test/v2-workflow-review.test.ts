@@ -132,6 +132,47 @@ test("the workers' result is the working tree as a Git tree, bounded by HEAD and
     }),
   ))
 
+test("strict native result pairs actual HEAD and index without altering literal Git evidence",()=>
+  run((directory,git)=>Effect.gen(function*(){
+    const cli=yield* GitCli.Service
+    yield* git("config","--local","core.autocrlf","false")
+    const base=yield* git("rev-parse","HEAD"),index=yield* git("rev-parse","--path-format=absolute","--git-path","index")
+    const original=yield* Effect.promise(()=>fs.readFile(index))
+    yield* write(directory,"src/a.ts","export const a = 2\n")
+    const input={worktree:directory,base,writePaths:["src"],maxOutputBytes:1024*1024,strictWritePaths:true}
+    const pair=["rev-parse","HEAD","--path-format=absolute","--git-path","index"].join("\0"),head=["rev-parse","HEAD"].join("\0"),shared=["rev-parse","--path-format=absolute","--git-path","index"].join("\0")
+    const observe=(mutate?:(r:GitCli.Result)=>GitCli.Result)=>Effect.gen(function*(){
+      const calls:string[]=[]
+      const traced:Pick<GitCli.Interface,"run">={run:(args,opts)=>cli.run(args,opts).pipe(Effect.map(result=>{
+        const key=(args[0]==="--no-replace-objects"?args.slice(1):args).join("\0")
+        calls.push(key);return key===pair&&mutate?mutate(result):result
+      }))}
+      const result=yield* WorkflowReviewV2.result(traced,input)
+      return {result,calls}
+    })
+    const fast=yield* observe(),baseline=yield* observe(r=>({...r,exitCode:1}))
+    expect(fast.result.status).toBe("ready")
+    expect(fast.result).toEqual(baseline.result)
+    expect(fast.calls).toContain(pair);expect(fast.calls).not.toContain(head);expect(fast.calls).not.toContain(shared)
+    expect(baseline.calls).toContain(head);expect(baseline.calls).toContain(shared)
+    const replace=(r:GitCli.Result,stdout:Buffer):GitCli.Result=>({...r,stdout,text:()=>stdout.toString("utf8")})
+    for(const mutate of [
+      (r:GitCli.Result)=>({...r,truncated:true}),
+      (r:GitCli.Result)=>replace(r,Buffer.from(base+"\nrelative-index\n")),
+      (r:GitCli.Result)=>replace(r,Buffer.from(base+"\n"+index+"\nextra\n")),
+      (r:GitCli.Result)=>replace(r,Buffer.from([0xff,0x0a])),
+    ]){
+      const fallback=yield* observe(mutate)
+      expect(fallback.result).toEqual(baseline.result);expect(fallback.calls).toContain(head);expect(fallback.calls).toContain(shared)
+    }
+    expect(yield* Effect.promise(()=>fs.readFile(index))).toEqual(original)
+    expect(yield* git("rev-parse","HEAD")).toBe(base)
+    yield* write(directory,"outside.txt","outside\n")
+    expect((yield* observe()).result).toEqual({status:"outside",outside:["outside.txt"]})
+    yield* git("add","-A");yield* git("commit","-qm","moved")
+    expect((yield* observe()).result).toEqual({status:"head-moved"})
+  })),30_000)
+
 test("a racily clean tracked edit remains in the review tree without changing the real index", () =>
   run((directory, git) =>
     Effect.gen(function* () {
