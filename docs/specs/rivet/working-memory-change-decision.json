@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "7288880080d72d87433c19697a5fa809c5a4cfbc",
+  "base": "2f4b2d425b8a3278328129a812003e648ee9e014",
   "diffSHA256": "9e7b3743aac5e747301a4632da0cd83f09ef1691d07652a368faa5a961d81e4b",
   "invariants": [
     "WM01",
@@ -16,10 +16,12 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED exact owner review; this record does not represent approval. Add canonical campaign ownership and sprint references, immutable Task definition graph and historical Insights, including overlap and resource fail-closed controls. Protected tests, manifests and exports extend native cases without weakening the frozen Rivet oracle, changing working-memory lifecycle or relaxing event custody. No default activation, provider calls, release or waiver. Actual owner seal is separately required.",
+  "reason": "PROPOSED exact owner review; this record does not represent approval. Add canonical campaign ownership and sprint references, immutable Task definition graph and historical Insights, including overlap and resource fail-closed controls. Protected tests, manifests and exports extend native cases without weakening the frozen Rivet oracle, changing working-memory lifecycle or relaxing event custody. No default activation, provider calls, release or waiver. Actual owner seal is separately required. Atlas Genesis documentary reconciliation is carried with the source stack; no gate, native activation, production qualification or runtime semantics changed.",
   "replacementEvidence": [
+    "Exact candidate source tree 4e0a150fbd45abe4c08c56147757a05ac5544108; original tested code tree b405c156b9ad528865b827a66af44d522a0aeae8; unchanged frozen Rivet judge tree 401a85a21b883eac12c911ba8916614c275b302d. Only Atlas documentary sources and this proposed exact decision differ from the previously published boundary.",
     "Exact proposed code-only tree b405c156b9ad528865b827a66af44d522a0aeae8; 8 protected changed paths selected by the unchanged base-owned judge. Frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d. WM01-WM12 remain unchanged; no controls removed or waived.",
     "Historical G2p old-base controlled regression 13/886 and actual graph/Insights browser proof; not a green rebased PR.",
-    "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending."
+    "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending.",
+    "The foundation's documentary correction is carried byte-exact through this intermediate review boundary. Final aggregate has separate complete maintenance for the final source tree; no claim of intermediate Genesis qualification."
   ]
 }

@@ -78,3 +78,9 @@ Quando a pergunta é o que muda se uma dependência falhar, o playbook `maestro-
 ## Delta incremental: representação não concede autoridade
 
 O estado fechado registrado de admission/plano/validation pode aparecer como dado host opt-in no wire final de Maestro corrente, se a fonte canônica, o input/corte e a permissão continuarem válidos. A presença do record não prova que o modelo leu o original nem que ainda há autorização ou evidência de Git atual. Nenhum grant, review, lease, work result ou progressão é inferido. Relay, workflow, verification P1b, hosted e scoped não passam por esse caminho. O opt-in depende do Continuity habilitado existente; mantém seus hooks e não cria um motor alternativo.
+
+## Native Board — scoped source maintenance (foundation)
+
+The Board-origin workflow uses retained Maestro authority, explicit planning staging, formal plan/validation, independent review and native host proof rather than a new orchestration protocol. Unknown/stale/blocked evidence is not accepted; the foundation does not represent later canonical Task execution or full WP closure.
+
+Foundation source slice only (native journal, selected-project Workroom and retained planning; later canonical Task/Insights/closure work not part of this slice). Source code tree `1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-plan-read.ts`; `modules/maestro/coordination/src/v2/board-native-planning.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

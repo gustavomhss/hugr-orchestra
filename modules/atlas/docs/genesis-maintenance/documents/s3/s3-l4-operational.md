@@ -126,3 +126,9 @@ Quando o protocolo sintético da prova 06 é analisado, diferencie a identidade 
 ## Evidência local de testes na revisão de PR
 
 Para investigar uma omissão, confira as últimas oito delegações do Maestro e as últimas 32 chamadas locais de bash por sessão, os caminhos, as capturas de árvore e o estado final da chamada. A contagem vem do resumo de unittest quando reconhecido. Uma execução local não substitui a CI. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Native Board — scoped source maintenance (foundation)
+
+Read project/card history through its stable cursor; distinguish captured intent, queued seat, promoted input, recorded plan, readiness and review/hold. Actual host/HTTP controlled fixtures exercise these boundaries; real provider/sandbox and production rollout remain unqualified.
+
+Foundation source slice only (native journal, selected-project Workroom and retained planning; later canonical Task/Insights/closure work not part of this slice). Source code tree `1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-plan-read.ts`; `modules/maestro/coordination/src/v2/board-native-planning.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.
