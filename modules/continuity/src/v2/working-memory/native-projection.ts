@@ -7,6 +7,7 @@ import type { ToolRegistry } from "@orchestra/core/tool/registry"
 import type { AnyTool } from "@orchestra/core/tool/tool"
 import { ContinuityMaskingV2 } from "../masking"
 import { renderWorkingMemory, retainedReferences, validateRetainedWorkingMemory, workingMemoryAnchor } from "./index"
+import { renderConsumerWorkingMemory } from "./artifact"
 import { immutable, NativePreflightRefusal, readRetainedSources } from "./native-adapter"
 import { NativeWitnessReader } from "./native-witness"
 import { bytes, canonicalEqual, Rejected, require } from "./protocol"
@@ -79,8 +80,10 @@ const cold = Effect.fnUntraced(function* (db: Db, capture: Host.Capture, budget:
   const after = yield* Host.fence(db, capture.sessionID)
   if (!isDeepStrictEqual(after, fence)) return yield* Effect.fail(new Host.Refusal({ reason: "stale-capture" }))
   // No physical row, full tool receipt/output or witness is retained after
-  // the cold validation. Artifact and compatibility render are immutable.
-  return immutable({ artifact: checked.artifact, scope: capture.scope, render: anchor.render, fence,
+  // cold validation. Cache only the bounded consumer view of the intact artifact.
+  const render = renderConsumerWorkingMemory(checked.artifact)
+  require(bytes(render) <= bytes(anchor.render) && bytes(render) <= NATIVE_CAPS.renderBytes, "limit-exceeded")
+  return immutable({ artifact: checked.artifact, scope: capture.scope, render, fence,
     currentInput: { messageID: capture.current.id, seq: capture.current.seq },
     markerSeq: anchor.row.seq, baselineSeq: capture.epochSeq, children } satisfies Entry)
 })
@@ -94,7 +97,7 @@ const currentBlock = Effect.fnUntraced(function* (db: Db, entry: Entry, budget: 
     if (live.status !== "idle") inventory.push({ ...item, status: live.status })
   }
   if (canonicalEqual(inventory, entry.artifact.inventory)) return entry.render
-  const block = renderWorkingMemory(entry.artifact, inventory)
+  const block = renderConsumerWorkingMemory(entry.artifact, inventory)
   require(bytes(block) <= NATIVE_CAPS.renderBytes, "limit-exceeded")
   return block
 })
