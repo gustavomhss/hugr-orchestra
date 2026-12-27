@@ -1,6 +1,43 @@
 import { expect, test } from "bun:test"
 import { projectBoard } from "./board-data"
 
+test("feature folders partition files, revealing internal dependencies only after drill-down", () => {
+  const board = projectBoard(
+    {
+      nodes: [
+        { id: "features", parentId: null, kind: "directory" },
+        { id: "features/cart", parentId: "features", kind: "directory" },
+        { id: "features/cart/ui", parentId: "features/cart", kind: "directory" },
+        { id: "features/cart/data", parentId: "features/cart", kind: "directory" },
+        { id: "entry", parentId: "features/cart", kind: "file" },
+        { id: "view", parentId: "features/cart/ui", kind: "file" },
+        { id: "store", parentId: "features/cart/data", kind: "file" },
+        { id: "shared", parentId: "features/cart/data", kind: "file", territoryIndex: 0 },
+      ],
+      edges: [
+        { from: "view", to: "store", relation: "depends-on" },
+        { from: "view", to: "shared", relation: "depends-on" },
+      ],
+    },
+    [{ name: "Shared", owner: "platform" }],
+  )
+  const feature = board.detail.get("entry")!
+  expect(
+    board.parts
+      .get(feature)
+      ?.flatMap((g) => g.files)
+      .sort(),
+  ).toEqual(["entry", "store", "view"])
+  expect(board.groups.get(board.folders.get("entry")!)?.path).toBe("features/cart")
+  expect(board.groups.get(board.folders.get("view")!)?.name).toBe("ui")
+  expect([...board.around(feature, false).outgoing.keys()]).toEqual(["territory:Shared"])
+  expect([...board.around(board.folders.get("view")!, false).outgoing.keys()]).toEqual([
+    board.folders.get("store"),
+    "territory:Shared",
+  ])
+  expect(board.folders.has("shared")).toBe(false)
+})
+
 test("drilling into a territory reveals internal dependencies and keeps cross-area file witnesses", () => {
   const board = projectBoard(
     {

@@ -27,10 +27,16 @@ export function AtlasBoard(props: {
     pairLimit: 12,
   })
   const file = () => (board().membership.has(atlas.route().query.boardFile) ? atlas.route().query.boardFile : undefined)
-  const group = () => board().groups.get(file() ? board().detail.get(file()!)! : atlas.route().query.boardGroup)
-  const parts = createMemo(() => (ui.search.trim() ? undefined : board().parts.get(group()?.id ?? "")))
+  const group = () => {
+    const id = file()
+    return board().groups.get(
+      id ? (board().folders.get(id) ?? board().detail.get(id)!) : atlas.route().query.boardGroup,
+    )
+  }
   const links = createMemo(() => (group() ? board().around(file() ?? group()!.id, !!file()) : undefined))
   const structural = () => !links()?.incoming.size && !links()?.outgoing.size
+  // When the map already shows folders, reserve the inspector for direct file access.
+  const parts = createMemo(() => (ui.search.trim() || structural() ? undefined : board().parts.get(group()?.id ?? "")))
   const sideOfSelection = () => (atlas.route().query.boardSide === "outgoing" ? "outgoing" : "incoming")
   const neighbor = () => atlas.route().query.boardLink
   const selection = createMemo(() => links()?.[sideOfSelection()].get(neighbor()))
@@ -81,10 +87,12 @@ export function AtlasBoard(props: {
     })
     onCleanup(() => observer.disconnect())
   }
-  const name = (key: string) =>
-    board().groups.get(key)?.name === "."
-      ? language.t("orchestra.atlas.v2.board.root")
-      : (board().groups.get(key)?.name ?? props.workspace.nodes.get(key)?.title ?? key)
+  const name = (key: string) => {
+    const label = board().groups.get(key)?.name
+    if (label === ".") return language.t("orchestra.atlas.v2.board.root")
+    if (label === "") return language.t("orchestra.atlas.v2.board.directFiles")
+    return label ?? props.workspace.nodes.get(key)?.title ?? key
+  }
   const focus = (groupId?: string, fileId?: string) => {
     props.clearSearch()
     set({ search: "", limit: 12 })
@@ -92,7 +100,8 @@ export function AtlasBoard(props: {
   }
   const count = (n: number) => language.plural("orchestra.atlas.v2.files", n, { n })
   const relative = (id: string) => {
-    const base = group()?.path
+    const parent = group()?.parentFeature
+    const base = parent ? board().groups.get(parent)?.path : group()?.path
     return base && id.startsWith(base + "/") ? id.slice(base.length + 1) : id
   }
   const files = createMemo(() => {
@@ -284,6 +293,14 @@ export function AtlasBoard(props: {
                 <button type="button" onClick={() => focus(area())}>
                   <Icon name="chev" />
                   {name(area())}
+                </button>
+              )}
+            </Show>
+            <Show when={group()?.parentFeature}>
+              {(feature) => (
+                <button type="button" onClick={() => focus(feature())}>
+                  <Icon name="chev" />
+                  {name(feature())}
                 </button>
               )}
             </Show>

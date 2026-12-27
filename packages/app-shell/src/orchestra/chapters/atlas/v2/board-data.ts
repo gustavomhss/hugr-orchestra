@@ -8,6 +8,7 @@ export type BoardGroup = {
   area?: string
   path?: string
   feature?: boolean
+  parentFeature?: string
 }
 
 // Group ids are presentation-only. Only native ids may leave the board for a read or action.
@@ -80,7 +81,7 @@ export function projectBoard(
       part.files.push(file)
       buckets.set(path, part)
     }
-    if (buckets.size === 1) {
+    if (buckets.size === 1 && !features.has(directories.get(area.files[0]!)!)) {
       area.path = directories.get(area.files[0]!)
       continue
     }
@@ -99,16 +100,52 @@ export function projectBoard(
       for (const file of child.files) detail.set(file, child.id)
     }
   }
+  // At the folder level, expose dependencies inside a feature without splitting
+  // the same feature into multiple targets on the package map.
+  const shortcuts = [...groups.values()].filter((g) => g.feature)
+  const folders = new Map<string, string>()
+  for (const feature of shortcuts) {
+    const root = feature.path!
+    const children = new Map<string, BoardGroup>()
+    for (const file of feature.files) {
+      const path = entries.get(file)?.parentId ?? root
+      const folder: BoardGroup = children.get(path) ?? {
+        id: `folder:${JSON.stringify([feature.id, path])}`,
+        name: path === root ? "" : path.slice(root.length + 1),
+        path,
+        area: feature.area,
+        parentFeature: feature.id,
+        files: [],
+      }
+      folder.files.push(file)
+      children.set(path, folder)
+    }
+    if (children.size < 2) continue
+    const sorted = [...children.values()].sort(
+      (a, b) => b.files.length - a.files.length || a.name.localeCompare(b.name),
+    )
+    parts.set(feature.id, sorted)
+    for (const folder of sorted) {
+      groups.set(folder.id, folder)
+      for (const file of folder.files) folders.set(file, folder.id)
+    }
+  }
   const links = catalog.edges.filter(
     (e) => e.relation === "depends-on" && e.from !== e.to && membership.has(e.from) && membership.has(e.to),
   )
   function around(id: string, file: boolean) {
-    const level = groups.get(id)?.area ? detail : membership
+    const scope = groups.get(id)
+    const level = scope?.area ? detail : membership
+    const endpoint = (path: string) => {
+      if (file) return path
+      if (scope?.parentFeature && detail.get(path) === scope.parentFeature) return folders.get(path)!
+      return level.get(path)!
+    }
     const incoming = new Map<string, Link[]>()
     const outgoing = new Map<string, Link[]>()
     for (const link of links) {
-      const from = file ? link.from : level.get(link.from)!
-      const to = file ? link.to : level.get(link.to)!
+      const from = endpoint(link.from)
+      const to = endpoint(link.to)
       if (from === to || (from !== id && to !== id)) continue
       const side = from === id ? outgoing : incoming
       const key = from === id ? to : from
@@ -118,6 +155,5 @@ export function projectBoard(
     }
     return { incoming, outgoing }
   }
-  const shortcuts = [...groups.values()].filter((g) => g.feature)
-  return { groups, ordered, membership, detail, parts, around, shortcuts }
+  return { groups, ordered, membership, detail, folders, parts, around, shortcuts }
 }

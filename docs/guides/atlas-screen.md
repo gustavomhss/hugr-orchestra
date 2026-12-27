@@ -10,6 +10,8 @@ On **Overview**, type an area, file path or recorded purpose to see matches on t
 
 Inside a group, the left column shows who uses it; the right shows its dependencies. When there are no recorded connections, dashed lines let you browse by location instead. In packages without declared territories, Atlas groups nested files under their feature folder in `chapters`, `features` or `domains`. Search for a feature name to open the group directly. These groupings describe location, not ownership. Select a file to focus its direct relationships or open its details in Explore. Use the path above the map to return to a folder, group or project.
 
+When a feature spans multiple folders, open a folder to narrow the map. **Top-level files** contains only the files directly inside that feature. To skip the folder step, search across the feature in the side panel. The path at the top lets you go back to the folder or the entire feature.
+
 Select a connection to see its source and destination pairs. Open either file in **Explore**, then use **Back** to return to the same connection. **Center on map** moves the selected neighbor to the center. Close the connection to return to the previous list. Groups use declared territories when available, then catalogue units or top-level directories. Only recorded file-to-file dependencies are shown; partial coverage can leave connections out.
 
 The main navigation contains **Overview**, **Explore**, **Facts**, **Memory** and **Responsibilities**. In **Explore**, switch between **Code map**, **Knowledge**, **Screens**, **Flows**, **Changes** and **Proposals**. Open **Tools** for **Review**, **Queries**, **Activity** and **Operations**.
