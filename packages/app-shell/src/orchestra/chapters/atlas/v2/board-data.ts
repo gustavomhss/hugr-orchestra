@@ -1,6 +1,14 @@
 type Entry = { id: string; parentId: string | null; kind: string; territoryIndex?: number | null }
 type Link = { from: string; to: string; relation: string }
-export type BoardGroup = { id: string; name: string; files: string[]; owner?: string; area?: string; path?: string }
+export type BoardGroup = {
+  id: string
+  name: string
+  files: string[]
+  owner?: string
+  area?: string
+  path?: string
+  feature?: boolean
+}
 
 // Group ids are presentation-only. Only native ids may leave the board for a read or action.
 export function projectBoard(
@@ -11,6 +19,7 @@ export function projectBoard(
   const groups = new Map<string, BoardGroup>()
   const membership = new Map<string, string>()
   const directories = new Map<string, string>()
+  const features = new Set<string>()
   for (const file of catalog.nodes) {
     if (file.kind !== "file") continue
     const parents: Entry[] = []
@@ -42,7 +51,17 @@ export function projectBoard(
     group.files.push(file.id)
     groups.set(key, group)
     membership.set(file.id, key)
-    directories.set(file.id, parents[0]?.id ?? ".")
+    // Keep a feature's implementation, views and tests together across nested folders.
+    // A declared territory already supplies a semantic boundary and takes precedence.
+    const feature =
+      !territory &&
+      parents.find(
+        (parent, i) =>
+          parent.id !== unit &&
+          ["features", "chapters", "domains"].includes(parents[i + 1]?.id.split("/").at(-1) ?? ""),
+      )
+    if (feature) features.add(feature.id)
+    directories.set(file.id, feature ? feature.id : (parents[0]?.id ?? "."))
   }
   const ordered = [...groups.values()].sort((a, b) => b.files.length - a.files.length || a.name.localeCompare(b.name))
   const parts = new Map<string, BoardGroup[]>()
@@ -74,7 +93,8 @@ export function projectBoard(
       while (prefix.length && !child.name.startsWith(prefix.join("/") + "/")) prefix.pop()
     }
     for (const child of children) {
-      child.name = child.name.split("/").slice(prefix.length).join("/")
+      child.feature = features.has(child.name) && !area.id.startsWith("territory:")
+      child.name = child.feature ? child.name.split("/").at(-1)! : child.name.split("/").slice(prefix.length).join("/")
       groups.set(child.id, child)
       for (const file of child.files) detail.set(file, child.id)
     }
@@ -98,5 +118,6 @@ export function projectBoard(
     }
     return { incoming, outgoing }
   }
-  return { groups, ordered, membership, detail, parts, around }
+  const shortcuts = [...groups.values()].filter((g) => g.feature)
+  return { groups, ordered, membership, detail, parts, around, shortcuts }
 }

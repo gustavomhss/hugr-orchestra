@@ -121,12 +121,12 @@
 .ab-results small {
   display: block;
 }
-.ab-groups .ab-link strong {
+:is(.ab-groups, .ab-structure) .ab-link strong {
   display: flex;
   gap: var(--atv-small);
   align-items: center;
 }
-.ab-groups .ab-wires path {
+:is(.ab-groups, .ab-structure) .ab-wires path {
   stroke-dasharray: 4 4;
   stroke: var(--mx-dim);
 }

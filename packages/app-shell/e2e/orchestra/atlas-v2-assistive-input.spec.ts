@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
+import { openSurface } from "@orchestra/atlas-boundary/surface"
 import { Schema } from "effect"
 import { AtlasSnapshot } from "@orchestra/schema/atlas-screen"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
@@ -12,6 +14,36 @@ test.beforeEach(async ({}, info) => {
   if (!process.env.CI) throw new Error("Run Atlas assistive qualification through GitHub Actions Linux, not locally")
   expect(process.platform).toBe("linux")
   expect(info.config.metadata.bundle).toBe("production")
+})
+
+test("Atlas board finds a feature and its nested files in the native Orchestra checkout @production-channel", async ({page},info)=>{
+  const snapshot=Schema.decodeUnknownSync(AtlasSnapshot)(openSurface(resolve('../..'),{structuralWhenAbsent:true}).snapshot())
+  const catalog=snapshot.catalog
+  if(!catalog) throw new Error('Missing native checkout catalog')
+  const files=catalog.nodes.filter(n=>n.kind==='file')
+  expect(files.length).toBeGreaterThan(10000)
+  const feature=files.filter(n=>n.id.startsWith(SYNTHETIC.scope+'/'))
+  expect(feature.some(n=>n.id===SYNTHETIC.scope+'/v2/board.tsx')).toBe(true)
+  const fixture=await setupSyntheticAtlas(page,'dark')
+  fixture.setSnapshot(snapshot)
+  await page.setViewportSize({width:1440,height:960})
+  await page.goto('/orchestra/atlas/overview?experience=2')
+  const board=page.locator('[data-atlas-v2="project-board"]')
+  await expect(board.getByText(`${files.length} arquivos`,{exact:false})).toBeVisible()
+  await captureAssistive(page,info,'checkout-project')
+  const search=page.locator('[data-atlas-v2="home-workspace"]').getByRole('textbox',{name:'Buscar código',exact:true})
+  await search.fill('atlas')
+  const hit=board.getByRole('button').filter({hasText:'packages/app-shell/src/orchestra/chapters/atlas'}).filter({has:page.getByText('atlas',{exact:true})})
+  await expect(hit).toBeEnabled()
+  await captureAssistive(page,info,'checkout-search')
+  await hit.click()
+  await expect(board.getByRole('button',{name:`${feature.length} arquivos`,exact:true})).toBeVisible()
+  await captureAssistive(page,info,'checkout-feature')
+  await board.getByRole('searchbox').fill('v2/board.tsx')
+  await board.getByRole('button',{name:/v2\/board\.tsx$/}).click()
+  await expect(page).toHaveURL(url=>url.searchParams.get('boardFile')===SYNTHETIC.scope+'/v2/board.tsx')
+  await captureAssistive(page,info,'checkout-file')
+  expect(fixture.unexpected).toEqual([])
 })
 
 test("Atlas board pages consumers without losing an outgoing selection @production-channel", async ({ page }, info) => {

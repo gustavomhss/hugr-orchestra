@@ -30,6 +30,7 @@ export function AtlasBoard(props: {
   const group = () => board().groups.get(file() ? board().detail.get(file()!)! : atlas.route().query.boardGroup)
   const parts = createMemo(() => (ui.search.trim() ? undefined : board().parts.get(group()?.id ?? "")))
   const links = createMemo(() => (group() ? board().around(file() ?? group()!.id, !!file()) : undefined))
+  const structural = () => !links()?.incoming.size && !links()?.outgoing.size
   const sideOfSelection = () => (atlas.route().query.boardSide === "outgoing" ? "outgoing" : "incoming")
   const neighbor = () => atlas.route().query.boardLink
   const selection = createMemo(() => links()?.[sideOfSelection()].get(neighbor()))
@@ -38,7 +39,7 @@ export function AtlasBoard(props: {
   }
   createEffect(() => {
     links()
-    set({ search: "", limit: 12, incoming: 0, outgoing: 0, pairLimit: 12 })
+    set({ search: "", limit: 12, incoming: 0, outgoing: 0, pairLimit: 12, page: 0 })
   })
   function connect(graph: HTMLDivElement) {
     const svg = graph.querySelector("svg.ab-wires")!
@@ -90,42 +91,69 @@ export function AtlasBoard(props: {
     atlas.setQuery({ boardGroup: groupId, boardFile: fileId, boardLink: undefined, boardSide: undefined })
   }
   const count = (n: number) => language.plural("orchestra.atlas.v2.files", n, { n })
-  const page = createMemo(() => board().ordered.slice(ui.page, ui.page + 8))
+  const contents = createMemo(() => {
+    const active = group()
+    if (!active) return board().ordered.map((item) => item.id)
+    if (!structural()) return []
+    return (
+      board()
+        .parts.get(active.id)
+        ?.map((item) => item.id) ?? active.files.filter((id) => id !== file())
+    )
+  })
+  const page = createMemo(() => contents().slice(ui.page, ui.page + 8))
   const results = createMemo(() => {
     const query = props.query.trim().toLowerCase()
     if (group() || !query) return []
-    const areas = board()
-      .ordered.filter((g) => name(g.id).toLowerCase().includes(query))
+    const areas = [...board().ordered, ...board().shortcuts]
+      .filter((g) => name(g.id).toLowerCase().includes(query))
+      .sort((a, b) => Number(name(b.id).toLowerCase() === query) - Number(name(a.id).toLowerCase() === query))
       .map((g) => ({ group: g.id, file: "" }))
-    const hits = [...areas]
+    const direct = [...areas]
+    const hits: typeof areas = []
     for (const [file, group] of board().detail) {
       if (
         file.toLowerCase().includes(query) ||
         props.workspace.nodes.get(file)?.purpose?.text.toLowerCase().includes(query)
       )
-        hits.push({ file, group })
+        (name(file).toLowerCase().includes(query) ? direct : hits).push({ file, group })
     }
-    return hits
+    return [...direct, ...hits]
   })
   function areas(right: boolean) {
     return (
       <div class="ab-column">
         <For each={page().filter((_, i) => i % 2 === Number(right))}>
-          {(g) => (
-            <button class="ab-link" data-side="area" type="button" onClick={() => focus(g.id)}>
-              <strong>
-                <Icon name={g.owner ? "territory" : "stack"} />
-                {name(g.id)}
-              </strong>
-              <Show when={g.owner}>
-                <small>{g.owner}</small>
-              </Show>
-              <small class="ab-footer">
-                {count(g.files.length)}
-                <Icon name="chev" />
-              </small>
-            </button>
-          )}
+          {(id) => {
+            const g = board().groups.get(id)
+            return (
+              <button
+                class="ab-link"
+                data-side="area"
+                type="button"
+                title={g?.path ?? id}
+                onClick={() => (g ? focus(g.id) : focus(board().detail.get(id), id))}
+              >
+                <strong>
+                  <Icon name={!g ? "fact" : g.owner ? "territory" : "stack"} />
+                  {name(id)}
+                </strong>
+                <Show when={g?.owner}>
+                  <small>{g?.owner}</small>
+                </Show>
+                <small class="ab-footer">
+                  {g
+                    ? count(g.files.length)
+                    : id
+                        .slice((group()?.path?.length ?? 0) + 1)
+                        .split("/")
+                        .slice(0, -1)
+                        .join("/") || language.t("orchestra.atlas.v2.kind.file")}
+                  <Icon name="chev" />
+                </small>
+              </button>
+            )
+          }}
         </For>
       </div>
     )
@@ -243,7 +271,9 @@ export function AtlasBoard(props: {
               {(g) => (
                 <button type="button" onClick={() => focus(g().id)}>
                   <Icon name="chev" />
-                  <Show when={g().area}><Icon name="stack" /></Show>
+                  <Show when={g().area}>
+                    <Icon name="stack" />
+                  </Show>
                   {name(g().id)}
                 </button>
               )}
@@ -280,7 +310,7 @@ export function AtlasBoard(props: {
                       {count(board().membership.size)} ·{" "}
                       {language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}
                     </small>
-                    <Show when={board().ordered.length > 8}>
+                    <Show when={contents().length > 8}>
                       <div class="ab-pagination">
                         <button
                           type="button"
@@ -291,11 +321,11 @@ export function AtlasBoard(props: {
                           <Icon name="back" />
                         </button>
                         <small>
-                          {ui.page + 1}–{ui.page + page().length} / {board().ordered.length}
+                          {ui.page + 1}–{ui.page + page().length} / {contents().length}
                         </small>
                         <button
                           type="button"
-                          disabled={ui.page + 8 >= board().ordered.length}
+                          disabled={ui.page + 8 >= contents().length}
                           aria-label={language.t("orchestra.atlas.exploration.next")}
                           onClick={() => set("page", (n) => n + 8)}
                         >
@@ -318,7 +348,11 @@ export function AtlasBoard(props: {
                       <Icon name={hit.file ? "fact" : "stack"} />
                       <span>
                         <strong>{name(hit.file || hit.group)}</strong>
-                        <small>{hit.file || count(board().groups.get(hit.group)!.files.length)}</small>
+                        <small>
+                          {hit.file ||
+                            board().groups.get(hit.group)?.path ||
+                            count(board().groups.get(hit.group)!.files.length)}
+                        </small>
                       </span>
                     </button>
                   )}
@@ -336,9 +370,15 @@ export function AtlasBoard(props: {
         >
           {(g) => (
             <div class="ab-layout">
-              <div class="ab-graph" ref={(el) => createEffect(() => connect(el))}>
+              <div
+                class="ab-graph"
+                classList={{ "ab-structure": structural() }}
+                ref={(el) => createEffect(() => connect(el))}
+              >
                 <svg class="ab-wires" aria-hidden="true" />
-                {column(true)}
+                <Show when={structural()} fallback={column(true)}>
+                  {areas(false)}
+                </Show>
                 <div class="ab-center" aria-live="polite">
                   <span class="ab-label">{language.t("orchestra.atlas.v2.board.center")}</span>
                   <strong>
@@ -379,8 +419,36 @@ export function AtlasBoard(props: {
                       </>
                     )}
                   </Show>
+                  <Show when={structural()}>
+                    <small>{language.t("orchestra.atlas.v2.board.structure")}</small>
+                    <Show when={contents().length > 8}>
+                      <div class="ab-pagination">
+                        <button
+                          type="button"
+                          disabled={!ui.page}
+                          aria-label={language.t("orchestra.atlas.exploration.previous")}
+                          onClick={() => set("page", (n) => n - 8)}
+                        >
+                          <Icon name="back" />
+                        </button>
+                        <small>
+                          {ui.page + 1}–{ui.page + page().length} / {contents().length}
+                        </small>
+                        <button
+                          type="button"
+                          disabled={ui.page + 8 >= contents().length}
+                          aria-label={language.t("orchestra.atlas.exploration.next")}
+                          onClick={() => set("page", (n) => n + 8)}
+                        >
+                          <Icon name="arrow" />
+                        </button>
+                      </div>
+                    </Show>
+                  </Show>
                 </div>
-                {column(false)}
+                <Show when={structural()} fallback={column(false)}>
+                  {areas(true)}
+                </Show>
               </div>
               <aside
                 class="ab-inspector"
