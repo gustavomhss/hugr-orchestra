@@ -279,6 +279,18 @@ export namespace PlanRevision {
       })),
     ) satisfies Event.Definition<typeof Recorded.type, typeof RecordedV3Data>
   export type RecordedV3 = typeof RecordedV3.Type
+
+  export const RecordedV4 = Event.define({
+    type: Recorded.type,
+    durable: { version: 4, aggregate: "sessionID" },
+    schema: {
+      ...RecordedV3Data.fields,
+      revision: Schema.Literal("v4"),
+      upstreamAttribution: UpstreamAttribution.BoardNative,
+      workflowBinding: RelayArm.WorkflowDefinition,
+    },
+  })
+  export type RecordedV4 = typeof RecordedV4.Type
 }
 
 export namespace Context {
@@ -536,6 +548,14 @@ export namespace Dispatch {
     },
   })
   export type ReservedV2 = typeof ReservedV2.Type
+  export const ReservedV3 = Event.define({
+    type: ReservedV2.type,
+    durable:{version:3,aggregate:"sessionID"},
+    schema:{...ReservedV2.data.fields,boardOrigin:Schema.Struct({
+      boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,planRevisionID:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,
+    })}
+  })
+  export type ReservedV3 = typeof ReservedV3.Type
 }
 
 export namespace Task {
@@ -551,6 +571,17 @@ export namespace Task {
     },
   })
   export type WorkflowBound = typeof WorkflowBound.Type
+  /** Board-origin binding uses actual Board dispatch and native reservation, never a fictional Task call. */
+  export const WorkflowBoundV2=Event.define({
+    type:WorkflowBound.type,durable:{version:2,aggregate:"executionSessionID"},schema:{
+      executionSessionID:WorkflowBound.data.fields.executionSessionID,token:RelayArm.Token,binding:RelayArm.WorkflowBinding,
+      origin:Schema.Struct({kind:Schema.Literal("board-native"),boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,authorizationID:Schema.NonEmptyString,validationRecordID:Schema.NonEmptyString,reservationID:Schema.NonEmptyString,bindEventID:Event.ID,promptID:WorkflowBound.data.fields.authorityMessageID})
+    }
+  })
+  export type WorkflowBoundV2=typeof WorkflowBoundV2.Type
+  export const WorkflowBindingRecord=Schema.Union([WorkflowBound.data,WorkflowBoundV2.data])
+  export type WorkflowBindingRecord=typeof WorkflowBindingRecord.Type
+
 
   // One workflow settlement that held for a code review before the arm graded it, so it spent no ledger entry. The
   // authorized resume of the Task reads it to continue that step instead of replaying. Durable only, not public.
@@ -565,6 +596,36 @@ export namespace Task {
     },
   })
   export type WorkflowReviewHeld = typeof WorkflowReviewHeld.Type
+
+  /** A review hold is tied to the host-observed result before grading; a historical v1 hold cannot be upgraded. */
+  export const WorkflowReviewHeldV2 = Event.define({
+    type: WorkflowReviewHeld.type,
+    durable: { version: 2, aggregate: "executionSessionID" },
+    schema: {
+      ...WorkflowReviewHeld.data.fields,
+      candidate: Schema.Struct({
+        kind: Schema.Literal("changed"),
+        authoritySessionID: Schema.NonEmptyString,
+        projectID: Schema.NonEmptyString,
+        planRevisionID: Schema.NonEmptyString,
+        taskID: Schema.NonEmptyString,
+        validationRecordID: Schema.NonEmptyString,
+        planReviewID: Schema.NonEmptyString,
+        routedMemberID: Schema.NonEmptyString,
+        workCardHash: Schema.NonEmptyString,
+        reviewPolicyHash: Schema.NonEmptyString,
+        rosterHash: Schema.NonEmptyString,
+        grantHash: Schema.NonEmptyString,
+        base: Schema.NonEmptyString,
+        worktree: Schema.NonEmptyString,
+        writePaths: Schema.Array(Schema.String),
+        tree: Schema.NonEmptyString,
+        sha256: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+        changedPaths: Schema.Array(Schema.String),
+      }),
+    },
+  })
+  export type WorkflowReviewHeldV2 = typeof WorkflowReviewHeldV2.Type
 
   // A code review that did not approve graded the held reply `assistantMessageID` on the authorized resume, leaving the
   // step at `expected`. The newest such record of a step names the review whose findings ride every later attempt of it
@@ -594,10 +655,12 @@ export namespace Task {
       token: RelayArm.Token,
       authorityMessageID: Schema.optional(RelayArm.WorkflowSettlement.fields.assistantMessageID),
       authorityCallID: Schema.optional(Schema.NonEmptyString),
-      recoveredBy: Schema.optional(Schema.Struct({
-        authorityMessageID: RelayArm.WorkflowSettlement.fields.assistantMessageID,
-        authorityCallID: Schema.NonEmptyString,
-      })),
+      recoveredBy: Schema.optional(
+        Schema.Struct({
+          authorityMessageID: RelayArm.WorkflowSettlement.fields.assistantMessageID,
+          authorityCallID: Schema.NonEmptyString,
+        }),
+      ),
     },
   })
   export type WorkflowRebound = typeof WorkflowRebound.Type
@@ -640,7 +703,11 @@ export namespace Task {
             id: Schema.String,
           }),
           residency: Schema.Literal("admitted"),
-          verdict: Schema.Struct({ ok: Schema.Boolean, ref: optional(Schema.Unknown), refusal: optional(Schema.String) }),
+          verdict: Schema.Struct({
+            ok: Schema.Boolean,
+            ref: optional(Schema.Unknown),
+            refusal: optional(Schema.String),
+          }),
           text: Schema.String,
         }),
       ),
@@ -705,6 +772,54 @@ export const Definitions = Event.inventory(
   WorkResult.Decided,
 )
 
+/** A host-verified local immutable artifact, not a remote merge or production release. */
+export namespace Integration {
+  export const Recorded = Event.define({
+    type: "maestro.integration.recorded",
+    durable: {version:1,aggregate:"sessionID"},
+    schema:{
+      sessionID:Schema.NonEmptyString,
+      projectID:Schema.NonEmptyString,
+      boardProjectID:Schema.NonEmptyString,
+      issueID:Schema.NonEmptyString,
+      mandateID:Schema.NonEmptyString,
+      planRevisionID:Schema.NonEmptyString,
+      validationRecordID:Schema.NonEmptyString,
+      backendSessionID:Schema.NonEmptyString,
+      integratorSessionID:Schema.NonEmptyString,
+      dispatchEventID:Schema.NonEmptyString,
+      promptID:Schema.NonEmptyString,
+      replyID:Schema.NonEmptyString,
+      reportHash:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+      holdID:Schema.NonEmptyString,
+      codeReviewID:Schema.NonEmptyString,
+      candidateRef:Schema.NonEmptyString,
+      base:Schema.NonEmptyString,
+      tree:Schema.NonEmptyString,
+      sha256:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+      worktree:Schema.NonEmptyString,
+      artifactRef:Schema.NonEmptyString,
+      ledgerAnchor:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+      ledgerSeq:NonNegativeInt,
+      acceptance:Schema.Literal("local-immutable-tree-v1"),
+      closureAuthority:Schema.Literals(["maestro","owner"]),
+    },
+  })
+  export type Recorded=typeof Recorded.Type
+}
+
 /** Maestro events stored and replayed by the host but never part of the public event surface. */
-export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowRebound,
-  Task.WorkflowReviewFindings, Task.ResumeAdmitted)
+export const DurableOnlyDefinitions = Event.inventory(
+  Integration.Recorded,
+  PlanRevision.RecordedV4,
+  Dispatch.ReservedV3,
+  Task.WorkflowBoundV2,
+  Review.BoardOriginRecorded,
+  Review.BoardSessionReserved,
+  Review.BoardTurnAuthorized,
+  Task.WorkflowReviewHeld,
+  Task.WorkflowReviewHeldV2,
+  Task.WorkflowRebound,
+  Task.WorkflowReviewFindings,
+  Task.ResumeAdmitted,
+)

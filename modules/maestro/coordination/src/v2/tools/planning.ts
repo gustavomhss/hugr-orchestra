@@ -2,6 +2,10 @@ export * as MaestroPlanningTools from "./planning"
 
 import { isDeepStrictEqual } from "node:util"
 import { Effect, Schema } from "effect"
+import type { Board } from "@orchestra/core/board/board"
+import { NativeSession } from "@orchestra/core/board/native-session"
+import type { SessionSchema } from "@orchestra/core/session"
+import { UpstreamResult } from "../../upstream-result"
 import { AgentV2 } from "@orchestra/core/agent"
 import { EventV2 } from "@orchestra/core/event"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
@@ -27,6 +31,11 @@ export const names = {
 } as const
 
 const Field = MaestroEvent.PlanRevision.RecordedV3.data.fields.goal
+const WorkflowPlan = Schema.Struct({
+  documentID: Schema.NonEmptyString,
+  parameters: Schema.Record(Schema.String, Schema.String),
+  writePaths: Schema.Array(Schema.NonEmptyString),
+})
 const PlanInput = Schema.Struct({
   admissionMessageID: Schema.String,
   methodVersion: Schema.String,
@@ -48,17 +57,14 @@ const PlanInput = Schema.Struct({
       dispatchKind: Schema.optional(Schema.Literals(["orchestra-task", "claude-code-agent"])),
     }),
   ),
-  workflow: Schema.optional(
-    Schema.Struct({
-      documentID: Schema.NonEmptyString,
-      parameters: Schema.Record(Schema.String, Schema.String),
-      writePaths: Schema.Array(Schema.NonEmptyString),
-    }),
-  ).annotate({
+  workflow: Schema.optional(WorkflowPlan).annotate({
     description:
       "A published Relay workflow this plan runs: its id from `maestro_workflows` as `documentID`, its `parameters`, and the `writePaths` the workflow Task will pass, in the same order.",
   }),
 })
+
+const { upstream: _, ...boardFields } = PlanInput.fields
+const BoardPlanInput = Schema.Struct({ ...boardFields, workflow: WorkflowPlan })
 
 const PlanConflict = (admissionMessageID: string) =>
   new Tool.Failure({
@@ -132,124 +138,7 @@ export function tools(input: {
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Plan revision requires Maestro")
-          if (params.workflow && !params.upstream)
-            return yield* held(
-              "UPSTREAM_ATTRIBUTION_MISSING",
-              "A workflow plan is authored upstream: dispatch archie with task for the plan, then record this revision in this Session with upstream naming that Task.",
-            )
-          const admission = yield* MaestroAdmissionTools.read(services.db, {
-            sessionID: context.sessionID,
-            messageID: params.admissionMessageID,
-            methodVersion: MaestroAdmissionTools.methodVersion,
-          })
-          if (admission?.outcome !== "READY_TO_DRAFT") return yield* PlanConflict(params.admissionMessageID)
-          const fields = [
-            params.goal,
-            params.reviewRequirement,
-            ...params.acceptance,
-            ...params.scope,
-            ...params.constraints,
-            ...params.assumptions,
-            ...params.risks,
-          ]
-          if (!params.upstream && fields.some((field) => field.source === "upstream"))
-            return yield* held("UPSTREAM_ATTRIBUTION_MISSING")
-          const session = yield* MaestroChainTools.placement(services, context.sessionID)
-          // The earlier runtime observes the archie Task behind an upstream plan before it reads Atlas; this calling Session is always
-          // the dispatch parent, never a payload field.
-          const upstreamAttribution = params.upstream
-            ? yield* UpstreamProvenanceV2.observe(services, {
-                ...params.upstream,
-                parentSessionID: context.sessionID,
-                projectID: session.projectID,
-              }).pipe(Effect.mapError((error) => held(error.code, error.message)))
-            : undefined
-          // A workflow plan binds the immutable published version it materializes now; the owner approves those bytes.
-          const workflow = params.workflow
-          const workflowBinding = workflow
-            ? yield* Effect.gen(function* () {
-                const materialized = yield* RelayWorkflowBinding.acquire({
-                  ...workflow,
-                  port: yield* input.publication(session),
-                  projectID: session.projectID,
-                  authorSessionID: upstreamAttribution?.authorSessionID,
-                })
-                if (materialized.definition.publication.projectID !== session.projectID)
-                  return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PUBLICATION_PROJECT_MISMATCH" })
-                return materialized.definition
-              }).pipe(Effect.mapError((error) => held(error.reason, error.detail)))
-            : undefined
-          const source = yield* MaestroChainTools.fromAtlas(MaestroAtlasSourceV2.read(services.atlas, session))
-          const body = {
-            sessionID: context.sessionID,
-            admissionMessageID: params.admissionMessageID,
-            methodVersion: params.methodVersion,
-            goal: params.goal,
-            acceptance: params.acceptance,
-            scope: params.scope,
-            constraints: params.constraints,
-            reviewRequirement: params.reviewRequirement,
-            contextRequirement: "PENDING" as const,
-            assumptions: params.assumptions,
-            risks: params.risks,
-            status: "PROPOSED" as const,
-            grounding: {
-              catalogVersion: source.context.catalogVersion,
-              snapshot: source.context.snapshot,
-              sourceRevision: source.context.sourceRevision,
-              sourceIdentityHash: source.identityHash,
-              units: [...params.units],
-            },
-          }
-          const revision = upstreamAttribution
-            ? { ...body, revision: "v3" as const, upstreamAttribution, ...(workflowBinding ? { workflowBinding } : {}) }
-            : { ...body, revision: "v2" as const }
-          const revisionHash = GovernanceRecordsV2.hash(revision)
-          const proposed = {
-            ...revision,
-            id: `evt_maestro_plan_revision_${revisionHash}`,
-            revisionHash,
-            createdAt: Date.now(),
-          }
-          const next =
-            proposed.revision === "v3"
-              ? Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV3.data)(proposed)
-              : Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV2.data)(proposed)
-          yield* MaestroChainTools.compile({
-            session,
-            revision: { id: next.id, hash: next.revisionHash },
-            territories: next.scope.map((field) => field.value),
-            units: body.grounding.units,
-            context: source.context,
-          })
-          const existing = yield* GovernanceRecordsV2.readPlanRevision(services.db, next.id)
-          const record = existing
-            ? isDeepStrictEqual({ ...existing, createdAt: 0 }, { ...next, createdAt: 0 })
-              ? existing
-              : yield* PlanConflict(params.admissionMessageID)
-            : next.revision === "v3"
-              ? (yield* services.events.publish(MaestroEvent.PlanRevision.RecordedV3, next, {
-                  id: EventV2.ID.make(next.id),
-                })).data
-              : (yield* services.events.publish(MaestroEvent.PlanRevision.RecordedV2, next, {
-                  id: EventV2.ID.make(next.id),
-                })).data
-          const bindings = { planRevisionID: record.id, revisionHash: record.revisionHash }
-          return {
-            record: {
-              schema: "maestro-plan-result-v1" as const,
-              ...bindings,
-              plan: {
-                goal: record.goal.value,
-                acceptance: record.acceptance.map((field) => field.value),
-                scope: record.scope.map((field) => field.value),
-                constraints: record.constraints.map((field) => field.value),
-                assumptions: record.assumptions.map((field) => field.value),
-                risks: record.risks.map((field) => field.value),
-              },
-            },
-            text: `${record.status}: ${record.id}\n\nBindings: ${JSON.stringify(bindings)}`,
-          }
+          return yield* recordPlan(services, input.publication, params, context.sessionID)
         }),
     }),
     [names.context]: Tool.make({
@@ -281,6 +170,207 @@ export function tools(input: {
   }
 }
 
+type PlanPublication = (placement: { readonly projectID: ProjectID }) => ReturnType<typeof WorkflowRelayV2.publication>
+const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
+  services: MaestroChainTools.Services,
+  publication: PlanPublication,
+  params: Schema.Schema.Type<typeof PlanInput>,
+  sessionID: SessionSchema.ID,
+  boardOrigin?: UpstreamAttribution.BoardNative,
+  guard?: Effect.Effect<void, Tool.Failure>,
+) {
+  if (params.workflow && !params.upstream && !boardOrigin)
+    return yield* held(
+      "UPSTREAM_ATTRIBUTION_MISSING",
+      "A workflow plan is authored upstream: dispatch archie with task for the plan, then record this revision in this Session with upstream naming that Task.",
+    )
+  const admission = yield* MaestroAdmissionTools.read(services.db, {
+    sessionID: sessionID,
+    messageID: params.admissionMessageID,
+    methodVersion: MaestroAdmissionTools.methodVersion,
+  })
+  if (admission?.outcome !== "READY_TO_DRAFT") return yield* PlanConflict(params.admissionMessageID)
+  const fields = [
+    params.goal,
+    params.reviewRequirement,
+    ...params.acceptance,
+    ...params.scope,
+    ...params.constraints,
+    ...params.assumptions,
+    ...params.risks,
+  ]
+  if (!params.upstream && !boardOrigin && fields.some((field) => field.source === "upstream"))
+    return yield* held("UPSTREAM_ATTRIBUTION_MISSING")
+  const session = yield* MaestroChainTools.placement(services, sessionID)
+  // The earlier runtime observes the archie Task behind an upstream plan before it reads Atlas; this calling Session is always
+  // the dispatch parent, never a payload field.
+  const upstreamAttribution =
+    boardOrigin ??
+    (params.upstream
+      ? yield* UpstreamProvenanceV2.observe(services, {
+          ...params.upstream,
+          parentSessionID: sessionID,
+          projectID: session.projectID,
+        }).pipe(Effect.mapError((error) => held(error.code, error.message)))
+      : undefined)
+  // A workflow plan binds the immutable published version it materializes now; the owner approves those bytes.
+  const workflow = params.workflow
+  const workflowBinding = workflow
+    ? yield* Effect.gen(function* () {
+        const materialized = yield* RelayWorkflowBinding.acquire({
+          ...workflow,
+          port: yield* publication(session),
+          projectID: session.projectID,
+          authorSessionID: upstreamAttribution?.authorSessionID,
+        })
+        if (materialized.definition.publication.projectID !== session.projectID)
+          return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PUBLICATION_PROJECT_MISMATCH" })
+        return materialized.definition
+      }).pipe(Effect.mapError((error) => held(error.reason, error.detail)))
+    : undefined
+  const source = yield* MaestroChainTools.fromAtlas(MaestroAtlasSourceV2.read(services.atlas, session))
+  const body = {
+    sessionID: sessionID,
+    admissionMessageID: params.admissionMessageID,
+    methodVersion: params.methodVersion,
+    goal: params.goal,
+    acceptance: params.acceptance,
+    scope: params.scope,
+    constraints: params.constraints,
+    reviewRequirement: params.reviewRequirement,
+    contextRequirement: "PENDING" as const,
+    assumptions: params.assumptions,
+    risks: params.risks,
+    status: "PROPOSED" as const,
+    grounding: {
+      catalogVersion: source.context.catalogVersion,
+      snapshot: source.context.snapshot,
+      sourceRevision: source.context.sourceRevision,
+      sourceIdentityHash: source.identityHash,
+      units: [...params.units],
+    },
+  }
+  if (boardOrigin && !workflowBinding) return yield* held("WORKFLOW_PLAN_BINDING_MISSING")
+  const revision =
+    boardOrigin && workflowBinding
+      ? { ...body, revision: "v4" as const, upstreamAttribution: boardOrigin, workflowBinding }
+      : upstreamAttribution && upstreamAttribution.schema !== "maestro-upstream-board-v1"
+        ? { ...body, revision: "v3" as const, upstreamAttribution, ...(workflowBinding ? { workflowBinding } : {}) }
+        : { ...body, revision: "v2" as const }
+  const revisionHash = GovernanceRecordsV2.hash(revision)
+  const proposed = {
+    ...revision,
+    id: `evt_maestro_plan_revision_${revisionHash}`,
+    revisionHash,
+    createdAt: Date.now(),
+  }
+  const next =
+    proposed.revision === "v4"
+      ? Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV4.data)(proposed)
+      : proposed.revision === "v3"
+        ? Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV3.data)(proposed)
+        : Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV2.data)(proposed)
+  yield* MaestroChainTools.compile({
+    session,
+    revision: { id: next.id, hash: next.revisionHash },
+    territories: next.scope.map((field) => field.value),
+    units: body.grounding.units,
+    context: source.context,
+  })
+  const persist = Effect.gen(function* () {
+    if (guard) yield* guard
+    const existing = yield* GovernanceRecordsV2.readPlanRevision(services.db, next.id)
+    return existing
+      ? isDeepStrictEqual({ ...existing, createdAt: 0 }, { ...next, createdAt: 0 })
+        ? existing
+        : yield* PlanConflict(params.admissionMessageID)
+      : next.revision === "v4"
+        ? (yield* services.events.publish(MaestroEvent.PlanRevision.RecordedV4, next, { id: EventV2.ID.make(next.id) }))
+            .data
+        : next.revision === "v3"
+          ? (yield* services.events.publish(MaestroEvent.PlanRevision.RecordedV3, next, {
+              id: EventV2.ID.make(next.id),
+            })).data
+          : (yield* services.events.publish(MaestroEvent.PlanRevision.RecordedV2, next, {
+              id: EventV2.ID.make(next.id),
+            })).data
+  })
+  const record = yield* next.revision === "v4" ? services.events.transact(persist) : persist
+  const bindings = { planRevisionID: record.id, revisionHash: record.revisionHash }
+  return {
+    record: {
+      schema: "maestro-plan-result-v1" as const,
+      ...bindings,
+      plan: {
+        goal: record.goal.value,
+        acceptance: record.acceptance.map((field) => field.value),
+        scope: record.scope.map((field) => field.value),
+        constraints: record.constraints.map((field) => field.value),
+        assumptions: record.assumptions.map((field) => field.value),
+        risks: record.risks.map((field) => field.value),
+      },
+    },
+    text: `${record.status}: ${record.id}\n\nBindings: ${JSON.stringify(bindings)}`,
+  }
+})
+
+/** Host only: takes fields from the exact completed Board Archie reply, not a caller-created plan. */
+export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")(function* (
+  services: MaestroChainTools.Services & { readonly board: Pick<Board.Interface, "nativeState"> },
+  publication: PlanPublication,
+  input: { eventID: string; authorMessageID: string },
+) {
+  const refusal = (message: string) => new Tool.Failure({ message })
+  const route = yield* NativeSession.committedDelivery(services.db, services.board, services.store, input.eventID).pipe(
+    Effect.catchDefect(() => Effect.fail(refusal("Board author dispatch stale"))),
+  )
+  const b = route.intent.binding
+  const guard = route.guard.pipe(
+    Effect.catchDefect(() => Effect.fail(refusal("Board author dispatch no longer current"))),
+  )
+  const reply = yield* NativeSession.completed(services.db, services.store, route.intent, route.guard).pipe(
+    Effect.mapError((error) => refusal(String(error))),
+    Effect.catchDefect(() => Effect.fail(refusal("Board author reply unavailable"))),
+  )
+  if (b.agent !== "archie" || !reply || reply.replyID !== input.authorMessageID)
+    return yield* refusal("Exact Board Archie reply required")
+  const attribution = yield* UpstreamProvenanceV2.observeBoard(services, {
+    eventID: input.eventID,
+    parentSessionID: b.parentID,
+    projectID: b.projectID,
+    authorMessageID: input.authorMessageID,
+  }).pipe(Effect.mapError((error) => held(error.code, error.message)))
+  const text = reply.reply.content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("\n")
+  const raw = UpstreamResult.taggedBlock(text, "board-plan", false)
+  if (!raw) return yield* refusal("Missing unique completed board-plan proposal")
+  const proposal = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(BoardPlanInput))(raw, {
+    onExcessProperty: "error",
+  }).pipe(Effect.mapError(() => refusal("Malformed board-plan proposal")))
+  if (
+    [
+      proposal.goal,
+      proposal.reviewRequirement,
+      ...proposal.acceptance,
+      ...proposal.scope,
+      ...proposal.constraints,
+      ...proposal.assumptions,
+      ...proposal.risks,
+    ].some((field) => field.source !== "upstream")
+  )
+    return yield* refusal("Board plan must record Archie attribution, not impersonate stakeholder/Maestro")
+  const currentGuard = Effect.gen(function* () {
+    yield* guard
+    const observed = yield* UpstreamProvenanceV2.observeBoard(services, {
+      eventID: input.eventID,
+      parentSessionID: b.parentID,
+      projectID: b.projectID,
+      authorMessageID: input.authorMessageID,
+    }).pipe(Effect.mapError((e) => held(e.code, e.message)))
+    if (!isDeepStrictEqual(observed, attribution)) return yield* refusal("Board author proof changed")
+  })
+  return yield* recordPlan(services, publication, proposal, b.parentID, attribution, currentGuard)
+})
+
 /** The earlier runtime's `recordContext(planRevisionID, sessionID, true)`: only a grounded plan revision takes a context. */
 const recordContext = Effect.fn("MaestroPlanningTools.recordContext")(function* (
   services: MaestroChainTools.Services,
@@ -290,7 +380,8 @@ const recordContext = Effect.fn("MaestroPlanningTools.recordContext")(function* 
   const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, planRevisionID)
   if (!plan || plan.sessionID !== sessionID) return yield* ContextConflict(planRevisionID)
   const session = yield* MaestroChainTools.placement(services, sessionID)
-  const grounding = plan.revision === "v2" || plan.revision === "v3" ? plan.grounding : undefined
+  const grounding =
+    plan.revision === "v2" || plan.revision === "v3" || plan.revision === "v4" ? plan.grounding : undefined
   if (grounding === undefined) return yield* MaestroChainTools.atlasHeld("grounded-plan-required", [plan.id])
   const evidence = yield* GovernanceEvidenceV2.current(services.atlas.git, session.directory)
   if (!evidence) return yield* ContextConflict(planRevisionID)

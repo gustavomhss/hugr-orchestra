@@ -1,6 +1,7 @@
 export * as WorkflowRecordsV2 from "./records"
 
 import { createHash } from "node:crypto"
+import { isDeepStrictEqual } from "node:util"
 import { and, desc, eq, inArray, sql } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
 import type { Database } from "@orchestra/core/database/database"
@@ -28,6 +29,8 @@ export const read = Effect.fn("WorkflowRecordsV2.read")(function* (db: Db, execu
   const bound =
     found.type === EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type, 1)
       ? Option.getOrUndefined(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowBound.data)(found.data))
+      : found.type === EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV2.type,2)
+      ? Option.getOrUndefined(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowBoundV2.data)(found.data))
       : undefined
   if (!bound || bound.executionSessionID !== executionSessionID || bound.binding.executionSessionID !== executionSessionID)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_TASK_BINDING_MISMATCH" })
@@ -35,22 +38,27 @@ export const read = Effect.fn("WorkflowRecordsV2.read")(function* (db: Db, execu
 })
 
 /** Records that one settlement held for a code review before the arm graded it; the same reply at the same position records once. */
+export type HeldCandidate = Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowReviewHeldV2.data>["candidate"]
+export const reviewHoldID = (input:{readonly executionSessionID:string;readonly token:RelayArm.Token;readonly settlement:RelayArm.WorkflowSettlement}) =>
+  `evt_maestro_workflow_review_held_${digest([input.executionSessionID,input.token,input.settlement.assistantMessageID,input.settlement.expected.position,input.settlement.expected.attempt,input.settlement.expected.ledgerSeq])}`
+
 export const recordReviewHeld = Effect.fn("WorkflowRecordsV2.recordReviewHeld")(function* (
-  services: Services,
-  input: { readonly executionSessionID: SessionSchema.ID; readonly token: RelayArm.Token; readonly settlement: RelayArm.WorkflowSettlement },
+ services:Services,input:{readonly executionSessionID:SessionSchema.ID;readonly token:RelayArm.Token;readonly settlement:RelayArm.WorkflowSettlement;readonly candidate?:HeldCandidate},
 ) {
-  const expected = input.settlement.expected
-  yield* write(
-    services,
-    MaestroEvent.Task.WorkflowReviewHeld,
-    {
-      executionSessionID: input.executionSessionID,
-      token: input.token,
-      assistantMessageID: input.settlement.assistantMessageID,
-      expected,
-    },
-    `evt_maestro_workflow_review_held_${digest([input.executionSessionID, input.token, input.settlement.assistantMessageID, expected.position, expected.attempt, expected.ledgerSeq])}`,
-  )
+ const {expected,assistantMessageID}=input.settlement
+ const base={executionSessionID:input.executionSessionID,token:input.token,assistantMessageID,expected}
+ const id=reviewHoldID(input)
+ const data=input.candidate?{...base,candidate:input.candidate}:undefined
+ const prior=yield* GovernanceRecordsV2.row(services.db,id)
+ if(!prior){
+   if(data)yield* write(services,MaestroEvent.Task.WorkflowReviewHeldV2,data,id)
+   else yield* write(services,MaestroEvent.Task.WorkflowReviewHeld,base,id)
+ }
+ const saved=yield* GovernanceRecordsV2.row(services.db,id)
+ if(!saved)return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_REVIEW_HOLD_MISSING"})
+ if(saved.type===EventV2.versionedType(MaestroEvent.Task.WorkflowReviewHeld.type,1)&&isDeepStrictEqual(saved.data,base))return
+ if(saved.type===EventV2.versionedType(MaestroEvent.Task.WorkflowReviewHeldV2.type,2)&&data&&isDeepStrictEqual(saved.data,data))return
+ return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_REVIEW_HOLD_CONFLICT"})
 })
 
 /** Records that a code review graded the held reply, leaving the step at `expected`; one record per step attempt. */
@@ -91,6 +99,7 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
       and(
         inArray(EventV2.EventTable.type, [
           EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type, 1),
+          EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV2.type,2),
           EventV2.versionedType(MaestroEvent.Task.WorkflowRebound.type, 1),
         ]),
         sql`json_extract(${EventV2.EventTable.data}, '$.token') = ${token}`,
@@ -110,6 +119,8 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
         ? Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowBound.data)(row.data)).map(
             (bound) => bound.executionSessionID,
           )
+        : row.type===EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV2.type,2)
+        ? Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowBoundV2.data)(row.data)).map(bound=>bound.executionSessionID)
         : [],
     ),
     ...moves.map((move) => move.executionSessionID),
@@ -120,9 +131,14 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
 
 /** The execution Session's held settlements, newest first. */
 export const reviewHolds = Effect.fn("WorkflowRecordsV2.reviewHolds")(function* (db: Db, executionSessionID: string) {
-  return (yield* rows(db, executionSessionID, MaestroEvent.Task.WorkflowReviewHeld.type)).flatMap((data) =>
-    Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeld.data)(data)),
-  )
+  const v1=EventV2.versionedType(MaestroEvent.Task.WorkflowReviewHeld.type,1)
+  const v2=EventV2.versionedType(MaestroEvent.Task.WorkflowReviewHeldV2.type,2)
+  const records=yield* db.select({type:EventV2.EventTable.type,data:EventV2.EventTable.data}).from(EventV2.EventTable)
+    .where(and(eq(EventV2.EventTable.aggregate_id,executionSessionID),inArray(EventV2.EventTable.type,[v1,v2])))
+    .orderBy(desc(EventV2.EventTable.seq)).limit(1024).all().pipe(Effect.orDie)
+  return records.map(row=>row.type===v2
+    ? Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowReviewHeldV2.data)(row.data)
+    : Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowReviewHeld.data)(row.data))
 })
 
 /** The execution Session's graded holds, newest first. */

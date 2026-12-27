@@ -8,6 +8,8 @@ import { ProjectV2 } from "./project"
 import { ModelV2 } from "./model"
 import { Location } from "./location"
 import { SessionMessage } from "./session/message"
+import { BoardReviewSession } from "./board/review-session"
+import { BoardWorkflowMandate } from "./board/workflow-mandate"
 import { PromptInput } from "@orchestra/schema/prompt-input"
 import { EventV2 } from "./event"
 import { Database } from "./database/database"
@@ -505,11 +507,13 @@ const layer = Layer.effect(
         Effect.uninterruptibleMask((restore) =>
           Effect.gen(function* () {
             const messageID = input.id ?? SessionMessage.ID.create()
-            const approval = yield* restore(hooks.prompt({ ...input, id: messageID }))
-            const notes = approval?.notes ?? []
             const prompt = resolvePrompt(input.prompt)
             const delivery = input.delivery ?? "steer"
             const expected = { sessionID: input.sessionID, messageID, prompt, delivery }
+            const checkMandate = BoardWorkflowMandate.checkPrompt(db,expected).pipe(Effect.andThen(BoardReviewSession.checkPrompt(db,expected)),Effect.mapError(error=>new PromptBlockedError({sessionID:input.sessionID,reason:error.reason,detail:"Board mandate does not authorize this input."})))
+            yield* checkMandate
+            const approval = yield* restore(hooks.prompt({ ...input, id: messageID }))
+            const notes = approval?.notes ?? []
             const admit = SessionInput.admit(db, events, {
               id: messageID,
               sessionID: input.sessionID,
@@ -528,6 +532,7 @@ const layer = Layer.effect(
             const admitted = yield* events.transact(Effect.gen(function* () {
               if (closing.has(input.sessionID)) return yield* new NotFoundError({ sessionID: input.sessionID })
               yield* result.get(input.sessionID)
+              yield* checkMandate
               // Reconcile an exact retry before touching staged history.
               if ((yield* SessionInput.find(db, messageID)) || (yield* store.message(messageID))) return yield* SessionInput.reconcileAdmission(admit, options)
               const session = yield* result.get(input.sessionID)

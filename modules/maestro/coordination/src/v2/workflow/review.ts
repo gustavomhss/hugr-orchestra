@@ -35,7 +35,7 @@ export const UNADDRESSED = "WORKFLOW_CODE_REVIEW_UNADDRESSED"
  * reviewed nor scope-checked here; only the worker write sandbox bounds them.
  */
 export const result = Effect.fn("WorkflowReviewV2.result")(function* (
-  git: GitCli.Interface,
+  git: Pick<GitCli.Interface, "run">,
   input: {
     readonly worktree: string
     readonly base: string
@@ -202,4 +202,17 @@ export const receipt = Effect.fn("WorkflowReviewV2.receipt")(function* (
         row.data.stage === "code" &&
         row.data.artifact.headSHA === tree,
     )
+})
+
+
+/** Compare the actual current uncommitted result to a host-observed tree and diff identity. This is not review approval. */
+export const requireSameResult = Effect.fn("WorkflowReviewV2.requireSameResult")(function* (
+  git: Pick<GitCli.Interface, "run">, input: Parameters<typeof result>[1],
+  expected: { readonly tree: string; readonly sha256?: string; readonly changedPaths?: readonly string[] },
+) {
+  const current = yield* result(git, input)
+  if (current.status === "unchanged" && current.tree === expected.tree && expected.sha256 === undefined && !expected.changedPaths?.length) return current
+  if (current.status === "ready" && current.tree === expected.tree && current.sha256 === expected.sha256 &&
+    isDeepStrictEqual([...current.changedPaths].sort(), [...(expected.changedPaths ?? [])].sort())) return current
+  return yield* Effect.fail(new Error("Reviewed candidate tree is stale, unavailable or out of scope"))
 })

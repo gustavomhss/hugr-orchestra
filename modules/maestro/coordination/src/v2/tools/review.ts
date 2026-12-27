@@ -3,8 +3,13 @@ export * as MaestroReviewTools from "./review"
 export { analysisStore, rawArtifactPath, reviewBinding } from "./review-binding"
 export { analyzeLane } from "./review-analysis"
 
+import { isDeepStrictEqual } from "node:util"
+import type { Model } from "@orchestra/schema/model"
+import { BoardReviewSession } from "@orchestra/core/board/review-session"
+import { Prompt } from "@orchestra/schema/prompt"
+import { Board } from "@orchestra/schema/board"
 import { createHash } from "node:crypto"
-import { and, desc, eq } from "drizzle-orm"
+import { and, desc, eq, sql } from "drizzle-orm"
 import { Cause, Context, Effect, Layer, Option, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Node } from "@orchestra/core/effect/app-node"
@@ -136,8 +141,11 @@ const seatStages: ReviewFanoutV2.Stages = {
   final: ReviewSeatTools.final,
 }
 
+type BoardRoundBinding={guard:Effect.Effect<void,Tool.Failure>;authority:Omit<typeof MaestroEvent.Review.BoardOriginRecorded.data.Type,"sessionID"|"reviewReceiptID"|"validationRecordID"|"stage"|"assistantMessageID"|"toolCallID"|"promptID">}
+export type BoardReviewOrigin={readonly identity:string;readonly model:Model.Ref;readonly bindLead:(input:{readonly lead:SessionSchema.ID;readonly parentID:SessionSchema.ID;readonly validationRecordID:string;readonly stage:"plan"|"code";readonly artifact:{readonly baseSHA:string;readonly headSHA:string;readonly sha256:string;readonly changedPaths:readonly string[];readonly worktree:string}})=>Effect.Effect<BoardRoundBinding,Tool.Failure>}
+
 /** Validation, cold-review delegation and the review receipt, as the earlier runtime records them. */
-export function tools(input: {
+export function runtime(input: {
   readonly services: MaestroChainTools.Services
   readonly gate: MaestroToolGate.Gate
   readonly permission: PermissionV2.Interface
@@ -156,7 +164,278 @@ export function tools(input: {
   // Lead Sessions in their final turn: the only place the record tool opens for a scoped review Session.
   const finishing = new Set<string>()
   const finishAuthority = new Map<string, ReviewFanoutV2.FinishAuthorization>()
-  return {
+  const finishBoardGuards=new Map<string,BoardRoundBinding&{promptID:SessionMessage.ID}>()
+  const governed=Effect.fn("MaestroReviewTools.governed")(function*(params:Schema.Schema.Type<typeof GovernedInput>,parentSessionID:SessionSchema.ID,boardOrigin?:BoardReviewOrigin){
+    if(boardOrigin&&params.card)return yield* new Tool.Failure({message:"Board-native review uses only the committed journal"})
+    const card = params.card ? yield* BoardThread.card(services.db, params.card).pipe(Effect.orDie) : undefined
+    if (params.card && !card) return yield* new Tool.Failure({ message: `Card ${params.card} is not on the board` })
+    const validation = yield* GovernanceRecordsV2.readValidation(services.db, params.validationRecordID)
+    if (
+      !validation ||
+      validation.sessionID !== parentSessionID ||
+      validation.workCardHash !== MaestroReviewRecords.workCardHash(params.workCard)
+    )
+      return yield* new Tool.Failure({
+        message:
+          "Review delegation validation mismatch: pass a validationRecordID recorded in this Session and the byte-identical workCard it validated.",
+      })
+    if (!validation.contextRecordID || !validation.contextHash)
+      return yield* new Tool.Failure({ message: "Review delegation requires bound context" })
+    const stage = params.stage ?? "plan"
+    if (Option.isNone(input.sessions) || Option.isNone(input.execution))
+      return yield* MaestroToolGate.hold(
+        "session-execution-unavailable",
+        "This host exports no process-global Session service to run the cold reviewer's child Session; the owner decides.",
+      )
+    const sessions = input.sessions.value
+    const execution = input.execution.value
+    const parent = yield* services.store.get(parentSessionID)
+    if (!parent) return yield* new Tool.Failure({ message: `Session ${parentSessionID} is not available` })
+    const record = yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
+    if (
+      !record ||
+      record.sessionID !== parent.id ||
+      record.planRevisionID !== validation.planRevisionID ||
+      record.projectID !== parent.projectID ||
+      validation.projectID !== parent.projectID ||
+      record.directory !== parent.location.directory ||
+      record.contextHash !== validation.contextHash ||
+      record.changedPaths.length > 0 ||
+      // The workers move HEAD after approval; the code stage binds to the plan review's head instead.
+      (stage === "plan" && !(yield* GovernanceEvidenceV2.contextIsCurrent(services, record)))
+    )
+      return yield* new Tool.Failure({
+        message: `Review delegation context is stale or dirty: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,
+      })
+    const git = services.atlas.git
+    const head = yield* git.run(["rev-parse", "HEAD"], { cwd: parent.location.directory })
+    if (head.exitCode !== 0) return yield* new Tool.Failure({ message: "Review artifact requires Git HEAD" })
+    const headSHA = head.text().trim()
+    if (stage === "plan" && headSHA !== record.headSHA)
+      return yield* new Tool.Failure({ message: "Review delegation context head mismatch" })
+    const root = yield* git.run(["rev-parse", "--show-toplevel"], { cwd: parent.location.directory })
+    const worktree = root.text().trim()
+    if (root.exitCode !== 0 || !worktree)
+      return yield* new Tool.Failure({ message: "Review artifact requires Git root" })
+    if (!("reviewBaseSHA" in validation))
+      return yield* new Tool.Failure({ message: "Review artifact requires bound baseline" })
+    const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, validation.planRevisionID)
+    if (!plan) return yield* new Tool.Failure({ message: "Review delegation requires the bound plan revision" })
+    if(plan.revision==="v4"&&!boardOrigin)return yield* new Tool.Failure({message:"Board-authored plan needs a committed native review dispatch"})
+    const planned =
+      stage === "code"
+        ? yield* MaestroReviewRecords.findReview(services, parentSessionID, params.validationRecordID)
+        : undefined
+    if (stage === "code" && planned?.verdict !== "APPROVE")
+      return yield* new Tool.Failure({ message: "Code review requires an APPROVE plan review for this validation" })
+    const scope = planned ? yield* WorkflowReviewV2.writePaths(services.db, validation.planRevisionID) : undefined
+    if (planned && !scope)
+      return yield* new Tool.Failure({ message: "Code review requires the plan's bound workflow writePaths" })
+    // The bound base comes from validation (plan) or the APPROVE plan review (code), never from the card, so a
+    // smaller card cannot shrink the diff.
+    const code = planned && scope ? yield* ReviewArtifactsV2.codeArtifact(git, worktree, planned.artifact.headSHA, scope) : undefined
+    const artifact = code ?? (yield* ReviewArtifactsV2.planArtifact(git, worktree, validation.reviewBaseSHA, headSHA))
+    // K8: the profile follows the stage unless named; route rejects an unsupported profile or tier by name.
+    const profile = params.profile ?? stage
+    if (profile === "rereview" && stage !== "code")
+      return yield* new Tool.Failure({
+        message:
+          'ReviewRequestRejected: rereview-stage. A rereview continues a code-stage round after FIX_FIRST; pass stage "code" (a plan-stage receipt is recorded once per validation).',
+      })
+    const first =
+      profile === "rereview" ? yield* firstRound(services.db, parent.id, params.validationRecordID) : undefined
+    if (profile === "rereview" && !first)
+      return yield* new Tool.Failure({
+        message:
+          "ReviewRequestRejected: rereview-first-round-missing. No earlier code-stage review receipt exists for this validation; request profile \"code\" first.",
+      })
+    const release = yield* ReviewReleaseRequestV2.capture({
+      profile, stage, release: params.release, previousProfile: first?.routing.profile.id,
+    }, worktree)
+    // Proof identity salts Sessions and analysis together; the reviewed source tree remains the same.
+    const lead = leadID(parent.id, params.validationRecordID, stage, ReviewReleaseRequestV2.key(artifact.headSHA, release)+(boardOrigin?"\0"+boardOrigin.identity:""))
+    const delta =
+      first && first.reviewed !== artifact.headSHA
+        ? yield* MaestroReviewRecords.diffArtifact(git, worktree, first.reviewed, artifact.headSHA)
+        : undefined
+    if (delta && (delta.diff.exitCode !== 0 || delta.diff.truncated))
+      return yield* new Tool.Failure({ message: "Review delta since the first round is unavailable" })
+    const diff = delta ? delta.diff.text() : artifact.diff
+    const changes = ReviewFanoutV2.changes(diff)
+    const listed = (revision: string) =>
+      git
+        .run(["ls-tree", "-r", "-z", "--name-only", revision], { cwd: worktree })
+        .pipe(Effect.map((result) => (result.exitCode === 0 ? result.text().split("\0").filter(Boolean) : [])))
+    const rules = yield* ReviewFanoutV2.baseRules(git, worktree, artifact.baseSHA, artifact.changedPaths)
+    const settings = yield* reviewSettings(services.db, parent.projectID)
+    const batches = yield* ReviewPrecisionStore.history().pipe(
+      Effect.provideService(Database.Service, { db: services.db }),
+      Effect.catchCause((cause) => Effect.fail(new Tool.Failure({
+        message: `precision-history: ${Cause.pretty(cause)}`,
+        metadata: { reason: "precision-history" },
+      }))),
+    )
+    const catalog = yield* Effect.try({
+      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.current, batches }),
+      catch: (error) => new Tool.Failure({
+        message: `precision-history: ${error instanceof Error ? error.message : String(error)}`,
+        metadata: { reason: "precision-history" },
+      }),
+    })
+    // The earlier runtime rechecks just before the provider runs; V2 rechecks just before the first drain starts. The code
+    // stage needs the workers' result to still be the exact tree under review.
+    const current =
+      planned && scope
+        ? yield* ReviewArtifactsV2.codeArtifact(git, worktree, artifact.baseSHA, scope).pipe(
+            Effect.map((next) => next.headSHA === artifact.headSHA),
+            Effect.orElseSucceed(() => false),
+          )
+        : yield* GovernanceEvidenceV2.contextIsCurrent(services, record)
+    if (!current) return MaestroReviewOutput.retained("LUCY_ERROR: Error: Review context changed before provider execution")
+    const boardBinding=boardOrigin?yield* boardOrigin.bindLead({lead,parentID:parent.id,validationRecordID:validation.id,stage,artifact:{baseSHA:artifact.baseSHA,headSHA:artifact.headSHA,sha256:artifact.sha256,changedPaths:artifact.changedPaths,worktree}}):undefined
+    const boardGuard=boardBinding?.guard
+    if(boardGuard)yield* boardGuard
+    const requestID = `bno_review_${lead}_${stage}_${card?.id ?? "unlinked"}`
+    const attempt = card ? yield* BoardThread.association(services.db, requestID, card.id).pipe(Effect.orDie) : null
+    const sessionID = (key: string) =>
+      key === "lead" ? lead : SessionSchema.ID.make(`ses_lucy_review_${sha256(`${lead}\0${key}`)}`)
+    const cache = ReviewReleaseRequestV2.key(`review_${params.validationRecordID}_${stage}`, release)
+    const leadLenses: string[] = []
+    const ledger = ReviewProbe.ledger()
+    const copies = yield* Effect.cached(
+      Effect.all(
+        {
+          head: ReviewScratch.create({ worktree, revision: artifact.headSHA }),
+          base: ReviewScratch.create({ worktree, revision: artifact.baseSHA }),
+        },
+        { concurrency: 1 },
+      ).pipe(Effect.provideService(AppProcess.Service, input.processes)),
+    )
+    const binding = ReviewBindingV2.reviewBinding({ worktree, diff, cache, lenses: leadLenses, ledger, copies, processes: input.processes })
+    const port: ReviewFanoutV2.Port = {
+      create: (child) => Effect.gen(function*(){
+        if(boardGuard)yield* boardGuard
+        const parentID=child.role==="lead"?parent.id:lead
+        if(boardBinding)yield* BoardReviewSession.reserve(services.db,services.events,{sessionID:sessionID(child.key),leadSessionID:lead,parentSessionID:parentID,authoritySessionID:parent.id,projectID:parent.projectID,boardProjectID:boardBinding.authority.boardProjectID,issueID:boardBinding.authority.issueID,dispatchEventID:boardBinding.authority.dispatchEventID,validationRecordID:validation.id,candidateRef:boardBinding.authority.candidateRef,stage,model:boardBinding.authority.model}).pipe(Effect.mapError(error=>new Tool.Failure({message:error.reason})))
+        const created=yield* sessions.create({id:sessionID(child.key),parentID,agent:AgentV2.ID.make("lucy"),...(boardOrigin?{model:boardOrigin.model}:parent.model?{model:parent.model}:{}),location:parent.location},boardGuard?{inheritParentPlacement:true,beforeCommit:boardGuard.pipe(Effect.orDie)}:undefined).pipe(Effect.mapError(()=>new Tool.Failure({message:`Session ${parent.id} is not available`})))
+        if(boardOrigin&&(created.id!==sessionID(child.key)||created.agent!=="lucy"||created.parentID!==parentID||created.projectID!==parent.projectID||!isDeepStrictEqual(created.model,boardOrigin.model)||!isDeepStrictEqual(created.location,parent.location)))return yield* new Tool.Failure({message:"Board reviewer Session identity mismatch"})
+        if(card&&child.role==="lead")yield* BoardThread.write(services.db,{id:requestID,issue:card.id,kind:"review",author:"maestro",body:`Review requested (${stage}).`,attempt,sessionID:created.id}).pipe(Effect.orDie)
+        return created.id
+      }),
+      run: (child, brief, turn) =>
+        Effect.gen(function* () {
+          if(boardGuard)yield* boardGuard
+          const promptID = SessionMessage.ID.make(`msg_lucy_review_${sha256(`${child}\0${turn.key}`)}`)
+          if(boardBinding)yield* BoardReviewSession.authorize(services.db,services.events,{sessionID:child,promptID,turnKey:turn.key,prompt:Prompt.make({text:brief}),finish:turn.finish??false}).pipe(Effect.mapError(error=>new Tool.Failure({message:error.reason})))
+          yield* sessions
+            .prompt({ id: promptID, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false },boardGuard?{beforeCommit:boardGuard.pipe(Effect.orDie),beforeReconcile:boardGuard.pipe(Effect.orDie)}:undefined)
+            .pipe(Effect.mapError((error) => new Tool.Failure({ message: `Review delegation prompt refused: ${error._tag}` })))
+          if (turn.finish && !turn.authorization)
+            return yield* new Tool.Failure({ message: "method-binding-mismatch: finish has no host authorization", metadata: { reason: "method-binding-mismatch" } })
+          if(boardGuard)yield* boardGuard
+          if (turn.finish && turn.authorization) {
+            finishing.add(child)
+            finishAuthority.set(child, turn.authorization)
+            if(boardBinding)finishBoardGuards.set(child,{...boardBinding,promptID})
+          }
+          const resume=execution.resume(child,{interruptOnCancel:true})
+          const failed = yield* (boardBinding?BoardReviewSession.withTurn(services.db,child,promptID,resume):resume).pipe(
+            Effect.as(undefined),
+            Effect.catch((error) => Effect.succeed(error)),
+            Effect.ensuring(Effect.sync(() => {
+              finishing.delete(child)
+              finishAuthority.delete(child)
+              finishBoardGuards.delete(child)
+            })),
+          )
+          if (failed !== undefined) return yield* new Tool.Failure({ message: `LUCY_ERROR: ${String(failed)}` })
+          if(boardGuard)yield* boardGuard
+          const messages = yield* sessions
+            .messages({ sessionID: child, order: "asc" })
+            .pipe(Effect.mapError(() => new Tool.Failure({ message: `Session ${child} is not available` })))
+          return (
+            TaskTool.completedReply(messages, promptID)?.content.findLast(
+              (part): part is SessionMessage.AssistantText => part.type === "text",
+            )?.text ?? ""
+          )
+        }),
+      analyze: (step) =>
+        analyze({ ...step, catalog, worktree, base: artifact.baseSHA, head: artifact.headSHA, sessionID: lead, changes, ...(release === undefined ? {} : { release }) }),
+      region: (file, start, end) =>
+        git
+          .run(["show", `${artifact.headSHA}:${file}`], { cwd: worktree })
+          .pipe(
+            Effect.map((result) => (result.exitCode === 0 ? result.text().split("\n").slice(start - 1, end).join("\n") : "")),
+          ),
+      binding,
+      allow: (ids) =>
+        Effect.sync(() => {
+          for (const id of ids) if (!leadLenses.includes(id)) leadLenses.push(id)
+        }),
+    }
+    const ran = yield* Effect.scoped(ReviewFanoutV2.run(
+      {
+        request: {
+          stage,
+          settings,
+          ...(params.profile ? { profile: params.profile } : {}),
+          ...(params.tier ? { tier: params.tier } : {}),
+          ...(first ? { firstRound: first.executionTier } : {}),
+        },
+        base: { files: yield* listed(artifact.baseSHA) },
+        head: { files: yield* listed(artifact.headSHA), changes },
+        catalog,
+        stages,
+        skills: yield* services.atlas.skills.list(),
+        fs: services.atlas.fs,
+        store: services.store,
+        verifierModel: "same",
+        cache,
+        reviewed: artifact.headSHA,
+        facts: {
+          workCard: params.workCard,
+          diff,
+          rules,
+          scope: {
+            base: artifact.baseSHA,
+            head: artifact.headSHA,
+            files: artifact.changedPaths.length,
+            changedLines: changes.reduce((sum, change) => sum + change.added.length + change.removed, 0),
+          },
+          record: [
+            stage === "plan" ? PLAN_STAGE : CODE_STAGE,
+            `validationRecordID: ${params.validationRecordID}`,
+            `plan revision JSON: ${JSON.stringify(plan)}`,
+            `artifact JSON: ${JSON.stringify({ baseSHA: artifact.baseSHA, headSHA: artifact.headSHA, changedPaths: artifact.changedPaths, sha256: artifact.sha256, worktree })}`,
+            `checks JSON: ${JSON.stringify(validation.checks)}`,
+            `work card (pass it byte for byte as workCard):\n${params.workCard}`,
+            `Call maestro_record_review exactly once with stage "${stage}", the reviewMethodVersion above, your verdict, the confirmed findings as full finding records each cited on its line, the routingDigest and catalogDigest above, the outcome of every analyzer item read, the exact artifact JSON and the exact checks JSON above.`,
+            "Never edit files or include transcript/model history.",
+          ],
+        },
+        ...(first ? { firstRound: first } : {}),
+      },
+      port,
+    ))
+    if(boardGuard)yield* boardGuard
+    if (ran.status === "unaddressed")
+      return MaestroReviewOutput.retained(`${WorkflowReviewV2.UNADDRESSED}: the workers left the reviewed tree ${artifact.headSHA} unchanged since the last review round.`)
+    const review = planned
+      ? yield* WorkflowReviewV2.receipt(services.db, parent.id, params.validationRecordID, artifact.headSHA).pipe(
+          Effect.map((row) => (row ? { id: row.id, ...row.data } : undefined)),
+        )
+      : yield* MaestroReviewRecords.findReview(services, parent.id, params.validationRecordID)
+    if (review) {
+      const verdict = [`${review.verdict}: ${review.id}`, ...MaestroReviewRecords.renderFindings(review.findings)].join(
+        "\n",
+      )
+      if (card)
+        yield* BoardThread.write(services.db, { id: `bno_verdict_${review.id}_${card.id}`, issue: card.id, kind: "review", author: "lucy", body: verdict, attempt, sessionID: lead }).pipe(Effect.orDie)
+      return MaestroReviewOutput.recorded(review, verdict, lead)
+    }
+    return MaestroReviewOutput.retained(ran.reply ? `LUCY_NO_RECEIPT: ${ran.reply}` : `LUCY_NO_RECEIPT: ${ran.lead}`)
+  })
+  const toolset = {
     [names.validation]: Tool.make({
       description: "Record validation evidence for one routed work card. Maestro only.",
       input: ValidationInput,
@@ -245,278 +524,7 @@ export function tools(input: {
               settings: (projectID) => reviewSettings(services.db, projectID),
             }).pipe(Effect.scoped, Effect.map(MaestroReviewOutput.retained))
           }
-          const card = params.card ? yield* BoardThread.card(services.db, params.card).pipe(Effect.orDie) : undefined
-          if (params.card && !card) return yield* new Tool.Failure({ message: `Card ${params.card} is not on the board` })
-          const validation = yield* GovernanceRecordsV2.readValidation(services.db, params.validationRecordID)
-          if (
-            !validation ||
-            validation.sessionID !== context.sessionID ||
-            validation.workCardHash !== MaestroReviewRecords.workCardHash(params.workCard)
-          )
-            return yield* new Tool.Failure({
-              message:
-                "Review delegation validation mismatch: pass a validationRecordID recorded in this Session and the byte-identical workCard it validated.",
-            })
-          if (!validation.contextRecordID || !validation.contextHash)
-            return yield* new Tool.Failure({ message: "Review delegation requires bound context" })
-          const stage = params.stage ?? "plan"
-          if (Option.isNone(input.sessions) || Option.isNone(input.execution))
-            return yield* MaestroToolGate.hold(
-              "session-execution-unavailable",
-              "This host exports no process-global Session service to run the cold reviewer's child Session; the owner decides.",
-            )
-          const sessions = input.sessions.value
-          const execution = input.execution.value
-          const parent = yield* services.store.get(context.sessionID)
-          if (!parent) return yield* new Tool.Failure({ message: `Session ${context.sessionID} is not available` })
-          const record = yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
-          if (
-            !record ||
-            record.sessionID !== parent.id ||
-            record.planRevisionID !== validation.planRevisionID ||
-            record.projectID !== parent.projectID ||
-            validation.projectID !== parent.projectID ||
-            record.directory !== parent.location.directory ||
-            record.contextHash !== validation.contextHash ||
-            record.changedPaths.length > 0 ||
-            // The workers move HEAD after approval; the code stage binds to the plan review's head instead.
-            (stage === "plan" && !(yield* GovernanceEvidenceV2.contextIsCurrent(services, record)))
-          )
-            return yield* new Tool.Failure({
-              message: `Review delegation context is stale or dirty: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,
-            })
-          const git = services.atlas.git
-          const head = yield* git.run(["rev-parse", "HEAD"], { cwd: parent.location.directory })
-          if (head.exitCode !== 0) return yield* new Tool.Failure({ message: "Review artifact requires Git HEAD" })
-          const headSHA = head.text().trim()
-          if (stage === "plan" && headSHA !== record.headSHA)
-            return yield* new Tool.Failure({ message: "Review delegation context head mismatch" })
-          const root = yield* git.run(["rev-parse", "--show-toplevel"], { cwd: parent.location.directory })
-          const worktree = root.text().trim()
-          if (root.exitCode !== 0 || !worktree)
-            return yield* new Tool.Failure({ message: "Review artifact requires Git root" })
-          if (!("reviewBaseSHA" in validation))
-            return yield* new Tool.Failure({ message: "Review artifact requires bound baseline" })
-          const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, validation.planRevisionID)
-          if (!plan) return yield* new Tool.Failure({ message: "Review delegation requires the bound plan revision" })
-          const planned =
-            stage === "code"
-              ? yield* MaestroReviewRecords.findReview(services, context.sessionID, params.validationRecordID)
-              : undefined
-          if (stage === "code" && planned?.verdict !== "APPROVE")
-            return yield* new Tool.Failure({ message: "Code review requires an APPROVE plan review for this validation" })
-          const scope = planned ? yield* WorkflowReviewV2.writePaths(services.db, validation.planRevisionID) : undefined
-          if (planned && !scope)
-            return yield* new Tool.Failure({ message: "Code review requires the plan's bound workflow writePaths" })
-          // The bound base comes from validation (plan) or the APPROVE plan review (code), never from the card, so a
-          // smaller card cannot shrink the diff.
-          const code = planned && scope ? yield* ReviewArtifactsV2.codeArtifact(git, worktree, planned.artifact.headSHA, scope) : undefined
-          const artifact = code ?? (yield* ReviewArtifactsV2.planArtifact(git, worktree, validation.reviewBaseSHA, headSHA))
-          // K8: the profile follows the stage unless named; route rejects an unsupported profile or tier by name.
-          const profile = params.profile ?? stage
-          if (profile === "rereview" && stage !== "code")
-            return yield* new Tool.Failure({
-              message:
-                'ReviewRequestRejected: rereview-stage. A rereview continues a code-stage round after FIX_FIRST; pass stage "code" (a plan-stage receipt is recorded once per validation).',
-            })
-          const first =
-            profile === "rereview" ? yield* firstRound(services.db, parent.id, params.validationRecordID) : undefined
-          if (profile === "rereview" && !first)
-            return yield* new Tool.Failure({
-              message:
-                "ReviewRequestRejected: rereview-first-round-missing. No earlier code-stage review receipt exists for this validation; request profile \"code\" first.",
-            })
-          const release = yield* ReviewReleaseRequestV2.capture({
-            profile, stage, release: params.release, previousProfile: first?.routing.profile.id,
-          }, worktree)
-          // Proof identity salts Sessions and analysis together; the reviewed source tree remains the same.
-          const lead = leadID(parent.id, params.validationRecordID, stage, ReviewReleaseRequestV2.key(artifact.headSHA, release))
-          const delta =
-            first && first.reviewed !== artifact.headSHA
-              ? yield* MaestroReviewRecords.diffArtifact(git, worktree, first.reviewed, artifact.headSHA)
-              : undefined
-          if (delta && (delta.diff.exitCode !== 0 || delta.diff.truncated))
-            return yield* new Tool.Failure({ message: "Review delta since the first round is unavailable" })
-          const diff = delta ? delta.diff.text() : artifact.diff
-          const changes = ReviewFanoutV2.changes(diff)
-          const listed = (revision: string) =>
-            git
-              .run(["ls-tree", "-r", "-z", "--name-only", revision], { cwd: worktree })
-              .pipe(Effect.map((result) => (result.exitCode === 0 ? result.text().split("\0").filter(Boolean) : [])))
-          const rules = yield* ReviewFanoutV2.baseRules(git, worktree, artifact.baseSHA, artifact.changedPaths)
-          const settings = yield* reviewSettings(services.db, parent.projectID)
-          const batches = yield* ReviewPrecisionStore.history().pipe(
-            Effect.provideService(Database.Service, { db: services.db }),
-            Effect.catchCause((cause) => Effect.fail(new Tool.Failure({
-              message: `precision-history: ${Cause.pretty(cause)}`,
-              metadata: { reason: "precision-history" },
-            }))),
-          )
-          const catalog = yield* Effect.try({
-            try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.current, batches }),
-            catch: (error) => new Tool.Failure({
-              message: `precision-history: ${error instanceof Error ? error.message : String(error)}`,
-              metadata: { reason: "precision-history" },
-            }),
-          })
-          // The earlier runtime rechecks just before the provider runs; V2 rechecks just before the first drain starts. The code
-          // stage needs the workers' result to still be the exact tree under review.
-          const current =
-            planned && scope
-              ? yield* ReviewArtifactsV2.codeArtifact(git, worktree, artifact.baseSHA, scope).pipe(
-                  Effect.map((next) => next.headSHA === artifact.headSHA),
-                  Effect.orElseSucceed(() => false),
-                )
-              : yield* GovernanceEvidenceV2.contextIsCurrent(services, record)
-          if (!current) return MaestroReviewOutput.retained("LUCY_ERROR: Error: Review context changed before provider execution")
-          const requestID = `bno_review_${lead}_${stage}_${card?.id ?? "unlinked"}`
-          const attempt = card ? yield* BoardThread.association(services.db, requestID, card.id).pipe(Effect.orDie) : null
-          const sessionID = (key: string) =>
-            key === "lead" ? lead : SessionSchema.ID.make(`ses_lucy_review_${sha256(`${lead}\0${key}`)}`)
-          const cache = ReviewReleaseRequestV2.key(`review_${params.validationRecordID}_${stage}`, release)
-          const leadLenses: string[] = []
-          const ledger = ReviewProbe.ledger()
-          const copies = yield* Effect.cached(
-            Effect.all(
-              {
-                head: ReviewScratch.create({ worktree, revision: artifact.headSHA }),
-                base: ReviewScratch.create({ worktree, revision: artifact.baseSHA }),
-              },
-              { concurrency: 1 },
-            ).pipe(Effect.provideService(AppProcess.Service, input.processes)),
-          )
-          const binding = ReviewBindingV2.reviewBinding({ worktree, diff, cache, lenses: leadLenses, ledger, copies, processes: input.processes })
-          const port: ReviewFanoutV2.Port = {
-            create: (child) =>
-              sessions
-                .create({
-                  id: sessionID(child.key),
-                  // Children hang under the lead; only the lead answers to Maestro's Session and may record.
-                  parentID: child.role === "lead" ? parent.id : lead,
-                  agent: AgentV2.ID.make("lucy"),
-                  // D3: no verifier model is configured in this build, so verifiers run the lead's model with a refutation brief.
-                  ...(parent.model ? { model: parent.model } : {}),
-                  location: parent.location,
-                })
-                .pipe(
-                  Effect.tap((created) => card && child.role === "lead"
-                    ? BoardThread.write(services.db, {
-                      id: requestID,
-                      issue: card.id,
-                      kind: "review",
-                      author: "maestro",
-                      body: `Review requested (${stage}).`,
-                      attempt,
-                      sessionID: created.id,
-                    }).pipe(Effect.orDie)
-                    : Effect.void),
-                  Effect.map((created) => created.id),
-                  Effect.mapError(() => new Tool.Failure({ message: `Session ${parent.id} is not available` })),
-                ),
-            run: (child, brief, turn) =>
-              Effect.gen(function* () {
-                const promptID = SessionMessage.ID.make(`msg_lucy_review_${sha256(`${child}\0${turn.key}`)}`)
-                yield* sessions
-                  .prompt({ id: promptID, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false })
-                  .pipe(Effect.mapError((error) => new Tool.Failure({ message: `Review delegation prompt refused: ${error._tag}` })))
-                if (turn.finish && !turn.authorization)
-                  return yield* new Tool.Failure({ message: "method-binding-mismatch: finish has no host authorization", metadata: { reason: "method-binding-mismatch" } })
-                if (turn.finish && turn.authorization) {
-                  finishing.add(child)
-                  finishAuthority.set(child, turn.authorization)
-                }
-                const failed = yield* execution.resume(child, { interruptOnCancel: true }).pipe(
-                  Effect.as(undefined),
-                  Effect.catch((error) => Effect.succeed(error)),
-                  Effect.ensuring(Effect.sync(() => {
-                    finishing.delete(child)
-                    finishAuthority.delete(child)
-                  })),
-                )
-                if (failed !== undefined) return yield* new Tool.Failure({ message: `LUCY_ERROR: ${String(failed)}` })
-                const messages = yield* sessions
-                  .messages({ sessionID: child, order: "asc" })
-                  .pipe(Effect.mapError(() => new Tool.Failure({ message: `Session ${child} is not available` })))
-                return (
-                  TaskTool.completedReply(messages, promptID)?.content.findLast(
-                    (part): part is SessionMessage.AssistantText => part.type === "text",
-                  )?.text ?? ""
-                )
-              }),
-            analyze: (step) =>
-              analyze({ ...step, catalog, worktree, base: artifact.baseSHA, head: artifact.headSHA, sessionID: lead, changes, ...(release === undefined ? {} : { release }) }),
-            region: (file, start, end) =>
-              git
-                .run(["show", `${artifact.headSHA}:${file}`], { cwd: worktree })
-                .pipe(
-                  Effect.map((result) => (result.exitCode === 0 ? result.text().split("\n").slice(start - 1, end).join("\n") : "")),
-                ),
-            binding,
-            allow: (ids) =>
-              Effect.sync(() => {
-                for (const id of ids) if (!leadLenses.includes(id)) leadLenses.push(id)
-              }),
-          }
-          const ran = yield* Effect.scoped(ReviewFanoutV2.run(
-            {
-              request: {
-                stage,
-                settings,
-                ...(params.profile ? { profile: params.profile } : {}),
-                ...(params.tier ? { tier: params.tier } : {}),
-                ...(first ? { firstRound: first.executionTier } : {}),
-              },
-              base: { files: yield* listed(artifact.baseSHA) },
-              head: { files: yield* listed(artifact.headSHA), changes },
-              catalog,
-              stages,
-              skills: yield* services.atlas.skills.list(),
-              fs: services.atlas.fs,
-              store: services.store,
-              verifierModel: "same",
-              cache,
-              reviewed: artifact.headSHA,
-              facts: {
-                workCard: params.workCard,
-                diff,
-                rules,
-                scope: {
-                  base: artifact.baseSHA,
-                  head: artifact.headSHA,
-                  files: artifact.changedPaths.length,
-                  changedLines: changes.reduce((sum, change) => sum + change.added.length + change.removed, 0),
-                },
-                record: [
-                  stage === "plan" ? PLAN_STAGE : CODE_STAGE,
-                  `validationRecordID: ${params.validationRecordID}`,
-                  `plan revision JSON: ${JSON.stringify(plan)}`,
-                  `artifact JSON: ${JSON.stringify({ baseSHA: artifact.baseSHA, headSHA: artifact.headSHA, changedPaths: artifact.changedPaths, sha256: artifact.sha256, worktree })}`,
-                  `checks JSON: ${JSON.stringify(validation.checks)}`,
-                  `work card (pass it byte for byte as workCard):\n${params.workCard}`,
-                  `Call maestro_record_review exactly once with stage "${stage}", the reviewMethodVersion above, your verdict, the confirmed findings as full finding records each cited on its line, the routingDigest and catalogDigest above, the outcome of every analyzer item read, the exact artifact JSON and the exact checks JSON above.`,
-                  "Never edit files or include transcript/model history.",
-                ],
-              },
-              ...(first ? { firstRound: first } : {}),
-            },
-            port,
-          ))
-          if (ran.status === "unaddressed")
-            return MaestroReviewOutput.retained(`${WorkflowReviewV2.UNADDRESSED}: the workers left the reviewed tree ${artifact.headSHA} unchanged since the last review round.`)
-          const review = planned
-            ? yield* WorkflowReviewV2.receipt(services.db, parent.id, params.validationRecordID, artifact.headSHA).pipe(
-                Effect.map((row) => (row ? { id: row.id, ...row.data } : undefined)),
-              )
-            : yield* MaestroReviewRecords.findReview(services, parent.id, params.validationRecordID)
-          if (review) {
-            const verdict = [`${review.verdict}: ${review.id}`, ...MaestroReviewRecords.renderFindings(review.findings)].join(
-              "\n",
-            )
-            if (card)
-              yield* BoardThread.write(services.db, { id: `bno_verdict_${review.id}_${card.id}`, issue: card.id, kind: "review", author: "lucy", body: verdict, attempt, sessionID: lead }).pipe(Effect.orDie)
-            return MaestroReviewOutput.recorded(review, verdict, lead)
-          }
-          return MaestroReviewOutput.retained(ran.reply ? `LUCY_NO_RECEIPT: ${ran.reply}` : `LUCY_NO_RECEIPT: ${ran.lead}`)
+          return yield* governed(params,context.sessionID)
         }),
     }),
     [names.review]: Tool.make({
@@ -531,6 +539,25 @@ export function tools(input: {
             return yield* new Tool.Failure({ message: "Review recording requires a lucy child session" })
           // A scoped review Session holds the record tool for its final turn only (§8.7).
           const scoped = yield* services.store.scope(context.sessionID)
+          const boardBind=yield* services.db.select({id:EventV2.EventTable.id}).from(EventV2.EventTable).where(and(eq(EventV2.EventTable.type,EventV2.versionedType(Board.Event.NativeEvent.type,1)),sql`json_extract(${EventV2.EventTable.data}, '$.action.kind')='bind'`,sql`json_extract(${EventV2.EventTable.data}, '$.action.seat')='lucy'`,sql`json_extract(${EventV2.EventTable.data}, '$.action.sessionID')=${child.id}`)).limit(1).get().pipe(Effect.orDie)
+          const bg=finishBoardGuards.get(child.id)
+          const candidateValidation=yield* GovernanceRecordsV2.readValidation(services.db,params.validationRecordID)
+          const candidatePlan=candidateValidation?.planRevisionID?yield* GovernanceRecordsV2.readPlanRevision(services.db,candidateValidation.planRevisionID):undefined
+          if(candidatePlan?.revision==="v4"&&!bg)return yield* new Tool.Failure({message:"Board-authored plan review needs active native finish"})
+
+          if(boardBind&&(!scoped||!finishing.has(child.id)||!bg))return yield* new Tool.Failure({message:"Board review receipt requires active host-authorized finish"})
+          if(bg){
+            if(!isDeepStrictEqual(context.model,bg.authority.model))return yield* new Tool.Failure({message:"Board reviewer model changed"})
+            yield* bg.guard
+            const finish=yield* BoardReviewSession.finishTurn(services.db,child.id,bg.promptID).pipe(Effect.mapError(error=>new Tool.Failure({message:error.reason})))
+            const r=finish.reservation
+            if(r.validationRecordID!==params.validationRecordID||r.stage!==(params.stage??"plan")||r.sessionID!==bg.authority.reviewerSessionID||r.leadSessionID!==r.sessionID||r.authoritySessionID!==child.parentID||r.boardProjectID!==bg.authority.boardProjectID||r.issueID!==bg.authority.issueID||r.dispatchEventID!==bg.authority.dispatchEventID||r.candidateRef!==bg.authority.candidateRef||!isDeepStrictEqual(r.model,bg.authority.model))return yield* new Tool.Failure({message:"Board review finish authority differs from receipt"})
+            const messages=(yield* services.store.entries(child.id).pipe(Effect.mapError(error=>new Tool.Failure({message:error.message})))).map(entry=>entry.message)
+            const index=messages.findIndex(msg=>msg.id===context.assistantMessageID)
+            const calling=messages[index]
+            const previous=messages.slice(0,index).findLast(msg=>msg.type==="user")
+            if(!calling||calling.type!=="assistant"||calling.agent!=="lucy"||!isDeepStrictEqual(calling.model,bg.authority.model)||!calling.content.some(p=>p.type==="tool"&&p.id===context.toolCallID&&p.name===names.review&&p.state.status==="running")||previous?.id!==bg.promptID)return yield* new Tool.Failure({message:"Board review finish tool call does not belong to authorized prompt"})
+          }
           if (scoped && !finishing.has(context.sessionID))
             return yield* new Tool.Failure({ message: "Review recording opens only in the lead's final turn" })
           let hostOutcomes: ReviewFanoutV2.FinishAuthorization["outcomes"] | undefined
@@ -588,13 +615,18 @@ export function tools(input: {
             ...(params.catalogDigest ? { catalogDigest: params.catalogDigest } : {}),
             ...(params.items ? { items: params.items } : {}),
             ...(hostRouting ? { hostRouting, ...(hostExecutionTier ? { hostExecutionTier } : {}) } : {}),
+            ...(bg?{boardOrigin:{authority:{...bg.authority,assistantMessageID:context.assistantMessageID,toolCallID:context.toolCallID,promptID:bg.promptID},guard:bg.guard.pipe(Effect.andThen(BoardReviewSession.finishTurn(services.db,child.id,bg.promptID).pipe(Effect.mapError(error=>new Tool.Failure({message:error.reason})),Effect.asVoid)))}}:{}),
           })
+          if(bg)yield* bg.guard
           if (hostOutcomes) yield* admitPrecision(services, { review: recorded.id, project: recorded.projectID, reads: hostOutcomes })
           return MaestroReviewOutput.recorded(recorded, `${recorded.verdict}: ${recorded.id}`, child.id)
         }),
     }),
   }
+  return {toolset,governed}
 }
+
+export function tools(input:Parameters<typeof runtime>[0]){return runtime(input).toolset}
 
 function workCardRejection(contract: Extract<WorkContractValidation, { status: "HOLD" }>) {
   const offending = contract.reasons.map(

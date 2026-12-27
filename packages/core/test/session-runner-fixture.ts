@@ -29,7 +29,7 @@ import {
 } from "./session-runner-harness"
 
 export namespace SessionRunnerFixture {
-  export function create(options?: { readonly capture?: (request: LLMRequest) => void }) {
+  export function create(options?: { readonly capture?: (request: LLMRequest) => void; readonly harness?: Pick<Parameters<typeof Harness.make>[0], "nodes" | "replacements"> }) {
     const requests: LLMRequest[] = []
     let response: LLMEvent[] = []
     let responses: LLMEvent[][] | undefined
@@ -162,7 +162,7 @@ export namespace SessionRunnerFixture {
             : SystemContext.empty,
         ),
     })
-    const it = Harness.make({ client, models, echo, systemContext, skillGuidance, nodes: [SessionRecoveryControl.node] })
+    const it = Harness.make({ client, models, echo, systemContext, skillGuidance, ...options?.harness, nodes: [SessionRecoveryControl.node, ...(options?.harness?.nodes ?? [])] })
 
     const setup = Effect.gen(function* () {
       response = []

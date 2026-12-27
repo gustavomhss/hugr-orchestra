@@ -1,4 +1,6 @@
 import { Event } from "./event"
+import { Prompt } from "./prompt"
+import { Model } from "./model"
 import { Schema } from "effect"
 import { PositiveInt, optional } from "./schema"
 
@@ -149,4 +151,20 @@ export namespace Review {
     },
   })
   export type ReceivedV2 = typeof ReceivedV2.Type
+  /** Host-only provenance paired atomically with a native receipt; no public schema change. */
+  export const BoardOriginRecorded=Event.define({
+    type:"maestro.review.board_origin_recorded",durable:{version:1,aggregate:"sessionID"},schema:{
+      sessionID:Schema.NonEmptyString,reviewReceiptID:Schema.NonEmptyString,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,
+      dispatchEventID:Schema.NonEmptyString,bindEventID:Schema.NonEmptyString,reviewerSessionID:Schema.NonEmptyString,
+      assistantMessageID:Schema.NonEmptyString,toolCallID:Schema.NonEmptyString,promptID:Schema.NonEmptyString,candidateRef:Schema.NonEmptyString,validationRecordID:Schema.NonEmptyString,
+      stage:Schema.Literals(["plan","code"]),model:Model.Ref
+    }
+  })
+  export type BoardOriginRecorded=typeof BoardOriginRecorded.Type
+
+  export const BoardSessionReserved=Event.define({type:"maestro.review.board_session_reserved",durable:{version:1,aggregate:"sessionID"},schema:{
+    sessionID:Schema.NonEmptyString,leadSessionID:Schema.NonEmptyString,parentSessionID:Schema.NonEmptyString,authoritySessionID:Schema.NonEmptyString,projectID:Schema.NonEmptyString,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,dispatchEventID:Schema.NonEmptyString,validationRecordID:Schema.NonEmptyString,candidateRef:Schema.NonEmptyString,stage:Schema.Literals(["plan","code"]),model:Model.Ref}})
+  export const BoardTurnAuthorized=Event.define({type:"maestro.review.board_turn_authorized",durable:{version:1,aggregate:"sessionID"},schema:{
+    sessionID:Schema.NonEmptyString,reservationID:Schema.NonEmptyString,promptID:Schema.NonEmptyString,turnKey:Schema.NonEmptyString,prompt:Prompt,finish:Schema.Boolean}})
+
 }

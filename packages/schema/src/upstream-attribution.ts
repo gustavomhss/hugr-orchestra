@@ -2,6 +2,9 @@ export * as UpstreamAttribution from "./upstream-attribution"
 
 import { Schema } from "effect"
 import { Agent } from "./agent"
+import { Event } from "./event"
+import { Board } from "./board"
+import { NonNegativeInt } from "./schema"
 import { Project } from "./project"
 import { SessionID } from "./session-id"
 import { SessionMessage } from "./session-message"
@@ -73,10 +76,40 @@ export const V2 = Schema.Struct({
   )
   .annotate({
     identifier: "Maestro.UpstreamAttribution.V2",
-    description: "Upstream proposal references with the observed dispatch kind. Structural validation does not establish host-verified authorship.",
+    description:
+      "Upstream proposal references with the observed dispatch kind. Structural validation does not establish host-verified authorship.",
     parseOptions: { onExcessProperty: "error" },
   })
 
 /** Persisted attributions accept every version; historical V1 events keep decoding. */
 export type Any = V1 | V2
 export const Any = Schema.Union([V1, V2])
+
+/** Board-only host attribution; deliberately not part of the public V1/V2 union. */
+export const BoardNative = Schema.Struct({
+  schema: Schema.Literal("maestro-upstream-board-v1"),
+  projectID: V1.fields.projectID,
+  memberID: V1.fields.memberID,
+  profile: V1.fields.profile,
+  authorSessionID: V1.fields.authorSessionID,
+  authorMessageID: V1.fields.authorMessageID,
+  parentSessionID: V1.fields.parentSessionID,
+  logicalTaskID: V1.fields.logicalTaskID,
+  dispatch: Schema.Struct({
+    kind: Schema.Literal("board-native"),
+    eventID: Event.ID,
+    boardProjectID: Board.ProjectID,
+    issueID: Board.IssueID,
+    revision: NonNegativeInt,
+    sequence: NonNegativeInt,
+    promptID: SessionMessage.ID,
+    proposalHash: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+  }).annotate({ parseOptions: { onExcessProperty: "error" } }),
+})
+  .check(
+    Schema.makeFilter((a) =>
+      a.projectID.length > 0 ? undefined : { path: ["projectID"], issue: "projectID must not be empty" },
+    ),
+  )
+  .annotate({ identifier: "Maestro.UpstreamAttribution.BoardNative", parseOptions: { onExcessProperty: "error" } })
+export type BoardNative = typeof BoardNative.Type

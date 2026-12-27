@@ -148,6 +148,8 @@ export interface Interface {
     Effect.Effect<RelayWorkflowCurrentStep.View, RelayWorkflowBinding.Held | Unavailable>
   readonly transition: (input: RelayWorkflowTransition.Input) =>
     Effect.Effect<RelayArm.Evaluation, RelayWorkflowBinding.Held | Unavailable>
+  readonly settledReceipt?: (input: Parameters<typeof RelayWorkflowEvaluator.settledReceipt>[0]) =>
+    Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowEvaluator.settledReceipt>>, RelayWorkflowBinding.Held | Unavailable>
   readonly release: (
     token: RelayArm.Token,
     reason: string,
@@ -514,6 +516,9 @@ const layer = Layer.effect(
         })).pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held ? error
           : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_ACQUISITION" })))
       }),
+      settledReceipt: input=>armed(RelayWorkflowEvaluator.settledReceipt(input)).pipe(
+        Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:"WORKFLOW_SETTLEMENT_ACQUISITION"})),
+      ),
       release: Effect.fn("Relay.release")(function* (token: RelayArm.Token, reason: string) {
         yield* recover(token).pipe(Effect.ignore)
         return yield* armed(ArmEvaluate.release(token, reason))

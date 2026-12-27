@@ -1,3 +1,4 @@
+import { AppProcess } from "@orchestra/core/process"
 import { expect, test } from "bun:test"
 import { DateTime, Effect, Schema, type Layer, type Scope } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -14,14 +15,14 @@ import { TaskTool } from "@orchestra/core/tool/task"
 import { UpstreamResult } from "../src/upstream-result"
 import { LogicalTaskV2 } from "../src/v2/governance/logical-task"
 import { UpstreamProvenanceV2 } from "../src/v2/workflow/upstream-provenance"
-import { governanceLayer, session, worktree } from "./fixture/v2-governance"
+import { governanceLayer, noSpawnProcessNode, session, worktree } from "./fixture/v2-governance"
 
 const run = <A, E>(body: (directory: string) => Effect.Effect<A, E, Layer.Success<ReturnType<typeof governanceLayer>> | Scope.Scope>) =>
   Effect.runPromise(
     Effect.scoped(
       Effect.gen(function* () {
         const directory = yield* worktree
-        return yield* body(directory).pipe(Effect.provide(governanceLayer(directory)))
+        return yield* body(directory).pipe(Effect.provide(governanceLayer(directory,undefined,[],[[AppProcess.node,noSpawnProcessNode]])))
       }),
     ),
   )

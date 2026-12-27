@@ -1,3 +1,6 @@
+import { BoardReviewSession } from "../../board/review-session"
+import { BoardWorkflowMandate } from "../../board/workflow-mandate"
+import { RelayWorkflowBinding } from "../../relay-workflow-binding"
 import {
   LLM,
   LLMError,
@@ -129,9 +132,25 @@ export function createTurnBody(dependencies: Dependencies) {
     yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
       "session.id": session.id, "gen_ai.conversation.id": session.id, "orchestra.parent_session.id": session.parentID,
     }))
+    const boardBound=yield* BoardWorkflowMandate.boundForSession(db,session.id).pipe(Effect.orDie)
+    const boardWitness=boardBound?yield* BoardWorkflowMandate.checkInbox(db,boardBound).pipe(Effect.orDie):undefined
+    if(boardBound&&boardWitness){
+      if(attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_RECOVERY_HOLD"}))
+      const witness=boardWitness
+      const permission=witness.reservation.permission.map(r=>({action:r.permission,resource:r.pattern,effect:r.action}))
+      if(session.parentID!==boardBound.binding.authoritySessionID||session.agent!=="backend"||session.projectID!==boardBound.binding.definition.publication.projectID||!isDeepStrictEqual(session.model,witness.mandate.model)||!isDeepStrictEqual(yield* store.permissions(session.id),permission))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_SESSION_BINDING_MISMATCH"}))
+    }
+    const reviewTurn=yield* BoardReviewSession.checkInbox(db,session.id).pipe(Effect.orDie)
+    if(reviewTurn&&attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_REVIEW_RECOVERY_HOLD"}))
     yield* governance.beforeTurn(session)
     const workflow = attempt.terminal ? undefined
       : yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie)
+    if(boardBound&&!workflow)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_NATIVE_HOST_UNBOUND"}))
+    if(boardBound&&workflow){
+      const expected=boardWitness?.currentDispatch.expected
+      if(boardWitness?.pendingDispatch&&expected&&(workflow.view.state!=="active"||workflow.view.pending||!isDeepStrictEqual({position:workflow.view.position,attempt:workflow.view.attempt,ledgerSeq:workflow.view.ledgerSeq},expected)))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_REWORK_CURSOR_MISMATCH"}))
+      yield* BoardWorkflowMandate.assertNoHeldStep(db,boardBound,workflow.view).pipe(Effect.orDie)
+    }
     if (workflow?.view.pending || (workflow?.view.human && workflow.view.state === "active")) {
       const advances = yield* RelayWorkflowSession.reconcile(workflow).pipe(Effect.provide(workflowContext), Effect.orDie)
       if (advances || workflow.view.human || !promotion) return { type: advances ? "workflow-reconciled" : "workflow-complete" } as const
@@ -173,6 +192,8 @@ export function createTurnBody(dependencies: Dependencies) {
         yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, yield* SessionInput.promotedAfter(db, session.id, cutoff))
       }
     }
+    if(reviewTurn)yield* BoardReviewSession.checkPromoted(db,session.id).pipe(Effect.orDie)
+    if(boardBound)yield* BoardWorkflowMandate.checkPromoted(db,boardBound).pipe(Effect.orDie)
     const system =
       initialized ?? (yield* SessionContextEpoch.prepare(db, events, systemContextForTurn, session.id))
     const model = host ? undefined : yield* models.resolve(session)

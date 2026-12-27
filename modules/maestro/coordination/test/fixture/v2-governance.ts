@@ -1,13 +1,15 @@
+import { SessionExecution } from "@orchestra/core/session/execution"
 import { randomUUID } from "node:crypto"
 import { mkdtemp, realpath, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { eq } from "drizzle-orm"
-import { Effect, Layer, Option } from "effect"
+import { Effect, Layer, Option, Stream } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Board } from "@orchestra/core/board/board"
 import { Config } from "@orchestra/core/config"
 import { Database } from "@orchestra/core/database/database"
+import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
@@ -19,7 +21,7 @@ import { ProjectTable } from "@orchestra/core/project/sql"
 import { ResearchAllowance } from "@orchestra/core/research/allowance"
 import { ResearchRecords } from "@orchestra/core/research/records"
 import { AbsolutePath } from "@orchestra/core/schema"
-import { SessionSchema, SessionStore, SessionV2 } from "@orchestra/core/session"
+import { SessionSchema, SessionStore, SessionV2, SessionSubagentModels } from "@orchestra/core/session"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { SessionInputTable, SessionTable } from "@orchestra/core/session/sql"
 import { SkillV2 } from "@orchestra/core/skill"
@@ -38,6 +40,13 @@ import { GovernanceBackgroundV2 } from "../../src/v2/governance/background"
 import { WriteRootsV2 } from "../../src/v2/governance/write-roots"
 import { ResearchDispatchV2 } from "../../src/v2/governance/research"
 import { Research } from "@orchestra/schema/research"
+
+/** Only pure governance fixtures may use this fail-closed no-process layer. */
+export const noSpawnProcessNode=makeGlobalNode({service:AppProcess.Service,layer:Layer.mock(AppProcess.Service,{
+  run:()=>Effect.die("unexpected process in pure governance test"),
+  runStream:()=>Stream.die("unexpected stream in pure governance test"),
+  spawn:()=>Effect.die("unexpected spawn in pure governance test"),
+}),deps:[]})
 
 /** A real temporary worktree, removed when the scope closes. */
 export const worktree = Effect.acquireRelease(
@@ -61,6 +70,7 @@ export const governanceLayer = (
   directory: string,
   sessions?: Layer.Layer<SessionV2.Service>,
   entries: Config.Entry[] = [],
+  extra: LayerNode.Replacements = [],
 ) =>
   AppNodeBuilder.build(
     LayerNode.group([MaestroGovernanceV2.node, AgentV2.node, SessionStore.node, Database.node, FSUtil.node, EventV2.node, Board.node]),
@@ -74,6 +84,31 @@ export const governanceLayer = (
           ? Layer.effect(GovernanceBackgroundV2.Sessions, Effect.serviceOption(SessionV2.Service)).pipe(Layer.provide(sessions))
           : Layer.succeed(GovernanceBackgroundV2.Sessions, Option.none()),
       ],
+      ...extra,
+    ],
+  )
+
+/** Actual Session admission and projection, with execution wake stubbed only in this fixture. */
+export const boardExecutionLayer = (
+  directory: string,
+  sessions?: Layer.Layer<SessionV2.Service>,
+  entries: Config.Entry[] = [],
+  extra: LayerNode.Replacements = [],
+) =>
+  AppNodeBuilder.build(
+    LayerNode.group([MaestroGovernanceV2.node, AgentV2.node, SessionStore.node, Database.node, FSUtil.node, EventV2.node, Board.node,SessionV2.node,SessionSubagentModels.node,AppProcess.node,SessionExecution.node]),
+    [
+      ...placed(directory),
+      [Config.node, Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })],
+      [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })],
+      [
+        GovernanceBackgroundV2.sessionsNode,
+        sessions
+          ? Layer.effect(GovernanceBackgroundV2.Sessions, Effect.serviceOption(SessionV2.Service)).pipe(Layer.provide(sessions))
+          : Layer.succeed(GovernanceBackgroundV2.Sessions, Option.none()),
+      ],
+      [SessionExecution.node,SessionExecution.noopLayer],
+      ...extra,
     ],
   )
 

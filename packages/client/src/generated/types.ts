@@ -8137,6 +8137,176 @@ export type ServerTrustRevokeInput = { readonly directory: { readonly directory:
 
 export type ServerTrustRevokeOutput = void
 
+export type ServerBoardNativeProjectInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+}
+
+export type ServerBoardNativeProjectOutput =
+  | { readonly kind: "missing" | "conflict"; readonly coreProjectID: string }
+  | {
+      readonly kind: "bound"
+      readonly coreProjectID: string
+      readonly project: {
+        readonly id: string
+        readonly key: string
+        readonly name: string
+        readonly goal: string
+        readonly targetDate: number | null
+        readonly budgetUsd: number | null
+        readonly repoProjectID: string | null
+        readonly githubRepo: string | null
+        readonly status: "active" | "paused" | "shipped" | "archived"
+        readonly pausedReason: string | null
+        readonly autoAcceptIntake: boolean
+        readonly githubState: "off" | "ok" | "signed_out" | "rate_limited" | "error"
+        readonly githubError: string | null
+        readonly githubSyncedAt: number | null
+        readonly reviewTier: string | null
+        readonly reviewAcceptedUnavailable: ReadonlyArray<string>
+      }
+      readonly epics: ReadonlyArray<{
+        readonly id: string
+        readonly number: number
+        readonly ref: string
+        readonly title: string
+        readonly goal: string
+        readonly position: number
+        readonly status: "open" | "shipped" | "cut"
+        readonly githubMilestone: number | null
+      }>
+      readonly cards: ReadonlyArray<{
+        readonly issue: {
+          readonly id: string
+          readonly number: number
+          readonly ref: string
+          readonly epic: number | null
+          readonly title: string
+          readonly body: string
+          readonly type: "feature" | "bug" | "chore"
+          readonly stage: "intake" | "backlog" | "ready" | "building" | "review" | "queue" | "shipped" | "cut"
+          readonly position: number
+          readonly estimate: ("s" | "m" | "l") | null
+          readonly seat: string | null
+          readonly sessionID: string | null
+          readonly branch: string | null
+          readonly prNumber: number | null
+          readonly holdBeforeMerge: boolean
+          readonly paused: boolean
+          readonly stageEnteredAt: number
+          readonly githubNumber: number | null
+          readonly steps: ReadonlyArray<{
+            readonly title: string
+            readonly status: "pending" | "active" | "done" | "skipped"
+            readonly now: string | null
+          }>
+          readonly dependsOn: ReadonlyArray<string>
+          readonly area?: ReadonlyArray<string> | null
+          readonly order?: number | null
+          readonly queue?: {
+            readonly status: "waiting" | "running" | "green" | "conflict" | "held"
+            readonly bundle: number | null
+            readonly urgent: boolean
+            readonly queuedAt: number
+          } | null
+        }
+        readonly kind: "entry" | "native" | "legacy"
+        readonly native: {
+          readonly column:
+            | "archie-plan"
+            | "jimmy-discovery"
+            | "lucy-plan"
+            | "backend"
+            | "lucy-code"
+            | "integration"
+            | "finished"
+          readonly revision: number
+          readonly seat: string | null
+          readonly decisionID: string | null
+          readonly planRef: string | null
+          readonly candidateRef: string | null
+          readonly planReviewRef: string | null
+          readonly backendRef: string | null
+          readonly reviewedRef: string | null
+          readonly integrationRef: string | null
+          readonly closureRef: string | null
+          readonly mandateWaiting: boolean
+        } | null
+      }>
+      readonly questions: ReadonlyArray<{
+        readonly id: string
+        readonly issue: number | null
+        readonly epic: number | null
+        readonly text: string
+        readonly options: ReadonlyArray<{ readonly id: string; readonly label: string; readonly consequence: string }>
+        readonly recommended: string
+        readonly costOfWaiting: string | null
+        readonly blocking: boolean
+        readonly status: "open" | "answered" | "withdrawn"
+        readonly answerOption: string | null
+        readonly answerText: string | null
+        readonly answeredAt: number | null
+        readonly timeCreated: number
+      }>
+      readonly through: number | null
+    }
+
+export type ServerBoardNativeJournalInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly after?: { readonly after?: number | undefined; readonly through?: number | undefined }["after"]
+  readonly through?: { readonly after?: number | undefined; readonly through?: number | undefined }["through"]
+}
+
+export type ServerBoardNativeJournalOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly through: number | null
+  readonly next: number | null
+  readonly entries: ReadonlyArray<{
+    readonly id: string
+    readonly seq: number
+    readonly revision: number
+    readonly actor: { readonly kind: "owner" | "seat" | "github"; readonly seat: string | null }
+    readonly kind:
+      | "adopt"
+      | "bind"
+      | "mandate"
+      | "mandate-authorize"
+      | "mandate-revoke"
+      | "message"
+      | "result"
+      | "decision-request"
+      | "decision-resolve"
+      | "close"
+    readonly from:
+      | "archie-plan"
+      | "jimmy-discovery"
+      | "lucy-plan"
+      | "backend"
+      | "lucy-code"
+      | "integration"
+      | "finished"
+      | null
+    readonly to: "archie-plan" | "jimmy-discovery" | "lucy-plan" | "backend" | "lucy-code" | "integration" | "finished"
+    readonly outcome:
+      | "discovery-request"
+      | "plan-ready"
+      | "discovery-ready"
+      | "review-fix"
+      | "review-pass"
+      | "backend-ready"
+      | "integration-ready"
+      | null
+    readonly text: string | null
+    readonly toSeat: string | null
+    readonly receiptRef: string | null
+    readonly candidateRef: string | null
+    readonly questionID: string | null
+    readonly decisionID: string | null
+  }>
+}
+
 export type ServerBoardCreateInput = {
   readonly key: { readonly key: string }["key"]
   readonly title: {

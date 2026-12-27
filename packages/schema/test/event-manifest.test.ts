@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { FileSystem, Integration, MaestroEvent, Permission, Project, Reference, Session, Workspace } from "../src"
 import { EventManifest } from "../src/event-manifest"
+import { Board } from "../src/board"
 import { IdeEvent } from "../src/ide-event"
 import { RelayHook } from "../src/relay-hook"
 import { ResearchEvent } from "../src/research-event"
@@ -144,13 +145,37 @@ describe("public event manifest", () => {
     expect(EventManifest.Latest.size).toBe(publicEventTypes.length)
     // Research's ten durable-only definitions are already canonical; the two Session settings events add two more,
     // Maestro's durable-only workflow review hold, workflow rebind, review findings and resume admission four,
-    // the host review-precision observation one, and the second durable compaction version one.
-    expect(EventManifest.Durable.size).toBe(78)
+    // the host review-precision observation one, and the upstream second durable compaction version one.
+    // Plus the Board-native private project journal and the v2 candidate-bound review hold.
+    expect(EventManifest.Durable.size).toBe(87)
+    expect(EventManifest.Durable.get("maestro.review.board_session_reserved.1")).toBe(MaestroEvent.Review.BoardSessionReserved)
+    expect(EventManifest.Durable.get("maestro.review.board_turn_authorized.1")).toBe(MaestroEvent.Review.BoardTurnAuthorized)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.BoardSessionReserved)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.BoardTurnAuthorized)
+    expect(EventManifest.Durable.get("maestro.integration.recorded.1")).toBe(MaestroEvent.Integration.Recorded)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Integration.Recorded)
+    expect(EventManifest.Durable.get("maestro.review.board_origin_recorded.1")).toBe(MaestroEvent.Review.BoardOriginRecorded)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.BoardOriginRecorded)
+    expect(EventManifest.Durable.get("maestro.task.workflow_bound.2")).toBe(MaestroEvent.Task.WorkflowBoundV2)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Task.WorkflowBoundV2)
+    expect(EventManifest.Durable.get("maestro.dispatch.reserved.3")).toBe(MaestroEvent.Dispatch.ReservedV3)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Dispatch.ReservedV3)
+    expect(EventManifest.Durable.get("maestro.plan_revision.recorded.4")).toBe(MaestroEvent.PlanRevision.RecordedV4)
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.PlanRevision.RecordedV4)
     expect(EventManifest.Durable.get("maestro.task.workflow_review_held.1")).toBe(MaestroEvent.Task.WorkflowReviewHeld)
     expect(EventManifest.Latest.has("maestro.task.workflow_review_held")).toBe(false)
+    expect(EventManifest.Durable.get("maestro.task.workflow_review_held.2")).toBe(
+      MaestroEvent.Task.WorkflowReviewHeldV2,
+    )
+    expect(EventManifest.Definitions).not.toContain(MaestroEvent.Task.WorkflowReviewHeldV2)
+    expect(EventManifest.Durable.get("board.native.changed.1")).toBe(Board.Event.NativeEvent)
+    expect(EventManifest.Latest.has("board.native.changed")).toBe(false)
+    expect(EventManifest.Definitions).not.toContain(Board.Event.NativeEvent)
     expect(EventManifest.Durable.get("maestro.task.workflow_rebound.1")).toBe(MaestroEvent.Task.WorkflowRebound)
     expect(EventManifest.Latest.has("maestro.task.workflow_rebound")).toBe(false)
-    expect(EventManifest.Durable.get("maestro.task.workflow_review_findings.1")).toBe(MaestroEvent.Task.WorkflowReviewFindings)
+    expect(EventManifest.Durable.get("maestro.task.workflow_review_findings.1")).toBe(
+      MaestroEvent.Task.WorkflowReviewFindings,
+    )
     expect(EventManifest.Latest.has("maestro.task.workflow_review_findings")).toBe(false)
     expect(EventManifest.Durable.get("maestro.task.resume_admitted.1")).toBe(MaestroEvent.Task.ResumeAdmitted)
     expect(EventManifest.Latest.has("maestro.task.resume_admitted")).toBe(false)
@@ -252,7 +277,11 @@ describe("public event manifest", () => {
     expect(
       EventManifest.Definitions.map((event) => event.type).filter((type) => retiredEventTypes.includes(type)),
     ).toEqual([])
-    expect([...EventManifest.Durable.keys()].filter((type) => retiredEventTypes.some((retired) => type.startsWith(`${retired}.`)))).toEqual([])
+    expect(
+      [...EventManifest.Durable.keys()].filter((type) =>
+        retiredEventTypes.some((retired) => type.startsWith(`${retired}.`)),
+      ),
+    ).toEqual([])
     expect(EventManifest.Durable.has("session.next.step.ended.1")).toBe(false)
     expect(EventManifest.Durable.get("session.next.step.ended.2")).toBe(SessionEvent.Step.Ended)
     expect(EventManifest.Durable.get("maestro.plan_revision.recorded.1")).toBe(MaestroEvent.PlanRevision.Recorded)

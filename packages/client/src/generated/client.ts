@@ -296,6 +296,10 @@ import type {
   ServerTrustApproveOutput,
   ServerTrustRevokeInput,
   ServerTrustRevokeOutput,
+  ServerBoardNativeProjectInput,
+  ServerBoardNativeProjectOutput,
+  ServerBoardNativeJournalInput,
+  ServerBoardNativeJournalOutput,
   ServerBoardCreateInput,
   ServerBoardCreateOutput,
   ServerBoardExecutionInput,
@@ -2642,6 +2646,29 @@ export function make(options: ClientOptions) {
         ),
     },
     "server.board": {
+      nativeProject: (input: ServerBoardNativeProjectInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeProjectOutput>(
+          {
+            method: "GET",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}`,
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeJournal: (input: ServerBoardNativeJournalInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeJournalOutput>(
+          {
+            method: "GET",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/journal`,
+            query: { after: input["after"], through: input["through"] },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
       create: (input: ServerBoardCreateInput, requestOptions?: RequestOptions) =>
         request<ServerBoardCreateOutput>(
           {

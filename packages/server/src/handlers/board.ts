@@ -9,6 +9,9 @@ export const BoardHandler = HttpApiBuilder.group(Api, "server.board", (handlers)
     const board = yield* Board.Service
 
     return handlers
+      .handle('board.nativeProject',ctx=>board.nativeProject(ctx.params.coreProjectID).pipe(mapErrors))
+      .handle('board.nativeJournal',ctx=>board.nativeJournal(ctx.params.coreProjectID,ctx.params.issueID,ctx.query).pipe(mapErrors))
+
       .handle("board.create", (ctx) => board.issue(
         { ...ctx.payload, project: ctx.params.key, reason: "Created by the owner." },
         { kind: "owner", seat: null, sessionID: null, messageID: null, callID: null, model: null },

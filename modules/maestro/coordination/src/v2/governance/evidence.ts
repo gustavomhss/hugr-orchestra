@@ -66,7 +66,8 @@ export const contextIsCurrent = Effect.fn("GovernanceEvidenceV2.contextIsCurrent
     if (session?.projectID !== context.projectID || session.location.directory !== context.directory) return false
     const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, context.planRevisionID)
     if (!plan || plan.revisionHash !== context.planRevisionHash) return false
-    const grounding = plan.revision === "v2" || plan.revision === "v3" ? plan.grounding : undefined
+    const grounding =
+      plan.revision === "v2" || plan.revision === "v3" || plan.revision === "v4" ? plan.grounding : undefined
     if (grounding === undefined) return false
     const source = yield* MaestroAtlasSourceV2.read(services.atlas, {
       projectID: session.projectID,

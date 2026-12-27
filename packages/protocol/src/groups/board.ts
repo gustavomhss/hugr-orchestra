@@ -1,5 +1,5 @@
 import { Board } from "@orchestra/schema/board"
-import { PositiveInt } from "@orchestra/schema/schema"
+import { NonNegativeInt, PositiveInt } from "@orchestra/schema/schema"
 import { Schema, SchemaGetter } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
 
@@ -18,6 +18,7 @@ export class BoardRefusedError extends Schema.TaggedErrorClass<BoardRefusedError
 
 const errors = [BoardNotFoundError, BoardRefusedError]
 const IssueNumber = Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt))
+const JournalSeq = Schema.NumberFromString.pipe(Schema.decodeTo(NonNegativeInt))
 const project = { key: Schema.String }
 const issue = { key: Schema.String, number: IssueNumber }
 const child = { ...issue, id: Schema.String }
@@ -26,6 +27,9 @@ const doc = (identifier: string, summary: string, description: string) =>
   OpenApi.annotations({ identifier: `v2.board.${identifier}`, summary, description })
 
 export const BoardGroup = HttpApiGroup.make("server.board")
+  .add(HttpApiEndpoint.get('board.nativeProject','/api/board/native/project/:coreProjectID',{params:{coreProjectID:Schema.String},success:Board.NativeProjectRead,error:errors}).annotateMerge(doc('nativeProject','Read the selected project Board','Canonical cards and verified native projection for exactly one Orchestra project; missing/ambiguous associations are explicit.')))
+  .add(HttpApiEndpoint.get('board.nativeJournal','/api/board/native/project/:coreProjectID/issue/:issueID/journal',{params:{coreProjectID:Schema.String,issueID:Schema.String},query:Schema.Struct({after:Schema.optional(JournalSeq),through:Schema.optional(JournalSeq)}),success:Board.NativeJournalPage,error:errors}).annotateMerge(doc('nativeJournal','Read a scoped card journal','Redacted committed native journal page through an explicit project sequence. No dispatcher or provider call.')))
+
   .add(
     HttpApiEndpoint.post("board.create", "/api/board/:key/issue", {
       params: project,

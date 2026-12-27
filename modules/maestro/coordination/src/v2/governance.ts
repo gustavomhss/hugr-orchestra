@@ -16,7 +16,7 @@ import { GitCli } from "@orchestra/core/git-cli"
 import { Location } from "@orchestra/core/location"
 import { ResearchAllowance } from "@orchestra/core/research/allowance"
 import { ResearchRecords } from "@orchestra/core/research/records"
-import { SessionInput, SessionSchema, SessionStore } from "@orchestra/core/session"
+import { SessionInput, SessionMessage, SessionSchema, SessionStore } from "@orchestra/core/session"
 import { SkillV2 } from "@orchestra/core/skill"
 import { BashTool } from "@orchestra/core/tool/bash"
 import { TaskTool } from "@orchestra/core/tool/task"
@@ -333,72 +333,92 @@ export const make = Effect.gen(function* () {
         // Every provider turn of a research child is charged to its dispatch allowance.
         yield* ResearchDispatchV2.turn(services, session)
       }),
-    settle: (input) =>
-      Effect.gen(function* () {
-        const settled = yield* TaskGovernance.allowAll.settle(input)
-        const seat = seatOf(input.child.agent ?? AgentV2.defaultID)
-        const schema = seat?.workResult
-        if (!seat || !schema) return settled
-        if (schema === UpstreamResult.SCHEMA) {
-          const card = UpstreamResult.parse(settled.text)
-          return card ? { ...settled, structured: { upstreamResult: card } } : settled
-        }
-        // The earlier runtime's SeatWork.track: the seat's work result rides with the Task result, host facts included.
-        const authority = yield* SessionAuthority.make(store.get)(input.child.id, input.child.projectID).pipe(
-          Effect.mapError((error) => new ToolFailure({ message: `Task binding denied: ${error.reason}` })),
-        )
-        const binding = yield* LogicalTaskV2.read(services, input.child.id)
-        const loader = yield* ToolSafety.RuntimeProfileLoader
-        const project = loader
-          ? yield* loader().pipe(Effect.mapError((error) => new ToolFailure({ message: error.message, error })))
-          : yield* ToolSafety.RuntimeProfile
-        const history = yield* store
-          .entries(input.child.id)
-          .pipe(Effect.mapError((error) => new ToolFailure({ message: error.message, error })))
-        const roots = WorkResultV2.effective(WriteRootsV2.read(yield* store.permissions(input.child.id)), project, {
-          // A child Task placed in another worktree works at that worktree's root.
-          directory: input.child.location.directory,
-          worktree: input.child.location.directory !== location.directory
-            ? input.child.location.directory
-            : location.vcs?.type === "git" ? location.project.directory : location.directory,
-        })
-        // The earlier runtime reports the shell fact beside the roots: the worst one the child's commands met, else this host's status.
-        const shell = roots
-          ? (ToolSafety.shellFact(input.child.id) ?? (yield* ToolSafetySandbox.status().pipe(Effect.provideService(FSUtil.Service, fs))))
-          : undefined
-        const workResult = WorkResultV2.assemble({
-          seat: { ...seat, workResult: schema },
-          reply: input.reply,
-          history: history.map((entry) => entry.message),
-          executionSessionID: input.child.id,
-          authoritySessionID: authority.rootID,
-          taskId: binding?.taskId,
-          writeRoots: roots,
-          shell,
-          resumeRef: yield* ResumeAdmissionV2.readResumeRef(database.db, {
-            childID: input.child.id,
-            promptID: TaskTool.taskPromptID(input.context, input.child.id),
-            parentID: input.child.parentID,
-          }),
-        })
-        if (schema === ReviewResultV2.SCHEMA) {
-          const review = ReviewResultV2.assemble(workResult, settled.text)
-          return { ...settled, blocked: review.terminal.reason === "blocked", structured: { [WorkResultV2.KEY]: review } }
-        }
-        const blocked = workResult.terminal.reason === "blocked"
-        if (schema !== "discovery-work-result-v1") return { ...settled, blocked, structured: { [WorkResultV2.KEY]: workResult } }
-        // The research seat's result comes from the dispatch's closed inquiry card, never from the worker's text.
-        const discovery = yield* DiscoveryResultV2.assemble({ records, database }, workResult, input.child)
-        return { ...settled, blocked, text: DiscoveryResultV2.report(settled.text, discovery), structured: { [WorkResultV2.KEY]: discovery } }
-      }),
+    settle: input => settleReply({child:input.child,reply:input.reply,promptID:TaskTool.taskPromptID(input.context,input.child.id)}),
+    settleRecorded: (input) => Effect.gen(function*(){
+      const child=yield* store.get(input.executionSessionID)
+      if(!child || !child.parentID || !child.agent || !child.model || !seatOf(child.agent) || child.time.archived!==undefined || !SessionStore.matchesLocation(child,location)) return yield* new ToolFailure({message:"Board-native seat binding changed"})
+      const authority=yield* SessionAuthority.make(store.get)(child.id,child.projectID).pipe(Effect.mapError(error=>new ToolFailure({message:`Board-native authority denied: ${error.reason}`})))
+      const root=yield* store.get(authority.rootID)
+      if(authority.rootID!==input.authoritySessionID||!root||root.agent!==AgentV2.defaultID||root.time.archived!==undefined) return yield* new ToolFailure({message:"Board-native authority mismatch"})
+      const admission=yield* SessionInput.find(database.db,input.promptID)
+      if(!admission||admission.sessionID!==child.id||admission.delivery!=="queue"||admission.promotedSeq===undefined) return yield* new ToolFailure({message:"Board-native input not promoted"})
+      const history=yield* store.entries(child.id).pipe(Effect.mapError(error=>new ToolFailure({message:error.message,error})))
+      const reply=TaskTool.completedReply(history.map(entry=>entry.message),input.promptID)
+      if(!reply||reply.id!==input.replyID||reply.agent!==child.agent||!isDeepStrictEqual(reply.model,child.model)) return yield* new ToolFailure({message:"Board-native reply not exact"})
+      return yield* settleReply({child,reply,promptID:input.promptID})
+    }),
   })
+
+  function settleReply(input:{child:SessionSchema.Info;reply:SessionMessage.Assistant;promptID:SessionMessage.ID}) {
+    return Effect.gen(function*(){
+    const settled: TaskGovernance.Settlement = { text: input.reply.content.flatMap(part => part.type === "text" ? [part.text] : []).join("\n") }
+    const seat = seatOf(input.child.agent ?? AgentV2.defaultID)
+    const schema = seat?.workResult
+    if (!seat || !schema) return settled
+    if (schema === UpstreamResult.SCHEMA) {
+      const card = UpstreamResult.parse(settled.text)
+      return card ? { ...settled, structured: { upstreamResult: card } } : settled
+    }
+    // The earlier runtime's SeatWork.track: the seat's work result rides with the Task result, host facts included.
+    const authority = yield* SessionAuthority.make(store.get)(input.child.id, input.child.projectID).pipe(
+      Effect.mapError((error) => new ToolFailure({ message: `Task binding denied: ${error.reason}` })),
+    )
+    const binding = yield* LogicalTaskV2.read(services, input.child.id)
+    const loader = yield* ToolSafety.RuntimeProfileLoader
+    const project = loader
+      ? yield* loader().pipe(Effect.mapError((error) => new ToolFailure({ message: error.message, error })))
+      : yield* ToolSafety.RuntimeProfile
+    const history = yield* store
+      .entries(input.child.id)
+      .pipe(Effect.mapError((error) => new ToolFailure({ message: error.message, error })))
+    const roots = WorkResultV2.effective(WriteRootsV2.read(yield* store.permissions(input.child.id)), project, {
+      // A child Task placed in another worktree works at that worktree's root.
+      directory: input.child.location.directory,
+      worktree: input.child.location.directory !== location.directory
+        ? input.child.location.directory
+        : location.vcs?.type === "git" ? location.project.directory : location.directory,
+    })
+    // The earlier runtime reports the shell fact beside the roots: the worst one the child's commands met, else this host's status.
+    const shell = roots
+      ? (ToolSafety.shellFact(input.child.id) ?? (yield* ToolSafetySandbox.status().pipe(Effect.provideService(FSUtil.Service, fs))))
+      : undefined
+    const workResult = WorkResultV2.assemble({
+      seat: { ...seat, workResult: schema },
+      reply: input.reply,
+      history: history.map((entry) => entry.message),
+      executionSessionID: input.child.id,
+      authoritySessionID: authority.rootID,
+      taskId: binding?.taskId,
+      writeRoots: roots,
+      shell,
+      resumeRef: yield* ResumeAdmissionV2.readResumeRef(database.db, {
+        childID: input.child.id,
+        promptID: input.promptID,
+        parentID: input.child.parentID,
+      }),
+    })
+    if (schema === ReviewResultV2.SCHEMA) {
+      const review = ReviewResultV2.assemble(workResult, settled.text)
+      return { ...settled, blocked: review.terminal.reason === "blocked", structured: { [WorkResultV2.KEY]: review } }
+    }
+    const blocked = workResult.terminal.reason === "blocked"
+    if (schema !== "discovery-work-result-v1") return { ...settled, blocked, structured: { [WorkResultV2.KEY]: workResult } }
+    // The research seat's result comes from the dispatch's closed inquiry card, never from the worker's text.
+    const discovery = yield* DiscoveryResultV2.assemble({ records, database }, workResult, input.child)
+    return { ...settled, blocked, text: DiscoveryResultV2.report(settled.text, discovery), structured: { [WorkResultV2.KEY]: discovery } }
+    })
+  }
 
   // A child's first provider turn: its reservation is revalidated or consumed, and a strict-resume seat binds its task.
   function firstTurn(session: SessionSchema.Info) {
     return Effect.gen(function* () {
       const dispatch = session.id.startsWith(GovernanceDispatchV2.CHILD_PREFIX)
       const governed = session.id.startsWith(GovernanceReservationV2.CHILD_PREFIX)
-      if (dispatch) yield* revalidateDispatch(session.id)
+      if (dispatch) {
+        const bound=yield* WorkflowAdmissionV2.bound(database.db,session.id)
+        if(bound&&"origin" in bound)return
+        yield* revalidateDispatch(session.id)
+      }
       if (governed) yield* GovernanceReservationV2.consume(services, session.id)
       const member = canonical(session.agent ?? AgentV2.defaultID)
       if (!seatOf(member)?.strictResume && !(yield* WorkflowGateV2.bound(database, session.id))) return

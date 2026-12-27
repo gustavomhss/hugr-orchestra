@@ -78,12 +78,24 @@ export const readContext = Effect.fn("GovernanceRecordsV2.readContext")(function
   return { ...legacy, mode: "UNGROUNDED" as const }
 })
 
+const decodeV4 = Schema.decodeUnknownOption(MaestroEvent.PlanRevision.RecordedV4.data)
 const decodeV3 = Schema.decodeUnknownOption(MaestroEvent.PlanRevision.RecordedV3.data)
 
 /** A v3 revision reads only when it decodes closed and its id and hash still bind its body. */
 export const readPlanRevision = Effect.fn("GovernanceRecordsV2.readPlanRevision")(function* (db: Db, id: string) {
   const found = yield* row(db, id)
   if (!found) return undefined
+  if (found.type === EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV4.type, 4)) {
+    const revision = decodeV4(found.data, { onExcessProperty: "error" })
+    if (Option.isNone(revision)) return undefined
+    const { id: revisionID, revisionHash, createdAt, ...body } = revision.value
+    return hash(body) === revisionHash &&
+      revisionID === `evt_maestro_plan_revision_${revisionHash}` &&
+      revisionID === found.id &&
+      revision.value.sessionID === found.aggregate_id
+      ? revision.value
+      : undefined
+  }
   if (found.type === EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV3.type, 3)) {
     const revision = decodeV3(found.data, { onExcessProperty: "error" })
     if (Option.isNone(revision)) return undefined
@@ -103,12 +115,23 @@ export const readPlanRevision = Effect.fn("GovernanceRecordsV2.readPlanRevision"
  * of this id holds as missing, a body that does not decode closed or whose hash no longer binds it holds, a row whose
  * body names another id or Session holds, and a v3 revision without a workflow binding holds.
  */
-export const readWorkflowRevision = Effect.fn("GovernanceRecordsV2.readWorkflowRevision")(function* (db: Db, id: string) {
+export const readWorkflowRevision = Effect.fn("GovernanceRecordsV2.readWorkflowRevision")(function* (
+  db: Db,
+  id: string,
+) {
   const found = yield* row(db, id)
-  if (!found || found.type !== EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV3.type, 3))
+  if (
+    !found ||
+    (found.type !== EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV3.type, 3) &&
+      found.type !== EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV4.type, 4))
+  )
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PLAN_REVISION_MISSING" })
-  const revision = decodeV3(found.data, { onExcessProperty: "error" })
-  if (Option.isNone(revision)) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PLAN_REVISION_INVALID" })
+  const revision =
+    found.type === EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV4.type, 4)
+      ? decodeV4(found.data, { onExcessProperty: "error" })
+      : decodeV3(found.data, { onExcessProperty: "error" })
+  if (revision._tag === "None")
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PLAN_REVISION_INVALID" })
   const { id: revisionID, revisionHash, createdAt, ...body } = revision.value
   if (hash(body) !== revisionHash || revisionID !== `evt_maestro_plan_revision_${revisionHash}`)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PLAN_HASH_MISMATCH" })

@@ -133,13 +133,13 @@ export const gradeReviewedHold = <E1, R1, E2, R2, E3, R3, E4, R4>(input: {
 
 /** A host check as the arm calls it. A failed check is an acquisition error with the same provenance, never a pass. */
 export const adapt =
-  (check: Effect.Effect<Outcome, unknown>, binding: Pick<Binding, "projectID" | "sessionID">): RelayArm.HostCheck =>
+  (check: Effect.Effect<Outcome, unknown>, binding: Pick<Binding, "projectID" | "sessionID">, eventID?: string): RelayArm.HostCheck =>
   (input) => {
     const provenance = {
       source: "host-check" as const,
       projectID: binding.projectID,
       sessionID: binding.sessionID,
-      eventID: randomUUID(),
+      eventID: eventID ?? randomUUID(),
       revision: input.revision ?? "",
       revisionKind: "git" as const,
     }
@@ -159,7 +159,7 @@ export const adapt =
  * workers started from, and the workers' uncommitted result, inside the approved writePaths, has its own approved
  * code-stage review for exactly that tree. A run that changed nothing completes on the plan review alone.
  */
-export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function* (
+export const coldReviewCandidate = Effect.fn("WorkflowSettlementV2.coldReviewCandidate")(function* (
   services: { readonly db: Db; readonly git: GitCli.Interface; readonly fs: FSUtil.Interface },
   binding: Binding,
 ) {
@@ -240,7 +240,14 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     writePaths,
     maxOutputBytes: MAX_DIFF,
   })
-  if (result.status === "unchanged") return
+  const common = {
+    authoritySessionID: binding.sessionID, projectID: binding.projectID, planRevisionID: binding.planID,
+    taskID: binding.taskID, validationRecordID: validation.id, planReviewID: review.id,
+    workCardHash: validation.workCardHash, reviewPolicyHash: validation.reviewPolicyHash, routedMemberID: validation.routedMemberID,
+    rosterHash: validation.rosterHash, grantHash: validation.grantHash, base: review.artifact.headSHA,
+    worktree: binding.worktree, writePaths,
+  }
+  if (result.status === "unchanged") return { ...common, kind: "unchanged" as const, tree: result.tree, changedPaths: [] as string[] }
   if (result.status !== "ready")
     return yield* new RelayWorkflowBinding.Held({
       reason: "WORKFLOW_COLD_REVIEW_STALE",
@@ -249,42 +256,75 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
           ? `The working tree changes paths outside the approved writePaths ${JSON.stringify(writePaths)}: ${JSON.stringify(result.outside.slice(0, 10))}.`
           : `The workers' result is ${result.status}.`,
     })
-  // The workers' result needs its own code review, bound to this exact tree. Only a result nobody reviewed yet holds
-  // before grading; a FIX_FIRST or REJECT is a graded failure that spends the gate's retry budget.
-  const code = yield* WorkflowReviewV2.receipt(services.db, binding.sessionID, validation.id, result.tree)
-  if (!code)
-    return yield* new RelayWorkflowBinding.Held({
-      reason: WorkflowReviewV2.REQUIRED,
-      detail: `The workers' result (tree ${result.tree}) has no code review. Maestro calls maestro_request_review with stage "code", the approved validationRecordID and its work card, then on APPROVE or FIX_FIRST resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input. A REJECT needs a new plan round.`,
-    })
-  if (
-    code.data.sessionID !== binding.sessionID ||
-    code.data.validationRecordID !== validation.id ||
-    code.data.projectID !== binding.projectID ||
-    code.data.reviewerID !== "lucy" ||
-    code.data.workCardHash !== validation.workCardHash ||
-    code.data.artifact.workCardHash !== validation.workCardHash ||
-    code.data.routedMemberID !== validation.routedMemberID ||
-    code.data.rosterHash !== validation.rosterHash ||
-    code.data.grantHash !== validation.grantHash ||
-    code.data.reviewPolicyHash !== validation.reviewPolicyHash ||
-    !isDeepStrictEqual(code.data.actor, MaestroReviewRecords.actor(session, "lucy"))
-  )
-    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_MISSING" })
-  // Checked after the receipt's bindings, so findings that reach the workers come only from a receipt bound to this
-  // validation, card and reviewer. `receiptID` names it for the host that grades a resumed held step.
-  if (code.data.verdict !== "APPROVE")
-    return yield* new RelayWorkflowBinding.Held({
-      reason: WorkflowReviewV2.NOT_APPROVED,
-      receiptID: code.id,
-      detail: `The code review of the workers' result (tree ${result.tree}) is ${code.data.verdict}: ${code.id}. On FIX_FIRST, Maestro resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input: the host grades the held step, which spends one retry, and the next attempt carries the recorded findings. A REJECT needs a new plan round.`,
-    })
-  if (
-    code.data.artifact.baseSHA !== review.artifact.headSHA ||
-    code.data.artifact.sha256 !== result.sha256 ||
-    (yield* real(code.data.artifact.worktree)) !== binding.worktree
-  )
-    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
+  return { ...common, kind: "changed" as const, tree: result.tree, sha256: result.sha256, changedPaths: result.changedPaths }
+})
+export type ReviewCandidate = Effect.Success<ReturnType<typeof coldReviewCandidate>>
+export type ChangedCandidate = Extract<ReviewCandidate,{kind:"changed"}>
+
+/** A review binds the exact candidate, irrespective of its verdict. No model claim is a receipt. */
+export const inspectColdReview = Effect.fn("WorkflowSettlementV2.inspectColdReview")(function* (
+  services: Parameters<typeof coldReviewCandidate>[0], binding: Binding,
+) {
+  const candidate=yield* coldReviewCandidate(services,binding)
+  if(candidate.kind==="unchanged") return {status:"unchanged" as const,candidate}
+  const code=yield* WorkflowReviewV2.receipt(services.db,binding.sessionID,candidate.validationRecordID,candidate.tree)
+  if(!code) return {status:"required" as const,candidate}
+  const session={id:binding.sessionID,projectID:binding.projectID}
+  if(code.data.sessionID!==candidate.authoritySessionID || code.data.validationRecordID!==candidate.validationRecordID || code.data.projectID!==candidate.projectID || code.data.reviewerID!=="lucy" || code.data.workCardHash!==candidate.workCardHash || code.data.artifact.workCardHash!==candidate.workCardHash || code.data.routedMemberID!==candidate.routedMemberID || code.data.rosterHash!==candidate.rosterHash || code.data.grantHash!==candidate.grantHash || code.data.reviewPolicyHash!==candidate.reviewPolicyHash || !isDeepStrictEqual(code.data.actor,MaestroReviewRecords.actor(session,"lucy"))) return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_COLD_REVIEW_MISSING"})
+  const real=(value:string)=>services.fs.realPath(value).pipe(Effect.orElseSucceed(()=>undefined))
+  // FIX_FIRST and REJECT must bind the same bytes too; check before interpreting verdict.
+  if(code.data.artifact.baseSHA!==candidate.base || code.data.artifact.headSHA!==candidate.tree || code.data.artifact.sha256!==candidate.sha256 || !isDeepStrictEqual([...code.data.artifact.changedPaths].sort(),[...candidate.changedPaths].sort()) || (yield* real(code.data.artifact.worktree))!==candidate.worktree) return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_COLD_REVIEW_STALE"})
+  return {status:"reviewed" as const,candidate,codeReviewID:code.id,verdict:code.data.verdict}
+})
+export type ColdReviewInspection = Effect.Success<ReturnType<typeof inspectColdReview>>
+
+/** A signed native arm result must name the exact review receipt that graded it. */
+export const requireReviewCapture=Effect.fn("WorkflowSettlementV2.requireReviewCapture")(function* (
+  evaluation:RelayArm.Evaluation, controlIDs:readonly string[], expected:{
+    readonly codeReviewID:string;readonly verdict:"APPROVE"|"FIX_FIRST";
+    readonly candidate:Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowReviewHeldV2.data.fields.candidate>
+  },
+) {
+  const candidate=expected.candidate
+  if(!controlIDs.length||!evaluation.capture?.complete||!controlIDs.every(controlID=>{
+    const results=evaluation.capture!.results.filter(r=>r.name===controlID)
+    return results.length===1&&results[0].status===(expected.verdict==="APPROVE"?"pass":"fail")&&results[0].provenance.source==="host-check"&&results[0].provenance.eventID===expected.codeReviewID&&results[0].provenance.projectID===candidate.projectID&&results[0].provenance.sessionID===candidate.authoritySessionID&&results[0].provenance.revision===candidate.base&&results[0].provenance.revisionKind==="git"
+  }))return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_REVIEW_RECEIPT_MISMATCH"})
+})
+
+/** A held candidate must still be the exact reviewed bytes before resuming its original arm. */
+export const requireReviewedHold=Effect.fn("WorkflowSettlementV2.requireReviewedHold")(function*(inspection:ColdReviewInspection,candidate:Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowReviewHeldV2.data.fields.candidate>){
+  if(!isDeepStrictEqual(inspection.candidate,candidate))return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_COLD_REVIEW_STALE"})
+  if(inspection.status!=="reviewed")return yield* new RelayWorkflowBinding.Held({reason:WorkflowReviewV2.REQUIRED})
+  if(inspection.verdict==="REJECT")return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_CODE_REVIEW_REJECTED",receiptID:inspection.codeReviewID})
+  return inspection
+})
+
+export const requireApprovedReview = Effect.fn("WorkflowSettlementV2.requireApprovedReview")(function* (inspection:ColdReviewInspection) {
+  if(inspection.status==="unchanged")return inspection.candidate
+  if(inspection.status==="required")return yield* new RelayWorkflowBinding.Held({reason:WorkflowReviewV2.REQUIRED,detail:`The workers' result (tree ${inspection.candidate.tree}) has no code review. Maestro requests stage code for validation ${inspection.candidate.validationRecordID}, then resumes the same approved workflow Task.`})
+  if(inspection.verdict!=="APPROVE")return yield* new RelayWorkflowBinding.Held({reason:WorkflowReviewV2.NOT_APPROVED,receiptID:inspection.codeReviewID,detail:`The code review of tree ${inspection.candidate.tree} is ${inspection.verdict}: ${inspection.codeReviewID}. FIX_FIRST resumes the same arm; REJECT needs a new plan round.`})
+  return {...inspection.candidate,kind:"code-reviewed" as const,codeReviewID:inspection.codeReviewID}
+})
+export const coldReviewEvidence = Effect.fn("WorkflowSettlementV2.coldReviewEvidence")(function* (services: Parameters<typeof coldReviewCandidate>[0], binding: Binding) {
+  return yield* requireApprovedReview(yield* inspectColdReview(services,binding))
+})
+
+/** Preserve the existing Relay gate's void success contract. */
+export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function* (
+  services: Parameters<typeof coldReviewEvidence>[0], binding: Binding,
+) {
+  yield* coldReviewEvidence(services, binding)
+})
+
+/** Re-observe the actual native validation, review and exact working tree. Never authorizes settlement by itself. */
+export const assertCurrentColdReview = Effect.fn("WorkflowSettlementV2.assertCurrentColdReview")(function* (
+  services: Parameters<typeof coldReviewEvidence>[0], binding: Binding,
+  expected: Effect.Success<ReturnType<typeof coldReviewEvidence>>,
+) {
+  const current = yield* coldReviewEvidence(services, binding)
+  if (!isDeepStrictEqual(current, expected)) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
+  return current
 })
 
 /**

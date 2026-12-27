@@ -1,6 +1,7 @@
 export * as DurableEventManifest from "./durable-event-manifest"
 
 import { Event } from "./event"
+import { Board } from "./board"
 import { MaestroEvent } from "./maestro-event"
 import { RelayHook } from "./relay-hook"
 import { ResearchEvent } from "./research-event"
@@ -22,4 +23,5 @@ export const Durable = Event.durable([
   ...RelayHook.Definitions,
   ...ResearchEvent.Definitions,
   ...ReviewPrecisionEvent.Definitions,
+  ...Board.Event.DurableOnlyDefinitions,
 ])

@@ -1,6 +1,6 @@
 export * as RelayWorkflowSession from "./relay-workflow-session"
 
-import { and, eq } from "drizzle-orm"
+import { and, eq, inArray } from "drizzle-orm"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { RelayArm } from "@orchestra/schema/relay-arm"
@@ -18,7 +18,7 @@ export interface Current {
   readonly view: RelayWorkflowCurrentStep.View
 }
 export interface Host {
-  readonly current: (bound: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowBound.data>) =>
+  readonly current: (bound: MaestroEvent.Task.WorkflowBindingRecord) =>
     Effect.Effect<Current, RelayWorkflowBinding.Held>
   readonly approve?: (current: Current, pending?: RelayArm.WorkflowApproval) =>
     Effect.Effect<RelayArm.Evaluation, RelayWorkflowBinding.Held>
@@ -53,12 +53,12 @@ const nativeHost = Effect.gen(function* () {
 export const current = Effect.fn("RelayWorkflowSession.current")(function* (sessionID: string) {
   const database = yield* Database.Service
   const rows = yield* database.db.select().from(EventTable).where(and(eq(EventTable.aggregate_id, sessionID),
-    eq(EventTable.type, EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type, 1)))).limit(2).all().pipe(Effect.orDie)
+    inArray(EventTable.type,[1,2].map(v=>EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type,v))))).limit(2).all().pipe(Effect.orDie)
   if (!rows.length) return
   if (rows.length !== 1) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_TASK_BINDING_AMBIGUOUS" })
-  const bound = yield* Schema.decodeUnknownEffect(MaestroEvent.Task.WorkflowBound.data)(rows[0].data).pipe(
-    Effect.mapError(() => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_TASK_BINDING_MISMATCH" })),
-  )
+  const bound = rows[0].type===EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV2.type,2)
+    ? yield* Schema.decodeUnknownEffect(MaestroEvent.Task.WorkflowBoundV2.data)(rows[0].data).pipe(Effect.mapError(()=>new RelayWorkflowBinding.Held({reason:"WORKFLOW_TASK_BINDING_MISMATCH"})))
+    : yield* Schema.decodeUnknownEffect(MaestroEvent.Task.WorkflowBound.data)(rows[0].data).pipe(Effect.mapError(()=>new RelayWorkflowBinding.Held({reason:"WORKFLOW_TASK_BINDING_MISMATCH"})))
   if (bound.executionSessionID !== sessionID || bound.binding.executionSessionID !== sessionID)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOST_LINEAGE_MISMATCH" })
   const host = yield* nativeHost

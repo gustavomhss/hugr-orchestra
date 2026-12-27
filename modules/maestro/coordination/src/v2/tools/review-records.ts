@@ -11,8 +11,14 @@ import type { GitCli } from "@orchestra/core/git-cli"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { ReviewCatalog } from "@orchestra/core/review/catalog"
 import { ReviewRouting } from "@orchestra/core/review/routing"
+import { SessionMessage } from "@orchestra/core/session/message"
 import { SessionSchema } from "@orchestra/core/session"
 import { Tool } from "@orchestra/core/tool/tool"
+import { Board } from "@orchestra/schema/board"
+import { BoardReviewSession } from "@orchestra/core/board/review-session"
+import { TaskTool } from "@orchestra/core/tool/task"
+import { NativeSession } from "@orchestra/core/board/native-session"
+import type { Model } from "@orchestra/schema/model"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { RosterMember } from "../../roster"
 import { GovernanceEvidenceV2 } from "../governance/evidence"
@@ -273,6 +279,7 @@ export type ReviewInput = {
   readonly hostRouting?: ReviewRouting.Record
   /** Required with `hostRouting`. The fanout's captured `tier.id`, never a later catalog. */
   readonly hostExecutionTier?: string
+  readonly boardOrigin?:{authority:Omit<typeof MaestroEvent.Review.BoardOriginRecorded.data.Type,"sessionID"|"reviewReceiptID"|"validationRecordID"|"stage">;guard:Effect.Effect<void,Tool.Failure>}
 }
 
 /**
@@ -386,18 +393,65 @@ export const recordReview = Effect.fn("MaestroReviewRecords.recordReview")(funct
   const id = EventV2.ID.make(
     `evt_maestro_review_${hash(stage === "code" ? [...key, "code", artifact.headSHA] : key)}`,
   )
-  const existing = yield* readReview(services, id)
-  if (existing) {
-    const { id: _, ...recorded } = existing
-    if (isDeepStrictEqual({ stage: "plan", ...recorded }, wanted)) return existing
-    return yield* new Tool.Failure({
-      message: `MaestroReviewConflict: validation ${input.validationRecordID} already has a different review receipt. The first receipt stands; a new review needs a new validation with a new workCardID.`,
-    })
-  }
-  const recorded = yield* services.events.publish(MaestroEvent.Review.ReceivedV2, wanted, { id })
-  return { id, ...recorded.data }
+  const origin=input.boardOrigin
+  const persist=Effect.gen(function*(){
+    if(origin)yield* origin.guard
+    const wantedOrigin=origin?{...origin.authority,sessionID:input.sessionID,reviewReceiptID:id,validationRecordID:input.validationRecordID,stage}:undefined
+    const originID=boardOriginID(id)
+    const sidecar=origin?yield* GovernanceRecordsV2.row(services.db,originID):undefined
+    const existing=yield* readReview(services,id)
+    if(existing){
+      if(origin&&(!sidecar||sidecar.type!==EventV2.versionedType(MaestroEvent.Review.BoardOriginRecorded.type,1)||!isDeepStrictEqual(Schema.decodeUnknownSync(MaestroEvent.Review.BoardOriginRecorded.data)(sidecar.data),wantedOrigin)))return yield* new Tool.Failure({message:"Board review receipt has no matching fresh lead origin"})
+      const {id:_,...recorded}=existing
+      if(isDeepStrictEqual({stage:"plan",...recorded},wanted))return existing
+      return yield* new Tool.Failure({message:`MaestroReviewConflict: validation ${input.validationRecordID} already has a different review receipt. The first receipt stands; a new review needs a new validation with a new workCardID.`})
+    }
+    if(sidecar)return yield* new Tool.Failure({message:"Unexpected Board review origin without native receipt"})
+    const recorded=yield* services.events.publish(MaestroEvent.Review.ReceivedV2,wanted,{id})
+    if(wantedOrigin)yield* services.events.publish(MaestroEvent.Review.BoardOriginRecorded,wantedOrigin,{id:originID})
+    return {id,...recorded.data}
+  })
+  return yield* (origin?services.events.transact(persist):persist)
+
 })
 
+const boardOriginID=(id:string)=>EventV2.ID.make(`evt_maestro_board_review_origin_${hash(id)}`)
+export const boardOrigin=Effect.fn("MaestroReviewRecords.boardOrigin")(function*(db:MaestroChainTools.Services["db"],receiptID:string){
+  const row=yield* GovernanceRecordsV2.row(db,boardOriginID(receiptID))
+  if(!row||row.type!==EventV2.versionedType(MaestroEvent.Review.BoardOriginRecorded.type,1))return undefined
+  const origin=Schema.decodeUnknownSync(MaestroEvent.Review.BoardOriginRecorded.data)(row.data)
+  if(origin.reviewReceiptID!==receiptID||origin.sessionID!==row.aggregate_id)return undefined
+  return origin
+})
+
+/** The exact native receipt, committed Board transition/bind and its actual completed native Lucy tool reply. */
+export const verifyBoardOrigin=Effect.fn("MaestroReviewRecords.verifyBoardOrigin")(function*(
+  services:Pick<MaestroChainTools.Services,"db"|"store">,receiptID:string,expected:{sessionID:string;boardProjectID:string;issueID:string;stage:"plan"|"code";validationRecordID:string;candidateRef:string;reviewerSessionID:string;model:Model.Ref},backendHoldID?:string
+){
+  const origin=yield* boardOrigin(services.db,receiptID)
+  if(!origin||Object.entries(expected).some(([k,v])=>!isDeepStrictEqual(origin[k as keyof typeof origin],v)))return yield* reviewRejected("board-review-origin-mismatch")
+  const dispatch=yield* GovernanceRecordsV2.row(services.db,origin.dispatchEventID)
+  const binding=yield* GovernanceRecordsV2.row(services.db,origin.bindEventID)
+  const aggregate=`board-native:${origin.boardProjectID}`
+  if(!dispatch||!binding||dispatch.type!==EventV2.versionedType(Board.Event.NativeEvent.type,1)||binding.type!==dispatch.type||dispatch.aggregate_id!==aggregate||binding.aggregate_id!==aggregate||binding.seq<=dispatch.seq)return yield* reviewRejected("board-review-dispatch-mismatch")
+  const d=Schema.decodeUnknownSync(Board.Event.NativeEvent.data)(dispatch.data),b=Schema.decodeUnknownSync(Board.Event.NativeEvent.data)(binding.data)
+  const column=origin.stage==="plan"?"lucy-plan":"lucy-code"
+  if(d.projectID!==origin.boardProjectID||b.projectID!==origin.boardProjectID||d.issueID!==origin.issueID||b.issueID!==origin.issueID||d.action.kind!=="result"||d.action.outcome!==(origin.stage==="plan"?"plan-ready":"backend-ready")||d.action.candidateRef!==origin.candidateRef||d.to!==column||b.to!==column||b.from!==column||b.actor.kind!=="seat"||b.actor.seat!=="maestro"||b.actor.sessionID!==origin.sessionID||(backendHoldID!==undefined&&d.action.receiptRef!==backendHoldID)||b.action.kind!=="bind"||b.action.seat!=="lucy"||b.action.sessionID!==origin.reviewerSessionID||!isDeepStrictEqual(b.action.model,origin.model))return yield* reviewRejected("board-review-dispatch-mismatch")
+  const at=yield* NativeSession.readStateAt(services.db,d.projectID,d.issueID,binding.seq)
+  if(!at.state||at.state.reviewCandidate!==origin.candidateRef||at.state.bindings.lucy!==origin.reviewerSessionID)return yield* reviewRejected("board-review-checkpoint-mismatch")
+  const child=yield* services.store.get(SessionSchema.ID.make(origin.reviewerSessionID)),parent=yield* services.store.get(SessionSchema.ID.make(origin.sessionID))
+  if(!child||!parent||child.agent!=="lucy"||child.parentID!==parent.id||child.projectID!==parent.projectID||!isDeepStrictEqual(child.model,origin.model))return yield* reviewRejected("board-review-session-mismatch")
+  const recordedTurn=yield* BoardReviewSession.recordedTurn(services.db,origin.reviewerSessionID,origin.promptID).pipe(Effect.mapError(()=>reviewRejected("board-review-turn-mismatch")))
+  const r=recordedTurn.reservation
+  if(r.authoritySessionID!==origin.sessionID||r.sessionID!==origin.reviewerSessionID||r.leadSessionID!==origin.reviewerSessionID||r.boardProjectID!==origin.boardProjectID||r.issueID!==origin.issueID||r.dispatchEventID!==origin.dispatchEventID||r.validationRecordID!==origin.validationRecordID||r.stage!==origin.stage||r.candidateRef!==origin.candidateRef||!isDeepStrictEqual(r.model,origin.model))return yield* reviewRejected("board-review-turn-mismatch")
+  const messages=(yield* services.store.entries(child.id).pipe(Effect.mapError(()=>reviewRejected("board-review-turn-unreadable")))).map(entry=>entry.message),promptIndex=messages.findIndex(msg=>msg.type==="user"&&msg.id===origin.promptID)
+  if(promptIndex<0)return yield* reviewRejected("board-review-turn-mismatch")
+  const later=messages.slice(promptIndex+1),boundary=later.findIndex(msg=>msg.type==="user"),within=boundary<0?later:later.slice(0,boundary)
+  if(!within.some(msg=>msg.id===origin.assistantMessageID)||!TaskTool.completedReply(messages,SessionMessage.ID.make(origin.promptID)))return yield* reviewRejected("board-review-turn-incomplete")
+  const entry=yield* services.store.message(SessionMessage.ID.make(origin.assistantMessageID))
+  if(!entry||entry.sessionID!==child.id||entry.message.type!=="assistant"||entry.message.agent!=="lucy"||!entry.message.time.completed||entry.message.error||!isDeepStrictEqual(entry.message.model,origin.model)||!entry.message.content.some(part=>part.type==="tool"&&part.id===origin.toolCallID&&part.name==="maestro_record_review"&&part.state.status==="completed"&&part.state.structured?.reviewReceiptID===receiptID))return yield* reviewRejected("board-review-tool-reply-mismatch")
+  return origin
+},Effect.catchDefect(()=>Effect.fail(reviewRejected("board-review-origin-acquisition"))))
 const readReview = Effect.fn("MaestroReviewRecords.readReview")(function* (
   services: MaestroChainTools.Services,
   id: string,

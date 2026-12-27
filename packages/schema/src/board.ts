@@ -6,6 +6,8 @@ import { ascending } from "./identifier"
 import { PullRequest } from "./pull-request"
 import { NonNegativeInt, optional, PositiveInt, statics } from "./schema"
 import { Ledger, PrRecord, PushState, QueueState } from "./board-queue"
+import { Writer } from "./board-execution"
+import { Model } from "./model"
 export * from "./board-queue"
 export * from "./board-execution"
 
@@ -809,4 +811,63 @@ const Changed = define({
     activity: Schema.String,
   },
 })
-export const Event = { Changed, Definitions: inventory(Changed) }
+export const NativeColumn = Schema.Literals([
+  "archie-plan", "jimmy-discovery", "lucy-plan", "backend", "lucy-code", "integration", "finished",
+])
+export type NativeColumn = typeof NativeColumn.Type
+
+export const NativeOutcome = Schema.Literals([
+  "discovery-request", "plan-ready", "discovery-ready", "review-fix", "review-pass", "backend-ready", "integration-ready",
+])
+export type NativeOutcome = typeof NativeOutcome.Type
+
+export const NativeAction = Schema.Union([
+  Schema.Struct({ kind: Schema.Literal("adopt"), template: Schema.Literals(["standard","report-test-only"]).pipe(optional), policyDecisionID: DecisionID.pipe(optional) }),
+  Schema.Struct({ kind: Schema.Literal("bind"), seat: Schema.String, sessionID: Schema.String, model: Model.Ref }),
+  Schema.Struct({kind:Schema.Literal("mandate"),planRef:Schema.NonEmptyString,validationRef:Schema.NonEmptyString,reviewRef:Schema.NonEmptyString,model:Model.Ref,prompt:Schema.NonEmptyString}),
+  Schema.Struct({kind:Schema.Literal("mandate-authorize"),mandateID:Schema.NonEmptyString,authorizationID:Schema.NonEmptyString,sessionID:Schema.NonEmptyString}),
+  Schema.Struct({kind:Schema.Literal("mandate-revoke"),mandateID:Schema.NonEmptyString,reason:Schema.NonEmptyString}),
+
+  Schema.Struct({ kind: Schema.Literal("message"), toSeat: Schema.String, text: Schema.String }),
+  Schema.Struct({
+    kind: Schema.Literal("result"),
+    outcome: NativeOutcome,
+    sessionID: Schema.String,
+    receiptRef: Schema.String,
+    candidateRef: Schema.String.pipe(optional),
+    requiresMandate:Schema.Boolean.pipe(optional),
+  }),
+  Schema.Struct({ kind: Schema.Literal("decision-request"), questionID: QuestionID, text: Schema.String }),
+  Schema.Struct({ kind: Schema.Literal("decision-resolve"), questionID: QuestionID, decisionID: DecisionID, text: Schema.String }),
+  Schema.Struct({ kind: Schema.Literal("close"), candidateRef: Schema.String, receiptRef: Schema.String }),
+])
+export type NativeAction = typeof NativeAction.Type
+
+const NativeEvent = define({
+  type: "board.native.changed",
+  durable: { version: 1, aggregate: "aggregateID" },
+  schema: {
+    aggregateID: Schema.String,
+    projectID: ProjectID,
+    issueID: IssueID,
+    commandID: Schema.String,
+    revision: Schema.Int,
+    actor: Writer,
+    action: NativeAction,
+    from: Schema.NullOr(NativeColumn),
+    to: NativeColumn,
+  },
+})
+export type NativeEventData = typeof NativeEvent.data.Type
+export const Event = { Changed, NativeEvent, Definitions: inventory(Changed), DurableOnlyDefinitions: inventory(NativeEvent) }
+
+export const NativeReadState = Schema.Struct({ column:NativeColumn, revision:NonNegativeInt, seat:Schema.NullOr(Schema.String), decisionID:Schema.NullOr(Schema.String), planRef:Schema.NullOr(Schema.String), candidateRef:Schema.NullOr(Schema.String), planReviewRef:Schema.NullOr(Schema.String), backendRef:Schema.NullOr(Schema.String), reviewedRef:Schema.NullOr(Schema.String), integrationRef:Schema.NullOr(Schema.String), closureRef:Schema.NullOr(Schema.String), mandateWaiting:Schema.Boolean }).annotate({identifier:'Board.NativeReadState'})
+export interface NativeReadState extends Schema.Schema.Type<typeof NativeReadState> {}
+export const NativeCardRead = Schema.Struct({issue:Issue,kind:Schema.Literals(['entry','native','legacy']),native:Schema.NullOr(NativeReadState)}).annotate({identifier:'Board.NativeCardRead'})
+export interface NativeCardRead extends Schema.Schema.Type<typeof NativeCardRead> {}
+export const NativeProjectRead = Schema.Union([Schema.Struct({kind:Schema.Literals(['missing','conflict']),coreProjectID:Schema.String}),Schema.Struct({kind:Schema.Literal('bound'),coreProjectID:Schema.String,project:Project,epics:Schema.Array(Epic),cards:Schema.Array(NativeCardRead),questions:Schema.Array(Question),through:Schema.NullOr(NonNegativeInt)})]).annotate({identifier:'Board.NativeProjectRead'})
+export type NativeProjectRead = typeof NativeProjectRead.Type
+export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','mandate','mandate-authorize','mandate-revoke','message','result','decision-request','decision-resolve','close']),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
+export interface NativeJournalEntry extends Schema.Schema.Type<typeof NativeJournalEntry> {}
+export const NativeJournalPage = Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:Schema.NullOr(NonNegativeInt),next:Schema.NullOr(NonNegativeInt),entries:Schema.Array(NativeJournalEntry)}).annotate({identifier:'Board.NativeJournalPage'})
+export interface NativeJournalPage extends Schema.Schema.Type<typeof NativeJournalPage> {}

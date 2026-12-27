@@ -3,14 +3,16 @@ export * as WorkflowAdmissionV2 from "./workflow-admission"
 import { isDeepStrictEqual } from "node:util"
 import path from "node:path"
 import { ToolFailure } from "@orchestra/llm"
-import { and, desc, eq, inArray } from "drizzle-orm"
+import { and, desc, eq, inArray, sql } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
 import type { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import type { Location } from "@orchestra/core/location"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
-import type { SessionSchema } from "@orchestra/core/session"
+import { SessionInput, type SessionSchema } from "@orchestra/core/session"
+import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
+import { GovernanceEvidenceV2 } from "./evidence"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { MaestroAtlasSourceV2 } from "../atlas-source"
 import { WorkflowArmV2 } from "../workflow/arm"
@@ -32,6 +34,10 @@ const decodeBound = Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBound.dat
 
 type Revision = Effect.Success<ReturnType<typeof GovernanceRecordsV2.readWorkflowRevision>>
 
+/** Board plans cannot run through legacy Task admission without an explicit Board-origin host binding. */
+export const assertLegacyRevision = (revision: Pick<Revision, "revision">) =>
+  revision.revision === "v4" ? Effect.fail(hold("WORKFLOW_BOARD_NATIVE_ADMISSION_REQUIRED")) : Effect.void
+
 /**
  * The checks before a workflow Task reserves its child: an approval binds it, its Maestro armed a completion contract
  * here, the revision it names is this Session's newest plan for this workflow, the Task passes exactly the approved
@@ -39,7 +45,11 @@ type Revision = Effect.Success<ReturnType<typeof GovernanceRecordsV2.readWorkflo
  */
 export const before = Effect.fn("WorkflowAdmissionV2.before")(function* (
   services: Services & { readonly database: Database.Interface },
-  input: { readonly task: GovernanceInputV2.Input; readonly workflow: NonNullable<GovernanceInputV2.Input["workflow"]>; readonly parent: SessionSchema.Info },
+  input: {
+    readonly task: GovernanceInputV2.Input
+    readonly workflow: NonNullable<GovernanceInputV2.Input["workflow"]>
+    readonly parent: SessionSchema.Info
+  },
 ) {
   if (!input.task.governed && !input.task.authorizationID) return yield* hold("WORKFLOW_APPROVAL_BINDING_MISSING")
   const receipt = yield* WorkflowArmV2.receipt(services.database, {
@@ -55,6 +65,7 @@ export const before = Effect.fn("WorkflowAdmissionV2.before")(function* (
   const revision = yield* GovernanceRecordsV2.readWorkflowRevision(services.db, input.workflow.planRevisionID).pipe(
     Effect.mapError(held),
   )
+  yield* assertLegacyRevision(revision)
   if (
     revision.sessionID !== input.parent.id ||
     revision.workflowBinding.publication.projectID !== input.parent.projectID ||
@@ -77,17 +88,26 @@ export const before = Effect.fn("WorkflowAdmissionV2.before")(function* (
 })
 
 // Consent can arrive long after dispatch. Recheck the same plan, upstream author and Atlas source at the decision.
-const currentRevision = Effect.fn("WorkflowAdmissionV2.currentRevision")(function* (services: Services, revision: Revision) {
+const currentRevision = Effect.fn("WorkflowAdmissionV2.currentRevision")(function* (
+  services: Services,
+  revision: Revision,
+) {
   const newest = yield* services.db
     .select({ id: EventV2.EventTable.id })
     .from(EventV2.EventTable)
     .where(
       and(
         eq(EventV2.EventTable.aggregate_id, revision.sessionID),
-        inArray(
-          EventV2.EventTable.type,
-          [1, 2, 3].map((version) => EventV2.versionedType(MaestroEvent.PlanRevision.Recorded.type, version)),
-        ),
+        revision.revision === "v4"
+          ? and(
+              eq(EventV2.EventTable.type, EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV4.type, 4)),
+              sql`json_extract(${EventV2.EventTable.data}, '$.upstreamAttribution.dispatch.boardProjectID') = ${revision.upstreamAttribution.dispatch.boardProjectID}`,
+              sql`json_extract(${EventV2.EventTable.data}, '$.upstreamAttribution.dispatch.issueID') = ${revision.upstreamAttribution.dispatch.issueID}`,
+            )
+          : inArray(
+              EventV2.EventTable.type,
+              [1, 2, 3].map((version) => EventV2.versionedType(MaestroEvent.PlanRevision.Recorded.type, version)),
+            ),
       ),
     )
     .orderBy(desc(EventV2.EventTable.seq))
@@ -115,10 +135,19 @@ export const upstream = Effect.fn("WorkflowAdmissionV2.upstream")(function* (
   if (!attribution) return yield* hold("UPSTREAM_ATTRIBUTION_MISSING")
   if (revision.workflowBinding.publication.projectID !== attribution.projectID)
     return yield* hold("UPSTREAM_ATTRIBUTION_PROJECT_MISMATCH")
-  const observed = yield* UpstreamProvenanceV2.observe(services, {
-    ...attribution,
-    dispatchKind: attribution.schema === "maestro-upstream-attribution-v2" ? attribution.dispatch.kind : undefined,
-  }).pipe(Effect.mapError((error) => hold(error.code, error.message)))
+  const observed =
+    attribution.schema === "maestro-upstream-board-v1"
+      ? yield* UpstreamProvenanceV2.observeBoard(services, {
+          eventID: attribution.dispatch.eventID,
+          parentSessionID: attribution.parentSessionID,
+          projectID: attribution.projectID,
+          authorMessageID: attribution.authorMessageID,
+        }).pipe(Effect.mapError((error) => hold(error.code, error.message)))
+      : yield* UpstreamProvenanceV2.observe(services, {
+          ...attribution,
+          dispatchKind:
+            attribution.schema === "maestro-upstream-attribution-v2" ? attribution.dispatch.kind : undefined,
+        }).pipe(Effect.mapError((error) => hold(error.code, error.message)))
   if (!isDeepStrictEqual(observed, attribution)) return yield* hold("UPSTREAM_ATTRIBUTION_TASK_MISMATCH")
 })
 
@@ -141,6 +170,7 @@ export const admit = Effect.fn("WorkflowAdmissionV2.admit")(function* (
     readonly continuation: boolean
   },
 ) {
+  yield* assertLegacyRevision(input.revision)
   if (Option.isNone(input.host)) return yield* hold("WORKFLOW_HOST_UNAVAILABLE")
   const bound = decodeBound({
     executionSessionID: input.childID,
@@ -172,31 +202,118 @@ export const bound = (db: Database.Interface["db"], executionSessionID: string) 
 export const turn = Effect.fn("WorkflowAdmissionV2.turn")(function* (
   services: Services & { readonly canonical: (id: string) => string },
   session: SessionSchema.Info,
-  decision?: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowBound.data>,
+  decision?: MaestroEvent.Task.WorkflowBindingRecord,
 ) {
   const recorded = yield* bound(services.db, session.id)
   if (decision && !isDeepStrictEqual(recorded, decision)) return yield* hold("WORKFLOW_TASK_BINDING_MISMATCH")
+  if (recorded && "origin" in recorded) return yield* boardAuthority(services, recorded, false, true)
   const binding = recorded?.binding
   if (!binding) return
   if (session.parentID !== binding.authoritySessionID) return yield* hold("WORKFLOW_HOST_LINEAGE_MISMATCH")
   const logical = yield* LogicalTaskV2.read(services, session.id)
-  if (!logical || logical.taskId !== binding.logicalTaskID || (decision && (
-    logical.executionSessionID !== session.id || logical.projectID !== session.projectID ||
-    !session.agent || services.canonical(logical.memberID) !== services.canonical(session.agent)
-  ))) return yield* hold("WORKFLOW_LOGICAL_TASK_MISMATCH")
+  if (
+    !logical ||
+    logical.taskId !== binding.logicalTaskID ||
+    (decision &&
+      (logical.executionSessionID !== session.id ||
+        logical.projectID !== session.projectID ||
+        !session.agent ||
+        services.canonical(logical.memberID) !== services.canonical(session.agent)))
+  )
+    return yield* hold("WORKFLOW_LOGICAL_TASK_MISMATCH")
   const approved = WriteRootsV2.read(
     yield* WriteRootsV2.bind(services.atlas.fs, services.location, binding.definition.writePaths, []),
   )
   if (!approved || !isDeepStrictEqual(WriteRootsV2.read(yield* services.store.permissions(session.id)), approved))
     return yield* hold("WORKFLOW_APPROVED_SCOPE_MISMATCH")
-  const revision = yield* GovernanceRecordsV2.readWorkflowRevision(services.db, binding.planRevisionID).pipe(Effect.mapError(held))
+  const revision = yield* GovernanceRecordsV2.readWorkflowRevision(services.db, binding.planRevisionID).pipe(
+    Effect.mapError(held),
+  )
+  yield* assertLegacyRevision(revision)
   if (!decision) return yield* upstream(services, revision)
-  if (revision.sessionID !== binding.authoritySessionID ||
+  if (
+    revision.sessionID !== binding.authoritySessionID ||
     revision.workflowBinding.publication.projectID !== session.projectID ||
     revision.upstreamAttribution?.parentSessionID !== revision.sessionID ||
-    !isDeepStrictEqual(revision.workflowBinding, binding.definition))
+    !isDeepStrictEqual(revision.workflowBinding, binding.definition)
+  )
     return yield* hold("WORKFLOW_PLAN_REVISION_MISMATCH")
   yield* currentRevision(services, revision)
+})
+
+/** Registered mandate authority, distinct from legacy Task calls. Before first provider turn the original context must be current; thereafter worktree may be dirty. */
+export const boardAuthority = Effect.fn("WorkflowAdmissionV2.boardAuthority")(function* (
+  services: Services & { readonly canonical: (id: string) => string },
+  bound: BoardWorkflowMandate.Bound,
+  allowReview = false,
+  requireInbox = false,
+  allowIntegration = false,
+) {
+  const evidence = yield* BoardWorkflowMandate.current(services.db, bound, allowReview, allowIntegration).pipe(Effect.mapError(held))
+  const b = bound.binding,
+    child = yield* services.store.get(bound.executionSessionID),
+    parent = yield* services.store.get(b.authoritySessionID)
+  if (
+    !child ||
+    !parent ||
+    child.time.archived !== undefined ||
+    parent.time.archived !== undefined ||
+    child.agent !== "backend" ||
+    parent.agent !== "maestro" ||
+    child.parentID !== parent.id ||
+    child.projectID !== parent.projectID ||
+    parent.projectID !== b.definition.publication.projectID ||
+    child.location.directory !== services.location.directory ||
+    child.location.workspaceID !== parent.location.workspaceID ||
+    !isDeepStrictEqual(child.location, parent.location) ||
+    !isDeepStrictEqual(child.model, evidence.mandate.model)
+  )
+    return yield* hold("WORKFLOW_HOST_LINEAGE_MISMATCH")
+  const logical = yield* LogicalTaskV2.read(services, child.id)
+  if (
+    !logical ||
+    logical.taskId !== b.logicalTaskID ||
+    logical.executionSessionID !== child.id ||
+    logical.authoritySessionID !== parent.id ||
+    logical.projectID !== parent.projectID ||
+    logical.memberID !== "backend"
+  )
+    return yield* hold("WORKFLOW_LOGICAL_TASK_MISMATCH")
+  const actual = yield* services.store.permissions(child.id)
+  const reserved = evidence.reservation.permission.map((rule) => ({
+    action: rule.permission,
+    resource: rule.pattern,
+    effect: rule.action,
+  }))
+  const approved = WriteRootsV2.read(
+    yield* WriteRootsV2.bind(services.atlas.fs, services.location, b.definition.writePaths, []),
+  )
+  if (!approved || !isDeepStrictEqual(WriteRootsV2.read(actual), approved) || !isDeepStrictEqual(actual, reserved))
+    return yield* hold("WORKFLOW_APPROVED_SCOPE_MISMATCH")
+  const revision = yield* GovernanceRecordsV2.readWorkflowRevision(services.db, b.planRevisionID).pipe(
+    Effect.mapError(held),
+  )
+  if (
+    revision.revision !== "v4" ||
+    !isDeepStrictEqual(revision.workflowBinding, b.definition) ||
+    revision.sessionID !== parent.id
+  )
+    return yield* hold("WORKFLOW_PLAN_REVISION_MISMATCH")
+  yield* upstream(services, revision)
+  if (requireInbox) yield* BoardWorkflowMandate.checkInbox(services.db, bound).pipe(Effect.mapError(held))
+  if (!allowReview && (yield* SessionInput.promotedAfter(services.db, child.id, -1)).length === 0) {
+    const validation = yield* GovernanceRecordsV2.readValidation(services.db, bound.origin.validationRecordID)
+    const context = validation?.contextRecordID
+      ? yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
+      : undefined
+    if (
+      !context ||
+      context.mode !== "GROUNDED" ||
+      context.changedPaths.length ||
+      !(yield* GovernanceEvidenceV2.contextIsCurrent(services, context))
+    )
+      return yield* hold("WORKFLOW_CONTEXT_SOURCE_STALE")
+  }
 })
 
 // The earlier runtime's continuation scope check: every file changed since the approved context's HEAD, tracked or not, lies inside an
@@ -234,7 +351,10 @@ const scope = Effect.fn("WorkflowAdmissionV2.scope")(function* (
     )
   const outside = [...new Set([...diff.text().split("\0"), ...untracked.text().split("\0")].filter(Boolean))].filter(
     // Seats append their own Atlas Memory and Knowledge under `.atlas/members/`, inside any approved scope.
-    (file) => ![...writePaths, ".atlas/members"].some((root) => FSUtil.contains(path.resolve(worktree, root), path.resolve(worktree, file))),
+    (file) =>
+      ![...writePaths, ".atlas/members"].some((root) =>
+        FSUtil.contains(path.resolve(worktree, root), path.resolve(worktree, file)),
+      ),
   )
   if (outside.length > 0)
     return yield* hold(

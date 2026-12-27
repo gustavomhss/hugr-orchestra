@@ -1,3 +1,5 @@
+import { BoardWorkflowMandate } from "../../board/workflow-mandate"
+import { RelayWorkflowBinding } from "../../relay-workflow-binding"
 import { LLMClient, LLMError, type Model } from "@orchestra/llm"
 import { RequestAdmission } from "@orchestra/llm/route"
 import { Cause, Context, DateTime, Effect, Layer, Option } from "effect"
@@ -250,6 +252,7 @@ const layer = Layer.effect(
     const recordFailure = Effect.fnUntraced(function* (sessionID: SessionSchema.ID, cause: Cause.Cause<unknown>) {
       if (Cause.hasInterruptsOnly(cause)) return
       const failure = Cause.squash(cause)
+      if(failure instanceof RelayWorkflowBinding.Held&&failure.reason==="WORKFLOW_CODE_REVIEW_REQUIRED"){const bound=yield* BoardWorkflowMandate.boundForSession(db,sessionID).pipe(Effect.option);if(Option.isSome(bound)&&bound.value)return}
       if (failure instanceof LLMError || failure instanceof SessionRecovery.RequiredError) return
       const session = yield* store.get(sessionID)
       if (!session) return
