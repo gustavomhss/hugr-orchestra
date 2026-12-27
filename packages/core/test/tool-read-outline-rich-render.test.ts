@@ -164,7 +164,7 @@ describe("rich outline pages and revision-bound expansion", () => {
 
 function render(refs: ReadReferences.Interface, text: string, input: {
   readonly path?: string
-  readonly select?: ReadSelect.Input
+  readonly select?: ReadSelect.Structural
   readonly operation?: ReadReferences.SpanOperation | ReadReferences.OutlineOperation
   readonly limit?: number
   readonly maximum?: { readonly maxLines: number; readonly maxBytes: number }
