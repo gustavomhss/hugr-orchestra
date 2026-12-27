@@ -99,5 +99,6 @@ export const migrations = (
     import("./migration/20261129120000_activity_artifact_move"),
     import("./migration/20261130000000_hold_interrupted_sessions"),
     import("./migration/20261224000000_verification_private_transition"),
+    import("./migration/20261225201737_working_memory_custody"),
   ])
 ).map((module) => module.default) satisfies DatabaseMigration.Migration[]

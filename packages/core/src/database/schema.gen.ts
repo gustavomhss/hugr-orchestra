@@ -899,6 +899,12 @@ export default {
           \`subagent_models\` text,
           \`time_created\` integer NOT NULL,
           \`time_updated\` integer NOT NULL,
+          \`wm_event_id\` text,
+          \`wm_message_id\` text,
+          \`wm_cut_seq\` integer,
+          \`wm_owner_message_id\` text,
+          \`wm_owner_seq\` integer,
+          \`wm_revision\` integer DEFAULT 0 NOT NULL,
           \`time_compacting\` integer,
           \`time_archived\` integer,
           CONSTRAINT \`fk_session_project_id_project_id_fk\` FOREIGN KEY (\`project_id\`) REFERENCES \`project\`(\`id\`) ON DELETE CASCADE
@@ -986,6 +992,9 @@ export default {
       yield* tx.run(`CREATE UNIQUE INDEX \`event_aggregate_seq_idx\` ON \`event\` (\`aggregate_id\`,\`seq\`);`)
       yield* tx.run(`CREATE INDEX \`event_aggregate_type_seq_idx\` ON \`event\` (\`aggregate_id\`,\`type\`,\`seq\`);`)
       yield* tx.run(
+        `CREATE INDEX \`event_wm_task_progress_idx\` ON \`event\` (\`aggregate_id\`,CASE WHEN json_valid(data) THEN json_extract(data, '$.structured.sessionId') END,CASE WHEN json_valid(data) THEN json_extract(data, '$.assistantMessageID') END,CASE WHEN json_valid(data) THEN json_extract(data, '$.callID') END,\`type\`,\`seq\`) WHERE type GLOB 'session.next.tool.progress.*';`,
+      )
+      yield* tx.run(
         `CREATE UNIQUE INDEX \`permission_project_action_resource_idx\` ON \`permission\` (\`project_id\`,\`action\`,\`resource\`);`,
       )
       yield* tx.run(`CREATE INDEX \`rag_chunk_source_idx\` ON \`rag_chunk\` (\`source_id\`);`)
@@ -1022,6 +1031,9 @@ export default {
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`session_message_session_seq_idx\` ON \`session_message\` (\`session_id\`,\`seq\`);`,
+      )
+      yield* tx.run(
+        `CREATE INDEX \`session_wm_invalid_seq_idx\` ON \`session_message\` (\`session_id\`) WHERE NOT (typeof(seq) = 'integer' AND seq BETWEEN -9007199254740991 AND 9007199254740991);`,
       )
       yield* tx.run(
         `CREATE INDEX \`session_message_session_type_seq_idx\` ON \`session_message\` (\`session_id\`,\`type\`,\`seq\`);`,

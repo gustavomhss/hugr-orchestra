@@ -32,6 +32,8 @@ export { latestSequence, readAggregate, InvalidDurableEventError } from "./event
 export type { SerializedEvent } from "./event/read"
 
 const DURABLE_PAGE_SIZE = 128
+const latestDurable = Event.latest([...Durable.values()])
+const supersededDurable = new Set<Definition>([...Durable.values()].filter((definition) => latestDurable.get(definition.type) !== definition))
 
 export class SubscriberOverflowError extends Schema.TaggedErrorClass<SubscriberOverflowError>()(
   "EventV2.SubscriberOverflow",
@@ -509,7 +511,10 @@ export const layerWith = (options?: LayerOptions) =>
               ...(options?.metadata ? { metadata: options.metadata } : {}),
               type: definition.type,
               ...(location ? { location } : {}),
-              data,
+              // A known historical definition's exact codec owns its data before any projection or live delivery.
+              data: supersededDurable.has(definition)
+                ? Schema.decodeUnknownSync(definition.data)(Schema.encodeUnknownSync(definition.data)(data))
+                : data,
             } as Payload<D>,
             options?.commit,
             options?.persist ?? true,

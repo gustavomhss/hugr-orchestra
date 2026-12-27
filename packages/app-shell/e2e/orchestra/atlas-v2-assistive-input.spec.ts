@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test"
+import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
+import { openSurface } from "@orchestra/atlas-boundary/surface"
+import { Schema } from "effect"
+import { AtlasSnapshot } from "@orchestra/schema/atlas-screen"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
-import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { SYNTHETIC, syntheticNodes, syntheticSnapshot } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { blankGestureArea, cameraState, captureAssistive, observeObjectFocusReturn, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
 
@@ -9,6 +14,161 @@ test.beforeEach(async ({}, info) => {
   if (!process.env.CI) throw new Error("Run Atlas assistive qualification through GitHub Actions Linux, not locally")
   expect(process.platform).toBe("linux")
   expect(info.config.metadata.bundle).toBe("production")
+})
+
+test("Atlas board finds a feature and its nested files in the native Orchestra checkout @production-channel", async ({page},info)=>{
+  const snapshot=Schema.decodeUnknownSync(AtlasSnapshot)(openSurface(resolve('../..'),{structuralWhenAbsent:true}).snapshot())
+  const catalog=snapshot.catalog
+  if(!catalog) throw new Error('Missing native checkout catalog')
+  const files=catalog.nodes.filter(n=>n.kind==='file')
+  expect(files.length).toBeGreaterThan(10000)
+  const feature=files.filter(n=>n.id.startsWith(SYNTHETIC.scope+'/'))
+  expect(feature.some(n=>n.id===SYNTHETIC.scope+'/v2/board.tsx')).toBe(true)
+  const fixture=await setupSyntheticAtlas(page,'dark')
+  fixture.setSnapshot(snapshot)
+  await page.setViewportSize({width:1440,height:960})
+  await page.goto('/orchestra/atlas/overview?experience=2')
+  const board=page.locator('[data-atlas-v2="project-board"]')
+  await expect(board.getByText(`${files.length} arquivos`,{exact:false})).toBeVisible()
+  await captureAssistive(page,info,'checkout-project')
+  const search=page.locator('[data-atlas-v2="home-workspace"]').getByRole('textbox',{name:'Buscar código',exact:true})
+  await search.fill('atlas')
+  const hit=board.getByRole('button').filter({hasText:'packages/app-shell/src/orchestra/chapters/atlas'}).filter({has:page.getByText('atlas',{exact:true})})
+  await expect(hit).toBeEnabled()
+  await captureAssistive(page,info,'checkout-search')
+  await hit.click()
+  await expect(board.getByRole('button',{name:`${feature.length} arquivos`,exact:true})).toBeVisible()
+  const folderFiles = feature.filter(n => n.parentId === SYNTHETIC.scope + '/v2')
+  const folders = board.getByRole('button').and(board.locator('[data-side="area"]'))
+  await expect(folders).toHaveCount(new Set(feature.map(n => n.parentId)).size)
+  const folder = folders.filter({has:page.getByText('v2',{exact:true})})
+  await expect(folder).toContainText(`${folderFiles.length} arquivos`)
+  await captureAssistive(page,info,'checkout-feature')
+  await folder.click()
+  await expect(board.getByRole('button',{name:`${folderFiles.length} arquivos`,exact:true})).toBeVisible()
+  await captureAssistive(page,info,'checkout-folder')
+  await board.getByRole('button',{name:'atlas',exact:true}).click()
+  await expect(folder).toBeVisible()
+  await board.getByRole('searchbox').fill('v2/board.tsx')
+  await board.getByRole('button',{name:/v2\/board\.tsx$/}).click()
+  await expect(page).toHaveURL(url=>url.searchParams.get('boardFile')===SYNTHETIC.scope+'/v2/board.tsx')
+  const selected = board.getByRole('button', { name: 'v2/board.tsx', exact: true, pressed: true })
+  await expect(selected).toHaveAttribute('title', SYNTHETIC.scope+'/v2/board.tsx')
+  await expect(selected).toBeInViewport()
+  await expect(board.getByRole('button',{name:'v2',exact:true})).toBeVisible()
+  await captureAssistive(page,info,'checkout-file')
+  expect(fixture.unexpected).toEqual([])
+})
+
+test("Atlas board pages consumers without losing an outgoing selection @production-channel", async ({ page }, info) => {
+  // Use only the prototype's frozen import data. Area assignments are synthetic, not native ownership evidence.
+  const html = readFileSync("../../docs/specs/atlas-board/index.html", "utf8")
+  const raw = html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)?.[1]
+  if (!raw) throw new Error("Missing Atlas board reference data")
+  const files = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Record(Schema.String,
+    Schema.Tuple([Schema.Number, Schema.Number, Schema.Array(Schema.String)]))))(raw)
+  const names = ["Navegação", "Mapa de código", "Fatos e revisão", "Memória", "Biblioteca", "Impacto e consultas", "Responsabilidades"]
+  const path = (file: string) => `${SYNTHETIC.scope}/${file}`
+  const directories = new Set(syntheticNodes.filter(n => n.kind !== "file" && SYNTHETIC.scope.startsWith(n.id)).map(n => n.id))
+  directories.add(".")
+  for (const file of Object.keys(files)) {
+    const segments = file.split("/")
+    for (let i = 1; i < segments.length; i++) directories.add(path(segments.slice(0, i).join("/")))
+  }
+  const nodes = [...directories, ...Object.keys(files).map(path)].map(id => {
+    const item = files[id.slice(SYNTHETIC.scope.length + 1)]
+    return { id, path: id, label: id.split("/").at(-1), kind: item ? "file" : id === "." ? "repo" : "directory",
+      parentId: id === "." ? null : id.split("/").slice(0, -1).join("/") || ".", tracked: true, indexed: !!item,
+      dependencyId: item ? id : null, territoryIndex: item?.[0] ?? null }
+  })
+  const edges = Object.entries(files).flatMap(([file, item]) => item[2].map(to => ({
+    from: path(file), to: path(to), relation: "depends-on", source: "code-index",
+  })))
+  const variant = { width: 1440, height: 960, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  fixture.setSnapshot(Schema.decodeUnknownSync(AtlasSnapshot)({ ...syntheticSnapshot,
+    territories: names.map(name => ({ name, owner: "atlas-ui-reviewer", globs: [SYNTHETIC.scope + "/**"], tier: "T1" })),
+    catalog: { ...syntheticSnapshot.catalog, nodes, edges },
+  }))
+  const h = createCaptureHarness(page, info, fixture, variant)
+  await h.go("overview")
+  const board = h.surface("project-board")
+  await expect(board.getByText(/115 arquivos/)).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-areas")
+  await board.getByRole("button", { name: /^Fatos e revisão/ }).click()
+  const target = board.getByRole("button", { name: /^Navegação.*84$/ })
+  await expect(target).toBeEnabled()
+  await captureAssistive(page, info, "synthetic-board-folders")
+  await target.click()
+  const direction = board.getByText("Fatos e revisão depende de Navegação.", { exact: true })
+  await expect(direction).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-dense")
+  await board.getByRole("button", {name:"Próxima página"}).click()
+  await expect(board.getByText("5–6 / 6")).toBeVisible()
+  await expect(target).toHaveAttribute("aria-pressed", "true")
+  await expect(direction).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-page")
+  const filter = board.getByRole("searchbox", { name: "Filtrar conexões" })
+  await filter.fill("navegacao")
+  await expect(target).toHaveAttribute("aria-pressed", "true")
+  await expect(board.getByRole("button", { name: /^Navegação.*Conexões/ })).toHaveCount(2)
+  await filter.fill("biblioteca")
+  await expect(direction).toBeHidden()
+  await expect(filter).toHaveValue("biblioteca")
+  await expect(board.getByRole("button", { name: /^Biblioteca.*Conexões · 1$/ })).toBeVisible()
+  await expect(board.getByRole("button", { name: /^Biblioteca.*Conexões · 3$/ })).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-filter")
+  await filter.clear()
+  await expect(board.getByText("1–4 / 6")).toBeVisible()
+  h.healthy([])
+})
+
+test("Atlas project totals reach candidates outside the current scope without retargeting @production-channel", async ({ page }, info) => {
+  const variant = { width: 1440, height: 960, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  await h.go("overview", { scope: "packages/server", target: SYNTHETIC.anchor })
+  await h.surface("home-workspace").getByRole("button", { name: "2 fatos candidatos", exact: true }).click()
+  await expect(page).toHaveURL(url => url.searchParams.get("scope") === "." && url.searchParams.get("target") === SYNTHETIC.anchor)
+  const library = h.surface("knowledge-library")
+  for (const candidate of syntheticSnapshot.candidates) await expect(library.getByText(candidate.claim, {exact: true})).toBeVisible()
+  h.healthy([])
+})
+
+test("Atlas board returns from Explore to the selected incoming connection @production-channel", async ({ page }, info) => {
+  const variant = { width: 1440, height: 960, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  await h.go("overview")
+  const board = h.surface("project-board")
+  const search = h.surface("home-workspace").getByRole("textbox", { name: "Buscar código", exact: true })
+  await expect(search).toBeEditable()
+  await captureAssistive(page, info, "synthetic-board-project")
+  await search.fill("atlas-route.ts")
+  await expect(board.getByRole("button").filter({ hasText: SYNTHETIC.anchor })).toBeEnabled()
+  await captureAssistive(page, info, "synthetic-board-search")
+  await board.getByRole("button").filter({ hasText: SYNTHETIC.anchor }).click()
+  await expect(search).toBeHidden()
+  await expect(board.getByRole("searchbox", { name: "Encontrar dentro deste escopo" })).toBeEditable()
+  const consumer = board.getByRole("button", { name: /^atlas\.tsx\b.*Conexões/ })
+  await expect(consumer).toHaveAttribute("aria-pressed", "false")
+  await consumer.click()
+  await expect(consumer).toHaveAttribute("aria-pressed", "true")
+  const connection = board.getByText("atlas.tsx depende de atlas-route.ts.", { exact: true })
+  await expect(connection).toBeVisible()
+  await captureAssistive(page, info, "synthetic-board-connection")
+  const source = board.getByRole("button", { name: /^Origem atlas\.tsx/ })
+  await expect(source.getByTitle(SYNTHETIC.component)).toHaveText("atlas.tsx")
+  await source.click()
+  await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.component)
+  await captureAssistive(page, info, "synthetic-board-explore")
+  await page.goBack()
+  await expect(connection).toBeVisible()
+  await expect(consumer).toHaveAttribute("aria-pressed", "true")
+  h.healthy([])
 })
 
 for (const variant of [

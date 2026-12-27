@@ -72,8 +72,8 @@ export const repository = Effect.fn("ReviewEngagementRuntimeV2.repository")(func
     if (origin.truncated || (origin.exitCode !== 0 && origin.exitCode !== 2)) return yield* changed
     const places = yield* Effect.forEach([...directories, cwd], (directory) => Effect.gen(function* () {
       const canonical = yield* fs.realPath(directory)
-      const identity = yield* fs.stat(canonical)
-      if (identity.type !== "Directory") return yield* changed
+      const identity = yield* fs.physicalIdentity(canonical)
+      if (!LocationMutation.sameIdentity(identity, identity) || identity.type !== "Directory") return yield* changed
       return { canonical, identity }
     }))
     const relative = path.relative(places[0]!.canonical, places[4]!.canonical)

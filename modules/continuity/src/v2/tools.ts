@@ -2,10 +2,11 @@ export * as ContinuityTools from "./tools"
 
 import { ToolCallPart, ToolFailure, ToolOutput, ToolResultPart } from "@orchestra/llm"
 import { Cause, Effect, Layer, Schema } from "effect"
+import { isDeepStrictEqual } from "node:util"
 import { Database } from "@orchestra/core/database/database"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { PermissionV2 } from "@orchestra/core/permission"
-import { SessionHistory, SessionMessage, SessionV2 } from "@orchestra/core/session"
+import { SessionHistory, SessionMessage, SessionV2, SessionWorkingMemoryHost as Host } from "@orchestra/core/session"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Tool } from "@orchestra/core/tool/tool"
 import { Tools } from "@orchestra/core/tool/tools"
@@ -70,45 +71,77 @@ const RECALL_DESCRIPTION = [
 
 const COMPACT_DESCRIPTION = [
   "Compact your own context before your next model turn, without waiting for the automatic trigger.",
-  "Call it when a milestone is reached and earlier work has become stale: finished subtasks, superseded plans, old",
-  "tool output, logs. The older history is summarized; recent turns stay verbatim and context_recall restores",
-  "archived output. It takes no parameters and changes no files.",
+  "Request an advisory working-memory checkpoint at a milestone. The host selects a safe closed prefix and",
+  "preserves the actual owner's constraints, decisions, evidence references and open work; later input stays verbatim.",
+  "A request is not a successful checkpoint. The current native route and recall authority must still qualify.",
+  "It takes no parameters and changes no files.",
 ].join(" ")
 
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     const tools = yield* Tools.Service
+    const registry = yield* ToolRegistry.Service
     const permission = yield* PermissionV2.Service
     const database = yield* Database.Service
     const state = yield* ContinuityStrategy.Service
-    // The full stored history, compacted messages included: aliases and lookups never depend on the model's view.
-    const history = (sessionID: SessionV2.ID) =>
-      SessionHistory.loadAll(database.db, sessionID).pipe(
-        Effect.mapError(() => new ToolFailure({ message: "The stored history could not be read" })),
-      )
+    // Explicit authorized legacy reads retain the full own history, but a
+    // typed/inactive marker is not an original source (even if shape-stripped).
+    // Positive plain compatibility requires the actual durable v1 event;
+    // negative native fork/import plain markers retain the old behavior.
+    const history = (sessionID: SessionV2.ID, expectedFence?: Effect.Success<ReturnType<typeof Host.fence>>) =>
+      database.db.transaction((tx) => Effect.gen(function* () {
+        // A typed alias which was unknown at the previous validated snapshot
+        // may use legacy ordinals only while that exact fence remains current.
+        if (expectedFence && !isDeepStrictEqual(yield* Host.fence(tx, sessionID), expectedFence))
+          return yield* new ToolFailure({ message: "The alias context changed; use an authorized exact message ID or query" })
+        const messages = yield* SessionHistory.loadAll(tx, sessionID)
+        const historical = new Set(yield* Host.legacySummaryIDs(tx, sessionID))
+        return messages.filter((message) => message.type !== "compaction" || historical.has(message.id))
+      })).pipe(Effect.catchTag("SqlError", Effect.die),
+        Effect.mapError(() => new ToolFailure({ message: "The stored history could not be read" })))
 
+    const permissionInput = (action: string, context: Tool.Context): PermissionV2.AssertInput => ({
+      action,
+      resources: ["*"],
+      save: ["*"],
+      sessionID: context.sessionID,
+      agent: context.agent,
+      source: { type: "tool", messageID: context.assistantMessageID, callID: context.toolCallID },
+    })
     const authorize = (action: string, context: Tool.Context) =>
-      permission
-        .assert({
-          action,
-          resources: ["*"],
-          save: ["*"],
-          sessionID: context.sessionID,
-          agent: context.agent,
-          source: { type: "tool", messageID: context.assistantMessageID, callID: context.toolCallID },
-        })
+      permission.assert(permissionInput(action, context))
         .pipe(Effect.mapError(() => new ToolFailure({ message: `Permission for ${action} was not granted` })))
 
     const recall = Effect.fnUntraced(function* (input: RecallInput, context: Tool.Context) {
-      yield* authorize(RECALL, context)
       const modes = MODES.filter((mode) => input[mode] !== undefined)
+      const reference = input.reference
+      const aliasMode = modes.length === 1 && reference !== undefined && ContinuityAliasV2.ALIAS.test(reference)
+      // One actual assertion, with provenance if this is an alias request.
+      // Older adapters still use the same assert for ordinary legacy recall;
+      // without the receipt they cannot authorize a bound typed alias.
+      const grant = yield* (aliasMode && permission.assertWithGrant
+        ? permission.assertWithGrant(permissionInput(RECALL, context)).pipe(
+          Effect.mapError(() => new ToolFailure({ message: `Permission for ${RECALL} was not granted` })))
+        : authorize(RECALL, context).pipe(Effect.as(undefined)))
       if (modes.length !== 1)
         return yield* new ToolFailure({ message: `Give exactly one of ${MODES.join(", ")}; got ${modes.length}` })
-      const reference = input.reference
       if (reference !== undefined && ContinuityAliasV2.ALIAS.test(reference)) {
-        const found = ContinuityAliasV2.aliases(yield* history(context.sessionID)).find((item) => item.alias === reference)
+        const observePermission = () => permission.evaluate(permissionInput(RECALL, context)).pipe(
+          Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.interrupt : Effect.succeed(undefined)))
+        const typed = yield* state.native.alias(database.db, context.sessionID, context.agent, reference, grant, observePermission)
+        const unavailable = { status: "unavailable", source: { reference },
+          reason: "typed_alias_not_verified", hint: "Use an authorized exact message ID or literal query." }
+        if (typed.kind === "unavailable") return unavailable
+        if (typed.kind === "known") {
+          if (!(yield* state.native.currentAlias(database.db, context.sessionID, typed.authorization, observePermission))) return unavailable
+          return lookup([typed.row.decoded], typed.row.decoded.id, typed.ref.partID, input, true)
+        }
+        const stored = yield* history(context.sessionID, typed.fence)
+        if (typed.authorization &&
+          !(yield* state.native.currentAlias(database.db, context.sessionID, typed.authorization, observePermission))) return unavailable
+        const found = ContinuityAliasV2.aliases(stored).find((item) => item.alias === reference)
         if (!found) return { status: "unavailable", source: { reference }, reason: "missing" }
-        return lookup(yield* history(context.sessionID), found.messageID, found.partID, input)
+        return lookup(stored, found.messageID, found.partID, input)
       }
       if (reference !== undefined) return yield* archived(context.sessionID, reference, input, (id) =>
         Effect.suspend(() => SessionHistory.loadAssistantBounded(database.db, context.sessionID, SessionMessage.ID.make(id))).pipe(
@@ -119,14 +152,15 @@ const layer = Layer.effectDiscard(
       return lookup(yield* history(context.sessionID), input.message_id ?? "", input.part_id, input)
     })
 
+    const recallTool = Tool.make({
+      description: RECALL_DESCRIPTION,
+      input: RecallInput,
+      output: Schema.String,
+      execute: (input, context) => recall(input, context).pipe(Effect.map((result) => JSON.stringify(result))),
+    })
     yield* tools
       .register({
-        [RECALL]: Tool.make({
-          description: RECALL_DESCRIPTION,
-          input: RecallInput,
-          output: Schema.String,
-          execute: (input, context) => recall(input, context).pipe(Effect.map((result) => JSON.stringify(result))),
-        }),
+        [RECALL]: recallTool,
         [COMPACT]: Tool.make({
           description: COMPACT_DESCRIPTION,
           input: Schema.Struct({}),
@@ -136,11 +170,14 @@ const layer = Layer.effectDiscard(
               yield* authorize(COMPACT, context)
               if (!state.settings.enabled) return "Rivet is disabled for this project."
               state.session(context.sessionID).requested = true
-              return "Compaction requested: before your next model turn the older history is summarized; recent turns stay verbatim and context_recall restores archived output."
+              return "Compaction requested: the host will attempt a safe working-memory checkpoint before your next model turn if the current native route and recall authority allow it. This request is not a committed checkpoint."
             }),
         }),
       })
       .pipe(Effect.orDie)
+    // Synchronously capture the actual installed canonical object/token. A
+    // same-name override cannot vouch for our projection or typed aliases.
+    state.native.setRecall(registry, recallTool)
   }),
 )
 
@@ -156,6 +193,7 @@ function lookup(
   messageID: string,
   partID: string | undefined,
   input: RecallInput,
+  typed = false,
 ) {
   const source = { message_id: messageID, ...(partID === undefined ? {} : { part_id: partID }) }
   const message = messages.find((item) => item.id === messageID)
@@ -187,6 +225,7 @@ function lookup(
     return "[inline media omitted]"
   })
   return page(document, { source, type: message.type,
+    ...(message.type === "compaction" ? { extent: "historical_summary" } : typed ? { extent: "stored_projection" } : {}),
     ...(omitted ? { extent: "stored_json_metadata", media_omitted: true } : {}) }, input)
 }
 
@@ -221,6 +260,7 @@ function query(messages: readonly SessionMessage.Message[], text: string, limit:
           source: { message_id: message.id, ...(record.part === undefined ? {} : { part_id: record.part }) },
           type: message.type,
           field: record.field,
+          ...(message.type === "compaction" ? { extent: "historical_summary" } : {}),
           snippet_offset: start,
           snippet: record.text.slice(start, start + 300),
         },

@@ -5,7 +5,6 @@
 .atlas-scope small { color: var(--mx-dim); }
 .atlas-scope .atlas-main { flex: 1; min-inline-size: 0; min-block-size: 0; overflow: auto; scroll-behavior: smooth; }
 .atlas-scope .atlas-main:focus { outline: none; }
-.atlas-scope .atlas-rail-actions { display: flex; gap: 6px; padding: 10px 5px 0; }
 .atlas-scope .atlas-context { inline-size: 204px; flex: none; display: flex; flex-direction: column; overflow: auto; border-inline-end: 1px solid var(--mx-line); background: var(--at-ctx-bg); padding: 16px 10px 12px; scrollbar-width: thin; scrollbar-color: var(--mx-line) transparent; }
 .atlas-scope .context-head { display: flex; align-items: center; gap: 9px; padding: 0 5px 14px; border-block-end: 1px solid var(--mx-line); }
 .atlas-scope .context-head .mx-mark { inline-size: 28px; block-size: 28px; }

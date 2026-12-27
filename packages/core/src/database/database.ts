@@ -10,10 +10,13 @@ import { Global } from "../global"
 import { Flag } from "../flag/flag"
 import { isAbsolute, join } from "path"
 import { DatabaseMigration } from "./migration"
+import { installWorkingMemoryFence } from "../session/working-memory-fence"
 import { makeGlobalNode } from "../effect/app-node"
 
 const makeDatabase = EffectDrizzleSqlite.makeWithDefaults()
 type DatabaseShape = Effect.Success<typeof makeDatabase>
+/** Shared query surface: root database and native transaction, without owning the SqlClient. */
+export type Query = Omit<DatabaseShape, "$client">
 
 export interface Interface {
   db: DatabaseShape
@@ -41,7 +44,7 @@ const layer = Layer.effect(
     yield* db.run("PRAGMA cache_size = -64000")
     yield* db.run("PRAGMA foreign_keys = ON")
     yield* db.run("PRAGMA wal_checkpoint(PASSIVE)")
-    yield* DatabaseMigration.apply(db)
+    yield* DatabaseMigration.initialize(db, installWorkingMemoryFence(db))
 
     const filename = yield* Filename
     const files = yield* client.unsafe<{ name: string; file: string }>("PRAGMA database_list")

@@ -18,6 +18,7 @@ export const ATLAS_GENESIS_COPY = {
   "orchestra.atlas.genesis.knowledge.count": "{{count}} approved Genesis documents",
   "orchestra.atlas.genesis.knowledge.loading": "Verifying the Genesis knowledge index…",
   "orchestra.atlas.genesis.knowledge.unavailable": "Could not verify the Genesis knowledge index.",
+  "orchestra.atlas.genesis.knowledge.errorDetail": "Error detail",
   "orchestra.atlas.genesis.knowledge.unsupported": "This server does not provide the Genesis library reader.",
   "orchestra.atlas.genesis.knowledge.unsupportedHint":
     "Update or restart Orchestra to use an approved Genesis corpus. Repository facts remain available.",
@@ -304,6 +305,7 @@ export const ATLAS_GENESIS_COPY_BR: Record<keyof typeof ATLAS_GENESIS_COPY, stri
   "orchestra.atlas.genesis.knowledge.count": "{{count}} documentos aprovados do Genesis",
   "orchestra.atlas.genesis.knowledge.loading": "Verificando o índice de conhecimento do Genesis…",
   "orchestra.atlas.genesis.knowledge.unavailable": "Não foi possível verificar o índice de conhecimento do Genesis.",
+  "orchestra.atlas.genesis.knowledge.errorDetail": "Detalhe do erro",
   "orchestra.atlas.genesis.knowledge.unsupported": "Este servidor não disponibiliza o leitor da biblioteca Genesis.",
   "orchestra.atlas.genesis.knowledge.unsupportedHint":
     "Atualize ou reinicie o Orchestra para usar um corpus aprovado do Genesis. Os fatos do repositório continuam disponíveis.",

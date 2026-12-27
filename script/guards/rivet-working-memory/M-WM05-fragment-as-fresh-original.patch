@@ -1,0 +1,13 @@
+diff --git a/modules/continuity/src/v2/working-memory/native-projection.ts b/modules/continuity/src/v2/working-memory/native-projection.ts
+index b08144f5155c8d5e171718dd6f9bdd67e4ef6a69..e36905a63fb95bdee0420edf16b65c9d492720f0 100644
+--- a/modules/continuity/src/v2/working-memory/native-projection.ts
++++ b/modules/continuity/src/v2/working-memory/native-projection.ts
+@@ -261,7 +261,7 @@
+     const state = this
+     return Effect.gen(function* () {
+       const current = yield* observePermission()
+-      if (authorization.grant === "policy" ? current !== "allow" :
++      if (authorization.grant === "policy" ? current !== "allow" && current !== "deny" :
+         authorization.grant !== "explicit" || current !== "allow" && current !== "ask") return false
+       const currentProof = yield* db.transaction((tx) => Effect.gen(function* () {
+         const budget = capacity()

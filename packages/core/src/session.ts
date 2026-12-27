@@ -3,7 +3,7 @@ export * from "./session/schema"
 
 import { Cause, DateTime, Effect, Layer, Option, Schema, Context, Semaphore, Stream } from "effect"
 import { ListAnchor } from "@orchestra/schema/session"
-import { and, asc, desc, eq } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 import { ProjectV2 } from "./project"
 import { ModelV2 } from "./model"
 import { Location } from "./location"
@@ -12,7 +12,7 @@ import { PromptInput } from "@orchestra/schema/prompt-input"
 import { EventV2 } from "./event"
 import { Database } from "./database/database"
 import { SessionProjector } from "./session/projector"
-import { SessionMessageTable, SessionTable } from "./session/sql"
+import { SessionTable } from "./session/sql"
 import { SessionSchema } from "./session/schema"
 import { AbsolutePath, RelativePath } from "./schema"
 import { AgentV2 } from "./agent"
@@ -20,8 +20,10 @@ import path from "path"
 import { SessionRunner } from "./session/runner/index"
 import { SessionStore } from "./session/store"
 import { makeRead } from "./session/read"
+import { makeFork } from "./session/fork"
 import { resolvePrompt } from "./session/resolve-prompt"
 import { SessionExecution } from "./session/execution"
+import type { SessionRunCoordinator } from "./session/run-coordinator"
 import { makeGlobalNode } from "./effect/app-node"
 import { MessageDecodeError, PromptBlockedError } from "./session/error"
 import { SessionEvent } from "./session/event"
@@ -62,6 +64,7 @@ export { SessionMeeting } from "./session/meeting"
 export { MeetingConsolidation } from "./session/meeting-consolidation"
 export { SessionTodo } from "./session/todo"
 export { SessionCompaction } from "./session/compaction"
+export { SessionWorkingMemoryHost } from "./session/working-memory-host"
 export { SessionHistory } from "./session/history"
 export { SessionDiagnostics } from "./session/diagnostics"
 export { SessionEvent, SessionMessage, SessionSubagentModels }
@@ -252,7 +255,6 @@ const layer = Layer.effect(
     const store = yield* SessionStore.Service
     const placement = yield* SessionStore.PlacementService
     const global = yield* Global.Service
-    const encodeMessage = Schema.encodeSync(SessionMessage.Message)
     const reads = makeRead({ db, events, store, get: (id) => result.get(id) })
 
     const hooks = SessionHooks.make({ store, placement, data: global.data, db, get: (id) => result.get(id) })
@@ -262,8 +264,9 @@ const layer = Layer.effect(
       execution.withRunner(session.id, use)
 
     // Session operations hold the Session as a drain would, so none interleaves with a running turn.
-    const exclusive = <A, E>(session: Pick<SessionSchema.Info, "id">, effect: Effect.Effect<A, E>) =>
-      execution.exclusive(session.id, effect).pipe(
+    const exclusive = <A, E>(session: Pick<SessionSchema.Info, "id">, effect: Effect.Effect<A, E>,
+      options?: SessionRunCoordinator.ExclusiveOptions) =>
+      (options === undefined ? execution.exclusive(session.id, effect) : execution.exclusive(session.id, effect, options)).pipe(
         Effect.flatMap(
           Option.match({
             onNone: () => Effect.fail(new BusyError({ sessionID: session.id })),
@@ -556,55 +559,9 @@ const layer = Layer.effect(
           }),
         ),
       ),
-      fork: Effect.fn("V2Session.fork")(function* (input) {
-        const source = yield* result.get(input.sessionID)
-        const rows = yield* db
-          .select()
-          .from(SessionMessageTable)
-          .where(eq(SessionMessageTable.session_id, source.id))
-          .orderBy(asc(SessionMessageTable.seq))
-          .all()
-          .pipe(Effect.orDie)
-        const target = input.messageID ? rows.findIndex((row) => row.id === input.messageID) : rows.length
-        if (target < 0) return yield* new MessageNotFoundError({ sessionID: source.id, messageID: input.messageID! })
-        const reverted = source.revert ? rows.findIndex((row) => row.id === source.revert?.messageID) : -1
-        const kept = rows.slice(0, reverted < 0 ? target : Math.min(target, reverted))
-        const forked = yield* create({ location: source.location, agent: source.agent, model: source.model }, undefined, source.id)
-        yield* SessionLifecycle.rename(db, events, { sessionID: forked.id, title: forkedTitle(source.title) })
-        // As the legacy import does: copied rows take negative sequences below every event the fork will project.
-        yield* db
-          .transaction(
-            () =>
-              Effect.forEach(
-                kept,
-                (row, index) =>
-                  reads.decode(row).pipe(
-                    Effect.orDie,
-                    Effect.flatMap((message) => {
-                      const { id, type, ...data } = encodeMessage({
-                        ...message,
-                        id: SessionMessage.ID.create(),
-                        ...(message.type === "synthetic" ? { sessionID: forked.id } : {}),
-                      })
-                      return db
-                        .insert(SessionMessageTable)
-                        .values({
-                          id: SessionMessage.ID.make(id),
-                          session_id: forked.id,
-                          type,
-                          seq: index - kept.length,
-                          time_created: row.time_created,
-                          data,
-                        })
-                        .run()
-                    }),
-                  ),
-                { discard: true },
-              ),
-            { behavior: "immediate" },
-          )
-          .pipe(Effect.orDie)
-        return yield* result.get(forked.id)
+      fork: makeFork({
+        db, events, get: (id) => result.get(id), decode: reads.decode,
+        create: (source) => create({ location: source.location, agent: source.agent, model: source.model }, undefined, source.id),
       }),
       move: Effect.fn("V2Session.move")(function* (input) {
         const sessionID = input.sessionID
@@ -721,6 +678,7 @@ const layer = Layer.effect(
           runner(session, (runner) => runner.compact(session.id)).pipe(
             Effect.mapError((error) => new RunFailedError({ sessionID: session.id, message: messageOf(error) })),
           ),
+          { interruptOnCancel: true },
         )
       }),
       wait: Effect.fn("V2Session.wait")(function* (sessionID) {
@@ -793,12 +751,6 @@ const layer = Layer.effect(
 
 function messageOf(error: unknown) {
   return error instanceof Error && error.message ? error.message : String(error)
-}
-
-function forkedTitle(title: string) {
-  const match = title.match(/^(.+) \(fork #(\d+)\)$/)
-  if (!match) return `${title} (fork #1)`
-  return `${match[1]} (fork #${Number(match[2]) + 1})`
 }
 
 export const node = makeGlobalNode({

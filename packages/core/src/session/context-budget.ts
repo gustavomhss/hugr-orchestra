@@ -14,7 +14,11 @@ export function plan(history: readonly SessionMessage.Message[], turns: number,
   const start = history.findLastIndex((message) => message.type === "user")
   const user = history[start]
   // History after a checkpoint may no longer include its owner. Do not treat the checkpoint as a new input.
-  const carried = user?.type === "user" ? undefined : persisted
+  // The caller supplies persisted accounting only for a proven matching active
+  // input, including a typed cut that retains its user row once.
+  const carried = persisted && Number.isSafeInteger(persisted.spent) && persisted.spent >= 0 &&
+    Number.isSafeInteger(persisted.unknownTurns) && persisted.unknownTurns >= 0 &&
+    (user?.type !== "user" || user.text === persisted.text) ? persisted : undefined
   const usage = carried ? { spent: carried.spent, unknown: carried.unknownTurns } : history.slice(start + 1).reduce((sum, message) => {
     if (message.type !== "assistant") return sum
     if (!message.tokens || message.usageKnown === false) return { ...sum, unknown: sum.unknown + 1 }

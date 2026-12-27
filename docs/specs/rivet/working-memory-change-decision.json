@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "base": "052370142e5500de1d74de0f634cb2b21957da5e",
+  "diffSHA256": "5394398607c02b3596dbe93568bed9a96edc4ef980f6c9038f0ac22377006f90",
+  "invariants": [
+    "WM07",
+    "WM12"
+  ],
+  "reason": "Deliberately strengthen permanent native copied-history evidence for the ratified WM07 and WM12 obligations. Add the previously reviewed native fork and legacy-import scenarios and require their two exact test identities on both hosts. Preserve every prior invocation, anchor, normative obligation, registry entry, mutation patch and diagnostic frame; no runtime, permission, limit or configuration change. This exact owner decision is required before hosted qualification and is not owner approval or activation.",
+  "replacementEvidence": [
+    "The privately reviewed test carried forward byte for byte from f89a8ef12a0696a4925d74d5fd8c4fe46464cc16 is Git blob 8f3a69ead5005b6bf3fefa6d95c51dd7ca80ba99. The exact prior selected Linux Continuity group passed 187/187, Core create/import/host group 60/60, and the two new cases passed 217 assertions. They exercise actual native SessionV2 fork and legacy import, preserve negative local history without transferring owner authority, use an independently recomputed physical SQLite coverage and verify persisted state on reopen. Deterministic scripted native proof, not live-model behavior, arbitrary historical semantics or post-reopen consumer wire/recall proof.",
+    "Four prior controlled falsifiers (active marker copy, omission of negative rows via the pinned WM07 mutation, nonnegative import sequence, reuse of reserved ordinal) failed their intended assertions and exact restored source passed both cases. These are not four new permanent registry entries. The replacement adds only the copied-history test file and its two unique named anchors; the prior judge remains frozen and passes independently.",
+    "The exact prior Batch3 candidate 02c409651950f74c0ad92f9fcf508db54d4d5f83, based on 7fcd83b3076343f9848f931833671de8f3986f8c, passed the actual private selected Linux group 202/202 with 37,197 assertions, target 2/2 with 217 assertions, Core 60/60 with 301 assertions and Continuity typecheck. Its prior hosted synthetic merge 1ef55e85 passed 113 successful jobs with one legitimate conditional skip, actual frozen/replacement native Linux and Windows Continuity groups 200/202 and all 48 registered mutation triplet qualifications (12 distinct registered faults), and typecheck 34/34 with 32 cached. This is evidence for that old base only. The public Atlas #2066 squash moved dev; this new candidate binds the same exact three reviewed blobs (test 8f3a69ead5005b6bf3fefa6d95c51dd7ca80ba99, contract 6c67df0fc892ecf9a8cfcf8ecdb457731f171451 and contract test 5ac3d669aea0d9e87f3fa12ae14ff5a0bcf351c1) to the new exact base, with a fresh owner decision and independent full hosted qualification still required.",
+    "Before merge the exact candidate requires independent review, authenticated owner seal, applicable ordinary protected-path approval, full frozen and supplemental native qualification including the twelve existing named mutation triplets per host, applicable official CI and Genesis freshness. This record does not authorize publication of private evidence, runtime activation, signing or release."
+  ]
+}

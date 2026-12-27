@@ -17,14 +17,18 @@ describe("Atlas investigation context", () => {
     expect(investigationState(route(selectObject(selected, undefined))).preparationTarget).toBe("C")
   })
 
-  test("ownership and its return keep selection, filter, presentation and preparation target", () => {
+  test("ownership and its return keep the investigation core, not the map-local state", () => {
     const initial = route("/orchestra/atlas/explore?experience=2&scope=packages%2Fa&object=packages%2Fa%2Froute.ts&target=packages%2Fc&mapFilter=route&mapMode=list&impact=packages%2Fb")
     const ownership = route(investigationHref(initial, "ownership", { own: initial.query.object }))
+    expect(ownership.query.mapFilter).toBeUndefined()
+    expect(ownership.query.mapMode).toBeUndefined()
     const returned = route(investigationHref(ownership, "explore", { object: ownership.query.own }))
     expect(returned.view).toBe("explore")
     expect(returned.query).toMatchObject({
-      scope: "packages/a", object: "packages/a/route.ts", target: "packages/c", mapFilter: "route", mapMode: "list", impact: "packages/b",
+      scope: "packages/a", object: "packages/a/route.ts", target: "packages/c", impact: "packages/b",
     })
+    expect(returned.query.mapFilter).toBeUndefined()
+    expect(returned.query.mapMode).toBeUndefined()
   })
 
   test("a prepared draft survives drilling into another scope without retargeting", () => {

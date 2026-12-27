@@ -578,9 +578,9 @@ export async function queryPlanResultSave(h: CaptureHarness) {
     await sectionToggle.click()
     await expect(sectionToggle).toHaveAttribute("aria-expanded", "true")
   }
-  await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
+  await navigation.getByRole("link", { name: "Visão geral", exact: true }).click()
   if (h.variant.width === 390) await expect(sectionToggle).toHaveAttribute("aria-expanded", "false")
-  await expect(h.page.getByRole("heading", { name: "Biblioteca Genesis", exact: true })).toBeVisible()
+  await expect(h.page.getByRole("heading", { name: "Encontre seu caminho pelo sistema.", exact: true })).toBeVisible()
   await expect(query).toBeHidden()
   await h.page.goBack()
   await expect(h.page).toHaveURL(location)
