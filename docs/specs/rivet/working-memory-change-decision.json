@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "base": "d64f753b080e9f3c6bc4dab9061aabc4b15586c1",
-  "diffSHA256": "b2fbb90bbe834244f683a14cd6c68a0ae6177995fcfe0af09ec6a80554b04787",
+  "base": "3c9584653a6982adf49e76a1a5a45c7232f42c11",
+  "diffSHA256": "7bb00b4e46b848a9e8e0479515e67eac20df4d7e2fc26b43a36149f26a2bb83a",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,11 +16,10 @@
     "WM11",
     "WM12"
   ],
-  "reason": "Record the repository owner's explicit 2026-12-26 ratification of the unchanged WM01-WM12 architectural behavioral invariants and acceptance/deliberate-change bar. Only the current status and appended dated ratification record change in the protected spec. No change to runtime, tests, policies, judge, scope, evidence requirements, default configuration, permission, or activation. Approval of this normative scope is distinct from exact candidate publication authorization and the companion PR owner seal.",
+  "reason": "PROPOSED exact owner review; this record does not represent approval. Add the native project Board journal and read/workroom/planning integration. Protected manifests, package exports and fixtures change only to represent actual private Board/Maestro events and exercise exact native project/session admission. Preserve all ratified Rivet invariants, native stored identity, public event compatibility, existing test requirements and the frozen judge. No default activation, provider calls, release or waiver. Actual owner seal is separately required.",
   "replacementEvidence": [
-    "Exact base d64f753b080e9f3c6bc4dab9061aabc4b15586c1, tree 23b58984d19a6fb03694c62b8bbed39a126b4b9e. Protected spec blob 5133a1e9500ed702e1229c9c3da1c29a5d020fad becomes 0b0d6e77298be0ed41dccaea980c10e73944c73d; reversing only the status replacement and removing the appended record recovers all original bytes, including every normative requirement, oracle, acceptance threshold and historical snapshot. The only other proposed tracked path is this canonical decision record. The frozen judge tree is unchanged: 401a85a21b883eac12c911ba8916614c275b302d. Prior #2082 decision and its scope remain in the base history.",
-    "Prior official restoration qualification: PR #2080, merged d8f611178d5e3cb03cc0e98629d2dfc92c3cfca8; epic 51965478512, 114/114 successful jobs; native guard 51965478604 and aggregate job 160673700780. The mandatory dev rule requires rivet-working-memory-conformance, ruleset 25919324, GitHub Actions integration 15368, with existing controls and no bypass. These historical receipts have their recorded limits.",
-    "PR #2082 merged the regression tests at d64f753b080e9f3c6bc4dab9061aabc4b15586c1 after exact head b9a505f6793d64d106d5f22f96b243bd0f3308fa and synthetic merge 725ff9392b308abc447d8f667f839a733abe2c2f. Official epic 52010495492 reached 114/114 successful jobs in the latest result set after isolated same-head reruns; guard 52010495424: all five jobs passed. Linux job 160811859032 and Windows job 160811858994 each recorded twelve named intact/red/restored controls for the base-owned and supplemental judges, totaling 48 triplets (twelve distinct faults); aggregate job 160819333469 passed. The strengthened decision-retirement tests are deterministic native behavior, not general real-model or provider qualification.",
-    "No new behavior or weakened requirement is proposed; no existing receipt is relabeled or treated as a pass of this proposed record. Independent cold review of the exact diff, positive/negative conformance under both frozen and supplemental judges on both supported hosts, applicable ordinary and Genesis guards, exact owner seal and required checks remain mandatory before merge. No waiver, release or activation."
+    "Exact proposed code-only tree 1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7; 9 protected changed paths selected by the unchanged base-owned judge. Frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d. WM01-WM12 remain unchanged; no controls removed or waived.",
+    "Historical G2k controlled old-base regression 12/737 and actual Workroom historical proof; not a green rebased PR.",
+    "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending."
   ]
 }
