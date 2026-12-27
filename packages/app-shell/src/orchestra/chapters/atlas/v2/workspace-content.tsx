@@ -17,6 +17,7 @@ import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { useAtlas } from "../atlas-context"
 import type { AtlasModel } from "../atlas-model"
 import type { AtlasOutput } from "../atlas-types"
+import { atlasExploreQuery } from "../atlas-route"
 import type { AtlasViewProps } from "../views"
 import { openAtlasSheet } from "../sheets/state"
 import { Btn } from "../kit/controls"
@@ -121,20 +122,39 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
           />
         </nav>
       </Show>
-      <Show when={props.exploring() && props.surface() !== "knowledge" && props.surface() !== "map"}>
+      <Show when={props.exploring()}>
         <nav
           ref={bindPerspectives}
           class="atw-perspectives"
           aria-label={language.t("orchestra.atlas.narrative.surfaceLabel")}
         >
-          <For each={["screens", "flows", "changes", "proposals"] as const}>
+          <For
+            each={[
+              "map",
+              "knowledge",
+              "screens",
+              "flows",
+              "changes",
+              "proposals",
+            ] as const}
+          >
             {(id) => (
               <button
                 type="button"
                 data-atlas-perspective={id}
                 aria-current={props.surface() === id ? "page" : undefined}
                 onClick={() =>
-                  atlas.go(investigationHref(props.route, "explore", { surface: id }))
+                  atlas.go(
+                    investigationHref(
+                      props.route,
+                      "explore",
+                      id === "map"
+                        ? atlasExploreQuery("map")
+                        : id === "knowledge"
+                          ? { surface: "knowledge", corpus: "genesis", view: undefined }
+                          : { surface: id },
+                    ),
+                  )
                 }
               >
                 {language.t(`orchestra.atlas.narrative.surface.${id}`)}
@@ -148,6 +168,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
       </Show>
       <RetainedWorkspace active={props.active !== false && props.route.view === "overview"}>
         <AtlasHomeWorkspace
+          onSelect={props.onSelect}
           active={props.active !== false && props.route.view === "overview"}
           model={props.model}
           route={props.route}
@@ -472,4 +493,3 @@ function RetainedWorkspace(props: ParentProps<{ active: boolean }>) {
   const mounted = createMemo<boolean>((previous) => previous || props.active, false)
   return <Show when={mounted()}>{props.children}</Show>
 }
-

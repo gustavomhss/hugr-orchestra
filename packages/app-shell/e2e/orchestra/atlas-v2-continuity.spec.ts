@@ -178,7 +178,7 @@ test("Atlas distinguishes preview A, next target B and current reading C @produc
     await refresh.click()
     await expect(h.workspace).toHaveAttribute("data-manifest-id", currentRead)
     await expect(refresh).toBeEnabled()
-    await page.locator('[data-atlas-destination="code-map"]').click()
+    await page.locator('[data-atlas-destination="explore"]').click()
     await expect(h.surface("explorer").getByRole("searchbox", { name: "Buscar em atlas", exact: true })).toBeEditable()
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.component)
     h.identities({ object: SYNTHETIC.component, target: SYNTHETIC.anchor, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
@@ -288,7 +288,9 @@ test("Atlas keeps the executed query and edited form through semantic map naviga
     const inspector = h.surface("inspector")
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.consumer)
     await expect(inspector.getByRole("heading", { name: "atlas.ts", exact: true })).toBeFocused()
-    h.identities({ object: SYNTHETIC.consumer, target: SYNTHETIC.scope, execution, queryScope: "." })
+    // The rebuilt workspace keeps view-local query state in Consultas; only the investigation
+    // core (scope, selection, target) travels into the map.
+    h.identities({ object: SYNTHETIC.consumer, target: SYNTHETIC.scope, execution: null, queryScope: null })
     await h.surface("explorer").getByRole("button", { name: "Lista", exact: true }).click()
     await expect(h.surface("explorer")).toHaveAttribute("data-presentation", "list")
     await expect(h.workspace.locator(".atw-origin-return")).toBeVisible()
@@ -337,9 +339,11 @@ test("Atlas expands a scoped search explicitly and restores its origin @producti
   })
 })
 
-test("Atlas palette and legacy links have canonical Map, List and Library destinations @production-channel", async ({ page }, testInfo) => {
+test("Atlas palette and legacy links reach canonical Map and List destinations and the Explore Library perspective @production-channel", async ({ page }, testInfo) => {
   await withAtlas(page, testInfo, async (h) => {
-    await h.go("explore", { surface: "knowledge", corpus: "genesis", mapMode: "list" })
+    // A bare library deep link opens the standalone reader; the palette journeys start from the
+    // Explore workspace so the perspective tab below is reachable.
+    await h.go("explore", { surface: "map", mapMode: "list" })
     for (const destination of [
       { label: "Explorar · mapa", surface: "map", mode: "map" },
       { label: "Explorar · lista", surface: "map", mode: "list" },
@@ -353,11 +357,17 @@ test("Atlas palette and legacy links have canonical Map, List and Library destin
       await palette.getByRole("option", { name: destination.label, exact: true }).click()
       await expect(h.workspace).toHaveAttribute("data-atlas-surface", destination.surface)
       h.identities({ surface: destination.surface, target: SYNTHETIC.scope })
-      if (destination.mode) {
-        await expect(h.surface("explorer")).toHaveAttribute("data-presentation", destination.mode)
-        h.identities({ mapMode: destination.mode, view: null, corpus: null })
-      } else await expect(page.locator('[data-atlas-reading="library"]')).toBeVisible()
+      if (!destination.mode) {
+        await expect(page.locator('[data-atlas-reading="library"]')).toBeVisible()
+        h.identities({ corpus: "genesis", view: null })
+        continue
+      }
+      await expect(h.surface("explorer")).toHaveAttribute("data-presentation", destination.mode)
+      h.identities({ mapMode: destination.mode, view: null, corpus: null })
     }
+    await page.locator('[data-atlas-perspective="knowledge"]').click()
+    await expect(h.workspace).toHaveAttribute("data-atlas-surface", "knowledge")
+    await expect(page.locator('[data-atlas-reading="library"]')).toBeVisible()
     for (const mode of ["list", "map"]) {
       await page.goto(atlasHref("explore", "", {
         experience: "1", surface: "knowledge", corpus: "genesis", view: mode,
