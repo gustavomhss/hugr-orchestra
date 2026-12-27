@@ -1,3 +1,4 @@
+import { AgentV2 } from "@orchestra/core/agent"
 import { randomUUID } from "node:crypto"
 import { expect, test } from "bun:test"
 import { DateTime, Effect, Exit, Schema } from "effect"
@@ -46,7 +47,7 @@ test(
             const model = {
               id: ModelV2.ID.make("fixture-model"),
               providerID: ProviderV2.ID.make("fixture-provider"),
-              variant: "fixture",
+              variant: ModelV2.VariantID.make("fixture"),
             }
             yield* db
               .update(SessionTable)
@@ -101,7 +102,7 @@ test(
                 sessions.create({
                   id: computed,
                   parentID: authority,
-                  agent: "archie",
+                  agent: AgentV2.ID.make("archie"),
                   model,
                   location: parent.location,
                 }),
@@ -189,12 +190,12 @@ test(
             expect(yield* denied(sessions.fork({ sessionID: computed }))).toBe(true)
             expect(
               yield* denied(
-                sessions.create({ parentID: computed, agent: "general", model, location: parent.location }),
+                sessions.create({ parentID: computed, agent: AgentV2.ID.make("general"), model, location: parent.location }),
               ),
             ).toBe(true)
             expect(yield* denied(sessions.switchAgent({ sessionID: computed, agent: "general" }))).toBe(true)
             expect(
-              yield* denied(BoardNativePlanning.stage(services, { ...input, model: { ...model, variant: "changed" } })),
+              yield* denied(BoardNativePlanning.stage(services, { ...input, model: { ...model, variant: ModelV2.VariantID.make("changed") } })),
             ).toBe(true)
             const eventID = prepared.route.intent.eventID
             const frame = yield* BoardNativeAdmission.stageAuthority(services, eventID)

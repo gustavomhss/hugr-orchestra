@@ -81,8 +81,7 @@ export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,cor
  if(!action.taskGraph&&state.taskGraph)return yield* refuse()
  const tasks:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number][]|null=authored.tasks?[]:null
  for(const t of authored.tasks??[]){
-  const {workCard:_,workflow:__,...task}=t
-  const execution="execution" in task?task.execution:undefined
+  const {workCard:_,workflow:__,execution,...task}=t
   const publicTask={id:task.id,key:task.key,title:task.title,goal:task.goal,dependsOn:task.dependsOn,sections:task.sections}
   const executionWorkflow=execution?{documentID:execution.publication.documentID,versionID:execution.publication.activeVersionID,materializationDigest:execution.materialization.digest,writePaths:execution.writePaths}:undefined
   const run=action.taskGraph?state.taskRuns?.[task.id]:undefined

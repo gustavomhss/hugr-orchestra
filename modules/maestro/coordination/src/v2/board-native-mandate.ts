@@ -415,7 +415,7 @@ export const verifyPresentation = Effect.fn("BoardNativeMandate.verifyPresentati
     intent: { subagentType: string; prompt: string; model?: string; taskID?: string }
   },
 ) {
-  const v = yield* load(services, input.planRef, input.validationRef)
+  const v = yield* load(services, input.planRef, input.validationRef).pipe(Effect.mapError(error => error instanceof ToolFailure ? error : refuse(error.message)))
   const m = v.state.mandate
   if (!m || m.revoked) return yield* refuse("Current mandate required before presentation")
   const expected = frozen(v, m.model, m.revision)

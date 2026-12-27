@@ -142,7 +142,7 @@ export function tools(input: {
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Plan revision requires Maestro")
-          return yield* recordPlan(services, input.publication, params, context.sessionID)
+          return yield* recordPlan(services, input.publication, params, context.sessionID).pipe(Effect.mapError(e=>e instanceof Tool.Failure?e:e instanceof RelayWorkflowBinding.Held?held(e.reason,e.detail):held("PLAN_NATIVE_EVIDENCE_ACQUISITION",e.message)))
         }),
     }),
     [names.context]: Tool.make({

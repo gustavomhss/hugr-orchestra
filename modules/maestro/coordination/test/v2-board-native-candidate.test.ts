@@ -1,3 +1,4 @@
+import { fixtureGitCwd } from "./fixture/board-git-cwd"
 import { afterAll, expect, test } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -42,11 +43,11 @@ function fixtureGit(directory: string): Pick<GitCli.Interface, "run"> {
   return {
     run: (args, opts) =>
       Effect.promise(async () => {
-        if (opts.cwd !== directory) throw Error("non-fixture Git cwd")
+        const cwd = await fixtureGitCwd(directory, opts.cwd)
         const proc = Bun.spawn(
           ["git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "core.autocrlf=false", ...args],
           {
-            cwd: directory,
+            cwd,
             env: {
               PATH: process.env.PATH ?? "/usr/bin:/bin",
               HOME: directory,

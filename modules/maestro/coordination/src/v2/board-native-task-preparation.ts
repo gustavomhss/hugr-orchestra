@@ -77,7 +77,7 @@ export const reviewPreparationSource=Effect.fn('BoardNativeTaskPreparation.revie
  if(!r||!r.placement||!r.sessionID||!r.authorizationID||!r.reservationID||!['turn-recorded','candidate-recorded','review-bound'].includes(r.phase)||r.turnRevision!==prior.turnRevision||!same(r.turn,prior.turn)||r.mandateID!==prior.mandateID||r.mandateRevision!==prior.mandateRevision||r.campaignID!==x.campaignID||r.campaignID!==prior.campaignID||r.planRef!==x.planRef||r.definitionHash!==x.definitionHash||r.authorizationID!==prior.authorizationID||r.reservationID!==prior.reservationID||r.sessionID!==prior.sessionID||r.promptID!==prior.promptID||r.admittedSeq!==prior.admittedSeq||r.workflowEventID!==prior.workflowEventID||!same(r.model,prior.model)||!same(r.placement,prior.placement)||!same(r.basis,prior.basis))return yield* refuse('Current exact Task turn generation changed')
  const expected=input.expectedTaskRevision
  if(r.revision!==expected+(r.phase==='turn-recorded'?0:r.phase==='candidate-recorded'?1:2)||(r.phase!=='turn-recorded'&&(!r.candidate||r.candidateRevision!==expected+1))||(r.phase==='review-bound'&&(!r.review||r.reviewRevision!==expected+2))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task review preparation revision or campaign changed')
- return {...x,run:r,directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID}}
+ return {...x,run:{...r,sessionID:r.sessionID},directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID}}
 })
 
 export const reviewReconcileSource=Effect.fn('BoardNativeTaskPreparation.reviewReconcileSource')(function*(s:Reader,coreProjectID:string,issueID:string,input:S.NativeTaskReviewReconcileInput){
@@ -111,7 +111,7 @@ export const acceptanceSource=Effect.fn('BoardNativeTaskPreparation.acceptanceSo
  const history=yield* BoardNative.readProjectJournalEntries(s.db,selected.project.id),rows=BoardNative.cardJournalEntries(history)
  const grades=rows.filter(e=>e.id===input.gradeEventID),g=grades[0]
  if(grades.length!==1||!g||g.event.projectID!==selected.project.id||g.event.issueID!==issueID||g.event.action.kind!=='task-grade-recorded'||g.event.action.taskID!==input.taskID||g.event.action.expectedTaskRevision+1!==input.expectedTaskRevision||g.event.action.proof.evaluation.outcome!=='complete'||g.event.action.proof.evaluation.failing.length||g.event.actor.kind!=='seat'||g.event.actor.seat!=='maestro'||g.event.occurredAt===undefined)return yield* refuse('Exact original terminal signed Task grade required')
- const a=g.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=g.seq)).cards.get(issueID),r=at?.taskRuns?.[input.taskID]
+ const a=g.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=g.seq)).cards.get(g.event.issueID),r=at?.taskRuns?.[input.taskID]
  if(!at||at.column!=='backend'||at.planRef!==a.planRef||at.authoritySessionID!==g.event.actor.sessionID||!at.taskGraph||!at.taskGraph.tasks.some(t=>t.id===input.taskID&&t.definitionHash===r?.definitionHash)||!r||r.phase!=='grade-recorded'||r.revision!==input.expectedTaskRevision||r.gradeResultRevision!==r.revision||r.mandateID!==a.mandateID||r.planRef!==a.planRef||r.sessionID!==a.sessionID||!r.authorizationID||!r.reservationID||!r.placement||!r.review||r.reviewBlocked||r.reviewResult?.verdict!=='APPROVE'||!same(r.gradeResult,{candidateEventID:a.candidateEventID,reviewEventID:a.reviewEventID,reviewReceiptID:a.reviewReceiptID,settlement:a.settlement,proof:a.proof}))return yield* refuse('Exact historical terminal Task grade differs')
  const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,a.planRef).pipe(Effect.mapError(e=>refuse(e.reason)))
  if(plan.revision!=='v4'||!plan.taskWorkflowBindings||!plan.wpAcceptancePin||!BoardNative.isOwnerWPPolicyRef(plan.wpAcceptancePin.policy.policyRef)||plan.sessionID!==at.authoritySessionID||plan.upstreamAttribution.projectID!==coreProjectID||plan.upstreamAttribution.dispatch.boardProjectID!==selected.project.id||plan.upstreamAttribution.dispatch.issueID!==issueID)return yield* refuse('Exact reviewed owner-authorized Task plan required')
@@ -122,11 +122,11 @@ export const acceptanceSource=Effect.fn('BoardNativeTaskPreparation.acceptanceSo
  if(accepted.length){
   const e=accepted[0]!
   if(accepted.length!==1||e.seq<=g.seq||e.event.action.kind!=='task-accepted'||e.event.action.taskID!==input.taskID||e.event.action.expectedTaskRevision!==input.expectedTaskRevision||e.event.action.mandateID!==r.mandateID||e.event.action.proof.gradeEventID!==g.id||e.event.action.proof.reviewReceiptID!==a.reviewReceiptID||e.event.actor.kind!=='seat'||e.event.actor.seat!=='maestro'||e.event.actor.sessionID!==parent.id)return yield* refuse('Conflicting historical Task acceptance')
-  return {coreProjectID,projectID:selected.project.id,issueID,parent,request,directory:r.placement.directory,historical:true as const}
+  return {coreProjectID,projectID:selected.project.id,issueID:g.event.issueID,parent,request,directory:r.placement.directory,historical:true as const}
  }
  const x=yield* reviewedScope(s,coreProjectID,issueID,input)
  if(x.planRef!==request.planRef||x.validationRef!==request.validationRef||x.parent.id!==parent.id||!same(x.parent.model,g.event.actor.model)||!x.run||!same(x.run,r)||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Current exact signed Task grade generation or authority changed')
- return {coreProjectID,projectID:selected.project.id,issueID,parent,request,directory:r.placement.directory,historical:false as const}
+ return {coreProjectID,projectID:selected.project.id,issueID:g.event.issueID,parent,request,directory:r.placement.directory,historical:false as const}
 })
 
 export const wpIntegrationSource=Effect.fn('BoardNativeTaskPreparation.wpIntegrationSource')(function*(s:Reader,coreProjectID:string,issueID:string,input:S.NativeWPIntegrationPrepareInput){
@@ -136,7 +136,7 @@ export const wpIntegrationSource=Effect.fn('BoardNativeTaskPreparation.wpIntegra
  if(!card)return yield* refuse('Exact selected WP unavailable')
  const history=yield* BoardNative.readProjectJournalEntries(s.db,selected.project.id),rows=BoardNative.cardJournalEntries(history),matches=rows.filter(e=>e.id===input.acceptanceEventID),row=matches[0]
  if(matches.length!==1||!row||row.event.projectID!==selected.project.id||row.event.issueID!==issueID||row.event.action.kind!=='task-accepted'||row.event.action.taskID!==input.taskID||row.event.action.expectedTaskRevision+1!==input.expectedTaskRevision||row.event.actor.kind!=='seat'||row.event.actor.seat!=='maestro')return yield* refuse('Exact final official Task acceptance checkpoint required')
- const a=row.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=row.seq)).cards.get(issueID),graph=at?.taskGraph,run=at?.taskRuns?.[input.taskID]
+ const a=row.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=row.seq)).cards.get(row.event.issueID),graph=at?.taskGraph,run=at?.taskRuns?.[input.taskID]
  if(!at||at.column!=='backend'||at.planRef!==a.planRef||!graph||!run||run.phase!=='accepted'||run.revision!==input.expectedTaskRevision||run.acceptanceRevision!==run.revision||run.mandateID!==a.mandateID||!same(run.acceptance,a.proof)||!graph.tasks.length||graph.tasks.some(t=>at.taskRuns?.[t.id]?.phase!=='accepted'))return yield* refuse('All reviewed Tasks must be officially accepted')
  const order=yield* Effect.try({try:()=>BoardNative.linearTaskOrder(graph),catch:()=>refuse('Exact reviewed executable linear Task chain required')})
  if(order.at(-1)?.id!==input.taskID)return yield* refuse('Exact terminal Task of reviewed linear chain required')
@@ -148,7 +148,7 @@ export const wpIntegrationSource=Effect.fn('BoardNativeTaskPreparation.wpIntegra
   const x=yield* reviewedScope(s,coreProjectID,issueID,input)
   if(x.parent.id!==accepted.parent.id||x.planRef!==accepted.request.planRef||x.validationRef!==accepted.request.validationRef||x.run?.phase!=='accepted'||!same(x.run,run))return yield* refuse('Current reviewed WP integration authority changed')
  }else if(current.column==='integration'&&current.wpChain&&!current.wpChainGeneral?.assessment){
-  const chain=yield* BoardNative.currentWPChain(s.db,{boardProjectID:selected.project.id,issueID,chainRef:current.wpChain.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
+  const chain=yield* BoardNative.currentWPChain(s.db,{boardProjectID:selected.project.id,issueID:card.issue.id,chainRef:current.wpChain.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
   if(chain.chain.proof.acceptances.at(-1)?.acceptanceEventID!==row.id||chain.chain.proof.planRef!==accepted.request.planRef||chain.parent.id!==accepted.parent.id)return yield* refuse('Exact retained WP integration chain differs')
  }else return yield* refuse('WP already progressed beyond no-wake integration preparation')
  return {...accepted,taskID:input.taskID,acceptanceEventID:row.id,expectedTaskRevision:input.expectedTaskRevision}
@@ -159,7 +159,7 @@ export const wpAssessmentSource=Effect.fn('BoardNativeTaskPreparation.wpAssessme
  if(selected.kind!=='bound'||selected.project.id!==input.projectID||!selected.cards.some(c=>c.issue.id===issueID))return yield* refuse('Exact selected WP assessment scope required')
  const history=yield* BoardNative.readProjectJournalEntries(s.db,selected.project.id),rows=BoardNative.cardJournalEntries(history),matches=rows.filter(e=>e.id===input.queueEventID),q=matches[0]
  if(matches.length!==1||!q||q.event.projectID!==selected.project.id||q.event.issueID!==issueID||q.event.action.kind!=='wp-chain-queued'||q.event.revision!==input.expectedRevision||q.event.actor.kind!=='seat'||q.event.actor.seat!=='maestro')return yield* refuse('Exact original native General queue checkpoint required')
- const a=q.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=q.seq)).cards.get(issueID),chain=at?.wpChain,g=at?.wpChainGeneral
+ const a=q.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=q.seq)).cards.get(q.event.issueID),chain=at?.wpChain,g=at?.wpChainGeneral
  if(!at||at.column!=='integration'||at.revision!==input.expectedRevision||at.authoritySessionID!==q.event.actor.sessionID||!chain||chain.chainRef!==a.chainRef||!g||!g.queued||g.queued.revision!==q.event.revision||!same(g.queued.action,a)||g.action.sessionID!==a.sessionID||g.action.chainRef!==chain.chainRef||g.assessment)return yield* refuse('Exact historical native General queue differs')
  const bind=rows.find(e=>e.id===a.bindEventID&&e.seq<q.seq)
  if(!bind||bind.event.issueID!==issueID||bind.event.action.kind!=='wp-chain-bind'||!same(bind.event.action,g.action)||bind.event.actor.kind!=='seat'||bind.event.actor.seat!=='maestro'||bind.event.actor.sessionID!==at.authoritySessionID)return yield* refuse('Exact historical General binding required')
@@ -172,18 +172,18 @@ export const wpAssessmentSource=Effect.fn('BoardNativeTaskPreparation.wpAssessme
  if(historical.length){
   const e=historical[0]!
   if(historical.length!==1||e.seq<=q.seq||e.event.action.kind!=='wp-chain-assessment'||e.event.action.queueEventID!==q.id||e.event.action.bindEventID!==a.bindEventID||e.event.action.sessionID!==a.sessionID||e.event.action.chainRef!==chain.chainRef||e.event.actor.kind!=='seat'||e.event.actor.seat!=='general'||e.event.actor.sessionID!==a.sessionID||!same(e.event.actor.model,g.action.model))return yield* refuse('Conflicting historical General assessment')
-  return {coreProjectID,projectID:selected.project.id,issueID,parent,request,chainRef:chain.chainRef,sessionID:a.sessionID,historical:true as const}
+  return {coreProjectID,projectID:selected.project.id,issueID:q.event.issueID,parent,request,chainRef:chain.chainRef,sessionID:a.sessionID,historical:true as const}
  }
- const live=yield* BoardNative.currentWPChain(s.db,{boardProjectID:selected.project.id,issueID,chainRef:chain.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
+ const live=yield* BoardNative.currentWPChain(s.db,{boardProjectID:selected.project.id,issueID:q.event.issueID,chainRef:chain.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
  if(live.state.revision!==input.expectedRevision||!same(live.state.wpChainGeneral,g)||!same(live.chain,chain)||live.parent.id!==parent.id||!live.leaf.placement)return yield* refuse('Current exact General queue or authority changed')
- return {coreProjectID,projectID:selected.project.id,issueID,parent,request,chainRef:chain.chainRef,sessionID:a.sessionID,directory:live.leaf.placement.directory,historical:false as const}
+ return {coreProjectID,projectID:selected.project.id,issueID:q.event.issueID,parent,request,chainRef:chain.chainRef,sessionID:a.sessionID,directory:live.leaf.placement.directory,historical:false as const}
 })
 export const wpCloseSource=Effect.fn('BoardNativeTaskPreparation.wpCloseSource')(function*(s:Reader,coreProjectID:string,issueID:string,input:S.NativeWPCloseInput){
  const selected=yield* s.board.nativeProject(coreProjectID).pipe(Effect.mapError(e=>refuse(e.message)))
  if(selected.kind!=='bound'||selected.project.id!==input.projectID||!selected.cards.some(c=>c.issue.id===issueID))return yield* refuse('Exact selected WP closure scope required')
  const history=yield* BoardNative.readProjectJournalEntries(s.db,selected.project.id),rows=BoardNative.cardJournalEntries(history),matches=rows.filter(e=>e.id===input.assessmentEventID),r=matches[0]
  if(matches.length!==1||!r||r.event.projectID!==selected.project.id||r.event.issueID!==issueID||r.event.action.kind!=='wp-chain-assessment'||r.event.action.receipt.report.verdict!=='ready'||r.event.revision!==input.expectedRevision||r.event.actor.kind!=='seat'||r.event.actor.seat!=='general'||r.event.actor.sessionID!==r.event.action.sessionID||r.event.actor.messageID!==r.event.action.receipt.turn.replyID)return yield* refuse('Exact original ready General assessment required')
- const a=r.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=r.seq)).cards.get(issueID),g=at?.wpChainGeneral,q=g?.queued
+ const a=r.event.action,at=BoardNative.projectedProject(history.filter(e=>e.seq<=r.seq)).cards.get(r.event.issueID),g=at?.wpChainGeneral,q=g?.queued
  if(!at||at.column!=='integration'||at.revision!==input.expectedRevision||at.wpChain?.chainRef!==a.chainRef||!g||!q||!g.assessment||g.assessment.revision!==r.event.revision||!same(g.assessment.action,a)||!same(g.action.model,r.event.actor.model)||g.action.sessionID!==a.sessionID)return yield* refuse('Exact historical General assessment scope differs')
  const queued=rows.find(e=>e.id===a.queueEventID&&e.seq<r.seq)
  if(!queued||queued.event.issueID!==issueID||queued.event.action.kind!=='wp-chain-queued'||!same(queued.event.action,q.action))return yield* refuse('Exact original General assessment queue required')
@@ -195,7 +195,7 @@ export const wpCloseSource=Effect.fn('BoardNativeTaskPreparation.wpCloseSource')
   if(closed.length!==1||e.seq<=r.seq||e.event.action.kind!=='wp-chain-close'||e.event.action.chainRef!==a.chainRef||e.event.action.proof.assessmentEventID!==r.id||e.event.action.proof.assessmentReplyID!==a.receipt.turn.replyID||e.event.actor.kind!=='seat'||e.event.actor.seat!=='maestro'||e.event.actor.sessionID!==x.parent.id)return yield* refuse('Conflicting historical WP closure')
   return {...x,historical:true as const}
  }
- const live=yield* BoardNative.currentWPChain(s.db,{boardProjectID:selected.project.id,issueID,chainRef:a.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
+ const live=yield* BoardNative.currentWPChain(s.db,{boardProjectID:selected.project.id,issueID:r.event.issueID,chainRef:a.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
  if(!same(live.state.wpChainGeneral,g)||!same(live.chain,at.wpChain)||live.parent.id!==x.parent.id||!live.leaf.placement)return yield* refuse('Current exact General assessment or WP authority changed')
  // Current unrelated message may increment WP revision, but actual closeWPChain/wpClosureOrigins independently refuses subsequent General steering/decisions. Do not require current WP revision equals original assessment revision; it is the pinned source revision, current commit CAS remains exact.
  return {...x,directory:live.leaf.placement.directory,historical:false as const}
@@ -209,7 +209,7 @@ export type Ports=BoardNativeTaskMandate.Services&{
   withChild:<A,E>(directory:string,use:(relay:Pick<Relay.Interface,'create'|'holder'|'currentStep'|'settledReceipt'>)=>Effect.Effect<A,E>)=>Effect.Effect<A,E|unknown>
 }
 const preparationLocks=KeyedMutex.makeUnsafe<string>()
-const held=(e:ToolFailure)=>new RelayWorkflowBinding.Held({reason:'BOARD_TASK_PREPARATION_HELD',detail:e.message})
+const held=(e:{readonly message:string})=>new RelayWorkflowBinding.Held({reason:'BOARD_TASK_PREPARATION_HELD',detail:e.message})
 export const prepare=(s:Ports,coreProjectID:string,issueID:string,input:S.NativeTaskPrepareInput,model:Model.Ref)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
   const x=yield* source(s,coreProjectID,issueID,input)
   if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory)return yield* refuse('Current parent preparation Location changed')
@@ -332,7 +332,7 @@ export const prepareWPIntegration=(s:Ports,coreProjectID:string,issueID:string,i
  const wp={planRef:x.request.planRef,validationRef:x.request.validationRef}
  const chain=yield* BoardNativeTaskMandate.composeWPChain(s,wp)
  if(chain.proof.acceptances.at(-1)?.acceptanceEventID!==x.acceptanceEventID||chain.proof.acceptances.at(-1)?.taskID!==x.taskID)return yield* refuse('Exact terminal WP chain receipt differs')
- const live=yield* BoardNative.currentWPChain(s.db,{boardProjectID:x.projectID,issueID,chainRef:chain.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
+ const live=yield* BoardNative.currentWPChain(s.db,{boardProjectID:x.projectID,issueID:x.issueID,chainRef:chain.chainRef}).pipe(Effect.mapError(e=>refuse(e.message)))
  const pin=yield* BoardNative.wpIntegrationChildPin(s.db,chain.chainRef,live.parent).pipe(Effect.mapError(e=>refuse(e.message)))
  const original=live.state.wpChainGeneral?.action.model??pin?.model
  if(live.state.wpChainGeneral&&(!pin||!same(pin.model,original)||pin.row.id!==live.state.wpChainGeneral.action.sessionID))return yield* refuse('Exact original General integration child missing')

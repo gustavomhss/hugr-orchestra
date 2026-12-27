@@ -45,7 +45,8 @@ export const normalize=Effect.fn('BoardNativeTaskPlan.normalize')(function*(meth
 })
 export type Definition=NonNullable<Effect.Success<ReturnType<typeof normalize>>>[number]
 export type ExecutionDefinition=Definition&{readonly execution:RelayArm.WorkflowDefinition}
-export const attachExecutions=Effect.fn('BoardNativeTaskPlan.attachExecutions')(function*(method:BoardNative.PlanningMethod,coreProjectID:string,tasks:readonly Definition[]|null,bindings:readonly {taskID:string;definition:RelayArm.WorkflowDefinition}[]|undefined){
+export type ReviewedDefinition=Definition&{readonly execution?:RelayArm.WorkflowDefinition}
+export const attachExecutions=Effect.fn('BoardNativeTaskPlan.attachExecutions')(function*(method:BoardNative.PlanningMethod,coreProjectID:string,tasks:readonly Definition[]|null,bindings:readonly {taskID:string;definition:RelayArm.WorkflowDefinition}[]|undefined):Effect.fn.Return<readonly ReviewedDefinition[]|null,ToolFailure>{
  if(method!=='tasks-v3'){if(bindings!==undefined)return yield* refuse('Legacy Task method cannot carry execution bindings');return tasks}
  if(!tasks?.length||!bindings||bindings.length!==tasks.length||new Set(bindings.map(b=>b.taskID)).size!==bindings.length)return yield* refuse('Exact Task execution binding set required')
  const byID=new Map(bindings.map(b=>[b.taskID,b.definition]));const result:ExecutionDefinition[]=[]

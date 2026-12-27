@@ -151,7 +151,7 @@ test("a move listener awaiting the old holder's resume cannot deadlock the trans
     yield* f.prompt(f.old.id)
     const observed = Deferred.makeUnsafe<void>()
     const unsubscribe = yield* f.events.listen((event) => event.type !== MaestroEvent.Task.WorkflowRebound.type ? Effect.void : Effect.gen(function* () {
-      expect((yield* f.recorded()).holder).toBe(f.next.id)
+      expect((yield* f.recorded().pipe(Effect.orDie)).holder).toBe(f.next.id)
       // Like any waiter arriving during exclusive ownership, this resume may join without draining.
       yield* f.execution.resume(f.old.id).pipe(Effect.exit)
       yield* Deferred.succeed(observed, undefined)
