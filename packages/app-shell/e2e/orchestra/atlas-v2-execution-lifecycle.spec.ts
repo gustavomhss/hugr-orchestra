@@ -80,11 +80,10 @@ test("Atlas 2 preserves the reopened chapter when its previous instance receives
       data: { readManifest: { manifestId: SYNTHETIC.manifest } },
     })
     await expect(settings).toHaveCount(0)
-    // The default chapter entry is the standalone Genesis Library, even when the project projection has loaded.
-    await expect(page).toHaveURL(/\/orchestra\/atlas\/explore\?experience=2&surface=knowledge&corpus=genesis$/)
-    const library = page.locator('[data-component="orchestra-atlas"] [data-atlas-reading="library"]')
-    await expect(library).toBeVisible()
-    await expect(library).toHaveAttribute("aria-busy", "false")
+    await expect(page).toHaveURL(/\/orchestra\/atlas\/overview\?experience=2$/)
+    await expect(h.workspace).toHaveAttribute("data-manifest-id", SYNTHETIC.manifest)
+    await expect(h.surface("home-workspace").getByRole("heading", { level: 1, name: "Visão geral", exact: true })).toBeVisible()
+    await expect(preparation).toHaveCount(0)
     await expect(profile.locator("small")).toHaveAttribute("title", SYNTHETIC.directory)
     const navigation = page.getByRole("navigation", { name: "Navegação do Atlas", exact: true })
     await navigation.locator("summary", { hasText: "Ferramentas" }).click()
