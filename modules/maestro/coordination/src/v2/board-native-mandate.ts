@@ -1,3 +1,4 @@
+import {BoardNativeTaskPlan} from "./board-native-task-plan"
 import { BoardNativeValidation } from "./board-native-validation"
 export * as BoardNativeMandate from "./board-native-mandate"
 import { isDeepStrictEqual } from "node:util"
@@ -46,6 +47,10 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
   )
   if (revision.revision !== "v4") return yield* refuse("Board-authored plan revision required")
   const scope = revision.upstreamAttribution.dispatch
+  if(BoardNative.isPlanningSession(revision.upstreamAttribution.authorSessionID)){
+    const method=yield* BoardNativeTaskPlan.methodAt(services,scope.eventID,BoardSchema.ProjectID.make(scope.boardProjectID),BoardSchema.IssueID.make(scope.issueID),revision.upstreamAttribution.authorSessionID)
+    if(method==="tasks-v2")return yield* refuse("Native Task acceptance execution is not qualified yet")
+  }
   const project = yield* services.db
     .select()
     .from(BoardProjectTable)

@@ -11,6 +11,7 @@ import {GovernanceRecordsV2} from './governance/records'
 import {SessionV2} from '@orchestra/core/session'
 import {BoardNativeReviewBlocked} from './board-native-review-blocked'
 import {BoardNativeValidation} from './board-native-validation'
+import {MaestroPlanningTools} from './tools/planning'
 import {MaestroReviewRecords} from './tools/review-records'
 import {WorkflowRecordsV2} from './workflow/records'
 import {validateWorkContract,workContractSections} from '../work-contract'
@@ -63,5 +64,11 @@ export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,cor
     review={status:'blocked',eventID:last.id,receiptID:null,findings:[],blockers:proof.blockers.map(b=>({kind:b.kind,reason:b.reason,ref:b.ref??null}))}
   }
  }
- return {...base,kind:'verified' as const,planRef:plan.id,planEventID:ready.id,revisionHash:plan.revisionHash,goal:plan.goal,acceptance:plan.acceptance,scope:plan.scope,constraints:plan.constraints,assumptions:plan.assumptions,risks:plan.risks,reviewRequirement:plan.reviewRequirement,sections:workContractSections.map(title=>({title,body:contract.sections[title]})),readiness:{validationID:validation.id,workCardHash:validation.workCardHash,version:validation.validatorVersion,checks:validation.checks},review} satisfies S.NativePlanRead
+ const authored=yield* MaestroPlanningTools.readBoardDefinition(s,plan).pipe(Effect.mapError(()=>refuse()))
+ if(authored.workCard!==validation.workCard)return yield* refuse()
+ const expected=authored.tasks?BoardNative.taskGraphFromWorkCard(project.project.id,card.issue.id,validation.id,validation.workCard):undefined
+ if(action.taskGraph&&(!expected||!same(action.taskGraph,expected)||!same(state.taskGraph,action.taskGraph)))return yield* refuse()
+ if(!action.taskGraph&&state.taskGraph)return yield* refuse()
+ const tasks=authored.tasks?.map(({workCard:_,...task})=>({...task,definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.length?'waiting-for-closure' as const:'dependencies-satisfied' as const}))??null
+ return {...base,kind:'verified' as const,planRef:plan.id,planEventID:ready.id,revisionHash:plan.revisionHash,goal:plan.goal,acceptance:plan.acceptance,scope:plan.scope,constraints:plan.constraints,assumptions:plan.assumptions,risks:plan.risks,reviewRequirement:plan.reviewRequirement,sections:workContractSections.map(title=>({title,body:contract.sections[title]})),tasks,readiness:{validationID:validation.id,workCardHash:validation.workCardHash,version:validation.validatorVersion,checks:validation.checks},review} satisfies S.NativePlanRead
 },Effect.catchDefect(()=>Effect.fail(refuse())))

@@ -22,6 +22,7 @@ import {SessionRunnerModel} from '@orchestra/core/session/runner/model'
 import {SessionInputTable,SessionTable} from '@orchestra/core/session/sql'
 import {Prompt} from '@orchestra/schema/prompt'
 import {BoardNativeAdmission} from './board-native-admission'
+import {BoardNativeInsights} from './board-native-insights'
 import {BoardNativePlanRead} from './board-native-plan-read'
 import {BoardNativePlanning} from './board-native-planning'
 import {MaestroSeats} from './seats-service'
@@ -107,7 +108,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
   if(!parent||parent.parentID||parent.agent!=='maestro'||parent.time.archived!==undefined||parent.projectID!==coreProjectID||(x.current&&x.current.authoritySessionID!==parent.id)||(x.claim&&x.claim.authoritySessionID!==parent.id))return yield* refuse('Choose the exact active Maestro authority of this project.')
   const chosen=yield* model(parent,x.current?.reservedSeats.archie?.model)
   const y=yield* scope(coreProjectID,issueID);if(y.reason||y.read.project.id!==x.read.project.id||y.capture?.id!==x.capture.id||(y.current&&y.current.authoritySessionID!==parent.id)||y.claim?.campaignID!==x.claim?.campaignID)return yield* refuse('Planning scope changed.')
-  const prepared=yield* BoardNativePlanning.stage(s,{boardProjectID:x.read.project.id,issueID:x.card.issue.id,captureActivityID:x.capture.id,authoritySessionID:parent.id,model:chosen,experimentalStage:true,expectedCampaignID:x.claim?.campaignID??null}).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Planning scope changed before input admission.'))))
+  const prepared=yield* BoardNativePlanning.stage(s,{boardProjectID:x.read.project.id,issueID:x.card.issue.id,captureActivityID:x.capture.id,authoritySessionID:parent.id,model:chosen,experimentalStage:true,expectedCampaignID:x.claim?.campaignID??null,...(!y.current?.reservedSeats.archie&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN==="1"?{planningMethod:"tasks-v2" as const}:{})}).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Planning scope changed before input admission.'))))
   const inputID=NativeSession.promptID(prepared.route.intent)
   const admitted=yield* s.db.select().from(SessionInputTable).where(eq(SessionInputTable.id,inputID)).get().pipe(Effect.orDie)
   if(!admitted||admitted.session_id!==prepared.child.id||admitted.wake_requested)return yield* refuse('Exact staged input receipt missing or unexpectedly scheduled.')
@@ -125,7 +126,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
   if(assessment.inputID!==frame.messageID||(assessment.status!=='queued'&&assessment.status!=='promoted'))return yield* refuse('Exact authority preparation receipt missing.')
   return {coreProjectID,projectID:x.read.project.id,issueID:x.card.issue.id,authoritySessionID:parent.id,sessionID:prepared.child.id,dispatchEventID:prepared.route.intent.eventID,inputID,status:admitted.promoted_seq===null?'queued' as const:'promoted' as const,authorityInputID:assessment.inputID,authorityStatus:assessment.status,admissionOutcome:assessment.outcome}
  })
- return {options,stage,readPlan:(coreProjectID,issueID,through)=>BoardNativePlanRead.read(s,coreProjectID,issueID,through)}
+ return {options,stage,readInsights:(coreProjectID,query)=>BoardNativeInsights.read(s,coreProjectID,query),readPlan:(coreProjectID,issueID,through)=>BoardNativePlanRead.read(s,coreProjectID,issueID,through)}
 }
 const layer=Layer.effect(BoardPlanningHost.Service,Effect.gen(function*(){
  const {db}=yield* Database.Service;const events=yield* EventV2.Service;const store=yield* SessionStore.Service;const sessions=yield* SessionV2.Service;const models=yield* SessionSubagentModels.Service;const board=yield* Board.Service;const locations=yield* LocationServiceMap.Service

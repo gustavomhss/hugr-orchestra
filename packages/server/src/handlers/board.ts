@@ -15,6 +15,7 @@ export const BoardHandler = HttpApiBuilder.group(Api, "server.board", (handlers)
       .handle('board.nativeScope',ctx=>process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE!=='1'?Effect.fail(new BoardRefusedError({message:'Native campaign and sprint scope is disabled.'})):board.nativeScope(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
       .handle('board.nativeCapture',ctx=>board.nativeCapture(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
 
+      .handle('board.nativeInsights',ctx=>Option.isNone(planning)?Effect.succeed({coreProjectID:ctx.params.coreProjectID,kind:'unsupported' as const}):planning.value.readInsights(ctx.params.coreProjectID,ctx.query).pipe(mapErrors))
       .handle('board.nativePlan',ctx=>Option.isNone(planning)?Effect.succeed({coreProjectID:ctx.params.coreProjectID,issueID:ctx.params.issueID,through:ctx.query.through,projectID:null,kind:'unsupported' as const}):planning.value.readPlan(ctx.params.coreProjectID,ctx.params.issueID,ctx.query.through).pipe(mapErrors))
       .handle('board.nativePlanning',ctx=>!BoardPlanningHost.enabled()||Option.isNone(planning)?Effect.succeed(BoardPlanningHost.disabled(ctx.params.coreProjectID,ctx.params.issueID)):planning.value.options(ctx.params.coreProjectID,ctx.params.issueID).pipe(mapErrors))
       .handle('board.nativeStage',ctx=>!BoardPlanningHost.enabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native planning staging is disabled.'})):planning.value.stage(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))

@@ -156,7 +156,7 @@ describe("board routes", () => {
           expect(selected.body.cards.find((x:import('@orchestra/schema/board').NativeCardRead)=>x.issue.id===entry.id)).toMatchObject({kind:'entry',native:null})
           expect(selected.body.cards.find((x:import('@orchestra/schema/board').NativeCardRead)=>x.issue.id===legacy.id)).toMatchObject({kind:'legacy',native:null})
           expect(selected.body.cards.some((x:import('@orchestra/schema/board').NativeCardRead)=>x.issue.id===foreign.id)).toBe(false)
-          const first=yield* request(journal);expect(first.status).toBe(200);expect(first.body.entries).toHaveLength(64);expect(first.body.entries[0]).toMatchObject({seq:0,kind:'adopt',to:'archie-plan'});expect(first.body.entries[1]).toMatchObject({kind:'message',text:'Explicit Board message 0',toSeat:'archie'});expect(JSON.stringify(first.body)).not.toContain(authority);
+          const first=yield* request(journal);expect(first.status).toBe(200);expect(first.body.entries).toHaveLength(64);expect(first.body.entries[0]).toMatchObject({seq:0,kind:'adopt',to:'archie-plan'});expect(first.body.entries[1]).toMatchObject({kind:'message',text:'Explicit Board message 0',toSeat:'archie'});expect(first.body.entries.every((e:{occurredAt:number|null})=>Number.isSafeInteger(e.occurredAt)&&e.occurredAt!>0)).toBe(true);expect(JSON.stringify(first.body)).not.toContain(authority);
           const pinned=first.body.through;const after=first.body.next;expect(after).toBeGreaterThan(62)
           yield* board.nativeCommand({project:'NAT',number:card.number,commandID:'read-message-late',expectedRevision:66,action:{kind:'message',toSeat:'archie',text:'Later message'}},writer)
           const next=yield* request(journal+'?after='+after+'&through='+pinned);expect(next.status).toBe(200);expect(next.body.entries).toHaveLength(3);expect(next.body.entries.at(-1).text).toBe('Explicit Board message 65');expect(next.body.next).toBeNull();expect((yield* request(journal+'?through=999')).status).toBe(409)
@@ -200,7 +200,7 @@ describe("board routes", () => {
           expect(scopeTail.durable?.seq).toBe(oldTail+3)
           const full=yield* BoardNative.readProjectJournalEntries(db,projectID)
           expect(full.map(r=>r.seq)).toEqual(Array.from({length:oldTail+4},(_,i)=>i))
-          expect(full.slice(-3).map(r=>r.kind)).toEqual(['scope','card','scope'])
+          expect(full.slice(-3).map(r=>r.kind)).toEqual(['scope','card','scope']);expect(full.at(-3)?.event.occurredAt).toBeUndefined();expect(full.at(-2)?.event.occurredAt).toBeGreaterThan(0)
           const sparse=yield* request(journal+'?after='+oldTail+'&through='+(oldTail+3))
           expect(sparse.body.through).toBe(oldTail+3);expect(sparse.body.entries.map((e:{seq:number})=>e.seq)).toEqual([oldTail+2]);expect(sparse.body.entries[0].text).toBe('After project scope')
           expect((yield* request(routeA)).body.through).toBe(oldTail+3)

@@ -9,10 +9,11 @@ import { BoardProjectTable, BoardIssueTable } from "@orchestra/core/board/sql"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
 import { NativeSession } from "@orchestra/core/board/native-session"
 import { BoardNative } from "@orchestra/core/board/native"
+import { BoardNativeTaskPlan } from "./board-native-task-plan"
 import { BoardNativeValidation } from "./board-native-validation"
 import { EventV2 } from "@orchestra/core/event"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
-import type { Writer, NativeAction } from "@orchestra/schema/board"
+import type { Writer, NativeAction, NativeTaskGraph } from "@orchestra/schema/board"
 import type { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import type { MaestroChainTools } from "./tools/chain"
 import { GovernanceRecordsV2 } from "./governance/records"
@@ -53,10 +54,14 @@ export const verify = Effect.fn("BoardNativeEvidence.verify")(function* (
     if (r.revision!=="v4" || r.sessionID!==s.authoritySessionID || r.upstreamAttribution.authorSessionID!==writer.sessionID || r.upstreamAttribution.authorMessageID!==writer.messageID || r.upstreamAttribution.dispatch.boardProjectID!==project.id || r.upstreamAttribution.dispatch.issueID!==issue.id)
       return yield* deny("Upstream plan receipt mismatch")
     yield* WorkflowAdmissionV2.upstream(services,r)
-    if(BoardNative.isPlanningSession(r.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,r.id,"evt_maestro_validation_"+MaestroReviewRecords.hash([r.sessionID,"board-wp-"+r.revisionHash]),true)
+    let taskGraph:NativeTaskGraph|undefined
+    if(BoardNative.isPlanningSession(r.upstreamAttribution.authorSessionID)){
+      const validation=yield* BoardNativeValidation.verify(services,r.id,"evt_maestro_validation_"+MaestroReviewRecords.hash([r.sessionID,"board-wp-"+r.revisionHash]),true)
+      taskGraph=yield* BoardNativeTaskPlan.commitment(services,{dispatchEventID:r.upstreamAttribution.dispatch.eventID,projectID:project.id,issueID:issue.id,authorSessionID:writer.sessionID,validation})
+    }
     const route=yield* NativeSession.committedDelivery(services.db,services.board,services.store,r.upstreamAttribution.dispatch.eventID)
     if(route.intent.binding.id!==writer.sessionID || route.intent.binding.parentID!==s.authoritySessionID || !isDeepStrictEqual(route.intent.binding.model,writer.model))return yield* deny("Current Archie dispatch differs")
-    return {kind:"result",outcome:"plan-ready",sessionID:r.upstreamAttribution.authorSessionID,receiptRef:r.id,candidateRef:r.id,requiresMandate:true} satisfies Result
+    return {kind:"result",outcome:"plan-ready",sessionID:r.upstreamAttribution.authorSessionID,receiptRef:r.id,candidateRef:r.id,requiresMandate:true,...(taskGraph?{taskGraph}:{})} satisfies Result
   }
   if (a.outcome==="backend-ready" && s.column==="backend") {
     const bound=yield* WorkflowRecordsV2.read(services.db,writer.sessionID).pipe(Effect.mapError(e=>deny(e.reason)))

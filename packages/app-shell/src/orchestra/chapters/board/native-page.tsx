@@ -11,6 +11,7 @@ import { Ring } from "./parts"
 import { credential, refusal } from "./model"
 import BoardDocument from "./document"
 import NativeScopeForm from "./native-scope-form"
+import NativeInsights from "./native-insights"
 import "./discussion.css"
 import "./board.css"
 import "./issue-detail.css"
@@ -758,16 +759,10 @@ export default function NativePage(props: ChapterPageProps) {
                         </section>
                       </Match>
                       <Match when={state.view === "insights"}>
-                        <section class="board-rail native-section">
-                          <h2>{t("orchestra.board.native.view.insights")}</h2>
-                          <b>
-                            {t("orchestra.board.native.closedCount", {
-                              closed: String(cards().filter(isClosed).length),
-                              total: String(cards().filter((card) => card.kind !== "legacy").length),
-                            })}
-                          </b>
-                          <p>{t("orchestra.board.native.noMetrics")}</p>
-                        </section>
+                          <NativeInsights project={board()} visible={!state.selected} server={ServerConnection.key(props.server)}
+                            scope={state.campaign?"campaign":state.sprint?"sprint":state.epic===null?"unassigned":state.epic!==undefined?"epic":"project"}
+                            scopeID={state.campaign??state.sprint??(state.epic===null||state.epic===undefined?undefined:board().epics.find(e=>e.number===state.epic)?.id)}
+                            onOpen={open}/>
                       </Match>
                     </Switch>
                     <Show when={(state.view === "overview" || state.view === "execution") && legacy().length}>
@@ -847,7 +842,7 @@ export default function NativePage(props: ChapterPageProps) {
                                     </Switch>
                                   </Show>
                                   <h3>{t("orchestra.board.native.tasks")}</h3>
-                                  <p class="board-quiet">{t("orchestra.board.native.tasksUnavailable")}</p>
+                                  <Show when={verifiedPlan()?.tasks} fallback={<p class="board-quiet">{t('orchestra.board.native.tasksUnavailable')}</p>}>{tasks=><div class="native-task-list"><p class="board-quiet">{t('orchestra.board.native.taskDefinitionHint')}</p><For each={tasks()}>{task=><details class="native-plan-part" data-native-task-id={task.id}><summary><span>{task.title}</span> · <span class="board-quiet">{t('orchestra.board.native.taskDefinition.'+task.definitionStatus)}</span></summary><Show when={task.executionReadiness}>{readiness=><p class="board-quiet">{t('orchestra.board.native.taskReadiness.'+readiness())}</p>}</Show><BoardDocument text={task.goal} links={false}/><Show when={task.dependsOn.length}><h4>{t('orchestra.board.native.dependencies')}</h4><ul><For each={task.dependsOn}>{id=><li>{tasks().find(other=>other.id===id)?.title??id}</li>}</For></ul></Show><For each={task.sections}>{section=><details class="native-plan-part"><summary>{t('orchestra.board.native.axiom.'+section.title)}</summary><BoardDocument text={section.body} links={false}/></details>}</For><small class="board-id">{task.id}</small></details>}</For></div>}</Show>
                                   <h3>{t("orchestra.board.native.refs")}</h3>
                                   <dl class="native-refs">
                                     <For

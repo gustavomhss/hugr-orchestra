@@ -1,7 +1,7 @@
 export * as BoardNativeAdmission from "./board-native-admission"
 import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
-import { eq } from "drizzle-orm"
+import { and, asc, eq, gt, sql } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
 import { ToolFailure } from "@orchestra/llm"
 import { Board as BoardSchema } from "@orchestra/schema/board"
@@ -16,7 +16,7 @@ import { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import { SessionV2, SessionStore, SessionInput } from "@orchestra/core/session"
 import { SessionMessage } from "@orchestra/core/session/message"
-import {SessionInputTable} from "@orchestra/core/session/sql"
+import {SessionInputTable, SessionMessageTable} from "@orchestra/core/session/sql"
 import { Prompt } from "@orchestra/core/session/prompt"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { decideAdmission, IntentAssessment } from "../admit-request"
@@ -87,7 +87,7 @@ const frame = Effect.fn("BoardNativeAdmission.frame")(function* (s: Reader, even
     meta === null ||
     !("commandID" in meta) ||
     typeof meta.commandID !== "string" ||
-    reserved.prompt !== BoardNative.planningPrompt(cap.after.title, cap.after.body)
+    !BoardNative.planningMethod(cap.after.title,cap.after.body,reserved.prompt)
   )
     return yield* refuse("Captured intention no longer exact")
   const parent = yield* s.store.get(SessionV2.ID.make(state.authoritySessionID))
@@ -334,4 +334,26 @@ export const originForDispatch=Effect.fn("BoardNativeAdmission.originForDispatch
 export const verifyForDispatch=Effect.fn("BoardNativeAdmission.verifyForDispatch")(function*(s:Reader,eventID:string,requestedID?:string){
   const original=yield* originForDispatch(s,eventID)
   return yield* verify(s,original,requestedID)
+})
+
+/** Historical allocation, independent from current admission or mandate. */
+export const metricFrame = Effect.fn("BoardNativeAdmission.metricFrame")(function* (s: Reader, eventID: string) {
+  const f = yield* frame(s, eventID)
+  const request = yield* row(s.db, BoardNative.frameRequestID(f.messageID))
+  const input = yield* SessionInput.find(s.db, f.messageID)
+  if (!request) {
+    if (input) return yield* refuse("Board frame input without request")
+    return null
+  }
+  yield* checkRequest(s, f)
+  if (!input) return null
+  if (!SessionInput.equivalent(input, {sessionID: f.parent.id, prompt: Prompt.make({text: f.body}), delivery: "queue"}))
+    return yield* refuse("Exact metric frame input differs")
+  if (input.promotedSeq === undefined) return null
+  const M = SessionMessageTable
+  const u = yield* s.db.select({sessionID: M.session_id, type: M.type, seq: M.seq, text: sql<string | null>`json_extract(${M.data},'$.text')`}).from(M).where(eq(M.id, f.messageID)).get().pipe(Effect.orDie)
+  if (!u || u.type !== "user" || u.sessionID !== f.parent.id || u.seq !== input.promotedSeq || u.text !== f.body)
+    return yield* refuse("Exact promoted metric frame differs")
+  const next = yield* s.db.select({seq: M.seq}).from(M).where(and(eq(M.session_id, f.parent.id), eq(M.type, "user"), gt(M.seq, u.seq))).orderBy(asc(M.seq)).limit(1).get().pipe(Effect.orDie)
+  return {sessionID: f.parent.id, issueID: f.event.issueID, fromSeq: u.seq, toSeq: next?.seq ?? null}
 })

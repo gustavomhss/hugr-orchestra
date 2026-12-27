@@ -143,7 +143,7 @@ const exact = Effect.fn("BoardPlanningSession.exact")(function* (db: Db, id: str
     cap.undone_by !== null ||
     typeof cap.after?.title !== "string" ||
     typeof cap.after.body !== "string" ||
-    candidate.prompt !== BoardNative.planningPrompt(cap.after.title, cap.after.body)
+    !BoardNative.planningMethod(cap.after.title,cap.after.body,candidate.prompt)
   )
     return yield* held()
   const questions = yield* db
