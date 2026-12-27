@@ -39,7 +39,7 @@ test("Atlas board finds a feature and its nested files in the native Orchestra c
   await hit.click()
   await expect(board.getByRole('button',{name:`${feature.length} arquivos`,exact:true})).toBeVisible()
   const folderFiles = feature.filter(n => n.parentId === SYNTHETIC.scope + '/v2')
-  const folders = board.locator('[data-side="area"]')
+  const folders = board.getByRole('button').and(board.locator('[data-side="area"]'))
   await expect(folders).toHaveCount(new Set(feature.map(n => n.parentId)).size)
   const folder = folders.filter({has:page.getByText('v2',{exact:true})})
   await expect(folder).toContainText(`${folderFiles.length} arquivos`)
