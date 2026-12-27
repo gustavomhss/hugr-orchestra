@@ -54,3 +54,17 @@ test("Rivet requires both ownership and mixed-delta cases by exact file, suite a
     requireCase("test/v2-maintenance.test.ts", "Native Rivet maintenance",
       `native mixed ${order} exact delta preserves the prior checkpoint without partial coverage`)
 })
+
+test("Rivet requires exact native response correction and host refusal cases on both hosts", () => {
+  const continuity = groups.filter((group) => group.cwd === "modules/continuity" && !group.linuxOnly)
+  expect(continuity).toHaveLength(1)
+  const requireCase = (name: string) => expect(continuity[0].passes.filter((entry) => entry.name === name))
+    .toEqual([{ file: "test/v2-maintenance-boundaries.test.ts", suite: "Native Rivet maintenance", name }])
+  for (const reason of ["invalid-shape", "invalid-source", "protected-item", "invalid-dependency", "invalid-now", "raw-payload", "limit-exceeded"]) {
+    requireCase(`native producer corrects ${reason} once on the identical carrier`)
+    requireCase(`native producer stops after two ${reason} responses and retains the prior checkpoint`)
+  }
+  requireCase("native oversized producer stream refuses once without entering response correction")
+  requireCase("corrupt wider native closure duplicate hits its fixed local cap and does not fall back to a valid minimum")
+  requireCase("actual recall revocation during correction custody prevents second provider and preserves previous checkpoint")
+})
