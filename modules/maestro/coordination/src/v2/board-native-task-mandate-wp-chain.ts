@@ -20,7 +20,7 @@ import {RelayWorkflowEvaluator} from "@orchestra/core/relay-workflow-evaluator"
 
 import {BoardPlanningSession} from "@orchestra/core/board/planning-session"
 
-import {Prompt} from "@orchestra/core/session/prompt"
+import {Prompt} from "@orchestra/schema/prompt"
 
 import {BoardTaskWorkflowMandate} from "@orchestra/core/board/task-workflow-mandate"
 

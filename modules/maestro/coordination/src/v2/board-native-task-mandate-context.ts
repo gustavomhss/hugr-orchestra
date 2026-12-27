@@ -6,7 +6,7 @@ import {Project} from '@orchestra/core/project'
 
 import {ProjectCopy} from '@orchestra/core/project-copy'
 
-import {ProjectDirectories} from '@orchestra/core/project/directories'
+import {ProjectDirectories} from '@orchestra/core/project'
 
 import {Effect,Exit,Option,Schema,Stream} from "effect"
 

@@ -14,6 +14,7 @@ import { Git } from "./git"
 import { makeGlobalNode } from "./effect/app-node"
 import { Hash } from "./util/hash"
 import { ProjectDirectories } from "./project/directories"
+export { ProjectDirectories }
 import { ProjectSchema } from "./project/schema"
 import { ProjectTable } from "./project/sql"
 
