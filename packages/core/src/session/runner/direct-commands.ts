@@ -34,7 +34,7 @@ export const failInterruptedTools = Effect.fn("SessionRunner.failInterruptedTool
   deps: { readonly events: EventV2.Interface; readonly store: SessionStore.Interface },
   sessionID: SessionSchema.ID,
 ) {
-  for (const message of yield* deps.store.context(sessionID)) {
+  for (const message of yield* (deps.store.recoveryContext ?? deps.store.context)(sessionID)) {
     if (message.type !== "assistant") continue
     for (const tool of message.content) {
       if (tool.type !== "tool" || (tool.state.status !== "pending" && tool.state.status !== "running")) continue

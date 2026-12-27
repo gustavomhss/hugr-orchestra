@@ -108,6 +108,28 @@ describe("rename guard", () => {
     expect(kept(evidence)).toBe(false)
   })
 
+  test("Rivet H1 protects only the exact historical Git reference in its pinned evidence row", () => {
+    const evidence = "docs/specs/rivet/working-memory.md"
+    const pin = "2f09bc007fce3fb837aadf16f55d39ae6e2779b6"
+    const upstream = "packages/opencode/specs/context-continuity-format-v4.md"
+    const receipt = "| H1 | `" + pin + ":" + upstream + "`, §§0–2.4, §3 (C1–C13), §§7, 9–12."
+    const current = readFileSync(path.join(root, evidence), "utf8").split(/\r?\n/).filter((line) => line.startsWith(receipt))
+    expect(current).toHaveLength(1)
+    expect(kept(evidence)).toBe(false)
+    expect(oldNames(evidence, current[0]!)).toEqual([])
+    expect(oldNames(evidence, receipt)).toEqual([])
+    expect(oldNames("docs/specs/rivet/other.md", receipt)).toHaveLength(1)
+    for (const changed of [
+      receipt.replace(pin, "0".repeat(40)),
+      receipt.replace(upstream, upstream.replace("-v4.md", "-v5.md")),
+      receipt.replace("| H1 |", "| H2 |"),
+      receipt.replace("§§7, 9–12.", "§§7, 9–13."),
+      receipt.slice(7),
+    ]) expect(oldNames(evidence, changed)).toHaveLength(1)
+    expect(oldNames(evidence, receipt + " OpenCode UI")).toHaveLength(1)
+    expect(oldNames(evidence, receipt + "\nOpenCode UI")).toEqual([evidence + ":2: OpenCode UI"])
+  })
+
   test("historical S4 evidence protects only the captured prompt fields and checkout output", () => {
     const archive = "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4"
     const prompts = "modules/atlas/docs/design/genesis-ownership-prompts"

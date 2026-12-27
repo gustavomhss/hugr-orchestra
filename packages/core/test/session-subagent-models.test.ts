@@ -666,7 +666,7 @@ it.live("policy compaction checks catalog identity before real network, includin
     const llm = yield* LLMClient.Service.pipe(
       Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
     )
-    const compaction = SessionCompaction.make({ events, llm, subagentModels: policies, config: [] })
+    const compaction = SessionCompaction.make({ db: (yield* Database.Service).db, events, llm, subagentModels: policies, config: [] })
     const input = {
       sessionID: child,
       model,

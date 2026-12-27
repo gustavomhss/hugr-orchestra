@@ -172,6 +172,9 @@ function toLLMMessage(message: SessionMessage.Message, model: Model): Message[] 
     case "assistant":
       return assistant(message, model)
     case "compaction":
+      // Typed custody is lowered only by a validated native projection hook.
+      // The runner separately classifies the physical event even if this field was stripped.
+      if (message.workingMemory !== undefined) return []
       return [
         Message.make({
           id: message.id,

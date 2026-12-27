@@ -1,0 +1,13 @@
+diff --git a/modules/continuity/src/v2/working-memory/native-inventory.ts b/modules/continuity/src/v2/working-memory/native-inventory.ts
+index b6a998d29d4c8b53845f4c6ff4fbb70c36c439d9..5d2ec3eff125f8fc943f24bb4bc218a7b83e30dd 100644
+--- a/modules/continuity/src/v2/working-memory/native-inventory.ts
++++ b/modules/continuity/src/v2/working-memory/native-inventory.ts
+@@ -75,7 +75,7 @@
+     const receipt = yield* Host.delegationReceipt(db, capture.sessionID, capture.scope.projectID, launch.taskID, launch.member, budget)
+     receipts.push(receipt)
+     // Only an exact child recovery observation removes a settled child from inventory.
+-    if (receipt.status !== "idle") entries.push({ kind: "delegation", ...launch, status: receipt.status })
++    if (receipt.status !== "idle" && receipt.status !== "running") entries.push({ kind: "delegation", ...launch, status: receipt.status })
+   }
+   return { entries, receipts }
+ })

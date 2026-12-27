@@ -23,7 +23,7 @@ import { createAtlasController, createAtlasWarm } from "./atlas-controller"
 import { GENESIS_READ_FRESH_MS, readAtlasGenesis, releaseAtlasGenesisRead } from "./genesis-read"
 import { createAtlasModel } from "./atlas-model"
 import { AtlasKeys, AtlasPalette, AtlasShortcuts } from "./atlas-palette"
-import { atlasHref, parseAtlasRoute, withQuery } from "./atlas-route"
+import { atlasExploreQuery, atlasHref, parseAtlasRoute, withQuery } from "./atlas-route"
 import { Btn } from "./kit/controls"
 import { Icon } from "./kit/chips"
 import { num } from "./kit/format"
@@ -175,9 +175,7 @@ function AtlasProject(props: { server: ServerSDK; directory: string }) {
     if (!current) return
     if (!current.R.catalog || current.R.catalog.manifestId !== current.R.readManifest?.manifestId) return current
   })
-  const libraryView = () =>
-    knowledgeView() ||
-    (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge")
+  const libraryView = () => knowledgeView()
   // Keep the standalone reading mounted if an optional projection arrives after opening it.
   const directLibrary = () =>
     libraryView() &&
@@ -313,10 +311,22 @@ function AtlasProject(props: { server: ServerSDK; directory: string }) {
           </Show>
           <Show when={!libraryView() && controller.state.error}>
             {(error) => (
-              <p class="mx-error" role="alert">
-                {error()}
-              </p>
+              <div class="mx-error" role="alert">
+                <p>{language.t("orchestra.atlas.v2.read.error")}</p>
+                <details>
+                  <summary>{language.t("orchestra.atlas.frame.errorDetail")}</summary>
+                  <p>{error()}</p>
+                </details>
+              </div>
             )}
+          </Show>
+          <Show when={!libraryView() && (controller.state.empty || controller.state.unavailable || withoutCatalog() || (!model() && controller.state.error))}>
+            <div class="at-banner">
+              <Btn
+                label={language.t("orchestra.atlas.reading.nav")}
+                onClick={() => go(atlasHref("explore", "", { experience: "2", ...atlasExploreQuery("knowledge") }))}
+              />
+            </div>
           </Show>
           <Switch
             fallback={

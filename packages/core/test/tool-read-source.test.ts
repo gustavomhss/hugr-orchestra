@@ -2,6 +2,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { describe, expect } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
+import { LocationMutation } from "@orchestra/core/location-mutation"
 import { call, nativeText, receipt, RetainedPage, sessionID, withTools } from "./fixture/read-tool"
 import { tmpdir } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
@@ -29,6 +30,7 @@ describe("read source authorization and acquisition", () => {
 
   it.live("binds ordinary, structural, directory and format reads to the source approved for this invocation", () =>
     withTools(({ root, registry, controls }) => Effect.gen(function* () {
+      const mutation = yield* LocationMutation.Service
       for (const fixture of [
         { path: "plain.txt", content: "original text", select: undefined },
         { path: "structured.json", content: '{"value":"original text"}', select: { pointer: "/value" } },
@@ -51,15 +53,45 @@ describe("read source authorization and acquisition", () => {
         const input = { path: fixture.path, ...(fixture.select ? { select: fixture.select } : {}) }
         const stable = yield* settleTool(registry, call(input, "stable-" + fixture.path))
         expect(stable.result.type).not.toBe("error")
+        const physical = (entry: string) => fs.stat(entry, { bigint: true }).then((info) => {
+          const type: "File" | "Directory" | undefined = info.isFile() ? "File" : info.isDirectory() ? "Directory" : undefined
+          if (type === undefined) throw new Error("Expected a real fixture file or directory")
+          return { type, dev: info.dev, ino: info.ino, birthtimeNs: info.birthtimeNs }
+        })
+        const coordinates = ({ type, dev, ino }: Awaited<ReturnType<typeof physical>>) => ({ type, dev, ino })
+        const [approvedIdentity, replacementIdentity] = yield* Effect.promise(() =>
+          Promise.all([physical(file), physical(replacement)]))
+        expect(approvedIdentity.ino).not.toBe(0n)
+        expect(replacementIdentity.ino).not.toBe(0n)
+        expect(approvedIdentity.type).toBe(fixture.content === undefined ? "Directory" : "File")
+        expect(replacementIdentity.type).toBe(approvedIdentity.type)
+        expect([approvedIdentity.dev, approvedIdentity.ino]).not.toEqual([replacementIdentity.dev, replacementIdentity.ino])
+        let callbacks = 0
+        let renamed = false
         controls.duringPermission = (request) => request.action === "read" && request.resources.includes(fixture.path)
           ? Effect.promise(async () => {
+              callbacks++
               await fs.rename(file, file + ".previous")
               await fs.rename(replacement, file)
+              renamed = true
             })
           : Effect.void
         const changed = yield* settleTool(registry, call(input, "changed-" + fixture.path))
         expect(changed.result.type).toBe("error")
         expect(String(changed.result.value)).toContain("The source identity or kind changed")
+        expect(callbacks).toBe(1)
+        expect(renamed).toBe(true)
+        const [currentIdentity, previousIdentity] = yield* Effect.promise(() =>
+          Promise.all([physical(file), physical(file + ".previous")]))
+        // The new name keeps the replacement's actual device, inode and
+        // kind even if Windows transfers the original filename's birthtime.
+        expect(coordinates(currentIdentity)).toEqual(coordinates(replacementIdentity))
+        expect(coordinates(previousIdentity)).toEqual(coordinates(approvedIdentity))
+        const current = yield* mutation.resolve({ path: fixture.path, kind: "directory" })
+        const previous = yield* mutation.resolve({ path: fixture.path + ".previous", kind: "directory" })
+        expect(current.identity).toEqual(currentIdentity)
+        expect(previous.identity).toEqual(previousIdentity)
+        expect(LocationMutation.sameIdentity(approvedIdentity, current.identity)).toBe(false)
         controls.duringPermission = undefined
       }
     })),

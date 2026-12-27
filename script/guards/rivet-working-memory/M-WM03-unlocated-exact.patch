@@ -1,0 +1,13 @@
+diff --git a/modules/continuity/src/v2/working-memory/artifact.ts b/modules/continuity/src/v2/working-memory/artifact.ts
+index 29c142f4a7e6c310cf605f511c15bc816325d9b4..1e2b532e38b23765aac5c700476399d93966326f 100644
+--- a/modules/continuity/src/v2/working-memory/artifact.ts
++++ b/modules/continuity/src/v2/working-memory/artifact.ts
+@@ -13,7 +13,7 @@
+     const items = artifact.items.filter((item) => item.section === section)
+     if (!items.length) return []
+     const title = section === "rules" ? `${artifact.ownerKind === "delegator" ? "Delegator" : "User"} rules and corrections` : section
+-    return [`## ${title}`, ...items.map((item) => `${item.id} · ${Object.keys(item.fields).sort().map((field) => `${field}: ${literal(item.fields[field])}`).join(" · ")} · src ${source(item.src)}`)]
++    return [`## ${title}`, ...items.map((item) => `${item.id} · ${Object.keys(item.fields).sort().map((field) => `${field}: ${literal(field === "error" ? String(item.fields[field]).replace(/\r\n/gu, "\n") : item.fields[field])}`).join(" · ")} · src ${source(item.src)}`)]
+   })
+   const files = artifact.inventory.filter((entry) => entry.kind === "artifact")
+   // The optional overlay comes only from the host's bounded current child

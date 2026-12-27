@@ -7,6 +7,7 @@ import { Model } from "./model"
 import { FileAttachment, Prompt } from "./prompt"
 import { DateTimeUtcFromMillis, RelativePath, statics } from "./schema"
 import { SessionID } from "./session-id"
+import { SessionWorkingMemory } from "./session-working-memory"
 import { ascending } from "./identifier"
 import { PromptContext } from "./prompt-context"
 
@@ -205,6 +206,7 @@ export const Compaction = Schema.Struct({
   reason: Schema.Literals(["auto", "manual"]),
   summary: Schema.String,
   recent: Schema.String,
+  workingMemory: SessionWorkingMemory.Checkpoint.pipe(optional),
   ...Base,
 }).annotate({ identifier: "Session.Message.Compaction" })
 

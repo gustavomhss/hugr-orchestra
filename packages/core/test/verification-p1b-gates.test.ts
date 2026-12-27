@@ -70,7 +70,9 @@ for (const mode of ["default-off", "absent", "absent-ineligible", "held", "held-
     systemContext: Harness.systemContextLayer, skillGuidance: Layer.mock(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
     replacements: [
       [P1.node, Layer.succeed(P1.Service, P1.Service.of(defaultOff ? {} : { port }))],
-      [SessionCompaction.node, Layer.mock(SessionCompaction.Service, {
+      [SessionCompaction.node, Layer.succeed(SessionCompaction.Service, SessionCompaction.Service.of({
+        compact: () => Effect.die("Unexpected fixture manual compaction"),
+        compactAfterOverflow: () => Effect.die("Unexpected fixture overflow compaction"),
         compactIfNeeded: () => Effect.sync(() => { counts.aux++; return false }),
         transform: ({ messages }) => Effect.gen(function* () {
           counts.transform++
@@ -83,7 +85,7 @@ for (const mode of ["default-off", "absent", "absent-ineligible", "held", "held-
           return [...messages, Message.assistant("fixture mutated history")]
         }),
         afterStep: () => Effect.sync(() => { counts.afterStep++ }),
-      })],
+      }))],
     ],
   })
   f.effect("actual installed verification composition gate: " + mode, () => Effect.gen(function* () {

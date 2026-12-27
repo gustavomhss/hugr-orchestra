@@ -91,11 +91,16 @@ export function merge(...rulesets: Permission.Ruleset[]): Permission.Ruleset {
   return rulesets.flat()
 }
 
+/** Provenance of the same successful native assertion, not a reusable grant. */
+export type AssertGrant = "policy" | "explicit"
+
 export interface Interface {
   /** Read-only current policy assessment; never queues, publishes, or grants approval. */
   readonly evaluate: (input: AssertInput) => EffectRuntime.Effect<Permission.Effect, SessionV2.NotFoundError>
   readonly ask: (input: AssertInput) => EffectRuntime.Effect<AskResult, SessionV2.NotFoundError>
   readonly assert: (input: AssertInput) => EffectRuntime.Effect<void, Error | SessionV2.NotFoundError>
+  /** Host-only receipt from the actual completed assertion; old adapters may omit it. */
+  readonly assertWithGrant?: (input: AssertInput) => EffectRuntime.Effect<AssertGrant, Error | SessionV2.NotFoundError>
   /** Ordinary authorization with typed rejection; legacy assert retains rejection as a defect. */
   readonly authorize: (input: AssertInput) => EffectRuntime.Effect<void, Error | DeclinedError | SessionV2.NotFoundError>
   /** Native host intent check. Configured deny wins; agent/saved allow cannot replace a live reply. */
@@ -230,7 +235,7 @@ const layer = Layer.effect(
       return { id: value.id, effect: result.effect }
     })
 
-    const authorize = EffectRuntime.fn("PermissionV2.authorize")((input: AssertInput) =>
+    const authorizeGrant = (input: AssertInput) =>
       EffectRuntime.uninterruptibleMask((restore) =>
         EffectRuntime.gen(function* () {
           const result = yield* evaluateInput(input)
@@ -239,9 +244,9 @@ const layer = Layer.effect(
               rules: relevant(input, result.rules),
             })
           }
-          if (result.effect === "allow") return
+          if (result.effect === "allow") return "policy" as const
           const item = yield* create(request(input), input.agent)
-          return yield* restore(Deferred.await(item.deferred)).pipe(
+          yield* restore(Deferred.await(item.deferred)).pipe(
             EffectRuntime.onInterrupt(() => cancel(item.request.id)),
             EffectRuntime.ensuring(
               EffectRuntime.sync(() => {
@@ -249,12 +254,20 @@ const layer = Layer.effect(
               }),
             ),
           )
+          // Only the successful actual queued approval can produce this
+          // receipt. A later policy assessment is never approval provenance.
+          return "explicit" as const
         }),
-      ),
-    )
+      )
 
+    const authorize = EffectRuntime.fn("PermissionV2.authorize")((input: AssertInput) =>
+      authorizeGrant(input).pipe(EffectRuntime.asVoid),
+    )
     const assert = EffectRuntime.fn("PermissionV2.assert")((input: AssertInput) =>
       authorize(input).pipe(EffectRuntime.catchTag("PermissionV2.DeclinedError", (error) => EffectRuntime.die(error))),
+    )
+    const assertWithGrant = EffectRuntime.fn("PermissionV2.assertWithGrant")((input: AssertInput) =>
+      authorizeGrant(input).pipe(EffectRuntime.catchTag("PermissionV2.DeclinedError", (error) => EffectRuntime.die(error))),
     )
 
     const askExplicit = EffectRuntime.fn("PermissionV2.askExplicit")((input: AssertInput) =>
@@ -375,7 +388,7 @@ const layer = Layer.effect(
       evaluate: EffectRuntime.fn("PermissionV2.evaluate")((input: AssertInput) =>
         evaluateInput(input).pipe(EffectRuntime.map((result) => result.effect)),
       ),
-      ask, assert, authorize, askExplicit, reply, cancelSession, get, forSession, list,
+      ask, assert, assertWithGrant, authorize, askExplicit, reply, cancelSession, get, forSession, list,
     })
   }),
 )
