@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "base": "7288880080d72d87433c19697a5fa809c5a4cfbc",
-  "diffSHA256": "9e7b3743aac5e747301a4632da0cd83f09ef1691d07652a368faa5a961d81e4b",
+  "base": "8753cc05152ffe870c11bf08b4fa6266a90686cf",
+  "diffSHA256": "0e7ae73ca5520bbd4f1829161cdb4dedcfd1838d34682f3116070ce2b10e919b",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,10 +16,10 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED exact owner review; this record does not represent approval. Add canonical campaign ownership and sprint references, immutable Task definition graph and historical Insights, including overlap and resource fail-closed controls. Protected tests, manifests and exports extend native cases without weakening the frozen Rivet oracle, changing working-memory lifecycle or relaxing event custody. No default activation, provider calls, release or waiver. Actual owner seal is separately required.",
+  "reason": "PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing native Task state, KPI attribution, execution and independent review. This record is not an owner approval.",
   "replacementEvidence": [
-    "Exact proposed code-only tree b405c156b9ad528865b827a66af44d522a0aeae8; 8 protected changed paths selected by the unchanged base-owned judge. Frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d. WM01-WM12 remain unchanged; no controls removed or waived.",
-    "Historical G2p old-base controlled regression 13/886 and actual graph/Insights browser proof; not a green rebased PR.",
-    "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending."
+    "Exact source tree 093aa1d7fe29af3f40beeb58e9c81a210577246d; 9 protected paths; frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d.",
+    "Rebased aggregate controlled Board suite: 1095 assertions; focused Rivet: 511 assertions; schema/SDK/guard checks passed locally. These are aggregate diagnostic results, not a hosted required-check receipt or proof of per-boundary conformance.",
+    "Official native conformance and mandatory checks remain pending; production sandbox activation remains held."
   ]
 }
