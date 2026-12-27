@@ -1,6 +1,13 @@
-# Board-native contract v1 — G1 bounded vertical slice
+# Board-native contract v1 — controlled end-to-end checkpoint
 
 Status: local implementation candidate, not release-qualified. Baseline: dev at a1bb13436bfaf9913c05671adfc93d8e9827077a. Guest/owner policies and the existing Board contract remain effective for legacy cards.
+
+
+## Current checkpoint — G2bd
+
+The native Board implementation is organized from the original development base (`a1bb13436bfaf9913c05671adfc93d8e9827077a`) and carried onto the current `dev` baseline (`3c9584653a6982adf49e76a1a5a45c7232f42c11`). It remains feature-gated and not production-qualified. The original exact G2bd controlled evidence (before the new-base integration) passed 23 coordination tests / 4,272 assertions with no failures; it included the actual CLI host's authenticated intent-to-official-WP-closure flow, retained review and signed grade, and committed-event no-wake successor staging. Those historical results are not a claim that the rebased tree or live sandbox passed the same gate.
+
+The actual production sandbox remains required and held; no real analyzer, package test, model inference, branch publication or live execution was substituted for controlled fixtures. The new Board progression prepares eligible work only after native authority, dependency and resource checks; it neither wakes the seat nor automatically grades or accepts work. Imported historical checkpoints are kept as separate logical source commits. Production activation, migration/rollback qualification and final UI polish remain separate.
 
 ## Normative contract
 

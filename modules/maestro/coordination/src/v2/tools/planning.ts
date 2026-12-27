@@ -360,13 +360,14 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
   services: MaestroChainTools.Services & { readonly board: Pick<Board.Interface, "nativeState"> } & WPPolicyPort,
   publication: PlanPublication,
   input: { eventID: string; authorMessageID: string },
+  before:Effect.Effect<void>=Effect.void,
 ) {
   const refusal = (message: string) => new Tool.Failure({ message })
   const route = yield* NativeSession.committedDelivery(services.db, services.board, services.store, input.eventID).pipe(
     Effect.catchDefect(() => Effect.fail(refusal("Board author dispatch stale"))),
   )
   const b = route.intent.binding
-  const guard = route.guard.pipe(
+  const guard = route.guard.pipe(Effect.andThen(before),
     Effect.catchDefect(() => Effect.fail(refusal("Board author dispatch no longer current"))),
   )
   const reply = yield* NativeSession.completed(services.db, services.store, route.intent, route.guard).pipe(

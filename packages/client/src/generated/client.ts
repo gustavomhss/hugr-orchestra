@@ -310,6 +310,26 @@ import type {
   ServerBoardNativePlanningOutput,
   ServerBoardNativeStageInput,
   ServerBoardNativeStageOutput,
+  ServerBoardNativePlanningReconcileInput,
+  ServerBoardNativePlanningReconcileOutput,
+  ServerBoardNativeTaskPrepareInput,
+  ServerBoardNativeTaskPrepareOutput,
+  ServerBoardNativeTaskReconcileInput,
+  ServerBoardNativeTaskReconcileOutput,
+  ServerBoardNativeTaskReviewPrepareInput,
+  ServerBoardNativeTaskReviewPrepareOutput,
+  ServerBoardNativeTaskReviewReconcileInput,
+  ServerBoardNativeTaskReviewReconcileOutput,
+  ServerBoardNativeTaskGradeReconcileInput,
+  ServerBoardNativeTaskGradeReconcileOutput,
+  ServerBoardNativeTaskAcceptInput,
+  ServerBoardNativeTaskAcceptOutput,
+  ServerBoardNativeWPIntegrationPrepareInput,
+  ServerBoardNativeWPIntegrationPrepareOutput,
+  ServerBoardNativeWPAssessmentReconcileInput,
+  ServerBoardNativeWPAssessmentReconcileOutput,
+  ServerBoardNativeWPCloseInput,
+  ServerBoardNativeWPCloseOutput,
   ServerBoardNativeProjectInput,
   ServerBoardNativeProjectOutput,
   ServerBoardNativeJournalInput,
@@ -2749,6 +2769,180 @@ export function make(options: ClientOptions) {
             method: "POST",
             path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning`,
             body: { projectID: input["projectID"], authoritySessionID: input["authoritySessionID"] },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativePlanningReconcile: (input: ServerBoardNativePlanningReconcileInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanningReconcileOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning/reconcile`,
+            body: {
+              projectID: input["projectID"],
+              dispatchEventID: input["dispatchEventID"],
+              expectedRevision: input["expectedRevision"],
+              checkpoint: input["checkpoint"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskPrepare: (input: ServerBoardNativeTaskPrepareInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskPrepareOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/prepare`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              planReviewEventID: input["planReviewEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskReconcile: (input: ServerBoardNativeTaskReconcileInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskReconcileOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/reconcile`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              queueEventID: input["queueEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskReviewPrepare: (input: ServerBoardNativeTaskReviewPrepareInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskReviewPrepareOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/review/prepare`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              turnEventID: input["turnEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskReviewReconcile: (input: ServerBoardNativeTaskReviewReconcileInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskReviewReconcileOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/review/reconcile`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              reviewBindEventID: input["reviewBindEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskGradeReconcile: (input: ServerBoardNativeTaskGradeReconcileInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskGradeReconcileOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/grade/reconcile`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              reviewEventID: input["reviewEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskAccept: (input: ServerBoardNativeTaskAcceptInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskAcceptOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/accept`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              gradeEventID: input["gradeEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeWPIntegrationPrepare: (
+        input: ServerBoardNativeWPIntegrationPrepareInput,
+        requestOptions?: RequestOptions,
+      ) =>
+        request<ServerBoardNativeWPIntegrationPrepareOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/integration/prepare`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              acceptanceEventID: input["acceptanceEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeWPAssessmentReconcile: (
+        input: ServerBoardNativeWPAssessmentReconcileInput,
+        requestOptions?: RequestOptions,
+      ) =>
+        request<ServerBoardNativeWPAssessmentReconcileOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/integration/reconcile`,
+            body: {
+              projectID: input["projectID"],
+              queueEventID: input["queueEventID"],
+              expectedRevision: input["expectedRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeWPClose: (input: ServerBoardNativeWPCloseInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeWPCloseOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/integration/close`,
+            body: {
+              projectID: input["projectID"],
+              assessmentEventID: input["assessmentEventID"],
+              expectedRevision: input["expectedRevision"],
+            },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],
             empty: false,

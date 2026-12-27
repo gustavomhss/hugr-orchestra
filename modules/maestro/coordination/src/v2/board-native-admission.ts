@@ -147,6 +147,7 @@ const current = Effect.fn("BoardNativeAdmission.current")(function* (s: Writer, 
     route.intent.binding.agent !== "archie" ||
     route.intent.binding.parentID !== f.parent.id ||
     route.intent.binding.projectID !== f.parent.projectID ||
+    !same(route.intent.binding.location,f.parent.location) ||
     f.parent.time.archived !== undefined ||
     !same(f.parent.model, f.model)
   )
@@ -236,13 +237,22 @@ const observe = Effect.fn("BoardNativeAdmission.observe")(function* (s: Reader, 
   })
   return { id: f.receiptID, wanted }
 })
+export const readRecorded=Effect.fn('BoardNativeAdmission.readRecorded')(function*(s:Reader,eventID:string){
+ const prior=yield* row(s.db,receiptID(eventID));if(!prior)return undefined
+ const observed=yield* observe(s,eventID)
+ if(prior.type!==EventV2.versionedType(MaestroEvent.Admission.BoardDecided.type,1)||prior.aggregate_id!==observed.wanted.sessionID||!same(prior.data,observed.wanted))return yield* refuse('Conflicting Board admission receipt')
+ return {id:observed.id,record:observed.wanted}
+})
 /** Only accepts actual recorded, complete authority assessment. Never a caller-supplied outcome. */
-export const settle = Effect.fn("BoardNativeAdmission.settle")(function* (s: Writer, eventID: string) {
-  const { route } = yield* current(s, eventID)
+export const settle = Effect.fn("BoardNativeAdmission.settle")(function* (s: Writer, eventID: string, before:Effect.Effect<void>=Effect.void) {
+  const { route,f } = yield* current(s, eventID)
   const observed = yield* observe(s, eventID)
   return yield* s.events.transact(
     Effect.gen(function* () {
       yield* route.guard
+      yield* before
+      const now=yield* current(s,eventID);yield* now.route.guard
+      if(!same(now.f.parent.location,f.parent.location)||now.f.messageID!==f.messageID||now.f.body!==f.body||!same(now.f.model,f.model))return yield* refuse('Current Board authority placement changed')
       const again = yield* observe(s, eventID)
       if (!same(observed, again)) return yield* refuse("Authority assessment changed")
       const prior = yield* row(s.db, observed.id)

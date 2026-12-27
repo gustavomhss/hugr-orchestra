@@ -22,6 +22,8 @@ import { ProjectTable,ProjectDirectoryTable } from "@orchestra/core/project/sql"
 import { ToolFailure,LLMError,TransportReason,LLMEvent } from "@orchestra/llm"
 import { BoardNativeEvidence } from "../src/v2/board-native-evidence"
 import { BoardNativeReview } from "../src/v2/board-native-review"
+import {MaestroBoardPlanningHost} from "../src/v2/board-planning-host"
+import {BoardNativeTaskPreparation} from "../src/v2/board-native-task-preparation"
 import { HOST_OUTCOMES, HOST_FACTS, line, eligibleEntry } from "./fixture/lucy-governed-data"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { ToolSafety } from "@orchestra/core/tool-safety"
@@ -1937,7 +1939,7 @@ for (const mode of ["revoke", "complete"] as const) test(
   30000,
 )
 
-const formalPlan=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=false,planDrift=false)=>Effect.runPromise(
+const formalPlan=(tasksV2:boolean,delegated=false,tasksV3=false,policyDrift=false,planDrift=false,rejectOnly=false,authorityRace?:'grant'|'reserve'|'create',prepareOnly=false)=>Effect.runPromise(
       Effect.scoped(
         Effect.gen(function* () {
           const directory = yield* worktree
@@ -2318,7 +2320,7 @@ const reviewPermission=PermissionV2.Service.of({evaluate:()=>Effect.die('unused'
 const appendAssistant=Effect.fnUntraced(function*(sid:SessionV2.ID,msg:SessionMessage.Assistant){const entries=yield* store.entries(sid);const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(msg);yield* db.insert(SessionMessageTable).values({id:msg.id,session_id:sid,type,seq:(entries.at(-1)?.seq??0)+1,time_created:DateTime.toEpochMillis(time.created),data}).run().pipe(Effect.orDie)})
 let reviewRuntime:ReturnType<typeof MaestroReviewTools.runtime>
 let repairDrains=0
-let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'='FIX_FIRST',reviewStage:'plan'|'code'='plan'
+let reviewValidation=validation,reviewWorkCard=validation.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'|'REJECT'=rejectOnly?'REJECT':'FIX_FIRST',reviewStage:'plan'|'code'='plan'
 const controlled:SessionExecution.Interface={...noExec,resume:sid=>Effect.gen(function*(){
  const pending=(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,sid)).all().pipe(Effect.orDie)).filter(x=>x.promoted_seq===null);if(pending.length!==1)return yield* Effect.die('Expected exact controlled Lucy turn');const next=pending[0]!;repairDrains++
  expect((yield* BoardReviewSession.checkInbox(db,sid))?.turn.promptID).toBe(next.id);expect(yield* SessionInput.promoteNextQueued(db,events,sid)).toBe(true);yield* BoardReviewSession.checkPromoted(db,sid)
@@ -2334,6 +2336,11 @@ const controlled:SessionExecution.Interface={...noExec,resume:sid=>Effect.gen(fu
 }).pipe(Effect.orDie)}
 reviewRuntime=MaestroReviewTools.runtime({services:{...full,atlas:{...full.atlas,skills:{...skills,list:()=>Effect.succeed(reviewSkills())}}},sessions:Option.some(sessions),execution:Option.some(controlled),gate:(ctx,owner,refusal)=>ctx.agent===owner?Effect.void:Effect.fail(new Tool.Failure({message:refusal})),processes,permission:reviewPermission,analyze:step=>Effect.succeed({checks:step.packs.map(p=>({id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-repair',status:'pass' as const,workspaceExecuted:false})),items:{},retained:{uri:'fixture:controlled-repair',total:0,unread:{}}})})
 const reviewSvc={...full,sessions,models,review:reviewRuntime}
+let raceReviewCommit=false,racedReviewCommits=0
+const checkpointHost=MaestroBoardPlanningHost.make({...services,withLocation:()=>Effect.die('Recorded review cannot acquire model catalog'),withSettlement:(p,use)=>p.id===authority?use({...full,board:raceReviewCommit?{...board,nativeCommandWithHost:(cmd,writer,ports)=>board.nativeCommandWithHost(cmd,writer,{...ports,verify:(input,actor)=>ports.verify(input,actor).pipe(Effect.tap(()=>board.settings('PLN',{budget_usd:0,reason:'Race after actual review evidence'},'owner').pipe(Effect.orDie,Effect.tap(()=>Effect.sync(()=>{racedReviewCommits++})))) )})}:board},publication):Effect.fail('Wrong review authority')})
+const reviewScope=(r:typeof initial)=>({coreProjectID,boardProjectID:snap.project.id,issueID:cap.issue!.id,eventID:r.eventID,revision:r.state.revision})
+const reconcileReview=(r:typeof initial)=>Effect.acquireUseRelease(Effect.sync(()=>{const old=[process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE,process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE] as const;process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE='1';process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE='1';return old}),()=>checkpointHost.reconcile(coreProjectID,cap.issue!.id,{projectID:snap.project.id,dispatchEventID:r.eventID,expectedRevision:r.state.revision,checkpoint:'plan-review'}),old=>Effect.sync(()=>{for(const [n,v] of [['ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE',old[0]],['ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE',old[1]]] as const){if(v===undefined)delete process.env[n];else process.env[n]=v}}));
+
 if(planDrift){
  const weaker=yield* setPolicy(0,{...ownerSelection,requiredCases:[requiredCases[0]!]})
  expect(weaker.policyRevision).toBe(1)
@@ -2346,7 +2353,29 @@ if(planDrift){
  return
 }
 
-const repair=yield* BoardNativeReview.settle(reviewSvc,{eventID:initial.eventID,validationRecordID:validation.id,model:reviewModel,tier:'quick'});if(repair.disposition!=='repair'||!('action' in repair)||!repair.action||!('state' in repair))return yield* Effect.die('Controlled exact FIX_FIRST required')
+const seeded=yield* BoardNativeReview.request(reviewSvc,{eventID:initial.eventID,validationRecordID:validation.id,model:reviewModel,tier:'quick'})
+const drains=repairDrains,inputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+if(rejectOnly){
+ expect(seeded.disposition).toBe('escalate');if(seeded.disposition!=='escalate')return yield* Effect.die('Exact controlled reject required')
+ const rejected=yield* reconcileReview(initial);expect(rejected).toMatchObject({kind:'plan-review-recorded',disposition:'rejected',receiptID:seeded.receiptID})
+ if(rejected.kind!=='plan-review-recorded')return yield* Effect.die('Exact rejected checkpoint required')
+ expect(yield* reconcileReview(initial)).toEqual(rejected)
+ const rejectSeq=yield* pin(rejected.eventID)
+ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,rejectSeq)).toMatchObject({kind:'verified',planRef:initial.planRef,review:{status:'rejected',receiptID:seeded.receiptID,findings:[{path:'docs/plan.md',line:1,message:'Fixture CSV plan omits explicit column ordering.',severity:'P1'}]}})
+ const rejectedState=yield* board.nativeState('PLN',cap.issue!.number);expect(rejectedState?.column).toBe('lucy-plan');expect(rejectedState?.planReviewRef).toBeUndefined();expect(rejectedState?.mandate).toBeUndefined();expect(rejectedState?.decisionID).toBeUndefined()
+ expect(repairDrains).toBe(drains);expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(inputs);return
+}
+expect(seeded.disposition).toBe('repair');if(seeded.disposition!=='repair')return yield* Effect.die('Exact controlled repair required')
+if(tasksV2&&!delegated){
+ raceReviewCommit=true
+ const raced=yield* Effect.exit(reconcileReview(initial));expect(Exit.isFailure(raced)).toBe(true);if(Exit.isFailure(raced))expect(String(raced.cause)).toContain('Recorded plan review resource or campaign authority changed')
+ expect(racedReviewCommits).toBe(1);expect((yield* board.nativeState('PLN',cap.issue!.number))?.column).toBe('lucy-plan')
+ raceReviewCommit=false;yield* board.settings('PLN',{budget_usd:null,reason:'Restore review race cap'},'owner')
+}
+const repairDTO=yield* reconcileReview(initial);expect(repairDTO).toMatchObject({kind:'plan-review-recorded',disposition:'repair',receiptID:seeded.receiptID})
+const repair=yield* BoardNativeReview.readRecordedPlanOutcome(full,yield* BoardNativeReview.recordedPlanSource(full,reviewScope(initial)))
+if(!repair||repair.disposition!=='repair'||!('action' in repair)||!repair.action)return yield* Effect.die('Controlled exact FIX_FIRST required')
+expect(repairDrains).toBe(drains);expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(inputs)
 expect(repair.state.column).toBe('archie-plan');expect(repair.action.feedback).toContain('Column ordering not specified');expect(repair.actor.sessionID).not.toBe(child)
 const fixSeq=yield* pin(repair.eventID)
 const fixedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)
@@ -2356,8 +2385,8 @@ if(tasksV2&&fixedPublic.kind==='verified'){expect(fixedPublic.tasks?.map(t=>t.de
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
 
 const beforeReworkDrains=repairDrains
-const againReview=yield* BoardNativeReview.settle(reviewSvc,{eventID:initial.eventID,validationRecordID:validation.id,model:reviewModel,tier:'quick'})
-expect(againReview.eventID).toBe(repair.eventID);expect(repairDrains).toBe(beforeReworkDrains)
+const againReview=yield* reconcileReview(initial)
+expect(againReview).toEqual(repairDTO);expect(repairDrains).toBe(beforeReworkDrains)
 const repairStage=yield* BoardNativePlanning.stageRework(services,repair.eventID)
 expect(repairStage.child.id).toBe(child);expect(repairStage.child.model).toEqual(prepared.child.model);expect(repairStage.logical).toEqual(prepared.logical);expect(repairStage.route.intent.body).toContain(repair.receiptID);expect(repairStage.route.intent.body).toContain('Column ordering not specified')
 const oldPrompt=NativeSession.promptID(prepared.route.intent),newPrompt=NativeSession.promptID(repairStage.route.intent)
@@ -2404,8 +2433,15 @@ if(!newValidation)return yield* Effect.die("Second exact validation missing")
 if(tasksV3){if(nextRevision.revision!=='v4')return yield* Effect.die('Expected actual repaired V4 revision');expect(nextRevision.wpAcceptancePin).toEqual(BoardNative.makeWPAcceptancePin(reviewedPolicy));expect(newPublic.wpAcceptancePin).toEqual(nextRevision.wpAcceptancePin);expect(newValidation.checks.map(c=>c.id).join(',')).toBe(BoardNative.boardPlanGateCheckIDs('tasks-v3',nextRevision.wpAcceptancePin));expect(BoardNative.wpAcceptanceValidationMatches(nextRevision,newValidation)).toBe(true)}
 
 reviewValidation=newValidation;reviewWorkCard=newValidation.workCard;reviewVerdict="APPROVE"
-const approved=yield* BoardNativeReview.settle(reviewSvc,{eventID:nextPlan.eventID,validationRecordID:newValidation.id,model:reviewModel,tier:"quick"})
-if(approved.disposition!=="pass"||!("state" in approved))return yield* Effect.die("Expected controlled native approval")
+const seededApproval=yield* BoardNativeReview.request(reviewSvc,{eventID:nextPlan.eventID,validationRecordID:newValidation.id,model:reviewModel,tier:"quick"})
+expect(seededApproval.disposition).toBe('pass');if(seededApproval.disposition!=='pass')return yield* Effect.die('Exact controlled approval required')
+const approvalDrains=repairDrains,approvalInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+const approvedDTO=yield* reconcileReview(nextPlan);expect(approvedDTO).toMatchObject({kind:'plan-review-recorded',disposition:'pass',receiptID:seededApproval.receiptID})
+const approved=yield* BoardNativeReview.readRecordedPlanOutcome(full,yield* BoardNativeReview.recordedPlanSource(full,reviewScope(nextPlan)))
+if(!approved||approved.disposition!=="pass"||!("state" in approved))return yield* Effect.die("Expected controlled native approval")
+expect(yield* reconcileReview(initial)).toEqual(repairDTO);expect(yield* reconcileReview(nextPlan)).toEqual(approvedDTO)
+expect(repairDrains).toBe(approvalDrains);expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(approvalInputs)
+expect(approved.state.mandate).toBeUndefined()
 expect(approved.state.column).toBe("backend");expect(approved.actor.sessionID).not.toBe(repair.actor.sessionID)
 if(!tasksV3){expect(Exit.isFailure(yield* Effect.exit(setPolicy(-1,ownerSelection)))).toBe(true);expect((yield* board.nativeState('PLN',cap.issue!.number))?.column).toBe('backend')}
 const passSeq=yield* pin(approved.eventID)
@@ -2421,6 +2457,145 @@ if(tasksV2&&approvedPublic.kind==="verified"){
  const svcTask={...full,models,placementPorts,location:{directory:AbsolutePath.make(directory),project:{id:coreProjectID,directory:AbsolutePath.make(directory)}},canonical:(id:string)=>id}
  const [rootTask,dependent]=approvedPublic.tasks!;const base={planRef:nextPlan.planRef,validationRef:newValidation.id,taskID:rootTask!.id,model}
  const denied=(op:Effect.Effect<unknown,unknown,never>)=>Effect.exit(op).pipe(Effect.map(Exit.isFailure))
+if(authorityRace){
+ if(!tasksV3||!delegated||!placementPorts||!ownerReceipt||!campaignReceipt)return yield* Effect.die('Exact v3 owner campaign fixture required')
+ const inputBefore=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),drainsBefore=repairDrains
+ const failure=Effect.fnUntraced(function*(op:Effect.Effect<unknown,unknown,never>,needle:string){
+  const e=yield* Effect.exit(op);expect(Exit.isFailure(e)).toBe(true)
+  if(Exit.isFailure(e))expect(String(e.cause)).toContain(needle)
+ })
+ yield* failure(BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:0}),'Exact Task generation changed')
+ let proposal=yield* BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:-1})
+ expect((yield* BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:-1})).id).toBe(proposal.id)
+ yield* failure(BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:0}),'Exact Task generation changed')
+ if(authorityRace==='grant'){
+  const old=proposal.id,stopped=yield* BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:old,reason:'Controlled generation boundary'})
+  const revoked=stopped.taskRuns?.[base.taskID]
+  if(!revoked||revoked.phase!=='revoked')return yield* Effect.die('Exact revoked generation missing')
+  yield* failure(BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:-1}),'Exact Task generation changed')
+  expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]).toEqual(revoked)
+  proposal=yield* BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:revoked.revision})
+  expect(proposal.id).not.toBe(old);expect(proposal.action.expectedTaskRevision).toBe(revoked.revision)
+  expect((yield* BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:revoked.revision})).id).toBe(proposal.id)
+  yield* failure(BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:-1}),'Exact Task generation changed')
+ }
+ const pi={...base,mandateID:proposal.id}
+ managed.add(BoardNative.taskPlacementDirectory(directory,proposal.id))
+ yield* BoardNativeTaskMandate.place(svcTask,pi)
+ const authID=BoardNative.taskDelegatedAuthorizationID(proposal.id,campaignReceipt.eventID),reserveID=GovernanceDispatchV2.reservationID(authID),childID=SessionV2.ID.make(GovernanceDispatchV2.childSessionID(authID)),req={...pi,authorizationID:authID}
+ let trips=0,commitChecks=0
+ const trip=Effect.gen(function*(){
+  trips++;expect(trips).toBe(1)
+  const weaker=yield* setPolicy(0,{...ownerSelection,requiredCases:[requiredCases[0]!]}).pipe(Effect.orDie)
+  expect(weaker.policyRevision).toBe(1);expect(weaker.eventID).not.toBe(ownerReceipt.eventID)
+ })
+ const transact:EventV2.Interface['transact']=(work,boundary)=>trip.pipe(Effect.andThen(events.transact(work,boundary)))
+ const raceEvents={...events,transact}
+ if(authorityRace==='grant'){
+  yield* failure(BoardNativeTaskMandate.delegateAuthorization({...svcTask,events:raceEvents},pi),'Exact active owner WP acceptance policy revision required')
+  expect(yield* GovernanceRecordsV2.row(db,authID)).toBeUndefined()
+  expect(yield* GovernanceRecordsV2.row(db,reserveID)).toBeUndefined()
+ }else{
+  const auth=yield* BoardNativeTaskMandate.delegateAuthorization(svcTask,pi);expect(auth.id).toBe(authID)
+  const originalGrant=yield* GovernanceRecordsV2.row(db,authID)
+  if(authorityRace==='reserve'){
+   yield* failure(BoardNativeTaskMandate.reserve({...svcTask,events:raceEvents},req),'board-native-task-policy-stale')
+   expect(yield* GovernanceRecordsV2.row(db,reserveID)).toBeUndefined()
+  }else{
+   const reserved=yield* BoardNativeTaskMandate.reserve(svcTask,req);expect(reserved.reservation.childSessionID).toBe(childID)
+   const originalReserve=yield* GovernanceRecordsV2.row(db,reserveID)
+   const raceSessions={...sessions,create:(input:Parameters<SessionV2.Interface['create']>[0],options:Parameters<SessionV2.Interface['create']>[1])=>Effect.gen(function*(){
+    if(input.id!==childID||!options?.beforeCommit)return yield* Effect.die('Expected exact guarded Task child')
+    const guard=options.beforeCommit
+    yield* trip
+    return yield* sessions.create(input,{...options,beforeCommit:Effect.sync(()=>{commitChecks++}).pipe(Effect.andThen(guard))})
+   })}
+   yield* failure(BoardNativeTaskMandate.prepareExecution({...svcTask,sessions:raceSessions,models},req),'Task owner WP acceptance policy changed')
+   expect(commitChecks).toBe(1)
+   expect(yield* GovernanceRecordsV2.row(db,reserveID)).toEqual(originalReserve)
+  }
+  expect(yield* GovernanceRecordsV2.row(db,authID)).toEqual(originalGrant)
+ }
+ expect(trips).toBe(1)
+ expect(yield* store.get(childID)).toBeUndefined()
+ expect(yield* db.select().from(EventV2.EventTable).where(eq(EventV2.EventTable.aggregate_id,childID)).all().pipe(Effect.orDie)).toHaveLength(0)
+ const phase=authorityRace==='create'?'authorized':'placed'
+ expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe(phase)
+ const restored=yield* setPolicy(1,ownerSelection)
+ expect(restored.policyRevision).toBe(2);expect(restored.eventID).not.toBe(ownerReceipt.eventID)
+ expect(yield* denied(authorityRace==='grant'?BoardNativeTaskMandate.delegateAuthorization(svcTask,pi):authorityRace==='reserve'?BoardNativeTaskMandate.reserve(svcTask,req):BoardNativeTaskMandate.prepareExecution({...svcTask,sessions,models},req))).toBe(true)
+ expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe(phase)
+ expect(yield* store.get(childID)).toBeUndefined()
+ expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(inputBefore)
+ expect(repairDrains).toBe(drainsBefore)
+ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)).toEqual(approvedPublic)
+ return
+}
+
+if(prepareOnly){
+ if(!tasksV3||!delegated||!placementPorts||!campaignReceipt||nextRevision.revision!=='v4')return yield* Effect.die('Exact controlled Task preparation fixture required')
+ const request={projectID:snap.project.id,taskID:rootTask!.id,planReviewEventID:approved.eventID,expectedTaskRevision:-1}
+ const wanted=BoardNative.taskMandateIntent({projectID:snap.project.id,issueID:cap.issue!.id,taskID:base.taskID,expectedTaskRevision:-1,campaignID:campaignReceipt.scopeID,graph:approved.state.taskGraph!,reviewRef:approved.receiptID,plan:nextRevision,workCard:newValidation.workCard,model})
+ const destination=BoardNative.taskPlacementDirectory(directory,wanted.id)
+ managed.add(destination)
+ const env=yield* Effect.promise(scratch)
+ const arm=<A,E>(effect:Effect.Effect<A,E,ArmState.Store>)=>Effect.promise(()=>run(env,Effect.result(effect),{key:'board-task-prepare-fixture'})).pipe(Effect.flatMap(r=>r._tag==='Success'?Effect.succeed(r.success):Effect.fail(r.failure)))
+ const relay={create:(i:ArmCreate.Input)=>arm(ArmCreate.create(i)),holder:(token:RelayArm.Token)=>arm(ArmCreate.holder(token)),currentStep:(token:RelayArm.Token,binding:RelayArm.WorkflowBinding,expectedDirectory?:string)=>arm(RelayWorkflowCurrentStep.read(token,binding,expectedDirectory)).pipe(Effect.mapError(e=>e instanceof RelayWorkflowBinding.Held?e:new RelayWorkflowBinding.Held({reason:'WORKFLOW_STATE_ACQUISITION'})))}
+ const withChild:BoardNativeTaskPreparation.Ports['withChild']=(dir,use)=>Effect.gen(function*(){
+  if(dir!==destination)return yield* Effect.die('Unexpected fixture child directory')
+  const p=yield* placementPorts.projects.resolve(AbsolutePath.make(dir))
+  expect(p.id).toBe(coreProjectID);expect(p.directory).toBe(dir)
+  return yield* use(relay)
+ })
+ const ports:BoardNativeTaskPreparation.Ports={...svcTask,sessions,models,publication,withChild}
+ const prep=(i:typeof request,extra:BoardNativeTaskPreparation.Ports=ports)=>BoardNativeTaskPreparation.prepare(extra,coreProjectID,cap.issue!.id,i,model)
+ const drains=repairDrains
+ expect(yield* denied(prep({...request,planReviewEventID:initial.eventID}))).toBe(true)
+ expect(yield* denied(prep({...request,expectedTaskRevision:0}))).toBe(true)
+ expect(yield* denied(prep({...request,taskID:dependent!.id}))).toBe(true)
+ expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns).toBeUndefined()
+ let promptCalls=0
+ const lost={...ports,sessions:{...sessions,prompt:(i:Parameters<typeof sessions.prompt>[0],o:Parameters<typeof sessions.prompt>[1])=>{
+  promptCalls++;expect(i.resume).toBe(false)
+  return sessions.prompt(i,o).pipe(Effect.andThen(Effect.die('Controlled lost Task queue ACK after actual input commit')))
+ }}}
+ expect(yield* denied(prep(request,lost))).toBe(true)
+ expect(promptCalls).toBe(1)
+ const partial=(yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]
+ if(!partial||partial.phase!=='bound'||!partial.sessionID)return yield* Effect.die('Expected partial Task queue')
+ expect(partial.mandateID).toBe(wanted.id)
+ const bound=yield* WorkflowRecordsV2.readTask(db,partial.sessionID)
+ if(!bound)return yield* Effect.die('Expected exact durable arm binding')
+ const pending=yield* SessionInput.find(db,bound.origin.promptID)
+ expect(pending?.sessionID).toBe(partial.sessionID);expect(pending?.promotedSeq).toBeUndefined()
+ const beforeQueue=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
+ expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).entries.filter(e=>e.kind==='task-queued')).toHaveLength(0)
+ const historical=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,beforeQueue)
+ expect(historical).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'bound'},{executionReadiness:'waiting-for-closure'}]})
+ const retry:BoardNativeTaskPreparation.Ports={...ports,sessions:{...sessions,create:()=>Effect.die('Retry must not create child')},withChild:(d,use)=>withChild(d,r=>use({...r,create:()=>Effect.die('Retry must not re-arm')}))}
+ const queued=yield* prep(request,retry)
+ expect(queued).toMatchObject({kind:'task-queue-recorded',status:'queued',wakeRequested:false,mandateID:wanted.id,sessionID:partial.sessionID,promptID:pending!.id,admittedSeq:pending!.admittedSeq,taskID:base.taskID,campaignID:campaignReceipt.scopeID})
+ expect(yield* prep(request,retry)).toEqual(queued)
+ const nativeInput=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionV2.ID.make(queued.sessionID))).all().pipe(Effect.orDie)
+ expect(nativeInput).toHaveLength(1)
+ expect(nativeInput[0]).toMatchObject({id:queued.promptID,wake_requested:false,promoted_seq:null,admitted_seq:queued.admittedSeq})
+ expect(yield* sessions.context(SessionV2.ID.make(queued.sessionID))).toHaveLength(0)
+ expect(Option.getOrUndefined(yield* relay.holder(bound.token))).toBe(queued.sessionID)
+ const view=yield* relay.currentStep(bound.token,bound.binding,destination);expect(view).toMatchObject({state:'active',ledgerSeq:-1,attempt:0});expect(view.pending).toBeUndefined()
+ const journal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+ expect(journal.entries.filter(e=>e.kind==='task-queued')).toMatchObject([{id:queued.eventID,taskID:base.taskID,receiptRef:queued.promptID}])
+ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,beforeQueue)).toEqual(historical)
+ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,journal.through!)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'queued'},{executionReadiness:'waiting-for-closure'}]})
+ expect(repairDrains).toBe(drains)
+ yield* board.settings('PLN',{budget_usd:0,reason:'Prepare replay resource hold'},'owner')
+ expect(yield* denied(prep(request,retry))).toBe(true)
+ yield* board.settings('PLN',{budget_usd:null,reason:'Restore prepare fixture'},'owner')
+ yield* BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:wanted.id,reason:'Controlled stop after queue'})
+ expect(yield* denied(prep(request,retry))).toBe(true)
+ expect(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionV2.ID.make(queued.sessionID))).all().pipe(Effect.orDie)).toEqual(nativeInput)
+ return
+}
+
  expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,{...base,taskID:dependent!.id}))).toBe(true)
  yield* board.settings('PLN',{budget_usd:0,reason:'Fixture cap'},'owner');expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.settings('PLN',{budget_usd:null,reason:'Restore fixture'},'owner')
  yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* denied(BoardNativeTaskMandate.propose(svcTask,base))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
@@ -2741,6 +2916,7 @@ if(tasksV2&&approvedPublic.kind==="verified"){
     expect(observed.status).toBe('outcome-unconfirmed');expect(observed.receipt).toMatchObject({attemptPhase:'settled',nativeReason:'failed'})
     expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,heldJournal.through!)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'turn-held',taskHeld:{eventID:observed.eventID,receipt:observed.receipt}},{executionReadiness:'waiting-for-closure'}]})
     expect(yield* BoardNativeTaskMandate.observeTurnHeld(op,lostRequest)).toEqual(observed);expect(lostCalls).toBe(1)
+    expect(yield* BoardNativeTaskMandate.recordLocalExecution(stageSvc,lostRequest)).toEqual(observed);expect(lostCalls).toBe(1)
    }))
    yield* BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:lostMandate.id,reason:'Controlled uncertain generation retained'})
    const toolMandate=yield* BoardNativeTaskMandate.propose(svcTask,base),toolDirectory=BoardNative.taskPlacementDirectory(directory,toolMandate.id)
@@ -2765,7 +2941,34 @@ if(tasksV2&&approvedPublic.kind==="verified"){
    })),(runner,execution)=>Effect.gen(function*(){
     const op={...stageSvc,execution}
     expect(yield* denied(runner.run({sessionID:toolChild.child.id,force:false}))).toBe(true)
-    const started=Date.now(),receipt=yield* BoardNativeTaskMandate.runLocalExecution(op,toolRequest)
+    expect(yield* denied(BoardNativeTaskMandate.recordLocalExecution(stageSvc,toolRequest))).toBe(true);expect(toolCalls).toBe(0)
+    const lostTurn={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-turn-recorded'?Effect.die('controlled lost local outcome seal'):board.nativeCommandWithHost(req,actor,ports)}
+    const started=Date.now()
+    expect(yield* denied(BoardNativeTaskMandate.runLocalExecution({...op,board:lostTurn},toolRequest))).toBe(true);expect(toolCalls).toBe(2)
+    expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('queued')
+    const oldThrough=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!,pendingBefore=yield* SessionInput.find(db,toolChild.bound.origin.promptID)
+    expect(pendingBefore?.promotedSeq).toBeDefined()
+    const queueJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id),q=queueJournal.entries.find(e=>e.kind==='task-queued'&&e.receiptRef===toolChild.bound.origin.promptID)
+    const queueRun=(yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]
+    if(!q||!queueRun||queueRun.phase!=='queued')return yield* Effect.die('Exact queued turn required')
+    const withChild:BoardNativeTaskPreparation.Ports['withChild']=(dir,use)=>Effect.gen(function*(){expect(dir).toBe(toolDirectory);return yield* use(relay)})
+    const recPorts={...stageSvc,withChild},recInput={projectID:snap.project.id,taskID:base.taskID,queueEventID:q.id,expectedTaskRevision:queueRun.revision}
+    const reconcile=(i=recInput)=>BoardNativeTaskPreparation.reconcileTask(recPorts,coreProjectID,cap.issue!.id,i)
+    expect(yield* denied(reconcile({...recInput,queueEventID:'evt_missing_queue'}))).toBe(true)
+    expect(yield* denied(reconcile({...recInput,expectedTaskRevision:queueRun.revision+1}))).toBe(true)
+    expect(yield* denied(reconcile({...recInput,taskID:dependent!.id}))).toBe(true)
+    yield* board.settings('PLN',{budget_usd:0,reason:'Recorded Task cap'},'owner')
+    expect(yield* denied(reconcile())).toBe(true)
+    yield* board.settings('PLN',{budget_usd:null,reason:'Restore recorded Task fixture'},'owner')
+    const composed=yield* reconcile();expect(composed).toMatchObject({kind:'task-turn-recorded',status:'recorded-ungraded',queueEventID:q.id,taskID:base.taskID,sessionID:toolChild.child.id})
+    expect(yield* reconcile()).toEqual(composed);expect(toolCalls).toBe(2)
+    const receipt=yield* BoardNativeTaskMandate.recordLocalExecution(stageSvc,toolRequest)
+    expect(receipt.eventID).toBe(composed.eventID)
+    if(receipt.status!=='recorded-ungraded')return yield* Effect.die('Expected exact recorded local result')
+    expect(yield* BoardNativeTaskMandate.recordLocalExecution(stageSvc,toolRequest)).toEqual(receipt)
+    expect(yield* SessionInput.find(db,toolChild.bound.origin.promptID)).toEqual(pendingBefore)
+    expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,oldThrough)).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'queued'},{executionReadiness:'waiting-for-closure'}]})
+    expect(toolCalls).toBe(2)
     console.log('G2Z native controlled local run wall ms',Date.now()-started)
     expect(receipt.status).toBe('recorded-ungraded');expect(toolCalls).toBe(2)
     expect(yield* Effect.promise(()=>fs.readFile(approvedFile,'utf8'))).toBe(fileText)
@@ -2837,6 +3040,22 @@ if(tasksV2&&approvedPublic.kind==="verified"){
     expect(yield* denied(BoardNativeTaskMandate.prepareTaskReview({...reviewOp,board:lostReview},reviewRequest))).toBe(true)
     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('candidate-recorded')
     expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='lucy')).toHaveLength(beforeLucy+1)
+    const leadScope={boardProjectID:snap.project.id,issueID:cap.issue!.id,taskID:base.taskID,mandateID:toolRequest.mandateID,candidateEventID:frozen.eventID}
+    const pinned=yield* BoardReviewSession.taskLeadReservation(db,leadScope)
+    if(!pinned)return yield* Effect.die('Original Task review lead reservation missing')
+    expect(pinned.data.sessionID).toBe(lead);expect(pinned.data.model).toEqual(reviewModel)
+    const alt=SessionV2.ID.make(BoardNative.taskReviewSessionID(frozen.eventID,model))
+    const deniedAlternate=yield* Effect.exit(BoardReviewSession.reserve(db,events,{...pinned.data,sessionID:alt,leadSessionID:alt,model}))
+    expect(Exit.isFailure(deniedAlternate)).toBe(true)
+    if(Exit.isFailure(deniedAlternate))expect(String(deniedAlternate.cause)).toContain('BOARD_TASK_REVIEW_LEAD_ALREADY_RESERVED')
+    expect(yield* store.get(alt)).toBeUndefined();expect(yield* BoardReviewSession.taskLeadReservation(db,leadScope)).toEqual(pinned)
+    expect(yield* denied(BoardNativeTaskMandate.prepareTaskReview(reviewOp,{...reviewRequest,reviewModel:model}))).toBe(true)
+    expect((yield* sessions.list()).filter(c=>c.parentID===authority&&c.agent==='lucy')).toHaveLength(beforeLucy+1)
+    const oldPolicy=yield* models.get(authority),backendOnly={mode:'allowlist' as const,models:[{providerID:model.providerID,id:model.id}]};let narrowed=0
+    const raceReviewBoard={...board,nativeCommandWithHost:(cmd:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>cmd.action.kind==='task-review-bind'?board.nativeCommandWithHost(cmd,actor,{...ports,verifyTask:(req,a,state)=>ports.verifyTask!(req,a,state).pipe(Effect.tap(()=>models.set(authority,backendOnly).pipe(Effect.tap(()=>Effect.sync(()=>{narrowed++})),Effect.orDie))) }):board.nativeCommandWithHost(cmd,actor,ports)}
+    expect(yield* denied(BoardNativeTaskMandate.prepareTaskReview({...reviewOp,board:raceReviewBoard},reviewRequest))).toBe(true)
+    expect(narrowed).toBe(1);expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('candidate-recorded');expect(yield* BoardReviewSession.taskLeadReservation(db,leadScope)).toEqual(pinned)
+    yield* models.set(authority,oldPolicy)
     const review=yield* BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest)
     expect(review).toMatchObject({status:'review-bound',reviewerSessionID:lead,candidateEventID:frozen.eventID,model:reviewModel})
     expect(yield* BoardNativeTaskMandate.prepareTaskReview(reviewOp,reviewRequest)).toEqual(review)
@@ -2898,6 +3117,7 @@ if(tasksV2&&approvedPublic.kind==="verified"){
     // Real native Lucy runner with scripted provider and explicit controlled analyzer only.
     yield* db.update(BoardProjectTable).set({review_tier:'quick'}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
     const reviewLead=yield* store.get(lead);if(!reviewLead)return yield* Effect.die('Native Lucy lead missing')
+    expect(yield* denied(BoardNativeTaskMandate.recordRetainedTaskReview(reviewOp,toolRequest))).toBe(true)
     let nativeCalls=0,analyzes=0,recordReturned=0
     const emit=(id:string,name:string,input:Record<string,unknown>)=>Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id,name,input}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
     yield* withTaskRunner({...runInput,child:reviewLead,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(()=>{
@@ -2975,9 +3195,10 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      expect(yield* denied(BoardNativeTaskMandate.recordTaskReview({...reviewOp,board:forgedBoard},recordRequest))).toBe(true)
      expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through).toBe(beforeVerdict)
      const lostBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-review-recorded'?Effect.die('controlled lost Board review seal'):board.nativeCommandWithHost(req,actor,ports)}
-     expect(yield* denied(BoardNativeTaskMandate.recordTaskReview({...reviewOp,board:lostBoard},recordRequest))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.recordRetainedTaskReview({...reviewOp,board:lostBoard},toolRequest))).toBe(true)
      expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-bound')
-     const recordedReview=yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)
+     const recordedReview=yield* BoardNativeTaskMandate.recordRetainedTaskReview(reviewOp,toolRequest)
+     expect(yield* BoardNativeTaskMandate.recordRetainedTaskReview(reviewOp,toolRequest)).toEqual(recordedReview)
      expect(recordedReview).toMatchObject({status:'review-recorded-ungraded',receiptID:taskReceipt.id,verdict:'APPROVE'})
      expect(yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)).toEqual(recordedReview)
      const recordedJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
@@ -3018,6 +3239,15 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      const gradeRelay={...relay,transition:taskTransition,settledReceipt:(x:Parameters<typeof RelayWorkflowEvaluator.settledReceipt>[0])=>arm(RelayWorkflowEvaluator.settledReceipt(x))}
      const observedProcesses={...processes,run:(command:Parameters<AppProcess.Interface['run']>[0],options?:Parameters<AppProcess.Interface['run']>[1])=>Effect.sync(()=>{packageTransports++}).pipe(Effect.andThen(processes.run(command,options)))}
      const gradeServices={...reviewOp,execution:op.execution,relay:gradeRelay,publication:port,permission:{evaluate:()=>Effect.succeed('allow' as const)},processes:observedProcesses}
+const noGradePorts={...reviewOp,execution:{exclusive:op.execution.exclusive},relay:{holder:gradeRelay.holder,currentStep:gradeRelay.currentStep,settledReceipt:gradeRelay.settledReceipt},publication:port}
+const gradeReconcileInput={projectID:snap.project.id,taskID:base.taskID,reviewEventID:recordedReview.eventID,expectedTaskRevision:(yield* board.nativeState('PLN',cap.issue!.number))!.taskRuns![base.taskID]!.revision}
+const gradeReconcilePorts={...noGradePorts,publication:()=>Effect.succeed(port),withChild:((dir,use)=>Effect.gen(function*(){expect(dir).toBe(toolDirectory);return yield* use({create:()=>Effect.die('Read-only grade must not arm'),holder:gradeRelay.holder,currentStep:gradeRelay.currentStep,settledReceipt:gradeRelay.settledReceipt})})) satisfies BoardNativeTaskPreparation.Ports['withChild']}
+const reconcileGrade=(i=gradeReconcileInput)=>BoardNativeTaskPreparation.reconcileGrade(gradeReconcilePorts,coreProjectID,cap.issue!.id,i)
+expect(yield* denied(reconcileGrade())).toBe(true)
+expect(yield* denied(reconcileGrade({...gradeReconcileInput,reviewEventID:review.eventID}))).toBe(true)
+expect(yield* denied(reconcileGrade({...gradeReconcileInput,expectedTaskRevision:gradeReconcileInput.expectedTaskRevision+1}))).toBe(true)
+expect(yield* denied(reconcileGrade({...gradeReconcileInput,taskID:dependent!.id}))).toBe(true)
+expect([transitions,packageTransports,deterministicCommands]).toEqual([0,0,0])
      const beforeGrade=yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)
      const result=yield* Effect.exit(BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest))
      expect(Exit.isFailure(result)).toBe(true)
@@ -3028,7 +3258,7 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
      if(!Exit.isFailure(result))return yield* Effect.die('Actual native sandbox unexpectedly ran')
      expect(String(result.cause)).toContain('sandbox')
-     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade(gradeServices,recordRequest))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade(noGradePorts,recordRequest))).toBe(true)
      expect([transitions,packageTransports,deterministicCommands]).toEqual([1,0,0])
 
      // Synthetic controlled CHECK RESULTS in a disposable fixture only; no real test/shell is executed outside the sandbox.
@@ -3080,15 +3310,22 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through).toBe(recordedJournal.through)
      expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,recordedJournal.through!)).toEqual(recordedPlan)
      const lostGradeBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-grade-recorded'?Effect.die('controlled lost Task grade checkpoint'):board.nativeCommandWithHost(req,actor,ports)}
-     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade({...gradeServices,board:lostGradeBoard},recordRequest))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade({...noGradePorts,board:lostGradeBoard},recordRequest))).toBe(true)
      expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
      const copiedWitnessBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-grade-recorded'?board.nativeCommandWithHost(req,actor,{...ports,taskGradeWitness:{...ports.taskGradeWitness}}):board.nativeCommandWithHost(req,actor,ports)}
-     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade({...gradeServices,board:copiedWitnessBoard},recordRequest))).toBe(true)
+     expect(yield* denied(BoardNativeTaskMandate.recordTaskGrade({...noGradePorts,board:copiedWitnessBoard},recordRequest))).toBe(true)
      expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-recorded')
-     const gradeRecorded=yield* BoardNativeTaskMandate.recordTaskGrade(gradeServices,recordRequest)
+yield* board.settings('PLN',{budget_usd:0,reason:'Retained signed grade cap'},'owner')
+expect(yield* denied(reconcileGrade())).toBe(true)
+yield* board.settings('PLN',{budget_usd:null,reason:'Restore retained grade cap'},'owner')
+const composedGrade=yield* reconcileGrade()
+expect(composedGrade).toMatchObject({kind:'task-grade-recorded',status:'grade-recorded-not-accepted',reviewEventID:recordedReview.eventID,reviewReceiptID:taskReceipt.id,sessionID:toolChild.child.id,outcome:'complete',anchor:grade.anchor})
+expect(yield* reconcileGrade()).toEqual(composedGrade)
+     const gradeRecorded=yield* BoardNativeTaskMandate.recordTaskGrade(noGradePorts,recordRequest)
+     expect(gradeRecorded.eventID).toBe(composedGrade.eventID)
      expect(gradeRecorded).toMatchObject({status:'grade-recorded-not-accepted',proof:{anchor:grade.anchor,evaluation:controlledGrade}})
      expect(gradeRecorded.proof.checklist).toHaveLength(3)
-     expect(yield* BoardNativeTaskMandate.recordTaskGrade(gradeServices,recordRequest)).toEqual(gradeRecorded)
+     expect(yield* BoardNativeTaskMandate.recordTaskGrade(noGradePorts,recordRequest)).toEqual(gradeRecorded)
      expect(yield* BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest)).toEqual(grade)
      expect(yield* BoardNativeTaskMandate.recordTaskReview(reviewOp,recordRequest)).toEqual(recordedReview)
      const gradeJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
@@ -3120,6 +3357,15 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      const acceptSvc=gradeServices
      const beforeAcceptance=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,gradeJournal.through!)
      expect(beforeAcceptance).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'grade-recorded'},{executionReadiness:'waiting-for-closure'}]})
+const acceptInput={projectID:snap.project.id,taskID:base.taskID,gradeEventID:gradeRecorded.eventID,expectedTaskRevision:(yield* board.nativeState('PLN',cap.issue!.number))!.taskRuns![base.taskID]!.revision}
+const acceptFromHost=(i=acceptInput,ports=gradeReconcilePorts)=>BoardNativeTaskPreparation.acceptTask(ports,coreProjectID,cap.issue!.id,i)
+expect(yield* denied(acceptFromHost({...acceptInput,gradeEventID:recordedReview.eventID}))).toBe(true)
+expect(yield* denied(acceptFromHost({...acceptInput,expectedTaskRevision:acceptInput.expectedTaskRevision+1}))).toBe(true)
+expect(yield* denied(acceptFromHost({...acceptInput,taskID:dependent!.id}))).toBe(true)
+yield* board.settings('PLN',{budget_usd:0,reason:'Official Task acceptance cap'},'owner')
+expect(yield* denied(acceptFromHost())).toBe(true)
+yield* board.settings('PLN',{budget_usd:null,reason:'Restore official Task acceptance cap'},'owner')
+expect((yield* targetGit(['show-ref','--verify','--quiet',acceptedRef])).exitCode).toBe(1)
      const lostAcceptedBoard={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='task-accepted'?Effect.die('controlled lost official Task acceptance seal'):board.nativeCommandWithHost(req,actor,ports)}
      expect(yield* denied(BoardNativeTaskMandate.acceptTask({...acceptSvc,board:lostAcceptedBoard},acceptRequest))).toBe(true)
      expect((yield* targetGit(['rev-parse','--verify',acceptedRef])).text().trim()).toBe(expectedObject.commitSHA)
@@ -3142,7 +3388,11 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      expect((yield* targetGit(['rev-parse','--verify',acceptedRef])).text().trim()).toBe(frozen.receipt.baseSHA)
      expect((yield* targetGit(['update-ref','--no-deref',acceptedRef,expectedObject.commitSHA,frozen.receipt.baseSHA])).exitCode).toBe(0)
 
+const official=yield* acceptFromHost()
+expect(official).toMatchObject({kind:'task-accepted',status:'accepted',gradeEventID:gradeRecorded.eventID,taskID:base.taskID,commitSHA:expectedObject.commitSHA,acceptedRef})
+expect(yield* acceptFromHost()).toEqual(official)
      const accepted=yield* BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest)
+     expect(accepted.eventID).toBe(official.eventID)
      expect(accepted).toMatchObject({status:'accepted',taskID:base.taskID,commitSHA:expectedObject.commitSHA,acceptedRef})
      expect((yield* targetGit(['cat-file','commit',accepted.commitSHA])).stdout).toEqual(expectedObject.bytes)
      expect((yield* targetGit(['rev-parse','--verify',acceptedRef])).text().trim()).toBe(accepted.commitSHA)
@@ -3157,12 +3407,16 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      expect(yield* BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest)).toEqual(accepted)
      yield* Effect.promise(()=>fs.writeFile(approvedFile,fileText+'fixture changed after official acceptance'))
      expect(yield* BoardNativeTaskMandate.acceptTask({...gradeServices,localArtifactPolicy:undefined},acceptRequest)).toEqual(accepted)
+const historicalOnly={...gradeReconcilePorts,withChild:(()=>Effect.die('Historical accepted replay must not open child')) satisfies BoardNativeTaskPreparation.Ports['withChild']}
+expect(yield* acceptFromHost(acceptInput,historicalOnly)).toEqual(official)
      yield* Effect.promise(()=>fs.writeFile(approvedFile,fileText))
      expect((yield* targetGit(['update-ref','--no-deref','-d',acceptedRef,accepted.commitSHA])).exitCode).toBe(0)
      expect(yield* denied(BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest))).toBe(true)
+     expect(yield* denied(acceptFromHost(acceptInput,historicalOnly))).toBe(true)
      expect((yield* targetGit(['show-ref','--verify','--quiet',acceptedRef])).exitCode).toBe(1)
      expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closedJournal.through!)).toEqual(closedPlan)
      expect((yield* targetGit(['update-ref','--no-deref',acceptedRef,accepted.commitSHA,'0'.repeat(accepted.commitSHA.length)])).exitCode).toBe(0)
+     expect(yield* acceptFromHost(acceptInput,historicalOnly)).toEqual(official)
      expect(yield* BoardNativeTaskMandate.acceptTask(acceptSvc,acceptRequest)).toEqual(accepted)
      expect(yield* denied(BoardNativeTaskMandate.revoke(svcTask,{project:'PLN',number:cap.issue!.number,taskID:base.taskID,mandateID:toolMandate.id,reason:'must not revoke accepted Task'}))).toBe(true)
      expect(yield* denied(BoardNativeTaskMandate.gradeTaskReview(gradeServices,recordRequest))).toBe(true)
@@ -3175,10 +3429,12 @@ if(tasksV2&&approvedPublic.kind==="verified"){
      }
 
      // Only official accepted sibling basis permits next native detached worktree and staged Task.
+     expect(yield* denied(BoardNativeTaskPreparation.wpIntegrationSource(gradeReconcilePorts,coreProjectID,cap.issue!.id,{projectID:snap.project.id,taskID:base.taskID,acceptanceEventID:accepted.eventID,expectedTaskRevision:(yield* board.nativeState('PLN',cap.issue!.number))!.taskRuns![base.taskID]!.revision}))).toBe(true)
      const depMandate=yield* BoardNativeTaskMandate.propose(svcTask,depBase)
      const expectedBasis={taskID:base.taskID,acceptanceEventID:accepted.eventID,commitSHA:accepted.commitSHA,tree:frozen.receipt.tree,acceptedRef}
      expect(depMandate.action.basis).toEqual(expectedBasis)
      expect(JSON.parse(depMandate.action.prompt.slice(depMandate.action.prompt.indexOf('\n')+1)).basis).toEqual(expectedBasis)
+     expect(yield* acceptFromHost(acceptInput,historicalOnly)).toEqual(official)
      const depReplay=yield* BoardNativeTaskMandate.propose(svcTask,depBase)
      expect(depReplay.id).toBe(depMandate.id);expect(depReplay.action).toEqual(depMandate.action)
      const depDir=BoardNative.taskPlacementDirectory(directory,depMandate.id);managed.add(depDir)
@@ -3350,6 +3606,18 @@ if(tasksV2&&approvedPublic.kind==="verified"){
        const lostBind=yield* Effect.exit(BoardNativeTaskMandate.prepareWPIntegration({...generalSvc,board:lostGeneralBind},generalReq));expect(Exit.isFailure(lostBind)).toBe(true);if(Exit.isFailure(lostBind))console.log('Actual General bind loss: '+String(lostBind.cause))
        const generalChild=yield* store.get(generalID);expect(generalChild).toMatchObject({id:generalID,agent:'general',parentID:authority,model:reviewModel,location:authorityInfo.location});expect(yield* sessions.context(generalID)).toHaveLength(0)
        expect((yield* board.nativeState('PLN',cap.issue!.number))?.wpChainGeneral).toBeUndefined()
+const chainScope={boardProjectID:snap.project.id,issueID:cap.issue!.id,chainRef:chain.chainRef},chainLive=yield* BoardNative.currentWPChain(db,chainScope)
+const originalGeneral=yield* BoardNative.wpIntegrationChildPin(db,chain.chainRef,chainLive.parent)
+expect(originalGeneral?.row.id).toBe(generalID);expect(originalGeneral?.model).toEqual(reviewModel)
+const alternativeGeneral=SessionV2.ID.make(BoardNative.wpIntegrationSessionID(chain.chainRef,model))
+expect(yield* denied(BoardNativeTaskMandate.prepareWPIntegration(generalSvc,{...generalReq,model}))).toBe(true)
+expect(yield* store.get(alternativeGeneral)).toBeUndefined()
+const generalPriorCeiling=yield* models.get(authority),excludeGeneral={mode:'allowlist' as const,models:[{providerID:model.providerID,id:model.id}]};let generalNarrowed=0
+const generalRaceBoard={...board,nativeCommandWithHost:(cmd:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>cmd.action.kind==='wp-chain-bind'?board.nativeCommandWithHost(cmd,actor,{...ports,verifyWPChain:(req,a,state)=>ports.verifyWPChain!(req,a,state).pipe(Effect.tap(()=>models.set(authority,excludeGeneral).pipe(Effect.tap(()=>Effect.sync(()=>{generalNarrowed++})),Effect.orDie))) }):board.nativeCommandWithHost(cmd,actor,ports)}
+expect(yield* denied(BoardNativeTaskMandate.prepareWPIntegration({...generalSvc,board:generalRaceBoard},generalReq))).toBe(true)
+expect(generalNarrowed).toBe(1);expect((yield* board.nativeState('PLN',cap.issue!.number))?.wpChainGeneral).toBeUndefined()
+yield* models.set(authority,generalPriorCeiling)
+expect((yield* BoardNative.wpIntegrationChildPin(db,chain.chainRef,chainLive.parent))?.row.id).toBe(generalID)
        const copiedGeneralBind={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='wp-chain-bind'?board.nativeCommandWithHost(req,actor,{...ports,wpChainWitness:{...ports.wpChainWitness}}):board.nativeCommandWithHost(req,actor,ports)}
        expect(yield* denied(BoardNativeTaskMandate.prepareWPIntegration({...generalSvc,board:copiedGeneralBind},generalReq))).toBe(true)
        const generalPrepared=yield* BoardNativeTaskMandate.prepareWPIntegration(generalSvc,generalReq);expect(generalPrepared.status).toBe('bound');expect(generalPrepared.sessionID).toBe(generalID);expect(yield* BoardNativeTaskMandate.prepareWPIntegration(generalSvc,generalReq)).toEqual(generalPrepared)
@@ -3365,8 +3633,13 @@ if(tasksV2&&approvedPublic.kind==="verified"){
        const generalPending=yield* SessionInput.find(db,generalPrepared.promptID);expect(generalPending?.delivery).toBe('queue');expect(generalPending?.promotedSeq).toBeUndefined();expect((yield* board.nativeState('PLN',cap.issue!.number))?.wpChainGeneral?.queued).toBeUndefined();expect(yield* sessions.context(generalID)).toHaveLength(0)
        const goodStage=yield* BoardPlanningSession.authorizeWPIntegrationStage(db,generalID,generalPrepared.promptID,Effect.void);expect(yield* denied(sessions.prompt(rawGeneral,{...goodStage}))).toBe(true)
        const generalQueued=yield* BoardNativeTaskMandate.stageWPIntegration(generalSvc,generalReq);expect(generalQueued.status).toBe('queued');expect(generalQueued.promptID).toBe(generalPrepared.promptID);expect(generalQueued.admittedSeq).toBe(generalPending?.admittedSeq);expect(yield* BoardNativeTaskMandate.stageWPIntegration(generalSvc,generalReq)).toEqual(generalQueued)
+       const wpPorts={...generalSvc,publication:()=>Effect.succeed(port),withChild:((dir,use)=>Effect.gen(function*(){expect(dir).toBe(depDir);return yield* use(depGradeRelay)})) satisfies BoardNativeTaskPreparation.Ports['withChild']}
+       const wpHostInput={projectID:snap.project.id,taskID:dependent!.id,acceptanceEventID:depAccepted.eventID,expectedTaskRevision:(yield* board.nativeState('PLN',cap.issue!.number))!.taskRuns![dependent!.id]!.revision}
+       const wpHost=yield* BoardNativeTaskPreparation.prepareWPIntegration(wpPorts,coreProjectID,cap.issue!.id,wpHostInput,()=>Effect.succeed(reviewModel));expect(wpHost).toMatchObject({kind:'wp-integration-queued',eventID:generalQueued.eventID,sessionID:generalID,promptID:generalQueued.promptID,wakeRequested:false})
+       expect(yield* BoardNativeTaskPreparation.prepareWPIntegration(wpPorts,coreProjectID,cap.issue!.id,wpHostInput,()=>Effect.succeed(reviewModel))).toEqual(wpHost)
        const generalInputs=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,generalID)).all().pipe(Effect.orDie);expect(generalInputs).toHaveLength(1);expect(generalInputs[0]).toMatchObject({id:generalQueued.promptID,admitted_seq:generalQueued.admittedSeq,promoted_seq:null,wake_requested:false,prompt_context:null,delivery:'queue'})
        const generalState=(yield* board.nativeState('PLN',cap.issue!.number))!;expect(generalState).toMatchObject({column:'integration',revision:chainState.revision+2,wpChainGeneral:{action:{sessionID:generalID,chainRef:chain.chainRef},queued:{action:{promptID:generalQueued.promptID,admittedSeq:generalQueued.admittedSeq}}}});expect(generalState.integrationRef).toBeUndefined();expect(generalState.closureRef).toBeUndefined();
+       const assessmentHostInput={projectID:snap.project.id,queueEventID:generalQueued.eventID,expectedRevision:generalState.revision};expect(yield* denied(BoardNativeTaskPreparation.reconcileWPAssessment(wpPorts,coreProjectID,cap.issue!.id,assessmentHostInput))).toBe(true)
        expect(yield* sessions.context(generalID)).toHaveLength(0);expect(yield* denied(sessions.resume(generalID))).toBe(true)
        yield* db.update(BoardProjectTable).set({budget_usd:0}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie);expect(yield* denied(BoardNativeTaskMandate.stageWPIntegration(generalSvc,generalReq))).toBe(true);yield* db.update(BoardProjectTable).set({budget_usd:null}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
        expect((yield* sourceGit(['update-ref','--no-deref','-d',depAccepted.acceptedRef,depAccepted.commitSHA])).exitCode).toBe(0);expect(yield* denied(BoardNativeTaskMandate.stageWPIntegration(generalSvc,generalReq))).toBe(true);expect((yield* sourceGit(['update-ref','--no-deref',depAccepted.acceptedRef,depAccepted.commitSHA,'0'.repeat(depAccepted.commitSHA.length)])).exitCode).toBe(0)
@@ -3389,7 +3662,7 @@ if(tasksV2&&approvedPublic.kind==="verified"){
         const lostAssessment={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='wp-chain-assessment'?Effect.die('controlled lost General assessment seal'):board.nativeCommandWithHost(req,actor,ports)};
         const lost=yield* Effect.exit(BoardNativeTaskMandate.runWPIntegration({...runGeneralSvc,board:lostAssessment},generalReq));expect(Exit.isFailure(lost)).toBe(true);if(Exit.isFailure(lost)){console.log('Actual General assessment loss: '+String(lost.cause));expect(String(lost.cause)).toContain('controlled lost General assessment seal')}expect(generalCalls).toBe(1);expect((yield* SessionInput.find(db,generalQueued.promptID))?.promotedSeq).toBeDefined();expect((yield* board.nativeState('PLN',cap.issue!.number))?.wpChainGeneral?.assessment).toBeUndefined();
         const tampered={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>{if(req.action.kind!=='wp-chain-assessment')return board.nativeCommandWithHost(req,actor,ports);const forged={...req.action,receipt:{...req.action.receipt,reportHash:'0'.repeat(64)}};return board.nativeCommandWithHost({...req,action:forged},actor,{...ports,verifyWPChain:()=>Effect.succeed(forged)})}};
-        expect(yield* denied(BoardNativeTaskMandate.runWPIntegration({...runGeneralSvc,board:tampered},generalReq))).toBe(true);expect(generalCalls).toBe(1);const assessed=yield* BoardNativeTaskMandate.runWPIntegration(runGeneralSvc,generalReq);expect(assessed.status).toBe('assessment-recorded-not-accepted');expect(assessed.report).toEqual(report);expect(yield* BoardNativeTaskMandate.runWPIntegration(runGeneralSvc,generalReq)).toEqual(assessed);expect(generalCalls).toBe(1);
+        expect(yield* denied(BoardNativeTaskMandate.runWPIntegration({...runGeneralSvc,board:tampered},generalReq))).toBe(true);expect(generalCalls).toBe(1);const hostAssessment=yield* BoardNativeTaskPreparation.reconcileWPAssessment(wpPorts,coreProjectID,cap.issue!.id,assessmentHostInput);expect(hostAssessment).toMatchObject({kind:'wp-assessment-recorded',coverage:'declared-controls-only',verdict:'ready'});const assessed=yield* BoardNativeTaskMandate.runWPIntegration(runGeneralSvc,generalReq);expect(assessed.eventID).toBe(hostAssessment.eventID);expect(assessed.status).toBe('assessment-recorded-not-accepted');expect(assessed.report).toEqual(report);expect(yield* BoardNativeTaskMandate.runWPIntegration(runGeneralSvc,generalReq)).toEqual(assessed);expect(generalCalls).toBe(1);
         const after=(yield* board.nativeState('PLN',cap.issue!.number))!;expect(after.column).toBe('integration');expect(after.revision).toBe(generalState.revision+1);expect(after.wpChainGeneral?.assessment?.action.receipt.turn.replyID).toBe(assessed.replyID);expect(after.integrationRef).toBeUndefined();expect(after.closureRef).toBeUndefined();expect(yield* denied(sessions.resume(generalID))).toBe(true);expect(generalCalls).toBe(1);
         const assessmentThrough=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!,publicAssessment=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,assessmentThrough);expect(publicAssessment).toMatchObject({kind:'verified',wpAssessment:{eventID:assessed.eventID,replyID:assessed.replyID,reportHash:assessed.reportHash,report,coverage:'declared-controls-only'}});expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,generalBefore)).toEqual(generalBeforePlan);expect(JSON.stringify(publicAssessment)).not.toContain('[Board-host read-only integration context');
         const stats=yield* BoardNativeInsights.read(planReader,coreProjectID,{period:'year',timezone:'UTC',scope:'wp',scopeID:cap.issue!.id});expect(stats.kind).toBe('bound');if(stats.kind==='bound'){const general=stats.byModel.filter(x=>x.seat==='general');expect(general).toHaveLength(1);expect(general[0]!.metrics).toMatchObject({started:1,settled:1,unknownCost:1,usd:null})}
@@ -3436,12 +3709,13 @@ if(tasksV2&&approvedPublic.kind==="verified"){
         }
         let closureAckLost=0;const lostAck={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Writer,ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='wp-chain-close'?board.nativeCommandWithHost(req,actor,ports).pipe(Effect.tap(()=>Effect.sync(()=>{closureAckLost++})),Effect.andThen(Effect.die('controlled lost official closure ACK'))):board.nativeCommandWithHost(req,actor,ports)};
         const lostClose=yield* Effect.exit(BoardNativeTaskMandate.closeWPChain({...namedSvc,board:lostAck},generalReq));expect(Exit.isFailure(lostClose)).toBe(true);if(Exit.isFailure(lostClose))console.log('Actual official closure loss: '+String(lostClose.cause));expect(closureAckLost).toBe(1);expect((yield* board.nativeState('PLN',cap.issue!.number))?.column).toBe('finished')
-        const closed=yield* BoardNativeTaskMandate.closeWPChain(namedSvc,generalReq);expect(closed.status).toBe('officially-closed');expect(closed.proof).toMatchObject({chainEventID:chain.eventID,assessmentEventID:assessed.eventID,assessmentReplyID:assessed.replyID,gradeEventID:depGradeRecord.eventID,gradeAnchor:depGrade.proof.anchor,packageObservationID:depObserved.id,packageReportHash:depObserved.body.reportHash,commitSHA:depAccepted.commitSHA,tree:depFrozen.receipt.tree,acceptedRef:depAccepted.acceptedRef,policy:BoardNative.normalizeWPCoveragePolicy(namedPolicy),policyHash:BoardNative.wpCoveragePolicyHash(namedPolicy)})
+        const closeHostInput={projectID:snap.project.id,assessmentEventID:assessed.eventID,expectedRevision:after.revision};const closedHost=yield* BoardNativeTaskPreparation.closeWP({...wpPorts,withChild:(()=>Effect.die('Historical closure cannot open child')) satisfies BoardNativeTaskPreparation.Ports['withChild']},coreProjectID,cap.issue!.id,closeHostInput);expect(closedHost).toMatchObject({kind:'wp-officially-closed',status:'officially-closed'});
+        const closed=yield* BoardNativeTaskMandate.closeWPChain(namedSvc,generalReq);expect(closed.eventID).toBe(closedHost.eventID);expect(closed.status).toBe('officially-closed');expect(closed.proof).toMatchObject({chainEventID:chain.eventID,assessmentEventID:assessed.eventID,assessmentReplyID:assessed.replyID,gradeEventID:depGradeRecord.eventID,gradeAnchor:depGrade.proof.anchor,packageObservationID:depObserved.id,packageReportHash:depObserved.body.reportHash,commitSHA:depAccepted.commitSHA,tree:depFrozen.receipt.tree,acceptedRef:depAccepted.acceptedRef,policy:BoardNative.normalizeWPCoveragePolicy(namedPolicy),policyHash:BoardNative.wpCoveragePolicyHash(namedPolicy)})
         const closedState=(yield* board.nativeState('PLN',cap.issue!.number))!;expect(closedState).toMatchObject({column:'finished',revision:after.revision+1,closureRef:closed.receiptRef,integrationRef:closed.receiptRef});expect(closedState.wpChainClosure?.action.proof).toEqual(closed.proof)
         const selected=yield* board.nativeProject(coreProjectID);if(selected.kind!=='bound')return yield* Effect.die('Selected closure project missing');const campaign=selected.campaigns.find(c=>c.campaignID===campaignReceipt?.scopeID);expect(campaign?.memberWPIDs).toContain(cap.issue!.id);expect(campaign?.activeWPIDs).not.toContain(cap.issue!.id)
         const closureThrough=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!,closedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closureThrough);expect(closedPublic).toMatchObject({kind:'verified',wpClosure:{eventID:closed.eventID,receiptRef:closed.receiptRef,proof:closed.proof},wpAssessment:{coverage:'declared-controls-only'}});expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,assessmentThrough)).toEqual(publicAssessment);
         yield* db.update(BoardProjectTable).set({budget_usd:0}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie);expect(yield* BoardNativeTaskMandate.closeWPChain({...namedSvc,localArtifactPolicy:()=>Effect.die('Historical closed replay cannot consult policy')},generalReq)).toEqual(closed);yield* db.update(BoardProjectTable).set({budget_usd:null}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
-        expect(yield* BoardNativeTaskMandate.closeWPChain({...namedSvc,wpAcceptancePolicy:()=>Effect.die('Historical closure cannot consult owner policy port')},generalReq)).toEqual(closed);expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closureThrough)).toEqual(closedPublic);expect(yield* denied(setPolicy(0,null))).toBe(true)
+        expect(yield* BoardNativeTaskMandate.closeWPChain({...namedSvc,wpAcceptancePolicy:()=>Effect.die('Historical closure cannot consult owner policy port')},generalReq)).toEqual(closed);expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closureThrough)).toEqual(closedPublic);expect(yield* denied(setPolicy(0,null))).toBe(true);expect((yield* board.nativeScopeOptions(coreProjectID)).candidates.find(c=>c.issueID===cap.issue!.id)?.wpPolicy).toEqual({canSet:false,canRevoke:false,reason:'Exact open captured WP required'})
         const nextWP=yield* BoardNativePlanning.stage(services,downInput);expect((yield* board.nativeState('PLN',downstream.issue.number))?.column).toBe('archie-plan');expect(nextWP.admitted.delivery).toBe('queue');expect(nextWP.admitted.promotedSeq).toBeUndefined();expect(generalCalls).toBe(1);expect([depTransitions,depTransports,depCommands,depFixtureCount,depHostCount,depColdCount]).toEqual([1,0,0,1,1,1]);expect(depLucyCalls).toBe(depLucyCount);expect((yield* sourceGit(['rev-parse','HEAD'])).text()).toBe(sourceHead);expect((yield* sourceGit(['status','--porcelain=v1','-z'])).stdout).toEqual(sourceStatus)
         if(!policyDrift&&process.env.ORCHESTRA_LOCAL_TESTS==='1'&&process.env.BOARD_NATIVE_WP_CLOSURE_FIXTURE_DB){const snapshotPath=process.env.BOARD_NATIVE_WP_CLOSURE_FIXTURE_DB;if(!path.isAbsolute(snapshotPath))return yield* Effect.die('Official closure fixture path must be absolute');yield* db.run(sql`VACUUM INTO ${snapshotPath}`).pipe(Effect.orDie)}
 
@@ -3489,3 +3763,9 @@ test("campaign delegated Task native grant to pristine Relay arm without direct 
 test("tasks-v3 exact reviewed selected workflow and physical Task scope with delegated stage",()=>formalPlan(true,true,true),600000)
 test("tasks-v3 exact owner policy drift holds official closure even after restored content",()=>formalPlan(true,true,true,true),600000)
 test("tasks-v3 owner policy drift holds stale Lucy plan review before any controlled turn",()=>formalPlan(true,true,true,false,true),30000)
+
+test('tasks-v2 recorded Lucy rejection remains held with exact historical review',()=>formalPlan(true,false,false,false,false,true),30000)
+
+for(const race of ['grant','reserve','create'] as const)test('tasks-v3 owner revision fences '+race,()=>formalPlan(true,true,true,false,false,false,race),30000)
+
+test('tasks-v3 composed preparation reconciles native input ACK without wake',()=>formalPlan(true,true,true,false,false,false,undefined,true),60000)

@@ -170,10 +170,11 @@ export const place=Effect.fn('BoardNativeTaskMandate.place')(function*(s:Service
   const now=yield* derive(s,input),origin=yield* placementOrigin(s,now);if(!origin)return yield* refuse('Placement receipt missing');return {state,placement:origin}
  }))
 })
-export const propose=Effect.fn("BoardNativeTaskMandate.propose")(function*(s:Services,input:Input){
+export const propose=Effect.fn("BoardNativeTaskMandate.propose")(function*(s:Services,input:Input&{expectedTaskRevision?:number}){
   const v=yield* derive(s,input)
+  if(input.expectedTaskRevision!==undefined&&v.frozen.action.expectedTaskRevision!==input.expectedTaskRevision)return yield* refuse("Exact Task generation changed")
   if(v.replayed)return {id:v.frozen.id,action:v.frozen.action,state:v.v.state,replayed:true}
-  const state=yield* s.board.nativeCommandWithHost({project:v.v.project.key,number:v.v.issue.number,commandID:v.frozen.id,expectedRevision:v.v.state.revision,action:v.frozen.action},v.writer,{verify:noResult,verifyTask:(req,actor)=>derive(s,input).pipe(Effect.flatMap(now=>same(now.writer,actor)&&req.commandID===now.frozen.id&&same(req.action,now.frozen.action)?Effect.succeed(now.frozen.action):Effect.fail(refuse("Exact current Task mandate differs"))),Effect.mapError(boardRefused))}).pipe(Effect.mapError(e=>refuse(e.message)))
+  const state=yield* s.board.nativeCommandWithHost({project:v.v.project.key,number:v.v.issue.number,commandID:v.frozen.id,expectedRevision:v.v.state.revision,action:v.frozen.action},v.writer,{verify:noResult,verifyTask:(req,actor)=>derive(s,input).pipe(Effect.flatMap(now=>(input.expectedTaskRevision===undefined||now.frozen.action.expectedTaskRevision===input.expectedTaskRevision)&&same(now.writer,actor)&&req.commandID===now.frozen.id&&same(req.action,now.frozen.action)?Effect.succeed(now.frozen.action):Effect.fail(refuse("Exact current Task mandate differs"))),Effect.mapError(boardRefused))}).pipe(Effect.mapError(e=>refuse(e.message)))
   return {id:v.frozen.id,action:v.frozen.action,state,replayed:false}
 })
 /** Revocation is stop/control, not an execution decision. No Git or review reacquisition while held. */
@@ -253,6 +254,8 @@ export const prepareExecution=Effect.fn('BoardNativeTaskMandate.prepareExecution
   if(view.kind!=='bound'||view.project.id!==v.project.id||view.project.status!=='active'||view.project.githubRepo!==null||view.project.budgetUsd!==null)return yield* Effect.die('Task placement or project resource changed')
   const card=view.cards.find(c=>c.issue.id===v.issue.id),claim=view.campaigns.find(c=>c.activeWPIDs.includes(v.issue.id))
   if(!card||card.issue.paused||card.issue.holdBeforeMerge||(claim?.campaignID??null)!==run.campaignID||(claim&&(claim.authoritySessionID!==v.parent.id||claim.budgetUsd!==null)))return yield* Effect.die('Task hold/campaign changed')
+  const projection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,v.project.id))
+  if(v.revision.taskWorkflowBindings?!BoardNative.activeOwnerWPPolicyPin(projection,v.issue.id,v.revision.wpAcceptancePin):!!BoardNative.ownerWPAcceptancePolicy(projection,v.issue.id))return yield* Effect.die('Task owner WP acceptance policy changed')
   const current=yield* s.board.nativeState(v.project.key,v.issue.number).pipe(Effect.orDie),r=current?.taskRuns?.[input.taskID]
   if(!current||current.column!=='backend'||current.decisionID||current.planRef!==input.planRef||current.planReviewRef!==v.review.id||current.taskGraph?.validationRef!==v.validation.id||current.authoritySessionID!==v.parent.id||!r||(r.phase!=='authorized'&&r.phase!=='bound')||r.mandateID!==run.mandateID||r.authorizationID!==g.auth.id||r.reservationID!==reservation.id||r.sessionID!==id||!same(r.model,run.model)||!same(r.placement,run.placement)||r.placementRevision!==run.placementRevision)return yield* Effect.die('Task reservation no longer current')
   if(g.origin.placement)yield* BoardNative.verifyTaskPlacementRegistration(s.db,v.parent.projectID,g.origin.placement).pipe(Effect.orDie)
@@ -316,6 +319,7 @@ export const delegateAuthorization=Effect.fn('BoardNativeTaskMandate.delegateAut
   const card=view.cards.find(c=>c.issue.id===v.issue.id)
   if(!card||card.issue.paused||card.issue.holdBeforeMerge||view.questions.some(q=>q.issue===card.issue.number&&q.status==='open'&&q.blocking))return yield* refuse('Current Task is held')
   const now=yield* BoardNative.readProjectJournalEntries(s.db,v.project.id),p=BoardNative.projectedProject(now),state=p.cards.get(v.issue.id),current=state?.taskRuns?.[input.taskID]
+  if(v.revision.taskWorkflowBindings?!BoardNative.activeOwnerWPPolicyPin(p,v.issue.id,v.revision.wpAcceptancePin):!!BoardNative.ownerWPAcceptancePolicy(p,v.issue.id))return yield* refuse('Exact active owner WP acceptance policy revision required')
   if(!state||state.column!=='backend'||state.authoritySessionID!==v.parent.id||state.planRef!==origin.planRevisionID||state.planReviewRef!==origin.reviewRef||state.taskGraph?.validationRef!==origin.validationRef||state.decisionID||!current||current.phase==='revoked'||current.mandateID!==origin.mandateID||current.mandateRevision!==origin.taskMandateRevision||current.definitionHash!==origin.definitionHash||current.prompt!==run.prompt||!same(current.model,run.model)||current.campaignID!==origin.campaignID||(current.authorizationID&&current.authorizationID!==id)||BoardNative.taskCampaignAuthority(now,v.issue.id,v.parent.id,run.campaignID!)?.id!==acquisition.id)return yield* refuse('Delegated Task scope changed')
   const basis=yield* Effect.try({try:()=>BoardNative.taskDependencyBasis(state,now,v.issue.id,input.taskID),catch:()=>refuse('Required Task predecessor closure changed')})
   if(!same(basis,current.basis)||!same(basis,d.frozen.action.basis)||basis&&placement?.baseSHA!==basis.commitSHA)return yield* refuse('Delegated Task predecessor basis differs')
@@ -386,12 +390,12 @@ export const observeTurnHeld=Effect.fn('BoardNativeTaskMandate.observeTurnHeld')
  return {sessionID:id,taskID:input.taskID,eventID:rows[0]!.id,receipt:p.receipt,status:'outcome-unconfirmed' as const}
 })
 
-/** Local first-turn qualification. No tool execution, Relay grading, acceptance, or continuation. */
-export const runExecution=Effect.fn('BoardNativeTaskMandate.runExecution')(function*(s:Services&{execution:SessionExecution.Interface;relay:Pick<Relay.Interface,'holder'|'currentStep'>},input:ReservationInput,mode:BoardTaskWorkflowMandate.RunMode='qualification'){
+/** Native Task first-turn evidence and seal, independent of dispatch. */
+const taskTurnCheckpoint=Effect.fn('BoardNativeTaskMandate.taskTurnCheckpoint')(function*(s:Services&{relay:Pick<Relay.Interface,'holder'|'currentStep'>},input:ReservationInput,mode:BoardTaskWorkflowMandate.RunMode){
  const local=mode==='local-tools'
  const g=yield* grant(s,input,local),run=g.d.v.state.taskRuns?.[input.taskID]
  if(!run||(run.phase!=='queued'&&run.phase!=='turn-recorded'&&run.phase!=='turn-held')||!g.origin.placement||!run.sessionID||!run.promptID||run.admittedSeq===undefined||run.authorizationID!==g.auth.id)return yield* refuse('Exact queued isolated Task required')
- if(run.phase==='turn-held'){yield* observeTurnHeld(s,input);return yield* refuse('Task outcome unresolved; no automatic redispatch')}
+ if(run.phase==='turn-held')return {kind:'held' as const}
  const reservation=yield* verifyRecordedReservation(s,g),id=SessionV2.ID.make(run.sessionID),bound=yield* BoardTaskWorkflowMandate.readTaskBound(s.db,id).pipe(Effect.mapError(e=>refuse(e.reason)))
  const guard=Effect.gen(function*(){const next=yield* grant(s,input,local),r=yield* verifyRecordedReservation(s,next);if(!same(next.origin,g.origin)||!same(r,reservation))return yield* refuse('Current Task qualification altered')}).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_PHYSICAL',detail:e.message})))
  // The durable current check already binds authority and plan. Re-read physical custody without repeating full Atlas qualification.
@@ -417,6 +421,22 @@ export const runExecution=Effect.fn('BoardNativeTaskMandate.runExecution')(funct
   const rows=(yield* BoardNative.readJournalEntries(s.db,g.d.v.project.id)).filter(r=>r.event.issueID===g.d.v.issue.id&&r.event.commandID===commandID&&r.event.action.kind==='task-turn-recorded'&&same(r.event.action,action));if(rows.length!==1)return yield* refuse('Exact Task turn journal checkpoint absent')
   return {sessionID:id,taskID:input.taskID,promptID:observed.receipt.promptID,replyID:observed.receipt.replyID,stepEventID:observed.receipt.stepEndedEventID,eventID:rows[0]!.id,status:'recorded-ungraded' as const}
  })
+ return {kind:'ready' as const,id,bound,guard,physical,result,seal}
+})
+
+/** Observe retained exact local-tool outcome; never run or wake a Task. */
+export const recordLocalExecution=Effect.fn('BoardNativeTaskMandate.recordLocalExecution')(function*(s:Services&{relay:Pick<Relay.Interface,'holder'|'currentStep'>},input:ReservationInput){
+ const c=yield* taskTurnCheckpoint(s,input,'local-tools');if(c.kind==='held')return yield* observeTurnHeld(s,input)
+ const previous=yield* Effect.exit(c.result);if(Exit.isFailure(previous)){const interrupted=yield* Effect.exit(observeTurnHeld(s,input));if(Exit.isSuccess(interrupted))return interrupted.value;return yield* Effect.failCause(previous.cause)}
+ if(!previous.value)return yield* refuse('No exact recorded Task outcome; no dispatch permitted')
+ return yield* c.seal(previous.value)
+})
+
+/** Existing internal qualification dispatcher; unchanged execution semantics. */
+export const runExecution=Effect.fn('BoardNativeTaskMandate.runExecution')(function*(s:Services&{execution:SessionExecution.Interface;relay:Pick<Relay.Interface,'holder'|'currentStep'>},input:ReservationInput,mode:BoardTaskWorkflowMandate.RunMode='qualification'){
+ const local=mode==='local-tools',c=yield* taskTurnCheckpoint(s,input,mode)
+ if(c.kind==='held'){yield* observeTurnHeld(s,input);return yield* refuse('Task outcome unresolved; no automatic redispatch')}
+ const {id,bound,guard,physical,result,seal}=c
  const previous=yield* Effect.exit(result);if(Exit.isFailure(previous)){const observed=yield* Effect.exit(observeTurnHeld(s,input));if(Exit.isSuccess(observed))return yield* refuse('Task outcome unresolved; no automatic redispatch');return yield* Effect.failCause(previous.cause)}if(previous.value)return yield* seal(previous.value)
  if(local)yield* grant(s,input) // Never adopt foreign dirty bytes at first admission.
  const ran=yield* Effect.exit(s.execution.exclusive(id,s.execution.withRunner(id,runner=>BoardTaskWorkflowMandate.withRun(s.db,bound,s.relay,physical,runner.run({sessionID:id,force:false}),mode,guard)),{discardPending:true}).pipe(Effect.mapError(e=>refuse(String(e)))))
@@ -467,7 +487,7 @@ const verifyTaskCandidateRef=Effect.fn('BoardNativeTaskMandate.verifyTaskCandida
  const git=s.atlas.git,ref=yield* git.run(['--no-replace-objects','rev-parse','--verify',r.artifactRef],{cwd:worktree}),kind=yield* git.run(['--no-replace-objects','cat-file','-t',r.tree],{cwd:worktree})
  if(ref.exitCode||ref.truncated||ref.text().trim()!==r.tree||kind.exitCode||kind.truncated||kind.text().trim()!=='tree')return yield* refuse('Exact immutable Task candidate ref differs')
 })
-export const freezeTaskCandidate=Effect.fn('BoardNativeTaskMandate.freezeTaskCandidate')(function*(s:CandidateServices&{execution:SessionExecution.Interface},input:ReservationInput){
+export const freezeTaskCandidate=Effect.fn('BoardNativeTaskMandate.freezeTaskCandidate')(function*(s:CandidateServices&{execution:Pick<SessionExecution.Interface,'exclusive'>},input:ReservationInput){
  const initial=yield* taskCandidateBody(s,input),id=initial.action.sessionID
  if(initial.r.phase!=='turn-recorded'&&initial.r.phase!=='candidate-recorded')return yield* refuse('Frozen Task candidate already assigned to review')
  const acquired=yield* s.execution.exclusive(id,Effect.scoped(Flock.exclusive('board-task-artifact:'+initial.p.commonDirectory+':'+initial.action.receipt.artifactRef).pipe(Effect.mapError(()=>refuse('Task artifact lock unavailable')),Effect.andThen(Effect.gen(function*(){
@@ -522,7 +542,7 @@ export const prepareTaskReview=Effect.fn('BoardNativeTaskMandate.prepareTaskRevi
  })
  const first=yield* read
  yield* s.models.assertChild(first.v.parent.id,input.reviewModel).pipe(Effect.mapError(e=>refuse(String(e))))
- const guard=Effect.gen(function*(){const fresh=yield* read;if(!same(fresh.action,first.action)||!same(fresh.scope,first.scope)||!same(fresh.frozen,first.frozen))return yield* refuse('Task review scope changed');return fresh})
+ const guard=Effect.gen(function*(){const fresh=yield* read;if(!same(fresh.action,first.action)||!same(fresh.scope,first.scope)||!same(fresh.frozen,first.frozen))return yield* refuse('Task review scope changed');yield* s.models.assertChild(fresh.v.parent.id,input.reviewModel).pipe(Effect.mapError(e=>refuse(String(e))));return fresh})
  yield* BoardReviewSession.reserve(s.db,s.events,first.scope).pipe(Effect.mapError(e=>refuse(e.reason)))
  const child=yield* s.sessions.create({id:first.lead,parentID:first.v.parent.id,agent:AgentV2.ID.make('lucy'),model:input.reviewModel,location:first.v.parent.location},{inheritParentPlacement:true,beforeCommit:guard.pipe(Effect.asVoid,Effect.orDie)}).pipe(Effect.mapError(e=>refuse(String(e))))
  if(child.id!==first.lead||child.agent!=='lucy'||child.parentID!==first.v.parent.id||child.projectID!==first.v.parent.projectID||child.location.directory!==first.v.parent.location.directory||child.location.workspaceID!==first.v.parent.location.workspaceID||!same(child.model,input.reviewModel)||child.time.archived!==undefined)return yield* refuse('Cold Task reviewer identity changed')
@@ -587,7 +607,7 @@ export const reviewTaskCandidate=Effect.fn('BoardNativeTaskMandate.reviewTaskCan
 })
 
 // Record the independently proved verdict in the Board only. No backend grade or Task acceptance.
-const readTaskReviewCheckpoint=Effect.fn('BoardNativeTaskMandate.readTaskReviewCheckpoint')(function*(s:CandidateServices,input:ReservationInput&{reviewReceiptID:string},mode:'pristine'|'settlement'='pristine'){
+const readTaskReviewScope=Effect.fn('BoardNativeTaskMandate.readTaskReviewScope')(function*(s:CandidateServices,input:ReservationInput,mode:'pristine'|'settlement'='pristine'){
   const c=yield* taskCandidateBody(s,input,undefined,mode),{v,r,p,g}=c,frozen=yield* frozenFromBody(s,c)
   const replay=r.phase==='review-recorded'||r.phase==='grade-recorded'
   if(!r.sessionID||!r.review||!r.turn||!r.candidate||(r.phase!=='review-bound'&&!replay)||r.review.candidateEventID!==frozen.eventID)return yield* refuse('Exact bound Task review required')
@@ -598,6 +618,13 @@ const readTaskReviewCheckpoint=Effect.fn('BoardNativeTaskMandate.readTaskReviewC
   if(!task||definition.workCard!==v.validation.workCard)return yield* refuse('Exact approved Task contract missing')
   const reviewer=SessionV2.ID.make(r.review.reviewerSessionID),artifact:MaestroReviewRecords.TaskReviewArtifact={scope:{taskID:input.taskID,mandateID:r.mandateID,definitionHash:r.definitionHash,candidateEventID:frozen.eventID},leadSessionID:reviewer,artifactRef:frozen.receipt.artifactRef,worktree:p.directory,baseSHA:frozen.receipt.baseSHA,headSHA:frozen.receipt.tree,sha256:frozen.receipt.sha256,changedPaths:frozen.receipt.changedPaths,writePaths:g.d.workflow.writePaths,taskContract:{title:task.title,goal:task.goal,workCard:task.workCard},reviewSettings:yield* MaestroReviewTools.taskReviewSettings(s.db,v.project.id,v.parent.projectID)}
   const expected={sessionID:v.parent.id,projectID:v.parent.projectID,boardProjectID:v.project.id,issueID:v.issue.id,validationRecordID:v.validation.id,workCardHash:v.validation.workCardHash,reviewPolicyHash:v.validation.reviewPolicyHash,planRef:v.revision.id,bindEventID:binds[0]!.id,reviewerSessionID:reviewer,model:r.review.model,artifact}
+ const receiptID=BoardNative.taskReviewReceiptID({...expected,...artifact.scope,artifactRef:artifact.artifactRef,baseSHA:artifact.baseSHA,tree:artifact.headSHA,sha256:artifact.sha256,reviewSettings:artifact.reviewSettings})
+ return {c,v,r:{...r,sessionID:r.sessionID,review:r.review,turn:r.turn,candidate:r.candidate},frozen,reviewer,artifact,expected,replay,receiptID}
+})
+const readTaskReviewCheckpoint=Effect.fn('BoardNativeTaskMandate.readTaskReviewCheckpoint')(function*(s:CandidateServices,input:ReservationInput&{reviewReceiptID:string},mode:'pristine'|'settlement'='pristine'){
+ const {c,v,r,frozen,reviewer,expected,replay,receiptID}=yield* readTaskReviewScope(s,input,mode)
+ if(r.reviewBlocked)return yield* refuse('Task review already recorded as blocked; no verdict for this generation')
+ if(input.reviewReceiptID!==receiptID)return yield* refuse('Exact deterministic Task review receipt identity required')
   yield* MaestroReviewRecords.requireTaskReviewIdentity(s.db,v.parent.id,frozen.eventID,input.reviewReceiptID)
   const review=yield* MaestroReviewRecords.verifyTaskOrigin(s,input.reviewReceiptID,expected),proof=yield* BoardNative.taskReviewNativeProof(s.db,input.reviewReceiptID).pipe(Effect.mapError(e=>refuse(e.message)))
   const result={reviewReceiptID:review.id,verdict:review.verdict,settlement:{assistantMessageID:SessionMessage.ID.make(r.turn.receipt.replyID),expected:{position:r.candidate.position,attempt:0,ledgerSeq:-1}},receipt:proof}
@@ -618,11 +645,49 @@ export const recordTaskReview=Effect.fn('BoardNativeTaskMandate.recordTaskReview
 })
 
 
+const recordBlockedTaskReview=Effect.fn('BoardNativeTaskMandate.recordBlockedTaskReview')(function*(s:CandidateServices,input:ReservationInput){
+ const read=Effect.gen(function*(){
+  const scope=yield* readTaskReviewScope(s,input,'pristine'),{c,v,r,frozen,reviewer,artifact,expected}=scope
+  if(r.phase!=='review-bound'||r.reviewResult)return yield* refuse('Exact bound Task review required for blocked observation')
+  yield* MaestroReviewRecords.requireTaskReviewIdentity(s.db,v.parent.id,frozen.eventID,scope.receiptID)
+  if(yield* GovernanceRecordsV2.row(s.db,scope.receiptID))return yield* refuse('Blocked Task review conflicts with native verdict')
+  const blocked=yield* BoardNativeReviewBlocked.readRetained(s,{lead:reviewer,authoritySessionID:v.parent.id,dispatchEventID:frozen.eventID,validationRecordID:v.validation.id,boardProjectID:v.project.id,issueID:v.issue.id,candidateRef:artifact.artifactRef,stage:'code',model:expected.model,task:artifact.scope})
+  if(!blocked)return yield* refuse('No exact retained native Task review verdict or blocked finish; no review dispatch permitted')
+  const proof=yield* BoardNative.taskReviewBlockedNativeProof(s.db,{authoritySessionID:v.parent.id,projectID:v.parent.projectID,boardProjectID:v.project.id,issueID:v.issue.id,validationRecordID:v.validation.id,candidateEventID:frozen.eventID,candidateRef:artifact.artifactRef,taskID:input.taskID,mandateID:r.mandateID,definitionHash:r.definitionHash,reviewerSessionID:reviewer,model:expected.model}).pipe(Effect.mapError(e=>refuse(e.message)))
+  if(proof.promptID!==blocked.promptID||proof.replyID!==blocked.sourceReplyID||!same(proof.blockers,blocked.blockers))return yield* refuse('Blocked Task native finish and host blocker facts differ')
+  const result={candidateEventID:frozen.eventID,reviewerSessionID:reviewer,receipt:proof}
+  if(r.reviewBlocked&&!same(r.reviewBlocked,result))return yield* refuse('Recorded blocked Task review differs')
+  const action={kind:'task-review-blocked' as const,taskID:input.taskID,expectedTaskRevision:r.reviewBlocked?r.reviewBlockedRevision!-1:r.revision,planRef:input.planRef,mandateID:r.mandateID,sessionID:SessionV2.ID.make(r.sessionID),...result}
+  return {c,v,r,frozen,action,commandID:'task-review-blocked-'+r.mandateID}
+ })
+ const first=yield* read
+ if(!first.r.reviewBlocked){
+  const state=yield* s.board.nativeCommandWithHost({project:first.v.project.key,number:first.v.issue.number,commandID:first.commandID,expectedRevision:first.v.state.revision,action:first.action},first.c.g.d.writer,{verify:noResult,verifyTask:(req,actor)=>Effect.gen(function*(){const now=yield* read;if(!same(now.action,first.action)||!same(now.frozen,first.frozen)||!same(req.action,now.action)||req.commandID!==now.commandID||!same(actor,now.c.g.d.writer))return yield* refuse('Task blocked review proof changed');return now.action}).pipe(Effect.mapError(boardRefused))}).pipe(Effect.mapError(e=>refuse(e.message)))
+  if(!state.taskRuns?.[input.taskID]?.reviewBlocked)return yield* refuse('Task blocked review checkpoint absent')
+ }
+ const rows=(yield* BoardNative.readJournalEntries(s.db,first.v.project.id)).filter(e=>e.event.issueID===first.v.issue.id&&e.event.commandID===first.commandID&&e.event.action.kind==='task-review-blocked'&&same(e.event.action,first.action));if(rows.length!==1)return yield* refuse('Exact Task blocked review checkpoint missing')
+ return {eventID:rows[0]!.id,sourceReplyID:first.action.receipt.replyID,status:'review-blocked' as const}
+})
+
+/** Reconcile only genuine, already recorded native Lucy verdict or blocked finish. No analyzer or runner port. */
+export const recordRetainedTaskReview=Effect.fn('BoardNativeTaskMandate.recordRetainedTaskReview')(function*(s:CandidateServices,input:ReservationInput){
+ const current=yield* grant(s,input,true),run=current.d.v.state.taskRuns?.[input.taskID]
+ const scope=yield* readTaskReviewScope(s,input,run?.reviewResult?'settlement':'pristine')
+ yield* MaestroReviewRecords.requireTaskReviewIdentity(s.db,scope.v.parent.id,scope.frozen.eventID,scope.receiptID)
+ const row=yield* GovernanceRecordsV2.row(s.db,scope.receiptID)
+ if(!row)return yield* recordBlockedTaskReview(s,input)
+if(scope.r.reviewBlocked)return yield* refuse('Task review already recorded as blocked; no verdict for this generation')
+ if(!(yield* MaestroReviewRecords.readTaskReview(s.db,scope.receiptID)))return yield* refuse('Existing Task review receipt inconsistent; no review dispatch permitted')
+ return yield* recordTaskReview(s,{...input,reviewReceiptID:scope.receiptID})
+})
+
 // Internal one-step signed grade qualifier. A grade is not official Task acceptance.
-type TaskGradeServices=CandidateServices&{execution:SessionExecution.Interface;relay:Pick<Relay.Interface,'holder'|'currentStep'|'transition'|'settledReceipt'>;publication:RelayWorkflowBinding.PublicationPort;permission:Pick<PermissionV2.Interface,'evaluate'>;processes:AppProcess.Interface}
+type TaskGradeReadServices=CandidateServices&{execution:Pick<SessionExecution.Interface,'exclusive'>;relay:Pick<Relay.Interface,'holder'|'currentStep'|'settledReceipt'>;publication:RelayWorkflowBinding.PublicationPort}
+type TaskGradeLivePorts={relay:Pick<Relay.Interface,'transition'>;permission:Pick<PermissionV2.Interface,'evaluate'>;processes:AppProcess.Interface}
+type TaskGradeServices=TaskGradeReadServices&TaskGradeLivePorts&{relay:TaskGradeReadServices['relay']&TaskGradeLivePorts['relay']}
 const gradeHeld=(e:unknown)=>e instanceof RelayWorkflowBinding.Held?e:new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_GRADE_HELD',detail:e instanceof Error?e.message:String(e)})
 const gradeProofFromSigned=(signed:Effect.Success<ReturnType<NonNullable<Relay.Interface['settledReceipt']>>>)=>Schema.decodeUnknownSync(BoardSchema.NativeTaskGradeProof)({anchor:signed.anchor,evaluation:signed.evaluation,checklist:signed.checklist.map(x=>({seq:x.seq,h:x.h,item:x.item,verdict:x.verdict,graded_by:x.graded_by,oracle:x.oracle,...(x.host_check!==undefined?{host_check:x.host_check}:{}),...(x.event_id!==undefined?{event_id:x.event_id}:{}),...(x.revision!==undefined?{revision:x.revision}:{})}))})
-const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(function*(s:TaskGradeServices,input:ReservationInput&{reviewReceiptID:string},mode:'grade'|'verify'='grade'){
+const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(function*(s:TaskGradeReadServices,input:ReservationInput&{reviewReceiptID:string},live?:TaskGradeLivePorts){
  const read=Effect.gen(function*(){
   const checked=yield* readTaskReviewCheckpoint(s,input,'settlement'),{c,v,action,frozen}=checked,r=c.r
   if((r.phase!=='review-recorded'&&r.phase!=='grade-recorded')||!r.reviewResult||action.verdict!=='APPROVE')return yield* refuse('An approved recorded Task review is required; no grade for REJECT or unqualified rework')
@@ -650,23 +715,22 @@ const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(func
   if(view.wp!==first.wp||view.position!==settlement.expected.position||view.human||(view.pending&&(!same(view.pending.binding,binding)||!same(view.pending.settlement,settlement))))return yield* refuse('Exact Task grade cursor differs')
   let prepared:{outcome:WorkflowSettlementV2.Outcome;eventID?:string}|undefined,evaluated:RelayArm.Evaluation|undefined
   const host={projectID:first.checked.v.parent.projectID,sessionID:first.checked.v.parent.id}
-  const profile:ToolSafety.Profile={requireSandbox:true,writeRoots:[],sandbox:{enabled:true,scratch:true,unconfinedFallback:false,allowedDomains:[],readRoots:[p.directory],denyPaths:[p.commonDirectory],readyPinned:true}}
-  const commandPermit=(program:string)=>Effect.gen(function*(){
-   for(const sessionID of [first.checked.v.parent.id,id]){
-    if((yield* s.permission.evaluate({sessionID,action:'bash',resources:[program],metadata:{completionCheck:true}}))!=='allow')return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_COMMAND_PERMISSION_UNAVAILABLE'})
-   }
-  }).pipe(Effect.mapError(gradeHeld))
-  const nativePermit=(x:{program:string;cwd:string;env:Readonly<Record<string,string>>})=>Effect.gen(function*(){
-   if(x.cwd!==p.directory||!same(x.env,binding.definition.parameters)||!first.controls.some(c=>!c.host_check&&c.cmd===x.program))return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_COMMAND_SCOPE_MISMATCH'})
-   yield* guard;yield* commandPermit(x.program)
-  })
-
-  if(mode==='grade'&&first.checked.c.r.phase==='review-recorded'&&(view.pending||(view.state==='active'&&view.attempt===settlement.expected.attempt&&view.ledgerSeq===settlement.expected.ledgerSeq))){
-   evaluated=yield* BoardTaskWorkflowMandate.withGrade(s.db,first.bound,settlement,guard.pipe(Effect.asVoid),s.relay.transition({token,binding,settlement,agentID:id,revalidate:()=>guard.pipe(Effect.asVoid),prepare:()=>Effect.gen(function*(){
+  if(live&&first.checked.c.r.phase==='review-recorded'&&(view.pending||(view.state==='active'&&view.attempt===settlement.expected.attempt&&view.ledgerSeq===settlement.expected.ledgerSeq))){
+   const profile:ToolSafety.Profile={requireSandbox:true,writeRoots:[],sandbox:{enabled:true,scratch:true,unconfinedFallback:false,allowedDomains:[],readRoots:[p.directory],denyPaths:[p.commonDirectory],readyPinned:true}}
+   const commandPermit=(program:string)=>Effect.gen(function*(){
+    for(const sessionID of [first.checked.v.parent.id,id]){
+     if((yield* live.permission.evaluate({sessionID,action:'bash',resources:[program],metadata:{completionCheck:true}}))!=='allow')return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_COMMAND_PERMISSION_UNAVAILABLE'})
+    }
+   }).pipe(Effect.mapError(gradeHeld))
+   const nativePermit=(x:{program:string;cwd:string;env:Readonly<Record<string,string>>})=>Effect.gen(function*(){
+    if(x.cwd!==p.directory||!same(x.env,binding.definition.parameters)||!first.controls.some(c=>!c.host_check&&c.cmd===x.program))return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_COMMAND_SCOPE_MISMATCH'})
+    yield* guard;yield* commandPermit(x.program)
+   })
+   evaluated=yield* BoardTaskWorkflowMandate.withGrade(s.db,first.bound,settlement,guard.pipe(Effect.asVoid),live.relay.transition({token,binding,settlement,agentID:id,revalidate:()=>guard.pipe(Effect.asVoid),prepare:()=>Effect.gen(function*(){
     yield* guard
     for(const control of first.controls)if(!control.host_check)yield* commandPermit(control.cmd!)
-    const authorize=(command:string)=>Effect.gen(function*(){const request={sessionID:first.checked.v.parent.id,action:'bash',resources:[command],metadata:{completionCheck:true}};if((yield* s.permission.evaluate(request))!=='allow')return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_PACKAGE_PERMISSION_UNAVAILABLE'})})
-    const verified=yield* WorkflowSettlementV2.verification(p.directory,authorize,{profile,projectID:host.projectID}).pipe(Effect.provideService(FSUtil.Service,s.atlas.fs),Effect.provideService(AppProcess.Service,s.processes),Effect.mapError(gradeHeld))
+    const authorize=(command:string)=>Effect.gen(function*(){const request={sessionID:first.checked.v.parent.id,action:'bash',resources:[command],metadata:{completionCheck:true}};if((yield* live.permission.evaluate(request))!=='allow')return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_PACKAGE_PERMISSION_UNAVAILABLE'})})
+    const verified=yield* WorkflowSettlementV2.verification(p.directory,authorize,{profile,projectID:host.projectID}).pipe(Effect.provideService(FSUtil.Service,s.atlas.fs),Effect.provideService(AppProcess.Service,live.processes),Effect.mapError(gradeHeld))
     if(verified.outcome.status!=='pass'&&verified.outcome.status!=='fail')return yield* new RelayWorkflowBinding.Held({reason:'WORKFLOW_TASK_PACKAGE_EVIDENCE_UNAVAILABLE',detail:verified.reason??verified.outcome.status})
     yield* guard
     if(verified.outcome.status==='pass'){
@@ -707,12 +771,12 @@ const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(func
  const {witness,...result}=acquired.value;return {result,checked:first.checked,witness}
 })
 
-export const gradeTaskReview=(s:TaskGradeServices,input:ReservationInput&{reviewReceiptID:string})=>resolveTaskGrade(s,input,'grade').pipe(Effect.map(x=>x.result))
+export const gradeTaskReview=(s:TaskGradeServices,input:ReservationInput&{reviewReceiptID:string})=>resolveTaskGrade(s,input,{relay:s.relay,permission:s.permission,processes:s.processes}).pipe(Effect.map(x=>x.result))
 
 // This checkpoint consumes only a read-only verified existing signed grade; never performs a grade.
-export const recordTaskGrade=Effect.fn('BoardNativeTaskMandate.recordTaskGrade')(function*(s:TaskGradeServices,input:ReservationInput&{reviewReceiptID:string}){
+export const recordTaskGrade=Effect.fn('BoardNativeTaskMandate.recordTaskGrade')(function*(s:TaskGradeReadServices,input:ReservationInput&{reviewReceiptID:string}){
  const read=Effect.gen(function*(){
-  const x=yield* resolveTaskGrade(s,input,'verify'),{checked,result}=x,{c,v,frozen}=checked,r=c.r
+  const x=yield* resolveTaskGrade(s,input),{checked,result}=x,{c,v,frozen}=checked,r=c.r
   if(r.phase!=='review-recorded'&&r.phase!=='grade-recorded')return yield* refuse('Exact Task grade phase required')
   const action={kind:'task-grade-recorded' as const,taskID:input.taskID,expectedTaskRevision:r.phase==='grade-recorded'?r.gradeResultRevision!-1:r.revision,planRef:input.planRef,mandateID:r.mandateID,sessionID:SessionV2.ID.make(r.sessionID!),candidateEventID:frozen.eventID,reviewEventID:result.reviewEventID,reviewReceiptID:input.reviewReceiptID,settlement:checked.action.settlement,proof:result.proof}
   if(r.gradeResult&&(r.gradeResult.candidateEventID!==action.candidateEventID||r.gradeResult.reviewEventID!==action.reviewEventID||r.gradeResult.reviewReceiptID!==action.reviewReceiptID||!same(r.gradeResult.settlement,action.settlement)||!same(r.gradeResult.proof,action.proof)))return yield* refuse('Recorded Task grade differs')
@@ -728,14 +792,14 @@ export const recordTaskGrade=Effect.fn('BoardNativeTaskMandate.recordTaskGrade')
 })
 
 // A Task acceptance produces one canonical immutable Git object/ref, then the Maestro records official closure.
-const acceptedObject=Effect.fnUntraced(function*(s:CandidateServices,cwd:string,x:Parameters<typeof BoardNative.taskAcceptedCommit>[0],create:boolean){
+const acceptedObject=Effect.fnUntraced(function*(s:Pick<CandidateServices,'atlas'>,cwd:string,x:Parameters<typeof BoardNative.taskAcceptedCommit>[0],create:boolean){
  const expected=yield* Effect.try({try:()=>BoardNative.taskAcceptedCommit(x),catch:()=>refuse('Invalid deterministic Task accepted commit identity')}),git=WorkflowReviewV2.literalGit(s.atlas.git)
  if(create){const wrote=yield* git.run(['hash-object','-t','commit','-w','--stdin'],{cwd,stdin:Stream.make(expected.bytes)});if(wrote.exitCode||wrote.truncated||wrote.text().trim()!==expected.commitSHA)return yield* refuse('Deterministic Task commit write differs')}
  const raw=yield* git.run(['cat-file','commit',expected.commitSHA],{cwd}),tree=yield* git.run(['cat-file','-t',x.tree],{cwd}),base=yield* git.run(['cat-file','-t',x.baseSHA],{cwd})
  if(raw.exitCode||raw.truncated||!raw.stdout.equals(expected.bytes)||tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* refuse('Exact accepted Task commit or objects unavailable')
  return expected.commitSHA
 })
-const verifyAcceptedRef=Effect.fnUntraced(function*(s:CandidateServices,cwd:string,ref:string,sha:string){
+const verifyAcceptedRef=Effect.fnUntraced(function*(s:Pick<CandidateServices,'atlas'>,cwd:string,ref:string,sha:string){
  const git=WorkflowReviewV2.literalGit(s.atlas.git),symbolic=yield* git.run(['symbolic-ref','-q',ref],{cwd}),value=yield* git.run(['rev-parse','--verify',ref],{cwd})
  if(symbolic.exitCode!==1||symbolic.truncated||value.exitCode||value.truncated||value.text().trim()!==sha)return yield* refuse('Exact direct accepted Task ref unavailable')
 })
@@ -751,8 +815,8 @@ const localTaskPolicy=Effect.fnUntraced(function*(s:LocalPolicyPorts,plan:typeof
  }
  return {closureAuthority:'maestro' as const,linearTaskChain:'general-after-reviewed-deltas-v1' as const,wpAcceptance:pin.policy}
 })
-type TaskAcceptanceServices=TaskGradeServices&LocalPolicyPorts
-const readAcceptedTask=Effect.fn('BoardNativeTaskMandate.readAcceptedTask')(function*(s:CandidateServices,input:AcceptanceInput){
+type TaskAcceptanceServices=TaskGradeReadServices&LocalPolicyPorts
+export const readAcceptedTask=Effect.fn('BoardNativeTaskMandate.readAcceptedTask')(function*(s:Pick<Services,'db'|'store'|'events'|'board'|'atlas'|'placementPorts'>,input:AcceptanceInput){
  const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,input.planRef).pipe(Effect.mapError(e=>refuse(e.reason)))
  if(plan.revision!=='v4')return yield* refuse('Exact Board Task plan required')
  const origin=plan.upstreamAttribution.dispatch,coreProjectID=plan.upstreamAttribution.projectID,project=yield* s.board.nativeProject(coreProjectID).pipe(Effect.mapError(e=>refuse(e.message)))
@@ -847,10 +911,11 @@ export const composeWPChain=Effect.fn('BoardNativeTaskMandate.composeWPChain')(f
  const first=yield* read;return yield* Effect.scoped(Flock.exclusive('board-wp-chain:'+first.action.proof.commonDirectory+':'+first.v.issue.id).pipe(Effect.mapError(()=>chainRefused('WP chain lock unavailable')),Effect.andThen(Effect.gen(function*(){const replay=yield* readWPChain(s,input);if(replay)return replay;const now=yield* read;if(!same(now.action,first.action)||!same(now.writer,first.writer))return yield* chainRefused('WP chain authority changed');const state=yield* s.board.nativeCommandWithHost({project:now.v.project.key,number:now.v.issue.number,commandID:now.action.chainRef,expectedRevision:now.v.state.revision,action:now.action},now.writer,{verify:noResult,wpChainWitness:now.witness,verifyWPChain:(req,actor)=>read.pipe(Effect.flatMap(f=>same(f.action,now.action)&&same(req.action,now.action)&&req.commandID===now.action.chainRef&&same(f.writer,actor)?Effect.succeed(f.action):Effect.fail(chainRefused('WP chain changed'))),Effect.mapError(boardRefused))}).pipe(Effect.mapError(e=>chainRefused(e.message)));if(state.column!=='integration'||state.wpChain?.chainRef!==now.action.chainRef)return yield* chainRefused('WP integration checkpoint missing');const saved=yield* readWPChain(s,input);if(!saved)return yield* chainRefused('WP chain receipt absent');return saved}))));
 },Effect.catchDefect(()=>Effect.fail(chainRefused('WP chain acquisition failed'))))
 
-export type WPGeneralServices=WPChainServices&{wpAcceptancePolicy?:MaestroPlanningTools.WPPolicySource;sessions:Pick<SessionV2.Interface,'create'|'prompt'>;models:Pick<SessionSubagentModels.Interface,'assertChild'|'assert'>;publication:RelayWorkflowBinding.PublicationPort;relay:Pick<Relay.Interface,'settledReceipt'>}
+type WPGeneralReadServices=WPChainServices&{publication:RelayWorkflowBinding.PublicationPort;relay:Pick<Relay.Interface,'settledReceipt'>}
+export type WPGeneralServices=WPGeneralReadServices&{sessions:Pick<SessionV2.Interface,'create'|'prompt'>;models:Pick<SessionSubagentModels.Interface,'assertChild'|'assert'>}
 export type WPGeneralInput=WPChainInput&{model:Model.Ref}
 const generalHeld=(e:unknown)=>new RelayWorkflowBinding.Held({reason:'BOARD_PLANNING_WP_INTEGRATION_HELD',detail:e instanceof Error?e.message:String(e)})
-const readGeneral=Effect.fnUntraced(function*(s:WPGeneralServices,input:WPGeneralInput){
+const readGeneral=Effect.fnUntraced(function*(s:WPGeneralReadServices,input:WPGeneralInput){
  const chain=yield* readWPChain(s,input);if(!chain||!s.placementPorts||!s.relay.settledReceipt)return yield* chainRefused('Current exact WP chain, policy and signed receipt reader required');const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,input.planRef).pipe(Effect.mapError(e=>chainRefused(e.reason)));if(plan.revision!=='v4')return yield* chainRefused('Exact Board WP plan required');const v=yield* BoardNative.currentWPChain(s.db,{boardProjectID:plan.upstreamAttribution.dispatch.boardProjectID,issueID:plan.upstreamAttribution.dispatch.issueID,chainRef:chain.chainRef}).pipe(Effect.mapError(e=>chainRefused(e.message)));
  const parent=yield* s.store.get(v.parent.id);if(!parent||parent.agent!=='maestro'||parent.parentID||parent.projectID!==s.location.project.id||parent.location.directory!==s.location.directory||parent.location.workspaceID!==undefined||!parent.model||!same(parent.model,v.parent.model))return yield* chainRefused('Current WP Maestro placement changed');
  const source=yield* chainSource(s,chain.proof,parent.projectID);if((yield* s.placementPorts.git.history.head(source))!==chain.proof.baseSHA)return yield* chainRefused('Original WP source head moved');const status=yield* WorkflowReviewV2.literalGit(s.atlas.git).run(['status','--porcelain=v1','--untracked-files=all','-z'],{cwd:source.worktree});if(status.exitCode||status.truncated||status.stdout.length)return yield* chainRefused('Original WP source dirty');
@@ -877,25 +942,28 @@ export const stageWPIntegration=Effect.fn('BoardNativeTaskMandate.stageWPIntegra
 })
 
 export type WPGeneralRunServices=WPGeneralServices&{execution:SessionExecution.Interface}
-const readWPAssessment=Effect.fnUntraced(function*(s:WPGeneralServices,input:WPGeneralInput){
+export const readWPAssessment=Effect.fnUntraced(function*(s:WPChainServices,input:WPGeneralInput){
  const chain=yield* readWPChain(s,input);if(!chain)return undefined;const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,input.planRef).pipe(Effect.mapError(e=>chainRefused(e.reason)));if(plan.revision!=='v4')return yield* chainRefused('Exact Board WP plan required');const d=plan.upstreamAttribution.dispatch,history=yield* BoardNative.readProjectJournalEntries(s.db,BoardSchema.ProjectID.make(d.boardProjectID)),rows=BoardNative.cardJournalEntries(history).filter(r=>r.event.issueID===d.issueID&&r.event.action.kind==='wp-chain-assessment');if(!rows.length)return undefined;const row=rows[0]!,a=row.event.action,id=BoardNative.wpIntegrationSessionID(chain.chainRef,input.model);if(rows.length!==1||a.kind!=='wp-chain-assessment'||a.chainRef!==chain.chainRef||a.sessionID!==id||row.event.commandID!=='wp-chain-assessment-'+chain.chainRef||row.event.actor.kind!=='seat'||row.event.actor.seat!=='general'||row.event.actor.sessionID!==id||row.event.actor.messageID!==a.receipt.turn.replyID||row.event.actor.callID!==null||!same(row.event.actor.model,input.model))return yield* chainRefused('Exact historical General assessment identity differs');
  const before=BoardNative.projectedProject(history.filter(r=>r.seq<row.seq)).cards.get(BoardSchema.IssueID.make(d.issueID)),g=before?.wpChainGeneral,q=g?.queued,bind=BoardNative.cardJournalEntries(history).find(r=>r.id===a.bindEventID&&r.seq<row.seq),queue=BoardNative.cardJournalEntries(history).find(r=>r.id===a.queueEventID&&r.seq<row.seq);if(!before||before.column!=='integration'||before.wpChain?.chainRef!==chain.chainRef||!g||!q||g.assessment||q.revision!==before.revision||!bind||!queue||bind.event.issueID!==d.issueID||queue.event.issueID!==d.issueID||!same(bind.event.action,g.action)||!same(queue.event.action,q.action)||q.action.bindEventID!==bind.id||g.action.sessionID!==id||!same(g.action.model,input.model))return yield* chainRefused('Exact historical General queue unavailable');
  const actual=yield* BoardNative.wpIntegrationAssessmentProof(s.db,{sessionID:id,promptID:q.action.promptID,admittedSeq:q.action.admittedSeq,prompt:BoardNative.wpChainPrompt(chain.proof,g.action),model:g.action.model,chainRef:chain.chainRef,chain:chain.proof}).pipe(Effect.mapError(e=>chainRefused(e.message)));if(!same(actual,a.receipt))return yield* chainRefused('Historical General assessment evidence differs');return {eventID:row.id,sessionID:SessionV2.ID.make(id),replyID:a.receipt.turn.replyID,chainRef:chain.chainRef,report:a.receipt.report,reportHash:a.receipt.reportHash,status:'assessment-recorded-not-accepted' as const}
 },Effect.catchDefect(()=>Effect.fail(chainRefused('Historical General assessment acquisition failed'))))
-export const runWPIntegration=Effect.fn('BoardNativeTaskMandate.runWPIntegration')(function*(s:WPGeneralRunServices,input:WPGeneralInput){
+const resolveWPIntegration=Effect.fn('BoardNativeTaskMandate.resolveWPIntegration')(function*(s:WPGeneralReadServices,input:WPGeneralInput,live?:Pick<SessionExecution.Interface,'exclusive'|'withRunner'>){
  const old=yield* readWPAssessment(s,input);if(old)return old;
  const first=yield* readGeneral(s,input),id=first.id,initial=yield* BoardPlanningSession.exactWPIntegration(s.db,id).pipe(Effect.mapError(e=>chainRefused(e.reason))),sealed=initial.v.state.wpChainGeneral?.queued;if(!sealed)return yield* chainRefused('Exact sealed General queue required');const queues=BoardNative.cardJournalEntries(initial.v.history).filter(r=>r.event.issueID===initial.v.issue.id&&r.event.commandID==='wp-chain-queued-'+first.chain.chainRef&&same(r.event.action,sealed.action));if(queues.length!==1)return yield* chainRefused('Exact General queue event missing');const queueEventID=queues[0]!.id;
  const guard=Effect.gen(function*(){const fresh=yield* readGeneral(s,input),current=yield* BoardPlanningSession.exactWPIntegration(s.db,id).pipe(Effect.mapError(e=>chainRefused(e.reason)));if(!same(fresh.action,first.action)||!same(fresh.writer,first.writer)||!same(current.v.state.wpChainGeneral?.queued,sealed)||current.bindEventID!==initial.bindEventID||current.promptID!==initial.promptID||current.body!==initial.body)return yield* chainRefused('Current General evaluation scope changed');return fresh});const physical=guard.pipe(Effect.asVoid,Effect.mapError(generalHeld));
  const observe=Effect.gen(function*(){const q=yield* SessionInput.find(s.db,initial.promptID);if(!q||q.sessionID!==id||q.admittedSeq!==sealed.action.admittedSeq)return yield* chainRefused('Exact General input unavailable');if(q.promotedSeq===undefined)return undefined;return yield* BoardNative.wpIntegrationAssessmentProof(s.db,{sessionID:id,promptID:initial.promptID,admittedSeq:sealed.action.admittedSeq,prompt:initial.body,model:input.model,chainRef:first.chain.chainRef,chain:first.chain.proof}).pipe(Effect.mapError(e=>chainRefused('General outcome retained or unknown; no redispatch: '+e.message)))});
  const seal=(receipt:NonNullable<Effect.Success<typeof observe>>)=>Effect.gen(function*(){const fresh=yield* guard,action={kind:'wp-chain-assessment' as const,chainRef:first.chain.chainRef,bindEventID:initial.bindEventID,queueEventID,sessionID:id,receipt},writer:Writer={kind:'seat',seat:'general',sessionID:id,messageID:receipt.turn.replyID,callID:null,model:input.model};const state=yield* s.board.nativeCommandWithHost({project:fresh.v.project.key,number:fresh.v.issue.number,commandID:'wp-chain-assessment-'+action.chainRef,expectedRevision:fresh.v.state.revision,action},writer,{verify:noResult,wpChainWitness:fresh.witness,taskGradeWitness:fresh.signed,verifyWPChain:(req,actor)=>Effect.gen(function*(){yield* guard;const observed=yield* observe;if(!observed||!same(observed,receipt)||!same(req.action,action)||req.commandID!=='wp-chain-assessment-'+action.chainRef||!same(actor,writer))return yield* chainRefused('Exact General assessment changed');return action}).pipe(Effect.mapError(boardRefused))}).pipe(Effect.mapError(e=>chainRefused(e.message)));if(state.column!=='integration'||!same(state.wpChainGeneral?.assessment?.action,action)||state.integrationRef||state.closureRef)return yield* chainRefused('General advisory checkpoint missing');const saved=yield* readWPAssessment(s,input);if(!saved)return yield* chainRefused('General assessment receipt absent');return saved});
- const before=yield* observe;if(before)return yield* seal(before);yield* guard;
- const ran=yield* s.execution.exclusive(id,s.execution.withRunner(id,runner=>BoardPlanningSession.withWPIntegrationRun(s.db,id,physical,runner.run({sessionID:id,force:false}))),{discardPending:false}).pipe(Effect.mapError(e=>chainRefused(String(e))));if(Option.isNone(ran))return yield* chainRefused('General execution busy');yield* guard;const receipt=yield* observe;if(!receipt)return yield* chainRefused('General outcome retained or unknown; no automatic redispatch');return yield* seal(receipt)
+ const before=yield* observe;if(before)return yield* seal(before);if(!live)return yield* chainRefused('No exact retained General assessment; no dispatch permitted');yield* guard;
+ const ran=yield* live.exclusive(id,live.withRunner(id,runner=>BoardPlanningSession.withWPIntegrationRun(s.db,id,physical,runner.run({sessionID:id,force:false}))),{discardPending:false}).pipe(Effect.mapError(e=>chainRefused(String(e))));if(Option.isNone(ran))return yield* chainRefused('General execution busy');yield* guard;const receipt=yield* observe;if(!receipt)return yield* chainRefused('General outcome retained or unknown; no automatic redispatch');return yield* seal(receipt)
 })
 
-const readWPClosure=Effect.fnUntraced(function*(s:WPGeneralServices,input:WPGeneralInput){
+export const runWPIntegration=(s:WPGeneralRunServices,input:WPGeneralInput)=>resolveWPIntegration(s,input,s.execution)
+export const recordRetainedWPAssessment=(s:WPGeneralReadServices,input:WPGeneralInput)=>resolveWPIntegration(s,input)
+
+export const readWPClosure=Effect.fnUntraced(function*(s:WPChainServices,input:WPGeneralInput){
  const chain=yield* readWPChain(s,input);if(!chain)return undefined;const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,input.planRef).pipe(Effect.mapError(e=>chainRefused(e.reason)));if(plan.revision!=='v4')return yield* chainRefused('Exact Board WP plan required');const d=plan.upstreamAttribution.dispatch,history=yield* BoardNative.readProjectJournalEntries(s.db,BoardSchema.ProjectID.make(d.boardProjectID)),rows=BoardNative.cardJournalEntries(history).filter(r=>r.event.issueID===d.issueID&&r.event.action.kind==='wp-chain-close');if(!rows.length)return undefined;const row=rows[0]!,a=row.event.action;if(rows.length!==1||a.kind!=='wp-chain-close'||a.chainRef!==chain.chainRef||row.event.commandID!==a.receiptRef||row.event.actor.kind!=='seat'||row.event.actor.seat!=='maestro'||row.event.actor.sessionID!==plan.sessionID)return yield* chainRefused('Exact historical WP closure differs');const closed=BoardNative.projectedProject(history.filter(r=>r.seq<=row.seq)).cards.get(BoardSchema.IssueID.make(d.issueID));if(!closed||closed.column!=='finished'||closed.closureRef!==a.receiptRef||!same(closed.wpChainGeneral?.action.model,input.model))return yield* chainRefused('Historical WP closure scope differs');const pinned=yield* BoardNativePlanRead.read(s,plan.upstreamAttribution.projectID,d.issueID,row.seq).pipe(Effect.mapError(e=>chainRefused(e.message)));if(pinned.kind!=='verified'||pinned.planRef!==input.planRef||pinned.readiness.validationID!==input.validationRef||!same(pinned.wpClosure,{eventID:row.id,receiptRef:a.receiptRef,proof:a.proof}))return yield* chainRefused('Historical official WP evidence unavailable');return {eventID:row.id,chainRef:a.chainRef,receiptRef:a.receiptRef,proof:a.proof,status:'officially-closed' as const}
 },Effect.catchDefect(()=>Effect.fail(chainRefused('Historical WP closure acquisition failed'))))
-export const closeWPChain=Effect.fn('BoardNativeTaskMandate.closeWPChain')(function*(s:WPGeneralServices,input:WPGeneralInput){
+export const closeWPChain=Effect.fn('BoardNativeTaskMandate.closeWPChain')(function*(s:WPGeneralReadServices,input:WPGeneralInput){
  const old=yield* readWPClosure(s,input);if(old)return old;
  const read=Effect.gen(function*(){const fresh=yield* readGeneral(s,input),{v,chain}=fresh;const policy=fresh.policy;if(policy.closureAuthority!=='maestro'||policy.linearTaskChain!==chain.proof.policy||!policy.wpAcceptance)return yield* chainRefused('Explicit Maestro named coverage policy required');const pin=v.plan.wpAcceptancePin;if(!pin)return yield* chainRefused('Reviewed WP acceptance policy pin required');const observedPin=yield* Effect.try({try:()=>BoardNative.makeWPAcceptancePin(policy.wpAcceptance!),catch:()=>chainRefused('Current WP acceptance policy invalid')});if(!same(observedPin,pin))return yield* chainRefused('Current WP acceptance policy differs from reviewed pin');yield* MaestroPlanningTools.verifyCurrentWPPolicyPin(s,v.plan).pipe(Effect.mapError(e=>chainRefused(e.message)));const x=yield* Effect.try({try:()=>BoardNative.wpClosureOrigins(v.state,v.history,v.issue.id),catch:()=>chainRefused('Exact ready General and named terminal evidence required')});const actual=yield* BoardNative.wpIntegrationAssessmentProof(s.db,{sessionID:x.g.action.sessionID,promptID:x.q.action.promptID,admittedSeq:x.q.action.admittedSeq,prompt:BoardNative.wpChainPrompt(chain.proof,x.g.action),model:x.g.action.model,chainRef:chain.chainRef,chain:chain.proof}).pipe(Effect.mapError(e=>chainRefused(e.message)));if(!same(actual,x.x.action.receipt))return yield* chainRefused('Exact General assessment changed');const bound=yield* BoardTaskWorkflowMandate.readTaskBound(s.db,x.leaf.sessionID!).pipe(Effect.mapError(e=>chainRefused(e.reason)));yield* BoardTaskWorkflowMandate.verifyAcceptedWPLeaf(s.db,v,bound).pipe(Effect.mapError(e=>chainRefused(e.reason)));const observation=yield* BoardNative.readPackageObservation(s.db,x.packageObservationID,BoardNative.packageObservationScope(bound,x.grade.candidateEventID,x.leaf.candidate!.receipt,x.grade.reviewReceiptID,x.grade.settlement)).pipe(Effect.mapError(e=>chainRefused(e.message)));const action=yield* Effect.try({try:()=>BoardNative.wpClosureAction(v.state,v.history,v.issue.id,pin.policy,observation),catch:()=>chainRefused('Exact named package case coverage not demonstrated')});return {...fresh,close:action}})
  const first=yield* read;return yield* Effect.scoped(Flock.exclusive('board-wp-chain:'+first.chain.proof.commonDirectory+':'+first.v.issue.id).pipe(Effect.mapError(()=>chainRefused('WP closure lock unavailable')),Effect.andThen(Effect.gen(function*(){const replay=yield* readWPClosure(s,input);if(replay)return replay;const now=yield* read;if(!same(now.close,first.close)||!same(now.writer,first.writer))return yield* chainRefused('Current WP closure authority changed');const state=yield* s.board.nativeCommandWithHost({project:now.v.project.key,number:now.v.issue.number,commandID:now.close.receiptRef,expectedRevision:now.v.state.revision,action:now.close},now.writer,{verify:noResult,wpChainWitness:now.witness,taskGradeWitness:now.signed,verifyWPChain:(req,actor)=>read.pipe(Effect.flatMap(f=>same(f.close,now.close)&&same(req.action,now.close)&&req.commandID===now.close.receiptRef&&same(actor,f.writer)?Effect.succeed(f.close):Effect.fail(chainRefused('WP closure policy or evidence changed'))),Effect.mapError(boardRefused))}).pipe(Effect.mapError(e=>chainRefused(e.message)));if(state.column!=='finished'||state.closureRef!==now.close.receiptRef||state.integrationRef!==now.close.receiptRef||!same(state.wpChainClosure?.action,now.close))return yield* chainRefused('Official WP checkpoint missing');const saved=yield* readWPClosure(s,input);if(!saved)return yield* chainRefused('Official WP closure receipt absent');return saved}))))

@@ -13,6 +13,7 @@ import { SessionSchema } from "../session/schema"
 import type {SessionInput} from "../session/input"
 import {SessionEvent} from "@orchestra/schema/session-event"
 import { SessionMessage } from "../session/message"
+import {SessionSubagentModels} from "../session/subagent-models"
 import { SessionInputTable, SessionMessageTable, SessionTable } from "../session/sql"
 import { BoardTaskWorkflowMandate } from "./task-workflow-mandate"
 import { BoardNative } from "./native"
@@ -52,6 +53,18 @@ const existing = Effect.fn("BoardReviewSession.existing")(function* (db: Db, id:
   if (data.sessionID !== id) return yield* held()
   return { id: r.id, data }
 })
+export const taskLeadReservation=Effect.fnUntraced(function*(db:Db,x:{boardProjectID:string;issueID:string;taskID:string;mandateID:string;candidateEventID:string}){
+ const rows=yield* db.select().from(EventV2.EventTable).where(and(
+  eq(EventV2.EventTable.type,type(MaestroEvent.Review.BoardSessionReserved)),
+  sql`json_extract(${EventV2.EventTable.data},'$.task.candidateEventID')=${x.candidateEventID}`,
+  sql`json_extract(${EventV2.EventTable.data},'$.sessionID')=json_extract(${EventV2.EventTable.data},'$.leadSessionID')`
+ )).limit(2).all().pipe(Effect.orDie)
+ if(rows.length>1)return yield* held('BOARD_TASK_REVIEW_LEAD_AMBIGUOUS')
+ const r=rows[0];if(!r)return undefined
+ const data=Schema.decodeUnknownSync(MaestroEvent.Review.BoardSessionReserved.data)(r.data)
+ if(!data.task||data.sessionID!==data.leadSessionID||r.aggregate_id!==data.sessionID||r.id!==reservationID(data.sessionID)||data.boardProjectID!==x.boardProjectID||data.issueID!==x.issueID||data.task.taskID!==x.taskID||data.task.mandateID!==x.mandateID||data.task.candidateEventID!==x.candidateEventID||data.dispatchEventID!==x.candidateEventID||data.stage!=='code'||data.sessionID!==BoardNative.taskReviewSessionID(x.candidateEventID,data.model))return yield* held('BOARD_TASK_REVIEW_LEAD_IDENTITY_DIFFERS')
+ return {id:r.id,data}
+},Effect.catchDefect(()=>Effect.fail(held('BOARD_TASK_REVIEW_LEAD_ACQUISITION'))))
 const live = Effect.fn("BoardReviewSession.live")(function* (
   db: Db,
   r: Reservation,
@@ -106,6 +119,7 @@ const live = Effect.fn("BoardReviewSession.live")(function* (
    if(!s||!run||s.column!=='backend'||s.authoritySessionID!==r.authoritySessionID||s.decisionID||s.planRef!==run.planRef||s.taskGraph?.validationRef!==r.validationRecordID||run.mandateID!==t.mandateID||run.definitionHash!==t.definitionHash||!run.sessionID||!run.candidate||!run.candidateRevision||r.stage!=='code'||r.dispatchEventID!==t.candidateEventID||d.projectID!==p.id||d.issueID!==i.id||d.from!=='backend'||d.to!=='backend'||action.kind!=='task-candidate-recorded'||action.taskID!==t.taskID||action.mandateID!==t.mandateID||action.sessionID!==run.sessionID||action.planRef!==run.planRef||action.expectedTaskRevision+1!==run.candidateRevision||!equal(action.receipt,run.candidate.receipt)||action.position!==run.candidate.position||r.candidateRef!==action.receipt.artifactRef||r.leadSessionID!==BoardNative.taskReviewSessionID(t.candidateEventID,r.model)||!BoardNative.isTaskReviewSession(r.sessionID))return yield* held('BOARD_TASK_REVIEW_SCOPE')
    const bound=yield* BoardTaskWorkflowMandate.readTaskBound(db,run.sessionID),witness=yield* BoardTaskWorkflowMandate.current(db,bound)
    if(witness.state.revision!==s.revision||witness.run.mandateID!==t.mandateID)return yield* held('BOARD_TASK_REVIEW_SCOPE')
+   if(run.reviewBlocked)return yield* held('BOARD_TASK_REVIEW_ALREADY_BLOCKED')
    if(requireBound||run.phase==='review-bound'){
     if(run.phase!=='review-bound'||!run.review||run.review.candidateEventID!==t.candidateEventID||run.review.reviewerSessionID!==r.leadSessionID||!equal(run.review.model,r.model))return yield* held('BOARD_TASK_REVIEW_BINDING')
    }else if(run.phase!=='candidate-recorded'||r.sessionID!==r.leadSessionID)return yield* held('BOARD_TASK_REVIEW_BINDING')
@@ -201,6 +215,10 @@ const live = Effect.fn("BoardReviewSession.live")(function* (
     )
       return yield* held()
   }
+  if(r.task){
+    const policy=yield* Effect.try({try:()=>SessionSubagentModels.fromStorage(authority.id,authority.subagent_models),catch:()=>held('BOARD_TASK_REVIEW_MODEL_POLICY_INVALID')})
+    if(!SessionSubagentModels.permits(policy?[policy]:[],r.model))return yield* held('BOARD_TASK_REVIEW_MODEL_POLICY_DENIED')
+  }
   const plan = s.planRef ? yield* row(db, s.planRef) : undefined,
     validation = yield* row(db, r.validationRecordID)
   if (
@@ -233,6 +251,11 @@ export const reserve = Effect.fn("BoardReviewSession.reserve")(function* (
     Effect.gen(function* () {
       const found = yield* existing(db, r.sessionID)
       if (found && !equal(found.data, r)) return yield* held()
+if(r.task&&r.sessionID===r.leadSessionID){
+ const prior=yield* taskLeadReservation(db,{boardProjectID:r.boardProjectID,issueID:r.issueID,taskID:r.task.taskID,mandateID:r.task.mandateID,candidateEventID:r.task.candidateEventID})
+ if(prior&&!equal(prior.data,r))return yield* held('BOARD_TASK_REVIEW_LEAD_ALREADY_RESERVED')
+}
+
       yield* live(db, r, r.sessionID !== r.leadSessionID, false)
       if (found) return found.id
       const inputs = yield* db
@@ -505,6 +528,13 @@ export const recordedTurn = Effect.fn("BoardReviewSession.recordedTurn")(functio
   )
     return yield* held("BOARD_REVIEW_FINISH_NOT_PROMOTED")
   return { reservation: r.data, turn: t, promotedSeq: input.promoted_seq }
+})
+
+export const checkRecordedPlanCurrent=Effect.fnUntraced(function*(db:Db,id:string,prompt:string){
+  const proof=yield* recordedTurn(db,id,prompt)
+  if(proof.reservation.task||proof.reservation.stage!=='plan'||proof.reservation.sessionID!==proof.reservation.leadSessionID)return yield* held('BOARD_PLAN_REVIEW_SOURCE_REQUIRED')
+  yield* live(db,proof.reservation)
+  return proof
 })
 
 /** Re-check after promotion; the actual native context must end at the one active authorized review turn. */
