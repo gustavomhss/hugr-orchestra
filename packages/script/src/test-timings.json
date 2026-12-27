@@ -1624,7 +1624,9 @@
       "test/v2-board-legacy-revoke.test.ts": 4,
       "test/v2-board-legacy-complete.test.ts": 6,
       "test/v2-board-formal-plan.test.ts": 16,
-      "test/v2-board-formal-reservation.test.ts": 39,
+      "test/v2-board-formal-reservation.test.ts": 69,
+      "test/v2-board-formal-adversarial.test.ts": 69,
+      "test/v2-board-formal-root-evidence.test.ts": 143,
       "test/v2-board-formal-journey.test.ts": 135,
       "test/v2-board-formal-policy.test.ts": 135,
       "test/v2-upstream-journey.test.ts": 1,
@@ -1723,7 +1725,9 @@
       "test/v2-board-legacy-revoke.test.ts": 29,
       "test/v2-board-legacy-complete.test.ts": 29,
       "test/v2-board-formal-plan.test.ts": 94,
-      "test/v2-board-formal-reservation.test.ts": 181,
+      "test/v2-board-formal-reservation.test.ts": 211,
+      "test/v2-board-formal-adversarial.test.ts": 69,
+      "test/v2-board-formal-root-evidence.test.ts": 143,
       "test/v2-board-formal-journey.test.ts": 190,
       "test/v2-board-formal-policy.test.ts": 190,
       "test/v2-upstream-journey.test.ts": 1,
@@ -1862,6 +1866,31 @@
       }
     },
     "modules/maestro/coordination": {
+      "boardNativeRootEvidenceSplit": {
+        "case": "tasks-v3 root native local result, candidate, cold review, signed grade and official acceptance adversarial matrix",
+        "localDiagnosticSeconds": 142.31844,
+        "localDiagnosticAssertions": 508,
+        "localOmniSpawns": 4555,
+        "localOmniDelegated": 0,
+        "declaredCaseBudgetSeconds": 600,
+        "method": "Ceil local elapsed for provisional scheduling floors only; no hosted timing estimate. Genuine independent native root evidence; no test, step or job deadline changed."
+      },
+      "boardNativeAdversarialSplit": {
+        "case": "tasks-v3 physical admission, revoked generations and exact native successful or uncertain first turns",
+        "localDiagnosticSeconds": 68.54977,
+        "localDiagnosticAssertions": 351,
+        "localOmniSpawns": 1802,
+        "localOmniDelegated": 0,
+        "declaredCaseBudgetSeconds": 600,
+        "method": "Ceil local elapsed for provisional scheduling floors only; not hosted Linux or Windows timing. Separate actual native scenario, no test, step or job deadline changed."
+      },
+      "boardNativeVerifierProof": {
+        "addedCase": "tasks-v3 exact native mandate proof currency and retained receipt races",
+        "declaredCaseBudgetSeconds": 30,
+        "localDiagnosticSeconds": 12.73951,
+        "localDiagnosticAssertions": 159,
+        "method": "Scheduling floors only: preserve the previous Linux 39s and Windows 181s reserves and add the new case's existing 30s budget, not a hosted timing estimate. The isolated local case passed; hosted Windows remains unqualified. No test, step or job deadline changed."
+      },
       "linux": {
         "run": "46211958293",
         "job": "141187516578",

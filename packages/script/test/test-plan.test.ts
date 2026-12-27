@@ -12,6 +12,8 @@ const windowsMaestroIsolated = [
   "test/v2-reservation-currency.test.ts",
   "test/v2-board-formal-plan.test.ts",
   "test/v2-board-formal-reservation.test.ts",
+  "test/v2-board-formal-adversarial.test.ts",
+  "test/v2-board-formal-root-evidence.test.ts",
   "test/v2-board-formal-journey.test.ts",
   "test/v2-board-formal-policy.test.ts",
 ]
@@ -311,6 +313,10 @@ describe("test shard planner", () => {
     const linuxBins = plannedBins(timings, directory, "linux")
     expect(linuxBins).toHaveLength(linuxMaestroShards)
     expect(linuxBins.length).toBeGreaterThan(1)
+    const linuxWeights = weigh(directory, timings.files[`${directory}:linux`] ?? {}, timings.totals[directory]?.linux ?? 0, 1, timings.reserves?.[`${directory}:linux`])
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-reservation.test.ts")?.weight).toBeGreaterThanOrEqual(69)
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-adversarial.test.ts")?.weight).toBeGreaterThanOrEqual(69)
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-root-evidence.test.ts")?.weight).toBeGreaterThanOrEqual(143)
     expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     for (const bin of linuxBins) {
       expect(bin.seconds * timings.overhead.linux * timings.margin).toBeLessThanOrEqual(timings.target.linux)
@@ -360,7 +366,9 @@ describe("test shard planner", () => {
       ["test/v2-board-legacy-complete.test.ts", 29],
       ["test/v2-board-legacy-revoke.test.ts", 29],
       ["test/v2-board-formal-plan.test.ts", 94],
-      ["test/v2-board-formal-reservation.test.ts", 181],
+      ["test/v2-board-formal-reservation.test.ts", 211],
+      ["test/v2-board-formal-adversarial.test.ts", 69],
+      ["test/v2-board-formal-root-evidence.test.ts", 143],
       ["test/lucy-history-bounds.test.ts", 147.9],
       ["test/lucy-history-public.test.ts", 95.1],
       ["test/lucy-history-quota.test.ts", 107.3],

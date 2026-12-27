@@ -133,6 +133,8 @@ function maestroWindowsBins(timings: Timings) {
     "test/v2-reservation-currency.test.ts",
     "test/v2-board-formal-plan.test.ts",
     "test/v2-board-formal-reservation.test.ts",
+    "test/v2-board-formal-adversarial.test.ts",
+    "test/v2-board-formal-root-evidence.test.ts",
     "test/v2-board-formal-journey.test.ts",
     "test/v2-board-formal-policy.test.ts",
   ]
