@@ -286,7 +286,7 @@ assert.equal(transportAttempts,0);assert.equal(calls,0)
 }
 
  const git=(args:string[])=>cli.run(['-c','user.email=fixture@example.com','-c','user.name=Fixture','-c','commit.gpgsign=false',...args],{cwd:directory}).pipe(Effect.map(r=>{assert.equal(r.exitCode,0,r.stderr.toString());return r.text().trim()}))
- yield* git(['init','-q']);yield* git(['commit','--allow-empty','-m','Disposable root'])
+ yield* git(['init','-q']);yield* git(['config','--local','core.autocrlf','false']);assert.equal(yield* git(['config','--local','--get','core.autocrlf']),'false');yield* git(['commit','--allow-empty','-m','Disposable root'])
  const ref=Location.Ref.make({directory}),lc=yield* locations.contextEffect(ref),loc=Context.get(lc,Location.Service)
  projectID=loc.project.id
  const parent=yield* sessions.create({location:ref,agent:AgentV2.defaultID,model})

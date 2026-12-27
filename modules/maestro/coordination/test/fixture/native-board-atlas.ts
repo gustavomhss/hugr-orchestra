@@ -28,6 +28,11 @@ export const atlas = (directory: string, scopeProjectID = projectID) =>
       await fs.writeFile(path.join(directory, "src/beta.ts"), "export const beta = 2\n")
     })
     yield* git(["init", "-q"])
+    // A real Git worktree checkout and fixture status must share the same EOL policy.
+    yield* git(["config", "--local", "core.autocrlf", "false"])
+    if ((yield* git(["config", "--local", "--get", "core.autocrlf"])) !== "false") {
+      return yield* Effect.die("Fixture Git checkout policy not pinned")
+    }
     yield* git(["add", "src"])
     yield* git(["commit", "-q", "-m", "source fixture"])
     const revision = yield* git(["rev-parse", "HEAD"])

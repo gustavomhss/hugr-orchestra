@@ -137,8 +137,10 @@ if(authorityRace){
   yield* failure(BoardNativeTaskMandate.propose(svcTask,{...base,expectedTaskRevision:-1}),'Exact Task generation changed')
  }
  const pi={...base,mandateID:proposal.id}
- managed.add(BoardNative.taskPlacementDirectory(directory,proposal.id))
+ const destination=BoardNative.taskPlacementDirectory(directory,proposal.id)
+ managed.add(destination)
  yield* BoardNativeTaskMandate.place(svcTask,pi)
+ expect(yield* Effect.promise(()=>fs.readFile(path.join(destination,'src/alpha.ts'),'utf8'))).toBe('export const alpha = 1\n')
  const authID=BoardNative.taskDelegatedAuthorizationID(proposal.id,campaignReceipt.eventID),reserveID=GovernanceDispatchV2.reservationID(authID),childID=SessionV2.ID.make(GovernanceDispatchV2.childSessionID(authID)),req={...pi,authorizationID:authID}
  let trips=0,commitChecks=0
  const trip=Effect.gen(function*(){
@@ -306,6 +308,7 @@ if(prepareOnly){
   const pending=yield* board.nativeState('PLN',cap.issue!.number);expect(pending?.taskRuns?.[base.taskID]?.phase).toBe('placement-reserved')
   const journal=yield* board.nativeJournal(coreProjectID,cap.issue!.id);expect(journal.entries.filter(e=>e.kind==='task-place-request')).toHaveLength(1);expect(journal.entries.filter(e=>e.kind==='task-placed')).toHaveLength(0)
   const registration=yield* placementPorts.directories.getRegistration({projectID:coreProjectID,directory:AbsolutePath.make(destination)});expect(registration?.strategy).toBe('git_worktree')
+  expect(yield* Effect.promise(()=>fs.readFile(path.join(destination,'src/alpha.ts'),'utf8'))).toBe('export const alpha = 1\n')
   const dirty=path.join(destination,'fixture-dirty');yield* Effect.promise(()=>fs.writeFile(dirty,'must survive'))
   expect(yield* denied(BoardNativeTaskMandate.place(svcTask,input))).toBe(true);expect(yield* Effect.promise(()=>fs.readFile(dirty,'utf8'))).toBe('must survive')
   yield* Effect.promise(()=>fs.unlink(dirty))
