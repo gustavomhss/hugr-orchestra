@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "ecb6981e0a22df5348ff26236808fcc3a710fdc7",
+  "base": "4d54f5e2b6e0fd1c88a8c399b2e31681025b832a",
   "diffSHA256": "bf5b61154e47b4c66d943b1fba7b56423d62ee7a38b7a7d83f5f986ac799a215",
   "invariants": [
     "WM01",
@@ -16,10 +16,12 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing WP chain integration, acceptance and Maestro closure. This record is not an owner approval.",
+  "reason": "PROPOSED exact owner review; this record does not represent approval. PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing WP chain integration, acceptance and Maestro closure. This record is not an owner approval. Atlas Genesis documentary reconciliation is carried with the source stack; no gate, native activation, production qualification or runtime semantics changed.",
   "replacementEvidence": [
+    "Exact candidate source tree 8f7954b748e64ff4fd50c5e7c728357c48c16190; original tested code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; unchanged frozen Rivet judge tree 401a85a21b883eac12c911ba8916614c275b302d. Only Atlas documentary sources and this proposed exact decision differ from the previously published boundary.",
     "Exact source tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; 4 protected paths; frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d.",
     "Rebased aggregate controlled Board suite: 1095 assertions; focused Rivet: 511 assertions; schema/SDK/guard checks passed locally. These are aggregate diagnostic results, not a hosted required-check receipt or proof of per-boundary conformance.",
-    "Official native conformance and mandatory checks remain pending; production sandbox activation remains held."
+    "Official native conformance and mandatory checks remain pending; production sandbox activation remains held.",
+    "The foundation's documentary correction is carried byte-exact through this intermediate review boundary. Final aggregate has separate complete maintenance for the final source tree; no claim of intermediate Genesis qualification."
   ]
 }
