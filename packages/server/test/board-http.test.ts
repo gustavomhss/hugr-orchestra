@@ -320,7 +320,7 @@ describe("board routes", () => {
             expect(pin0.policyRef).toBe(policy0.body.eventID)
             const row=prefix.at(-1)!;expect(row).toMatchObject({kind:'scope',event:{actor:ownerWriter,action:{kind:'wp-acceptance-policy-set',issueID:savedID,revision:0}}})
             if(row.kind!=='scope'||row.event.action.kind!=='wp-acceptance-policy-set')return yield* Effect.die('Missing actual owner policy row')
-            expect(()=>BoardNative.projectedProject([...prefix.slice(0,-1),{...row,id:'evt_board_wp_policy_'+'f'.repeat(64)}])).toThrow()
+            expect(()=>BoardNative.projectedProject([...prefix.slice(0,-1),{...row,id:EventV2.ID.make('evt_board_wp_policy_'+'f'.repeat(64))}])).toThrow()
             const p1=yield* postScope(setPolicy(savedID,0,selectionA)),p2=yield* postScope(setPolicy(savedID,1,selectionAB));expect([p1.status,p2.status]).toEqual([200,200]);expect([p1.body.policyRevision,p2.body.policyRevision]).toEqual([1,2]);expect(new Set([policy0.body.eventID,p1.body.eventID,p2.body.eventID]).size).toBe(3)
             expect((yield* postScope(policyPayload)).body).toEqual(policy0.body)
             const current=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,projectID))
