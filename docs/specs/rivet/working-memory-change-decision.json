@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "base": "ecb6981e0a22df5348ff26236808fcc3a710fdc7",
-  "diffSHA256": "bf5b61154e47b4c66d943b1fba7b56423d62ee7a38b7a7d83f5f986ac799a215",
+  "base": "3c9584653a6982adf49e76a1a5a45c7232f42c11",
+  "diffSHA256": "aa567d402592e891fb3942eb260affb33f1416976325102f801575d05dcc3131",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,9 +16,9 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing WP chain integration, acceptance and Maestro closure. This record is not an owner approval.",
+  "reason": "PROPOSED for explicit repository owner review: preserve the base-owned Rivet judge while introducing the complete native Board stack as one aggregate candidate. This record is not an owner approval.",
   "replacementEvidence": [
-    "Exact source tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; 4 protected paths; frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d.",
+    "Exact source tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; 17 protected paths; frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d.",
     "Rebased aggregate controlled Board suite: 1095 assertions; focused Rivet: 511 assertions; schema/SDK/guard checks passed locally. These are aggregate diagnostic results, not a hosted required-check receipt or proof of per-boundary conformance.",
     "Official native conformance and mandatory checks remain pending; production sandbox activation remains held."
   ]
