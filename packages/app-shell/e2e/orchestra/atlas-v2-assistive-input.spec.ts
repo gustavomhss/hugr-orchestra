@@ -115,7 +115,7 @@ test("Atlas board returns from Explore to the selected incoming connection @prod
   await expect(board.getByRole("button").filter({ hasText: SYNTHETIC.anchor })).toBeEnabled()
   await captureAssistive(page, info, "synthetic-board-search")
   await board.getByRole("button").filter({ hasText: SYNTHETIC.anchor }).click()
-  const consumer = board.getByRole("button", { name: /^atlas\.tsx\b/ })
+  const consumer = board.getByRole("button", { name: /^atlas\.tsx\b.*Conexões/ })
   await expect(consumer).toHaveAttribute("aria-pressed", "false")
   await consumer.click()
   await expect(consumer).toHaveAttribute("aria-pressed", "true")
