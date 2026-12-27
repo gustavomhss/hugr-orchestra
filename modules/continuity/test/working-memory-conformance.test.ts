@@ -467,7 +467,7 @@ function checkRender(text:string, gold:readonly Gold[], now:readonly [string,str
   for(const marker of rawMarkers) expect(text).not.toContain(marker)
 }
 function checkWire(request:LLMRequest, checkpoint:Bound, owner:{id:string;text:string}, hidden:readonly string[], audit?:Audit){
- const block=advisory(request); expect(block).toEqual([{type:"text",text:checkpoint.render,metadata:{contextMemory:true,format:"rivet-working-memory/v1",checkpointID:checkpoint.pointer.eventID}}])
+ const block=advisory(request); expect(block).toEqual([{type:"text",text:consumerGold(checkpoint),metadata:{contextMemory:true,format:"rivet-working-memory/v1",checkpointID:checkpoint.pointer.eventID}}])
  const current=request.messages.filter((message)=>message.id===owner.id); expect(current).toHaveLength(1);expect(current[0].role).toBe("user")
  expect(current[0].content).toEqual([{type:"text",text:owner.text}]); expect(request.messages.some((message)=>message.id===checkpoint.pointer.messageID)).toBe(false)
  expect(JSON.stringify(request.messages)).not.toContain("<conversation-checkpoint>")
@@ -742,3 +742,9 @@ test("F4 WM09: actual >10012 physical rows and >36 MiB through repeated native c
      providerBilling:"not-invoked",sqliteVMVisits:"not-observed",historicalV5:"unavailable"}))
  }))
 }),600_000)
+const consumerGold = (checkpoint: Bound) => checkpoint.render.split("\n").map((line) => {
+  const parts = line.split(" · "), item = checkpoint.checkpoint.artifact.items.find(({ id }) => id === parts[0])
+  if (item?.section !== "rules" && !(item?.section === "decisions" && (item.fields.by === "user" || item.fields.by === "agreed"))) return line
+  const allowed = item.section === "rules" ? ["quote: "] : ["by: ", "quote: "]
+  return [parts[0], ...parts.slice(1, -1).filter((part) => allowed.some((field) => part.startsWith(field))), parts.at(-1)].join(" · ")
+}).join("\n")
