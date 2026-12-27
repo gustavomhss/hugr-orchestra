@@ -483,4 +483,141 @@ describe("Native Rivet maintenance", () => {
     }))
   })
 
+  const responseReasons = ["invalid-shape", "invalid-source", "protected-item", "invalid-dependency", "invalid-now", "raw-payload", "limit-exceeded"] as const
+  const correctionJourneys = responseReasons.flatMap((reason) => [
+    { reason, succeeds: true, name: `native producer corrects ${reason} once on the identical carrier` },
+    { reason, succeeds: false, name: `native producer stops after two ${reason} responses and retains the prior checkpoint` },
+  ])
+  for (const journey of [...correctionJourneys, {
+    reason: "stream-overflow", succeeds: false, name: "native oversized producer stream refuses once without entering response correction",
+  }] as const) test(journey.name, async () => {
+    const { WORKING_MEMORY_PRODUCER_PROMPT } = await import("../src/v2/working-memory/producer-prompt")
+    const directory = await mkdtemp(path.join(tmpdir(), "rivet-correction-phase-"))
+    const filename = path.join(directory, "session.sqlite")
+    const source = journey.reason === "raw-payload" ? "Native long owner observation " + "R".repeat(600)
+      : journey.reason === "limit-exceeded" ? "Keep this exact long instruction " + "L".repeat(8200) + "."
+      : "Owner verified the next inspection."
+    const rejectedMarker = "REJECTED_RESPONSE_ONLY_SENTINEL"
+    const finding = "Inspection verified"
+    const snapshot = (f: ReturnType<typeof fixture>) => Effect.gen(function* () {
+      const { db } = yield* Database.Service
+      const messages = yield* db.all<{ id: string; seq: number; type: string; data: string }>(
+        "select id,seq,type,data from session_message where session_id='" + sessionID + "' order by seq")
+      const events = yield* db.all<{ id: string; seq: number; type: string; data: string }>(
+        "select id,seq,type,data from event where aggregate_id='" + sessionID + "' order by seq")
+      return { anchor: yield* checkpoint(f), messages, events }
+    })
+    try {
+      const f = fixture({ auto: false, filename })
+      const persisted = await run(f, Effect.gen(function* () {
+        yield* f.initialize; yield* f.seed(false)
+        expect(yield* f.compact).toBe(true)
+        const owner = yield* f.prompt(source)
+        const closed = yield* f.assistant("Actual settled inspection")
+        const before = yield* snapshot(f), prior = before.anchor.checkpoint.artifact
+        expect(prior.protectedIDs).toEqual(["m1"])
+        expect(prior.items.map((item) => item.id)).toEqual(["m1"])
+        expect(prior.boundary.seq).toBeLessThan(closed.seq)
+        const good = (input: Carrier, alias: string) => ({
+          now: { doing: "Inspection recorded", next: "Wait for the owner", src: input.boundary.src },
+          ops: [{ op: "add", section: "findings", fields: {
+            finding, why: "Owner reported the inspection", status: "confirmed",
+          }, src: [alias] }],
+        })
+        const rejectedResponses: string[] = []
+        f.respond((request) => {
+          const input = carrier(request)
+          expect(input.prior?.items).toHaveLength(1)
+          expect(input.owner.inputID).toBe(owner)
+          expect(input.owner.outsideCut).toBe(false)
+          expect(input.boundary.messageID).toBe(closed.id)
+          expect(input.boundary.seq).toBe(closed.seq)
+          const owners = input.sources.filter((item) => item.text === source)
+          expect(owners).toHaveLength(1)
+          const alias = owners[0].alias
+          if (!alias) throw new Error("Missing actual fresh owner alias")
+          expect(input.boundary.src).not.toContain(alias)
+          const corrected = good(input, alias)
+          if (journey.succeeds && f.producers.length >= 3) return reply(JSON.stringify(corrected))
+          const now = { ...corrected.now, next: rejectedMarker }
+          const bad = (() => {
+            switch (journey.reason) {
+              case "invalid-shape": return { now, ops: [], unexpected: true }
+              case "invalid-source": {
+                const absent = "u900000000"
+                expect(input.sources.some((item) => item.alias === absent)).toBe(false)
+                return { now, ops: [{ ...corrected.ops[0], src: [absent] }] }
+              }
+              case "protected-item": return { now, ops: [{ op: "update", id: "m1", fields: { rule: "Change a guarded rule" }, src: [alias] }] }
+              case "invalid-dependency": return { now, ops: [{ op: "add", section: "plan", fields: {
+                task: "Inspect again", status: "todo", needs: ["m900000000"],
+              }, src: [alias] }] }
+              case "invalid-now": return { now: { ...now, src: [alias] }, ops: [] }
+              case "raw-payload":
+                expect(Buffer.byteLength(source, "utf8")).toBeGreaterThan(512)
+                return { now: { ...now, doing: source }, ops: [] }
+              case "limit-exceeded":
+                expect(source.length).toBeGreaterThan(8192)
+                return { now, ops: [{ op: "add", section: "rules", fields: {
+                  kind: "must", rule: "Preserve the owner instruction", quote: "Keep this exact long instruction",
+                }, src: [alias] }] }
+              case "stream-overflow": return { now: { ...now, doing: "X".repeat(NATIVE_CAPS.producerBytes + 1) }, ops: [] }
+            }
+          })()
+          const text = JSON.stringify(bad)
+          const bytes = Buffer.byteLength(text, "utf8")
+          if (journey.reason === "stream-overflow") expect(bytes).toBeGreaterThan(NATIVE_CAPS.producerBytes)
+          else expect(bytes).toBeLessThan(8192)
+          rejectedResponses.push(text)
+          return reply(text)
+        })
+        const accepted = yield* f.compact
+        const after = yield* snapshot(f), artifact = after.anchor.checkpoint.artifact
+        const overflow = journey.reason === "stream-overflow"
+        const attempts = f.producers.slice(1)
+        // Match correction admission and rejection separately: neither a wrong
+        // code nor successful partial publication is accepted as test evidence.
+        expect({ accepted, dispatches: attempts.length, rejected: rejectedResponses.length }).toEqual({
+          accepted: journey.succeeds, dispatches: overflow ? 1 : 2, rejected: journey.succeeds || overflow ? 1 : 2,
+        })
+        expect(attempts[0].system[0].text).toBe(WORKING_MEMORY_PRODUCER_PROMPT)
+        if (!overflow) {
+          const [first, correction] = attempts
+          const suffix = "Rivet working memory correction v1: host rejected the prior reply with " + journey.reason +
+            ". Re-read the same carrier and emit only a corrected JSON object; preserve protected items and exact evidence."
+          expect(correction.system[0].text).toBe(WORKING_MEMORY_PRODUCER_PROMPT + "\n\n" + suffix)
+          expect(first).toEqual({ ...correction, system: correction.system.map((part) => ({ ...part, text: first.system[0].text })) })
+          expect(JSON.stringify(correction)).not.toContain(rejectedMarker)
+          if (!journey.succeeds) expect(rejectedResponses[0]).toBe(rejectedResponses[1])
+        }
+        expect(f.normal).toHaveLength(0)
+        expect(after.events.slice(0, before.events.length)).toEqual(before.events)
+        expect(before.messages).toEqual(after.messages.slice(0, before.messages.length))
+        expect(tags(after.events.slice(before.events.length))).toEqual([startedType, journey.succeeds ? endedType : failedType])
+        expect(JSON.stringify(after.events)).not.toContain(rejectedMarker)
+        if (journey.succeeds) {
+          expect(after.anchor.eventID).not.toBe(before.anchor.eventID)
+          expect(after.anchor.pointer.cutSeq).toBe(closed.seq)
+          expect(artifact.boundary.messageID).toBe(closed.id)
+          expect(artifact.items).toEqual([...prior.items, expect.objectContaining({
+            id: "m2", section: "findings", fields: { finding, why: "Owner reported the inspection", status: "confirmed" },
+          })])
+          expect(artifact.protectedIDs).toEqual(prior.protectedIDs)
+          expect(artifact.coverage).not.toEqual(prior.coverage)
+          expect(after.messages).toHaveLength(before.messages.length + 1)
+        } else {
+          expect(after.anchor).toEqual(before.anchor)
+          expect(after.messages).toEqual(before.messages)
+        }
+        return after
+      }))
+      const reopened = fixture({ auto: false, filename })
+      await run(reopened, Effect.gen(function* () {
+        yield* reopened.initialize
+        expect(yield* snapshot(reopened)).toEqual(persisted)
+        expect(reopened.producers).toHaveLength(0)
+      }))
+    } finally { await rm(directory, { recursive: true, force: true }) }
+  }, 30_000)
+
 })

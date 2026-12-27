@@ -37,3 +37,34 @@ test("Rivet gate proves regular non-executable prose from Git mode receipt, not 
   for (const config of ["bunfig.toml", "packages/core/test/lib/effect.ts", "modules/continuity/package.json", "script/windows-core-runtime.ps1", "packages/core/script/fix-node-pty.ts", "modules/atlas/scripts/fix-scip-types.mjs", ".husky/pre-commit"])
     expect(select(changed([config])).judge).toEqual([config])
 })
+
+test("Rivet requires both ownership and mixed-delta cases by exact file, suite and case on both hosts", () => {
+  const continuity = groups.filter((group) => group.cwd === "modules/continuity" && !group.linuxOnly)
+  expect(continuity).toHaveLength(1)
+  const passes = continuity[0].passes
+  const requireCase = (file: string, suite: string, name: string) =>
+    expect(passes.filter((entry) => entry.name === name)).toEqual([{ file, suite, name }])
+  for (const owner of ["user", "agreed"]) {
+    requireCase("test/working-memory-domain/domain.test.ts", "working memory domain",
+      `guarded ${owner} decision retirement requires fresh owner evidence and allocates a replacement ID`)
+    requireCase("test/v2-maintenance.test.ts", "Native Rivet maintenance",
+      `native ${owner} decision replacement survives a database reopen without altering independent guarded items`)
+  }
+  for (const order of ["valid then invalid", "invalid then valid"])
+    requireCase("test/v2-maintenance.test.ts", "Native Rivet maintenance",
+      `native mixed ${order} exact delta preserves the prior checkpoint without partial coverage`)
+})
+
+test("Rivet requires exact native response correction and host refusal cases on both hosts", () => {
+  const continuity = groups.filter((group) => group.cwd === "modules/continuity" && !group.linuxOnly)
+  expect(continuity).toHaveLength(1)
+  const requireCase = (name: string) => expect(continuity[0].passes.filter((entry) => entry.name === name))
+    .toEqual([{ file: "test/v2-maintenance-boundaries.test.ts", suite: "Native Rivet maintenance", name }])
+  for (const reason of ["invalid-shape", "invalid-source", "protected-item", "invalid-dependency", "invalid-now", "raw-payload", "limit-exceeded"]) {
+    requireCase(`native producer corrects ${reason} once on the identical carrier`)
+    requireCase(`native producer stops after two ${reason} responses and retains the prior checkpoint`)
+  }
+  requireCase("native oversized producer stream refuses once without entering response correction")
+  requireCase("corrupt wider native closure duplicate hits its fixed local cap and does not fall back to a valid minimum")
+  requireCase("actual recall revocation during correction custody prevents second provider and preserves previous checkpoint")
+})
