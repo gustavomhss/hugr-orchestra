@@ -80,6 +80,9 @@ def routes(files):
                  ".github/workflows/atlas-genesis-bundle.yml"):
         exact[path].add("S5:s5.cli.source-l1.adopted")
     for path in (".github/workflows/atlas-freshness.yml",
+                 ".github/workflows/genesis-retention.yml",
+                 "modules/atlas/harness/gates/genesis_baseline.py",
+                 "modules/atlas/harness/gates/test_genesis_baseline.py",
                  "modules/atlas/harness/gates/genesis_freshness.py",
                  "modules/atlas/harness/gates/test_genesis_freshness.py",
                  "modules/atlas/harness/gates/genesis_delta.py",

@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "base": "54bec9606932fc18c60befaaef60ca69965672d6",
-  "diffSHA256": "51a113139ae2706eafb4e21c6510fc3ab120d352608bd5da7075e01db247002b",
+  "base": "6aaf188469c0cc5949bb79930ac7714dcb41d424",
+  "diffSHA256": "a4426eccc97b968df036cd8410ca175587665bbae1d48eeab19e32b85ec04028",
   "invariants": [
     "WM05",
     "WM11",
     "WM12"
   ],
-  "reason": "Proposal for owner review: a path-only read of substantial structured source can return an outline. The regression changes packages/core/test/tool-read-structure.test.ts, a protected Core test path. Preserve authorization, evidence for the selected representation and revision-bound expansion. This proposal applies to the code-symbols base only.",
+  "reason": "Combined scope of #1850 and #1860 after #2036: symbol navigation, structural read expansion, symbol editing, LSP support and automatic source outlines. Protected Core fixtures and tests supplement the native checks for permission, authorized recall and durable ranges.",
   "replacementEvidence": [
-    "The structural read tests cover outlines without source bodies, expansion through revision-bound references, explicit literal reads and fallback for small or ambiguous files. They supplement the existing native Rivet suites.",
-    "Typecheck 52165267855 passed for 279242a9cd. Runtime review still requires the native Linux and Windows checks for recall, permissions and custody."
+    "The added outline renderer, symbol edit, LSP and safety cases supplement the existing Rivet suites. The Omni mutation cases now target the top-level permissions line. The outline test helper accepts ReadSelect.Structural to match the renderer.",
+    "The structural read cases cover body-free automatic outlines, explicit pagination, literal fallback and revision-bound expansion. Scoped Linux run 52174252995 passed 56 cases. The combined change still requires both native Rivet hosts."
   ]
 }
