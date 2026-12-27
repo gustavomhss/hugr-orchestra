@@ -1,25 +1,15 @@
 {
   "version": 1,
   "base": "18420bd815fb84a09a4c97be4b662840e4fcafed",
-  "diffSHA256": "b8153ab6119eef3e7c328db1f0db25d33fc28312d20418f3aa047b827f12626c",
+  "diffSHA256": "441896727b168a5a4cd3f376ea77bc291d6109ccaa2fc120161c99d1c17e0289",
   "invariants": [
-    "WM01",
-    "WM02",
-    "WM03",
-    "WM04",
-    "WM05",
-    "WM06",
-    "WM07",
-    "WM08",
-    "WM09",
-    "WM10",
-    "WM11",
-    "WM12"
+    "WM11"
   ],
-  "reason": "PROPOSED exact owner review for the refreshed aggregate Board integration only. Prior approved aggregate and four stacked review boundaries passed authenticated official Rivet conformance; concurrent dev PR #2084 strengthened the frozen required-name anchors and Continuity atomicity tests. Preserve the new base-owned judge, all normative WM01–WM12 controls and upstream test bytes without modification; reconcile the single upstream Genesis evidence row with Board maintenance. Board code and SDK are unchanged from the previously approved candidate. No waiver, production activation, release, provider inference or representation of new-base hosted qualification.",
+  "reason": "Deliberately strengthen the permanent native producer-phase evidence for the ratified WM11 obligation. Require fifteen new named native cases: each of seven previously unanchored response rejection reasons must accept exactly one same-carrier correction when valid and stop unchanged after two genuine rejections; oversized producer transport must refuse without correction. Also require the two existing native cases for duplicate host-closure capacity refusal and correction-time authority revocation. Seventeen exact anchors are added; no existing anchor, invocation, registry entry, mutation patch, normative rule, runtime, permission, threshold, default, or configuration is removed or changed. This exact owner decision is required before any hosted qualification; it is not itself owner approval, a production claim or an activation.",
   "replacementEvidence": [
-    "Exact new dev 18420bd815fb84a09a4c97be4b662840e4fcafed; prior approved aggregate 12a6dd6f5e37f370be7cacc9d54a17964a369daf and original eight logical source commits retained as ancestry. Reconciled pre-decision tree 79d1ae27ce98a248dfbe4c2cf8e493997a32abb7; exact full source diff excluding companion b8153ab6119eef3e7c328db1f0db25d33fc28312d20418f3aa047b827f12626c; new immutable base-owned judge fd23b206fbf033b71315a5fe063b832ccf8c89e8. The three upstream test/judge blobs are preserved exactly and Atlas update row from #2084 is retained. No judge change relative to the new base.",
-    "Previously authenticated owner seal wm-approved:c297ec8971658554b31b4c0b8a6b028c covered the former base 3c9584653a6982adf49e76a1a5a45c7232f42c11, not this candidate. Hosted native Linux and Windows plus required Rivet selection/conformance passed on all five prior review candidates, aggregate run 52046186670. Those receipts are historical and do not qualify this new base.",
-    "Actual local staged aggregate Atlas Genesis freshness: 190 documents, 434 changed sources, zero pending. Foundation proposal separately passed 190/409/0; only aggregate integrates. Exact old aggregate-to-refreshed differences excluding companion: three upstream test/judge files and a single Atlas updates.json row. Prior exact Board controlled 1095 assertions, focused Rivet 511 assertions, schema/SDK/guards passed on the originally tested Board source. No repeat of the heavy epic CI. New-base full native required gates, explicit owner seal and one aggregate epic CI remain pending."
+    "Public base 18420bd815fb84a09a4c97be4b662840e4fcafed has identical tree c39a16dc3175affceedae71b44b7c5acf43b5c27 to the reviewed private source parent c0757624fe52019d501097d92f736e0820e2910c. The independent three-file private candidate 20fe4c9631e6daab1f0fb169a2a21c770c7b32e2/tree e93c1915afd40c3aecd60f5838d11964e80170a3 is reproduced byte for byte: boundary test blob 27196fb2fffd87418538e5b62cd18335e53f21fe, contract test blob 0978bf679c7f47a3a6c19bc22b00f5680826a75a, contract blob b11f48ab598eaba9ae378f40bb4838f5d5b5b98a. Frozen base judge tree fd23b206fbf033b71315a5fe063b832ccf8c89e8 and supplemental tree def07d00ea056f297f93d55cb0a1bde40ee1ac66.",
+    "At that exact private triplet, the actual selected Linux Continuity group passed 200/200 with 36,980 assertions and zero skips; the seven distinct reducer response reasons are invalid-shape, invalid-source, protected-item, invalid-dependency, invalid-now, raw-payload and limit-exceeded. Fifteen new targeted cases passed with 939 assertions. The real SQLite checkpoint and history, exact correction reason and identical remainder of the producer request, and database reopen are checked. The oversized native scripted stream exceeds the actual response byte cap and does not enter response correction. These tests use deterministic scripted model events, not live-model or cross-platform proof.",
+    "Five separate private scratch faults were detected and restored: suppressing correction failed fourteen names, permitting a third response failed seven, misnaming the reason failed fourteen, retrying the oversized transport failed its one case, and misclassifying duplicate native host closure as recoverable capacity failed its one existing case by producing an unexpected prepared minimum. Restoration passed all sixteen selected cases with 948 assertions. Each of seventeen added anchors was removed in an isolated contract copy and the designated assertion failed; existing invocations, anchor prefix and registry IDs are preserved. These are distinct controlled fault experiments, not five new registry entries or a substitute for the twelve existing permanent mutation triplets.",
+    "Frozen contract passed 6/6 and proposed contract 7/7 at the prior exact private proof. The twelve registered patch bytes and named diagnostic frames stayed unchanged and passed application check; that is not evidence of their actual hosted execution. Before merge the new exact candidate requires the authenticated owner seal, separate applicable ordinary protected-path approval, independently reviewed unchanged exact diff, full frozen and supplemental native qualification including all twelve named mutation triplets on Linux and Windows, applicable official CI and Genesis freshness. No raw private evidence, model claims, production activation, signing or release is authorized by this record."
   ]
 }
