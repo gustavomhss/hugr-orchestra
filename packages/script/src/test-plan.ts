@@ -117,9 +117,9 @@ export function plannedBins(timings: Timings, directory: string, platform: Platf
   return balance(weights, count, anchors)
 }
 
-// Currency stays alone: ordinary anchor balancing would put later files into that bin.
-// The complement is packed by weight. One complement bin held every other file and the Windows
-// step died at 8 minutes (runs 46101527531 and 46108116756) after the Lucy engagement files landed.
+// Currency and formal Board proofs stay alone, independent of timing refreshes.
+// The remaining complement is packed by weight under the existing Windows target. Run 52131815894
+// proved the prior plan/reservation bins exceeded actual test deadlines and job budget.
 function maestroWindowsBins(timings: Timings) {
   const directory = "modules/maestro/coordination"
   const weights = weigh(
@@ -129,13 +129,21 @@ function maestroWindowsBins(timings: Timings) {
     UNTIMED_FLOOR,
     timings.reserves?.[`${directory}:windows`],
   )
-  const currency = weights.find((entry) => entry.name === "test/v2-reservation-currency.test.ts")
-  const remaining = weights.filter((entry) => entry !== currency)
-  if (!currency || remaining.length === 0) throw new Error("Windows Maestro requires currency and a nonempty complement")
-  return [
-    { seconds: currency.weight, names: [currency.name] },
-    ...packComplement(remaining, timings),
+  const isolatedNames = [
+    "test/v2-reservation-currency.test.ts",
+    "test/v2-board-formal-plan.test.ts",
+    "test/v2-board-formal-reservation.test.ts",
+    "test/v2-board-formal-journey.test.ts",
+    "test/v2-board-formal-policy.test.ts",
   ]
+  const fixed = isolatedNames.map((name) => {
+    const entry = weights.find((weight) => weight.name === name)
+    if (!entry) throw new Error("Missing isolated Windows Maestro proof: " + name)
+    return { seconds: entry.weight, names: [name] }
+  })
+  const remaining = weights.filter((entry) => !isolatedNames.includes(entry.name))
+  if (remaining.length === 0) throw new Error("Windows Maestro requires a nonempty complement")
+  return [...fixed, ...packComplement(remaining, timings)]
 }
 
 // The raw shard count can still leave one bin over the Windows target after longest-first packing.

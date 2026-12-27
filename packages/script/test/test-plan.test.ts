@@ -8,6 +8,14 @@ const registry: { modules: { kind: string; scope: string; name: string }[] } = J
 )
 const linuxMaestroShards = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "linux")
 
+const windowsMaestroIsolated = [
+  "test/v2-reservation-currency.test.ts",
+  "test/v2-board-formal-plan.test.ts",
+  "test/v2-board-formal-reservation.test.ts",
+  "test/v2-board-formal-journey.test.ts",
+  "test/v2-board-formal-policy.test.ts",
+]
+
 describe("test shard planner", () => {
   test("every core matrix entry uses the default eight-minute step", () => {
     for (const platform of ["linux", "windows"] as const) {
@@ -291,7 +299,7 @@ describe("test shard planner", () => {
     expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
   })
 
-  test("Maestro covers every discovered file once and Windows keeps currency alone", () => {
+  test("Maestro covers every discovered file once and Windows isolates formal proofs", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = "modules/maestro/coordination"
     const files = [...new Bun.Glob("**/*.test.ts").scanSync({ cwd: fileURLToPath(new URL("../../../modules/maestro/coordination/test/", import.meta.url)), onlyFiles: true })]
@@ -308,7 +316,7 @@ describe("test shard planner", () => {
       expect(bin.seconds * timings.overhead.linux * timings.margin).toBeLessThanOrEqual(timings.target.linux)
       expect(readFileSync(new URL(`../../../${directory}/${bin.names[0]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
     }
-    expect(bins[0]?.names).toEqual([currency])
+    expect(bins.slice(0, windowsMaestroIsolated.length).map(bin => bin.names)).toEqual(windowsMaestroIsolated.map(name => [name]))
     const evidence = "test/lucy-fix-review-evidence.test.ts"
     expect(bins.find((bin) => bin.names.includes(evidence))?.names).toEqual([evidence])
     // Run 49146533925, job 151184050685 spent 237.818 s on F6 alone. Keep all 125 native operations.
@@ -318,16 +326,16 @@ describe("test shard planner", () => {
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
     expect(plannedBins(timings, directory, "windows")).toEqual(bins)
-    // A later timing refresh must not fill the singleton, even if currency becomes the lightest file.
+    // A later timing refresh must not fill any proof singleton, even if currency becomes the lightest file.
     const changed = { ...timings, files: { ...timings.files, [`${directory}:windows`]: Object.fromEntries(files.map((file) => [file, file === currency ? 1 : 1000])) } }
     const heavy = plannedBins(changed, directory, "windows")
-    expect(heavy[0]?.names).toEqual([currency])
+    expect(heavy.slice(0, windowsMaestroIsolated.length).map(bin => bin.names)).toEqual(windowsMaestroIsolated.map(name => [name]))
     expect(heavy.length).toBeGreaterThan(2)
     expect(heavy.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(heavy.slice(1).every((bin) => bin.names.length > 0)).toBe(true)
-    expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
+    expect(fitsWindowsTarget(timings, bins.slice(windowsMaestroIsolated.length))).toBe(true)
     expect(bins[0]?.seconds).toBeGreaterThanOrEqual(180)
-    const heavyNames = files.filter((file) => file !== currency).slice(0, 4)
+    const heavyNames = files.filter((file) => !windowsMaestroIsolated.includes(file)).slice(0, 4)
     const crowded = {
       ...timings,
       files: { ...timings.files, [`${directory}:windows`]: Object.fromEntries(files.map((file) => [file, heavyNames.includes(file) ? 120 : file === currency ? 1 : 0.05])) },
@@ -335,7 +343,7 @@ describe("test shard planner", () => {
       totals: { ...timings.totals, [directory]: { linux: timings.totals[directory]?.linux ?? 0, windows: 0 } },
     } satisfies Timings
     const packed = plannedBins(crowded, directory, "windows")
-    expect(fitsWindowsTarget(crowded, packed.slice(1))).toBe(true)
+    expect(fitsWindowsTarget(crowded, packed.slice(windowsMaestroIsolated.length))).toBe(true)
     for (const name of heavyNames) expect(packed.find((bin) => bin.names.includes(name))?.names.filter((file) => heavyNames.includes(file))).toEqual([name])
   })
 
@@ -347,7 +355,12 @@ describe("test shard planner", () => {
     // Run 46229013596 streamed the full-job intervals; 46233370484 completed the two
     // interrupted files. The original jobs retain their cancelled status.
     for (const [file, seconds] of [
-      ["test/lucy-compliance.test.ts", 60.1],
+      ["test/lucy-compliance.test.ts", 104],
+      ["test/lucy-fix-review-concurrency.test.ts", 43],
+      ["test/v2-board-legacy-complete.test.ts", 29],
+      ["test/v2-board-legacy-revoke.test.ts", 29],
+      ["test/v2-board-formal-plan.test.ts", 94],
+      ["test/v2-board-formal-reservation.test.ts", 181],
       ["test/lucy-history-bounds.test.ts", 147.9],
       ["test/lucy-history-public.test.ts", 95.1],
       ["test/lucy-history-quota.test.ts", 107.3],
@@ -361,14 +374,15 @@ describe("test shard planner", () => {
     expect(variants?.names).toBeDefined()
     expect(variants?.names).not.toContain("test/lucy-history-scopes.test.ts")
     expect(bins.length).toBeGreaterThan(8)
-    expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
-    const remaining = weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts")
+    expect(fitsWindowsTarget(timings, bins.slice(windowsMaestroIsolated.length))).toBe(true)
+    expect(bins.slice(0, windowsMaestroIsolated.length).map(bin => bin.names)).toEqual(windowsMaestroIsolated.map(name => [name]))
+    const remaining = weights.filter((entry) => !windowsMaestroIsolated.includes(entry.name))
     const minimum = Math.min(remaining.length, shardCount(
       remaining.reduce((seconds, entry) => seconds + entry.weight, 0) * timings.overhead.windows,
       timings.target.windows,
       timings.margin,
     ))
-    const count = bins.length - 1
+    const count = bins.length - windowsMaestroIsolated.length
     expect(count).toBeGreaterThanOrEqual(minimum)
     // One fewer lane must violate the aggregate floor or the per-bin target. A heavy singleton's
     // per-bin exemption does not remove its contribution to the aggregate scheduling floor.
