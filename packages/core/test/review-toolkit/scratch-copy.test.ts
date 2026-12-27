@@ -338,3 +338,26 @@ it.live("resolve refuses an alias chain at the intermediate dependency root befo
     }))
   }), 120_000,
 )
+
+it.live("frozen review tree ignores later worktree bytes, modes and local same-size blob replacement",()=>Effect.gen(function*(){
+ expectSpawn(import.meta.path)
+ const fixture=yield* repo,original='#!/bin/sh\n#A\n',changed='#!/bin/sh\n#B\n',file=path.join(fixture.root,'reviewed.sh')
+ yield* Effect.promise(async()=>{await writeFile(file,original);await chmod(file,0o755);await writeFile(path.join(fixture.root,'.gitattributes'),'reviewed.sh export-ignore\n')})
+ yield* ResearchProcess.git(fixture.root,['add','--','.gitattributes','reviewed.sh'])
+ yield* ResearchProcess.git(fixture.root,['update-index','--chmod=+x','--','reviewed.sh'])
+ const tree=(yield* ResearchProcess.git(fixture.root,['write-tree'])).toString('utf8').trim()
+ const from=(yield* ResearchProcess.git(fixture.root,['rev-parse',tree+':reviewed.sh'])).toString('utf8').trim()
+ yield* Effect.promise(async()=>{await writeFile(file,changed);await chmod(file,0o644)})
+ const to=(yield* ResearchProcess.git(fixture.root,['hash-object','-w','--','reviewed.sh'])).toString('utf8').trim()
+ yield* ResearchProcess.git(fixture.root,['replace',from,to])
+ // Confirm this disposable fixture really contains a replacement; literal review must not accept it.
+ expect((yield* ResearchProcess.git(fixture.root,['cat-file','blob',from])).toString('utf8')).toBe(changed)
+ yield* Effect.scoped(Effect.gen(function*(){
+  const copy=yield* ReviewScratch.create({worktree:fixture.root,revision:tree})
+  expect(copy.revision).toBe(tree);expect(ReviewScratch.pristine(copy,tree)).toBe(true)
+  const target=path.join(copy.root,'reviewed.sh')
+  expect(yield* Effect.promise(()=>readFile(target))).toEqual(Buffer.from(original))
+  if(process.platform!=='win32')expect((yield* Effect.promise(()=>lstat(target))).mode&0o777).toBe(0o755)
+ }))
+ expect(yield* Effect.promise(()=>readFile(file,'utf8'))).toBe(changed)
+}),120000)

@@ -1,4 +1,5 @@
 import { BoardPlanningSession } from "../../board/planning-session"
+import { BoardTaskWorkflowMandate } from "../../board/task-workflow-mandate"
 import { BoardWorkflowMandate } from "../../board/workflow-mandate"
 import { RelayWorkflowBinding } from "../../relay-workflow-binding"
 import { LLMClient, LLMError, type Model } from "@orchestra/llm"
@@ -208,10 +209,12 @@ const layer = Layer.effect(
       readonly force: boolean
     }) {
       const planningLease=BoardPlanningSession.requiresCheck(db,input.sessionID)?yield* BoardPlanningSession.checkRun(db,input.sessionID).pipe(Effect.orDie):undefined
+      const taskLease=(yield* BoardWorkflowMandate.isTaskReserved(db,input.sessionID))?yield* BoardTaskWorkflowMandate.checkRun(db,input.sessionID).pipe(Effect.orDie):undefined
       if (compaction.joinMaintenance) yield* compaction.joinMaintenance(input.sessionID)
       const continuation = yield* SessionRecovery.continuation(db, input.sessionID)
       const steerID=continuation?.terminal?undefined:yield* SessionInput.firstPendingID(db,input.sessionID,"steer")
       const queueID=steerID||continuation?.terminal?undefined:yield* SessionInput.firstPendingID(db,input.sessionID,"queue")
+      if(taskLease&&(continuation||steerID||queueID!==taskLease.promptID))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_RUN_QUEUE_CHANGED"}))
       const hasSteer=steerID!==undefined
       const hasQueue=queueID!==undefined
       if(!planningLease&&BoardPlanningSession.isFrameID(steerID??queueID))yield* BoardPlanningSession.checkRun(db,input.sessionID).pipe(Effect.orDie)
@@ -241,7 +244,7 @@ const layer = Layer.effect(
           if (result.type === "workflow-complete" || result.type === "verification-stop") return
           // Reconciliation has not consumed a provider turn or carried out the requested promotion.
           if (result.type !== "provider-turn") continue
-          if(planningLease)return
+          if(planningLease||taskLease&&(taskLease.mode==='qualification'||!result.needsContinuation))return
           needsContinuation = result.needsContinuation
           step = result.step + 1
           promotion = "steer"
@@ -260,7 +263,7 @@ const layer = Layer.effect(
     const recordFailure = Effect.fnUntraced(function* (sessionID: SessionSchema.ID, cause: Cause.Cause<unknown>) {
       if (Cause.hasInterruptsOnly(cause)) return
       const failure = Cause.squash(cause)
-      if(failure instanceof RelayWorkflowBinding.Held&&(failure.reason.startsWith("BOARD_PLANNING_")||failure.reason.startsWith("BOARD_FRAME_")))return
+      if(failure instanceof RelayWorkflowBinding.Held&&(failure.reason.startsWith("BOARD_PLANNING_")||failure.reason.startsWith("BOARD_FRAME_")||failure.reason.startsWith("WORKFLOW_BOARD_TASK_")||failure.reason.startsWith("BOARD_TASK_REVIEW_")||failure.reason.startsWith("BOARD_REVIEW_")))return
       if(failure instanceof RelayWorkflowBinding.Held&&failure.reason==="WORKFLOW_CODE_REVIEW_REQUIRED"){const bound=yield* BoardWorkflowMandate.boundForSession(db,sessionID).pipe(Effect.option);if(Option.isSome(bound)&&bound.value)return}
       if (failure instanceof LLMError || failure instanceof SessionRecovery.RequiredError) return
       const session = yield* store.get(sessionID)

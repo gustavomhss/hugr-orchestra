@@ -41,6 +41,7 @@ import { ResearchDispatchV2 } from "./governance/research"
 import { UnsupportedV2 } from "./governance/unsupported"
 import { WorkResultV2 } from "./governance/work-result"
 import { WorkflowGateV2 } from "./governance/workflow"
+import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
 import { WorkflowAdmissionV2 } from "./governance/workflow-admission"
 import { WriteRootsV2 } from "./governance/write-roots"
 import { MaestroAtlasSourceV2 } from "./atlas-source"
@@ -324,6 +325,7 @@ export const make = Effect.gen(function* () {
       }),
     beforeTurn: (session) =>
       Effect.gen(function* () {
+        if(yield* BoardWorkflowMandate.isTaskReserved(database.db,session.id)){yield* WorkflowAdmissionV2.taskTurn(services,session);return}
         if (Option.isSome(sessions)) yield* background.start(sessions.value, session.id)
         if (!session.parentID) return
         // Only a child's first provider turn is gated; every later turn already ran under the same checks.

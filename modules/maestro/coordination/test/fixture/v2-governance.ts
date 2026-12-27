@@ -14,6 +14,9 @@ import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
+import { Git } from "@orchestra/core/git"
+import { ProjectCopy } from "@orchestra/core/project-copy"
+import { ProjectDirectories } from "@orchestra/core/project/directories"
 import { GitCli } from "@orchestra/core/git-cli"
 import { Location } from "@orchestra/core/location"
 import { Project } from "@orchestra/core/project"
@@ -94,9 +97,10 @@ export const boardExecutionLayer = (
   sessions?: Layer.Layer<SessionV2.Service>,
   entries: Config.Entry[] = [],
   extra: LayerNode.Replacements = [],
+  placement=false,
 ) =>
   AppNodeBuilder.build(
-    LayerNode.group([MaestroGovernanceV2.node, AgentV2.node, SessionStore.node, Database.node, FSUtil.node, EventV2.node, Board.node,SessionV2.node,SessionSubagentModels.node,AppProcess.node,SessionExecution.node]),
+    LayerNode.group([MaestroGovernanceV2.node, AgentV2.node, SessionStore.node, Database.node, FSUtil.node, EventV2.node, Board.node,SessionV2.node,SessionSubagentModels.node,AppProcess.node,SessionExecution.node,...(placement?[Git.node,ProjectCopy.node,ProjectDirectories.node,Project.node]:[])]),
     [
       ...placed(directory),
       [Config.node, Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })],

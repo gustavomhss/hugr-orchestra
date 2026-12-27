@@ -69,6 +69,73 @@ export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,cor
  const expected=authored.tasks?BoardNative.taskGraphFromWorkCard(project.project.id,card.issue.id,validation.id,validation.workCard):undefined
  if(action.taskGraph&&(!expected||!same(action.taskGraph,expected)||!same(state.taskGraph,action.taskGraph)))return yield* refuse()
  if(!action.taskGraph&&state.taskGraph)return yield* refuse()
- const tasks=authored.tasks?.map(({workCard:_,...task})=>({...task,definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.length?'waiting-for-closure' as const:'dependencies-satisfied' as const}))??null
+ const tasks:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number][]|null=authored.tasks?[]:null
+ for(const t of authored.tasks??[]){
+  const {workCard:_,workflow:__,...task}=t
+  const execution="execution" in task?task.execution:undefined
+  const publicTask={id:task.id,key:task.key,title:task.title,goal:task.goal,dependsOn:task.dependsOn,sections:task.sections}
+  const executionWorkflow=execution?{documentID:execution.publication.documentID,versionID:execution.publication.activeVersionID,materializationDigest:execution.materialization.digest,writePaths:execution.writePaths}:undefined
+  const run=action.taskGraph?state.taskRuns?.[task.id]:undefined
+  let taskAdmission: {eventID:string;promptID:string;admittedSeq:number}|undefined
+  if(run?.promptID!==undefined&&run.admittedSeq!==undefined){
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-queued'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.promptID===run.promptID&&r.event.action.admittedSeq===run.admittedSeq)
+   if(rows.length!==1)return yield* refuse()
+   taskAdmission={eventID:rows[0]!.id,promptID:run.promptID,admittedSeq:run.admittedSeq}
+  }
+  let taskTurn:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskTurn"]
+  if(run?.turn){
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-turn-recorded'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.position===run.turn!.position&&same(r.event.action.receipt,run.turn!.receipt))
+   if(rows.length!==1)return yield* refuse()
+   taskTurn={eventID:rows[0]!.id,position:run.turn.position,receipt:run.turn.receipt}
+  }
+  let taskHeld:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskHeld"]
+  if(run?.held){
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-turn-held'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.position===run.held!.position&&same(r.event.action.receipt,run.held!.receipt))
+   if(rows.length!==1)return yield* refuse()
+   taskHeld={eventID:rows[0]!.id,position:run.held.position,receipt:run.held.receipt}
+  }
+  let taskCandidate:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskCandidate"]
+  if(run?.candidate){
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-candidate-recorded'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.position===run.candidate!.position&&same(r.event.action.receipt,run.candidate!.receipt))
+   if(rows.length!==1)return yield* refuse()
+   taskCandidate={eventID:rows[0]!.id,position:run.candidate.position,receipt:run.candidate.receipt}
+  }
+  let taskReview:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskReview"]
+  if(run?.review){
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-review-bind'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.candidateEventID===run.review!.candidateEventID&&r.event.action.reviewerSessionID===run.review!.reviewerSessionID&&same(r.event.action.model,run.review!.model))
+   if(rows.length!==1)return yield* refuse()
+   taskReview={eventID:rows[0]!.id,...run.review}
+  }
+  let taskReviewResult:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskReviewResult"]
+  if(run?.reviewResult){
+   const x=run.reviewResult
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-review-recorded'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.planRef===candidate&&r.event.action.sessionID===run.sessionID&&r.event.action.candidateEventID===run.review?.candidateEventID&&r.event.action.reviewerSessionID===run.review?.reviewerSessionID&&r.event.action.expectedTaskRevision+1===run.reviewResultRevision&&r.event.action.reviewReceiptID===x.reviewReceiptID&&r.event.action.verdict===x.verdict&&same(r.event.action.settlement,x.settlement)&&same(r.event.action.receipt,x.receipt))
+   if(rows.length!==1||!taskReview||!taskCandidate||!run.placement||!execution||rows[0]!.event.actor.kind!=='seat'||rows[0]!.event.actor.seat!=='maestro'||rows[0]!.event.actor.sessionID!==plan.sessionID)return yield* refuse()
+   const saved=yield* MaestroReviewRecords.readTaskReview(s.db,x.reviewReceiptID)
+   if(!saved||saved.verdict!==x.verdict||saved.taskOrigin.task.definitionHash!==run.definitionHash)return yield* refuse()
+   const c=taskCandidate.receipt
+   yield* MaestroReviewRecords.verifyTaskOrigin(s,x.reviewReceiptID,{sessionID:plan.sessionID,projectID:coreProjectID,boardProjectID:project.project.id,issueID:card.issue.id,validationRecordID:validation.id,workCardHash:validation.workCardHash,reviewPolicyHash:validation.reviewPolicyHash,planRef:plan.id,bindEventID:taskReview.eventID,reviewerSessionID:taskReview.reviewerSessionID,model:taskReview.model,artifact:{scope:{taskID:task.id,mandateID:run.mandateID,definitionHash:run.definitionHash,candidateEventID:taskCandidate.eventID},leadSessionID:SessionV2.ID.make(taskReview.reviewerSessionID),reviewSettings:saved.taskOrigin.reviewSettings,artifactRef:c.artifactRef,worktree:run.placement.directory,baseSHA:c.baseSHA,headSHA:c.tree,sha256:c.sha256,changedPaths:c.changedPaths,writePaths:execution.writePaths,taskContract:{title:t.title,goal:t.goal,workCard:t.workCard}}}).pipe(Effect.mapError(()=>refuse()))
+   const actual=yield* BoardNative.taskReviewNativeProof(s.db,x.reviewReceiptID).pipe(Effect.mapError(()=>refuse()))
+   if(!same(actual,x.receipt))return yield* refuse()
+   taskReviewResult={eventID:rows[0]!.id,reviewReceiptID:x.reviewReceiptID,verdict:x.verdict,receipt:x.receipt}
+  }
+  let taskGradeResult:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskGradeResult"]
+  if(run?.gradeResult){
+   const x=run.gradeResult
+   const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-grade-recorded'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.planRef===candidate&&r.event.action.sessionID===run.sessionID&&r.event.action.expectedTaskRevision+1===run.gradeResultRevision&&r.event.action.candidateEventID===x.candidateEventID&&r.event.action.reviewEventID===x.reviewEventID&&r.event.action.reviewReceiptID===x.reviewReceiptID&&same(r.event.action.settlement,x.settlement)&&same(r.event.action.proof,x.proof))
+   if(rows.length!==1||!taskReviewResult||!taskCandidate||x.reviewEventID!==taskReviewResult.eventID||x.reviewReceiptID!==taskReviewResult.reviewReceiptID||x.candidateEventID!==taskCandidate.eventID||!run.reviewResult||!same(x.settlement,run.reviewResult.settlement)||rows[0]!.event.actor.kind!=='seat'||rows[0]!.event.actor.seat!=='maestro'||rows[0]!.event.actor.sessionID!==plan.sessionID||!BoardNative.taskGradeProofValid(x.proof,run,plan.sessionID,coreProjectID))return yield* refuse()
+   taskGradeResult={eventID:rows[0]!.id,reviewEventID:x.reviewEventID,reviewReceiptID:x.reviewReceiptID,proof:x.proof}
+  }
+  let taskAcceptance:NonNullable<Extract<S.NativePlanRead,{kind:'verified'}>['tasks']>[number]['taskAcceptance']
+  if(run?.acceptance){
+   const x=run.acceptance,rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-accepted'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.planRef===candidate&&r.event.action.sessionID===run.sessionID&&r.event.action.expectedTaskRevision+1===run.acceptanceRevision&&same(r.event.action.proof,x))
+   const grade=history.find(r=>r.id===x.gradeEventID)
+   if(rows.length!==1||run.phase!=='accepted'||!taskGradeResult||!taskCandidate||!taskReviewResult||x.gradeEventID!==taskGradeResult.eventID||x.reviewReceiptID!==taskReviewResult.reviewReceiptID||x.candidateEventID!==taskCandidate.eventID||taskGradeResult.proof.evaluation.outcome!=='complete'||taskGradeResult.proof.evaluation.failing.length||x.gradeAnchor!==taskGradeResult.proof.anchor||x.baseSHA!==taskCandidate.receipt.baseSHA||x.tree!==taskCandidate.receipt.tree||x.sha256!==taskCandidate.receipt.sha256||x.candidateRef!==taskCandidate.receipt.artifactRef||!grade||grade.seq>=rows[0]!.seq||grade.event.occurredAt===undefined||rows[0]!.event.actor.kind!=='seat'||rows[0]!.event.actor.seat!=='maestro'||rows[0]!.event.actor.sessionID!==plan.sessionID)return yield* refuse()
+   const expected=BoardNative.taskAcceptedCommit({tree:x.tree,baseSHA:x.baseSHA,gradeEventID:grade.id,occurredAt:grade.event.occurredAt})
+   if(x.commitSHA!==expected.commitSHA||x.acceptedRef!==BoardNative.taskAcceptedRef({boardProjectID:project.project.id,issueID:card.issue.id,taskID:task.id,mandateID:run.mandateID,gradeEventID:grade.id}))return yield* refuse()
+   taskAcceptance={eventID:rows[0]!.id,proof:x}
+  }
+  tasks!.push({...publicTask,...(executionWorkflow?{executionWorkflow}:{}),...(run?{taskMandateStatus:run.phase}:{}),...(taskAdmission?{taskAdmission}:{}),...(taskTurn?{taskTurn}:{}),...(taskHeld?{taskHeld}:{}),...(taskCandidate?{taskCandidate}:{}),...(taskReview?{taskReview}:{}),...(taskReviewResult?{taskReviewResult}:{}),...(taskGradeResult?{taskGradeResult}:{}),...(taskAcceptance?{taskAcceptance}:{}),definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.every(id=>state.taskRuns?.[id]?.phase==='accepted')?'dependencies-satisfied' as const:'waiting-for-closure' as const})
+ }
  return {...base,kind:'verified' as const,planRef:plan.id,planEventID:ready.id,revisionHash:plan.revisionHash,goal:plan.goal,acceptance:plan.acceptance,scope:plan.scope,constraints:plan.constraints,assumptions:plan.assumptions,risks:plan.risks,reviewRequirement:plan.reviewRequirement,sections:workContractSections.map(title=>({title,body:contract.sections[title]})),tasks,readiness:{validationID:validation.id,workCardHash:validation.workCardHash,version:validation.validatorVersion,checks:validation.checks},review} satisfies S.NativePlanRead
 },Effect.catchDefect(()=>Effect.fail(refuse())))

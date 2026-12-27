@@ -32,6 +32,9 @@ export class Service extends Context.Service<Service, Interface>()("@orchestra/L
 /** Host-owned fairness identity, independent of the credential quota and never sent to the provider. */
 export const Caller = Context.Reference<string | undefined>("@orchestra/LLM/RequestAdmission/Caller", { defaultValue: () => undefined })
 
+/** Host-only check after waiting for capacity, immediately before downstream dispatch. */
+export const BeforeTransport=Context.Reference<Effect.Effect<void,LLMError>|undefined>("@orchestra/LLM/RequestAdmission/BeforeTransport",{defaultValue:()=>undefined})
+
 type CallerID = string | symbol
 type Waiter = { readonly ready: Deferred.Deferred<void>; status: "queued" | "admitted" | "cancelled" }
 type Bucket = { active: number; queued: number; readonly callers: CallerID[]; readonly queues: Map<CallerID, Waiter[]> }
@@ -163,5 +166,5 @@ export const layer = Layer.sync(Service, () => make())
 
 export function gate<A, E>(stream: Stream.Stream<A, E>, admission: Interface | undefined, identity: Identity | undefined) {
   if (!admission || !identity) return stream
-  return Stream.unwrap(admission.acquire(identity).pipe(Effect.as(stream)))
+  return Stream.unwrap(admission.acquire(identity).pipe(Effect.andThen(Effect.gen(function*(){const guard=yield* BeforeTransport;if(guard)yield* guard})),Effect.as(stream)))
 }

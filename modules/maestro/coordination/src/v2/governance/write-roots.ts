@@ -256,6 +256,13 @@ const validate = Effect.fn("WriteRootsV2.validate")(function* (
   return [...new Set(roots)]
 })
 
+/** Child roots must be physically contained by an independently qualified parent scope. */
+export const verifySubset=Effect.fn('WriteRootsV2.verifySubset')(function*(fs:FSUtil.Interface,location:Location.Interface,parentPaths:readonly string[],childPaths:readonly string[]){
+ const parent=yield* validate(fs,location,parentPaths),child=yield* validate(fs,location,childPaths)
+ if(child.some(c=>!parent.some(p=>FSUtil.contains(p,c))))return yield* new ToolFailure({message:'Task write path is outside reviewed WP scope'})
+ return child
+})
+
 function lexical(entry: string) {
   if (entry.trim() === "" || entry.includes("\0")) return "write-path-empty"
   if (path.isAbsolute(entry) || path.win32.isAbsolute(entry) || /^[A-Za-z]:/.test(entry)) return "write-path-absolute"

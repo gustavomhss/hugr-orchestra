@@ -10,7 +10,9 @@ import { Git } from "../git"
 import { makeLocationNode } from "../effect/app-node"
 import { Project } from "../project"
 import { ProjectDirectories } from "../project/directories"
-import { ProjectTable } from "../project/sql"
+import { ProjectTable, ProjectDirectoryTable } from "../project/sql"
+import { BoardNative } from "../board/native"
+import { BoardProjectTable } from "../board/sql"
 import { makeGitWorktreeStrategy } from "./strategies"
 import { Slug } from "../util/slug"
 import { EventV2 } from "../event"
@@ -88,6 +90,7 @@ export interface Strategy {
   readonly create: (input: {
     sourceDirectory: AbsolutePath
     directory: AbsolutePath
+    pinnedCommit?: string
   }) => Effect.Effect<Copy, Git.WorktreeError | DirectoryUnavailableError>
   readonly remove: (input: {
     directory: AbsolutePath
@@ -120,9 +123,10 @@ export function nameFromReply(reply: string) {
     .replace(/-+$/, "")
 }
 
+export type ExactCopyOptions={readonly exactName:true;readonly pinnedCommit:string;readonly reconcile?:boolean}
 export interface Interface {
   readonly register: (strategy: Strategy) => Effect.Effect<void, DuplicateStrategyError>
-  readonly create: (input: CreateInput) => Effect.Effect<Copy, Error>
+  readonly create: (input: CreateInput,options?:ExactCopyOptions) => Effect.Effect<Copy, Error>
   readonly remove: (input: RemoveInput) => Effect.Effect<void, Error>
   readonly refresh: (input: RefreshInput) => Effect.Effect<RefreshResult, Error>
 }
@@ -200,14 +204,32 @@ const layer = Layer.effect(
       return found
     })
 
-    const create = Effect.fn("ProjectCopy.create")(function* (input: CreateInput) {
+    const create = Effect.fn("ProjectCopy.create")(function* (input: CreateInput,options?:ExactCopyOptions) {
+      if(options&&(!options.exactName||input.strategy!=="git_worktree"||!input.name||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,96}$/.test(input.name)||!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(options.pinnedCommit)))return yield* new InvalidDirectoryError({directory:input.directory})
       const selected = yield* getStrategy(input.strategy)
       const sourceDirectory = yield* source(input.sourceDirectory, input.projectID)
       yield* fs.makeDirectory(input.directory, { recursive: true }).pipe(Effect.orDie)
       const name = input.name ?? Slug.create()
       let suffix = 1
       let copyDirectory = AbsolutePath.make(path.join(input.directory, name))
+      if(options){
+        const registrations=yield* db.select({projectID:ProjectDirectoryTable.project_id,strategy:ProjectDirectoryTable.strategy}).from(ProjectDirectoryTable).where(eq(ProjectDirectoryTable.directory,copyDirectory)).limit(2).all().pipe(Effect.orDie)
+        if(registrations.length>1||registrations.some(r=>r.projectID!==input.projectID||r.strategy!=="git_worktree"))return yield* new InvalidDirectoryError({directory:copyDirectory})
+        if(registrations.length&&!(yield* fs.existsSafe(copyDirectory)))return yield* new InvalidDirectoryError({directory:copyDirectory})
+      }
+      if(options&&(yield* fs.existsSafe(copyDirectory))){
+        if(!options.reconcile)return yield* new DestinationExistsError({directory:copyDirectory})
+        const actual=yield* canonical(copyDirectory),sourceRepo=yield* git.repo.discover(sourceDirectory),target=yield* git.repo.discover(actual)
+        if(actual!==copyDirectory||!sourceRepo||!target||target.commonDirectory!==sourceRepo.commonDirectory||target.worktree!==actual||(yield* git.history.head(target))!==options.pinnedCommit||(yield* git.history.branch(target))!==undefined)return yield* new InvalidDirectoryError({directory:copyDirectory})
+        const listed=yield* git.worktree.list(sourceRepo)
+        if(!listed.some(x=>x.kind==="linked"&&x.directory===actual))return yield* new InvalidDirectoryError({directory:copyDirectory})
+        const stored=yield* directories.get({projectID:input.projectID,directory:actual})
+        if(stored&&stored.strategy!=="git_worktree")return yield* new InvalidDirectoryError({directory:copyDirectory})
+        yield* changed(input.projectID,yield* directories.create({projectID:input.projectID,directory:actual,strategy:input.strategy,behavior:"ignore"}))
+        return {directory:actual}
+      }
       while (yield* fs.existsSafe(copyDirectory)) {
+        if(options)return yield* new DestinationExistsError({directory:copyDirectory})
         suffix++
         if (suffix > 10) return yield* new DestinationExistsError({ directory: copyDirectory })
         copyDirectory = AbsolutePath.make(path.join(input.directory, `${name}-${suffix}`))
@@ -215,8 +237,9 @@ const layer = Layer.effect(
 
       const result = yield* selected.create({
         directory: copyDirectory,
-        sourceDirectory,
+        sourceDirectory,...(options?{pinnedCommit:options.pinnedCommit}:{}),
       })
+      if(options&&result.directory!==copyDirectory)return yield* new InvalidDirectoryError({directory:result.directory})
       yield* changed(
         input.projectID,
         yield* directories.create({
@@ -229,8 +252,20 @@ const layer = Layer.effect(
       return result
     })
 
+    // Active Board placements are journal-owned; generic copy operations cannot discard their custody.
+    const activeBoardCopy=Effect.fnUntraced(function*(directory:string){
+      if(!/^board-task-[a-f0-9]{64}$/.test(path.basename(directory))||path.basename(path.dirname(directory))!=='.worktrees')return false
+      const projects=yield* db.select({id:BoardProjectTable.id}).from(BoardProjectTable).all().pipe(Effect.orDie)
+      for(const p of projects){
+        const live=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(db,p.id))
+        if([...live.cards.values()].some(s=>Object.values(s.taskRuns??{}).some(r=>r.phase!=='revoked'&&(r.placementRequest?.directory===directory||r.placement?.directory===directory))))return true
+      }
+      return false
+    },Effect.catchDefect(()=>Effect.succeed(true)))
+
     const remove = Effect.fn("ProjectCopy.remove")(function* (input: RemoveInput) {
       const copyDirectory = yield* canonical(input.directory)
+      if(yield* activeBoardCopy(copyDirectory))return yield* new InvalidDirectoryError({directory:copyDirectory})
       const stored = yield* directories.get({ projectID: input.projectID, directory: copyDirectory })
       if (!stored?.strategy) return yield* new InvalidDirectoryError({ directory: copyDirectory })
       yield* (yield* getStrategy(StrategyID.make(stored.strategy))).remove({
@@ -253,7 +288,7 @@ const layer = Layer.effect(
       const sourceDirectories = checked
         .filter((item) => item.strategy === undefined && item.exists)
         .map((item) => item.directory)
-      const discovered = yield* Effect.forEach(
+      const rawDiscovered = yield* Effect.forEach(
         sourceDirectories,
         (sourceDirectory) =>
           Effect.forEach(strategies(), (strategy) =>
@@ -271,7 +306,8 @@ const layer = Layer.effect(
       ).pipe(
         Effect.map((sets) => new Map(sets.flat(2).map((item) => [item.directory, item] as const)).values().toArray()),
       )
-      const removed = checked.filter((item) => !item.exists).map((item) => item.directory)
+      const discovered=yield* Effect.filter(rawDiscovered,item=>activeBoardCopy(item.directory).pipe(Effect.map(active=>!active)))
+      const removed = yield* Effect.filter(checked.filter((item) => !item.exists).map((item) => item.directory),directory=>activeBoardCopy(directory).pipe(Effect.map(active=>!active)))
       const result = yield* db
         .transaction((tx) =>
           Effect.all({

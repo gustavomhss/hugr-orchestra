@@ -55,9 +55,10 @@ const readSnapshot = Effect.fn("BoardNativeInsights.readSnapshot")(function* (s:
   for (const r of history) {
     const e = r.event, a = e.action
     if (a.kind === "adopt" && e.actor.sessionID) roots.add(e.actor.sessionID)
-    if (a.kind !== "bind") continue
-    const ids = direct.get(a.sessionID) ?? new Set<string>(); ids.add(e.issueID); direct.set(a.sessionID, ids)
-    if (a.seat === "archie" && BoardNative.isPlanningSession(a.sessionID)) {
+    if (a.kind !== "bind" && a.kind !== "task-bind" && a.kind!=="task-review-bind") continue
+    const sessionID=a.kind==="task-review-bind"?a.reviewerSessionID:a.sessionID
+    const ids = direct.get(sessionID) ?? new Set<string>(); ids.add(e.issueID); direct.set(sessionID, ids)
+    if (a.kind==="bind" && a.seat === "archie" && BoardNative.isPlanningSession(a.sessionID)) {
       if (e.actor.sessionID) roots.add(e.actor.sessionID)
       const w = yield* BoardNativeAdmission.metricFrame(s, r.id).pipe(Effect.option, Effect.catchDefect(() => Effect.succeed(Option.none())))
       if (Option.isNone(w)) unavailableAttribution++; else if (w.value) frames.push(w.value)

@@ -1,3 +1,6 @@
+import {AbsolutePath} from "@orchestra/core/schema"
+import {WriteRootsV2} from "../governance/write-roots"
+import type {RelayArm} from "@orchestra/schema/relay-arm"
 import {BoardNativeTaskPlan} from "../board-native-task-plan"
 export * as MaestroPlanningTools from "./planning"
 
@@ -35,11 +38,7 @@ export const names = {
 } as const
 
 const Field = MaestroEvent.PlanRevision.RecordedV3.data.fields.goal
-const WorkflowPlan = Schema.Struct({
-  documentID: Schema.NonEmptyString,
-  parameters: Schema.Record(Schema.String, Schema.String),
-  writePaths: Schema.Array(Schema.NonEmptyString),
-})
+const WorkflowPlan = BoardNativeTaskPlan.WorkflowInput
 const PlanInput = Schema.Struct({
   admissionMessageID: Schema.String,
   methodVersion: Schema.String,
@@ -103,7 +102,7 @@ export function tools(input: {
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Atlas context catalog requires Maestro")
           const session = yield* MaestroChainTools.placement(services, context.sessionID)
-          const source = yield* MaestroChainTools.fromAtlas(MaestroAtlasSourceV2.read(services.atlas, session))
+            const source = yield* MaestroChainTools.fromAtlas(MaestroAtlasSourceV2.read(services.atlas, session))
           return {
             record: {
               schema: "maestro-catalog-result-v1" as const,
@@ -182,6 +181,7 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   sessionID: SessionSchema.ID,
   boardOrigin?: UpstreamAttribution.BoardNative,
   guard?: Effect.Effect<void, Tool.Failure>,
+  taskDefinitions?:readonly BoardNativeTaskPlan.Definition[],
 ) {
   if (params.workflow && !params.upstream && !boardOrigin)
     return yield* held(
@@ -229,6 +229,23 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
         return materialized.definition
       }).pipe(Effect.mapError((error) => held(error.reason, error.detail)))
     : undefined
+  let taskWorkflowBindings:{taskID:string;definition:RelayArm.WorkflowDefinition}[]|undefined
+  if(taskDefinitions){
+    if(!boardOrigin||!workflowBinding||!taskDefinitions.length)return yield* held('TASK_WORKFLOW_BINDING_MISSING')
+    const top=yield* services.atlas.git.run(['rev-parse','--show-toplevel'],{cwd:session.directory})
+    if(top.exitCode!==0||top.truncated||!top.text().trim())return yield* held('TASK_WORKTREE_ACQUISITION')
+    const directory=AbsolutePath.make(top.text().trim()),location={directory:AbsolutePath.make(session.directory),project:{id:session.projectID,directory}}
+    const port=yield* publication(session)
+    taskWorkflowBindings=[]
+    for(const task of taskDefinitions){
+      if(!task.workflow)return yield* held('TASK_WORKFLOW_BINDING_MISSING')
+      yield* WriteRootsV2.verifySubset(services.atlas.fs,location,workflowBinding.writePaths,task.workflow.writePaths)
+      const materialized=yield* RelayWorkflowBinding.acquire({...task.workflow,port,projectID:session.projectID,authorSessionID:boardOrigin.authorSessionID}).pipe(Effect.mapError(e=>held(e.reason,e.detail)))
+      if(materialized.definition.publication.projectID!==session.projectID)return yield* held('TASK_WORKFLOW_PROJECT_MISMATCH')
+      taskWorkflowBindings.push({taskID:task.id,definition:materialized.definition})
+    }
+    yield* BoardNativeTaskPlan.attachExecutions('tasks-v3',session.projectID,taskDefinitions,taskWorkflowBindings)
+  }
   const source = yield* MaestroChainTools.fromAtlas(MaestroAtlasSourceV2.read(services.atlas, session))
   const body = {
     sessionID: sessionID,
@@ -254,7 +271,7 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   if (boardOrigin && !workflowBinding) return yield* held("WORKFLOW_PLAN_BINDING_MISSING")
   const revision =
     boardOrigin && workflowBinding
-      ? { ...body, revision: "v4" as const, upstreamAttribution: boardOrigin, workflowBinding }
+      ? { ...body, revision: "v4" as const, upstreamAttribution: boardOrigin, workflowBinding, ...(taskWorkflowBindings?{taskWorkflowBindings}:{}) }
       : upstreamAttribution && upstreamAttribution.schema !== "maestro-upstream-board-v1"
         ? { ...body, revision: "v3" as const, upstreamAttribution, ...(workflowBinding ? { workflowBinding } : {}) }
         : { ...body, revision: "v2" as const }
@@ -361,10 +378,12 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
   )
     return yield* refusal("Board plan must record Archie attribution, not impersonate stakeholder/Maestro")
   if(BoardNative.isPlanningSession(b.id)&&(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID"))return yield* refusal("Native planning proposal must supply all five work-contract axioms")
+  let taskDefinitions:readonly BoardNativeTaskPlan.Definition[]|undefined
   if(BoardNative.isPlanningSession(b.id)){
     const method=yield* BoardNativeTaskPlan.methodAt(services,input.eventID,route.scope.projectID,route.scope.issueID,b.id)
-    if(method==="tasks-v2"&&proposal.workCard?.includes(BoardNativeTaskPlan.reservedHeading))return yield* refusal("Native WorkCard contains reserved host decomposition heading")
-    yield* BoardNativeTaskPlan.normalize(method,route.scope.projectID,route.scope.issueID,proposal.tasks)
+    if(method!=="legacy-v1"&&proposal.workCard?.includes(BoardNativeTaskPlan.reservedHeading))return yield* refusal("Native WorkCard contains reserved host decomposition heading")
+    const normalized=yield* BoardNativeTaskPlan.normalize(method,route.scope.projectID,route.scope.issueID,proposal.tasks)
+    if(method==="tasks-v3"&&normalized)taskDefinitions=normalized
   }else if(proposal.tasks!==undefined)return yield* refusal("Native Task contracts require retained planning method")
   const admissionRef=BoardNative.isPlanningSession(b.id)?(yield* BoardNativeAdmission.verifyForDispatch(services,input.eventID)).id:proposal.admissionMessageID
   if(!admissionRef||(BoardNative.isPlanningSession(b.id)&&proposal.admissionMessageID!==undefined&&proposal.admissionMessageID!==admissionRef))return yield* refusal("Exact applicable Board admission reference required")
@@ -378,7 +397,7 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
     }).pipe(Effect.mapError((e) => held(e.code, e.message)))
     if (!isDeepStrictEqual(observed, attribution)) return yield* refusal("Board author proof changed")
   })
-  return yield* recordPlan(services,publication,{...proposal,admissionMessageID:admissionRef},b.parentID,attribution,currentGuard)
+  return yield* recordPlan(services,publication,{...proposal,admissionMessageID:admissionRef},b.parentID,attribution,currentGuard,taskDefinitions)
 })
 
 /** The earlier runtime's `recordContext(planRevisionID, sessionID, true)`: only a grounded plan revision takes a context. */
@@ -523,8 +542,9 @@ export const readBoardDefinition=Effect.fn("MaestroPlanningTools.readBoardDefini
   const proposal=yield* Schema.decodeUnknownEffect(Schema.fromJsonString(BoardPlanInput))(raw,{onExcessProperty:"error"}).pipe(Effect.mapError(()=>new Tool.Failure({message:"Malformed native plan proposal"})))
   if(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID")return yield* new Tool.Failure({message:"Native five-axiom WorkCard required"})
   const method=yield* BoardNativeTaskPlan.methodAt(s,a.dispatch.eventID,h.scope.projectID,h.scope.issueID,a.authorSessionID)
-  if(method==="tasks-v2"&&proposal.workCard.includes(BoardNativeTaskPlan.reservedHeading))return yield* new Tool.Failure({message:"Native WorkCard contains reserved host decomposition heading"})
-  const tasks=yield* BoardNativeTaskPlan.normalize(method,h.scope.projectID,h.scope.issueID,proposal.tasks)
+  if(method!=="legacy-v1"&&proposal.workCard.includes(BoardNativeTaskPlan.reservedHeading))return yield* new Tool.Failure({message:"Native WorkCard contains reserved host decomposition heading"})
+  const normalized=yield* BoardNativeTaskPlan.normalize(method,h.scope.projectID,h.scope.issueID,proposal.tasks)
+  const tasks=yield* BoardNativeTaskPlan.attachExecutions(method,plan.workflowBinding.publication.projectID,normalized,plan.taskWorkflowBindings)
   return {workCard:BoardNativeTaskPlan.composite(proposal.workCard,tasks),tasks}
 })
 export const readBoardWorkCard=Effect.fn("MaestroPlanningTools.readBoardWorkCard")(function*(s:Pick<MaestroChainTools.Services,"db"|"store">,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){

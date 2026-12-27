@@ -55,6 +55,21 @@ export const readAuthorization = Effect.fn("GovernanceRecordsV2.readAuthorizatio
   return { id: found.id, ...data, routedMemberID: canonical(data.routedMemberID) }
 })
 
+/** Task-only authorization sources. Generic legacy reads never decode private delegated grants. */
+export const readTaskAuthorization=Effect.fn('GovernanceRecordsV2.readTaskAuthorization')(function*(db:Db,id:string,canonical:(id:string)=>string){
+ const found=yield* row(db,id)
+ if(!found)return undefined
+ if(found.type===EventV2.versionedType(MaestroEvent.Authorization.Granted.type,1)){
+  const data=Schema.decodeUnknownSync(MaestroEvent.Authorization.Granted.data)(found.data)
+  if(found.aggregate_id!==data.sessionID)return undefined
+  return {kind:'direct-approval' as const,id:found.id,...data,routedMemberID:canonical(data.routedMemberID)}
+ }
+ if(found.type!==EventV2.versionedType(MaestroEvent.Authorization.GrantedV2.type,2))return undefined
+ const data=Schema.decodeUnknownSync(MaestroEvent.Authorization.GrantedV2.data)(found.data)
+ if(found.aggregate_id!==data.sessionID)return undefined
+ return {kind:'campaign-delegation' as const,id:found.id,...data,routedMemberID:canonical(data.routedMemberID)}
+})
+
 export const readValidation = Effect.fn("GovernanceRecordsV2.readValidation")(function* (db: Db, id: string) {
   const found = yield* row(db, id)
   if (!found) return undefined

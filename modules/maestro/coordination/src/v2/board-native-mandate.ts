@@ -41,16 +41,19 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
   services: Services,
   planRef: string,
   validationRef: string,
+  mode:"wp"|"task"="wp",
 ) {
   const revision = yield* GovernanceRecordsV2.readWorkflowRevision(services.db, planRef).pipe(
     Effect.mapError((error) => refuse(error.reason)),
   )
   if (revision.revision !== "v4") return yield* refuse("Board-authored plan revision required")
   const scope = revision.upstreamAttribution.dispatch
+  let method:BoardNative.PlanningMethod|undefined
   if(BoardNative.isPlanningSession(revision.upstreamAttribution.authorSessionID)){
-    const method=yield* BoardNativeTaskPlan.methodAt(services,scope.eventID,BoardSchema.ProjectID.make(scope.boardProjectID),BoardSchema.IssueID.make(scope.issueID),revision.upstreamAttribution.authorSessionID)
-    if(method==="tasks-v2")return yield* refuse("Native Task acceptance execution is not qualified yet")
+    method=yield* BoardNativeTaskPlan.methodAt(services,scope.eventID,BoardSchema.ProjectID.make(scope.boardProjectID),BoardSchema.IssueID.make(scope.issueID),revision.upstreamAttribution.authorSessionID)
   }
+  if(mode==="wp"&&(method==="tasks-v2"||method==="tasks-v3"))return yield* refuse("Native Task acceptance execution is not qualified yet")
+  if(mode==="task"&&method!=="tasks-v2"&&method!=="tasks-v3")return yield* refuse("Exact reviewed Task plan required")
   const project = yield* services.db
     .select()
     .from(BoardProjectTable)
@@ -172,8 +175,14 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
     reviewerSessionID: planOrigin.reviewerSessionID,
     model: planOrigin.model,
   })
+  if(mode==="task"){
+    const expected=yield* Effect.try({try:()=>BoardNative.taskGraphFromWorkCard(project.id,issue.id,validation.id,validation.workCard),catch:()=>refuse("Exact reviewed Task graph invalid")})
+    if(!expected||!isDeepStrictEqual(expected,state.taskGraph))return yield* refuse("Exact reviewed Task graph missing")
+    yield* Effect.try({try:()=>BoardNative.taskWorkflowBinding(revision,expected,expected.tasks[0]!.id),catch:()=>refuse("Exact Task workflow binding differs")})
+  }
   return { project, issue, state, parent, revision, validation, review }
 })
+export const loadTaskPlan=(s:Services,planRef:string,validationRef:string)=>load(s,planRef,validationRef,"task")
 const frozen = (v: Effect.Success<ReturnType<typeof load>>, model: Model.Ref, revision: number) => {
   const scope = {
     boardProjectID: v.project.id,

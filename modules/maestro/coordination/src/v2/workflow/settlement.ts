@@ -15,6 +15,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { ToolSafetySandbox } from "@orchestra/core/tool-safety-sandbox"
+import { ToolSafety } from "@orchestra/core/tool-safety"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { RelayArm } from "@orchestra/schema/relay-arm"
 import { GovernanceRecordsV2 } from "../governance/records"
@@ -282,7 +283,7 @@ export type ColdReviewInspection = Effect.Success<ReturnType<typeof inspectColdR
 export const requireReviewCapture=Effect.fn("WorkflowSettlementV2.requireReviewCapture")(function* (
   evaluation:RelayArm.Evaluation, controlIDs:readonly string[], expected:{
     readonly codeReviewID:string;readonly verdict:"APPROVE"|"FIX_FIRST";
-    readonly candidate:Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowReviewHeldV2.data.fields.candidate>
+    readonly candidate:Pick<Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowReviewHeldV2.data.fields.candidate>,"projectID"|"authoritySessionID"|"base">
   },
 ) {
   const candidate=expected.candidate
@@ -333,14 +334,16 @@ export const assertCurrentColdReview = Effect.fn("WorkflowSettlementV2.assertCur
  * exact command line before anything runs.
  */
 export const verification = Effect.fn("WorkflowSettlementV2.verification")(
-  function* (directory: string, authorize: (command: string) => Effect.Effect<void, unknown>) {
+  function* (directory: string, authorize: (command: string) => Effect.Effect<void, unknown>,taskConfinement?:{readonly profile:ToolSafety.Profile;readonly projectID:string}) {
+    if(taskConfinement&&(!taskConfinement.profile.requireSandbox||!taskConfinement.profile.sandbox?.enabled||taskConfinement.profile.sandbox.unconfinedFallback!==false||taskConfinement.profile.sandbox.readyPinned!==true||!isDeepStrictEqual(taskConfinement.profile.sandbox.readRoots,[directory])||taskConfinement.profile.writeRoots?.length!==0||taskConfinement.profile.sandbox.allowedDomains?.length||taskConfinement.profile.sandbox.allowedUnixSockets?.length||taskConfinement.profile.sandbox.allowedLoopbackEndpoints?.length))return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_TASK_PACKAGE_SANDBOX_SCOPE_MISMATCH"})
     const fs = yield* FSUtil.Service
     const processes = yield* AppProcess.Service
     const temporary = yield* fs.makeTempDirectoryScoped({ directory, prefix: ".arsenal-verification-" })
     const file = path.join(temporary, "junit.xml")
     const args = ["test", "--timeout", "30000", "--reporter=junit", `--reporter-outfile=${file}`]
     yield* authorize([process.execPath, ...args].map((item) => JSON.stringify(item)).join(" "))
-    const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, args, { cwd: directory, extendEnv: false }))
+    const wrapped=ToolSafetySandbox.wrap(ChildProcess.make(process.execPath,args,{cwd:directory,extendEnv:false}),taskConfinement?{acquire:false}:undefined)
+    const command=yield* (taskConfinement?wrapped.pipe(Effect.provideService(ToolSafety.NativeContext,{directory,projectID:taskConfinement.projectID}),Effect.provideService(ToolSafety.RuntimeProfile,{...taskConfinement.profile,writeRoots:[temporary]})):wrapped)
     const result = yield* processes.run(command, { timeout: "55 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 })
     const refused = (status: "missing" | "acquisition-error", reason: string) => ({ outcome: { status }, reason })
     if (result.stdoutTruncated || result.stderrTruncated) return refused("acquisition-error", "RUNNER_OUTPUT_OVERFLOW")

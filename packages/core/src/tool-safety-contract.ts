@@ -29,6 +29,8 @@ export type Profile = {
     readonly scratch?: boolean
     /** Where no sandbox can run, run the command without the write jail and report it instead of holding it. */
     readonly unconfinedFallback?: boolean
+    /** Host-only: require an already-ready verified OS sandbox, never acquire or trust a PATH launcher. */
+    readonly readyPinned?: boolean
     /**
      * Confine reads too: the command reads only these paths, its write roots, its scratch directory and the host's
      * toolchain (ToolSafetySandbox.toolchain); every other path is denied. A host without a sandbox refuses the command,

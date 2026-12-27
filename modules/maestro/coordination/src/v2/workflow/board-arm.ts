@@ -5,15 +5,14 @@ import type { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import type { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { BoardTaskWorkflowMandate } from "@orchestra/core/board/task-workflow-mandate"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { WorkflowGateV2 } from "../governance/workflow"
 import { WorkflowRecordsV2 } from "./records"
 import { WorkflowRelayV2 } from "./relay"
 const hold = (reason: string) => new RelayWorkflowBinding.Held({ reason })
-/** Same native arm creator, same immutable sprint, no transferred holder and no synthetic Arsenal tool event. */
-export const admit = Effect.fn("BoardArmV2.admit")(function* (
-  services: {
+type Services = {
     readonly db: Database.Interface["db"]
     readonly events: EventV2.Interface
     readonly relay: Pick<Relay.Interface, "create" | "currentStep" | "holder">
@@ -24,10 +23,15 @@ export const admit = Effect.fn("BoardArmV2.admit")(function* (
     >
     readonly directory: string
     readonly checks: ReadonlySet<string>
-  },
-  bound: BoardWorkflowMandate.Bound,
+}
+type Held=RelayWorkflowBinding.Held
+/** Same native arm creator, immutable sprint, no transferred holder or synthetic tool action. */
+const admitNative=Effect.fn("BoardArmV2.admitNative")(function* (
+  services:Services,
+  bound:Pick<BoardWorkflowMandate.Bound,"executionSessionID"|"token"|"binding">,
+  policy:{guard:Effect.Effect<void,Held>;read:Effect.Effect<unknown|undefined,Held>;publish:Effect.Effect<void>},
 ) {
-  yield* BoardWorkflowMandate.current(services.db, bound)
+  yield* policy.guard
   yield* services.authorize
   const plan = yield* services.materialized,
     binding = bound.binding
@@ -41,7 +45,7 @@ export const admit = Effect.fn("BoardArmV2.admit")(function* (
     )
   )
     return yield* hold("WORKFLOW_HOST_CHECK_UNBOUND")
-  const old = yield* WorkflowRecordsV2.read(services.db, bound.executionSessionID)
+  const old = yield* policy.read
   if (old && !isDeepStrictEqual(old, bound)) return yield* hold("WORKFLOW_TASK_BINDING_MISMATCH")
   if (!old)
     yield* services.relay
@@ -67,7 +71,7 @@ export const admit = Effect.fn("BoardArmV2.admit")(function* (
     .pipe(Effect.mapError(() => hold("WORKFLOW_ARM_BINDING_MISMATCH")))
   if (Option.getOrUndefined(holder) !== bound.executionSessionID) return yield* hold("WORKFLOW_ARM_BINDING_MISMATCH")
   const view = yield* services.relay
-    .currentStep(bound.token, binding)
+    .currentStep(bound.token, binding,services.directory)
     .pipe(
       Effect.mapError((error) =>
         error instanceof RelayWorkflowBinding.Held ? error : hold("WORKFLOW_STATE_ACQUISITION"),
@@ -78,17 +82,26 @@ export const admit = Effect.fn("BoardArmV2.admit")(function* (
       return yield* hold("WORKFLOW_BOARD_ARM_NOT_PRISTINE")
     yield* services.events.transact(
       Effect.gen(function* () {
-        yield* BoardWorkflowMandate.current(services.db, bound)
-        const existing = yield* WorkflowRecordsV2.read(services.db, bound.executionSessionID)
+        yield* policy.guard
+        const existing = yield* policy.read
         if (existing) {
           if (!isDeepStrictEqual(existing, bound)) return yield* hold("WORKFLOW_TASK_BINDING_MISMATCH")
           return
         }
-        yield* services.events.publish(MaestroEvent.Task.WorkflowBoundV2, bound, {
-          id: WorkflowGateV2.eventID(bound.executionSessionID),
-        })
+        yield* policy.publish
       }),
     )
   }
   return view
+})
+
+export const admit=(services:Services,bound:BoardWorkflowMandate.Bound)=>admitNative(services,bound,{
+ guard:BoardWorkflowMandate.current(services.db,bound).pipe(Effect.asVoid),
+ read:WorkflowRecordsV2.read(services.db,bound.executionSessionID),
+ publish:services.events.publish(MaestroEvent.Task.WorkflowBoundV2,bound,{id:WorkflowGateV2.eventID(bound.executionSessionID)}).pipe(Effect.asVoid),
+})
+export const admitTask=(services:Services,bound:BoardTaskWorkflowMandate.Bound)=>admitNative(services,bound,{
+ guard:BoardTaskWorkflowMandate.pristine(services.db,bound).pipe(Effect.andThen(BoardTaskWorkflowMandate.current(services.db,bound)),Effect.flatMap(w=>services.directory===w.child.directory?Effect.void:Effect.fail(hold('WORKFLOW_TASK_WORKDIR_MISMATCH')))),
+ read:WorkflowRecordsV2.readTask(services.db,bound.executionSessionID),
+ publish:services.events.publish(MaestroEvent.Task.WorkflowBoundV3,bound,{id:WorkflowGateV2.eventID(bound.executionSessionID)}).pipe(Effect.asVoid),
 })

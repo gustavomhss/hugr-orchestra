@@ -1,5 +1,6 @@
 import { expect } from "bun:test"
-import { Deferred, Effect, Fiber, Stream } from "effect"
+import { Deferred, Effect, Exit, Fiber, Stream } from "effect"
+import { LLMError,TransportReason } from "../src"
 import { RequestAdmission } from "../src/route/admission"
 import { it } from "./lib/effect"
 
@@ -122,4 +123,18 @@ it.live("changing an AWS signature cannot bypass the credential limit", () => Ef
   yield* waitFor(admission, (counts) => counts.queued === 1)
   yield* Fiber.interrupt(pending)
   expect(yield* Fiber.join(next)).toEqual(["next"])
+}))
+
+it.live('host fence is checked after capacity admission and refuses downstream dispatch',()=>Effect.gen(function*(){
+ const admission=RequestAdmission.make({active:1,queued:2,totalQueued:2}),release=yield* Deferred.make<void>()
+ let allowed=true,dispatches=0
+ const first=yield* RequestAdmission.gate(Stream.fromEffect(Deferred.await(release)),admission,identity()).pipe(Stream.runDrain,Effect.forkChild)
+ yield* waitFor(admission,c=>c.active===1)
+ const guard=Effect.suspend(()=>allowed?Effect.void:Effect.fail(new LLMError({module:'fixture',method:'transport',reason:new TransportReason({message:'revoked',kind:'admission'})})))
+ const second=yield* RequestAdmission.gate(Stream.fromEffect(Effect.sync(()=>{dispatches++})),admission,identity()).pipe(Stream.provideService(RequestAdmission.BeforeTransport,guard),Stream.runDrain,Effect.exit,Effect.forkChild)
+ yield* waitFor(admission,c=>c.queued===1);allowed=false;yield* Deferred.succeed(release,undefined)
+ yield* Fiber.join(first);expect(Exit.isFailure(yield* Fiber.join(second))).toBe(true);expect(dispatches).toBe(0)
+ expect(yield* admission.counts).toEqual({active:0,queued:0,buckets:0})
+ yield* RequestAdmission.gate(Stream.fromEffect(Effect.sync(()=>{dispatches++})),admission,identity()).pipe(Stream.runDrain)
+ expect(dispatches).toBe(1)
 }))

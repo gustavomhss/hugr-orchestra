@@ -181,7 +181,7 @@ const evidence = (arm: string, token: RelayArm.Token, checkpoint: RelayArm.Workf
       required.some((name) => !value.writes.some((write) => write.name === name)) ||
       (value.evaluation.outcome === "advance" && (!next || value.evaluation.next !== next.id)))
       return yield* hold("WORKFLOW_SETTLEMENT_DISPOSITION_UNKNOWN")
-    return value
+    return {...value,checklist:changed.filter(x=>x.event==='checklist-item'&&x.arm===token&&x.wp===wp.id&&x.i===index.value)}
   })
 
 const signed = (ledger: string, key: Redacted.Redacted<string>, missing = false) => Effect.gen(function* () {
@@ -209,6 +209,13 @@ function sameIdentity(checkpoint: RelayArm.WorkflowCheckpoint, identity: RelayAr
 }
 
 /** Read-only verification of the latest exact signed native settlement. Never grades or repairs. */
+// Only an actual signed ledger read can mint this process-local observation. Never decode a claimed witness.
+const receiptWitnesses=new WeakMap<object,{token:string;binding:RelayArm.WorkflowBinding;settlement:RelayArm.WorkflowSettlement;worktree:string;proof:unknown}>()
+const compactChecklist=(checklist:ReadonlyArray<Record<string,unknown>>)=>checklist.map(x=>({seq:x.seq,h:x.h,item:x.item,verdict:x.verdict,graded_by:x.graded_by,oracle:x.oracle,...(x.host_check!==undefined?{host_check:x.host_check}:{}),...(x.event_id!==undefined?{event_id:x.event_id}:{}),...(x.revision!==undefined?{revision:x.revision}:{})}))
+export function receiptMatches(witness:object|undefined,expected:{token:string;binding:RelayArm.WorkflowBinding;settlement:RelayArm.WorkflowSettlement;worktree:string;proof:unknown}){
+ const actual=witness?receiptWitnesses.get(witness):undefined
+ return !!actual&&isDeepStrictEqual(actual,JSON.parse(JSON.stringify(expected)))
+}
 export const settledReceipt = (input: {
   readonly token: RelayArm.Token
   readonly binding: RelayArm.WorkflowBinding
@@ -231,7 +238,9 @@ export const settledReceipt = (input: {
     if(!raw||typeof raw.h!=="string"||(input.anchor!==undefined&&raw.h!==input.anchor)||!isDeepStrictEqual(e,settled.evaluation)||e.ledgerSeq!==view.ledgerSeq)return yield* hold("WORKFLOW_SETTLEMENT_EVIDENCE_MISSING")
     const ok=e.outcome==="complete"?view.state==="complete"&&!e.failing.length:e.outcome==="advance"?view.state==="active"&&view.wp===e.next&&!e.failing.length:e.outcome==="gate-fail"?view.state==="active"&&view.position===input.settlement.expected.position&&view.attempt===input.settlement.expected.attempt+1&&e.failing.length>0:false
     if(!ok)return yield* hold("WORKFLOW_SETTLEMENT_POSITION_MISMATCH")
-    return {evaluation:e,anchor:raw.h,view}
+    const witnessed={evaluation:e,anchor:raw.h,view,checklist:receipt.checklist}
+    receiptWitnesses.set(witnessed,JSON.parse(JSON.stringify({token:input.token,binding:input.binding,settlement:input.settlement,worktree:input.worktree,proof:{anchor:raw.h,evaluation:e,checklist:compactChecklist(receipt.checklist)}})))
+    return witnessed
   }))
 }).pipe(Effect.mapError(held),Effect.catchDefect(()=>hold("WORKFLOW_SETTLEMENT_ACQUISITION")))
 

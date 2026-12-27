@@ -265,6 +265,11 @@ describe("RequestExecutor", () => {
     ),
   )
 
+  it.effect('Task-scoped no-retry does not replay retryable HTTP status',()=>Effect.gen(function*(){
+    const attempts=yield* Ref.make(0)
+    yield* Effect.gen(function*(){const executor=yield* RequestExecutor.Service;const error=yield* executor.execute(request).pipe(Effect.provideService(RequestExecutor.NoRetry,true),Effect.flip);expect(error.retryable).toBe(true);expect(yield* Ref.get(attempts)).toBe(1)})
+      .pipe(Effect.provide(countedResponsesLayer(attempts,[new Response('busy',{status:503,headers:{'retry-after-ms':'0'}}),new Response('should not send',{status:200})])))
+  }))
   it.effect("marks 504 and 529 status responses retryable", () =>
     Effect.gen(function* () {
       const failWith = (status: number) =>

@@ -12,11 +12,11 @@ import type {MaestroChainTools} from './tools/chain'
 import {ReviewResultV2} from './governance/review-result'
 import {ReviewChecksV2} from './workflow/review-checks'
 const deny=(message:string)=>new ToolFailure({message:'Board review HOLD: '+message})
-export type Scope={lead:SessionV2.ID;authoritySessionID:string;dispatchEventID:string;validationRecordID:string;boardProjectID:string;issueID:string;candidateRef:string;stage:'plan'|'code';model:Model.Ref}
+export type Scope={lead:SessionV2.ID;authoritySessionID:string;dispatchEventID:string;validationRecordID:string;boardProjectID:string;issueID:string;candidateRef:string;stage:'plan'|'code';model:Model.Ref;task?:typeof import('@orchestra/schema/maestro-event').MaestroEvent.Review.BoardTaskScope.Type}
 export const readRetained=Effect.fn('BoardNativeReviewBlocked.readRetained')(function*(s:Pick<MaestroChainTools.Services,'db'|'store'>,x:Scope){
  const promptID=BoardReviewSession.promptID(x.lead,'finish');const retained=yield* BoardReviewSession.recordedTurn(s.db,x.lead,promptID).pipe(Effect.option);if(Option.isNone(retained))return
  const {reservation:r,turn}=retained.value
- if(r.leadSessionID!==x.lead||r.authoritySessionID!==x.authoritySessionID||r.dispatchEventID!==x.dispatchEventID||r.validationRecordID!==x.validationRecordID||r.boardProjectID!==x.boardProjectID||r.issueID!==x.issueID||r.candidateRef!==x.candidateRef||r.stage!==x.stage||!same(r.model,x.model))return yield* deny('Blocked review provenance mismatch')
+ if(r.leadSessionID!==x.lead||r.authoritySessionID!==x.authoritySessionID||r.dispatchEventID!==x.dispatchEventID||r.validationRecordID!==x.validationRecordID||r.boardProjectID!==x.boardProjectID||r.issueID!==x.issueID||r.candidateRef!==x.candidateRef||r.stage!==x.stage||!same(r.model,x.model)||!same(r.task,x.task))return yield* deny('Blocked review provenance mismatch')
  const entries=yield* s.store.entries(x.lead).pipe(Effect.mapError(e=>deny(e.message)));const reply=TaskTool.completedReply(entries.map(y=>y.message),SessionMessage.ID.make(promptID));if(!reply||reply.agent!=='lucy'||!same(reply.model,x.model))return
  const card=ReviewResultV2.parse(reply.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n'));if(!card||card.outcome!=='blocked'||card.verdict!==undefined)return
  const marker='Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n';const text=turn.prompt.text;const at=text.indexOf(marker);if(at<0||text.indexOf(marker,at+marker.length)>=0)return yield* deny('Actual host blocker facts missing')

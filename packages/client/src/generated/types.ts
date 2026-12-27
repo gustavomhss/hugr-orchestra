@@ -8584,6 +8584,178 @@ export type ServerBoardNativePlanOutput =
           | "changes-required"
           | "dependencies-satisfied"
           | "waiting-for-closure"
+        readonly taskMandateStatus?:
+          | "proposed"
+          | "placement-reserved"
+          | "placed"
+          | "authorized"
+          | "bound"
+          | "queued"
+          | "turn-recorded"
+          | "turn-held"
+          | "candidate-recorded"
+          | "review-bound"
+          | "review-recorded"
+          | "grade-recorded"
+          | "accepted"
+          | "revoked"
+        readonly taskAdmission?: { readonly eventID: string; readonly promptID: string; readonly admittedSeq: number }
+        readonly taskTurn?: {
+          readonly eventID: string
+          readonly position: string
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly replyID: string
+            readonly stepStartedEventID: string
+            readonly stepEndedEventID: string
+            readonly executionAttemptID: string
+            readonly continuations?: ReadonlyArray<{
+              readonly replyID: string
+              readonly stepStartedEventID: string
+              readonly stepEndedEventID: string
+              readonly executionAttemptID: string
+              readonly tools: ReadonlyArray<{
+                readonly callID: string
+                readonly name: string
+                readonly calledEventID: string
+                readonly settledEventID: string
+                readonly outcome: "succeeded" | "failed"
+              }>
+            }>
+          }
+        }
+        readonly taskHeld?: {
+          readonly eventID: string
+          readonly position: string
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly executionAttemptID: string
+            readonly attemptPhase: "settled" | "held"
+            readonly nativeReason: "failed" | "interrupted" | "provider-outcome-unknown" | "tool-outcome-unknown"
+          }
+        }
+        readonly taskCandidate?: {
+          readonly eventID: string
+          readonly position: string
+          readonly receipt: {
+            readonly turnEventID: string
+            readonly placementEventID: string
+            readonly baseSHA: string
+            readonly tree: string
+            readonly sha256: string
+            readonly changedPaths: ReadonlyArray<string>
+            readonly artifactRef: string
+          }
+        }
+        readonly taskReview?: {
+          readonly eventID: string
+          readonly candidateEventID: string
+          readonly reviewerSessionID: string
+          readonly model: { readonly id: string; readonly providerID: string; readonly variant?: string }
+        }
+        readonly taskReviewResult?: {
+          readonly eventID: string
+          readonly reviewReceiptID: string
+          readonly verdict: "APPROVE" | "FIX_FIRST" | "REJECT"
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly assistantMessageID: string
+            readonly toolCallID: string
+            readonly stepStartedEventID: string
+            readonly stepEndedEventID: string
+            readonly calledEventID: string
+            readonly successEventID: string
+            readonly executionAttemptID: string
+            readonly finalReplyID: string
+            readonly finalStepStartedEventID: string
+            readonly finalStepEndedEventID: string
+          }
+        }
+        readonly taskGradeResult?: {
+          readonly eventID: string
+          readonly reviewEventID: string
+          readonly reviewReceiptID: string
+          readonly proof: {
+            readonly anchor: string
+            readonly evaluation: {
+              readonly outcome:
+                | "advance"
+                | "complete"
+                | "gate-fail"
+                | "regression-fail"
+                | "escalate"
+                | "parked"
+                | "noop"
+                | "defect"
+                | "refused"
+                | "busy"
+                | "revision-drift"
+              readonly wp?: string
+              readonly next?: string
+              readonly failing: ReadonlyArray<string>
+              readonly reason?: string
+              readonly defect?: "position-lost" | "inject-missing" | "unknown-kind" | "arm-missing" | "agent-mismatch"
+              readonly inject?: { readonly file: string; readonly sha: string }
+              readonly ledgerSeq: number
+              readonly capture?: {
+                readonly complete: boolean
+                readonly results: ReadonlyArray<{
+                  readonly name: string
+                  readonly status: "pass" | "fail" | "skip" | "missing" | "acquisition-error"
+                  readonly exitCode?: number
+                  readonly provenance: {
+                    readonly source: "session-event" | "host-check"
+                    readonly projectID: string
+                    readonly sessionID: string
+                    readonly eventID: string
+                    readonly revision?: string
+                    readonly revisionKind?: "git" | "source" | "event"
+                    readonly revisionUnavailable?: "not-captured" | "not-applicable"
+                  }
+                }>
+              }
+            }
+            readonly checklist: ReadonlyArray<{
+              readonly seq: number
+              readonly h: string
+              readonly item: string
+              readonly verdict: "pass" | "fail"
+              readonly graded_by: "deterministic"
+              readonly oracle: string
+              readonly host_check?: "package-verification" | "cold-review"
+              readonly event_id?: string
+              readonly revision?: string
+            }>
+          }
+        }
+        readonly taskAcceptance?: {
+          readonly eventID: string
+          readonly proof: {
+            readonly gradeEventID: string
+            readonly candidateEventID: string
+            readonly reviewReceiptID: string
+            readonly baseSHA: string
+            readonly tree: string
+            readonly sha256: string
+            readonly candidateRef: string
+            readonly commitSHA: string
+            readonly acceptedRef: string
+            readonly gradeAnchor: string
+            readonly policy: "local-immutable-task-v1"
+          }
+        }
+        readonly executionWorkflow?: {
+          readonly documentID: string
+          readonly versionID: string
+          readonly materializationDigest: string
+          readonly writePaths: ReadonlyArray<string>
+        }
       }> | null
       readonly readiness: {
         readonly validationID: string
@@ -8814,11 +8986,26 @@ export type ServerBoardNativeJournalOutput = {
       | "mandate"
       | "mandate-authorize"
       | "mandate-revoke"
+      | "task-mandate"
+      | "task-place-request"
+      | "task-placed"
+      | "task-authorize"
+      | "task-bind"
+      | "task-queued"
+      | "task-turn-recorded"
+      | "task-turn-held"
+      | "task-candidate-recorded"
+      | "task-review-bind"
+      | "task-review-recorded"
+      | "task-grade-recorded"
+      | "task-accepted"
+      | "task-revoke"
       | "message"
       | "result"
       | "decision-request"
       | "decision-resolve"
       | "close"
+    readonly taskID: string | null
     readonly from:
       | "archie-plan"
       | "jimmy-discovery"
