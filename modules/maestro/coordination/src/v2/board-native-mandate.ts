@@ -127,7 +127,6 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
   if(mode==='task'&&method==='tasks-v3'){if(!revision.wpAcceptancePin||!BoardNative.isOwnerWPPolicyRef(revision.wpAcceptancePin.policy.policyRef))return yield* refuse('Exact owner-authorized WP policy required');yield* MaestroPlanningTools.verifyCurrentWPPolicyPin(services,revision).pipe(Effect.mapError(e=>refuse(e.message)))}
   yield* WorkflowAdmissionV2.upstream(services, revision)
   const validation = yield* GovernanceRecordsV2.readValidation(services.db, validationRef)
-  if(revision.revision==="v4"&&BoardNative.isPlanningSession(revision.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,revision.id,validationRef,true)
   const context = validation?.contextRecordID
     ? yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
     : undefined
@@ -144,10 +143,14 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
     context.projectID !== parent.projectID ||
     context.planRevisionID !== revision.id ||
     context.contextHash !== validation.contextHash ||
-    context.changedPaths.length ||
-    !(yield* GovernanceEvidenceV2.contextIsCurrent(services, context))
+    context.changedPaths.length
   )
     return yield* refuse("Current grounded validation required")
+  if(BoardNative.isPlanningSession(revision.upstreamAttribution.authorSessionID)) {
+    yield* BoardNativeValidation.verifyForMandate(services,revision.id,validationRef,validation,context)
+  } else if(!(yield* GovernanceEvidenceV2.contextIsCurrent(services,context))) {
+    return yield* refuse("Current grounded validation required")
+  }
   const review = yield* MaestroReviewRecords.findReview(services, parent.id, validation.id, validation.workCardHash)
   if (
     !review ||

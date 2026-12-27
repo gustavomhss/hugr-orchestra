@@ -17,7 +17,7 @@ import type { MaestroChainTools } from "./tools/chain"
 const refuse = (message: string) => new ToolFailure({ message: "Board plan qualification HOLD: " + message })
 export const version = "board-plan-gate-v1"
 type HistoricalServices=Pick<MaestroChainTools.Services,"db"|"store"|"events">
-type ReadInput={services:HistoricalServices;current:false;createContext:false}|{services:MaestroChainTools.Services;current:true;createContext:boolean}
+type ReadInput={services:HistoricalServices;current:false;createContext:false}|{services:MaestroChainTools.Services;current:true;createContext:boolean;deferCurrency?:boolean}
 const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,planID:string) {
   const s=input.services
   const plan = yield* GovernanceRecordsV2.readWorkflowRevision(s.db, planID).pipe(
@@ -73,7 +73,7 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
     return yield* refuse("Exact grounded context required")
   const contextRow=yield* GovernanceRecordsV2.row(s.db,contextID)
   if(!contextRow||contextRow.type!==EventV2.versionedType(MaestroEvent.Context.RecordedV2.type,2)||contextRow.aggregate_id!==session.id)return yield* refuse("Exact context event scope required")
-  if (input.current && !(yield* GovernanceEvidenceV2.contextIsCurrent(input.services, context)))
+  if (input.current && !input.deferCurrency && !(yield* GovernanceEvidenceV2.contextIsCurrent(input.services, context)))
     return yield* refuse("Grounded context is no longer current")
   const checks: MaestroReviewRecords.Check[] = [
     { id: "admission", status: "PASS", detail: "Exact native READY record " + admission.id },
@@ -160,13 +160,33 @@ export const verifyHistorical=Effect.fn("BoardNativeValidation.verifyHistorical"
   const q=yield* read({services:s,current:false,createContext:false},planID)
   return yield* storedValidation(s,q,validationID)
 })
-/** Native validator identity and exact observed readiness receipt. */
-export const verify = Effect.fn("BoardNativeValidation.verify")(function*(s:MaestroChainTools.Services,planID:string,validationID:string,current=true){
-  if(!current)return yield* verifyHistorical(s,planID,validationID)
-  const q=yield* read({services:s,current:true,createContext:false},planID)
+const verifyCurrent=Effect.fn("BoardNativeValidation.verifyCurrent")(function*(
+  s:MaestroChainTools.Services,planID:string,validationID:string,lateCurrency:boolean,
+){
+  const q=yield* read({services:s,current:true,createContext:false,deferCurrency:lateCurrency},planID)
   const v=yield* storedValidation(s,q,validationID)
   const base=yield* s.atlas.git.defaultBranch(q.session.location.directory)
   const merge=base?yield* s.atlas.git.mergeBase(q.session.location.directory,base.ref):undefined
   if(!merge||v.reviewBaseSHA!==merge)return yield* refuse("Review base changed")
-  return v
+  if(lateCurrency&&!(yield* GovernanceEvidenceV2.contextIsCurrent(s,q.context)))
+    return yield* refuse("Grounded context is no longer current")
+  return {validation:v,context:q.context}
+})
+/** Native validator identity and exact observed readiness receipt. */
+export const verify=Effect.fn("BoardNativeValidation.verify")(function*(s:MaestroChainTools.Services,planID:string,validationID:string,current=true){
+  if(!current)return yield* verifyHistorical(s,planID,validationID)
+  return (yield* verifyCurrent(s,planID,validationID,false)).validation
+})
+/** Combined mandate verification preserves the final physical currency observation after merge-base. */
+export const verifyForMandate=Effect.fn("BoardNativeValidation.verifyForMandate")(function*(
+  s:MaestroChainTools.Services,planID:string,validationID:string,
+  selectedValidation:NonNullable<Effect.Success<ReturnType<typeof GovernanceRecordsV2.readValidation>>>,
+  selectedContext:NonNullable<Effect.Success<ReturnType<typeof GovernanceRecordsV2.readContext>>>,
+){
+  const proof=yield* verifyCurrent(s,planID,validationID,true)
+  if(!isDeepStrictEqual(proof.validation,selectedValidation)||!isDeepStrictEqual(proof.context,selectedContext)||
+    !isDeepStrictEqual(yield* GovernanceRecordsV2.readValidation(s.db,validationID),selectedValidation)||
+    !isDeepStrictEqual(yield* GovernanceRecordsV2.readContext(s.db,selectedContext.id),selectedContext))
+    return yield* refuse("Current grounded validation required")
+  return proof.validation
 })
