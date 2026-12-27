@@ -1843,7 +1843,6 @@
       "modules/maestro/coordination/src/v2/board-native-evidence.ts": "100644:95dfc694a07ef22aa271da166f50e5dad5ab2d01",
       "modules/maestro/coordination/src/v2/board-native-insights.ts": "100644:388de066e04e38657d0a92b4d743538d66960bb4",
       "modules/maestro/coordination/src/v2/board-native-integration.ts": "100644:e264737314ae26940febf2b045e0777572c83838",
-      "modules/maestro/coordination/src/v2/board-native-mandate.ts": "100644:ab0c02d49444779d7a9075df79f37432e67af5d7",
       "modules/maestro/coordination/src/v2/board-native-package.ts": "100644:08d4d1bbf9463a08573493d7247d9d982c2fec79",
       "modules/maestro/coordination/src/v2/board-native-plan-read.ts": "100644:cee4820bff7b93ca5f03c7dc9576538dc66d3df3",
       "modules/maestro/coordination/src/v2/board-native-planning.ts": "100644:b901f68ab780f7b86c83e83a1c078b0f77e6cd22",
@@ -1853,7 +1852,6 @@
       "modules/maestro/coordination/src/v2/board-native-task-mandate.ts": "100644:cc1371ce0a9becc3bee8ddacfe4c1a5e637cc9a7",
       "modules/maestro/coordination/src/v2/board-native-task-plan.ts": "100644:f23f4560e6ed0851073d2114f55f4745164839f3",
       "modules/maestro/coordination/src/v2/board-native-task-preparation.ts": "100644:2bc6f2394e8f18a8fa8fe15a249ba13499c4eda7",
-      "modules/maestro/coordination/src/v2/board-native-validation.ts": "100644:e7a9a18b93804ec33aef89368aa2e4527e97c78a",
       "modules/maestro/coordination/src/v2/seats.ts": "100644:b0a9f6c1d9f622c1b03956110a582b6f8572be83",
       "modules/maestro/coordination/src/v2/workflow/board-arm.ts": "100644:350bf4ad988d07a9e126813ed5f43328b3512ae4"
     },
@@ -2018,17 +2016,11 @@
     "sources": {
       "modules/maestro/coordination/test/board-git-cwd.test.ts": "100644:31fce9e9fba3eca041521deb3c79f273431648ea",
       "modules/maestro/coordination/test/fixture/board-git-cwd.ts": "100644:6af06edaf7e10f88a7b925aabdf27a388ca3b9d6",
-      "modules/maestro/coordination/test/v2-board-formal-backend-run.ts": "100644:750be0e8d6a8f7d490c9202067bd07d6bca70854",
-      "modules/maestro/coordination/test/v2-board-formal-backend.ts": "100644:bc358745e05fbafd771ec09da6fc7fa4cd7c9cb3",
       "modules/maestro/coordination/test/v2-board-formal-common.ts": "100644:e94369f2594ca4399f94a8607c6406c5dd592946",
       "modules/maestro/coordination/test/v2-board-formal-delegated.ts": "100644:b438471f3cfaeea4a4c5c12baeabe0d88761e8b1",
       "modules/maestro/coordination/test/v2-board-formal-journey.test.ts": "100644:510af77d109291d22fe6b401c8371d7097007b74",
-      "modules/maestro/coordination/test/v2-board-formal-lucy.ts": "100644:dcd689e32c27aa8fb2acfc3a7b9176bcf378e09e",
-      "modules/maestro/coordination/test/v2-board-formal-outer.ts": "100644:0f99bbb6c2a645316c459d62ce36e5d25cd25dc8",
       "modules/maestro/coordination/test/v2-board-formal-plan.test.ts": "100644:c32491d5a9375cd14edb22c8a119f9185f7022f5",
-      "modules/maestro/coordination/test/v2-board-formal-plan.ts": "100644:c1a9d2c13f4b834e259c49faf24aab533c5b582f",
       "modules/maestro/coordination/test/v2-board-formal-policy.test.ts": "100644:56fe93a6f5c73b14fb31cad8cae530d85fd05683",
-      "modules/maestro/coordination/test/v2-board-formal-reservation.test.ts": "100644:f789c7b71fe8e494a9914ad8d437c7dcaf5d8198",
       "modules/maestro/coordination/test/v2-board-legacy-common.ts": "100644:191409b23c147ef533d426bac9bf228dfdd0c50b",
       "modules/maestro/coordination/test/v2-board-legacy-complete.test.ts": "100644:644da3a8cebd79dc42071a2267e2ef7840fc978d",
       "modules/maestro/coordination/test/v2-board-legacy-outer.ts": "100644:e661355a0616aa53204d0d50e57acccd1ad3f62b",
@@ -2241,7 +2233,6 @@
     ],
     "sources": {
       "modules/maestro/coordination/test/fixture/native-board-atlas.ts": "100644:37aad504b43a311197a0f50f168dcd8c40f9306c",
-      "modules/maestro/coordination/test/v2-board-formal-task.ts": "100644:9b2bec1ab469e6803fdb088a63d3c71940581350",
       "modules/maestro/coordination/test/v2-board-legacy-execution.ts": "100644:9f8cce64f9ea249ad1d2e2fc00e5e1d9b8f03a5e",
       "modules/maestro/coordination/test/v2-board-native-candidate.test.ts": "100644:10c240d54bdafd1cc131ca0bc55d92549c1e6fae"
     },
@@ -2250,12 +2241,54 @@
   {
     "decision": "updated",
     "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/board-native-mandate.ts": "100644:ca6a52fbbd75480594601a309f63a66a744c448c",
+      "modules/maestro/coordination/src/v2/board-native-validation.ts": "100644:7585c8ce45146f4eecdb56e850fb2e0fa4f9df17"
+    },
+    "note": "Native mandate validation removes one redundant complete current-context acquisition from the combined native path only. The specialized verifier preserves the initial clean actual Git observation, exact retained plan/admission/validation, exact independent review base, a final full physical Git/Atlas/canonical context check after merge-base and exact initial/checked/final retained validation and context values; standalone and historical verifier ordering remain unchanged. No cached evidence, no path-batch or new bypass. The separate actual adversarial proof rejects dirty bytes inserted after merge-base, same-ID context and validation A/B/A restoration, and standalone default-ref change; original Board journal/state/input/drains remain unchanged. Scoped source compiler passed on the exact corrected files; full and focused spec compilation in cloud were resource-limited, not qualified. Local measured improvements only; Windows official qualification, real sandbox and production activation remain unclaimed."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/v2-board-formal-adversarial.test.ts": "100644:b772911ea310298bffb754c17b6ba555c24b7af3",
+      "modules/maestro/coordination/test/v2-board-formal-backend-run.ts": "100644:687f529aa5793236af5373147a528f341929091e",
+      "modules/maestro/coordination/test/v2-board-formal-backend.ts": "100644:0d2b281a39c1a3a0ac876aecb43e2e1d7b90ec8e",
+      "modules/maestro/coordination/test/v2-board-formal-chain.ts": "100644:fd15af0d1ecf7fc1970216f36026ae3719a6e167",
+      "modules/maestro/coordination/test/v2-board-formal-dependent.ts": "100644:6816bcbe7a5be7ce9d6e53b723176cdc054798e7",
+      "modules/maestro/coordination/test/v2-board-formal-lucy-happy.ts": "100644:27e72b1b980526e25ebcf242597cd7454a5689b5",
+      "modules/maestro/coordination/test/v2-board-formal-lucy.ts": "100644:657b389b97286f92b3a5181d6c0c840c20ddd64f",
+      "modules/maestro/coordination/test/v2-board-formal-outer.ts": "100644:c9ab6e2382192f9b18845c2901f417482321a71e",
+      "modules/maestro/coordination/test/v2-board-formal-plan.ts": "100644:557cd534d6664b0a62e13d4a58facb7b11931c45",
+      "modules/maestro/coordination/test/v2-board-formal-proof.ts": "100644:fd23881b42d3c76e4140c7d6f479fc71b17c2695",
+      "modules/maestro/coordination/test/v2-board-formal-reservation.test.ts": "100644:967c54aaab064c6c7f98bae16d751bbc8ef87966",
+      "modules/maestro/coordination/test/v2-board-formal-root-evidence.test.ts": "100644:18fd2482bd772ec78b357290b220bfa746dd8300",
+      "modules/maestro/coordination/test/v2-board-formal-task.ts": "100644:267f2c1f1b5796bed5386549816f852a9485a23d"
+    },
+    "note": "Native Board formal fixture qualification separates the actual revoked-generation/first-turn matrix and actual root candidate/review/grade/acceptance matrix from the continuous accepted native root-to-dependent-to-WP chain, preserving the original adverse checks. Root matrix uses real local tool continuation, independent Lucy native receipt, explicit controlled signed evaluator and official immutable Task commit; the continuous test starts a fresh real approved root, runs the actual native local tool/review/signed acceptance and consumes its exact accepted commit in a second real Task before composing and recording General's advisory. Policy-drift variant uses the same genuine chain and refuses stale owner closure, including ABA restoration. No preaccepted fixture state, external model or real package test execution. Actual controlled local matrix admission 68.54977s/351 assertions/1802 native Omni; root evidence 142.31844s/508/4555; continuous official closure 233.22773s/679/6087; policy holds 199.86960s/676/6086; all zero delegated, original per-case deadlines; separate proof 159 assertions passed. Initial complete local trajectory 368.98558s/1096 (one sample) remains historical. Existing positive and adverse proof boundaries and legacy compatibility remain. Hosted Windows timing and production sandbox qualification are still pending."
+  },
+  {
+    "decision": "updated",
+    "documents": [
       "S5:platform200:a-03"
     ],
     "sources": {
-      "packages/script/src/test-timings.json": "100644:3d01000f21c7a4dc8b07058cff4f08936d74e18f",
-      "packages/script/test/test-plan.test.ts": "100644:04c13932dd08e8ff498fa1f4117cc5728f25d9bc"
+      "packages/script/src/test-timings.json": "100644:0208b6208f0e0d4903fd4e29510386a337f9172c",
+      "packages/script/test/test-plan.test.ts": "100644:c18bcbd07ad3f052358e1b1df0e55ed66ff564ea"
     },
-    "note": "Corrective 2 scheduling-only maintenance. Run 52131815894 on the prior exact merge finished 110/119 successful jobs, 8 failed, 1 cancelled; separate typecheck also failed. Windows 17/18 and 18/18 contained real per-case timeouts, not successful measurements. New Windows scheduling reserve floors use complete case sums or explicitly incomplete lower bounds; the reservation reserve includes the unobserved composed case's already declared 60-second budget. Currency and four critical Board files have dedicated bins; all 164 current Windows Maestro files remain exactly once in 20 bins. F6 and fix-review-evidence stay isolated. Actual local planner 30/426 passed; existing job, step and individual deadlines, native controls, measured file/totals and historic receipts remain. This is not hosted execution qualification, nor native Genesis activation. Historical rationale for the superseded two-source disposition preserved verbatim: P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. The first canonical four-way run observed all 127 files and passed their assertions, but one job cancelled during teardown. Its per-file Windows measurements now rebalance the same four groups; the historical Linux estimate and prioritization of actual Linux reports are preserved. The refreshed groups have only a projected time budget until qualified through the canonical wrapper. Incremental epic CI correction / code modularization: Split settlement test files obtain per-shard reserve floors; previously observed Linux durations are distinguished from explicit Linux/Windows estimates for unfinished long cases. Existing planner target/margins unchanged; planner 30 tests passed locally. No claim of measured Windows success."
+    "note": "Scheduling-only update after Windows diagnostic 52145615608 on the prior exact source: six cases passed, ten failed by original deadlines, two additional inter-test evidence refusals were logged, 2372 actual assertions and positive native Omni 8049/0; the reported cause of the two inter-test refusals is not independently established. No deadline override or release. Formal proof and two newly discovered isolated matrix files receive provisional local floor reserves (new proof declared 30s added to previous reservation floors; admission matrix 69s and root matrix 143s are rounded local observed times, not hosted measurements). Actual planner 30/433; 166 discovered files exactly once on each host, 10 Linux bins and 22 Windows bins; currency, formal plan, formal reservation, admission matrix, root-evidence matrix, continuous journey and policy drift each remain dedicated Windows singletons plus existing quota/evidence isolation. Existing eight-minute step, ten-minute job, individual deadlines and native positive controls preserved. A successful focused Windows case under its 600s limit cannot by itself qualify the full step/job; earlier cold setup around 296s leaves materially less available test time. No assumption about cold/cache performance, no new hosted claim. Historical rationale for superseded two-source scheduling disposition preserved verbatim: Corrective 2 scheduling-only maintenance. Run 52131815894 on the prior exact merge finished 110/119 successful jobs, 8 failed, 1 cancelled; separate typecheck also failed. Windows 17/18 and 18/18 contained real per-case timeouts, not successful measurements. New Windows scheduling reserve floors use complete case sums or explicitly incomplete lower bounds; the reservation reserve includes the unobserved composed case's already declared 60-second budget. Currency and four critical Board files have dedicated bins; all 164 current Windows Maestro files remain exactly once in 20 bins. F6 and fix-review-evidence stay isolated. Actual local planner 30/426 passed; existing job, step and individual deadlines, native controls, measured file/totals and historic receipts remain. This is not hosted execution qualification, nor native Genesis activation. Historical rationale for the superseded two-source disposition preserved verbatim: P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. The first canonical four-way run observed all 127 files and passed their assertions, but one job cancelled during teardown. Its per-file Windows measurements now rebalance the same four groups; the historical Linux estimate and prioritization of actual Linux reports are preserved. The refreshed groups have only a projected time budget until qualified through the canonical wrapper. Incremental epic CI correction / code modularization: Split settlement test files obtain per-shard reserve floors; previously observed Linux durations are distinguished from explicit Linux/Windows estimates for unfinished long cases. Existing planner target/margins unchanged; planner 30 tests passed locally. No claim of measured Windows success."
   }
 ]
