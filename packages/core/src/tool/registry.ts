@@ -44,7 +44,7 @@ export type ExecuteInput = {
 
 export interface Interface {
   /** Host-only current effective registration token; synchronous metadata, never authorization. */
-  readonly currentRegistrationIdentity: (name: string) => object | undefined
+  readonly currentRegistrationIdentity: (name: string, expectedTool?: AnyTool) => object | undefined
   /** Actual marked canonical Maestro registration, never a grant. */
   readonly currentFrontierRegistration?: (name: string) => object | undefined
   readonly materialize: (
@@ -74,6 +74,8 @@ export interface Materialization {
    * the authoritative current materialization and generations.
    */
   readonly registrationIdentity: (name: string) => object | undefined
+  /** Actual synthesized navigator's admitted exact-name surface, not all registrations. */
+  readonly discoveryRegistrationIdentity?: (name: string) => object | undefined
   readonly settle: (input: ExecuteInput) => Effect.Effect<Settlement, ToolOutputStore.Error>
 }
 
@@ -347,8 +349,10 @@ const registryLayer = Layer.effect(
     return Service.of({
       session,
       hosted,
-      currentRegistrationIdentity: (name) =>
-        (local.get(name)?.at(-1)?.registration ?? applications.entries().get(name))?.identity,
+      currentRegistrationIdentity: (name, expectedTool) => {
+        const registration = local.get(name)?.at(-1)?.registration ?? applications.entries().get(name)
+        return registration && (expectedTool === undefined || registration.tool === expectedTool) ? registration.identity : undefined
+      },
       currentFrontierRegistration: (name) => {
         const current = local.get(name)?.at(-1)?.registration ?? applications.entries().get(name)
         return current && TaskGovernance.isFrontierTool(name, current.tool) ? current.identity : undefined
@@ -420,6 +424,7 @@ const registryLayer = Layer.effect(
           ],
           definition: lookup,
           registrationIdentity: (name) => registrations.get(name)?.identity,
+          discoveryRegistrationIdentity: (name) => navigator ? eligible.get(name)?.identity : undefined,
           settle: (input) => Effect.suspend(() => {
             const observation: FileReads.Observation = { sessionID: input.sessionID, callID: input.call.id, closed: false }
             const readObservation: ReadEvidence.Observation = { sessionID: input.sessionID, callID: input.call.id, closed: false }

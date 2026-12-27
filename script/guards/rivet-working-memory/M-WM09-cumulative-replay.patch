@@ -1,0 +1,12 @@
+diff --git a/modules/continuity/src/v2/working-memory/native-projection.ts b/modules/continuity/src/v2/working-memory/native-projection.ts
+index b08144f5155c8d5e171718dd6f9bdd67e4ef6a69..4398acb6012ba7c4f9c730bd6611ec274d766490 100644
+--- a/modules/continuity/src/v2/working-memory/native-projection.ts
++++ b/modules/continuity/src/v2/working-memory/native-projection.ts
+@@ -157,6 +157,7 @@
+       // A warm hit needs only an indexed pointer/revision and scalar live
+       // external proofs. A cold miss starts directly in the bounded scope
+       // reader, with no previously materialized capture or budget reset.
++      state.remove(input.session.id)
+       let entry = state.validated(input.session.id, input.fence, input.currentInput)
+       const miss = entry === undefined
+       if (entry) {

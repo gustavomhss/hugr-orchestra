@@ -1,36 +1,82 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { mkdir, writeFile } from "node:fs/promises"
-import { LLM, Message, ToolCallPart, ToolResultPart } from "@orchestra/llm"
-import { Effect, Scope } from "effect"
+import { LLM, LLMClient, Message, SystemPart, ToolCallPart, ToolResultPart } from "@orchestra/llm"
+import { DateTime, Effect, Layer, Scope } from "effect"
+import { AgentV2 } from "@orchestra/core/agent"
+import { Config } from "@orchestra/core/config"
+import { PermissionSaved, PermissionV2 } from "@orchestra/core/permission"
+import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
+import { SkillGuidance } from "@orchestra/core/skill/guidance"
+import { SystemContext } from "@orchestra/core/system-context"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { Harness } from "@orchestra/core/test/session-runner-harness"
+import { ContinuityTools } from "../src/v2/tools"
 import { Database } from "@orchestra/core/database/database"
-import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
-import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
-import { SessionStore, SessionSubagentModels, SessionV2 } from "@orchestra/core/session"
-import { SessionProjector } from "@orchestra/core/session/projector"
+import { SessionCompaction, SessionEvent, SessionMessage, SessionSubagentModels, SessionV2, SessionWorkingMemoryHost as Host } from "@orchestra/core/session"
 import { ContinuityArchive } from "../src/v2/archive"
 import { ContinuityMaskingV2 } from "../src/v2/masking"
 import { ContinuityStrategy } from "../src/v2/strategy"
 import { estimate } from "../src/masking-rules"
-import { archiveDirectory, config, llm, model, recallTools, run, sessionID, step } from "./fixture"
+import { archiveDirectory, config, llm, model, recallTools, run, seed, sessionID, step } from "./fixture"
 
-const it = run(
-  AppNodeBuilder.build(
-    LayerNode.group([Database.node, EventV2.node, SessionProjector.node, SessionSubagentModels.node, SessionStore.node]),
-  ),
-)
+const it = run(Harness.layer({
+  client: Layer.succeed(LLMClient.Service, LLMClient.Service.of({
+    prepare: () => Effect.die("no transport"), generate: () => Effect.die("no auxiliary"),
+    stream: () => { throw new Error("archive masking must not call a producer") },
+  })),
+  models: SessionRunnerModel.layerWith(() => Effect.succeed(model(10_000))),
+  echo: Layer.effectDiscard(ToolRegistry.Service.use((registry) => registry.register({}))),
+  systemContext: Harness.systemContextLayer,
+  skillGuidance: Layer.mock(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
+  realPermissions: true, nodes: [PermissionSaved.node, ContinuityTools.toolsNode, ContinuityStrategy.stateNode],
+}))
+
+// Scope/registration/permission are real production services. The synthetic
+// message corpus below tests only archive transformation, never native memory
+// or provenance. Positive access uses the installed actual canonical tool.
+const recallAccess = Effect.fnUntraced(function* (id: SessionV2.ID) {
+  yield* seed(id)
+  const agents = yield* AgentV2.Service
+  yield* agents.transform((draft) => {
+    draft.update(AgentV2.defaultID, (agent) => {
+      agent.permissions = [{ action: "context_recall", resource: "*", effect: "allow" }]
+    })
+    draft.default(AgentV2.defaultID)
+  })
+  const registry = yield* ToolRegistry.Service
+  const permission = yield* PermissionV2.Service
+  const state = yield* ContinuityStrategy.Service
+  const agent = yield* agents.select(undefined)
+  const rules = [...(agent.info?.permissions ?? [])]
+  const materialized = yield* registry.materialize(rules, { advertisedNames: ["context_recall"] })
+  const registration = materialized.registrationIdentity("context_recall")
+  if (!registration || registration !== state.native.currentRecall() || !materialized.definitions.some((tool) => tool.name === "context_recall"))
+    return yield* Effect.die("actual canonical recall fixture unavailable")
+  const current = Effect.gen(function* () {
+    const fresh = yield* agents.select(undefined)
+    return fresh.id === agent.id && PermissionV2.evaluate("context_recall", "*", fresh.info?.permissions ?? []).effect === "allow" &&
+      (yield* permission.evaluate({ sessionID: id, agent: fresh.id, action: "context_recall", resources: ["*"], save: [] })) === "allow" &&
+      registry.currentRegistrationIdentity("context_recall") === registration
+  }).pipe(Effect.catch(() => Effect.succeed(false)))
+  return { tools: materialized.definitions, recallAccess: { registration, current } satisfies SessionCompaction.RecallAccess }
+})
 
 const strategy = (entries: ReturnType<typeof config>,
   shared = ContinuityStrategy.state(ContinuityStrategy.settings(entries))) =>
   Effect.gen(function* () {
+    const database = yield* Database.Service
+    const actual = yield* ContinuityStrategy.Service
     return ContinuityStrategy.make({
+      database,
+      db: database.db,
       events: yield* EventV2.Service,
       llm: llm(() => "## Objective\n- continue"),
       subagentModels: yield* SessionSubagentModels.Service,
-      store: yield* SessionStore.Service,
       config: entries,
-      state: shared,
+      readConfig: (yield* Config.Service).entries,
+      state: { ...shared, native: actual.native },
       scope: yield* Scope.Scope,
     })
   })
@@ -114,7 +160,8 @@ describe("ContinuityStrategy.transform", () => {
         expect(compaction.maskedResult?.(foreign, "call_1")).toBeUndefined()
         expect(lookups).toBe(0)
         const messages = history()
-        const view = yield* compaction.transform({ sessionID, messages, model: model(10_000), tools: recallTools })
+        const access = yield* recallAccess(sessionID)
+        const view = yield* compaction.transform({ sessionID, messages, model: model(10_000), ...access })
         const masked = results(view)
         const original = results(messages)
         expect(compaction.maskedResult?.(sessionID, "call_1")).toBe(true)
@@ -165,7 +212,7 @@ describe("ContinuityStrategy.transform", () => {
         expect(yield* restored.transform({ sessionID, messages, model: model(1_000_000), tools: [] })).toBe(messages)
         expect(restored.maskedResult?.(sessionID, "call_1")).toBeUndefined()
         expect(
-          results(yield* restored.transform({ sessionID, messages, model: model(1_000_000), tools: recallTools })).get("call_1")?.result,
+          results(yield* restored.transform({ sessionID, messages, model: model(1_000_000), ...access })).get("call_1")?.result,
         ).toEqual(masked.get("call_1")?.result)
         expect(restored.maskedResult?.(sessionID, "call_1")).toBe(true)
         expect(restored.maskedResult?.(foreign, "call_1")).toBeUndefined()
@@ -185,26 +232,186 @@ describe("ContinuityStrategy.transform", () => {
       }),
     ))
 
-  test("relief masks only when the request offers context_recall", () =>
+  test("archive relief needs actual canonical recall; it never reports a memory checkpoint", () =>
     it(
       Effect.gen(function* () {
         const target = model(10_000)
         const request = (tools: typeof recallTools) => LLM.request({ model: target, messages: history(), tools })
-        const input = (tools: typeof recallTools) => ({ sessionID: SessionV2.ID.make("ses_recall_relief"), entries: [], model: target, request: request(tools) })
+        const id = SessionV2.ID.make("ses_recall_relief")
+        yield* seed(id)
+        const input = (tools: typeof recallTools) => ({ sessionID: id, entries: [], model: target, request: request(tools) })
         const compaction = yield* strategy([])
         expect(yield* compaction.compactIfNeeded(input([]))).toBe(false)
-        expect(yield* compaction.compactIfNeeded(input(recallTools))).toBe(true)
+        // A same-name definition alone is neither a native receipt nor a
+        // grant. No memory publication or disguised archive success.
+        expect(yield* compaction.compactIfNeeded(input(recallTools))).toBe(false)
+        const messages = history()
+        expect(yield* compaction.transform({ sessionID: id, messages, model: target, tools: recallTools })).toBe(messages)
+        const access = yield* recallAccess(id)
+        expect(results(yield* compaction.transform({ sessionID: id, messages, model: target, ...access })).get("call_1")?.result.value)
+          .toContain("scrubbed archive: context_recall")
       }),
     ))
+
+  test("ordinary full-envelope pressure with auto disabled rebuilds only after new authorized archive masks", () =>
+    it(Effect.gen(function* () {
+      const id = SessionV2.ID.make("ses_full_envelope_relief")
+      const access = yield* recallAccess(id)
+      const entries = config({ compaction: { auto: false } })
+      const shared = ContinuityStrategy.state(ContinuityStrategy.settings(entries))
+      const compaction = yield* strategy(entries, shared)
+      const target = model(20_000), messages = history()
+      const system = [SystemPart.make("fixture context ".repeat(2_000))]
+      const low = LLM.request({ model: target, messages, tools: access.tools })
+      const request = LLM.request({ model: target, messages, system, tools: access.tools })
+      const input = { sessionID: id, entries: [], model: target, request, recallAccess: access.recallAccess }
+      expect(estimate(messages)).toBeLessThan(ContinuityStrategy.hardLimit(target))
+      expect(estimate({ system: request.system, messages: request.messages, tools: request.tools })).toBeGreaterThan(ContinuityStrategy.hardLimit(target))
+      expect(yield* compaction.compactIfNeeded({ ...input, request: low })).toBe(false)
+      expect(shared.session(id).loaded).toBe(false)
+      // Manual and actual provider-overflow recovery are not archive successes.
+      expect(yield* compaction.compact(input)).toBe(false)
+      expect(yield* compaction.compactAfterOverflow(input)).toBe(false)
+      shared.session(id).requested = true
+      expect(yield* compaction.compactIfNeeded(input)).toBe(false)
+      expect(shared.session(id).loaded).toBe(false)
+      expect(yield* compaction.compactIfNeeded(input)).toBe(true)
+      const rebuilt = yield* compaction.transform({ sessionID: id, messages, model: target, ...access })
+      expect(results(rebuilt).get("call_1")?.result.value).toContain("scrubbed archive: context_recall")
+      expect(results(messages).get("call_1")?.result.value).toBe(`OUT1 ${"x".repeat(4_000)}`)
+      const refs = yield* ContinuityArchive.readMasks(id)
+      expect(refs.length).toBeGreaterThan(0)
+      const ref = refs.find(([call]) => call === "call_1")?.[1]
+      expect(ref).toBeDefined()
+      expect((yield* ContinuityArchive.read(id, ref!))?.markdown).toContain(`OUT1 ${"x".repeat(4_000)}`)
+      const next = LLM.request({ model: target, messages: rebuilt, system, tools: access.tools })
+      expect(estimate({ system: next.system, messages: next.messages, tools: next.tools })).toBeLessThan(ContinuityStrategy.hardLimit(target))
+      expect(yield* compaction.compactIfNeeded({ ...input, request: next })).toBe(false)
+      const sessions = yield* SessionV2.Service
+      const storedEvents = yield* sessions.history({ sessionID: id, limit: 16 })
+      expect(storedEvents.hasMore).toBe(false)
+      expect(storedEvents.events.filter((event) => event.type.startsWith("session.next.compaction."))).toEqual([])
+    })))
+
+  for (const race of ["permission", "inactive marker"] as const) for (const phase of ["archive", "mask"] as const) {
+    test(`full-envelope relief refuses a real ${race} change after ${phase} publication`, () =>
+      it(Effect.gen(function* () {
+        const id = SessionV2.ID.make(`ses_full_envelope_${race === "permission" ? "denied" : "inactive"}_${phase}`)
+        const access = yield* recallAccess(id)
+        const entries = config({ compaction: { auto: false } })
+        const shared = ContinuityStrategy.state(ContinuityStrategy.settings(entries))
+        const compaction = yield* strategy(entries, shared)
+        const sessions = yield* SessionV2.Service
+        const events = yield* EventV2.Service
+        const { db } = yield* Database.Service
+        const permission = yield* PermissionV2.Service
+        const target = model(20_000), messages = history()
+        const request = LLM.request({ model: target, messages, system: [SystemPart.make("fixture context ".repeat(2_000))], tools: access.tools })
+        let changed = false
+        const current = Effect.gen(function* () {
+          // Real archive or mask-map I/O has completed. Establish actual
+          // durable revocation or inactive v2 marker before cache publication.
+          const file = phase === "archive" ? "index.json" : "memory.json"
+          if (!changed && (yield* Effect.promise(() => Bun.file(path.join(archiveDirectory(id), file)).exists()))) {
+            changed = true
+            if (race === "permission") {
+              yield* sessions.setPermission({ sessionID: id, permission: [{ permission: "context_recall", pattern: "*", action: "deny" }] }).pipe(Effect.orDie)
+              expect(yield* permission.evaluate({ sessionID: id, agent: AgentV2.defaultID, action: "context_recall", resources: ["*"], save: [] })).toBe("deny")
+            } else {
+              // The real .2 event without a checkpoint can never authorize
+              // a bound projection, and is not a legacy plain marker.
+              yield* events.publish(SessionEvent.Compaction.EndedV2, { sessionID: id, messageID: SessionMessage.ID.create(),
+                timestamp: yield* DateTime.now, reason: "manual", text: "inactive fixture marker", recent: "" })
+              expect(yield* Host.markerKind(db, id)).toBe("inactive")
+            }
+          }
+          return yield* access.recallAccess.current
+        }).pipe(Effect.orDie)
+        const racedAccess = { registration: access.recallAccess.registration, current }
+        expect(yield* compaction.compactIfNeeded({ sessionID: id, entries: [], model: target, request, recallAccess: racedAccess })).toBe(false)
+        expect(changed).toBe(true)
+        const archived = yield* ContinuityArchive.list(id)
+        const source = archived.find((item) => item.first === "msg_step_1")
+        expect(source).toBeDefined()
+        expect((yield* ContinuityArchive.read(id, source!.id))?.markdown).toContain(`OUT1 ${"x".repeat(4_000)}`)
+        expect(results(messages).get("call_1")?.result.value).toBe(`OUT1 ${"x".repeat(4_000)}`)
+        const persisted = yield* ContinuityArchive.readMasks(id)
+        if (phase === "archive") expect(persisted).toEqual([])
+        else {
+          // The local mask file is real, but its membership is dormant
+          // until a later ordinary, authorized reload. Never erase evidence.
+          expect(persisted.find(([call]) => call === "call_1")?.[1]).toBe(source!.id)
+          expect(shared.session(id).loaded).toBe(false)
+          expect(shared.session(id).masksLoaded).toBe(false)
+          expect(shared.session(id).masks.has("call_1")).toBe(false)
+        }
+        expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+        expect(yield* compaction.transform({ sessionID: id, messages, model: target, tools: access.tools, recallAccess: racedAccess })).toBe(messages)
+        expect(yield* ContinuityArchive.readMasks(id)).toEqual(persisted)
+        expect(yield* ContinuityArchive.list(id)).toEqual(archived)
+        if (phase === "mask" && race === "permission") {
+          // Both callers start with an actual dormant, persisted map. Let
+          // the real initial grant succeed, then revoke in the first
+          // post-read authorization before either caller can adopt the map.
+          const memoryFile = path.join(archiveDirectory(id), "memory.json")
+          const indexFile = path.join(archiveDirectory(id), "index.json")
+          const disk = yield* Effect.promise(() => Bun.file(memoryFile).text())
+          const manifest = yield* Effect.promise(() => Bun.file(indexFile).text())
+          for (const operation of ["transform", "relieve"] as const) {
+            yield* sessions.setPermission({ sessionID: id, permission: [] })
+            expect(yield* permission.evaluate({ sessionID: id, agent: AgentV2.defaultID, action: "context_recall", resources: ["*"], save: [] })).toBe("allow")
+            let checks = 0
+            const afterRead = Effect.gen(function* () {
+              checks++
+              if (checks === 2) {
+                expect(shared.session(id).loaded).toBe(false)
+                expect(shared.session(id).masksLoaded).toBe(false)
+                expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+                yield* sessions.setPermission({ sessionID: id, permission: [{ permission: "context_recall", pattern: "*", action: "deny" }] }).pipe(Effect.orDie)
+                expect(yield* permission.evaluate({ sessionID: id, agent: AgentV2.defaultID, action: "context_recall", resources: ["*"], save: [] })).toBe("deny")
+              }
+              return yield* access.recallAccess.current
+            }).pipe(Effect.orDie)
+            const cold = { registration: access.recallAccess.registration, current: afterRead }
+            if (operation === "transform") {
+              expect(yield* compaction.transform({ sessionID: id, messages, model: target, tools: access.tools, recallAccess: cold })).toBe(messages)
+            } else {
+              expect(yield* compaction.compactIfNeeded({ sessionID: id, entries: [], model: target, request, recallAccess: cold })).toBe(false)
+            }
+            expect(checks).toBe(2)
+            expect(shared.session(id).loaded).toBe(false)
+            expect(shared.session(id).masksLoaded).toBe(false)
+            expect(shared.session(id).masks.size).toBe(0)
+            expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+            expect(yield* Effect.promise(() => Bun.file(memoryFile).text())).toBe(disk)
+            expect(yield* Effect.promise(() => Bun.file(indexFile).text())).toBe(manifest)
+          }
+          yield* sessions.setPermission({ sessionID: id, permission: [] })
+          expect(yield* permission.evaluate({ sessionID: id, agent: AgentV2.defaultID, action: "context_recall", resources: ["*"], save: [] })).toBe("allow")
+          const reopened = yield* compaction.transform({ sessionID: id, messages, model: target, tools: access.tools, recallAccess: racedAccess })
+          expect(results(reopened).get("call_1")?.result.value).toContain(`"reference":"${source!.id}"`)
+          expect(compaction.maskedResult?.(id, "call_1")).toBe(true)
+          expect(Array.from(shared.session(id).masks, ([call, ref]) => [call, ref] as const)).toEqual(persisted)
+          expect(yield* ContinuityArchive.readMasks(id)).toEqual(persisted)
+          expect(yield* ContinuityArchive.list(id)).toEqual(archived)
+          expect(yield* Effect.promise(() => Bun.file(memoryFile).text())).toBe(disk)
+          expect(yield* Effect.promise(() => Bun.file(indexFile).text())).toBe(manifest)
+        }
+        const storedEvents = yield* sessions.history({ sessionID: id, limit: 16 })
+        expect(storedEvents.hasMore).toBe(false)
+        const terminals = storedEvents.events.filter((event) => event.type.startsWith("session.next.compaction."))
+        expect(terminals.map((event) => [event.type, event.durable?.version])).toEqual(race === "permission" ? [] : [[SessionEvent.Compaction.EndedV2.type, 2]])
+      })))
+  }
 
   test("leaves a request under the limit untouched", () =>
     it(
       Effect.gen(function* () {
         const compaction = yield* strategy([])
         const messages = [Message.user("hello"), ...step(1, "bash", "small")]
-        expect(
-          yield* compaction.transform({ sessionID: SessionV2.ID.make("ses_small"), messages, model: model(10_000), tools: recallTools }),
-        ).toBe(messages)
+        const id = SessionV2.ID.make("ses_small")
+        const access = yield* recallAccess(id)
+        expect(yield* compaction.transform({ sessionID: id, messages, model: model(10_000), ...access })).toBe(messages)
       }),
     ))
 
@@ -220,12 +427,24 @@ describe("ContinuityStrategy.transform", () => {
       const compaction = yield* strategy([], shared)
       const messages = [Message.user("hello"), ...step(1, "bash", "small")]
       expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
-      expect(yield* compaction.transform({ sessionID: id, messages, model: model(1_000_000), tools: recallTools })).toBe(messages)
+      const access = yield* recallAccess(id)
+      expect(yield* compaction.transform({ sessionID: id, messages, model: model(1_000_000), ...access })).toBe(messages)
+      expect(shared.session(id).loaded).toBe(false)
+      expect(shared.session(id).masksLoaded).toBe(false)
       expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
       // Even a map entry in an attempted/failed-load state is not a
       // positive observation. Fixture only, no actual source is exposed.
       shared.session(id).masks.set("call_1", "a".repeat(64))
       expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+      // A failed read is not an empty known map: pressure must leave the
+      // unavailable prior file unchanged rather than publish replacements.
+      const pressure = history(), target = model(10_000)
+      expect(yield* compaction.compactIfNeeded({ sessionID: id, model: target, entries: [],
+        request: LLM.request({ model: target, messages: pressure, tools: access.tools }), recallAccess: access.recallAccess })).toBe(false)
+      expect(yield* compaction.transform({ sessionID: id, messages: pressure, model: target, ...access })).toBe(pressure)
+      expect(compaction.maskedResult?.(id, "call_1")).toBeUndefined()
+      expect(yield* Effect.promise(() => Bun.file(path.join(root, "memory.json")).text())).toBe("{broken")
+      expect(yield* Effect.promise(() => Bun.file(path.join(root, "index.json")).exists())).toBe(false)
     })))
 
   for (const [name, info] of [

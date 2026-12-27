@@ -144,8 +144,8 @@ describe("public event manifest", () => {
     expect(EventManifest.Latest.size).toBe(publicEventTypes.length)
     // Research's ten durable-only definitions are already canonical; the two Session settings events add two more,
     // Maestro's durable-only workflow review hold, workflow rebind, review findings and resume admission four,
-    // and the host review-precision observation one more.
-    expect(EventManifest.Durable.size).toBe(77)
+    // the host review-precision observation one, and the second durable compaction version one.
+    expect(EventManifest.Durable.size).toBe(78)
     expect(EventManifest.Durable.get("maestro.task.workflow_review_held.1")).toBe(MaestroEvent.Task.WorkflowReviewHeld)
     expect(EventManifest.Latest.has("maestro.task.workflow_review_held")).toBe(false)
     expect(EventManifest.Durable.get("maestro.task.workflow_rebound.1")).toBe(MaestroEvent.Task.WorkflowRebound)

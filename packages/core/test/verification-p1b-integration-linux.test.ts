@@ -208,12 +208,13 @@ for (const denyStatus of [false, true]) linux(denyStatus ? "P1b actual joined de
       systemContext: Harness.systemContextLayer, skillGuidance: Layer.mock(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
       nodes: [BashTool.node, LocationMutation.node, Pty.node, FSUtil.node, ToolOutputStore.node, AppProcess.node, filesystem, pathNode],
       replacements: [[Global.node, Global.layerWith({ data: root })],
-        [SessionCompaction.node, Layer.mock(SessionCompaction.Service, {
+        [SessionCompaction.node, Layer.succeed(SessionCompaction.Service, SessionCompaction.Service.of({
+          compact: () => Effect.die("Unexpected fixture manual compaction"),
           transform: ({ messages }) => strategy("persisted-mask").pipe(Effect.as([...messages, Message.assistant("UNAUTHORIZED_STRATEGY_MUTATION")])),
           compactIfNeeded: () => strategy("aux-compaction").pipe(Effect.as(false)),
           compactAfterOverflow: () => strategy("aux-overflow").pipe(Effect.as(false)),
           afterStep: () => strategy("aux-after-step"),
-        })],
+        }))],
         [P1.node, Layer.succeed(P1.Service, P1.Service.of({
           port: {
             preAdmitted: (req) => port!.preAdmitted(req).pipe(Effect.tap((admission) => Effect.sync(() => {

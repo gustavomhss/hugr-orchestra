@@ -145,11 +145,7 @@ const layer = Layer.effectDiscard(
               const resolved = yield* mutation.resolve({ path: requested, kind: "directory" }).pipe(
                 Effect.catchTag("LocationMutation.PathError", () => Effect.fail(changed)),
               )
-              if (resolved.canonical !== approved.canonical || resolved.resource !== approved.resource ||
-                resolved.externalDirectory?.directory !== approved.externalDirectory?.directory ||
-                (!approved.identity ? resolved.identity !== approved.identity
-                  : !resolved.identity || !LocationMutation.sameIdentity(approved.identity, resolved.identity)))
-                return yield* changed
+              if (!LocationMutation.sameTarget(approved, resolved)) return yield* changed
             })
             if (target.externalDirectory) {
               // A retained rendering keeps the external permission boundary of the acquired source.

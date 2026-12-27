@@ -73,6 +73,18 @@ const make = (options: Config) =>
       oldest[1].finalize()
       return statement
     }
+    const withStatement = <A>(query: string, execute: (statement: ReturnType<Database["prepare"]>) => A): A => {
+      // Bun can retain a WAL read snapshot after COMMIT while a prepared
+      // EXPLAIN QUERY PLAN statement remains alive. These diagnostics are
+      // one-shot: their actual rows are still inspected, but never cached.
+      const diagnostic = /^\s*EXPLAIN\s+QUERY\s+PLAN\b/i.test(query)
+      const statement = diagnostic ? native.prepare(query) : prepare(query)
+      try {
+        return execute(statement)
+      } finally {
+        if (diagnostic) statement.finalize()
+      }
+    }
     yield* Effect.addFinalizer(() =>
       Effect.sync(() => {
         statements.forEach((statement) => statement.finalize())
@@ -91,12 +103,11 @@ const make = (options: Config) =>
     const run = (query: string, params: ReadonlyArray<unknown> = []) =>
       Effect.withFiber<Array<Record<string, unknown>>, SqlError>((fiber) =>
         Effect.try({
-          try: () => {
-            const statement = prepare(query)
+          try: () => withStatement(query, (statement) => {
             // @ts-ignore bun-types missing safeIntegers method, fixed in https://github.com/oven-sh/bun/pull/26627
             statement.safeIntegers(Context.get(fiber.context, Client.SafeIntegers))
             return (statement.all(...(params as Parameters<typeof statement.all>)) ?? []) as Array<Record<string, unknown>>
-          },
+          }),
           catch: (cause) => {
             // Only native SQLite failures belong in the typed channel; programming errors remain defects.
             if (!(cause instanceof SQLiteError)) throw cause
@@ -110,12 +121,11 @@ const make = (options: Config) =>
     const runValues = (query: string, params: ReadonlyArray<unknown> = []) =>
       Effect.withFiber<Array<unknown[]>, SqlError>((fiber) =>
         Effect.try({
-          try: () => {
-            const statement = prepare(query)
+          try: () => withStatement(query, (statement) => {
             // @ts-ignore bun-types missing safeIntegers method, fixed in https://github.com/oven-sh/bun/pull/26627
             statement.safeIntegers(Context.get(fiber.context, Client.SafeIntegers))
             return (statement.values(...(params as Parameters<typeof statement.values>)) ?? []) as Array<unknown[]>
-          },
+          }),
           catch: (cause) => {
             if (!(cause instanceof SQLiteError)) throw cause
             return new SqlError({

@@ -114,7 +114,7 @@ const capture = Effect.fn("ReadFormats.capture")(function* (
   fs: FSUtil.Interface, path: string, source: ReadToolFileSystem.AuthorizedSource,
 ) {
   return yield* Effect.scoped(Effect.gen(function* () {
-    const { file, info } = yield* ReadToolFileSystem.openFile(fs, path, source).pipe(
+    const { file, info, physicalIdentity } = yield* ReadToolFileSystem.openFile(fs, path, source).pipe(
       Effect.catchTag("ReadTool.PathKindError", () =>
         Effect.fail(new FormatError({ reason: "unsupported", detail: "Format extraction requires a file." }))),
     )
@@ -130,7 +130,9 @@ const capture = Effect.fn("ReadFormats.capture")(function* (
         return yield* new FormatError({ reason: "limit", detail: "The source grew beyond the 4 MiB extraction limit; no partial result was returned." })
       chunks.push(chunk.value)
     }
-    yield* ReadToolFileSystem.assertSource(fs, path, { ...source, identity: info })
+    if (!FSUtil.samePhysicalIdentity(physicalIdentity, yield* fs.physicalIdentity(file.fd)))
+      return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
+    yield* ReadToolFileSystem.assertSource(fs, path, { ...source, identity: physicalIdentity })
     return Buffer.concat(chunks, size)
   }))
 })

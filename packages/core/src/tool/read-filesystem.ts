@@ -234,10 +234,12 @@ export const assertSource = Effect.fn("ReadTool.assertSource")(function* (
   if ((yield* fs.realPath(canonical)) !== canonical)
     return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
   const info = yield* fs.stat(canonical)
-  if (source.identity === null || (source.identity && !LocationMutation.sameIdentity(source.identity, info)) ||
+  const physicalIdentity = yield* fs.physicalIdentity(canonical)
+  if (!LocationMutation.sameIdentity(source.identity === undefined ? physicalIdentity : source.identity, physicalIdentity) ||
+    info.type !== physicalIdentity.type ||
     (yield* fs.realPath(canonical)) !== canonical)
     return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
-  return info
+  return { ...info, physicalIdentity }
 })
 
 export const openFile = Effect.fn("ReadTool.openFile")(function* (
@@ -247,11 +249,12 @@ export const openFile = Effect.fn("ReadTool.openFile")(function* (
   if (before.type !== "File") return yield* new PathKindError({ resource: source.resource, expected: "a file" })
   const file = yield* fs.open(canonical, { flag: "r" })
   const info = yield* file.stat
-  if (!LocationMutation.sameIdentity(before, info))
+  const physicalIdentity = yield* fs.physicalIdentity(file.fd)
+  if (!LocationMutation.sameIdentity(before.physicalIdentity, physicalIdentity) || info.type !== physicalIdentity.type)
     return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
   // Bind the open descriptor and the physical name before consuming any bytes.
-  yield* assertSource(fs, canonical, { ...source, identity: info })
-  return { file, info }
+  yield* assertSource(fs, canonical, { ...source, identity: physicalIdentity })
+  return { file, info, physicalIdentity }
 })
 
 export const inspect = Effect.fn("ReadTool.inspect")(function* (
@@ -589,17 +592,19 @@ export const list = Effect.fn("ReadTool.list")(function* (
   fs: FSUtil.Interface, input: string, page: PageInput = {}, source?: AuthorizedSource,
 ) {
   const real = source ? input : yield* fs.realPath(input)
-  const pinned = source && { resource: source.resource, identity: yield* assertSource(fs, real, source) }
+  const pinned = source && { resource: source.resource, identity: (yield* assertSource(fs, real, source)).physicalIdentity }
   const offset = page.offset ?? 1
   const limit = Math.min(page.limit ?? PAGE_LINES, PAGE_LINES)
   const entries = yield* Effect.scoped(Effect.gen(function* () {
     const directory = pinned && process.platform === "linux" ? yield* fs.open(real, { flag: "r" }) : undefined
     const descriptor = directory ? `/proc/self/fd/${directory.fd}` : undefined
-    const anchor = descriptor ? yield* fs.stat(descriptor).pipe(Effect.catch(() => Effect.void)) : undefined
+    const anchor = descriptor ? yield* fs.physicalIdentity(descriptor).pipe(Effect.catch(() => Effect.void)) : undefined
     if (pinned && directory) {
       const opened = yield* directory.stat
-      if (opened.type !== "Directory" || !LocationMutation.sameIdentity(opened, pinned.identity) ||
-        (anchor && !LocationMutation.sameIdentity(anchor, opened)))
+      const physicalIdentity = yield* fs.physicalIdentity(directory.fd)
+      if (!LocationMutation.sameIdentity(physicalIdentity, pinned.identity) ||
+        opened.type !== "Directory" || opened.type !== physicalIdentity.type ||
+        (anchor && !LocationMutation.sameIdentity(anchor, physicalIdentity)))
         return yield* new ReadEvidence.RevisionError({ resource: pinned.resource, reason: "source" })
     }
     // With procfs, enumerate and resolve children relative to the still-open directory.

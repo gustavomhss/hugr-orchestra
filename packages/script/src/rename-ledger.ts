@@ -216,6 +216,11 @@ export const protectedStrings: Protected[] = [
     reason: "historical component-gate receipt binds the frozen upstream fixture path to its immutable Git blob",
   },
   {
+    pattern: /^\| H1 \| `2f09bc007fce3fb837aadf16f55d39ae6e2779b6:packages\/opencode\/specs\/context-continuity-format-v4\.md`(?=, §§0–2\.4, §3 \(C1–C13\), §§7, 9–12\.)/gm,
+    paths: /^docs\/specs\/rivet\/working-memory\.md$/,
+    reason: "the exact pinned historical H1 Git object is provenance, not a current product or package name",
+  },
+  {
     pattern: /^[ \t]*"path": "modules\/atlas\/docs\/design\/genesis-ownership-prompts\/opencode-[12]\.md",$/gm,
     paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/(?:inventory|source-capture-receipt|producers\/l1b\/(?:artifacts|coverage)|runtime\/baseline-preservation-dce9069)\.json$/,
     reason: "historical S4 receipts bind the original prompt paths to their captured evidence",

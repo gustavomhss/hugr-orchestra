@@ -1,5 +1,5 @@
 import { Effect, Schema } from "effect"
-import type { ID, Definition, Payload } from "@orchestra/schema/event"
+import { Event, type ID, type Definition, type Payload } from "@orchestra/schema/event"
 import { Durable } from "@orchestra/schema/durable-event-manifest"
 import { and, asc, eq, gt, inArray } from "drizzle-orm"
 import type { Database } from "../database/database"
@@ -58,6 +58,7 @@ export const readAggregate = Effect.fn("EventV2.readAggregate")(function* <A>(
     readonly limit: number
     readonly manifest: {
       readonly definitions: ReadonlyMap<string, Definition>
+      readonly latest?: ReadonlyMap<string, Definition>
       readonly schema: Schema.Decoder<A, never>
     }
   },
@@ -79,18 +80,21 @@ export const readAggregate = Effect.fn("EventV2.readAggregate")(function* <A>(
     .pipe(Effect.orDie)
   const page = rows.slice(0, input.limit)
   const decode = Schema.decodeUnknownSync(input.manifest.schema)
-  const events = page.map((event) =>
-    decode({
+  const latest = input.manifest.latest ?? Event.latest([...input.manifest.definitions.values()])
+  const events = page.map((event) => {
+    const definition = input.manifest.definitions.get(event.type)
+    // A latest envelope must never give a historical record fields its own codec didn't carry.
+    // Normalize only superseded data, using the same historical decode as replay.
+    const data = definition && definition !== latest.get(definition.type)
+      ? Schema.encodeUnknownSync(definition.data)(Schema.decodeUnknownSync(definition.data)(event.data))
+      : event.data
+    return decode({
       id: event.id,
-      type: input.manifest.definitions.get(event.type)?.type ?? event.type,
-      durable: {
-        aggregateID: event.aggregate_id,
-        seq: event.seq,
-        version: input.manifest.definitions.get(event.type)?.durable?.version,
-      },
-      data: event.data,
-    }),
-  )
+      type: definition?.type ?? event.type,
+      durable: { aggregateID: event.aggregate_id, seq: event.seq, version: definition?.durable?.version },
+      data,
+    })
+  })
   return {
     events,
     hasMore: rows.length > input.limit,

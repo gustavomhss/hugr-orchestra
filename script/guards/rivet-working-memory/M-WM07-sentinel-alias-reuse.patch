@@ -1,0 +1,13 @@
+diff --git a/packages/core/src/session/working-memory-rows.ts b/packages/core/src/session/working-memory-rows.ts
+index 801c34e82cc4cf2d288445c8f4b50781a2984a35..f37ded3e9919027b7898382ff5f7ec99e68b5475 100644
+--- a/packages/core/src/session/working-memory-rows.ts
++++ b/packages/core/src/session/working-memory-rows.ts
+@@ -103,7 +103,7 @@
+     select 1 from session_message m indexed by ${sql.raw(workingMemoryMalformedSequenceIndex)}
+       where m.session_id = ${sessionID} and ${sql.raw(workingMemoryMalformedSequencePredicate("m"))}) as found`).pipe(Effect.orDie)
+   if (malformed?.found !== 0) return yield* refused("invalid-row")
+-  const after = range.after === null ? sql`` : sql`and seq > ${range.after}`
++  const after = sql`and seq > ${range.after ?? 0}`
+   return yield* readMessages(db, sessionID,
+     sql`from session_message indexed by session_message_session_seq_idx where session_id = ${sessionID} and
+       seq <= ${range.through} ${after} order by session_message.seq`, range.limits, budget)

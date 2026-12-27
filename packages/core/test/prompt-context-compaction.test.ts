@@ -72,7 +72,7 @@ const seed = Effect.gen(function* () {
   }
   const compaction = (tokens: number) =>
     SessionCompaction.make({
-      events,
+      db: database.db, events,
       llm,
       subagentModels,
       config: [

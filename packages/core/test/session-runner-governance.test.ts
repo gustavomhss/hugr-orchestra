@@ -56,17 +56,18 @@ const compaction = makeLocationNode({
   layer: Layer.effect(
     SessionCompaction.Service,
     Effect.gen(function* () {
+      const { db } = yield* Database.Service
       const events = yield* EventV2.Service
       const llm = yield* LLMClient.Service
       const subagentModels = yield* SessionSubagentModels.Service
       return SessionCompaction.Service.of({
-        ...SessionCompaction.make({ events, llm, subagentModels, config: [] }),
+        ...SessionCompaction.make({ db, events, llm, subagentModels, config: [] }),
         transform: (input) => Effect.succeed([...input.messages, Message.user("added by transform")]),
         afterStep: (input) => Effect.sync(() => steps.push({ sessionID: input.sessionID, output: input.tokens.output })),
       })
     }),
   ),
-  deps: [EventV2.node, LayerNodePlatform.llmClient, SessionSubagentModels.node],
+  deps: [Database.node, EventV2.node, LayerNodePlatform.llmClient, SessionSubagentModels.node],
 })
 
 const governed = Harness.make({

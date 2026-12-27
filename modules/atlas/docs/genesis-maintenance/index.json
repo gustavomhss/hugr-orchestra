@@ -282,19 +282,238 @@
         "cleanup": "success"
       },
       "qualification": "Only the existing synthetic native-attempt seed helper was relocated to the existing Board test fixture; exact inner body, caller behavior and all assertions preserved. Static cold verification 725/457 nonblank LOC. No new document body, historical generation, overlay, source authority, provider inference or live activation. Final exact integrated canonical Godfile/module-boundary/CI and neutral Genesis preparation pending."
+    },
+    "incremental_rivet_working_memory": {
+      "previous_public_base": "a1bb13436bfaf9913c05671adfc93d8e9827077a",
+      "reviewed_source_revision": "14c6ac22ee40cc337d694001a4a7d74285a31344",
+      "reviewed_source_tree": "95b15789e1e3242b9a4919decab1b777e57e2a6a",
+      "body_revision": "0135c9b2a174bc2c4d3b6431d9b12d36d42268cd",
+      "body_tree": "8dfd1c4be1347c51e5ece351156c0913df6e20c6",
+      "pending_source_dispositions_before": 57,
+      "superseded_stamps": 21,
+      "new_stamps": 36,
+      "updated_documents": [
+        "documents/s1/s1.api.boundaries.md",
+        "documents/s1/s1.api.schema-contracts.md",
+        "documents/s1/s1.core.project.md",
+        "documents/s1/s1.core.security.md",
+        "documents/s1/s1.core.session-admission.md",
+        "documents/s1/s1.core.session-execution.md",
+        "documents/s1/s1.subslice01.config-project-supplement.md",
+        "documents/s1/s1.subslice01.session-lifecycle.l2.md",
+        "documents/s1/s1.subslice01.session-state-completion.md",
+        "documents/s1/s1.subslice02.authority.l2.md",
+        "documents/s1/s1.subslice02.tools-security-completion.md",
+        "documents/s1/s1.subslice04.local-contracts.md",
+        "documents/s3/s3-l1-integrations.md",
+        "documents/s3/s3-l1-maestro.md",
+        "documents/s4/S4-L1-host-boundaries.md"
+      ],
+      "reviewed_retained_documents": [
+        "documents/s3/s3-l1-relay.md",
+        "documents/s3/s3-l2-integrations.md",
+        "documents/s3/s3-l2-maestro.md",
+        "documents/s3/s3-l3-flows.md",
+        "documents/s3/s3-l4-entry.md",
+        "documents/s3/s3-l4-maintenance.md",
+        "documents/s3/s3-l4-operational.md",
+        "documents/s3/s3-l4-ownership.md"
+      ],
+      "unindexed_historical_direct_keys": [
+        "S1:s1.api.client-projection",
+        "S1:s1.api.codegen",
+        "S1:s1.api.session-contract",
+        "S1:s1.api.stream-contract",
+        "S1:s1.api.surface-disposition",
+        "S1:s1.core.context",
+        "S1:s1.core.economy",
+        "S1:s1.core.persistence",
+        "S1:s1.core.tools",
+        "S1:s1.subslice01.runtime-models-economy-completion",
+        "S1:s1.subslice03.support",
+        "S1:s1.subslice04.domains",
+        "S4:S4:L1:continuity-rag",
+        "S5:s5.platform-guard-policy.source-l1"
+      ],
+      "dispositions": "updates.json",
+      "private_qualification": {
+        "domain": "Actual deterministic fixture transport, real native Session/EventV2/SQLite/runner and CLI/tool behavior; no paid/live inference.",
+        "normal_gate": {
+          "schema_passed": 18,
+          "continuity_passed": 179,
+          "core_passed": 227,
+          "server_passed": 5,
+          "cli_passed": 2,
+          "cli_setup_failed": 2,
+          "skipped": 0,
+          "status": "Not green; exact public a1bb baseline reproduces both unchanged toolkit acquisition setup errors. Hosted operator qualification remains mandatory."
+        },
+        "named_mutations": {
+          "passed": 12,
+          "actual_executions": 36,
+          "log_sha256": "142a1e3fad08e88e13b9ed591a057c8d8802547f4b2d4af72c2cf42125ca2404",
+          "indicator": "Exact intended JUnit AssertionError/diagnostic and restored clean source for each."
+        },
+        "f4_native_long": {
+          "snapshot": "51866866e95d6613d9956e8f9ed08037cb395ec8",
+          "physical_rows": 10100,
+          "physical_bytes": 66357000,
+          "actual_reference_passes": 10,
+          "billing": "not invoked"
+        },
+        "frontier_paired": {
+          "consumer_requests_per_arm": 8,
+          "producer_requests_per_arm": 1,
+          "recalls_per_arm": 0,
+          "facts_on_additional_normalized_bytes": 224,
+          "result": "Same recorded READY_TO_DRAFT; no incremental benefit in this matched case, default remains off."
+        }
+      },
+      "qualification": "Git-maintained technical evidence only, historical generation/acceptance unchanged; actual exact hosted Linux/Windows CI, required repository policy and owner ratification pending. No native publication or activation.",
+      "native_activation": "NOT_PERFORMED"
+    },
+    "rivet_2080_corrective_requalification": {
+      "previous_public_head": "be656d8efd9f7160437afe950aedc3a7490352a6",
+      "official_base": "a1bb13436bfaf9913c05671adfc93d8e9827077a",
+      "reviewed_corrective_source": "71577f69a5a96bf0b306add4952648425c0c681f",
+      "reviewed_corrective_tree": "6b833dd5e6804a625fadd9d1826f63f0cd9f26ba",
+      "body_revision": "7ca1c630964fbe0286d4af3aa1ab267ddf08c120",
+      "body_tree": "64eb97779cfbdfdc097685fd693383c4f50e2ecb",
+      "pending_source_dispositions_before": 11,
+      "superseded_stamps": 10,
+      "new_stamps": 1,
+      "previous_source_stamps": {
+        ".github/workflows/guards.yml": {
+          "stamp": "100644:56d7f36bef2a72f4af7f3b4917cc3d8e13f66c7b",
+          "decision": "retained"
+        },
+        "packages/core/src/database/database.ts": {
+          "stamp": "100644:5e026ecd5a0e0135f77ffea7e8cf44efdaf37349",
+          "decision": "updated"
+        },
+        "packages/core/src/database/migration.ts": {
+          "stamp": null,
+          "decision": null
+        },
+        "packages/core/test/maestro-instructions.test.ts": {
+          "stamp": "100644:21652317a0a2dba677fccae9808e322d8e63ffbf",
+          "decision": "updated"
+        },
+        "packages/core/test/rename-guard.test.ts": {
+          "stamp": "100644:e48ba7b2c2886a3913258c362f9912eed6ed5882",
+          "decision": "updated"
+        },
+        "packages/core/test/session-runner.test.ts": {
+          "stamp": "100644:eabecfe154f2f725a311772ccf23e806b24e3a6e",
+          "decision": "retained"
+        },
+        "packages/core/test/session-working-memory-database.test.ts": {
+          "stamp": "100644:2046ca6c586666b3b53af5b55ce4bf7d5260c3e7",
+          "decision": "updated"
+        },
+        "packages/core/test/test-omni-control.test.ts": {
+          "stamp": "100644:7cdf2df56ac595355f42f1b6745908b61b2034a3",
+          "decision": "updated"
+        },
+        "packages/core/test/verification-host-runner.test.ts": {
+          "stamp": "100644:c09d3bba63ab81d302c4ac9fda8b3a6c5d2f1c50",
+          "decision": "updated"
+        },
+        "packages/core/test/verification-p1b-gates.test.ts": {
+          "stamp": "100644:cac600926dbfe629c9e4d39543c644c2d80f35a3",
+          "decision": "updated"
+        },
+        "packages/core/test/verification-p1b-integration-linux.test.ts": {
+          "stamp": "100644:19d9f55ee2d7288b5bc11daad1d28ad027f6645f",
+          "decision": "updated"
+        }
+      },
+      "updated_documents": [
+        "documents/s1/s1.core.session-admission.md",
+        "documents/s1/s1.subslice01.session-state-completion.md"
+      ],
+      "source_dispositions": "updates.json",
+      "direct_document_ids": [
+        "S1:s1.core.context",
+        "S1:s1.core.persistence",
+        "S1:s1.core.session-admission",
+        "S1:s1.subslice01.runtime-models-economy-completion",
+        "S1:s1.subslice01.session-state-completion",
+        "S1:s1.subslice03.support",
+        "S5:s5.platform-guard-policy.source-l1"
+      ],
+      "unindexed_historical_direct_keys": [
+        "S1:s1.core.context",
+        "S1:s1.core.persistence",
+        "S1:s1.subslice01.runtime-models-economy-completion",
+        "S1:s1.subslice03.support",
+        "S5:s5.platform-guard-policy.source-l1"
+      ],
+      "prior_hosted_linux_native": {
+        "run": 51870766689,
+        "job": 160367476980,
+        "merge": "630bfdac1bdee2cb8dad1b4977c2873ec1ef42bf",
+        "passed": 433,
+        "assertions": 39109,
+        "named_mutations": 12,
+        "actual_mutation_executions": 36
+      },
+      "prior_hosted_windows_native": {
+        "job": 160367476938,
+        "result": "Failed before tests; tracked checkout differs."
+      },
+      "prior_hosted_epic": {
+        "run": 51870766715,
+        "result": "Red on prior head; no final green or merge claim."
+      },
+      "actual_private_correction": {
+        "fixture_pack": {
+          "tree": "af3ddb3b23d40c8421ca4a9161f43243d5eca36c",
+          "pass": 169,
+          "fail": 2,
+          "assertions": 2033,
+          "failure": "Actual unchanged a1bb public base reproduces both Linux native custody setup BLOCKED results; hosted qualification required."
+        },
+        "guard_database_pack": {
+          "tree": "6b833dd5e6804a625fadd9d1826f63f0cd9f26ba",
+          "pass": 140,
+          "platform_skip": 1,
+          "fail": 0,
+          "assertions": 1229,
+          "original_concurrent_open_ms": 96.68,
+          "new_concurrent_fence_ms": 457.92
+        },
+        "windows_checkout_simulation": {
+          "initial_dirty": 3106,
+          "initial_changed_raw_mismatch": 84,
+          "corrected_dirty": 0,
+          "corrected_raw_exact": 122,
+          "scope": "Independent Linux Git simulation of actual Windows-style checkout policy; Windows hosted execution pending."
+        },
+        "named_mutations": {
+          "pass": 12,
+          "actual_executions": 36,
+          "log_sha256": "72dd3240c14a0946d25515a6a38d25cb55d139591659cd753da608373db267ff",
+          "junit_receipt_sha256": "e8eddc63d79a7f8db8be28a56bc06823bf90653233adf0f9674b4411a1911ca0",
+          "selected_assertions": 102176,
+          "result": "Actual private exact clean baseline / intended failure / restored pass; not hosted status."
+        }
+      },
+      "qualification": "Source-backed current Git-maintained evidence only; exact corrected hosted both-OS native and full epic, owner-protected path approval and actual server-side required check enforcement remain pending. No billed/live provider inference or native publication/activation.",
+      "native_activation": "NOT_PERFORMED"
     }
   },
   "documents": [
     {
       "id": "S1:s1.api.boundaries",
       "path": "documents/s1/s1.api.boundaries.md",
-      "git_blob": "6c004112c0948d8841f07150217296eb96d1bd5a",
+      "git_blob": "15ad85edb473d8e8e6412d693e7ef789a6673583",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.api.schema-contracts",
       "path": "documents/s1/s1.api.schema-contracts.md",
-      "git_blob": "45078b8b6b1e2178f573b88f58c845b9bf9b5477",
+      "git_blob": "b65983544d7e18963389b31210b9629adcc71382",
       "disposition": "updated_body"
     },
     {
@@ -318,7 +537,7 @@
     {
       "id": "S1:s1.core.project",
       "path": "documents/s1/s1.core.project.md",
-      "git_blob": "f621a6076a7b5046f2aa6fa318ec3466f8706cf2",
+      "git_blob": "cbfc8493d4bbafbc3daed910fde69da3408f32ef",
       "disposition": "updated_body"
     },
     {
@@ -330,19 +549,19 @@
     {
       "id": "S1:s1.core.security",
       "path": "documents/s1/s1.core.security.md",
-      "git_blob": "a816a7a0e55e863fbefb89620252d2f192f894b5",
+      "git_blob": "ec603b2007b9a244d422b8d1d05936dfe35ce765",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.core.session-admission",
       "path": "documents/s1/s1.core.session-admission.md",
-      "git_blob": "1a840c534d9bd141f011c95a02a75e7d3c023596",
+      "git_blob": "034ccf1bf3604683a6c30c45556596651b00c26a",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.core.session-execution",
       "path": "documents/s1/s1.core.session-execution.md",
-      "git_blob": "28b5d5334e1231dcf4d4071d9db00b00c4926b97",
+      "git_blob": "c5435593d785e3a6965fd5dfacdf6237fa08695d",
       "disposition": "updated_body"
     },
     {
@@ -390,25 +609,25 @@
     {
       "id": "S1:s1.subslice01.config-project-supplement",
       "path": "documents/s1/s1.subslice01.config-project-supplement.md",
-      "git_blob": "ec858095414a9944f7507f6e69b1eaac3de7c1f2",
+      "git_blob": "7b7f3ea6414fa402dcff5361f3fc2bdb2d402efa",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.subslice01.session-lifecycle.l2",
       "path": "documents/s1/s1.subslice01.session-lifecycle.l2.md",
-      "git_blob": "b78b293728c41a1959a53d9057f322923580b8e9",
+      "git_blob": "a7e489f7edbefcaede7bb5d8df80e7411be019ac",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.subslice01.session-state-completion",
       "path": "documents/s1/s1.subslice01.session-state-completion.md",
-      "git_blob": "0d7d3fe5a10d690e1784006b70f66e79c792f422",
+      "git_blob": "430efaca15717dc54c330e2b165fd7c39b092d50",
       "disposition": "updated_body"
     },
     {
       "id": "S1:s1.subslice02.authority.l2",
       "path": "documents/s1/s1.subslice02.authority.l2.md",
-      "git_blob": "06e6262449f017af46338a5402d01b358dfd6836",
+      "git_blob": "15099836c2ee5de5f6abac7957498be2f99ad6cb",
       "disposition": "updated_body"
     },
     {
@@ -426,7 +645,7 @@
     {
       "id": "S1:s1.subslice02.tools-security-completion",
       "path": "documents/s1/s1.subslice02.tools-security-completion.md",
-      "git_blob": "bcc5622f6d2b20c85d4ba276d1f74e7f9e52e82b",
+      "git_blob": "921042bfb12daef91ea68dc15acbc00412b573f7",
       "disposition": "updated_body"
     },
     {
@@ -450,7 +669,7 @@
     {
       "id": "S1:s1.subslice04.local-contracts",
       "path": "documents/s1/s1.subslice04.local-contracts.md",
-      "git_blob": "1ad11de327a897f0fd07bd5dbfe7d0be78b4a3e7",
+      "git_blob": "d09899cab32b43e7e32ddc13a10e59c70149ddae",
       "disposition": "updated_body"
     },
     {
@@ -564,13 +783,13 @@
     {
       "id": "S3:s3-l1-integrations",
       "path": "documents/s3/s3-l1-integrations.md",
-      "git_blob": "d553933be9c7838c50e2edccc1d928a33b93460d",
+      "git_blob": "e774a9ec863b29816a06c3d6659b5a2f60aed71d",
       "disposition": "updated_body"
     },
     {
       "id": "S3:s3-l1-maestro",
       "path": "documents/s3/s3-l1-maestro.md",
-      "git_blob": "4e4616cc6a8567caf547dc90c6cc2f9f5f3d4a78",
+      "git_blob": "dd0c775cfa17e2b555d94ba5f6f32561c74e55ee",
       "disposition": "updated_body"
     },
     {
@@ -636,7 +855,7 @@
     {
       "id": "S4:S4:L1:host-boundaries",
       "path": "documents/s4/S4-L1-host-boundaries.md",
-      "git_blob": "657cb00f674e0de1af80ea8a6d304daa1fc27bfe",
+      "git_blob": "c530584a376b946e256d11cf662e32a543a0808b",
       "disposition": "updated_body"
     },
     {
