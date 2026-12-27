@@ -77,7 +77,7 @@ function observeRows(db: Db, observe: (result: unknown) => Effect.Effect<void>):
 }
 
 type Options = { readonly enabled?: boolean; readonly deny?: boolean; readonly child?: boolean;
-  readonly directChild?: "omitted" | "matching"; readonly grantRace?: "downgrade" | "missing" }
+  readonly directChild?: "omitted" | "matching"; readonly grantRace?: "downgrade" | "missing"; readonly guarded?: boolean }
 function fixture(options: Options = {}) {
   const requests: LLMRequest[] = []
   let script: LLMEvent[][] = []
@@ -173,7 +173,7 @@ function fixture(options: Options = {}) {
     yield* Harness.insertSession(sid)
     yield* db.insert(SessionContextEpochTable).values({ session_id: sid, baseline: "Native baseline", baseline_seq: 0, snapshot: {} }).run()
     const ownerID = mid(sid, "owner")
-    const prompt = { sessionID: sid, messageID: ownerID, timestamp, prompt: { text: currentText }, delivery: "steer" as const }
+    const prompt = { sessionID: sid, messageID: ownerID, timestamp, prompt: { text: options.guarded ? guardedQuote : currentText }, delivery: "steer" as const }
     yield* events.publish(SessionEvent.PromptAdmitted, prompt)
     yield* events.publish(SessionEvent.Prompted, prompt)
     yield* events.publish(SessionEvent.ContextUpdated, { sessionID: sid, messageID: mid(sid, "system"), timestamp, text: systemText })
@@ -236,8 +236,8 @@ function fixture(options: Options = {}) {
     const prepared = yield* prepareNativeWorkingMemory(db, { sessionID: sid, resolvedAgentID: AgentV2.defaultID,
       boundary, caps: NATIVE_CAPS })
     const response = prepared.apply(JSON.stringify({ now: { doing: "Inspect observed work", next: "Verify status", src: [child ? "t1" : "a1"] },
-      ops: [{ op: "add", section: "findings", fields: { finding: "Diagnostic hypothesis", why: "Assistant reported an observation",
-        status: "hypothesis", check: "Independently inspect the underlying diagnostic source" }, src: ["a1"] }] }))
+      ops: projectionOps(options.guarded),
+    }))
     if (!response.ok) return yield* Effect.die("Actual reducer rejected fixture: " + response.reason)
     expect(response.render).not.toContain(detail)
     expect(response.render).not.toContain(childPrivate)
@@ -356,7 +356,7 @@ test("actual accepted checkpoint: cold/warm native projection, live child overla
 
 for (const options of [{ enabled: false }, { deny: true }, {}] as const) test(
   "disabled/denied/replaced canonical recall cannot project typed memory: " + JSON.stringify(options), () => {
-    const f = fixture(options)
+    const f = fixture({ ...options, guarded: true })
     return run(f, Effect.gen(function* () {
       yield* f.initialize
       yield* f.seed()
@@ -370,7 +370,7 @@ for (const options of [{ enabled: false }, { deny: true }, {}] as const) test(
       expect(f.requests).toHaveLength(1)
       expect(advisory(f.requests[0]!)).toEqual([])
       expect(JSON.stringify(f.requests[0]!.messages)).toContain(detail)
-      expect(JSON.stringify(f.requests[0]!.messages)).not.toContain("<conversation-checkpoint>")
+      checkGuardedFallback(f.requests[0]!)
       expect((yield* ContinuityStrategy.Service).native.stats().entries).toBe(0)
     }))
   })
@@ -630,3 +630,60 @@ for (const grantRace of ["downgrade", "missing"] as const) test(
       expect(yield* permission.forSession(sessionID)).toEqual([])
     }))
   })
+
+const guardedQuote = "Never publish the synthetic overlay report."
+const guardedGist = "Publish overlay report"
+
+function projectionOps(guarded?: boolean) {
+  const finding = { op: "add", section: "findings", fields: { finding: "Diagnostic hypothesis", why: "Assistant reported an observation",
+    status: "hypothesis", check: "Independently inspect the underlying diagnostic source" }, src: ["a1"] }
+  const rule = { op: "add", section: "rules", fields: { kind: "must", rule: guardedGist, quote: guardedQuote }, src: ["u1"] }
+  return guarded ? [finding, rule] : [finding]
+}
+
+function checkGuardedFallback(request: LLMRequest) {
+  expect(JSON.stringify(request.messages)).not.toContain("<conversation-checkpoint>")
+  expect(JSON.stringify(request)).not.toContain(guardedGist)
+  expect(JSON.stringify(request.messages)).toContain(guardedQuote)
+}
+
+test("native guarded quote-only projection preserves canonical receipt across cold and warm live delegation overlay", () => {
+  const f = fixture({ child: true, guarded: true })
+  return run(f, Effect.gen(function* () {
+    yield* f.initialize
+    const seeded = yield* f.seed()
+    const state = yield* ContinuityStrategy.Service
+    const legacyLine = `m2 · kind: "must" · quote: ${JSON.stringify(guardedQuote)} · rule: ${JSON.stringify(guardedGist)} · src u1`
+    const projectedLine = `m2 · quote: ${JSON.stringify(guardedQuote)} · src u1`
+    expect(seeded.bound.render.split("\n")).toContain(legacyLine)
+    expect(seeded.bound.checkpoint.artifact.protectedIDs).toEqual(["m2"])
+    expect((yield* f.turn()).exit._tag).toBe("Success")
+    expect(state.native.stats()).toMatchObject({ entries: 1, hits: 0, misses: 1 })
+    const cold = advisory(f.requests[0]!)
+    expect(cold).toHaveLength(1)
+    const golden = seeded.bound.render.replace(legacyLine, projectedLine)
+    expect(cold[0].text).toBe(golden)
+    expect(Buffer.byteLength(cold[0].text)).toBeLessThan(Buffer.byteLength(seeded.bound.render))
+    expect(cold[0].text).not.toContain(guardedGist)
+    expect(cold[0].text).toContain(" · running (t1)")
+    if (!seeded.promptID) return yield* Effect.die("Missing actual causal prompt")
+    yield* seeded.events.publish(SessionEvent.Prompted, { sessionID: childID, messageID: seeded.promptID,
+      timestamp, prompt: { text: childPrivate }, delivery: "queue" })
+    yield* seeded.db.run("update session_execution_attempt set phase='settled' where id='wm_projection_child'")
+    const warm = yield* f.turn()
+    expect(warm.exit._tag).toBe("Success"); expect(warm.reads).toBe(0); expect(warm.childReads).toBe(0)
+    expect(state.native.stats()).toMatchObject({ entries: 1, hits: 1, misses: 1 })
+    expect(f.requests).toHaveLength(2)
+    const armed = advisory(f.requests[1]!)
+    expect(armed).toHaveLength(1)
+    expect(armed[0].metadata).toEqual(cold[0].metadata)
+    const withoutChild = (text: string) => text.replace(/## Ongoing delegations\n[^\n]+/u, "## Ongoing delegations\n(none)")
+    expect(armed[0].text).toBe(withoutChild(golden))
+    expect(Buffer.byteLength(armed[0].text)).toBeLessThan(Buffer.byteLength(withoutChild(seeded.bound.render)))
+    expect(armed[0].text).not.toContain(guardedGist)
+    expect(JSON.stringify(f.requests)).not.toContain(detail)
+    expect(JSON.stringify(f.requests)).not.toContain(childPrivate)
+    const retained = yield* Host.anchor(seeded.db, sessionID)
+    expect(retained.anchor).toEqual(seeded.bound)
+  }))
+})

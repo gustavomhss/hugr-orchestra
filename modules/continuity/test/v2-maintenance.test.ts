@@ -475,14 +475,23 @@ describe("Native Rivet maintenance", () => {
         expect(memory[0].metadata).toMatchObject({ contextMemory: true, checkpointID: stored.eventID })
         expect(request.messages.filter(marked)).toHaveLength(0)
         expect(request.messages.flatMap((message) => message.content).filter(marked)).toHaveLength(0)
-        expect(memory[0].text).toBe(stored.render)
+        const storedLines = stored.render.split("\n")
         const lines = memory[0].text.split("\n")
         expect(lines.some((line) => line.startsWith(`${scenario.id} · `))).toBe(false)
+        const expectedLines = new Map<string, string>()
         for (const item of expectedGold) {
-          const matching = lines.filter((line) => line.startsWith(`${item.id} · `))
-          expect(matching).toHaveLength(1)
-          for (const [field, value] of Object.entries(item.fields)) expect(matching[0]).toContain(`${field}: ${JSON.stringify(value)}`)
+          const legacy = storedLines.filter((line) => line.startsWith(`${item.id} · `))
+          expect(legacy).toHaveLength(1)
+          for (const [field, value] of Object.entries(item.fields)) expect(legacy[0]).toContain(`${field}: ${JSON.stringify(value)}`)
+          const fields = item.section === "rules" ? { quote: item.fields.quote } :
+            item.section === "decisions" ? { by: item.fields.by, quote: item.fields.quote } : item.fields
+          const expected = [item.id, ...Object.entries(fields).sort(([a], [b]) => a.localeCompare(b)).map(([field, value]) =>
+            `${field}: ${JSON.stringify(value)}`), legacy[0].split(" · ").at(-1)].join(" · ")
+          expect(lines.filter((line) => line.startsWith(`${item.id} · `))).toEqual([expected])
+          expectedLines.set(legacy[0], expected)
         }
+        expect(memory[0].text).toBe(storedLines.map((line) => expectedLines.get(line) ?? line).join("\n"))
+        expect(Buffer.byteLength(memory[0].text)).toBeLessThan(Buffer.byteLength(stored.render))
         const allText = JSON.stringify({ system: request.system, messages: request.messages })
         for (const stale of [scenario.oldChoice, scenario.oldQuote, origin, ...(scenario.by === "agreed" ? [proposal] : [])])
           expect(allText).not.toContain(stale)
