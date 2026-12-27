@@ -12,11 +12,23 @@ const current = route(
 )
 
 describe("Atlas route migration", () => {
-  test("legacy fact and palette links retain the investigation and its original work target", () => {
+  test("legacy fact and palette links retain the investigation core and its original work target", () => {
     const next = route(migrateAtlasHref(current, "/orchestra/atlas/fact/fact%3A42"))
     expect(next.view).toBe("fact")
     expect(next.param).toBe("fact:42")
-    expect(next.query).toMatchObject({ ...current.query, experience: "2" })
+    expect(next.query).toMatchObject({
+      scope: current.query.scope,
+      object: current.query.object,
+      target: current.query.target,
+      read: current.query.read,
+      prepare: current.query.prepare,
+      preparedRead: current.query.preparedRead,
+      hostOperation: current.query.hostOperation,
+      experience: "2",
+    })
+    expect(next.query.flow).toBeUndefined()
+    expect(next.query.mapFilter).toBeUndefined()
+    expect(next.query.mapMode).toBeUndefined()
   })
 
   test("a legacy unit link declares its own scope without silently retargeting a prepared operation", () => {
@@ -40,10 +52,9 @@ describe("Atlas route migration", () => {
     expect(route(migrateAtlasHref(current, "/orchestra/atlas/how")).query.flow).toBe("fact-to-context")
   })
 
-  test("the Atlas chapter opens the library and keeps an explicit overview link", () => {
+  test("the Atlas chapter opens the overview and keeps an explicit overview link", () => {
     const home = route(migrateAtlasHref(current, "/orchestra/atlas"))
-    expect(home.view).toBe("explore")
-    expect(home.query.surface).toBe("knowledge")
+    expect(home.view).toBe("overview")
     expect(route(migrateAtlasHref(current, "/orchestra/atlas/overview")).view).toBe("overview")
   })
 
@@ -69,11 +80,20 @@ describe("Atlas route migration", () => {
     },
   )
 
-  test("unversioned internal links from an old location retain the investigation without restoring the old renderer", () => {
+  test("unversioned internal links from an old location retain the investigation core without restoring the old renderer", () => {
     const legacy = { ...current, query: { ...current.query, experience: "1" } }
     const next = route(migrateAtlasHref(legacy, "/orchestra/atlas/ownership"))
     expect(next.view).toBe("ownership")
-    expect(next.query).toEqual({ ...current.query, experience: "2" })
+    expect(next.query).toEqual({
+      scope: current.query.scope,
+      object: current.query.object,
+      target: current.query.target,
+      read: current.query.read,
+      prepare: current.query.prepare,
+      preparedRead: current.query.preparedRead,
+      hostOperation: current.query.hostOperation,
+      experience: "2",
+    })
   })
 
   test("direct and history locations canonicalize once while preserving native IDs and prepared targets", () => {
@@ -97,11 +117,19 @@ describe("Atlas route migration", () => {
     }
   })
 
-  test("a restricted-access health link opens Operations and retains the investigation", () => {
+  test("a restricted-access health link opens Operations and retains the investigation core", () => {
     const next = route(migrateAtlasHref(current, "/orchestra/atlas/overview?show=health"))
     expect(next.view).toBe("genesis")
-    expect(next.query).toMatchObject({ ...current.query, operationTab: "health", experience: "2" })
+    expect(next.query).toMatchObject({
+      scope: current.query.scope,
+      target: current.query.target,
+      prepare: current.query.prepare,
+      hostOperation: current.query.hostOperation,
+      operationTab: "health",
+      experience: "2",
+    })
     expect(next.query.show).toBeUndefined()
+    expect(next.query.mapFilter).toBeUndefined()
   })
 
   test("external and adjacent chapter URLs are not captured by the adapter", () => {
@@ -114,12 +142,17 @@ describe("Atlas route migration", () => {
       expect(migrateAtlasHref(current, href)).toBe(href)
   })
 
-  test("screen and revision comparison origins survive a round trip through ownership", () => {
+  test("screen-local keys stay in Explore; only the investigation core survives an ownership round trip", () => {
     const source = route(
-      "/orchestra/atlas/explore?surface=screens&screenMap=screen-doc&screen=atlas&base=base-sha&head=head-sha&impactScope=packages%2Fa&comparison=report-a",
+      "/orchestra/atlas/explore?scope=packages%2Fa&surface=screens&screenMap=screen-doc&screen=atlas&base=base-sha&head=head-sha&impactScope=packages%2Fa&comparison=report-a",
     )
-    const returned = route(investigationHref(route(investigationHref(source, "ownership")), "explore"))
-    expect(returned.query).toMatchObject(source.query)
+    const away = route(investigationHref(source, "ownership"))
+    expect(away.query.screen).toBeUndefined()
+    expect(away.query.comparison).toBeUndefined()
+    expect(away.query.scope).toBe(source.query.scope)
+    const returned = route(investigationHref(away, "explore"))
+    expect(returned.query.scope).toBe(source.query.scope)
+    expect(returned.query.screen).toBeUndefined()
   })
   test.each(["map", "list"] as const)("legacy %s destination overrides the previous surface and representation", (destination) => {
     for (const source of [current, route("/orchestra/atlas/explore?surface=knowledge&corpus=genesis")]) {
