@@ -1,5 +1,6 @@
 import { Board } from "@orchestra/core/board/board"
 import { Database } from "@orchestra/core/database/database"
+import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import type { Host } from "@orchestra/core/host"
 import { SessionRecovery } from "@orchestra/core/session/recovery"
 import { SessionSchema } from "@orchestra/core/session/schema"
@@ -11,11 +12,16 @@ export function recoveryFixture() {
   const state: { database?: Database.Interface; board?: Board.Interface } = {}
   const contribution: Host.Contribution = {
     id: "httpapi-recovery-evidence",
-    // The root supplies this very Database to the handlers and the execution coordinator as well.
-    references: Layer.effectDiscard(Effect.gen(function* () {
-      state.database = yield* Database.Service
-      state.board = yield* Board.Service
-    })),
+    // Declare both real service dependencies in the root graph. References are
+    // intentionally restricted to the host's Context.Reference override services.
+    nodes: [makeGlobalNode({
+      name: "httpapi-recovery-evidence-capture",
+      layer: Layer.effectDiscard(Effect.gen(function* () {
+        state.database = yield* Database.Service
+        state.board = yield* Board.Service
+      })),
+      deps: [Database.node, Board.node],
+    })],
   }
   return {
     contribution,
