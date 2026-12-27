@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "base": "3c9584653a6982adf49e76a1a5a45c7232f42c11",
-  "diffSHA256": "7bb00b4e46b848a9e8e0479515e67eac20df4d7e2fc26b43a36149f26a2bb83a",
+  "base": "7288880080d72d87433c19697a5fa809c5a4cfbc",
+  "diffSHA256": "9e7b3743aac5e747301a4632da0cd83f09ef1691d07652a368faa5a961d81e4b",
   "invariants": [
     "WM01",
     "WM02",
@@ -16,10 +16,10 @@
     "WM11",
     "WM12"
   ],
-  "reason": "PROPOSED exact owner review; this record does not represent approval. Add the native project Board journal and read/workroom/planning integration. Protected manifests, package exports and fixtures change only to represent actual private Board/Maestro events and exercise exact native project/session admission. Preserve all ratified Rivet invariants, native stored identity, public event compatibility, existing test requirements and the frozen judge. No default activation, provider calls, release or waiver. Actual owner seal is separately required.",
+  "reason": "PROPOSED exact owner review; this record does not represent approval. Add canonical campaign ownership and sprint references, immutable Task definition graph and historical Insights, including overlap and resource fail-closed controls. Protected tests, manifests and exports extend native cases without weakening the frozen Rivet oracle, changing working-memory lifecycle or relaxing event custody. No default activation, provider calls, release or waiver. Actual owner seal is separately required.",
   "replacementEvidence": [
-    "Exact proposed code-only tree 1d9fd13bfaf5e3dd5ad0a26c43505ff940595ac7; 9 protected changed paths selected by the unchanged base-owned judge. Frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d. WM01-WM12 remain unchanged; no controls removed or waived.",
-    "Historical G2k controlled old-base regression 12/737 and actual Workroom historical proof; not a green rebased PR.",
+    "Exact proposed code-only tree b405c156b9ad528865b827a66af44d522a0aeae8; 8 protected changed paths selected by the unchanged base-owned judge. Frozen judge tree 401a85a21b883eac12c911ba8916614c275b302d. WM01-WM12 remain unchanged; no controls removed or waived.",
+    "Historical G2p old-base controlled regression 13/886 and actual graph/Insights browser proof; not a green rebased PR.",
     "Current rebased aggregate working tree verified: schema manifest 7/210, schema and protocol types, SDK generation exact at intended PR boundaries, focused Board controlled native workflow 1/1095 with 10435 Omni invocations, focused Rivet working-memory and runner 32/511, 78 guards/131 paths, no findings. These are bounded local checks, not official native Linux/Windows, mutation, full epic CI or production sandbox qualification. Required official checks and authenticated owner seal remain pending."
   ]
 }
