@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "base": "cbb62a3745d61dc3e029e82ed74e44b53975f223",
-  "diffSHA256": "87ebc06a296e623b65f7435287df15c52545489c16659a5dc780cc02d3d686f9",
+  "base": "54bec9606932fc18c60befaaef60ca69965672d6",
+  "diffSHA256": "51a113139ae2706eafb4e21c6510fc3ab120d352608bd5da7075e01db247002b",
   "invariants": [
     "WM05",
     "WM11",
     "WM12"
   ],
-  "reason": "Proposal for owner review: add symbol navigation, structural read expansion, symbol editing and LSP support. Core tests and their LSP fixture fall under protected test paths. Preserve the base Rivet evidence for authorized reads, native permission checks and durable ranges. No approval is implied.",
+  "reason": "Proposal for owner review: a path-only read of substantial structured source can return an outline. The regression changes packages/core/test/tool-read-structure.test.ts, a protected Core test path. Preserve authorization, evidence for the selected representation and revision-bound expansion. This proposal applies to the code-symbols base only.",
   "replacementEvidence": [
-    "The added outline renderer, symbol edit, LSP and safety cases supplement the existing Rivet suites. The Omni mutation cases now target the top-level permissions line. The outline test helper accepts ReadSelect.Structural to match the renderer.",
-    "Review the exact Core changes and require the frozen Rivet host checks on Linux and Windows. The scoped tool tests do not replace evidence of native recall, restart or custody."
+    "The structural read tests cover outlines without source bodies, expansion through revision-bound references, explicit literal reads and fallback for small or ambiguous files. They supplement the existing native Rivet suites.",
+    "Typecheck 52165267855 passed for 279242a9cd. Runtime review still requires the native Linux and Windows checks for recall, permissions and custody."
   ]
 }
