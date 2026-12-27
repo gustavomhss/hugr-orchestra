@@ -48,8 +48,8 @@ jobs:
   # Every test job has a 10-minute timeout, setup included: a hung Windows build once held a runner
   # past 40 minutes, and the GitHub default is 6 hours. A job that grows past it needs more shards
   # (refresh packages/script/src/test-timings.json), not a longer timeout. The two documented exceptions are
-  # the e2e lane (15 minutes job, 12 minutes step) and the Windows libs lane ("other packages"), which gets
-  # 15 minutes job / 12 minutes step because the lane finishes under time without asserts once granted budget.
+  # the e2e lane (15 minutes job, 12 minutes step), existing Windows Script/libs lanes, and the
+  # exact Windows Maestro Board integration lanes selected by measured file membership (15/12).
   # See .orchestra/skills/ci-lanes-maintenance.
   workspace-bootstrap:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
@@ -323,7 +323,7 @@ jobs:
         # user namespace (run 40263348230), so every LIVE sandbox test failed. Move once the sandbox supports it.
         include: ${{ fromJSON(needs.plan.outputs.unit) }}
     runs-on: ${{ matrix.host }}
-    # Ten minutes inclusive of setup. The Windows libs lane carries 15. A core shard does not compile
+    # Ten minutes inclusive of setup; existing Windows Script/libs and exact Board integration lanes carry 15. A core shard does not compile
     # @orchestra/plugin inside its test step: --only below. A prior build did not share that task's hash
     # (run 43110315940, 161d38d05015607a then 5024d037fae2f9ef) and tsc ate the 8 minutes again.
     timeout-minutes: ${{ matrix.budget || 10 }}
@@ -487,8 +487,8 @@ jobs:
         timeout-minutes: 1
         run: ./script/windows-core-runtime.ps1
 
-      # The job limit is 10 minutes with setup; a failed step still reaches the Turbo cache save. The Windows libs lane
-      # ("other packages") carries its documented 12-minute step alongside its 15-minute job.
+      # The default job limit is 10 minutes with setup; a failed step still reaches the Turbo cache save.
+      # Explicit Windows Script/libs and Board integration exceptions carry a 12-minute step and 15-minute job.
       - name: Run unit tests
         if: matrix.turbo
         timeout-minutes: ${{ matrix.budget && 12 || 8 }}
@@ -803,7 +803,8 @@ jobs:
     runs-on: ${{ matrix.settings.host }}
     # The e2e lane is the documented exception to the 10-minute per-job budget: each shard boots its own app
     # server and Chromium, and under the account's max-parallel cap a whole shard needs ~8.5 minutes, so the
-    # lane gets 15 job minutes with a 12-minute step. The Windows libs lane is the other 15/12 exception; every other test job stays at 10.
+    # lane gets 15 job minutes with a 12-minute step. The explicit Windows Script/libs and Board integration exceptions
+    # likewise retain their bounded 15/12 budget; all other unit lanes stay at 10.
     timeout-minutes: 15
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers

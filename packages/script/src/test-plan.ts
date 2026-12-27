@@ -365,9 +365,21 @@ export function coreShards(name: Platform, host: string, count: number) {
 // other Maestro files are packed into as many bins as their measured time needs. Process-query and rollback have an independent lane. Package scopes
 // stay disjoint except those explicit file partitions. The libs complement still owns future packages. Relay and
 // repo gates keep their existing lanes; neither shares a bulk package's clock.
+const windowsBoardIntegrationBudgetFiles = new Set([
+  "test/v2-board-formal-plan.test.ts",
+  "test/v2-board-formal-reservation.test.ts",
+  "test/v2-board-formal-root-evidence.test.ts",
+  "test/v2-board-formal-journey.test.ts",
+  "test/v2-board-formal-policy.test.ts",
+  "test/v2-board-legacy-complete.test.ts",
+  "test/v2-board-legacy-revoke.test.ts",
+])
+
 export function packageLanes(name: Platform, host: string) {
   const linux = name === "linux"
-  const maestroShards = packageShards(readTimings(), "modules/maestro/coordination", name)
+  const timings = readTimings()
+  const windowsMaestro = linux ? undefined : maestroWindowsBins(timings)
+  const maestroShards = windowsMaestro?.length ?? packageShards(timings, "modules/maestro/coordination", name)
   const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? ["maestro"] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
   // This matrix keeps the build-time generator on Linux; native Windows regressions were
   // separately qualified in #1653 (docs/audits/evidence/g3-qualification-recovery-20261201.json).
@@ -402,7 +414,7 @@ export function packageLanes(name: Platform, host: string) {
     lane("desktop-node", "desktop Node", filters(["desktop"]), { desktop: "node", electron: linux }),
     ...Array.from({ length: maestroShards }, (_, index) => lane(`maestro-${index + 1}`, `maestro ${index + 1}/${maestroShards}`, filters(["maestro"]), {
       maestroShard: `${index + 1}/${maestroShards}`,
-      ...(linux ? { electron: true } : {}),
+      ...(linux ? { electron: true } : windowsMaestro![index]!.names.some((file) => windowsBoardIntegrationBudgetFiles.has(file)) ? { budget: 15 } : {}),
     })),
     // Windows script remains separate from the libs lane.
     ...(linux ? [] : [

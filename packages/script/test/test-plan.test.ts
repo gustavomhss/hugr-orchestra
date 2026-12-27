@@ -401,12 +401,57 @@ describe("test shard planner", () => {
     expect(count - 1).toBeLessThan(minimum)
   })
 
-  test("Windows Maestro lanes keep the package command, exact paths and unchanged execution budgets", () => {
+  test("Windows Maestro lanes keep exact paths and only the measured Board integration budget exception", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; maestroShard?: string; shard?: string; turbo?: boolean; budget?: number }[]
     const shards = lanes.filter((lane) => lane.maestroShard)
     const maestroWindows = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "windows")
     expect(shards.map((lane) => [lane.part, lane.maestroShard])).toEqual(Array.from({ length: maestroWindows }, (_, index) => [`windows-maestro-${index + 1}`, `${index + 1}/${maestroWindows}`]))
-    expect(shards.every((lane) => lane.filters === "--filter=@orchestra/maestro" && lane.turbo && lane.budget === undefined && lane.shard === undefined)).toBe(true)
+    expect(shards.every((lane) => lane.filters === "--filter=@orchestra/maestro" && lane.turbo && lane.shard === undefined)).toBe(true)
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const bins = plannedBins(timings, "modules/maestro/coordination", "windows")
+    const exceptions = [
+      "test/v2-board-formal-plan.test.ts",
+      "test/v2-board-formal-reservation.test.ts",
+      "test/v2-board-formal-root-evidence.test.ts",
+      "test/v2-board-formal-journey.test.ts",
+      "test/v2-board-formal-policy.test.ts",
+      "test/v2-board-legacy-complete.test.ts",
+      "test/v2-board-legacy-revoke.test.ts",
+    ]
+    for (const [index, bin] of bins.entries())
+      expect(shards[index]!.budget).toBe(bin.names.some(file => exceptions.includes(file)) ? 15 : undefined)
+    for (const file of exceptions.slice(0,5)) expect(bins.find(bin => bin.names.includes(file))?.names).toEqual([file])
+    const linux = packageLanes("linux", "fixture-host") as { maestroShard?: string; budget?: number }[]
+    expect(linux.filter(lane => lane.maestroShard).every(lane => lane.budget === undefined)).toBe(true)
+    const sourceCases: Record<string, string[]> = {
+      "v2-board-formal-plan.test.ts": [
+        "reserved Board author binds formal plan to exact native Maestro admission",
+        "tasks-v2 exact Task contracts survive actual controlled FIX_FIRST and fresh approval",
+        "tasks-v3 actual owner-pinned plan FIX_FIRST then fresh independent approval preserves exact Task graph and workflow bindings",
+      ],
+      "v2-board-formal-reservation.test.ts": [
+        "tasks-v2 campaign grant and reservation custody, interrupted child binding and pristine arm controls",
+        "tasks-v2 campaign native queued admission, revocation and stale-generation refusal",
+        "tasks-v2 campaign exact queue cap, native admission ACK loss and no-wake custody",
+        "tasks-v2 owner compatibility authorizes exact Task reservation and pristine Relay arm",
+        "tasks-v2 explicit owner proposal and grant reservation custody before pristine arm",
+        "tasks-v3 owner revision fences ",
+      ],
+      "v2-board-legacy-complete.test.ts": ["real Board dispatch and recorded proposal compose with native approval and reservation: complete"],
+      "v2-board-legacy-revoke.test.ts": ["real Board dispatch and recorded proposal compose with native approval and reservation: revoke"],
+    }
+    for (const [file, cases] of Object.entries(sourceCases)) {
+      const source = readFileSync(new URL(`../../../modules/maestro/coordination/test/${file}`, import.meta.url), "utf8")
+      expect(source).toContain("const windowsIntegrationTimeout=process.platform==='win32'?60_000:30_000")
+      const changed = source.split("\n").filter(line => line.includes("windowsIntegrationTimeout)") )
+      expect(changed).toHaveLength(cases.length)
+      for (const title of cases) expect(changed.filter(line => line.includes(title))).toHaveLength(1)
+    }
+    for (const file of ["v2-board-formal-adversarial.test.ts","v2-board-formal-root-evidence.test.ts","v2-board-formal-journey.test.ts","v2-board-formal-policy.test.ts"]) {
+      const source = readFileSync(new URL(`../../../modules/maestro/coordination/test/${file}`, import.meta.url), "utf8")
+      expect(source).toContain("600000")
+      expect(source).not.toContain("windowsIntegrationTimeout")
+    }
     const pkg = JSON.parse(readFileSync(new URL("../../../modules/maestro/coordination/package.json", import.meta.url), "utf8"))
     expect(pkg.scripts.test).toBe("bun test --timeout 30000")
     const config = readFileSync(new URL("../../../modules/maestro/coordination/bunfig.toml", import.meta.url), "utf8")
