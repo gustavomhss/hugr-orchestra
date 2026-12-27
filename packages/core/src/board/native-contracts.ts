@@ -18,7 +18,7 @@ import {BoardTaskPlacement} from "@orchestra/schema/board-task-placement"
 
 import { and, asc, desc, eq, inArray, isNull, isNotNull, lte, sql } from "drizzle-orm"
 
-import { Clock, DateTime, Effect, Option, Schema } from "effect"
+import { Clock, DateTime, Effect, Option, Schema, Stream } from "effect"
 
 import { Board } from "@orchestra/schema/board"
 
@@ -440,6 +440,66 @@ const acceptedRepoPath=Effect.fnUntraced(function*(r:GitCli.Result,expected:stri
  return yield* Effect.tryPromise(()=>realpath(observed)).pipe(Effect.map(x=>x===expected),Effect.orElseSucceed(()=>false))
 })
 
+type TaskGitObjects={tree:string;baseSHA:string;commit?:{sha:string;bytes:Buffer}}
+const taskObjectID=/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
+
+function exactTaskObjectBatch(out:Buffer,x:TaskGitObjects){
+ let offset=0
+ function header(id:string,kind:"tree"|"commit",expectedSize?:number){
+  const end=out.indexOf(10,offset)
+  if(end<offset||end-offset>128)return false
+  const raw=out.subarray(offset,end),text=raw.toString("utf8")
+  if(!Buffer.from(text,"utf8").equals(raw))return false
+  const prefix=id+" "+kind+" "
+  if(!text.startsWith(prefix))return false
+  const decimal=text.slice(prefix.length)
+  if(!/^(?:0|[1-9][0-9]*)$/.test(decimal))return false
+  const size=Number(decimal)
+  if(!Number.isSafeInteger(size)||size<0||(expectedSize!==undefined&&size!==expectedSize))return false
+  offset=end+1
+  return true
+ }
+ if(x.commit){
+  const {sha,bytes}=x.commit
+  if(!header(sha,"commit",bytes.length))return false
+  const end=offset+bytes.length
+  if(end>=out.length||out[end]!==10||!out.subarray(offset,end).equals(bytes))return false
+  offset=end+1
+ }
+ return header(x.tree,"tree")&&header(x.baseSHA,"commit")&&offset===out.length
+}
+
+/** Exact immutable Task Git object observations. No mutable worktree path or direct-ref proof reused. */
+export const verifyTaskGitObjects=Effect.fnUntraced(function*(git:Pick<GitCli.Interface,"run">,cwd:string,x:TaskGitObjects){
+ if(!path.isAbsolute(cwd)||!taskObjectID.test(x.tree)||!taskObjectID.test(x.baseSHA)||x.baseSHA.length!==x.tree.length||
+  (x.commit&&(!taskObjectID.test(x.commit.sha)||x.commit.sha.length!==x.tree.length)))return false
+ const commands=(x.commit?"contents "+x.commit.sha+"\n":"")+"info "+x.tree+"\ninfo "+x.baseSHA+"\n"
+ const env={...ToolSafetySandbox.environment(),...ReviewGit.environment,GIT_OPTIONAL_LOCKS:"0",GIT_CONFIG_GLOBAL:"/dev/null",GIT_CONFIG_NOSYSTEM:"1"}
+ const run=(args:string[],opts:Partial<GitCli.Options>={})=>git.run(["--no-replace-objects",...args],{...opts,cwd,extendEnv:false,env})
+ const limit=(x.commit?.bytes.length??0)+1024
+ if(!Number.isSafeInteger(limit))return false
+ const result=yield* run(["cat-file","--batch-command"],{stdin:Stream.make(Buffer.from(commands,"ascii")),maxOutputBytes:limit})
+ if(result.exitCode===0&&!result.truncated)return exactTaskObjectBatch(result.stdout,x)
+ // Preserve pre-2.36 Git compatibility ONLY for explicit unsupported command, not malformed/corrupt/missing proof.
+ // 129 is Git usage error; require empty stdout and exact English unknown-option report.
+ // If repository has explicit Git >=2.36 minimum, this fallback can be omitted.
+ if(result.exitCode!==129||result.truncated||result.stdout.length!==0||!/(?:^|\r?\n)error: unknown option [\x27\x60]batch-command[\x27\x60](?:\r?\n|$)/.test(result.stderr.toString("utf8")))return false
+ if(x.commit){
+  const raw=yield* run(["cat-file","commit",x.commit.sha],{maxOutputBytes:x.commit.bytes.length+1})
+  if(raw.exitCode||raw.truncated||!raw.stdout.equals(x.commit.bytes))return false
+ }
+ const tree=yield* run(["cat-file","-t",x.tree]),base=yield* run(["cat-file","-t",x.baseSHA])
+ return !tree.exitCode&&!tree.truncated&&tree.text().trim()==="tree"&&!base.exitCode&&!base.truncated&&base.text().trim()==="commit"
+})
+
+/** Exact one-row direct Task reference observation, never a symbolic or prefix match. */
+export const verifyTaskDirectObjectRef=Effect.fnUntraced(function*(git:Pick<GitCli.Interface,'run'>,cwd:string,ref:string,sha:string){
+ if(!path.isAbsolute(cwd)||!/^refs\/orchestra\/board\/task-(?:candidate|accepted)\/[a-f0-9]{64}$/.test(ref)||!taskObjectID.test(sha))return false
+ const r=yield* git.run(['--no-replace-objects','for-each-ref','--format=%(refname)%00%(objectname)%00%(symref)','--',ref],{cwd,extendEnv:false,env:{...ToolSafetySandbox.environment(),...ReviewGit.environment,GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'},maxOutputBytes:512})
+ const line=ref+'\0'+sha+'\0'
+ return !r.exitCode&&!r.truncated&&(r.stdout.equals(Buffer.from(line+'\n','utf8'))||r.stdout.equals(Buffer.from(line+'\r\n','utf8')))
+})
+
 /** Host-only physical proof, never parsed from an action, token or claimed Git object name. */
 export const verifyTaskAcceptedArtifact=Effect.fnUntraced(function*(git:Pick<GitCli.Interface,'run'>,scope:AcceptedArtifactScope){
  const p=scope.proof,cwd=scope.worktree,expected=taskAcceptedCommit({tree:p.tree,baseSHA:p.baseSHA,gradeEventID:p.gradeEventID,occurredAt:scope.occurredAt})
@@ -447,12 +507,11 @@ export const verifyTaskAcceptedArtifact=Effect.fnUntraced(function*(git:Pick<Git
  const paths=yield* Effect.tryPromise({try:()=>Promise.all([realpath(cwd),realpath(scope.commonDirectory)]),catch:()=>refused('Accepted Task repository unavailable')})
  if(paths[0]!==cwd||paths[1]!==scope.commonDirectory)return yield* refused('Accepted Task repository differs')
  const run=(args:string[])=>git.run(['--no-replace-objects',...args],{cwd,extendEnv:false,env:{...ToolSafetySandbox.environment(),...ReviewGit.environment,GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'}})
- const root=yield* run(['rev-parse','--show-toplevel']),common=yield* run(['rev-parse','--path-format=absolute','--git-common-dir']),symbolic=yield* run(['symbolic-ref','-q',p.acceptedRef]),ref=yield* run(['rev-parse','--verify',p.acceptedRef]),raw=yield* run(['cat-file','commit',p.commitSHA]),tree=yield* run(['cat-file','-t',p.tree]),base=yield* run(['cat-file','-t',p.baseSHA])
+ const root=yield* run(['rev-parse','--show-toplevel']),common=yield* run(['rev-parse','--path-format=absolute','--git-common-dir'])
  if(!(yield* acceptedRepoPath(root,cwd)))return yield* refused('Exact accepted Git root differs')
  if(!(yield* acceptedRepoPath(common,scope.commonDirectory)))return yield* refused('Exact accepted Git common directory differs')
- if(symbolic.exitCode!==1||symbolic.truncated||ref.exitCode||ref.truncated||ref.text().trim()!==p.commitSHA)return yield* refused('Exact accepted Git direct ref missing')
- if(raw.exitCode||raw.truncated||!raw.stdout.equals(expected.bytes))return yield* refused('Exact accepted Git commit bytes differ')
- if(tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* refused('Exact accepted Git object types differ')
+ if(!(yield* verifyTaskDirectObjectRef(git,cwd,p.acceptedRef,p.commitSHA)))return yield* refused('Exact accepted Git direct ref missing')
+ if(!(yield* verifyTaskGitObjects(git,cwd,{tree:p.tree,baseSHA:p.baseSHA,commit:{sha:p.commitSHA,bytes:expected.bytes}})))return yield* refused('Exact accepted Git object bytes or types differ')
  const witness=Object.freeze({});acceptedArtifactWitnesses.set(witness,JSON.parse(JSON.stringify(scope)));return witness
 },Effect.catchDefect(()=>Effect.fail(refused('Accepted Task artifact acquisition failed'))))
 

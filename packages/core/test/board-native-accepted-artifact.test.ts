@@ -2,7 +2,7 @@ import {expect,test} from "bun:test"
 import {realpath,mkdtemp,mkdir,writeFile,symlink,rm} from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import {Effect} from "effect"
+import {Effect,Stream} from "effect"
 import {Board} from "@orchestra/schema/board"
 import {BoardNative as N} from "../src/board/native"
 import {acceptedRepoSpelling} from "../src/board/native-contracts"
@@ -25,7 +25,7 @@ test("Git repository spelling never broadens retained physical custody",()=>{
  expect(acceptedRepoSpelling("/root/./repo","/root/repo","posix")).toBe(false)
 })
 
-test("actual accepted Git artifact binds both physical worktree and common directory without weakening bytes or direct ref",async()=>{
+for(const format of ["sha1","sha256"] as const)test(`actual ${format} accepted Git artifact binds both physical worktree and common directory without weakening bytes or direct ref`,async()=>{
  const temp=await realpath(await mkdtemp(path.join(os.tmpdir(),"board-accepted-artifact-")))
  try{
   const repo=path.join(temp,"repo"), childPath=path.join(temp,"child"), foreignPath=path.join(temp,"foreign")
@@ -40,7 +40,7 @@ test("actual accepted Git artifact binds both physical worktree and common direc
    const r=spawn(cwd,args,stdin);if(r.exitCode)throw Error("fixture git "+args[0]+" failed: "+r.stderr.toString())
    return r.text().trim()
   }
-  git(repo,["init","-q","-b","main"])
+  git(repo,["init","-q","-b","main","--object-format="+format])
   git(repo,["config","core.autocrlf","false"])
   await writeFile(path.join(repo,"delivery.txt"),"exact literal delivery\n")
   git(repo,["add","--","delivery.txt"])
@@ -58,7 +58,34 @@ test("actual accepted Git artifact binds both physical worktree and common direc
    gradeAnchor:"b".repeat(64),policy:"local-immutable-task-v1" as const} satisfies typeof Board.NativeTaskAcceptanceProof.Type
   const scope={worktree,commonDirectory,proof,occurredAt}
   // Exact actual Git calls for every check; no synthetic object, ref, type or commit output.
-  const actual:Pick<GitCli.Interface,"run">={run:(args,opts)=>Effect.sync(()=>spawn(opts.cwd,args,"ignore",opts.env??safe))}
+  const actual:Pick<GitCli.Interface,"run">={run:(args,opts)=>Effect.gen(function*(){
+   const stdin=Stream.isStream(opts.stdin)?Buffer.concat((yield* Stream.runCollect(opts.stdin).pipe(Effect.orDie)).map(x=>Buffer.from(x))):"ignore" as const
+   const r=spawn(opts.cwd,args,stdin,opts.env??safe),cap=opts.maxOutputBytes
+   const truncated=cap!==undefined&&r.stdout.length>cap,stdout=truncated?r.stdout.subarray(0,cap):r.stdout
+   return {...r,stdout,truncated,text:()=>stdout.toString("utf8")}
+  })}
+  const objects={tree,baseSHA,commit:{sha:exact.commitSHA,bytes:exact.bytes}}
+  expect(await Effect.runPromise(N.verifyTaskGitObjects(actual,worktree,objects))).toBe(true)
+  expect(await Effect.runPromise(N.verifyTaskGitObjects(actual,worktree,{tree,baseSHA}))).toBe(true)
+  for(const altered of [{...objects,tree:baseSHA},{...objects,baseSHA:tree},{...objects,tree:"f".repeat(tree.length)},{...objects,commit:{sha:exact.commitSHA,bytes:Buffer.from("wrong")}}])
+   expect(await Effect.runPromise(N.verifyTaskGitObjects(actual,worktree,altered))).toBe(false)
+  const batchResult=(mutate:(r:GitCli.Result)=>GitCli.Result):Pick<GitCli.Interface,"run">=>({run:(args,opts)=>actual.run(args,opts).pipe(Effect.map(r=>args.includes("--batch-command")?mutate(r):r))})
+  const replace=(r:GitCli.Result,stdout:Buffer)=>({...r,stdout,text:()=>stdout.toString("utf8")})
+  for(const mutate of [
+   (r:GitCli.Result)=>({...r,truncated:true}),
+   (r:GitCli.Result)=>({...r,exitCode:1}),
+   (r:GitCli.Result)=>replace(r,r.stdout.subarray(0,r.stdout.length-1)),
+   (r:GitCli.Result)=>replace(r,Buffer.concat([r.stdout,Buffer.from("extra\n")])),
+   (r:GitCli.Result)=>{const bytes=Buffer.from(r.stdout);bytes[0]=0xff;return replace(r,bytes)},
+   (r:GitCli.Result)=>{const bytes=Buffer.from(r.stdout);bytes[r.stdout.indexOf(10)+1]^=1;return replace(r,bytes)},
+   (r:GitCli.Result)=>{const bytes=Buffer.from(r.stdout);bytes[0]=bytes[0]===97?98:97;return replace(r,bytes)},
+   (r:GitCli.Result)=>replace(r,Buffer.from(r.stdout.toString("utf8").replace(" commit "," blob "))),
+   (r:GitCli.Result)=>replace(r,Buffer.from(r.stdout.toString("utf8").replace(/ commit \d+\n/," commit 0\n"))),
+  ]){
+   const broken=batchResult(mutate)
+   expect(await Effect.runPromise(N.verifyTaskGitObjects(broken,worktree,objects))).toBe(false)
+   expect((await Effect.runPromise(Effect.result(N.verifyTaskAcceptedArtifact(broken,scope))))._tag).toBe("Failure")
+  }
   const result=await Effect.runPromise(N.verifyTaskAcceptedArtifact(actual,scope))
   expect(N.taskAcceptedArtifactMatches(result,scope)).toBe(true)
   expect(N.taskAcceptedArtifactMatches({},scope)).toBe(false)
@@ -88,6 +115,30 @@ test("actual accepted Git artifact binds both physical worktree and common direc
   await symlink(commonDirectory,aliasCommon,process.platform==="win32"?"junction":"dir")
   expect(await realpath(aliasCommon)).toBe(commonDirectory)
   await refuse(reported("common",pathBytes(aliasCommon)))
+  // Existing refs are exact rows: packed or loose direct refs qualify, symbolic or descendant refs never do.
+  const direct=()=>Effect.runPromise(N.verifyTaskDirectObjectRef(actual,worktree,acceptedRef,exact.commitSHA))
+  expect(await direct()).toBe(true)
+  git(worktree,["pack-refs","--all","--prune"])
+  expect(await direct()).toBe(true)
+  const alternate=N.taskAcceptedRef({boardProjectID:"fixture-project",issueID:"fixture-issue",taskID:"alternate-task",mandateID:"fixture-mandate",gradeEventID})
+  git(worktree,["update-ref","--no-deref",alternate,exact.commitSHA,"0".repeat(exact.commitSHA.length)])
+  git(worktree,["symbolic-ref",acceptedRef,alternate]);expect(await direct()).toBe(false)
+  git(worktree,["symbolic-ref","--delete",acceptedRef]);expect(await direct()).toBe(false)
+  git(worktree,["symbolic-ref",acceptedRef,alternate+"/missing"]);expect(await direct()).toBe(false)
+  git(worktree,["symbolic-ref","--delete",acceptedRef])
+  git(worktree,["update-ref","--no-deref",acceptedRef+"/child",exact.commitSHA,"0".repeat(exact.commitSHA.length)])
+  expect(await direct()).toBe(false)
+  git(worktree,["update-ref","--no-deref","-d",acceptedRef+"/child",exact.commitSHA])
+  git(worktree,["update-ref","--no-deref",acceptedRef,exact.commitSHA,"0".repeat(exact.commitSHA.length)])
+  expect(await direct()).toBe(true)
+  const refResult=(mutate:(r:GitCli.Result)=>GitCli.Result):Pick<GitCli.Interface,"run">=>({run:(args,opts)=>actual.run(args,opts).pipe(Effect.map(r=>args.includes("for-each-ref")?mutate(r):r))})
+  expect(await Effect.runPromise(N.verifyTaskDirectObjectRef(refResult(r=>replace(r,Buffer.from(r.stdout.toString("utf8").replace(/\r?\n$/,"\r\n")))),worktree,acceptedRef,exact.commitSHA))).toBe(true)
+  for(const mutate of [(r:GitCli.Result)=>({...r,truncated:true}),(r:GitCli.Result)=>replace(r,Buffer.concat([r.stdout,Buffer.from("extra\n")])),(r:GitCli.Result)=>replace(r,Buffer.alloc(0))])
+   expect(await Effect.runPromise(N.verifyTaskDirectObjectRef(refResult(mutate),worktree,acceptedRef,exact.commitSHA))).toBe(false)
+  const candidateRef=N.taskCandidateRef({boardProjectID:"fixture-project",issueID:"fixture-issue",taskID:"fixture-task",mandateID:"fixture-mandate",turnEventID:"fixture-turn"})
+  git(worktree,["update-ref","--no-deref",candidateRef,tree,"0".repeat(tree.length)])
+  expect(await Effect.runPromise(N.verifyTaskDirectObjectRef(actual,worktree,candidateRef,tree))).toBe(true)
+  expect(await Effect.runPromise(N.verifyTaskGitObjects(actual,worktree,{tree,baseSHA}))).toBe(true)
   // Same real repository/object store, wrong direct ref: actual Git mutation, not forged receipt output.
   git(worktree,["update-ref","--no-deref",acceptedRef,baseSHA,exact.commitSHA])
   await refuse(actual)

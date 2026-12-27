@@ -48,14 +48,12 @@ import { readTaskReviewCheckpoint } from "./board-native-task-mandate-review"
 const acceptedObject=Effect.fnUntraced(function*(s:Pick<CandidateServices,'atlas'>,cwd:string,x:Parameters<typeof BoardNative.taskAcceptedCommit>[0],create:boolean){
  const expected=yield* Effect.try({try:()=>BoardNative.taskAcceptedCommit(x),catch:()=>refuse('Invalid deterministic Task accepted commit identity')}),git=WorkflowReviewV2.literalGit(s.atlas.git)
  if(create){const wrote=yield* git.run(['hash-object','-t','commit','-w','--stdin'],{cwd,stdin:Stream.make(expected.bytes)});if(wrote.exitCode||wrote.truncated||wrote.text().trim()!==expected.commitSHA)return yield* refuse('Deterministic Task commit write differs')}
- const raw=yield* git.run(['cat-file','commit',expected.commitSHA],{cwd}),tree=yield* git.run(['cat-file','-t',x.tree],{cwd}),base=yield* git.run(['cat-file','-t',x.baseSHA],{cwd})
- if(raw.exitCode||raw.truncated||!raw.stdout.equals(expected.bytes)||tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* refuse('Exact accepted Task commit or objects unavailable')
+ if(!(yield* BoardNative.verifyTaskGitObjects(s.atlas.git,cwd,{tree:x.tree,baseSHA:x.baseSHA,commit:{sha:expected.commitSHA,bytes:expected.bytes}})))return yield* refuse('Exact accepted Task commit or objects unavailable')
  return expected.commitSHA
 })
 
 const verifyAcceptedRef=Effect.fnUntraced(function*(s:Pick<CandidateServices,'atlas'>,cwd:string,ref:string,sha:string){
- const git=WorkflowReviewV2.literalGit(s.atlas.git),symbolic=yield* git.run(['symbolic-ref','-q',ref],{cwd}),value=yield* git.run(['rev-parse','--verify',ref],{cwd})
- if(symbolic.exitCode!==1||symbolic.truncated||value.exitCode||value.truncated||value.text().trim()!==sha)return yield* refuse('Exact direct accepted Task ref unavailable')
+ if(!(yield* BoardNative.verifyTaskDirectObjectRef(s.atlas.git,cwd,ref,sha)))return yield* refuse('Exact direct accepted Task ref unavailable')
 })
 
 type AcceptanceInput=ReservationInput&{reviewReceiptID:string;gradeEventID:string}

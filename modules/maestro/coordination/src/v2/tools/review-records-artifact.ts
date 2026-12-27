@@ -10,6 +10,8 @@ import { Effect, Option, Schema } from "effect"
 
 import type { GitCli } from "@orchestra/core/git-cli"
 
+import {BoardNative} from "@orchestra/core/board/native"
+
 import { WorkflowReviewV2 } from "../workflow/review"
 
 import { reviewRejected } from "./review-records-primitives"
@@ -47,9 +49,7 @@ function ancestors(value: string): string[] {
 
 export const requireTaskArtifact=Effect.fn('MaestroReviewRecords.requireTaskArtifact')(function*(git:GitCli.Interface,task:TaskReviewArtifact,cardHash:string){
  const strict=WorkflowReviewV2.literalGit(git),cwd=task.worktree
- const direct=yield* strict.run(['symbolic-ref','-q',task.artifactRef],{cwd})
- const ref=yield* strict.run(['rev-parse','--verify',task.artifactRef],{cwd}),tree=yield* strict.run(['cat-file','-t',task.headSHA],{cwd}),base=yield* strict.run(['cat-file','-t',task.baseSHA],{cwd})
- if(direct.exitCode!==1||direct.truncated||ref.exitCode||ref.truncated||ref.text().trim()!==task.headSHA||tree.exitCode||tree.truncated||tree.text().trim()!=='tree'||base.exitCode||base.truncated||base.text().trim()!=='commit')return yield* reviewRejected('task-review-ref-mismatch')
+ if(!task.artifactRef.startsWith('refs/orchestra/board/task-candidate/')||!(yield* BoardNative.verifyTaskDirectObjectRef(git,cwd,task.artifactRef,task.headSHA))||!(yield* BoardNative.verifyTaskGitObjects(git,cwd,{tree:task.headSHA,baseSHA:task.baseSHA})))return yield* reviewRejected('task-review-ref-mismatch')
  const reviewed=yield* diffArtifact(strict,cwd,task.baseSHA,task.headSHA)
  if(reviewed.names.exitCode||reviewed.names.truncated||!reviewed.names.stdout.length||!Buffer.from(reviewed.names.text(),'utf8').equals(reviewed.names.stdout)||!reviewed.names.text().endsWith('\0')||reviewed.diff.exitCode||reviewed.diff.truncated||!reviewed.diff.stdout.length||reviewed.sha256!==task.sha256||!isDeepStrictEqual(reviewed.changedPaths.slice().sort(),task.changedPaths)||task.changedPaths.some(file=>path.isAbsolute(file)||path.win32.isAbsolute(file)||file.includes('\0')||path.posix.normalize(file)!==file||file.split(/[\\/]/).some(part=>part==='.'||part==='..')||!task.writePaths.some(root=>{const rel=path.relative(path.resolve(cwd,root),path.resolve(cwd,file));return rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel)})))return yield* reviewRejected('task-review-artifact-mismatch')
  return {artifact:{workCardHash:cardHash,baseSHA:task.baseSHA,headSHA:task.headSHA,worktree:task.worktree,changedPaths:task.changedPaths,sha256:task.sha256},diff:reviewed.diff.text()}
