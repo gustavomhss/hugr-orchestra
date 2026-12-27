@@ -57,10 +57,13 @@ it("publishes decision and Memory together without a second raw review append", 
   const reopened = foldReview(readReview(root).records)
   expect(reopened.openMemoryProposals).toHaveLength(0)
   expect(reopened.memoryDecisions).toMatchObject([{ proposalId: proposal.proposalId, verdict: "indexed" }])
-  expect(createDurableMemory(root).read().store).toHaveLength(1)
+  const indexed = createDurableMemory(root).read().store
+  expect(indexed).toHaveLength(1)
+  expect(indexed[0]).toMatchObject({ owner: "backend", kind: "project", entry: RULE })
   const competing = decideProjectRule(configured, { proposalId: proposal.proposalId, verdict: "discarded", by: "owner" }, T2)
   expect(competing).toMatchObject({ ok: false, refusal: "proposal-not-open" })
-  expect(createDurableMemory(root).read().store).toHaveLength(1)
+  expect(createDurableMemory(root).read().store).toEqual(indexed)
+  expect(readFileSync(path, "utf8")).toBe(original)
 })
 
 describe("proposeProjectRule", () => {
