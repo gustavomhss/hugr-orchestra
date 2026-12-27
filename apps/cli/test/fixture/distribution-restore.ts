@@ -6,6 +6,15 @@ import { Database } from "bun:sqlite"
 import { Schema } from "effect"
 
 const holdInterrupted = "20261130000000_hold_interrupted_sessions"
+const custody = "20261225201737_working_memory_custody"
+const fields = ["wm_event_id", "wm_message_id", "wm_cut_seq", "wm_owner_message_id", "wm_owner_seq", "wm_revision"]
+const indexes = ["event_wm_task_progress_idx", "session_wm_invalid_seq_idx"]
+const triggers = [
+  ...["session_message", "event", "session_input", "session_context_epoch", "session_execution_tool", "permission", "project_directory"]
+    .flatMap((table) => ["insert", "update", "delete"].map((action) => `${table}_${action}`)),
+  "session_execution_attempt_delete", "session_execution_attempt_identity", "session_scope", "session_parent_scope",
+  "session_parent_delete", "workspace_placement", "workspace_delete", "project_placement",
+].map((name) => `rivet_wm_${name}`).sort()
 const legacySession = "ses_restore_proof"
 const legacyMessage = "msg_restore_proof"
 const legacyCall = "restore-proof-call"
@@ -38,11 +47,29 @@ export async function restoreIsolatedDatabase(file: string, options: { requirePi
 // A fresh file records every migration inside the creating transaction and writes
 // no backup. Hold back a supported migration so the next open takes a backup and
 // applies the release's actual migration to the isolated database.
-export async function holdBackLastMigration(file: string) {
+type Held = { id: string; table: string; evidence?: ReturnType<typeof custodyLayout> }
+export async function holdBackLastMigration(file: string): Promise<Held> {
   const db = new Database(file)
   try {
     const last = db.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get() as { id: string } | null
     if (!last) throw new Error("ISOLATED_DB_MIGRATION_JOURNAL_EMPTY")
+    if (last.id === custody) {
+      const evidence = db.transaction(() => {
+        const original = custodyLayout(db)
+        if (!isDeepStrictEqual(original.columns.map((row) => row.name), fields) ||
+          !isDeepStrictEqual(original.indexes.map((row) => row.name), indexes) ||
+          !isDeepStrictEqual(original.triggers.map((row) => row.name), triggers)) throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+        if (db.query("SELECT 1 FROM session LIMIT 1").get()) throw new Error("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: session")
+        for (const name of triggers) db.run(`DROP TRIGGER "${name}"`)
+        for (const name of indexes) db.run(`DROP INDEX "${name}"`)
+        for (const name of fields) db.run(`ALTER TABLE session DROP COLUMN "${name}"`)
+        if (db.run("DELETE FROM migration WHERE id = ?", [custody]).changes !== 1 || custodyApplied(db, original))
+          throw new Error("ISOLATED_DB_RESTORE_NOT_HELD")
+        return original
+      })()
+      db.run("PRAGMA wal_checkpoint(TRUNCATE)")
+      return { id: custody, table: "session", evidence }
+    }
     if (last.id === holdInterrupted) {
       // Seed the pre-migration state only in a fresh distribution fixture.
       for (const table of ["session_message", "session_execution_attempt", "session_execution_state", "session_execution_tool"]) {
@@ -78,9 +105,29 @@ export async function holdBackLastMigration(file: string) {
   }
 }
 
-export function isolatedMigrationApplied(file: string, id: string, table: string) {
+function custodyLayout(db: Database) {
+  const columns = db.query<{ name: string }, []>(`SELECT name, type, "notnull", dflt_value, pk, hidden
+    FROM pragma_table_xinfo('session') WHERE name GLOB 'wm_*' ORDER BY cid`).all()
+  const indexes = db.query<{ name: string; sql: string }, []>(`SELECT name, sql FROM sqlite_master
+    WHERE type = 'index' AND name IN ('event_wm_task_progress_idx', 'session_wm_invalid_seq_idx') ORDER BY name`).all()
+  const triggers = db.query<{ name: string; sql: string }, []>(`SELECT name, sql FROM sqlite_master
+    WHERE type = 'trigger' AND name GLOB 'rivet_wm_*' ORDER BY name`).all()
+  return { columns, indexes, triggers }
+}
+
+function custodyApplied(db: Database, evidence: Held["evidence"]) {
+  const rows = db.query("SELECT id FROM migration WHERE id = ?").all(custody)
+  const layout = custodyLayout(db)
+  if (evidence && rows.length === 1 && isDeepStrictEqual(layout, evidence)) return true
+  if (evidence && !rows.length && !layout.columns.length && !layout.indexes.length && !layout.triggers.length &&
+    db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('session','event','session_message')").all().length === 3) return false
+  throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+}
+
+export function isolatedMigrationApplied(file: string, id: string, table: string, evidence?: Held["evidence"]) {
   const db = new Database(file)
   try {
+    if (id === custody) return custodyApplied(db, evidence)
     const migrated = db.query("SELECT id FROM migration WHERE id = ?").get(id) !== null
     const present = db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?").get(table) !== null
     if (id !== holdInterrupted) return migrated && present

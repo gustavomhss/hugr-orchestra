@@ -5,6 +5,47 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { holdBackLastMigration, isolatedMigrationApplied, restoreIsolatedDatabase } from "./fixture/distribution-restore"
 import { Database } from "bun:sqlite"
+import { Effect } from "effect"
+
+async function reopen(file: string) {
+  const core = await import("@orchestra/core/database/database")
+  await Effect.runPromise(core.Database.Service.pipe(Effect.provide(core.Database.layerFromPath(file)), Effect.scoped))
+}
+
+test("custody migrates again after pinned restore and rejects partial evidence", async () => {
+  const file = join(await mkdtemp(join(tmpdir(), "isolated-restore-")), "proof.sqlite")
+  await reopen(file)
+  const held = await holdBackLastMigration(file)
+  expect(held.id).toBe("20261225201737_working_memory_custody")
+  const applied = () => isolatedMigrationApplied(file, held.id, held.table, held.evidence)
+  expect(applied()).toBe(false)
+  await reopen(file)
+  expect(applied()).toBe(true)
+  await restoreIsolatedDatabase(file, { requirePin: true })
+  expect(applied()).toBe(false)
+  await reopen(file)
+  expect(applied()).toBe(true)
+  const db = new Database(file)
+  db.run("DROP TRIGGER rivet_wm_session_scope")
+  db.run("CREATE TRIGGER rivet_wm_session_scope AFTER UPDATE ON session BEGIN SELECT 1; END")
+  db.close()
+  expect(applied).toThrow("ISOLATED_DB_MIGRATION_EVIDENCE")
+})
+
+test("custody holdback rolls back all DDL if the journal refuses deletion", async () => {
+  const file = join(await mkdtemp(join(tmpdir(), "isolated-restore-")), "proof.sqlite")
+  await reopen(file)
+  const db = new Database(file)
+  db.run("CREATE TRIGGER keep_journal BEFORE DELETE ON migration BEGIN SELECT RAISE(IGNORE); END")
+  const schema = "SELECT name, sql FROM sqlite_master ORDER BY name"
+  const original = db.query(schema).all()
+  db.close()
+  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_RESTORE_NOT_HELD")
+  const after = new Database(file)
+  expect(after.query(schema).all()).toEqual(original)
+  expect(after.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get()).toEqual({ id: "20261225201737_working_memory_custody" })
+  after.close()
+})
 
 test("isolated restore keeps the backup bytes and drops wal sidecars", async () => {
   const dir = await mkdtemp(join(tmpdir(), "isolated-restore-"))
