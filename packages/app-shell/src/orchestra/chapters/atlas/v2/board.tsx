@@ -91,6 +91,30 @@ export function AtlasBoard(props: {
     atlas.setQuery({ boardGroup: groupId, boardFile: fileId, boardLink: undefined, boardSide: undefined })
   }
   const count = (n: number) => language.plural("orchestra.atlas.v2.files", n, { n })
+  const relative = (id: string) => {
+    const base = group()?.path
+    return base && id.startsWith(base + "/") ? id.slice(base.length + 1) : id
+  }
+  const files = createMemo(() => {
+    const ids = group()?.files ?? []
+    const selected = file()
+    if (!selected) return ids
+    const folder = selected.slice(0, selected.lastIndexOf("/") + 1)
+    const stem = selected.slice(
+      0,
+      selected.lastIndexOf(".") > folder.length ? selected.lastIndexOf(".") : selected.length,
+    )
+    const related: string[] = []
+    const siblings: string[] = []
+    const rest: string[] = []
+    for (const id of ids) {
+      if (id === selected) continue
+      if (id.startsWith(stem + ".") || id.startsWith(stem + "-")) related.push(id)
+      else if (id.slice(0, id.lastIndexOf("/") + 1) === folder) siblings.push(id)
+      else rest.push(id)
+    }
+    return [selected, ...related, ...siblings, ...rest]
+  })
   const contents = createMemo(() => {
     const active = group()
     if (!active) return board().ordered.map((item) => item.id)
@@ -98,7 +122,7 @@ export function AtlasBoard(props: {
     return (
       board()
         .parts.get(active.id)
-        ?.map((item) => item.id) ?? active.files.filter((id) => id !== file())
+        ?.map((item) => item.id) ?? files().filter((id) => id !== file())
     )
   })
   const page = createMemo(() => contents().slice(ui.page, ui.page + 8))
@@ -144,11 +168,7 @@ export function AtlasBoard(props: {
                 <small class="ab-footer">
                   {g
                     ? count(g.files.length)
-                    : id
-                        .slice((group()?.path?.length ?? 0) + 1)
-                        .split("/")
-                        .slice(0, -1)
-                        .join("/") || language.t("orchestra.atlas.v2.kind.file")}
+                    : relative(id).split("/").slice(0, -1).join("/") || language.t("orchestra.atlas.v2.kind.file")}
                   <Icon name="chev" />
                 </small>
               </button>
@@ -160,8 +180,8 @@ export function AtlasBoard(props: {
   }
   const matches = createMemo(() => {
     const q = ui.search.trim().toLowerCase()
-    if (!q) return group()?.files ?? []
-    return (group()?.files ?? []).filter(
+    if (!q) return files()
+    return files().filter(
       (id) => id.toLowerCase().includes(q) || props.workspace.nodes.get(id)?.purpose?.text.toLowerCase().includes(q),
     )
   })
@@ -410,7 +430,7 @@ export function AtlasBoard(props: {
                   >
                     {(id) => (
                       <>
-                        <small title={id()}>{name(g().area ?? g().id)}</small>
+                        <small title={id()}>{relative(id()).split("/").slice(0, -1).join("/") || name(g().id)}</small>
                         <span>{props.workspace.nodes.get(id())?.purpose?.text}</span>
                         <button type="button" onClick={() => props.onSelect(id())}>
                           {language.t("orchestra.atlas.v2.inspector")}
@@ -541,7 +561,7 @@ export function AtlasBoard(props: {
                     <input
                       type="search"
                       aria-label={language.t("orchestra.atlas.v2.filter")}
-                      placeholder={language.t("orchestra.atlas.v2.filter")}
+                      placeholder={language.t("orchestra.atlas.v2.board.search")}
                       value={ui.search}
                       onInput={(e) => set({ search: e.currentTarget.value, limit: 12 })}
                     />
@@ -572,10 +592,11 @@ export function AtlasBoard(props: {
                           <button
                             type="button"
                             aria-pressed={file() === id}
+                            title={id}
                             onClick={() => focus(board().detail.get(id), id)}
                           >
                             <Icon name="fact" />
-                            <code>{id}</code>
+                            <code dir="ltr">{relative(id)}</code>
                           </button>
                         )}
                       </For>
