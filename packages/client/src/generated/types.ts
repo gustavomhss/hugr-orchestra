@@ -8137,6 +8137,221 @@ export type ServerTrustRevokeInput = { readonly directory: { readonly directory:
 
 export type ServerTrustRevokeOutput = void
 
+export type ServerBoardNativeCaptureInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["projectID"]
+  readonly commandID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["commandID"]
+  readonly title: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["title"]
+  readonly body: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["body"]
+  readonly epic: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["epic"]
+}
+
+export type ServerBoardNativeCaptureOutput = {
+  readonly activity: string
+  readonly issue?: {
+    readonly id: string
+    readonly number: number
+    readonly ref: string
+    readonly epic: number | null
+    readonly title: string
+    readonly body: string
+    readonly type: "feature" | "bug" | "chore"
+    readonly stage: "intake" | "backlog" | "ready" | "building" | "review" | "queue" | "shipped" | "cut"
+    readonly position: number
+    readonly estimate: ("s" | "m" | "l") | null
+    readonly seat: string | null
+    readonly sessionID: string | null
+    readonly branch: string | null
+    readonly prNumber: number | null
+    readonly holdBeforeMerge: boolean
+    readonly paused: boolean
+    readonly stageEnteredAt: number
+    readonly githubNumber: number | null
+    readonly steps: ReadonlyArray<{
+      readonly title: string
+      readonly status: "pending" | "active" | "done" | "skipped"
+      readonly now: string | null
+    }>
+    readonly dependsOn: ReadonlyArray<string>
+    readonly area?: ReadonlyArray<string> | null
+    readonly order?: number | null
+    readonly queue?: {
+      readonly status: "waiting" | "running" | "green" | "conflict" | "held"
+      readonly bundle: number | null
+      readonly urgent: boolean
+      readonly queuedAt: number
+    } | null
+  }
+}
+
+export type ServerBoardNativePlanInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly through: { readonly through: number }["through"]
+}
+
+export type ServerBoardNativePlanOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string | null
+      readonly issueID: string
+      readonly through: number
+      readonly kind: "unsupported"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly through: number
+      readonly kind: "not-planned"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly through: number
+      readonly kind: "verified"
+      readonly planRef: string
+      readonly planEventID: string
+      readonly revisionHash: string
+      readonly goal: { readonly value: string; readonly source: "stakeholder" | "maestro" | "orientation" | "upstream" }
+      readonly acceptance: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly scope: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly constraints: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly assumptions: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly risks: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly reviewRequirement: {
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }
+      readonly sections: ReadonlyArray<{
+        readonly title:
+          | "Definition of Done"
+          | "Invariants"
+          | "Quality Standards"
+          | "Completeness Criteria"
+          | "Success Criteria"
+        readonly body: string
+      }>
+      readonly readiness: {
+        readonly validationID: string
+        readonly workCardHash: string
+        readonly version: string
+        readonly checks: ReadonlyArray<{
+          readonly id: string
+          readonly status: "PASS" | "FAIL" | "HOLD"
+          readonly detail: string
+        }>
+      }
+      readonly review: {
+        readonly status: "pending" | "blocked" | "changes-requested" | "recorded-approval"
+        readonly eventID: string | null
+        readonly receiptID: string | null
+        readonly blockers: ReadonlyArray<{
+          readonly kind: string
+          readonly reason: string
+          readonly ref: string | null
+        }>
+        readonly findings: ReadonlyArray<{
+          readonly path: string
+          readonly line: number
+          readonly message: string
+          readonly severity: "P0" | "P1" | "P2" | "P3" | null
+        }>
+      }
+    }
+
+export type ServerBoardNativePlanningInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+}
+
+export type ServerBoardNativePlanningOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string | null
+  readonly issueID: string
+  readonly availability: "disabled" | "unavailable" | "available"
+  readonly reason: string | null
+  readonly authorities: ReadonlyArray<{
+    readonly sessionID: string
+    readonly title: string
+    readonly model: { readonly id: string; readonly providerID: string; readonly variant?: string }
+  }>
+  readonly preparation: {
+    readonly planningInputID: string | null
+    readonly planningStatus: "not-prepared" | "queued" | "promoted"
+    readonly authorityInputID: string | null
+    readonly authorityStatus: "not-prepared" | "request-recorded" | "queued" | "promoted"
+    readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
+  } | null
+}
+
+export type ServerBoardNativeStageInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: { readonly projectID: string; readonly authoritySessionID: string }["projectID"]
+  readonly authoritySessionID: { readonly projectID: string; readonly authoritySessionID: string }["authoritySessionID"]
+}
+
+export type ServerBoardNativeStageOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly authoritySessionID: string
+  readonly sessionID: string
+  readonly dispatchEventID: string
+  readonly inputID: string
+  readonly status: "queued" | "promoted"
+  readonly authorityInputID: string
+  readonly authorityStatus: "queued" | "promoted"
+  readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
+}
+
 export type ServerBoardNativeProjectInput = {
   readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
 }
@@ -8271,6 +8486,7 @@ export type ServerBoardNativeJournalOutput = {
     readonly kind:
       | "adopt"
       | "bind"
+      | "reserve-seat"
       | "mandate"
       | "mandate-authorize"
       | "mandate-revoke"

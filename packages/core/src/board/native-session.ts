@@ -60,6 +60,7 @@ export const admit = (
   store: SessionStore.Interface,
   intent: Delivery,
   current: Effect.Effect<void>,
+  options?: { readonly resume?: boolean; readonly before?: Effect.Effect<void> },
 ) =>
   Effect.gen(function* () {
     const entry = liveAdmissions.get(intent)
@@ -75,10 +76,11 @@ export const admit = (
       if (!isDeepStrictEqual(intent, snapshot)) return yield* mismatch()
       yield* entry.guard
       yield* check(store, snapshot.binding)
+      if(options?.before)yield* options.before
     })
     yield* guard
     return yield* sessions.prompt(
-      { id: promptID(snapshot), sessionID: snapshot.binding.id, prompt: { text: snapshot.body }, delivery: "queue" },
+      { id: promptID(snapshot), sessionID: snapshot.binding.id, prompt: { text: snapshot.body }, delivery: "queue", resume: options?.resume },
       { beforeCommit: guard, beforeReconcile: guard },
     )
   })

@@ -1,3 +1,4 @@
+import { BoardPlanningSession } from "../../board/planning-session"
 import { BoardWorkflowMandate } from "../../board/workflow-mandate"
 import { RelayWorkflowBinding } from "../../relay-workflow-binding"
 import { LLMClient, LLMError, type Model } from "@orchestra/llm"
@@ -206,10 +207,14 @@ const layer = Layer.effect(
       readonly sessionID: SessionSchema.ID
       readonly force: boolean
     }) {
+      const planningLease=BoardPlanningSession.requiresCheck(db,input.sessionID)?yield* BoardPlanningSession.checkRun(db,input.sessionID).pipe(Effect.orDie):undefined
       if (compaction.joinMaintenance) yield* compaction.joinMaintenance(input.sessionID)
       const continuation = yield* SessionRecovery.continuation(db, input.sessionID)
-      const hasSteer = continuation?.terminal ? false : yield* SessionInput.hasPending(db, input.sessionID, "steer")
-      const hasQueue = hasSteer || continuation?.terminal ? false : yield* SessionInput.hasPending(db, input.sessionID, "queue")
+      const steerID=continuation?.terminal?undefined:yield* SessionInput.firstPendingID(db,input.sessionID,"steer")
+      const queueID=steerID||continuation?.terminal?undefined:yield* SessionInput.firstPendingID(db,input.sessionID,"queue")
+      const hasSteer=steerID!==undefined
+      const hasQueue=queueID!==undefined
+      if(!planningLease&&BoardPlanningSession.isFrameID(steerID??queueID))yield* BoardPlanningSession.checkRun(db,input.sessionID).pipe(Effect.orDie)
       if (!input.force && !continuation && !hasSteer && !hasQueue) return
       // `session-idle` hooks run once the drain ends, settled, failed or interrupted; they only record, so the drain ends
       // as it would have.
@@ -236,12 +241,15 @@ const layer = Layer.effect(
           if (result.type === "workflow-complete" || result.type === "verification-stop") return
           // Reconciliation has not consumed a provider turn or carried out the requested promotion.
           if (result.type !== "provider-turn") continue
+          if(planningLease)return
           needsContinuation = result.needsContinuation
           step = result.step + 1
           promotion = "steer"
           if (!needsContinuation) needsContinuation = yield* SessionInput.hasPending(db, input.sessionID, "steer")
         }
-        shouldRun = yield* SessionInput.hasPending(db, input.sessionID, "queue")
+        const nextQueue=yield* SessionInput.firstPendingID(db,input.sessionID,"queue")
+        if(!planningLease&&BoardPlanningSession.isFrameID(nextQueue))yield* BoardPlanningSession.checkRun(db,input.sessionID).pipe(Effect.orDie)
+        shouldRun=nextQueue!==undefined
         promotion = shouldRun ? "queue" : undefined
       }
     }, Effect.scoped)
@@ -252,6 +260,7 @@ const layer = Layer.effect(
     const recordFailure = Effect.fnUntraced(function* (sessionID: SessionSchema.ID, cause: Cause.Cause<unknown>) {
       if (Cause.hasInterruptsOnly(cause)) return
       const failure = Cause.squash(cause)
+      if(failure instanceof RelayWorkflowBinding.Held&&(failure.reason.startsWith("BOARD_PLANNING_")||failure.reason.startsWith("BOARD_FRAME_")))return
       if(failure instanceof RelayWorkflowBinding.Held&&failure.reason==="WORKFLOW_CODE_REVIEW_REQUIRED"){const bound=yield* BoardWorkflowMandate.boundForSession(db,sessionID).pipe(Effect.option);if(Option.isSome(bound)&&bound.value)return}
       if (failure instanceof LLMError || failure instanceof SessionRecovery.RequiredError) return
       const session = yield* store.get(sessionID)

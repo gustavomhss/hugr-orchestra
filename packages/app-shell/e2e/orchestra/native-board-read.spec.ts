@@ -1,3 +1,233 @@
-import {expect,test} from '@playwright/test'
-import {setupCompactNavigation} from './compact-navigation.fixture'
-test('selected native Board reads actual HTTP and journal',async({page})=>{await setupCompactNavigation(page,{selected:true});const seen:string[]=[];const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/api/board/native/**',async route=>{const u=new URL(route.request().url());if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-methods':'GET, OPTIONS','access-control-allow-headers':'*'}});expect(route.request().method()).toBe('GET');seen.push(u.pathname+u.search);const response=await route.fetch({url:'http://127.0.0.1:'+String(process.env.BOARD_NATIVE_UI_PORT??4398)+u.pathname+u.search,headers:{authorization:'Basic '+Buffer.from('orchestra:secret').toString('base64')}});await route.fulfill({response,headers:{...response.headers(),'access-control-allow-origin':'*'}})});await page.setViewportSize({width:1280,height:800});await page.goto('/');await page.locator('[data-component="orchestra-sidebar"]').getByRole('button',{name:'Project Board',exact:true}).click();const panel=page.locator('[data-component="orchestra-chapter"][data-chapter="board"]');await expect(panel.locator('.native-board-root')).toBeVisible();await expect(panel.getByRole('heading',{name:'Native delivery',exact:true})).toBeVisible();await panel.locator('.native-view-tabs').getByRole('button',{name:'Execution',exact:true}).click();const lanes=panel.locator('[data-native-lane]');await expect(lanes).toHaveCount(8);const widths=await lanes.evaluateAll(elements=>elements.map(e=>e.getBoundingClientRect().width));expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(1);await expect(panel.locator('[data-native-lane="archie-plan"]').getByText('Canonical native WP')).toBeVisible();await expect(panel.locator('[data-native-lane="entry"]').getByText('Waiting intention')).toBeVisible();await expect(panel.locator('[data-native-lane="finished"] [data-native-card-id]')).toHaveCount(0);await expect(panel.getByText('Never shown in NAT')).toHaveCount(0);const card=panel.locator('[data-native-lane="archie-plan"]').getByRole('button').filter({hasText:'Canonical native WP'});await card.click();await expect(panel.locator('[data-native-workroom-title]')).toHaveText('Canonical native WP');await panel.getByRole('tab',{name:'History',exact:true}).click();await expect(panel.locator('[data-native-event-id]')).toHaveCount(64);await expect(panel.getByText('Explicit Board message 0',{exact:true})).toBeVisible();await panel.getByRole('button',{name:'Load more events'}).click();await expect(panel.locator('[data-native-event-id]')).toHaveCount(67);await expect(panel.getByText('Explicit Board message 65',{exact:true})).toBeVisible();await expect(panel.getByText('ses_native_http_authority')).toHaveCount(0);await panel.getByRole('button',{name:'Back to the board'}).click();await expect(card).toBeFocused();expect(seen.some(path=>path==='/api/board/native/project/compact-project')).toBe(true);expect(seen.some(path=>path.includes('/journal?')&&path.includes('after='))).toBe(true);expect(errors).toEqual([])})
+import { expect, test } from "@playwright/test"
+import { setupCompactNavigation } from "./compact-navigation.fixture"
+test("selected native Board reads actual HTTP and journal", async ({ page }) => {
+  await setupCompactNavigation(page, { selected: true })
+  const seen: string[] = []
+  const errors: string[] = []
+  let loseFirstCapture = true
+  const writes: unknown[] = []
+  const receipts: unknown[] = []
+  page.on("pageerror", (e) => errors.push(e.message))
+  await page.route("**/api/board/native/**", async (route) => {
+    const u = new URL(route.request().url())
+    if (route.request().method() === "OPTIONS")
+      return route.fulfill({
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "*",
+        },
+      })
+    expect(
+      route.request().method() === "GET" || (route.request().method() === "POST" && u.pathname.endsWith("/intent")),
+    ).toBe(true)
+    if (route.request().method() === "POST") writes.push(route.request().postDataJSON())
+    seen.push(u.pathname + u.search)
+    const response = await route.fetch({
+      url: "http://127.0.0.1:" + String(process.env.BOARD_NATIVE_UI_PORT ?? 4398) + u.pathname + u.search,
+      headers: {
+        ...route.request().headers(),
+        authorization: "Basic " + Buffer.from("orchestra:secret").toString("base64"),
+      },
+    })
+    if (route.request().method() === "POST") {
+      expect(response.status()).toBe(200)
+      receipts.push(await response.json())
+      if (loseFirstCapture) {
+        loseFirstCapture = false
+        return route.abort("failed")
+      }
+    }
+    await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } })
+  })
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/")
+  await page
+    .locator('[data-component="orchestra-sidebar"]')
+    .getByRole("button", { name: "Project Board", exact: true })
+    .click()
+  const panel = page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
+  await expect(panel.locator(".native-board-root")).toBeVisible()
+  await expect(panel.getByRole("heading", { name: "Native delivery", exact: true })).toBeVisible()
+  await panel.locator(".native-view-tabs").getByRole("button", { name: "Execution", exact: true }).click()
+  const lanes = panel.locator("[data-native-lane]")
+  await expect(lanes).toHaveCount(8)
+  const widths = await lanes.evaluateAll((elements) => elements.map((e) => e.getBoundingClientRect().width))
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+  await expect(panel.locator('[data-native-lane="archie-plan"]').getByText("Canonical native WP")).toBeVisible()
+  await expect(panel.locator('[data-native-lane="entry"]').getByText("Waiting intention")).toBeVisible()
+  await expect(panel.locator('[data-native-lane="finished"] [data-native-card-id]')).toHaveCount(0)
+  await expect(panel.getByText("Never shown in NAT")).toHaveCount(0)
+  const card = panel
+    .locator('[data-native-lane="archie-plan"]')
+    .getByRole("button")
+    .filter({ hasText: "Canonical native WP" })
+  await card.click()
+  await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Canonical native WP")
+  await panel.getByRole("tab", { name: "History", exact: true }).click()
+  await expect(panel.locator("[data-native-event-id]")).toHaveCount(64)
+  await expect(panel.getByText("Explicit Board message 0", { exact: true })).toBeVisible()
+  await panel.getByRole("button", { name: "Load more events" }).click()
+  await expect(panel.locator("[data-native-event-id]")).toHaveCount(67)
+  await expect(panel.getByText("Explicit Board message 65", { exact: true })).toBeVisible()
+  await expect(panel.getByText("ses_native_http_authority")).toHaveCount(0)
+  await panel.getByRole("button", { name: "Back to the board" }).click()
+  await expect(card).toBeFocused()
+  expect(seen.some((path) => path === "/api/board/native/project/compact-project")).toBe(true)
+  expect(seen.some((path) => path.includes("/journal?") && path.includes("after="))).toBe(true)
+  const intention = "Browser captured WP\n" + "Long context for the task ".repeat(12) + "unique suffix"
+  await panel.getByRole("button", { name: "Capture intention", exact: true }).click()
+  await panel.getByLabel("What do you want to build?").fill(intention)
+  await panel.getByRole("button", { name: "Save intention", exact: true }).click()
+  await expect(panel.getByRole("alert")).toContainText("The save has not been confirmed.")
+  await expect(panel.getByLabel("What do you want to build?")).toHaveValue(intention)
+  await expect(panel.getByLabel("What do you want to build?")).not.toBeEditable()
+  await panel.getByRole("button", { name: "Retry the same intention", exact: true }).click()
+  await expect(panel.getByRole("status")).toContainText("Recorded in Entry:")
+  await expect(panel.getByRole("button").filter({ hasText: "Browser captured WP" })).toHaveCount(1)
+  expect(writes).toHaveLength(2)
+  expect(writes[0]).toEqual(writes[1])
+  expect(receipts[0]).toEqual(receipts[1])
+  await panel.getByRole("button").filter({ hasText: "Browser captured WP" }).click()
+  await expect(panel.getByText("unique suffix", { exact: false })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+import { mockOrchestraServer } from "../utils/mock-server"
+test("selected profile rejects late project response", async ({ page }) => {
+  const server = "http://127.0.0.1:4096",
+    a = "/work/compact-navigation",
+    b = "/work/compact-other",
+    c = "/work/compact-unmapped"
+  const projects = [
+    {
+      id: "compact-project",
+      name: "Compact project",
+      worktree: a,
+      vcs: "git",
+      time: { created: 1, updated: 1 },
+      sandboxes: [],
+    },
+    {
+      id: "compact-project-b",
+      name: "Other project",
+      worktree: b,
+      vcs: "git",
+      time: { created: 1, updated: 1 },
+      sandboxes: [],
+    },
+    {
+      id: "compact-project-c",
+      name: "Unmapped project",
+      worktree: c,
+      vcs: "git",
+      time: { created: 1, updated: 1 },
+      sandboxes: [],
+    },
+  ]
+  await mockOrchestraServer(page, {
+    directory: a,
+    project: projects[0],
+    provider: { all: [], connected: [], default: {} },
+    sessions: [],
+    pageMessages: () => ({ items: [] }),
+  })
+  const cors = { "access-control-allow-origin": "*", "content-type": "application/json" }
+  await page.route(
+    (u) => u.pathname === "/api/project" || u.pathname === "/project",
+    (route) => route.fulfill({ status: 200, headers: cors, json: projects }),
+  )
+  await page.route(
+    (u) => u.pathname === "/api/location" || u.pathname === "/project/current",
+    (route) => {
+      const u = new URL(route.request().url()),
+        dir = u.searchParams.get("location[directory]") ?? a,
+        p = projects.find((p) => p.worktree === dir) ?? projects[0]!
+      return route.fulfill({
+        status: 200,
+        headers: cors,
+        json: u.pathname === "/api/location" ? { directory: dir, project: { id: p.id, directory: p.worktree } } : p,
+      })
+    },
+  )
+  await page.addInitScript(
+    ({ server, a, projects }) => {
+      localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
+      localStorage.setItem(
+        "orchestra.global.dat:server",
+        JSON.stringify({
+          list: [server],
+          projects: {
+            local: projects.map((p) => ({ worktree: p.worktree, expanded: true })),
+            [server]: projects.map((p) => ({ worktree: p.worktree, expanded: true })),
+          },
+          lastProject: { local: a, [server]: a },
+        }),
+      )
+      localStorage.setItem(
+        "orchestra.global.dat:layout",
+        JSON.stringify({ home: { selection: { server, directory: a } } }),
+      )
+      localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "en" }))
+    },
+    { server, a, projects },
+  )
+  const seen: string[] = []
+  let holdA = false,
+    releaseA!: () => void,
+    arrivedA!: () => void
+  const gate = new Promise<void>((r) => (releaseA = r)),
+    arrived = new Promise<void>((r) => (arrivedA = r))
+  await page.route("**/api/board/native/**", async (route) => {
+    const u = new URL(route.request().url())
+    if (route.request().method() === "OPTIONS")
+      return route.fulfill({
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-headers": "*",
+          "access-control-allow-methods": "GET, OPTIONS",
+        },
+      })
+    expect(route.request().method()).toBe("GET")
+    seen.push(u.pathname)
+    const response = await route.fetch({
+      url: "http://127.0.0.1:" + String(process.env.BOARD_NATIVE_UI_PORT ?? 4398) + u.pathname + u.search,
+      headers: { authorization: "Basic " + Buffer.from("orchestra:secret").toString("base64") },
+    })
+    if (holdA && u.pathname === "/api/board/native/project/compact-project") {
+      holdA = false
+      arrivedA()
+      await gate
+      try {
+        await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } })
+      } catch {
+        /* obsolete request was aborted by project remount */
+      }
+      return
+    }
+    await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } })
+  })
+  await page.goto("/")
+  const sidebar = page.locator('[data-component="orchestra-sidebar"]')
+  await sidebar.getByRole("button", { name: "Project Board", exact: true }).click()
+  const panel = page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
+  await expect(panel.getByRole("heading", { name: "Native delivery", exact: true })).toBeVisible()
+  holdA = true
+  await panel.getByRole("button", { name: "Refresh", exact: true }).click()
+  await arrived
+  await sidebar.getByRole("button", { name: "Choose project" }).click()
+  await page.getByRole("menuitemradio", { name: "Other project", exact: true }).click()
+  await expect(panel.getByRole("heading", { name: "Other delivery", exact: true })).toBeVisible()
+  releaseA()
+  await panel.locator(".native-view-tabs").getByRole("button", { name: "Execution", exact: true }).click()
+  await expect(panel.getByText("Never shown in NAT", { exact: true })).toBeVisible()
+  await expect(panel.getByText("Canonical native WP", { exact: true })).toHaveCount(0)
+  await sidebar.getByRole("button", { name: "Choose project" }).click()
+  await page.getByRole("menuitemradio", { name: "Unmapped project", exact: true }).click()
+  await expect(panel.getByText("No Board is associated with the selected project.", { exact: true })).toBeVisible()
+  await expect(panel.getByText("Never shown in NAT", { exact: true })).toHaveCount(0)
+  expect(seen).toContain("/api/board/native/project/compact-project-b")
+  expect(seen).toContain("/api/board/native/project/compact-project-c")
+})

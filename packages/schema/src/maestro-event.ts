@@ -7,6 +7,7 @@ import { MaestroContext } from "./maestro-context"
 import { Review } from "./maestro-review"
 import { RelayArm } from "./relay-arm"
 import { UpstreamAttribution } from "./upstream-attribution"
+import { Model } from "./model"
 
 export { Review }
 
@@ -186,6 +187,12 @@ export namespace Admission {
     },
   })
   export type Decided = typeof Decided.Type
+
+  export const BoardDecided=Event.define({type:'maestro.admission.board_decided',durable:{version:1,aggregate:'sessionID'},schema:{...Decided.data.fields,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,captureActivityID:Schema.NonEmptyString,dispatchEventID:Schema.NonEmptyString,replyID:Schema.NonEmptyString,intentionHash:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))}})
+  export type BoardDecided=typeof BoardDecided.Type
+  export const BoardRequested=Event.define({type:'maestro.admission.board_requested',durable:{version:1,aggregate:'sessionID'},schema:{sessionID:Schema.NonEmptyString,messageID:Schema.NonEmptyString,dispatchEventID:Schema.NonEmptyString,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,captureActivityID:Schema.NonEmptyString,intentionHash:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),model:Model.Ref,prompt:Schema.NonEmptyString}})
+  export type BoardRequested=typeof BoardRequested.Type
+
 }
 
 export namespace PlanRevision {
@@ -280,6 +287,7 @@ export namespace PlanRevision {
     ) satisfies Event.Definition<typeof Recorded.type, typeof RecordedV3Data>
   export type RecordedV3 = typeof RecordedV3.Type
 
+  // Reserved Board-native planning authors use the opaque admissionMessageID field for the exact private BoardDecided event receipt; historical unreserved authors retain direct admission message IDs.
   export const RecordedV4 = Event.define({
     type: Recorded.type,
     durable: { version: 4, aggregate: "sessionID" },
@@ -810,6 +818,8 @@ export namespace Integration {
 
 /** Maestro events stored and replayed by the host but never part of the public event surface. */
 export const DurableOnlyDefinitions = Event.inventory(
+  Admission.BoardRequested,
+  Admission.BoardDecided,
   Integration.Recorded,
   PlanRevision.RecordedV4,
   Dispatch.ReservedV3,

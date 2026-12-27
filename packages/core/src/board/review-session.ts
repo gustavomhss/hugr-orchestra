@@ -22,7 +22,7 @@ const hash = (v: unknown) => createHash("sha256").update(JSON.stringify(v)).dige
 const reservationID = (sessionID: string) => EventV2.ID.make("evt_board_review_session_" + hash(sessionID))
 const turnID = (sessionID: string, promptID: string) =>
   EventV2.ID.make("evt_board_review_turn_" + hash([sessionID, promptID]))
-const promptID = (sessionID: string, key: string) =>
+export const promptID = (sessionID: string, key: string) =>
   SessionMessage.ID.make("msg_lucy_review_" + createHash("sha256").update(`${sessionID}\0${key}`).digest("hex"))
 const equal = (a: unknown, b: unknown) =>
   isDeepStrictEqual(JSON.parse(JSON.stringify(a ?? null)), JSON.parse(JSON.stringify(b ?? null)))

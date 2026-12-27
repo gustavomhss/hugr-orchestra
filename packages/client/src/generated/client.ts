@@ -296,6 +296,14 @@ import type {
   ServerTrustApproveOutput,
   ServerTrustRevokeInput,
   ServerTrustRevokeOutput,
+  ServerBoardNativeCaptureInput,
+  ServerBoardNativeCaptureOutput,
+  ServerBoardNativePlanInput,
+  ServerBoardNativePlanOutput,
+  ServerBoardNativePlanningInput,
+  ServerBoardNativePlanningOutput,
+  ServerBoardNativeStageInput,
+  ServerBoardNativeStageOutput,
   ServerBoardNativeProjectInput,
   ServerBoardNativeProjectOutput,
   ServerBoardNativeJournalInput,
@@ -2646,6 +2654,59 @@ export function make(options: ClientOptions) {
         ),
     },
     "server.board": {
+      nativeCapture: (input: ServerBoardNativeCaptureInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeCaptureOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/intent`,
+            body: {
+              projectID: input["projectID"],
+              commandID: input["commandID"],
+              title: input["title"],
+              body: input["body"],
+              epic: input["epic"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativePlan: (input: ServerBoardNativePlanInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanOutput>(
+          {
+            method: "GET",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/plan`,
+            query: { through: input["through"] },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativePlanning: (input: ServerBoardNativePlanningInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanningOutput>(
+          {
+            method: "GET",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning`,
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeStage: (input: ServerBoardNativeStageInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeStageOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning`,
+            body: { projectID: input["projectID"], authoritySessionID: input["authoritySessionID"] },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
       nativeProject: (input: ServerBoardNativeProjectInput, requestOptions?: RequestOptions) =>
         request<ServerBoardNativeProjectOutput>(
           {

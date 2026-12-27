@@ -158,6 +158,19 @@ describe("board routes", () => {
           const next=yield* request(journal+'?after='+after+'&through='+pinned);expect(next.status).toBe(200);expect(next.body.entries).toHaveLength(3);expect(next.body.entries.at(-1).text).toBe('Explicit Board message 65');expect(next.body.next).toBeNull();expect((yield* request(journal+'?through=999')).status).toBe(409)
           expect((yield* request(routeB+'/issue/'+card.id+'/journal')).status).toBe(404);expect((yield* request(routeA+'/issue/'+foreign.id+'/journal')).status).toBe(404)
           expect((yield* request(routeB)).body.cards).toHaveLength(1);expect((yield* request('/api/board/native/project/global')).body.kind).toBe('missing');expect((yield* request('/api/board/native/project/unknown')).body.kind).toBe('missing')
+          const intent={projectID:selected.body.project.id,commandID:'00000000-0000-4000-8000-000000000001',title:'Captured idea',body:'Full intention\n'+ 'long context '.repeat(30)+'unique suffix',epic:null}; const postIntent=(payload:unknown,route=routeA)=>request(route+'/intent',{method:'POST',body:JSON.stringify(payload)}); const saved=yield* postIntent(intent); expect(saved.status).toBe(200);expect(saved.body.issue).toMatchObject({title:intent.title,body:intent.body,stage:'backlog',sessionID:null});const retry=yield* postIntent({...intent,writer:{kind:'seat',seat:'backend'}});expect(retry.status).toBe(200);expect(retry.body.activity).toBe(saved.body.activity);expect(retry.body.issue.id).toBe(saved.body.issue.id);expect((yield* postIntent({...intent,body:'different'})).status).toBe(409);expect((yield* postIntent({...intent,commandID:'00000000-0000-4000-8000-000000000002'},routeB)).status).toBe(409);const current=yield* request(routeA);expect(current.body.cards).toHaveLength(5);expect(current.body.cards.find((x:import('@orchestra/schema/board').NativeCardRead)=>x.issue.id===saved.body.issue.id)).toMatchObject({kind:'entry',native:null});expect(current.body.through).toBe(pinned+1);const recorded=(yield* request('/api/board/NAT/activity')).body.find((row:{id:string})=>row.id===saved.body.activity);expect(recorded).toMatchObject({actor:'owner',action:'issue.create',after:{nativeIntent:{commandID:intent.commandID,epic:null}}})
+          const second={...intent,commandID:'00000000-0000-4000-8000-000000000003',title:'Concurrent intent'}
+          const concurrent=yield* Effect.all([postIntent(second),postIntent(second)],{concurrency:2})
+          expect(concurrent.map(result=>result.status)).toEqual([200,200]);expect(concurrent[0].body.issue.id).toBe(concurrent[1].body.issue.id);expect(concurrent[0].body.activity).toBe(concurrent[1].body.activity)
+          expect((yield* request(routeA)).body.cards).toHaveLength(6)
+          expect((yield* request(routeA+'/issue/'+saved.body.issue.id+'/journal')).body.entries).toEqual([])
+          expect(yield* request(routeA+'/issue/'+saved.body.issue.id+'/plan?through='+String(pinned))).toMatchObject({status:200,body:{kind:"unsupported",coreProjectID:projA,issueID:saved.body.issue.id,projectID:null,through:pinned}})
+          const stageURL=routeA+'/issue/'+saved.body.issue.id+'/planning'
+          expect(yield* request(stageURL)).toMatchObject({status:200,body:{availability:'disabled',coreProjectID:projA,issueID:saved.body.issue.id,authorities:[]}})
+          expect((yield* request(stageURL,{method:'POST',body:JSON.stringify({projectID:selected.body.project.id,authoritySessionID:authority})})).status).toBe(409)
+          expect((yield* request(routeA+'/issue/'+saved.body.issue.id+'/journal')).body.entries).toEqual([])
+
+          expect((yield* postIntent({...intent,commandID:'bad'})).status).toBe(400)
           yield* board.project({key:'DUP',name:'Ambiguous',repo:projA,reason:'Fixture'})
           expect((yield* request(routeA)).body.kind).toBe('conflict');expect((yield* request(journal)).status).toBe(409)
 

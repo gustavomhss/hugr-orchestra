@@ -1,3 +1,4 @@
+import { BoardPlanningSession } from "../../board/planning-session"
 import { BoardReviewSession } from "../../board/review-session"
 import { BoardWorkflowMandate } from "../../board/workflow-mandate"
 import { RelayWorkflowBinding } from "../../relay-workflow-binding"
@@ -14,7 +15,7 @@ import {
   type ToolCall,
 } from "@orchestra/llm"
 import { RequestAdmission } from "@orchestra/llm/route"
-import { Cause, DateTime, Effect, Fiber, FiberSet, Option, Queue, Scope, Stream, type Context } from "effect"
+import { Cause, DateTime, Effect, Fiber, FiberSet, Option, Queue, Schema, Scope, Stream, type Context } from "effect"
 import { isDeepStrictEqual } from "node:util"
 import type { AgentV2 } from "../../agent"
 import { CapabilityInvocation } from "../../capability/invocation"
@@ -127,6 +128,8 @@ export function createTurnBody(dependencies: Dependencies) {
     maintain = true,
   ) {
     const session = yield* getSession(sessionID)
+    const boardPlanning=BoardPlanningSession.requiresCheck(db,session.id,session.parentID)?yield* BoardPlanningSession.checkRun(db,session.id).pipe(Effect.orDie):undefined
+    if(boardPlanning&&attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_RECOVERY_HOLD"}))
     if (session.location.directory !== location.directory || session.location.workspaceID !== location.workspaceID)
       return yield* Effect.interrupt
     yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
@@ -163,6 +166,7 @@ export function createTurnBody(dependencies: Dependencies) {
       ...(yield* store.permissions(session.id)),
     ]
     const engine = yield* engineOf(session)
+    if(boardPlanning&&engine)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_NATIVE_ONLY"}))
     // A hosted input stays in the inbox until this turn can run, so restoring access can wake the same input.
     const hosted = engine ? yield* modelExecution.assertHost({ session, agent, engine }) : undefined
     const host = hosted?.host
@@ -182,22 +186,24 @@ export function createTurnBody(dependencies: Dependencies) {
           // A steer that landed while this turn was prepared stays ahead of the queue.
           const steered = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
           promoted += steered
-          if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db, events, session.id))
+          if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db,events,session.id,id=>{if(BoardPlanningSession.isFrameID(id)&&boardPlanning?.promptID!==id)throw new RelayWorkflowBinding.Held({reason:"BOARD_FRAME_HOST_REQUIRED"})}))
         }
         if (promoted > 0) yield* SessionRecovery.step(db, attempt, 1)
       })))) return { type: "verification-stop" as const }
       if (promoted > 0) {
         currentStep = 1
         // Attachments are read once, as they are promoted; the admitted prompt keeps its URIs.
-        yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, yield* SessionInput.promotedAfter(db, session.id, cutoff))
+        if(!boardPlanning)yield* SessionDirectCommands.readMentions({ events, reader, mcp, fs }, session.id, yield* SessionInput.promotedAfter(db, session.id, cutoff))
       }
     }
+    if(boardPlanning)yield* BoardPlanningSession.checkPromoted(db,session.id).pipe(Effect.orDie)
     if(reviewTurn)yield* BoardReviewSession.checkPromoted(db,session.id).pipe(Effect.orDie)
     if(boardBound)yield* BoardWorkflowMandate.checkPromoted(db,boardBound).pipe(Effect.orDie)
     const system =
       initialized ?? (yield* SessionContextEpoch.prepare(db, events, systemContextForTurn, session.id))
     const model = host ? undefined : yield* models.resolve(session)
     const modelRef = model ? SessionRunnerModel.reference(model) : hosted?.ref
+    if(boardPlanning&&(!modelRef||!isDeepStrictEqual(Schema.encodeSync(ModelV2.Ref)(modelRef),Schema.encodeSync(ModelV2.Ref)(boardPlanning.model))))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_MODEL_MISMATCH"}))
     yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
       "orchestra.agent.id": agent.id,
       "gen_ai.provider.name": modelRef?.providerID, "gen_ai.request.model": modelRef?.id,
@@ -209,15 +215,15 @@ export function createTurnBody(dependencies: Dependencies) {
     const isLastStep =
       attempt.terminal || currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
     const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
-    if (!isLastStep && orchestraTools) yield* mcp.ready()
+    if (!boardPlanning && !isLastStep && orchestraTools) yield* mcp.ready()
     const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
     // Hosts and fixed/scoped seats retain their existing tool surface.
-    const allowed = (id: string) => stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
+    const allowed = (id: string) => !boardPlanning && stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
     const browse = !host && !workflow && !isLastStep && allowed(ToolDiscovery.name) &&
       (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
       currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
     if (promoted || !browse) cursor.reset()
-    const ordinaryNative = !!model && !host && !workflow && !scoped && !verificationHost.port && !verificationHost.decision
+    const ordinaryNative = !boardPlanning && !!model && !host && !workflow && !scoped && !verificationHost.port && !verificationHost.decision
     const authority = { session, agent, rules: effectiveRules, permissions, registry: tools }
     const recallRegistration = yield* WorkingMemoryTurn.earlyRecall(authority,
       ordinaryNative && !isLastStep && !attempt.terminal && !!compaction.projection && allowed("context_recall")).pipe(
@@ -229,6 +235,7 @@ export function createTurnBody(dependencies: Dependencies) {
     })
     const entries = memoryView.entries
     const context = entries.map((entry) => entry.message)
+    if(!boardPlanning&&BoardPlanningSession.isFrameID(context.findLast(m=>m.type==="user")?.id))return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_FRAME_HOST_REQUIRED"}))
     const retainedOwner = memoryView.exceptional?.projection &&
       memoryView.exceptional.owner.seq <= memoryView.exceptional.projection.cutSeq ? memoryView.exceptional.owner : undefined
     const rawFallback = !!memoryView.exceptional && !memoryView.exceptional.projection
@@ -236,7 +243,8 @@ export function createTurnBody(dependencies: Dependencies) {
       (agent.info?.steps ?? DEFAULT_MAX_STEPS) - currentStep, model, retainedOwner)
     const decision = yield* verification.manual({ session, attempt, agent, provider: !!model, hosted: !!host, workflow: !!workflow, scoped: !!scoped, terminal: isLastStep, browse, active: cursor.budgeting(), rules: effectiveRules })
     if (decision === false) return { type: "verification-stop" as const }
-    const materialized = decision?.materialization ?? (isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
+    if(boardPlanning&&decision)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_PLANNING_VERIFICATION_RESTRICTED"}))
+    const materialized = boardPlanning?undefined:decision?.materialization ?? (isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
       [...effectiveRules, ...stepTools.hidden],
       browse ? { discovery: { seat: agent.id, cursor, budget: scoped ? undefined : plan, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
     ))
@@ -282,12 +290,12 @@ export function createTurnBody(dependencies: Dependencies) {
         materialized: toolMaterialization, browse, active: cursor.budgeting(), attemptID: attempt.id },
         { ...sourceDependencies, eligible: (fresh) => eligibleMaintenance(fresh, modelRef) })
       : undefined
-    const recallAccess = compaction.nativeMaintenance && model && !restrictedVerification && !memoryView.exceptional
+    const recallAccess = !boardPlanning && compaction.nativeMaintenance && model && !restrictedVerification && !memoryView.exceptional
       ? yield* SummarySource.maskAccess({ session, agent, rules: effectiveRules, materialized: toolMaterialization }, sourceDependencies)
       : undefined
     if (model && !restrictedVerification && !memoryView.exceptional)
       yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
-    const messages = model && !restrictedVerification && !memoryView.exceptional ? yield* compaction.transform({
+    const messages = !boardPlanning && model && !restrictedVerification && !memoryView.exceptional ? yield* compaction.transform({
       sessionID: session.id, messages: original, model, tools: offered, recallAccess,
     }) : original
     // Membership in an old archive mask map is not proof that a result is
@@ -318,7 +326,7 @@ export function createTurnBody(dependencies: Dependencies) {
     const compactionInput = model && request ? {
       sessionID: session.id, entries, model, request, workingMemory: memoryView.marker, native: nativeMaintenance, recallAccess,
     } : undefined
-    if (maintain && !restrictedVerification && (!memoryView.exceptional || projection ||
+    if (!boardPlanning && maintain && !restrictedVerification && (!memoryView.exceptional || projection ||
         memoryView.marker.kind === "inactive" && nativeMaintenance) && compactionInput &&
       (yield* compaction.compactIfNeeded(compactionInput)))
       return yield* Effect.die(continueAfterCompaction(currentStep))
@@ -352,7 +360,7 @@ export function createTurnBody(dependencies: Dependencies) {
     let overflowFailure: ProviderErrorEvent | undefined
     // MCP preparation and snapshot capture may outlive a change to the ancestor's model policy.
     yield* subagentModels.assert(session.id, modelRef)
-    if (!restrictedVerification && !memoryView.exceptional && promoted > 0) {
+    if (!boardPlanning && !restrictedVerification && !memoryView.exceptional && promoted > 0) {
       yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
       yield* nameSession(session.id)
     }
@@ -463,12 +471,12 @@ export function createTurnBody(dependencies: Dependencies) {
       }, undefined, true).pipe(Effect.andThen(execution ? execution.wake(session.id) : Effect.void))
     // A transformed copy may mask the later original that justifies folding a duplicate. Keep the strategy's
     // entire view in that case, even when the copies look alike. Recovery and overflow always use the canonical request.
-    const view = !rawFallback && model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
+    const view = !boardPlanning && !rawFallback && model && !restrictedVerification && !isLastStep && cursor.projecting() && original.length === messages.length &&
       original.every((message, index) => message === messages[index])
       ? cursor.history.project(context, plan, agent.id) : undefined
     const frontier = rawFallback ? { wire: request, capture: undefined } : yield* Frontier.apply({
       wire: request && model && view?.folded ? LLM.updateRequest(request, { messages: toLLMMessages(view.history, model) }) : request,
-      eligible: (!memoryView.exceptional || !!projection) && browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
+      eligible: !boardPlanning && (!memoryView.exceptional || !!projection) && browse && cursor.budgeting() && !host && !workflow && !scoped && !isLastStep && !attempt.terminal && !restrictedVerification && !verificationHost.port && !verificationHost.decision,
       session, agent, location, plan, epochSeq: system.baselineSeq, attemptID: attempt.id, db, agents, store, permissions, rules: effectiveRules,
       registry: tools, materialization: toolMaterialization, provider: governance.frontier, maskedResult: compaction.maskedResult &&
         ((callID) => !memoryView.exceptional && maskedIDs.has(callID) ? compaction.maskedResult!(session.id, callID) : undefined), nativeCurrent: (fresh) => Effect.gen(function* () {
@@ -501,6 +509,7 @@ export function createTurnBody(dependencies: Dependencies) {
         return yield* WorkingMemoryTurn.refusal("archive recall changed before provider")
       yield* WorkingMemoryTurn.assertOrdinary(db, session.id, memoryView.marker)
     }
+    if(boardPlanning){yield* BoardPlanningSession.checkRun(db,session.id).pipe(Effect.orDie);yield* BoardPlanningSession.checkPromoted(db,session.id).pipe(Effect.orDie)}
     const source = wire
       ? llm.stream(wire)
       : host && agent.info
@@ -580,7 +589,7 @@ export function createTurnBody(dependencies: Dependencies) {
         const failure =
           stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
         if (
-          recoverOverflow && maintain && !restrictedVerification &&
+          !boardPlanning && recoverOverflow && maintain && !restrictedVerification &&
           (!memoryView.exceptional || !!nativeMaintenance && (projection || memoryView.marker.kind === "inactive")) &&
           compactionInput &&
           !publisher.hasAssistantStarted() &&
@@ -658,7 +667,7 @@ export function createTurnBody(dependencies: Dependencies) {
               files,
             }),
           )
-          if (!restrictedVerification && !rawFallback) {
+          if (!boardPlanning && !restrictedVerification && !rawFallback) {
             const settledSource = SummarySource.settled(session, agent, modelRef, stepSettlement,
               !interrupted && stream._tag === "Success" && settled._tag === "Success" ? (memoryView.exceptional ? wire : request) : undefined,
               { store, agents, models, engineOf, scope: scoped?.scope }, nativeMaintenance)

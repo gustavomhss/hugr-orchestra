@@ -1,3 +1,4 @@
+import {BoardNativePlanRead} from "../src/v2/board-native-plan-read"
 import { MaestroWorkflowHostV2 } from "../src/v2/workflow/host"
 import { WorkflowSettlementV2 } from "../src/v2/workflow/settlement"
 import { RelayWorkflowTransition } from "@orchestra/core/relay-workflow-transition"
@@ -7,6 +8,9 @@ import { SessionExecution } from "@orchestra/core/session/execution"
 import { MaestroReviewTools } from "../src/v2/tools/review"
 import { BoardReviewReceipts } from "@orchestra/core/board/review-receipts"
 import { BoardNativeIntegration } from "../src/v2/board-native-integration"
+import { BoardNativePlanning } from "../src/v2/board-native-planning"
+import { BoardNativeAdmission } from "../src/v2/board-native-admission"
+import { ProjectTable } from "@orchestra/core/project/sql"
 import { ToolFailure } from "@orchestra/llm"
 import { BoardNativeEvidence } from "../src/v2/board-native-evidence"
 import { BoardNativeReview } from "../src/v2/board-native-review"
@@ -39,8 +43,7 @@ import { AgentV2 } from "@orchestra/core/agent"
 import { Tool } from "@orchestra/core/tool/tool"
 import { Project } from "@orchestra/core/project"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
-import { publishTerritoryCatalog } from "@orchestra/atlas-boundary"
-import { materializeStaticOwnSnapshot, parseOwnSnapshot } from "@orchestra/atlas-boundary/materialize"
+import { atlas,units } from "./fixture/native-board-atlas"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
 import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
 import { MaestroAdmissionTools } from "../src/v2/tools/admission"
@@ -267,79 +270,6 @@ function fixtureGit(directory: string): Pick<GitCli.Interface, "run"> {
   }
 }
 const projectID = Project.ID.global
-const units = ["packages/alpha/shared", "packages/beta/shared"]
-const sources = ["src/alpha.ts", "src/beta.ts"]
-
-const atlas = (directory: string) =>
-  Effect.gen(function* () {
-    const cli = yield* GitCli.Service
-    const git = (args: string[]) =>
-      cli
-        .run(["-c", "user.email=atlas@example.com", "-c", "user.name=Atlas", "-c", "commit.gpgsign=false", ...args], {
-          cwd: directory,
-        })
-        .pipe(Effect.map((result) => result.text().trim()))
-    yield* Effect.promise(async () => {
-      await fs.mkdir(path.join(directory, "src"), { recursive: true })
-      await fs.writeFile(path.join(directory, "src/alpha.ts"), "export const alpha = 1\n")
-      await fs.writeFile(path.join(directory, "src/beta.ts"), "export const beta = 2\n")
-    })
-    yield* git(["init", "-q"])
-    yield* git(["add", "src"])
-    yield* git(["commit", "-q", "-m", "source fixture"])
-    const revision = yield* git(["rev-parse", "HEAD"])
-    const blobs = (yield* git(["hash-object", "--no-filters", "--", ...sources])).split(/\r?\n/)
-    const snapshot = parseOwnSnapshot(
-      JSON.stringify({
-        schemaVersion: 1,
-        snapshot: "genesis-fixture",
-        sourceRevision: revision,
-        units: units.map((unit, index) => ({
-          unit: { level: "module", id: unit, grounding: null },
-          sourceBlobs: { [sources[index]]: blobs[index] },
-          pack: {
-            unit: `${unit} owns bounded behavior.`,
-            invariants: [
-              { nodeId: `${unit}:contract`, tier: "T1", claim: `${unit} stays deterministic.`, freshness: "FRESH" },
-            ],
-            shape: { contents: [sources[index]], owner: "atlas", tier: "T1" },
-            edges: { dependents: [], dependencies: [] },
-            gotchas: [],
-            memory: null,
-            drill: { finer: [], refresh: { pull: `poke:${unit}` }, complement: { pull: `relate:${unit}` } },
-            grounding: { source: "tree" },
-            tokenEstimate: 20,
-            manifest: { pointers: [], truncated: false },
-            pullReachable: [],
-            advisory: [],
-            advisoryDropped: 0,
-          },
-        })),
-      }),
-    )
-    if (!snapshot) return yield* Effect.die("canonical fixture refused")
-    const output = materializeStaticOwnSnapshot(snapshot)
-    yield* Effect.promise(() =>
-      Promise.all(
-        [
-          {
-            path: "TERRITORY-CATALOG.json",
-            content: JSON.stringify(
-              publishTerritoryCatalog(projectID, [
-                { name: "backend", owner: "backend", tier: "T1", globs: ["src/**"] },
-              ]),
-            ),
-          },
-          { path: "OWN-SNAPSHOT.json", content: JSON.stringify(snapshot) },
-          ...output.skills,
-          output.coverage,
-        ].map(async (file) => {
-          await fs.mkdir(path.dirname(path.join(directory, file.path)), { recursive: true })
-          await fs.writeFile(path.join(directory, file.path), file.content)
-        }),
-      ),
-    )
-  })
 
 let mandateWitness:
   | ((
@@ -1969,6 +1899,385 @@ for (const mode of ["revoke", "complete"] as const) test(
                   [AppProcess.node, processNode],
                   [Board.node, boardNode],
                 ]),
+                gitLayer,
+                configLayer,
+                skillsLayer,
+              ),
+            ),
+          )
+        }),
+      ),
+    ),
+  30000,
+)
+
+test(
+  "reserved Board author binds formal plan to exact native Maestro admission",
+  () =>
+    Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const directory = yield* worktree
+          const coreProjectID = Project.ID.make("board-native-formal-plan")
+          const entries = [
+            new Config.Document({
+              type: "document",
+              info: new Config.Info({ maestro: { atlas: { projectID: coreProjectID, directory: "." } } }),
+            }),
+          ]
+          const transport = fixtureGit(directory)
+          const gitLayer = Layer.mock(GitCli.Service, {
+            ...transport,
+            branch: (cwd) =>
+              transport
+                .run(["rev-parse", "--abbrev-ref", "HEAD"], { cwd })
+                .pipe(Effect.map((r) => (r.exitCode === 0 ? r.text().trim() : undefined))),
+            defaultBranch: (cwd) =>
+              transport
+                .run(["rev-parse", "--verify", "refs/heads/main"], { cwd })
+                .pipe(Effect.map((r) => (r.exitCode === 0 ? { name: "main", ref: "refs/heads/main" } : undefined))),
+            mergeBase: (cwd, ref, tip) =>
+              transport
+                .run(["merge-base", ref, tip ?? "HEAD"], { cwd })
+                .pipe(Effect.map((r) => (r.exitCode === 0 ? r.text().trim() : undefined))),
+            status: (cwd) =>
+              transport.run(["status", "--porcelain=v1", "-z", "--untracked-files=all"], { cwd }).pipe(
+                Effect.map((r) => {
+                  if (r.exitCode !== 0) throw Error("fixture status failed")
+                  return r
+                    .text()
+                    .split("\0")
+                    .filter(Boolean)
+                    .map((line) => ({
+                      file: line.slice(3),
+                      code: line.slice(0, 2),
+                      status:
+                        line.slice(0, 2).includes("?") || line.slice(0, 2).includes("A")
+                          ? ("added" as const)
+                          : line.slice(0, 2).includes("D")
+                            ? ("deleted" as const)
+                            : ("modified" as const),
+                    }))
+                }),
+              ),
+          })
+          const configLayer = Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })
+          const skillsLayer = Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })
+          yield* Effect.gen(function* () {
+            const { db } = yield* Database.Service,
+              board = yield* Board.Service,
+              store = yield* SessionStore.Service,
+              events = yield* EventV2.Service,
+              cli = yield* GitCli.Service,
+              filesystem = yield* FSUtil.Service,
+              config = yield* Config.Service,
+              skills = yield* SkillV2.Service,
+              sessions = yield* SessionV2.Service,
+              models = yield* SessionSubagentModels.Service
+            yield* atlas(directory, coreProjectID)
+            yield* Effect.promise(async () => {
+              await fs.mkdir(path.join(directory, "docs"), { recursive: true })
+              await fs.writeFile(path.join(directory, "docs/plan.md"), "Fixture CSV plan\n")
+            })
+
+            const git = Effect.fnUntraced(function* (...args: string[]) {
+              const r = yield* cli.run(
+                [
+                  "-c",
+                  "user.email=fixture@example.com",
+                  "-c",
+                  "user.name=Fixture",
+                  "-c",
+                  "commit.gpgsign=false",
+                  ...args,
+                ],
+                { cwd: directory },
+              )
+              if (r.exitCode !== 0) return yield* Effect.die(r.stderr.toString())
+              return r.text().trim()
+            })
+            yield* git("branch", "-M", "main")
+            yield* git("checkout", "-b", "repair-fixture")
+            yield* git("add", ".")
+            yield* git("commit", "-m", "Own context fixture")
+            yield* db
+              .insert(ProjectTable)
+              .values({ id: coreProjectID, worktree: AbsolutePath.make(directory), sandboxes: [] })
+              .run()
+              .pipe(Effect.orDie)
+            const authority = yield* session({ directory, agent: "maestro" })
+            yield* db
+              .update(SessionTable)
+              .set({ project_id: coreProjectID, model })
+              .where(eq(SessionTable.id, authority))
+              .run()
+              .pipe(Effect.orDie)
+            yield* board.project({ key: "PLN", name: "Native formal plan", repo: coreProjectID, reason: "Fixture" })
+            const snap = yield* board.snapshot("PLN")
+            const cap = yield* board.nativeCapture(coreProjectID, {
+              projectID: snap.project.id,
+              commandID: crypto.randomUUID(),
+              title: "CSV export",
+              body: "Create a CSV export with observable acceptance.",
+              epic: null,
+            })
+            if (!cap.issue) return yield* Effect.die("Captured card missing")
+            const services = { db, events, store, board, sessions, models }
+            const prepared = yield* BoardNativePlanning.stage(services, {
+              boardProjectID: snap.project.id,
+              issueID: cap.issue.id,
+              captureActivityID: cap.activity,
+              authoritySessionID: authority,
+              model,
+            })
+            const frame = yield* BoardNativeAdmission.stageAuthority(services, prepared.route.intent.eventID)
+            const insertReply = Effect.fnUntraced(function* (
+              id: SessionV2.ID,
+              promptID: SessionMessage.ID,
+              agent: string,
+              text: string,
+            ) {
+              const u = yield* db
+                .select()
+                .from(SessionMessageTable)
+                .where(eq(SessionMessageTable.id, promptID))
+                .get()
+                .pipe(Effect.orDie)
+              if (!u) return yield* Effect.die("Actual promoted input missing")
+              const reply = SessionMessage.Assistant.make({
+                id: SessionMessage.ID.create(),
+                type: "assistant",
+                agent,
+                model,
+                finish: "stop",
+                time,
+                content: [{ type: "text", id: "txt_fixture", text }],
+              })
+              const { type, ...data } = Schema.encodeSync(SessionMessage.Message)(reply)
+              const { id: _, ...body } = data
+              yield* db
+                .insert(SessionMessageTable)
+                .values({
+                  id: reply.id,
+                  session_id: id,
+                  type,
+                  seq: u.seq + 1,
+                  time_created: DateTime.toEpochMillis(time.created),
+                  data: body,
+                })
+                .run()
+                .pipe(Effect.orDie)
+              return reply
+            })
+            expect(yield* SessionInput.promoteNextQueued(db, events, authority)).toBe(true)
+            const assessment = {
+              kind: "work",
+              goal: "CSV export",
+              known: [{ text: "CSV export requested", source: "stakeholder" }],
+              proposals: [],
+              unknowns: [],
+              uncertainty: "Bounded fixture",
+              activeWorkEffect: "none",
+              reason: "Goal clear",
+            }
+            yield* insertReply(
+              authority,
+              frame.messageID,
+              "maestro",
+              ["```board-admission", JSON.stringify(assessment), "```"].join("\n"),
+            )
+            const admission = yield* BoardNativeAdmission.settle(services, prepared.route.intent.eventID)
+            expect(admission.record.outcome).toBe("READY_TO_DRAFT")
+            const authoringDirectory = yield* worktree
+            const authoring = yield* AuthoringStore.open(authoringDirectory, coreProjectID)
+            const draft = yield* AuthoringGraph.project("Native formal plan fixture", {
+              retry_budget: 3,
+              work_packages: [
+                { id: "first", instructions: "Implement CSV", checklist: [{ id: "check", cmd: "true" }] },
+              ],
+            })
+            const saved = yield* authoring.save({ body: draft })
+            yield* authoring.publish(saved.id, saved.versionId)
+            const port: RelayWorkflowBinding.PublicationPort & {
+              readonly knowledge: NonNullable<RelayWorkflowBinding.PublicationPort["knowledge"]>
+              readonly acceptance: typeof WorkflowRelayV2.ACCEPTANCE_CONTROLS
+            } = {
+              projectID: coreProjectID,
+              acceptance: WorkflowRelayV2.ACCEPTANCE_CONTROLS,
+              use: (read) => read(authoring),
+              skills: () => Effect.die("no skill selected"),
+              knowledge: () => Effect.die("no knowledge selected"),
+            }
+            const publication = () => Effect.succeed(port)
+            const field = (value: string) => ({ value, source: "upstream" as const })
+            const proposal = {
+              workCard:"## Completeness Criteria\nCSV export included.\n## Success Criteria\nCSV matches accepted columns.\n## Invariants\nExisting API preserved.\n## Quality Standards\nTyped deterministic output.\n## Definition of Done\nRequired tests and receipts pass.",
+              methodVersion: "plan-v1",
+              goal: field("CSV export"),
+              acceptance: [field("CSV downloads")],
+              scope: [field("backend")],
+              units: [units[0]],
+              constraints: [],
+              reviewRequirement: field("cold review"),
+              assumptions: [],
+              risks: [],
+              workflow: { documentID: saved.id, parameters: {}, writePaths: ["src"] },
+            }
+            const planText = (p: unknown) =>
+              [
+                "Draft only.",
+                "```board-plan",
+                JSON.stringify(p),
+                "```",
+                "```upstream-result",
+                JSON.stringify(upstreamCard),
+                "```",
+              ].join("\n")
+            const child = prepared.child.id
+            expect(yield* SessionInput.promoteNextQueued(db, events, child)).toBe(true)
+            const assistant = yield* insertReply(
+              child,
+              NativeSession.promptID(prepared.route.intent),
+              "archie",
+              planText({ ...proposal, admissionMessageID: "msg_unrelated_legacy" }),
+            )
+            const planServices = { ...services, atlas: { git: cli, fs: filesystem, config, skills } }
+            const record = () =>
+              MaestroPlanningTools.recordBoardPlan(planServices, publication, {
+                eventID: prepared.route.intent.eventID,
+                authorMessageID: assistant.id,
+              })
+            expect(Exit.isFailure(yield* Effect.exit(record()))).toBe(true)
+            for(const workCard of [undefined,proposal.workCard+"\n## Invariants\nDuplicate section."]){
+              const malformed=SessionMessage.Assistant.make({...assistant,content:[{type:"text",id:"txt_fixture",text:planText({...proposal,workCard})}]})
+              const {id:_,type:__,...data}=Schema.encodeSync(SessionMessage.Message)(malformed)
+              yield* db.update(SessionMessageTable).set({data}).where(eq(SessionMessageTable.id,assistant.id)).run().pipe(Effect.orDie)
+              expect(Exit.isFailure(yield* Effect.exit(record()))).toBe(true)
+            }
+            // Controlled fixture correction only: replace untrusted model output with valid proposal, never used as host evidence until validation below.
+            const corrected = SessionMessage.Assistant.make({
+              ...assistant,
+              content: [{ type: "text", id: "txt_fixture", text: planText(proposal) }],
+            })
+            const { id: _, type: __, ...data } = Schema.encodeSync(SessionMessage.Message)(corrected)
+            yield* db
+              .update(SessionMessageTable)
+              .set({ data })
+              .where(eq(SessionMessageTable.id, assistant.id))
+              .run()
+              .pipe(Effect.orDie)
+            const planned = yield* record()
+            expect(yield* record()).toEqual(planned)
+            const revision = yield* GovernanceRecordsV2.readWorkflowRevision(db, planned.record.planRevisionID)
+            expect(revision.revision).toBe("v4")
+            expect(revision.admissionMessageID).toBe(admission.id)
+            expect(revision.sessionID).toBe(authority)
+            expect(revision.upstreamAttribution).toMatchObject({
+              schema: "maestro-upstream-board-v1",
+              authorSessionID: child,
+              dispatch: { eventID: prepared.route.intent.eventID, issueID: cap.issue.id },
+            })
+            yield* WorkflowAdmissionV2.upstream(services, revision)
+            expect(
+              Exit.isFailure(
+                yield* Effect.exit(
+                  WorkflowAdmissionV2.upstream(services, { ...revision, admissionMessageID: "msg_unrelated_legacy" }),
+                ),
+              ),
+            ).toBe(true)
+            expect((yield* board.nativeState("PLN", cap.issue.number))?.column).toBe("archie-plan")
+            expect(Exit.isFailure(yield* Effect.exit(sessions.resume(child)))).toBe(true)
+            const governance=yield* TaskGovernance.Service,processes=yield* AppProcess.Service,noExec=yield* SessionExecution.Service
+            const full={...planServices,governance,workflow:{
+              observeHeld:()=>Effect.fail(new RelayWorkflowBinding.Held({reason:"No backend in repair fixture"})),
+              verifyResolvedHeld:()=>Effect.fail(new RelayWorkflowBinding.Held({reason:"No backend in repair fixture"})),
+              verifyIntegratedCandidate:()=>Effect.fail(new RelayWorkflowBinding.Held({reason:"No backend in repair fixture"})),
+            }}
+            const initial=yield* BoardNativePlanning.settlePlanning(full,publication,prepared.route.intent.eventID)
+            const validationID="evt_maestro_validation_"+MaestroReviewRecords.hash([authority,"board-wp-"+revision.revisionHash])
+            const validation=yield* GovernanceRecordsV2.readValidation(db,validationID)
+            if(!validation)return yield* Effect.die("Actual validation missing")
+            const planReader={db,store,events,board}
+            const pin=Effect.fnUntraced(function*(eventID:string){const j=yield* board.nativeJournal(coreProjectID,cap.issue!.id);return j.entries.find(e=>e.id===eventID)!.seq})
+            const firstSeq=yield* pin(initial.eventID)
+            const firstPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)
+            expect(firstPublic).toMatchObject({kind:"verified",planRef:initial.planRef,review:{status:"pending"}})
+
+            const reviewModel={id:ModelV2.ID.make("repair-review-fixture"),providerID:model.providerID}
+            // Controlled review analyzer and assistant fixture follows. It cannot certify actual sandbox execution.
+const reviewPermission=PermissionV2.Service.of({evaluate:()=>Effect.die('unused'),authorize:()=>Effect.die('unused'),askExplicit:()=>Effect.die('unused'),assert:()=>Effect.void,ask:()=>Effect.die('unused'),reply:()=>Effect.die('unused'),cancelSession:()=>Effect.void,get:()=>Effect.die('unused'),forSession:()=>Effect.die('unused'),list:()=>Effect.die('unused')})
+const appendAssistant=Effect.fnUntraced(function*(sid:SessionV2.ID,msg:SessionMessage.Assistant){const entries=yield* store.entries(sid);const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(msg);yield* db.insert(SessionMessageTable).values({id:msg.id,session_id:sid,type,seq:(entries.at(-1)?.seq??0)+1,time_created:DateTime.toEpochMillis(time.created),data}).run().pipe(Effect.orDie)})
+let reviewRuntime:ReturnType<typeof MaestroReviewTools.runtime>
+let repairDrains=0
+let reviewValidation=validation,reviewWorkCard=proposal.workCard,reviewVerdict:'FIX_FIRST'|'APPROVE'='FIX_FIRST'
+const controlled:SessionExecution.Interface={...noExec,resume:sid=>Effect.gen(function*(){
+ const pending=(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,sid)).all().pipe(Effect.orDie)).filter(x=>x.promoted_seq===null);if(pending.length!==1)return yield* Effect.die('Expected exact controlled Lucy turn');const next=pending[0]!;repairDrains++
+ expect((yield* BoardReviewSession.checkInbox(db,sid))?.turn.promptID).toBe(next.id);expect(yield* SessionInput.promoteNextQueued(db,events,sid)).toBe(true);yield* BoardReviewSession.checkPromoted(db,sid)
+ const brief=next.prompt.text,messageID=SessionMessage.ID.create(),callID='call_repair_fixture_'+messageID
+ if(brief.includes('artifact JSON:')&&!brief.includes('entry stage returned no eligible record')){
+  const reviewInput={validationRecordID:reviewValidation.id,workCard:reviewWorkCard,stage:'plan',verdict:reviewVerdict,findings:reviewVerdict==='APPROVE'?[]:[{id:'Q1',path:'docs/plan.md',line:1,message:'Fixture CSV plan omits explicit column ordering.',severity:'P1',confidence:'high',lens:'correctness-logic',class:'logic.invariant',node:'lucy-review-prove-quote',rule:'logic.invariant',trigger:'Column ordering not specified',rungs:['quote'],evidence:{kind:'quote',path:'docs/plan.md',startLine:1,endLine:1},status:'open'}],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(brief.indexOf(HOST_OUTCOMES)+HOST_OUTCOMES.length).split('\n')[0]),artifact:JSON.parse(line(brief,'artifact JSON: ')!),checks:JSON.parse(line(brief,'checks JSON: ')!)}
+  const running=SessionMessage.Assistant.make({id:messageID,type:'assistant',agent:'lucy',model:reviewModel,time:{created:time.created},content:[{type:'tool',id:callID,name:MaestroReviewTools.names.review,time:{created:time.created},state:{status:'running',input:reviewInput,structured:{},content:[]}}]});yield* appendAssistant(sid,running)
+  const out=yield* Tool.settle(reviewRuntime.toolset[MaestroReviewTools.names.review],{type:'tool-call',id:callID,name:MaestroReviewTools.names.review,input:reviewInput},{sessionID:sid,agent:AgentV2.ID.make('lucy'),assistantMessageID:messageID,toolCallID:callID,model:reviewModel})
+  const done=SessionMessage.Assistant.make({id:messageID,type:'assistant',agent:'lucy',model:reviewModel,time,finish:'tool-calls',content:[{type:'tool',id:callID,name:MaestroReviewTools.names.review,time,state:{status:'completed',input:reviewInput,structured:Schema.decodeUnknownSync(Schema.Record(Schema.String,Schema.Unknown))(out.structured),content:out.content}}]});const {id:_,type,...data}=Schema.encodeSync(SessionMessage.Message)(done);yield* db.update(SessionMessageTable).set({type,data}).where(eq(SessionMessageTable.id,messageID)).run().pipe(Effect.orDie)
+  yield* appendAssistant(sid,SessionMessage.Assistant.make({id:SessionMessage.ID.create(),type:'assistant',agent:'lucy',model:reviewModel,finish:'stop',time,content:[{type:'text',id:'text',text:'recorded'}]}));return
+ }
+ yield* appendAssistant(sid,SessionMessage.Assistant.make({id:messageID,type:'assistant',agent:'lucy',model:reviewModel,finish:'stop',time,content:[{type:'text',id:'text',text:eligibleEntry()}]}))
+}).pipe(Effect.orDie)}
+reviewRuntime=MaestroReviewTools.runtime({services:{...full,atlas:{...full.atlas,skills:{...skills,list:()=>Effect.succeed(reviewSkills())}}},sessions:Option.some(sessions),execution:Option.some(controlled),gate:(ctx,owner,refusal)=>ctx.agent===owner?Effect.void:Effect.fail(new Tool.Failure({message:refusal})),processes,permission:reviewPermission,analyze:step=>Effect.succeed({checks:step.packs.map(p=>({id:p.id,pack:p.id,lane:p.lane,version:'fixture-controlled-repair',status:'pass' as const,workspaceExecuted:false})),items:{},retained:{uri:'fixture:controlled-repair',total:0,unread:{}}})})
+const reviewSvc={...full,sessions,models,review:reviewRuntime}
+const repair=yield* BoardNativeReview.settle(reviewSvc,{eventID:initial.eventID,validationRecordID:validation.id,model:reviewModel,tier:'quick'});if(repair.disposition!=='repair'||!('action' in repair)||!repair.action||!('state' in repair))return yield* Effect.die('Controlled exact FIX_FIRST required')
+expect(repair.state.column).toBe('archie-plan');expect(repair.action.feedback).toContain('Column ordering not specified');expect(repair.actor.sessionID).not.toBe(child)
+const fixSeq=yield* pin(repair.eventID)
+const fixedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)
+expect(fixedPublic).toMatchObject({kind:'verified',planRef:initial.planRef,review:{status:'changes-requested',receiptID:repair.receiptID,findings:[{path:'docs/plan.md',line:1,message:'Fixture CSV plan omits explicit column ordering.',severity:'P1'}]}})
+expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
+
+const beforeReworkDrains=repairDrains
+const againReview=yield* BoardNativeReview.settle(reviewSvc,{eventID:initial.eventID,validationRecordID:validation.id,model:reviewModel,tier:'quick'})
+expect(againReview.eventID).toBe(repair.eventID);expect(repairDrains).toBe(beforeReworkDrains)
+const repairStage=yield* BoardNativePlanning.stageRework(services,repair.eventID)
+expect(repairStage.child.id).toBe(child);expect(repairStage.child.model).toEqual(prepared.child.model);expect(repairStage.logical).toEqual(prepared.logical);expect(repairStage.route.intent.body).toContain(repair.receiptID);expect(repairStage.route.intent.body).toContain('Column ordering not specified')
+const oldPrompt=NativeSession.promptID(prepared.route.intent),newPrompt=NativeSession.promptID(repairStage.route.intent)
+expect(newPrompt).not.toBe(oldPrompt);expect((yield* SessionInput.find(db,oldPrompt))?.promotedSeq).not.toBeUndefined();expect((yield* SessionInput.find(db,newPrompt))?.promotedSeq).toBeUndefined()
+expect((yield* BoardNativePlanning.stageRework(services,repair.eventID)).admitted.id).toBe(newPrompt)
+expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:oldPrompt,prompt:{text:prepared.route.intent.body},delivery:'queue',resume:false})))).toBe(true)
+expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:newPrompt,prompt:{text:'forged feedback'},delivery:'queue',resume:false})))).toBe(true)
+expect(Exit.isFailure(yield* Effect.exit(sessions.resume(child)))).toBe(true)
+expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
+const repairedProposal={...proposal,acceptance:[field('CSV downloads with exact accepted column order')],workCard:proposal.workCard.replace('CSV matches accepted columns.','CSV matches accepted columns in the specified order.')}
+const repaired=yield* insertReply(child,newPrompt,'archie',planText(repairedProposal))
+const nextPlan=yield* BoardNativePlanning.settlePlanning(full,publication,repair.eventID)
+expect(nextPlan.state.column).toBe('lucy-plan');expect(nextPlan.planRef).not.toBe(initial.planRef)
+const nextRevision=yield* GovernanceRecordsV2.readWorkflowRevision(db,nextPlan.planRef)
+expect(nextRevision.admissionMessageID).toBe(admission.id);expect(nextRevision.upstreamAttribution).toMatchObject({authorSessionID:child,authorMessageID:repaired.id,logicalTaskID:prepared.logical.taskId,dispatch:{eventID:repair.eventID,promptID:newPrompt}})
+yield* WorkflowAdmissionV2.upstream(services,nextRevision)
+expect((yield* sessions.list()).filter(x=>x.parentID===authority&&x.agent==='archie')).toHaveLength(1)
+const nextSeq=yield* pin(nextPlan.eventID)
+const newPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,nextSeq)
+expect(newPublic).toMatchObject({kind:'verified',planRef:nextPlan.planRef,review:{status:'pending'}})
+if(newPublic.kind!=='verified')return yield* Effect.die('New exact plan missing')
+expect(newPublic.sections.find(s=>s.title==='Success Criteria')?.body).toContain('specified order')
+expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
+expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
+
+// Controlled second reviewer/analyzer only: actual native APPROVE receipt in fixture, not real sandbox qualification.
+const newValidation=yield* GovernanceRecordsV2.readValidation(db,nextPlan.validationRef!)
+if(!newValidation)return yield* Effect.die("Second exact validation missing")
+reviewValidation=newValidation;reviewWorkCard=repairedProposal.workCard;reviewVerdict="APPROVE"
+const approved=yield* BoardNativeReview.settle(reviewSvc,{eventID:nextPlan.eventID,validationRecordID:newValidation.id,model:reviewModel,tier:"quick"})
+if(approved.disposition!=="pass"||!("state" in approved))return yield* Effect.die("Expected controlled native approval")
+expect(approved.state.column).toBe("backend");expect(approved.actor.sessionID).not.toBe(repair.actor.sessionID)
+const passSeq=yield* pin(approved.eventID)
+const approvedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)
+expect(approvedPublic).toMatchObject({kind:"verified",planRef:nextPlan.planRef,review:{status:"recorded-approval",receiptID:approved.receiptID,findings:[]}})
+expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,firstSeq)).toEqual(firstPublic)
+expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
+expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,nextSeq)).toEqual(newPublic)
+
+          }).pipe(
+            Effect.provide(
+              Layer.mergeAll(
+                boardExecutionLayer(directory, undefined, entries, [[AppProcess.node, processNode]]),
                 gitLayer,
                 configLayer,
                 skillsLayer,

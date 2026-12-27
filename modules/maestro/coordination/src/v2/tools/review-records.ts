@@ -67,6 +67,9 @@ export function hash(value: unknown) {
   return createHash("sha256").update(stable(value)).digest("hex")
 }
 
+export const planFeedback = (review: { readonly findings: ReadonlyArray<unknown> }) =>
+  JSON.stringify({ disposition: "FIX_FIRST", findings: review.findings })
+
 export function workCardHash(workCard: string) {
   return createHash("sha256").update(workCard, "utf8").digest("hex")
 }

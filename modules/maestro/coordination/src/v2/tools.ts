@@ -1,6 +1,6 @@
 export * as MaestroToolsV2 from "./tools"
 
-import { Effect, Layer } from "effect"
+import { Context,Effect, Layer } from "effect"
 import { HttpClient } from "effect/unstable/http"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Config } from "@orchestra/core/config"
@@ -64,7 +64,8 @@ import { WorkflowRelayV2 } from "./workflow/relay"
  * Location registration would shadow them. Without that host binding, governance audit, usage and status read the
  * actual host Session observations here, behind the same Session read permission the earlier runtime asks.
  */
-const layer = Layer.effectDiscard(
+export class ReviewRuntime extends Context.Service<ReviewRuntime,ReturnType<typeof MaestroReviewTools.runtime>>()("@orchestra/maestro/tools/ReviewRuntime"){}
+const layer = Layer.effect(ReviewRuntime,
   Effect.gen(function* () {
     const tools = yield* Tools.Service
     const agents = yield* AgentV2.Service
@@ -97,6 +98,7 @@ const layer = Layer.effectDiscard(
     // The Location's published workflows as a plan revision and the catalog read them.
     const publication = (placement: { readonly projectID: ProjectID }) =>
       WorkflowRelayV2.publication(relay, placement, { store, seats, atlas: services.atlas })
+    const review=MaestroReviewTools.runtime({services,database,global,gate,permission,sessions:yield* GovernanceBackgroundV2.Sessions,execution:yield* MaestroReviewTools.Execution,processes:yield* AppProcess.Service})
     yield* tools
       .register({
         ...TaskGovernance.frontierTools(MaestroAdmissionTools.tools({ db: database.db, events, store, gate })),
@@ -118,16 +120,7 @@ const layer = Layer.effectDiscard(
             ),
         }),
         ...TaskGovernance.frontierTools(MaestroPlanningTools.tools({ services, gate, publication })),
-        ...TaskGovernance.frontierTools(MaestroReviewTools.tools({
-          services,
-          database,
-          global,
-          gate,
-          permission,
-          sessions: yield* GovernanceBackgroundV2.Sessions,
-          execution: yield* MaestroReviewTools.Execution,
-          processes: yield* AppProcess.Service,
-        })),
+        ...TaskGovernance.frontierTools(review.toolset),
         ...MaestroReviewCheckTools.tools({ gate, permission, processes: yield* AppProcess.Service }),
         ...MaestroReviewEvidenceTools.tools({ gate, permission, store, database, global, fs: services.atlas.fs }),
         ...MaestroResultTools.tools({ gate }),
@@ -168,7 +161,7 @@ const layer = Layer.effectDiscard(
       seat: seats.has(ResearchSeatTools.SEAT),
       worktree: location.project.directory,
     })
-    if (applications.entries().has(MaestroArsenal.names.catalog)) return
+    if (applications.entries().has(MaestroArsenal.names.catalog)) return review
     yield* MaestroArsenal.registerScoped({
       ...WorkflowArmV2.hooks({
         database,
@@ -199,11 +192,12 @@ const layer = Layer.effectDiscard(
             ),
           ),
     }).pipe(Effect.orDie)
+    return review
   }),
 )
 
 export const node = makeLocationNode({
-  name: "maestro/tools",
+  service: ReviewRuntime,
   layer,
   deps: [
     ToolRegistry.node,

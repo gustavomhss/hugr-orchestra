@@ -9,9 +9,11 @@ export type Error = NotFoundError | RefusedError | BudgetPausedError
 
 export interface Interface {
   /** Internal, opt-in Board-native host interface; never exposed as an agent tool. */
+  readonly nativeCapture:(coreProjectID:string,input:Board.NativeCaptureInput)=>Effect.Effect<Board.WriteResult,Error>
   readonly nativeProject:(coreProjectID:string)=>Effect.Effect<Board.NativeProjectRead,Error>
   readonly nativeJournal:(coreProjectID:string,issueID:string,options?:{readonly after?:number;readonly through?:number})=>Effect.Effect<Board.NativeJournalPage,Error>
   readonly nativeState: (key: string, number: number) => Effect.Effect<BoardNative.NativeState | undefined, NotFoundError>
+  readonly nativeCommandWithHost:(input:BoardNative.NativeInput,writer:Board.Writer,ports:BoardNative.NativeHostPorts)=>Effect.Effect<BoardNative.NativeState,Error>
   readonly nativeCommand: (input: BoardNative.NativeInput, writer: Board.Writer) => Effect.Effect<BoardNative.NativeState, Error>
   /** Archived projects are left out unless `archived` is true. */
   readonly summaries: (options?: { readonly archived?: boolean }) => Effect.Effect<Board.Summary[]>

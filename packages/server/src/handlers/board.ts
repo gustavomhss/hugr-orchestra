@@ -1,14 +1,21 @@
 import { Board } from "@orchestra/core/board/board"
 import { BoardNotFoundError, BoardRefusedError } from "@orchestra/protocol/groups/board"
-import { Effect } from "effect"
+import { Effect, Option } from "effect"
+import { BoardPlanningHost } from "@orchestra/core/board/planning-host"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
 
 export const BoardHandler = HttpApiBuilder.group(Api, "server.board", (handlers) =>
   Effect.gen(function* () {
     const board = yield* Board.Service
+    const planning=yield* Effect.serviceOption(BoardPlanningHost.Service)
 
     return handlers
+      .handle('board.nativeCapture',ctx=>board.nativeCapture(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
+
+      .handle('board.nativePlan',ctx=>Option.isNone(planning)?Effect.succeed({coreProjectID:ctx.params.coreProjectID,issueID:ctx.params.issueID,through:ctx.query.through,projectID:null,kind:'unsupported' as const}):planning.value.readPlan(ctx.params.coreProjectID,ctx.params.issueID,ctx.query.through).pipe(mapErrors))
+      .handle('board.nativePlanning',ctx=>!BoardPlanningHost.enabled()||Option.isNone(planning)?Effect.succeed(BoardPlanningHost.disabled(ctx.params.coreProjectID,ctx.params.issueID)):planning.value.options(ctx.params.coreProjectID,ctx.params.issueID).pipe(mapErrors))
+      .handle('board.nativeStage',ctx=>!BoardPlanningHost.enabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native planning staging is disabled.'})):planning.value.stage(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
       .handle('board.nativeProject',ctx=>board.nativeProject(ctx.params.coreProjectID).pipe(mapErrors))
       .handle('board.nativeJournal',ctx=>board.nativeJournal(ctx.params.coreProjectID,ctx.params.issueID,ctx.query).pipe(mapErrors))
 

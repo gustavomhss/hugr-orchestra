@@ -1,6 +1,10 @@
+import {BoardNativeReviewBlocked} from "./board-native-review-blocked"
+import { BoardNativeEvidence } from "./board-native-evidence"
+import { BoardNativeValidation } from "./board-native-validation"
 export * as BoardNativeReview from "./board-native-review"
 import { isDeepStrictEqual } from "node:util"
 import { and, eq } from "drizzle-orm"
+import { BoardNative } from "@orchestra/core/board/native"
 import { Effect, Schema } from "effect"
 import { ToolFailure } from "@orchestra/llm"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -10,6 +14,7 @@ import { EventV2 } from "@orchestra/core/event"
 import { BoardReviewSession } from "@orchestra/core/board/review-session"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
 import { SessionV2, SessionSubagentModels } from "@orchestra/core/session"
+import { SessionExecution } from "@orchestra/core/session/execution"
 import { Board as BoardSchema } from "@orchestra/schema/board"
 import type { NativeAction, Writer } from "@orchestra/schema/board"
 import type { Model } from "@orchestra/schema/model"
@@ -25,7 +30,8 @@ import { WorkflowReviewV2 } from "./workflow/review"
 import { WorkflowRecordsV2 } from "./workflow/records"
 import type { MaestroWorkflowHostV2 } from "./workflow/host"
 type Services = MaestroChainTools.Services & {
-  board: Pick<Board.Interface, "nativeState" | "nativeCommand">
+  board: Pick<Board.Interface, "nativeState" | "nativeCommandWithHost">
+  host?:{readonly sessions:SessionV2.Interface;readonly execution:SessionExecution.Interface}
   sessions: Pick<SessionV2.Interface, "create">
   models: Pick<SessionSubagentModels.Interface, "assertChild" | "assert">
   review: Pick<ReturnType<typeof MaestroReviewTools.runtime>, "governed">
@@ -145,6 +151,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
     (stage === "code" && state.mandate?.validationRef !== validation.id)
   )
     return yield* deny("Validation is not the current plan/card")
+  if(BoardNative.isPlanningSession(plan.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,plan.id,validation.id,stage==="plan")
   const codeHold =
     stage === "code"
       ? yield* Effect.gen(function* () {
@@ -189,6 +196,11 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
           Effect.mapError((e) => deny(e.reason)),
         )
     })
+  const blockedFromLead = Effect.fnUntraced(function*(lead:SessionV2.ID){
+    const result=yield* BoardNativeReviewBlocked.readRetained(services,{lead,authoritySessionID:parent.id,dispatchEventID:input.eventID,validationRecordID:validation.id,boardProjectID:project.id,issueID:issue.id,candidateRef,stage,model:input.model})
+    if(result)yield* makeGuard(lead)
+    return result
+  })
   const origin: MaestroReviewTools.BoardReviewOrigin = {
     identity: GovernanceRecordsV2.hash([input.eventID, input.model]),
     model: input.model,
@@ -264,7 +276,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
             model: parent.model ?? null,
           }
           yield* services.board
-            .nativeCommand(
+            .nativeCommandWithHost(
               {
                 project: project.key,
                 number: issue.number,
@@ -273,6 +285,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
                 action: { kind: "bind", seat: "lucy", sessionID: lead, model: input.model },
               },
               actor,
+              {verify:()=>Effect.fail(new Board.RefusedError({message:"Review binding cannot settle result evidence"}))}
             )
             .pipe(Effect.mapError((e) => deny(e.message)))
         }
@@ -321,6 +334,10 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
       : yield* WorkflowReviewV2.receipt(services.db, parent.id, validation.id, codeHold!.data.candidate.tree).pipe(
           Effect.map((row) => (row ? { id: row.id, ...row.data } : undefined)),
         )
+  if (!prior && state.bindings.lucy && state.reviewCandidate === candidateRef) {
+    const blocked = yield* blockedFromLead(SessionV2.ID.make(state.bindings.lucy))
+    if (blocked) return blocked
+  }
   const output = yield* Effect.gen(function* () {
     if (prior) {
       const attestation = yield* MaestroReviewRecords.boardOrigin(services.db, prior.id)
@@ -363,6 +380,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
       },
       parent.id,
       origin,
+      services.host,
     )
   })
 
@@ -371,8 +389,13 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
     !finalGuard ||
     output.record.schema !== "maestro-review-result-v1" ||
     output.record.childSessionID !== leadID
-  )
+  ) {
+    if (leadID && finalGuard) {
+      const blocked = yield* blockedFromLead(leadID)
+      if (blocked) return blocked
+    }
     return yield* deny("No native receipt from the bound cold review")
+  }
   yield* finalGuard
   const receipt = yield* WorkflowRecordsV2.review(services.db, output.record.reviewReceiptID)
   if (
@@ -483,6 +506,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
     sessionID: leadID,
     receiptRef,
     candidateRef,
+    ...(stage==="plan"&&!pass&&BoardNative.isPlanningSession(plan.upstreamAttribution.authorSessionID)?{feedback:MaestroReviewRecords.planFeedback(receipt)}:{}),
   } satisfies Extract<NativeAction, { kind: "result" }>
   return {
     disposition: pass ? ("pass" as const) : ("repair" as const),
@@ -494,3 +518,31 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
 
 export const request = (services: Parameters<typeof requestOnce>[0], input: Parameters<typeof requestOnce>[1]) =>
   ReviewPRConcurrencyV2.withCandidate("board-review:" + input.eventID, () => requestOnce(services, input))
+
+type ReviewSettlementServices=Parameters<typeof requestOnce>[0]&BoardNativeEvidence.Services
+export const settle=Effect.fn('BoardNativeReview.settle')(function*(s:ReviewSettlementServices,input:Parameters<typeof requestOnce>[1]){
+ const src=yield* GovernanceRecordsV2.row(s.db,input.eventID)
+ if(!src||src.type!==EventV2.versionedType(BoardSchema.Event.NativeEvent.type,1))return yield* deny('Missing review dispatch')
+ const d=Schema.decodeUnknownSync(BoardSchema.Event.NativeEvent.data)(src.data);const stage=d.to==='lucy-plan'?'plan':d.to==='lucy-code'?'code':undefined
+ if(!stage||d.action.kind!=='result'||!d.action.candidateRef||d.action.outcome!==(stage==='plan'?'plan-ready':'backend-ready')||src.aggregate_id!=='board-native:'+d.projectID)return yield* deny('Invalid review dispatch')
+ const candidateRef=d.action.candidateRef, commandID='board-review-result-'+input.eventID
+ const p=yield* s.db.select().from(BoardProjectTable).where(eq(BoardProjectTable.id,d.projectID)).get().pipe(Effect.orDie),i=yield* s.db.select().from(BoardIssueTable).where(and(eq(BoardIssueTable.id,d.issueID),eq(BoardIssueTable.project_id,d.projectID))).get().pipe(Effect.orDie)
+ if(!p||!i)return yield* deny('Missing review scope')
+ const journal=()=>BoardNative.readJournalEntries(s.db,d.projectID)
+ const entries=yield* journal(), prior=entries.filter(x=>x.event.commandID===commandID)
+ if(prior.length){const f=prior[0]!,e=f.event,a=e.action;if(prior.length!==1||e.issueID!==d.issueID||e.from!==d.to||a.kind!=='result'||(a.outcome!=='review-pass'&&a.outcome!=='review-fix')||a.candidateRef!==candidateRef||e.actor.seat!=='lucy'||!e.actor.sessionID||e.actor.sessionID!==a.sessionID||!isDeepStrictEqual(e.actor.model,input.model))return yield* deny('Conflicting review result receipt');const receipt=yield* WorkflowRecordsV2.review(s.db,a.receiptRef);if(!receipt||receipt.stage!==stage||receipt.validationRecordID!==input.validationRecordID||receipt.verdict!==(a.outcome==='review-pass'?'APPROVE':'FIX_FIRST'))return yield* deny('Historical verdict differs');const proof=yield* MaestroReviewRecords.verifyBoardOrigin(s,a.receiptRef,{sessionID:receipt.sessionID,boardProjectID:d.projectID,issueID:d.issueID,stage,validationRecordID:input.validationRecordID,candidateRef,reviewerSessionID:e.actor.sessionID,model:input.model},stage==='code'?d.action.receiptRef:undefined);if(proof.dispatchEventID!==input.eventID||proof.assistantMessageID!==e.actor.messageID||proof.toolCallID!==e.actor.callID)return yield* deny('Historical review actor differs');const {state}=yield* BoardNative.readStateAt(s.db,d.projectID,d.issueID,f.seq);if(!state)return yield* deny('Historical review projection missing');return {disposition:a.outcome==='review-pass'?'pass' as const:'repair' as const,action:a,actor:e.actor,receiptID:a.receiptRef,eventID:f.id,state,replayed:true}}
+ const reviewed=yield* request(s,input)
+ if(!('action' in reviewed)||!reviewed.action){
+  const id=reviewed.disposition==='blocked'?'board-review-blocked-'+input.eventID+'-'+reviewed.sourceReplyID:'board-review-reject-'+input.eventID+'-'+reviewed.receiptID
+  const text=reviewed.disposition==='blocked'?BoardNativeReviewBlocked.message(reviewed):'Review rejected; exact receipt '+reviewed.receiptID+'. Maestro disposition required.'
+  const action={kind:'message',toSeat:'maestro',text} as const
+  const old=(yield* journal()).filter(r=>r.event.commandID===id)
+  if(old.length){const f=old[0]!;if(old.length!==1||f.event.issueID!==d.issueID||!isDeepStrictEqual(f.event.actor,reviewed.actor)||!isDeepStrictEqual(f.event.action,action))return yield* deny('Conflicting held review message');return {...reviewed,eventID:f.id,replayed:true}}
+  const cur=yield* s.board.nativeState(p.key,i.number).pipe(Effect.mapError(e=>deny(e.message)));if(!cur||cur.column!==d.to)return yield* deny('Review scope changed')
+  yield* s.board.nativeCommandWithHost({project:p.key,number:i.number,commandID:id,expectedRevision:cur.revision,action},reviewed.actor,{verify:()=>Effect.fail(new Board.RefusedError({message:'Review message cannot settle a verdict'}))}).pipe(Effect.mapError(e=>deny(e.message)))
+  const rows=(yield* journal()).filter(r=>r.event.commandID===id);if(rows.length!==1)return yield* deny('Unique review hold message missing');return {...reviewed,eventID:rows[0]!.id,replayed:false}
+ }
+ const cur=yield* s.board.nativeState(p.key,i.number).pipe(Effect.mapError(e=>deny(e.message)));if(!cur||cur.column!==d.to)return yield* deny('Review scope changed')
+ const state=yield* s.board.nativeCommandWithHost({project:p.key,number:i.number,commandID,expectedRevision:cur.revision,action:reviewed.action},reviewed.actor,{verify:(cmd,actor)=>BoardNativeEvidence.verify(s,cmd,actor).pipe(Effect.mapError(e=>new Board.RefusedError({message:e.message})))}).pipe(Effect.mapError(e=>deny(e.message)))
+ const rows=(yield* journal()).filter(r=>r.event.commandID===commandID);if(rows.length!==1)return yield* deny('Unique review result missing');return {...reviewed,eventID:rows[0]!.id,state,replayed:false}
+})

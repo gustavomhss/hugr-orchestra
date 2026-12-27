@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from "node:util"
 import { Effect, Option, Schema } from "effect"
 import type { Board } from "@orchestra/core/board/board"
 import { NativeSession } from "@orchestra/core/board/native-session"
+import { BoardNative } from "@orchestra/core/board/native"
 import { GovernanceRecordsV2 } from "../governance/records"
 import { AgentV2 } from "@orchestra/core/agent"
 import { SessionMessage } from "@orchestra/core/session/message"
@@ -227,7 +228,7 @@ export const observe = Effect.fn("UpstreamProvenanceV2.observe")(function* (
 })
 
 export const boardTaskID = (projectID: string, issueID: string, sessionID: string) =>
-  `tsk_board_${GovernanceRecordsV2.hash([projectID, issueID, "archie", sessionID])}`
+  BoardNative.planningTaskID(projectID,issueID,sessionID)
 const boardDenied = (message: string) => new Denied({ code: "UPSTREAM_ATTRIBUTION_TASK_MISMATCH", message })
 /** Before admitting an actual Board Archie prompt, bind its retained logical work identity. No model/provider call. */
 export const prepareBoardAuthor = Effect.fn("UpstreamProvenanceV2.prepareBoardAuthor")(function* (

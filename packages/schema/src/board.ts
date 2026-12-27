@@ -824,6 +824,7 @@ export type NativeOutcome = typeof NativeOutcome.Type
 export const NativeAction = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("adopt"), template: Schema.Literals(["standard","report-test-only"]).pipe(optional), policyDecisionID: DecisionID.pipe(optional) }),
   Schema.Struct({ kind: Schema.Literal("bind"), seat: Schema.String, sessionID: Schema.String, model: Model.Ref }),
+  Schema.Struct({kind:Schema.Literal('reserve-seat'),seat:Schema.Literal('archie'),sessionID:Schema.String,model:Model.Ref,captureActivityID:ActivityID,prompt:Schema.NonEmptyString}),
   Schema.Struct({kind:Schema.Literal("mandate"),planRef:Schema.NonEmptyString,validationRef:Schema.NonEmptyString,reviewRef:Schema.NonEmptyString,model:Model.Ref,prompt:Schema.NonEmptyString}),
   Schema.Struct({kind:Schema.Literal("mandate-authorize"),mandateID:Schema.NonEmptyString,authorizationID:Schema.NonEmptyString,sessionID:Schema.NonEmptyString}),
   Schema.Struct({kind:Schema.Literal("mandate-revoke"),mandateID:Schema.NonEmptyString,reason:Schema.NonEmptyString}),
@@ -836,6 +837,7 @@ export const NativeAction = Schema.Union([
     receiptRef: Schema.String,
     candidateRef: Schema.String.pipe(optional),
     requiresMandate:Schema.Boolean.pipe(optional),
+    feedback:Schema.NonEmptyString.pipe(optional),
   }),
   Schema.Struct({ kind: Schema.Literal("decision-request"), questionID: QuestionID, text: Schema.String }),
   Schema.Struct({ kind: Schema.Literal("decision-resolve"), questionID: QuestionID, decisionID: DecisionID, text: Schema.String }),
@@ -867,7 +869,30 @@ export const NativeCardRead = Schema.Struct({issue:Issue,kind:Schema.Literals(['
 export interface NativeCardRead extends Schema.Schema.Type<typeof NativeCardRead> {}
 export const NativeProjectRead = Schema.Union([Schema.Struct({kind:Schema.Literals(['missing','conflict']),coreProjectID:Schema.String}),Schema.Struct({kind:Schema.Literal('bound'),coreProjectID:Schema.String,project:Project,epics:Schema.Array(Epic),cards:Schema.Array(NativeCardRead),questions:Schema.Array(Question),through:Schema.NullOr(NonNegativeInt)})]).annotate({identifier:'Board.NativeProjectRead'})
 export type NativeProjectRead = typeof NativeProjectRead.Type
-export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','mandate','mandate-authorize','mandate-revoke','message','result','decision-request','decision-resolve','close']),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
+export const NativeJournalEntry = Schema.Struct({id:Schema.String,seq:NonNegativeInt,revision:NonNegativeInt,actor:Schema.Struct({kind:Schema.Literals(['owner','seat','github']),seat:Schema.NullOr(Schema.String)}),kind:Schema.Literals(['adopt','bind','reserve-seat','mandate','mandate-authorize','mandate-revoke','message','result','decision-request','decision-resolve','close']),from:Schema.NullOr(NativeColumn),to:NativeColumn,outcome:Schema.NullOr(NativeOutcome),text:Schema.NullOr(Schema.String),toSeat:Schema.NullOr(Schema.String),receiptRef:Schema.NullOr(Schema.String),candidateRef:Schema.NullOr(Schema.String),questionID:Schema.NullOr(Schema.String),decisionID:Schema.NullOr(Schema.String)}).annotate({identifier:'Board.NativeJournalEntry'})
 export interface NativeJournalEntry extends Schema.Schema.Type<typeof NativeJournalEntry> {}
 export const NativeJournalPage = Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:Schema.NullOr(NonNegativeInt),next:Schema.NullOr(NonNegativeInt),entries:Schema.Array(NativeJournalEntry)}).annotate({identifier:'Board.NativeJournalPage'})
 export interface NativeJournalPage extends Schema.Schema.Type<typeof NativeJournalPage> {}
+
+export interface NativeCaptureInput extends Schema.Schema.Type<typeof NativeCaptureInput>{}
+export const NativeCaptureInput=Schema.Struct({projectID:ProjectID,commandID:Schema.String.check(Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)),title:Schema.Trim.check(Schema.isNonEmpty()),body:Schema.String,epic:Schema.NullOr(PositiveInt)}).annotate({identifier:'Board.NativeCaptureInput'})
+
+export const NativeAdmissionOutcome=Schema.Literals(['ORIENT','READY_TO_DRAFT','CLARIFY'])
+export const NativePlanningPreparation=Schema.Struct({planningInputID:Schema.NullOr(Schema.String),planningStatus:Schema.Literals(['not-prepared','queued','promoted']),authorityInputID:Schema.NullOr(Schema.String),authorityStatus:Schema.Literals(['not-prepared','request-recorded','queued','promoted']),admissionOutcome:Schema.NullOr(NativeAdmissionOutcome)}).annotate({identifier:'Board.NativePlanningPreparation'})
+export interface NativePlanningPreparation extends Schema.Schema.Type<typeof NativePlanningPreparation>{}
+export const NativePlanningOptions=Schema.Struct({coreProjectID:Schema.String,projectID:Schema.NullOr(ProjectID),issueID:Schema.String,availability:Schema.Literals(['disabled','unavailable','available']),reason:Schema.NullOr(Schema.String),authorities:Schema.Array(Schema.Struct({sessionID:Schema.String,title:Schema.String,model:Model.Ref})),preparation:Schema.NullOr(NativePlanningPreparation)}).annotate({identifier:'Board.NativePlanningOptions'})
+export interface NativePlanningOptions extends Schema.Schema.Type<typeof NativePlanningOptions>{}
+export const NativeStageInput=Schema.Struct({projectID:ProjectID,authoritySessionID:Schema.String}).annotate({identifier:'Board.NativeStageInput'})
+export interface NativeStageInput extends Schema.Schema.Type<typeof NativeStageInput>{}
+export const NativeStageReceipt=Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,authoritySessionID:Schema.String,sessionID:Schema.String,dispatchEventID:Schema.String,inputID:Schema.String,status:Schema.Literals(['queued','promoted']),authorityInputID:Schema.String,authorityStatus:Schema.Literals(['queued','promoted']),admissionOutcome:Schema.NullOr(NativeAdmissionOutcome)}).annotate({identifier:'Board.NativeStageReceipt'})
+export interface NativeStageReceipt extends Schema.Schema.Type<typeof NativeStageReceipt>{}
+
+const PlanField=Schema.Struct({value:Schema.String,source:Schema.Literals(['stakeholder','maestro','orientation','upstream'])})
+const PlanSection=Schema.Struct({title:Schema.Literals(['Definition of Done','Invariants','Quality Standards','Completeness Criteria','Success Criteria']),body:Schema.String})
+const PlanProjectionScope={coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:NonNegativeInt}
+export const NativePlanRead=Schema.Union([
+ Schema.Struct({coreProjectID:Schema.String,projectID:Schema.NullOr(ProjectID),issueID:Schema.String,through:NonNegativeInt,kind:Schema.Literal('unsupported')}),
+ Schema.Struct({...PlanProjectionScope,kind:Schema.Literal('not-planned')}),
+ Schema.Struct({...PlanProjectionScope,kind:Schema.Literal('verified'),planRef:Schema.String,planEventID:Schema.String,revisionHash:Schema.String,goal:PlanField,acceptance:Schema.Array(PlanField),scope:Schema.Array(PlanField),constraints:Schema.Array(PlanField),assumptions:Schema.Array(PlanField),risks:Schema.Array(PlanField),reviewRequirement:PlanField,sections:Schema.Array(PlanSection),readiness:Schema.Struct({validationID:Schema.String,workCardHash:Schema.String,version:Schema.String,checks:Schema.Array(Schema.Struct({id:Schema.String,status:Schema.Literals(['PASS','FAIL','HOLD']),detail:Schema.String}))}),review:Schema.Struct({status:Schema.Literals(['pending','blocked','changes-requested','recorded-approval']),eventID:Schema.NullOr(Schema.String),receiptID:Schema.NullOr(Schema.String),blockers:Schema.Array(Schema.Struct({kind:Schema.String,reason:Schema.String,ref:Schema.NullOr(Schema.String)})),findings:Schema.Array(Schema.Struct({path:Schema.String,line:PositiveInt,message:Schema.String,severity:Schema.NullOr(Schema.Literals(['P0','P1','P2','P3']))}))})})
+]).annotate({identifier:'Board.NativePlanRead'})
+export type NativePlanRead=typeof NativePlanRead.Type

@@ -8,6 +8,8 @@ import type { Board } from "@orchestra/core/board/board"
 import { BoardProjectTable, BoardIssueTable } from "@orchestra/core/board/sql"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
 import { NativeSession } from "@orchestra/core/board/native-session"
+import { BoardNative } from "@orchestra/core/board/native"
+import { BoardNativeValidation } from "./board-native-validation"
 import { EventV2 } from "@orchestra/core/event"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { Writer, NativeAction } from "@orchestra/schema/board"
@@ -51,6 +53,7 @@ export const verify = Effect.fn("BoardNativeEvidence.verify")(function* (
     if (r.revision!=="v4" || r.sessionID!==s.authoritySessionID || r.upstreamAttribution.authorSessionID!==writer.sessionID || r.upstreamAttribution.authorMessageID!==writer.messageID || r.upstreamAttribution.dispatch.boardProjectID!==project.id || r.upstreamAttribution.dispatch.issueID!==issue.id)
       return yield* deny("Upstream plan receipt mismatch")
     yield* WorkflowAdmissionV2.upstream(services,r)
+    if(BoardNative.isPlanningSession(r.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,r.id,"evt_maestro_validation_"+MaestroReviewRecords.hash([r.sessionID,"board-wp-"+r.revisionHash]),true)
     const route=yield* NativeSession.committedDelivery(services.db,services.board,services.store,r.upstreamAttribution.dispatch.eventID)
     if(route.intent.binding.id!==writer.sessionID || route.intent.binding.parentID!==s.authoritySessionID || !isDeepStrictEqual(route.intent.binding.model,writer.model))return yield* deny("Current Archie dispatch differs")
     return {kind:"result",outcome:"plan-ready",sessionID:r.upstreamAttribution.authorSessionID,receiptRef:r.id,candidateRef:r.id,requiresMandate:true} satisfies Result
@@ -73,10 +76,12 @@ export const verify = Effect.fn("BoardNativeEvidence.verify")(function* (
     if(!review||review.stage!==stage||review.sessionID!==s.authoritySessionID||review.verdict!==(a.outcome==="review-pass"?"APPROVE":"FIX_FIRST"))return yield* deny("Exact native verdict required")
     const validation=yield* GovernanceRecordsV2.readValidation(services.db,review.validationRecordID)
     if(!validation||validation.outcome!=="VALID"||validation.planRevisionID!==s.planRef||validation.sessionID!==s.authoritySessionID||validation.projectID!==review.projectID||validation.workCardHash!==review.workCardHash)return yield* deny("Validation mismatch")
+    const nativePlan=yield* GovernanceRecordsV2.readWorkflowRevision(services.db,s.planRef).pipe(Effect.mapError(e=>deny(e.reason)))
+    if(nativePlan.revision==="v4"&&BoardNative.isPlanningSession(nativePlan.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,nativePlan.id,validation.id,stage==="plan")
     if(review.rosterHash!==validation.rosterHash||review.grantHash!==validation.grantHash||review.reviewPolicyHash!==validation.reviewPolicyHash||review.routedMemberID!==validation.routedMemberID||review.artifact.workCardHash!==validation.workCardHash||!isDeepStrictEqual(review.actor,MaestroReviewRecords.actor({id:s.authoritySessionID,projectID:validation.projectID},"lucy")))return yield* deny("Review validation identity differs")
     const origin=yield* MaestroReviewRecords.verifyBoardOrigin(services,a.receiptRef,{sessionID:s.authoritySessionID,boardProjectID:project.id,issueID:issue.id,stage,validationRecordID:validation.id,candidateRef:candidate,reviewerSessionID:writer.sessionID,model:writer.model},stage==="code"?s.backendRef:undefined)
     if(origin.assistantMessageID!==writer.messageID||origin.toolCallID!==writer.callID)return yield* deny("Review writer mismatch")
-    const canonical = {kind:"result",outcome:review.verdict==="APPROVE"?"review-pass":"review-fix",sessionID:origin.reviewerSessionID,receiptRef:origin.reviewReceiptID,candidateRef:candidate} satisfies Result
+    const canonical = {kind:"result",outcome:review.verdict==="APPROVE"?"review-pass":"review-fix",sessionID:origin.reviewerSessionID,receiptRef:origin.reviewReceiptID,candidateRef:candidate,...(stage==="plan"&&review.verdict==="FIX_FIRST"&&nativePlan.revision==="v4"&&BoardNative.isPlanningSession(nativePlan.upstreamAttribution.authorSessionID)?{feedback:MaestroReviewRecords.planFeedback(review)}:{})} satisfies Result
     if(stage==="plan"){
       const latest=yield* MaestroReviewRecords.findReview(services,s.authoritySessionID,validation.id,validation.workCardHash)
       if(!latest||latest.id!==a.receiptRef)return yield* deny("Plan review has been superseded")

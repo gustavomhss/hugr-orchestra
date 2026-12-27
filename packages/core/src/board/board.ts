@@ -589,9 +589,83 @@ export const layerWith = (options: {
 
       const nativeProjects=Effect.fnUntraced(function* (tx:Tx,coreProjectID:string){if(!coreProjectID||coreProjectID===ProjectSchema.ID.global)return [];return yield* tx.select().from(BoardProjectTable).where(eq(BoardProjectTable.repo_project_id,ProjectSchema.ID.make(coreProjectID))).limit(2).all()})
 
+      const createIssueRow=Effect.fnUntraced(function* (tx:Tx,project:ProjectRow,input:Board.IssueInput,writer:Board.Writer|undefined,epic:Board.EpicID|null|undefined,now:number,nativeIntent?:{readonly commandID:string;readonly epic:number|null}){
+                if (!input.title) return yield* new RefusedError({ message: "A new issue needs a title." })
+                const id = Board.IssueID.create()
+                const row = {
+                  id,
+                  project_id: project.id,
+                  number: project.next_issue_number,
+                  title: input.title,
+                  body: input.body ?? "",
+                  type: input.type ?? ("feature" as const),
+                  epic_id: epic ?? null,
+                  stage: "backlog" as const,
+                  position: yield* endOf(tx, project.id, "backlog"),
+                  estimate: input.estimate ?? null,
+                  seat: input.seat ?? null,
+                  session_id: input.session ?? null,
+                  branch: input.branch ?? null,
+                  pr_number: input.pr ?? null,
+                  attempts: input.attempts ?? 0,
+                  crash_reason: input.crash_reason ?? null,
+                  guardrail_rule: input.guardrail_rule ?? null,
+                  area: input.area ?? null,
+                  order: input.order ?? null,
+                  record: input.record ?? null,
+                  stage_entered_at: now,
+                  github_dirty: project.github_repo !== null,
+                }
+                yield* tx.insert(BoardIssueTable).values(row).run()
+                yield* tx
+                  .update(BoardProjectTable)
+                  .set({ next_issue_number: project.next_issue_number + 1 })
+                  .where(eq(BoardProjectTable.id, project.id))
+                  .run()
+                const created = yield* tx.select().from(BoardIssueTable).where(eq(BoardIssueTable.id, id)).get()
+                if (created && input.depends_on) yield* setDependencies(tx, project, created, input.depends_on)
+                if (created?.session_id) yield* BoardSnapshot.dispatch(tx, created, {})
+                const activity = yield* log(tx, {
+                  project: project.id,
+                  issue: id,
+                   actor: writer?.kind === "owner" ? "owner" : writer && writer.seat !== "maestro" ? "seat" : "maestro",
+                   action: "issue.create",
+                  reason: input.reason,
+                  after: {
+                    ...pick(row, [
+                      "number",
+                      "title",
+                      "body",
+                      "type",
+                      "epic_id",
+                      "stage",
+                      "position",
+                      "estimate",
+                      "seat",
+                      "session_id",
+                      "branch",
+                      "pr_number",
+                      "stage_entered_at",
+                      "crash_reason",
+                      "guardrail_rule",
+                      "area",
+                      "order",
+                      "record",
+                    ]),
+                    ...(input.depends_on ? { depends_on: input.depends_on } : {}),
+                    ...(writer ? { writer } : {}),
+                    ...(nativeIntent ? { nativeIntent } : {}),
+                  },
+                })
+                return yield* issueResult(tx, project, id, activity)
+      })
+
       return Service.of({
+        nativeCapture: Effect.fn('Board.nativeCapture')(function* (coreProjectID,input){const checked=Schema.decodeUnknownOption(Board.NativeCaptureInput)(input);if(Option.isNone(checked))return yield* new RefusedError({message:'Invalid work intention.'});const payload=checked.value;const done=yield* quiet(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length!==1)return yield* new RefusedError({message:'Select a uniquely associated Orchestra project.'});const project=projects[0]!;if(project.id!==payload.projectID)return yield* new RefusedError({message:'The selected Board association changed.'});const prior=yield* tx.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,project.id),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),sql`json_extract(${BoardActivityTable.after}, '$.nativeIntent.commandID') = ${payload.commandID}`)).limit(2).all();if(prior.length>1)return yield* new RefusedError({message:'Ambiguous intention command.'});if(prior.length===1){const recorded=prior[0]!,meta=recorded.after?.nativeIntent;if(!recorded.issue_id||recorded.after?.title!==payload.title||recorded.after?.body!==payload.body||typeof meta!=='object'||meta===null||!('epic' in meta)||meta.epic!==payload.epic)return yield* new RefusedError({message:'Intention command already exists with different content.'});const replay=yield* issueResult(tx,project,recorded.issue_id,recorded.id);if(!replay.result.issue)return yield* new RefusedError({message:'Previously captured intention is unavailable.'});return {...replay,replayed:true}}if(project.github_repo!==null)return yield* new RefusedError({message:'Native intention capture is not enabled for a mirrored Board.'});const owner:Board.Writer={kind:'owner',seat:null,sessionID:null,messageID:null,callID:null,model:null};yield* requireActive(project,undefined,owner);const epic=payload.epic===null?null:(yield* loadEpic(tx,project,payload.epic)).id;const now=yield* Clock.currentTimeMillis;const created=yield* createIssueRow(tx,project,{project:project.key,title:payload.title,body:payload.body,epic:payload.epic,reason:'Captured by the owner.'},owner,epic,now,{commandID:payload.commandID,epic:payload.epic});yield* BoardMoney.evaluate(tx,created.changed.project);return {...created,replayed:false}}));if(!done.replayed)yield* events.publish(Board.Event.Changed,done.changed);return done.result}),
+
         nativeState: native.state,
         nativeCommand: native.command,
+        nativeCommandWithHost:(input,writer,ports)=>BoardNative.make(db,events,ports.verify,ports.verifyClose,ports.verifyMandate,ports.planningStage).command(input,writer),
 
         nativeProject: Effect.fn('Board.nativeProject')(function* (coreProjectID){return yield* reading(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length!==1)return {kind:projects.length===0?'missing':'conflict',coreProjectID} satisfies Board.NativeProjectRead;const project=projects[0]!;const snapshot=yield* snapshotOf(tx,project);const history=yield* BoardNative.readJournalEntries(tx,project.id);const states=BoardNative.projectedStates(history);const ids=new Set(snapshot.issues.map(issue=>issue.id));if([...states.keys()].some(id=>!ids.has(id)))return yield* new RefusedError({message:'Native Board journal references a missing issue.'});return {kind:'bound',coreProjectID,project:snapshot.project,epics:snapshot.epics,questions:snapshot.questions,through:history.at(-1)?.seq??null,cards:snapshot.issues.map(issue=>{const state=states.get(issue.id);return {issue,kind:state?'native':issue.stage==='backlog'?'entry':'legacy',native:state?BoardNative.publicState(state):null} satisfies Board.NativeCardRead})} satisfies Board.NativeProjectRead}))}),
         nativeJournal: Effect.fn('Board.nativeJournal')(function* (coreProjectID,issueID,options){return yield* reading(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length>1)return yield* new RefusedError({message:'More than one Board is mapped to the selected Orchestra project.'});const project=projects[0];if(!project)return yield* new NotFoundError({message:'No Board for the selected Orchestra project.'});const issue=yield* tx.select({id:BoardIssueTable.id}).from(BoardIssueTable).where(and(eq(BoardIssueTable.project_id,project.id),eq(BoardIssueTable.id,Board.IssueID.make(issueID)))).get();if(!issue)return yield* new NotFoundError({message:'Issue not found in the selected Orchestra project.'});const history=yield* BoardNative.readJournalEntries(tx,project.id,options?.through);const through=history.at(-1)?.seq??null;if((options?.through!==undefined&&options.through!==through)||(options?.after!==undefined&&(through===null||options.after>through)))return yield* new RefusedError({message:'Native Board journal cursor is outside its available prefix.'});BoardNative.projectedStates(history);const entries=history.filter(row=>row.event.issueID===issue.id&&(options?.after===undefined||row.seq>options.after));const page=entries.slice(0,64);return {coreProjectID,projectID:project.id,issueID:issue.id,through,next:entries.length>page.length?page.at(-1)!.seq:null,entries:page.map(BoardNative.publicJournalEntry)} satisfies Board.NativeJournalPage}))}),
@@ -883,75 +957,7 @@ export const layerWith = (options: {
                 area: input.area,
                 order: input.order,
               }
-              if (input.number === undefined) {
-                if (!input.title) return yield* new RefusedError({ message: "A new issue needs a title." })
-                const id = Board.IssueID.create()
-                const row = {
-                  id,
-                  project_id: project.id,
-                  number: project.next_issue_number,
-                  title: input.title,
-                  body: input.body ?? "",
-                  type: input.type ?? ("feature" as const),
-                  epic_id: epic ?? null,
-                  stage: "backlog" as const,
-                  position: yield* endOf(tx, project.id, "backlog"),
-                  estimate: input.estimate ?? null,
-                  seat: input.seat ?? null,
-                  session_id: input.session ?? null,
-                  branch: input.branch ?? null,
-                  pr_number: input.pr ?? null,
-                  attempts: input.attempts ?? 0,
-                  crash_reason: input.crash_reason ?? null,
-                  guardrail_rule: input.guardrail_rule ?? null,
-                  area: input.area ?? null,
-                  order: input.order ?? null,
-                  record: input.record ?? null,
-                  stage_entered_at: now,
-                  github_dirty: project.github_repo !== null,
-                }
-                yield* tx.insert(BoardIssueTable).values(row).run()
-                yield* tx
-                  .update(BoardProjectTable)
-                  .set({ next_issue_number: project.next_issue_number + 1 })
-                  .where(eq(BoardProjectTable.id, project.id))
-                  .run()
-                const created = yield* tx.select().from(BoardIssueTable).where(eq(BoardIssueTable.id, id)).get()
-                if (created && input.depends_on) yield* setDependencies(tx, project, created, input.depends_on)
-                if (created?.session_id) yield* BoardSnapshot.dispatch(tx, created, {})
-                const activity = yield* log(tx, {
-                  project: project.id,
-                  issue: id,
-                   actor: writer?.kind === "owner" ? "owner" : writer && writer.seat !== "maestro" ? "seat" : "maestro",
-                   action: "issue.create",
-                  reason: input.reason,
-                  after: {
-                    ...pick(row, [
-                      "number",
-                      "title",
-                      "body",
-                      "type",
-                      "epic_id",
-                      "stage",
-                      "position",
-                      "estimate",
-                      "seat",
-                      "session_id",
-                      "branch",
-                      "pr_number",
-                      "stage_entered_at",
-                      "crash_reason",
-                      "guardrail_rule",
-                      "area",
-                      "order",
-                      "record",
-                    ]),
-                    ...(input.depends_on ? { depends_on: input.depends_on } : {}),
-                    ...(writer ? { writer } : {}),
-                  },
-                })
-                return yield* issueResult(tx, project, id, activity)
-              }
+              if (input.number === undefined) return yield* createIssueRow(tx,project,input,writer,epic,now)
               const issue = yield* loadIssue(tx, project, input.number)
               if (yield* native.forIssue(project.id, issue.id)) return yield* new RefusedError({ message: "Native execution owns this card." })
               yield* requireActive(project, issue, writer)

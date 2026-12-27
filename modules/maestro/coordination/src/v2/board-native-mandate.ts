@@ -1,6 +1,8 @@
+import { BoardNativeValidation } from "./board-native-validation"
 export * as BoardNativeMandate from "./board-native-mandate"
 import { isDeepStrictEqual } from "node:util"
 import { and, eq } from "drizzle-orm"
+import { BoardNative } from "@orchestra/core/board/native"
 import { Effect, Schema } from "effect"
 import { ToolFailure } from "@orchestra/llm"
 import { Board } from "@orchestra/core/board/board"
@@ -115,6 +117,7 @@ const load = Effect.fn("BoardNativeMandate.load")(function* (
     return yield* refuse("Authority placement mismatch")
   yield* WorkflowAdmissionV2.upstream(services, revision)
   const validation = yield* GovernanceRecordsV2.readValidation(services.db, validationRef)
+  if(revision.revision==="v4"&&BoardNative.isPlanningSession(revision.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,revision.id,validationRef,true)
   const context = validation?.contextRecordID
     ? yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
     : undefined

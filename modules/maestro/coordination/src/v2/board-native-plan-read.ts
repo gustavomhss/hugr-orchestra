@@ -1,0 +1,66 @@
+export * as BoardNativePlanRead from './board-native-plan-read'
+import {isDeepStrictEqual as same} from 'node:util'
+import {Effect} from 'effect'
+import type {Board as S} from '@orchestra/schema/board'
+import {MaestroEvent} from '@orchestra/schema/maestro-event'
+import {Board} from '@orchestra/core/board/board'
+import {BoardNative} from '@orchestra/core/board/native'
+import {EventV2} from '@orchestra/core/event'
+import type {MaestroChainTools} from './tools/chain'
+import {GovernanceRecordsV2} from './governance/records'
+import {SessionV2} from '@orchestra/core/session'
+import {BoardNativeReviewBlocked} from './board-native-review-blocked'
+import {BoardNativeValidation} from './board-native-validation'
+import {MaestroReviewRecords} from './tools/review-records'
+import {WorkflowRecordsV2} from './workflow/records'
+import {validateWorkContract,workContractSections} from '../work-contract'
+type Services=Pick<MaestroChainTools.Services,'db'|'store'|'events'>&{board:Pick<Board.Interface,'nativeProject'>}
+const refuse=()=>new Board.RefusedError({message:'Recorded native plan evidence could not be verified.'})
+export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,coreProjectID:string,issueID:string,through:number){
+ const project=yield* s.board.nativeProject(coreProjectID)
+ if(project.kind==='conflict')return yield* new Board.RefusedError({message:'Selected Board association is ambiguous.'})
+ if(project.kind!=='bound')return yield* new Board.NotFoundError({message:'No Board for selected Orchestra project.'})
+ const card=project.cards.find(c=>c.issue.id===issueID);if(!card)return yield* new Board.NotFoundError({message:'Work package is not in the selected project.'})
+ const base={coreProjectID,projectID:project.project.id,issueID:card.issue.id,through}
+ const history=yield* BoardNative.readJournalEntries(s.db,project.project.id,through)
+ if(history.at(-1)?.seq!==through)return yield* new Board.RefusedError({message:'Plan cursor outside available project prefix.'})
+ const state=BoardNative.projectedStates(history).get(card.issue.id)
+ if(!state?.planRef)return {...base,kind:'not-planned' as const}
+ const candidate=state.planRef
+ const plan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,candidate).pipe(Effect.mapError(()=>refuse()))
+ if(plan.revision!=='v4'||!BoardNative.isPlanningSession(plan.upstreamAttribution.authorSessionID))return {...base,kind:'unsupported' as const}
+ const a=plan.upstreamAttribution
+ if(plan.id!==candidate||plan.sessionID!==state.authoritySessionID||a.parentSessionID!==state.authoritySessionID||a.projectID!==coreProjectID||plan.workflowBinding.publication.projectID!==coreProjectID||a.dispatch.boardProjectID!==project.project.id||a.dispatch.issueID!==card.issue.id)return yield* refuse()
+ const readyRows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='result'&&r.event.action.outcome==='plan-ready'&&r.event.action.candidateRef===candidate)
+ if(readyRows.length!==1)return yield* refuse();const ready=readyRows[0]!,e=ready.event,action=e.action
+ const pre=BoardNative.projectedStates(history.filter(r=>r.seq<ready.seq)).get(card.issue.id)
+ const dispatch=history.find(r=>r.id===a.dispatch.eventID)
+ if(action.kind!=='result'||action.outcome!=='plan-ready'||action.receiptRef!==candidate||action.requiresMandate!==true||action.sessionID!==a.authorSessionID||e.from!=='archie-plan'||e.to!=='lucy-plan'||e.actor.kind!=='seat'||e.actor.seat!=='archie'||e.actor.sessionID!==a.authorSessionID||e.actor.messageID!==a.authorMessageID||!e.actor.model||!pre||pre.revision!==e.revision-1||pre.authoritySessionID!==plan.sessionID||pre.bindings.archie!==a.authorSessionID||!same(pre.bindingModels.archie,e.actor.model)||!dispatch||dispatch.event.issueID!==card.issue.id||dispatch.event.revision!==pre.revision||dispatch.seq>=ready.seq)return yield* refuse()
+ const validationID='evt_maestro_validation_'+MaestroReviewRecords.hash([plan.sessionID,'board-wp-'+plan.revisionHash])
+ const validation=yield* BoardNativeValidation.verifyHistorical(s,plan.id,validationID).pipe(Effect.mapError(()=>refuse()))
+ const contract=validateWorkContract({kind:'work-package',body:validation.workCard});if(contract.status!=='VALID')return yield* refuse()
+ const reviews=history.filter(r=>r.seq>ready.seq&&r.event.issueID===card.issue.id&&r.event.from==='lucy-plan'&&r.event.action.kind==='result'&&(r.event.action.outcome==='review-pass'||r.event.action.outcome==='review-fix')&&r.event.action.candidateRef===candidate)
+ if(reviews.length>1)return yield* refuse()
+ let review:Extract<S.NativePlanRead,{kind:'verified'}>['review']={status:'pending',eventID:null,receiptID:null,findings:[],blockers:[]}
+ if(reviews.length===1){const rv=reviews[0]!,event=rv.event,act=event.action
+  if(act.kind!=='result'||(act.outcome!=='review-pass'&&act.outcome!=='review-fix')||event.actor.kind!=='seat'||event.actor.seat!=='lucy'||!event.actor.sessionID||!event.actor.model||act.sessionID!==event.actor.sessionID)return yield* refuse()
+  const approval=act.outcome==='review-pass';if(event.to!==(approval?'backend':'archie-plan')||(approval?state.planReviewRef!==act.receiptRef:state.planReviewRef!==undefined))return yield* refuse()
+  const raw=yield* GovernanceRecordsV2.row(s.db,act.receiptRef);const recorded=yield* WorkflowRecordsV2.review(s.db,act.receiptRef);const context=yield* GovernanceRecordsV2.readContext(s.db,validation.contextRecordID)
+  if(!raw||raw.type!==EventV2.versionedType(MaestroEvent.Review.ReceivedV2.type,2)||raw.aggregate_id!==plan.sessionID||!recorded||recorded.stage!=='plan'||recorded.verdict!==(approval?'APPROVE':'FIX_FIRST')||recorded.sessionID!==plan.sessionID||recorded.projectID!==coreProjectID||recorded.validationRecordID!==validation.id||recorded.workCardHash!==validation.workCardHash||recorded.rosterHash!==validation.rosterHash||recorded.grantHash!==validation.grantHash||recorded.reviewPolicyHash!==validation.reviewPolicyHash||recorded.routedMemberID!==validation.routedMemberID||!same(recorded.actor,MaestroReviewRecords.actor({id:plan.sessionID,projectID:coreProjectID},'lucy'))||!context||recorded.artifact.workCardHash!==validation.workCardHash||recorded.artifact.headSHA!==context.headSHA||recorded.artifact.baseSHA!==validation.reviewBaseSHA||(!approval&&act.feedback!==MaestroReviewRecords.planFeedback(recorded)))return yield* refuse()
+  const origin=yield* MaestroReviewRecords.verifyBoardOrigin(s,act.receiptRef,{sessionID:plan.sessionID,boardProjectID:project.project.id,issueID:card.issue.id,stage:'plan',validationRecordID:validation.id,candidateRef:candidate,reviewerSessionID:event.actor.sessionID,model:event.actor.model}).pipe(Effect.mapError(()=>refuse()))
+  const bind=history.find(r=>r.id===origin.bindEventID);if(origin.dispatchEventID!==ready.id||!bind||bind.seq<=ready.seq||bind.seq>=rv.seq||origin.assistantMessageID!==event.actor.messageID||origin.toolCallID!==event.actor.callID)return yield* refuse()
+  review={status:approval?'recorded-approval':'changes-requested',eventID:rv.id,receiptID:act.receiptRef,blockers:[],findings:recorded.findings.map(f=>({path:f.path,line:f.line,message:f.message,severity:f.severity??null}))}
+ }else{
+  if(state.planReviewRef)return yield* refuse()
+  const blocks=history.filter(r=>r.seq>ready.seq&&r.event.issueID===card.issue.id&&r.event.commandID.startsWith('board-review-blocked-'+ready.id+'-'))
+  const last=blocks.at(-1)
+  if(last){
+    const b=last.event,prev=BoardNative.projectedStates(history.filter(r=>r.seq<last.seq)).get(card.issue.id)
+    if(b.from!=='lucy-plan'||b.to!=='lucy-plan'||b.action.kind!=='message'||b.action.toSeat!=='maestro'||b.actor.kind!=='seat'||b.actor.seat!=='lucy'||!b.actor.sessionID||!b.actor.model||prev?.reviewCandidate!==candidate||prev.bindings.lucy!==b.actor.sessionID||!same(prev.bindingModels.lucy,b.actor.model))return yield* refuse()
+    const proof=yield* BoardNativeReviewBlocked.readRetained(s,{lead:SessionV2.ID.make(b.actor.sessionID),authoritySessionID:plan.sessionID,dispatchEventID:ready.id,validationRecordID:validation.id,boardProjectID:project.project.id,issueID:card.issue.id,candidateRef:candidate,stage:'plan',model:b.actor.model}).pipe(Effect.mapError(()=>refuse()))
+    if(!proof||!same(proof.actor,b.actor)||b.commandID!=='board-review-blocked-'+ready.id+'-'+proof.sourceReplyID||b.action.text!==BoardNativeReviewBlocked.message(proof))return yield* refuse()
+    review={status:'blocked',eventID:last.id,receiptID:null,findings:[],blockers:proof.blockers.map(b=>({kind:b.kind,reason:b.reason,ref:b.ref??null}))}
+  }
+ }
+ return {...base,kind:'verified' as const,planRef:plan.id,planEventID:ready.id,revisionHash:plan.revisionHash,goal:plan.goal,acceptance:plan.acceptance,scope:plan.scope,constraints:plan.constraints,assumptions:plan.assumptions,risks:plan.risks,reviewRequirement:plan.reviewRequirement,sections:workContractSections.map(title=>({title,body:contract.sections[title]})),readiness:{validationID:validation.id,workCardHash:validation.workCardHash,version:validation.validatorVersion,checks:validation.checks},review} satisfies S.NativePlanRead
+},Effect.catchDefect(()=>Effect.fail(refuse())))

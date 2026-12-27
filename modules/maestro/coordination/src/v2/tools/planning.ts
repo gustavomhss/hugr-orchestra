@@ -4,8 +4,11 @@ import { isDeepStrictEqual } from "node:util"
 import { Effect, Schema } from "effect"
 import type { Board } from "@orchestra/core/board/board"
 import { NativeSession } from "@orchestra/core/board/native-session"
+import { BoardNative } from "@orchestra/core/board/native"
+import { BoardNativeAdmission } from "../board-native-admission"
 import type { SessionSchema } from "@orchestra/core/session"
 import { UpstreamResult } from "../../upstream-result"
+import { validateWorkContract } from "../../work-contract"
 import { AgentV2 } from "@orchestra/core/agent"
 import { EventV2 } from "@orchestra/core/event"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
@@ -64,7 +67,7 @@ const PlanInput = Schema.Struct({
 })
 
 const { upstream: _, ...boardFields } = PlanInput.fields
-const BoardPlanInput = Schema.Struct({ ...boardFields, workflow: WorkflowPlan })
+const BoardPlanInput = Schema.Struct({ ...boardFields,admissionMessageID:Schema.optional(Schema.String),workCard:Schema.optional(Schema.NonEmptyString),workflow: WorkflowPlan })
 
 const PlanConflict = (admissionMessageID: string) =>
   new Tool.Failure({
@@ -184,12 +187,9 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
       "UPSTREAM_ATTRIBUTION_MISSING",
       "A workflow plan is authored upstream: dispatch archie with task for the plan, then record this revision in this Session with upstream naming that Task.",
     )
-  const admission = yield* MaestroAdmissionTools.read(services.db, {
-    sessionID: sessionID,
-    messageID: params.admissionMessageID,
-    methodVersion: MaestroAdmissionTools.methodVersion,
-  })
-  if (admission?.outcome !== "READY_TO_DRAFT") return yield* PlanConflict(params.admissionMessageID)
+  const reservedBoard=boardOrigin&&BoardNative.isPlanningSession(boardOrigin.authorSessionID)
+  const admissionGuard=reservedBoard?BoardNativeAdmission.verifyForDispatch(services,boardOrigin.dispatch.eventID,params.admissionMessageID).pipe(Effect.flatMap(r=>r.record.sessionID===sessionID?Effect.void:Effect.fail(PlanConflict(params.admissionMessageID)))):Effect.gen(function*(){const a=yield* MaestroAdmissionTools.read(services.db,{sessionID,messageID:params.admissionMessageID,methodVersion:MaestroAdmissionTools.methodVersion});if(a?.outcome!=="READY_TO_DRAFT")return yield* PlanConflict(params.admissionMessageID)})
+  yield* admissionGuard
   const fields = [
     params.goal,
     params.reviewRequirement,
@@ -279,6 +279,7 @@ const recordPlan = Effect.fn("MaestroPlanningTools.recordPlan")(function* (
   })
   const persist = Effect.gen(function* () {
     if (guard) yield* guard
+    if(reservedBoard)yield* admissionGuard
     const existing = yield* GovernanceRecordsV2.readPlanRevision(services.db, next.id)
     return existing
       ? isDeepStrictEqual({ ...existing, createdAt: 0 }, { ...next, createdAt: 0 })
@@ -358,6 +359,9 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
     ].some((field) => field.source !== "upstream")
   )
     return yield* refusal("Board plan must record Archie attribution, not impersonate stakeholder/Maestro")
+  if(BoardNative.isPlanningSession(b.id)&&(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID"))return yield* refusal("Native planning proposal must supply all five work-contract axioms")
+  const admissionRef=BoardNative.isPlanningSession(b.id)?(yield* BoardNativeAdmission.verifyForDispatch(services,input.eventID)).id:proposal.admissionMessageID
+  if(!admissionRef||(BoardNative.isPlanningSession(b.id)&&proposal.admissionMessageID!==undefined&&proposal.admissionMessageID!==admissionRef))return yield* refusal("Exact applicable Board admission reference required")
   const currentGuard = Effect.gen(function* () {
     yield* guard
     const observed = yield* UpstreamProvenanceV2.observeBoard(services, {
@@ -368,11 +372,11 @@ export const recordBoardPlan = Effect.fn("MaestroPlanningTools.recordBoardPlan")
     }).pipe(Effect.mapError((e) => held(e.code, e.message)))
     if (!isDeepStrictEqual(observed, attribution)) return yield* refusal("Board author proof changed")
   })
-  return yield* recordPlan(services, publication, proposal, b.parentID, attribution, currentGuard)
+  return yield* recordPlan(services,publication,{...proposal,admissionMessageID:admissionRef},b.parentID,attribution,currentGuard)
 })
 
 /** The earlier runtime's `recordContext(planRevisionID, sessionID, true)`: only a grounded plan revision takes a context. */
-const recordContext = Effect.fn("MaestroPlanningTools.recordContext")(function* (
+export const recordContext = Effect.fn("MaestroPlanningTools.recordContext")(function* (
   services: MaestroChainTools.Services,
   planRevisionID: string,
   sessionID: Tool.Context["sessionID"],
@@ -500,3 +504,17 @@ function held(reason: string, detail?: string) {
   const error = new RelayWorkflowBinding.Held({ reason, ...(detail === undefined ? {} : { detail }) })
   return new Tool.Failure({ message: error.message, metadata: { status: "HOLD", reason } })
 }
+/** Read the exact five-axiom WorkCard from the immutable retained author reply, not a new caller payload. */
+export const readBoardWorkCard=Effect.fn("MaestroPlanningTools.readBoardWorkCard")(function*(s:Pick<MaestroChainTools.Services,"db"|"store">,plan:typeof MaestroEvent.PlanRevision.RecordedV4.data.Type){
+  const a=plan.upstreamAttribution
+  if(!BoardNative.isPlanningSession(a.authorSessionID))return yield* new Tool.Failure({message:"Reserved native WorkCard required"})
+  const h=yield* NativeSession.historicalDelivery(s.db,s.store,a.dispatch.eventID).pipe(Effect.mapError(e=>new Tool.Failure({message:String(e)})),Effect.catchDefect(()=>Effect.fail(new Tool.Failure({message:"Native WorkCard source missing"}))))
+  if(!h.reply||h.reply.replyID!==a.authorMessageID||h.intent.binding.id!==a.authorSessionID||h.intent.binding.parentID!==a.parentSessionID||h.scope.projectID!==a.dispatch.boardProjectID||h.scope.issueID!==a.dispatch.issueID)return yield* new Tool.Failure({message:"Native WorkCard source mismatch"})
+  const text=h.reply.reply.content.flatMap(p=>p.type==="text"?[p.text]:[]).join("\n"),card=UpstreamResult.parse(text)
+  if(!card||card.outcome!=="done"||card.blockers.length||GovernanceRecordsV2.hash({text,card})!==a.dispatch.proposalHash)return yield* new Tool.Failure({message:"Native WorkCard proposal hash mismatch"})
+  const raw=UpstreamResult.taggedBlock(text,"board-plan",false)
+  if(!raw)return yield* new Tool.Failure({message:"Exact native plan proposal missing"})
+  const proposal=yield* Schema.decodeUnknownEffect(Schema.fromJsonString(BoardPlanInput))(raw,{onExcessProperty:"error"}).pipe(Effect.mapError(()=>new Tool.Failure({message:"Malformed native plan proposal"})))
+  if(!proposal.workCard||validateWorkContract({kind:"work-package",body:proposal.workCard}).status!=="VALID")return yield* new Tool.Failure({message:"Native five-axiom WorkCard required"})
+  return proposal.workCard
+})

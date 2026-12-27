@@ -1906,21 +1906,77 @@ const adaptGroup29 = (raw: RawClient["server.trust"]) => ({
   revoke: Endpoint29_2(raw),
 })
 
-type Endpoint30_0Request = Parameters<RawClient["server.board"]["board.nativeProject"]>[0]
-type Endpoint30_0Input = { readonly coreProjectID: Endpoint30_0Request["params"]["coreProjectID"] }
+type Endpoint30_0Request = Parameters<RawClient["server.board"]["board.nativeCapture"]>[0]
+type Endpoint30_0Input = {
+  readonly coreProjectID: Endpoint30_0Request["params"]["coreProjectID"]
+  readonly projectID: Endpoint30_0Request["payload"]["projectID"]
+  readonly commandID: Endpoint30_0Request["payload"]["commandID"]
+  readonly title: Endpoint30_0Request["payload"]["title"]
+  readonly body: Endpoint30_0Request["payload"]["body"]
+  readonly epic: Endpoint30_0Request["payload"]["epic"]
+}
 const Endpoint30_0 = (raw: RawClient["server.board"]) => (input: Endpoint30_0Input) =>
+  raw["board.nativeCapture"]({
+    params: { coreProjectID: input["coreProjectID"] },
+    payload: {
+      projectID: input["projectID"],
+      commandID: input["commandID"],
+      title: input["title"],
+      body: input["body"],
+      epic: input["epic"],
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint30_1Request = Parameters<RawClient["server.board"]["board.nativePlan"]>[0]
+type Endpoint30_1Input = {
+  readonly coreProjectID: Endpoint30_1Request["params"]["coreProjectID"]
+  readonly issueID: Endpoint30_1Request["params"]["issueID"]
+  readonly through: Endpoint30_1Request["query"]["through"]
+}
+const Endpoint30_1 = (raw: RawClient["server.board"]) => (input: Endpoint30_1Input) =>
+  raw["board.nativePlan"]({
+    params: { coreProjectID: input["coreProjectID"], issueID: input["issueID"] },
+    query: { through: input["through"] },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint30_2Request = Parameters<RawClient["server.board"]["board.nativePlanning"]>[0]
+type Endpoint30_2Input = {
+  readonly coreProjectID: Endpoint30_2Request["params"]["coreProjectID"]
+  readonly issueID: Endpoint30_2Request["params"]["issueID"]
+}
+const Endpoint30_2 = (raw: RawClient["server.board"]) => (input: Endpoint30_2Input) =>
+  raw["board.nativePlanning"]({ params: { coreProjectID: input["coreProjectID"], issueID: input["issueID"] } }).pipe(
+    Effect.mapError(mapClientError),
+  )
+
+type Endpoint30_3Request = Parameters<RawClient["server.board"]["board.nativeStage"]>[0]
+type Endpoint30_3Input = {
+  readonly coreProjectID: Endpoint30_3Request["params"]["coreProjectID"]
+  readonly issueID: Endpoint30_3Request["params"]["issueID"]
+  readonly projectID: Endpoint30_3Request["payload"]["projectID"]
+  readonly authoritySessionID: Endpoint30_3Request["payload"]["authoritySessionID"]
+}
+const Endpoint30_3 = (raw: RawClient["server.board"]) => (input: Endpoint30_3Input) =>
+  raw["board.nativeStage"]({
+    params: { coreProjectID: input["coreProjectID"], issueID: input["issueID"] },
+    payload: { projectID: input["projectID"], authoritySessionID: input["authoritySessionID"] },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint30_4Request = Parameters<RawClient["server.board"]["board.nativeProject"]>[0]
+type Endpoint30_4Input = { readonly coreProjectID: Endpoint30_4Request["params"]["coreProjectID"] }
+const Endpoint30_4 = (raw: RawClient["server.board"]) => (input: Endpoint30_4Input) =>
   raw["board.nativeProject"]({ params: { coreProjectID: input["coreProjectID"] } }).pipe(
     Effect.mapError(mapClientError),
   )
 
-type Endpoint30_1Request = Parameters<RawClient["server.board"]["board.nativeJournal"]>[0]
-type Endpoint30_1Input = {
-  readonly coreProjectID: Endpoint30_1Request["params"]["coreProjectID"]
-  readonly issueID: Endpoint30_1Request["params"]["issueID"]
-  readonly after?: Endpoint30_1Request["query"]["after"]
-  readonly through?: Endpoint30_1Request["query"]["through"]
+type Endpoint30_5Request = Parameters<RawClient["server.board"]["board.nativeJournal"]>[0]
+type Endpoint30_5Input = {
+  readonly coreProjectID: Endpoint30_5Request["params"]["coreProjectID"]
+  readonly issueID: Endpoint30_5Request["params"]["issueID"]
+  readonly after?: Endpoint30_5Request["query"]["after"]
+  readonly through?: Endpoint30_5Request["query"]["through"]
 }
-const Endpoint30_1 = (raw: RawClient["server.board"]) => (input: Endpoint30_1Input) =>
+const Endpoint30_5 = (raw: RawClient["server.board"]) => (input: Endpoint30_5Input) =>
   raw["board.nativeJournal"]({
     params: { coreProjectID: input["coreProjectID"], issueID: input["issueID"] },
     query: {
@@ -1929,16 +1985,16 @@ const Endpoint30_1 = (raw: RawClient["server.board"]) => (input: Endpoint30_1Inp
     },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_2Request = Parameters<RawClient["server.board"]["board.create"]>[0]
-type Endpoint30_2Input = {
-  readonly key: Endpoint30_2Request["params"]["key"]
-  readonly title: Endpoint30_2Request["payload"]["title"]
-  readonly body?: Endpoint30_2Request["payload"]["body"]
-  readonly type?: Endpoint30_2Request["payload"]["type"]
-  readonly epic?: Endpoint30_2Request["payload"]["epic"]
-  readonly estimate?: Endpoint30_2Request["payload"]["estimate"]
+type Endpoint30_6Request = Parameters<RawClient["server.board"]["board.create"]>[0]
+type Endpoint30_6Input = {
+  readonly key: Endpoint30_6Request["params"]["key"]
+  readonly title: Endpoint30_6Request["payload"]["title"]
+  readonly body?: Endpoint30_6Request["payload"]["body"]
+  readonly type?: Endpoint30_6Request["payload"]["type"]
+  readonly epic?: Endpoint30_6Request["payload"]["epic"]
+  readonly estimate?: Endpoint30_6Request["payload"]["estimate"]
 }
-const Endpoint30_2 = (raw: RawClient["server.board"]) => (input: Endpoint30_2Input) =>
+const Endpoint30_6 = (raw: RawClient["server.board"]) => (input: Endpoint30_6Input) =>
   raw["board.create"]({
     params: { key: input["key"] },
     payload: {
@@ -1950,106 +2006,106 @@ const Endpoint30_2 = (raw: RawClient["server.board"]) => (input: Endpoint30_2Inp
     },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_3Request = Parameters<RawClient["server.board"]["board.execution"]>[0]
-type Endpoint30_3Input = {
-  readonly key: Endpoint30_3Request["params"]["key"]
-  readonly number: Endpoint30_3Request["params"]["number"]
+type Endpoint30_7Request = Parameters<RawClient["server.board"]["board.execution"]>[0]
+type Endpoint30_7Input = {
+  readonly key: Endpoint30_7Request["params"]["key"]
+  readonly number: Endpoint30_7Request["params"]["number"]
 }
-const Endpoint30_3 = (raw: RawClient["server.board"]) => (input: Endpoint30_3Input) =>
+const Endpoint30_7 = (raw: RawClient["server.board"]) => (input: Endpoint30_7Input) =>
   raw["board.execution"]({ params: { key: input["key"], number: input["number"] } }).pipe(
     Effect.mapError(mapClientError),
   )
 
-type Endpoint30_4Request = Parameters<RawClient["server.board"]["board.list"]>[0]
-type Endpoint30_4Input = { readonly archived?: Endpoint30_4Request["query"]["archived"] }
-const Endpoint30_4 = (raw: RawClient["server.board"]) => (input?: Endpoint30_4Input) =>
+type Endpoint30_8Request = Parameters<RawClient["server.board"]["board.list"]>[0]
+type Endpoint30_8Input = { readonly archived?: Endpoint30_8Request["query"]["archived"] }
+const Endpoint30_8 = (raw: RawClient["server.board"]) => (input?: Endpoint30_8Input) =>
   raw["board.list"]({
     query: { ...(input?.["archived"] === undefined ? {} : { archived: input?.["archived"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_5Request = Parameters<RawClient["server.board"]["board.get"]>[0]
-type Endpoint30_5Input = { readonly key: Endpoint30_5Request["params"]["key"] }
-const Endpoint30_5 = (raw: RawClient["server.board"]) => (input: Endpoint30_5Input) =>
+type Endpoint30_9Request = Parameters<RawClient["server.board"]["board.get"]>[0]
+type Endpoint30_9Input = { readonly key: Endpoint30_9Request["params"]["key"] }
+const Endpoint30_9 = (raw: RawClient["server.board"]) => (input: Endpoint30_9Input) =>
   raw["board.get"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_6Request = Parameters<RawClient["server.board"]["board.issue"]>[0]
-type Endpoint30_6Input = {
-  readonly key: Endpoint30_6Request["params"]["key"]
-  readonly number: Endpoint30_6Request["params"]["number"]
+type Endpoint30_10Request = Parameters<RawClient["server.board"]["board.issue"]>[0]
+type Endpoint30_10Input = {
+  readonly key: Endpoint30_10Request["params"]["key"]
+  readonly number: Endpoint30_10Request["params"]["number"]
 }
-const Endpoint30_6 = (raw: RawClient["server.board"]) => (input: Endpoint30_6Input) =>
+const Endpoint30_10 = (raw: RawClient["server.board"]) => (input: Endpoint30_10Input) =>
   raw["board.issue"]({ params: { key: input["key"], number: input["number"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_7Request = Parameters<RawClient["server.board"]["board.activity"]>[0]
-type Endpoint30_7Input = {
-  readonly key: Endpoint30_7Request["params"]["key"]
-  readonly since?: Endpoint30_7Request["query"]["since"]
+type Endpoint30_11Request = Parameters<RawClient["server.board"]["board.activity"]>[0]
+type Endpoint30_11Input = {
+  readonly key: Endpoint30_11Request["params"]["key"]
+  readonly since?: Endpoint30_11Request["query"]["since"]
 }
-const Endpoint30_7 = (raw: RawClient["server.board"]) => (input: Endpoint30_7Input) =>
+const Endpoint30_11 = (raw: RawClient["server.board"]) => (input: Endpoint30_11Input) =>
   raw["board.activity"]({
     params: { key: input["key"] },
     query: { ...(input["since"] === undefined ? {} : { since: input["since"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_8Request = Parameters<RawClient["server.board"]["board.answer"]>[0]
-type Endpoint30_8Input = {
-  readonly key: Endpoint30_8Request["params"]["key"]
-  readonly id: Endpoint30_8Request["params"]["id"]
-  readonly option: Endpoint30_8Request["payload"]["option"]
-  readonly text?: Endpoint30_8Request["payload"]["text"]
+type Endpoint30_12Request = Parameters<RawClient["server.board"]["board.answer"]>[0]
+type Endpoint30_12Input = {
+  readonly key: Endpoint30_12Request["params"]["key"]
+  readonly id: Endpoint30_12Request["params"]["id"]
+  readonly option: Endpoint30_12Request["payload"]["option"]
+  readonly text?: Endpoint30_12Request["payload"]["text"]
 }
-const Endpoint30_8 = (raw: RawClient["server.board"]) => (input: Endpoint30_8Input) =>
+const Endpoint30_12 = (raw: RawClient["server.board"]) => (input: Endpoint30_12Input) =>
   raw["board.answer"]({
     params: { key: input["key"], id: input["id"] },
     payload: { option: input["option"], ...(input["text"] === undefined ? {} : { text: input["text"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_9Request = Parameters<RawClient["server.board"]["board.note"]>[0]
-type Endpoint30_9Input = {
-  readonly key: Endpoint30_9Request["params"]["key"]
-  readonly number: Endpoint30_9Request["params"]["number"]
-  readonly body: Endpoint30_9Request["payload"]["body"]
+type Endpoint30_13Request = Parameters<RawClient["server.board"]["board.note"]>[0]
+type Endpoint30_13Input = {
+  readonly key: Endpoint30_13Request["params"]["key"]
+  readonly number: Endpoint30_13Request["params"]["number"]
+  readonly body: Endpoint30_13Request["payload"]["body"]
 }
-const Endpoint30_9 = (raw: RawClient["server.board"]) => (input: Endpoint30_9Input) =>
+const Endpoint30_13 = (raw: RawClient["server.board"]) => (input: Endpoint30_13Input) =>
   raw["board.note"]({ params: { key: input["key"], number: input["number"] }, payload: { body: input["body"] } }).pipe(
     Effect.mapError(mapClientError),
   )
 
-type Endpoint30_10Request = Parameters<RawClient["server.board"]["board.noteEdit"]>[0]
-type Endpoint30_10Input = {
-  readonly key: Endpoint30_10Request["params"]["key"]
-  readonly number: Endpoint30_10Request["params"]["number"]
-  readonly id: Endpoint30_10Request["params"]["id"]
-  readonly body: Endpoint30_10Request["payload"]["body"]
+type Endpoint30_14Request = Parameters<RawClient["server.board"]["board.noteEdit"]>[0]
+type Endpoint30_14Input = {
+  readonly key: Endpoint30_14Request["params"]["key"]
+  readonly number: Endpoint30_14Request["params"]["number"]
+  readonly id: Endpoint30_14Request["params"]["id"]
+  readonly body: Endpoint30_14Request["payload"]["body"]
 }
-const Endpoint30_10 = (raw: RawClient["server.board"]) => (input: Endpoint30_10Input) =>
+const Endpoint30_14 = (raw: RawClient["server.board"]) => (input: Endpoint30_14Input) =>
   raw["board.noteEdit"]({
     params: { key: input["key"], number: input["number"], id: input["id"] },
     payload: { body: input["body"] },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_11Request = Parameters<RawClient["server.board"]["board.noteDelete"]>[0]
-type Endpoint30_11Input = {
-  readonly key: Endpoint30_11Request["params"]["key"]
-  readonly number: Endpoint30_11Request["params"]["number"]
-  readonly id: Endpoint30_11Request["params"]["id"]
+type Endpoint30_15Request = Parameters<RawClient["server.board"]["board.noteDelete"]>[0]
+type Endpoint30_15Input = {
+  readonly key: Endpoint30_15Request["params"]["key"]
+  readonly number: Endpoint30_15Request["params"]["number"]
+  readonly id: Endpoint30_15Request["params"]["id"]
 }
-const Endpoint30_11 = (raw: RawClient["server.board"]) => (input: Endpoint30_11Input) =>
+const Endpoint30_15 = (raw: RawClient["server.board"]) => (input: Endpoint30_15Input) =>
   raw["board.noteDelete"]({ params: { key: input["key"], number: input["number"], id: input["id"] } }).pipe(
     Effect.mapError(mapClientError),
   )
 
-type Endpoint30_12Request = Parameters<RawClient["server.board"]["board.attach"]>[0]
-type Endpoint30_12Input = {
-  readonly key: Endpoint30_12Request["params"]["key"]
-  readonly number: Endpoint30_12Request["params"]["number"]
-  readonly kind: Endpoint30_12Request["payload"]["kind"]
-  readonly name: Endpoint30_12Request["payload"]["name"]
-  readonly mime?: Endpoint30_12Request["payload"]["mime"]
-  readonly data?: Endpoint30_12Request["payload"]["data"]
-  readonly value?: Endpoint30_12Request["payload"]["value"]
+type Endpoint30_16Request = Parameters<RawClient["server.board"]["board.attach"]>[0]
+type Endpoint30_16Input = {
+  readonly key: Endpoint30_16Request["params"]["key"]
+  readonly number: Endpoint30_16Request["params"]["number"]
+  readonly kind: Endpoint30_16Request["payload"]["kind"]
+  readonly name: Endpoint30_16Request["payload"]["name"]
+  readonly mime?: Endpoint30_16Request["payload"]["mime"]
+  readonly data?: Endpoint30_16Request["payload"]["data"]
+  readonly value?: Endpoint30_16Request["payload"]["value"]
 }
-const Endpoint30_12 = (raw: RawClient["server.board"]) => (input: Endpoint30_12Input) =>
+const Endpoint30_16 = (raw: RawClient["server.board"]) => (input: Endpoint30_16Input) =>
   raw["board.attach"]({
     params: { key: input["key"], number: input["number"] },
     payload: {
@@ -2061,66 +2117,66 @@ const Endpoint30_12 = (raw: RawClient["server.board"]) => (input: Endpoint30_12I
     },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_13Request = Parameters<RawClient["server.board"]["board.attachmentRemove"]>[0]
-type Endpoint30_13Input = {
-  readonly key: Endpoint30_13Request["params"]["key"]
-  readonly number: Endpoint30_13Request["params"]["number"]
-  readonly id: Endpoint30_13Request["params"]["id"]
+type Endpoint30_17Request = Parameters<RawClient["server.board"]["board.attachmentRemove"]>[0]
+type Endpoint30_17Input = {
+  readonly key: Endpoint30_17Request["params"]["key"]
+  readonly number: Endpoint30_17Request["params"]["number"]
+  readonly id: Endpoint30_17Request["params"]["id"]
 }
-const Endpoint30_13 = (raw: RawClient["server.board"]) => (input: Endpoint30_13Input) =>
+const Endpoint30_17 = (raw: RawClient["server.board"]) => (input: Endpoint30_17Input) =>
   raw["board.attachmentRemove"]({ params: { key: input["key"], number: input["number"], id: input["id"] } }).pipe(
     Effect.mapError(mapClientError),
   )
 
-type Endpoint30_14Request = Parameters<RawClient["server.board"]["board.undo"]>[0]
-type Endpoint30_14Input = {
-  readonly key: Endpoint30_14Request["params"]["key"]
-  readonly id: Endpoint30_14Request["params"]["id"]
+type Endpoint30_18Request = Parameters<RawClient["server.board"]["board.undo"]>[0]
+type Endpoint30_18Input = {
+  readonly key: Endpoint30_18Request["params"]["key"]
+  readonly id: Endpoint30_18Request["params"]["id"]
 }
-const Endpoint30_14 = (raw: RawClient["server.board"]) => (input: Endpoint30_14Input) =>
+const Endpoint30_18 = (raw: RawClient["server.board"]) => (input: Endpoint30_18Input) =>
   raw["board.undo"]({ params: { key: input["key"], id: input["id"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_15Request = Parameters<RawClient["server.board"]["board.spend"]>[0]
-type Endpoint30_15Input = { readonly key: Endpoint30_15Request["params"]["key"] }
-const Endpoint30_15 = (raw: RawClient["server.board"]) => (input: Endpoint30_15Input) =>
+type Endpoint30_19Request = Parameters<RawClient["server.board"]["board.spend"]>[0]
+type Endpoint30_19Input = { readonly key: Endpoint30_19Request["params"]["key"] }
+const Endpoint30_19 = (raw: RawClient["server.board"]) => (input: Endpoint30_19Input) =>
   raw["board.spend"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_16Request = Parameters<RawClient["server.board"]["board.decisions"]>[0]
-type Endpoint30_16Input = { readonly key: Endpoint30_16Request["params"]["key"] }
-const Endpoint30_16 = (raw: RawClient["server.board"]) => (input: Endpoint30_16Input) =>
+type Endpoint30_20Request = Parameters<RawClient["server.board"]["board.decisions"]>[0]
+type Endpoint30_20Input = { readonly key: Endpoint30_20Request["params"]["key"] }
+const Endpoint30_20 = (raw: RawClient["server.board"]) => (input: Endpoint30_20Input) =>
   raw["board.decisions"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_17Request = Parameters<RawClient["server.board"]["board.decisionChange"]>[0]
-type Endpoint30_17Input = {
-  readonly key: Endpoint30_17Request["params"]["key"]
-  readonly id: Endpoint30_17Request["params"]["id"]
-  readonly option: Endpoint30_17Request["payload"]["option"]
-  readonly text?: Endpoint30_17Request["payload"]["text"]
+type Endpoint30_21Request = Parameters<RawClient["server.board"]["board.decisionChange"]>[0]
+type Endpoint30_21Input = {
+  readonly key: Endpoint30_21Request["params"]["key"]
+  readonly id: Endpoint30_21Request["params"]["id"]
+  readonly option: Endpoint30_21Request["payload"]["option"]
+  readonly text?: Endpoint30_21Request["payload"]["text"]
 }
-const Endpoint30_17 = (raw: RawClient["server.board"]) => (input: Endpoint30_17Input) =>
+const Endpoint30_21 = (raw: RawClient["server.board"]) => (input: Endpoint30_21Input) =>
   raw["board.decisionChange"]({
     params: { key: input["key"], id: input["id"] },
     payload: { option: input["option"], ...(input["text"] === undefined ? {} : { text: input["text"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_18Request = Parameters<RawClient["server.board"]["board.proof"]>[0]
-type Endpoint30_18Input = {
-  readonly key: Endpoint30_18Request["params"]["key"]
-  readonly number: Endpoint30_18Request["params"]["number"]
+type Endpoint30_22Request = Parameters<RawClient["server.board"]["board.proof"]>[0]
+type Endpoint30_22Input = {
+  readonly key: Endpoint30_22Request["params"]["key"]
+  readonly number: Endpoint30_22Request["params"]["number"]
 }
-const Endpoint30_18 = (raw: RawClient["server.board"]) => (input: Endpoint30_18Input) =>
+const Endpoint30_22 = (raw: RawClient["server.board"]) => (input: Endpoint30_22Input) =>
   raw["board.proof"]({ params: { key: input["key"], number: input["number"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_19Request = Parameters<RawClient["server.board"]["board.settings"]>[0]
-type Endpoint30_19Input = {
-  readonly key: Endpoint30_19Request["params"]["key"]
-  readonly target_date?: Endpoint30_19Request["payload"]["target_date"]
-  readonly budget_usd?: Endpoint30_19Request["payload"]["budget_usd"]
-  readonly review_tier?: Endpoint30_19Request["payload"]["review_tier"]
-  readonly review_accepted_unavailable?: Endpoint30_19Request["payload"]["review_accepted_unavailable"]
-  readonly reason?: Endpoint30_19Request["payload"]["reason"]
+type Endpoint30_23Request = Parameters<RawClient["server.board"]["board.settings"]>[0]
+type Endpoint30_23Input = {
+  readonly key: Endpoint30_23Request["params"]["key"]
+  readonly target_date?: Endpoint30_23Request["payload"]["target_date"]
+  readonly budget_usd?: Endpoint30_23Request["payload"]["budget_usd"]
+  readonly review_tier?: Endpoint30_23Request["payload"]["review_tier"]
+  readonly review_accepted_unavailable?: Endpoint30_23Request["payload"]["review_accepted_unavailable"]
+  readonly reason?: Endpoint30_23Request["payload"]["reason"]
 }
-const Endpoint30_19 = (raw: RawClient["server.board"]) => (input: Endpoint30_19Input) =>
+const Endpoint30_23 = (raw: RawClient["server.board"]) => (input: Endpoint30_23Input) =>
   raw["board.settings"]({
     params: { key: input["key"] },
     payload: {
@@ -2134,115 +2190,119 @@ const Endpoint30_19 = (raw: RawClient["server.board"]) => (input: Endpoint30_19I
     },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_20Request = Parameters<RawClient["server.board"]["board.pause"]>[0]
-type Endpoint30_20Input = {
-  readonly key: Endpoint30_20Request["params"]["key"]
-  readonly reason?: Endpoint30_20Request["payload"]["reason"]
+type Endpoint30_24Request = Parameters<RawClient["server.board"]["board.pause"]>[0]
+type Endpoint30_24Input = {
+  readonly key: Endpoint30_24Request["params"]["key"]
+  readonly reason?: Endpoint30_24Request["payload"]["reason"]
 }
-const Endpoint30_20 = (raw: RawClient["server.board"]) => (input: Endpoint30_20Input) =>
+const Endpoint30_24 = (raw: RawClient["server.board"]) => (input: Endpoint30_24Input) =>
   raw["board.pause"]({
     params: { key: input["key"] },
     payload: { ...(input["reason"] === undefined ? {} : { reason: input["reason"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_21Request = Parameters<RawClient["server.board"]["board.resume"]>[0]
-type Endpoint30_21Input = { readonly key: Endpoint30_21Request["params"]["key"] }
-const Endpoint30_21 = (raw: RawClient["server.board"]) => (input: Endpoint30_21Input) =>
+type Endpoint30_25Request = Parameters<RawClient["server.board"]["board.resume"]>[0]
+type Endpoint30_25Input = { readonly key: Endpoint30_25Request["params"]["key"] }
+const Endpoint30_25 = (raw: RawClient["server.board"]) => (input: Endpoint30_25Input) =>
   raw["board.resume"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_22Request = Parameters<RawClient["server.board"]["board.archive"]>[0]
-type Endpoint30_22Input = { readonly key: Endpoint30_22Request["params"]["key"] }
-const Endpoint30_22 = (raw: RawClient["server.board"]) => (input: Endpoint30_22Input) =>
+type Endpoint30_26Request = Parameters<RawClient["server.board"]["board.archive"]>[0]
+type Endpoint30_26Input = { readonly key: Endpoint30_26Request["params"]["key"] }
+const Endpoint30_26 = (raw: RawClient["server.board"]) => (input: Endpoint30_26Input) =>
   raw["board.archive"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_23Request = Parameters<RawClient["server.board"]["board.unarchive"]>[0]
-type Endpoint30_23Input = { readonly key: Endpoint30_23Request["params"]["key"] }
-const Endpoint30_23 = (raw: RawClient["server.board"]) => (input: Endpoint30_23Input) =>
+type Endpoint30_27Request = Parameters<RawClient["server.board"]["board.unarchive"]>[0]
+type Endpoint30_27Input = { readonly key: Endpoint30_27Request["params"]["key"] }
+const Endpoint30_27 = (raw: RawClient["server.board"]) => (input: Endpoint30_27Input) =>
   raw["board.unarchive"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_24Request = Parameters<RawClient["server.board"]["board.githubSync"]>[0]
-type Endpoint30_24Input = { readonly key: Endpoint30_24Request["params"]["key"] }
-const Endpoint30_24 = (raw: RawClient["server.board"]) => (input: Endpoint30_24Input) =>
+type Endpoint30_28Request = Parameters<RawClient["server.board"]["board.githubSync"]>[0]
+type Endpoint30_28Input = { readonly key: Endpoint30_28Request["params"]["key"] }
+const Endpoint30_28 = (raw: RawClient["server.board"]) => (input: Endpoint30_28Input) =>
   raw["board.githubSync"]({ params: { key: input["key"] } }).pipe(Effect.mapError(mapClientError))
 
-type Endpoint30_25Request = Parameters<RawClient["server.board"]["board.pauseIssue"]>[0]
-type Endpoint30_25Input = {
-  readonly key: Endpoint30_25Request["params"]["key"]
-  readonly number: Endpoint30_25Request["params"]["number"]
-}
-const Endpoint30_25 = (raw: RawClient["server.board"]) => (input: Endpoint30_25Input) =>
-  raw["board.pauseIssue"]({ params: { key: input["key"], number: input["number"] } }).pipe(
-    Effect.mapError(mapClientError),
-  )
-
-type Endpoint30_26Request = Parameters<RawClient["server.board"]["board.resumeIssue"]>[0]
-type Endpoint30_26Input = {
-  readonly key: Endpoint30_26Request["params"]["key"]
-  readonly number: Endpoint30_26Request["params"]["number"]
-}
-const Endpoint30_26 = (raw: RawClient["server.board"]) => (input: Endpoint30_26Input) =>
-  raw["board.resumeIssue"]({ params: { key: input["key"], number: input["number"] } }).pipe(
-    Effect.mapError(mapClientError),
-  )
-
-type Endpoint30_27Request = Parameters<RawClient["server.board"]["board.hold"]>[0]
-type Endpoint30_27Input = {
-  readonly key: Endpoint30_27Request["params"]["key"]
-  readonly number: Endpoint30_27Request["params"]["number"]
-  readonly hold: Endpoint30_27Request["payload"]["hold"]
-}
-const Endpoint30_27 = (raw: RawClient["server.board"]) => (input: Endpoint30_27Input) =>
-  raw["board.hold"]({ params: { key: input["key"], number: input["number"] }, payload: { hold: input["hold"] } }).pipe(
-    Effect.mapError(mapClientError),
-  )
-
-type Endpoint30_28Request = Parameters<RawClient["server.board"]["board.accept"]>[0]
-type Endpoint30_28Input = {
-  readonly key: Endpoint30_28Request["params"]["key"]
-  readonly number: Endpoint30_28Request["params"]["number"]
-}
-const Endpoint30_28 = (raw: RawClient["server.board"]) => (input: Endpoint30_28Input) =>
-  raw["board.accept"]({ params: { key: input["key"], number: input["number"] } }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint30_29Request = Parameters<RawClient["server.board"]["board.decline"]>[0]
+type Endpoint30_29Request = Parameters<RawClient["server.board"]["board.pauseIssue"]>[0]
 type Endpoint30_29Input = {
   readonly key: Endpoint30_29Request["params"]["key"]
   readonly number: Endpoint30_29Request["params"]["number"]
 }
 const Endpoint30_29 = (raw: RawClient["server.board"]) => (input: Endpoint30_29Input) =>
+  raw["board.pauseIssue"]({ params: { key: input["key"], number: input["number"] } }).pipe(
+    Effect.mapError(mapClientError),
+  )
+
+type Endpoint30_30Request = Parameters<RawClient["server.board"]["board.resumeIssue"]>[0]
+type Endpoint30_30Input = {
+  readonly key: Endpoint30_30Request["params"]["key"]
+  readonly number: Endpoint30_30Request["params"]["number"]
+}
+const Endpoint30_30 = (raw: RawClient["server.board"]) => (input: Endpoint30_30Input) =>
+  raw["board.resumeIssue"]({ params: { key: input["key"], number: input["number"] } }).pipe(
+    Effect.mapError(mapClientError),
+  )
+
+type Endpoint30_31Request = Parameters<RawClient["server.board"]["board.hold"]>[0]
+type Endpoint30_31Input = {
+  readonly key: Endpoint30_31Request["params"]["key"]
+  readonly number: Endpoint30_31Request["params"]["number"]
+  readonly hold: Endpoint30_31Request["payload"]["hold"]
+}
+const Endpoint30_31 = (raw: RawClient["server.board"]) => (input: Endpoint30_31Input) =>
+  raw["board.hold"]({ params: { key: input["key"], number: input["number"] }, payload: { hold: input["hold"] } }).pipe(
+    Effect.mapError(mapClientError),
+  )
+
+type Endpoint30_32Request = Parameters<RawClient["server.board"]["board.accept"]>[0]
+type Endpoint30_32Input = {
+  readonly key: Endpoint30_32Request["params"]["key"]
+  readonly number: Endpoint30_32Request["params"]["number"]
+}
+const Endpoint30_32 = (raw: RawClient["server.board"]) => (input: Endpoint30_32Input) =>
+  raw["board.accept"]({ params: { key: input["key"], number: input["number"] } }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint30_33Request = Parameters<RawClient["server.board"]["board.decline"]>[0]
+type Endpoint30_33Input = {
+  readonly key: Endpoint30_33Request["params"]["key"]
+  readonly number: Endpoint30_33Request["params"]["number"]
+}
+const Endpoint30_33 = (raw: RawClient["server.board"]) => (input: Endpoint30_33Input) =>
   raw["board.decline"]({ params: { key: input["key"], number: input["number"] } }).pipe(Effect.mapError(mapClientError))
 
 const adaptGroup30 = (raw: RawClient["server.board"]) => ({
-  nativeProject: Endpoint30_0(raw),
-  nativeJournal: Endpoint30_1(raw),
-  create: Endpoint30_2(raw),
-  execution: Endpoint30_3(raw),
-  list: Endpoint30_4(raw),
-  get: Endpoint30_5(raw),
-  issue: Endpoint30_6(raw),
-  activity: Endpoint30_7(raw),
-  answer: Endpoint30_8(raw),
-  note: Endpoint30_9(raw),
-  noteEdit: Endpoint30_10(raw),
-  noteDelete: Endpoint30_11(raw),
-  attach: Endpoint30_12(raw),
-  attachmentRemove: Endpoint30_13(raw),
-  undo: Endpoint30_14(raw),
-  spend: Endpoint30_15(raw),
-  decisions: Endpoint30_16(raw),
-  decisionChange: Endpoint30_17(raw),
-  proof: Endpoint30_18(raw),
-  settings: Endpoint30_19(raw),
-  pause: Endpoint30_20(raw),
-  resume: Endpoint30_21(raw),
-  archive: Endpoint30_22(raw),
-  unarchive: Endpoint30_23(raw),
-  githubSync: Endpoint30_24(raw),
-  pauseIssue: Endpoint30_25(raw),
-  resumeIssue: Endpoint30_26(raw),
-  hold: Endpoint30_27(raw),
-  accept: Endpoint30_28(raw),
-  decline: Endpoint30_29(raw),
+  nativeCapture: Endpoint30_0(raw),
+  nativePlan: Endpoint30_1(raw),
+  nativePlanning: Endpoint30_2(raw),
+  nativeStage: Endpoint30_3(raw),
+  nativeProject: Endpoint30_4(raw),
+  nativeJournal: Endpoint30_5(raw),
+  create: Endpoint30_6(raw),
+  execution: Endpoint30_7(raw),
+  list: Endpoint30_8(raw),
+  get: Endpoint30_9(raw),
+  issue: Endpoint30_10(raw),
+  activity: Endpoint30_11(raw),
+  answer: Endpoint30_12(raw),
+  note: Endpoint30_13(raw),
+  noteEdit: Endpoint30_14(raw),
+  noteDelete: Endpoint30_15(raw),
+  attach: Endpoint30_16(raw),
+  attachmentRemove: Endpoint30_17(raw),
+  undo: Endpoint30_18(raw),
+  spend: Endpoint30_19(raw),
+  decisions: Endpoint30_20(raw),
+  decisionChange: Endpoint30_21(raw),
+  proof: Endpoint30_22(raw),
+  settings: Endpoint30_23(raw),
+  pause: Endpoint30_24(raw),
+  resume: Endpoint30_25(raw),
+  archive: Endpoint30_26(raw),
+  unarchive: Endpoint30_27(raw),
+  githubSync: Endpoint30_28(raw),
+  pauseIssue: Endpoint30_29(raw),
+  resumeIssue: Endpoint30_30(raw),
+  hold: Endpoint30_31(raw),
+  accept: Endpoint30_32(raw),
+  decline: Endpoint30_33(raw),
 })
 
 type Endpoint31_0Request = Parameters<RawClient["server.relay.document"]["relay.document.list"]>[0]

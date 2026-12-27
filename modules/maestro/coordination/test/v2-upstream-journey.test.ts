@@ -1,8 +1,44 @@
+import {BoardNativePlanRead} from "../src/v2/board-native-plan-read"
+import { MaestroBoardPlanningHost } from "../src/v2/board-planning-host"
+import { BoardDependencyTable } from "@orchestra/core/board/sql"
+import { SessionTable, SessionInputTable } from "@orchestra/core/session/sql"
+import { ProjectTable } from "@orchestra/core/project/sql"
+import { SessionMessage } from "@orchestra/schema/session-message"
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { Deferred, Effect, Layer, LayerMap, Option, Schema, Stream } from "effect"
-import { LLMClient, LLMEvent, type LLMRequest } from "@orchestra/llm"
+import { Deferred, Effect, Exit, Layer, LayerMap, Option, Schema, Stream } from "effect"
+import { LLMClient, LLMEvent, LLMError, TransportReason, type LLMRequest } from "@orchestra/llm"
 import { AgentV2 } from "@orchestra/core/agent"
+import { Board } from "@orchestra/core/board/board"
+import { BoardNative } from "@orchestra/core/board/native"
+import { NativeSession } from "@orchestra/core/board/native-session"
+import { atlas,units } from "./fixture/native-board-atlas"
+import fs from "node:fs/promises"
+import path from "node:path"
+import { GitCli } from "@orchestra/core/git-cli"
+import { FSUtil } from "@orchestra/core/fs-util"
+import { SkillV2 } from "@orchestra/core/skill"
+import { TaskGovernance } from "@orchestra/core/tool/task-governance"
+import { AuthoringStore } from "@orchestra/relay/authoring/store"
+import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
+import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { WorkflowRelayV2 } from "../src/v2/workflow/relay"
+import { GovernanceRecordsV2 } from "../src/v2/governance/records"
+import { WorkflowAdmissionV2 } from "../src/v2/governance/workflow-admission"
+import type { Writer } from "@orchestra/schema/board"
+
+import { BoardNativePlanning } from "../src/v2/board-native-planning"
+import { ReviewResultV2 } from "../src/v2/governance/review-result"
+import { BoardNativeReview } from "../src/v2/board-native-review"
+import { BoardNativeEvidence } from "../src/v2/board-native-evidence"
+import { MaestroReviewTools } from "../src/v2/tools/review"
+import { HOST_FACTS,HOST_OUTCOMES,line,eligibleEntry,fenced } from "./fixture/lucy-governed-data"
+
+import { BoardNativeAdmission } from "../src/v2/board-native-admission"
+import { BoardNativeValidation } from "../src/v2/board-native-validation"
+import { MaestroReviewRecords } from "../src/v2/tools/review-records"
+import { MaestroPlanningTools } from "../src/v2/tools/planning"
+import { eq } from "drizzle-orm"
 import { Catalog } from "@orchestra/core/catalog"
 import { Config } from "@orchestra/core/config"
 import { Credential } from "@orchestra/core/credential"
@@ -10,6 +46,8 @@ import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { makeGlobalNode } from "@orchestra/core/effect/app-node"
+import { AppProcess } from "@orchestra/core/process"
 import { EventV2 } from "@orchestra/core/event"
 import { Global } from "@orchestra/core/global"
 import { Integration } from "@orchestra/core/integration"
@@ -24,7 +62,7 @@ import { ProjectV2 } from "@orchestra/core/project"
 import { ProviderV2 } from "@orchestra/core/provider"
 import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
 import { AbsolutePath } from "@orchestra/core/schema"
-import { SessionRecoveryControl, SessionStore, SessionV2 } from "@orchestra/core/session"
+import { SessionRecoveryControl, SessionStore, SessionV2, SessionInput } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { SessionRunCoordinator } from "@orchestra/core/session/run-coordinator"
 import { SessionRunner } from "@orchestra/core/session/runner"
@@ -147,6 +185,39 @@ function observed(request: LLMRequest, id: string) {
 // The provider is scripted. Each continuation must receive the actual preceding tool result;
 // this proves a traversable route, not spontaneous model selection or a rendered UI.
 type Case = typeof wind | typeof handoff
+const nativeBoardCase={boardNative:true as const,owner:"Prepare a CSV export; preserve original line breaks.\nShow the acceptance requirement.",second:"Second capture: missing access.",lost:"Third card: accepted transport then acknowledgment lost."}
+type JourneyCase=Case|typeof nativeBoardCase
+const isBoard=(s:JourneyCase):s is typeof nativeBoardCase=>"boardNative" in s
+const readyAssessment={kind:"work",goal:"CSV export",known:[{text:"CSV requested",source:"stakeholder"}],proposals:[],unknowns:[],uncertainty:"Bounded fixture",activeWorkEffect:"none",reason:"Goal clear"}
+const nativePlanText=["Draft proposal only.","```board-plan",JSON.stringify({goal:"CSV export",acceptance:["CSV downloads"]}),"```","```upstream-result",JSON.stringify({outcome:"done",artifacts:[{kind:"plan"}],blockers:[],risks:[],nextActions:["Validate planned scope"]}),"```"].join("\n")
+function coldTurn(req:LLMRequest,data:{validationID:string;workCard:string}){
+ const text=req.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n')??''
+ const recorded=result(req,'board-cold-record');if(recorded){expect(recorded.name).toBe(MaestroReviewTools.names.review);expect(recorded.result.type).not.toBe('error');expect(JSON.stringify(recorded.result)).toContain('APPROVE');return answer('Native review receipt recorded.')}
+ if(text.includes('Stage: entry.'))return answer(eligibleEntry())
+ if(text.includes('artifact JSON:')&&!text.includes('entry stage returned no eligible record')){
+  const start=text.indexOf(HOST_FACTS);if(start<0)throw Error('Actual host check facts absent');const facts=JSON.parse(text.slice(start+HOST_FACTS.length).split('\n')[0]);if(facts.blockers.length){
+    const jsonAfter=(marker:string)=>{const n=text.indexOf(marker);if(n<0)throw Error('Missing '+marker);return JSON.parse(text.slice(n+marker.length).split('\n')[0])}
+    const routing=jsonAfter("Routing record (embed it verbatim as the card's routing):\n")
+    const scope=JSON.parse(line(text,'Scope: ')!)
+    const coverage=text.includes('Coverage the host recorded:\n')?jsonAfter('Coverage the host recorded:\n'):{examined:[],notExamined:[{item:'required scanner',reason:'check-unavailable'}]}
+    return answer(fenced('review-result',{outcome:'blocked',profile:routing.profile.id,tier:routing.tier.raise?.id??routing.tier.id,overlays:[],routing,scope,findings:[],questions:[],checks:facts.checks,coverage,handoffs:[],blockers:facts.blockers,risks:[],nextActions:['Provide the required analyzer sandbox dependencies in the authorized host.']}))
+  }
+  if(!req.tools.some(t=>t.name===MaestroReviewTools.names.review)){if(req.tools.some(t=>t.name==='discover_tools')&&!result(req,'board-review-discovery'))return call('board-review-discovery','discover_tools',{path:MaestroReviewTools.names.review});throw Error('Exact finish review tool not advertised')}
+  const outcomes=text.indexOf(HOST_OUTCOMES);if(outcomes<0)throw Error('Actual host outcomes absent');const reviewInput={validationRecordID:data.validationID,workCard:data.workCard,stage:'plan',verdict:'APPROVE',findings:[],reviewMethodVersion:line(text,'reviewMethodVersion: '),routingDigest:line(text,'routingDigest: '),catalogDigest:line(text,'catalogDigest: '),items:JSON.parse(text.slice(outcomes+HOST_OUTCOMES.length).split('\n')[0]),artifact:JSON.parse(line(text,'artifact JSON: ')!),checks:JSON.parse(line(text,'checks JSON: ')!)};return call('board-cold-record',MaestroReviewTools.names.review,reviewInput)
+ }
+ throw Error('Unexpected actual cold review stage: '+text.slice(0,240))
+}
+function nativeTurn(spec:typeof nativeBoardCase,req:LLMRequest,position:number,planResponse:string){
+  expect(req.tools).toHaveLength(0)
+  const text=req.messages.filter(m=>m.role==="user").at(-1)?.content.flatMap(p=>p.type==="text"?[p.text]:[]).join("\n")
+  if(position===0){expect(text).toContain("Board-host context");expect(text).toContain(JSON.stringify(spec.owner).slice(1,-1));return answer(["```board-admission",JSON.stringify(readyAssessment),"```"].join("\n"))}
+  if(position===1){expect(text).toContain("Board-host assigned planning context");expect(text).toContain(JSON.stringify(spec.owner).slice(1,-1));return answer(planResponse)}
+  if(position===2){expect(text).toContain(spec.second);return answer(["```board-admission",JSON.stringify({...readyAssessment,unknowns:["Missing access"],reason:"Material blocker"}),"```"].join("\n"))}
+  if(position===3){expect(text).toContain(spec.lost);return answer(["```board-admission",JSON.stringify(readyAssessment),"```"].join("\n"))}
+  if(position===4){expect(text).toContain(spec.lost);expect(text).toContain("Board-host assigned planning context");return Stream.fail(new LLMError({module:"fixture",method:"stream",reason:new TransportReason({message:"Accepted request; response acknowledgment deliberately lost"})}))}
+  throw Error("Unexpected provider request in Board-native controlled journey")
+}
+
 function turn(spec: Case, request: LLMRequest, position: number, discover: boolean): Stream.Stream<LLMEvent> {
   const index = position - Number(discover)
   const { name } = spec
@@ -231,8 +302,9 @@ function turn(spec: Case, request: LLMRequest, position: number, discover: boole
 
 // Same binding strategy as Core's Task fixture: the production coordinator drains the
 // matching registered runner even when the parent is waiting for a child to finish.
-const journey = (spec: Case) => Effect.gen(function* () {
+const journey = (spec: JourneyCase) => Effect.gen(function* () {
   const directory = AbsolutePath.make(yield* worktree)
+  const coreProjectID=isBoard(spec)?ProjectV2.ID.make('board-runner-fixture'):ProjectV2.ID.global
   const data = yield* worktree
   const ready = yield* Deferred.make<SessionRunner.Interface>()
   const coordinator = yield* SessionRunCoordinator.make<SessionV2.ID, SessionRunner.RunError>({
@@ -249,17 +321,20 @@ const journey = (spec: Case) => Effect.gen(function* () {
     withRunner: (_, use) => Deferred.await(ready).pipe(Effect.flatMap(use)),
   }))
   const requests: LLMRequest[] = []
+  let planResponse=nativePlanText
+  let coldFixture:{validationID:string;workCard:string}|undefined
   const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
     prepare: () => Effect.die("Unexpected provider metadata request"),
     generate: () => Effect.die("Unexpected provider generation"),
     stream: (request) => Stream.unwrap(Effect.sync(() => {
       const position = requests.push(request) - 1
+      if(isBoard(spec)){if(position>=5){if(!coldFixture)throw Error("Cold fixture missing");return coldTurn(request,coldFixture)}return nativeTurn(spec,request,position,planResponse)}
       return turn(spec, request, position, !requests[0].tools.some((tool) => tool.name === TaskTool.name))
     })),
   }))
   const host = AppNodeBuilder.build(
     LayerNode.group([
-      Database.node, EventV2.node, AgentV2.node, Catalog.node, Integration.node,
+      Board.node,GitCli.node,FSUtil.node,SkillV2.node,TaskGovernance.node,Config.node, Database.node, EventV2.node, AgentV2.node, Catalog.node, Integration.node,
       PermissionV2.node, PermissionSaved.node, SessionSubagentModels.node, SessionExecution.node,
       SessionV2.node, SessionStore.node, Credential.node, ModelExecution.node, ToolRegistry.node,
       ToolRegistry.toolsNode, TaskTool.node, MaestroSeats.node, MaestroToolsV2.node, node,
@@ -268,13 +343,14 @@ const journey = (spec: Case) => Effect.gen(function* () {
       ...ArsenalNative.nativeRegistryReplacements,
       ...MaestroGovernanceV2.replacements,
       [GovernanceBackgroundV2.sessionsNode, Layer.succeed(GovernanceBackgroundV2.Sessions, Option.none())],
-      [Database.node, Database.layerFromPath(":memory:")],
+      [Database.node, Database.layerFromPath(isBoard(spec)&&process.env.ORCHESTRA_LOCAL_TESTS==="1"&&process.env.BOARD_NATIVE_PLAN_FIXTURE_DB?process.env.BOARD_NATIVE_PLAN_FIXTURE_DB:":memory:")],
+      [Board.node,makeGlobalNode({service:Board.Service,layer:Board.layerWith({poll:false}),deps:[Database.node,EventV2.node,Credential.node,AppProcess.node,Global.node]})],
       [Global.node, Global.layerWith({ data })],
       [Location.node, Layer.succeed(Location.Service, {
-        directory, project: { id: ProjectV2.ID.global, directory },
+        directory, project: { id: coreProjectID, directory },
       })],
       [ProjectV2.node, Layer.succeed(ProjectV2.Service, ProjectV2.Service.of({
-        resolve: (directory) => Effect.succeed({ id: ProjectV2.ID.global, directory }),
+        resolve: (directory) => Effect.succeed({ id: coreProjectID, directory }),
         list: () => Effect.succeed([]),
         directories: () => Effect.die("Unexpected directory lookup"),
         commit: () => Effect.die("Unexpected project commit"),
@@ -286,7 +362,7 @@ const journey = (spec: Case) => Effect.gen(function* () {
       [LayerNodePlatform.llmClient, client],
       [Snapshot.node, Snapshot.noopLayer],
       [ToolOutputStore.node, ToolOutputStore.nodeWithoutConfig],
-      [Config.node, Layer.succeed(Config.Service, { entries: () => Effect.succeed([]) })],
+      [Config.node, Layer.succeed(Config.Service, { entries: () => Effect.succeed(isBoard(spec)?[new Config.Document({type:"document",info:new Config.Info({maestro:{atlas:{projectID:coreProjectID,directory:"."}}})})]:[]) })],
       [SkillGuidance.node, Layer.succeed(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
       [ReferenceGuidance.node, Layer.succeed(ReferenceGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
     ],
@@ -303,6 +379,7 @@ const journey = (spec: Case) => Effect.gen(function* () {
     yield* agents.transform((draft) => {
       draft.update(AgentV2.defaultID, (agent) => {
         agent.mode = "primary"
+        agent.native = true
         agent.permissions = [
           { action: TaskTool.name, resource: "*", effect: "allow" },
           ...MaestroSeatsV2.visibility(AgentV2.defaultID),
@@ -316,6 +393,13 @@ const journey = (spec: Case) => Effect.gen(function* () {
         agent.permissions = [...MaestroSeatsV2.floor(nativeProfiles[planner]), ...MaestroSeatsV2.visibility(planner)]
       })
     })
+    if(isBoard(spec)){
+      const lucy=AgentV2.ID.make("lucy"),reviewer=roster.find(entry=>entry.memberId===lucy)
+      if(!reviewer||!seats.has(lucy))return yield* Effect.die("Native review seat unavailable")
+      yield* agents.transform(draft=>{draft.update(lucy,agent=>{agent.mode="subagent";agent.native=true;agent.system=renderPrompt(reviewer,reviewer.displayName);agent.description=Seats.all.lucy.description;agent.permissions=[...MaestroSeatsV2.floor(nativeProfiles[lucy]),...MaestroSeatsV2.visibility(lucy)]})})
+      const shippedSkills=yield* SkillV2.Service
+      yield* shippedSkills.transform(d=>d.source(SkillV2.DirectorySource.make({type:"directory",path:AbsolutePath.make(path.resolve(import.meta.dir,"../../../specialists/lucy/skills"))}),{first:true}))
+    }
     const catalog = yield* Catalog.Service
     const providerID = ProviderV2.ID.make("journey-provider")
     const id = ModelV2.ID.make("planner-fixture")
@@ -327,11 +411,328 @@ const journey = (spec: Case) => Effect.gen(function* () {
         model.limit = { context: 100_000, output: 2_000 }
       })
       draft.model.default.set(providerID, id)
+      if(isBoard(spec)){
+        const reviewID=ModelV2.ID.make("cold-review-fixture")
+        draft.model.update(providerID,reviewID,model=>{model.enabled=true;model.status="active";model.api={type:"aisdk",package:"@ai-sdk/openai",id:reviewID};model.limit={context:100_000,output:2_000}})
+      }
+
     })
     const sessions = yield* SessionV2.Service
     const parent = yield* sessions.create({
       location: { directory }, agent: AgentV2.defaultID, model: ModelV2.Ref.make({ providerID, id }),
     })
+if(isBoard(spec)){
+  const {db}=yield* Database.Service,events=yield* EventV2.Service,store=yield* SessionStore.Service,board=yield* Board.Service,models=yield* SessionSubagentModels.Service,exec=yield* SessionExecution.Service
+  const model=ModelV2.Ref.make({providerID,id})
+const cli=yield* GitCli.Service,filesystem=yield* FSUtil.Service,config=yield* Config.Service,skills=yield* SkillV2.Service,governance=yield* TaskGovernance.Service
+yield* atlas(directory,coreProjectID)
+yield* Effect.promise(async()=>{await fs.mkdir(path.join(directory,"docs"),{recursive:true});await fs.writeFile(path.join(directory,"docs/plan.md"),"Controlled CSV plan with acceptance\n")})
+for(const args of [["branch","-M","main"],["checkout","-b","board-native-plan"],["add","."],["commit","-m","Own context and plan fixture"]]){
+  const r=yield* cli.run(["-c","user.email=fixture@example.com","-c","user.name=Fixture","-c","commit.gpgsign=false",...args],{cwd:directory})
+  if(r.exitCode!==0)return yield* Effect.die(r.stderr.toString())
+}
+const authoringRoot=yield* worktree
+const authoring=yield* AuthoringStore.open(authoringRoot,coreProjectID)
+const saved=yield* authoring.save({body:yield* AuthoringGraph.project("Native runner CSV",{
+  retry_budget:3,work_packages:[{id:"first",instructions:"Implement CSV",checklist:[{id:"check",cmd:"true"}]}],
+})})
+yield* authoring.publish(saved.id,saved.versionId)
+const port:RelayWorkflowBinding.PublicationPort&{readonly knowledge:NonNullable<RelayWorkflowBinding.PublicationPort["knowledge"]>;readonly acceptance:typeof WorkflowRelayV2.ACCEPTANCE_CONTROLS}={
+  projectID:coreProjectID,acceptance:WorkflowRelayV2.ACCEPTANCE_CONTROLS,use:read=>read(authoring),
+  skills:()=>Effect.die("No skill selected"),knowledge:()=>Effect.die("No knowledge selected")
+}
+const publication=()=>Effect.succeed(port)
+const field=(value:string)=>({value,source:"upstream" as const})
+const proposal={workCard:"## Completeness Criteria\nCSV export included.\n## Success Criteria\nCSV matches accepted columns.\n## Invariants\nExisting API preserved.\n## Quality Standards\nTyped deterministic output.\n## Definition of Done\nRequired tests and receipts pass.",methodVersion:"plan-v1",goal:field("CSV export"),acceptance:[field("CSV downloads")],scope:[field("backend")],units:[units[0]],constraints:[],reviewRequirement:field("cold review"),assumptions:[],risks:[],workflow:{documentID:saved.id,parameters:{},writePaths:["src"]}}
+planResponse=["Draft only.","```board-plan",JSON.stringify(proposal),"```","```upstream-result",JSON.stringify({outcome:"done",artifacts:[{kind:"plan",path:"docs/plan.md"}],blockers:[],risks:[],nextActions:["Validate planned scope"]}),"```"].join("\n")
+const planServices={db,events,store,board,governance,atlas:{git:cli,fs:filesystem,config,skills},workflow:{
+  observeHeld:()=>Effect.fail(new RelayWorkflowBinding.Held({reason:"No backend workflow in this test"})),
+  verifyResolvedHeld:()=>Effect.fail(new RelayWorkflowBinding.Held({reason:"No backend workflow in this test"})),
+  verifyIntegratedCandidate:()=>Effect.fail(new RelayWorkflowBinding.Held({reason:"No backend workflow in this test"})),
+}}
+
+  expect(parent.projectID).toBe(coreProjectID)
+  yield* board.project({key:"PLN",name:"Native runner",repo:coreProjectID,reason:"Controlled fixture"})
+  const snap=yield* board.snapshot("PLN")
+  const cap=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:"CSV plan",body:spec.owner,epic:null})
+  if(!cap.issue)return yield* Effect.die("Missing actual Board capture")
+  const svc={db,events,store,board,sessions,models,execution:exec}
+  const input={boardProjectID:snap.project.id,issueID:cap.issue.id,captureActivityID:cap.activity,authoritySessionID:parent.id,model}
+  const stageFlag=process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE
+  const stageReceipt=yield* Effect.acquireUseRelease(Effect.sync(()=>{process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE='1'}),()=>Effect.gen(function*(){
+    const location=Location.Service.of({directory,project:{id:coreProjectID,directory}})
+    const withLocation:Parameters<typeof MaestroBoardPlanningHost.make>[0]['withLocation']=(ref,use)=>ref.directory!==location.directory?Effect.fail('Unexpected fixture location'):use.pipe(Effect.provideService(Location.Service,location),Effect.provideService(AgentV2.Service,agents),Effect.provideService(Catalog.Service,catalog),Effect.provideService(MaestroSeats.Service,seats))
+    const stageHost=MaestroBoardPlanningHost.make({...svc,withLocation})
+    const rejected=(op:Effect.Effect<unknown,unknown>)=>Effect.exit(op).pipe(Effect.map(Exit.isFailure))
+    const payload={projectID:snap.project.id,authoritySessionID:parent.id}
+    const second=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model})
+    const foreign=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model})
+    const noModel=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model})
+    yield* db.update(SessionTable).set({model:null}).where(eq(SessionTable.id,noModel.id)).run().pipe(Effect.orDie)
+    expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,{...payload,authoritySessionID:noModel.id}))).toBe(true)
+
+    const foreignProject=ProjectV2.ID.make('fixture-foreign-stage')
+    yield* db.insert(ProjectTable).values({id:foreignProject,worktree:directory,sandboxes:[]}).run().pipe(Effect.orDie)
+    yield* db.update(SessionTable).set({project_id:foreignProject}).where(eq(SessionTable.id,foreign.id)).run().pipe(Effect.orDie)
+    const a=yield* stageHost.options(coreProjectID,cap.issue!.id)
+    expect(a.availability).toBe('available');expect(a.authorities.map(v=>v.sessionID).sort()).toEqual([parent.id,second.id].sort());expect(a.authorities.every(v=>v.model.id===model.id)).toBe(true)
+    expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,{...payload,authoritySessionID:foreign.id}))).toBe(true)
+    expect(yield* rejected(stageHost.stage(foreignProject,cap.issue!.id,payload))).toBe(true)
+    const legacy=(yield* board.issue({project:'PLN',title:'Existing legacy backlog',reason:'Fixture'})).issue!;expect((yield* stageHost.options(coreProjectID,legacy.id)).availability).toBe('unavailable')
+    expect(yield* rejected(stageHost.stage(coreProjectID,legacy.id,payload))).toBe(true)
+    yield* models.set(parent.id,{mode:'allowlist',models:[]})
+    expect((yield* stageHost.options(coreProjectID,cap.issue!.id)).authorities.map(v=>v.sessionID)).toEqual([second.id]);expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,payload))).toBe(true)
+    yield* models.set(parent.id,{mode:'inherit'})
+    yield* db.insert(BoardDependencyTable).values({issue_id:cap.issue!.id,depends_on_id:legacy.id}).run().pipe(Effect.orDie)
+    expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,payload))).toBe(true);expect(yield* board.nativeState('PLN',cap.issue!.number)).toBeUndefined()
+    yield* db.delete(BoardDependencyTable).where(eq(BoardDependencyTable.issue_id,cap.issue!.id)).run().pipe(Effect.orDie)
+    yield* board.settings('PLN',{budget_usd:0,reason:'Fixture resource policy'},'owner');expect((yield* stageHost.options(coreProjectID,cap.issue!.id)).availability).toBe('unavailable');expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,payload))).toBe(true)
+    yield* board.settings('PLN',{budget_usd:null,reason:'Fixture resource policy restored'},'owner')
+    yield* board.hold('PLN',cap.issue!.number,{hold:true});expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,payload))).toBe(true);yield* board.hold('PLN',cap.issue!.number,{hold:false})
+    expect(yield* board.nativeState('PLN',cap.issue!.number)).toBeUndefined();expect(requests).toHaveLength(0)
+    const interrupted=MaestroBoardPlanningHost.make({...svc,withLocation,sessions:{...sessions,prompt:(input,options)=>board.settings('PLN',{budget_usd:0,reason:'Fixture interruption before input'},'owner').pipe(Effect.orDie,Effect.andThen(sessions.prompt(input,options)))}})
+    expect(yield* rejected(interrupted.stage(coreProjectID,cap.issue!.id,payload))).toBe(true)
+    const partial=yield* board.nativeState('PLN',cap.issue!.number)
+    const expectedChild=BoardNative.planningSessionID(snap.project.id,cap.issue!.id,parent.id)
+    expect(partial?.revision).toBe(2);expect(partial?.bindings.archie).toBe(expectedChild)
+    expect(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionV2.ID.make(expectedChild))).all().pipe(Effect.orDie)).toHaveLength(0)
+    expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).entries.map(v=>v.kind)).toEqual(['adopt','reserve-seat','bind'])
+    expect(requests).toHaveLength(0)
+    const partialJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
+    const boundEvent=partialJournal.entries.at(-1)!
+    const rawRoute=yield* NativeSession.committedDelivery(db,board,store,boundEvent.id)
+    expect(yield* rejected(sessions.prompt({sessionID:SessionV2.ID.make(expectedChild),id:NativeSession.promptID(rawRoute.intent),prompt:{text:BoardNative.planningPrompt("CSV plan",spec.owner)},delivery:"queue",resume:false}))).toBe(true)
+    expect(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionV2.ID.make(expectedChild))).all().pipe(Effect.orDie)).toHaveLength(0)
+    yield* board.settings('PLN',{budget_usd:null,reason:'Resource policy restored'},'owner')
+    yield* db.update(SessionTable).set({model:{providerID:model.providerID,id:ModelV2.ID.make('cold-review-fixture')}}).where(eq(SessionTable.id,parent.id)).run().pipe(Effect.orDie)
+    expect((yield* stageHost.options(coreProjectID,cap.issue!.id)).availability).toBe('unavailable')
+    expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,payload))).toBe(true)
+    expect(yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionV2.ID.make(expectedChild))).all().pipe(Effect.orDie)).toHaveLength(0)
+    yield* db.update(SessionTable).set({model}).where(eq(SessionTable.id,parent.id)).run().pipe(Effect.orDie)
+    const frameInterrupted=MaestroBoardPlanningHost.make({...svc,withLocation,sessions:{...sessions,prompt:(input,opts)=>input.id?.startsWith("msg_board_frame_")?Effect.die("Fixture interrupted after durable frame request before input"):sessions.prompt(input,opts)}})
+    expect(yield* rejected(frameInterrupted.stage(coreProjectID,cap.issue!.id,payload))).toBe(true)
+    const partialFrame=(yield* stageHost.options(coreProjectID,cap.issue!.id)).preparation!
+    expect(partialFrame.planningStatus).toBe("queued");expect(partialFrame.planningInputID).not.toBeNull();expect(partialFrame.authorityStatus).toBe("request-recorded");expect(partialFrame.authorityInputID).toBeNull();expect(partialFrame.admissionOutcome).toBeNull()
+    expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).entries.map(v=>v.kind)).toEqual(['adopt','reserve-seat','bind']);expect(requests).toHaveLength(0)
+    const partialBind=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).entries.find(e=>e.kind==="bind")!
+    expect((yield* BoardNativeAdmission.inspectPreparation(svc,partialBind.id)).status).toBe("request-recorded")
+    const receipt=yield* stageHost.stage(coreProjectID,cap.issue!.id,payload)
+    expect(receipt.inputID).toBe(partialFrame.planningInputID);expect(receipt.authorityStatus).toBe("queued");expect(receipt.admissionOutcome).toBeNull()
+    const authorityInput=yield* SessionInput.find(db,SessionMessage.ID.make(receipt.authorityInputID));expect(authorityInput?.sessionID).toBe(parent.id);expect(authorityInput?.promotedSeq).toBeUndefined()
+    const authorityRow=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(receipt.authorityInputID))).get().pipe(Effect.orDie);expect(authorityRow?.wake_requested).toBe(false)
+    expect((yield* stageHost.options(coreProjectID,cap.issue!.id)).preparation).toEqual({planningInputID:receipt.inputID,planningStatus:"queued",authorityInputID:receipt.authorityInputID,authorityStatus:"queued",admissionOutcome:null})
+    expect(receipt.status).toBe('queued');expect(receipt.authoritySessionID).toBe(parent.id);expect(receipt.sessionID).toBe(BoardNative.planningSessionID(snap.project.id,cap.issue!.id,parent.id));expect((yield* SessionInput.find(db,SessionMessage.ID.make(receipt.inputID)))?.promotedSeq).toBeUndefined()
+    expect((yield* stageHost.options(coreProjectID,cap.issue!.id)).authorities.map(v=>v.sessionID)).toEqual([parent.id]);expect(yield* rejected(stageHost.stage(coreProjectID,cap.issue!.id,{...payload,authoritySessionID:second.id}))).toBe(true)
+    expect(yield* stageHost.stage(coreProjectID,cap.issue!.id,payload)).toEqual(receipt)
+    expect((yield* board.nativeJournal(coreProjectID,cap.issue!.id)).entries.map(v=>v.kind)).toEqual(['adopt','reserve-seat','bind']);expect(requests).toHaveLength(0)
+    const admitted=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(receipt.inputID))).get().pipe(Effect.orDie);expect(admitted?.wake_requested).toBe(false)
+    const fifoCap=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:"FIFO staging fixture",body:"Additional planning scope, same FIFO",epic:null})
+    const ordinaryID=SessionMessage.ID.create()
+    yield* sessions.prompt({sessionID:second.id,id:ordinaryID,prompt:{text:"Previously queued owner message"},delivery:"queue",resume:false})
+    const fifo=yield* stageHost.stage(coreProjectID,fifoCap.issue!.id,{...payload,authoritySessionID:second.id})
+    const ordinary=yield* SessionInput.find(db,ordinaryID),queuedFrame=yield* SessionInput.find(db,SessionMessage.ID.make(fifo.authorityInputID))
+    expect(ordinary?.promotedSeq).toBeUndefined();expect(queuedFrame?.promotedSeq).toBeUndefined();expect(ordinary!.admittedSeq).toBeLessThan(queuedFrame!.admittedSeq);expect(requests).toHaveLength(0)
+    // Controlled interruption after queue promotion: no provider or decision is asserted.
+    expect(yield* SessionInput.promoteNextQueued(db,events,second.id)).toBe(true)
+    expect(yield* SessionInput.promoteNextQueued(db,events,second.id)).toBe(true)
+    expect(yield* BoardNativeAdmission.inspectPreparation(svc,fifo.dispatchEventID)).toMatchObject({inputID:fifo.authorityInputID,status:"promoted",outcome:null})
+    expect(requests).toHaveLength(0)
+
+    return receipt
+  }),()=>Effect.sync(()=>{if(stageFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE=stageFlag}))
+  const prepared=yield* BoardNativePlanning.stage(svc,input)
+  expect(prepared.child.id).toBe(stageReceipt.sessionID);expect(prepared.route.intent.eventID).toBe(stageReceipt.dispatchEventID)
+  const frame=yield* BoardNativeAdmission.stageAuthority(svc,prepared.route.intent.eventID)
+  expect(frame.messageID).toBe(stageReceipt.authorityInputID)
+  const refused=(op:Effect.Effect<unknown,unknown,never>)=>Effect.exit(op).pipe(Effect.map(Exit.isFailure))
+  expect(yield* refused(BoardNativePlanning.run(svc,input))).toBe(true)
+  expect(yield* refused(sessions.resume(prepared.child.id))).toBe(true)
+  expect(yield* refused(runner.run({sessionID:prepared.child.id,force:false}))).toBe(true)
+  expect(yield* refused(runner.run({sessionID:parent.id,force:false}))).toBe(true)
+  expect(requests).toHaveLength(0)
+  expect((yield* sessions.context(prepared.child.id))).toHaveLength(0)
+  expect((yield* sessions.context(parent.id))).toHaveLength(0)
+  // Second independent card is genuinely assessed, but material blocker never opens its planning provider.
+  const cap2=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:"Blocked plan",body:spec.second,epic:null})
+  if(!cap2.issue)return yield* Effect.die("Second capture missing")
+  const input2={...input,issueID:cap2.issue.id,captureActivityID:cap2.activity}
+  const p2=yield* BoardNativePlanning.stage(svc,input2)
+  const frame2=yield* BoardNativeAdmission.stageAuthority(svc,p2.route.intent.eventID)
+  expect(yield* refused(BoardNativeAdmission.runAuthority(svc,p2.route.intent.eventID))).toBe(true)
+  expect(requests).toHaveLength(0)
+  const readyReceipt=yield* BoardNativeAdmission.runAuthority(svc,prepared.route.intent.eventID)
+  expect(readyReceipt.record.outcome).toBe("READY_TO_DRAFT")
+  expect(yield* BoardNativeAdmission.inspectPreparation(svc,prepared.route.intent.eventID)).toMatchObject({inputID:frame.messageID,status:"promoted",outcome:"READY_TO_DRAFT"})
+  expect(readyReceipt.record.messageID).toBe(frame.messageID)
+  expect((yield* SessionInput.find(db,frame.messageID))?.promotedSeq).not.toBeUndefined()
+  expect((yield* BoardNativeAdmission.runAuthority(svc,prepared.route.intent.eventID)).id).toBe(readyReceipt.id)
+  expect(requests).toHaveLength(1)
+  expect((yield* SessionInput.find(db,frame2.messageID))?.promotedSeq).toBeUndefined()
+  // An actual owner hold blocks a valid previously staged dispatch before provider.
+  yield* board.hold("PLN",cap.issue.number,{hold:true})
+  expect(yield* refused(BoardNativePlanning.run(svc,input))).toBe(true)
+  expect(requests).toHaveLength(1)
+  yield* board.hold("PLN",cap.issue.number,{hold:false})
+  const executed=yield* BoardNativePlanning.run(svc,input)
+  expect(executed.admission.id).toBe(readyReceipt.id)
+  expect(executed.reply.reply.agent).toBe("archie")
+  expect(executed.reply.reply.model).toEqual(model)
+  expect(executed.reply.reply.content).toEqual([expect.objectContaining({type:"text",text:planResponse})])
+  expect((yield* SessionInput.find(db,executed.reply.promptID))?.promotedSeq).not.toBeUndefined()
+  expect((yield* BoardNativePlanning.run(svc,input)).reply.replyID).toBe(executed.reply.replyID)
+  expect(requests).toHaveLength(2)
+  expect((yield* board.nativeState("PLN",cap.issue.number))?.column).toBe("archie-plan")
+const writer:Writer={kind:"seat",seat:"archie",sessionID:prepared.child.id,messageID:executed.reply.replyID,callID:null,model}
+const bogus={kind:"result" as const,outcome:"plan-ready" as const,sessionID:prepared.child.id,receiptRef:"evt_missing_plan",candidateRef:"evt_missing_plan",requiresMandate:true}
+expect(yield* refused(board.nativeCommandWithHost({project:"PLN",number:cap.issue.number,commandID:"negative-unproven-plan",expectedRevision:prepared.route.scope.revision,action:bogus},writer,{verify:()=>Effect.succeed(bogus)}))).toBe(true)
+const dirtyPath=path.join(directory,"dirty-native-validation.txt")
+yield* Effect.promise(()=>fs.writeFile(dirtyPath,"Dirty readiness control."))
+expect(yield* refused(BoardNativePlanning.settlePlanning(planServices,publication,prepared.route.intent.eventID))).toBe(true)
+expect((yield* board.nativeState("PLN",cap.issue.number))?.column).toBe("archie-plan")
+expect((yield* board.nativeJournal(coreProjectID,cap.issue.id)).entries.filter(e=>e.kind==="result")).toHaveLength(0)
+yield* Effect.promise(()=>fs.rm(dirtyPath))
+const actualPlan=yield* MaestroPlanningTools.recordBoardPlan(planServices,publication,{eventID:prepared.route.intent.eventID,authorMessageID:executed.reply.replyID})
+const unqualified={...bogus,receiptRef:actualPlan.record.planRevisionID,candidateRef:actualPlan.record.planRevisionID}
+expect(yield* refused(board.nativeCommandWithHost({project:"PLN",number:cap.issue.number,commandID:"negative-unqualified-plan",expectedRevision:prepared.route.scope.revision,action:unqualified},writer,{verify:()=>Effect.succeed(unqualified)}))).toBe(true)
+const settlement=yield* BoardNativePlanning.settlePlanning(planServices,publication,prepared.route.intent.eventID)
+expect(settlement.state.column).toBe("lucy-plan")
+expect(settlement.state.planRef).toBe(settlement.planRef)
+expect(settlement.state.mandateRequired).toBe(true)
+expect(settlement.replayed).toBe(false)
+const replayed=yield* BoardNativePlanning.settlePlanning(planServices,publication,prepared.route.intent.eventID)
+expect(replayed.replayed).toBe(true)
+expect(replayed.planRef).toBe(settlement.planRef)
+expect(replayed.eventID).toBe(settlement.eventID)
+const plan=yield* GovernanceRecordsV2.readWorkflowRevision(db,settlement.planRef)
+const validationID="evt_maestro_validation_"+MaestroReviewRecords.hash([parent.id,"board-wp-"+plan.revisionHash])
+expect(settlement.validationRef).toBe(validationID)
+const qualified=yield* BoardNativeValidation.verify(planServices,plan.id,validationID,true)
+expect(qualified.outcome).toBe("VALID")
+expect(qualified.checks.map(c=>[c.id,c.status])).toEqual(["admission","atlas-context","author-provenance","contract-sections","workflow-binding"].map(id=>[id,"PASS"]))
+expect(qualified.workCardHash).toBe(MaestroReviewRecords.workCardHash(proposal.workCard))
+expect(qualified.contextRecordID).toBeTruthy()
+expect(qualified.reviewBaseSHA).toBeTruthy()
+const readyJournal=yield* board.nativeJournal(coreProjectID,cap.issue.id)
+const readySeq=readyJournal.entries.find(e=>e.id===settlement.eventID)!.seq
+const reader={db,store,board,events:{...events,publish:()=>Effect.die("Plan read must not publish")}}
+const publicPlan=yield* BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readySeq)
+if(publicPlan.kind!=="verified")return yield* Effect.die("Expected actual verified plan")
+expect(publicPlan.planRef).toBe(plan.id);expect(publicPlan.readiness.validationID).toBe(validationID);expect(publicPlan.sections).toHaveLength(5)
+expect(publicPlan.sections.map(s=>s.title).sort()).toEqual(["Completeness Criteria","Definition of Done","Invariants","Quality Standards","Success Criteria"])
+expect(publicPlan.review.status).toBe("pending");expect(publicPlan.goal).toEqual(plan.goal)
+expect(JSON.stringify(publicPlan)).not.toContain("Board-host assigned planning context")
+expect(yield* refused(BoardNativePlanRead.read(reader,coreProjectID,"bis_unrelated",readySeq))).toBe(true)
+expect(yield* refused(BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readyJournal.through!+1))).toBe(true)
+expect((yield* BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readySeq-1)).kind).toBe("not-planned")
+
+const valRow=yield* db.select().from(EventV2.EventTable).where(eq(EventV2.EventTable.id,EventV2.ID.make(validationID))).get().pipe(Effect.orDie)
+if(!valRow||!valRow.data||typeof valRow.data!=="object")return yield* Effect.die("Native validation row missing")
+yield* db.update(EventV2.EventTable).set({data:{...valRow.data,workCard:"forged"}}).where(eq(EventV2.EventTable.id,valRow.id)).run().pipe(Effect.orDie)
+expect(yield* refused(BoardNativeValidation.verify(planServices,plan.id,validationID,true))).toBe(true)
+expect(yield* refused(BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readySeq))).toBe(true)
+yield* db.update(EventV2.EventTable).set({data:valRow.data}).where(eq(EventV2.EventTable.id,valRow.id)).run().pipe(Effect.orDie)
+yield* db.insert(EventV2.EventSequenceTable).values({aggregate_id:"fixture_wrong_validation_aggregate",seq:valRow.seq}).run().pipe(Effect.orDie)
+yield* db.update(EventV2.EventTable).set({aggregate_id:"fixture_wrong_validation_aggregate"}).where(eq(EventV2.EventTable.id,valRow.id)).run().pipe(Effect.orDie)
+expect(yield* refused(BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readySeq))).toBe(true)
+yield* db.update(EventV2.EventTable).set({aggregate_id:valRow.aggregate_id}).where(eq(EventV2.EventTable.id,valRow.id)).run().pipe(Effect.orDie)
+yield* db.delete(EventV2.EventSequenceTable).where(eq(EventV2.EventSequenceTable.aggregate_id,"fixture_wrong_validation_aggregate")).run().pipe(Effect.orDie)
+
+yield* Effect.promise(()=>fs.writeFile(dirtyPath,"Post-validation dirtiness control."))
+expect(yield* refused(BoardNativeValidation.verify(planServices,plan.id,validationID,true))).toBe(true)
+expect((yield* BoardNativeValidation.verify(planServices,plan.id,validationID,false)).id).toBe(validationID)
+expect(yield* BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readySeq)).toEqual(publicPlan)
+yield* Effect.promise(()=>fs.rm(dirtyPath))
+expect((yield* BoardNativeValidation.verify(planServices,plan.id,validationID,true)).id).toBe(validationID)
+
+expect(plan.revision).toBe("v4")
+expect(plan.admissionMessageID).toBe(readyReceipt.id)
+expect(plan.upstreamAttribution).toMatchObject({schema:"maestro-upstream-board-v1",authorSessionID:prepared.child.id,authorMessageID:executed.reply.replyID,dispatch:{eventID:prepared.route.intent.eventID,issueID:cap.issue.id}})
+yield* WorkflowAdmissionV2.upstream(planServices,plan)
+expect((yield* board.nativeJournal(coreProjectID,cap.issue.id)).entries.filter(e=>e.kind==="result")).toMatchObject([{id:settlement.eventID,outcome:"plan-ready",to:"lucy-plan",receiptRef:settlement.planRef}])
+expect(requests).toHaveLength(2)
+
+  // Second independent queued frame is assessed next, but material blocker never opens its planning provider.
+  const r2=yield* BoardNativeAdmission.runAuthority(svc,p2.route.intent.eventID)
+  expect(r2.record.outcome).toBe("CLARIFY")
+  expect(yield* BoardNativeAdmission.inspectPreparation(svc,p2.route.intent.eventID)).toMatchObject({inputID:frame2.messageID,status:"promoted",outcome:"CLARIFY"})
+  expect((yield* SessionInput.find(db,frame2.messageID))?.promotedSeq).not.toBeUndefined()
+  expect(yield* refused(BoardNativePlanning.run(svc,input2))).toBe(true)
+  expect(yield* refused(BoardNativePlanning.settlePlanning(planServices,publication,p2.route.intent.eventID))).toBe(true)
+  expect((yield* board.nativeState("PLN",cap2.issue.number))?.column).toBe("archie-plan")
+  expect(yield* refused(BoardNativeAdmission.verify(svc,p2.route.intent.eventID,readyReceipt.id))).toBe(true)
+  expect(requests).toHaveLength(3)
+  expect((yield* sessions.context(p2.child.id))).toHaveLength(0)
+  expect((yield* sessions.list()).filter(s=>s.parentID===prepared.child.id)).toHaveLength(0)
+
+  const cap3=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:"Lost result",body:spec.lost,epic:null})
+  if(!cap3.issue)return yield* Effect.die("Third capture missing")
+  const input3={...input,issueID:cap3.issue.id,captureActivityID:cap3.activity}
+  const p3=yield* BoardNativePlanning.stage(svc,input3)
+  expect((yield* BoardNativeAdmission.runAuthority(svc,p3.route.intent.eventID)).record.outcome).toBe("READY_TO_DRAFT")
+  expect(requests).toHaveLength(4)
+  expect(yield* refused(BoardNativePlanning.run(svc,input3))).toBe(true)
+  expect(requests).toHaveLength(5)
+  expect((yield* SessionInput.find(db,NativeSession.promptID(p3.route.intent)))?.promotedSeq).not.toBeUndefined()
+  expect(yield* refused(BoardNativePlanning.run(svc,input3))).toBe(true)
+  expect(requests).toHaveLength(5)
+  expect((yield* board.nativeState("PLN",cap3.issue.number))?.column).toBe("archie-plan")
+  expect(yield* NativeSession.completed(db,store,p3.route.intent,p3.route.guard)).toBeUndefined()
+  expect(yield* refused(BoardNativePlanning.settlePlanning(planServices,publication,p3.route.intent.eventID))).toBe(true)
+  expect(requests).toHaveLength(5)
+const actualReviewRuntime=yield* MaestroToolsV2.ReviewRuntime
+const reviewModel=ModelV2.Ref.make({providerID,id:ModelV2.ID.make('cold-review-fixture')})
+const currentPlan=yield* GovernanceRecordsV2.readWorkflowRevision(db,settlement.planRef)
+const reviewValidationID='evt_maestro_validation_'+MaestroReviewRecords.hash([parent.id,'board-wp-'+currentPlan.revisionHash])
+const validated=yield* BoardNativeValidation.verify(planServices,currentPlan.id,reviewValidationID,true)
+coldFixture={validationID:validated.id,workCard:validated.workCard}
+const reviewerServices={...planServices,sessions,models,review:actualReviewRuntime,host:{sessions,execution:exec}}
+const reviewReq={eventID:settlement.eventID,validationRecordID:validated.id,model:reviewModel,tier:'quick'}
+const beforeReview=requests.length
+expect(yield* refused(BoardNativeReview.request(reviewerServices,{...reviewReq,validationRecordID:'evt_wrong'}))).toBe(true);expect(requests).toHaveLength(beforeReview)
+const cold=yield* BoardNativeReview.request(reviewerServices,reviewReq);
+if(cold.disposition==='blocked'){
+  console.log('Actual host blockers:',JSON.stringify(cold.blockers))
+  expect(cold.blockers.some(b=>b.ref?.includes('gitleaks')&&['check-unavailable','acquisition-error'].includes(b.kind))).toBe(true)
+  expect(cold.actor.seat).toBe('lucy');expect(cold.actor.callID).toBeNull();expect(cold.actor.model).toEqual(reviewModel)
+  const retained=yield* sessions.messages({sessionID:SessionV2.ID.make(cold.actor.sessionID!),order:'asc'})
+  const reply=TaskTool.completedReply(retained,SessionMessage.ID.make(cold.promptID))!
+  expect(reply.id).toBe(cold.sourceReplyID)
+  const result=ReviewResultV2.parse(reply.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n'))
+  expect(result?.outcome).toBe('blocked');expect(result?.verdict).toBeUndefined()
+  expect(retained.some(m=>m.type==='assistant'&&m.content.some(p=>p.type==='tool'&&p.state.status==='completed'&&p.state.structured?.reviewReceiptID))).toBe(false)
+  const afterReview=requests.length;expect(afterReview).toBeGreaterThan(beforeReview)
+  expect(yield* BoardNativeReview.request(reviewerServices,reviewReq)).toEqual(cold);expect(requests).toHaveLength(afterReview)
+  const beforeHold=(yield* BoardNative.readJournalEntries(db,snap.project.id)).length
+  const hold=yield* BoardNativeReview.settle(reviewerServices,reviewReq);expect(hold.disposition).toBe('blocked');expect(hold.replayed).toBe(false)
+  expect(yield* refused(BoardNativePlanning.stageRework(svc,hold.eventID))).toBe(true)
+  const holdReplay=yield* BoardNativeReview.settle(reviewerServices,reviewReq);expect(holdReplay.eventID).toBe(hold.eventID);expect(holdReplay.replayed).toBe(true)
+  const journal=yield* BoardNative.readJournalEntries(db,snap.project.id);expect(journal).toHaveLength(beforeHold+1)
+  expect(journal.at(-1)?.event.action).toMatchObject({kind:'message',toSeat:'maestro'});expect(journal.at(-1)?.event.actor).toEqual(cold.actor)
+  expect(requests).toHaveLength(afterReview)
+  expect(yield* BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,readySeq)).toEqual(publicPlan)
+  const blockedSeq=journal.find(r=>r.id===hold.eventID)!.seq
+  const blockedPlan=yield* BoardNativePlanRead.read(reader,coreProjectID,cap.issue.id,blockedSeq)
+  expect(blockedPlan).toMatchObject({kind:"verified",planRef:publicPlan.planRef,review:{status:"blocked",receiptID:null,eventID:hold.eventID,blockers:cold.blockers.map(b=>({kind:b.kind,reason:b.reason,ref:b.ref??null}))}})
+
+  const held=yield* board.nativeState('PLN',cap.issue.number);expect(held?.column).toBe('lucy-plan');expect(held?.planReviewRef).toBeUndefined();expect(held?.mandate).toBeUndefined();expect(held?.decisionID).toBeUndefined()
+  expect((yield* coordinator.active).size).toBe(0)
+  return
+}
+expect(cold.disposition).toBe('pass');if(cold.disposition!=='pass')return yield* Effect.die('Actual scripted cold plan verdict not approved')
+expect(cold.actor.model).toEqual(reviewModel);expect(cold.actor.sessionID).not.toBe(prepared.child.id);expect(cold.actor.seat).toBe('lucy')
+const nativeSidecar=yield* MaestroReviewRecords.boardOrigin(db,cold.receiptID)
+expect(nativeSidecar).toMatchObject({boardProjectID:snap.project.id,issueID:cap.issue.id,dispatchEventID:settlement.eventID,validationRecordID:validated.id,model:reviewModel})
+const reviewedSession=yield* sessions.get(SessionV2.ID.make(cold.actor.sessionID!));expect(reviewedSession.parentID).toBe(parent.id);expect(reviewedSession.agent).toBe('lucy');expect(reviewedSession.model).toEqual(reviewModel)
+const reviewMessages=yield* sessions.messages({sessionID:reviewedSession.id,order:'asc'});expect(reviewMessages.some(m=>m.type==='assistant'&&m.id===cold.actor.messageID&&m.content.some(p=>p.type==='tool'&&p.id===cold.actor.callID&&p.state.status==='completed'&&p.state.structured?.reviewReceiptID===cold.receiptID))).toBe(true)
+expect(requests.length).toBeGreaterThan(beforeReview);const afterReview=requests.length;expect(yield* BoardNativeReview.request(reviewerServices,reviewReq)).toEqual(cold);expect(requests).toHaveLength(afterReview)
+const cur=yield* board.nativeState('PLN',cap.issue.number);if(!cur||cur.column!=='lucy-plan')return yield* Effect.die('Review receipt must not advance uncommitted card')
+const actual=yield* BoardNativeReview.settle(reviewerServices,reviewReq);if(!('state' in actual))return yield* Effect.die('Missing actual review settlement')
+const resultState=actual.state
+const replay=yield* BoardNativeReview.settle(reviewerServices,reviewReq);expect(replay.eventID).toBe(actual.eventID);expect(replay.replayed).toBe(true)
+expect(resultState.column).toBe('backend');expect(resultState.planReviewRef).toBe(cold.receiptID);expect(resultState.mandateRequired).toBe(true);expect(resultState.mandate).toBeUndefined();expect(requests).toHaveLength(afterReview)
+  expect((yield* coordinator.active).size).toBe(0)
+  return
+}
     yield* sessions.prompt({ sessionID: parent.id, prompt: { text: spec.owner }, resume: false })
     yield* sessions.resume(parent.id)
     const listed = yield* sessions.list()
@@ -402,3 +803,5 @@ test("a native planning Task returns a partial wind-tunnel witness to Maestro wi
 
 test("a native planning Task rejects stale bytes and returns the pinned Task proposal without dispatch", () =>
   Effect.runPromise(Effect.scoped(journey(handoff))))
+
+test('native Board executes exact authority frame and retained planning turn with real runner and scripted no-tool provider',()=>Effect.runPromise(Effect.scoped(journey(nativeBoardCase))),30000)

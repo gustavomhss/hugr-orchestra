@@ -1,12 +1,15 @@
-import { createMemo, createResource, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
+import { createMemo, createResource, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
-import type { ServerBoardNativeProjectOutput, ServerBoardNativeJournalOutput } from "@orchestra/client"
+import type { ServerBoardNativeProjectOutput, ServerBoardNativeJournalOutput, ServerBoardNativePlanningOutput, ServerBoardNativePlanOutput } from "@orchestra/client"
 import { useGlobal } from "@/context/global"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
 import type { ChapterPageProps } from "../../chapter-route"
 import { IssueTabs, type IssueArea } from "./issue-tabs"
 import { Ring } from "./parts"
+import { credential, refusal } from "./model"
+import BoardDocument from "./document"
+import "./discussion.css"
 import "./board.css"
 import "./issue-detail.css"
 import "./native-page.css"
@@ -15,13 +18,34 @@ type Snapshot = Extract<ServerBoardNativeProjectOutput, { kind: "bound" }>
 type Card = Snapshot["cards"][number]
 type Journal = ServerBoardNativeJournalOutput
 type Entry = Journal["entries"][number]
-const lanes = ["entry", "archie-plan", "jimmy-discovery", "lucy-plan", "backend", "lucy-code", "integration", "finished"] as const
+type Preparation=NonNullable<ServerBoardNativePlanningOutput["preparation"]>
+const lanes = [
+  "entry",
+  "archie-plan",
+  "jimmy-discovery",
+  "lucy-plan",
+  "backend",
+  "lucy-code",
+  "integration",
+  "finished",
+] as const
 type Lane = (typeof lanes)[number]
 const views = ["overview", "backlog", "execution", "decisions", "insights"] as const
 type View = (typeof views)[number]
-const laneOf = (card: Card): Lane | undefined => card.kind === "entry" ? "entry" : card.kind === "native" ? card.native?.column : undefined
-const ringStage = (lane: Lane) => lane === "finished" ? "shipped" : lane === "entry" ? "backlog" : lane === "lucy-code" || lane === "lucy-plan" ? "review" : lane === "backend" ? "building" : "ready"
-const isClosed = (card: Card) => card.kind === "native" && card.native?.column === "finished" && !!card.native.closureRef
+const laneOf = (card: Card): Lane | undefined =>
+  card.kind === "entry" ? "entry" : card.kind === "native" ? card.native?.column : undefined
+const ringStage = (lane: Lane) =>
+  lane === "finished"
+    ? "shipped"
+    : lane === "entry"
+      ? "backlog"
+      : lane === "lucy-code" || lane === "lucy-plan"
+        ? "review"
+        : lane === "backend"
+          ? "building"
+          : "ready"
+const isClosed = (card: Card) =>
+  card.kind === "native" && card.native?.column === "finished" && !!card.native.closureRef
 
 export default function NativePage(props: ChapterPageProps) {
   const language = useLanguage()
@@ -29,72 +53,149 @@ export default function NativePage(props: ChapterPageProps) {
   const sdk = useServerSDK()
   const ctx = useGlobal().ensureServerCtx(props.server)
   const api = () => sdk().orchestra["server.board"]
-  const [state, setState] = createStore({ view: "overview" as View, epic: undefined as number | undefined, selected: undefined as string | undefined, area: "overview" as IssueArea, stage: "entry" as Lane, extra: [] as Entry[], extraKey: "", next: null as number | null, busy: false, moreFailed: false })
+  const [state, setState] = createStore({
+    view: "overview" as View,
+    epic: undefined as number | undefined,
+    selected: undefined as string | undefined,
+    area: "overview" as IssueArea,
+    stage: "entry" as Lane,
+    extra: [] as Entry[],
+    extraKey: "",
+    next: null as number | null,
+    busy: false,
+    moreFailed: false,
+    captureOpen: false,
+    intent: "",
+    pendingIntent: undefined as
+      | { projectID: string; commandID: string; title: string; body: string; epic: number | null }
+      | undefined,
+    captureBusy: false,
+    captureError: "",
+    captureSaved: "",
+  })
   let boardAbort: AbortController | undefined
   let journalAbort: AbortController | undefined
+  let planAbort:AbortController|undefined
   let moreAbort: AbortController | undefined
+  let captureAbort: AbortController | undefined
   let root: HTMLDivElement | undefined
   let scroller: HTMLDivElement | undefined
   let originScroll = 0
 
-  const [owner, ownerActions] = createResource(() => props.directory || false, async directory => {
-    const project = await ctx.sdk.api.project.current({ location: { directory } })
-    return project.id === "global" ? null : project.id
-  })
-  const coreID = () => owner.error ? null : owner()
-  const [read, readActions] = createResource(() => coreID() || false, async coreProjectID => {
-    boardAbort?.abort()
-    const request = new AbortController()
-    boardAbort = request
-    const result = await api().nativeProject({ coreProjectID }, { signal: request.signal })
-    if (result.coreProjectID !== coreProjectID || result.kind === "bound" && result.project.repoProjectID !== coreProjectID)
-      throw new Error("Board profile identity mismatch")
-    return result
-  })
+  const [owner, ownerActions] = createResource(
+    () => props.directory || false,
+    async (directory) => {
+      const project = await ctx.sdk.api.project.current({ location: { directory } })
+      return project.id === "global" ? null : project.id
+    },
+  )
+  const coreID = () => (owner.error ? null : owner())
+  const [read, readActions] = createResource(
+    () => coreID() || false,
+    async (coreProjectID) => {
+      boardAbort?.abort()
+      const request = new AbortController()
+      boardAbort = request
+      const result = await api().nativeProject({ coreProjectID }, { signal: request.signal })
+      if (
+        result.coreProjectID !== coreProjectID ||
+        (result.kind === "bound" && result.project.repoProjectID !== coreProjectID)
+      )
+        throw new Error("Board profile identity mismatch")
+      return result
+    },
+  )
   const bound = createMemo(() => {
     const result = read.error ? undefined : read()
     return result?.kind === "bound" && result.coreProjectID === coreID() ? result : undefined
   })
-  const cards = createMemo(() => (bound()?.cards ?? []).filter(card => state.epic === undefined || card.issue.epic === state.epic))
-  const selected = createMemo(() => bound()?.cards.find(card => card.issue.id === state.selected))
+  const cards = createMemo(() =>
+    (bound()?.cards ?? []).filter((card) => state.epic === undefined || card.issue.epic === state.epic),
+  )
+  const selected = createMemo(() => bound()?.cards.find((card) => card.issue.id === state.selected))
   const journalSource = createMemo(() => {
-    const board = bound(), card = selected()
+    const board = bound(),
+      card = selected()
     return board && card?.kind === "native" && board.through !== null
-      ? { coreProjectID: board.coreProjectID, projectID: board.project.id, issueID: card.issue.id, through: board.through }
+      ? {
+          coreProjectID: board.coreProjectID,
+          projectID: board.project.id,
+          issueID: card.issue.id,
+          through: board.through,
+        }
       : false
   })
   const sourceKey = () => JSON.stringify(journalSource())
-  const [journal, journalActions] = createResource(journalSource, async scope => {
+  const [journal, journalActions] = createResource(journalSource, async (scope) => {
     journalAbort?.abort()
     moreAbort?.abort()
     const request = new AbortController()
     journalAbort = request
-    const result = await api().nativeJournal({ coreProjectID: scope.coreProjectID, issueID: scope.issueID, through: scope.through }, { signal: request.signal })
-    if (result.coreProjectID !== scope.coreProjectID || result.projectID !== scope.projectID || result.issueID !== scope.issueID || result.through !== scope.through)
+    const result = await api().nativeJournal(
+      { coreProjectID: scope.coreProjectID, issueID: scope.issueID, through: scope.through },
+      { signal: request.signal },
+    )
+    if (
+      result.coreProjectID !== scope.coreProjectID ||
+      result.projectID !== scope.projectID ||
+      result.issueID !== scope.issueID ||
+      result.through !== scope.through
+    )
       throw new Error("Board journal identity mismatch")
     return result
   })
+  const planSource=createMemo(()=>{const scope=journalSource(),card=selected();return scope&&card?.native?.planRef&&state.area==='overview'?{...scope,planRef:card.native.planRef}:false})
+  const [planRead,planActions]=createResource(planSource,async scope=>{planAbort?.abort();const request=new AbortController();planAbort=request;const p=await api().nativePlan({coreProjectID:scope.coreProjectID,issueID:scope.issueID,through:scope.through},{signal:request.signal});if(p.coreProjectID!==scope.coreProjectID||p.issueID!==scope.issueID||p.through!==scope.through||(p.kind!=='unsupported'&&p.projectID!==scope.projectID)||(p.kind==='verified'&&p.planRef!==scope.planRef)||p.kind==='not-planned')throw Error('Recorded plan identity mismatch');return p})
+  const currentPlan=createMemo(()=>{const scope=planSource(),p=planRead.error||planRead.loading?undefined:planRead();return scope&&p&&p.coreProjectID===scope.coreProjectID&&p.issueID===scope.issueID&&p.through===scope.through&&(p.kind==='unsupported'||p.projectID===scope.projectID)&&(p.kind!=='verified'||p.planRef===scope.planRef)?p:undefined})
+  const verifiedPlan=()=>{const p=currentPlan();return p?.kind==='verified'?p:undefined}
   const currentJournal = createMemo(() => {
-    const scope = journalSource(), page = journal.error ? undefined : journal()
-    return scope && page && page.issueID === scope.issueID && page.projectID === scope.projectID && page.coreProjectID === scope.coreProjectID && page.through === scope.through ? page : undefined
+    const scope = journalSource(),
+      page = journal.error ? undefined : journal()
+    return scope &&
+      page &&
+      page.issueID === scope.issueID &&
+      page.projectID === scope.projectID &&
+      page.coreProjectID === scope.coreProjectID &&
+      page.through === scope.through
+      ? page
+      : undefined
   })
-  const entries = createMemo(() => [...(currentJournal()?.entries ?? []), ...(state.extraKey === sourceKey() ? state.extra : [])])
-  const next = () => state.extraKey === sourceKey() ? state.next : currentJournal()?.next ?? null
+  const entries = createMemo(() => [
+    ...(currentJournal()?.entries ?? []),
+    ...(state.extraKey === sourceKey() ? state.extra : []),
+  ])
+  const next = () => (state.extraKey === sourceKey() ? state.next : (currentJournal()?.next ?? null))
   const loadMore = async () => {
-    const scope = journalSource(), first = currentJournal(), after = next(), key = sourceKey()
+    const scope = journalSource(),
+      first = currentJournal(),
+      after = next(),
+      key = sourceKey()
     if (!scope || !first || after === null || state.busy) return
     moreAbort?.abort()
     const request = new AbortController()
     moreAbort = request
     setState({ busy: true, moreFailed: false })
     try {
-      const page = await api().nativeJournal({ coreProjectID: scope.coreProjectID, issueID: scope.issueID, through: scope.through, after }, { signal: request.signal })
+      const page = await api().nativeJournal(
+        { coreProjectID: scope.coreProjectID, issueID: scope.issueID, through: scope.through, after },
+        { signal: request.signal },
+      )
       if (request.signal.aborted || sourceKey() !== key) return
-      if (page.coreProjectID !== scope.coreProjectID || page.projectID !== scope.projectID || page.issueID !== scope.issueID || page.through !== scope.through || page.entries.some(item => item.seq <= after))
+      if (
+        page.coreProjectID !== scope.coreProjectID ||
+        page.projectID !== scope.projectID ||
+        page.issueID !== scope.issueID ||
+        page.through !== scope.through ||
+        page.entries.some((item) => item.seq <= after)
+      )
         throw new Error("Board journal page identity mismatch")
-      const known = new Set(entries().map(item => item.id))
-      if (page.entries.some(item => known.has(item.id))) throw new Error("Duplicate journal page")
-      setState({ extra: [...(state.extraKey === key ? state.extra : []), ...page.entries], extraKey: key, next: page.next })
+      const known = new Set(entries().map((item) => item.id))
+      if (page.entries.some((item) => known.has(item.id))) throw new Error("Duplicate journal page")
+      setState({
+        extra: [...(state.extraKey === key ? state.extra : []), ...page.entries],
+        extraKey: key,
+        next: page.next,
+      })
     } catch (error) {
       if (!request.signal.aborted && sourceKey() === key) {
         console.error("Board journal page failed", error)
@@ -104,16 +205,26 @@ export default function NativePage(props: ChapterPageProps) {
       if (moreAbort === request) setState("busy", false)
     }
   }
-  onCleanup(() => { boardAbort?.abort(); journalAbort?.abort(); moreAbort?.abort() })
-  onCleanup(sdk().event.listen(event => {
-    const details = event.details as { type: string; properties?: { project?: unknown } }
-    const project = bound()?.project.id
-    if (details.type === "board.changed" && project && details.properties?.project === project) void readActions.refetch()
-  }))
+  onCleanup(() => {
+    boardAbort?.abort()
+    journalAbort?.abort()
+    planAbort?.abort()
+    moreAbort?.abort()
+    captureAbort?.abort()
+  })
+  onCleanup(
+    sdk().event.listen((event) => {
+      const details = event.details as { type: string; properties?: { project?: unknown } }
+      const project = bound()?.project.id
+      if (details.type === "board.changed" && project && details.properties?.project === project)
+        void readActions.refetch()
+    }),
+  )
 
   const open = (id: string) => {
-    if (!bound()?.cards.some(card => card.issue.id === id)) return
+    if (!bound()?.cards.some((card) => card.issue.id === id)) return
     originScroll = scroller?.scrollTop ?? 0
+    planAbort?.abort()
     moreAbort?.abort()
     setState({ selected: id, area: "overview", extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
     requestAnimationFrame(() => {
@@ -123,29 +234,169 @@ export default function NativePage(props: ChapterPageProps) {
   }
   const close = () => {
     const id = state.selected
+    planAbort?.abort()
     moreAbort?.abort()
     setState({ selected: undefined, extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
     requestAnimationFrame(() => {
       scroller?.scrollTo({ top: originScroll })
-      ;[...(root?.querySelectorAll<HTMLButtonElement>("[data-native-card-id]") ?? [])].find(element => element.dataset.nativeCardId === id)?.focus({ preventScroll: true })
+      ;[...(root?.querySelectorAll<HTMLButtonElement>("[data-native-card-id]") ?? [])]
+        .find((element) => element.dataset.nativeCardId === id)
+        ?.focus({ preventScroll: true })
     })
   }
   const title = (lane: Lane) => t(`orchestra.board.native.stage.${lane}`)
   const CardRow = (props: { card: Card }) => (
-    <button type="button" class="board-card native-card" data-native-card-id={props.card.issue.id}
-      data-stage={laneOf(props.card) ? ringStage(laneOf(props.card)!) : undefined} onClick={() => open(props.card.issue.id)}>
-      <span class="board-card-top"><span class="board-id">{props.card.issue.ref}</span>
-        <Show when={laneOf(props.card)}>{lane => <Ring stage={ringStage(lane())} />}</Show></span>
+    <button
+      type="button"
+      class="board-card native-card"
+      data-native-card-id={props.card.issue.id}
+      data-stage={laneOf(props.card) ? ringStage(laneOf(props.card)!) : undefined}
+      onClick={() => open(props.card.issue.id)}
+    >
+      <span class="board-card-top">
+        <span class="board-id">{props.card.issue.ref}</span>
+        <Show when={laneOf(props.card)}>{(lane) => <Ring stage={ringStage(lane())} />}</Show>
+      </span>
       <span class="board-card-title">{props.card.issue.title}</span>
-      <Show when={props.card.kind === "entry"}><span class="board-quiet">{t("orchestra.board.native.notAdmitted")}</span></Show>
-      <Show when={props.card.kind === "legacy"}><span class="board-quiet">{t("orchestra.board.native.legacy")}</span></Show>
-      <Show when={props.card.native?.seat}>{seat => <span class="board-now">{t("orchestra.board.seat", { seat: seat() })}</span>}</Show>
-      <Show when={props.card.issue.paused || props.card.issue.holdBeforeMerge}><span class="board-held-note">{t("orchestra.board.paused.plain")}</span></Show>
-      <Show when={props.card.native?.decisionID}><span class="board-held-note">{t("orchestra.board.native.decisionPending")}</span></Show>
-      <Show when={props.card.native?.mandateWaiting}><span class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</span></Show>
-      <Show when={isClosed(props.card)}><span class="native-accepted">{t("orchestra.board.native.officialClosure")}</span></Show>
+      <Show when={props.card.kind === "entry"}>
+        <span class="board-quiet">{t("orchestra.board.native.notAdmitted")}</span>
+      </Show>
+      <Show when={props.card.kind === "legacy"}>
+        <span class="board-quiet">{t("orchestra.board.native.legacy")}</span>
+      </Show>
+      <Show when={props.card.native?.seat}>
+        {(seat) => <span class="board-now">{t("orchestra.board.seat", { seat: seat() })}</span>}
+      </Show>
+      <Show when={props.card.issue.paused || props.card.issue.holdBeforeMerge}>
+        <span class="board-held-note">{t("orchestra.board.paused.plain")}</span>
+      </Show>
+      <Show when={props.card.native?.decisionID}>
+        <span class="board-held-note">{t("orchestra.board.native.decisionPending")}</span>
+      </Show>
+      <Show when={props.card.native?.mandateWaiting}>
+        <span class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</span>
+      </Show>
+      <Show when={isClosed(props.card)}>
+        <span class="native-accepted">{t("orchestra.board.native.officialClosure")}</span>
+      </Show>
     </button>
   )
+
+  const saveIntent = async () => {
+    const board = bound()
+    if (!board || state.captureBusy) return
+    const title =
+      state.intent
+        .split(/\r?\n/)
+        .find((line) => line.trim())
+        ?.trim() ?? ""
+    if (!title) return
+    const pending = state.pendingIntent ?? {
+      projectID: board.project.id,
+      commandID: crypto.randomUUID(),
+      title,
+      body: state.intent,
+      epic: state.epic ?? null,
+    }
+    if (pending.projectID !== board.project.id) {
+      setState("captureError", t("orchestra.board.native.captureUnconfirmed"))
+      return
+    }
+    if (credential(pending.body)) {
+      setState("captureError", t("orchestra.board.native.captureSecret"))
+      return
+    }
+    setState({ pendingIntent: pending, captureBusy: true, captureError: "", captureSaved: "" })
+    const request = new AbortController()
+    captureAbort = request
+    try {
+      const result = await api().nativeCapture(
+        { coreProjectID: board.coreProjectID, ...pending },
+        { signal: request.signal },
+      )
+      if (request.signal.aborted || bound()?.project.id !== pending.projectID) return
+      if (!result.issue || !result.activity) throw new Error("Native capture receipt missing")
+      setState({
+        captureSaved: result.issue.ref,
+        intent: "",
+        pendingIntent: undefined,
+        captureOpen: false,
+        view: "backlog",
+        epic: pending.epic ?? undefined,
+      })
+      void readActions.refetch()
+    } catch (error) {
+      if (!request.signal.aborted) {
+        console.error("Native intention capture failed", error)
+        setState("captureError", refusal(error) ?? t("orchestra.board.native.captureUnconfirmed"))
+      }
+    } finally {
+      if (captureAbort === request) setState("captureBusy", false)
+    }
+  }
+
+  function VerifiedPlan(props:{plan:Extract<ServerBoardNativePlanOutput,{kind:'verified'}>}){
+    const fields=()=>[{name:'acceptance',values:props.plan.acceptance},{name:'scope',values:props.plan.scope},{name:'constraints',values:props.plan.constraints},{name:'assumptions',values:props.plan.assumptions},{name:'risks',values:props.plan.risks}].filter(group=>group.values.length)
+    return <section class="native-section native-plan-proof" aria-label={t('orchestra.board.native.planHeading')}>
+      <header class="native-board-tools"><h3>{t('orchestra.board.native.planHeading')}</h3><span class={props.plan.review.status==='recorded-approval'?'native-accepted':'board-quiet'}>{t('orchestra.board.native.planReview.'+props.plan.review.status)}</span></header>
+      <BoardDocument text={props.plan.goal.value} links={false}/><p class="board-quiet">{t('orchestra.board.native.planAsOf',{seq:String(props.plan.through)})} · {t('orchestra.board.native.planSource.'+props.plan.goal.source)}</p>
+      <For each={fields()}>{group=><details class="native-plan-part"><summary>{t('orchestra.board.native.planField.'+group.name)} · {group.values.length}</summary><ul><For each={group.values}>{f=><li><BoardDocument text={f.value} links={false}/><small class="board-quiet">{t('orchestra.board.native.planSource.'+f.source)}</small></li>}</For></ul></details>}</For>
+      <details class="native-plan-part"><summary>{t('orchestra.board.native.planReviewRequirement')}</summary><BoardDocument text={props.plan.reviewRequirement.value} links={false}/></details>
+      <h4>{t('orchestra.board.native.planContract')}</h4><For each={props.plan.sections}>{section=><details class="native-plan-part"><summary>{t('orchestra.board.native.axiom.'+section.title)}</summary><BoardDocument text={section.body} links={false}/></details>}</For>
+      <details class="native-plan-part"><summary>{t('orchestra.board.native.planReadiness')} · {props.plan.readiness.checks.length}</summary><p class="board-quiet">{t('orchestra.board.native.planReadinessHint')}</p><For each={props.plan.readiness.checks}>{check=><div class="native-journal-row"><b>{check.id} · {check.status}</b><p class="native-text">{check.detail}</p></div>}</For></details>
+      <Show when={props.plan.review.blockers.length}><details class="native-plan-part" open><summary>{t('orchestra.board.native.planBlockers')} · {props.plan.review.blockers.length}</summary><For each={props.plan.review.blockers}>{b=><article class="native-journal-row"><b>{b.kind}</b><p class="native-text">{b.reason}</p><Show when={b.ref}><small class="board-quiet">{b.ref}</small></Show></article>}</For></details></Show>
+      <Show when={props.plan.review.findings.length}><details class="native-plan-part" open><summary>{t('orchestra.board.native.planFindings')} · {props.plan.review.findings.length}</summary><For each={props.plan.review.findings}>{f=><article class="native-journal-row"><b>{f.severity?f.severity+' · ':''}{f.path}:{f.line}</b><p class="native-text">{f.message}</p></article>}</For></details></Show>
+      <details class="native-plan-part"><summary>{t('orchestra.board.native.refs')}</summary><dl class="native-refs"><dt>{t('orchestra.board.native.ref.plan')}</dt><dd><code>{props.plan.planRef}</code></dd><dt>{t('orchestra.board.native.ref.receipt')}</dt><dd><code>{props.plan.readiness.validationID}</code></dd><Show when={props.plan.review.receiptID}>{ref=><><dt>{t('orchestra.board.native.ref.planReview')}</dt><dd><code>{ref()}</code></dd></>}</Show></dl><button type="button" class="mx-btn" onClick={()=>setState('area','history')}>{t('orchestra.board.workspace.history')}</button></details>
+    </section>
+  }
+
+  function PlanningStage(p:{card:Card;board:Snapshot}){
+    const [authority,setAuthority]=createSignal(''),[pending,setPending]=createSignal(''),[busy,setBusy]=createSignal(false),[problem,setProblem]=createSignal(''),[saved,setSaved]=createSignal<Preparation|null>(null)
+    let readAbort:AbortController|undefined,writeAbort:AbortController|undefined
+    const key=()=>JSON.stringify([p.board.coreProjectID,p.board.project.id,p.card.issue.id,p.card.native?.revision??-1])
+    const identity=()=>JSON.stringify([p.board.coreProjectID,p.board.project.id,p.card.issue.id])
+    const [available,actions]=createResource(key,async()=>{
+      readAbort?.abort();const controller=new AbortController();readAbort=controller
+      const {coreProjectID,project}=p.board,issueID=p.card.issue.id
+      const result=await api().nativePlanning({coreProjectID,issueID},{signal:controller.signal})
+      if(result.coreProjectID!==coreProjectID||result.issueID!==issueID||(result.availability!=='disabled'&&result.projectID!==project.id))throw new Error('Planning authority scope mismatch')
+      return result
+    })
+    const current=()=>{const a=available.error?undefined:available();return a?.coreProjectID===p.board.coreProjectID&&a.issueID===p.card.issue.id&&(a.projectID===p.board.project.id||a.availability==='disabled')?a:undefined}
+    const picked=()=>pending()||authority()||(current()?.authorities.length===1?current()!.authorities[0]!.sessionID:'')
+    const preparation=()=>{const observed=current();if(observed?.availability==='unavailable'||observed?.availability==='disabled')return null;const p=observed?.preparation;return p?.authorityInputID?p:saved()??p}
+    const both=()=>{const p=preparation();return !!p?.planningInputID&&!!p.authorityInputID&&p.planningStatus!=='not-prepared'&&(p.authorityStatus==='queued'||p.authorityStatus==='promoted')}
+    const statusText=()=>{const p=preparation();if(!p)return '';return p.admissionOutcome==='READY_TO_DRAFT'?t('orchestra.board.native.admissionReady'):p.admissionOutcome==='CLARIFY'?t('orchestra.board.native.admissionClarify'):p.admissionOutcome==='ORIENT'?t('orchestra.board.native.admissionOrient'):p.authorityStatus==='promoted'?t('orchestra.board.native.admissionUnknown'):both()?t('orchestra.board.native.stageSaved'):p.planningInputID||p.authorityStatus==='request-recorded'?t('orchestra.board.native.stagePartial'):''}
+
+    const submit=async()=>{
+      const choice=picked(),a=current(),scope=identity();if(busy()||!choice||(!pending()&&!a?.authorities.some(item=>item.sessionID===choice)))return
+      const {coreProjectID,project}=p.board,issueID=p.card.issue.id
+      setPending(choice);setBusy(true);setProblem('');const controller=new AbortController();writeAbort=controller
+      try{const result=await api().nativeStage({coreProjectID,issueID,projectID:project.id,authoritySessionID:choice},{signal:controller.signal});if(controller.signal.aborted||identity()!==scope)return
+        if(result.coreProjectID!==coreProjectID||result.projectID!==project.id||result.issueID!==issueID||result.authoritySessionID!==choice||!result.sessionID||!result.inputID||!result.dispatchEventID||!result.authorityInputID||(result.authorityStatus!=='queued'&&result.authorityStatus!=='promoted'))throw new Error('Planning stage receipt mismatch')
+        setSaved({planningInputID:result.inputID,planningStatus:result.status,authorityInputID:result.authorityInputID,authorityStatus:result.authorityStatus,admissionOutcome:result.admissionOutcome});setPending('');void readActions.refetch();void actions.refetch()
+      }catch(e){if(!controller.signal.aborted&&identity()===scope){setProblem(refusal(e)??t('orchestra.board.native.stageUnconfirmed'));void readActions.refetch()}}
+      finally{if(writeAbort===controller)setBusy(false)}
+    }
+    onCleanup(()=>{readAbort?.abort();writeAbort?.abort()})
+    return <Show when={current()?.availability!=='disabled'&&(!current()||current()!.availability!=='disabled')}>
+      <section class="native-section native-planning-stage">
+        <h3>{t('orchestra.board.native.stageTitle')}</h3>
+        <Show when={available.loading&&!current()}><p role="status" class="board-quiet">{t('orchestra.board.loading')}</p></Show>
+        <Show when={available.error}><button type="button" class="mx-btn" onClick={()=>void actions.refetch()}>{t('orchestra.board.retry')}</button></Show>
+        <Show when={both()&&!pending()} fallback={<>
+          <Show when={current()?.availability==='unavailable'}><p class="board-quiet">{current()?.reason}</p></Show>
+          <Show when={statusText()}><p role="status" class="board-quiet">{statusText()}</p></Show>
+          <Show when={current()?.availability==='available'}>
+            <label>{t('orchestra.board.native.stageAuthority')}<select value={picked()} disabled={busy()||!!pending()} onChange={e=>setAuthority(e.currentTarget.value)}><option value="" disabled>{t('orchestra.board.native.chooseAuthority')}</option><For each={current()?.authorities}>{item=><option value={item.sessionID}>{item.title} · {item.model.providerID}/{item.model.id}{item.model.variant?' · '+item.model.variant:''}</option>}</For></select></label>
+          </Show>
+          <p class="board-quiet">{t('orchestra.board.native.stageHint')}</p>
+          <Show when={problem()}><p role="alert">{problem()}</p></Show>
+          <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
+        </>}><p role="status" class="native-accepted">{statusText()}</p><button type="button" class="mx-btn" onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button></Show>
+      </section>
+    </Show>
+  }
 
   function Kanban() {
     let viewport: HTMLDivElement | undefined
@@ -167,111 +418,477 @@ export default function NativePage(props: ChapterPageProps) {
       const target = track?.querySelector<HTMLElement>(`[data-native-lane="${lane}"]`)
       if (target && viewport && track) viewport.scrollLeft = target.offsetLeft - track.offsetLeft
     }
-    return <>
-      <div class="native-board-tools"><h2>{t("orchestra.board.native.flow")}</h2><label class="native-stage-picker">{t("orchestra.board.native.jump")}
-        <select value={state.stage} onChange={event => {const lane = lanes.find(item => item === event.currentTarget.value); if (lane) jump(lane)}}>
-          <For each={lanes}>{lane => <option value={lane}>{title(lane)}</option>}</For>
-        </select></label></div>
-      <div class="native-flow-scroll" ref={viewport} tabindex={0} aria-label={t("orchestra.board.grid")}>
-        <div class="native-flow-track" ref={track}>
-          <For each={lanes}>{lane => {
-            const members = () => cards().filter(card => laneOf(card) === lane)
-            return <section class="board-col native-flow-lane" data-native-lane={lane} data-active={state.stage === lane} aria-label={title(lane)}>
-              <header class="board-col-head"><Ring stage={ringStage(lane)} /><b>{title(lane)}</b><span class="board-count">{members().length}</span></header>
-              <div class="board-list"><For each={members()} fallback={<p class="board-quiet board-col-empty">{t("orchestra.board.col.empty")}</p>}>{card => <CardRow card={card} />}</For></div>
-            </section>
-          }}</For>
+    return (
+      <>
+        <div class="native-board-tools">
+          <h2>{t("orchestra.board.native.flow")}</h2>
+          <label class="native-stage-picker">
+            {t("orchestra.board.native.jump")}
+            <select
+              value={state.stage}
+              onChange={(event) => {
+                const lane = lanes.find((item) => item === event.currentTarget.value)
+                if (lane) jump(lane)
+              }}
+            >
+              <For each={lanes}>{(lane) => <option value={lane}>{title(lane)}</option>}</For>
+            </select>
+          </label>
         </div>
-      </div>
-    </>
+        <div class="native-flow-scroll" ref={viewport} tabindex={0} aria-label={t("orchestra.board.grid")}>
+          <div class="native-flow-track" ref={track}>
+            <For each={lanes}>
+              {(lane) => {
+                const members = () => cards().filter((card) => laneOf(card) === lane)
+                return (
+                  <section
+                    class="board-col native-flow-lane"
+                    data-native-lane={lane}
+                    data-active={state.stage === lane}
+                    aria-label={title(lane)}
+                  >
+                    <header class="board-col-head">
+                      <Ring stage={ringStage(lane)} />
+                      <b>{title(lane)}</b>
+                      <span class="board-count">{members().length}</span>
+                    </header>
+                    <div class="board-list">
+                      <For
+                        each={members()}
+                        fallback={<p class="board-quiet board-col-empty">{t("orchestra.board.col.empty")}</p>}
+                      >
+                        {(card) => <CardRow card={card} />}
+                      </For>
+                    </div>
+                  </section>
+                )
+              }}
+            </For>
+          </div>
+        </div>
+      </>
+    )
   }
-  const legacy = () => cards().filter(card => card.kind === "legacy")
-  const nativeQuestions = () => (bound()?.questions ?? []).filter(question => cards().some(card => card.kind === "native" && card.native?.decisionID === question.id && question.status === "open"))
+  const legacy = () => cards().filter((card) => card.kind === "legacy")
+  const nativeQuestions = () =>
+    (bound()?.questions ?? []).filter((question) =>
+      cards().some(
+        (card) => card.kind === "native" && card.native?.decisionID === question.id && question.status === "open",
+      ),
+    )
   const showRefs = (card: Card) => {
     const n = card.native
-    return n ? [
-      { label: "plan", ref: n.planRef }, { label: "planReview", ref: n.planReviewRef },
-      { label: "candidate", ref: n.candidateRef }, { label: "backend", ref: n.backendRef },
-      { label: "review", ref: n.reviewedRef }, { label: "integration", ref: n.integrationRef },
-      { label: "closure", ref: n.closureRef },
-    ] as const : []
+    return n
+      ? ([
+          { label: "plan", ref: n.planRef },
+          { label: "planReview", ref: n.planReviewRef },
+          { label: "candidate", ref: n.candidateRef },
+          { label: "backend", ref: n.backendRef },
+          { label: "review", ref: n.reviewedRef },
+          { label: "integration", ref: n.integrationRef },
+          { label: "closure", ref: n.closureRef },
+        ] as const)
+      : []
   }
-  const JournalRows = (props: { filter: (entry: Entry) => boolean }) => <Switch>
-    <Match when={selected()?.kind !== "native"}><p class="board-quiet">{t("orchestra.board.native.noJournal")}</p></Match>
-    <Match when={journal.error}><p role="alert">{t("orchestra.board.issueFailed")}</p><button class="mx-btn" onClick={() => void journalActions.refetch()}>{t("orchestra.board.retry")}</button></Match>
-    <Match when={!currentJournal()}><p role="status">{t("orchestra.board.loading")}</p></Match>
-    <Match when={currentJournal()}><div class="native-journal">
-      <For each={entries().filter(props.filter)} fallback={<p class="board-quiet">{t("orchestra.board.native.noEntries")}</p>}>{entry =>
-        <article class="native-journal-row" data-native-event-id={entry.id}>
-          <div class="native-journal-meta"><b>{t(`orchestra.board.native.event.${entry.kind}`)}</b><span class="board-quiet">#{entry.seq} · {entry.actor.seat ?? entry.actor.kind}</span></div>
-          <Show when={entry.from !== entry.to}><p>{entry.from ? title(entry.from) + " → " : ""}{title(entry.to)}</p></Show>
-          <Show when={entry.outcome}>{outcome => <p>{t(`orchestra.board.native.outcome.${outcome()}`)}</p>}</Show>
-          <Show when={entry.text}>{text => <p class="native-text">{text()}</p>}</Show>
-          <Show when={entry.receiptRef}>{ref => <p class="native-text"><b>{t("orchestra.board.native.ref.receipt")}</b> <code>{ref()}</code></p>}</Show>
-          <Show when={entry.candidateRef}>{ref => <p class="native-text"><b>{t("orchestra.board.native.ref.candidate")}</b> <code>{ref()}</code></p>}</Show>
-        </article>
-      }</For>
-      <Show when={state.moreFailed}><p role="alert">{t("orchestra.board.issueFailed")}</p></Show>
-      <Show when={next() !== null}><button type="button" class="mx-btn" disabled={state.busy} onClick={() => void loadMore()}>{t("orchestra.board.native.more")}</button></Show>
-    </div></Match>
-  </Switch>
-
-  return <div class="board-root native-board-root" ref={root}><div class="mx-page" ref={scroller}>
-    <section class="board-page native-board-page">
-      <Switch>
-        <Match when={owner.error || read.error}><div class="mx-empty"><strong>{t("orchestra.board.boardFailed")}</strong><button class="mx-btn" onClick={() => owner.error ? void ownerActions.refetch() : void readActions.refetch()}>{t("orchestra.board.retry")}</button></div></Match>
-        <Match when={owner.loading || coreID() && read.loading && !bound()}><p role="status">{t("orchestra.board.loading")}</p></Match>
-        <Match when={!coreID()}><div class="mx-empty">{t("orchestra.board.native.selectProject")}</div></Match>
-        <Match when={read()?.kind === "missing"}><div class="mx-empty">{t("orchestra.board.native.missing")}</div></Match>
-        <Match when={read()?.kind === "conflict"}><div class="mx-empty" role="alert">{t("orchestra.board.native.conflict")}</div></Match>
-        <Match when={bound()}>{board => <>
-          <div hidden={!!state.selected}>
-            <header class="board-head"><div><h1>{board().project.name}</h1><p class="board-sub">{board().project.goal}</p></div>
-              <button type="button" class="mx-btn" onClick={() => void readActions.refetch()}>{t("orchestra.board.native.refresh")}</button></header>
-            <nav class="native-view-tabs" aria-label={t("orchestra.board.view.label")}><For each={views}>{view => <button type="button" aria-current={state.view === view ? "page" : "false"} onClick={() => setState("view", view)}>{t(`orchestra.board.native.view.${view}`)}</button>}</For></nav>
-            <Show when={state.epic !== undefined}><div class="native-board-tools"><span>{board().epics.find(epic => epic.number === state.epic)?.title}</span><button class="mx-btn" onClick={() => setState("epic", undefined)}>{t("orchestra.board.native.clearScope")}</button></div></Show>
-            <Switch>
-              <Match when={state.view === "overview"}>
-                <section class="board-rail native-section"><h2>{t("orchestra.board.native.progress")}</h2>
-                  <b>{t("orchestra.board.native.closedCount", { closed: String(cards().filter(isClosed).length), total: String(cards().filter(card => card.kind !== "legacy").length) })}</b>
-                  <p class="board-quiet">{t("orchestra.board.native.progressHint")}</p>
-                  <button class="mx-btn" onClick={() => setState("view", "execution")}>{t("orchestra.board.native.view.execution")}</button></section>
-                <section class="native-section"><h2>{t("orchestra.board.native.scope")}</h2>
-                  <For each={board().epics} fallback={<p class="board-quiet">{t("orchestra.board.native.noEpics")}</p>}>{epic => <button type="button" class="board-row native-scope-row" onClick={() => setState({ epic: epic.number, view: "execution" })}><span class="board-row-title">{epic.title}</span><span class="board-quiet">{board().cards.filter(card => card.issue.epic === epic.number).length}</span></button>}</For>
-                </section>
-              </Match>
-              <Match when={state.view === "backlog"}><div class="native-section"><h2>{title("entry")}</h2><div class="native-row-list"><For each={cards().filter(card => card.kind === "entry")} fallback={<p class="board-quiet">{t("orchestra.board.col.empty")}</p>}>{card => <CardRow card={card} />}</For></div></div></Match>
-              <Match when={state.view === "execution"}><Kanban /></Match>
-              <Match when={state.view === "decisions"}><section class="board-rail native-section"><h2>{t("orchestra.board.native.view.decisions")}</h2><For each={nativeQuestions()} fallback={<p class="board-quiet">{t("orchestra.board.native.noNativeDecisions")}</p>}>{question => <article><p>{question.text}</p><p class="board-quiet">{t("orchestra.board.native.decisionPending")}</p></article>}</For><p class="board-quiet">{t("orchestra.board.native.readOnly")}</p></section></Match>
-              <Match when={state.view === "insights"}><section class="board-rail native-section"><h2>{t("orchestra.board.native.view.insights")}</h2><b>{t("orchestra.board.native.closedCount",{closed:String(cards().filter(isClosed).length),total:String(cards().filter(card=>card.kind!=="legacy").length)})}</b><p>{t("orchestra.board.native.noMetrics")}</p></section></Match>
-            </Switch>
-            <Show when={(state.view === "overview" || state.view === "execution") && legacy().length}><section class="native-section"><h2>{t("orchestra.board.native.legacy")}</h2><p class="board-quiet">{t("orchestra.board.native.legacyHint")}</p><div class="native-row-list"><For each={legacy()}>{card => <CardRow card={card} />}</For></div></section></Show>
-          </div>
-          <Show when={state.selected}>
-            <Show when={selected()} fallback={<div class="mx-empty"><p>{t("orchestra.board.issueMissing")}</p><button class="mx-btn" onClick={close}>{t("orchestra.board.backToBoard")}</button></div>}>{card =>
-              <section class="board-detail native-workroom" data-full="true" onKeyDown={event => {if(event.key === "Escape"){event.preventDefault();close()}}}>
-                <div class="board-detail-main">
-                  <header class="board-issue-header"><button type="button" class="mx-btn" onClick={close}>{t("orchestra.board.backToBoard")}</button>
-                    <span class="board-id">{card().issue.ref}</span><h2 data-native-workroom-title tabindex={-1}>{card().issue.title}</h2>
-                    <span class="board-quiet">{laneOf(card()) ? title(laneOf(card())!) : t("orchestra.board.native.legacy")}</span>
-                  </header>
-                  <IssueTabs id={"native-"+card().issue.id} value={state.area} onChange={area => setState("area", area)} />
-                  <section class="native-workroom-content" role="tabpanel" id={"native-"+card().issue.id+"-panel-"+state.area} aria-labelledby={"native-"+card().issue.id+"-tab-"+state.area}>
-                    <Switch>
-                      <Match when={state.area === "overview"}><h3>{t("orchestra.board.workspace.description")}</h3><p class="native-text">{card().issue.body || t("orchestra.board.workspace.unknown")}</p><h3>{t("orchestra.board.native.tasks")}</h3><p class="board-quiet">{t("orchestra.board.native.tasksUnavailable")}</p><h3>{t("orchestra.board.native.refs")}</h3><dl class="native-refs"><For each={showRefs(card()).filter(ref => !!ref.ref)} fallback={<p class="board-quiet">{t("orchestra.board.workspace.unknown")}</p>}>{ref => <><dt>{t(`orchestra.board.native.ref.${ref.label}`)}</dt><dd><code>{ref.ref}</code></dd></>}</For></dl>
-                        <Show when={card().issue.dependsOn.length}><h3>{t("orchestra.board.native.dependencies")}</h3><For each={card().issue.dependsOn}>{ref => <p class="board-id">{ref}</p>}</For></Show></Match>
-                      <Match when={state.area === "conversation"}><JournalRows filter={entry => entry.kind === "message" || entry.kind === "decision-request" || entry.kind === "decision-resolve"}/></Match>
-                      <Match when={state.area === "executions"}><JournalRows filter={entry => entry.kind === "result" || entry.kind === "close"}/><p class="board-quiet">{t("orchestra.board.native.noMetrics")}</p></Match>
-                      <Match when={state.area === "history"}><JournalRows filter={() => true}/></Match>
-                    </Switch>
-                  </section>
+  const JournalRows = (props: { filter: (entry: Entry) => boolean }) => (
+    <Switch>
+      <Match when={selected()?.kind !== "native"}>
+        <p class="board-quiet">{t("orchestra.board.native.noJournal")}</p>
+      </Match>
+      <Match when={journal.error}>
+        <p role="alert">{t("orchestra.board.issueFailed")}</p>
+        <button class="mx-btn" onClick={() => void journalActions.refetch()}>
+          {t("orchestra.board.retry")}
+        </button>
+      </Match>
+      <Match when={!currentJournal()}>
+        <p role="status">{t("orchestra.board.loading")}</p>
+      </Match>
+      <Match when={currentJournal()}>
+        <div class="native-journal">
+          <For
+            each={entries().filter(props.filter)}
+            fallback={<p class="board-quiet">{t("orchestra.board.native.noEntries")}</p>}
+          >
+            {(entry) => (
+              <article class="native-journal-row" data-native-event-id={entry.id}>
+                <div class="native-journal-meta">
+                  <b>{t(`orchestra.board.native.event.${entry.kind}`)}</b>
+                  <span class="board-quiet">
+                    #{entry.seq} · {entry.actor.seat ?? entry.actor.kind}
+                  </span>
                 </div>
-              </section>
-            }</Show>
+                <Show when={entry.from !== entry.to}>
+                  <p>
+                    {entry.from ? title(entry.from) + " → " : ""}
+                    {title(entry.to)}
+                  </p>
+                </Show>
+                <Show when={entry.outcome}>
+                  {(outcome) => <p>{t(`orchestra.board.native.outcome.${outcome()}`)}</p>}
+                </Show>
+                <Show when={entry.text}>{(text) => <p class="native-text">{text()}</p>}</Show>
+                <Show when={entry.receiptRef}>
+                  {(ref) => (
+                    <p class="native-text">
+                      <b>{t("orchestra.board.native.ref.receipt")}</b> <code>{ref()}</code>
+                    </p>
+                  )}
+                </Show>
+                <Show when={entry.candidateRef}>
+                  {(ref) => (
+                    <p class="native-text">
+                      <b>{t("orchestra.board.native.ref.candidate")}</b> <code>{ref()}</code>
+                    </p>
+                  )}
+                </Show>
+              </article>
+            )}
+          </For>
+          <Show when={state.moreFailed}>
+            <p role="alert">{t("orchestra.board.issueFailed")}</p>
           </Show>
-        </>}</Match>
-      </Switch>
-    </section>
-  </div></div>
-}
+          <Show when={next() !== null}>
+            <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void loadMore()}>
+              {t("orchestra.board.native.more")}
+            </button>
+          </Show>
+        </div>
+      </Match>
+    </Switch>
+  )
 
+  return (
+    <div class="board-root native-board-root" ref={root}>
+      <div class="mx-page" ref={scroller}>
+        <section class="board-page native-board-page">
+          <Switch>
+            <Match when={owner.error || read.error}>
+              <div class="mx-empty">
+                <strong>{t("orchestra.board.boardFailed")}</strong>
+                <button
+                  class="mx-btn"
+                  onClick={() => (owner.error ? void ownerActions.refetch() : void readActions.refetch())}
+                >
+                  {t("orchestra.board.retry")}
+                </button>
+              </div>
+            </Match>
+            <Match when={owner.loading || (coreID() && read.loading && !bound())}>
+              <p role="status">{t("orchestra.board.loading")}</p>
+            </Match>
+            <Match when={!coreID()}>
+              <div class="mx-empty">{t("orchestra.board.native.selectProject")}</div>
+            </Match>
+            <Match when={read()?.kind === "missing"}>
+              <div class="mx-empty">{t("orchestra.board.native.missing")}</div>
+            </Match>
+            <Match when={read()?.kind === "conflict"}>
+              <div class="mx-empty" role="alert">
+                {t("orchestra.board.native.conflict")}
+              </div>
+            </Match>
+            <Match when={bound()}>
+              {(board) => (
+                <>
+                  <div hidden={!!state.selected}>
+                    <header class="board-head">
+                      <div>
+                        <h1>{board().project.name}</h1>
+                        <p class="board-sub">{board().project.goal}</p>
+                      </div>
+                      <div class="native-board-tools">
+                        <button type="button" class="mx-btn" onClick={() => void readActions.refetch()}>
+                          {t("orchestra.board.native.refresh")}
+                        </button>
+                        <button
+                          type="button"
+                          class="mx-btn"
+                          onClick={() => {
+                            setState("captureOpen", true)
+                            setState("captureSaved", "")
+                          }}
+                        >
+                          {t("orchestra.board.native.captureOpen")}
+                        </button>
+                      </div>
+                    </header>
+                    <nav class="native-view-tabs" aria-label={t("orchestra.board.view.label")}>
+                      <For each={views}>
+                        {(view) => (
+                          <button
+                            type="button"
+                            aria-current={state.view === view ? "page" : "false"}
+                            onClick={() => setState("view", view)}
+                          >
+                            {t(`orchestra.board.native.view.${view}`)}
+                          </button>
+                        )}
+                      </For>
+                    </nav>
+                    <Show when={state.epic !== undefined}>
+                      <div class="native-board-tools">
+                        <span>{board().epics.find((epic) => epic.number === state.epic)?.title}</span>
+                        <button class="mx-btn" onClick={() => setState("epic", undefined)}>
+                          {t("orchestra.board.native.clearScope")}
+                        </button>
+                      </div>
+                    </Show>
+                    <Show when={state.captureSaved}>
+                      <p role="status" class="native-accepted">
+                        {t("orchestra.board.native.captureSaved", { ref: state.captureSaved })}
+                      </p>
+                    </Show>
+                    <Show when={state.captureOpen}>
+                      <form
+                        class="board-rail native-section"
+                        onSubmit={(event) => {
+                          event.preventDefault()
+                          void saveIntent()
+                        }}
+                      >
+                        <label for="native-intent">{t("orchestra.board.native.captureLabel")}</label>
+                        <textarea
+                          id="native-intent"
+                          rows={5}
+                          value={state.intent}
+                          readOnly={!!state.pendingIntent}
+                          onInput={(event) => setState("intent", event.currentTarget.value)}
+                          required
+                        />
+                        <p class="board-quiet">{t("orchestra.board.native.captureHint")}</p>
+                        <Show when={state.captureError}>
+                          <p role="alert">{state.captureError}</p>
+                        </Show>
+                        <div class="native-board-tools">
+                          <button
+                            type="button"
+                            class="mx-btn"
+                            disabled={state.captureBusy}
+                            onClick={() => setState("captureOpen", false)}
+                          >
+                            {t("orchestra.board.native.captureClose")}
+                          </button>
+                          <button type="submit" class="mx-btn" disabled={state.captureBusy || !state.intent.trim()}>
+                            {t(
+                              state.pendingIntent
+                                ? "orchestra.board.native.captureRetry"
+                                : "orchestra.board.native.captureSave",
+                            )}
+                          </button>
+                        </div>
+                      </form>
+                    </Show>
+                    <Switch>
+                      <Match when={state.view === "overview"}>
+                        <section class="board-rail native-section">
+                          <h2>{t("orchestra.board.native.progress")}</h2>
+                          <b>
+                            {t("orchestra.board.native.closedCount", {
+                              closed: String(cards().filter(isClosed).length),
+                              total: String(cards().filter((card) => card.kind !== "legacy").length),
+                            })}
+                          </b>
+                          <p class="board-quiet">{t("orchestra.board.native.progressHint")}</p>
+                          <button class="mx-btn" onClick={() => setState("view", "execution")}>
+                            {t("orchestra.board.native.view.execution")}
+                          </button>
+                        </section>
+                        <section class="native-section">
+                          <h2>{t("orchestra.board.native.scope")}</h2>
+                          <For
+                            each={board().epics}
+                            fallback={<p class="board-quiet">{t("orchestra.board.native.noEpics")}</p>}
+                          >
+                            {(epic) => (
+                              <button
+                                type="button"
+                                class="board-row native-scope-row"
+                                onClick={() => setState({ epic: epic.number, view: "execution" })}
+                              >
+                                <span class="board-row-title">{epic.title}</span>
+                                <span class="board-quiet">
+                                  {board().cards.filter((card) => card.issue.epic === epic.number).length}
+                                </span>
+                              </button>
+                            )}
+                          </For>
+                        </section>
+                      </Match>
+                      <Match when={state.view === "backlog"}>
+                        <div class="native-section">
+                          <h2>{title("entry")}</h2>
+                          <div class="native-row-list">
+                            <For
+                              each={cards().filter((card) => card.kind === "entry")}
+                              fallback={<p class="board-quiet">{t("orchestra.board.col.empty")}</p>}
+                            >
+                              {(card) => <CardRow card={card} />}
+                            </For>
+                          </div>
+                        </div>
+                      </Match>
+                      <Match when={state.view === "execution"}>
+                        <Kanban />
+                      </Match>
+                      <Match when={state.view === "decisions"}>
+                        <section class="board-rail native-section">
+                          <h2>{t("orchestra.board.native.view.decisions")}</h2>
+                          <For
+                            each={nativeQuestions()}
+                            fallback={<p class="board-quiet">{t("orchestra.board.native.noNativeDecisions")}</p>}
+                          >
+                            {(question) => (
+                              <article>
+                                <p>{question.text}</p>
+                                <p class="board-quiet">{t("orchestra.board.native.decisionPending")}</p>
+                              </article>
+                            )}
+                          </For>
+                          <p class="board-quiet">{t("orchestra.board.native.readOnly")}</p>
+                        </section>
+                      </Match>
+                      <Match when={state.view === "insights"}>
+                        <section class="board-rail native-section">
+                          <h2>{t("orchestra.board.native.view.insights")}</h2>
+                          <b>
+                            {t("orchestra.board.native.closedCount", {
+                              closed: String(cards().filter(isClosed).length),
+                              total: String(cards().filter((card) => card.kind !== "legacy").length),
+                            })}
+                          </b>
+                          <p>{t("orchestra.board.native.noMetrics")}</p>
+                        </section>
+                      </Match>
+                    </Switch>
+                    <Show when={(state.view === "overview" || state.view === "execution") && legacy().length}>
+                      <section class="native-section">
+                        <h2>{t("orchestra.board.native.legacy")}</h2>
+                        <p class="board-quiet">{t("orchestra.board.native.legacyHint")}</p>
+                        <div class="native-row-list">
+                          <For each={legacy()}>{(card) => <CardRow card={card} />}</For>
+                        </div>
+                      </section>
+                    </Show>
+                  </div>
+                  <Show when={state.selected}>
+                    <Show
+                      when={selected()}
+                      fallback={
+                        <div class="mx-empty">
+                          <p>{t("orchestra.board.issueMissing")}</p>
+                          <button class="mx-btn" onClick={close}>
+                            {t("orchestra.board.backToBoard")}
+                          </button>
+                        </div>
+                      }
+                    >
+                      {(card) => (
+                        <section
+                          class="board-detail native-workroom"
+                          data-full="true"
+                          onKeyDown={(event) => {
+                            if (event.key === "Escape") {
+                              event.preventDefault()
+                              close()
+                            }
+                          }}
+                        >
+                          <div class="board-detail-main">
+                            <header class="board-issue-header">
+                              <button type="button" class="mx-btn" onClick={close}>
+                                {t("orchestra.board.backToBoard")}
+                              </button>
+                              <span class="board-id">{card().issue.ref}</span>
+                              <h2 data-native-workroom-title tabindex={-1}>
+                                {card().issue.title}
+                              </h2>
+                              <span class="board-quiet">
+                                {laneOf(card()) ? title(laneOf(card())!) : t("orchestra.board.native.legacy")}
+                              </span>
+                            </header>
+                            <IssueTabs
+                              id={"native-" + card().issue.id}
+                              value={state.area}
+                              onChange={(area) => setState("area", area)}
+                            />
+                            <section
+                              class="native-workroom-content"
+                              role="tabpanel"
+                              id={"native-" + card().issue.id + "-panel-" + state.area}
+                              aria-labelledby={"native-" + card().issue.id + "-tab-" + state.area}
+                            >
+                              <Switch>
+                                <Match when={state.area === "overview"}>
+                                  <h3>{t("orchestra.board.workspace.description")}</h3>
+                                  <p class="native-text">
+                                    {card().issue.body || t("orchestra.board.workspace.unknown")}
+                                  </p>
+                                  <Show when={card().kind==="entry"||card().native?.column==="archie-plan"}>
+                                    <Show when={JSON.stringify([board().project.id,card().issue.id])} keyed>
+                                      {(_key)=> <PlanningStage card={card()} board={board()}/>}
+                                    </Show>
+                                  </Show>
+                                  <Show when={card().native?.planRef}>
+                                    <Switch>
+                                      <Match when={planRead.error}><p role="alert">{t('orchestra.board.native.planUnavailable')}</p><button class="mx-btn" onClick={()=>void planActions.refetch()}>{t('orchestra.board.retry')}</button></Match>
+                                      <Match when={!currentPlan()}><p role="status">{t('orchestra.board.loading')}</p></Match>
+                                      <Match when={currentPlan()?.kind==='unsupported'}><p class="board-quiet">{t('orchestra.board.native.planUnavailable')}</p></Match>
+                                      <Match when={verifiedPlan()}>{p=><VerifiedPlan plan={p()}/>}</Match>
+                                    </Switch>
+                                  </Show>
+                                  <h3>{t("orchestra.board.native.tasks")}</h3>
+                                  <p class="board-quiet">{t("orchestra.board.native.tasksUnavailable")}</p>
+                                  <h3>{t("orchestra.board.native.refs")}</h3>
+                                  <dl class="native-refs">
+                                    <For
+                                      each={showRefs(card()).filter((ref) => !!ref.ref)}
+                                      fallback={<p class="board-quiet">{t("orchestra.board.workspace.unknown")}</p>}
+                                    >
+                                      {(ref) => (
+                                        <>
+                                          <dt>{t(`orchestra.board.native.ref.${ref.label}`)}</dt>
+                                          <dd>
+                                            <code>{ref.ref}</code>
+                                          </dd>
+                                        </>
+                                      )}
+                                    </For>
+                                  </dl>
+                                  <Show when={card().issue.dependsOn.length}>
+                                    <h3>{t("orchestra.board.native.dependencies")}</h3>
+                                    <For each={card().issue.dependsOn}>{(ref) => <p class="board-id">{ref}</p>}</For>
+                                  </Show>
+                                </Match>
+                                <Match when={state.area === "conversation"}>
+                                  <JournalRows
+                                    filter={(entry) =>
+                                      entry.kind === "message" ||
+                                      entry.kind === "decision-request" ||
+                                      entry.kind === "decision-resolve"
+                                    }
+                                  />
+                                </Match>
+                                <Match when={state.area === "executions"}>
+                                  <JournalRows filter={(entry) => entry.kind === "result" || entry.kind === "close"} />
+                                  <p class="board-quiet">{t("orchestra.board.native.noMetrics")}</p>
+                                </Match>
+                                <Match when={state.area === "history"}>
+                                  <JournalRows filter={() => true} />
+                                </Match>
+                              </Switch>
+                            </section>
+                          </div>
+                        </section>
+                      )}
+                    </Show>
+                  </Show>
+                </>
+              )}
+            </Match>
+          </Switch>
+        </section>
+      </div>
+    </div>
+  )
+}

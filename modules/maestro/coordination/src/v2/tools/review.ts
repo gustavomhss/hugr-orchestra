@@ -1,3 +1,4 @@
+import { BoardNative } from "@orchestra/core/board/native"
 export * as MaestroReviewTools from "./review"
 
 export { analysisStore, rawArtifactPath, reviewBinding } from "./review-binding"
@@ -29,7 +30,7 @@ import { ReviewReleaseRequestV2 } from "./review-release"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import { ReviewScratch } from "@orchestra/core/review-toolkit/scratch-copy"
 import { AppProcess } from "@orchestra/core/process"
-import { SessionSchema, type SessionV2 } from "@orchestra/core/session"
+import { SessionInput, SessionSchema, type SessionV2 } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { Tool } from "@orchestra/core/tool/tool"
@@ -165,7 +166,8 @@ export function runtime(input: {
   const finishing = new Set<string>()
   const finishAuthority = new Map<string, ReviewFanoutV2.FinishAuthorization>()
   const finishBoardGuards=new Map<string,BoardRoundBinding&{promptID:SessionMessage.ID}>()
-  const governed=Effect.fn("MaestroReviewTools.governed")(function*(params:Schema.Schema.Type<typeof GovernedInput>,parentSessionID:SessionSchema.ID,boardOrigin?:BoardReviewOrigin){
+  const governed=Effect.fn("MaestroReviewTools.governed")(function*(params:Schema.Schema.Type<typeof GovernedInput>,parentSessionID:SessionSchema.ID,boardOrigin?:BoardReviewOrigin,host?:{readonly sessions:SessionV2.Interface;readonly execution:SessionExecution.Interface}){
+    if(host&&!boardOrigin)return yield* new Tool.Failure({message:"Trusted host review requires Board-native origin"})
     if(boardOrigin&&params.card)return yield* new Tool.Failure({message:"Board-native review uses only the committed journal"})
     const card = params.card ? yield* BoardThread.card(services.db, params.card).pipe(Effect.orDie) : undefined
     if (params.card && !card) return yield* new Tool.Failure({ message: `Card ${params.card} is not on the board` })
@@ -182,13 +184,12 @@ export function runtime(input: {
     if (!validation.contextRecordID || !validation.contextHash)
       return yield* new Tool.Failure({ message: "Review delegation requires bound context" })
     const stage = params.stage ?? "plan"
-    if (Option.isNone(input.sessions) || Option.isNone(input.execution))
+    const sessions=host?.sessions??Option.getOrUndefined(input.sessions),execution=host?.execution??Option.getOrUndefined(input.execution)
+    if (!sessions || !execution)
       return yield* MaestroToolGate.hold(
         "session-execution-unavailable",
         "This host exports no process-global Session service to run the cold reviewer's child Session; the owner decides.",
       )
-    const sessions = input.sessions.value
-    const execution = input.execution.value
     const parent = yield* services.store.get(parentSessionID)
     if (!parent) return yield* new Tool.Failure({ message: `Session ${parentSessionID} is not available` })
     const record = yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
@@ -333,6 +334,22 @@ export function runtime(input: {
           if (turn.finish && !turn.authorization)
             return yield* new Tool.Failure({ message: "method-binding-mismatch: finish has no host authorization", metadata: { reason: "method-binding-mismatch" } })
           if(boardGuard)yield* boardGuard
+          if (boardBinding) {
+            const admitted = yield* SessionInput.find(services.db, promptID)
+            const messages = yield* sessions.messages({ sessionID: child, order: "asc" })
+              .pipe(Effect.mapError(() => new Tool.Failure({ message: `Session ${child} is not available` })))
+            const previous = TaskTool.completedReply(messages, promptID)
+            if (previous) {
+              if (!admitted || admitted.promotedSeq === undefined ||
+                  !SessionInput.equivalent(admitted, { sessionID: child, prompt: Prompt.make({text: brief}), delivery: "queue" }) ||
+                  previous.agent !== "lucy" || !isDeepStrictEqual(previous.model, boardBinding.authority.model))
+                return yield* new Tool.Failure({ message: "LUCY_RECOVERY_HOLD: review reply authority mismatch" })
+              yield* boardBinding.guard
+              return previous.content.findLast((part): part is SessionMessage.AssistantText => part.type === "text")?.text ?? ""
+            }
+            if (admitted?.promotedSeq !== undefined)
+              return yield* new Tool.Failure({ message: "LUCY_RECOVERY_HOLD: exact review turn promoted but outcome unknown" })
+          }
           if (turn.finish && turn.authorization) {
             finishing.add(child)
             finishAuthority.set(child, turn.authorization)
@@ -451,6 +468,7 @@ export function runtime(input: {
           const contract = validateWorkContract({ kind: "work-package", body: params.workCard })
           if (contract.status === "HOLD") return yield* new Tool.Failure({ message: workCardRejection(contract) })
           const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, params.planRevisionID)
+          if(plan?.revision==="v4"&&BoardNative.isPlanningSession(plan.upstreamAttribution.authorSessionID))return yield* new Tool.Failure({message:"Reserved Board plan uses host-derived native validation"})
           const record = yield* GovernanceRecordsV2.readContext(services.db, params.contextRecordID)
           if (!plan) return yield* new Tool.Failure({ message: "Validation planRevisionID not found" })
           if (!record) return yield* new Tool.Failure({ message: "Validation contextRecordID not found" })

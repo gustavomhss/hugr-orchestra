@@ -12,6 +12,8 @@ import type { Location } from "@orchestra/core/location"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { SessionInput, type SessionSchema } from "@orchestra/core/session"
 import { BoardWorkflowMandate } from "@orchestra/core/board/workflow-mandate"
+import { BoardNative } from "@orchestra/core/board/native"
+import { BoardNativeAdmission } from "../board-native-admission"
 import { GovernanceEvidenceV2 } from "./evidence"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { MaestroAtlasSourceV2 } from "../atlas-source"
@@ -129,12 +131,17 @@ const currentRevision = Effect.fn("WorkflowAdmissionV2.currentRevision")(functio
  */
 export const upstream = Effect.fn("WorkflowAdmissionV2.upstream")(function* (
   services: Pick<Services, "db" | "events" | "store">,
-  revision: Pick<Revision, "upstreamAttribution" | "workflowBinding">,
+  revision: Pick<Revision, "upstreamAttribution" | "workflowBinding" | "admissionMessageID" | "sessionID">,
 ) {
   const attribution = revision.upstreamAttribution
   if (!attribution) return yield* hold("UPSTREAM_ATTRIBUTION_MISSING")
   if (revision.workflowBinding.publication.projectID !== attribution.projectID)
     return yield* hold("UPSTREAM_ATTRIBUTION_PROJECT_MISMATCH")
+  if(attribution.schema==="maestro-upstream-board-v1"&&BoardNative.isPlanningSession(attribution.authorSessionID)){
+    const r=yield* BoardNativeAdmission.verifyForDispatch(services,attribution.dispatch.eventID,revision.admissionMessageID).pipe(Effect.mapError(e=>hold("UPSTREAM_BOARD_ADMISSION_MISSING",e.message)))
+    if(r.record.sessionID!==revision.sessionID)return yield* hold("UPSTREAM_BOARD_ADMISSION_MISSING")
+  }
+
   const observed =
     attribution.schema === "maestro-upstream-board-v1"
       ? yield* UpstreamProvenanceV2.observeBoard(services, {

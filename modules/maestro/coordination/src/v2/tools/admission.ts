@@ -53,6 +53,7 @@ export function tools(input: {
             .slice(0, calling < 0 ? messages.length : calling)
             .findLast((item) => item.type === "user")?.id
           if (!message) return yield* new Tool.Failure({ message: "Admission recording requires direct user message" })
+          if(message.startsWith("msg_board_frame_"))return yield* new Tool.Failure({message:"Board-host planning frame requires native Board admission receipt"})
           const record = yield* recordAdmission(input, {
             sessionID: context.sessionID,
             messageID: message,

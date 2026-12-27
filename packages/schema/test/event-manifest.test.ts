@@ -147,7 +147,8 @@ describe("public event manifest", () => {
     // Maestro's durable-only workflow review hold, workflow rebind, review findings and resume admission four,
     // the host review-precision observation one, and the upstream second durable compaction version one.
     // Plus the Board-native private project journal and the v2 candidate-bound review hold.
-    expect(EventManifest.Durable.size).toBe(87)
+    // Plus two private Board admission request/decision events.
+    expect(EventManifest.Durable.size).toBe(89)
     expect(EventManifest.Durable.get("maestro.review.board_session_reserved.1")).toBe(MaestroEvent.Review.BoardSessionReserved)
     expect(EventManifest.Durable.get("maestro.review.board_turn_authorized.1")).toBe(MaestroEvent.Review.BoardTurnAuthorized)
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Review.BoardSessionReserved)
@@ -170,6 +171,11 @@ describe("public event manifest", () => {
     expect(EventManifest.Definitions).not.toContain(MaestroEvent.Task.WorkflowReviewHeldV2)
     expect(EventManifest.Durable.get("board.native.changed.1")).toBe(Board.Event.NativeEvent)
     expect(EventManifest.Latest.has("board.native.changed")).toBe(false)
+    expect(EventManifest.Durable.get("maestro.admission.board_requested.1")).toBe(MaestroEvent.Admission.BoardRequested)
+    expect(EventManifest.Durable.get("maestro.admission.board_decided.1")).toBe(MaestroEvent.Admission.BoardDecided)
+    expect(EventManifest.Latest.has("maestro.admission.board_requested")).toBe(false)
+    expect(EventManifest.Latest.has("maestro.admission.board_decided")).toBe(false)
+
     expect(EventManifest.Definitions).not.toContain(Board.Event.NativeEvent)
     expect(EventManifest.Durable.get("maestro.task.workflow_rebound.1")).toBe(MaestroEvent.Task.WorkflowRebound)
     expect(EventManifest.Latest.has("maestro.task.workflow_rebound")).toBe(false)
