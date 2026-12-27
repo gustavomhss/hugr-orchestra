@@ -99,6 +99,7 @@ import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixtu
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import type {Prepared as PriorPrepared} from './v2-board-formal-plan'
 import {runProof} from './v2-board-formal-proof'
+import {runReviewProof} from './v2-board-formal-review-proof'
 import {runPhase as runChild} from './v2-board-formal-delegated'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
 const {approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,tasksV2}=__incoming
@@ -114,6 +115,7 @@ if(!tasksV2||approvedPublic.kind!=="verified")return yield* Effect.die("Formal t
  const [rootTask,dependent]=approvedPublic.tasks!;const base={planRef:nextPlan.planRef,validationRef:newValidation.id,taskID:rootTask!.id,model}
  const denied=(op:Effect.Effect<unknown,unknown,never>)=>Effect.exit(op).pipe(Effect.map(Exit.isFailure))
 if(authorityRace==='proof'){yield* runProof(__incoming,svcTask,base);return}
+if(authorityRace==='review-proof'){yield* runReviewProof(__incoming,svcTask);return}
 if(authorityRace){
  if(!tasksV3||!delegated||!placementPorts||!ownerReceipt||!campaignReceipt)return yield* Effect.die('Exact v3 owner campaign fixture required')
  const inputBefore=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),drainsBefore=__incoming.repairDrains

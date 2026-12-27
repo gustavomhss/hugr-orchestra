@@ -13,3 +13,5 @@ for(const race of ['grant','reserve','create'] as const)test('tasks-v3 owner rev
 test('tasks-v3 composed preparation reconciles native input ACK without wake',()=>formalPlan(true,true,true,false,false,false,undefined,true,'continuous','initial-approved'),60000)
 
 test("tasks-v3 exact native mandate proof currency and retained receipt races",()=>formalPlan(true,true,true,false,false,false,'proof',false,'continuous','initial-approved'),30000)
+
+test("tasks-v3 retained native plan review final currency and row identity remain exact",()=>formalPlan(true,true,true,false,false,false,'review-proof',false,'continuous','initial-approved'),30000)

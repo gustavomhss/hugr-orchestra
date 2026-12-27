@@ -82,22 +82,37 @@ export const verify = Effect.fn("BoardNativeEvidence.verify")(function* (
     const validation=yield* GovernanceRecordsV2.readValidation(services.db,review.validationRecordID)
     if(!validation||validation.outcome!=="VALID"||validation.planRevisionID!==s.planRef||validation.sessionID!==s.authoritySessionID||validation.projectID!==review.projectID||validation.workCardHash!==review.workCardHash)return yield* deny("Validation mismatch")
     const nativePlan=yield* GovernanceRecordsV2.readWorkflowRevision(services.db,s.planRef).pipe(Effect.mapError(e=>deny(e.reason)))
-    if(nativePlan.revision==="v4"&&BoardNative.isPlanningSession(nativePlan.upstreamAttribution.authorSessionID))yield* BoardNativeValidation.verify(services,nativePlan.id,validation.id,stage==="plan")
-    if(review.rosterHash!==validation.rosterHash||review.grantHash!==validation.grantHash||review.reviewPolicyHash!==validation.reviewPolicyHash||review.routedMemberID!==validation.routedMemberID||review.artifact.workCardHash!==validation.workCardHash||!isDeepStrictEqual(review.actor,MaestroReviewRecords.actor({id:s.authoritySessionID,projectID:validation.projectID},"lucy")))return yield* deny("Review validation identity differs")
-    const origin=yield* MaestroReviewRecords.verifyBoardOrigin(services,a.receiptRef,{sessionID:s.authoritySessionID,boardProjectID:project.id,issueID:issue.id,stage,validationRecordID:validation.id,candidateRef:candidate,reviewerSessionID:writer.sessionID,model:writer.model},stage==="code"?s.backendRef:undefined)
-    if(origin.assistantMessageID!==writer.messageID||origin.toolCallID!==writer.callID)return yield* deny("Review writer mismatch")
-    const canonical = {kind:"result",outcome:review.verdict==="APPROVE"?"review-pass":"review-fix",sessionID:origin.reviewerSessionID,receiptRef:origin.reviewReceiptID,candidateRef:candidate,...(stage==="plan"&&review.verdict==="FIX_FIRST"&&nativePlan.revision==="v4"&&BoardNative.isPlanningSession(nativePlan.upstreamAttribution.authorSessionID)?{feedback:MaestroReviewRecords.planFeedback(review)}:{})} satisfies Result
+    const reserved=nativePlan.revision==="v4"&&BoardNative.isPlanningSession(nativePlan.upstreamAttribution.authorSessionID)
+    const reviewerSessionID=writer.sessionID,reviewerModel=writer.model
+    const readReviewIdentity=Effect.gen(function*(){
+      if(review.rosterHash!==validation.rosterHash||review.grantHash!==validation.grantHash||review.reviewPolicyHash!==validation.reviewPolicyHash||review.routedMemberID!==validation.routedMemberID||review.artifact.workCardHash!==validation.workCardHash||!isDeepStrictEqual(review.actor,MaestroReviewRecords.actor({id:s.authoritySessionID,projectID:validation.projectID},"lucy")))return yield* deny("Review validation identity differs")
+      const origin=yield* MaestroReviewRecords.verifyBoardOrigin(services,a.receiptRef,{sessionID:s.authoritySessionID,boardProjectID:project.id,issueID:issue.id,stage,validationRecordID:validation.id,candidateRef:candidate,reviewerSessionID,model:reviewerModel},stage==="code"?s.backendRef:undefined)
+      if(origin.assistantMessageID!==writer.messageID||origin.toolCallID!==writer.callID)return yield* deny("Review writer mismatch")
+      const canonical = {kind:"result",outcome:review.verdict==="APPROVE"?"review-pass":"review-fix",sessionID:origin.reviewerSessionID,receiptRef:origin.reviewReceiptID,candidateRef:candidate,...(stage==="plan"&&review.verdict==="FIX_FIRST"&&nativePlan.revision==="v4"&&BoardNative.isPlanningSession(nativePlan.upstreamAttribution.authorSessionID)?{feedback:MaestroReviewRecords.planFeedback(review)}:{})} satisfies Result
+      return {canonical,origin}
+    })
     if(stage==="plan"){
-      const latest=yield* MaestroReviewRecords.findReview(services,s.authoritySessionID,validation.id,validation.workCardHash)
-      if(!latest||latest.id!==a.receiptRef)return yield* deny("Plan review has been superseded")
-      const ctx=validation.contextRecordID?yield* GovernanceRecordsV2.readContext(services.db,validation.contextRecordID):undefined
-      if(!ctx||ctx.planRevisionID!==s.planRef||ctx.contextHash!==validation.contextHash||ctx.headSHA!==review.artifact.headSHA||!("reviewBaseSHA" in validation)||validation.reviewBaseSHA!==review.artifact.baseSHA||!(yield* GovernanceEvidenceV2.contextIsCurrent(services,ctx)))return yield* deny("Plan context changed after review")
+      const readPlanReview=Effect.gen(function*(){
+        const {canonical}=yield* readReviewIdentity
+        const latest=yield* MaestroReviewRecords.findReview(services,s.authoritySessionID,validation.id,validation.workCardHash)
+        if(!latest||latest.id!==a.receiptRef)return yield* deny("Plan review has been superseded")
+        const ctx=validation.contextRecordID?yield* GovernanceRecordsV2.readContext(services.db,validation.contextRecordID):undefined
+        if(!ctx||ctx.planRevisionID!==s.planRef||ctx.contextHash!==validation.contextHash||ctx.headSHA!==review.artifact.headSHA||!("reviewBaseSHA" in validation)||validation.reviewBaseSHA!==review.artifact.baseSHA)return yield* deny("Plan context changed after review")
+        return {context:ctx,canonical}
+      })
+      const proof=reserved
+        ?yield* BoardNativeValidation.verifyForPlanReview(services,nativePlan,validation,readPlanReview)
+        :yield* readPlanReview
+      const ctx=proof.context
+      if(!reserved&&!(yield* GovernanceEvidenceV2.contextIsCurrent(services,ctx)))return yield* deny("Plan context changed after review")
       const root=yield* services.atlas.git.run(["rev-parse","--show-toplevel"],{cwd:ctx.directory})
       if(root.exitCode!==0||root.truncated||root.text().trim()!==review.artifact.worktree)return yield* deny("Plan worktree differs")
       const artifact=yield* ReviewArtifactsV2.planArtifact(services.atlas.git,review.artifact.worktree,review.artifact.baseSHA,review.artifact.headSHA)
       if(artifact.sha256!==review.artifact.sha256||!isDeepStrictEqual(artifact.changedPaths,review.artifact.changedPaths))return yield* deny("Plan artifact changed")
-      return canonical
+      return proof.canonical
     }
+    if(reserved)yield* BoardNativeValidation.verify(services,nativePlan.id,validation.id,false)
+    const {canonical,origin}=yield* readReviewIdentity
     if(!s.backendRef||!s.bindings.backend)return yield* deny("Missing held backend")
     const hold=yield* GovernanceRecordsV2.row(services.db,s.backendRef)
     if(!hold||hold.type!==EventV2.versionedType(MaestroEvent.Task.WorkflowReviewHeldV2.type,2))return yield* deny("Held receipt unavailable")

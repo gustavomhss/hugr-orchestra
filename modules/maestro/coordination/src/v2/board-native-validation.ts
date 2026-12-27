@@ -17,7 +17,7 @@ import type { MaestroChainTools } from "./tools/chain"
 const refuse = (message: string) => new ToolFailure({ message: "Board plan qualification HOLD: " + message })
 export const version = "board-plan-gate-v1"
 type HistoricalServices=Pick<MaestroChainTools.Services,"db"|"store"|"events">
-type ReadInput={services:HistoricalServices;current:false;createContext:false}|{services:MaestroChainTools.Services;current:true;createContext:boolean;deferCurrency?:boolean}
+type ReadInput={services:HistoricalServices;current:false;createContext:false}|{services:MaestroChainTools.Services;current:true;createContext:boolean;deferCurrency?:boolean;planReviewCurrency?:boolean}
 const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,planID:string) {
   const s=input.services
   const plan = yield* GovernanceRecordsV2.readWorkflowRevision(s.db, planID).pipe(
@@ -44,6 +44,7 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
     (input.current && session.time.archived !== undefined)
   )
     return yield* refuse("Plan authority mismatch")
+  let earlyEvidenceIdentity: string | undefined
   if (input.current) {
     const evidence = yield* GovernanceEvidenceV2.current(input.services.atlas.git, session.location.directory)
     if (
@@ -53,6 +54,7 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
       evidence.diffSHA256 !== createHash("sha256").update(Buffer.alloc(0)).digest("hex")
     )
       return yield* refuse("Native qualification requires clean observed Git evidence")
+    if (input.planReviewCurrency) earlyEvidenceIdentity=GovernanceRecordsV2.hash(evidence)
   }
   const contextID =
     "evt_maestro_context_" + GovernanceRecordsV2.hash({ sessionID: session.id, planRevisionID: plan.id })
@@ -71,6 +73,8 @@ const read = Effect.fn("BoardNativeValidation.read")(function* (input:ReadInput,
     context.changedPaths.length !== 0
   )
     return yield* refuse("Exact grounded context required")
+  if (input.current && input.planReviewCurrency && earlyEvidenceIdentity!==context.currentEvidenceIdentityHash)
+    return yield* refuse("Grounded context is no longer current")
   const contextRow=yield* GovernanceRecordsV2.row(s.db,contextID)
   if(!contextRow||contextRow.type!==EventV2.versionedType(MaestroEvent.Context.RecordedV2.type,2)||contextRow.aggregate_id!==session.id)return yield* refuse("Exact context event scope required")
   if (input.current && !input.deferCurrency && !(yield* GovernanceEvidenceV2.contextIsCurrent(input.services, context)))
@@ -189,4 +193,35 @@ export const verifyForMandate=Effect.fn("BoardNativeValidation.verifyForMandate"
     !isDeepStrictEqual(yield* GovernanceRecordsV2.readContext(s.db,selectedContext.id),selectedContext))
     return yield* refuse("Current grounded validation required")
   return proof.validation
+})
+
+/** Plan result qualification only. No authority is returned between the initial exact
+ * Git identity and the final complete currency check; review acquisition in between
+ * is a read-only retained receipt/origin check, never a dispatch or artifact action. */
+export const verifyForPlanReview=Effect.fn("BoardNativeValidation.verifyForPlanReview")(function*<A,E,R>(
+  s:MaestroChainTools.Services,
+  selectedPlan:Effect.Success<ReturnType<typeof GovernanceRecordsV2.readWorkflowRevision>>,
+  selectedValidation:NonNullable<Effect.Success<ReturnType<typeof GovernanceRecordsV2.readValidation>>>,
+  readOnlyReview:Effect.Effect<{context:NonNullable<Effect.Success<ReturnType<typeof GovernanceRecordsV2.readContext>>>;canonical:A},E,R>,
+){
+  const selectedContext=selectedValidation.contextRecordID
+    ? yield* GovernanceRecordsV2.readContext(s.db,selectedValidation.contextRecordID)
+    : undefined
+  if(!selectedContext||selectedContext.mode!=="GROUNDED")return yield* refuse("Current grounded validation required")
+  const q=yield* read({services:s,current:true,createContext:false,deferCurrency:true,planReviewCurrency:true},selectedPlan.id)
+  const v=yield* storedValidation(s,q,selectedValidation.id)
+  if(!isDeepStrictEqual(q.plan,selectedPlan)||!isDeepStrictEqual(v,selectedValidation)||
+     !isDeepStrictEqual(q.context,selectedContext))return yield* refuse("Current grounded validation required")
+  const base=yield* s.atlas.git.defaultBranch(q.session.location.directory)
+  const merge=base?yield* s.atlas.git.mergeBase(q.session.location.directory,base.ref):undefined
+  if(!merge||v.reviewBaseSHA!==merge)return yield* refuse("Review base changed")
+  const proof=yield* readOnlyReview
+  if(!isDeepStrictEqual(proof.context,q.context))return yield* refuse("Current grounded validation required")
+  if(!(yield* GovernanceEvidenceV2.contextIsCurrent(s,q.context)))return yield* refuse("Grounded context is no longer current")
+  const currentPlan=yield* GovernanceRecordsV2.readWorkflowRevision(s.db,selectedPlan.id).pipe(Effect.mapError(e=>refuse(e.reason)))
+  if(!isDeepStrictEqual(currentPlan,selectedPlan)||
+     !isDeepStrictEqual(yield* GovernanceRecordsV2.readValidation(s.db,selectedValidation.id),selectedValidation)||
+     !isDeepStrictEqual(yield* GovernanceRecordsV2.readContext(s.db,selectedContext.id),selectedContext))
+    return yield* refuse("Current grounded validation required")
+  return proof
 })
