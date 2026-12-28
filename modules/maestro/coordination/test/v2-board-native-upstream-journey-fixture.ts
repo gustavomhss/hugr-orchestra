@@ -100,7 +100,7 @@ const fixtureTasks=[
 type NativeBoardContext={
  providerID:ProviderV2.ID;id:ModelV2.ID;directory:AbsolutePath;coreProjectID:ProjectV2.ID;
  parent:Effect.Success<ReturnType<SessionV2.Interface["create"]>>;
- spec:{boardNative:true;owner:string;second:string;lost:string};
+ spec:{boardNative:true;owner:string;second:string;lost:string;stageOnly?:true};
  sessions:SessionV2.Interface;agents:AgentV2.Interface;catalog:Catalog.Interface;seats:MaestroSeats.Interface;
  requests:LLMRequest[];runner:SessionRunner.Interface;
  coordinator:SessionRunCoordinator.Coordinator<SessionV2.ID,SessionRunner.RunError>;
@@ -154,6 +154,18 @@ const planServices={db,events,store,board,governance,atlas:{git:cli,fs:filesyste
     const rejected=(op:Effect.Effect<unknown,unknown>)=>Effect.exit(op).pipe(Effect.map(Exit.isFailure))
     const payload={projectID:snap.project.id,authoritySessionID:parent.id}
     const second=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model})
+    if(!spec.stageOnly){
+      const receipt=yield* stageHost.stage(coreProjectID,cap.issue!.id,payload)
+      expect(receipt.status).toBe('queued');expect(receipt.authorityStatus).toBe('queued');expect(receipt.admissionOutcome).toBeNull()
+      expect(receipt.authoritySessionID).toBe(parent.id);expect(receipt.sessionID).toBe(BoardNative.planningSessionID(snap.project.id,cap.issue!.id,parent.id))
+      for(const id of [receipt.inputID,receipt.authorityInputID]){const q=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(id))).get().pipe(Effect.orDie);expect(q?.promoted_seq).toBeNull();expect(q?.wake_requested).toBe(false)}
+      expect(requests).toHaveLength(0)
+      // Real campaign membership is retained for the downstream metrics projection. Interruption, admission and policy refusals run in the independent stage matrix below.
+      const fifoCap=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:"FIFO staging fixture",body:"Additional planning scope, same FIFO",epic:null})
+      const campaign=yield* board.nativeScope(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),action:{kind:"campaign-create",title:"FIFO campaign",authoritySessionID:second.id,memberWPIDs:[fifoCap.issue!.id,cap.issue!.id],acquiredWPIDs:[fifoCap.issue!.id],budgetUsd:null}})
+      expect(campaign.kind).toBe("campaign")
+      return receipt
+    }
     const foreign=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model})
     const noModel=yield* sessions.create({location:{directory},agent:AgentV2.defaultID,model})
     yield* db.update(SessionTable).set({model:null}).where(eq(SessionTable.id,noModel.id)).run().pipe(Effect.orDie)
@@ -267,6 +279,10 @@ const planServices={db,events,store,board,governance,atlas:{git:cli,fs:filesyste
     }),()=>Effect.sync(()=>{if(policyFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_EXECUTION_PLAN=policyFlag}))
     return receipt
   }),()=>Effect.sync(()=>{if(stageFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE=stageFlag;if(taskFlag===undefined)delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN;else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN=taskFlag}))
+  if(spec.stageOnly){
+    expect((yield* coordinator.active).size).toBe(0)
+    return
+  }
   const prepared=yield* BoardNativePlanning.stage(svc,input)
   expect<unknown>(prepared.child.id).toBe(stageReceipt.sessionID);expect(prepared.route.intent.eventID).toBe(stageReceipt.dispatchEventID)
   const frame=yield* BoardNativeAdmission.stageAuthority(svc,prepared.route.intent.eventID)

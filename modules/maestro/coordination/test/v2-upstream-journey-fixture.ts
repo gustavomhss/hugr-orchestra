@@ -192,8 +192,10 @@ function observed(request: LLMRequest, id: string) {
 // this proves a traversable route, not spontaneous model selection or a rendered UI.
 type Case = typeof wind | typeof handoff
 export const nativeBoardCase={boardNative:true as const,owner:"Prepare a CSV export; preserve original line breaks.\nShow the acceptance requirement.",second:"Second capture: missing access.",lost:"Third card: accepted transport then acknowledgment lost."}
-type JourneyCase=Case|typeof nativeBoardCase
-const isBoard=(s:JourneyCase):s is typeof nativeBoardCase=>"boardNative" in s
+export const nativeBoardStageCase={...nativeBoardCase,stageOnly:true as const}
+type NativeBoardCase=typeof nativeBoardCase|typeof nativeBoardStageCase
+type JourneyCase=Case|NativeBoardCase
+const isBoard=(s:JourneyCase):s is NativeBoardCase=>"boardNative" in s
 const fixtureTasks=[
  {key:'schema',title:'Specify CSV schema',goal:'Define accepted column order',workCard:"## Completeness Criteria\nSpecify every column.\n## Success Criteria\nColumn order exact.\n## Invariants\nExisting API preserved.\n## Quality Standards\nExplicit typed schema.\n## Definition of Done\nSchema reviewed.",dependsOn:[]},
  {key:'export',title:'Implement CSV export',goal:'Export using accepted schema',workCard:"## Completeness Criteria\nExport all rows.\n## Success Criteria\nCSV matches schema.\n## Invariants\nNo API regressions.\n## Quality Standards\nDeterministic output.\n## Definition of Done\nExport tests pass.",dependsOn:['schema']}
