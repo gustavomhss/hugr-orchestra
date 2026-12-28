@@ -43,7 +43,7 @@
     "@orchestra/schema": "workspace:*",
     "drizzle-orm": "catalog:",
     "effect": "catalog:",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "gray-matter": "4.0.3"
   },
   "devDependencies": {
