@@ -621,7 +621,7 @@
     {
       "id": "S1:s1.subslice01.session-state-completion",
       "path": "documents/s1/s1.subslice01.session-state-completion.md",
-      "git_blob": "468e86b89159583e645aaf469db296f497467aca",
+      "git_blob": "45b6da8f5753f427546a495a3473509489bb64a6",
       "disposition": "updated_body"
     },
     {
@@ -717,7 +717,7 @@
     {
       "id": "S2:s2.l1.desktop-web",
       "path": "documents/s2/s2.l1.desktop-web.md",
-      "git_blob": "b998ea471ff8fb1121ae751339bd37f0ad377191",
+      "git_blob": "e68e9f9117ecaed7634fce098ba0dd6f919188c7",
       "disposition": "updated_body"
     },
     {
@@ -783,13 +783,13 @@
     {
       "id": "S3:s3-l1-integrations",
       "path": "documents/s3/s3-l1-integrations.md",
-      "git_blob": "430f2c9e34630a0f841b8c3a396e876ebe035eed",
+      "git_blob": "7495d453a2d31d4573c188655729eb4b2f1f03b9",
       "disposition": "updated_body"
     },
     {
       "id": "S3:s3-l1-maestro",
       "path": "documents/s3/s3-l1-maestro.md",
-      "git_blob": "6f002769cec1b6928dad5546bdaffa58ce3e6d26",
+      "git_blob": "a526768540b8354db96187ef635ac5dc474792ba",
       "disposition": "updated_body"
     },
     {
