@@ -1900,5 +1900,20 @@
       "packages/core/test/session-runner-workflow-continuation.test.ts": "100644:13b37f1819398a944ee9bdcfede596954c3ae6f9"
     },
     "note": "PR #1802 source successor: a provider turn with durably successful local tool results is not the final Relay work-package judgment. The runner separates local tool continuation from unconsumed live steers and defers settlement only for a valid step with all local results successful; tool-calls without local continuation and explicit local failures hold. Invalid provider terminals and interruption keep their refusal paths. The S3 Relay body corrects the claim that every assistant reply is graded. Other direct and downstream claims about provider turns, scoped ownership, verification, signed transition/evaluator custody and accounting remain applicable; no new native activation or live provider/billing claim. The unchanged seven-case regression control on dev b9a011982403cb26a54644efe75e5480f5324601 (GitHub Actions run 52197919831) executed 4 passes / 3 failures, all three at the premature WORKFLOW_TRANSITION_ESCALATE or absent-continuation refusal boundary. The added controls exercise explicit tool failure including a mixed successful/failed turn, provider error, interruption and unconsumed live steer."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S4:S4:L1:atlas-host-genesis",
+      "S4:S4:L1:native-runtime-delta",
+      "S4:S4:L1:ownership-boundaries",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational"
+    ],
+    "sources": {
+      "modules/atlas/scripts/render-ownership-candidates.mjs": "100644:d56e8819dbfa8d355405f2e01eec24226c3339e2"
+    },
+    "note": "The historical offline Ownership candidate renderer produces review-only HOLD documents and an index from supplied evidence. This documentation-only refresh rebinds verified public Git witnesses to the landed source revision and accounts for an unclassified unit without activating any candidate. The renderer does not attach to Atlas, register skills, alter Genesis inputs, grant authority or publish an Own generation."
   }
 ]

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "202186b482bb7a983752518141ada18dae5b0f83",
+  "status": "provisional documentary partition; not an active Own inventory or eligibility decision",
+  "partitionPolicy": {
+    "ref": "e4d7566d3ad59ed2620f9d8fa38ea832441142b2",
+    "path": "modules/atlas/scripts/own-inventory-core.mjs"
+  },
+  "totals": {
+    "trackedFiles": 22947,
+    "eligibleUnits": 93,
+    "eligibleFiles": 11894,
+    "excludedFiles": 11053
+  },
+  "previousIds": 92,
+  "addedIds": [
+    "interview-kit"
+  ],
+  "removedIds": [],
+  "unclassified": [
+    {
+      "id": "interview-kit",
+      "reason": "Five portfolio/interview Markdown files, no executable members; product eligibility not established. Preserve the provisional denominator until reviewed.",
+      "members": [
+        {
+          "path": "interview-kit/README.md",
+          "gitBlob": "877e17a4240313b1c2544dd7dc070da7e87618f3"
+        },
+        {
+          "path": "interview-kit/demo-script.md",
+          "gitBlob": "e4ee99cff503d075bf0ad556a6c46530ad24d922"
+        },
+        {
+          "path": "interview-kit/evidence.md",
+          "gitBlob": "57cd02abf54c98a6ceded219e5b93a2eed9f499f"
+        },
+        {
+          "path": "interview-kit/one-pager-en.md",
+          "gitBlob": "227c95c5c1d76ac2a8322c392f517f5d32283544"
+        },
+        {
+          "path": "interview-kit/one-pager-pt.md",
+          "gitBlob": "40eb7a88f0f9ee5696a6d9b277929a1cd3f537d1"
+        }
+      ]
+    }
+  ]
+}
