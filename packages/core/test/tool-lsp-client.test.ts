@@ -1,7 +1,7 @@
 import path from "path"
 import { pathToFileURL } from "url"
 import { writeFile } from "fs/promises"
-import { describe, expect, test } from "bun:test"
+import { describe, expect, spyOn, test } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
 import { Config } from "../src/config"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
@@ -127,6 +127,52 @@ describe("live LSP navigation transport", () => {
       await opened.connection.sendRequest("orchestra/release")
     })
   }, 15_000)
+
+  for (const first of ["request", "task", "hierarchy-prepare", "hierarchy-calls"] as const) {
+    test(`the ${first} deadline wins without misclassifying an ignored cancellation`, async () => {
+      expectSpawn(import.meta.path)
+      await client(async (opened, file) => {
+        const timers: Array<() => void> = []
+        const original = globalThis.setTimeout
+        const spy = spyOn(globalThis, "setTimeout").mockImplementation(new Proxy(original, {
+          apply(target, thisArg, args) {
+            const [callback, delay, ...rest] = args
+            // Capture only the navigation's actual timeout callbacks; keep real timers and transport.
+            const stack = new Error().stack ?? ""
+            if (typeof callback === "function" && typeof delay === "number" && delay > 0 && delay <= 3000 &&
+              stack.includes("client.ts") && (stack.includes("withTimeout") || stack.includes("navigationTimeout")))
+              timers.push(() => callback(...rest))
+            return Reflect.apply(target, thisArg, args)
+          },
+        }))
+        try {
+          const requested = new Promise<void>((resolve) => opened.connection.onNotification("orchestra/navigationRequested", () => resolve()))
+          const hierarchy = first.startsWith("hierarchy")
+          const navigating = opened.navigate({ ...request(file, "hold:timer-order"), operation: hierarchy ? "callers" : "definition" })
+          await requested
+          // Outer task, completed synchronization, and pending real RPC, in registration order.
+          expect(timers).toHaveLength(3)
+          if (first === "hierarchy-calls") {
+            const second = new Promise<void>((resolve) => opened.connection.onNotification("orchestra/navigationRequested", () => resolve()))
+            await opened.connection.sendRequest("orchestra/release")
+            await second
+            expect(timers).toHaveLength(4)
+            timers[3]()
+          } else if (first === "task") timers[0]()
+          else timers[2]()
+          expect(await navigating).toEqual({ status: "timeout", reason: "request-deadline" })
+          if (first === "task") timers[2]()
+          await writeFile(file, "new capture")
+          await opened.notify.open({ path: file })
+          expect(await opened.navigate(request(file, "new capture"))).toMatchObject({ status: "ok" })
+          await opened.connection.sendRequest("orchestra/release")
+          expect(await opened.connection.sendRequest<string>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("new capture")
+        } finally {
+          spy.mockRestore()
+        }
+      })
+    }, 15_000)
+  }
 
   test("request errors do not become successful empty results or expose server error messages", async () => {
     expectSpawn(import.meta.path)

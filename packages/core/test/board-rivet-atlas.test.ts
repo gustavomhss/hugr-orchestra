@@ -17,6 +17,8 @@ import { SessionExecutionAttemptTable, SessionExecutionToolTable } from "../src/
 import { SessionInputTable, SessionMessageTable, SessionTable } from "../src/session/sql"
 import { card, commit, observeExportReason, origin, repository, rivetIt, rivetRestoreLayer, row, seedRivetNativeAttempt } from "./fixture/board-queue"
 import { git } from "./fixture/git"
+import { isolatedRivetIt } from "./fixture/board-rivet-isolated-effect"
+import { expectSpawn } from "./fixture/omni-expect"
 import { parseMarker } from "../src/board/queue-rivet"
 
 const KEY = "ORCHESTRA_RIVET_ATLAS_CONTEXT"
@@ -93,7 +95,7 @@ const rivet = {
       files: [fileProof(log, logBytes), fileProof(chunkPath, fixtureChunk)] }
   }),
 } satisfies RivetAtlas.Port
-const it = rivetIt(rivet)
+const it = isolatedRivetIt(rivetIt(rivet), import.meta.path, () => expectSpawn(import.meta.path))
 
 function scopedGrant<A, E, R>(grant: RivetAtlas.Grant | undefined, work: Effect.Effect<A, E, R>) {
   return Effect.acquireUseRelease(Effect.sync(() => {
@@ -182,11 +184,14 @@ describe("Rivet Atlas Board-owned commit", () => {
       }))
     }))
 
-  it.live("host off, public, unknown visibility, stale grant, pending input and ambiguous card/note never call the archive port", () =>
+  for (const kinds of [
+    ["OFF", "PUBLIC", "UNKNOWN", "FOREIGN", "STALE"],
+    ["PENDING", "AMBIGUOUS", "FOREIGNNOTE", "STALENOTE"],
+  ] as const) it.live("host off, public, unknown visibility, stale grant, pending input and ambiguous card/note never call the archive port" + " [" + kinds.join(", ") + "]", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const { db } = yield* Database.Service
-      for (const kind of ["OFF", "PUBLIC", "UNKNOWN", "FOREIGN", "STALE", "PENDING", "AMBIGUOUS", "FOREIGNNOTE", "STALENOTE"] as const) {
+      for (const kind of kinds) {
         const fixture = yield* open("RV" + kind, kind === "PUBLIC" ? false : kind === "UNKNOWN" ? undefined : true)
         if (kind === "STALE") yield* db.insert(BoardAttemptTable).values({ issue_id: fixture.issue, n: 2, write_paths: [] }).run().pipe(Effect.orDie)
         if (kind === "PENDING") yield* db.insert(SessionInputTable).values({
@@ -219,11 +224,14 @@ describe("Rivet Atlas Board-owned commit", () => {
       }
     }))
 
-  it.live("duplicate journal identity, oversized payload, prior-task sources, missing input and cap deny source", () =>
+  for (const kinds of [
+    ["DUP", "LARGE", "PREATTEMPT", "NOINPUT"],
+    ["OLDINPUT", "LIMIT", "UNRECOGNIZED"],
+  ] as const) it.live("duplicate journal identity, oversized payload, prior-task sources, missing input and cap deny source" + " [" + kinds.join(", ") + "]", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const { db } = yield* Database.Service
-      for (const kind of ["DUP", "LARGE", "PREATTEMPT", "NOINPUT", "OLDINPUT", "LIMIT", "UNRECOGNIZED"] as const) {
+      for (const kind of kinds) {
         const fixture = yield* open("RV" + kind, true)
         if (kind === "DUP") {
           const other = fixture.attempt + "_old"
@@ -447,10 +455,13 @@ describe("Rivet Atlas Board-owned commit", () => {
       }
     }))
 
-  it.live("marked final publication fences consent, privacy and the terminal authorization ordering", () =>
+  for (const kinds of [
+    ["REVOKEDFINAL", "PUBLICFINAL", "UNKNOWNFINAL"],
+    ["LASTGRANT", "FETCHHEAD"],
+  ] as const) it.live("marked final publication fences consent, privacy and the terminal authorization ordering" + " [" + kinds.join(", ") + "]", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
-      for (const kind of ["REVOKEDFINAL", "PUBLICFINAL", "UNKNOWNFINAL", "LASTGRANT", "FETCHHEAD"] as const) {
+      for (const kind of kinds) {
         const fixture = yield* open("RV" + kind, true)
         const base = yield* origin(fixture.repo, "main")
         yield* scopedGrant(fixture.grant, Effect.gen(function* () {
@@ -549,7 +560,7 @@ describe("Rivet Atlas Board-owned commit", () => {
       }
     }))
 
-  test.skipIf(process.platform === "win32")("persisted Board restores a missing marked candidate from canonical landed base without replay", async () => {
+  it.async.skipIf(process.platform === "win32")("persisted Board restores a missing marked candidate from canonical landed base without replay", async () => {
     const temp = await fs.mkdtemp(path.join(tmpdir(), "rivet-board-restore-"))
     const filename = path.join(temp, "board.sqlite")
     try {
