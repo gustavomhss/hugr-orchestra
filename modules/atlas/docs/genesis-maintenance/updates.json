@@ -1302,7 +1302,6 @@
     ],
     "sources": {
       "apps/cli/package.json": "100644:c4e77c9e5991e14d474a09ed5e2dcb5693787f66",
-      "bun.lock": "100644:b30473a01faf3e3aa2027bc8cd5b20c1040f16d2",
       "modules/maestro/coordination/package.json": "100644:c42534f84cab497a471bc257e53ade2ad2c4d90e",
       "modules/maestro/coordination/test/rivet-atlas-memory.ts": "100644:8b52aa67a96b88cee3e9243fdafe4718994b0686",
       "packages/core/README.md": "100644:dba8ff2d233cefed0017019ab321acf7243861f3",
@@ -1917,5 +1916,33 @@
       "modules/atlas/scripts/render-ownership-candidates.mjs": "100644:d56e8819dbfa8d355405f2e01eec24226c3339e2"
     },
     "note": "The historical offline Ownership candidate renderer produces review-only HOLD documents and an index from supplied evidence. This documentation-only refresh rebinds verified public Git witnesses to the landed source revision and accounts for an unclassified unit without activating any candidate. The renderer does not attach to Atlas, register skills, alter Genesis inputs, grant authority or publish an Own generation."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.runtime.llm_turns.l1",
+      "S1:s1.runtime.maintenance_intent.l1",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
+      "S1:s1.subslice05.llm-contracts.l2",
+      "S1:s1.subslice05.ownership.l4",
+      "S5:platform200:b-01",
+      "S5:platform200:b-06",
+      "S5:platform200:b-07",
+      "S5:platform200:manifest",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
+    ],
+    "sources": {
+      "bun.lock": "100644:03cd0b0e194f035519ce707a8a6023a137526805",
+      "packages/llm/package.json": "100644:aa590c509bc39ae39e2f7ad5e23eb68cb27341cd"
+    },
+    "note": "Dependency-only subset of PR #2102: the LLM Bedrock event-stream codec and UTF-8 utility move from 4.2.14 and 4.2.2 to 4.5.2. Bun's pinned lock resolver retains the shared Smithy core and existing AWS/AI SDK consumer versions, nesting the new core/types under the two updated packages and the previous codec/utility under their pinned consumers. The frozen LLM install resolves both new versions and its package typecheck passes. No implementation, provider contract, workspace boundary, native runtime, policy, or ownership semantics change; the recorded transport and Platform200 historical claims remain historical. The prior bun.lock source stamp b30473a01faf3e3aa2027bc8cd5b20c1040f16d2 belongs to the earlier package-boundary correction, whose other source dispositions are retained. This Git maintenance entry does not assert live provider operation or native activation."
   }
 ]
