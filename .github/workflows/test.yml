@@ -329,7 +329,7 @@ jobs:
         with:
           # Server tests create their own Git histories. Fetching every upstream ref cost 29 s
           # of the 10 min Windows job in run 49146533925. Keep full history for the repo gates.
-          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2' || matrix.part == 'windows-server') && '1' || '0' }}
+          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2' || matrix.serverShard) && '1' || '0' }}
 
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
@@ -574,6 +574,20 @@ jobs:
             GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/maestro --log-order=stream -- "${files[@]/#/./}" "${report[@]}"
             exit 0
           fi
+          # Windows Server owns three file shards; Linux retains its unsharded task.
+          if [ -n "$SERVER_SHARD" ]; then
+            [ "$RUNNER_OS" = "Windows" ] || { echo "::error::Server shard requires Windows"; exit 1; }
+            selected=$(bun packages/script/src/test-plan.ts shard packages/server windows "${SERVER_SHARD%/*}" "${SERVER_SHARD#*/}")
+            [ -n "$selected" ] || { echo "::error::shard $PART selects no Server test file"; exit 1; }
+            mapfile -t files <<< "$selected"
+            report=()
+            if [ "$COLD" = "true" ]; then
+              mkdir -p "$RUNNER_TEMP/junit"
+              report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/windows-$PART.xml")
+            fi
+            GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/server --concurrency=1 --continue=dependencies-successful --log-order=stream -- --preload ../core/test/file-start.ts "${files[@]/#/./}" "${report[@]}"
+            exit 0
+          fi
           # Core is sharded on both systems: shard i/n takes the i-th bin of the time-balanced split (packages/script/src/test-plan.ts).
           # The plan job and this step read the same inputs, so the n shards cover every test file once.
           if [ -n "$SHARD" ]; then
@@ -675,6 +689,7 @@ jobs:
           DESKTOP_SHARD: ${{ matrix.desktopShard }}
           BOUNDARY_SHARD: ${{ matrix.boundaryShard }}
           MAESTRO_SHARD: ${{ matrix.maestroShard }}
+          SERVER_SHARD: ${{ matrix.serverShard }}
           APP_MODE: ${{ matrix.appMode }}
           APP_BROWSER_SHARD: ${{ matrix.appBrowserShard }}
           COLD: ${{ inputs.cold }}
@@ -692,7 +707,7 @@ jobs:
 
       # A cold run keeps the JUnit reports; `bun packages/script/src/test-plan.ts refresh <dir>` folds them into packages/script/src/test-timings.json.
       - name: Upload JUnit timings
-        if: always() && inputs.cold && (matrix.shard || matrix.desktopShard || matrix.boundaryShard || matrix.maestroShard || matrix.appBrowserShard)
+        if: always() && inputs.cold && (matrix.shard || matrix.desktopShard || matrix.boundaryShard || matrix.maestroShard || matrix.appBrowserShard || matrix.serverShard)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: junit-${{ runner.os }}-${{ matrix.part }}
