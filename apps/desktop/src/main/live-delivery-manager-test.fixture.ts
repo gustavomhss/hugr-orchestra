@@ -146,7 +146,7 @@ export async function fixture(t: TestContext) {
 }
 
 export type Fixture = Awaited<ReturnType<typeof fixture>>
-function check(name: string, body: (t: TestContext) => void | Promise<void>) { test(name, { timeout: 8000 }, body) }
+function check(name: string, body: (t: TestContext) => void | Promise<void>, timeout = 8000) { test(name, { timeout }, body) }
 const input = (index = 1) => ({ sessionID: `ses_manager_${index}`, title: "Delivery proof" })
 const sends = (f: Fixture) => f.remote.requests.filter((request) => request.path === "/api/meeting/segments")
 const stops = (f: Fixture) => f.remote.requests.filter((request) => request.path === "/api/meeting/stop")

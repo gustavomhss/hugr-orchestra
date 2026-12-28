@@ -57,13 +57,16 @@ check("128 pending starts consume bounded capacity and never-resolving resolver 
   assert.equal(f.remote.requests.length, 0)
 })
 
+// Windows CI run 52363909356 observed 9.315 s for 128 real durable writes; the mixed case hit its 8 s outer fixture clock.
+const durableCapacityTimeout = process.platform === "win32" ? 20_000 : 8_000
+
 check("full durable capacity refuses before any remote start", async (t) => {
   const f = await fixture(t)
   Array.from({ length: 128 }, (_, index) => f.retained(index, []))
   const manager = attach(f)
   await assert.rejects(manager.start(input(200), new AbortController().signal), rejected("quota"))
   assert.equal(f.remote.requests.length, 0)
-})
+}, durableCapacityTimeout)
 
 check("128 capacity is the SUM of durable records, volatile unconfirmed identities and pending starts", async (t) => {
   const f = await fixture(t), never = gate<typeof f.current.value>(), state = { hold: false, waiting: false }
@@ -78,7 +81,7 @@ check("128 capacity is the SUM of durable records, volatile unconfirmed identiti
   await assert.rejects(manager.start(input(202), new AbortController().signal), rejected("quota"))
   await bounded(manager.shutdown(), "Mixed-capacity shutdown awaited resolver")
   assert.ok(await pending instanceof LiveDeliveryError)
-})
+}, durableCapacityTimeout)
 
 check("Start rechecks actual quota after FIFO permit wait, before issuing any remote POST", async (t) => {
   const f = await fixture(t), records = [f.retained(1), f.retained(2)], release = gate(), observation = { resolves: 0 }
