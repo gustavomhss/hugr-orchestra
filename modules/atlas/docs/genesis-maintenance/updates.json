@@ -2749,5 +2749,20 @@
       "packages/core/test/test-omni-control.test.ts": "100644:37a2035e56965bd617f1f6865e79e58d506ffaca"
     },
     "note": "The omni scope control keeps matching the workflow env block after its formatting moved. Test-only; spawn policy is unchanged.\n\nBoard child-custody scope successor: preserve the two exact strict top-level sidecar workflow mutation targets and retain all existing control ledger entries; add the narrow Board Bun child environment ledger and its source inspection. Existing scope and spawn policy unchanged. The previous reviewed partition source passed the local Linux four-file selection with all original Board assertions; the combined central test requires fresh qualification. No new ambient scope, global exemption, activation or runtime change."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S4:S4:L1:atlas-host-genesis",
+      "S4:S4:L1:native-runtime-delta",
+      "S4:S4:L1:ownership-boundaries",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational"
+    ],
+    "sources": {
+      "modules/atlas/scripts/render-ownership-candidates.mjs": "100644:d56e8819dbfa8d355405f2e01eec24226c3339e2"
+    },
+    "note": "The historical offline Ownership candidate renderer produces review-only HOLD documents and an index from supplied evidence. This documentation-only refresh rebinds verified public Git witnesses to the landed source revision and accounts for an unclassified unit without activating any candidate. The renderer does not attach to Atlas, register skills, alter Genesis inputs, grant authority or publish an Own generation."
   }
 ]
