@@ -1956,7 +1956,7 @@
           "lineEnd": 22
         },
         {
-          "text": "The package-local 'test' script maps to 'ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "text": "The package-local 'test' script opts into declared native spawn checking and runs Bun tests with a 30,000 ms timeout. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "native/omni/campaign/package.json",
           "sourceBlob": "b3da731a621865b196d854a42eaf8c4cce37b45d",

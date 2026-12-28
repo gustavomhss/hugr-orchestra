@@ -32,6 +32,7 @@ import {
   inspectElf,
   requireElfLibc,
   linuxRuntimeLibc,
+  matchesLinuxRuntimeInode,
 } from "./tree-sitter-prebuilds"
 
 const root = path.resolve(import.meta.dir, "../../..")
@@ -459,3 +460,29 @@ function foreignTo(name: string) {
   )!
   return path.join(python, "prebuilds", dir, "tree-sitter-python.node")
 }
+
+test("native Linux inode comparison admits the same nonzero 64-bit identity across signed stat and unsigned maps", () => {
+  const mapped = 9223372036855306582n
+  const signed = -9223372036854245034n
+  expect(matchesLinuxRuntimeInode(mapped, signed)).toBe(true)
+  expect(matchesLinuxRuntimeInode(mapped, mapped)).toBe(true)
+  expect(matchesLinuxRuntimeInode(1n, 1n)).toBe(true)
+  expect(matchesLinuxRuntimeInode(1n << 63n, -(1n << 63n))).toBe(true)
+  expect(matchesLinuxRuntimeInode((1n << 64n) - 1n, -1n)).toBe(true)
+  expect(matchesLinuxRuntimeInode(mapped + 1n, signed)).toBe(false)
+  expect(matchesLinuxRuntimeInode(mapped, signed + 1n)).toBe(false)
+})
+
+test("native Linux inode comparison rejects unknown, zero, negative mapped and wrapping out-of-range identities", () => {
+  const max = (1n << 64n) - 1n
+  const signedMin = -(1n << 63n)
+  const invalid: [unknown, unknown][] = [
+    [0n, 0n], [0n, 1n << 64n], [-1n, -1n], [-1n, max],
+    [1n << 64n, 1n << 64n], [(1n << 64n) + 1n, 1n], [1n, (1n << 64n) + 1n],
+    [max, -(1n << 64n) - 1n], [1n << 63n, signedMin - (1n << 64n)],
+    [max + 1n, 0n], [1n, 1], [1, 1n], [1, 1],
+    ["1", 1n], [1n, "1"], [undefined, undefined], [null, null], [{}, {}],
+  ]
+  for (const [mapped, physical] of invalid)
+    expect(matchesLinuxRuntimeInode(mapped, physical)).toBe(false)
+})
