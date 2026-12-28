@@ -41,6 +41,41 @@ describe("listenerHosts", () => {
     ).toEqual([...defaults, "[fe80::2]"])
   })
 
+  const denied = () => Object.assign(new Error("A system error occurred: getifaddrs returned an error"), {
+    code: "ERR_SYSTEM_ERROR", syscall: "getifaddrs", errno: 1,
+  })
+  test("recognized getifaddrs EPERM on explicit loopback keeps only known authorities and explicit aliases", () => {
+    for (const hostname of ["localhost", "127.0.0.1", "::1", "[::1]"])
+      expect(listenerHosts(hostname, ["proxy.example.test", "", "bad/path"], () => { throw denied() }))
+        .toEqual([...defaults, "proxy.example.test", "", "bad/path"])
+    expect(listenerHosts("localhost", [], () => ({
+      local: [{ ...info, family: "IPv4", address: "192.0.2.10" }],
+    }))).toEqual([...defaults, "192.0.2.10"])
+  })
+
+  test("interface enumeration does not silently relax wildcard, external or unknown errors", () => {
+    const sameError = denied()
+    for (const hostname of ["0.0.0.0", "::", "[::]", "192.0.2.10", "orchestra.internal", "127.0.0.2", "localhost."]) {
+      let caught: unknown
+      try { listenerHosts(hostname, [], () => { throw sameError }) } catch (error) { caught = error }
+      expect(caught).toBe(sameError)
+    }
+    for (const unexpected of [
+      new Error("getifaddrs returned an error"),
+      Object.assign(denied(), { code: "EACCES" }),
+      Object.assign(denied(), { syscall: "bind" }),
+      Object.assign(denied(), { errno: 5 }),
+      Object.assign(denied(), { errno: "1" }),
+      { code: "ERR_SYSTEM_ERROR", syscall: "getifaddrs", errno: 1 },
+      undefined,
+    ]) {
+      let caught = false
+      try { listenerHosts("localhost", [], () => { throw unexpected }) }
+      catch (error) { caught = true; expect(error).toBe(unexpected) }
+      expect(caught).toBe(true)
+    }
+  })
+
   test("preserves invalid explicit bind names and aliases for Server validation", () => {
     const aliases = ["", " bad host ", "https://proxy.example.test", "bad/path", "[fe80::1%en0]"]
     expect(listenerHosts("bad/bind", aliases, {})).toEqual([...defaults, "bad/bind", ...aliases])
