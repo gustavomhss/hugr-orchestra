@@ -187,7 +187,8 @@ export function createTurnBody(dependencies: Dependencies) {
     const systemContextForTurn = loadSystemContext(session.id, agent, ExecutionHost.supports(host, "native-environment"))
     const initialized = yield* SessionContextEpoch.initialize(db, systemContextForTurn, session.id)
     const toolFibers = yield* FiberSet.make<void, ToolOutputStore.Error>()
-    let needsContinuation = false
+    let needsToolContinuation = false
+    const localToolsWithoutSuccess = new Set<string>()
     let currentStep = step
     let promoted = 0
     if (promotion) {
@@ -578,6 +579,7 @@ export function createTurnBody(dependencies: Dependencies) {
           if((boardTask||taskReview)&&event.type==="tool-call"&&event.providerExecuted)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_PROVIDER_TOOL_UNQUALIFIED"}))
           yield* publish(event)
           if (event.type !== "tool-call" || event.providerExecuted) return
+          localToolsWithoutSuccess.add(event.id)
           if (host || !toolMaterialization) {
             yield* withPublication(
               events.transact(publisher.failUnsettledTools(
@@ -586,7 +588,7 @@ export function createTurnBody(dependencies: Dependencies) {
             )
             return
           }
-          needsContinuation = true
+          needsToolContinuation = true
           const assistantMessageID = yield* publisher.assistantMessageID(event.id)
           yield* Effect.uninterruptibleMask((restore) =>
             restore(verificationTurn.dispatch(preparedVerification, event, assistantMessageID, () => settle(event, assistantMessageID, toolMaterialization))
@@ -600,7 +602,9 @@ export function createTurnBody(dependencies: Dependencies) {
                     output: settlement.output,
                   }),
                   settlement.outputPaths ?? [],
-                ),
+                ).pipe(Effect.tap(() => Effect.sync(() => {
+                  if (settlement.result.type !== "error") localToolsWithoutSuccess.delete(event.id)
+                }))),
               ),
             ),
           ).pipe(FiberSet.run(toolFibers))
@@ -613,7 +617,7 @@ export function createTurnBody(dependencies: Dependencies) {
       Effect.gen(function* () {
         const guardedSource=boardTask||taskReview||boardPlanning?.kind==="general"?providerStream.pipe(Effect.provideService(RequestExecutor.NoRetry,true)):providerStream
         const stream = yield* restore(boardTask||taskReview||planReview||boardPlanning?.kind==="general"?guardedSource.pipe(Effect.provideService(RequestAdmission.BeforeTransport,(boardTask?BoardTaskWorkflowMandate.checkTransport(db,session.id):taskReview?BoardReviewSession.checkTaskTransport(db,session.id):planReview?BoardReviewSession.checkPlanTransport(db,session.id):BoardPlanningSession.checkWPIntegrationTransport(db,session.id)).pipe(Effect.asVoid,Effect.mapError(e=>new LLMError({module:"BoardTask",method:"transport",reason:new TransportReason({message:e.reason,kind:"admission"})}))))):providerStream).pipe(Effect.exit)
-        if (liveSteers.size > 0) needsContinuation = true
+        const needsContinuation = needsToolContinuation || liveSteers.size > 0
         const failure =
           stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
         if (
@@ -721,10 +725,15 @@ export function createTurnBody(dependencies: Dependencies) {
           ? yield* restore(verificationTurn.complete(preparedVerification)) : undefined
         if (restrictedVerification && (verifiedContinuation === false || publisher.hasProviderError() || settled._tag !== "Success" || stepSettlement?.finish !== "tool-calls")) return { type: "verification-stop" as const }
         if(boardTask)return {type:"provider-turn" as const,needsContinuation:boardTask.mode==='local-tools'&&settled._tag==='Success'&&!publisher.hasProviderError()&&stepSettlement?.finish==='tool-calls'&&needsContinuation,step:currentStep}
+        const workflowStepSucceeded = settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
+          localToolsWithoutSuccess.size === 0 && !["unknown", "error", "content-filter"].includes(stepSettlement.finish)
+        // A provider step with successful local tools is not a finished work package. Deliver their durable results
+        // to the same worker before grading; an invalid or failed step must still hold.
+        if (workflow && workflowStepSucceeded && needsToolContinuation)
+          return { type: "provider-turn" as const, needsContinuation: true, step: currentStep }
         const workflowContinues = workflow ? yield* RelayWorkflowSession.settle({
           current: workflow, assistantMessageID: yield* publisher.startAssistant(),
-          succeeded: settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
-            !["unknown", "error", "content-filter"].includes(stepSettlement.finish),
+          succeeded: workflowStepSucceeded && stepSettlement?.finish !== "tool-calls",
         }).pipe(Effect.provide(workflowContext), Effect.orDie) : false
         return {
           type: "provider-turn" as const,

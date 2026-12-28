@@ -141,7 +141,7 @@ RESULTS histórico: agregado N500 M não é sweep/comparação R/D ou first-pass
 
 ## Catálogo no passo publicado
 
-O vínculo Relay avalia cada resposta do assistente. Nesse contrato o runner entrega diretamente o conjunto permitido pelo passo. Não cria uma resposta intermediária de navegação que poderia consumir uma tentativa ou ser confundida com uma entrega. As verificações de ferramentas, comandos e permissões continuam no caminho de execução.
+O vínculo Relay avalia a resposta terminal válida do assistente, não cada turno do provedor. Quando um turno válido executa ferramentas locais e publica duravelmente todos os seus resultados com sucesso, o runner continua no mesmo work package antes de chamar o settlement do Relay; vale para `tool-calls` e também para `stop` acompanhado dessas ferramentas. Steer por si só não adia a avaliação. Uma falta de resultado local bem-sucedido, um `tool-calls` sem continuação local ou um término inválido não autoriza a avaliação de sucesso; erro ou interrupção conserva o caminho de recusa/interrupção. O runner entrega diretamente o conjunto de ferramentas permitido pelo passo, sem uma resposta intermediária de navegação. As verificações de ferramentas, comandos e permissões continuam no caminho de execução.
 
 ## Limite da continuação nativa
 
