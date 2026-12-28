@@ -1917,5 +1917,23 @@
       "modules/atlas/scripts/render-ownership-candidates.mjs": "100644:d56e8819dbfa8d355405f2e01eec24226c3339e2"
     },
     "note": "The historical offline Ownership candidate renderer produces review-only HOLD documents and an index from supplied evidence. This documentation-only refresh rebinds verified public Git witnesses to the landed source revision and accounts for an unclassified unit without activating any candidate. The renderer does not attach to Atlas, register skills, alter Genesis inputs, grant authority or publish an Own generation."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:a-03",
+      "S5:platform200:b-01",
+      "S5:platform200:b-07",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:manifest",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
+    ],
+    "sources": {
+      "packages/script/src/tree-sitter-prebuilds.test.ts": "100644:a057746193375c5062cdbf2dfcbcfebc97dd217a",
+      "packages/script/src/tree-sitter-prebuilds.ts": "100644:a8541953e6aec5aa49ec1fd4bf510391d51c6f23"
+    },
+    "note": "The Linux distribution runtime probe accepts only the same nonzero uint64 physical inode when the mapping reports unsigned decimal and bigint stat reports the equivalent signed representation; device, path, executable mapping, library and interpreter validation remain exact, and malformed or out-of-range values still fail closed. Focused controls show valid high-bit identity and reject zero, negative mapping, unknown type and wrapping bounds. These are platform compatibility and test changes; the existing direct and downstream platform ownership, release and qualification claims remain applicable. No guard, model, Atlas binding, provider, authority or activation change."
   }
 ]
