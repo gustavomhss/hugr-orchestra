@@ -14,6 +14,18 @@ const DIAGNOSTICS_DOCUMENT_WAIT_TIMEOUT_MS = 5_000
 const DIAGNOSTICS_FULL_WAIT_TIMEOUT_MS = 10_000
 const DIAGNOSTICS_REQUEST_TIMEOUT_MS = 3_000
 
+const NAVIGATION_DEADLINE = Symbol("navigation-deadline")
+function navigationTimeout<T>(promise: Promise<T>, deadline: number): Promise<T | typeof NAVIGATION_DEADLINE> {
+  let timer: ReturnType<typeof setTimeout>
+  return Promise.race([
+    promise,
+    new Promise<typeof NAVIGATION_DEADLINE>((resolve) => {
+      timer = setTimeout(() => resolve(NAVIGATION_DEADLINE), Math.max(0, deadline - Date.now()))
+    }),
+  ]).finally(() => clearTimeout(timer))
+}
+const navigationTimedOut = (): NavigationResult => ({ status: "timeout", reason: "request-deadline" })
+
 const INITIALIZE_TIMEOUT_MS = 45_000
 
 // LSP spec constants
@@ -694,24 +706,29 @@ export async function create(input: {
       signal?.addEventListener("abort", abort, { once: true })
       if (signal?.aborted) abort()
       const uri = pathToFileURL(file).href
+      const deadline = Date.now() + 3_000
       const task = locked(file, async (): Promise<NavigationResult> => {
-        const deadline = Date.now() + 3_000
-        const version = await withTimeout(synchronize(file, request.text), 3_000).then((value) => value, () => {
+        const version = await navigationTimeout(synchronize(file, request.text), deadline).catch(() => {
           unverifiedDocuments.add(file)
           return undefined
         })
+        if (version === NAVIGATION_DEADLINE) {
+          unverifiedDocuments.add(file)
+          return navigationTimedOut()
+        }
         if (!active || version === undefined) return { status: "unavailable", reason: "source-synchronization" }
         const position = { line: request.line, character: request.character }
         const send = (method: string, params: unknown) =>
-          withTimeout(connection.sendRequest<unknown>(method, params, cancellation.token), Math.max(1, deadline - Date.now())).then(
+          navigationTimeout(connection.sendRequest<unknown>(method, params, cancellation.token).then(
             (value) => ({ value }),
             () => undefined,
-          )
+          ), deadline)
         const hierarchy = request.operation === "callers" || request.operation === "callees"
         const response = await send(hierarchy ? "textDocument/prepareCallHierarchy" : operation.method, {
           textDocument: { uri }, position,
           ...(request.operation === "references" ? { context: { includeDeclaration: true } } : {}),
         })
+        if (response === NAVIGATION_DEADLINE) return navigationTimedOut()
         if (!response || !active) return { status: "unavailable", reason: "request-failed" }
         let value = response.value
         let truncated = false
@@ -723,10 +740,12 @@ export async function create(input: {
           if (items.some((item) => !item || typeof item !== "object" || item.uri !== uri))
             return { status: "unavailable", reason: "invalid-call-target" }
           const calls = await Promise.all(items.map((item) => send(operation.method, { item })))
-          if (calls.some((item) => !item || (item.value !== null && !Array.isArray(item.value))))
+          if (calls.includes(NAVIGATION_DEADLINE)) return navigationTimedOut()
+          if (calls.some((item) => !item || item === NAVIGATION_DEADLINE || (item.value !== null && !Array.isArray(item.value))))
             return { status: "unavailable", reason: "request-failed" }
-          const locations = calls.flatMap((item) => Array.isArray(item?.value) ? item.value.slice(0, 1000) : [])
-          truncated ||= locations.length > 1000 || calls.some((item) => Array.isArray(item?.value) && item.value.length > 1000)
+          const results = calls.filter((item) => item !== NAVIGATION_DEADLINE)
+          const locations = results.flatMap((item) => Array.isArray(item?.value) ? item.value.slice(0, 1000) : [])
+          truncated ||= locations.length > 1000 || results.some((item) => Array.isArray(item?.value) && item.value.length > 1000)
           value = locations.slice(0, 1000)
         }
         if (!active || files[file]?.version !== version || files[file]?.text !== request.text)
@@ -734,13 +753,8 @@ export async function create(input: {
         return { status: "ok", result: value, truncated }
       })
       // The inner deadline releases the document lock even when a server ignores cancellation.
-      const bounded = withTimeout(task, 3_000, "lsp-navigation-deadline").then(
-        (value) => value,
-        (error: unknown): NavigationResult => {
-          if (error instanceof Error && error.message === "lsp-navigation-deadline")
-            return { status: "timeout", reason: "request-deadline" }
-          throw error
-        },
+      const bounded = navigationTimeout(task, deadline).then((value) =>
+        value === NAVIGATION_DEADLINE ? navigationTimedOut() : value,
       )
       return bounded.finally(() => {
         abort()
