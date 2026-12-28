@@ -4,12 +4,13 @@ import os from "node:os"
 import http from "node:http"
 import { chmod, mkdtemp, mkdir, readFile, realpath, rm } from "node:fs/promises"
 import { createHash } from "node:crypto"
-import { Deferred, Effect, Fiber, Stream } from "effect"
+import { Effect, Fiber } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import type { LeanDashboard } from "@orchestra/schema/lean-dashboard"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { installedLeanReadiness } from "./lean-native-readiness.fixture"
 
 // The V2 CLI product end to end: apps/cli/script/build.ts builds the real binary, `serve` runs it with a password, a
 // loopback provider drives the npm-installed CLI through its native Bash process capture and Lean projection.
@@ -208,15 +209,8 @@ function proof() {
       native ? ["-lc", 'exec "$@"', "bash", launcher, ...serve] : [launcher, ...serve], {
       cwd: project, env, extendEnv: false,
     }))
-    const listening = yield* Deferred.make<string>()
     const logs: string[] = []
-    yield* Effect.forkScoped(server.all.pipe(Stream.decodeText, Stream.splitLines, Stream.runForEach((line) => {
-      logs.push(line)
-      if (logs.length > 140) logs.shift()
-      const url = line.match(/listening on (http:\/\/\S+)/)?.[1]
-      return url ? Deferred.succeed(listening, url) : Effect.void
-    })))
-    const base = yield* Deferred.await(listening).pipe(Effect.timeout("120 seconds"))
+    const base = yield* installedLeanReadiness(server, logs, "120 seconds", [authorization, password, "synthetic-key"])
 
     const call = async <T>(route: string, method = "GET", body?: unknown, directory = project, timeout = 180_000): Promise<T> => {
       const target = new URL(route, base)
