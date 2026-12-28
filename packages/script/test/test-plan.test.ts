@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { readFileSync } from "node:fs"
+import { mkdtempSync, readFileSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { appBrowserAnchors, balance, browserControls, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
 
@@ -19,6 +21,36 @@ const windowsMaestroIsolated = [
 ]
 
 describe("test shard planner", () => {
+  test("Node CI plan entrypoint emits the complete matrix and exact budget policy", () => {
+    const root = fileURLToPath(new URL("../../..", import.meta.url))
+    const directory = mkdtempSync(path.join(tmpdir(), "test-plan-cli-"))
+    const output = path.join(directory, "github-output")
+    try {
+      const result = Bun.spawnSync(["node", "packages/script/src/test-plan.ts", "plan"], {
+        cwd: root,
+        env: { ...process.env, GITHUB_OUTPUT: output },
+      })
+      expect(result.exitCode, result.stderr.toString()).toBe(0)
+      const lines = readFileSync(output, "utf8").trimEnd().split("\n")
+      expect(lines.map(line => line.slice(0, line.indexOf("=")))).toEqual(["unit", "e2e", "e2e_shards"])
+      const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+      const unit = JSON.parse(lines[0]!.slice("unit=".length))
+      const e2e = JSON.parse(lines[1]!.slice("e2e=".length))
+      const count = Number(lines[2]!.slice("e2e_shards=".length))
+      expect(unit).toEqual([
+        ...coreShards("linux", "ubuntu-24.04", packageShards(timings, "packages/core", "linux")),
+        ...coreShards("windows", "windows-latest", packageShards(timings, "packages/core", "windows")),
+        ...packageLanes("linux", "ubuntu-24.04"),
+        ...packageLanes("windows", "windows-latest"),
+      ])
+      expect(unit.filter((lane: { name: string; maestroShard?: string; budget?: number }) => lane.name === "windows" && lane.maestroShard && lane.budget === 15)).toHaveLength(7)
+      expect(count).toBeGreaterThan(0)
+      expect(e2e).toEqual(Array.from({ length: count }, (_, index) => index + 1))
+    } finally {
+      rmSync(directory, { recursive: true, force: true })
+    }
+  })
+
   test("every core matrix entry uses the default eight-minute step", () => {
     for (const platform of ["linux", "windows"] as const) {
       const lanes = coreShards(platform, "fixture-host", 2)

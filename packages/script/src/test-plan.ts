@@ -285,17 +285,6 @@ function readTimings() {
   return JSON.parse(readFileSync(timingsFile, "utf8")) as Timings
 }
 
-if (import.meta.main) {
-  const [command, ...args] = process.argv.slice(2)
-  if (command === "plan") plan(readTimings())
-  else if (command === "shard") shard(readTimings(), args)
-  else if (command === "refresh") refresh(readTimings(), args[0])
-  else {
-    console.error("usage: test-plan.ts plan | shard <directory> <linux|windows> <shard> <shards> | refresh <junit directory>")
-    process.exit(2)
-  }
-}
-
 function shard(timings: Timings, args: string[]) {
   const [directory, platform, index, count] = args
   const shards = Number(count)
@@ -486,4 +475,15 @@ function refresh(timings: Timings, directory: string | undefined) {
   }
   writeFileSync(timingsFile, JSON.stringify(timings, null, 2) + "\n")
   console.error(`refreshed ${[...measured.keys()].join(", ")} from ${reports.length} reports`)
+}
+
+if (import.meta.main) {
+  const [command, ...args] = process.argv.slice(2)
+  if (command === "plan") plan(readTimings())
+  else if (command === "shard") shard(readTimings(), args)
+  else if (command === "refresh") refresh(readTimings(), args[0])
+  else {
+    console.error("usage: test-plan.ts plan | shard <directory> <linux|windows> <shard> <shards> | refresh <junit directory>")
+    process.exit(2)
+  }
 }
