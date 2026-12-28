@@ -15,6 +15,11 @@ export interface Candidate {
   readonly span: Span
   readonly line: number
   readonly depth: number
+  /** Literal declaration header; omitted when a grammar cannot establish an implementation boundary. */
+  readonly signature?: string
+  readonly signatureTruncated?: boolean
+  readonly signatureBytes?: number
+  readonly symbolKind?: string
   readonly select?: { readonly heading: string } | { readonly pointer: string } | { readonly symbol: string }
 }
 
