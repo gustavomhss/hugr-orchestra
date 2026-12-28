@@ -7,7 +7,7 @@ Documentary candidate, not an activated Ownership skill.
 - A local campaign run requires explicit owner authorization as a per-shell exception; this candidate does not authorize local testing. Hosts use temporary HOME/XDG directories and empty credentials. Do not point a scenario at a running user server. Process queries fail on incomplete observations; scenario teardown is separate from the asserted cleanup observation.
   Source: git "native/omni/campaign/README.md" @ 873e6bf1494004f72d72511c14efcab77856a6ce L6–8
 
-- The package-local test script selects declared Omni test scope and runs Bun tests with a 30000 ms timeout. This describes the declared recipe, not a recorded pass or permission to run locally.
+- The package-local 'test' script opts into declared native spawn checking and runs Bun tests with a 30,000 ms timeout. This is the declared recipe, not a recorded pass.
   Source: git "native/omni/campaign/package.json" @ b3da731a621865b196d854a42eaf8c4cce37b45d L8–8
 
 - These scripts exercise real Orchestra callers and compiled binaries. They are evidence producers for WP10 in `orchestra-integration.md`, not a completed acceptance certificate.
