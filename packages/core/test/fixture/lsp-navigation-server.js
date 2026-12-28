@@ -56,7 +56,8 @@ function handle(message) {
   if (["textDocument/definition", "textDocument/references", "textDocument/implementation",
     "textDocument/prepareCallHierarchy", "callHierarchy/incomingCalls", "callHierarchy/outgoingCalls"].includes(message.method)) {
     const uri = message.params.textDocument?.uri ?? message.params.item?.uri
-    if ((files.get(uri) ?? "").startsWith("hold:")) {
+    const hold = (files.get(uri) ?? "").startsWith("hold:")
+    if (hold && !(process.argv.includes("--hold-hierarchy-answer") && message.method === "textDocument/prepareCallHierarchy")) {
       pending.push(message)
       send({ jsonrpc: "2.0", method: "orchestra/navigationRequested", params: {} })
       return

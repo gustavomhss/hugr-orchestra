@@ -703,16 +703,22 @@ export async function create(input: {
         if (!active || version === undefined) return { status: "unavailable", reason: "source-synchronization" }
         const position = { line: request.line, character: request.character }
         const send = (method: string, params: unknown) =>
-          withTimeout(connection.sendRequest<unknown>(method, params, cancellation.token), Math.max(1, deadline - Date.now())).then(
-            (value) => ({ value }),
-            () => undefined,
+          withTimeout(connection.sendRequest<unknown>(method, params, cancellation.token).then(
+            (value) => ({ kind: "ok" as const, value }),
+            () => ({ kind: "request-failed" as const }),
+          ), Math.max(1, deadline - Date.now())).then(
+            (result) => result,
+            // A server rejection is already a result; only the local timer can reject here.
+            () => ({ kind: "timeout" as const }),
           )
         const hierarchy = request.operation === "callers" || request.operation === "callees"
         const response = await send(hierarchy ? "textDocument/prepareCallHierarchy" : operation.method, {
           textDocument: { uri }, position,
           ...(request.operation === "references" ? { context: { includeDeclaration: true } } : {}),
         })
-        if (!response || !active) return { status: "unavailable", reason: "request-failed" }
+        if (!active) return { status: "unavailable", reason: "request-failed" }
+        if (response.kind === "timeout") return { status: "timeout", reason: "request-deadline" }
+        if (response.kind === "request-failed") return { status: "unavailable", reason: "request-failed" }
         let value = response.value
         let truncated = false
         if (hierarchy && value !== null) {
@@ -723,10 +729,13 @@ export async function create(input: {
           if (items.some((item) => !item || typeof item !== "object" || item.uri !== uri))
             return { status: "unavailable", reason: "invalid-call-target" }
           const calls = await Promise.all(items.map((item) => send(operation.method, { item })))
-          if (calls.some((item) => !item || (item.value !== null && !Array.isArray(item.value))))
+          if (!active) return { status: "unavailable", reason: "request-failed" }
+          if (calls.some((item) => item.kind === "timeout")) return { status: "timeout", reason: "request-deadline" }
+          if (calls.some((item) => item.kind !== "ok" || (item.value !== null && !Array.isArray(item.value))))
             return { status: "unavailable", reason: "request-failed" }
-          const locations = calls.flatMap((item) => Array.isArray(item?.value) ? item.value.slice(0, 1000) : [])
-          truncated ||= locations.length > 1000 || calls.some((item) => Array.isArray(item?.value) && item.value.length > 1000)
+          const results = calls.flatMap((item) => item.kind === "ok" && Array.isArray(item.value) ? [item.value] : [])
+          const locations = results.flatMap((result) => result.slice(0, 1000))
+          truncated ||= locations.length > 1000 || results.some((result) => result.length > 1000)
           value = locations.slice(0, 1000)
         }
         if (!active || files[file]?.version !== version || files[file]?.text !== request.text)

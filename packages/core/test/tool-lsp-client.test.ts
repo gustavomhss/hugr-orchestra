@@ -120,12 +120,25 @@ describe("live LSP navigation transport", () => {
   test("a deadline is reported and an ignored cancellation cannot keep the document locked indefinitely", async () => {
     expectSpawn(import.meta.path)
     await client(async (opened, file) => {
-      expect(await opened.navigate(request(file, "hold:timeout"))).toMatchObject({ status: "timeout" })
+      expect(await opened.navigate(request(file, "hold:timeout"))).toEqual({ status: "timeout", reason: "request-deadline" })
       await writeFile(file, "current")
       await opened.notify.open({ path: file })
       expect(await opened.navigate(request(file, "current"))).toMatchObject({ status: "ok" })
       await opened.connection.sendRequest("orchestra/release")
     })
+  }, 15_000)
+
+  test("a held call hierarchy answer reports the local deadline and releases the document lock", async () => {
+    expectSpawn(import.meta.path)
+    await client(async (opened, file) => {
+      expect(await opened.navigate({ ...request(file, "hold:hierarchy"), operation: "callers" })).toEqual({
+        status: "timeout", reason: "request-deadline",
+      })
+      await writeFile(file, "current")
+      await opened.notify.open({ path: file })
+      expect(await opened.navigate({ ...request(file, "current"), operation: "callers" })).toMatchObject({ status: "ok" })
+      await opened.connection.sendRequest("orchestra/release")
+    }, ["--hold-hierarchy-answer"])
   }, 15_000)
 
   test("request errors do not become successful empty results or expose server error messages", async () => {
