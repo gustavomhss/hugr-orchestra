@@ -1615,6 +1615,8 @@
     },
     "packages/core:windows": {
       "test/actions/readback.test.ts": 84,
+      "test/board-rivet-atlas.test.ts": 207,
+      "test/board-timeout-custody-diagnostic.test.ts": 84,
       "test/skill-discovery-bounds.test.ts": 93,
       "test/tool-safety-appcontainer-runtimes.test.ts": 240
     },
@@ -1717,7 +1719,16 @@
       "run": "49146533925",
       "job": "151184044471",
       "source": "d415335125354e12fb561a2275592e49a2ab35ca",
-      "windows": "Shard 10/16 started the test step after 321 seconds. Consecutive file-start markers span 92.002 seconds for skill-discovery-bounds and 83.321 seconds for actions/readback. Round up to whole seconds for scheduling only. The job was cancelled later during omni-spawner. Keep cold timings, platform budgets and assertions unchanged."
+      "windows": "Shard 10/16 started the test step after 321 seconds. Consecutive file-start markers span 92.002 seconds for skill-discovery-bounds and 83.321 seconds for actions/readback. Round up to whole seconds for scheduling only. The job was cancelled later during omni-spawner. Keep cold timings, platform budgets and assertions unchanged.",
+      "boardWindowsReserve": {
+        "run": "52191744439",
+        "source": "cb227c014e7825c3b541581e457160b24d2a9c47",
+        "boardJob": "161393591892",
+        "boardFileStartSpanSeconds": 206.715878,
+        "diagnosticJob": "161393590030",
+        "diagnosticFileStartSpanSeconds": 83.081137,
+        "method": "Consecutive Windows file-start markers from exact official run. Board completed 17 native children with 323 assertions and 1784 native launches, zero delegated; the outer job was cancelled later at 613 seconds. Diagnostic shard completed 453 passes, 17 skips, zero failures. Round each observed span up to whole seconds as a scheduling reserve only; keep cold file readings, totals, Linux estimates, platform budgets and assertions unchanged. This is file occupancy evidence, not a completed Board shard or a new Windows qualification."
+      }
     },
     "apps/desktop": {
       "run": "43427741510",

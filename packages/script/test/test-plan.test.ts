@@ -463,6 +463,52 @@ describe("test shard planner", () => {
     expect(bins.filter((bin) => bin.names.some((name) => selected.includes(name)))).toHaveLength(2)
   })
 
+  test("Windows Board reserves observed file occupancy and stays alone", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const file = "test/board-rivet-atlas.test.ts"
+    const key = "packages/core:windows"
+    expect(timings.reserves?.[key]?.[file]).toBe(207)
+    const weights = weigh("packages/core", timings.files[key] ?? {}, timings.totals["packages/core"]!.windows, 1, timings.reserves?.[key])
+    expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(207)
+    const bins = plannedBins(timings, "packages/core", "windows")
+    expect(bins.filter((bin) => bin.names.includes(file)).map((bin) => bin.names)).toEqual([[file]])
+  })
+
+  test("Windows Board diagnostic reserves observed occupancy apart from Board", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const file = "test/board-timeout-custody-diagnostic.test.ts"
+    const key = "packages/core:windows"
+    expect(timings.reserves?.[key]?.[file]).toBe(84)
+    const weights = weigh("packages/core", timings.files[key] ?? {}, timings.totals["packages/core"]!.windows, 1, timings.reserves?.[key])
+    expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(84)
+    const bins = plannedBins(timings, "packages/core", "windows")
+    const selected = bins.filter((bin) => bin.names.includes(file))
+    expect(selected).toHaveLength(1)
+    expect(selected[0]!.names).not.toContain("test/board-rivet-atlas.test.ts")
+  })
+
+  test("Board timing reserves keep complete unique Core inventory and leave Linux packing unchanged", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const directory = fileURLToPath(new URL("../../core/", import.meta.url))
+    const discovered = [...new Bun.Glob("test/**/*.test.ts").scanSync({ cwd: directory, onlyFiles: true, followSymlinks: false })]
+      .map((file) => file.replaceAll("\\", "/")).toSorted()
+    const key = "packages/core:windows"
+    const prior = { ...timings.reserves?.[key] }
+    delete prior["test/board-rivet-atlas.test.ts"]
+    delete prior["test/board-timeout-custody-diagnostic.test.ts"]
+    const withoutBoardReservations = { ...timings, reserves: { ...timings.reserves, [key]: prior } }
+    for (const platform of ["linux", "windows"] as const) {
+      const bins = plannedBins(timings, "packages/core", platform)
+      const names = bins.flatMap((bin) => bin.names)
+      expect(bins).toHaveLength(packageShards(timings, "packages/core", platform))
+      expect(bins.every((bin) => bin.names.length > 0)).toBe(true)
+      expect(names.toSorted()).toEqual(discovered)
+      expect(new Set(names).size).toBe(discovered.length)
+      if (platform === "windows") expect(bins.filter((bin) => bin.names.length > 1).every((bin) => bin.seconds <= 220)).toBe(true)
+      else expect(bins).toEqual(plannedBins(withoutBoardReservations, "packages/core", "linux"))
+    }
+  })
+
   test("a network proof reserves its declared budget without rewriting its measured time", () => {
     const actual = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const file = "test/review-toolkit/rustsec-native-refresh.test.ts"
