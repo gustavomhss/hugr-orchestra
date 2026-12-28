@@ -9,7 +9,7 @@
 // packages/script/src/test-timings.json holds seconds of test time on the CI runner. A job's test time is `target`, the shard count of
 // a package is ceil(total * margin / target), and files go to the lightest shard first (longest first). A file with no
 // timing weighs its size at the seconds-per-byte of the files that have one.
-import { appendFileSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, lstatSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const root = path.join(import.meta.dirname, "../../..")
@@ -45,6 +45,7 @@ export function shardCount(seconds: number, target: number, margin: number) {
 export function packageShards(timings: Timings, directory: string, platform: Platform) {
   if (directory === "apps/desktop") return desktopAnchors.length
   if (directory === "packages/app-shell") return browserControls(platform).length
+  if (directory === "packages/server" && platform === "windows") return serverWindowsAnchors.length
   if (directory === "modules/atlas/boundary") return platform === "windows" ? 2 : 1
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings).length
   const total = timings.totals[directory]?.[platform]
@@ -86,7 +87,20 @@ export function plannedBins(timings: Timings, directory: string, platform: Platf
     const controls = browserControls(platform)
     const measured = timings.files[`${directory}:${platform}`]
     const fallback = platform === "linux" ? timings.files[`${directory}:linux-estimate`] : undefined
-    return balance(weigh(directory, measured ?? fallback ?? {}, 0, UNTIMED_FLOOR), controls.length, controls)
+    const weights = weigh(directory, measured ?? fallback ?? {}, 0, UNTIMED_FLOOR,
+      platform === "windows" ? timings.reserves?.["packages/app-shell:windows"] : undefined)
+    if (platform === "linux") return balance(weights, controls.length, controls)
+    const singleton = weights.find((entry) => entry.name === controls[1])
+    if (!singleton) throw new Error("Missing Lean browser singleton")
+    const remainder = balance(weights.filter((entry) => entry.name !== singleton.name), controls.length - 1,
+      controls.filter((name) => name !== singleton.name))
+    return [remainder[0]!, { seconds: singleton.weight, names: [singleton.name] }, ...remainder.slice(1)]
+  }
+  if (directory === "packages/server" && platform === "windows") {
+    const evidence = timings.provenance?.[directory] as { observedWindowsAggregateSeconds?: number } | undefined
+    const seconds = evidence?.observedWindowsAggregateSeconds
+    if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds <= 0) throw new Error("Missing Windows Server occupancy evidence")
+    return balance(weigh(directory, {}, seconds, UNTIMED_FLOOR), serverWindowsAnchors.length, serverWindowsAnchors)
   }
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings)
   const weights = weigh(
@@ -168,7 +182,7 @@ export function weigh(
   floorOrReserves: number | Record<string, number> = 0,
   reserves: Record<string, number> = {},
 ) {
-  const files = (directory === "apps/desktop" ? desktopFiles().bun : testFiles(path.join(root, directory), directory === "packages/app-shell" ? "test-browser" : "test")).map((file) => ({ file, bytes: statSync(path.join(root, directory, file)).size }))
+  const files = (directory === "apps/desktop" ? desktopFiles().bun : directory === "packages/server" || directory === "packages/app-shell" ? nativeSuiteFiles(path.join(root, directory), directory === "packages/app-shell" ? "browser" : "server") : testFiles(path.join(root, directory))).map((file) => ({ file, bytes: statSync(path.join(root, directory, file)).size }))
   const known = files.filter((entry) => measured[entry.file] !== undefined)
   const unknown = files.filter((entry) => measured[entry.file] === undefined)
   const knownSeconds = known.reduce((sum, entry) => sum + (measured[entry.file] ?? 0), 0)
@@ -264,6 +278,8 @@ export function desktopBins(timings: Timings, platform: Platform) {
   return bins
 }
 
+export const serverWindowsAnchors = ["test/actions-http.test.ts", "test/node-server.test.ts", "test/session-archive-http.test.ts"]
+
 export const appBrowserAnchors = [
   "test-browser/lean-chapter-route.test.ts", "test-browser/lean-native-product.test.ts", "test-browser/prompt-retry.test.ts",
 ]
@@ -272,6 +288,37 @@ export const appBrowserAnchors = [
 // bin has its own native positive control; Linux keeps its original partition.
 export function browserControls(platform: Platform) {
   return platform === "windows" ? [...appBrowserAnchors, "test-browser/model-execution-consumer.test.tsx"] : appBrowserAnchors
+}
+
+// Bun 1.3.14 unfiltered discovery and the browser wrapper's explicit folder
+// understand the same test suffixes. Refuse unsupported discovery config or
+// traversal aliases instead of silently shrinking or duplicating the suite.
+export function nativeSuiteFiles(directory: string, mode: "server" | "browser") {
+  if (!lstatSync(directory).isDirectory()) throw new Error("Unsupported native suite discovery root")
+  const config = path.join(directory, "bunfig.toml")
+  if (existsSync(config)) {
+    if (!lstatSync(config).isFile()) throw new Error("Unsupported native suite discovery config")
+    const lines = readFileSync(config, "utf8").split(/\r?\n/u).map((line) => line.trim()).filter((line) => line && !line.startsWith("#"))
+    const allowed = [/^\[test\]$/u, /^preload\s*=\s*\["[^"\n]+"(?:,\s*"[^"\n]+")*\]$/u]
+    if (mode === "browser") allowed.push(/^root\s*=\s*"\.\/src"$/u)
+    if (lines[0] !== "[test]" || lines.some((line) => !allowed.some((pattern) => pattern.test(line))) ||
+      new Set(lines.map((line) => line.split("=")[0]!.trim())).size !== lines.length)
+      throw new Error("Unsupported native suite discovery config")
+  }
+  const scan = (folder: string, prefix: string): string[] =>
+    readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+      if (entry.name.toLowerCase() === "node_modules" || entry.isDirectory() && entry.name.startsWith(".")) return []
+      const name = prefix + entry.name
+      if (entry.isSymbolicLink()) throw new Error("Unsupported native suite discovery symlink: " + name)
+      if (entry.isDirectory()) return scan(path.join(folder, entry.name), name + "/")
+      return entry.isFile() && /(?:[._](?:test|spec))\.(?:[cm]?[jt]s|[jt]sx)$/iu.test(entry.name) ? [name] : []
+    })
+  const browserRoot = path.join(directory, "test-browser")
+  if (mode === "browser" && !lstatSync(browserRoot).isDirectory()) throw new Error("Unsupported native suite discovery root")
+  const files = mode === "browser" ? scan(browserRoot, "test-browser/") : scan(directory, "")
+  if (!files.length || new Set(files.map((file) => file.toLowerCase())).size !== files.length)
+    throw new Error("Empty or duplicate native suite discovery")
+  return files.toSorted()
 }
 
 function testFiles(directory: string, folder = "test") {
@@ -313,6 +360,7 @@ function plan(timings: Timings) {
   desktopBins(timings, "windows")
   plannedBins(timings, "packages/app-shell", "linux")
   plannedBins(timings, "packages/app-shell", "windows")
+  plannedBins(timings, "packages/server", "windows")
   if (plannedBins(timings, "modules/atlas/boundary", "windows").some((bin) => bin.names.length === 0))
     throw new Error("Windows Boundary selected an empty shard")
   plannedBins(timings, "modules/maestro/coordination", "linux")
@@ -390,7 +438,11 @@ export function packageLanes(name: Platform, host: string) {
       return lane(`app-browser-${index + 1}`, `app browser ${shard}`, filters(["app"]), { appMode: "browser", appBrowserShard: shard, ...(linux ? { electron: true } : {}) })
     }),
     lane("cli", "cli", filters(["cli"]), linux ? { electron: true } : {}),
-    lane("server", "server", filters(["server"]), linux ? { electron: true } : {}),
+    ...(linux ? [lane("server", "server", filters(["server"]), { electron: true })] :
+      serverWindowsAnchors.map((_, index) => {
+        const serverShard = `${index + 1}/${serverWindowsAnchors.length}`
+        return lane(`server-${index + 1}`, `server ${serverShard}`, filters(["server"]), { serverShard })
+      })),
     lane("clients", "clients, SDK, TUI", filters(["client", "sdk-next", "tui", "session-ui"]), linux ? { electron: true } : {}),
     ...(linux
       ? [lane("atlas", "atlas boundary", filters(["atlas-boundary"]), { electron: linux, hosted: false, rollback: false })]
