@@ -1,15 +1,14 @@
 {
   "version": 1,
-  "base": "b9a011982403cb26a54644efe75e5480f5324601",
-  "diffSHA256": "b0dc9bc7f2261e7250785e87ca0414587ede9863db476639f19e8765c7a85331",
+  "base": "202186b482bb7a983752518141ada18dae5b0f83",
+  "diffSHA256": "7c40ef15983f523aa37a330ca4632cc4ac8f44fdb8f5aeadf2ca7b31e6b6e6ee",
   "invariants": [
-    "WM11",
-    "WM12"
+    "WM03"
   ],
-  "reason": "Owner-authorized recovery of #1802: add the protected Core regression covering native Relay workflow settlement after durable local tool results. The change preserves ordinary and hosted Session lifecycle, native verification ordering, durable tool custody, and the existing Rivet contract, judge, policy and all prior oracles; it does not relax any protected invariant.",
+  "reason": "The repository owner explicitly authorized the sole newly protected path in #2105, modules/atlas/scripts/render-ownership-candidates.mjs, because the unchanged base policy conservatively protects all scripts paths. This is the historical offline documentary renderer for evidence-honest review-only HOLD candidates. WM03 identifies the documentary evidence boundary; no Working Memory invariant, implementation, test, oracle, judge, gate, policy, threshold, authority, runtime or activation changes. All WM01-WM12 remain unchanged; no waiver or replacement of any existing control is requested.",
   "replacementEvidence": [
-    "Exact dev b9a011982403cb26a54644efe75e5480f5324601: Linux test-ci control 52197919831 ran the seven historical cases (4 pass, 3 intended premature-settlement failures). Expanded control 52202036490 ran the twelve cases (7 pass, 5 intended failures); local tool failures, provider error, interrupt and unconsumed live steer were directly exercised.",
-    "Exact candidate f323af4671ed2394d66884fb9a20bba46aff1d33, tree c641119ac72f1d6a41fa72cdf0f9ba6dd3cfa93f, test blob 13b37f1819398a944ee9bdcfede596954c3ae6f9: Linux test-ci run 52202460578 passed 183 cases across six named files with zero failures and positive Omni control. All twelve workflow regressions passed without weakening the controls; no existing oracle/test was removed or modified.",
-    "Independent read-only review found no concrete blockers. The exact candidate passed 78 static guards with zero findings and Genesis freshness with zero pending sources. Focused typecheck of both changed TypeScript files and their dependencies passed; complete local typecheck was terminated by the environment, so full hosted typecheck and both base-owned native Rivet conformance jobs remain separate integration gates."
+    "Exact documentary candidate d2010aff32b5030cd49cbfe6073bf1345b278425, tree 1f93e13a45f9a54963d9b69df41ddc29649a1459, preserves the historical upstream renderer blob d56e8819dbfa8d355405f2e01eec24226c3339e2. Independent cold review confirmed it is the only protected addition, with no dependency on unqualified #2064, and no existing judge or oracle change.",
+    "All 333 Git references on 146 paths match the exact landed source tree; 16 refreshed references, one advisory clarification, six byte-preserved historical bodies, 86 generated body digests, two byte-identical offline renders, 93 accounted IDs including one explicit unclassified HOLD exception. All 36 pinned public historical Genesis documents and readback digests independently match. No private archive, store, ratification or native consumption claimed.",
+    "Local static guards: 78 rules, 100 paths, zero findings or errors; staged Genesis freshness 190 documents, 380 changed sources, zero pending. Exact original PR head: Genesis 52326057772, Atlas own-snapshot guard 52326057794 and ordinary guards in 52326057740 passed. The base-owned contract in selection 52326057740 passed 9 tests and 73 assertions before refusing the absent formal decision. Both unchanged mandatory native Linux and Windows conformance lanes and their existing positive, negative and restored controls must pass on this exact successor before integration; they are not yet claimed green."
   ]
 }
