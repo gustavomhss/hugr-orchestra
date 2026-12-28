@@ -468,6 +468,7 @@ describe("test shard planner", () => {
         "tasks-v2 owner compatibility authorizes exact Task reservation and pristine Relay arm",
         "tasks-v2 explicit owner proposal and grant reservation custody before pristine arm",
         "tasks-v3 owner revision fences ",
+        "tasks-v3 exact native mandate proof currency and retained receipt races",
       ],
       "v2-board-legacy-complete.test.ts": ["real Board dispatch and recorded proposal compose with native approval and reservation: complete"],
       "v2-board-legacy-revoke.test.ts": ["real Board dispatch and recorded proposal compose with native approval and reservation: revoke"],
