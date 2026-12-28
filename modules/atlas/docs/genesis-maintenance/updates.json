@@ -1504,8 +1504,7 @@
       "packages/core/test/session-runner-governance.test.ts": "100644:5f884082006f38e36dd44e5aeaa02c720bd5aade",
       "packages/core/test/session-subagent-models.test.ts": "100644:0e1a47027069f23a21b7c4c72dda7c97a2317c32",
       "packages/core/test/session-working-memory-view.test.ts": "100644:5ca7364f70fce7cc1bc727c2edd8a9016655b687",
-      "packages/core/src/session/fork.ts": "100644:bc209b0f524e756eca39f7a33406e2f2319cafbf",
-      "packages/core/src/session/runner/llm-turn.ts": "100644:3be347d2e81a870e8f670d30d8c44390bb31b61f"
+      "packages/core/src/session/fork.ts": "100644:bc209b0f524e756eca39f7a33406e2f2319cafbf"
     },
     "note": "Native safe cut is an actual settled assistant boundary with complete source/receipt proof; current direct owner appears once, current privileged system and newer/unsettled suffix remain raw, final actual normalized wire/reach/permission/capacity are rechecked. Inactive/invalid typed view may use bounded raw or explicit stop, never legacy text or mask/fold downgrade. The existing canonical registration and actual policy-versus-explicit recall grant remain scoped and are rechecked; exact captured manual owner interruption joins cleanup without cancelling a successor. Settled completion timestamps and scalar usage/accounting preserve covered source identity without historical raw reload. Task identity hash/dispatch, project scope, Economy/model policy, Relay/Maestro/workflow/hosted authority and existing private Atlas handoff have not expanded. Private Core/Continuity native packs passed; two unrelated CLI operator scanner acquisition errors were reproduced unchanged on public a1bb under the same private environment, so actual hosted operator qualification remains required. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Updated mapped bodies: S1:s1.core.project, S1:s1.core.security, S1:s1.core.session-admission, S1:s1.core.session-execution, S1:s1.subslice01.config-project-supplement, S1:s1.subslice01.session-lifecycle.l2, S1:s1.subslice01.session-state-completion, S1:s1.subslice02.authority.l2, S1:s1.subslice02.tools-security-completion, S3:s3-l1-integrations, S3:s3-l1-maestro, S4:S4:L1:host-boundaries. Reviewed retained mapped bodies (exact old bytes, no altered contract): S3:s3-l1-relay, S3:s3-l2-integrations, S3:s3-l2-maestro, S3:s3-l3-flows, S3:s3-l4-entry, S3:s3-l4-maintenance, S3:s3-l4-operational, S3:s3-l4-ownership. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S1:s1.api.session-contract, S1:s1.api.surface-disposition, S1:s1.core.context, S1:s1.core.economy, S1:s1.core.persistence, S1:s1.core.tools, S1:s1.subslice01.runtime-models-economy-completion. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 Godfile structural successor, reviewed exact source afc873398e8797539f39ac1a2255e766be32b76c (tree 8db534979ed529def75ca11b2d85df706fd3afe8); Git-maintained body successor ee3e9e7326d241202d2b478b5d704e5a913e0804. Existing Session fork is delegated synchronously through session/fork.ts using the same acquired services, source callbacks, projection filtering, negative native order and transactions. The complete scoped native/hosted turn body moves to session/runner/llm-turn.ts using already acquired services; session/runner/llm.ts retains ownership, queue, wake, attempt/drain and cancellation. All prior body behavior, exact final-wire gate before native provider call, host/permission/recall boundaries, project config and existing signed custody remain. The private exact native Core runner, fork/placement, view/host/events and DB qualification passed (93/93 runner, 83/83 fork/placement/view/host group, 86 pass with one existing platform skip database/policy group); actual full D selected Core 230/230, 2,435 assertions. Updated 5 mapped bodies identify source loci and actual evidence; the other indexed direct body references are historical snapshots or unchanged contracts (S1 core.security, core.session-admission, subslice02.tools-security-completion; S3 integrations, Maestro, Relay). Historical unindexed direct keys remain as source-backed dispositions only, no invented body or activation. Actual static spawn-import and module-boundary gates exited zero; Godfile actual 7,215 sources, 346 existing warnings, zero errors. The complete corrected hosted both-OS epic and required check enforcement are still pending; no live provider, cost, or deployment claim."
   },
@@ -1871,5 +1870,35 @@
       "packages/core/src/tool/read.ts": "100644:435b1c2a9fc224445804a110f8bfb9ee358647e8"
     },
     "note": "A path-only read of a substantial, well-structured source may return a body-free symbol outline instead of bodies; explicit offset/limit and supplied refs keep the literal read contract. Acquisition, permission, credential-scan and budget boundaries are unchanged; no new tool or model-facing parameter is introduced."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "packages/core/src/session/runner/llm-turn.ts": "100644:a749d9607a42f5e52266868c33b32651a4c005c8",
+      "packages/core/test/session-runner-workflow-continuation.test.ts": "100644:13b37f1819398a944ee9bdcfede596954c3ae6f9"
+    },
+    "note": "PR #1802 source successor: a provider turn with durably successful local tool results is not the final Relay work-package judgment. The runner separates local tool continuation from unconsumed live steers and defers settlement only for a valid step with all local results successful; tool-calls without local continuation and explicit local failures hold. Invalid provider terminals and interruption keep their refusal paths. The S3 Relay body corrects the claim that every assistant reply is graded. Other direct and downstream claims about provider turns, scoped ownership, verification, signed transition/evaluator custody and accounting remain applicable; no new native activation or live provider/billing claim. The unchanged seven-case regression control on dev b9a011982403cb26a54644efe75e5480f5324601 (GitHub Actions run 52197919831) executed 4 passes / 3 failures, all three at the premature WORKFLOW_TRANSITION_ESCALATE or absent-continuation refusal boundary. The added controls exercise explicit tool failure including a mixed successful/failed turn, provider error, interruption and unconsumed live steer."
   }
 ]
