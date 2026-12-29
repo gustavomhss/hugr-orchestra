@@ -795,7 +795,7 @@
     {
       "id": "S3:s3-l1-relay",
       "path": "documents/s3/s3-l1-relay.md",
-      "git_blob": "dbef290a43462caf65f9066046ff42143bccca25",
+      "git_blob": "13c9692a9e2f7b6ed9e70561fc96a278db8ccc22",
       "disposition": "updated_body"
     },
     {
@@ -933,7 +933,7 @@
     {
       "id": "S5:platform200:manifest",
       "path": "documents/s5/platform200-manifest.json",
-      "git_blob": "4bba02f880ab3bddef14feeb4e4b77ab087553ec",
+      "git_blob": "12c73791050eda9d54984a43694cd54ac0d8a41b",
       "disposition": "structured_overlay"
     },
     {

@@ -355,6 +355,17 @@ export function requireElfLibc(file: string, expected: "musl" | "glibc") {
   return Elf.requireLibc(readFileSync(file), expected, file)
 }
 
+// /proc maps prints an unsigned inode; Bun's bigint stat on Linux can expose
+// the same native 64-bit identity in signed form. Check both original domains
+// before comparing bits; wrapping an invalid identity must never grant it.
+export function matchesLinuxRuntimeInode(mapped: unknown, physical: unknown): boolean {
+  const max = (1n << 64n) - 1n
+  const signedMin = -(1n << 63n)
+  return typeof mapped === "bigint" && typeof physical === "bigint" &&
+    mapped > 0n && mapped <= max && physical !== 0n && physical >= signedMin && physical <= max &&
+    mapped === BigInt.asUintN(64, physical)
+}
+
 // Match running ELF interpreter to an actual executable libc mapping, including
 // inode and device identity. Merely having a musl loader on disk proves nothing.
 export function linuxRuntimeLibc() {
@@ -384,7 +395,7 @@ export function linuxRuntimeLibc() {
   const stat = statSync(library, { bigint: true })
   const major = Number((stat.dev >> 8n & 0xfffn) | (stat.dev >> 32n & 0xfffff000n))
   const minor = Number((stat.dev & 0xffn) | (stat.dev >> 12n & 0xffffff00n))
-  if (!mappings.some((m) => m.path === library && m.permissions.includes("x") && m.inode === stat.ino && m.major === major && m.minor === minor))
+  if (!mappings.some((m) => m.path === library && m.permissions.includes("x") && matchesLinuxRuntimeInode(m.inode, stat.ino) && m.major === major && m.minor === minor))
     throw new Error("NATIVE_LINUX_RUNTIME_LIBC_NOT_LOADED")
   return { kind, interpreter: elf.interpreter, library, machine: elf.machine, inode: String(stat.ino), device: `${major}:${minor}` }
 }

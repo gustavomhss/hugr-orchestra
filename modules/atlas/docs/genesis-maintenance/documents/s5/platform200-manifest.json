@@ -159,9 +159,9 @@
         "line_count": 138
       },
       "current": {
-        "commit": "fd65febe3f85dcddea8f95cb948351cb6f9cca25",
+        "commit": "f968a5116aa853239a15eaf8e6939c2edb0f4d24",
         "path": "README.md",
-        "git_blob": "37ffd750a8b4717514f8a193f47330b64a7f6924"
+        "git_blob": "4c6205fb6beee58cce1624d6a78f0a1a10c3cc83"
       },
       "material_claim_scope": "Rivet public context identity and guide navigation only; no native acceptance."
     },

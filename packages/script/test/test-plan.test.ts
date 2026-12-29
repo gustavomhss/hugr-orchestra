@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { readFileSync } from "node:fs"
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { appBrowserAnchors, balance, browserControls, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
-
+import { appBrowserAnchors, balance, browserControls, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, nativeSuiteFiles, serverWindowsAnchors, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
 const registry: { modules: { kind: string; scope: string; name: string }[] } = JSON.parse(
   readFileSync(new URL("../../../script/module-registry.json", import.meta.url), "utf8"),
 )
@@ -35,7 +36,7 @@ describe("test shard planner", () => {
           const included = filters.filter((filter) => !filter.startsWith("!"))
           return (included.length === 0 || included.includes(name)) && !filters.includes(`!${name}`)
         }).map((lane) => lane.part)
-        expect(selected).toHaveLength(name === "@orchestra/app" && platform === "windows" ? 5 : name === "@orchestra/desktop" || name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
+        expect(selected).toHaveLength(name === "@orchestra/app" && platform === "windows" ? 5 : name === "@orchestra/desktop" || name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/server" ? 3 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
         if (name === "@orchestra/script")
           expect(selected).toEqual([platform === "linux" ? "packages-libs" : `windows-${name.slice("@orchestra/".length)}`])
         if (name === "@orchestra/maestro")
@@ -105,7 +106,6 @@ describe("test shard planner", () => {
     expect(() => desktopIgnores(config.replace('"src/main/app-dock-live.test.ts",', '"src/main/app-dock-live.test.ts"'))).toThrow()
     expect(() => desktopIgnores(config.replace('"src/**/*.node.test.ts"', "'src/**/*.node.test.ts'"))).toThrow()
   })
-
   test("Desktop tasks preserve complete Node execution, package filtering and bounded scheduling", () => {
     const pkg = JSON.parse(readFileSync(new URL("../../../apps/desktop/package.json", import.meta.url), "utf8"))
     expect(pkg.scripts.test).toBe("bun run test:bun && bun run test:node && bun run test:browser")
@@ -133,7 +133,6 @@ describe("test shard planner", () => {
     expect(turbo.tasks["@orchestra/desktop#test:bun"]).toEqual(turbo.tasks["@orchestra/desktop#test"])
     expect(turbo.tasks["@orchestra/desktop#test:node"]).toEqual(turbo.tasks["@orchestra/desktop#test"])
   })
-
   test("Session UI keeps its src unit default and routes owned browser selectors through the shared DOM", () => {
     const pkg = JSON.parse(readFileSync(new URL("../../../packages/session-ui/package.json", import.meta.url), "utf8"))
     expect(pkg.scripts.test).toBe("bun test src --only-failures && bun run test:browser")
@@ -145,7 +144,6 @@ describe("test shard planner", () => {
     expect(workflow).toContain('if [ "$DIRECTORY" != "packages/app-shell" ]; then dom=../../packages/app-shell/happydom.ts; fi')
     expect(workflow).toContain('if [ "$DIRECTORY" = "apps/desktop" ]; then discovery=(--path-ignore-patterns \'src/**/*.node.test.ts\'); fi')
   })
-
   test("Windows App browser bins retain every discovered file and distinct real process controls", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = fileURLToPath(new URL("../../../packages/app-shell/test-browser/", import.meta.url))
@@ -154,12 +152,13 @@ describe("test shard planner", () => {
       .filter((file) => /(?:\.test|_test|\.spec|_spec)\.[jt]sx?$/.test(file)).toSorted()
     expect(files).not.toContain("test-browser/desktop-zoom.test.ts")
     expect(files).not.toContain("test-browser/prompt-attachments.test.ts")
+    const windowsFiles = nativeSuiteFiles(fileURLToPath(new URL("../../../packages/app-shell/", import.meta.url)), "browser")
     const bins = plannedBins(timings, "packages/app-shell", "windows")
     expect(packageShards(timings, "packages/app-shell", "windows")).toBe(4)
     expect(packageShards(timings, "packages/app-shell", "linux")).toBe(3)
     const linuxBins = plannedBins(timings, "packages/app-shell", "linux")
-    expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
-    expect(new Set(linuxBins.flatMap((bin) => bin.names)).size).toBe(files.length)
+    expect(linuxBins.flatMap((bin) => bin.names).filter((file) => files.includes(file)).toSorted()).toEqual(files)
+    expect(new Set(linuxBins.flatMap((bin) => bin.names)).size).toBe(linuxBins.flatMap((bin) => bin.names).length)
     for (const [index, bin] of linuxBins.entries()) expect(bin.names).toContain(appBrowserAnchors[index]!)
     expect(linuxBins).toEqual(balance(weigh("packages/app-shell", timings.files["packages/app-shell:linux"] ?? timings.files["packages/app-shell:linux-estimate"] ?? {}, 0, 1), 3, appBrowserAnchors))
     const fallback = timings.files["packages/app-shell:linux-estimate"]!
@@ -167,8 +166,15 @@ describe("test shard planner", () => {
     expect(plannedBins(refreshed, "packages/app-shell", "linux")).not.toEqual(linuxBins)
     expect(plannedBins(refreshed, "packages/app-shell", "windows")).toEqual(bins)
     expect(bins).toHaveLength(4)
-    expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
-    expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
+    const lean = "test-browser/lean-native-product.test.ts", key = "packages/app-shell:windows"
+    expect(timings.reserves?.[key]?.[lean]).toBe(199)
+    expect(bins[1]).toEqual({ seconds: weigh("packages/app-shell", timings.files[key] ?? {}, 0, 1, timings.reserves?.[key]).find((file) => file.name === lean)!.weight, names: [lean] })
+    for (const seconds of [132.1, 250]) {
+      const refreshed = { ...timings, files: { ...timings.files, [key]: { ...timings.files[key], [lean]: seconds } } }
+      expect(plannedBins(refreshed, "packages/app-shell", "windows")[1]).toEqual({ seconds: Math.max(seconds, 199), names: [lean] })
+    }
+    expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(windowsFiles)
+    expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(windowsFiles.length)
     expect(bins.flatMap((bin) => bin.names).filter((file) => file === "test-browser/model-execution-consumer.test.tsx")).toHaveLength(1)
     expect(plannedBins(timings, "packages/app-shell", "windows")).toEqual(bins)
     expect(appBrowserAnchors).toEqual(["test-browser/lean-chapter-route.test.ts", "test-browser/lean-native-product.test.ts", "test-browser/prompt-retry.test.ts"])
@@ -184,7 +190,6 @@ describe("test shard planner", () => {
     expect(evidence.nestedPrintedOutcomesNotTopLevelCases).toBe(700)
     expect(evidence.observedTopLevelPass + evidence.observedTopLevelFail).toBe(evidence.observedTopLevelCases)
   })
-
   test("Windows App uses its exact unit task and direct browser wrapper without a whole-directory argument", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; appMode?: string; appBrowserShard?: string; turbo?: boolean; budget?: number }[]
     const app = lanes.filter((lane) => lane.appMode)
@@ -211,9 +216,8 @@ describe("test shard planner", () => {
     expect(branch).not.toContain("--retry")
     expect(workflow).toContain("APP_MODE: ${{ matrix.appMode }}")
     expect(workflow).toContain("APP_BROWSER_SHARD: ${{ matrix.appBrowserShard }}")
-    expect(workflow).toContain("matrix.appBrowserShard)")
+    expect(workflow).toContain("matrix.appBrowserShard || matrix.serverShard)")
   })
-
   test("anchored balancing refuses missing or duplicate real controls rather than falling back", () => {
     const files = [{ name: "one", weight: 1 }, { name: "two", weight: 2 }, { name: "heavy", weight: 9 }]
     expect(() => balance(files, 2, ["missing", "two"])).toThrow("Missing real process control")
@@ -223,24 +227,93 @@ describe("test shard planner", () => {
       { seconds: 10, names: ["one", "heavy"] }, { seconds: 2, names: ["two"] },
     ])
   })
-
   test("Windows CLI, Server and clients have disjoint owners without changing package wrappers", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; turbo?: boolean; budget?: number }[]
     const maestroWindows = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "windows")
     // Four browser shards, fourteen other fixed lanes, and the measured Maestro complement.
-    expect(lanes).toHaveLength(14 + 4 + maestroWindows)
+    expect(lanes).toHaveLength(16 + 4 + maestroWindows)
     const expected = [
       { name: "windows", host: "fixture-host", part: "windows-cli", label: "cli", turbo: true, filters: "--filter=@orchestra/cli" },
-      { name: "windows", host: "fixture-host", part: "windows-server", label: "server", turbo: true, filters: "--filter=@orchestra/server" },
+      ...[1, 2, 3].map((i) => ({ name: "windows", host: "fixture-host", part: `windows-server-${i}`, label: `server ${i}/3`, turbo: true, filters: "--filter=@orchestra/server", serverShard: `${i}/3` })),
       { name: "windows", host: "fixture-host", part: "windows-clients", label: "clients, SDK, TUI", turbo: true, filters: "--filter=@orchestra/client --filter=@orchestra/sdk-next --filter=@orchestra/tui --filter=@orchestra/session-ui" },
     ]
-    expect(lanes.filter((lane) => ["windows-cli", "windows-server", "windows-clients"].includes(lane.part))).toEqual(expected)
+    expect(lanes.filter((lane) => ["windows-cli", "windows-clients"].includes(lane.part) || lane.part.startsWith("windows-server-"))).toEqual(expected)
     const cli = JSON.parse(readFileSync(new URL("../../../apps/cli/package.json", import.meta.url), "utf8"))
     expect(cli.scripts.test).toBe("bun run script/test.ts")
     const workflow = readFileSync(new URL("../../../.github/workflows/test.yml", import.meta.url), "utf8")
     expect(workflow).toContain('bun turbo test --concurrency="$concurrency" --continue=dependencies-successful "${only[@]}" "${filters[@]}"')
   })
+  test("native suite discovery matches actual pinned Bun and refuses ambiguous config or aliases", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "native-discovery-"))
+    try {
+      const files = [".test", "_test", ".spec", "_spec"].flatMap((suffix) =>
+        ["js", "jsx", "ts", "tsx", "mjs", "cjs", "mts", "cts"].map((ext) => `test-browser/nested/probe${suffix}.${ext}`))
+      files.push("root.test.ts", "src/colocated.test.ts", "dist/a.test.ts", "test-browser/.hidden.test.ts",
+        "test-browser/.hidden/a.test.ts", "node_modules/a.test.ts", "test-browser/NODE_MODULES/a.test.ts", ".git/a.test.ts", "test-browser/__tests__/plain.ts",
+        "test-browser/a.TEST.TS", "test-browser/__tests__/a.test.ts", "test-browser/a.test.d.ts")
+      for (const [index, file] of files.entries()) {
+        mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+        writeFileSync(path.join(root, file), `import {test} from "bun:test"; test("p${index}", () => console.log("PROBE " + ${JSON.stringify(file)}));`)
+      }
+      for (const mode of ["server", "browser"] as const) {
+        writeFileSync(path.join(root, "bunfig.toml"), mode === "server" ? "[test]\n" : '[test]\nroot = "./src"\n')
+        const actual = Bun.spawnSync([process.execPath, "test", ...(mode === "browser" ? ["--isolate", "--conditions=browser", "./test-browser"] : [])], { cwd: root })
+        expect(actual.exitCode).toBe(0)
+        const ran = actual.stdout.toString().split(/\r?\n/u).filter((line) => line.startsWith("PROBE ")).map((line) => line.slice(6)).toSorted()
+        expect(nativeSuiteFiles(root, mode)).toEqual(ran)
+      }
+      writeFileSync(path.join(root, "bunfig.toml"), '[test]\npathIgnorePatterns = ["**/a.test.ts"]\n')
+      expect(() => nativeSuiteFiles(root, "server")).toThrow("Unsupported native suite discovery config")
+      writeFileSync(path.join(root, "bunfig.toml"), "[test]\n")
+      if (process.platform === "linux") {
+        const duplicate = path.join(root, "ROOT.TEST.TS")
+        writeFileSync(duplicate, "")
+        expect(() => nativeSuiteFiles(root, "server")).toThrow("duplicate")
+        rmSync(duplicate)
+        symlinkSync(path.join(root, "root.test.ts"), path.join(root, "alias.test.ts"))
+        expect(() => nativeSuiteFiles(root, "server")).toThrow("symlink")
+      }
+    } finally { rmSync(root, { recursive: true, force: true }) }
+  })
+  test("Windows Server partitions complete inventory with distinct native controls and exact dispatch", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const directory = "packages/server"
+    const root = fileURLToPath(new URL("../../../packages/server/", import.meta.url))
+    const files = nativeSuiteFiles(root, "server")
+    const bins = plannedBins(timings, directory, "windows")
+    expect(packageShards(timings, directory, "windows")).toBe(3)
+    expect(packageShards(timings, directory, "linux")).toBe(1)
+    expect(bins).toHaveLength(3)
+    expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
+    expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
+    expect(serverWindowsAnchors).toEqual(["test/actions-http.test.ts", "test/node-server.test.ts", "test/session-archive-http.test.ts"])
+    for (const [index, bin] of bins.entries()) {
+      expect(bin.names.filter((name) => serverWindowsAnchors.includes(name))).toEqual([serverWindowsAnchors[index]!])
+      expect(readFileSync(new URL(`../../../packages/server/${serverWindowsAnchors[index]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
+    }
+    const workflow = readFileSync(new URL("../../../.github/workflows/test.yml", import.meta.url), "utf8")
+    const branch = workflow.split('if [ -n "$SERVER_SHARD" ]; then')[1]?.split("# Core is sharded")[0] ?? ""
+    expect(branch).toContain('[ "$RUNNER_OS" = "Windows" ]')
+    expect(branch).toContain('[ -n "$selected" ]')
+    expect(branch).toContain('shard packages/server windows "${SERVER_SHARD%/*}" "${SERVER_SHARD#*/}"')
+    expect(branch).toContain('GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/server --concurrency=1 --continue=dependencies-successful --log-order=stream -- --preload ../core/test/file-start.ts "${files[@]/#/./}" "${report[@]}"')
+    expect(branch).not.toContain("--only")
+    expect(branch).not.toContain("--timeout")
+    expect(workflow).toContain("SERVER_SHARD: ${{ matrix.serverShard }}")
+    expect(workflow).toContain("matrix.serverShard) && '1' || '0'")
+    expect(workflow).toContain("matrix.appBrowserShard || matrix.serverShard)")
+    expect(workflow).toContain("timeout-minutes: ${{ matrix.budget || 10 }}")
+    expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
+    expect(workflow).toContain("if: matrix.turbo && !inputs.cold")
+    expect(workflow).toContain("key: turbo-test-${{ runner.os }}-${{ matrix.part }}-${{ github.sha }}-${{ github.run_attempt }}")
+    expect(workflow).toContain("if: always() && matrix.turbo")
+    expect(timings.totals[directory]).toBeUndefined()
+    expect(timings.files[`${directory}:windows`]).toBeUndefined()
+    expect(timings.provenance?.[directory]).toMatchObject({ observedWindowsAggregateSeconds: 343 })
 
+    const pkg = JSON.parse(readFileSync(new URL("../../../packages/server/package.json", import.meta.url), "utf8"))
+    expect(pkg.scripts.test).toBe("bun test --timeout 30000 --only-failures")
+  })
   test("Windows Boundary partitions all current files once and retains historical 74-case evidence", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = "modules/atlas/boundary"
@@ -461,6 +534,52 @@ describe("test shard planner", () => {
     const selected = ["test/skill-discovery-bounds.test.ts", "test/actions/readback.test.ts"]
     for (const file of selected) expect(bins.flatMap((bin) => bin.names).filter((name) => name === file)).toEqual([file])
     expect(bins.filter((bin) => bin.names.some((name) => selected.includes(name)))).toHaveLength(2)
+  })
+
+  test("Windows Board reserves observed file occupancy and stays alone", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const file = "test/board-rivet-atlas.test.ts"
+    const key = "packages/core:windows"
+    expect(timings.reserves?.[key]?.[file]).toBe(207)
+    const weights = weigh("packages/core", timings.files[key] ?? {}, timings.totals["packages/core"]!.windows, 1, timings.reserves?.[key])
+    expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(207)
+    const bins = plannedBins(timings, "packages/core", "windows")
+    expect(bins.filter((bin) => bin.names.includes(file)).map((bin) => bin.names)).toEqual([[file]])
+  })
+
+  test("Windows Board diagnostic reserves observed occupancy apart from Board", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const file = "test/board-timeout-custody-diagnostic.test.ts"
+    const key = "packages/core:windows"
+    expect(timings.reserves?.[key]?.[file]).toBe(84)
+    const weights = weigh("packages/core", timings.files[key] ?? {}, timings.totals["packages/core"]!.windows, 1, timings.reserves?.[key])
+    expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(84)
+    const bins = plannedBins(timings, "packages/core", "windows")
+    const selected = bins.filter((bin) => bin.names.includes(file))
+    expect(selected).toHaveLength(1)
+    expect(selected[0]!.names).not.toContain("test/board-rivet-atlas.test.ts")
+  })
+
+  test("Board timing reserves keep complete unique Core inventory and leave Linux packing unchanged", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const directory = fileURLToPath(new URL("../../core/", import.meta.url))
+    const discovered = [...new Bun.Glob("test/**/*.test.ts").scanSync({ cwd: directory, onlyFiles: true, followSymlinks: false })]
+      .map((file) => file.replaceAll("\\", "/")).toSorted()
+    const key = "packages/core:windows"
+    const prior = { ...timings.reserves?.[key] }
+    delete prior["test/board-rivet-atlas.test.ts"]
+    delete prior["test/board-timeout-custody-diagnostic.test.ts"]
+    const withoutBoardReservations = { ...timings, reserves: { ...timings.reserves, [key]: prior } }
+    for (const platform of ["linux", "windows"] as const) {
+      const bins = plannedBins(timings, "packages/core", platform)
+      const names = bins.flatMap((bin) => bin.names)
+      expect(bins).toHaveLength(packageShards(timings, "packages/core", platform))
+      expect(bins.every((bin) => bin.names.length > 0)).toBe(true)
+      expect(names.toSorted()).toEqual(discovered)
+      expect(new Set(names).size).toBe(discovered.length)
+      if (platform === "windows") expect(bins.filter((bin) => bin.names.length > 1).every((bin) => bin.seconds <= 220)).toBe(true)
+      else expect(bins).toEqual(plannedBins(withoutBoardReservations, "packages/core", "linux"))
+    }
   })
 
   test("a network proof reserves its declared budget without rewriting its measured time", () => {

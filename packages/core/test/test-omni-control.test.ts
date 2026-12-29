@@ -10,7 +10,7 @@ import { readFileSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import ts from "typescript"
-import { inspectRivetAssignments as inspectRivetScope, requireScope, someNode } from "./fixture/rivet-omni-scope"
+import { inspectRivetAssignments as inspectRivetScope, qualifyBoardScope, requireScope, someNode } from "./fixture/rivet-omni-scope"
 
 const root = path.resolve(import.meta.dir, "../../..")
 const omni = JSON.stringify(path.join(root, "packages/core/src/omni.ts"))
@@ -146,6 +146,7 @@ const atlasGenesisWorkflow = ".github/workflows/atlas-genesis-bundle.yml"
 const atlasGenesisNativeWorkflow = ".github/workflows/atlas-genesis-desktop-native.yml"
 const rivetDriver = "script/guards/rivet-working-memory/run.ts"
 const rivetContract = "script/guards/rivet-working-memory/contract.ts"
+const boardHelper = "packages/core/test/fixture/board-rivet-isolated-effect.ts"
 // Copied log data, recognized only at this path with every original byte intact; never an environment authorization.
 const scopeReceipt = {
   path: "docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json",
@@ -166,6 +167,7 @@ const mentions: Record<string, string> = {
   [atlasGenesisWorkflow]: "the focused Genesis registry and portable-install proof declares only its selected tests (pinned below)",
   [atlasGenesisNativeWorkflow]: "the focused unsigned Desktop Genesis packaging and companion proof declares its scope (pinned below)",
   [rivetDriver]: "the base-owned Rivet judge runs only selected native tests with an independently checked nonce-bound declared receipt (pinned below)",
+  [boardHelper]: "only independent Board and synthetic Bun test children declare, with private environment and actual native invocation receipts (pinned below)",
   "turbo.json": "globalEnv keys cached turbo results by the scope (pinned below)",
   ".github/workflows/distribution-bundle.yml": "native qualification requires suite-wide spawns; focused ABI steps declare (pinned below)",
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "strict owned musl guest runs its declaring test (pinned below)",
@@ -220,6 +222,8 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
   expect(found["packages/session-ui/package.json"]).toBe(1)
   expect(found[rivetDriver]).toBe(1)
   inspectRivetAssignments(sources[rivetDriver], readFileSync(path.join(root, rivetContract), "utf8"))
+  expect(found[boardHelper]).toBe(1)
+  qualifyBoardScope(root, sources[boardHelper], { scopeVariable, declaredAssignment: 'ORCHESTRA_OMNI_CONTROL: "declared"' })
   inspectBrowserAssignments(sources)
   expect(readFileSync(path.join(root, "turbo.json"), "utf8")).toMatch(/"globalEnv":\s*\[[^\]]*"ORCHESTRA_OMNI_CONTROL"[^\]]*\]/)
   const workflow = YAML.parse(readFileSync(path.join(root, ".github/workflows/test-ci.yml"), "utf8")) as {
@@ -274,12 +278,12 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [sidecarWorkflow, "  desktop-activity-arm:", "  another-arm-job:", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "run: bun test ./test/activity-artifact-move.test.ts", "run: bun test ./test/other.test.ts", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "  desktop-linux-sidecar:", "  another-job:", "OMNI_SIDECAR_SCOPE"],
-    [sidecarWorkflow, "permissions:", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "\npermissions:\n", "\nenv:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:\n", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "ORCHESTRA_ACTIVITY_SIDECAR_CI", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict", 'ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"', "OMNI_SIDECAR_STRICT"],
     [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL", "ORCHESTRA_OMNI_CONTROL", "OMNI_SIDECAR_STRICT"],
-    [sidecarWorkflow, "permissions:", 'env:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:', "OMNI_SIDECAR_STRICT"],
+    [sidecarWorkflow, "\npermissions:\n", '\nenv:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:\n', "OMNI_SIDECAR_STRICT"],
     [activityWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_ACTIVITY_SCOPE"],
     [activityWorkflow, "  activity-monitor-core:", "  other-monitor-job:", "OMNI_ACTIVITY_SCOPE"],
     [activityWorkflow, "Prove Stop enrollment and Move custody", "Another custody step", "OMNI_ACTIVITY_SCOPE"],
@@ -452,7 +456,7 @@ test("only the exact mandatory historical receipt is classified as log data", ()
   const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   sources[scopeReceipt.path] = receipt
   const found = inspectScopeSources(sources)
-  expect(Object.keys(found)).toHaveLength(24)
+  expect(Object.keys(found)).toHaveLength(25)
   expect(found[siteWorkflow]).toBe(8)
   expect(found[scopeReceipt.path]).toBeUndefined()
   const missing = { ...sources }
