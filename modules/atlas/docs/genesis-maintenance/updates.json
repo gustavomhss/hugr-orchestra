@@ -1961,17 +1961,6 @@
   {
     "decision": "updated",
     "documents": [
-      "S1:s1.subslice03.support",
-      "S4:S4:L1:host-boundaries"
-    ],
-    "sources": {
-      "packages/core/package.json": "100644:cae4dc4fbe7d764e3fa359194fb85edf877ace0a"
-    },
-    "note": "Exact aggregate source code tree 0322eedcb40dbbb9958bd20f6d6f8cf9977ab301; core exports, project and sandbox custody. Affected direct claims: Core/schema exports carry native Board scope, Task placement, Session and host interfaces. Existing contribution graph composes actual services; helper export does not confer public authority, install generation or activate provider dispatch. Board native host composes existing Location/Session, Atlas context, retained scoped proof and explicit owner policy without changing native Genesis ownership or generation publication. Reserved Board turns keep ordinary Rivet working-memory host protections separate. No live provider/analyzer, native Genesis activation or replacement generation is implied. Existing indexed bodies revised: S4:S4:L1:host-boundaries. Historical-only direct keys (no Git-maintained body): S1:s1.subslice03.support. Their incremental correction is this note; original acceptance and historical claims remain pinned, no new body or active generation. Downstream consumers reviewed at the ownership/host, selected-project UI and Atlas/Continuity boundaries: no new native Genesis publication, ordinary Rivet policy or system/desktop/TUI ownership change; scoped evidence does not change these authorities. Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. No waiver, native activation, live inference, release or production qualification."
-  },
-  {
-    "decision": "updated",
-    "documents": [
       "S1:s1.core.boundaries",
       "S1:s1.subslice01.session-lifecycle.l2",
       "S1:s1.subslice02.authority.l2",
@@ -2846,12 +2835,24 @@
   {
     "decision": "retained",
     "documents": [
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "sources": {
+      "apps/cli/test/fixture/distribution-native-curl.ts": "100644:a9544a5bdfc01ea90d8992b61f65943363df7fd5"
+    },
+    "note": "The shared installed curl/npm qualification helper now carries the exact isolated custody-migration evidence through both native CLI reopens and the pinned restore check. The fixture correction independently derives the complete expected session table definitions from fresh Core and the registered migration, rejects incomplete or altered schema, and preserves non-custody state and backup identity. The old CLI delivery contract and existing source ownership remain applicable. The local focused source fixture qualifies actual Core reopen, restore and reapplication with synthetic data; a new hosted distribution-bundle and installed release matrix remain required. No production migration, launcher, runtime, guard, native binding, permission, provider or release change."
+  },
+  {
+    "decision": "retained",
+    "documents": [
       "S1:s1.l3.ownership-impact-map",
       "S1:s1.l3.session-provider-flow",
       "S1:s1.l4.ownership-entry",
       "S1:s1.l4.safe-change",
       "S1:s1.runtime.llm_turns.l1",
       "S1:s1.runtime.maintenance_intent.l1",
+      "S1:s1.subslice03.entry",
+      "S1:s1.subslice03.support",
       "S1:s1.subslice05.integration.l3",
       "S1:s1.subslice05.intent-authority.l2",
       "S1:s1.subslice05.llm-contracts.l2",
@@ -2876,6 +2877,14 @@
       "S3:s3-l4-maintenance",
       "S3:s3-l4-operational",
       "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries",
+      "S4:S4:L2:atlas-system",
+      "S4:S4:L2:continuity-rag-operations",
+      "S4:S4:L3:system-flows",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational",
+      "S4:S4:L4:ownership",
       "S5:platform200:b-01",
       "S5:platform200:b-06",
       "S5:platform200:b-07",
@@ -2888,18 +2897,9 @@
       "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      "bun.lock": "100644:8e54887f85f76f4119c13e045740791c49b0612c"
+      "bun.lock": "100644:f1c23f21ae4e229c7c1f5b0436009c419f9fa081",
+      "packages/core/package.json": "100644:192b006adc609cca8746dfd253755d54b075f38b"
     },
-    "note": "Exact DOMPurify 3.5.2 lock resolution from #2111 plus the sole existing Board CLI Relay workspace devDependency stanza. The upstream dependency record and prior combined Smithy/Board lock disposition remain historical at their exact Git parents. The new lock retains all prior exact Smithy resolution and existing shared packages, as well as all current DOMPurify catalog/manifest resolutions. No broader lock regeneration, source implementation, rendering configuration, authority, policy, deadline, provider operation or production activation changed."
-  },
-  {
-    "decision": "retained",
-    "documents": [
-      "S5:s5.cli.source-l1.adopted"
-    ],
-    "sources": {
-      "apps/cli/test/fixture/distribution-native-curl.ts": "100644:a9544a5bdfc01ea90d8992b61f65943363df7fd5"
-    },
-    "note": "The shared installed curl/npm qualification helper now carries the exact isolated custody-migration evidence through both native CLI reopens and the pinned restore check. The fixture correction independently derives the complete expected session table definitions from fresh Core and the registered migration, rejects incomplete or altered schema, and preserves non-custody state and backup identity. The old CLI delivery contract and existing source ownership remain applicable. The local focused source fixture qualifies actual Core reopen, restore and reapplication with synthetic data; a new hosted distribution-bundle and installed release matrix remain required. No production migration, launcher, runtime, guard, native binding, permission, provider or release change."
+    "note": "Exact #2116 Turndown 7.2.5 and @types/turndown 5.0.6 dependency resolution on top of the prior Board Core public exports and sole Relay CLI workspace lock stanza. The superseded Core-manifest and combined lock dispositions live in the immutable Board parent, and the exact new upstream dependency-only source stamps and note live in the immutable dev parent. Both historical and current document scope retained; no other package resolution, runtime implementation, authority, native activation or guard changes."
   }
 ]
