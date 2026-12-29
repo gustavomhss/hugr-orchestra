@@ -26,7 +26,8 @@ const env: Record<string, string> = { ...scratch.env, PATH: basePath, SHELL: "/b
 delete env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER
 
 type ToolMessage = { role: string; tool_call_id?: string; content: string }
-const turn = { id: "", command: "", outputs: [] as string[] }
+const turn = { id: "", command: "", outputs: [] as string[], opened: false, invoked: false, refusal: "" }
+const discovery: string[] = []
 const peer = Bun.serve({
   hostname: "127.0.0.1", port: 0,
   async fetch(request) {
@@ -34,15 +35,40 @@ const peer = Bun.serve({
     const body = await request.json() as { messages: ToolMessage[]; tools?: { function?: { name: string } }[] }
     const outputs = body.messages.filter((message) => message.role === "tool" && message.tool_call_id === turn.id)
     turn.outputs.push(...outputs.map((output) => output.content))
-    const invoke = turn.id && !outputs.length && body.tools?.some((tool) => tool.function?.name === "bash")
-    const delta = invoke ? { tool_calls: [{ index: 0, id: turn.id, type: "function", function: {
+    const offered = body.tools?.map((tool) => tool.function?.name) ?? []
+    const task = !!turn.id && !outputs.length && offered.length > 0
+    const discover = task && !turn.opened && !turn.invoked && !offered.includes("bash") && offered.includes("discover_tools")
+    const invoke = task && !turn.invoked && offered.includes("bash")
+    const discoveryID = `${turn.id}_discover`
+    const refuse = (reason: string) => {
+      turn.refusal = reason
+      return new Response(reason, { status: 400 })
+    }
+    if (task && !discover && !invoke) return refuse("No admitted Bash call or repeated invocation")
+    if (discover) turn.opened = true
+    if (invoke && turn.opened) {
+      const pages = body.messages.filter((message) => message.role === "tool" && message.tool_call_id === discoveryID)
+      if (pages.length !== 1) return refuse("Expected one Bash discovery result")
+      try {
+        const page: { children?: unknown; tools?: unknown } = JSON.parse(pages[0]!.content)
+        assert.deepEqual(page.children, [])
+        assert.deepEqual(page.tools, ["bash"])
+      } catch {
+        return refuse("Expected exact Bash discovery evidence")
+      }
+      discovery.push(turn.id)
+    }
+    if (invoke) turn.invoked = true
+    const delta = discover ? { tool_calls: [{ index: 0, id: discoveryID, type: "function", function: {
+      name: "discover_tools", arguments: JSON.stringify({ path: "bash" }),
+    } }] } : invoke ? { tool_calls: [{ index: 0, id: turn.id, type: "function", function: {
       name: "bash", arguments: JSON.stringify({ command: turn.command, workdir: directory, timeout: 120_000 }),
     } }] } : { content: "done" }
     const event = (delta: object, finish_reason: string | null) => `data: ${JSON.stringify({
       id: "desktop-lean", object: "chat.completion.chunk", created: 1, model: "test-model",
       choices: [{ index: 0, delta, finish_reason }],
     })}\n\n`
-    return new Response(event({ role: "assistant", ...delta }, null) + event({}, invoke ? "tool_calls" : "stop") +
+    return new Response(event({ role: "assistant", ...delta }, null) + event({}, invoke || discover ? "tool_calls" : "stop") +
       "data: [DONE]\n\n", { headers: { "content-type": "text/event-stream" } })
   },
 })
@@ -50,7 +76,7 @@ const peer = Bun.serve({
 type Dashboard = { data: { enabled: boolean; savings: { bytesSaved: number } } }
 const evidence: Record<string, unknown> = { status: "running", sourceSHA: build.sourceSHA, sourceTree: build.sourceTree,
   executableSha256: build.executableSha256, archiveSha256: build.archiveSha256, run: process.env.GITHUB_RUN_ID,
-  platform: process.platform, arch: process.arch }
+  platform: process.platform, arch: process.arch, discovery }
 const identities: ReturnType<typeof identity>[] = []
 let app: ReturnType<typeof spawn> | undefined
 let server: Report | undefined
@@ -118,13 +144,15 @@ try {
     return (text ? JSON.parse(text) : undefined) as T
   }
   const invoke = async (name: string, command: string) => {
-    Object.assign(turn, { id: `call_${name}`, command, outputs: [] })
+    Object.assign(turn, { id: `call_${name}`, command, outputs: [], opened: false, invoked: false, refusal: "" })
     const { data: session } = await call<{ data: { id: string; location: { directory: string } } }>("/api/session", "POST", {
       agent: "lean-proof", model: { providerID: "test", id: "test-model" }, location: { directory },
     })
     assert.equal(session.location.directory, directory)
     await call(`/api/session/${session.id}/prompt`, "POST", { prompt: { text: "Run the native shell command once." }, delivery: "steer", resume: true })
     await call(`/api/session/${session.id}/wait`, "POST")
+    assert.equal(turn.refusal, "")
+    assert.ok(turn.invoked, `Bash not offered for ${name}; discovery requested: ${turn.opened}`)
     assert.equal(turn.outputs.length, 1, `expected one model-visible Bash result for ${name}`)
     return turn.outputs[0]!
   }
