@@ -919,9 +919,9 @@ export function MessageTimeline(props: MessageTimelineProps) {
             <div data-slot="session-turn-message-container" class="w-full px-4 md:px-5">
               <div data-slot="session-turn-compaction">
                 <MessageDivider
-                  label={language.t(
-                    turnDividerRow().label === "compaction" ? "ui.messagePart.compaction" : "ui.message.interrupted",
-                  )}
+                  label={language.t(turnDividerRow().label === "compaction" ? "ui.messagePart.compaction" : "ui.message.interrupted")}
+                  snapshot={turnDividerRow().label === "compaction"
+                    ? getMsgParts(turnDividerRow().userMessageID).find((part) => part.type === "compaction")?.protectedSnapshot : undefined}
                 />
               </div>
             </div>

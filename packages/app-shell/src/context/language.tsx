@@ -9,6 +9,7 @@ import { dict as uiEn } from "@orchestra/ui/i18n/en"
 import { EDIT_REVIEW_COPY, EDIT_REVIEW_COPY_BR } from "@orchestra/ui/i18n/edit-review"
 import { PLANNING_COPY } from "@orchestra/ui/i18n/planning"
 import { READ_INSPECTION_COPY } from "@orchestra/ui/i18n/read-inspection"
+import { PROTECTED_CHECKPOINT_COPY, PROTECTED_CHECKPOINT_COPY_BR } from "@orchestra/ui/i18n/protected-checkpoint"
 import { ORCHESTRA_COPY } from "@/i18n/orchestra"
 import { ORCHESTRA_COPY_BR } from "@/i18n/orchestra"
 import {
@@ -30,7 +31,7 @@ function localeDirection(locale: Locale): Direction {
   return RTL_LOCALES.has(locale) ? "rtl" : "ltr"
 }
 
-type RawDictionary = typeof en & typeof uiEn & typeof ORCHESTRA_COPY & typeof EDIT_REVIEW_COPY & typeof READ_INSPECTION_COPY & typeof PLANNING_COPY
+type RawDictionary = typeof en & typeof uiEn & typeof ORCHESTRA_COPY & typeof EDIT_REVIEW_COPY & typeof READ_INSPECTION_COPY & typeof PLANNING_COPY & typeof PROTECTED_CHECKPOINT_COPY
 type Dictionary = i18n.Flatten<RawDictionary>
 type PluralKey =
   | UiI18nPluralKey
@@ -58,7 +59,7 @@ const LOCALES: readonly Locale[] = DESKTOP_NATIVE_LOCALES
 
 const INTL = DESKTOP_NATIVE_LOCALE_TAGS
 
-const base = i18n.flatten({ ...en, ...uiEn, ...ORCHESTRA_COPY, ...EDIT_REVIEW_COPY, ...READ_INSPECTION_COPY, ...PLANNING_COPY })
+const base = i18n.flatten({ ...en, ...uiEn, ...ORCHESTRA_COPY, ...EDIT_REVIEW_COPY, ...READ_INSPECTION_COPY, ...PLANNING_COPY, ...PROTECTED_CHECKPOINT_COPY })
 const dicts = new Map<Locale, Dictionary>([["en", base]])
 
 const merge = (app: Promise<Source>, ui: Promise<Source>, lean: Promise<Source>) =>
@@ -78,11 +79,11 @@ const loaders: Record<Exclude<Locale, "en">, () => Promise<Dictionary>> = {
   uk: () => merge(import("@/i18n/uk"), import("@orchestra/ui/i18n/uk"), import("@/i18n/lean/uk")),
   ar: () => merge(import("@/i18n/ar"), import("@orchestra/ui/i18n/ar"), import("@/i18n/lean/ar")),
   no: () => merge(import("@/i18n/no"), import("@orchestra/ui/i18n/no"), import("@/i18n/lean/no")),
-  // Orchestra and edit-review copy is English-only in the parity-checked locale files; its Portuguese rides on top here.
+  // Feature-owned Portuguese overlays ride on top of the parity-checked locale files.
   br: () =>
     merge(import("@/i18n/br"), import("@orchestra/ui/i18n/br"), import("@/i18n/lean/br")).then(
       (dict) =>
-        ({ ...dict, ...ORCHESTRA_COPY_BR, ...EDIT_REVIEW_COPY_BR }) as Dictionary,
+        ({ ...dict, ...ORCHESTRA_COPY_BR, ...EDIT_REVIEW_COPY_BR, ...PROTECTED_CHECKPOINT_COPY_BR }) as Dictionary,
     ),
   th: () => merge(import("@/i18n/th"), import("@orchestra/ui/i18n/th"), import("@/i18n/lean/th")),
   bs: () => merge(import("@/i18n/bs"), import("@orchestra/ui/i18n/bs"), import("@/i18n/lean/bs")),

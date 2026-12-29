@@ -10,6 +10,9 @@ import { readPartText } from "../message-part-text"
 import { ResearchResult } from "../research-result"
 import { ReadInspectionDisclosure } from "../read-inspection-card"
 import { AssistantMessage, ReasoningPart, TextPart, ToolPart } from "./types"
+import type { CompactionPart } from "../../transcript-model"
+import { MessageDivider } from "../message-divider"
+export { MessageDivider } from "../message-divider"
 import { writeClipboard, MessageActionButton } from "./support"
 import { PacedMarkdown } from "./pace"
 import { PART_MAPPING, ToolRegistry } from "./registry"
@@ -125,23 +128,9 @@ PART_MAPPING["tool"] = function ToolPartDisplay(props) {
   )
 }
 
-export function MessageDivider(props: { label: string }) {
-  return (
-    <div data-component="compaction-part">
-      <div data-slot="compaction-part-divider">
-        <span data-slot="compaction-part-line" />
-        <span data-slot="compaction-part-label" class="text-12-regular text-text-weak">
-          {props.label}
-        </span>
-        <span data-slot="compaction-part-line" />
-      </div>
-    </div>
-  )
-}
-
-PART_MAPPING["compaction"] = function CompactionPartDisplay() {
+PART_MAPPING["compaction"] = function CompactionPartDisplay(props) {
   const i18n = useI18n()
-  return <MessageDivider label={i18n.t("ui.messagePart.compaction")} />
+  return <MessageDivider label={i18n.t("ui.messagePart.compaction")} snapshot={(props.part as CompactionPart).protectedSnapshot} />
 }
 
 PART_MAPPING["text"] = function TextPartDisplay(props) {

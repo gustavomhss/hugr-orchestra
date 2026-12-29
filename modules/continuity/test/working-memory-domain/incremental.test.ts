@@ -7,7 +7,7 @@ import { sourceRef } from "../../src/v2/working-memory/witness"
 import { sha } from "../../src/v2/working-memory/protocol"
 import {
   sessionID, witness, human, assistant, tool, invisible, caps, host, now,
-  add, payload, apply, ok, initialOps, baseSource, baseRows, later, nextHost,
+  add, payload, apply, ok, initialOps, baseSource, baseRows, later, nextHost, retireText,
 } from "./fixture"
 
 /** The fixture supplies prior receipts independently of the operation response. No real DB or
@@ -68,10 +68,11 @@ describe("incremental working memory coverage", () => {
     const first = ok(apply(firstHost, initialOps))
     const firstIncrement = ok(applyIncrement(incremental(firstHost), initialOps))
     expect(JSON.stringify(firstIncrement)).toBe(JSON.stringify(first))
-    const secondHost = { ...nextHost(), protectedIDs: ["m2"], inventory: [file] }
+    const confirmation = retireText(first, "m2")
+    const secondHost = { ...host([...baseRows, human(2, 13, confirmation), human(3, 16, "Use the isolated branch."), ...later.slice(1)], "user-3"), protectedIDs: ["m2"], inventory: [file] }
     const ops = [
-      { op: "retire", id: "m2", reason: "Withdrawal", src: ["u2"], quote: "Withdraw the publishing restriction." },
-      add("rules", { kind: "prefer", rule: "Branch", quote: "Use the isolated branch." }, ["u2"]),
+      { op: "retire", id: "m2", reason: "Withdrawal", src: ["u2"], quote: confirmation },
+      add("rules", { kind: "prefer", rule: "Branch", quote: "Use the isolated branch." }, ["u3"]),
       { op: "update", id: "m6", fields: { use: "Check before release" }, src: ["t2"] },
     ]
     const second = ok(apply(secondHost, ops, first, "a2"))
@@ -81,7 +82,7 @@ describe("incremental working memory coverage", () => {
     expect(secondIncrement.items.find((item) => item.id === "m3")).toEqual(first.items[2])
     expect(renderWorkingMemory(secondIncrement)).toBe(renderWorkingMemory(second))
     expect(secondIncrement.coverage).toEqual(coverage(secondHost.sources))
-    const thirdHost = host([...secondHost.sources, assistant(3, 31)], "user-2")
+    const thirdHost = host([...secondHost.sources, assistant(3, 31)], "user-3")
     const third = ok(apply(thirdHost, [], second, "a3"))
     const thirdIncrement = ok(applyIncrement(incremental(thirdHost, secondIncrement), [], secondIncrement, "a3"))
     expect(JSON.stringify(thirdIncrement)).toBe(JSON.stringify(third))
@@ -126,9 +127,10 @@ describe("incremental working memory coverage", () => {
       add("findings", { finding: "Observed failure", why: "Build output", status: "confirmed" }, ["t1"])]
     const first = ok(applyIncrement(incremental(firstHost), ops))
     expect(first).toEqual(ok(apply(firstHost, ops)))
-    const u2 = human(2, 0, "Withdraw the deployment restriction."), a2 = assistant(2, 2)
+    const confirmation = retireText(first, "m1")
+    const u2 = human(2, 0, confirmation), a2 = assistant(2, 2)
     const secondHost = host([...firstHost.sources, u2, a2], "user-2")
-    const retire = { op: "retire", id: "m1", reason: "withdraw", src: ["u2"], quote: "Withdraw the deployment restriction." }
+    const retire = { op: "retire", id: "m1", reason: "withdraw", src: ["u2"], quote: confirmation }
     const next = incremental(secondHost, first)
     const second = ok(applyIncrement(next, [retire], first, "a2"))
     expect(second).toEqual(ok(apply(secondHost, [retire], first, "a2")))
@@ -214,12 +216,34 @@ describe("incremental working memory coverage", () => {
   })
 
 
+  test("already persisted v1 legacy retirement receipt remains valid on reopen without retroactive authority", () => {
+    const prior = ok(apply(host(baseRows), initialOps))
+    const h = nextHost(), carry = ok(apply(h, [], prior, "a2"))
+    const { seal: _carrySeal, ...body } = carry
+    const original = later[0], ref = sourceRef(original)
+    // Build the old accepted v1 receipt from the previous reducer's exact
+    // shape, not by asking the tightened reducer to allow a new retirement.
+    const sentence = "Withdraw the publishing restriction."
+    const legacy = seal({ ...body, items: carry.items.filter((item) => item.id !== "m2"),
+      protectedIDs: carry.protectedIDs.filter((id) => id !== "m2"),
+      retired: [{ id: "m2", guarded: true, afterSeq: prior.boundary.seq, src: [ref],
+        quote: { source: ref, field: "text", start: 0, end: sentence.length } }] })
+    expect(validateWorkingMemory(legacy, h)).toEqual({ ok: true, artifact: legacy })
+    expect(validateRetainedWorkingMemory({ artifact: legacy, priorAnchor: workingMemoryAnchor(legacy),
+      retainedSources: retained(legacy, h.sources), caps })).toEqual({ ok: true, artifact: legacy })
+    expect(apply(h, [{ op: "retire", id: "m2", reason: "Old interpretation", src: ["u2"], quote: sentence }], prior, "a2"))
+      .toEqual({ ok: false, reason: "protected-item" })
+    expect(ok(applyIncrement(incremental(host([...h.sources, assistant(3, 31)], "user-2"), legacy), [], legacy, "a3")).items).toEqual(legacy.items)
+  })
+
+
   test("owner-only and retired-only aliases are validation witnesses, not producer evidence", () => {
     const firstHost = host(baseRows)
     const first = ok(applyIncrement(incremental(firstHost), [add("rules", { kind: "must_not", rule: "No publish", quote: "Do not publish." }, ["u1"])]))
-    const withdrawal = human(2, 13, "Withdraw the restriction."), owner = human(3, 16, "Latest request.")
+    const confirmation = retireText(first, "m1")
+    const withdrawal = human(2, 13, confirmation), owner = human(3, 16, "Latest request.")
     const secondHost = host([...baseRows, withdrawal, owner, assistant(2, 24)], "user-3")
-    const retire = { op: "retire", id: "m1", reason: "Withdrawal", src: ["u2"], quote: "Withdraw the restriction." }
+    const retire = { op: "retire", id: "m1", reason: "Withdrawal", src: ["u2"], quote: confirmation }
     const second = ok(applyIncrement(incremental(secondHost, first), [retire], first, "a2"))
     expect(second.items).toEqual([])
     expect(second.retired[0].quote?.source.alias).toBe("u2")
@@ -229,7 +253,7 @@ describe("incremental working memory coverage", () => {
     expect(validateRetainedWorkingMemory({ artifact: second, priorAnchor: workingMemoryAnchor(second),
       retainedSources: retained(second, secondHost.sources), caps }).ok).toBe(true)
     // Even a nonvisible old retirement receipt must not acquire an explicit raw body.
-    const rawWithdrawal = witness({ ...withdrawal, payloads: ["Withdraw the restriction."], custodyDigest: undefined })
+    const rawWithdrawal = witness({ ...withdrawal, payloads: [confirmation], custodyDigest: undefined })
     const alteredRows = secondHost.sources.map((row) => row === withdrawal ? rawWithdrawal : row)
     const { seal: _retiredSeal, ...retiredBody } = second
     const receipt = second.retired[0]
@@ -253,7 +277,7 @@ describe("incremental working memory coverage", () => {
     expect(applyIncrement(incremental(thirdHost, active), [allowed], active, "a3")).toEqual(apply(thirdHost, [allowed], active, "a3"))
     expect(applyIncrement(incremental(thirdHost, active), [allowed], active, "a3").ok).toBe(true)
     // The retired exact quote is not an active displayed literal, even when its alias is visible.
-    const guessedQuote = add("decisions", { by: "agent", decision: "Remember", why: "Guess", quote: "Withdraw the restriction." }, ["u2"])
+    const guessedQuote = add("decisions", { by: "agent", decision: "Remember", why: "Guess", quote: confirmation }, ["u2"])
     expect(applyIncrement(incremental(thirdHost, active), [guessedQuote], active, "a3").ok).toBe(false)
     const freshHost = host([...thirdHost.sources, human(4, 35, "Keep the branch."), assistant(4, 40)], "user-4")
     const fresh = add("rules", { kind: "must", rule: "Branch", quote: "Keep the branch." }, ["u4"])
@@ -345,8 +369,9 @@ describe("incremental working memory coverage", () => {
       expect(validateRetainedWorkingMemory({ artifact, priorAnchor: rebuiltReceipt, retainedSources: retained(artifact, h.sources), caps }).ok).toBe(false)
       expect(validateWorkingMemory(artifact, h).ok).toBe(false)
     }
-    const h2 = nextHost()
-    const retire = { op: "retire", id: "m1", reason: "Withdraw", src: ["u2", "t2"], quote: "Withdraw the publishing restriction." }
+    const confirmation = retireText(first, "m1")
+    const h2 = host([...baseRows, human(2, 13, confirmation), ...later.slice(1)], "user-2")
+    const retire = { op: "retire", id: "m1", reason: "Withdraw", src: ["u2", "t2"], quote: confirmation }
     const second = ok(applyIncrement(incremental(h2, first), [retire], first, "a2"))
     const { seal: _secondSeal, ...secondBody } = second
     const unsorted = seal({ ...secondBody, retired: [{ ...second.retired[0], src: [...second.retired[0].src].reverse() }] })

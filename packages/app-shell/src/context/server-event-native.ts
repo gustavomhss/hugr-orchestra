@@ -1,5 +1,6 @@
 import type { ClientEvent } from "@/session-types"
 import type { ServerCurrentEvent } from "./server-sdk"
+import { protectedContextSnapshot } from "@/utils/protected-context-snapshot"
 
 type NativeEvent = {
   id: string
@@ -18,6 +19,16 @@ type NativeEvent = {
  */
 export function createNativeEventAdapter() {
   return (input: { type: string }): ClientEvent | undefined => {
+    if (input.type === "session.compaction.ended") {
+      // A compatibility wire event can never author a typed UI snapshot.
+      // This branch is entered before the reader's raw-event fallback; only
+      // the native V2 branch below may mint the display DTO.
+      type End = Extract<ClientEvent, { type: "session.compaction.ended" }>
+      const { protectedSnapshot: _topSnapshot, workingMemory: _topMemory, data, ...envelope } =
+        input as End & { protectedSnapshot?: unknown; workingMemory?: unknown; data: End["data"] & { workingMemory?: unknown } }
+      const { protectedSnapshot: _snapshot, workingMemory: _memory, ...visible } = data
+      return { ...envelope, data: visible }
+    }
     if (!input.type.startsWith("session.next.")) return
     const event = input as NativeEvent
     const data = event.data
@@ -168,13 +179,24 @@ export function createNativeEventAdapter() {
         })
       case "session.next.compaction.delta":
         return translated("session.compaction.delta", { ...base, text: data.text })
-      case "session.next.compaction.ended":
+      case "session.next.compaction.ended": {
+        const marker = typeof data.messageID === "string" && data.messageID ? data.messageID : undefined
+        const durable = event.durable as { version?: unknown; aggregateID?: unknown; seq?: unknown } | undefined
+        // The actual native host admits typed checkpoints only on durable V2
+        // Ended. Legacy/plain/malformed events remain ordinary dividers.
+        const snapshot = marker && typeof data.sessionID === "string" && durable?.version === 2 &&
+          durable.aggregateID === data.sessionID && typeof durable.seq === "number" &&
+          Number.isSafeInteger(durable.seq) && durable.seq >= 0
+          ? protectedContextSnapshot(data.sessionID, data.workingMemory) : undefined
         return translated("session.compaction.ended", {
           ...base,
+          ...(marker ? { messageID: marker } : {}),
           reason: data.reason,
           text: data.text,
           recent: data.recent,
+          ...(snapshot ? { protectedSnapshot: snapshot } : {}),
         })
+      }
       case "session.next.compaction.failed":
         return translated("session.compaction.failed", {
           ...base,

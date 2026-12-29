@@ -1,10 +1,48 @@
-import { IDENTITY_ARGS, type ExactField, type ExactLocation, type Fields, type Item, type SourceRef, type SourceWitness } from "./types"
-import { canonicalEqual, integer, keys, record, require, safeLiteral, safeText } from "./protocol"
-import { boundarySource, evidenceSource, ownerSource, resolveRef, sourceRef, type Context } from "./witness"
+import { IDENTITY_ARGS, type ExactField, type ExactLocation, type Fields, type Item, type SourceRef, type SourceWitness, type WorkingMemoryArtifact } from "./types"
+import { canonical, canonicalEqual, integer, keys, record, require, safeLiteral, safeText } from "./protocol"
+import { boundarySource, evidenceSource, ownerSource, questionPair, resolveRef, sourceRef, type Context } from "./witness"
 
 export const guarded = (item: Pick<Item, "section" | "fields">) => item.section === "objective" || item.section === "rules" ||
   item.section === "decisions" && (item.fields.by === "user" || item.fields.by === "agreed")
 export const protectedItem = (item: Item) => guarded(item) || item.section === "values"
+/** Rules and owner decisions require an explicit, checkpoint-bound retirement.
+ * Objective and other protected evidence retain their existing contract. */
+export const directedRetirement = (item: Item) => guarded(item) && item.section !== "objective"
+export const retirementKey = (prior: WorkingMemoryArtifact) => Buffer.from(prior.seal, "hex").toString("base64url")
+export const retirementAction = (prior: WorkingMemoryArtifact, id: string) => `Retire ${id} ${retirementKey(prior)}`
+export function retirementQuestion(prior: WorkingMemoryArtifact, item: Item) {
+  return {
+    header: "Rivet",
+    question: `${retirementAction(prior, item.id)}? ${item.fields.quote}`,
+    options: [{ label: `Retire ${item.id}`, description: "Retire" }, { label: `Keep ${item.id}`, description: "Keep" }],
+    multiple: false,
+  }
+}
+/** A direct owner message must be the entire explicit action, not a sentence
+ * extracted from unrelated prose. A native answer must instead match the
+ * exact displayed single-choice question and its physically linked tool. The
+ * prior seal binds the session, owner, checkpoint and current protected item. */
+export function requireDirectedRetirement(prior: WorkingMemoryArtifact, item: Item, location: ExactLocation, context: Context) {
+  const source = resolveRef(location.source, context)
+  require(ownerSource(source, context.host.ownerKind), "protected-item")
+  const prompt = retirementQuestion(prior, item)
+  // Omitting multiple is the QuestionV2 single-choice default; no other
+  // option, description, question or purported selection may stand in.
+  const { multiple, ...defaultSingle } = prompt
+  const expected = [canonical({ questions: [prompt] }), canonical({ questions: [defaultSingle] })]
+  const matchesQuestion = (answer: SourceWitness) => {
+    if (answer.kind !== "answer" || !ownerSource(answer, context.host.ownerKind)) return false
+    const companion = context.witnesses.get(answer.answerOf!)
+    return companion && questionPair(companion, answer) && companion.payloads?.length === 1 && expected.includes(companion.payloads[0])
+  }
+  require(source.kind === "answer" ? source.text === `Retire ${item.id}` && matchesQuestion(source) :
+    source.text === retirementAction(prior, item.id), "protected-item")
+  // A later exact directed Keep (including another question in the same
+  // physical step) defeats the selected confirmation. Unrelated prose is
+  // not interpreted as either approval or denial.
+  require(!context.covered.some((answer) => answer.seq >= source.seq && answer.text === `Keep ${item.id}` && matchesQuestion(answer)), "protected-item")
+}
+
 function candidates(source: SourceWitness, field: ExactField, context: Context): { field: ExactLocation["field"]; text: string }[] {
   if (field === "quote") return ownerSource(source, context.host.ownerKind) ? [{ field: "text", text: source.text! }] : []
   if (source.kind !== "tool") return field === "value" && ownerSource(source, context.host.ownerKind) ? [{ field: "text", text: source.text! }] : []

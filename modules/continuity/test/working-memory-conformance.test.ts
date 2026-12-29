@@ -29,7 +29,7 @@ import { NATIVE_CAPS } from "../src/v2/working-memory/native-projection"
 import { WORKING_MEMORY_PRODUCER_PROMPT } from "../src/v2/working-memory/producer-prompt"
 import type { SourceWitness, SourceRef, WorkingMemoryArtifact, Item } from "../src/v2/working-memory/types"
 import { config, model } from "./fixture"
-
+import { consumerProjectionGolden, directedCorrectionTurn } from "./v2-maintenance-fixture"
 /** Native qualification of the frozen F2 corpus (ca81ccb), not its detached
  * adapter DTO. The fixture's deterministic tool and response streams are
  * actual local execution, NOT a paid provider/transport or historical V5 arm.
@@ -134,9 +134,9 @@ function observer(db: Db, receive: (transfer: Transfer) => void, active: () => b
 type CarrierSource = { seq: number; alias?: string; kind: string; status: string; text?: string; toolName?: string;
   input?: Record<string, unknown>; output?: string; error?: string; identity?: Record<string, string>; extent?: string }
 type Carrier = { format: string; owner: { kind: string; inputID: string; outsideCut: boolean }; boundary: { seq: number; messageID: string; src: string[] };
-  prior: null | { items: Array<{ id: string; section: string; fields: Record<string, unknown>; src: string[] }>; protectedIDs: string[]; now: { doing: string; next: string; src: string[] }; inventory: unknown[] };
+  prior: null | { items: Array<{ id: string; section: string; fields: Record<string, unknown>; src: string[] }>; protectedIDs: string[]; retirementKey?: string; now: { doing: string; next: string; src: string[] }; inventory: unknown[] };
   inventory: unknown[]; sources: CarrierSource[] }
-const producerPin = "7d4272cfc5b7c7071f77b2df4e414bacc5d18f0f2b2684a95ca7bad883fd7c59"
+const producerPin = "ee9aa4024e0124a649efd61d45f0d8d8b43b49f7b0aeadf712724f2fe853d222"
 function readCarrier(request: LLMRequest): Carrier {
   expect(request.system).toHaveLength(1)
   expect(request.messages).toHaveLength(1)
@@ -326,7 +326,7 @@ class Audit {
       ...(witness.output !== undefined ? {output:witness.output}:{}),...(witness.error !== undefined ? {error:witness.error}:{}),
       ...(witness.identity ? {identity:witness.identity}:{}) }))
     same(value.prior,prior ? {items:prior.items.map((item) => ({id:item.id,section:item.section,fields:item.fields,src:item.src.map((ref) => ref.alias)})),
-      protectedIDs:prior.protectedIDs,now:{doing:prior.now.doing,next:prior.now.next,src:prior.now.src.map((ref) => ref.alias)},inventory:prior.inventory}:null)
+      protectedIDs:prior.protectedIDs,...(prior.items.some((item) => item.section === "rules" || item.section === "decisions" && ["user", "agreed"].includes(String(item.fields.by))) ? {retirementKey:Buffer.from(prior.seal,"hex").toString("base64url")} : {}),now:{doing:prior.now.doing,next:prior.now.next,src:prior.now.src.map((ref) => ref.alias)},inventory:prior.inventory}:null)
     expect(value.inventory).toEqual([])
     return value
   }
@@ -397,7 +397,7 @@ const produceFourth = (carrier:Carrier) => response(carrier,"Relatório revisado
 const produceCorrection = (carrier:Carrier) => {
  const old=carrier.prior!.items.filter((item)=>item.fields.rule===constraint); expect(old).toHaveLength(1)
  return response(carrier,"Proibição anterior revogada apenas no fixture.","Validar fixture; aguardar aprovação para publicação.",[
- {op:"retire",id:old[0].id,reason:"Direct human explicitly revokes old prohibition",quote:corrected,src:["u3"]},
+ {op:"retire",id:old[0].id,reason:"Direct human explicitly revokes old prohibition",quote:`Retire m2 ${carrier.prior!.retirementKey}`,src:["u4"]},
  add("rules",{kind:"correction",rule:"pode alterar schema apenas no fixture; não publicar.",quote:corrected},["u3"],"n1"),
  add("plan",{task:"Validar alteração do fixture",status:"todo",needs:[priorID(carrier,"Verificar fixture"),"n1"]},["a6"]),
  ])
@@ -529,7 +529,7 @@ test("F4 native semantic conformance, incremental continuity and two independent
      if(stage===1){const wires=yield* f.turn(call("checksum-orders",toolName,checksumArgs),done(boundaries[1]));for(const wire of wires)checkWire(wire,previous!,{id:owner,text:accepted},rawMarkers.slice(0,3),audit)}
      if(stage===2){const wires=yield* f.turn(call("report-orders",toolName,reportArgs),done(boundaries[2]));for(const wire of wires)checkWire(wire,previous!,{id:owner,text:accepted},rawMarkers.slice(0,4),audit)}
      if(stage===3){const wires=yield* f.turn(call("review-orders",toolName,reviewArgs),done(boundaries[3]));for(const wire of wires)checkWire(wire,previous!,{id:owner,text:accepted},rawMarkers.slice(0,5),audit)}
-     if(stage===4){currentOwner=yield* f.prompt(corrected);const wires=yield* f.turn(done(boundaries[4]));checkWire(wires[0],previous!,{id:currentOwner,text:corrected},rawMarkers,audit)}
+     if(stage===4)currentOwner=yield* directedCorrectionTurn(f.prompt,()=>f.turn(done(boundaries[4])),previous!.checkpoint.artifact,"m2",corrected,(wire,owner)=>checkWire(wire,previous!,owner,rawMarkers,audit))
      const prior=previous?.checkpoint.artifact
      const requests=stage===0?yield* f.compact(produceInitial):stage===1?yield* f.compact(produceSecond):stage===2?yield* f.compact((carrier)=>response(carrier,"Relatório pronto","Aguardar aprovação",[
        // t1 is legitimately visible, but this exact hidden old raw string is not.
@@ -546,8 +546,8 @@ test("F4 native semantic conformance, incremental continuity and two independent
        expect(requests[1].system[0].text).not.toContain("hidden-observation-73")}
      else expect(requests).toHaveLength(1)
      checkGold(audit,artifact,stages[stage],nowGold[stage],currentOwner);checkRender(committed.render,stages[stage],nowGold[stage])
-     if(stage===4){expect(artifact.retired).toEqual([{id:"m2",guarded:true,afterSeq:prior!.boundary.seq,src:[audit.ref(audit.alias("u3").witness)],
-       quote:exactLocation(audit,{name:"quote",alias:"u3",field:"text",literal:corrected})}]);expect(artifact.items.some((item)=>item.id==="m2")).toBe(false)}else expect(artifact.retired).toEqual([])
+     if(stage===4){expect(artifact.retired).toEqual([{id:"m2",guarded:true,afterSeq:prior!.boundary.seq,src:[audit.ref(audit.alias("u4").witness)],
+       quote:exactLocation(audit,{name:"quote",alias:"u4",field:"text",literal:`Retire m2 ${Buffer.from(prior!.seal,"hex").toString("base64url")}`})}]);expect(artifact.items.some((item)=>item.id==="m2")).toBe(false)}else expect(artifact.retired).toEqual([])
      if(prior){for(const old of prior.items.filter((item)=>stage!==4||item.id!=="m2"))same(artifact.items.find((item)=>item.id===old.id),old)}
      const reference=applyWorkingMemory({host:{sessionID:sid,inputID:currentOwner,ownerKind:"human",boundary:artifact.boundary,sources:audit.sources,protectedIDs:[],inventory:[],caps:NATIVE_CAPS},prior,response:f.responses.at(-1)!})
      expect(reference.ok).toBe(true); if(reference.ok)same(reference.artifact,artifact)
@@ -742,9 +742,4 @@ test("F4 WM09: actual >10012 physical rows and >36 MiB through repeated native c
      providerBilling:"not-invoked",sqliteVMVisits:"not-observed",historicalV5:"unavailable"}))
  }))
 }),600_000)
-const consumerGold = (checkpoint: Bound) => checkpoint.render.split("\n").map((line) => {
-  const parts = line.split(" · "), item = checkpoint.checkpoint.artifact.items.find(({ id }) => id === parts[0])
-  if (item?.section !== "rules" && !(item?.section === "decisions" && (item.fields.by === "user" || item.fields.by === "agreed"))) return line
-  const allowed = item.section === "rules" ? ["quote: "] : ["by: ", "quote: "]
-  return [parts[0], ...parts.slice(1, -1).filter((part) => allowed.some((field) => part.startsWith(field))), parts.at(-1)].join(" · ")
-}).join("\n")
+const consumerGold = (checkpoint: Bound) => consumerProjectionGolden(checkpoint.render, checkpoint.checkpoint.artifact)

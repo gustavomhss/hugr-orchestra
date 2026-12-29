@@ -26,6 +26,7 @@
     "./file": "./src/components/file.tsx",
     "./line-comment-annotations": "./src/components/line-comment-annotations.tsx",
     "./markdown": "./src/components/markdown.tsx",
+    "./message-divider": "./src/components/message-divider.tsx",
     "./message-part": "./src/components/message-part.tsx",
     "./read-inspection-card": "./src/components/read-inspection-card.tsx",
     "./pierre/selection-bridge": "./src/pierre/selection-bridge.ts",

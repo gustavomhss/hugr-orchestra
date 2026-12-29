@@ -1,3 +1,4 @@
+import { directedRetirement, retirementKey } from "./evidence"
 import { bytes, require } from "./protocol"
 import { boundarySource } from "./witness"
 import type { IncrementalHostWitness, WorkingMemoryArtifact } from "./types"
@@ -15,6 +16,7 @@ export function nativeCarrier(host: IncrementalHostWitness, prior: WorkingMemory
     prior: prior === undefined ? null : {
       items: prior.items.map((item) => ({ id: item.id, section: item.section, fields: item.fields, src: src(item.src) })),
       protectedIDs: prior.protectedIDs,
+      ...(prior.items.some(directedRetirement) ? { retirementKey: retirementKey(prior) } : {}),
       now: { doing: prior.now.doing, next: prior.now.next, src: src(prior.now.src) },
       inventory: prior.inventory,
     },
