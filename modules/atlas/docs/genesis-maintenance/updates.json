@@ -745,7 +745,6 @@
     ],
     "sources": {
       ".github/actions/setup-bun/action.yml": "100644:ddb661b2562f1d73b6ddaaee3d929b520c7a72a6",
-      ".github/workflows/test-ci.yml": "100644:145f0c80757c5681f768a59c9628bdda1700044b",
       ".github/workflows/test.yml": "100644:1e60ec2ed593643500a3d4f6aa2e96a8a60c9bd9",
       "docs/architecture/monolith-map.md": "100644:4ade6f8678d693c9a300e16acfd2b4b186f80bd5",
       "godfile-waivers.json": "100644:d1d571d68a5ef6c8d6ad67f0ba9abb83d38cdb62",
@@ -2901,5 +2900,15 @@
       "packages/core/package.json": "100644:c2efad370e3746b95a29b233b07a39fc48716ef9"
     },
     "note": "The landed Board and #2116 Turndown dispositions remain historical at exact dev 83e1647a6d4634678361352ba2dc4f9c5f488210. All Board public Core exports, the Relay CLI workspace lock stanza, and Turndown 7.2.5/types 5.0.6 remain unchanged. This next narrow dependency-only subset of #2114 advances four existing Core declarations: ignore 7.0.5 to 7.0.18, immer 11.1.4 to 11.2.26, minimatch 11.0.12 to 11.0.26, and @types/which 3.0.4 to 3.0.5. Three existing isolated package records change; minimatch and its two required updated transitives are nested only beneath the Core direct dependency, preserving the shared historical minimatch, brace-expansion and nonrecursive glob resolution for other package consumers. The proposed vscode-languageserver-types 3.18.6 is excluded: hosted test-ci 52439759470 found its widened Diagnostic.message type incompatible with the existing string contract (TS2322 at read-diagnostics.ts:79), and both exact published declarations confirmed the change. The existing 3.17.5 LSP resolution and its consumers remain unchanged. No product implementation, host boundary, package boundary, authority, native runtime, tool behavior policy, test or other owner-specific source changes. Existing Genesis claims remain applicable; all other maintenance rows remain unchanged, and superseded source stamps and their precise dispositions remain in the immutable previous commits. No exhaustive product, native activation, or independent security certification is asserted."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.platform.hosted-ci.source-l1"
+    ],
+    "sources": {
+      ".github/workflows/test-ci.yml": "100644:62614c178b3feaf24c8720ecbf02d9bb00d970b1"
+    },
+    "note": "Independent first qualification slice of historical Dependabot #1906: update only the ordinary test-ci job checkout pin from actions/checkout v4.3.1 to v7.0.1 and request-validator Node setup pin from actions/setup-node v4.4.0 to v7.2.0. Both full immutable upstream tag commits and Node 24 action runtime were checked; published prerequisites require runner 2.327.1 or later. No trigger, permission, checkout inputs, Node 24.15 selection, registry/auth, cache, test request, workflow control, artifact handling, seeded Windows, Playwright Node step, shared composite, release, native runtime, or other owner-specific path changes. Upstream checkout and setup-node migration constraints are evaluated separately from unqualified artifact, cache, Nix, CodeQL, release and other workflow updates. Existing hosted CI contract remains applicable; the old source stamp remains at its historical Git revision and all other maintenance source dispositions are preserved. This records the scoped change, not an assertion of hosted qualification."
   }
 ]
