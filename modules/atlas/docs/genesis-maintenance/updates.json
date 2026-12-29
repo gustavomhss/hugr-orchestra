@@ -2919,5 +2919,15 @@
       ".github/workflows/atlas-genesis-bundle.yml": "100644:561009e9b5b0daeae007950a8c9ba6a7cc542ef2"
     },
     "note": "Independent PR-triggered Atlas diagnostic workflow cohort of historical Dependabot #1906: upgrade three immutable checkout pins to v7.0.1 across atlas-assistive, atlas-genesis-bundle and atlas-genesis-desktop-native, plus the two terminal evidence upload-artifact pins to v7.0.2 (unchanged default zip archive, paths, names, retention and failure behavior). Parsed workflow definitions differ only at the five action uses values, preserving all existing PR path triggers, read-only contents permissions, checkout inputs, actual UI/Genesis tests, unsigned packaged Desktop proof, and all artifact contracts. The Genesis bundle remains the actual ARM64 Linux registry and portable install qualification; there is no release, publication, authority, activation, guard, product source, shared action or native runtime change. Existing CLI evidence claims remain applicable; the prior workflow stamp remains historical at its Git revision and all other source dispositions are preserved. This records the scoped change, not hosted qualification."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.platform.hosted-ci.source-l1"
+    ],
+    "sources": {
+      ".github/workflows/nix-toolchain.yml": "100644:10fc8f108154ee6ab07abf240ca4718dca271f57"
+    },
+    "note": "Independent Nix toolchain workflow qualification slice of historical Dependabot #1906: advance exactly three checkout pins from v6.0.2 to v7.0.1, three nix-quick-install-action pins from v34 to v36, and two terminal evidence upload pins from upload-artifact v4.6.2 to v7.0.2. The exact previous action defaults to Nix 2.29.2; the proposed v36 action defaults to Nix 2.36.0, for which upstream publishes no x86_64-darwin archive. Actual #1906 run 52585094553 on head c5c518d5585d534c59e7863a95bda23b09178687 completed Linux x64 and ARM64 and macOS ARM64 successfully but x86_64-darwin setup failed repeatedly with HTTP 404; independent completion rejected the incomplete matrix. Pin Nix 2.35.6 explicitly, consistently in prepare, native and completion, because the official v36 release includes the 2.35.6 archive for all four existing target systems. Parsed workflow equality after reverting only the eight uses values and the three explicit Nix version inputs confirms unchanged flake-derived matrix, runner labels, concurrency, triggers, permissions, scripts, artifact contract, independent completion and captured-metadata controls. No flake/lock, toolchain implementation, release, distribution, other owner path or policy change. Existing hosted CI contract still applies: all four actual native jobs, prepare and independent completion must pass, with real artifacts and captured-metadata controls; no skipped or cancelled lane is accepted as a successful four-host qualification. This records scope and the existing failure evidence, not qualified candidate success."
   }
 ]
