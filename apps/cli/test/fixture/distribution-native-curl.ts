@@ -104,10 +104,11 @@ export async function qualifyRestored(input: Omit<Parameters<typeof qualify>[0],
   // fixture checks the restored state and the migration evidence on reopening.
   const held = await holdBackLastMigration(file)
   await qualify({ ...input, reopen: true })
-  if (!isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_FIRST_MIGRATION_MISSING")
+  const applied = () => isolatedMigrationApplied(file, held.id, held.table, held.evidence)
+  if (!applied()) throw new Error("ISOLATED_DB_FIRST_MIGRATION_MISSING")
   await restoreIsolatedDatabase(file, { requirePin: true })
-  if (isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_RESTORE_NOT_HELD")
+  if (applied()) throw new Error("ISOLATED_DB_RESTORE_NOT_HELD")
   await qualify({ ...input, reopen: true })
-  if (!isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_RESTORE_NOT_REAPPLIED")
+  if (!applied()) throw new Error("ISOLATED_DB_RESTORE_NOT_REAPPLIED")
   return root
 }
