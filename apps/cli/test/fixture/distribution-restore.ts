@@ -58,11 +58,13 @@ type CustodyEvidence = {
   remainingJournal: JournalRow[]
   unaffectedSchema: ReturnType<typeof unaffectedSchema>
 }
-export async function holdBackLastMigration(file: string): Promise<Held> {
+// Installed launchers must prove custody. Historical fixtures name their own target explicitly.
+export async function holdBackLastMigration(file: string, expectedID = custody): Promise<Held> {
   const db = new Database(file)
   try {
     const last = db.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get() as { id: string } | null
     if (!last) throw new Error("ISOLATED_DB_MIGRATION_JOURNAL_EMPTY")
+    if (last.id !== expectedID) throw new Error(`ISOLATED_DB_MIGRATION_UNEXPECTED_ID: expected ${expectedID}, got ${last.id}`)
     if (last.id === custody) {
       // Derive the expected definitions from a separate, fresh, in-memory Core database.
       // Refuse same-name but altered source layout before modifying the disposable file.

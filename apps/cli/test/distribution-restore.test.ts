@@ -50,6 +50,22 @@ function putProject(db: Database, file: string) {
   db.run("INSERT INTO project (id, worktree, time_created, time_updated, sandboxes) VALUES ('restore-unrelated', ?, 1, 1, '[]')", [dirname(file)])
 }
 
+test("installed restore refuses a missing custody entry before touching the preceding migration", async () => {
+  const file = await freshCore()
+  const db = new Database(file)
+  try {
+    expect(db.run("DELETE FROM migration WHERE id = ?", [custody]).changes).toBe(1)
+    expect(db.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get()).toEqual({
+      id: "20261224000000_verification_private_transition",
+    })
+  } finally { db.close() }
+  const original = readState(file)
+  const sha = await digest(file)
+  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_MIGRATION_UNEXPECTED_ID")
+  expect(readState(file)).toEqual(original)
+  expect(await digest(file)).toBe(sha)
+})
+
 test("custody migrates again after pinned restore and rejects partial evidence", async () => {
   const file = await freshCore()
   const seeded = new Database(file)
@@ -284,7 +300,7 @@ test("custody holdback refuses session event history even without a session row"
   expect(original.session).toHaveLength(0)
   expect(original.events).toHaveLength(1)
   const sha = await digest(file)
-  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: event")
+  await expect(holdBackLastMigration(file)).rejects.toThrow(/^ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: event$/)
   expect(readState(file)).toEqual(original)
   expect(await digest(file)).toBe(sha)
 })
@@ -363,7 +379,7 @@ test("holding back the last single-table migration leaves that table pending", a
   db.run("CREATE TABLE inbox_calendar (owner text)")
   db.close()
 
-  const held = await holdBackLastMigration(file)
+  const held = await holdBackLastMigration(file, "20261105235919_inbox-calendar")
   expect(held).toEqual({ id: "20261105235919_inbox-calendar", table: "inbox_calendar" })
   expect(isolatedMigrationApplied(file, held.id, held.table)).toBe(false)
 
@@ -386,7 +402,7 @@ test("holding back refuses a migration that is not one table", async () => {
   db.run("CREATE TABLE session_kept (id text)")
   db.close()
 
-  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_MIGRATION_NOT_ONE_TABLE")
+  await expect(holdBackLastMigration(file, "20260428004200_add_session_path")).rejects.toThrow("ISOLATED_DB_MIGRATION_NOT_ONE_TABLE")
   const opened = new Database(file)
   expect(opened.query("SELECT id FROM migration").get()).toEqual({ id: "20260428004200_add_session_path" })
   opened.close()
@@ -418,7 +434,7 @@ test("holding back the data migration refuses unrelated history before changing 
   db.run("CREATE TABLE session_message (id text)")
   db.run("INSERT INTO session_message VALUES ('existing')")
   db.close()
-  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE")
+  await expect(holdBackLastMigration(file, "20261130000000_hold_interrupted_sessions")).rejects.toThrow("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE")
   const opened = new Database(file)
   expect(opened.query("SELECT id FROM migration").get()).toEqual({ id: "20261130000000_hold_interrupted_sessions" })
   opened.close()
