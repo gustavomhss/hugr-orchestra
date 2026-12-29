@@ -286,7 +286,8 @@ test("native Workroom shows exact recorded Task response without implying accept
   expect(root?.id).toBeDefined();expect(exported?.id).toBeDefined()
   const task=panel.locator('[data-native-task-id="'+root!.id+'"]');if(wpClosed)await expect(task.locator("summary").first()).toHaveText("Specify CSV schema · Accepted");await task.locator("summary").first().click()
   const dependentQueued=process.env.BOARD_NATIVE_EXPECT_TASK_DEPENDENT==="1",accepted=process.env.BOARD_NATIVE_EXPECT_TASK_ACCEPTANCE==="1"||dependentQueued||bothAccepted,graded=process.env.BOARD_NATIVE_EXPECT_TASK_GRADE==="1"||accepted,reviewed=process.env.BOARD_NATIVE_EXPECT_TASK_REVIEW==="1"||graded
-  await expect(task.getByText(accepted?"Officially accepted":graded?"Verification passed; official closure pending":reviewed?"Review approved; acceptance pending":"Response recorded; evaluation pending",{exact:true})).toBeVisible()
+  await expect(task.getByText(accepted?"Accepted":graded?"Verification passed; official closure pending":reviewed?"Review approved; acceptance pending":"Response recorded; evaluation pending",{exact:true})).toBeVisible()
+  if(accepted)await expect(task.locator("summary").first().locator(".native-task-summary-status")).toHaveAttribute("data-tone","accepted")
   await expect(task.getByText("Sibling dependencies satisfied",{exact:true})).toBeVisible()
   await expect(task.locator(".native-task-evidence")).not.toHaveAttribute("open","")
   await task.locator(".native-task-evidence summary").click()
@@ -317,7 +318,7 @@ test("native Workroom shows exact recorded Task response without implying accept
     expect(exported?.taskMandateStatus).toBe(bothAccepted?"accepted":"queued")
     expect(exported?.taskDependencyBasis?.commitSHA).toBe(record!.taskAcceptance!.proof.commitSHA)
     expect(exported?.taskDependencyBasis?.acceptanceEventID).toBe(record!.taskAcceptance!.eventID)
-    await expect(dependent.getByText(bothAccepted?"Officially accepted":"Input queued",{exact:true})).toBeVisible()
+    await expect(dependent.getByText(bothAccepted?"Accepted":"Input queued",{exact:true})).toBeVisible()
     await dependent.locator(".native-task-evidence summary").click()
     await expect(dependent.getByText(exported!.taskDependencyBasis!.commitSHA,{exact:false})).toBeVisible()
     await expect(dependent.getByText(exported!.taskDependencyBasis!.acceptanceEventID,{exact:false})).toBeVisible()

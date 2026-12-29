@@ -42,24 +42,10 @@ export default function NativeTasks(props: { plan: VerifiedPlan }) {
                       <p class="board-quiet">{t("orchestra.board.native.taskReadiness." + readiness())}</p>
                     )}
                   </Show>
-                  <Show when={task.taskMandateStatus === "accepted" && task.taskAcceptance}>
-                    <p class="native-task-status" data-status="accepted">
-                      {t("orchestra.board.native.taskMandate.accepted")}
-                    </p>
-                  </Show>
-                  <Show when={task.taskMandateStatus === "review-bound" ? task.taskReviewBlocked : undefined}>
-                    {(blocked) => (
-                      <ul class="board-quiet">
-                        <For each={blocked().receipt.blockers}>
-                          {(b) => (
-                            <li>
-                              {b.reason}
-                              {b.ref ? " (" + b.ref + ")" : ""}
-                            </li>
-                          )}
-                        </For>
-                      </ul>
-                    )}
+                  <Show when={(activeTaskReviewBlockers(task)?.length ?? 0) > 1}>
+                    <ul class="board-quiet">
+                      <For each={activeTaskReviewBlockers(task)?.slice(1)}>{(blocker) => <li>{blocker.reason}</li>}</For>
+                    </ul>
                   </Show>
                   <BoardDocument text={task.goal} links={false} />
                   <Show when={task.executionWorkflow}>
@@ -133,16 +119,14 @@ export default function NativeTasks(props: { plan: VerifiedPlan }) {
                           <span class="board-id">
                             {blocked().receipt.replyID} · {blocked().eventID}
                           </span>
-                          <Show when={task.taskMandateStatus !== "review-bound"}>
-                            <For each={blocked().receipt.blockers}>
-                              {(b) => (
-                                <span>
-                                  {b.reason}
-                                  {b.ref ? " (" + b.ref + ")" : ""}
-                                </span>
-                              )}
-                            </For>
-                          </Show>
+                          <For each={blocked().receipt.blockers}>
+                            {(blocker) => (
+                              <span>
+                                {blocker.reason}
+                                {blocker.ref ? " (" + blocker.ref + ")" : ""}
+                              </span>
+                            )}
+                          </For>
                         </p>
                       )}
                     </Show>
