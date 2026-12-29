@@ -2897,9 +2897,9 @@
       "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      "bun.lock": "100644:f1c23f21ae4e229c7c1f5b0436009c419f9fa081",
-      "packages/core/package.json": "100644:192b006adc609cca8746dfd253755d54b075f38b"
+      "bun.lock": "100644:5eba7a15ba085d2c1456564692d8070df42da34a",
+      "packages/core/package.json": "100644:c2efad370e3746b95a29b233b07a39fc48716ef9"
     },
-    "note": "Exact #2116 Turndown 7.2.5 and @types/turndown 5.0.6 dependency resolution on top of the prior Board Core public exports and sole Relay CLI workspace lock stanza. The superseded Core-manifest and combined lock dispositions live in the immutable Board parent, and the exact new upstream dependency-only source stamps and note live in the immutable dev parent. Both historical and current document scope retained; no other package resolution, runtime implementation, authority, native activation or guard changes."
+    "note": "The landed Board and #2116 Turndown dispositions remain historical at exact dev 83e1647a6d4634678361352ba2dc4f9c5f488210. All Board public Core exports, the Relay CLI workspace lock stanza, and Turndown 7.2.5/types 5.0.6 remain unchanged. This next narrow dependency-only subset of #2114 advances four existing Core declarations: ignore 7.0.5 to 7.0.18, immer 11.1.4 to 11.2.26, minimatch 11.0.12 to 11.0.26, and @types/which 3.0.4 to 3.0.5. Three existing isolated package records change; minimatch and its two required updated transitives are nested only beneath the Core direct dependency, preserving the shared historical minimatch, brace-expansion and nonrecursive glob resolution for other package consumers. The proposed vscode-languageserver-types 3.18.6 is excluded: hosted test-ci 52439759470 found its widened Diagnostic.message type incompatible with the existing string contract (TS2322 at read-diagnostics.ts:79), and both exact published declarations confirmed the change. The existing 3.17.5 LSP resolution and its consumers remain unchanged. No product implementation, host boundary, package boundary, authority, native runtime, tool behavior policy, test or other owner-specific source changes. Existing Genesis claims remain applicable; all other maintenance rows remain unchanged, and superseded source stamps and their precise dispositions remain in the immutable previous commits. No exhaustive product, native activation, or independent security certification is asserted."
   }
 ]
