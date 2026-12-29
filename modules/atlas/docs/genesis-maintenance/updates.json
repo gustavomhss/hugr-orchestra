@@ -125,8 +125,7 @@
       "apps/cli/src/commands/commands.ts": "100644:c09ed237ba7a5b96cd86e4df31ea71ddd75c2ea0",
       "apps/cli/src/commands/handlers/genesis.ts": "100644:2276d6c8520ae7f9b12a5dbee13d11df4488cb1d",
       "apps/cli/src/commands/handlers/genesis-refresh.ts": "100644:fbf7de7433864023f071b261445fe936c21a96f7",
-      "apps/cli/test/genesis-refresh.test.ts": "100644:2427448387ba7fcb52877bef235aa08efd20efea",
-      ".github/workflows/atlas-genesis-bundle.yml": "100644:130f9d2d8014fa824e4906a199141dc127c80037"
+      "apps/cli/test/genesis-refresh.test.ts": "100644:2427448387ba7fcb52877bef235aa08efd20efea"
     },
     "note": "The CLI adds genesis refresh for a previously prepared scope. It reuses the verified companion to prepare a new file, classifies result and dependency changes by key and leaves publication and activation separate. The new handler does not alter seat permissions. The bundle job checks the comparison. The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
   },
@@ -2910,5 +2909,15 @@
       ".github/workflows/test-ci.yml": "100644:62614c178b3feaf24c8720ecbf02d9bb00d970b1"
     },
     "note": "Independent first qualification slice of historical Dependabot #1906: update only the ordinary test-ci job checkout pin from actions/checkout v4.3.1 to v7.0.1 and request-validator Node setup pin from actions/setup-node v4.4.0 to v7.2.0. Both full immutable upstream tag commits and Node 24 action runtime were checked; published prerequisites require runner 2.327.1 or later. No trigger, permission, checkout inputs, Node 24.15 selection, registry/auth, cache, test request, workflow control, artifact handling, seeded Windows, Playwright Node step, shared composite, release, native runtime, or other owner-specific path changes. Upstream checkout and setup-node migration constraints are evaluated separately from unqualified artifact, cache, Nix, CodeQL, release and other workflow updates. Existing hosted CI contract remains applicable; the old source stamp remains at its historical Git revision and all other maintenance source dispositions are preserved. This records the scoped change, not an assertion of hosted qualification."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "sources": {
+      ".github/workflows/atlas-genesis-bundle.yml": "100644:561009e9b5b0daeae007950a8c9ba6a7cc542ef2"
+    },
+    "note": "Independent PR-triggered Atlas diagnostic workflow cohort of historical Dependabot #1906: upgrade three immutable checkout pins to v7.0.1 across atlas-assistive, atlas-genesis-bundle and atlas-genesis-desktop-native, plus the two terminal evidence upload-artifact pins to v7.0.2 (unchanged default zip archive, paths, names, retention and failure behavior). Parsed workflow definitions differ only at the five action uses values, preserving all existing PR path triggers, read-only contents permissions, checkout inputs, actual UI/Genesis tests, unsigned packaged Desktop proof, and all artifact contracts. The Genesis bundle remains the actual ARM64 Linux registry and portable install qualification; there is no release, publication, authority, activation, guard, product source, shared action or native runtime change. Existing CLI evidence claims remain applicable; the prior workflow stamp remains historical at its Git revision and all other source dispositions are preserved. This records the scoped change, not hosted qualification."
   }
 ]
