@@ -1099,7 +1099,6 @@
     ],
     "sources": {
       "modules/continuity/src/v2/index.ts": "100644:17a3f7f27be4160887544a1fc5f5a2fcca989247",
-      "packages/core/package.json": "100644:b4f6acc57998322a05e4ac66a657288a64f52fc0",
       "packages/core/src/board/board.ts": "100644:a57da61e164342021f2c75df8cfcab0ef3824366",
       "packages/core/src/board/queue-shared.ts": "100644:63214b26012761523b3f5a4d226d1a4dd491c147",
       "packages/core/src/flag/flag.ts": "100644:0fdb13632c5d1bcedd6d5680f1c506f995aa1ad1",
@@ -1986,7 +1985,6 @@
       "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      "bun.lock": "100644:7bc2356a67192c804462428e2d4d74a28094403a",
       "package.json": "100644:6b5c1bb1d2b6e489e07880c6e286287c4723346d",
       "packages/session-ui/package.json": "100644:d49af62c3f56e69d3592299888971cf347d64330",
       "packages/ui/package.json": "100644:b32f7a04817504c826ac3da3f2685e0d13145df4"
@@ -2002,5 +2000,33 @@
       "apps/cli/test/fixture/distribution-native-curl.ts": "100644:a9544a5bdfc01ea90d8992b61f65943363df7fd5"
     },
     "note": "The shared installed curl/npm qualification helper now carries the exact isolated custody-migration evidence through both native CLI reopens and the pinned restore check. The fixture correction independently derives the complete expected session table definitions from fresh Core and the registered migration, rejects incomplete or altered schema, and preserves non-custody state and backup identity. The old CLI delivery contract and existing source ownership remain applicable. The local focused source fixture qualifies actual Core reopen, restore and reapplication with synthetic data; a new hosted distribution-bundle and installed release matrix remain required. No production migration, launcher, runtime, guard, native binding, permission, provider or release change."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice03.entry",
+      "S1:s1.subslice03.support",
+      "S4:S4:L1:host-boundaries",
+      "S4:S4:L2:atlas-system",
+      "S4:S4:L2:continuity-rag-operations",
+      "S4:S4:L3:system-flows",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational",
+      "S4:S4:L4:ownership",
+      "S5:platform200:b-01",
+      "S5:platform200:b-06",
+      "S5:platform200:b-07",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:manifest",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
+    ],
+    "sources": {
+      "bun.lock": "100644:2cc40bff001b8058896efaa9b5e67e9338020f39",
+      "packages/core/package.json": "100644:9c4ae5cab80cc6df502e7dbcd0e57efa331824e4"
+    },
+    "note": "Dependency-only subset of PR #2112: Core WebFetch HTML-to-Markdown conversion dependency Turndown moves from 7.2.0 to 7.2.5, and its type declaration package from 5.0.5 to 5.0.6. The pinned Bun lock changes only those two workspace declarations and their version/integrity records; the existing Domino dependency range and every other resolution remain unchanged. Frozen install resolves both requested versions. No WebFetch implementation, tool behavior policy, host boundary, workspace package boundary, native runtime, authority, or other owner-specific source changes. Existing support, host and Platform200 claims remain applicable; the prior Core-manifest and lock stamps remain historical in earlier Git commits and their other source dispositions are preserved. No native activation or comprehensive provider/security qualification is asserted."
   }
 ]
