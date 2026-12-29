@@ -209,8 +209,10 @@ try {
   assert.ok(snapshotData.catalog?.nodes.some((node) => node.id === sample && node.tracked))
 
   const navigation = renderer.locator('[data-atlas-v2="navigation"]')
-  const map = navigation.locator('a[data-atlas-destination="code-map"]')
-  if (!(await map.isVisible())) await navigation.locator("[data-atlas-nav-toggle]").click()
+  const map = navigation.locator('a[data-atlas-destination="explore"]')
+  await expect(navigation).toBeVisible()
+  if (await navigation.locator('[data-atlas-nav-toggle][aria-expanded="false"]').isVisible())
+    await navigation.locator('[data-atlas-nav-toggle]').click()
   await map.click()
   await expect(map).toHaveAttribute("aria-current", "page")
   const explorer = renderer.locator('[data-atlas-v2="explorer"]')

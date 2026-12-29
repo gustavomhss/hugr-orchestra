@@ -74,8 +74,8 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   assert.ok(structural.catalog?.nodes.some((node) => node.id === anchor && node.tracked))
   const destinations = page.locator('[data-atlas-v2="navigation"]')
   await expect(destinations).toBeVisible()
-  const mapLink = destinations.locator('a[data-atlas-destination="code-map"]')
-  if (!(await mapLink.isVisible())) {
+  const mapLink = destinations.locator('a[data-atlas-destination="explore"]')
+  if (await destinations.locator('[data-atlas-nav-toggle][aria-expanded="false"]').isVisible()) {
     await destinations.locator('[data-atlas-nav-toggle]').click()
     navigation.codeMapMenuToggleCompleted = true
   }
@@ -186,9 +186,12 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
 
 export async function explore(page: Page, corpus: Corpus, evidence: Evidence, binding: Awaited<ReturnType<typeof prepare>>) {
   const navigation = page.locator('[data-atlas-v2="navigation"]')
-  const mapLink = navigation.locator('a[data-atlas-destination="code-map"]')
-  if (!(await mapLink.isVisible())) await navigation.locator('[data-atlas-nav-toggle]').click()
+  const mapLink = navigation.locator('a[data-atlas-destination="explore"]')
+  await expect(navigation).toBeVisible()
+  if (await navigation.locator('[data-atlas-nav-toggle][aria-expanded="false"]').isVisible())
+    await navigation.locator('[data-atlas-nav-toggle]').click()
   await mapLink.click()
+  await expect(mapLink).toHaveAttribute("aria-current", "page")
   const explorer = page.locator('[data-atlas-v2="explorer"]')
   const inspector = page.locator('[data-atlas-v2="inspector"]')
   await expect(explorer).toHaveAttribute("data-presentation", "map")
