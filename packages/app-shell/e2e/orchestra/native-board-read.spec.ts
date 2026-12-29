@@ -67,6 +67,20 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await expect(overview.getByText("Old shipped legacy", { exact: true })).toHaveCount(0)
     await expect(panel.getByText("Never shown in NAT")).toHaveCount(0)
     await expect(panel.getByRole("button", { name: "Capture intention", exact: true })).toBeVisible()
+    const layout = panel.locator(".native-overview-layout")
+    const sidebar = layout.locator(".native-overview-sidebar")
+    const progress = sidebar.locator(".native-overview-progress")
+    await expect(sidebar).toBeVisible()
+    await expect.poll(async () => {
+      const main = await overview.boundingBox()
+      const rail = await sidebar.boundingBox()
+      return !!main && !!rail && rail.x >= main.x + main.width && Math.abs(rail.y - main.y) < 2
+    }).toBe(true)
+    await expect.poll(async () => {
+      const rail = await progress.boundingBox()
+      const action = await progress.getByRole("button", { name: "Execution", exact: true }).boundingBox()
+      return !!rail && !!action && action.width < rail.width / 2
+    }).toBe(true)
     await test.info().attach("board-overview-desktop", {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",
@@ -75,6 +89,12 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     const overviewCard = overview.getByRole("button").filter({ hasText: "Canonical native WP" })
     await overviewCard.click()
     await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Canonical native WP")
+    const workroomNav = panel.locator(".native-workroom-nav")
+    await expect.poll(async () => {
+      const nav = await workroomNav.boundingBox()
+      const back = await workroomNav.getByRole("button", { name: "Back to the board" }).boundingBox()
+      return !!nav && !!back && back.width < nav.width / 2 && Math.abs(back.x - nav.x) < 2
+    }).toBe(true)
     const evidence = panel.locator(".native-evidence-refs")
     await expect(evidence).toHaveJSProperty("open", false)
     await test.info().attach("board-workroom-desktop", {
@@ -92,6 +112,12 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await expect(overview).toBeVisible()
     await expect(overview.getByText("Waiting intention", { exact: true })).toBeVisible()
     await expect.poll(() => overview.evaluate((element) => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+    await expect.poll(() => layout.evaluate((element) => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+    await expect.poll(async () => {
+      const main = await overview.boundingBox()
+      const rail = await sidebar.boundingBox()
+      return !!main && !!rail && rail.y >= main.y + main.height && Math.abs(main.x - rail.x) < 2
+    }).toBe(true)
     await test.info().attach("board-overview-mobile", {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",

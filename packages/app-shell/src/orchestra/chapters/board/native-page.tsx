@@ -428,47 +428,51 @@ export default function NativePage(props: ChapterPageProps) {
                     <Show when={state.scopeForm} keyed>{form=><NativeScopeForm server={ServerConnection.key(props.server)} board={board()} kind={form.kind} initialIDs={scopeActive()?cards().map(c=>c.issue.id):[]} sprint={form.sprintID?board().sprints?.find(s=>s.sprintID===form.sprintID):undefined} onClose={()=>setState('scopeForm',undefined)} onSaved={r=>{if(bound()?.project.id!==r.projectID)return;setState('scopeForm',undefined);void (async()=>{await readActions.refetch();if(bound()?.project.id!==r.projectID)return;setState({epic:undefined,campaign:r.kind==='campaign'?r.scopeID:undefined,sprint:r.kind==='sprint'?r.scopeID:undefined,view:'overview'})})()}}/>}</Show>
                     <Switch>
                       <Match when={state.view === "overview"}>
-                        <section class="native-section native-scope-overview">
-                          <div class="native-board-tools">
-                            <h2>{t("orchestra.board.native.workPackages")}</h2>
-                            <Show when={scopeActive()}><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(cards().length)})}</span></Show>
-                          </div>
-                          <Show when={selectedCampaign()}>{c=><p class="board-quiet">{t('orchestra.board.native.scopeActiveClaims',{count:String(c().activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(c().memberWPIDs.length-c().acquiredWPIDs.length)})}</p>}</Show>
-                          <Show when={overviewSections.some(section => overview()[section.key].length)} fallback={<p class="board-quiet">{t('orchestra.board.col.empty')}</p>}>
-                            <For each={overviewSections}>{section => (
-                              <Show when={overview()[section.key].length}>
-                                <section class="native-overview-group">
-                                  <h3>{t(section.title)} <span class="board-count">{overview()[section.key].length}</span></h3>
-                                  <div class="native-row-list"><For each={overview()[section.key]}>{card => <CardRow card={card} overview />}</For></div>
-                                </section>
-                              </Show>
-                            )}</For>
-                          </Show>
-                        </section>
-                        <section class="board-rail native-section">
-                          <h2>{t(scopeActive()?"orchestra.board.native.scopeProgress":"orchestra.board.native.progress")}</h2>
-                          <b>
-                            {t("orchestra.board.native.closedCount", {
-                              closed: String(cards().filter(isClosed).length),
-                              total: String(cards().filter((card) => card.kind !== "legacy").length),
-                            })}
-                          </b>
-                          <p class="board-quiet">{t("orchestra.board.native.progressHint")}</p>
-                          <button class="mx-btn" onClick={() => setState("view", "execution")}>
-                            {t("orchestra.board.native.view.execution")}
-                          </button>
-                        </section>
-                        <Show when={!scopeActive()}>
-                        <section class="native-section native-scope-map">
-                          <h2>{t('orchestra.board.native.scope')}</h2><h3>{t('orchestra.board.native.epics')}</h3>
-                          <For each={board().epics} fallback={<p class="board-quiet">{t('orchestra.board.native.noEpics')}</p>}>{epic=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:epic.number,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{epic.title}</span><span class="board-quiet">{t('orchestra.board.native.closedCount',{closed:String(board().cards.filter(c=>c.issue.epic===epic.number&&isClosed(c)).length),total:String(board().cards.filter(c=>c.issue.epic===epic.number&&c.kind!=='legacy').length)})}</span></button>}</For>
-                          <Show when={board().cards.some(c=>c.issue.epic===null)}><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:null,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{t('orchestra.board.native.unassigned')}</span><span class="board-quiet">{board().cards.filter(c=>c.issue.epic===null).length}</span></button></Show>
-                          <div class="native-board-tools"><h3>{t('orchestra.board.native.campaigns')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'campaign'})}>{t('orchestra.board.native.newCampaign')}</button></Show></div>
-                          <For each={board().campaigns??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noCampaigns')}</p>}>{campaign=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:campaign.campaignID,sprint:undefined,view:'overview'})}><span class="board-row-title">{campaign.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(campaign.memberWPIDs.length)})} · {t('orchestra.board.native.scopeActiveClaims',{count:String(campaign.activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(campaign.memberWPIDs.length-campaign.acquiredWPIDs.length)})}</span><Show when={campaign.budgetUsd!==null}><small class="board-quiet">{t('orchestra.board.native.scopeCap',{amount:String(campaign.budgetUsd)})}</small></Show></button>}</For>
-                          <div class="native-board-tools"><h3>{t('orchestra.board.native.sprints')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint'})}>{t('orchestra.board.native.newSprint')}</button></Show></div>
-                          <For each={board().sprints??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noSprints')}</p>}>{sprint=><div class="native-board-tools native-scope-sprint"><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:undefined,sprint:sprint.sprintID,view:'overview'})}><span class="board-row-title">{sprint.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(sprint.memberWPIDs.length)})}</span></button><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint',sprintID:sprint.sprintID})}>{t('orchestra.board.native.editSprint')}</button></Show></div>}</For>
-                        </section>
-                        </Show>
+                        <div class="native-overview-layout">
+                          <section class="native-section native-scope-overview">
+                            <div class="native-board-tools">
+                              <h2>{t("orchestra.board.native.workPackages")}</h2>
+                              <Show when={scopeActive()}><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(cards().length)})}</span></Show>
+                            </div>
+                            <Show when={selectedCampaign()}>{c=><p class="board-quiet">{t('orchestra.board.native.scopeActiveClaims',{count:String(c().activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(c().memberWPIDs.length-c().acquiredWPIDs.length)})}</p>}</Show>
+                            <Show when={overviewSections.some(section => overview()[section.key].length)} fallback={<p class="board-quiet">{t('orchestra.board.col.empty')}</p>}>
+                              <For each={overviewSections}>{section => (
+                                <Show when={overview()[section.key].length}>
+                                  <section class="native-overview-group">
+                                    <h3>{t(section.title)} <span class="board-count">{overview()[section.key].length}</span></h3>
+                                    <div class="native-row-list"><For each={overview()[section.key]}>{card => <CardRow card={card} overview />}</For></div>
+                                  </section>
+                                </Show>
+                              )}</For>
+                            </Show>
+                          </section>
+                          <aside class="native-overview-sidebar">
+                            <section class="board-rail native-section native-overview-progress">
+                              <h2>{t(scopeActive()?"orchestra.board.native.scopeProgress":"orchestra.board.native.progress")}</h2>
+                              <b>
+                                {t("orchestra.board.native.closedCount", {
+                                  closed: String(cards().filter(isClosed).length),
+                                  total: String(cards().filter((card) => card.kind !== "legacy").length),
+                                })}
+                              </b>
+                              <p class="board-quiet">{t("orchestra.board.native.progressHint")}</p>
+                              <button class="mx-btn" onClick={() => setState("view", "execution")}>
+                                {t("orchestra.board.native.view.execution")}
+                              </button>
+                            </section>
+                            <Show when={!scopeActive()}>
+                              <section class="native-section native-scope-map">
+                                <h2>{t('orchestra.board.native.scope')}</h2><h3>{t('orchestra.board.native.epics')}</h3>
+                                <For each={board().epics} fallback={<p class="board-quiet">{t('orchestra.board.native.noEpics')}</p>}>{epic=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:epic.number,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{epic.title}</span><span class="board-quiet">{t('orchestra.board.native.closedCount',{closed:String(board().cards.filter(c=>c.issue.epic===epic.number&&isClosed(c)).length),total:String(board().cards.filter(c=>c.issue.epic===epic.number&&c.kind!=='legacy').length)})}</span></button>}</For>
+                                <Show when={board().cards.some(c=>c.issue.epic===null)}><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:null,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{t('orchestra.board.native.unassigned')}</span><span class="board-quiet">{board().cards.filter(c=>c.issue.epic===null).length}</span></button></Show>
+                                <div class="native-board-tools"><h3>{t('orchestra.board.native.campaigns')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'campaign'})}>{t('orchestra.board.native.newCampaign')}</button></Show></div>
+                                <For each={board().campaigns??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noCampaigns')}</p>}>{campaign=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:campaign.campaignID,sprint:undefined,view:'overview'})}><span class="board-row-title">{campaign.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(campaign.memberWPIDs.length)})} · {t('orchestra.board.native.scopeActiveClaims',{count:String(campaign.activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(campaign.memberWPIDs.length-campaign.acquiredWPIDs.length)})}</span><Show when={campaign.budgetUsd!==null}><small class="board-quiet">{t('orchestra.board.native.scopeCap',{amount:String(campaign.budgetUsd)})}</small></Show></button>}</For>
+                                <div class="native-board-tools"><h3>{t('orchestra.board.native.sprints')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint'})}>{t('orchestra.board.native.newSprint')}</button></Show></div>
+                                <For each={board().sprints??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noSprints')}</p>}>{sprint=><div class="native-board-tools native-scope-sprint"><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:undefined,sprint:sprint.sprintID,view:'overview'})}><span class="board-row-title">{sprint.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(sprint.memberWPIDs.length)})}</span></button><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint',sprintID:sprint.sprintID})}>{t('orchestra.board.native.editSprint')}</button></Show></div>}</For>
+                              </section>
+                            </Show>
+                          </aside>
+                        </div>
                       </Match>
                       <Match when={state.view === "backlog"}>
                         <div class="native-section">
@@ -545,10 +549,12 @@ export default function NativePage(props: ChapterPageProps) {
                         >
                           <div class="board-detail-main">
                             <header class="board-issue-header">
-                              <button type="button" class="mx-btn" onClick={close}>
-                                {t("orchestra.board.backToBoard")}
-                              </button>
-                              <span class="board-id">{card().issue.ref}</span>
+                              <div class="board-detail-top native-workroom-nav">
+                                <button type="button" class="mx-btn" onClick={close}>
+                                  {t("orchestra.board.backToBoard")}
+                                </button>
+                                <span class="board-id">{card().issue.ref}</span>
+                              </div>
                               <h2 data-native-workroom-title tabindex={-1}>
                                 {card().issue.title}
                               </h2>

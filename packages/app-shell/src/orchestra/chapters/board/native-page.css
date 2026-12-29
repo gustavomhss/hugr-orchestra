@@ -126,6 +126,50 @@
   grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
   gap: 8px;
 }
+.native-board-root .native-overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-block: 20px;
+  min-inline-size: 0;
+}
+.native-board-root .native-overview-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+  min-inline-size: 0;
+}
+.native-board-root .native-overview-layout .native-scope-overview,
+.native-board-root .native-overview-sidebar > .native-section {
+  margin-block: 0;
+}
+.native-board-root .native-scope-overview > .native-board-tools {
+  margin-block: 0 4px;
+}
+.native-board-root .native-overview-progress > .mx-btn {
+  justify-self: start;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.native-board-root .native-overview-sidebar .native-scope-row {
+  flex-wrap: wrap;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-overview-sidebar .native-scope-map .native-board-tools {
+  margin-block: 8px 0;
+}
+@container (min-width: 900px) {
+  .native-board-root .native-overview-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 30%);
+    gap: 24px;
+  }
+  .native-board-root .native-overview-group .native-row-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(252px, 100%), 1fr));
+  }
+}
 .native-board-root .native-overview-group {
   display: grid;
   gap: 8px;
@@ -155,6 +199,22 @@
 .native-board-root .native-workroom {
   grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
+}
+.native-board-root .native-workroom-nav {
+  flex-wrap: wrap;
+}
+.native-board-root .native-workroom-nav > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.native-board-root .native-workroom-content > .native-text {
+  max-inline-size: var(--issue-reading-width);
+}
+@container (min-width: 900px) {
+  .native-board-root .native-workroom {
+    inline-size: min(100%, 920px);
+    margin-inline: auto;
+  }
 }
 .native-board-root .native-workroom-content {
   display: grid;
