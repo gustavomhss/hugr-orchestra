@@ -1,7 +1,8 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
-import { type Card, type Snapshot, type VerifiedPlan, groupNativeOverview, hasOpenOwnerDecision, isClosed, laneOf, ringStage } from "./native-model"
+import { NativePlanNotice } from "./native-plan-notice"
+import { type Card, type Snapshot, type VerifiedPlan, groupNativeOverview, hasOpenOwnerDecision, isClosed, laneOf, ringStage, nativeTaskStatus, activeTaskReviewBlockers } from "./native-model"
 
 export function NativeOverview(props: {
   board: Snapshot
@@ -144,6 +145,7 @@ export function NativeOverview(props: {
                 <Show when={props.planFailed}><p role="alert">{t("orchestra.board.native.planUnavailable")}</p><button type="button" class="mx-btn" onClick={props.onRetryPlan}>{t("orchestra.board.retry")}</button></Show>
                 <Show when={props.planUnavailable && !props.planFailed}><p class="board-quiet">{t("orchestra.board.native.planUnavailable")}</p></Show>
                 <Show when={props.planLoading && !props.planFailed}><p role="status" class="board-quiet">{t("orchestra.board.loading")}</p></Show>
+                <Show when={props.plan}>{plan => <NativePlanNotice plan={plan()} />}</Show>
                 <Show when={props.plan?.tasks?.length ? props.plan.tasks : undefined}>
                   {tasks => (
                     <section class="native-workbench-preview-tasks">
@@ -151,11 +153,10 @@ export function NativeOverview(props: {
                       <For each={tasks()}>{task => (
                         <div>
                           <b dir="auto">{task.title}</b>
-                          <Show when={task.taskAcceptance && task.taskMandateStatus === "accepted"} fallback={
-                            <span class="board-quiet">{task.taskMandateStatus && task.taskMandateStatus !== "accepted"
-                              ? t(`orchestra.board.native.taskMandate.${task.taskMandateStatus}`)
-                              : t(`orchestra.board.native.taskDefinition.${task.definitionStatus}`)}</span>
-                          }><span class="native-accepted">{t("orchestra.board.native.taskDefinition.accepted")}</span></Show>
+                          <span class="native-task-summary-status" data-tone={nativeTaskStatus(task).tone}>{t(nativeTaskStatus(task).label)}</span>
+                          <Show when={activeTaskReviewBlockers(task)?.[0]}>
+                            {blocker => <span class="native-task-blocker" dir="auto">{blocker().reason}</span>}
+                          </Show>
                         </div>
                       )}</For>
                     </section>

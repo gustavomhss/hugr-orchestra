@@ -502,3 +502,49 @@
     text-align: end;
   }
 }
+
+/* Present verified impediments and canonical Tasks before detailed contracts.
+   These are not owner questions and do not alter the project's lane counts. */
+.native-board-root .native-plan-notice {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--orchestra-warm) 28%, var(--mx-line));
+  border-inline-start: 3px solid var(--orchestra-warm);
+  border-radius: var(--orchestra-radius-md);
+  background: color-mix(in srgb, var(--orchestra-warm) 7%, var(--mx-modal));
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-plan-notice > b { color: var(--orchestra-warm); }
+.native-board-root .native-workroom-tasks {
+  min-inline-size: 0;
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  padding: 14px;
+  background: var(--mx-modal);
+}
+.native-board-root .native-workroom-tasks > .native-board-tools { margin: 0; }
+.native-board-root .native-workroom-tasks .native-task-list > details:last-child { border-block-end: 0; }
+.native-board-root .native-workroom-tasks .native-task-list > details > summary {
+  padding-block: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-task-summary-status {
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-task-summary-status[data-tone="accepted"] { color: var(--mx-good); }
+.native-board-root .native-task-summary-status[data-tone="blocked"] { color: var(--orchestra-warm); }
+.native-board-root .native-task-summary-status[data-tone="review"] { color: var(--orchestra-accent); }
+
+.native-board-root .native-task-blocker {
+  display: block;
+  flex-basis: 100%;
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  overflow-wrap: anywhere;
+}

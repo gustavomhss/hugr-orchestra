@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { groupNativeOverview, cardDisplayLane, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, type Card, type Snapshot } from "./native-model"
+import { groupNativeOverview, cardDisplayLane, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, type NativeTask, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
   return {
@@ -128,4 +128,45 @@ test("Five visual macrocolumns exhaust the eight states without duplicating nati
   expect(flowCount("planning", groups.planning)).toBe(3)
   expect(flowColumnOf(input.at(-1)!)).toBeUndefined()
   expect(Object.values(groups).flat().map(wp => wp.issue.id).sort()).toEqual(input.slice(0, -1).map(wp => wp.issue.id).sort())
+})
+
+test("Task presentation reports only the current verified proof phase, never past receipts as current", () => {
+  const base = { definitionStatus: "plan-approved" } as const
+  const phases = ["proposed", "placement-reserved", "placed", "authorized", "bound", "queued", "turn-recorded", "turn-held", "candidate-recorded", "review-bound", "review-recorded", "grade-recorded", "revoked"] as const satisfies readonly NativeTask["taskMandateStatus"][]
+  for (const phase of phases) {
+    expect(nativeTaskStatus({ ...base, taskMandateStatus: phase }).label).toBe(`orchestra.board.native.taskMandate.${phase}` as const)
+  }
+  expect(nativeTaskStatus({ definitionStatus: "proposed" })).toEqual({ label: "orchestra.board.native.taskDefinition.proposed", tone: "quiet" })
+  expect(nativeTaskStatus({ ...base, taskMandateStatus: "accepted" })).toEqual({ label: "orchestra.board.native.taskDefinition.plan-approved", tone: "quiet" })
+  const blocked = { taskReviewBlocked: { eventID: "blocked-event" } }
+  expect(nativeTaskStatus({ ...base, ...blocked, taskMandateStatus: "review-bound" })).toEqual({ label: "orchestra.board.native.taskReviewBlocked", tone: "blocked" })
+  const acceptance = { taskAcceptance: { eventID: "acceptance-event" } }
+  expect(nativeTaskStatus({ ...base, ...acceptance, taskMandateStatus: "accepted" })).toEqual({ label: "orchestra.board.native.taskDefinition.accepted", tone: "accepted" })
+  expect(nativeTaskStatus({ ...base, ...acceptance, taskMandateStatus: "review-bound" }).tone).toBe("review")
+  for (const verdict of ["APPROVE", "FIX_FIRST", "REJECT"] as const) {
+    const historical = { ...blocked, ...acceptance, taskReviewResult: { verdict } }
+    expect(nativeTaskStatus({ ...base, ...historical, taskMandateStatus: "review-recorded" })).toEqual({
+      label: `orchestra.board.native.taskReviewVerdict.${verdict}` as const,
+      tone: verdict === "APPROVE" ? "review" : "blocked",
+    })
+    expect(nativeTaskStatus({ ...base, ...historical, taskMandateStatus: "revoked" }).label).toBe("orchestra.board.native.taskMandate.revoked")
+  }
+  for (const outcome of ["complete", "gate-fail"] as const) {
+    const grade = { taskGradeResult: { proof: { evaluation: { outcome } } } }
+    expect(nativeTaskStatus({ ...base, ...grade, taskMandateStatus: "grade-recorded" })).toEqual({
+      label: `orchestra.board.native.taskGradeOutcome.${outcome}` as const,
+      tone: outcome === "complete" ? "review" : "blocked",
+    })
+    expect(nativeTaskStatus({ ...base, ...grade, taskMandateStatus: "revoked" }).label).toBe("orchestra.board.native.taskMandate.revoked")
+  }
+})
+
+test("A retained blocked review reason is visible only while that Task is review-bound", () => {
+  const blockers = [{ kind: "check-unavailable", reason: "required scanner unavailable", ref: "scanner" }]
+  const taskReviewBlocked = { receipt: { blockers } }
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "review-bound", taskReviewBlocked })).toEqual(blockers)
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "review-bound" })).toBeUndefined()
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "revoked", taskReviewBlocked })).toBeUndefined()
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "review-recorded", taskReviewBlocked })).toBeUndefined()
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "accepted", taskReviewBlocked })).toBeUndefined()
 })

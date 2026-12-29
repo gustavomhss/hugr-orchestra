@@ -1,6 +1,45 @@
 import type { ServerBoardNativeProjectOutput, ServerBoardNativeJournalOutput, ServerBoardNativePlanningOutput, ServerBoardNativePlanOutput } from "@orchestra/client"
 
 export type VerifiedPlan = Extract<ServerBoardNativePlanOutput, { kind: "verified" }>
+export type NativeTask = NonNullable<VerifiedPlan["tasks"]>[number]
+
+/** Only the verified checkpoint's current Task phase may determine its visible status.
+ *  Retained historical receipts (e.g. after revocation) are evidence, not progress. */
+type TaskStatusFacts = Pick<NativeTask, "definitionStatus" | "taskMandateStatus"> & {
+  taskAcceptance?: Pick<NonNullable<NativeTask["taskAcceptance"]>, "eventID">
+  taskReviewBlocked?: Pick<NonNullable<NativeTask["taskReviewBlocked"]>, "eventID">
+  taskReviewResult?: Pick<NonNullable<NativeTask["taskReviewResult"]>, "verdict">
+  taskGradeResult?: { proof: { evaluation: Pick<NonNullable<NativeTask["taskGradeResult"]>["proof"]["evaluation"], "outcome"> } }
+}
+
+export function nativeTaskStatus(task: TaskStatusFacts) {
+  const phase = task.taskMandateStatus
+  if (phase === "accepted" && task.taskAcceptance)
+    return { label: "orchestra.board.native.taskDefinition.accepted", tone: "accepted" } as const
+  if (phase === "review-bound" && task.taskReviewBlocked)
+    return { label: "orchestra.board.native.taskReviewBlocked", tone: "blocked" } as const
+  if (phase === "review-recorded" && task.taskReviewResult)
+    return {
+      label: `orchestra.board.native.taskReviewVerdict.${task.taskReviewResult.verdict}` as const,
+      tone: task.taskReviewResult.verdict === "APPROVE" ? "review" : "blocked",
+    } as const
+  if (phase === "grade-recorded" && task.taskGradeResult)
+    return {
+      label: `orchestra.board.native.taskGradeOutcome.${task.taskGradeResult.proof.evaluation.outcome}` as const,
+      tone: task.taskGradeResult.proof.evaluation.outcome === "complete" ? "review" : "blocked",
+    } as const
+  if (phase && phase !== "accepted")
+    return {
+      label: `orchestra.board.native.taskMandate.${phase}` as const,
+      tone: phase === "turn-held" || phase === "revoked" ? "blocked" : phase === "review-bound" || phase === "candidate-recorded" ? "review" : "quiet",
+    } as const
+  return { label: `orchestra.board.native.taskDefinition.${task.definitionStatus}` as const, tone: "quiet" } as const
+}
+export const activeTaskReviewBlockers = (task: Pick<NativeTask, "taskMandateStatus"> & {
+  taskReviewBlocked?: { receipt: Pick<NonNullable<NativeTask["taskReviewBlocked"]>["receipt"], "blockers"> }
+}) =>
+  task.taskMandateStatus === "review-bound" ? task.taskReviewBlocked?.receipt.blockers : undefined
+
 export type Snapshot = Extract<ServerBoardNativeProjectOutput, { kind: "bound" }>
 export type Card = Snapshot["cards"][number]
 export type Journal = ServerBoardNativeJournalOutput
