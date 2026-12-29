@@ -63,7 +63,7 @@ test("native Board stages one exact real retained Archie session through CLI HTT
   await page.reload()
   await page.locator('[data-component="orchestra-sidebar"]').getByRole("button",{name:"Project Board",exact:true}).click()
   await panel.locator(".native-view-tabs").getByRole("button",{name:"Execution",exact:true}).click()
-  await panel.locator('[data-native-lane="archie-plan"]').getByRole("button").filter({hasText:"Actual staged WP"}).click()
+  await panel.locator('[data-native-lane="planning"] [data-native-card-id][data-native-column="archie-plan"]').filter({hasText:"Actual staged WP"}).click()
   await expect(panel.getByRole("status")).toContainText("Planning and Maestro admission prepared. Awaiting assessment.")
   await expect(panel.getByRole("button",{name:"Prepare planning",exact:true})).toHaveCount(0)
   expect(payloads).toHaveLength(2)
