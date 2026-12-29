@@ -85,6 +85,7 @@ export const BOARD_COPY_BR: Record<keyof typeof BOARD_COPY, string> = {
   "orchestra.board.native.previousStages": "Etapas anteriores",
   "orchestra.board.native.nextStages": "Próximas etapas",
   "orchestra.board.native.stageRange": "Etapas {{first}}–{{last}} de {{total}}",
+  "orchestra.board.native.stageSingle": "Etapa {{stage}} de {{total}}",
   "orchestra.board.native.closureUnrecorded": "Encerramento oficial não registrado",
   "orchestra.board.native.noJournal": "O journal nativo ainda não foi iniciado para este WP.",
   "orchestra.board.native.noEntries": "Nenhum evento deste tipo nas páginas carregadas.",

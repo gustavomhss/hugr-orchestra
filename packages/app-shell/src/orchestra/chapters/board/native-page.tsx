@@ -17,7 +17,7 @@ import "./issue-detail.css"
 import "./native-page.css"
 import "./native-workbench.css"
 
-import { type Card, type Snapshot, type Entry, type Lane, type View, views, laneOf, isClosed, showRefs, hasOpenOwnerDecision } from "./native-model"
+import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, hasOpenOwnerDecision } from "./native-model"
 import { NativeCardRow, NativeKanban } from "./native-flow"
 import { NativeOverview } from "./native-overview"
 import { NativeDecisions, NativeOwnerQuestion } from "./native-decisions"
@@ -40,7 +40,7 @@ export default function NativePage(props: ChapterPageProps) {
     selected: undefined as string | undefined,
     preview: undefined as string | undefined,
     area: "overview" as IssueArea,
-    stage: "entry" as Lane,
+    stage: "entry" as FlowColumn,
     extra: [] as Entry[],
     extraKey: "",
     next: null as number | null,
@@ -222,7 +222,10 @@ export default function NativePage(props: ChapterPageProps) {
   )
 
   const open = (id: string) => {
-    if (!bound()?.cards.some((card) => card.issue.id === id)) return
+    const card = bound()?.cards.find(card => card.issue.id === id)
+    if (!card) return
+    const column = flowColumnOf(card)
+    if (state.view === "execution" && column) setState("stage", column)
     originScroll = scroller?.scrollTop ?? 0
     planAbort?.abort()
     moreAbort?.abort()
@@ -234,6 +237,9 @@ export default function NativePage(props: ChapterPageProps) {
   }
   const close = () => {
     const id = state.selected
+    const card = bound()?.cards.find(card => card.issue.id === id)
+    const column = card && flowColumnOf(card)
+    if (state.view === "execution" && column) setState("stage", column)
     planAbort?.abort()
     moreAbort?.abort()
     setState({ selected: undefined, extra: [], extraKey: "", next: null, busy: false, moreFailed: false })

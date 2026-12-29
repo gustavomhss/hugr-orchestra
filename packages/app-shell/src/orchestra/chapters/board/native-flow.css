@@ -28,7 +28,7 @@
 }
 .native-board-root .native-flow-workbench .native-flow-index {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0,1fr));
+  grid-template-columns: repeat(5, minmax(0,1fr));
   gap: var(--flow-index-gap);
   min-inline-size: 0;
 }
@@ -71,7 +71,7 @@
   margin-inline: 0;
 }
 .native-board-root .native-flow-workbench .native-flow-track {
-  grid-template-columns: repeat(8, var(--native-lane,228px));
+  grid-template-columns: repeat(5, var(--native-lane,180px));
   gap: var(--native-gap,12px);
   align-items: stretch;
 }
@@ -109,12 +109,24 @@
   box-shadow: var(--mx-card-shadow);
 }
 .native-board-root .native-flow-workbench .native-flow-lane[data-active="true"] { border-color: var(--mx-rim); }
+.native-board-root .native-flow-workbench .native-flow-substatus {
+  justify-self: start;
+  max-inline-size: 100%;
+  padding: var(--flow-index-gap) var(--orchestra-radius-sm);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-xs);
+  color: var(--mx-strong);
+  background: var(--mx-raised);
+  font-size: var(--orchestra-font-size-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .native-board-root .native-flow-workbench .native-flow-lane .native-card .board-card-title {
   font-size: var(--orchestra-font-size-lg);
 }
 @container (max-width: 740px) {
   .native-board-root .native-flow-workbench .native-flow-index {
-    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-columns: repeat(5,minmax(0,1fr));
   }
 }
 @container (max-width: 560px) {

@@ -1,9 +1,9 @@
-import { For, Show, onMount, onCleanup } from "solid-js"
+import { For, Show, createEffect, createMemo, on, onMount, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
 import "./native-flow.css"
-import { type Card, type Snapshot, type Lane, lanes, laneOf, ringStage, isClosed, hasOpenOwnerDecision, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
+import { type Card, type Snapshot, type FlowColumn, flowColumns, flowTitleLane, groupFlowCards, flowCount, laneOf, ringStage, isClosed, hasOpenOwnerDecision, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
 
 export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void; overview?: boolean }) {
   const t = useLanguage().t
@@ -13,6 +13,7 @@ export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; 
       type="button"
       class="board-card native-card"
       data-native-card-id={props.card.issue.id}
+      data-native-column={laneOf(props.card)}
       data-stage={displayLane() ? ringStage(displayLane()!) : undefined}
       onClick={() => props.onOpen(props.card.issue.id)}
     >
@@ -21,8 +22,8 @@ export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; 
         <Show when={displayLane()}>{(lane) => <Ring stage={ringStage(lane())} />}</Show>
       </span>
       <span class="board-card-title">{props.card.issue.title}</span>
-      <Show when={props.overview && props.card.kind === "native" && laneOf(props.card) !== "finished" && laneOf(props.card)}>
-        {(lane) => <span class="board-quiet">{t(`orchestra.board.native.stage.${lane()}`)}</span>}
+      <Show when={props.card.kind === "native" && laneOf(props.card) !== "finished" && laneOf(props.card)}>
+        {(lane) => <span class="native-flow-substatus" data-native-substatus={lane()}>{t(`orchestra.board.native.stage.${lane()}`)}</span>}
       </Show>
       <Show when={props.card.kind === "entry"}>
         <span class="board-quiet">{t("orchestra.board.native.notAdmitted")}</span>
@@ -53,9 +54,10 @@ export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; 
   )
 }
 
-export function NativeKanban(props: { cards: readonly Card[]; stage: Lane; onStage: (lane: Lane) => void; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void }) {
+export function NativeKanban(props: { cards: readonly Card[]; stage: FlowColumn; onStage: (lane: FlowColumn) => void; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void }) {
   const t = useLanguage().t
-  const title = (lane: Lane) => t(`orchestra.board.native.stage.${lane}`)
+  const title = (column: FlowColumn) => t(`orchestra.board.native.stage.${flowTitleLane[column]}`)
+  const grouped = createMemo(() => groupFlowCards(props.cards))
   const [state, setState] = createStore({ ...flowLayout(0), first: 0 })
   let container: HTMLDivElement | undefined
   let viewport: HTMLDivElement | undefined
@@ -66,8 +68,8 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: Lane; onSta
     const direction = getComputedStyle(viewport).direction === "rtl" ? -1 : 1
     viewport.scrollLeft = direction * first * (state.laneWidth + flowGap)
   }
-  const jump = (lane: Lane) => {
-    const first = flowWindowStart(lanes.indexOf(lane), state.visible)
+  const jump = (lane: FlowColumn) => {
+    const first = flowWindowStart(flowColumns.indexOf(lane), state.visible)
     setState("first", first)
     props.onStage(lane)
     scrollTo(first)
@@ -76,16 +78,24 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: Lane; onSta
     if (!viewport || !state.laneWidth) return
     const first = flowScrollStart(viewport.scrollLeft, state.laneWidth, state.visible)
     setState("first", first)
-    if (!visibleLane(lanes.indexOf(props.stage))) props.onStage(lanes[first]!)
+    if (!visibleLane(flowColumns.indexOf(props.stage))) props.onStage(flowColumns[first]!)
   }
+  createEffect(on(() => props.stage, column => {
+    const index = flowColumns.indexOf(column)
+    if (state.laneWidth && viewport?.clientWidth && !visibleLane(index)) {
+      const first = flowWindowStart(index, state.visible)
+      setState("first", first)
+      scrollTo(first)
+    }
+  }, { defer: true }))
   onMount(() => {
     if (!container) return
     const measure = () => {
       const width = container?.clientWidth ?? 0
       if (!width) return
       const layout = flowLayout(width)
-      if (layout.laneWidth === state.laneWidth && layout.visible === state.visible) return
-      const selected = lanes.indexOf(props.stage)
+      const selected = flowColumns.indexOf(props.stage)
+      if (layout.laneWidth === state.laneWidth && layout.visible === state.visible && visibleLane(selected)) return
       const current = flowWindowStart(state.first, layout.visible)
       const first = selected >= current && selected < current + layout.visible
         ? current : flowWindowStart(selected, layout.visible)
@@ -102,42 +112,42 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: Lane; onSta
     <div class="native-flow-workbench" ref={container}>
       <div class="native-flow-heading">
         <h2>{t("orchestra.board.native.flow")}</h2>
-        <span class="native-flow-range" role="status">{t("orchestra.board.native.stageRange", { first: String(state.first + 1), last: String(state.first + state.visible), total: String(lanes.length) })}</span>
+        <span class="native-flow-range" role="status">{state.visible === 1 ? t("orchestra.board.native.stageSingle", { stage: String(state.first + 1), total: String(flowColumns.length) }) : t("orchestra.board.native.stageRange", { first: String(state.first + 1), last: String(state.first + state.visible), total: String(flowColumns.length) })}</span>
       </div>
       <nav class="native-flow-index" aria-label={t("orchestra.board.native.jump")}>
-        <For each={lanes}>{(lane, index) => (
+        <For each={flowColumns}>{(lane, index) => (
           <button type="button" data-native-stage-index={lane} data-visible={visibleLane(index())}
             aria-current={props.stage === lane ? "true" : undefined}
             onClick={() => jump(lane)}>
-            <span class="native-flow-index-number">{props.cards.filter(card => laneOf(card) === lane && (lane !== "finished" || isClosed(card))).length}</span>
+            <span class="native-flow-index-number">{flowCount(lane, grouped()[lane])}</span>
             <span>{title(lane)}</span>
           </button>
         )}</For>
       </nav>
       <div class="native-flow-navigation">
-        <button type="button" class="mx-btn" disabled={state.first === 0} onClick={() => jump(lanes[state.first - 1]!)}>{t("orchestra.board.native.previousStages")}</button>
+        <button type="button" class="mx-btn" disabled={state.first === 0} onClick={() => jump(flowColumns[state.first - 1]!)}>{t("orchestra.board.native.previousStages")}</button>
         <label class="native-stage-picker">
           {t("orchestra.board.native.jump")}
           <select value={props.stage} onChange={event => {
-            const lane = lanes.find(item => item === event.currentTarget.value)
+            const lane = flowColumns.find(item => item === event.currentTarget.value)
             if (lane) jump(lane)
           }}>
-            <For each={lanes}>{lane => <option value={lane}>{title(lane)}</option>}</For>
+            <For each={flowColumns}>{lane => <option value={lane}>{title(lane)}</option>}</For>
           </select>
         </label>
-        <button type="button" class="mx-btn" disabled={state.first + state.visible === lanes.length} onClick={() => jump(lanes[state.first + 1]!)}>{t("orchestra.board.native.nextStages")}</button>
+        <button type="button" class="mx-btn" disabled={state.first + state.visible === flowColumns.length} onClick={() => jump(flowColumns[state.first + 1]!)}>{t("orchestra.board.native.nextStages")}</button>
       </div>
       <div class="native-flow-scroll" ref={viewport} tabindex={0} aria-label={t("orchestra.board.grid")} onScroll={syncScroll}
-        style={{ "--native-lane": state.laneWidth ? `${state.laneWidth}px` : "228px", "--native-window": state.windowWidth ? `${state.windowWidth}px` : "100%", "--native-gap": `${flowGap}px` }}>
+        style={{ "--native-lane": state.laneWidth ? `${state.laneWidth}px` : "180px", "--native-window": state.windowWidth ? `${state.windowWidth}px` : "100%", "--native-gap": `${flowGap}px` }}>
         <div class="native-flow-track">
-          <For each={lanes}>{lane => {
-            const members = () => props.cards.filter(card => laneOf(card) === lane)
+          <For each={flowColumns}>{lane => {
+            const members = () => grouped()[lane]
             return (
               <section class="board-col native-flow-lane" data-native-lane={lane} data-active={props.stage === lane} aria-label={title(lane)}>
                 <header class="board-col-head">
-                  <Show when={lane !== "finished"}><Ring stage={ringStage(lane)} /></Show>
+                  <Show when={lane !== "done"}><Ring stage={ringStage(flowTitleLane[lane])} /></Show>
                   <b>{title(lane)}</b>
-                  <span class="board-count">{lane === "finished" ? members().filter(isClosed).length : members().length}</span>
+                  <span class="board-count">{flowCount(lane, members())}</span>
                 </header>
                 <div class="board-list">
                   <For each={members()} fallback={<p class="board-quiet board-col-empty">{t("orchestra.board.col.empty")}</p>}>

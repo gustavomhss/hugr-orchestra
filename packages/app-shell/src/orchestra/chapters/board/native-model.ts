@@ -37,19 +37,61 @@ export const isClosed = (card: Card) =>
 export const cardDisplayLane = (card: Card): Lane | undefined =>
   laneOf(card) === "finished" && !isClosed(card) ? undefined : laneOf(card)
 
+/** Visual macrocolumns only; the eight native state identities remain authoritative. */
+export const flowColumns = ["entry", "planning", "execution", "integration", "done"] as const
+export type FlowColumn = (typeof flowColumns)[number]
+export const laneToFlow = {
+  entry: "entry",
+  "archie-plan": "planning",
+  "jimmy-discovery": "planning",
+  "lucy-plan": "planning",
+  backend: "execution",
+  "lucy-code": "execution",
+  integration: "integration",
+  finished: "done",
+} as const satisfies Record<Lane, FlowColumn>
+
+export const flowTitleLane = {
+  entry: "entry",
+  planning: "archie-plan",
+  execution: "backend",
+  integration: "integration",
+  done: "finished",
+} as const satisfies Record<FlowColumn, Lane>
+
+export const flowColumnOf = (card: Card): FlowColumn | undefined => {
+  const lane = laneOf(card)
+  return lane ? laneToFlow[lane] : undefined
+}
+
+export function groupFlowCards(cards: readonly Card[]) {
+  const groups: Record<FlowColumn, Card[]> = { entry: [], planning: [], execution: [], integration: [], done: [] }
+  for (const card of cards) {
+    const column = flowColumnOf(card)
+    if (column) groups[column].push(card)
+  }
+  return groups
+}
+
+export const flowCount = (column: FlowColumn, cards: readonly Card[]) =>
+  column === "done" ? cards.filter(isClosed).length : cards.length
+
 export const flowGap = 12
-const flowMin = 228
+const flowMin = 180
 const flowMax = 280
+const flowMobile = 520
 
 export function flowLayout(width: number) {
   const available = Math.max(0, Math.floor(width))
-  const visible = Math.max(1, Math.min(lanes.length, Math.floor((available + flowGap) / (flowMin + flowGap))))
+  const visible = available < flowMobile
+    ? 1
+    : Math.max(1, Math.min(flowColumns.length, Math.floor((available + flowGap) / (flowMin + flowGap))))
   const laneWidth = Math.min(flowMax, (available - flowGap * (visible - 1)) / visible)
   return { visible, laneWidth, windowWidth: laneWidth * visible + flowGap * (visible - 1) }
 }
 
 export const flowWindowStart = (index: number, visible: number) =>
-  Math.max(0, Math.min(lanes.length - visible, index))
+  Math.max(0, Math.min(flowColumns.length - visible, index))
 
 export const flowScrollStart = (offset: number, laneWidth: number, visible: number) =>
   flowWindowStart(Math.round(Math.abs(offset) / (laneWidth + flowGap)), visible)

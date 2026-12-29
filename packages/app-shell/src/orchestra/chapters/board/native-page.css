@@ -68,7 +68,7 @@
 }
 .native-board-root .native-flow-track {
   display: grid;
-  grid-template-columns: repeat(8, var(--native-lane, 174px));
+  grid-template-columns: repeat(5, var(--native-lane, 180px));
   gap: 8px;
   inline-size: max-content;
   align-items: stretch;

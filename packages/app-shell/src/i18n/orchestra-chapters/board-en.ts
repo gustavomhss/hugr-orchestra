@@ -85,6 +85,7 @@ export const BOARD_COPY = {
   "orchestra.board.native.previousStages": "Previous stages",
   "orchestra.board.native.nextStages": "Next stages",
   "orchestra.board.native.stageRange": "Stages {{first}}–{{last}} of {{total}}",
+  "orchestra.board.native.stageSingle": "Stage {{stage}} of {{total}}",
   "orchestra.board.native.closureUnrecorded": "Official closure not recorded",
   "orchestra.board.native.noJournal": "Native journal not started for this work package.",
   "orchestra.board.native.noEntries": "No recorded events of this kind in the loaded pages.",

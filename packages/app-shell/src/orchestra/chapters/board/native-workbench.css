@@ -381,7 +381,23 @@
 }
 .native-board-root .native-workbench[data-wide="false"] { grid-template-columns: minmax(0, 1fr); }
 .native-board-root .native-workbench[data-wide="true"] { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
-.native-board-root .native-workbench-row .native-workbench-identity { display: flex; align-items: baseline; gap: 8px; }
+/* Only the Overview has a leading stage ring. Decisions and Entry have a
+   direct title + subtitle; laying those out horizontally squeezed titles. */
+.native-board-root .native-overview-workbench .native-workbench-row .native-workbench-identity {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.native-board-root :is(.native-decisions-workbench, .native-capture-workbench) .native-workbench-identity {
+  flex: 1 1 0;
+  display: grid;
+  gap: 4px;
+}
+.native-board-root :is(.native-decisions-workbench, .native-capture-workbench) .native-workbench-row-meta {
+  flex: 0 1 auto;
+  max-inline-size: 35%;
+  overflow-wrap: anywhere;
+}
 .native-board-root .native-workbench-row-text { display: grid; gap: 3px; min-inline-size: 0; }
 .native-board-root .native-workbench-reader > h3 { font-size: var(--orchestra-font-size-2xl); }
 .native-board-root .native-workbench-preview-tasks > h4 { margin: 8px 0; }
@@ -401,10 +417,10 @@
 
 .native-board-root .native-overview-workbench .native-workbench-list > .mx-btn { justify-self: start; }
 
-/* Wide execution alone can show all eight 280px lanes and seven 12px gutters.
-   Reading views retain the normal chapter measure. */
+/* Five 280px macrocolumns and four 12px gutters: keep the ruler, controls
+   and cards on the same centered measure instead of a wide empty rail. */
 .native-board-root .native-board-page.native-board-wide-flow {
-  inline-size: min(2324px, calc(100% - 48px));
+  inline-size: min(1448px, calc(100% - 48px));
 }
 
 /* Deep lists keep the selected reading plane in reach instead of sending the user
@@ -413,4 +429,76 @@
   max-block-size: min(42rem, max(20rem, calc(100vh - 270px)));
   overflow-y: auto;
   scrollbar-width: thin;
+}
+
+/* Compact chapter rhythm. Preserve the existing header, navigation, and
+   disclosures; avoid the double margin and rule above the scope summary. */
+.native-board-root .board-head {
+  gap: 10px 20px;
+}
+.native-board-root .board-head .board-sub:empty {
+  display: none;
+}
+.native-board-root .board-head > .native-board-tools {
+  margin-block: 0;
+  gap: 8px;
+}
+.native-board-root .native-view-tabs {
+  margin-block: 12px 0;
+}
+.native-board-root .native-scope-disclosure {
+  border-block-start: 0;
+  padding-block: 4px;
+}
+.native-board-root .native-scope-disclosure > summary {
+  padding-block: 8px;
+}
+.native-board-root .native-scope-disclosure[open] > summary {
+  padding-block-end: 10px;
+}
+.native-board-root .native-scope-disclosure + .native-section {
+  margin-block-start: 10px;
+}
+@container (max-width: 560px) {
+  .native-board-root .board-head {
+    align-items: start;
+    gap: 10px;
+  }
+  .native-board-root .board-head h1 {
+    font-size: var(--orchestra-font-size-3xl);
+  }
+  .native-board-root .board-head .board-sub {
+    margin-block: 4px 0;
+  }
+  .native-board-root .board-head > .native-board-tools {
+    justify-content: flex-start;
+  }
+  .native-board-root .native-view-tabs {
+    margin-block-start: 8px;
+  }
+  .native-board-root .native-overview-workbench {
+    margin-block: 8px 16px;
+    gap: 10px;
+  }
+  .native-board-root .native-project-summary > div {
+    padding: 9px 12px;
+    gap: 3px;
+  }
+  .native-board-root .native-project-summary > div :is(strong, b) {
+    font-size: var(--orchestra-font-size-2xl);
+  }
+  .native-board-root .native-project-summary > div :is(span, small) {
+    font-size: var(--orchestra-font-size-xs);
+  }
+  .native-board-root .native-overview-workbench .native-workbench-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 10px;
+  }
+  .native-board-root :is(.native-decisions-workbench, .native-capture-workbench) .native-workbench-row-meta {
+    flex: 0 1 auto;
+    justify-items: end;
+    text-align: end;
+  }
 }
