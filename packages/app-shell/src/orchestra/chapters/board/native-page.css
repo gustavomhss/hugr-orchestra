@@ -126,6 +126,27 @@
   grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
   gap: 8px;
 }
+.native-board-root .native-overview-group {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.native-board-root .native-overview-group h3 {
+  margin: 0;
+  font: 600 var(--orchestra-font-size-sm) / 1.5 var(--mx-emphasis);
+  color: var(--mx-strong);
+}
+.native-board-root .native-overview-group h3 .board-count {
+  margin-inline-start: 6px;
+}
+.native-board-root .native-evidence-refs > summary {
+  cursor: pointer;
+  color: var(--mx-strong);
+  font-weight: 600;
+}
+.native-board-root .native-evidence-refs[open] > .native-refs {
+  margin-block-start: 12px;
+}
 .native-board-root .native-scope-row {
   display: flex;
   justify-content: space-between;

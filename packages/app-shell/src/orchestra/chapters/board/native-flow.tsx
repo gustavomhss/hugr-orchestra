@@ -1,23 +1,27 @@
 import { For, Show, onMount, onCleanup } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
-import { type Card, type Snapshot, type Lane, lanes, laneOf, ringStage, isClosed } from "./native-model"
+import { type Card, type Snapshot, type Lane, lanes, laneOf, ringStage, isClosed, hasOpenOwnerDecision } from "./native-model"
 
-export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void }) {
+export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void; overview?: boolean }) {
   const t = useLanguage().t
+  const displayLane = () => props.overview && laneOf(props.card) === "finished" && !isClosed(props.card) ? undefined : laneOf(props.card)
   return (
     <button
       type="button"
       class="board-card native-card"
       data-native-card-id={props.card.issue.id}
-      data-stage={laneOf(props.card) ? ringStage(laneOf(props.card)!) : undefined}
+      data-stage={displayLane() ? ringStage(displayLane()!) : undefined}
       onClick={() => props.onOpen(props.card.issue.id)}
     >
       <span class="board-card-top">
         <span class="board-id">{props.card.issue.ref}</span>
-        <Show when={laneOf(props.card)}>{(lane) => <Ring stage={ringStage(lane())} />}</Show>
+        <Show when={displayLane()}>{(lane) => <Ring stage={ringStage(lane())} />}</Show>
       </span>
       <span class="board-card-title">{props.card.issue.title}</span>
+      <Show when={props.overview && props.card.kind === "native" && laneOf(props.card) !== "finished" && laneOf(props.card)}>
+        {(lane) => <span class="board-quiet">{t(`orchestra.board.native.stage.${lane()}`)}</span>}
+      </Show>
       <Show when={props.card.kind === "entry"}>
         <span class="board-quiet">{t("orchestra.board.native.notAdmitted")}</span>
       </Show>
@@ -31,7 +35,7 @@ export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; 
       <Show when={props.card.issue.paused || props.card.issue.holdBeforeMerge}>
         <span class="board-held-note">{t("orchestra.board.paused.plain")}</span>
       </Show>
-      <Show when={props.card.native?.decisionID}>
+      <Show when={props.overview ? hasOpenOwnerDecision(props.card, props.board?.questions ?? []) : props.card.native?.decisionID}>
         <span class="board-held-note">{t("orchestra.board.native.decisionPending")}</span>
       </Show>
       <Show when={props.card.native?.mandateWaiting}>
