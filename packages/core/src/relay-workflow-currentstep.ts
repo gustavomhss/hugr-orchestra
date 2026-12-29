@@ -41,10 +41,12 @@ const decodeFeedback = Schema.decodeUnknownOption(Feedback)
 export const read = Effect.fn("RelayWorkflowCurrentStep.read")(function* (
   token: RelayArm.Token,
   binding: RelayArm.WorkflowBinding,
+  expectedDirectory?:string,
 ) {
   const arm = yield* ArmState.dir(token)
   const loaded = yield* ArmLoad.arm(arm)
   if (!isDeepStrictEqual(loaded.meta.workflow, binding) ||
+    (expectedDirectory!==undefined&&loaded.meta.workdir!==expectedDirectory)||
     loaded.meta.project_id !== binding.definition.publication.projectID ||
     loaded.meta.session_id !== binding.executionSessionID ||
     // The holder is checked on every read, and every provider turn of a bound child reads its step first, so a child

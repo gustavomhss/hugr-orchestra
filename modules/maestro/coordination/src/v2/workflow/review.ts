@@ -9,6 +9,8 @@ import { and, desc, eq } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
 import type { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
+import {ToolSafetySandbox} from "@orchestra/core/tool-safety-sandbox"
+import {ReviewGit} from "@orchestra/core/review-toolkit/git"
 import { FSUtil } from "@orchestra/core/fs-util"
 import type { GitCli } from "@orchestra/core/git-cli"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -27,6 +29,9 @@ export const NOT_APPROVED = "WORKFLOW_CODE_REVIEW_NOT_APPROVED"
 /** The hold of a settlement whose result is still the tree a FIX_FIRST already graded: no retry is spent. */
 export const UNADDRESSED = "WORKFLOW_CODE_REVIEW_UNADDRESSED"
 
+/** Strict Task artifact reads: no inherited Git overrides, replacement, network fetch or external diff. */
+export const literalGit=<T extends Pick<GitCli.Interface,'run'>>(git:T):T=>({...git,run:(args:string[],opts:Parameters<T['run']>[1])=>git.run(['--no-replace-objects',...(args[0]==='diff'?['diff','--no-textconv',...args.slice(1)]:args)],{...opts,extendEnv:false,env:{...ToolSafetySandbox.environment(),...ReviewGit.environment,GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1',...(opts.env?.GIT_INDEX_FILE?{GIT_INDEX_FILE:opts.env.GIT_INDEX_FILE}:{})}})}) as T
+
 /**
  * The workers' result as the code-stage review sees it. Workers never commit (their sandbox denies `.git`), so the
  * result is the working tree written as a tree object through a temporary index: the plan-reviewed head plus every
@@ -35,49 +40,62 @@ export const UNADDRESSED = "WORKFLOW_CODE_REVIEW_UNADDRESSED"
  * reviewed nor scope-checked here; only the worker write sandbox bounds them.
  */
 export const result = Effect.fn("WorkflowReviewV2.result")(function* (
-  git: GitCli.Interface,
+  git: Pick<GitCli.Interface, "run">,
   input: {
     readonly worktree: string
     readonly base: string
     readonly writePaths: readonly string[]
     readonly maxOutputBytes: number
+    readonly strictWritePaths?:boolean
   },
 ) {
   const index = path.join(os.tmpdir(), `orchestra-code-review-${randomUUID()}`)
   const env = { GIT_INDEX_FILE: index }
   const cwd = input.worktree
+  const run=(input.strictWritePaths?literalGit(git):git).run
   return yield* Effect.gen(function* () {
-    const head = yield* git.run(["rev-parse", "HEAD"], { cwd })
-    if (head.exitCode || head.text().trim() !== input.base) return { status: "head-moved" as const }
+    if(input.strictWritePaths){const filters=yield* run(["config","--get-regexp","^filter\\."],{cwd});if(filters.truncated||filters.exitCode!==1)return {status:"unsupported-filter" as const}}
+    // The native Task path can observe adjacent HEAD and index location in one literal Git invocation.
+    const paired=input.strictWritePaths?yield* run(['rev-parse','HEAD','--path-format=absolute','--git-path','index'],{cwd}):undefined
+    const raw=paired?.stdout.toString('utf8')??''
+    const matched=paired&&!paired.exitCode&&!paired.truncated&&Buffer.from(raw,'utf8').equals(paired.stdout)?/^([0-9a-f]{40}|[0-9a-f]{64})\r?\n([^\r\n\0]+)\r?\n(?![\s\S])/.exec(raw):null
+    let source:string
+    if(matched&&path.isAbsolute(matched[2]!)&&matched[2]===matched[2]!.trim()){
+      if(matched[1]!==input.base)return {status:'head-moved' as const}
+      source=matched[2]!
+    }else{
+      const head=yield* run(['rev-parse','HEAD'],{cwd})
+      if(head.exitCode||head.text().trim()!==input.base)return {status:'head-moved' as const}
+      const shared=yield* run(['rev-parse','--path-format=absolute','--git-path','index'],{cwd})
+      if(shared.exitCode||shared.truncated)return {status:'unavailable' as const}
+      source=shared.text().trim()
+    }
     // Git's racy-index check uses the index timestamp. The clone must not make cached entries look older.
-    const shared = yield* git.run(["rev-parse", "--path-format=absolute", "--git-path", "index"], { cwd })
-    if (shared.exitCode || shared.truncated) return { status: "unavailable" as const }
     const copied = yield* Effect.tryPromise(async () => {
-      const source = shared.text().trim()
       // Observe before copying: a concurrently replaced index can only require a more conservative check.
       const timestamp = Math.floor((await stat(source)).mtimeMs / 1000)
       await copyFile(source, index)
       await utimes(index, timestamp, timestamp)
     }).pipe(Effect.map(() => true), Effect.orElseSucceed(() => false), Effect.uninterruptible)
     if (!copied) return { status: "unavailable" as const }
-    const read = yield* git.run(["read-tree", "-m", input.base], { cwd, env })
-    const added = read.exitCode ? read : yield* git.run(["add", "-A", "--", "."], { cwd, env })
-    const written = added.exitCode ? added : yield* git.run(["write-tree"], { cwd, env })
+    const read = yield* run(["read-tree", "-m", input.base], { cwd, env })
+    const added = read.exitCode ? read : yield* run(["add", "-A", "--", "."], { cwd, env })
+    const written = added.exitCode ? added : yield* run(["write-tree"], { cwd, env })
     const tree = written.text().trim()
     if (written.exitCode || !/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(tree)) return { status: "unavailable" as const }
-    const names = yield* git.run(
+    const names = yield* run(
       ["diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", input.base, tree, "--", "."],
       { cwd },
     )
-    if (names.exitCode || names.truncated) return { status: "unavailable" as const }
+    if (names.exitCode || names.truncated || (input.strictWritePaths&&(!Buffer.from(names.text(),"utf8").equals(names.stdout)||(names.stdout.length&&!names.text().endsWith("\0"))))) return { status: "unavailable" as const }
     const changedPaths = names.text().split("\0").filter(Boolean)
     if (!changedPaths.length) return { status: "unchanged" as const, tree }
     // Seats append their own Atlas Memory and Knowledge under `.atlas/members/`, inside any approved scope.
     const outside = changedPaths.filter(
-      (file) => ![...input.writePaths, ".atlas/members"].some((root) => FSUtil.contains(path.resolve(cwd, root), path.resolve(cwd, file))),
+      (file) => !(input.strictWritePaths?input.writePaths:[...input.writePaths, ".atlas/members"]).some((root) => FSUtil.contains(path.resolve(cwd, root), path.resolve(cwd, file))),
     )
     if (outside.length) return { status: "outside" as const, outside }
-    const diff = yield* git.run(
+    const diff = yield* run(
       [
         "diff",
         "--binary",
@@ -202,4 +220,17 @@ export const receipt = Effect.fn("WorkflowReviewV2.receipt")(function* (
         row.data.stage === "code" &&
         row.data.artifact.headSHA === tree,
     )
+})
+
+
+/** Compare the actual current uncommitted result to a host-observed tree and diff identity. This is not review approval. */
+export const requireSameResult = Effect.fn("WorkflowReviewV2.requireSameResult")(function* (
+  git: Pick<GitCli.Interface, "run">, input: Parameters<typeof result>[1],
+  expected: { readonly tree: string; readonly sha256?: string; readonly changedPaths?: readonly string[] },
+) {
+  const current = yield* result(git, input)
+  if (current.status === "unchanged" && current.tree === expected.tree && expected.sha256 === undefined && !expected.changedPaths?.length) return current
+  if (current.status === "ready" && current.tree === expected.tree && current.sha256 === expected.sha256 &&
+    isDeepStrictEqual([...current.changedPaths].sort(), [...(expected.changedPaths ?? [])].sort())) return current
+  return yield* Effect.fail(new Error("Reviewed candidate tree is stale, unavailable or out of scope"))
 })

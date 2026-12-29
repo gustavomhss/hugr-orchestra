@@ -17,6 +17,17 @@ const backend = jail
 // Live confinement is measured with the host's real jail (seatbelt, or srt where bubblewrap is present); the
 // absent-backend HOLD case always runs below.
 const live = backend ? it.live : it.live.skip
+// Fast refusal control: a host-pinned profile must never turn into an ordinary command.
+it.live("pinned host sandbox refuses fallback and unbound read policy before any process",()=>Effect.gen(function*(){
+ const f=yield* fixture
+ const command=ChildProcess.make(f.node,["-e","require('fs').writeFileSync('must-not-run','x')"],{cwd:f.root})
+ for(const profile of [{sandbox:{enabled:true,readyPinned:true}},{requireSandbox:true,sandbox:{enabled:true,readyPinned:true,readRoots:[f.root],unconfinedFallback:true}}]){
+  const denied=yield* Effect.flip(ToolSafetySandbox.wrap(command).pipe(Effect.provideService(ToolSafety.RuntimeProfile,profile),Effect.provideService(ToolSafety.NativeContext,{directory:f.root})))
+  expect(denied.reason).toBe("sandbox-pinned-policy-invalid")
+ }
+ expect(yield* f.fs.exists(path.join(f.root,"must-not-run"))).toBe(false)
+}))
+
 const fixture = Effect.gen(function* () {
   const fs = yield* FSUtil.Service
   const processes = yield* AppProcess.Service

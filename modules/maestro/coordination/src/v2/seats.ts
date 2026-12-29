@@ -1,3 +1,4 @@
+import { MaestroBoardPlanningHost } from "./board-planning-host"
 export * as MaestroSeatsV2 from "./seats"
 
 import path from "path"
@@ -273,7 +274,7 @@ export const node = makeLocationNode({
 export const contribution: Host.Contribution = {
   id: "maestro",
   replacements: [...ArsenalNative.nativeRegistryReplacements, ...MaestroGovernanceV2.replacements],
-  nodes: [MaestroWorkflowHostV2.node, BoardTools.node],
+  nodes: [MaestroWorkflowHostV2.node, MaestroBoardPlanningHost.node, BoardTools.node],
   locationNodes: [
     MaestroSeats.node,
     node,

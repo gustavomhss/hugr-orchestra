@@ -3,15 +3,17 @@ import { closeSync, fsyncSync, openSync, renameSync, writeFileSync, writeSync } 
 import { join } from "node:path"
 import { createLiveDeliveryManager, LiveDeliveryError } from "./live-delivery-manager.ts"
 import { openLiveOutbox } from "./live-outbox.ts"
+import { liveDeliveryFixtureTimeouts } from "./live-delivery-manager-timeouts.fixture.ts"
 
 const mode = process.argv[2], url = process.argv[3], userData = process.argv[4], directory = process.argv[5], sessionID = process.argv[6]
 assert.ok(mode && url && userData && directory && sessionID)
 assert.ok(["pending", "recover", "redirect307", "redirect308"].includes(mode))
 assert.equal("bun" in process.versions, false)
+const fixtureTimeouts = liveDeliveryFixtureTimeouts(mode)
 const segment = { id: "cd84522b-caf9-4cdd-8f74-7d94d4ba1eac", track: "me" as const, text: "Fixture transcript retained for delivery.", startMs: 0, endMs: 100 }
 const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 async function until(predicate: () => boolean, label: string) {
-  const end = Date.now() + 3000
+  const end = Date.now() + fixtureTimeouts.phase
   while (!predicate()) { if (Date.now() >= end) throw new Error(label); await pause(5) }
 }
 async function report(body: Record<string, unknown>) {
@@ -19,7 +21,7 @@ async function report(body: Record<string, unknown>) {
   assert.equal(response.status, 204)
 }
 async function command() {
-  const end = Date.now() + 5000
+  const end = Date.now() + fixtureTimeouts.release
   while (Date.now() < end) {
     const response = await fetch(new URL("/fixture/command", url))
     const data: { release: boolean } = await response.json()
@@ -64,7 +66,8 @@ try {
     assert.equal(record.pendingCount, 1); assert.equal(record.rememberedCount, 1)
     await report({ phase: "held", meetingID: producer.meetingID, localID: producer.localID, pending: 1 })
     if (mode === "pending") {
-      const idle = new Promise<void>((resolve) => setTimeout(resolve, 5000))
+      assert.equal(record.failures, 8)
+      const idle = new Promise<void>((resolve) => setTimeout(resolve, fixtureTimeouts.idle))
       const marker = join(userData, "ready.json"), handle = openSync(`${marker}.pending`, "wx", 0o600)
       try { writeFileSync(handle, JSON.stringify({ pid: process.pid, profileID: store.profileID, localID: producer.localID, meetingID: producer.meetingID, segmentID: segment.id })); fsyncSync(handle) }
       finally { closeSync(handle) }

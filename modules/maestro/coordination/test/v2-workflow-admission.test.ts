@@ -1,3 +1,4 @@
+import { AppProcess } from "@orchestra/core/process"
 import { expect, test } from "bun:test"
 import { Effect, type Layer, type Scope } from "effect"
 import { Database } from "@orchestra/core/database/database"
@@ -11,7 +12,7 @@ import { GovernanceRecordsV2 } from "../src/v2/governance/records"
 import { WorkflowGateV2 } from "../src/v2/governance/workflow"
 import { WorkflowAdmissionV2 } from "../src/v2/governance/workflow-admission"
 import { WorkflowRecordsV2 } from "../src/v2/workflow/records"
-import { admit, event, governanceLayer, session, worktree } from "./fixture/v2-governance"
+import { admit, event, governanceLayer, noSpawnProcessNode, session, worktree } from "./fixture/v2-governance"
 
 // The pieces of a workflow Task's admission that hold without a Relay: the Task gate that lets only a workflow Task
 // continue a bound child, the recorded holder of an arm as it moves, the stored binding read and the upstream check.
@@ -21,7 +22,7 @@ const run = <A, E>(body: (directory: string) => Effect.Effect<A, E, Layer.Succes
     Effect.scoped(
       Effect.gen(function* () {
         const directory = yield* worktree
-        return yield* body(directory).pipe(Effect.provide(governanceLayer(directory)))
+        return yield* body(directory).pipe(Effect.provide(governanceLayer(directory,undefined,[],[[AppProcess.node,noSpawnProcessNode]])))
       }),
     ),
   )

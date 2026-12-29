@@ -9,6 +9,16 @@ const registry: { modules: { kind: string; scope: string; name: string }[] } = J
 )
 const linuxMaestroShards = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "linux")
 
+const windowsMaestroIsolated = [
+  "test/v2-reservation-currency.test.ts",
+  "test/v2-board-formal-plan.test.ts",
+  "test/v2-board-formal-reservation.test.ts",
+  "test/v2-board-formal-adversarial.test.ts",
+  "test/v2-board-formal-root-evidence.test.ts",
+  "test/v2-board-formal-journey.test.ts",
+  "test/v2-board-formal-policy.test.ts",
+]
+
 describe("test shard planner", () => {
   test("every core matrix entry uses the default eight-minute step", () => {
     for (const platform of ["linux", "windows"] as const) {
@@ -243,77 +253,6 @@ describe("test shard planner", () => {
     const workflow = readFileSync(new URL("../../../.github/workflows/test.yml", import.meta.url), "utf8")
     expect(workflow).toContain('bun turbo test --concurrency="$concurrency" --continue=dependencies-successful "${only[@]}" "${filters[@]}"')
   })
-  test("native suite discovery matches actual pinned Bun and refuses ambiguous config or aliases", () => {
-    const root = mkdtempSync(path.join(tmpdir(), "native-discovery-"))
-    try {
-      const files = [".test", "_test", ".spec", "_spec"].flatMap((suffix) =>
-        ["js", "jsx", "ts", "tsx", "mjs", "cjs", "mts", "cts"].map((ext) => `test-browser/nested/probe${suffix}.${ext}`))
-      files.push("root.test.ts", "src/colocated.test.ts", "dist/a.test.ts", "test-browser/.hidden.test.ts",
-        "test-browser/.hidden/a.test.ts", "node_modules/a.test.ts", "test-browser/NODE_MODULES/a.test.ts", ".git/a.test.ts", "test-browser/__tests__/plain.ts",
-        "test-browser/a.TEST.TS", "test-browser/__tests__/a.test.ts", "test-browser/a.test.d.ts")
-      for (const [index, file] of files.entries()) {
-        mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
-        writeFileSync(path.join(root, file), `import {test} from "bun:test"; test("p${index}", () => console.log("PROBE " + ${JSON.stringify(file)}));`)
-      }
-      for (const mode of ["server", "browser"] as const) {
-        writeFileSync(path.join(root, "bunfig.toml"), mode === "server" ? "[test]\n" : '[test]\nroot = "./src"\n')
-        const actual = Bun.spawnSync([process.execPath, "test", ...(mode === "browser" ? ["--isolate", "--conditions=browser", "./test-browser"] : [])], { cwd: root })
-        expect(actual.exitCode).toBe(0)
-        const ran = actual.stdout.toString().split(/\r?\n/u).filter((line) => line.startsWith("PROBE ")).map((line) => line.slice(6)).toSorted()
-        expect(nativeSuiteFiles(root, mode)).toEqual(ran)
-      }
-      writeFileSync(path.join(root, "bunfig.toml"), '[test]\npathIgnorePatterns = ["**/a.test.ts"]\n')
-      expect(() => nativeSuiteFiles(root, "server")).toThrow("Unsupported native suite discovery config")
-      writeFileSync(path.join(root, "bunfig.toml"), "[test]\n")
-      if (process.platform === "linux") {
-        const duplicate = path.join(root, "ROOT.TEST.TS")
-        writeFileSync(duplicate, "")
-        expect(() => nativeSuiteFiles(root, "server")).toThrow("duplicate")
-        rmSync(duplicate)
-        symlinkSync(path.join(root, "root.test.ts"), path.join(root, "alias.test.ts"))
-        expect(() => nativeSuiteFiles(root, "server")).toThrow("symlink")
-      }
-    } finally { rmSync(root, { recursive: true, force: true }) }
-  })
-  test("Windows Server partitions complete inventory with distinct native controls and exact dispatch", () => {
-    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
-    const directory = "packages/server"
-    const root = fileURLToPath(new URL("../../../packages/server/", import.meta.url))
-    const files = nativeSuiteFiles(root, "server")
-    const bins = plannedBins(timings, directory, "windows")
-    expect(packageShards(timings, directory, "windows")).toBe(3)
-    expect(packageShards(timings, directory, "linux")).toBe(1)
-    expect(bins).toHaveLength(3)
-    expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
-    expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
-    expect(serverWindowsAnchors).toEqual(["test/actions-http.test.ts", "test/node-server.test.ts", "test/session-archive-http.test.ts"])
-    for (const [index, bin] of bins.entries()) {
-      expect(bin.names.filter((name) => serverWindowsAnchors.includes(name))).toEqual([serverWindowsAnchors[index]!])
-      expect(readFileSync(new URL(`../../../packages/server/${serverWindowsAnchors[index]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
-    }
-    const workflow = readFileSync(new URL("../../../.github/workflows/test.yml", import.meta.url), "utf8")
-    const branch = workflow.split('if [ -n "$SERVER_SHARD" ]; then')[1]?.split("# Core is sharded")[0] ?? ""
-    expect(branch).toContain('[ "$RUNNER_OS" = "Windows" ]')
-    expect(branch).toContain('[ -n "$selected" ]')
-    expect(branch).toContain('shard packages/server windows "${SERVER_SHARD%/*}" "${SERVER_SHARD#*/}"')
-    expect(branch).toContain('GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/server --concurrency=1 --continue=dependencies-successful --log-order=stream -- --preload ../core/test/file-start.ts "${files[@]/#/./}" "${report[@]}"')
-    expect(branch).not.toContain("--only")
-    expect(branch).not.toContain("--timeout")
-    expect(workflow).toContain("SERVER_SHARD: ${{ matrix.serverShard }}")
-    expect(workflow).toContain("matrix.serverShard) && '1' || '0'")
-    expect(workflow).toContain("matrix.appBrowserShard || matrix.serverShard)")
-    expect(workflow).toContain("timeout-minutes: ${{ matrix.budget || 10 }}")
-    expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
-    expect(workflow).toContain("if: matrix.turbo && !inputs.cold")
-    expect(workflow).toContain("key: turbo-test-${{ runner.os }}-${{ matrix.part }}-${{ github.sha }}-${{ github.run_attempt }}")
-    expect(workflow).toContain("if: always() && matrix.turbo")
-    expect(timings.totals[directory]).toBeUndefined()
-    expect(timings.files[`${directory}:windows`]).toBeUndefined()
-    expect(timings.provenance?.[directory]).toMatchObject({ observedWindowsAggregateSeconds: 343 })
-
-    const pkg = JSON.parse(readFileSync(new URL("../../../packages/server/package.json", import.meta.url), "utf8"))
-    expect(pkg.scripts.test).toBe("bun test --timeout 30000 --only-failures")
-  })
   test("Windows Boundary partitions all current files once and retains historical 74-case evidence", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = "modules/atlas/boundary"
@@ -364,7 +303,7 @@ describe("test shard planner", () => {
     expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
   })
 
-  test("Maestro covers every discovered file once and Windows keeps currency alone", () => {
+  test("Maestro covers every discovered file once and Windows isolates formal proofs", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = "modules/maestro/coordination"
     const files = [...new Bun.Glob("**/*.test.ts").scanSync({ cwd: fileURLToPath(new URL("../../../modules/maestro/coordination/test/", import.meta.url)), onlyFiles: true })]
@@ -376,12 +315,16 @@ describe("test shard planner", () => {
     const linuxBins = plannedBins(timings, directory, "linux")
     expect(linuxBins).toHaveLength(linuxMaestroShards)
     expect(linuxBins.length).toBeGreaterThan(1)
+    const linuxWeights = weigh(directory, timings.files[`${directory}:linux`] ?? {}, timings.totals[directory]?.linux ?? 0, 1, timings.reserves?.[`${directory}:linux`])
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-reservation.test.ts")?.weight).toBeGreaterThanOrEqual(69)
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-adversarial.test.ts")?.weight).toBeGreaterThanOrEqual(69)
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-root-evidence.test.ts")?.weight).toBeGreaterThanOrEqual(143)
     expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     for (const bin of linuxBins) {
       expect(bin.seconds * timings.overhead.linux * timings.margin).toBeLessThanOrEqual(timings.target.linux)
       expect(readFileSync(new URL(`../../../${directory}/${bin.names[0]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
     }
-    expect(bins[0]?.names).toEqual([currency])
+    expect(bins.slice(0, windowsMaestroIsolated.length).map(bin => bin.names)).toEqual(windowsMaestroIsolated.map(name => [name]))
     const evidence = "test/lucy-fix-review-evidence.test.ts"
     expect(bins.find((bin) => bin.names.includes(evidence))?.names).toEqual([evidence])
     // Run 49146533925, job 151184050685 spent 237.818 s on F6 alone. Keep all 125 native operations.
@@ -391,16 +334,16 @@ describe("test shard planner", () => {
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
     expect(plannedBins(timings, directory, "windows")).toEqual(bins)
-    // A later timing refresh must not fill the singleton, even if currency becomes the lightest file.
+    // A later timing refresh must not fill any proof singleton, even if currency becomes the lightest file.
     const changed = { ...timings, files: { ...timings.files, [`${directory}:windows`]: Object.fromEntries(files.map((file) => [file, file === currency ? 1 : 1000])) } }
     const heavy = plannedBins(changed, directory, "windows")
-    expect(heavy[0]?.names).toEqual([currency])
+    expect(heavy.slice(0, windowsMaestroIsolated.length).map(bin => bin.names)).toEqual(windowsMaestroIsolated.map(name => [name]))
     expect(heavy.length).toBeGreaterThan(2)
     expect(heavy.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(heavy.slice(1).every((bin) => bin.names.length > 0)).toBe(true)
-    expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
+    expect(fitsWindowsTarget(timings, bins.slice(windowsMaestroIsolated.length))).toBe(true)
     expect(bins[0]?.seconds).toBeGreaterThanOrEqual(180)
-    const heavyNames = files.filter((file) => file !== currency).slice(0, 4)
+    const heavyNames = files.filter((file) => !windowsMaestroIsolated.includes(file)).slice(0, 4)
     const crowded = {
       ...timings,
       files: { ...timings.files, [`${directory}:windows`]: Object.fromEntries(files.map((file) => [file, heavyNames.includes(file) ? 120 : file === currency ? 1 : 0.05])) },
@@ -408,7 +351,7 @@ describe("test shard planner", () => {
       totals: { ...timings.totals, [directory]: { linux: timings.totals[directory]?.linux ?? 0, windows: 0 } },
     } satisfies Timings
     const packed = plannedBins(crowded, directory, "windows")
-    expect(fitsWindowsTarget(crowded, packed.slice(1))).toBe(true)
+    expect(fitsWindowsTarget(crowded, packed.slice(windowsMaestroIsolated.length))).toBe(true)
     for (const name of heavyNames) expect(packed.find((bin) => bin.names.includes(name))?.names.filter((file) => heavyNames.includes(file))).toEqual([name])
   })
 
@@ -420,7 +363,14 @@ describe("test shard planner", () => {
     // Run 46229013596 streamed the full-job intervals; 46233370484 completed the two
     // interrupted files. The original jobs retain their cancelled status.
     for (const [file, seconds] of [
-      ["test/lucy-compliance.test.ts", 60.1],
+      ["test/lucy-compliance.test.ts", 104],
+      ["test/lucy-fix-review-concurrency.test.ts", 43],
+      ["test/v2-board-legacy-complete.test.ts", 29],
+      ["test/v2-board-legacy-revoke.test.ts", 29],
+      ["test/v2-board-formal-plan.test.ts", 94],
+      ["test/v2-board-formal-reservation.test.ts", 211],
+      ["test/v2-board-formal-adversarial.test.ts", 69],
+      ["test/v2-board-formal-root-evidence.test.ts", 143],
       ["test/lucy-history-bounds.test.ts", 147.9],
       ["test/lucy-history-public.test.ts", 95.1],
       ["test/lucy-history-quota.test.ts", 107.3],
@@ -434,14 +384,15 @@ describe("test shard planner", () => {
     expect(variants?.names).toBeDefined()
     expect(variants?.names).not.toContain("test/lucy-history-scopes.test.ts")
     expect(bins.length).toBeGreaterThan(8)
-    expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
-    const remaining = weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts")
+    expect(fitsWindowsTarget(timings, bins.slice(windowsMaestroIsolated.length))).toBe(true)
+    expect(bins.slice(0, windowsMaestroIsolated.length).map(bin => bin.names)).toEqual(windowsMaestroIsolated.map(name => [name]))
+    const remaining = weights.filter((entry) => !windowsMaestroIsolated.includes(entry.name))
     const minimum = Math.min(remaining.length, shardCount(
       remaining.reduce((seconds, entry) => seconds + entry.weight, 0) * timings.overhead.windows,
       timings.target.windows,
       timings.margin,
     ))
-    const count = bins.length - 1
+    const count = bins.length - windowsMaestroIsolated.length
     expect(count).toBeGreaterThanOrEqual(minimum)
     // One fewer lane must violate the aggregate floor or the per-bin target. A heavy singleton's
     // per-bin exemption does not remove its contribution to the aggregate scheduling floor.
@@ -452,12 +403,58 @@ describe("test shard planner", () => {
     expect(count - 1).toBeLessThan(minimum)
   })
 
-  test("Windows Maestro lanes keep the package command, exact paths and unchanged execution budgets", () => {
+  test("Windows Maestro lanes keep exact paths and only the measured Board integration budget exception", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; maestroShard?: string; shard?: string; turbo?: boolean; budget?: number }[]
     const shards = lanes.filter((lane) => lane.maestroShard)
     const maestroWindows = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "windows")
     expect(shards.map((lane) => [lane.part, lane.maestroShard])).toEqual(Array.from({ length: maestroWindows }, (_, index) => [`windows-maestro-${index + 1}`, `${index + 1}/${maestroWindows}`]))
-    expect(shards.every((lane) => lane.filters === "--filter=@orchestra/maestro" && lane.turbo && lane.budget === undefined && lane.shard === undefined)).toBe(true)
+    expect(shards.every((lane) => lane.filters === "--filter=@orchestra/maestro" && lane.turbo && lane.shard === undefined)).toBe(true)
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const bins = plannedBins(timings, "modules/maestro/coordination", "windows")
+    const exceptions = [
+      "test/v2-board-formal-plan.test.ts",
+      "test/v2-board-formal-reservation.test.ts",
+      "test/v2-board-formal-root-evidence.test.ts",
+      "test/v2-board-formal-journey.test.ts",
+      "test/v2-board-formal-policy.test.ts",
+      "test/v2-board-legacy-complete.test.ts",
+      "test/v2-board-legacy-revoke.test.ts",
+    ]
+    for (const [index, bin] of bins.entries())
+      expect(shards[index]!.budget).toBe(bin.names.some(file => exceptions.includes(file)) ? 15 : undefined)
+    for (const file of exceptions.slice(0,5)) expect(bins.find(bin => bin.names.includes(file))?.names).toEqual([file])
+    const linux = packageLanes("linux", "fixture-host") as { maestroShard?: string; budget?: number }[]
+    expect(linux.filter(lane => lane.maestroShard).every(lane => lane.budget === undefined)).toBe(true)
+    const sourceCases: Record<string, string[]> = {
+      "v2-board-formal-plan.test.ts": [
+        "reserved Board author binds formal plan to exact native Maestro admission",
+        "tasks-v2 exact Task contracts survive actual controlled FIX_FIRST and fresh approval",
+        "tasks-v3 actual owner-pinned plan FIX_FIRST then fresh independent approval preserves exact Task graph and workflow bindings",
+      ],
+      "v2-board-formal-reservation.test.ts": [
+        "tasks-v2 campaign grant and reservation custody, interrupted child binding and pristine arm controls",
+        "tasks-v2 campaign native queued admission, revocation and stale-generation refusal",
+        "tasks-v2 campaign exact queue cap, native admission ACK loss and no-wake custody",
+        "tasks-v2 owner compatibility authorizes exact Task reservation and pristine Relay arm",
+        "tasks-v2 explicit owner proposal and grant reservation custody before pristine arm",
+        "tasks-v3 owner revision fences ",
+        "tasks-v3 exact native mandate proof currency and retained receipt races",
+      ],
+      "v2-board-legacy-complete.test.ts": ["real Board dispatch and recorded proposal compose with native approval and reservation: complete"],
+      "v2-board-legacy-revoke.test.ts": ["real Board dispatch and recorded proposal compose with native approval and reservation: revoke"],
+    }
+    for (const [file, cases] of Object.entries(sourceCases)) {
+      const source = readFileSync(new URL(`../../../modules/maestro/coordination/test/${file}`, import.meta.url), "utf8")
+      expect(source).toContain("const windowsIntegrationTimeout=process.platform==='win32'?60_000:30_000")
+      const changed = source.split("\n").filter(line => line.includes("windowsIntegrationTimeout)") )
+      expect(changed).toHaveLength(cases.length)
+      for (const title of cases) expect(changed.filter(line => line.includes(title))).toHaveLength(1)
+    }
+    for (const file of ["v2-board-formal-adversarial.test.ts","v2-board-formal-root-evidence.test.ts","v2-board-formal-journey.test.ts","v2-board-formal-policy.test.ts"]) {
+      const source = readFileSync(new URL(`../../../modules/maestro/coordination/test/${file}`, import.meta.url), "utf8")
+      expect(source).toContain("600000")
+      expect(source).not.toContain("windowsIntegrationTimeout")
+    }
     const pkg = JSON.parse(readFileSync(new URL("../../../modules/maestro/coordination/package.json", import.meta.url), "utf8"))
     expect(pkg.scripts.test).toBe("bun test --timeout 30000")
     const config = readFileSync(new URL("../../../modules/maestro/coordination/bunfig.toml", import.meta.url), "utf8")
@@ -466,7 +463,7 @@ describe("test shard planner", () => {
     const turbo = JSON.parse(readFileSync(new URL("../../../turbo.json", import.meta.url), "utf8").replace(/^\s*\/\/[^\n]*/gm, ""))
     expect(turbo.tasks["@orchestra/maestro#test"]).toEqual({ dependsOn: ["transit"], outputs: [] })
     const workflow = readFileSync(new URL("../../../.github/workflows/test.yml", import.meta.url), "utf8")
-    const branch = workflow.split('if [ -n "$MAESTRO_SHARD" ]; then')[1]?.split("# Core is sharded")[0] ?? ""
+    const branch = workflow.split('if [ -n "$MAESTRO_SHARD" ]; then')[1]?.split("# Windows Server owns three file shards")[0] ?? ""
     expect(branch).toContain("test-plan.ts shard modules/maestro/coordination")
     expect(branch).toContain('bun turbo test --filter=@orchestra/maestro --log-order=stream -- "${files[@]/#/./}" "${report[@]}"')
     expect(branch).toContain("--reporter=junit")

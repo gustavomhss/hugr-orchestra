@@ -637,21 +637,20 @@ describe("module-boundary gate", () => {
     }
   })
 
-  test("R18 rejects direct returns through relative, .js, public, alias, reexport and literal loader spellings", () => {
-    const sources = [
+  for (const [index, source] of [
       'import { session } from "../session"', 'import { session } from "../session.js"',
       'import { session } from "@fx/core/session"', 'import { session } from "@core/session"',
       'export { session } from "../session"', 'import { type T, session } from "../session"',
       'export const load = () => import("../session")', 'export const value = require("../session")',
       'import type { session } from "../session"', 'export type { session } from "../session"',
       'export type Value = typeof import("../session")', 'import value = require("../session")',
-    ]
-    for (const source of sources) {
+  ].entries()) {
+    test(`R18 rejects direct returns through relative, .js, public, alias, reexport and literal loader spellings (${index + 1})`, () => {
       const root = directed(source)
       expect(found(root), source).toEqual([expect.objectContaining({ rule: "R18", file: leaf })])
       expect(gate(root).code).toBe(1)
-    }
-  })
+    })
+  }
 
   test("R18 preserves allowed type-only consumers and closed canonical contracts, including self namespaces", () => {
     expect(found(directed('import type { session } from "../session"', "value"))).toEqual([])

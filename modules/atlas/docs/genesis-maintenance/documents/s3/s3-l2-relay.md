@@ -76,3 +76,9 @@ Pinned sources: [modules/maestro/coordination/src/v2/workflow/host.ts](https://g
 Para blank output ou aparente completion: localizar token/WP, conferir state, stderr, ledger/verify e a prova dos artefatos atuais. Para busy: não contornar lock. Para revision drift: comparar bytes/revisão vinculados. Para judge unavailable: registrar indisponibilidade; stub/calibração não substitui revisão. Para host_check ausente ou schema inválido: falha nomeada, não pass.
 
 Este L2 é candidato estático; não executou arm, gate, audit, Python ou workflow. Runtime/CI `NOT_RUN`, custo não medido `UNKNOWN`, J1/J2 e binding pendentes. Preflight, catálogo e integridade não equivalem a aprovação.
+
+## Native Board — scoped source maintenance (aggregate)
+
+Native Task generation binds distinct retained child/worktree/arm and exact signed ledger. Scope/model/physical/drift checks and actual no-retry transport hold uncertain outcomes. Controlled prior signed grade/acceptance is verified read-only before separate official checkpoint; no missing sandbox bypass.
+
+Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. Source code tree `0322eedcb40dbbb9958bd20f6d6f8cf9977ab301`. Direct source anchors: `modules/maestro/coordination/src/v2/governance/workflow-admission.ts`; `modules/maestro/coordination/src/v2/workflow/host.ts`; `packages/core/src/relay-workflow-session.ts`; `packages/core/src/relay-workflow-transition.ts`; `packages/core/src/relay.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

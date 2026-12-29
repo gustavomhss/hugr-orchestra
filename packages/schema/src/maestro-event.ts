@@ -7,8 +7,13 @@ import { MaestroContext } from "./maestro-context"
 import { Review } from "./maestro-review"
 import { RelayArm } from "./relay-arm"
 import { UpstreamAttribution } from "./upstream-attribution"
+import { Model } from "./model"
+import {BoardTaskPlacement} from "./board-task-placement"
+import {NativeWPAcceptancePin} from "./board"
 
-export { Review }
+import { Task, Integration } from "./maestro-task-event"
+
+export { Review, Task, Integration }
 
 export namespace Approval {
   export const Presented = Event.define({
@@ -186,6 +191,12 @@ export namespace Admission {
     },
   })
   export type Decided = typeof Decided.Type
+
+  export const BoardDecided=Event.define({type:'maestro.admission.board_decided',durable:{version:1,aggregate:'sessionID'},schema:{...Decided.data.fields,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,captureActivityID:Schema.NonEmptyString,dispatchEventID:Schema.NonEmptyString,replyID:Schema.NonEmptyString,intentionHash:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))}})
+  export type BoardDecided=typeof BoardDecided.Type
+  export const BoardRequested=Event.define({type:'maestro.admission.board_requested',durable:{version:1,aggregate:'sessionID'},schema:{sessionID:Schema.NonEmptyString,messageID:Schema.NonEmptyString,dispatchEventID:Schema.NonEmptyString,boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,captureActivityID:Schema.NonEmptyString,intentionHash:Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),model:Model.Ref,prompt:Schema.NonEmptyString}})
+  export type BoardRequested=typeof BoardRequested.Type
+
 }
 
 export namespace PlanRevision {
@@ -279,6 +290,21 @@ export namespace PlanRevision {
       })),
     ) satisfies Event.Definition<typeof Recorded.type, typeof RecordedV3Data>
   export type RecordedV3 = typeof RecordedV3.Type
+
+  // Reserved Board-native planning authors use the opaque admissionMessageID field for the exact private BoardDecided event receipt; historical unreserved authors retain direct admission message IDs.
+  export const RecordedV4 = Event.define({
+    type: Recorded.type,
+    durable: { version: 4, aggregate: "sessionID" },
+    schema: {
+      ...RecordedV3Data.fields,
+      revision: Schema.Literal("v4"),
+      upstreamAttribution: UpstreamAttribution.BoardNative,
+      workflowBinding: RelayArm.WorkflowDefinition,
+      taskWorkflowBindings:optional(Schema.Array(Schema.Struct({taskID:Schema.NonEmptyString,definition:RelayArm.WorkflowDefinition})).check(Schema.isMinLength(1),Schema.isMaxLength(256))),
+      wpAcceptancePin:optional(NativeWPAcceptancePin),
+    },
+  })
+  export type RecordedV4 = typeof RecordedV4.Type
 }
 
 export namespace Context {
@@ -474,6 +500,10 @@ export namespace Validation {
   export type RecordedV3 = typeof RecordedV3.Type
 }
 
+const BoardTaskOrigin=Schema.Struct({
+  boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,planRevisionID:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,
+  taskID:Schema.NonEmptyString,definitionHash:Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),validationRef:Schema.NonEmptyString,reviewRef:Schema.NonEmptyString,taskMandateRevision:NonNegativeInt,campaignID:Schema.NullOr(Schema.String),placement:optional(BoardTaskPlacement.Origin),
+})
 export namespace Authorization {
   export const Granted = Event.define({
     type: "maestro.authorization.granted",
@@ -499,6 +529,12 @@ export namespace Authorization {
     },
   })
   export type Granted = typeof Granted.Type
+  const {approvalMessageID:_,...commonGrantFields}=Granted.data.fields
+  export const GrantedV2=Event.define({type:Granted.type,durable:{version:2,aggregate:'sessionID'},schema:{
+    ...commonGrantFields,methodVersion:Schema.Literal('board-task-delegation-v1'),boardOrigin:BoardTaskOrigin,
+    authority:Schema.Struct({kind:Schema.Literal('campaign-acquisition'),scopeEventID:Schema.NonEmptyString,campaignID:Schema.NonEmptyString})
+  }})
+  export type GrantedV2=typeof GrantedV2.Type
 }
 
 export namespace Dispatch {
@@ -536,117 +572,19 @@ export namespace Dispatch {
     },
   })
   export type ReservedV2 = typeof ReservedV2.Type
-}
-
-export namespace Task {
-  export const WorkflowBound = Event.define({
-    type: "maestro.task.workflow_bound",
-    durable: { version: 1, aggregate: "executionSessionID" },
-    schema: {
-      executionSessionID: RelayArm.WorkflowBinding.fields.executionSessionID,
-      authorityMessageID: RelayArm.WorkflowSettlement.fields.assistantMessageID,
-      authorityCallID: Schema.NonEmptyString,
-      token: RelayArm.Token,
-      binding: RelayArm.WorkflowBinding,
-    },
+  export const ReservedV3 = Event.define({
+    type: ReservedV2.type,
+    durable:{version:3,aggregate:"sessionID"},
+    schema:{...ReservedV2.data.fields,boardOrigin:Schema.Struct({
+      boardProjectID:Schema.NonEmptyString,issueID:Schema.NonEmptyString,planRevisionID:Schema.NonEmptyString,mandateID:Schema.NonEmptyString,
+    })}
   })
-  export type WorkflowBound = typeof WorkflowBound.Type
-
-  // One workflow settlement that held for a code review before the arm graded it, so it spent no ledger entry. The
-  // authorized resume of the Task reads it to continue that step instead of replaying. Durable only, not public.
-  export const WorkflowReviewHeld = Event.define({
-    type: "maestro.task.workflow_review_held",
-    durable: { version: 1, aggregate: "executionSessionID" },
-    schema: {
-      executionSessionID: RelayArm.WorkflowBinding.fields.executionSessionID,
-      token: RelayArm.Token,
-      assistantMessageID: RelayArm.WorkflowSettlement.fields.assistantMessageID,
-      expected: RelayArm.WorkflowPosition,
-    },
+  export type ReservedV3 = typeof ReservedV3.Type
+  export const ReservedV4=Event.define({
+    type:ReservedV2.type,durable:{version:4,aggregate:'sessionID'},
+    schema:{...ReservedV2.data.fields,boardOrigin:BoardTaskOrigin}
   })
-  export type WorkflowReviewHeld = typeof WorkflowReviewHeld.Type
-
-  // A code review that did not approve graded the held reply `assistantMessageID` on the authorized resume, leaving the
-  // step at `expected`. The newest such record of a step names the review whose findings ride every later attempt of it
-  // until a new review decides. Durable only, not public.
-  export const WorkflowReviewFindings = Event.define({
-    type: "maestro.task.workflow_review_findings",
-    durable: { version: 1, aggregate: "executionSessionID" },
-    schema: {
-      executionSessionID: RelayArm.WorkflowBinding.fields.executionSessionID,
-      token: RelayArm.Token,
-      reviewID: Schema.NonEmptyString,
-      assistantMessageID: RelayArm.WorkflowSettlement.fields.assistantMessageID,
-      expected: RelayArm.WorkflowPosition,
-    },
-  })
-  export type WorkflowReviewFindings = typeof WorkflowReviewFindings.Type
-  // A workflow arm moved from an execution Session that never ran a provider turn (`from`, whose own WorkflowBound
-  // record stays and which never takes the arm again) to the child that took it (`executionSessionID`). The authority
-  // fields name the Task call that moved it. A move that stopped before its record (a crash) is recorded later by
-  // another call, named in `recoveredBy` instead, since the moving call is no longer known. Durable only, not public.
-  export const WorkflowRebound = Event.define({
-    type: "maestro.task.workflow_rebound",
-    durable: { version: 1, aggregate: "executionSessionID" },
-    schema: {
-      executionSessionID: RelayArm.WorkflowBinding.fields.executionSessionID,
-      from: RelayArm.WorkflowBinding.fields.executionSessionID,
-      token: RelayArm.Token,
-      authorityMessageID: Schema.optional(RelayArm.WorkflowSettlement.fields.assistantMessageID),
-      authorityCallID: Schema.optional(Schema.NonEmptyString),
-      recoveredBy: Schema.optional(Schema.Struct({
-        authorityMessageID: RelayArm.WorkflowSettlement.fields.assistantMessageID,
-        authorityCallID: Schema.NonEmptyString,
-      })),
-    },
-  })
-  export type WorkflowRebound = typeof WorkflowRebound.Type
-
-  // F2.11: the logical work item an execution Session carries. `taskId` is never a Session ID; the event ID is
-  // derived from the execution Session, so one Session binds at most one logical task.
-  export const Bound = Event.define({
-    type: "maestro.task.bound",
-    durable: { version: 1, aggregate: "executionSessionID" },
-    schema: {
-      taskId: Schema.NonEmptyString,
-      projectID: Schema.NonEmptyString,
-      memberID: Schema.NonEmptyString,
-      executionSessionID: Schema.NonEmptyString,
-      authoritySessionID: Schema.NonEmptyString,
-      source: Schema.Literals(["host", "user", "dispatch", "governed"]),
-    },
-  })
-  export type Bound = typeof Bound.Type
-
-  // What a Task call added to the prompt it admits into its child (`promptID`), recorded before the prompt so every
-  // exact retry admits the same text: the dispatch call that resumed the child (`resumeRef`, the earlier runtime's resume marker) and a
-  // native Atlas seat's resume admission (the earlier runtime's admission part metadata). The event ID is derived from the child and the
-  // prompt, so one prompt records at most one. Durable only, not public.
-  export const ResumeAdmitted = Event.define({
-    type: "maestro.task.resume_admitted",
-    durable: { version: 1, aggregate: "executionSessionID" },
-    schema: {
-      executionSessionID: Schema.NonEmptyString,
-      promptID: Schema.NonEmptyString,
-      resumeRef: optional(Schema.NonEmptyString),
-      atlasResume: optional(
-        Schema.Struct({
-          schema: Schema.Literal("atlas-resume-admission-v1"),
-          key: Schema.Struct({
-            projectID: Schema.String,
-            memoryOwner: Schema.String,
-            logicalResumeID: Schema.String,
-            kind: Schema.Literals(["task", "pr"]),
-            id: Schema.String,
-          }),
-          residency: Schema.Literal("admitted"),
-          verdict: Schema.Struct({ ok: Schema.Boolean, ref: optional(Schema.Unknown), refusal: optional(Schema.String) }),
-          text: Schema.String,
-        }),
-      ),
-    },
-  })
-  export type ResumeAdmitted = typeof ResumeAdmitted.Type
+  export type ReservedV4=typeof ReservedV4.Type
 }
 
 export namespace WorkResult {
@@ -705,6 +643,26 @@ export const Definitions = Event.inventory(
   WorkResult.Decided,
 )
 
+/** A host-verified local immutable artifact, not a remote merge or production release. */
 /** Maestro events stored and replayed by the host but never part of the public event surface. */
-export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowRebound,
-  Task.WorkflowReviewFindings, Task.ResumeAdmitted)
+export const DurableOnlyDefinitions = Event.inventory(
+  Admission.BoardRequested,
+  Admission.BoardDecided,
+  Integration.Recorded,
+  PlanRevision.RecordedV4,
+  Dispatch.ReservedV3,
+  Dispatch.ReservedV4,
+  Authorization.GrantedV2,
+  Task.WorkflowBoundV2,
+  Task.WorkflowBoundV3,
+  Task.PackageObserved,
+  Review.BoardOriginRecorded,
+  Review.TaskReceived,
+  Review.BoardSessionReserved,
+  Review.BoardTurnAuthorized,
+  Task.WorkflowReviewHeld,
+  Task.WorkflowReviewHeldV2,
+  Task.WorkflowRebound,
+  Task.WorkflowReviewFindings,
+  Task.ResumeAdmitted,
+)

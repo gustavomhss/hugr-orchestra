@@ -10,6 +10,7 @@ import { AppProcess } from "./process"
 import { makeGlobalNode } from "./effect/app-node"
 import { File } from "./file"
 import { KeyedMutex } from "./effect/keyed-mutex"
+import { makeWorktree, Worktree, WorktreeError } from "./git/worktree"
 
 export class Repository extends Schema.Class<Repository>("Git.Repository")({
   worktree: AbsolutePath,
@@ -41,18 +42,7 @@ export class OperationError extends Schema.TaggedErrorClass<OperationError>()("G
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
-export class Worktree extends Schema.Class<Worktree>("Git.Worktree")({
-  directory: AbsolutePath,
-  kind: Schema.Literals(["main", "linked"]),
-}) {}
-
-export class WorktreeError extends Schema.TaggedErrorClass<WorktreeError>()("Git.WorktreeError", {
-  operation: Schema.Literals(["create", "remove", "list"]),
-  message: Schema.String,
-  directory: Schema.optional(AbsolutePath),
-  forceRequired: Schema.optional(Schema.Boolean),
-  cause: Schema.optional(Schema.Defect()),
-}) {}
+export { Worktree, WorktreeError } from "./git/worktree"
 
 export class PatchError extends Schema.TaggedErrorClass<PatchError>()("Git.PatchError", {
   operation: Schema.Literals(["capture", "apply", "reset"]),
@@ -115,6 +105,7 @@ export interface Interface {
     readonly create: (input: {
       repository: Repository
       directory: AbsolutePath
+      pinnedCommit?: string
     }) => Effect.Effect<Repository, WorktreeError>
     readonly remove: (input: {
       repository: Repository
@@ -190,6 +181,14 @@ const layer = Layer.effect(
 
       const cwd = path.dirname(dotgit)
       const git = run(cwd, proc)
+      // Observe adjacent repository paths together; unusual or unsupported output retains the original discovery path.
+      const paired=yield* git(['rev-parse','--show-toplevel','--git-dir','--git-common-dir'])
+      const match=paired.exitCode===0?/^([^\r\n\0\uFFFD]+)\r?\n([^\r\n\0\uFFFD]+)\r?\n([^\r\n\0\uFFFD]+)\r?\n(?![\s\S])/.exec(paired.text):null
+      if(match)return new Repository({
+        worktree:AbsolutePath.make(resolvePath(cwd,match[1]!)),
+        gitDirectory:AbsolutePath.make(resolvePath(cwd,match[2]!)),
+        commonDirectory:AbsolutePath.make(resolvePath(cwd,match[3]!)),
+      })
       const topLevel = yield* git(["rev-parse", "--show-toplevel"])
       const gitDir = yield* git(["rev-parse", "--git-dir"])
       const commonDir = yield* git(["rev-parse", "--git-common-dir"])
@@ -858,75 +857,7 @@ const layer = Layer.effect(
       })
     })
 
-    const worktreeRun = Effect.fnUntraced(function* (
-      operation: "create" | "remove" | "list",
-      repository: Repository,
-      args: string[],
-      worktreeDirectory?: AbsolutePath,
-      cwd = repository.worktree,
-    ) {
-      const result = yield* proc
-        .run(ChildProcess.make("git", args, { cwd, extendEnv: true, stdin: "ignore" }))
-        .pipe(
-          Effect.mapError(
-            (cause) => new WorktreeError({ operation, directory: worktreeDirectory, message: cause.message, cause }),
-          ),
-        )
-      if (result.exitCode === 0) return result.stdout.toString("utf8")
-      const message = result.stderr.toString("utf8").trim() || result.stdout.toString("utf8").trim() || "Git failed"
-      return yield* new WorktreeError({
-        operation,
-        directory: worktreeDirectory,
-        message,
-        forceRequired: operation === "remove" && /contains modified or untracked files|is dirty/i.test(message),
-      })
-    })
-
-    const worktreeCreate = Effect.fn("Git.worktree.create")(function* (input: {
-      repository: Repository
-      directory: AbsolutePath
-    }) {
-      yield* worktreeRun(
-        "create",
-        input.repository,
-        ["worktree", "add", "--detach", input.directory, "HEAD"],
-        input.directory,
-      )
-      const repository = yield* discover(input.directory)
-      if (repository) return repository
-      return yield* new WorktreeError({
-        operation: "create",
-        directory: input.directory,
-        message: "Created worktree could not be opened",
-      })
-    })
-
-    const worktreeRemove = Effect.fn("Git.worktree.remove")(function* (input: {
-      repository: Repository
-      directory: AbsolutePath
-      force: boolean
-    }) {
-      yield* worktreeRun(
-        "remove",
-        input.repository,
-        ["worktree", "remove", ...(input.force ? ["--force"] : []), input.directory],
-        input.directory,
-        input.repository.commonDirectory,
-      )
-    })
-
-    const worktreeList = Effect.fn("Git.worktree.list")(function* (repository: Repository) {
-      return (yield* worktreeRun("list", repository, ["worktree", "list", "--porcelain"]))
-        .split("\n")
-        .filter((line) => line.startsWith("worktree "))
-        .map(
-          (line, index) =>
-            new Worktree({
-              directory: AbsolutePath.make(resolvePath(repository.worktree, line.slice("worktree ".length).trim())),
-              kind: index === 0 ? "main" : "linked",
-            }),
-        )
-    })
+    const worktree = makeWorktree(proc, discover, resolvePath)
 
     return Service.of({
       repo: { discover, clone, create },
@@ -934,7 +865,7 @@ const layer = Layer.effect(
       history: { head, branch, defaultRemoteBranch: remoteHead, rootCommits: roots },
       sync: { fetchRemotes: fetch, fetchBranch, checkoutRemoteBranch: checkout, resetHard: reset },
       change: { capture, apply, discard },
-      worktree: { create: worktreeCreate, remove: worktreeRemove, list: worktreeList },
+      worktree,
       index: { refresh, ignored },
       tree: {
         capture: captureTree,

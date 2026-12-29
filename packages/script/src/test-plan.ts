@@ -131,9 +131,9 @@ export function plannedBins(timings: Timings, directory: string, platform: Platf
   return balance(weights, count, anchors)
 }
 
-// Currency stays alone: ordinary anchor balancing would put later files into that bin.
-// The complement is packed by weight. One complement bin held every other file and the Windows
-// step died at 8 minutes (runs 46101527531 and 46108116756) after the Lucy engagement files landed.
+// Currency and formal Board proofs stay alone, independent of timing refreshes.
+// The remaining complement is packed by weight under the existing Windows target. Run 52131815894
+// proved the prior plan/reservation bins exceeded actual test deadlines and job budget.
 function maestroWindowsBins(timings: Timings) {
   const directory = "modules/maestro/coordination"
   const weights = weigh(
@@ -143,13 +143,23 @@ function maestroWindowsBins(timings: Timings) {
     UNTIMED_FLOOR,
     timings.reserves?.[`${directory}:windows`],
   )
-  const currency = weights.find((entry) => entry.name === "test/v2-reservation-currency.test.ts")
-  const remaining = weights.filter((entry) => entry !== currency)
-  if (!currency || remaining.length === 0) throw new Error("Windows Maestro requires currency and a nonempty complement")
-  return [
-    { seconds: currency.weight, names: [currency.name] },
-    ...packComplement(remaining, timings),
+  const isolatedNames = [
+    "test/v2-reservation-currency.test.ts",
+    "test/v2-board-formal-plan.test.ts",
+    "test/v2-board-formal-reservation.test.ts",
+    "test/v2-board-formal-adversarial.test.ts",
+    "test/v2-board-formal-root-evidence.test.ts",
+    "test/v2-board-formal-journey.test.ts",
+    "test/v2-board-formal-policy.test.ts",
   ]
+  const fixed = isolatedNames.map((name) => {
+    const entry = weights.find((weight) => weight.name === name)
+    if (!entry) throw new Error("Missing isolated Windows Maestro proof: " + name)
+    return { seconds: entry.weight, names: [name] }
+  })
+  const remaining = weights.filter((entry) => !isolatedNames.includes(entry.name))
+  if (remaining.length === 0) throw new Error("Windows Maestro requires a nonempty complement")
+  return [...fixed, ...packComplement(remaining, timings)]
 }
 
 // The raw shard count can still leave one bin over the Windows target after longest-first packing.
@@ -322,17 +332,6 @@ function readTimings() {
   return JSON.parse(readFileSync(timingsFile, "utf8")) as Timings
 }
 
-if (import.meta.main) {
-  const [command, ...args] = process.argv.slice(2)
-  if (command === "plan") plan(readTimings())
-  else if (command === "shard") shard(readTimings(), args)
-  else if (command === "refresh") refresh(readTimings(), args[0])
-  else {
-    console.error("usage: test-plan.ts plan | shard <directory> <linux|windows> <shard> <shards> | refresh <junit directory>")
-    process.exit(2)
-  }
-}
-
 function shard(timings: Timings, args: string[]) {
   const [directory, platform, index, count] = args
   const shards = Number(count)
@@ -403,9 +402,21 @@ export function coreShards(name: Platform, host: string, count: number) {
 // other Maestro files are packed into as many bins as their measured time needs. Process-query and rollback have an independent lane. Package scopes
 // stay disjoint except those explicit file partitions. The libs complement still owns future packages. Relay and
 // repo gates keep their existing lanes; neither shares a bulk package's clock.
+const windowsBoardIntegrationBudgetFiles = new Set([
+  "test/v2-board-formal-plan.test.ts",
+  "test/v2-board-formal-reservation.test.ts",
+  "test/v2-board-formal-root-evidence.test.ts",
+  "test/v2-board-formal-journey.test.ts",
+  "test/v2-board-formal-policy.test.ts",
+  "test/v2-board-legacy-complete.test.ts",
+  "test/v2-board-legacy-revoke.test.ts",
+])
+
 export function packageLanes(name: Platform, host: string) {
   const linux = name === "linux"
-  const maestroShards = packageShards(readTimings(), "modules/maestro/coordination", name)
+  const timings = readTimings()
+  const windowsMaestro = linux ? undefined : maestroWindowsBins(timings)
+  const maestroShards = windowsMaestro?.length ?? packageShards(timings, "modules/maestro/coordination", name)
   const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? ["maestro"] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
   // This matrix keeps the build-time generator on Linux; native Windows regressions were
   // separately qualified in #1653 (docs/audits/evidence/g3-qualification-recovery-20261201.json).
@@ -444,7 +455,7 @@ export function packageLanes(name: Platform, host: string) {
     lane("desktop-node", "desktop Node", filters(["desktop"]), { desktop: "node", electron: linux }),
     ...Array.from({ length: maestroShards }, (_, index) => lane(`maestro-${index + 1}`, `maestro ${index + 1}/${maestroShards}`, filters(["maestro"]), {
       maestroShard: `${index + 1}/${maestroShards}`,
-      ...(linux ? { electron: true } : {}),
+      ...(linux ? { electron: true } : windowsMaestro![index]!.names.some((file) => windowsBoardIntegrationBudgetFiles.has(file)) ? { budget: 15 } : {}),
     })),
     // Windows script remains separate from the libs lane.
     ...(linux ? [] : [
@@ -516,4 +527,15 @@ function refresh(timings: Timings, directory: string | undefined) {
   }
   writeFileSync(timingsFile, JSON.stringify(timings, null, 2) + "\n")
   console.error(`refreshed ${[...measured.keys()].join(", ")} from ${reports.length} reports`)
+}
+
+if (import.meta.main) {
+  const [command, ...args] = process.argv.slice(2)
+  if (command === "plan") plan(readTimings())
+  else if (command === "shard") shard(readTimings(), args)
+  else if (command === "refresh") refresh(readTimings(), args[0])
+  else {
+    console.error("usage: test-plan.ts plan | shard <directory> <linux|windows> <shard> <shards> | refresh <junit directory>")
+    process.exit(2)
+  }
 }

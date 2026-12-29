@@ -126,3 +126,9 @@ Quando o protocolo sintético da prova 06 é analisado, diferencie a identidade 
 ## Evidência local de testes na revisão de PR
 
 Para investigar uma omissão, confira as últimas oito delegações do Maestro e as últimas 32 chamadas locais de bash por sessão, os caminhos, as capturas de árvore e o estado final da chamada. A contagem vem do resumo de unittest quando reconhecido. Uma execução local não substitui a CI. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Native Board — scoped source maintenance (aggregate)
+
+Current actual controlled host routes stage, read and reconcile expert evidence from retained sessions. Genuine holds (including missing sandbox) are visible and cannot be converted into verdict/grade/closure. Exact signed grade and immutable Task acceptance separate; WP closure requires General/named coverage/pinned policy; paused or resource-held consumers remain staged only when eligible.
+
+Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. Source code tree `0322eedcb40dbbb9958bd20f6d6f8cf9977ab301`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-insights.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-package.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

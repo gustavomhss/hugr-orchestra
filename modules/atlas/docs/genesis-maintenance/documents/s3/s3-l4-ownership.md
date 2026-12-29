@@ -86,3 +86,9 @@ Não transfira ownership porque um diretório tem muitos arquivos, um documento 
 ## Evidência local de testes na revisão de PR
 
 O Core mantém os comprovantes. O Maestro seleciona os que pertencem à revisão e a Lucy avalia a evidência. A verificação local registra o resultado de um comando anterior. Os controles obrigatórios do repositório mantêm autoridade própria. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Native Board — scoped source maintenance (aggregate)
+
+Project owner supplies explicit campaign scope and versioned acceptance policy; one Maestro controls each acquired canonical WP. Archie plans, independent Lucy reviews, backend specialist Relay executes/grades, General advisory does not close. Exact Maestro official Task/WP acceptance and resource/predecessor gates govern successor preparation; no default human decision or duplicated execution.
+
+Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. Source code tree `0322eedcb40dbbb9958bd20f6d6f8cf9977ab301`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-insights.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-package.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

@@ -8137,6 +8137,1557 @@ export type ServerTrustRevokeInput = { readonly directory: { readonly directory:
 
 export type ServerTrustRevokeOutput = void
 
+export type ServerBoardNativeScopeOptionsInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+}
+
+export type ServerBoardNativeScopeOptionsOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string | null
+  readonly through: number | null
+  readonly availability: "disabled" | "unavailable" | "available"
+  readonly reason: string | null
+  readonly authorities: ReadonlyArray<{ readonly sessionID: string; readonly title: string }>
+  readonly candidates: ReadonlyArray<{
+    readonly issueID: string
+    readonly claimable: boolean
+    readonly reason: string | null
+    readonly claimCampaignID: string | null
+    readonly wpPolicy?: { readonly canSet: boolean; readonly canRevoke: boolean; readonly reason: string | null }
+  }>
+  readonly wpPolicies?: ReadonlyArray<{
+    readonly issueID: string
+    readonly revision: number
+    readonly eventID: string
+    readonly selection: {
+      readonly mode: "local-maestro-linear-named-v1"
+      readonly requiredCases: ReadonlyArray<{
+        readonly file: string
+        readonly name: string
+        readonly minAssertions: number
+      }>
+    } | null
+  }>
+}
+
+export type ServerBoardNativeScopeInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+      | {
+          readonly kind: "wp-acceptance-policy-set"
+          readonly issueID: string
+          readonly expectedRevision: number
+          readonly selection: {
+            readonly mode: "local-maestro-linear-named-v1"
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          } | null
+        }
+  }["projectID"]
+  readonly commandID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+      | {
+          readonly kind: "wp-acceptance-policy-set"
+          readonly issueID: string
+          readonly expectedRevision: number
+          readonly selection: {
+            readonly mode: "local-maestro-linear-named-v1"
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          } | null
+        }
+  }["commandID"]
+  readonly action: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly action:
+      | {
+          readonly kind: "campaign-create"
+          readonly title: string
+          readonly authoritySessionID: string
+          readonly memberWPIDs: ReadonlyArray<string>
+          readonly acquiredWPIDs: ReadonlyArray<string>
+          readonly budgetUsd: number | null
+        }
+      | {
+          readonly kind: "sprint-set"
+          readonly sprintID: string | null
+          readonly expectedRevision: number
+          readonly title: string
+          readonly memberWPIDs: ReadonlyArray<string>
+        }
+      | {
+          readonly kind: "wp-acceptance-policy-set"
+          readonly issueID: string
+          readonly expectedRevision: number
+          readonly selection: {
+            readonly mode: "local-maestro-linear-named-v1"
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          } | null
+        }
+  }["action"]
+}
+
+export type ServerBoardNativeScopeOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly scopeID: string
+  readonly kind: "campaign" | "sprint" | "wp-acceptance-policy"
+  readonly eventID: string
+  readonly through: number
+  readonly policyRevision?: number
+}
+
+export type ServerBoardNativeCaptureInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["projectID"]
+  readonly commandID: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["commandID"]
+  readonly title: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["title"]
+  readonly body: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["body"]
+  readonly epic: {
+    readonly projectID: string
+    readonly commandID: string
+    readonly title: string
+    readonly body: string
+    readonly epic: number | null
+  }["epic"]
+}
+
+export type ServerBoardNativeCaptureOutput = {
+  readonly activity: string
+  readonly issue?: {
+    readonly id: string
+    readonly number: number
+    readonly ref: string
+    readonly epic: number | null
+    readonly title: string
+    readonly body: string
+    readonly type: "feature" | "bug" | "chore"
+    readonly stage: "intake" | "backlog" | "ready" | "building" | "review" | "queue" | "shipped" | "cut"
+    readonly position: number
+    readonly estimate: ("s" | "m" | "l") | null
+    readonly seat: string | null
+    readonly sessionID: string | null
+    readonly branch: string | null
+    readonly prNumber: number | null
+    readonly holdBeforeMerge: boolean
+    readonly paused: boolean
+    readonly stageEnteredAt: number
+    readonly githubNumber: number | null
+    readonly steps: ReadonlyArray<{
+      readonly title: string
+      readonly status: "pending" | "active" | "done" | "skipped"
+      readonly now: string | null
+    }>
+    readonly dependsOn: ReadonlyArray<string>
+    readonly area?: ReadonlyArray<string> | null
+    readonly order?: number | null
+    readonly queue?: {
+      readonly status: "waiting" | "running" | "green" | "conflict" | "held"
+      readonly bundle: number | null
+      readonly urgent: boolean
+      readonly queuedAt: number
+    } | null
+  }
+}
+
+export type ServerBoardNativeInsightsInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+  readonly period: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["period"]
+  readonly timezone: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["timezone"]
+  readonly fromDate?: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["fromDate"]
+  readonly toDate?: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["toDate"]
+  readonly scope: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["scope"]
+  readonly scopeID?: {
+    readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+    readonly timezone: string
+    readonly fromDate?: string | undefined
+    readonly toDate?: string | undefined
+    readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+    readonly scopeID?: string | undefined
+  }["scopeID"]
+}
+
+export type ServerBoardNativeInsightsOutput =
+  | { readonly kind: "unsupported"; readonly coreProjectID: string }
+  | {
+      readonly kind: "bound"
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly through: number | null
+      readonly period: "day" | "week" | "month" | "quarter" | "semester" | "year" | "custom"
+      readonly timezone: string
+      readonly from: number
+      readonly to: number
+      readonly asOf: number
+      readonly scope: "project" | "epic" | "campaign" | "sprint" | "wp" | "unassigned"
+      readonly scopeID: string | null
+      readonly membership: "current-membership" | "campaign-acquired"
+      readonly title: string
+      readonly memberCount: number
+      readonly attributedWPCount: number
+      readonly legacyWPCount: number
+      readonly sharedWPCount: number
+      readonly totals: {
+        readonly started: number
+        readonly settled: number
+        readonly errors: number
+        readonly toolCalls: number
+        readonly toolErrors: number
+        readonly unmatchedToolErrors: number
+        readonly incomplete: number
+        readonly knownUsage: number
+        readonly knownCost: number
+        readonly unknownUsage: number
+        readonly unknownCost: number
+        readonly usd: number | null
+        readonly durationMs: number | null
+        readonly tokens: {
+          readonly input: number
+          readonly output: number
+          readonly reasoning: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        } | null
+        readonly partial: boolean
+      }
+      readonly unallocatedRootActivity: {
+        readonly started: number
+        readonly settled: number
+        readonly errors: number
+        readonly toolCalls: number
+        readonly toolErrors: number
+        readonly unmatchedToolErrors: number
+        readonly incomplete: number
+        readonly knownUsage: number
+        readonly knownCost: number
+        readonly unknownUsage: number
+        readonly unknownCost: number
+        readonly usd: number | null
+        readonly durationMs: number | null
+        readonly tokens: {
+          readonly input: number
+          readonly output: number
+          readonly reasoning: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        } | null
+        readonly partial: boolean
+      } | null
+      readonly byModel: ReadonlyArray<{
+        readonly seat: string
+        readonly provider: string
+        readonly model: string
+        readonly variant: string | null
+        readonly metrics: {
+          readonly started: number
+          readonly settled: number
+          readonly errors: number
+          readonly toolCalls: number
+          readonly toolErrors: number
+          readonly unmatchedToolErrors: number
+          readonly incomplete: number
+          readonly knownUsage: number
+          readonly knownCost: number
+          readonly unknownUsage: number
+          readonly unknownCost: number
+          readonly usd: number | null
+          readonly durationMs: number | null
+          readonly tokens: {
+            readonly input: number
+            readonly output: number
+            readonly reasoning: number
+            readonly cacheRead: number
+            readonly cacheWrite: number
+          } | null
+          readonly partial: boolean
+        }
+      }>
+      readonly byWP: ReadonlyArray<{
+        readonly issueID: string
+        readonly ref: string
+        readonly title: string
+        readonly metrics: {
+          readonly started: number
+          readonly settled: number
+          readonly errors: number
+          readonly toolCalls: number
+          readonly toolErrors: number
+          readonly unmatchedToolErrors: number
+          readonly incomplete: number
+          readonly knownUsage: number
+          readonly knownCost: number
+          readonly unknownUsage: number
+          readonly unknownCost: number
+          readonly usd: number | null
+          readonly durationMs: number | null
+          readonly tokens: {
+            readonly input: number
+            readonly output: number
+            readonly reasoning: number
+            readonly cacheRead: number
+            readonly cacheWrite: number
+          } | null
+          readonly partial: boolean
+        }
+      }>
+      readonly delivery: {
+        readonly acceptedWP: number
+        readonly reviewFixes: number
+        readonly undatedAcceptances: number
+        readonly undatedReviewFixes: number
+      }
+      readonly coverage: {
+        readonly invalidMetadata: number
+        readonly unavailableAttribution: number
+        readonly ambiguousFacts: number
+        readonly taskExecution: "unqualified"
+        readonly relayRetries: "unqualified"
+        readonly infrastructureCosts: "unqualified"
+        readonly budgetEnforcement: "unqualified"
+      }
+    }
+
+export type ServerBoardNativePlanInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly through: { readonly through: number }["through"]
+}
+
+export type ServerBoardNativePlanOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string | null
+      readonly issueID: string
+      readonly through: number
+      readonly kind: "unsupported"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly through: number
+      readonly kind: "not-planned"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly through: number
+      readonly kind: "verified"
+      readonly planRef: string
+      readonly planEventID: string
+      readonly revisionHash: string
+      readonly goal: { readonly value: string; readonly source: "stakeholder" | "maestro" | "orientation" | "upstream" }
+      readonly acceptance: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly scope: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly constraints: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly assumptions: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly risks: ReadonlyArray<{
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }>
+      readonly reviewRequirement: {
+        readonly value: string
+        readonly source: "stakeholder" | "maestro" | "orientation" | "upstream"
+      }
+      readonly sections: ReadonlyArray<{
+        readonly title:
+          | "Definition of Done"
+          | "Invariants"
+          | "Quality Standards"
+          | "Completeness Criteria"
+          | "Success Criteria"
+        readonly body: string
+      }>
+      readonly tasks: ReadonlyArray<{
+        readonly id: string
+        readonly key: string
+        readonly title: string
+        readonly goal: string
+        readonly dependsOn: ReadonlyArray<string>
+        readonly sections: ReadonlyArray<{
+          readonly title:
+            | "Definition of Done"
+            | "Invariants"
+            | "Quality Standards"
+            | "Completeness Criteria"
+            | "Success Criteria"
+          readonly body: string
+        }>
+        readonly definitionStatus: "proposed" | "plan-approved" | "repair-requested"
+        readonly executionReadiness?:
+          | "graph-unqualified"
+          | "awaiting-plan-review"
+          | "changes-required"
+          | "dependencies-satisfied"
+          | "waiting-for-closure"
+        readonly taskMandateStatus?:
+          | "proposed"
+          | "placement-reserved"
+          | "placed"
+          | "authorized"
+          | "bound"
+          | "queued"
+          | "turn-recorded"
+          | "turn-held"
+          | "candidate-recorded"
+          | "review-bound"
+          | "review-recorded"
+          | "grade-recorded"
+          | "accepted"
+          | "revoked"
+        readonly taskAdmission?: { readonly eventID: string; readonly promptID: string; readonly admittedSeq: number }
+        readonly taskTurn?: {
+          readonly eventID: string
+          readonly position: string
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly replyID: string
+            readonly stepStartedEventID: string
+            readonly stepEndedEventID: string
+            readonly executionAttemptID: string
+            readonly continuations?: ReadonlyArray<{
+              readonly replyID: string
+              readonly stepStartedEventID: string
+              readonly stepEndedEventID: string
+              readonly executionAttemptID: string
+              readonly tools: ReadonlyArray<{
+                readonly callID: string
+                readonly name: string
+                readonly calledEventID: string
+                readonly settledEventID: string
+                readonly outcome: "succeeded" | "failed"
+              }>
+            }>
+          }
+        }
+        readonly taskHeld?: {
+          readonly eventID: string
+          readonly position: string
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly executionAttemptID: string
+            readonly attemptPhase: "settled" | "held"
+            readonly nativeReason: "failed" | "interrupted" | "provider-outcome-unknown" | "tool-outcome-unknown"
+          }
+        }
+        readonly taskCandidate?: {
+          readonly eventID: string
+          readonly position: string
+          readonly receipt: {
+            readonly turnEventID: string
+            readonly placementEventID: string
+            readonly baseSHA: string
+            readonly tree: string
+            readonly sha256: string
+            readonly changedPaths: ReadonlyArray<string>
+            readonly artifactRef: string
+          }
+        }
+        readonly taskReview?: {
+          readonly eventID: string
+          readonly candidateEventID: string
+          readonly reviewerSessionID: string
+          readonly model: { readonly id: string; readonly providerID: string; readonly variant?: string }
+        }
+        readonly taskReviewBlocked?: {
+          readonly eventID: string
+          readonly candidateEventID: string
+          readonly reviewerSessionID: string
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly replyID: string
+            readonly stepStartedEventID: string
+            readonly stepEndedEventID: string
+            readonly executionAttemptID: string
+            readonly factsHash: string
+            readonly replyHash: string
+            readonly blockers: ReadonlyArray<{
+              readonly kind: string
+              readonly reason: string
+              readonly code?: string
+              readonly ref?: string
+            }>
+          }
+        }
+        readonly taskReviewResult?: {
+          readonly eventID: string
+          readonly reviewReceiptID: string
+          readonly verdict: "APPROVE" | "FIX_FIRST" | "REJECT"
+          readonly receipt: {
+            readonly promptID: string
+            readonly admittedSeq: number
+            readonly promotedSeq: number
+            readonly assistantMessageID: string
+            readonly toolCallID: string
+            readonly stepStartedEventID: string
+            readonly stepEndedEventID: string
+            readonly calledEventID: string
+            readonly successEventID: string
+            readonly executionAttemptID: string
+            readonly finalReplyID: string
+            readonly finalStepStartedEventID: string
+            readonly finalStepEndedEventID: string
+          }
+        }
+        readonly taskGradeResult?: {
+          readonly eventID: string
+          readonly reviewEventID: string
+          readonly reviewReceiptID: string
+          readonly proof: {
+            readonly anchor: string
+            readonly evaluation: {
+              readonly outcome:
+                | "advance"
+                | "complete"
+                | "gate-fail"
+                | "regression-fail"
+                | "escalate"
+                | "parked"
+                | "noop"
+                | "defect"
+                | "refused"
+                | "busy"
+                | "revision-drift"
+              readonly wp?: string
+              readonly next?: string
+              readonly failing: ReadonlyArray<string>
+              readonly reason?: string
+              readonly defect?: "position-lost" | "inject-missing" | "unknown-kind" | "arm-missing" | "agent-mismatch"
+              readonly inject?: { readonly file: string; readonly sha: string }
+              readonly ledgerSeq: number
+              readonly capture?: {
+                readonly complete: boolean
+                readonly results: ReadonlyArray<{
+                  readonly name: string
+                  readonly status: "pass" | "fail" | "skip" | "missing" | "acquisition-error"
+                  readonly exitCode?: number
+                  readonly provenance: {
+                    readonly source: "session-event" | "host-check"
+                    readonly projectID: string
+                    readonly sessionID: string
+                    readonly eventID: string
+                    readonly revision?: string
+                    readonly revisionKind?: "git" | "source" | "event"
+                    readonly revisionUnavailable?: "not-captured" | "not-applicable"
+                  }
+                }>
+              }
+            }
+            readonly checklist: ReadonlyArray<{
+              readonly seq: number
+              readonly h: string
+              readonly item: string
+              readonly verdict: "pass" | "fail"
+              readonly graded_by: "deterministic"
+              readonly oracle: string
+              readonly host_check?: "package-verification" | "cold-review"
+              readonly event_id?: string
+              readonly revision?: string
+            }>
+          }
+        }
+        readonly taskAcceptance?: {
+          readonly eventID: string
+          readonly proof: {
+            readonly gradeEventID: string
+            readonly candidateEventID: string
+            readonly reviewReceiptID: string
+            readonly baseSHA: string
+            readonly tree: string
+            readonly sha256: string
+            readonly candidateRef: string
+            readonly commitSHA: string
+            readonly acceptedRef: string
+            readonly gradeAnchor: string
+            readonly policy: "local-immutable-task-v1"
+          }
+        }
+        readonly taskDependencyBasis?: {
+          readonly taskID: string
+          readonly acceptanceEventID: string
+          readonly commitSHA: string
+          readonly tree: string
+          readonly acceptedRef: string
+        }
+        readonly executionWorkflow?: {
+          readonly documentID: string
+          readonly versionID: string
+          readonly materializationDigest: string
+          readonly writePaths: ReadonlyArray<string>
+        }
+      }> | null
+      readonly wpAcceptancePin?: {
+        readonly policy: {
+          readonly kind: "named-package-cases-v1"
+          readonly policyRef: string
+          readonly requiredCases: ReadonlyArray<{
+            readonly file: string
+            readonly name: string
+            readonly minAssertions: number
+          }>
+        }
+        readonly policyHash: string
+      }
+      readonly wpAssessment?: {
+        readonly eventID: string
+        readonly replyID: string
+        readonly reportHash: string
+        readonly report: {
+          readonly candidateRef: string
+          readonly verdict: "ready" | "blocked"
+          readonly axioms: ReadonlyArray<{
+            readonly name:
+              | "Completeness Criteria"
+              | "Success Criteria"
+              | "Invariants"
+              | "Quality Standards"
+              | "Definition of Done"
+            readonly status: "satisfied" | "blocked"
+            readonly evidence: ReadonlyArray<string>
+            readonly note: string
+          }>
+          readonly notes: ReadonlyArray<string>
+        }
+        readonly coverage: "declared-controls-only"
+      }
+      readonly wpClosure?: {
+        readonly eventID: string
+        readonly receiptRef: string
+        readonly proof: {
+          readonly chainEventID: string
+          readonly assessmentEventID: string
+          readonly assessmentReplyID: string
+          readonly assessmentHash: string
+          readonly gradeEventID: string
+          readonly gradeAnchor: string
+          readonly packageObservationID: string
+          readonly packageReportHash: string
+          readonly commitSHA: string
+          readonly tree: string
+          readonly acceptedRef: string
+          readonly policy: {
+            readonly kind: "named-package-cases-v1"
+            readonly policyRef: string
+            readonly requiredCases: ReadonlyArray<{
+              readonly file: string
+              readonly name: string
+              readonly minAssertions: number
+            }>
+          }
+          readonly policyHash: string
+        }
+      }
+      readonly readiness: {
+        readonly validationID: string
+        readonly workCardHash: string
+        readonly version: string
+        readonly checks: ReadonlyArray<{
+          readonly id: string
+          readonly status: "PASS" | "FAIL" | "HOLD"
+          readonly detail: string
+        }>
+      }
+      readonly review: {
+        readonly status: "pending" | "blocked" | "rejected" | "changes-requested" | "recorded-approval"
+        readonly eventID: string | null
+        readonly receiptID: string | null
+        readonly blockers: ReadonlyArray<{
+          readonly kind: string
+          readonly reason: string
+          readonly ref: string | null
+        }>
+        readonly findings: ReadonlyArray<{
+          readonly path: string
+          readonly line: number
+          readonly message: string
+          readonly severity: "P0" | "P1" | "P2" | "P3" | null
+        }>
+      }
+    }
+
+export type ServerBoardNativePlanningInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+}
+
+export type ServerBoardNativePlanningOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string | null
+  readonly issueID: string
+  readonly availability: "disabled" | "unavailable" | "available"
+  readonly reason: string | null
+  readonly authorities: ReadonlyArray<{
+    readonly sessionID: string
+    readonly title: string
+    readonly model: { readonly id: string; readonly providerID: string; readonly variant?: string }
+  }>
+  readonly preparation: {
+    readonly planningInputID: string | null
+    readonly planningStatus: "not-prepared" | "queued" | "promoted"
+    readonly authorityInputID: string | null
+    readonly authorityStatus: "not-prepared" | "request-recorded" | "queued" | "promoted"
+    readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
+  } | null
+}
+
+export type ServerBoardNativeStageInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: { readonly projectID: string; readonly authoritySessionID: string }["projectID"]
+  readonly authoritySessionID: { readonly projectID: string; readonly authoritySessionID: string }["authoritySessionID"]
+}
+
+export type ServerBoardNativeStageOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly authoritySessionID: string
+  readonly sessionID: string
+  readonly dispatchEventID: string
+  readonly inputID: string
+  readonly status: "queued" | "promoted"
+  readonly authorityInputID: string
+  readonly authorityStatus: "queued" | "promoted"
+  readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
+}
+
+export type ServerBoardNativePlanningReconcileInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly checkpoint: "admission" | "plan" | "plan-review"
+  }["projectID"]
+  readonly dispatchEventID: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly checkpoint: "admission" | "plan" | "plan-review"
+  }["dispatchEventID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly checkpoint: "admission" | "plan" | "plan-review"
+  }["expectedRevision"]
+  readonly checkpoint: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly checkpoint: "admission" | "plan" | "plan-review"
+  }["checkpoint"]
+}
+
+export type ServerBoardNativePlanningReconcileOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "admission-recorded"
+      readonly receiptID: string
+      readonly outcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-ready"
+      readonly planRef: string
+      readonly eventID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-review-recorded"
+      readonly planRef: string
+      readonly eventID: string
+      readonly disposition: "pass" | "repair" | "rejected"
+      readonly receiptID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-review-recorded"
+      readonly planRef: string
+      readonly eventID: string
+      readonly disposition: "blocked"
+      readonly sourceReplyID: string
+    }
+
+export type ServerBoardNativeTaskPrepareInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly planReviewEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly planReviewEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly planReviewEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly planReviewEventID: string
+    readonly expectedTaskRevision: number
+  }["planReviewEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly planReviewEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskPrepareOutput = {
+  readonly kind: "task-queue-recorded"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly taskID: string
+  readonly planRef: string
+  readonly planReviewEventID: string
+  readonly campaignID: string
+  readonly expectedTaskRevision: number
+  readonly mandateID: string
+  readonly sessionID: string
+  readonly promptID: string
+  readonly admittedSeq: number
+  readonly eventID: string
+  readonly status: "queued"
+  readonly wakeRequested: false
+}
+
+export type ServerBoardNativeTaskReconcileInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly queueEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["queueEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskReconcileOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly taskID: string
+      readonly queueEventID: string
+      readonly expectedTaskRevision: number
+      readonly mandateID: string
+      readonly sessionID: string
+      readonly eventID: string
+      readonly kind: "task-turn-recorded"
+      readonly status: "recorded-ungraded"
+      readonly promptID: string
+      readonly replyID: string
+      readonly stepEventID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly taskID: string
+      readonly queueEventID: string
+      readonly expectedTaskRevision: number
+      readonly mandateID: string
+      readonly sessionID: string
+      readonly eventID: string
+      readonly kind: "task-turn-held"
+      readonly status: "outcome-unconfirmed"
+    }
+
+export type ServerBoardNativeTaskReviewPrepareInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly turnEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly turnEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly turnEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly turnEventID: string
+    readonly expectedTaskRevision: number
+  }["turnEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly turnEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskReviewPrepareOutput = {
+  readonly kind: "task-review-prepared"
+  readonly status: "review-bound"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly taskID: string
+  readonly turnEventID: string
+  readonly expectedTaskRevision: number
+  readonly mandateID: string
+  readonly sessionID: string
+  readonly candidateEventID: string
+  readonly eventID: string
+  readonly reviewerSessionID: string
+}
+
+export type ServerBoardNativeTaskReviewReconcileInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewBindEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewBindEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly reviewBindEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewBindEventID: string
+    readonly expectedTaskRevision: number
+  }["reviewBindEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewBindEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskReviewReconcileOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly taskID: string
+      readonly reviewBindEventID: string
+      readonly expectedTaskRevision: number
+      readonly mandateID: string
+      readonly sessionID: string
+      readonly reviewerSessionID: string
+      readonly candidateEventID: string
+      readonly eventID: string
+      readonly kind: "task-review-recorded"
+      readonly status: "review-recorded-ungraded"
+      readonly receiptID: string
+      readonly verdict: "APPROVE" | "FIX_FIRST" | "REJECT"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly taskID: string
+      readonly reviewBindEventID: string
+      readonly expectedTaskRevision: number
+      readonly mandateID: string
+      readonly sessionID: string
+      readonly reviewerSessionID: string
+      readonly candidateEventID: string
+      readonly eventID: string
+      readonly kind: "task-review-blocked"
+      readonly status: "review-blocked"
+      readonly sourceReplyID: string
+    }
+
+export type ServerBoardNativeTaskGradeReconcileInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly reviewEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["reviewEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskGradeReconcileOutput = {
+  readonly kind: "task-grade-recorded"
+  readonly status: "grade-recorded-not-accepted"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly taskID: string
+  readonly reviewEventID: string
+  readonly expectedTaskRevision: number
+  readonly mandateID: string
+  readonly sessionID: string
+  readonly reviewReceiptID: string
+  readonly eventID: string
+  readonly anchor: string
+  readonly outcome: "complete" | "gate-fail"
+}
+
+export type ServerBoardNativeTaskAcceptInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly gradeEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly gradeEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly gradeEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly gradeEventID: string
+    readonly expectedTaskRevision: number
+  }["gradeEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly gradeEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskAcceptOutput = {
+  readonly kind: "task-accepted"
+  readonly status: "accepted"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly taskID: string
+  readonly gradeEventID: string
+  readonly expectedTaskRevision: number
+  readonly mandateID: string
+  readonly eventID: string
+  readonly commitSHA: string
+  readonly acceptedRef: string
+}
+
+export type ServerBoardNativeWPIntegrationPrepareInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly acceptanceEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly acceptanceEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly acceptanceEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly acceptanceEventID: string
+    readonly expectedTaskRevision: number
+  }["acceptanceEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly acceptanceEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeWPIntegrationPrepareOutput = {
+  readonly kind: "wp-integration-queued"
+  readonly status: "queued"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly taskID: string
+  readonly acceptanceEventID: string
+  readonly expectedTaskRevision: number
+  readonly chainEventID: string
+  readonly chainRef: string
+  readonly bindEventID: string
+  readonly sessionID: string
+  readonly promptID: string
+  readonly admittedSeq: number
+  readonly eventID: string
+  readonly wakeRequested: false
+}
+
+export type ServerBoardNativeWPAssessmentReconcileInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly queueEventID: string
+    readonly expectedRevision: number
+  }["projectID"]
+  readonly queueEventID: {
+    readonly projectID: string
+    readonly queueEventID: string
+    readonly expectedRevision: number
+  }["queueEventID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly queueEventID: string
+    readonly expectedRevision: number
+  }["expectedRevision"]
+}
+
+export type ServerBoardNativeWPAssessmentReconcileOutput = {
+  readonly kind: "wp-assessment-recorded"
+  readonly status: "assessment-recorded-not-accepted"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly queueEventID: string
+  readonly expectedRevision: number
+  readonly chainRef: string
+  readonly sessionID: string
+  readonly eventID: string
+  readonly replyID: string
+  readonly reportHash: string
+  readonly verdict: "ready" | "blocked"
+  readonly coverage: "declared-controls-only"
+}
+
+export type ServerBoardNativeWPCloseInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly assessmentEventID: string
+    readonly expectedRevision: number
+  }["projectID"]
+  readonly assessmentEventID: {
+    readonly projectID: string
+    readonly assessmentEventID: string
+    readonly expectedRevision: number
+  }["assessmentEventID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly assessmentEventID: string
+    readonly expectedRevision: number
+  }["expectedRevision"]
+}
+
+export type ServerBoardNativeWPCloseOutput = {
+  readonly kind: "wp-officially-closed"
+  readonly status: "officially-closed"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly assessmentEventID: string
+  readonly expectedRevision: number
+  readonly chainRef: string
+  readonly eventID: string
+  readonly receiptRef: string
+  readonly commitSHA: string
+  readonly packageObservationID: string
+  readonly policyHash: string
+}
+
+export type ServerBoardNativeProjectInput = {
+  readonly coreProjectID: { readonly coreProjectID: string }["coreProjectID"]
+}
+
+export type ServerBoardNativeProjectOutput =
+  | { readonly kind: "missing" | "conflict"; readonly coreProjectID: string }
+  | {
+      readonly kind: "bound"
+      readonly coreProjectID: string
+      readonly project: {
+        readonly id: string
+        readonly key: string
+        readonly name: string
+        readonly goal: string
+        readonly targetDate: number | null
+        readonly budgetUsd: number | null
+        readonly repoProjectID: string | null
+        readonly githubRepo: string | null
+        readonly status: "active" | "paused" | "shipped" | "archived"
+        readonly pausedReason: string | null
+        readonly autoAcceptIntake: boolean
+        readonly githubState: "off" | "ok" | "signed_out" | "rate_limited" | "error"
+        readonly githubError: string | null
+        readonly githubSyncedAt: number | null
+        readonly reviewTier: string | null
+        readonly reviewAcceptedUnavailable: ReadonlyArray<string>
+      }
+      readonly epics: ReadonlyArray<{
+        readonly id: string
+        readonly number: number
+        readonly ref: string
+        readonly title: string
+        readonly goal: string
+        readonly position: number
+        readonly status: "open" | "shipped" | "cut"
+        readonly githubMilestone: number | null
+      }>
+      readonly cards: ReadonlyArray<{
+        readonly issue: {
+          readonly id: string
+          readonly number: number
+          readonly ref: string
+          readonly epic: number | null
+          readonly title: string
+          readonly body: string
+          readonly type: "feature" | "bug" | "chore"
+          readonly stage: "intake" | "backlog" | "ready" | "building" | "review" | "queue" | "shipped" | "cut"
+          readonly position: number
+          readonly estimate: ("s" | "m" | "l") | null
+          readonly seat: string | null
+          readonly sessionID: string | null
+          readonly branch: string | null
+          readonly prNumber: number | null
+          readonly holdBeforeMerge: boolean
+          readonly paused: boolean
+          readonly stageEnteredAt: number
+          readonly githubNumber: number | null
+          readonly steps: ReadonlyArray<{
+            readonly title: string
+            readonly status: "pending" | "active" | "done" | "skipped"
+            readonly now: string | null
+          }>
+          readonly dependsOn: ReadonlyArray<string>
+          readonly area?: ReadonlyArray<string> | null
+          readonly order?: number | null
+          readonly queue?: {
+            readonly status: "waiting" | "running" | "green" | "conflict" | "held"
+            readonly bundle: number | null
+            readonly urgent: boolean
+            readonly queuedAt: number
+          } | null
+        }
+        readonly kind: "entry" | "native" | "legacy"
+        readonly native: {
+          readonly column:
+            | "archie-plan"
+            | "jimmy-discovery"
+            | "lucy-plan"
+            | "backend"
+            | "lucy-code"
+            | "integration"
+            | "finished"
+          readonly revision: number
+          readonly seat: string | null
+          readonly decisionID: string | null
+          readonly planRef: string | null
+          readonly candidateRef: string | null
+          readonly planReviewRef: string | null
+          readonly backendRef: string | null
+          readonly reviewedRef: string | null
+          readonly integrationRef: string | null
+          readonly closureRef: string | null
+          readonly mandateWaiting: boolean
+        } | null
+      }>
+      readonly questions: ReadonlyArray<{
+        readonly id: string
+        readonly issue: number | null
+        readonly epic: number | null
+        readonly text: string
+        readonly options: ReadonlyArray<{ readonly id: string; readonly label: string; readonly consequence: string }>
+        readonly recommended: string
+        readonly costOfWaiting: string | null
+        readonly blocking: boolean
+        readonly status: "open" | "answered" | "withdrawn"
+        readonly answerOption: string | null
+        readonly answerText: string | null
+        readonly answeredAt: number | null
+        readonly timeCreated: number
+      }>
+      readonly campaigns: ReadonlyArray<{
+        readonly campaignID: string
+        readonly title: string
+        readonly authoritySessionID: string
+        readonly memberWPIDs: ReadonlyArray<string>
+        readonly acquiredWPIDs: ReadonlyArray<string>
+        readonly activeWPIDs: ReadonlyArray<string>
+        readonly budgetUsd: number | null
+        readonly createdSeq: number
+      }>
+      readonly sprints: ReadonlyArray<{
+        readonly sprintID: string
+        readonly title: string
+        readonly memberWPIDs: ReadonlyArray<string>
+        readonly revision: number
+      }>
+      readonly through: number | null
+    }
+
+export type ServerBoardNativeJournalInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly after?: { readonly after?: number | undefined; readonly through?: number | undefined }["after"]
+  readonly through?: { readonly after?: number | undefined; readonly through?: number | undefined }["through"]
+}
+
+export type ServerBoardNativeJournalOutput = {
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly through: number | null
+  readonly next: number | null
+  readonly entries: ReadonlyArray<{
+    readonly id: string
+    readonly seq: number
+    readonly revision: number
+    readonly occurredAt: number | null
+    readonly actor: { readonly kind: "owner" | "seat" | "github"; readonly seat: string | null }
+    readonly kind:
+      | "adopt"
+      | "bind"
+      | "reserve-seat"
+      | "mandate"
+      | "mandate-authorize"
+      | "mandate-revoke"
+      | "task-mandate"
+      | "task-place-request"
+      | "task-placed"
+      | "task-authorize"
+      | "task-bind"
+      | "task-queued"
+      | "task-turn-recorded"
+      | "task-turn-held"
+      | "task-candidate-recorded"
+      | "task-review-bind"
+      | "task-review-blocked"
+      | "task-review-recorded"
+      | "task-grade-recorded"
+      | "task-accepted"
+      | "wp-chain-ready"
+      | "wp-chain-bind"
+      | "wp-chain-queued"
+      | "wp-chain-assessment"
+      | "wp-chain-close"
+      | "task-revoke"
+      | "message"
+      | "result"
+      | "decision-request"
+      | "decision-resolve"
+      | "close"
+    readonly taskID: string | null
+    readonly from:
+      | "archie-plan"
+      | "jimmy-discovery"
+      | "lucy-plan"
+      | "backend"
+      | "lucy-code"
+      | "integration"
+      | "finished"
+      | null
+    readonly to: "archie-plan" | "jimmy-discovery" | "lucy-plan" | "backend" | "lucy-code" | "integration" | "finished"
+    readonly outcome:
+      | "discovery-request"
+      | "plan-ready"
+      | "discovery-ready"
+      | "review-fix"
+      | "review-pass"
+      | "backend-ready"
+      | "integration-ready"
+      | null
+    readonly assessmentVerdict?: "ready" | "blocked"
+    readonly text: string | null
+    readonly toSeat: string | null
+    readonly receiptRef: string | null
+    readonly candidateRef: string | null
+    readonly questionID: string | null
+    readonly decisionID: string | null
+  }>
+}
+
 export type ServerBoardCreateInput = {
   readonly key: { readonly key: string }["key"]
   readonly title: {

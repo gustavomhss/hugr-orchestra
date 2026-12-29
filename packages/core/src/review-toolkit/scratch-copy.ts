@@ -81,7 +81,7 @@ export const revert = Effect.fn("ReviewScratch.revert")(function* (snapshot: Sna
 
 /** The commit's tree, plus for a worktree copy every file that differs from HEAD or is untracked, read from the copy. */
 const digest = Effect.fnUntraced(function* (snapshot: ProbeSnapshot.Snapshot) {
-  const tree = (yield* git(snapshot.origin, ["rev-parse", "--verify", `${snapshot.revision}^{tree}`])).trim()
+  const tree = (yield* git(snapshot.origin, ["rev-parse", "--verify", `${snapshot.revision}^{tree}`],snapshot.kind==="commit")).trim()
   const changed = snapshot.kind === "worktree"
     ? [...new Set([
       ...(yield* git(snapshot.origin, ["diff", "--name-only", "--no-renames", "-z", snapshot.revision, "--"])).split("\0"),
@@ -104,8 +104,8 @@ function treeHasher(tree: string) {
   return new Bun.CryptoHasher("sha256").update(`tree\0${tree}\0`)
 }
 
-const git = (cwd: string, args: ReadonlyArray<string>) =>
-  ResearchProcess.git(cwd, args).pipe(
+const git = (cwd: string, args: ReadonlyArray<string>,literal=false) =>
+  ResearchProcess.git(cwd, args,{literal}).pipe(
     Effect.map((data) => data.toString("utf8")),
     Effect.mapError((error) => denied(`snapshot-git-failed: ${error.command}: ${error.detail}`)),
   )

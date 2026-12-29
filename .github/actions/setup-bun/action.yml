@@ -13,6 +13,10 @@ inputs:
     description: "Seed the Windows test-only dependency cache on the release matrix producer"
     required: false
     default: "false"
+  qualification-cache:
+    description: "Exact current-run Windows test-only install role (none, seed, require)"
+    required: false
+    default: "none"
   allow-lockfile-update:
     description: "Explicit opt-out for jobs whose purpose is updating dependencies; disables installed-tree caching"
     required: false
@@ -66,19 +70,36 @@ runs:
       env:
         WARM_DEV_CACHE: ${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.workflow_ref == format('{0}/.github/workflows/cache-warm.yml@refs/heads/dev', github.repository) }}
         RELEASE_TESTS: ${{ runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && github.workflow_ref == format('{0}/.github/workflows/test.yml@{1}', github.repository, github.ref) && startsWith(github.ref, 'refs/heads/release-') }}
+        EPIC_TESTS: ${{ runner.os == 'Windows' && github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'epic' && github.workflow_ref == format('{0}/.github/workflows/test.yml@{1}', github.repository, github.ref) }}
+        SNAPSHOT_TESTS: ${{ runner.os == 'Windows' && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/ci-run-windows-seeded-') && github.workflow_ref == format('{0}/.github/workflows/test-ci.yml@{1}', github.repository, github.ref) }}
+        QUALIFICATION_CACHE: ${{ inputs.qualification-cache }}
+        QUALIFICATION_JOB: ${{ github.job }}
+        QUALIFICATION_FROZEN: ${{ inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') }}
       run: |
         set -euo pipefail
+        if [ "$QUALIFICATION_CACHE" != none ]; then
+          if [ "$QUALIFICATION_FROZEN" != true ] || [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "::error::Qualification install requires frozen exact source"
+            exit 1
+          fi
+        fi
         git ls-files -z > "$RUNNER_TEMP/orchestra-install-files"
         INSTALL_BUN_VERSION=$(bun --version) node --input-type=module <<'NODE'
         import { appendFileSync, readFileSync } from 'node:fs'
-        import { installationKey } from './packages/script/src/ci-install-inputs.ts'
+        import { installationKey, qualificationCachePrefix } from './packages/script/src/ci-install-inputs.ts'
         const files = readFileSync(process.env.RUNNER_TEMP + '/orchestra-install-files', 'utf8').split('\0').filter(Boolean)
         const key = installationKey(process.cwd(), files, `bun=${process.env.INSTALL_BUN_VERSION};node=${process.version};abi=${process.versions.modules}`)
         // A qualification install must never supply the dependency tree for a signing or publishing job.
-        const prefix = process.env.RELEASE_TESTS === 'true' ? 'test-only-' : ''
+        const role = process.env.QUALIFICATION_CACHE
+        const scope = process.env.EPIC_TESTS === 'true' ? 'epic' : process.env.SNAPSHOT_TESTS === 'true' ? 'snapshot' : undefined
+        const qualified = qualificationCachePrefix({ role, scope, job: process.env.QUALIFICATION_JOB,
+          sha: process.env.GITHUB_SHA, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT })
+        const prefix = qualified || (process.env.RELEASE_TESTS === 'true' ? 'test-only-' : '')
         appendFileSync(process.env.GITHUB_OUTPUT, `hash=${prefix}${key}\n`)
         appendFileSync(process.env.GITHUB_OUTPUT, `warm-dev-cache=${process.env.WARM_DEV_CACHE}\n`)
         appendFileSync(process.env.GITHUB_OUTPUT, `release-test=${process.env.RELEASE_TESTS}\n`)
+        appendFileSync(process.env.GITHUB_OUTPUT, `qualification-cache-seed=${role === 'seed'}\n`)
+        appendFileSync(process.env.GITHUB_OUTPUT, `qualification-cache-required=${role === 'require'}\n`)
         NODE
 
     # Computed once from tracked paths before restore. Installer code, workspace manifests and toolchains
@@ -112,6 +133,13 @@ runs:
           native/*/*/node_modules
           native/*/*/*/node_modules
         key: ${{ steps.keys.outputs.modules }}
+
+    - name: Require exact current-run Windows dependency cache
+      if: steps.inputs.outputs.qualification-cache-required == 'true' && steps.modules-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        echo "::error::Exact current-run Windows test dependency cache was not restored"
+        exit 1
 
     - name: Restore Bun dependencies
       id: bun-cache
@@ -186,7 +214,7 @@ runs:
         key: ${{ steps.keys.outputs.bun }}
 
     - name: Save node_modules
-      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && (steps.inputs.outputs.warm-dev-cache == 'true' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni'))
+      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && (steps.inputs.outputs.warm-dev-cache == 'true' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni') || steps.inputs.outputs.qualification-cache-seed == 'true')
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |

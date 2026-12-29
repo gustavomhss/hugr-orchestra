@@ -33,6 +33,7 @@
     "./atlas-screen": "./src/atlas-screen.ts",
     "./atlas-setup": "./src/atlas-setup.ts",
     "./behavior": "./src/behavior.ts",
+    "./board-task-placement": "./src/board-task-placement.ts",
     "./board": "./src/board.ts",
     "./board-execution": "./src/board-execution.ts",
     "./board-queue": "./src/board-queue.ts",
@@ -140,7 +141,11 @@
     "./atlas-host": "./src/atlas-host.ts",
     "./atlas-impact": "./src/atlas-impact.ts",
     "./atlas-narrative": "./src/atlas-narrative.ts",
-    "./atlas-screen-map": "./src/atlas-screen-map.ts"
+    "./atlas-screen-map": "./src/atlas-screen-map.ts",
+    "./board-inputs": "./src/board-inputs.ts",
+    "./board-native": "./src/board-native.ts",
+    "./board-records": "./src/board-records.ts",
+    "./maestro-task-event": "./src/maestro-task-event.ts"
   },
   "scripts": {
     "test": "bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures",

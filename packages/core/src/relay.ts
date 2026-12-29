@@ -40,6 +40,8 @@ import { RelayWorkflowEvaluator } from "./relay-workflow-evaluator"
 // every arm and ledger under `<Global.data>/relay/<projectID>/`. There is no child process, port or secret on the wire.
 
 // A check's process group is killed at its timeout: a hook's before-verify, and each check of a workflow gate.
+// Optional host-only gate authorization for exact native Task settlement. Never supplied by model or workflow args.
+export const NativeGatePermit=Context.Reference<((input:GateShell.RunInput)=>Effect.Effect<void,RelayWorkflowBinding.Held>)|undefined>("@orchestra/Relay/NativeGatePermit",{defaultValue:()=>undefined})
 export const VERIFY_TIMEOUT = Duration.seconds(60)
 export const GATE_TIMEOUT = Duration.minutes(15)
 // "Test now" in the workflow editor: one command, cut at a minute.
@@ -144,10 +146,12 @@ export interface Interface {
   // The execution Session holding an arm (ArmCreate.holder).
   readonly holder: (token: RelayArm.Token) => Effect.Effect<Option.Option<string>, ArmState.StateError | Unavailable>
   readonly evaluate: (input: RelayArm.EvaluateInput) => Effect.Effect<RelayArm.Evaluation, Unavailable>
-  readonly currentStep: (token: RelayArm.Token, binding: RelayArm.WorkflowBinding) =>
+  readonly currentStep: (token: RelayArm.Token, binding: RelayArm.WorkflowBinding, expectedDirectory?:string) =>
     Effect.Effect<RelayWorkflowCurrentStep.View, RelayWorkflowBinding.Held | Unavailable>
   readonly transition: (input: RelayWorkflowTransition.Input) =>
     Effect.Effect<RelayArm.Evaluation, RelayWorkflowBinding.Held | Unavailable>
+  readonly settledReceipt?: (input: Parameters<typeof RelayWorkflowEvaluator.settledReceipt>[0]) =>
+    Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowEvaluator.settledReceipt>>, RelayWorkflowBinding.Held | Unavailable>
   readonly release: (
     token: RelayArm.Token,
     reason: string,
@@ -223,9 +227,12 @@ const layer = Layer.effect(
       GateShell.Service.of({
         run: (input) =>
           Effect.gen(function* () {
+            const permit=yield* NativeGatePermit
+            if(permit)yield* permit(input).pipe(Effect.mapError(()=>new GateShell.Unavailable({reason:"spawn"})))
+            const profile=yield* ToolSafety.RuntimeProfile
             const env = {
               ...Object.fromEntries(Object.entries(input.env).filter((entry) => !STARTUP.has(entry[0]))),
-              PATH: process.env.PATH ?? "/usr/bin:/bin",
+              PATH: profile?.sandbox?.readyPinned?"/usr/bin:/bin":process.env.PATH ?? "/usr/bin:/bin",
               HOME: global.home,
             }
             if (!(yield* Effect.promise(() => which("bash", { path: env.PATH, nothrow: true }))))
@@ -372,6 +379,7 @@ const layer = Layer.effect(
     )
 
     const recover = Effect.fn("Relay.recover")(function* (token: RelayArm.Token) {
+      if(token.startsWith("board-task-"))return yield* new ArmState.StateError({path:token,reason:"Board Task requires exact native recovery"})
       const key = yield* ledgerKey
       const arm = yield* ArmState.dir(token).pipe(Effect.provideService(ArmState.Store, store(key)))
       const lock = path.join(arm, RelayArm.Files.runLock)
@@ -483,13 +491,14 @@ const layer = Layer.effect(
         return yield* armed(ArmCreate.create(input))
       }),
       rebind: Effect.fn("Relay.rebind")(function* (input: ArmCreate.Input & { readonly agentID: string; readonly from: string }) {
+        if(input.token.startsWith("board-task-"))return yield* new ArmCreate.Conflict({token:input.token})
         return yield* armed(ArmCreate.rebind(input))
       }),
       holder: Effect.fn("Relay.holder")(function* (token: RelayArm.Token) {
         return yield* armed(ArmCreate.holder(token))
       }),
       evaluate: Effect.fn("Relay.evaluate")(function* (input: RelayArm.EvaluateInput) {
-        if (!Schema.is(RelayArm.Token)(input.token)) return { outcome: "refused" as const, failing: [], ledgerSeq: -1 }
+        if (!Schema.is(RelayArm.Token)(input.token)||input.token.startsWith("board-task-")) return { outcome: "refused" as const, failing: [], ledgerSeq: -1 }
         // Bound progressive arms may only cross the guarded native settlement boundary; an API/CLI evaluate cannot
         // spend their retry budget or advance them. Missing/invalid arm data remains the existing engine's defect.
         const bound = yield* ArmLoad.arm(path.join(paths.arms, input.token)).pipe(Effect.option)
@@ -499,8 +508,8 @@ const layer = Layer.effect(
         yield* recover(input.token).pipe(Effect.ignore)
         return yield* armed(ArmEvaluate.evaluate(input))
       }),
-      currentStep: Effect.fn("Relay.currentStep")(function* (token: RelayArm.Token, binding: RelayArm.WorkflowBinding) {
-        return yield* armed(RelayWorkflowCurrentStep.read(token, binding).pipe(
+      currentStep: Effect.fn("Relay.currentStep")(function* (token: RelayArm.Token, binding: RelayArm.WorkflowBinding, expectedDirectory?:string) {
+        return yield* armed(RelayWorkflowCurrentStep.read(token, binding,expectedDirectory).pipe(
           Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held ? error
             : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_STATE_ACQUISITION" })),
         ))
@@ -514,7 +523,11 @@ const layer = Layer.effect(
         })).pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held ? error
           : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_ACQUISITION" })))
       }),
+      settledReceipt: input=>armed(RelayWorkflowEvaluator.settledReceipt(input)).pipe(
+        Effect.mapError(error=>error instanceof RelayWorkflowBinding.Held?error:new RelayWorkflowBinding.Held({reason:"WORKFLOW_SETTLEMENT_ACQUISITION"})),
+      ),
       release: Effect.fn("Relay.release")(function* (token: RelayArm.Token, reason: string) {
+        if(token.startsWith("board-task-"))return yield* new ArmState.StateError({path:token,reason:"Board Task requires exact native release"})
         yield* recover(token).pipe(Effect.ignore)
         return yield* armed(ArmEvaluate.release(token, reason))
       }),

@@ -67,6 +67,8 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     readonly commandEnvironment?: Readonly<Record<string, string>> },
 ): Effect.fn.Return<ChildProcess.Command, ToolSafetyContract.Denied, FSUtil.Service | Scope.Scope> {
   const profile = yield* ToolSafetyContract.RuntimeProfile
+  const readyPinned=profile?.sandbox?.readyPinned===true,acquire=!readyPinned&&options?.acquire!==false
+  if(readyPinned&&(!profile?.requireSandbox||!profile.sandbox?.enabled||profile.sandbox.unconfinedFallback||profile.sandbox.readRoots===undefined))return yield* new ToolSafetyContract.Denied({reason:"sandbox-pinned-policy-invalid"})
   if (command._tag !== "StandardCommand") {
     if (profile?.requireSandbox || profile?.sandbox?.enabled || profile?.sandbox?.allowedUnixSockets?.length || profile?.sandbox?.allowedLoopbackEndpoints?.length)
       return yield* new ToolSafetyContract.Denied({ reason: "sandbox-pipeline-unbound" })
@@ -124,17 +126,24 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     return yield* new ToolSafetyContract.Denied({ reason: "sandbox-loopback-endpoint-domain-policy-unenforceable" })
   if (grants.length && profile?.sandbox?.allowedDomains?.length)
     return yield* new ToolSafetyContract.Denied({ reason: "sandbox-unix-socket-domain-policy-unenforceable" })
-  const discovered = grants.length || endpointGrants.length ? undefined : yield* pick(options?.acquire !== false, false, command).pipe(
+  const discovery = Effect.gen(function* () {
+    if (readyPinned && process.platform === "darwin") {
+      const binary = yield* available("/usr/bin/sandbox-exec")
+      return binary ? { kind: "seatbelt" as const, binary } : { kind: "none" as const, reason: "sandbox-seatbelt-unavailable" }
+    }
+    return yield* pick(acquire, readyPinned, command)
+  })
+  const discovered = grants.length || endpointGrants.length ? undefined : yield* discovery.pipe(
     // Confined reads may wait for default acquisition; an explicit opt-out never joins another caller's preparation.
     Effect.repeat({
-      while: (picked) => options?.acquire !== false && reads !== undefined && picked.kind === "none" && picked.reason === "sandbox-runtime-acquiring",
+      while: (picked) => acquire && reads !== undefined && picked.kind === "none" && picked.reason === "sandbox-runtime-acquiring",
       schedule: Schedule.spaced("1 second"),
       times: 180,
     }),
   )
   if (discovered?.kind === "none") {
     if (reads) return yield* new ToolSafetyContract.Denied({ reason: `shell-read-sandbox-unavailable: ${discovered.reason}` })
-    if (options?.acquire === false || !profile?.sandbox?.unconfinedFallback) return yield* new ToolSafetyContract.Denied({
+    if (!acquire || !profile?.sandbox?.unconfinedFallback) return yield* new ToolSafetyContract.Denied({
       reason: process.platform === "darwin" || process.platform === "linux"
         ? "required-process-sandbox-unavailable" : "sandbox-platform-unavailable",
     })
@@ -180,7 +189,7 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   // Exact grants use our outbound-only seatbelt policy, even if SRT is installed on the Mac. Linux endpoints use srt's
   // own strict-allowlist proxy, only from the pinned, hash-verified runtime (an `srt` on PATH is unverified and may
   // lack seccomp, which would leave Unix sockets open); without a ready pinned srt they refuse below and never run unconfined.
-  const sandbox = discovered ?? (process.platform !== "darwin" ? yield* pick(options?.acquire !== false, endpointGrants.length > 0, command) : yield* available(yield* Seatbelt).pipe(
+  const sandbox = discovered ?? (process.platform !== "darwin" ? yield* pick(acquire, readyPinned || endpointGrants.length > 0, command) : yield* available(yield* Seatbelt).pipe(
     Effect.map((binary) => binary
       ? { kind: "seatbelt" as const, binary }
       : { kind: "none" as const, reason: "sandbox-seatbelt-unavailable" }),
@@ -265,7 +274,7 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
     }).pipe(Effect.result)
     // A policy the ACLs cannot express is an unavailable sandbox for this command, never for an exact endpoint.
     if (launched._tag === "Failure") {
-      if (options?.acquire === false || endpoints.length || !profile?.sandbox?.unconfinedFallback) return yield* launched.failure
+      if (!acquire || endpoints.length || !profile?.sandbox?.unconfinedFallback) return yield* launched.failure
       yield* ToolSafetyContract.reportShell({ shellWrites: "unenforced", shellSandbox: { kind: "none", reason: launched.failure.reason } })
       return ordinary
     }
@@ -276,8 +285,8 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   // Confined reads: the granted roots, the write roots and the host toolchain. A toolchain path inside a denied path
   // stays denied; a granted root inside one (saved tool output under data) is carved out of it.
   const granted = reads ? yield* existing(fs, reads) : []
-  const readable = reads ? [...new Set([...roots, ...granted, ...[...(yield* ToolSafetySandboxHomes.contained(fs, ToolSafetySandboxHomes.homeGrants(confined))), ...(yield* ToolSafetySandboxHomes.programRoots(fs, [
-    ...ToolSafetySandboxHomes.programs(confined),
+  const readable = reads ? [...new Set([...roots, ...granted, ...[...(readyPinned?[]:yield* ToolSafetySandboxHomes.contained(fs, ToolSafetySandboxHomes.homeGrants(confined))), ...(yield* ToolSafetySandboxHomes.programRoots(fs, [
+    ...ToolSafetySandboxHomes.programs(readyPinned?{PATH:"/usr/bin:/bin"}:confined),
     ...(sandbox.kind === "srt" && sandbox.directory ? [{ entry: sandbox.directory, prefix: false }] : []),
   ]))].filter((entry) => !deny.some((denied) => FSUtil.contains(denied, entry)))])] : undefined
   const carved = granted.filter((entry) => deny.some((denied) => denied !== entry && FSUtil.contains(denied, entry)))

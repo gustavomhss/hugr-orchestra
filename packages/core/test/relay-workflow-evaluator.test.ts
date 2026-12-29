@@ -88,6 +88,22 @@ describe("native workflow settlement", () => {
     expect((await entries(item.env)).filter((entry) => entry.event === "workflow-disposition")).toHaveLength(1)
   })
 
+  test("unavailable host preflight never spends a grade or writes pending; exact retry prepares once",async()=>{
+    const item=await fixture()
+    let calls=0
+    held(await transition(item.env,{...item.input,prepare:()=>Effect.gen(function*(){calls++;return yield* new RelayWorkflowBinding.Held({reason:"PACKAGE_EVIDENCE_UNAVAILABLE"})})}),"PACKAGE_EVIDENCE_UNAVAILABLE")
+    expect(calls).toBe(1)
+    expect(await Bun.file(path.join(item.env.arm,"workflow_pending.json")).exists()).toBe(false)
+    expect(await Bun.file(path.join(item.env.work,"grades")).exists()).toBe(false)
+    expect(await read(path.join(item.env.arm,"counter"))).toBe("0\n")
+    const ready={...item.input,prepare:()=>Effect.sync(()=>{calls++})}
+    const first=await transition(item.env,ready)
+    expect(first._tag).toBe("Success")
+    expect(calls).toBe(2)
+    expect(await transition(item.env,ready)).toEqual(first)
+    expect(calls).toBe(2)
+    expect(await read(path.join(item.env.work,"grades"))).toBe("grade\n")
+  })
   test("wrong expected position/attempt/sequence holds before all evaluator mutations", async () => {
     for (const expected of [{ position: "other", attempt: 0, ledgerSeq: -1 },
       { position: "first", attempt: 1, ledgerSeq: -1 }, { position: "first", attempt: 0, ledgerSeq: 0 }]) {
@@ -290,4 +306,39 @@ describe("feedback to the seat on a failing check", () => {
     expect(evaluation.outcome).toBe("advance")
     expect(await Bun.file(path.join(item.env.arm, "feedback_first")).exists()).toBe(false)
   })
+})
+
+test("read-only completedReceipt accepts exact signed terminal binding and anchor, never regrades",async()=>{
+  const item=await fixture(); const input={...item.input,agentID:item.input.binding.executionSessionID}
+  await write(item.env.arm,{"agent_id":input.binding.executionSessionID})
+  const done=await transition(item.env,input);expect(done._tag).toBe("Success");if(done._tag!=="Success")throw Error("native settlement did not complete")
+  expect(done.success.outcome).toBe("complete")
+  const tail=(await entries(item.env)).at(-1);expect(tail?.event).toBe("workflow-disposition");expect(typeof tail?.h).toBe("string")
+  const original={token:input.token,binding:input.binding,settlement:input.settlement as RelayArm.WorkflowSettlement,anchor:String(tail!.h),worktree:item.env.work}
+  const check=(x:typeof original)=>run(item.env,RelayWorkflowEvaluator.completedReceipt(x).pipe(Effect.result),{key})
+  const ledger=await read(path.join(item.env.arm,"ledger.jsonl")),grades=await read(path.join(item.env.work,"grades"))
+  const valid=await check(original);expect(valid._tag).toBe("Success");if(valid._tag==="Success")expect(valid.success.evaluation).toEqual(done.success)
+  expect((await check({...original,anchor:"0".repeat(64)}))._tag).toBe("Failure")
+  expect((await check({...original,worktree:item.env.home}))._tag).toBe("Failure")
+  expect((await check({...original,settlement:Schema.decodeUnknownSync(RelayArm.WorkflowSettlement)({...original.settlement,assistantMessageID:"msg_wrong"})}))._tag).toBe("Failure")
+  expect(await read(path.join(item.env.arm,"ledger.jsonl"))).toBe(ledger);expect(await read(path.join(item.env.work,"grades"))).toBe(grades)
+  const signed=await run(item.env,RelayWorkflowEvaluator.settledReceipt(original).pipe(Effect.result),{key})
+  expect(signed._tag).toBe("Success")
+  if(signed._tag==="Success"){
+    expect(signed.success.checklist).toMatchObject([{event:"checklist-item",item:"real-check",verdict:"pass",graded_by:"deterministic"}])
+    const expected={token:original.token,binding:original.binding,settlement:original.settlement,worktree:original.worktree,proof:{anchor:signed.success.anchor,evaluation:signed.success.evaluation,checklist:signed.success.checklist.map(x=>({seq:x.seq,h:x.h,item:x.item,verdict:x.verdict,graded_by:x.graded_by,oracle:x.oracle}))}}
+    expect(RelayWorkflowEvaluator.receiptMatches(signed.success,expected)).toBe(true)
+    expect(RelayWorkflowEvaluator.receiptMatches({...signed.success},expected)).toBe(false)
+    expect(RelayWorkflowEvaluator.receiptMatches(signed.success,{...expected,worktree:item.env.home})).toBe(false)
+  }
+
+  const red=await fixture(true);await write(red.env.arm,{"agent_id":red.input.binding.executionSessionID});const failed=await transition(red.env,{...red.input,agentID:red.input.binding.executionSessionID});expect(failed._tag).toBe("Success");if(failed._tag==="Success")expect(failed.success.outcome).toBe("gate-fail");const redTail=(await entries(red.env)).at(-1)!
+  const redInput={token:red.input.token,binding:red.input.binding,settlement:red.input.settlement as RelayArm.WorkflowSettlement,anchor:String(redTail.h),worktree:red.env.work}
+  const rejected=await run(red.env,RelayWorkflowEvaluator.completedReceipt(redInput).pipe(Effect.result),{key});expect(rejected._tag).toBe("Failure")
+  const redLedger=await read(path.join(red.env.arm,"ledger.jsonl")),redGrades=await read(path.join(red.env.work,"grades"))
+  const exactRed=await run(red.env,RelayWorkflowEvaluator.settledReceipt(redInput).pipe(Effect.result),{key})
+  expect(exactRed._tag).toBe("Success")
+  if(exactRed._tag==="Success"){expect(exactRed.success.evaluation.outcome).toBe("gate-fail");expect(exactRed.success.view.attempt).toBe(redInput.settlement.expected.attempt+1);expect(exactRed.success.checklist).toMatchObject([{event:"checklist-item",item:"real-check",verdict:"fail",graded_by:"deterministic"}])}
+  expect((await run(red.env,RelayWorkflowEvaluator.settledReceipt({...redInput,anchor:"0".repeat(64)}).pipe(Effect.result),{key}))._tag).toBe("Failure")
+  expect(await read(path.join(red.env.arm,"ledger.jsonl"))).toBe(redLedger);expect(await read(path.join(red.env.work,"grades"))).toBe(redGrades)
 })

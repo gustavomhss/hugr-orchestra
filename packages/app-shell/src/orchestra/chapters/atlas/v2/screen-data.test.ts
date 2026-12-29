@@ -50,6 +50,7 @@ test("the real Orchestra chapter registry is recognized without importing or exe
   expect(
     registry.entries.filter((entry) => entry.importPath === "./chapters/actions").map((entry) => entry.key),
   ).toEqual(["cicd", "actions"])
+  expect(registry.entries.some((entry) => entry.key === "board" && entry.importPath === "./chapters/board/route")).toBe(true)
   expect(registry.gaps).toEqual([])
   expect(registry.total).toBe(registry.entries.length)
 })

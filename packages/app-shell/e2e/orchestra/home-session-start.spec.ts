@@ -52,9 +52,23 @@ test("Home checks Maestro in the selected folder and opens a draft there without
 
 test("Home rejects another project's model assessment and retries in the selected project", async ({ page }) => {
   await setupCompactNavigation(page, { selected: true, provider })
-  const state = { mismatch: true }
-  await page.route((url) => url.pathname === "/api/model/execution", (route) => {
-    if (!state.mismatch || route.request().method() !== "POST") return route.fallback()
+  // A concurrent background assessment must not turn the fixture green before Retry is actually clicked.
+  await page.addInitScript(() => {
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return
+      const button = event.target.closest('[data-component="home-start"][data-step="session"] button')
+      if (button?.textContent?.trim() === "Retry") document.documentElement.dataset.homeRetryClicked = "true"
+    }, true)
+  })
+  const accepted: { directory: string | null; body: unknown }[] = []
+  await page.route((url) => url.pathname === "/api/model/execution", async (route) => {
+    const request = route.request()
+    if (request.method() !== "POST") return route.fallback()
+    const clicked = await request.frame().evaluate(() => document.documentElement.dataset.homeRetryClicked === "true")
+    if (clicked) {
+      accepted.push({ directory: new URL(request.url()).searchParams.get("location[directory]"), body: request.postDataJSON() })
+      return route.fallback()
+    }
     return route.fulfill({
       headers: { "access-control-allow-origin": "*" },
       json: { location: { directory: "/other", project: { id: "other", directory: "/other" } }, data: { models: [] } },
@@ -64,8 +78,9 @@ test("Home rejects another project's model assessment and retries in the selecte
   const card = start(page)
   await expect(card.getByRole("status")).toHaveText("Connected models could not be loaded. Try again.")
   await expect(card.getByRole("button", { name: "Start a session" })).toBeEnabled()
-  state.mismatch = false
   await card.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect(page.locator("html")).toHaveAttribute("data-home-retry-clicked", "true")
   await expect(card.getByRole("button", { name: "Start a session" })).toHaveClass(/\bprimary\b/)
+  expect(accepted).toContainEqual({ directory, body: { context: { type: "draft", agentID: "maestro" } } })
   await expect(card.getByRole("button", { name: "Retry" })).toHaveCount(0)
 })

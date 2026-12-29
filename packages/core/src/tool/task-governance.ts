@@ -47,6 +47,20 @@ export interface Admission {
   readonly receipt?: unknown
 }
 
+export interface Settlement {
+  readonly text: string
+  readonly structured?: { readonly [key: string]: unknown }
+  /** The child ended blocked on a question; read from its result, never from its text. */
+  readonly blocked?: boolean
+}
+
+export interface RecordedSettlementInput {
+  readonly executionSessionID: SessionSchema.ID
+  readonly authoritySessionID: SessionSchema.ID
+  readonly promptID: SessionMessage.ID
+  readonly replyID: SessionMessage.ID
+}
+
 /**
  * Decides how Task delegates in one Location. Hooks run inside Task's own checks: they may refuse with a
  * `ToolFailure` or shape the delegation through an `Admission`, but they never replace target, model, depth,
@@ -79,15 +93,9 @@ export interface Interface {
     readonly reply: SessionMessage.Assistant
     readonly admission: Admission
     readonly context: Tool.Context
-  }) => Effect.Effect<
-    {
-      readonly text: string
-      readonly structured?: { readonly [key: string]: unknown }
-      /** The child ended blocked on a question; read from its result, never from its text. */
-      readonly blocked?: boolean
-    },
-    ToolFailure
-  >
+  }) => Effect.Effect<Settlement, ToolFailure>
+  /** Host-only settlement of an exact recorded child reply, not an agent-controlled Task call. */
+  readonly settleRecorded?: (input: RecordedSettlementInput) => Effect.Effect<Settlement, ToolFailure>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/TaskGovernance") {}

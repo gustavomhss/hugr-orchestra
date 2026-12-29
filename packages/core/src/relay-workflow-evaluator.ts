@@ -181,7 +181,7 @@ const evidence = (arm: string, token: RelayArm.Token, checkpoint: RelayArm.Workf
       required.some((name) => !value.writes.some((write) => write.name === name)) ||
       (value.evaluation.outcome === "advance" && (!next || value.evaluation.next !== next.id)))
       return yield* hold("WORKFLOW_SETTLEMENT_DISPOSITION_UNKNOWN")
-    return value
+    return {...value,checklist:changed.filter(x=>x.event==='checklist-item'&&x.arm===token&&x.wp===wp.id&&x.i===index.value)}
   })
 
 const signed = (ledger: string, key: Redacted.Redacted<string>, missing = false) => Effect.gen(function* () {
@@ -207,3 +207,44 @@ function sameIdentity(checkpoint: RelayArm.WorkflowCheckpoint, identity: RelayAr
   return checkpoint.phase === "pending" && checkpoint.evaluation === undefined &&
     isDeepStrictEqual(checkpoint.binding, identity.binding) && isDeepStrictEqual(checkpoint.settlement, identity.settlement)
 }
+
+/** Read-only verification of the latest exact signed native settlement. Never grades or repairs. */
+// Only an actual signed ledger read can mint this process-local observation. Never decode a claimed witness.
+const receiptWitnesses=new WeakMap<object,{token:string;binding:RelayArm.WorkflowBinding;settlement:RelayArm.WorkflowSettlement;worktree:string;proof:unknown}>()
+const compactChecklist=(checklist:ReadonlyArray<Record<string,unknown>>)=>checklist.map(x=>({seq:x.seq,h:x.h,item:x.item,verdict:x.verdict,graded_by:x.graded_by,oracle:x.oracle,...(x.host_check!==undefined?{host_check:x.host_check}:{}),...(x.event_id!==undefined?{event_id:x.event_id}:{}),...(x.revision!==undefined?{revision:x.revision}:{})}))
+export function receiptMatches(witness:object|undefined,expected:{token:string;binding:RelayArm.WorkflowBinding;settlement:RelayArm.WorkflowSettlement;worktree:string;proof:unknown}){
+ const actual=witness?receiptWitnesses.get(witness):undefined
+ return !!actual&&isDeepStrictEqual(actual,JSON.parse(JSON.stringify(expected)))
+}
+export const settledReceipt = (input: {
+  readonly token: RelayArm.Token
+  readonly binding: RelayArm.WorkflowBinding
+  readonly settlement: RelayArm.WorkflowSettlement
+  readonly anchor?: string
+  readonly worktree: string
+}) => Effect.gen(function*(){
+  const arm=yield* ArmState.dir(input.token)
+  const store=yield* ArmState.Store
+  const key=yield* requireKey(store.ledgerKey)
+  return yield* ArmState.withRunLock(arm,Effect.gen(function*(){
+    const view=yield* RelayWorkflowCurrentStep.read(input.token,input.binding)
+    const loaded=yield* ArmLoad.arm(arm)
+    const holder=Option.getOrUndefined(yield* ArmState.read(arm,RelayArm.Files.agentID))
+    if(view.pending||holder!==input.binding.executionSessionID||loaded.meta.workdir!==input.worktree)return yield* hold("WORKFLOW_SETTLEMENT_EVIDENCE_MISSING")
+    const settled=yield* pending(arm,RelayWorkflowTransition.filename(input.settlement))
+    if(settled.phase!=="settled"||!settled.evaluation||!isDeepStrictEqual(settled.binding,input.binding)||!isDeepStrictEqual(settled.settlement,input.settlement))return yield* hold("WORKFLOW_SETTLEMENT_IDENTITY_MISMATCH")
+    const receipt=yield* evidence(arm,input.token,{phase:"pending",binding:input.binding,settlement:input.settlement},key)
+    const raw=(yield* LedgerRead.entries(path.join(arm,RelayArm.Files.ledger))).at(-1),e=receipt.evaluation
+    if(!raw||typeof raw.h!=="string"||(input.anchor!==undefined&&raw.h!==input.anchor)||!isDeepStrictEqual(e,settled.evaluation)||e.ledgerSeq!==view.ledgerSeq)return yield* hold("WORKFLOW_SETTLEMENT_EVIDENCE_MISSING")
+    const ok=e.outcome==="complete"?view.state==="complete"&&!e.failing.length:e.outcome==="advance"?view.state==="active"&&view.wp===e.next&&!e.failing.length:e.outcome==="gate-fail"?view.state==="active"&&view.position===input.settlement.expected.position&&view.attempt===input.settlement.expected.attempt+1&&e.failing.length>0:false
+    if(!ok)return yield* hold("WORKFLOW_SETTLEMENT_POSITION_MISMATCH")
+    const witnessed={evaluation:e,anchor:raw.h,view,checklist:receipt.checklist}
+    receiptWitnesses.set(witnessed,JSON.parse(JSON.stringify({token:input.token,binding:input.binding,settlement:input.settlement,worktree:input.worktree,proof:{anchor:raw.h,evaluation:e,checklist:compactChecklist(receipt.checklist)}})))
+    return witnessed
+  }))
+}).pipe(Effect.mapError(held),Effect.catchDefect(()=>hold("WORKFLOW_SETTLEMENT_ACQUISITION")))
+
+/** Terminal-only version retains the existing exact anchor contract. */
+export const completedReceipt=(input:Parameters<typeof settledReceipt>[0]&{anchor:string})=>settledReceipt(input).pipe(
+  Effect.flatMap(r=>r.evaluation.outcome==="complete"?Effect.succeed({evaluation:r.evaluation,anchor:r.anchor}):hold("WORKFLOW_SETTLEMENT_EVIDENCE_MISSING")),
+)

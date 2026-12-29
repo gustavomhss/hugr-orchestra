@@ -87,10 +87,10 @@ export const run = Effect.fn("ResearchProcess.run")(function* (input: {
 })
 
 /** A host-side git read with the sanitized environment; non-zero exit fails with its stderr. */
-export const git = Effect.fn("ResearchProcess.git")(function* (cwd: string, args: ReadonlyArray<string>) {
+export const git = Effect.fn("ResearchProcess.git")(function* (cwd: string, args: ReadonlyArray<string>,options?:{literal?:boolean}) {
   const processes = yield* AppProcess.Service
   const argv = ["-C", cwd, ...args]
-  const env = environment()
+  const env = {...environment(),...(options?.literal?{GIT_NO_REPLACE_OBJECTS:"1",GIT_NO_LAZY_FETCH:"1",GIT_ALLOW_PROTOCOL:""}:{})}
   const maxBytes = 256 * 1024 * 1024
   const command = `git ${args.join(" ")}`
   if (processes.omniEnabled) {

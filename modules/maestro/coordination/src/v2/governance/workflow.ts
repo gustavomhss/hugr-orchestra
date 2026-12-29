@@ -34,7 +34,7 @@ export const bound = Effect.fn("WorkflowGateV2.bound")(function* (database: Data
     .get()
     .pipe(Effect.orDie)
   if (!row) return false
-  if (row.type !== EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type, 1))
+  if (row.type !== EventV2.versionedType(MaestroEvent.Task.WorkflowBound.type, 1)&&row.type!==EventV2.versionedType(MaestroEvent.Task.WorkflowBoundV2.type,2))
     return yield* new ToolFailure({ message: "Tool safety HOLD: WORKFLOW_TASK_BINDING_MISMATCH" })
   return true
 })

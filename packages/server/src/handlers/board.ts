@@ -1,14 +1,37 @@
 import { Board } from "@orchestra/core/board/board"
 import { BoardNotFoundError, BoardRefusedError } from "@orchestra/protocol/groups/board"
-import { Effect } from "effect"
+import { Effect, Option } from "effect"
+import { BoardPlanningHost } from "@orchestra/core/board/planning-host"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
 
 export const BoardHandler = HttpApiBuilder.group(Api, "server.board", (handlers) =>
   Effect.gen(function* () {
     const board = yield* Board.Service
+    const planning=yield* Effect.serviceOption(BoardPlanningHost.Service)
 
     return handlers
+      .handle('board.nativeScopeOptions',ctx=>process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE!=='1'?Effect.succeed({coreProjectID:ctx.params.coreProjectID,projectID:null,through:null,availability:'disabled' as const,reason:null,authorities:[],candidates:[]}):board.nativeScopeOptions(ctx.params.coreProjectID).pipe(mapErrors))
+      .handle('board.nativeScope',ctx=>process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE!=='1'?Effect.fail(new BoardRefusedError({message:'Native campaign and sprint scope is disabled.'})):board.nativeScope(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeCapture',ctx=>board.nativeCapture(ctx.params.coreProjectID,ctx.payload).pipe(mapErrors))
+
+      .handle('board.nativeInsights',ctx=>Option.isNone(planning)?Effect.succeed({coreProjectID:ctx.params.coreProjectID,kind:'unsupported' as const}):planning.value.readInsights(ctx.params.coreProjectID,ctx.query).pipe(mapErrors))
+      .handle('board.nativePlan',ctx=>Option.isNone(planning)?Effect.succeed({coreProjectID:ctx.params.coreProjectID,issueID:ctx.params.issueID,through:ctx.query.through,projectID:null,kind:'unsupported' as const}):planning.value.readPlan(ctx.params.coreProjectID,ctx.params.issueID,ctx.query.through).pipe(mapErrors))
+      .handle('board.nativePlanning',ctx=>!BoardPlanningHost.enabled()||Option.isNone(planning)?Effect.succeed(BoardPlanningHost.disabled(ctx.params.coreProjectID,ctx.params.issueID)):planning.value.options(ctx.params.coreProjectID,ctx.params.issueID).pipe(mapErrors))
+      .handle('board.nativeStage',ctx=>!BoardPlanningHost.enabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native planning staging is disabled.'})):planning.value.stage(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativePlanningReconcile',ctx=>!BoardPlanningHost.reconcileEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native planning reconciliation is disabled.'})):planning.value.reconcile(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeTaskPrepare',ctx=>!BoardPlanningHost.taskPrepareEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native Task preparation is disabled.'})):planning.value.prepareTask(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeTaskReconcile',ctx=>!BoardPlanningHost.taskReconcileEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native Task reconciliation is disabled.'})):planning.value.reconcileTask(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeTaskReviewPrepare',ctx=>!BoardPlanningHost.taskReviewPrepareEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native Task review preparation is disabled.'})):planning.value.prepareTaskReview(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeTaskReviewReconcile',ctx=>!BoardPlanningHost.taskReviewReconcileEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native Task review reconciliation is disabled.'})):planning.value.reconcileTaskReview(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeTaskGradeReconcile',ctx=>!BoardPlanningHost.taskGradeReconcileEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native Task grade reconciliation is disabled.'})):planning.value.reconcileTaskGrade(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeTaskAccept',ctx=>!BoardPlanningHost.taskAcceptEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native Task acceptance is disabled.'})):planning.value.acceptTask(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeWPIntegrationPrepare',ctx=>!BoardPlanningHost.wpIntegrationPrepareEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native WP integration preparation is disabled.'})):planning.value.prepareWPIntegration(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeWPAssessmentReconcile',ctx=>!BoardPlanningHost.wpAssessmentReconcileEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native WP assessment reconciliation is disabled.'})):planning.value.reconcileWPAssessment(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeWPClose',ctx=>!BoardPlanningHost.wpCloseEnabled()||Option.isNone(planning)?Effect.fail(new BoardRefusedError({message:'Native WP closure is disabled.'})):planning.value.closeWP(ctx.params.coreProjectID,ctx.params.issueID,ctx.payload).pipe(mapErrors))
+      .handle('board.nativeProject',ctx=>board.nativeProject(ctx.params.coreProjectID).pipe(mapErrors))
+      .handle('board.nativeJournal',ctx=>board.nativeJournal(ctx.params.coreProjectID,ctx.params.issueID,ctx.query).pipe(mapErrors))
+
       .handle("board.create", (ctx) => board.issue(
         { ...ctx.payload, project: ctx.params.key, reason: "Created by the owner." },
         { kind: "owner", seat: null, sessionID: null, messageID: null, callID: null, model: null },

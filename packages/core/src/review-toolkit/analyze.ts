@@ -391,7 +391,7 @@ const scanned = Effect.fnUntraced(function* (pack: Pack, scanner: Scanner, conte
   })
   const head = yield* scan(yield* context.head, "head")
   if (head.status !== "ok") return only(check(pack, head.status, head.reason, head.uri))
-  const tree = yield* ResearchProcess.git(context.input.worktree, ["rev-parse", "--verify", `${context.input.base}^{tree}`]).pipe(
+  const tree = yield* ResearchProcess.git(context.input.worktree, ["rev-parse", "--verify", `${context.input.base}^{tree}`],{literal:true}).pipe(
     Effect.map((data) => data.toString("utf8").trim()),
     Effect.orElseSucceed(() => undefined),
   )

@@ -129,6 +129,7 @@ function scenarioContext(app: ExerciseApp, directory: string | undefined, authen
         return Bun.write(`${directory}/${name}`, content)
       }).pipe(Effect.asVoid),
     holdRecovery: app.holdRecovery,
+    seedBoard: app.seedBoard,
     observe: (method, path, body, auth) =>
       Effect.promise(async () =>
         capture(

@@ -5,6 +5,9 @@ import path from "path"
 import { Effect } from "effect"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { Git } from "@orchestra/core/git"
+import {FSUtil} from "@orchestra/core/fs-util"
+import {Omni} from "../src/omni"
+import {expectSpawn} from "./fixture/omni-expect"
 import { AbsolutePath, RelativePath } from "@orchestra/core/schema"
 import { branch, commit, gitRemote } from "./fixture/git"
 import { tmpdir } from "./fixture/tmpdir"
@@ -86,6 +89,39 @@ async function initRepo(directory: string) {
 }
 
 describe("Git worktrees", () => {
+  it.live("repository discovery pairs exact actual Git paths and retains the bare fallback",()=>Effect.gen(function*(){
+    expectSpawn(import.meta.path)
+    const temp=yield* Effect.acquireRelease(Effect.promise(()=>tmpdir()),dir=>Effect.promise(()=>dir[Symbol.asyncDispose]()))
+    const root=yield* Effect.promise(()=>fs.realpath(temp.path))
+    const main=path.join(root,"main"),linkedDir=path.join(root,"linked"),holder=path.join(root,"holder")
+    yield* Effect.promise(async()=>{await fs.mkdir(main);await initRepo(main)})
+    const git=yield* Git.Service
+    const old=async(cwd:string)=>{
+      const run=(...args:string[])=>$`git ${args}`.cwd(cwd).nothrow().quiet()
+      const top=await run("rev-parse","--show-toplevel"),dir=await run("rev-parse","--git-dir"),common=await run("rev-parse","--git-common-dir")
+      if(dir.exitCode||common.exitCode)throw new Error("missing fixture Git directory")
+      const resolve=(value:string)=>{const text=value.replace(/[\r\n]+$/,"");if(!text)return cwd;const converted=FSUtil.windowsPath(text);return path.isAbsolute(converted)?path.normalize(converted):path.resolve(cwd,converted)}
+      return {worktree:top.exitCode===0?resolve(top.text()):cwd,gitDirectory:resolve(dir.text()),commonDirectory:resolve(common.text())}
+    }
+    const physicalMain=yield* Effect.promise(()=>fs.realpath(main)),before=Omni.snapshot().spawns
+    const mainRepo=yield* git.repo.discover(AbsolutePath.make(physicalMain))
+    expect(Omni.snapshot().spawns-before).toBe(1)
+    expect(mainRepo).toMatchObject(yield* Effect.promise(()=>old(physicalMain)))
+    if(!mainRepo)return yield* Effect.die("missing fixture repository")
+    yield* git.worktree.create({repository:mainRepo,directory:AbsolutePath.make(linkedDir)})
+    const physicalLinked=yield* Effect.promise(()=>fs.realpath(linkedDir))
+    yield* Effect.promise(()=>fs.mkdir(path.join(physicalLinked,"nested")))
+    for(const input of [physicalLinked,path.join(physicalLinked,"nested")]){
+      const start=Omni.snapshot().spawns,repo=yield* git.repo.discover(AbsolutePath.make(input))
+      expect(Omni.snapshot().spawns-start).toBe(1)
+      expect(repo).toMatchObject(yield* Effect.promise(()=>old(physicalLinked)))
+    }
+    yield* Effect.promise(async()=>{await fs.mkdir(holder);await $`git init --bare -q ${path.join(holder,".git")}`.quiet()})
+    const physicalHolder=yield* Effect.promise(()=>fs.realpath(holder)),bareOld=yield* Effect.promise(()=>old(physicalHolder)),start=Omni.snapshot().spawns
+    expect(yield* git.repo.discover(AbsolutePath.make(physicalHolder))).toMatchObject(bareOld)
+    expect(Omni.snapshot().spawns-start).toBe(4)
+  }),30_000)
+
   it.live(
     "creates, lists, and removes linked worktrees",
     () =>

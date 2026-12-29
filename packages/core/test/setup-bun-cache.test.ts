@@ -30,7 +30,7 @@ const hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 const runners = ["Linux", "macOS", "Windows"].flatMap((os) => ["X64", "ARM64"].map((arch) => ({ os, arch })))
 
 describe("setup-bun cache architecture repair", () => {
-  test("shared cache publication belongs only to cache-warm and release seeding stays test-only", async () => {
+  test("shared cache publication belongs only to cache-warm and release/qualification seeding stays test-only", async () => {
     const steps = await loadSteps()
     const inputs = requireStep(steps, "id", "inputs")
     expect(inputs.env?.WARM_DEV_CACHE).toBe("${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.workflow_ref == format('{0}/.github/workflows/cache-warm.yml@refs/heads/dev', github.repository) }}")
@@ -38,6 +38,12 @@ describe("setup-bun cache architecture repair", () => {
     expect(inputs.run).toContain("process.env.RELEASE_TESTS === 'true' ? 'test-only-' : ''")
     expect(inputs.run).toContain("warm-dev-cache=${process.env.WARM_DEV_CACHE}")
     expect(inputs.run).toContain("release-test=${process.env.RELEASE_TESTS}")
+    expect(inputs.run).toContain("qualificationCachePrefix({ role, scope, job: process.env.QUALIFICATION_JOB,")
+    expect(inputs.run).toContain("qualification-cache-seed=${role === 'seed'}")
+    expect(inputs.run).toContain("qualification-cache-required=${role === 'require'}")
+    const requireCache = requireStep(steps, "name", "Require exact current-run Windows dependency cache")
+    expect(requireCache.if).toBe("steps.inputs.outputs.qualification-cache-required == 'true' && steps.modules-cache.outputs.cache-hit != 'true'")
+    expect(requireCache.run).toContain("exit 1")
     const saves = steps.filter((step) => step.uses?.startsWith("actions/cache/save@"))
     expect(saves.map((step) => step.name)).toEqual(["Save Bun dependencies", "Save node_modules"])
     expect(saves[0]!.if).toBe("runner.os != 'Windows' && steps.modules-cache.outputs.cache-hit != 'true' && steps.bun-cache.outputs.cache-hit != 'true' && steps.inputs.outputs.warm-dev-cache == 'true'")
@@ -45,7 +51,7 @@ describe("setup-bun cache architecture repair", () => {
       "inputs.allow-lockfile-update != 'true'",
       "(inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile')",
       "steps.modules-cache.outputs.cache-hit != 'true'",
-      "(steps.inputs.outputs.warm-dev-cache == 'true' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni'))",
+      "(steps.inputs.outputs.warm-dev-cache == 'true' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni') || steps.inputs.outputs.qualification-cache-seed == 'true')",
     ].join(" && "))
   })
 

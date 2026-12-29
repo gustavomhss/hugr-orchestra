@@ -68,7 +68,19 @@ const PresentationInput = Schema.Struct({
 
 const RecordOutput = Schema.Struct({ status: Schema.String, approvalMessageID: Schema.String, text: Schema.String })
 
-export function tools(input: { readonly services: MaestroChainTools.Services; readonly gate: MaestroToolGate.Gate; readonly verifyWorkflow: (session: NonNullable<Effect.Success<ReturnType<SessionStore.Interface["get"]>>>, planRevisionID: string) => Effect.Effect<unknown, Tool.Failure> }) {
+export function tools(input: {
+  readonly services: MaestroChainTools.Services
+  readonly gate: MaestroToolGate.Gate
+  readonly verifyBoardIntent?: (input: {
+    planRef: string
+    validationRef: string
+    intent: Schema.Schema.Type<typeof PresentationInput.fields.intent>
+  }) => Effect.Effect<void, Tool.Failure>
+  readonly verifyWorkflow: (
+    session: NonNullable<Effect.Success<ReturnType<SessionStore.Interface["get"]>>>,
+    planRevisionID: string,
+  ) => Effect.Effect<unknown, Tool.Failure>
+}) {
   const services = input.services
   return {
     [names.present]: Tool.make({
@@ -125,8 +137,13 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
           const review = yield* MaestroReviewRecords.findReview(services, context.sessionID, validation.id)
           if (review?.verdict !== "APPROVE")
             return yield* new Tool.Failure({ message: "Approval presentation requires lucy APPROVE" })
+          if (plan.revision === "v4") {
+            if (!input.verifyBoardIntent)
+              return yield* new Tool.Failure({ message: "Board mandate presentation host not installed" })
+            yield* input.verifyBoardIntent({ planRef: plan.id, validationRef: validation.id, intent: params.intent })
+          }
           // A workflow plan presents only while its publication still materializes the approved bytes (the earlier runtime's revalidate).
-          const workflowBinding = plan.revision === "v3" ? plan.workflowBinding : undefined
+          const workflowBinding = plan.revision === "v3" || plan.revision === "v4" ? plan.workflowBinding : undefined
           if (workflowBinding) yield* input.verifyWorkflow(session, plan.id)
           const validationHash = MaestroReviewRecords.hash(validation)
           const canonicalTaskHash = taskHash({
@@ -220,15 +237,13 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
       input: Schema.Struct({ validationRecordID: Schema.String, approvalMessageID: Schema.String }),
       ...MaestroToolOutput.projection(MaestroToolResult.Authorization),
       execute: (params, context) =>
-        input
-          .gate(context, AgentV2.defaultID, "Authorization requires Maestro")
-          .pipe(
-            Effect.andThen(grantAuthorization(services, { ...params, sessionID: context.sessionID })),
-            Effect.map((receipt) => ({
-              record: { schema: "maestro-authorization-result-v1" as const, authorizationID: receipt.id },
-              text: receipt.id,
-            })),
-          ),
+        input.gate(context, AgentV2.defaultID, "Authorization requires Maestro").pipe(
+          Effect.andThen(grantAuthorization(services, { ...params, sessionID: context.sessionID })),
+          Effect.map((receipt) => ({
+            record: { schema: "maestro-authorization-result-v1" as const, authorizationID: receipt.id },
+            text: receipt.id,
+          })),
+        ),
     }),
   }
 }

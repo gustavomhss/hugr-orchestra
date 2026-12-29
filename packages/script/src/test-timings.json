@@ -1621,7 +1621,18 @@
       "test/tool-safety-appcontainer-runtimes.test.ts": 240
     },
     "modules/maestro/coordination:linux": {
-      "test/lucy-fix-review.test.ts": 39.59
+      "test/lucy-fix-review.test.ts": 39.59,
+      "test/v2-board-native-settlement.test.ts": 1,
+      "test/v2-board-legacy-revoke.test.ts": 7,
+      "test/v2-board-legacy-complete.test.ts": 8,
+      "test/v2-board-formal-plan.test.ts": 25,
+      "test/v2-board-formal-reservation.test.ts": 80,
+      "test/v2-board-formal-adversarial.test.ts": 69,
+      "test/v2-board-formal-root-evidence.test.ts": 143,
+      "test/v2-board-formal-journey.test.ts": 135,
+      "test/v2-board-formal-policy.test.ts": 135,
+      "test/v2-upstream-journey.test.ts": 1,
+      "test/v2-board-native-upstream-journey.test.ts": 10
     },
     "modules/maestro/coordination:windows": {
       "test/advanced-review-binding.test.ts": 1.3,
@@ -1639,7 +1650,7 @@
       "test/lucy-code-pr.test.ts": 3.7,
       "test/lucy-code-public.test.ts": 32,
       "test/lucy-compliance-skills.test.ts": 17.9,
-      "test/lucy-compliance.test.ts": 60.1,
+      "test/lucy-compliance.test.ts": 104,
       "test/lucy-durable-fanout.test.ts": 3.4,
       "test/lucy-engagement-artifact-bounds.test.ts": 36.8,
       "test/lucy-engagement-artifact-count.test.ts": 59.4,
@@ -1656,7 +1667,7 @@
       "test/lucy-engagement-timebox.test.ts": 8.9,
       "test/lucy-engagement-variant-lifecycle.test.ts": 32.1,
       "test/lucy-engagement-variant-replay.test.ts": 39,
-      "test/lucy-fix-review-concurrency.test.ts": 25.4,
+      "test/lucy-fix-review-concurrency.test.ts": 43,
       "test/lucy-fix-review-evidence.test.ts": 310.9,
       "test/lucy-fix-review-quota.test.ts": 237.8,
       "test/lucy-fix-review-lifecycle.test.ts": 28,
@@ -1711,7 +1722,18 @@
       "test/v2-tools.test.ts": 1.8,
       "test/v2-workflow-plan-e2e.test.ts": 2,
       "test/v2-workflow-review.test.ts": 5.1,
-      "test/v2-workflow-transfer.test.ts": 24
+      "test/v2-workflow-transfer.test.ts": 24,
+      "test/v2-board-native-settlement.test.ts": 1,
+      "test/v2-board-legacy-revoke.test.ts": 29,
+      "test/v2-board-legacy-complete.test.ts": 29,
+      "test/v2-board-formal-plan.test.ts": 94,
+      "test/v2-board-formal-reservation.test.ts": 211,
+      "test/v2-board-formal-adversarial.test.ts": 69,
+      "test/v2-board-formal-root-evidence.test.ts": 143,
+      "test/v2-board-formal-journey.test.ts": 190,
+      "test/v2-board-formal-policy.test.ts": 190,
+      "test/v2-upstream-journey.test.ts": 1,
+      "test/v2-board-native-upstream-journey.test.ts": 20
     },
     "packages/app-shell:windows": {
       "test-browser/lean-native-product.test.ts": 199
@@ -1868,6 +1890,31 @@
       }
     },
     "modules/maestro/coordination": {
+      "boardNativeRootEvidenceSplit": {
+        "case": "tasks-v3 root native local result, candidate, cold review, signed grade and official acceptance adversarial matrix",
+        "localDiagnosticSeconds": 142.31844,
+        "localDiagnosticAssertions": 508,
+        "localOmniSpawns": 4555,
+        "localOmniDelegated": 0,
+        "declaredCaseBudgetSeconds": 600,
+        "method": "Ceil local elapsed for provisional scheduling floors only; no hosted timing estimate. Genuine independent native root evidence; no test, step or job deadline changed."
+      },
+      "boardNativeAdversarialSplit": {
+        "case": "tasks-v3 physical admission, revoked generations and exact native successful or uncertain first turns",
+        "localDiagnosticSeconds": 68.54977,
+        "localDiagnosticAssertions": 351,
+        "localOmniSpawns": 1802,
+        "localOmniDelegated": 0,
+        "declaredCaseBudgetSeconds": 600,
+        "method": "Ceil local elapsed for provisional scheduling floors only; not hosted Linux or Windows timing. Separate actual native scenario, no test, step or job deadline changed."
+      },
+      "boardNativeVerifierProof": {
+        "addedCase": "tasks-v3 exact native mandate proof currency and retained receipt races",
+        "declaredCaseBudgetSeconds": 30,
+        "localDiagnosticSeconds": 12.73951,
+        "localDiagnosticAssertions": 159,
+        "method": "Scheduling floors only: preserve the previous Linux 39s and Windows 181s reserves and add the new case's existing 30s budget, not a hosted timing estimate. The isolated local case passed; hosted Windows remains unqualified. No test, step or job deadline changed."
+      },
       "linux": {
         "run": "46211958293",
         "job": "141187516578",
@@ -1958,6 +2005,35 @@
           "test/lucy-pr-entry.test.ts": 6.204711
         },
         "method": "Complete Windows intervals from each file banner to the next banner/final Bun summary. Scheduling floors 147.9 and 6.2 supersede the earlier interrupted observations without erasing them. All 9 cases passed at the original deadlines; this focal does not qualify the full reshaped jobs."
+      },
+      "boardNativeSplitEpic": {
+        "run": "52052974533",
+        "source": "83e8851fd2b0b0484ceae44cd7d9090a47be6380",
+        "jobs": [
+          "160948751669",
+          "160948751697"
+        ],
+        "method": "Linux scheduling reserves for decomposed test files only: ceil of actual completed retained-case times (recorded settlement 0.069s, revoke 3.531, complete 5.290; formal plan 3.585+8.925+1.193+1.729, reservation 10.719+6.593+6.272+6.525+8.394; upstream legacy 0.535+0.438, native 9.105). Full journey/policy failed early after 68.504s/69.027s; 135s each is a conservative estimate for scheduling the remainder, not a measured full-case duration or pass. Windows values are provisional conservative scheduling estimates, not observed new-file times. Requalify actual complete new-file timings; preserve all platform targets, margin and assertions. No successful full new-board lane timing claimed."
+      },
+      "boardNativeCorrectiveWindows": {
+        "run": "52131815894",
+        "source": "4b618d7103b4f840f9f03807b4af732660e36b2f",
+        "jobs": [
+          "161201652884",
+          "161201654080",
+          "161201654331"
+        ],
+        "observedCaseSeconds": {
+          "test/lucy-compliance.test.ts": 103.295,
+          "test/lucy-fix-review-concurrency.test.ts": 42.41688,
+          "test/v2-board-legacy-complete.test.ts": 28.65246,
+          "test/v2-board-legacy-revoke.test.ts": 28.27768,
+          "test/v2-board-formal-plan.test.ts": 93.14246,
+          "test/v2-board-formal-reservation.test.ts": 120.06902
+        },
+        "reservationUnobservedDeclaredBudgetSeconds": 60,
+        "setupSecondsApprox": 296,
+        "method": "Scheduling reserves only: compliance and concurrency completed their observed cases in the cancelled final job; legacy and formal plan observations include failed/truncated cases; reservation includes four 30-second timeouts plus the unobserved fifth case existing 60-second declared budget. Round up, preserve higher existing floors and measured files/totals. Job 161201654331 cancelled at the existing total job cutoff; no pass claim. Isolate formal proof files rather than raising test, step or job budgets."
       }
     },
     "packages/server": {

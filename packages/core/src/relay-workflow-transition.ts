@@ -14,6 +14,7 @@ import { GateShell } from "@orchestra/relay/gate/shell"
 import { JudgeConfig } from "@orchestra/relay/judge/config"
 import { RelayWorkflowBinding } from "./relay-workflow-binding"
 import { RelayWorkflowCurrentStep } from "./relay-workflow-currentstep"
+import { BoardTaskWorkflowMandate } from "./board/task-workflow-mandate"
 
 export interface Input extends RelayArm.EvaluateInput {
   readonly binding: RelayArm.WorkflowBinding
@@ -21,6 +22,8 @@ export interface Input extends RelayArm.EvaluateInput {
   readonly approval?: Approval
   // Reacquire live publication, skills, lineage, current revision and approved scope before evaluating.
   readonly revalidate: () => Effect.Effect<void, RelayWorkflowBinding.Held>
+  // Host-only preflight after replay/cursor validation, before writing a fresh pending settlement.
+  readonly prepare?: () => Effect.Effect<void, RelayWorkflowBinding.Held>
 }
 
 // A persisted request ID identifies a replay, never authority for a new disposition.
@@ -99,12 +102,14 @@ export const NativeEvaluator = Context.Reference<Evaluator | undefined>("@orches
 })
 
 export const transition = Effect.fn("RelayWorkflowTransition.transition")(function* (input: Input) {
+  yield* BoardTaskWorkflowMandate.requireGrade(input)
   const evaluator = yield* NativeEvaluator
   if (!evaluator) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_UNBOUND" })
   const arm = yield* ArmState.dir(input.token)
   const store = yield* ArmState.Store
   const file = filename(input.settlement)
   const before = Effect.fn("RelayWorkflowTransition.before")(function* () {
+    yield* BoardTaskWorkflowMandate.requireGrade(input)
     yield* input.revalidate()
     const checkpoint = yield* read(arm, file)
     if (checkpoint) {
@@ -136,6 +141,12 @@ export const transition = Effect.fn("RelayWorkflowTransition.transition")(functi
     }
     if (!view.human && "permissionRequestID" in input.settlement)
       return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_POSITION_INVALID" })
+    if(input.prepare){
+      yield* input.prepare()
+      yield* input.revalidate()
+      const current=yield* RelayWorkflowCurrentStep.read(input.token,input.binding).pipe(Effect.mapError(held))
+      if(current.state!=="active"||current.pending||!isDeepStrictEqual(current.human,view.human)||!isDeepStrictEqual({position:current.position,attempt:current.attempt,ledgerSeq:current.ledgerSeq},input.settlement.expected))return yield* new RelayWorkflowBinding.Held({reason:"WORKFLOW_SETTLEMENT_POSITION_MISMATCH"})
+    }
     const next = { binding: input.binding, settlement: input.settlement, phase: "pending" as const }
     // Fence first. If writing the identity receipt fails, a new assistant still cannot grade this arm.
     yield* write(arm, "workflow_pending.json", next)

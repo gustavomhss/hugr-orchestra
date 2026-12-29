@@ -52,12 +52,21 @@ export const reserve = Effect.fn("GovernanceReservationV2.reserve")(function* (
   // On V2 the caller is the Session's selected agent; only the native conductor is ever selected under its fixed id.
   if (input.caller !== AgentV2.defaultID) return yield* new ToolFailure({ message: "Governed Task requires Maestro" })
   if (!input.callID) return yield* denied("missing-call-id")
+  const planRow = yield* GovernanceRecordsV2.row(services.db, input.governed.planRevisionID)
+  if (planRow?.type === EventV2.versionedType(MaestroEvent.PlanRevision.RecordedV4.type, 4))
+    return yield* denied("board-native-mandate-required")
   if (input.governed.sessionID !== input.sessionID || input.governed.projectID !== input.projectID)
     return yield* denied("request-context-mismatch")
   if (input.governed.memberID !== input.caller) return yield* denied("request-actor-mismatch")
   if (
     input.governed.taskHash !==
-    taskHash({ subagentType: input.subagentType, prompt: input.prompt, model: input.model, ...input.governed, ...input.workflow })
+    taskHash({
+      subagentType: input.subagentType,
+      prompt: input.prompt,
+      model: input.model,
+      ...input.governed,
+      ...input.workflow,
+    })
   )
     return yield* denied("task-hash-mismatch")
   const direct = yield* MaestroApprovalTools.recordApproval(services, SessionSchema.ID.make(input.sessionID))
@@ -199,44 +208,46 @@ export const consume = Effect.fn("GovernanceReservationV2.consume")(function* (
   )
 })
 
-const requireCurrentEvidence = Effect.fn("GovernanceReservationV2.requireCurrentEvidence")(function* (
-  services: Services,
-  binding: Governed,
-) {
-  const validation = yield* GovernanceRecordsV2.readValidation(services.db, binding.validationRecordID)
-  const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, binding.planRevisionID)
-  const context = validation?.contextRecordID
-    ? yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
-    : undefined
-  if (!validation || !plan || !context) return yield* denied("approval-evidence-missing")
-  const session = yield* services.store.get(SessionSchema.ID.make(binding.sessionID))
-  if (
-    !session ||
-    session.projectID !== binding.projectID ||
-    session.location.directory !== context.directory ||
-    validation.outcome !== "VALID" ||
-    validation.sessionID !== binding.sessionID ||
-    validation.projectID !== binding.projectID ||
-    validation.planRevisionID !== binding.planRevisionID ||
-    validation.contextRecordID !== context.id ||
-    validation.contextHash !== binding.contextHash ||
-    validation.reviewPolicyHash !== binding.policyHash ||
-    MaestroReviewRecords.hash(validation) !== binding.validationHash ||
-    plan.id !== binding.planRevisionID ||
-    plan.sessionID !== binding.sessionID ||
-    plan.revisionHash !== binding.revisionHash ||
-    context.sessionID !== binding.sessionID ||
-    context.projectID !== binding.projectID ||
-    context.planRevisionID !== plan.id ||
-    context.contextHash !== binding.contextHash ||
-    (context.mode === "GROUNDED" && context.planRevisionHash !== binding.revisionHash)
-  )
-    return yield* denied("approval-evidence-binding-mismatch")
-  if (!(yield* GovernanceEvidenceV2.contextIsCurrent(services, context))) return yield* denied("context-not-current")
-},
-  Effect.catch((error) => error instanceof ToolFailure ? Effect.fail(error) : Effect.fail(denied("approval-evidence-unreadable"))),
+const requireCurrentEvidence = Effect.fn("GovernanceReservationV2.requireCurrentEvidence")(
+  function* (services: Services, binding: Governed) {
+    const validation = yield* GovernanceRecordsV2.readValidation(services.db, binding.validationRecordID)
+    const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, binding.planRevisionID)
+    const context = validation?.contextRecordID
+      ? yield* GovernanceRecordsV2.readContext(services.db, validation.contextRecordID)
+      : undefined
+    if (!validation || !plan || !context) return yield* denied("approval-evidence-missing")
+    const session = yield* services.store.get(SessionSchema.ID.make(binding.sessionID))
+    if (
+      !session ||
+      session.projectID !== binding.projectID ||
+      session.location.directory !== context.directory ||
+      validation.outcome !== "VALID" ||
+      validation.sessionID !== binding.sessionID ||
+      validation.projectID !== binding.projectID ||
+      validation.planRevisionID !== binding.planRevisionID ||
+      validation.contextRecordID !== context.id ||
+      validation.contextHash !== binding.contextHash ||
+      validation.reviewPolicyHash !== binding.policyHash ||
+      MaestroReviewRecords.hash(validation) !== binding.validationHash ||
+      plan.id !== binding.planRevisionID ||
+      plan.sessionID !== binding.sessionID ||
+      plan.revisionHash !== binding.revisionHash ||
+      context.sessionID !== binding.sessionID ||
+      context.projectID !== binding.projectID ||
+      context.planRevisionID !== plan.id ||
+      context.contextHash !== binding.contextHash ||
+      (context.mode === "GROUNDED" && context.planRevisionHash !== binding.revisionHash)
+    )
+      return yield* denied("approval-evidence-binding-mismatch")
+    if (!(yield* GovernanceEvidenceV2.contextIsCurrent(services, context))) return yield* denied("context-not-current")
+  },
+  Effect.catch((error) =>
+    error instanceof ToolFailure ? Effect.fail(error) : Effect.fail(denied("approval-evidence-unreadable")),
+  ),
   // Historical record readers decode synchronously. Invalid stored data is expected; other defects retain their cause.
-  Effect.catchDefect((error) => Schema.isSchemaError(error) ? Effect.fail(denied("approval-evidence-invalid")) : Effect.die(error)),
+  Effect.catchDefect((error) =>
+    Schema.isSchemaError(error) ? Effect.fail(denied("approval-evidence-invalid")) : Effect.die(error),
+  ),
 )
 
 function denied(reason: string) {

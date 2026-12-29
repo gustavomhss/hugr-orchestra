@@ -298,7 +298,7 @@ export const promotedAfter = Effect.fn("SessionInput.promotedAfter")(function* (
   return rows.map(fromRow)
 })
 
-export const hasPending = Effect.fn("SessionInput.hasPending")(function* (
+export const firstPendingID = Effect.fn("SessionInput.firstPendingID")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
   delivery: Delivery,
@@ -313,11 +313,14 @@ export const hasPending = Effect.fn("SessionInput.hasPending")(function* (
         eq(SessionInputTable.delivery, delivery),
       ),
     )
+    .orderBy(asc(SessionInputTable.admitted_seq))
     .limit(1)
     .get()
     .pipe(Effect.orDie)
-  return row !== undefined
+  return row?.id
 })
+
+export const hasPending=(db:DatabaseService,sessionID:SessionSchema.ID,delivery:Delivery)=>firstPendingID(db,sessionID,delivery).pipe(Effect.map(id=>id!==undefined))
 
 export const equivalent = (
   input: Admitted,
@@ -403,6 +406,7 @@ export const promoteNextQueued = Effect.fn("SessionInput.promoteNextQueued")(fun
   db: DatabaseService,
   events: EventV2.Interface,
   sessionID: SessionSchema.ID,
+  beforePromote?: (id:SessionMessage.ID)=>void,
 ) {
   const row = yield* db
     .select()
@@ -418,5 +422,7 @@ export const promoteNextQueued = Effect.fn("SessionInput.promoteNextQueued")(fun
     .limit(1)
     .get()
     .pipe(Effect.orDie)
-  return row === undefined ? false : yield* publish(db, events, sessionID, [row]).pipe(Effect.as(true))
+  if(row===undefined)return false
+  beforePromote?.(row.id)
+  return yield* publish(db,events,sessionID,[row]).pipe(Effect.as(true))
 })

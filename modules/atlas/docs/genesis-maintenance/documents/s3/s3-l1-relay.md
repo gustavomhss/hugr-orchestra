@@ -162,3 +162,16 @@ O handoff privado não é novo hook Relay nem fase de workflow. Histórico prote
 ## Delta de robustez do Rivet
 
 O record e os gates existentes de Relay/Board continuam separados de uma futura origem Atlas: um gate verde não concede o handoff; a prova privada e a permissão atual são verificadas nas fronteiras. A falta de objeto do candidato local pode ser reconciliada somente pela prova do base canônico com ancestralidade/marca exatas; nenhum marcador inválido ou candidato desconhecido ganha nova publicação.
+
+## Native Board — scoped source maintenance (aggregate)
+
+Relay stays backend-only linear signed execution/grade custody. Actual Task binding includes exact generation, logical Task/mandate, physical placement and retained Session. Controlled signed grade and exact ledger replay do not rerun commands; native acceptance uses immutable artifact separately. Actual sandbox unavailable remains held.
+
+Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. Source code tree `0322eedcb40dbbb9958bd20f6d6f8cf9977ab301`. Direct source anchors: `modules/maestro/coordination/src/v2/governance/workflow-admission.ts`; `modules/maestro/coordination/src/v2/workflow/host.ts`; `packages/core/src/board/metric-facts.ts`; `packages/core/src/board/metric-period.ts`; `packages/core/src/board/native-session.ts`; `packages/core/src/board/native.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.
+
+## Signed-grade and accepted-artifact boundary — 2026-12-27
+The immutable Git object/ref verification now batches only exact retained content-addressed observations with literal native Git and unchanged direct-reference/CAS, physical repository and signed-grade authority. No Relay grading, arm holder, capability, ledger, sandbox, provider or evaluation rule changes. Actual SHA-1/SHA-256 object custody local tests passed; existing controlled grade and live sandbox HOLD distinction retained. Current actual local 19/4062, hosted Windows unqualified.
+
+## Integrated Board and Relay continuation evidence — 2026-12-28
+
+Exact integrated source d7e7bcc01c60301e32a31235f7225ad363ba6c2d preserves all 21 upstream functional added/removed lines in exact order and the distinct Board-specific early return and transport checks. Actual local upstream continuation and Relay evaluator/binding tests passed 51/431, including all 12 new continuation cases; this focused group made no Omni spawns and does not qualify Omni. Actual native retained Board stage and runner plus complete two-Task formal journey passed 3/945 with 3504 real Omni spawns and zero delegated; stage 3.507 s, retained runner 18.488 s, formal journey 183.489 s at original 600-second limit. Actual missing-socat shell gate remained HOLD and controlled signed acceptance/official closure proof remained separate. No fresh hosted Windows or production qualification. The direct actual Node planner automatically discovered the additional Core file (106 unit jobs, 13 E2E); existing seven Windows Maestro budget lanes and all test/scheduler deadlines are unchanged. Actual planner/cache contract 34/566.

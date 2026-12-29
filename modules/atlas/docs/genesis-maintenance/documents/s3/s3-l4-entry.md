@@ -106,3 +106,9 @@ Uma resposta é suficiente quando identifica: componente e owner, identidade/por
 ## Evidência local de testes na revisão de PR
 
 Para diagnosticar um resultado de teste ausente na revisão nativa, comece pelos comprovantes de execução do Maestro e da tarefa de backend. O ponto de ligação é review-session-tests.ts. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Native Board — scoped source maintenance (aggregate)
+
+User enters existing selected project; empty intent capture, canonical scopes and explicit owner/campaign policy determine eligible work. Feature flags preserve legacy; no default execution, ungranted authority or live model activation. Native Task/General preparation and scope changes remain independently constrained.
+
+Consolidated native Board code slice, feature-gated; controlled host and local test evidence is distinct from real sandbox/provider, production rollout and native Genesis qualification. Source code tree `0322eedcb40dbbb9958bd20f6d6f8cf9977ab301`. Direct source anchors: `modules/maestro/coordination/src/v2/board-native-admission.ts`; `modules/maestro/coordination/src/v2/board-native-evidence.ts`; `modules/maestro/coordination/src/v2/board-native-insights.ts`; `modules/maestro/coordination/src/v2/board-native-integration.ts`; `modules/maestro/coordination/src/v2/board-native-mandate.ts`; `modules/maestro/coordination/src/v2/board-native-package.ts`. The exact mode/blob stamps for all affected paths and direct keys are in [updates.json](../../updates.json). Prior historical claims, holds and generation receipts above retain their original scope.

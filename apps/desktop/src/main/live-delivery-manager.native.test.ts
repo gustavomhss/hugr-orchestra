@@ -19,6 +19,7 @@ import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Location } from "@orchestra/schema/location"
 import { Meeting } from "@orchestra/schema/meeting"
 import { observeNativeFixture } from "./native-fixture-diagnostics.fixture"
+import { liveDeliveryFixtureTimeouts, liveDeliveryRecoveryTestTimeout } from "./live-delivery-manager-timeouts.fixture"
 
 const sessionID = SessionSchema.ID.make("ses_manager_bridge")
 const controlSession = SessionSchema.ID.make("ses_manager_control")
@@ -109,13 +110,14 @@ function withActor(peer: Peer, mode: Mode | "recover", body: (actor: Actor) => P
     const diagnostic = yield* observeNativeFixture(child, {
       fixture: "live-delivery-manager", mode,
       privateValues: [segment.text, "observer-private-secret", "meeting-proof", Buffer.from("fixture:meeting-proof").toString("base64")],
-      context: () => ({ reports: peer.reports.slice(-8).map((report) => report.phase), requestCount: peer.requests.length, lastStatus: peer.requests.at(-1)?.status }),
+      context: () => ({ reports: peer.reports.slice(-8).map((report) => report.phase), requestCount: peer.requests.length, lastStatus: peer.requests.at(-1)?.status,
+        requestTrail: peer.requests.slice(-24).map(({ path, status, diagnostic }) => ({ path, status, diagnostic })) }),
     })
     const actor: Actor = {
       pid: Number(child.pid), kill: () => { diagnostic.phase("parent-kill"); diagnostic.beforeOwnerStop(); return Effect.runPromise(child.kill({ killSignal: "SIGKILL" })) }, alive: () => Effect.runPromise(diagnostic.isRunning),
       wait: async (predicate, label) => {
         diagnostic.phase(`wait:${label}`)
-        const end = Date.now() + 3000
+        const end = Date.now() + liveDeliveryFixtureTimeouts(mode).phase
         while (!(await predicate())) {
           const running = await Effect.runPromise(diagnostic.isRunning)
           if (!running || Date.now() >= end) {
@@ -158,6 +160,7 @@ test("actual Core pending503 remains open, then abrupt Node restart retries same
       const before = await peer.detail(marker.meetingID)
       expect(before.meeting.timeEnded).toBeNull(); expect(before.segments).toEqual([])
       expect(peer.requests.some((request) => request.status === 503 && request.meetingID === marker.meetingID && request.ids[0] === segment.id)).toBe(true)
+      expect(peer.requests.filter((request) => request.status === 503 && !request.diagnostic && request.meetingID === marker.meetingID && request.ids[0] === segment.id)).toHaveLength(8)
       expect(peer.requests.filter((request) => request.path.endsWith("/stop") && !request.diagnostic && request.meetingID === marker.meetingID)).toEqual([])
       console.log(JSON.stringify({ kind: "manager-core-pending", pending: 1, coreEnded: false, storedSegments: 0, actualPID: actor.pid, markerPID: marker.pid }))
       await actor.kill(); const stopped = await actor.collect()
@@ -184,7 +187,20 @@ test("actual Core pending503 remains open, then abrupt Node restart retries same
       console.log(JSON.stringify({ kind: "manager-core-recovered", sameLocalID: recovered.localID === original.localID, sameProfile: recovered.profileID === marker.profileID, committedAppendFailure: peer.state.committedAppendFailure, storedSegments: detail.segments.length, coreEnded: detail.meeting.timeEnded !== null, node: recovered.node }))
     })
   })))
-}, 12000)
+}, liveDeliveryRecoveryTestTimeout())
+
+test("recovery fixture allowance only changes Windows pending/recover observation clocks", () => {
+  for (const mode of ["pending", "recover", "redirect307", "redirect308"]) {
+    expect(liveDeliveryFixtureTimeouts(mode, "linux")).toEqual({ phase: 3_000, release: 5_000, idle: 5_000 })
+    expect(liveDeliveryFixtureTimeouts(mode, "darwin")).toEqual({ phase: 3_000, release: 5_000, idle: 5_000 })
+    expect(liveDeliveryFixtureTimeouts(mode, "win32")).toEqual(mode === "pending" || mode === "recover"
+      ? { phase: 12_000, release: 12_000, idle: 12_000 }
+      : { phase: 3_000, release: 5_000, idle: 5_000 })
+  }
+  expect(liveDeliveryRecoveryTestTimeout("linux")).toBe(12_000)
+  expect(liveDeliveryRecoveryTestTimeout("darwin")).toBe(12_000)
+  expect(liveDeliveryRecoveryTestTimeout("win32")).toBe(60_000)
+})
 
 for (const status of [307, 308] as const) test(`actual Core append${status} cannot forward transcript/credentials or prematurely stop`, async () => {
   expectSpawn(import.meta.path)

@@ -59,6 +59,7 @@
         "@orchestra/llm": "workspace:*",
         "@orchestra/omni-campaign": "workspace:*",
         "@orchestra/protocol": "workspace:*",
+        "@orchestra/relay": "workspace:*",
         "@orchestra/script": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",

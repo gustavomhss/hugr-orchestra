@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
-import { installationKey } from "../src/ci-install-inputs"
+import { installationKey, qualificationCachePrefix } from "../src/ci-install-inputs"
 
 test("installation identity changes with every tracked installer input and excludes restored dependency trees", async () => {
   const root = await mkdtemp(join(tmpdir(), "install-identity-"))
@@ -31,4 +31,19 @@ test("installation identity changes with every tracked installer input and exclu
   } finally {
     await rm(root, { recursive: true, force: true })
   }
+})
+
+test("Windows qualification installs cannot cross source, run, attempt or workflow scope", () => {
+  const original = { role: "seed", scope: "epic" as const, job: "omni", sha: "a".repeat(40), run: "100", attempt: "1" }
+  const prefix = qualificationCachePrefix(original)
+  expect(prefix).toBe(`test-only-epic-${original.sha}-100-1-`)
+  expect(qualificationCachePrefix({...original, role: "require", job: "unit-rest"})).toBe(prefix)
+  const snapshot = {...original, scope: "snapshot" as const, job: "windows-dependencies"}
+  expect(qualificationCachePrefix({...snapshot, role: "require", job: "test"})).toBe(qualificationCachePrefix(snapshot))
+  expect(qualificationCachePrefix(snapshot)).not.toBe(prefix)
+  for (const changed of [{sha:"b".repeat(40)}, {run:"101"}, {attempt:"2"}])
+    expect(qualificationCachePrefix({...original,...changed})).not.toBe(prefix)
+  expect(qualificationCachePrefix({...original, role:"none", scope:undefined, job:"release"})).toBe("")
+  for (const wrong of [{scope:undefined},{job:"release"},{role:"require"},{role:"other"},{sha:"other"},{run:"0"},{attempt:"a"},{scope:"snapshot" as const},{job:"test"}])
+    expect(()=>qualificationCachePrefix({...original,...wrong})).toThrow("QUALIFICATION_CACHE_SCOPE_INVALID")
 })

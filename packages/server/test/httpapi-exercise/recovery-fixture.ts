@@ -1,4 +1,6 @@
+import { Board } from "@orchestra/core/board/board"
 import { Database } from "@orchestra/core/database/database"
+import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import type { Host } from "@orchestra/core/host"
 import { SessionRecovery } from "@orchestra/core/session/recovery"
 import { SessionSchema } from "@orchestra/core/session/schema"
@@ -7,16 +9,30 @@ import { check } from "./assertions"
 
 /** Seeds durable evidence through the real journal; no route, recovery service or response is replaced. */
 export function recoveryFixture() {
-  const state: { database?: Database.Interface } = {}
+  const state: { database?: Database.Interface; board?: Board.Interface } = {}
   const contribution: Host.Contribution = {
     id: "httpapi-recovery-evidence",
-    // The root supplies this very Database to the handlers and the execution coordinator as well.
-    references: Layer.effectDiscard(Effect.gen(function* () {
-      state.database = yield* Database.Service
-    })),
+    // Declare both real service dependencies in the root graph. References are
+    // intentionally restricted to the host's Context.Reference override services.
+    nodes: [makeGlobalNode({
+      name: "httpapi-recovery-evidence-capture",
+      layer: Layer.effectDiscard(Effect.gen(function* () {
+        state.database = yield* Database.Service
+        state.board = yield* Board.Service
+      })),
+      deps: [Database.node, Board.node],
+    })],
   }
   return {
     contribution,
+    seedBoard: (coreProjectID: string) => Effect.gen(function* () {
+      const board = state.board
+      check(board !== undefined, "Board seed requires initialized HTTP application")
+      yield* board.project({ key: "NAT", name: "Native exercise", repo: coreProjectID, reason: "Exercise fixture" })
+      const project = yield* board.nativeProject(coreProjectID)
+      check(project.kind === "bound", "Board seed must uniquely bind selected project")
+      return { coreProjectID, projectID: project.project.id }
+    }).pipe(Effect.orDie),
     hold: (id: string) => Effect.gen(function* () {
       check(state.database !== undefined, "recovery seed requires an initialized HTTP application")
       const db = state.database.db

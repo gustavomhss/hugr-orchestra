@@ -19,3 +19,21 @@ export function installationKey(root: string, files: ReadonlyArray<string>, tool
   }
   return digest.digest("hex")
 }
+
+/** Exact isolated install prefix for a single authorized test workflow run. */
+export function qualificationCachePrefix(input: {
+  role: string
+  scope: "epic" | "snapshot" | undefined
+  job: string
+  sha: string
+  run: string
+  attempt: string
+}) {
+  if (input.role === "none") return ""
+  const jobs = input.scope === "epic" ? ["omni", "unit-rest"] : input.scope === "snapshot" ? ["windows-dependencies", "test"] : []
+  if (!jobs.length || (input.role !== "seed" && input.role !== "require") ||
+      input.job !== jobs[input.role === "seed" ? 0 : 1] ||
+      !/^[0-9a-f]{40}$/.test(input.sha) || !/^[1-9][0-9]*$/.test(input.run) || !/^[1-9][0-9]*$/.test(input.attempt))
+    throw new Error("QUALIFICATION_CACHE_SCOPE_INVALID")
+  return `test-only-${input.scope}-${input.sha}-${input.run}-${input.attempt}-`
+}
