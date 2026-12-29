@@ -33,6 +33,27 @@ export const ringStage = (lane: Lane) =>
           : "ready"
 export const isClosed = (card: Card) =>
   card.kind === "native" && card.native?.column === "finished" && !!card.native.closureRef
+/** A corrupt/incomplete finished projection must not receive the official-closure icon. */
+export const cardDisplayLane = (card: Card): Lane | undefined =>
+  laneOf(card) === "finished" && !isClosed(card) ? undefined : laneOf(card)
+
+export const flowGap = 12
+const flowMin = 228
+const flowMax = 280
+
+export function flowLayout(width: number) {
+  const available = Math.max(0, Math.floor(width))
+  const visible = Math.max(1, Math.min(lanes.length, Math.floor((available + flowGap) / (flowMin + flowGap))))
+  const laneWidth = Math.min(flowMax, (available - flowGap * (visible - 1)) / visible)
+  return { visible, laneWidth, windowWidth: laneWidth * visible + flowGap * (visible - 1) }
+}
+
+export const flowWindowStart = (index: number, visible: number) =>
+  Math.max(0, Math.min(lanes.length - visible, index))
+
+export const flowScrollStart = (offset: number, laneWidth: number, visible: number) =>
+  flowWindowStart(Math.round(Math.abs(offset) / (laneWidth + flowGap)), visible)
+
 export const hasOpenOwnerDecision = (card: Card, questions: Snapshot["questions"]) =>
   card.kind === "native" && !isClosed(card) && questions.some((question) =>
     question.status === "open" && question.id === card.native?.decisionID,

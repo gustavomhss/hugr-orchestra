@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { groupNativeOverview, type Card, type Snapshot } from "./native-model"
+import { groupNativeOverview, cardDisplayLane, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
   return {
@@ -59,4 +59,50 @@ test("Overview only groups its already scoped cards, never foreign question reco
   expect(result.flow).toEqual([])
   expect(result.closed).toEqual([])
   expect(result.legacy).toEqual([])
+})
+
+test("Flow fits equal lane widths in a complete logical window", () => {
+  for (const width of [180, 228, 280, 390, 467, 468, 740, 956, 1024, 2048, 4000]) {
+    const layout = flowLayout(width)
+    expect(layout.visible).toBeGreaterThanOrEqual(1)
+    expect(layout.visible).toBeLessThanOrEqual(8)
+    expect(layout.laneWidth).toBeGreaterThanOrEqual(Math.min(width, 228))
+    expect(layout.laneWidth).toBeLessThanOrEqual(280)
+    expect(layout.windowWidth).toBeLessThanOrEqual(width)
+    expect(layout.windowWidth).toBe(layout.visible * layout.laneWidth + (layout.visible - 1) * flowGap)
+  }
+  expect(flowLayout(956).visible).toBe(4)
+  expect(flowLayout(390).visible).toBe(1)
+  expect(flowLayout(4000).visible).toBe(8)
+  expect(lanes).toEqual(["entry", "archie-plan", "jimmy-discovery", "lucy-plan", "backend", "lucy-code", "integration", "finished"])
+})
+
+test("Flow jump and either scroll direction clamp the last complete window", () => {
+  for (let visible = 1; visible <= lanes.length; visible++) {
+    expect(flowWindowStart(0, visible)).toBe(0)
+    expect(flowWindowStart(7, visible)).toBe(8 - visible)
+    for (let index = 0; index < lanes.length; index++) {
+      const first = flowWindowStart(index, visible)
+      expect(first).toBeLessThanOrEqual(index)
+      expect(index).toBeLessThan(first + visible)
+      const offset = first * (240 + flowGap)
+      expect(flowScrollStart(offset, 240, visible)).toBe(first)
+      expect(flowScrollStart(-offset, 240, visible)).toBe(first)
+    }
+    expect(flowScrollStart(10000, 240, visible)).toBe(8 - visible)
+  }
+})
+
+test("A finished column without a closure receipt has no accepted ring; only matched open owner questions are pending", () => {
+  const incomplete = card("incomplete", "native", { column: "finished", decisionID: "waiting" })
+  const accepted = card("accepted", "native", { column: "finished", closureRef: "official", decisionID: "waiting" })
+  const active = card("active", "native", { column: "backend", closureRef: "early", decisionID: "waiting" })
+  expect(cardDisplayLane(incomplete)).toBeUndefined()
+  expect(cardDisplayLane(accepted)).toBe("finished")
+  expect(cardDisplayLane(active)).toBe("backend")
+  expect(cardDisplayLane(card("legacy", "legacy"))).toBeUndefined()
+  expect(hasOpenOwnerDecision(active, [question("waiting", "open")])).toBe(true)
+  expect(hasOpenOwnerDecision(active, [question("waiting", "answered")])).toBe(false)
+  expect(hasOpenOwnerDecision(active, [question("waiting", "withdrawn"), question("other", "open")])).toBe(false)
+  expect(hasOpenOwnerDecision(accepted, [question("waiting", "open")])).toBe(false)
 })
