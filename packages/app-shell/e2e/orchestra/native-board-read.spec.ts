@@ -58,6 +58,46 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
   const panel = page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
   await expect(panel.locator(".native-board-root")).toBeVisible()
   await expect(panel.getByRole("heading", { name: "Native delivery", exact: true })).toBeVisible()
+  await test.step("Overview prioritizes real work and exposes evidence on demand", async () => {
+    const overview = panel.locator(".native-scope-overview")
+    await expect(overview.getByRole("heading", { name: "Work packages", exact: true })).toBeVisible()
+    await expect(overview.locator(".native-overview-group h3")).toHaveText(["Entry 1", "Delivery flow 2"])
+    await expect(overview.locator("[data-native-card-id]")).toHaveCount(3)
+    await expect(panel.getByText("Old shipped legacy", { exact: true })).toHaveCount(1)
+    await expect(overview.getByText("Old shipped legacy", { exact: true })).toHaveCount(0)
+    await expect(panel.getByText("Never shown in NAT")).toHaveCount(0)
+    await expect(panel.getByRole("button", { name: "Capture intention", exact: true })).toBeVisible()
+    await test.info().attach("board-overview-desktop", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+
+    const overviewCard = overview.getByRole("button").filter({ hasText: "Canonical native WP" })
+    await overviewCard.click()
+    await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Canonical native WP")
+    const evidence = panel.locator(".native-evidence-refs")
+    await expect(evidence).toHaveJSProperty("open", false)
+    await test.info().attach("board-workroom-desktop", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await evidence.getByText("Recorded evidence references", { exact: true }).click()
+    await expect(evidence).toHaveJSProperty("open", true)
+    await evidence.getByText("Recorded evidence references", { exact: true }).click()
+    await expect(evidence).toHaveJSProperty("open", false)
+    await panel.getByRole("button", { name: "Back to the board" }).click()
+    await expect(overviewCard).toBeFocused()
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(overview).toBeVisible()
+    await expect(overview.getByText("Waiting intention", { exact: true })).toBeVisible()
+    await expect.poll(() => overview.evaluate((element) => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+    await test.info().attach("board-overview-mobile", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await page.setViewportSize({ width: 1280, height: 800 })
+  })
   await panel.locator(".native-view-tabs").getByRole("button", { name: "Execution", exact: true }).click()
   const lanes = panel.locator("[data-native-lane]")
   await expect(lanes).toHaveCount(8)
