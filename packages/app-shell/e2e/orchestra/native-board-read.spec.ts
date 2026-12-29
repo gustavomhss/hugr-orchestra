@@ -304,12 +304,29 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await stage("entry").press("Enter")
     await expectWindow(1, 4)
 
+    // A wide desktop must show the full real pipeline, not just the stage index.
+    await page.setViewportSize({ width: 2560, height: 900 })
+    await expectWindow(1, 8)
+    await expect(previous).toBeDisabled()
+    await expect(next).toBeDisabled()
+    await test.info().attach("board-execution-panorama-desktop", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+
     await page.setViewportSize({ width: 390, height: 844 })
     await expectWindow(1, 1)
     await expect(jump.locator("option")).toHaveText(["Entry", "Planning", "Discovery", "Plan review", "Execution", "Delivery review", "Integration", "Done"])
     await expect(panel.locator(".native-flow-index")).toBeHidden()
     await expect.poll(() => flow.evaluate(element => element.clientWidth <= 281)).toBe(true)
     await expect.poll(() => panel.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+    await jump.selectOption("archie-plan")
+    await expectWindow(2, 2)
+    await expect(lane("archie-plan").getByText("Canonical native WP", { exact: true })).toBeInViewport()
+    await test.info().attach("board-execution-planning-mobile", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
     await jump.selectOption("finished")
     await expectWindow(8, 8)
     await expect(stage("finished")).toHaveAttribute("aria-current", "true")
@@ -347,8 +364,27 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
   const intention = "Browser captured WP\n" + "Long context for the task ".repeat(12) + "unique suffix"
   await panel.getByRole("button", { name: "Capture intention", exact: true }).click()
   await expect(panel.locator(".native-view-tabs").getByRole("button", { name: "Backlog", exact: true })).toHaveAttribute("aria-current", "page")
-  await expect(panel.locator(".native-capture-workbench")).toHaveAttribute("data-capture-open", "true")
-  await panel.getByLabel("What do you want to build?").fill(intention)
+  const backlog = panel.locator(".native-capture-workbench")
+  await expect(backlog).toHaveAttribute("data-capture-open", "true")
+  await expect(backlog.getByText("Waiting intention", { exact: true })).toBeVisible()
+  const capture = panel.getByLabel("What do you want to build?")
+  await expect(capture).toBeEditable()
+  await expect(panel.getByRole("button", { name: "Save intention", exact: true })).toBeVisible()
+  await test.info().attach("board-backlog-desktop", {
+    body: await page.screenshot({ animations: "disabled" }),
+    contentType: "image/png",
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(() => backlog.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+  await expect.poll(() => panel.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+  await capture.scrollIntoViewIfNeeded()
+  await expect(capture).toBeInViewport()
+  await test.info().attach("board-backlog-mobile", {
+    body: await page.screenshot({ animations: "disabled" }),
+    contentType: "image/png",
+  })
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await capture.fill(intention)
   await panel.getByRole("button", { name: "Save intention", exact: true }).click()
   await expect(panel.getByRole("alert")).toContainText("The save has not been confirmed.")
   await expect(panel.getByLabel("What do you want to build?")).toHaveValue(intention)
