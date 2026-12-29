@@ -90,6 +90,7 @@
     "./i18n/edit-review": "./src/i18n/edit-review.ts",
     "./i18n/planning": "./src/i18n/planning.ts",
     "./i18n/read-inspection": "./src/i18n/read-inspection.ts",
+    "./i18n/protected-checkpoint": "./src/i18n/protected-checkpoint.ts",
     "./i18n/el": "./src/i18n/el.ts",
     "./i18n/en": "./src/i18n/en.ts",
     "./i18n/es": "./src/i18n/es.ts",

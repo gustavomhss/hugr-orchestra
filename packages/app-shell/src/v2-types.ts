@@ -16,6 +16,7 @@ import type { SessionMessage } from "@orchestra/schema/session-message"
 import type { SessionStatusEvent } from "@orchestra/schema/session-status-event"
 import type { SessionTodo } from "@orchestra/schema/session-todo"
 import type { Vcs } from "@orchestra/schema/vcs"
+import type { ProtectedContextSnapshot } from "@orchestra/session-ui/transcript-model"
 
 export type {
   AgentPartInput,
@@ -364,6 +365,7 @@ type WireSessionMessageCompactionCompleted = {
   reason: "auto" | "manual"
   summary: string
   recent: string
+  protectedSnapshot?: ProtectedContextSnapshot
 }
 
 type WireSessionMessageCompactionFailed = {
