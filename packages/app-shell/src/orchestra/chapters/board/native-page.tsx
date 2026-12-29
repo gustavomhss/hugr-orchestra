@@ -575,6 +575,29 @@ export default function NativePage(props: ChapterPageProps) {
                             >
                               <Switch>
                                 <Match when={state.area === "overview"}>
+                                  <Show when={!isClosed(card()) && nativeQuestions().find(question => question.id === card().native?.decisionID)}>
+                                    {question => (
+                                      <section class="native-owner-question">
+                                        <h3>{t("orchestra.board.ask.title")}</h3>
+                                        <p dir="auto">{question().text}</p>
+                                        <ul>
+                                          <For each={question().options}>{option => (
+                                            <li>
+                                              <div>
+                                                <b dir="auto">{option.label}</b>
+                                                <Show when={option.id === question().recommended}>
+                                                  <span class="board-issue-recommendation">{t("orchestra.board.recommended")}</span>
+                                                </Show>
+                                              </div>
+                                              <Show when={option.consequence}><p class="board-quiet" dir="auto">{option.consequence}</p></Show>
+                                            </li>
+                                          )}</For>
+                                        </ul>
+                                        <Show when={question().costOfWaiting}><p class="board-quiet" dir="auto">{question().costOfWaiting}</p></Show>
+                                        <p class="board-quiet">{t("orchestra.board.native.readOnly")}</p>
+                                      </section>
+                                    )}
+                                  </Show>
                                   <h3>{t("orchestra.board.workspace.description")}</h3>
                                   <p class="native-text">
                                     {card().issue.body || t("orchestra.board.workspace.unknown")}

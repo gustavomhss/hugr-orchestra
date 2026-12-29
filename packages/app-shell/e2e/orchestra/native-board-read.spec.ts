@@ -61,8 +61,13 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
   await test.step("Overview prioritizes real work and exposes evidence on demand", async () => {
     const overview = panel.locator(".native-scope-overview")
     await expect(overview.getByRole("heading", { name: "Work packages", exact: true })).toBeVisible()
-    await expect(overview.locator(".native-overview-group h3")).toHaveText(["Entry 1", "Delivery flow 2"])
+    await expect(overview.locator(".native-overview-group h3")).toHaveText(["Needs you 1", "Entry 1", "Delivery flow 1"])
     await expect(overview.locator("[data-native-card-id]")).toHaveCount(3)
+    const ownerCard = overview.getByRole("button").filter({ hasText: "Other native WP" })
+    await expect(overview.locator(".native-overview-group").first().getByRole("button")).toHaveCount(1)
+    await expect(overview.locator(".native-overview-group").first().getByText("Other native WP", { exact: true })).toBeVisible()
+    await expect(ownerCard).toContainText("Awaiting an owner decision")
+    await expect(ownerCard).toBeInViewport({ ratio: 1 })
     await expect(panel.getByText("Old shipped legacy", { exact: true })).toHaveCount(1)
     await expect(overview.getByText("Old shipped legacy", { exact: true })).toHaveCount(0)
     await expect(panel.getByText("Never shown in NAT")).toHaveCount(0)
@@ -71,6 +76,8 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     const sidebar = layout.locator(".native-overview-sidebar")
     const progress = sidebar.locator(".native-overview-progress")
     await expect(sidebar).toBeVisible()
+    await expect(layout.locator("h2, h3").first()).toHaveText("Work packages")
+    await expect(layout.locator("h2, h3").nth(1)).toHaveText("Needs you 1")
     await expect.poll(async () => {
       const main = await overview.boundingBox()
       const rail = await sidebar.boundingBox()
@@ -86,8 +93,26 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
       contentType: "image/png",
     })
 
+    await ownerCard.click()
+    await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Other native WP")
+    const decision = panel.locator(".native-owner-question")
+    await expect(decision.getByRole("heading", { name: "Needs you", exact: true })).toBeVisible()
+    await expect(decision.getByText("Which integration approach should this work package use?", { exact: true })).toBeInViewport()
+    await expect(decision.getByText("Use the existing service", { exact: true })).toBeVisible()
+    await expect(decision.getByText("Create a new adapter", { exact: true })).toBeVisible()
+    await expect(decision.getByText("recommended", { exact: true })).toBeVisible()
+    await expect(decision.getByRole("button")).toHaveCount(0)
+    await expect(panel.locator(".native-evidence-refs")).toHaveJSProperty("open", false)
+    await test.info().attach("board-owner-decision-desktop", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await panel.getByRole("button", { name: "Back to the board" }).click()
+    await expect(ownerCard).toBeFocused()
+
     const overviewCard = overview.getByRole("button").filter({ hasText: "Canonical native WP" })
     await overviewCard.click()
+    await expect(decision).toHaveCount(0)
     await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Canonical native WP")
     const workroomNav = panel.locator(".native-workroom-nav")
     await expect.poll(async () => {
@@ -122,6 +147,18 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",
     })
+    await ownerCard.click()
+    const workroom = panel.locator(".native-workroom")
+    await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Other native WP")
+    await expect(decision.getByText("Which integration approach should this work package use?", { exact: true })).toBeVisible()
+    await expect(workroom.locator(".native-evidence-refs")).toHaveJSProperty("open", false)
+    await expect.poll(() => workroom.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
+    await test.info().attach("board-owner-decision-mobile", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await panel.getByRole("button", { name: "Back to the board" }).click()
+    await expect(ownerCard).toBeFocused()
     await page.setViewportSize({ width: 1280, height: 800 })
   })
   await panel.locator(".native-view-tabs").getByRole("button", { name: "Execution", exact: true }).click()
