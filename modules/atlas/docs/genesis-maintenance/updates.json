@@ -1992,5 +1992,15 @@
       "packages/ui/package.json": "100644:b32f7a04817504c826ac3da3f2685e0d13145df4"
     },
     "note": "Dependency-only subset of PR #2102: DOMPurify moves coherently from 3.5.1 to 3.5.2 in the existing root catalog and explicit shared UI and Session UI declarations. The pinned Bun lock changes only those three version records and the resolved DOMPurify version/integrity; its optional trusted-types dependency range and all other resolved packages remain unchanged. Frozen installation resolves 3.5.2 from all three UI consumers. No Markdown or Board implementation, rendering configuration, package boundary, hosted workflow, authority, or native runtime changes. Existing renderer and Platform200 facts and historical locators remain applicable; no live/native activation or new security guarantee is asserted. The superseded UI-manifest and bun.lock stamps retain their historical source revisions in earlier Git commits; their other maintenance source dispositions are preserved."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "sources": {
+      "apps/cli/test/fixture/distribution-native-curl.ts": "100644:a9544a5bdfc01ea90d8992b61f65943363df7fd5"
+    },
+    "note": "The shared installed curl/npm qualification helper now carries the exact isolated custody-migration evidence through both native CLI reopens and the pinned restore check. The fixture correction independently derives the complete expected session table definitions from fresh Core and the registered migration, rejects incomplete or altered schema, and preserves non-custody state and backup identity. The old CLI delivery contract and existing source ownership remain applicable. The local focused source fixture qualifies actual Core reopen, restore and reapplication with synthetic data; a new hosted distribution-bundle and installed release matrix remain required. No production migration, launcher, runtime, guard, native binding, permission, provider or release change."
   }
 ]

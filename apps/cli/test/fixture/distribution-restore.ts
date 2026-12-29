@@ -3,9 +3,18 @@ import { copyFile, lstat, readdir, readFile, rename } from "node:fs/promises"
 import { basename, dirname, join } from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { Database } from "bun:sqlite"
-import { Schema } from "effect"
+import { Effect, Schema } from "effect"
 
 const holdInterrupted = "20261130000000_hold_interrupted_sessions"
+const custody = "20261225201737_working_memory_custody"
+const fields = ["wm_event_id", "wm_message_id", "wm_cut_seq", "wm_owner_message_id", "wm_owner_seq", "wm_revision"]
+const indexes = ["event_wm_task_progress_idx", "session_wm_invalid_seq_idx"]
+const triggers = [
+  ...["session_message", "event", "session_input", "session_context_epoch", "session_execution_tool", "permission", "project_directory"]
+    .flatMap((table) => ["insert", "update", "delete"].map((action) => `${table}_${action}`)),
+  "session_execution_attempt_delete", "session_execution_attempt_identity", "session_scope", "session_parent_scope",
+  "session_parent_delete", "workspace_placement", "workspace_delete", "project_placement",
+].map((name) => `rivet_wm_${name}`).sort()
 const legacySession = "ses_restore_proof"
 const legacyMessage = "msg_restore_proof"
 const legacyCall = "restore-proof-call"
@@ -38,11 +47,52 @@ export async function restoreIsolatedDatabase(file: string, options: { requirePi
 // A fresh file records every migration inside the creating transaction and writes
 // no backup. Hold back a supported migration so the next open takes a backup and
 // applies the release's actual migration to the isolated database.
-export async function holdBackLastMigration(file: string) {
+type Column = { name: string; type: string; notnull: number; dflt_value: string | null; pk: number; hidden: number }
+type Definition = { name: string; sql: string }
+type JournalRow = { id: string; time_completed: number }
+type Held = { id: string; table: string; evidence?: CustodyEvidence }
+type SessionDDL = { pristine: string; pending: string; reapplied: string }
+type CustodyEvidence = {
+  layout: ReturnType<typeof custodyLayout>
+  sessionDDL: SessionDDL
+  remainingJournal: JournalRow[]
+  unaffectedSchema: ReturnType<typeof unaffectedSchema>
+}
+export async function holdBackLastMigration(file: string): Promise<Held> {
   const db = new Database(file)
   try {
     const last = db.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get() as { id: string } | null
     if (!last) throw new Error("ISOLATED_DB_MIGRATION_JOURNAL_EMPTY")
+    if (last.id === custody) {
+      // Derive the expected definitions from a separate, fresh, in-memory Core database.
+      // Refuse same-name but altered source layout before modifying the disposable file.
+      const { layout: expected, sessionDDL } = await pristineCustodyReference()
+      const evidence = db.transaction(() => {
+        const original = custodyLayout(db)
+        if (!completeCustodyLayout(expected) || !isDeepStrictEqual(original, expected))
+          throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+        if (![sessionDDL.pristine, sessionDDL.reapplied].includes(sessionTableDDL(db)))
+          throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+        const evidence = { layout: original, sessionDDL, remainingJournal: remainingJournal(db), unaffectedSchema: unaffectedSchema(db) }
+        for (const table of ["session", "session_message", "session_input", "session_context_epoch", "session_execution_attempt",
+          "session_execution_state", "session_execution_tool", "session_share"]) {
+          if (db.query(`SELECT 1 FROM "${table}" LIMIT 1`).get())
+            throw new Error(`ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: ${table}`)
+        }
+        if (db.query("SELECT 1 FROM event WHERE aggregate_id GLOB 'ses_*' OR type GLOB 'session.*' LIMIT 1").get())
+          throw new Error("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: event")
+        if (db.query("SELECT 1 FROM event_sequence WHERE aggregate_id GLOB 'ses_*' LIMIT 1").get())
+          throw new Error("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: event_sequence")
+        for (const name of triggers) db.run(`DROP TRIGGER "${name}"`)
+        for (const name of indexes) db.run(`DROP INDEX "${name}"`)
+        for (const name of fields) db.run(`ALTER TABLE session DROP COLUMN "${name}"`)
+        if (db.run("DELETE FROM migration WHERE id = ?", [custody]).changes !== 1 || custodyApplied(db, evidence))
+          throw new Error("ISOLATED_DB_RESTORE_NOT_HELD")
+        return evidence
+      })()
+      db.run("PRAGMA wal_checkpoint(TRUNCATE)")
+      return { id: custody, table: "session", evidence }
+    }
     if (last.id === holdInterrupted) {
       // Seed the pre-migration state only in a fresh distribution fixture.
       for (const table of ["session_message", "session_execution_attempt", "session_execution_state", "session_execution_tool"]) {
@@ -78,9 +128,108 @@ export async function holdBackLastMigration(file: string) {
   }
 }
 
-export function isolatedMigrationApplied(file: string, id: string, table: string) {
+const custodySQL = {
+  columns: `SELECT name, type, "notnull", dflt_value, pk, hidden
+    FROM pragma_table_xinfo('session') WHERE name GLOB 'wm_*' ORDER BY cid`,
+  indexes: `SELECT name, sql FROM sqlite_master
+    WHERE type = 'index' AND name IN ('event_wm_task_progress_idx', 'session_wm_invalid_seq_idx') ORDER BY name`,
+  triggers: `SELECT name, sql FROM sqlite_master WHERE type = 'trigger' AND name GLOB 'rivet_wm_*' ORDER BY name`,
+}
+function custodyLayout(db: Database) {
+  return {
+    columns: db.query<Column, []>(custodySQL.columns).all(),
+    indexes: db.query<Definition, []>(custodySQL.indexes).all(),
+    triggers: db.query<Definition, []>(custodySQL.triggers).all(),
+  }
+}
+
+const sessionDDLQuery = "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'session'"
+
+function sessionTableDDL(db: Database) {
+  const sql = db.query<{ sql: string }, []>(sessionDDLQuery).get()?.sql
+  if (!sql) throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+  return sql
+}
+
+// A freshly created Core database and one upgraded by this migration have
+// different textual CREATE statements. Derive each exact statement, including
+// COLLATE/CHECK/FK/table constraints not preserved by pragma_table_xinfo, from
+// an independent, empty Core database and the actual registered migration.
+async function pristineCustodyReference(): Promise<{ layout: ReturnType<typeof custodyLayout>; sessionDDL: SessionDDL }> {
+  const { Database: Core } = await import("@orchestra/core/database/database")
+  const { migrations } = await import("@orchestra/core/database/migration.gen")
+  const migration = migrations.find((item) => item.id === custody)
+  if (!migration) throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+  return Effect.runPromise(Core.Service.pipe(Effect.flatMap(({ db }) => db.transaction((tx) => Effect.gen(function* () {
+    const readDDL = tx.get<{ sql: string }>(sessionDDLQuery).pipe(Effect.map((row) => {
+      if (!row?.sql) throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+      return row.sql
+    }))
+    const pristine = yield* readDDL
+    const layout = {
+      columns: yield* tx.all<Column>(custodySQL.columns),
+      indexes: yield* tx.all<Definition>(custodySQL.indexes),
+      triggers: yield* tx.all<Definition>(custodySQL.triggers),
+    }
+    for (const name of triggers) yield* tx.run(`DROP TRIGGER "${name}"`)
+    const cycle = Effect.gen(function* () {
+      for (const name of indexes) yield* tx.run(`DROP INDEX "${name}"`)
+      for (const name of fields) yield* tx.run(`ALTER TABLE session DROP COLUMN "${name}"`)
+      const pending = yield* readDDL
+      yield* migration.up(tx)
+      return { pending, reapplied: yield* readDDL }
+    })
+    const first = yield* cycle
+    const second = yield* cycle
+    if (!isDeepStrictEqual(first, second)) throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+    return { layout, sessionDDL: { pristine, ...first } }
+  }))), Effect.provide(Core.layerFromPath(":memory:")), Effect.scoped))
+}
+
+function completeCustodyLayout(layout: ReturnType<typeof custodyLayout>) {
+  return !!layout && Array.isArray(layout.columns) && Array.isArray(layout.indexes) && Array.isArray(layout.triggers) &&
+    isDeepStrictEqual(layout.columns.map((row) => row.name), fields) &&
+    isDeepStrictEqual(layout.indexes.map((row) => row.name), indexes) &&
+    isDeepStrictEqual(layout.triggers.map((row) => row.name), triggers)
+}
+
+function remainingJournal(db: Database) {
+  return db.query<JournalRow, [string]>("SELECT id, time_completed FROM migration WHERE id != ? ORDER BY id").all(custody)
+}
+
+// Session DDL is compared separately against the independent phase reference.
+// Retain other column metadata and all other schema definitions unchanged.
+function unaffectedSchema(db: Database) {
+  return {
+    columns: db.query<Column, []>(`SELECT name, type, "notnull", dflt_value, pk, hidden
+      FROM pragma_table_xinfo('session') WHERE name NOT GLOB 'wm_*' ORDER BY cid`).all(),
+    objects: db.query(`SELECT type, name, tbl_name, sql FROM sqlite_master
+      WHERE NOT (type = 'table' AND name = 'session')
+        AND NOT (type = 'index' AND name IN ('event_wm_task_progress_idx', 'session_wm_invalid_seq_idx'))
+        AND NOT (type = 'trigger' AND name GLOB 'rivet_wm_*') ORDER BY type, name`).all(),
+  }
+}
+
+function custodyApplied(db: Database, evidence: Held["evidence"]) {
+  if (!evidence || !completeCustodyLayout(evidence.layout) || !evidence.sessionDDL ||
+    !evidence.sessionDDL.pristine || !evidence.sessionDDL.pending || !evidence.sessionDDL.reapplied ||
+    !isDeepStrictEqual(remainingJournal(db), evidence.remainingJournal) ||
+    !isDeepStrictEqual(unaffectedSchema(db), evidence.unaffectedSchema) ||
+    db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('session','event','session_message')").all().length !== 3)
+    throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+  const rows = db.query("SELECT id FROM migration WHERE id = ?").all(custody)
+  const expectedDDL = rows.length === 1 ? evidence.sessionDDL.reapplied : evidence.sessionDDL.pending
+  if (sessionTableDDL(db) !== expectedDDL) throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+  const layout = custodyLayout(db)
+  if (rows.length === 1 && isDeepStrictEqual(layout, evidence.layout)) return true
+  if (!rows.length && !layout.columns.length && !layout.indexes.length && !layout.triggers.length) return false
+  throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
+}
+
+export function isolatedMigrationApplied(file: string, id: string, table: string, evidence?: Held["evidence"]) {
   const db = new Database(file)
   try {
+    if (id === custody) return custodyApplied(db, evidence)
     const migrated = db.query("SELECT id FROM migration WHERE id = ?").get(id) !== null
     const present = db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?").get(table) !== null
     if (id !== holdInterrupted) return migrated && present
