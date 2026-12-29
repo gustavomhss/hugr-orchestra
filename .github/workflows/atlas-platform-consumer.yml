@@ -32,7 +32,7 @@ jobs:
       - name: Preserve Git source LF on Windows
         if: runner.os == 'Windows'
         run: git config --global core.autocrlf false
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ inputs.source }}
           fetch-depth: 0
@@ -61,7 +61,7 @@ jobs:
         run: |
           node -e 'const assert=require("node:assert/strict");const os=require("node:os");assert.equal(process.platform+"-"+process.arch,process.env.ATLAS_NATIVE_TARGET);assert.equal(process.version,"v24.15.0");console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,execPath:process.execPath,source:process.env.GITHUB_SHA,os:{type:os.type(),release:os.release(),version:os.version(),machine:os.machine()}}))' > "$ATLAS_DELIVERY_EVIDENCE/runtime.json"
           bun --version > "$ATLAS_DELIVERY_EVIDENCE/bun-version.txt"
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: atlas-native-candidate-${{ inputs.target }}-${{ inputs.format }}-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/atlas-native-package/
@@ -128,7 +128,7 @@ jobs:
           if [ -n "${ATLAS_NATIVE_DRIVER:-}" ]; then rm -f -- "$ATLAS_NATIVE_DRIVER"; fi
       - name: Retain original per-format evidence on every outcome
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: atlas-native-evidence-${{ inputs.target }}-${{ inputs.format }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/atlas-native-evidence/
