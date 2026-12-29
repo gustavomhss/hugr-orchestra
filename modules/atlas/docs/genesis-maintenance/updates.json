@@ -711,7 +711,6 @@
       "S2:s2.l4.design-tui"
     ],
     "sources": {
-      "packages/ui/package.json": "100644:906442efe73c7ad709dbd55f61b0ce8f272beade",
       "packages/ui/src/context/i18n.tsx": "100644:cad21509ba9392243f40a572fd24e3f9df88dff9"
     },
     "note": "The shared UI exports typed English planning fallback copy. It does not replace locale files or alter terminal behavior. Existing translation, accessibility and direction checks remain necessary; no locale parity is inferred."
@@ -2812,6 +2811,37 @@
   {
     "decision": "retained",
     "documents": [
+      "S2:s2.l1.app-session",
+      "S2:s2.l1.design-tui",
+      "S2:s2.l2.app-session",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry",
+      "S5:platform200:b-01",
+      "S5:platform200:b-06",
+      "S5:platform200:b-07",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:manifest",
+      "S5:platform200:ownership",
+      "S5:platform200:relations",
+      "S5:s5.platform.hosted-ci.source-l1"
+    ],
+    "sources": {
+      "package.json": "100644:6b5c1bb1d2b6e489e07880c6e286287c4723346d",
+      "packages/session-ui/package.json": "100644:d49af62c3f56e69d3592299888971cf347d64330",
+      "packages/ui/package.json": "100644:b32f7a04817504c826ac3da3f2685e0d13145df4"
+    },
+    "note": "Dependency-only subset of PR #2102: DOMPurify moves coherently from 3.5.1 to 3.5.2 in the existing root catalog and explicit shared UI and Session UI declarations. The pinned Bun lock changes only those three version records and the resolved DOMPurify version/integrity; its optional trusted-types dependency range and all other resolved packages remain unchanged. Frozen installation resolves 3.5.2 from all three UI consumers. No Markdown or Board implementation, rendering configuration, package boundary, hosted workflow, authority, or native runtime changes. Existing renderer and Platform200 facts and historical locators remain applicable; no live/native activation or new security guarantee is asserted. The superseded UI-manifest and bun.lock stamps retain their historical source revisions in earlier Git commits; their other maintenance source dispositions are preserved."
+  },
+  {
+    "decision": "retained",
+    "documents": [
       "S1:s1.l3.ownership-impact-map",
       "S1:s1.l3.session-provider-flow",
       "S1:s1.l4.ownership-entry",
@@ -2822,6 +2852,17 @@
       "S1:s1.subslice05.intent-authority.l2",
       "S1:s1.subslice05.llm-contracts.l2",
       "S1:s1.subslice05.ownership.l4",
+      "S2:s2.l1.app-session",
+      "S2:s2.l1.design-tui",
+      "S2:s2.l2.app-session",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry",
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
       "S3:s3-l2-integrations",
@@ -2839,11 +2880,12 @@
       "S5:platform200:manifest",
       "S5:platform200:ownership",
       "S5:platform200:relations",
-      "S5:s5.cli.source-l1.adopted"
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      "bun.lock": "100644:debced806ac4c96c9ad4ecd819ed65b4d465b67b"
+      "bun.lock": "100644:8e54887f85f76f4119c13e045740791c49b0612c"
     },
-    "note": "Exact #2110 LLM dependency lock and the single existing Board Relay workspace devDependency declaration coexist without regenerating unrelated lock entries. The prior Board declaration and upstream Smithy resolution receipts remain historical in their respective disposition rows and Git ancestors. The merged lock retains both Smithy 4.5.2 versions and nested exact older consumer versions, existing shared core, and the Board workspace dependency. No other lock entries, implementation, authority, policy or provider operation changed."
+    "note": "Exact DOMPurify 3.5.2 lock resolution from #2111 plus the sole existing Board CLI Relay workspace devDependency stanza. The upstream dependency record and prior combined Smithy/Board lock disposition remain historical at their exact Git parents. The new lock retains all prior exact Smithy resolution and existing shared packages, as well as all current DOMPurify catalog/manifest resolutions. No broader lock regeneration, source implementation, rendering configuration, authority, policy, deadline, provider operation or production activation changed."
   }
 ]
