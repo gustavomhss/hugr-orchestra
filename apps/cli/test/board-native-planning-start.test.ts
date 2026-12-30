@@ -9,7 +9,7 @@ const fixture=fileURLToPath(new URL("./fixture/board-native-reconcile-setup.ts",
 // Enter through prepare/finish's normal executable: the new scoped mode returns after actual HTTP start.
 const entry=fileURLToPath(new URL("./fixture/board-native-reconcile.ts",import.meta.url))
 
-async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"|"task-ready"|"task-unknown"){
+async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"|"task-ready"|"task-unknown"|"task-review"|"task-review-unknown"|"task-grade"){
   const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"board-plan-start-")))
   const home=path.join(root,"home"),project=path.join(root,"project"),credential=path.join(root,"key")
   await Promise.all([fs.mkdir(home),fs.mkdir(project)])
@@ -24,7 +24,7 @@ async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"rev
     HUGR_OMNI_ADDON:process.env.HUGR_OMNI_ADDON??"",HUGR_OMNI_SUPERVISOR:process.env.HUGR_OMNI_SUPERVISOR??"",
     ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE:"1",ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE:"1",
     ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN:"1",
-    ...(mode==="task-ready"?{BOARD_NATIVE_TASK_START_FIXTURE:"ready",BOARD_NATIVE_TASK_RECONCILE_POSITIVE_FIXTURE:"1"}:mode==="task-unknown"?{BOARD_NATIVE_TASK_START_FIXTURE:"unknown",BOARD_NATIVE_TASK_RECONCILE_HELD_FIXTURE:"1"}:{BOARD_NATIVE_START_PLANNING_FIXTURE:mode}),
+    ...(mode==="task-ready"?{BOARD_NATIVE_TASK_START_FIXTURE:"ready",BOARD_NATIVE_TASK_RECONCILE_POSITIVE_FIXTURE:"1"}:mode==="task-unknown"?{BOARD_NATIVE_TASK_START_FIXTURE:"unknown",BOARD_NATIVE_TASK_RECONCILE_HELD_FIXTURE:"1"}:mode==="task-review"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"review",BOARD_NATIVE_TASK_REVIEW_PREPARE_POSITIVE_FIXTURE:"1"}:mode==="task-review-unknown"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"review-unknown",BOARD_NATIVE_TASK_REVIEW_PREPARE_POSITIVE_FIXTURE:"1"}:mode==="task-grade"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"grade",BOARD_NATIVE_TASK_ACCEPT_POSITIVE_FIXTURE:"1"}:{BOARD_NATIVE_START_PLANNING_FIXTURE:mode}),
   }
   try{
     const child=Bun.spawn([process.execPath,"--no-env-file",entry,project],{cwd:path.resolve(path.dirname(fixture),"../.."),env,stdin:"ignore",stdout:"pipe",stderr:"pipe",timeout:90_000})
@@ -35,7 +35,7 @@ async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"rev
     const receipt=JSON.parse(rows[0]!.slice("BOARD_PLANNING_START ".length))
     expect(receipt.omni.spawns).toBeGreaterThan(0)
     expect(receipt.omni.delegations).toBe(0)
-    console.log('native planning start',JSON.stringify({mode,transportAttempts:receipt.transportAttempts,column:receipt.column,omni:receipt.omni}))
+    console.log('native Board start',JSON.stringify({mode,transportAttempts:receipt.transportAttempts,column:receipt.column,omni:receipt.omni,receiptKind:receipt.receipt?.kind,disposition:receipt.receipt?.disposition??receipt.receipt?.verdict??receipt.receipt?.outcome,...(receipt.realHostBlockers?{realHostBlockers:receipt.realHostBlockers}:{}),...(receipt.liveGradeHold?{liveGradeHold:receipt.liveGradeHold,pristine:receipt.pristine,controlledGrade:receipt.controlledGrade,accepted:receipt.accepted?.status}:{}),...(receipt.liveGrade?{liveGrade:receipt.liveGrade.outcome,accepted:receipt.acceptance?.status}:{})}))
     return receipt
   } finally { await fs.rm(root,{recursive:true,force:true}) }
 }
@@ -66,4 +66,20 @@ test.skipIf(process.platform!=="linux")("explicit native Board HTTP Task start p
   expect(ready).toMatchObject({mode:"task-ready",actualHTTP:true,transportAttempts:4,guardedTransports:2,controlledPlanApproval:true,exactChildCustody:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,column:"backend",receipt:{kind:"task-turn-recorded",status:"recorded-ungraded"}})
   const unknown=await pilot("task-unknown")
   expect(unknown).toMatchObject({mode:"task-unknown",actualHTTP:true,transportAttempts:3,guardedTransports:1,controlledPlanApproval:true,exactChildCustody:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,column:"backend",receipt:{kind:"task-turn-held",status:"outcome-unconfirmed"}})
+},180_000)
+
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP immutable Task review retains independent blocked and uncertain outcomes",async()=>{
+ const review=await pilot("task-review")
+ expect(review).toMatchObject({mode:"task-review",actualHTTP:true,runtimeAligned:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,column:"backend"})
+ expect(["task-review-blocked","task-review-recorded"]).toContain(review.receipt.kind)
+ if(review.receipt.kind==="task-review-blocked")expect(review.realHostBlockers.length).toBeGreaterThan(0)
+ else expect(review.controlledVerdict).toBe(true)
+ const unknown=await pilot("task-review-unknown")
+ expect(unknown).toMatchObject({mode:"task-review-unknown",actualHTTP:true,unknownNotRetried:true,runtimeAligned:true,column:"backend"})
+},180_000)
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP Task grade uses real sandbox and official signed acceptance proof",async()=>{
+ const grade=await pilot("task-grade")
+ expect(grade).toMatchObject({mode:"task-grade",actualHTTP:true,column:"backend"})
+ if(grade.liveGradeHold){expect(grade.liveGradeHold).toBeTruthy();if(grade.pristine){expect(grade.controlledGrade).toBe(true);expect(grade.receipt.kind).toBe("task-grade-recorded");expect(grade.accepted.status).toBe("accepted")}}
+ else expect(grade.controlledGrade).toBe(false)
 },180_000)

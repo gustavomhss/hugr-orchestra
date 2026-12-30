@@ -4,6 +4,7 @@ import assert from "node:assert/strict"
 import {Effect} from "effect"
 import type {prepare} from "./board-native-reconcile-setup"
 import {proveTaskStart} from "./board-native-task-start-proof"
+import {proveTaskReviewStart,probeTaskGradeStart} from "./board-native-task-review-grade-proof"
 type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
 export const finish=(ctx:Prepared)=>Effect.gen(function*(){
 const {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controlledBoardPlanApproval,reviewerServices,sessions,exec,reviewModel,Context,context,AppProcess,BoardNativeReview,settled,SessionInputTable,post,reviewCheckpoint,board,cap,snap,request,singleTaskWP,preSealSeed,SessionV2,SessionStore,WorkflowRecordsV2,SessionInput,eq,Git,ProjectDirectories,parent,locations,Relay,Option,fs,coldPath,coldSeed,directory,ProjectV2,Location,assertTaskShape,other,taskOutcomePositive,taskOutcomeHeld,EventV2,atlas,loc,canonicalMemberId,lc,ProjectCopy,BoardNativeTaskMandate,Exit,path,BoardMetricFacts,taskReviewPreparePositive,BoardNative,cli,AgentV2,BoardReviewSession,taskReviewReconcilePositive,Tools,SkillV2,skills,AbsolutePath,MaestroReviewTools,Config,Database,Global,MaestroToolGate,MaestroSeats,PermissionV2,taskReviewReconcileBlocked,TaskGovernance,MaestroReviewRecords,taskGradeReconcilePositive,relay,pinnedFile,root,taskAcceptancePositive,BoardPlanningSession,wpAssessmentPositive,fenced,wpClosePositive,progressPositive,requiredCases,childID,dirty,admitted}=ctx
@@ -215,6 +216,7 @@ if(taskReviewPreparePositive){
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeReviewInputs)
  assert.equal((yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory)).ledgerSeq,-1)
  assert.equal(ctx.taskCalls,2);assert.equal(ctx.transportAttempts,4);assert.deepEqual(seed.counts(),seedCounts)
+if(ctx.taskReviewStartMode==='review'||ctx.taskReviewStartMode==='review-unknown'){yield* proveTaskReviewStart(ctx,queue,value);return}
 if(taskReviewReconcilePositive){
  const reconcileRoute='/issue/'+cap.issue.id+'/task/review/reconcile',reconcileInput={projectID:snap.project.id,taskID:queue.taskID,reviewBindEventID:value.eventID,expectedTaskRevision:run.revision}
  const recReview=(body=reconcileInput)=>request(reconcileRoute,'POST',body)
@@ -349,6 +351,8 @@ if(taskGradeReconcilePositive){
  assert.deepEqual(yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory),preGrade)
  assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),journalBefore)
  assert.equal(ctx.transportAttempts,attemptsAfterSeed)
+ const liveGradeProbe=ctx.taskReviewStartMode==='grade'?yield* probeTaskGradeStart(ctx,queue,gradeInput):undefined
+ if(liveGradeProbe?.terminal)return
  // Controlled prior grade only in disposable fixture. Existing native HMAC evaluator and actual exact binding/settlement;
  // test-only GateShell responds to a single exact authored 'true' command without spawning it.
  const placement=taskChild.location.directory,settlement=runGrade.reviewResult.settlement
@@ -419,8 +423,9 @@ if(singleTaskWP){
  yield* Effect.promise(()=>fs.writeFile(ledgerPath,edited))
  yield* Effect.gen(function*(){assert.equal((yield* recGrade()).status,409)}).pipe(Effect.ensuring(Effect.promise(()=>fs.writeFile(ledgerPath,ledger))))
  yield* board.settings('REC',{budget_usd:0,reason:'Retained grade cap'},'owner');assert.equal((yield* recGrade()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore retained grade cap'},'owner')
- ctx.dropKind='task-grade-recorded';const lost=yield* recGrade();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedGrade=ctx.dropped
- const actual=checkedHTTP(yield* recGrade(),BoardSchema.NativeTaskGradeReconcileReceipt);assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedGrade)
+ const recordGrade=ctx.taskReviewStartMode==='grade'?()=>request('/issue/'+cap.issue.id+'/task/grade/start','POST',gradeInput):recGrade
+ ctx.dropKind='task-grade-recorded';const lost=yield* recordGrade();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedGrade=ctx.dropped
+ const actual=checkedHTTP(yield* recordGrade(),BoardSchema.NativeTaskGradeReconcileReceipt);assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedGrade)
  assert.equal(actual.body.kind,'task-grade-recorded');assert.equal(actual.body.status,'grade-recorded-not-accepted');assert.equal(actual.body.anchor,signed.anchor);assert.equal(actual.body.outcome,'complete');assert.equal(actual.body.reviewReceiptID,priorReview.receiptID);assert.equal(actual.body.reviewEventID,verified.body.eventID)
  assert.deepEqual((yield* recGrade()).body,actual.body)
  const finalJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
@@ -483,6 +488,7 @@ if(taskAcceptancePositive){
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),inputsAfterSeed);assert.deepEqual((yield* sessions.list()).map(s=>s.id).sort(),sessionsAfterSeed);assert.deepEqual(yield* BoardMetricFacts.read(db,[taskSession,reviewerID]),factsAfterSeed)
  assert.deepEqual(yield* childRelay.currentStep(bound.token,bound.binding,placement),signed.view)
  assert.deepEqual([seedPrepared,seedCommands,seedPackage,seedCold],[1,1,1,1]);assert.equal(ctx.taskLucyCalls,lucyAfterSeed);assert.equal(ctx.taskLucyAnalyzerCalls,analyzesAfterSeed);assert.equal(ctx.transportAttempts,attemptsAfterSeed)
+ if(ctx.taskReviewStartMode==='grade'){const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni')),omni=Omni.snapshot();console.log('BOARD_PLANNING_START',JSON.stringify({mode:'task-grade',actualHTTP:true,liveGradeHold:liveGradeProbe?.reason,pristine:liveGradeProbe?.pristine,controlledGrade:true,controlledReview:true,receipt:actual.body,accepted:official.body,transportAttempts:ctx.transportAttempts,column:'backend',omni}));return}
 if(singleTaskWP||process.env.BOARD_NATIVE_WP_INTEGRATION_PREPARE_NEGATIVE_FIXTURE==='1'){
  const integrationRoute='/issue/'+cap.issue.id+'/integration/prepare',acceptedRun=(yield* board.nativeState('REC',cap.issue.number))?.taskRuns?.[queue.taskID]
  assert.ok(acceptedRun?.acceptance&&acceptedRun.phase==='accepted')
