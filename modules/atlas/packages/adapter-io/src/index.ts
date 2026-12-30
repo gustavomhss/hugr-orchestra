@@ -379,8 +379,8 @@ export { declareTerritory, TERRITORY_CATALOG_FILE } from "./territory-write.js"
 export type { TerritoryDeclaration, TerritoryWrite } from "./territory-write.js"
 
 // R7 (D21) — `atlas own-export`: the reviewed Own snapshot built from the live store (lane B-O).
-export { buildOwnExport } from "./own-export.js"
-export type { OwnExport } from "./own-export.js"
+export { buildOwnExport, buildOwnReviewPreparation } from "./own-export.js"
+export type { OwnExport, OwnReviewPreparation } from "./own-export.js"
 
 // D37 — the durable-store ignore rule `atlas init` and the surface's `install` both write (moved from @atlas/cli).
 export { ATLAS_IGNORE_BLOCK, ATLAS_IGNORE_PATTERN, ATLAS_POLICY_NEGATION, ATLAS_TREE_NEGATIONS, ensureAtlasIgnored } from "./gitignore.js"

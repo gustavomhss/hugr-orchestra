@@ -294,3 +294,40 @@ test("requires exactly one input argument", (t) => {
   assert.equal(run(fx.root, []).status, 1)
   assert.equal(run(fx.root, ["one.json", "two.json"]).status, 1)
 })
+
+test("host mode works only at the root, excludes its projection and protects output parents", (t) => {
+  const fx = fixture()
+  t.after(() => rmSync(fx.root, { recursive: true, force: true }))
+  const runHost = (cwd) => spawnSync(process.execPath, [SCRIPT, join(fx.root, "reviewed.json")], {
+    cwd, encoding: "utf8",
+    env: { ...process.env, ATLAS_SOURCE_ROOT: ".", OWN_SNAPSHOT_MATERIALIZE_IMPL: join(fx.root, "contract.mjs") },
+  })
+  mkdirSync(join(fx.root, "modules/atlas"), { recursive: true })
+  writeFileSync(join(fx.root, "modules/atlas/package.json"), '{"name":"atlas"}')
+  git(fx.root, ["add", "modules"])
+  git(fx.root, ["commit", "-qm", "embed"])
+  fx.revision = git(fx.root, ["rev-parse", "HEAD"])
+  const value = snapshot(fx)
+  writeSnapshot(fx.root, "reviewed.json", value)
+  assert.equal(runHost(join(fx.root, "modules/atlas")).status, 1)
+  symlinkSync("src", join(fx.root, ".orchestra"))
+  assert.equal(runHost(fx.root).status, 1)
+  rmSync(join(fx.root, ".orchestra"))
+  assert.equal(runHost(fx.root).status, 0)
+  const first = tree(fx.root, ".orchestra/skills/own")
+  assert.equal(runHost(fx.root).status, 0)
+  assert.deepEqual(tree(fx.root, ".orchestra/skills/own"), first)
+  value.units[0].sourceBlobs = { "OWN-SNAPSHOT.json": fx.blob }
+  writeSnapshot(fx.root, "reviewed.json", value)
+  assert.match(runHost(fx.root).stderr, /source anchor is not a regular file/)
+  assert.deepEqual(tree(fx.root, ".orchestra/skills/own"), first)
+})
+
+test("a symlinked ancestor never authenticates a matching file", (t) => {
+  const fx = fixture()
+  t.after(() => rmSync(fx.root, { recursive: true, force: true }))
+  writeSnapshot(fx.root, "reviewed.json", snapshot(fx))
+  renameSync(join(fx.root, "src"), join(fx.root, "real"))
+  symlinkSync("real", join(fx.root, "src"))
+  assert.match(run(fx.root, ["reviewed.json"]).stderr, /source anchor is not a regular file/)
+})

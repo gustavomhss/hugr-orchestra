@@ -157,8 +157,18 @@ export const VALUED_FLAGS = new Set(["at", "by", "scope", "world", "min", "owner
  * belongs to a non-valued flag is never swallowed and totality is preserved (a valueless `--at` folds to
  * `'true'`, which the emit marshaller rejects as a missing `--at`).
  */
+/** Mirrors foldFlag for preflight routing even when the invocation has invalid arity. */
+export function flagName(token: string): string | undefined {
+  if (!token.startsWith("-")) return undefined
+  return flagBody(token).split("=", 1)[0]
+}
+
+function flagBody(token: string): string {
+  return token.replace(/^-+/, "")
+}
+
 function foldFlag(tok: string, next: string | undefined, flags: Record<string, string>): number {
-  const body = tok.replace(/^-+/, "")
+  const body = flagBody(tok)
   const eq = body.indexOf("=")
   if (eq >= 0) {
     flags[body.slice(0, eq)] = body.slice(eq + 1)

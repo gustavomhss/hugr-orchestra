@@ -1,3 +1,4 @@
+import { id } from "@atlas/kernel"
 import { materializeStaticOwn } from "./own-artifact.js"
 import { materializeStaticOwnCoverage, OWN_COVERAGE_PATH } from "./own-coverage.js"
 import type { StaticOwnFile, StaticOwnInput } from "./own-artifact.js"
@@ -176,6 +177,13 @@ export function parseOwnSnapshot(content: string): OwnSnapshot | undefined {
       !value.units.every(isSnapshotUnit)
     )
       return undefined
+    // The host snapshot identifier binds trace and relation review metadata as well
+    // as the rendered claims. A review cannot be carried over as a legacy export.
+    const reviewed = value.units.filter((entry) => "review" in entry)
+    if (reviewed.length || value.snapshot.startsWith("atlas-own-reviewed:")) {
+      if (reviewed.length !== value.units.length ||
+        value.snapshot !== "atlas-own-reviewed:" + value.sourceRevision + ":" + id({ payload: JSON.stringify(value.units) })) return undefined
+    }
     const ids = value.units.map((unit) => unit.unit.id)
     if (new Set(ids).size !== ids.length) return undefined
     if (

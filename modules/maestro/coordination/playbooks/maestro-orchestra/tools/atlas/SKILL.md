@@ -15,7 +15,8 @@ Atlas is Orchestra's knowledge layer for a codebase: short facts pinned to the c
 
 | Tool | Who | Does |
 |---|---|---|
-| `atlas_context` `{"action":"catalog"}` | Maestro and the seats that carry Atlas Memory | Bounded metadata of the verified Own catalog: units (name, skill name, graph coverage, token estimate, complete flag) and territories (name, owner, tier, globs). No bodies. |
+| `atlas_context` `{"action":"catalog"}` | Maestro, authorized native review and Atlas Memory seats | Bounded metadata of the verified Own catalog: units (name, skill name, graph coverage, token estimate, complete flag) and territories (name, owner, tier, globs). No bodies. |
+| `atlas_context` `{"action":"catalog","file":"apps/cli/src/services/daemon.ts"}` | same | Exact path relative to the configured source root. Filters verified source anchors before bounding units. Territories remain independent. Multiple matches may cite one source: do not infer authority from a citation. |
 | `atlas_context` `{"action":"unit","unit":"<exact id>"}` | same | The complete, fresh, verified briefing of one unit. The id is exact; there is no nearest-name match and no owner or root argument. |
 | `atlas_context` `{"action":"anchor", ...}` | `archie` only | Binds up to 8 verified units to proposed work (`target` kind `assignment` or `work-package`). Not an approval and not a promotion of knowledge. |
 | `atlas_memory_recall`, `atlas_memory_emit` | seats whose definition carries Atlas Memory: `backend`, `jimmy`, `archie`, `live` | Read and write the seat's own memory. Hidden from every other agent; each call re-checks the caller. Maestro does not hold them. |
@@ -30,6 +31,8 @@ Load units one at a time: start with `catalog`, then load only the unit that cov
 |---|---|
 | `provider-unconfigured` | The project config has no `maestro.atlas` block (`projectID`, `directory`, optional `sourceDirectory`). Atlas context exists only for projects that configure it and ship `TERRITORY-CATALOG.json` and `OWN-SNAPSHOT.json` in that directory. |
 | `provider-project-mismatch` | The configured `projectID` is not this session's project. |
+| `file-not-anchored` | No verified citation for that exact path. Do not infer that the file or owner does not exist. |
+| `source-revision-unavailable`, `source-revision-entry-invalid`, `source-revision-blob-mismatch` | Cannot prove a regular file with those exact bytes at the claimed revision. |
 | `source-revision-not-ancestor` | The snapshot was built from a revision that is not an ancestor of HEAD. |
 | `repository-unavailable`, `repository-head-invalid` | Not a git repository or HEAD unreadable. |
 | `static-data-changed-during-read`, `source-changed-during-read`, `provider-changed-during-read` | Files or config moved during the read; retry. |

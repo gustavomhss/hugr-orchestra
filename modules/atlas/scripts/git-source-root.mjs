@@ -1,3 +1,6 @@
+import { lstatSync } from "node:fs"
+import { join } from "node:path"
+
 /** Resolve Atlas placement at a commit; git must return synchronous text and throw on failure. */
 export function atlasRevisionSource(revision, git, options = {}) {
   const run = (args) => {
@@ -55,4 +58,41 @@ export function atlasRevisionSource(revision, git, options = {}) {
 
 function sourceError(code, detail, cause) {
   return Object.assign(new Error(`${code}: ${detail}`, { cause }), { code })
+}
+
+// Own alone has an explicit whole-host mode. Other Atlas callers retain their placement rules.
+export function ownRevisionSource(revision, git) {
+  const root = process.env.ATLAS_SOURCE_ROOT
+  if (root !== undefined && root !== ".") throw new Error("ATLAS_SOURCE_ROOT must be . or unset")
+  if (root === "." && git(["rev-parse", "--show-prefix"]).trimEnd() !== "")
+    throw new Error("ATLAS_SOURCE_ROOT=. requires the repository root")
+  const source = atlasRevisionSource(revision, git, { root: root === "." })
+  if (source.revision !== revision) throw new Error("Own revision must name the commit itself")
+  return source
+}
+
+// Inspect each component, not just the leaf: lstat('link/file') follows link.
+export function ownPathKind(root, path) {
+  let cursor = root
+  for (const component of path.split("/")) {
+    if (!component || component === "." || component === ".." || /[\\:\0]/.test(component)) return "unsafe"
+    cursor = join(cursor, component)
+    const stat = lstatSync(cursor, { throwIfNoEntry: false })
+    if (!stat) return "missing"
+    if (stat.isDirectory()) continue
+    return cursor === join(root, path) && stat.isFile() ? "file" : "unsafe"
+  }
+  return "directory"
+}
+
+export function ownAnchorFile(root, path) {
+  return !path.split("/").some((part) => part === ".atlas" || part === ".git" || part === "OWN-SNAPSHOT.json") &&
+    !("/" + path + "/").includes("/.orchestra/skills/own/") && ownPathKind(root, path) === "file"
+}
+
+export function ownRevisionBlob(source, path, git) {
+  const entry = git(["--literal-pathspecs", "ls-tree", "-z", "--full-tree", source.tree, "--", path])
+  const tab = entry.indexOf("\t")
+  if (tab < 0 || entry.slice(tab + 1) !== path + "\0") return undefined
+  return /^100(?:644|755) blob ([a-f0-9]+)$/.exec(entry.slice(0, tab))?.[1]
 }

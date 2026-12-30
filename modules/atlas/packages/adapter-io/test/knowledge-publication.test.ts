@@ -11,6 +11,8 @@ import { KnowledgePublicationError, recoverKnowledgeExports } from "../src/knowl
 import { replayKnowledge } from "../src/knowledge-replay.js"
 import { blobPath, knowledgeShardPath } from "../src/layout.js"
 import { migrateLayout } from "../src/migrate-layout.js"
+import { runGit } from "../src/run-git.js"
+import { composeRuntime } from "../src/compose.js"
 import { createDiskStore, rehydrateProjection } from "../src/store.js"
 import type { DiskStore } from "../src/store.js"
 
@@ -249,4 +251,23 @@ describe("recoverable knowledge publication", () => {
     held.forEach((file) => expect(readFileSync(file.path, "utf8")).toBe(file.bytes))
     expect(readKnowledge(repo).lines).toHaveLength(0)
   })
+})
+
+it("Own preparation reads already held rows without recovering pending publication", () => {
+  mkdirSync(join(repo, "src"))
+  writeFileSync(join(repo, "src", "committed.ts"), "export const answer = 42\n")
+  runGit(repo, ["init"])
+  runGit(repo, ["add", "src"])
+  runGit(repo, ["-c", "user.name=Own", "-c", "user.email=own@test.invalid", "commit", "-m", "Fixture"])
+  expect(() => emit(writer(disk(), interrupted), "committed")).toThrow("interrupted after commit")
+  const before = pending()
+  expect(before).toHaveLength(1)
+  const preparation = composeRuntime(repo, { purpose: "own-preparation" })
+  expect(preparation.readRefusal).toBeUndefined()
+  expect(Object.keys(preparation)).toEqual(["own"])
+  expect(preparation.own("src/committed.ts").pack.advisory).toEqual([expect.objectContaining({ claim: "committed" })])
+  expect(pending()).toEqual(before)
+  expect(readKnowledge(repo).rows.size).toBe(0)
+  composeRuntime(repo)
+  expect(pending()).toHaveLength(0)
 })

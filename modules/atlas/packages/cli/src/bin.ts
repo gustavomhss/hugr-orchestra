@@ -7,13 +7,24 @@
 // so prod and tests share ONE surface — prod composes the real handler, tests inject a fake (WIRE-1).
 import { composeRuntime, initAst } from "@atlas/adapter-io"
 import { main } from "./cli.js"
-import { reportCrash } from "./cli-verdict.js"
+import { ownExportPorts, runOwnPreparationInvocation } from "./own-export-cli.js"
+import { opsRefusal } from "./ops-common.js"
+import { emitCli, reportCrash } from "./cli-verdict.js"
 
 // Warm up the opt-in AST grammar ONCE at the composition driver (F1): `foldAstUnits` — the sync FileTree
 // refinement `composeRuntime` folds before every `build` — reads module-level grammar singletons and is a
 // no-op until `initAst()` resolves. Awaiting it HERE (the entrypoint) is why `composeRuntime` can stay sync
 // yet still index `::` sub-file symbol nodes, so a symbol grounding is groundable and `subsumes` fires.
 void (async () => {
+  const preparation = await runOwnPreparationInvocation(process.argv.slice(2), process.cwd(), async () => {
+    await initAst()
+    const prepared = composeRuntime(process.cwd(), { purpose: "own-preparation" })
+    return prepared.readRefusal === undefined ? ownExportPorts({ own: prepared.own }) : opsRefusal(prepared.readRefusal)
+  })
+  if (preparation !== undefined) {
+    process.exitCode = emitCli(preparation)
+    return
+  }
   await initAst()
   const {
     handler,

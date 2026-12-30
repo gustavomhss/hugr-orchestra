@@ -1,10 +1,13 @@
+import { id } from "@atlas/kernel"
+import { verifyHostReview } from "../src/own-review.js"
+import { createHash } from "node:crypto"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { materializeStaticOwnSnapshot, publishTerritoryCatalog, verifyHostContext } from "@atlas/retrieval"
-import { buildOwnExport } from "../src/own-export.js"
+import { materializeStaticOwnSnapshot, parseOwnSnapshot, publishTerritoryCatalog, verifyHostContext } from "@atlas/retrieval"
+import { buildOwnExport, buildOwnReviewPreparation } from "../src/own-export.js"
 import type { OwnLeg } from "../src/own-source.js"
 import { initAst } from "../src/ast.js"
 import { composeRuntime } from "../src/compose.js"
@@ -165,5 +168,163 @@ describe("buildOwnExport", () => {
         currentBlobs: blobs,
       }),
     ).toMatchObject({ status: "READY" })
+  })
+})
+
+it("rejects a bootstrap catalog and a missing graph decision; binds a disposable review to exact members", () => {
+  const unit = "packages/b"
+  const path = unit + "/src/y.ts"
+  const project = "test-project"
+  const options = { hostProjectId: project }
+  const dir = "docs/atlas-ownership"
+  const catalogFor = (glob: string) => publishTerritoryCatalog(project, [
+    { name: "fixture", owner: "test-seat", tier: "T1", globs: [glob] },
+  ])
+  const save = (file: string, value: unknown) => writeFileSync(join(tmp, file), JSON.stringify(value))
+  const commit = () => {
+    git("add", ".")
+    git("-c", "user.name=Own", "-c", "user.email=own@test.invalid", "commit", "-m", "fixture")
+  }
+  mkdirSync(join(tmp, dir, "decisions"), { recursive: true })
+  save(dir + "/inventory.json", {
+    version: 1, units: [{ id: unit, members: [path], dependencies: [], relationScope: "partial" }],
+  })
+  save("TERRITORY-CATALOG.json", catalogFor("**"))
+  commit()
+  expect(buildOwnExport(tmp, legOf(), [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("bootstrap") })
+  const catalog = catalogFor("packages/b/**")
+  save("TERRITORY-CATALOG.json", catalog)
+  commit()
+  expect(buildOwnExport(tmp, legOf(), [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("relations.json") })
+  const blobs = { [path]: git("hash-object", path) }
+  const witness = "packages/a/src/x.ts"
+  const witnesses = { [witness]: git("hash-object", witness) }
+  const claim = "The fixture exports the constant b."
+  const derivedAt = git("rev-parse", "HEAD")
+  const leg: OwnLeg = () => ({
+    tool: "own_b", pack: { ...packFor(unit), unit: claim, invariants: [{ nodeId: "b", tier: "T1", freshness: "FRESH", claim }] } as never,
+    trace: [{
+      id: "b", anchor: path, tier: "T1", contentHash: "a".repeat(64), freshness: "FRESH",
+      authority: true, attributed: true, definition: true, derivedAt,
+    }],
+  })
+  const preview = buildOwnReviewPreparation(tmp, leg, [unit], project)
+  if (!preview.ok) throw new Error(preview.reason)
+  const preparation = preview.preparation
+  expect(preparation).toMatchObject({
+    kind: "atlas-own-review-preparation", publication: "HOLD",
+    minimumReciprocalReviewUnits: [unit], catalogVersion: catalog.catalogVersion,
+    units: [{ id: unit, minimumDependencies: [], minimumConsumers: [], gaps: [expect.stringContaining("review")] }],
+  })
+  const encoded = JSON.stringify(preparation)
+  expect(encoded).not.toContain(claim)
+  expect(parseOwnSnapshot(encoded)).toBeUndefined()
+  const candidate = preparation.units[0]
+  if (!candidate || !("membersDigest" in candidate) || !("factsDigest" in candidate)) {
+    throw new Error("Expected review digests for the original fixture")
+  }
+  expect(candidate.factsDigest).toMatch(/^[0-9a-f]{64}$/)
+  expect(candidate.membersDigest).toBe(createHash("sha256").update(JSON.stringify(blobs)).digest("hex"))
+  const review = {
+    factsDigest: candidate.factsDigest,
+    id: unit, catalogVersion: catalog.catalogVersion,
+    membersDigest: createHash("sha256").update(JSON.stringify(blobs)).digest("hex"),
+    dependencies: [], consumers: [], witnesses, rationale: "Fixture only exports a literal without consumers.",
+  }
+  const record = dir + "/decisions/b.json"
+  save(record, review)
+  save(dir + "/relations.json", { version: 1, units: [{ ...review, decision: { path: record, blob: git("hash-object", record) } }] })
+  commit()
+  expect(buildOwnExport(tmp, legOf(), [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("missing store lineage") })
+  const changed: OwnLeg = (scope, partition) => {
+    const previous = leg(scope, partition)
+    const claim = "The authoritative fixture exports constant b with additional context."
+    return {
+      ...previous,
+      pack: {
+        ...previous.pack, unit: claim,
+        invariants: previous.pack.invariants.map((row) => ({ ...row, claim })),
+      },
+      trace: previous.trace!.map((row) => ({ ...row, contentHash: "c".repeat(64) })),
+    }
+  }
+  const changedPreparation = buildOwnReviewPreparation(tmp, changed, [unit], project)
+  if (!changedPreparation.ok) throw new Error(changedPreparation.reason)
+  const changedCandidate = changedPreparation.preparation.units[0]
+  if (!changedCandidate || !("membersDigest" in changedCandidate) || !("factsDigest" in changedCandidate)) {
+    throw new Error("Expected review digests for the changed fixture")
+  }
+  expect(changedCandidate.membersDigest).toBe(candidate.membersDigest)
+  expect(changedCandidate.factsDigest).toMatch(/^[0-9a-f]{64}$/)
+  expect(changedCandidate.factsDigest).not.toBe(candidate.factsDigest)
+  expect(buildOwnExport(tmp, changed, [unit], options)).toMatchObject({
+    ok: false, reason: expect.stringContaining("changed fact evidence"),
+  })
+  const result = buildOwnExport(tmp, leg, [unit], options)
+  if (!result.ok) throw new Error(result.reason)
+  expect(result.snapshot.units[0]?.sourceBlobs).toEqual({ ...blobs, ...witnesses })
+  expect(result).toEqual(buildOwnExport(tmp, leg, [unit], options))
+  expect(parseOwnSnapshot(JSON.stringify(result.snapshot).replace("test-seat", "other"))).toBeUndefined()
+  expect(materializeStaticOwnSnapshot(result.snapshot).skills[0]?.content).toContain(claim)
+  verifyHostReview(tmp, project, result.snapshot)
+  const output = materializeStaticOwnSnapshot(result.snapshot)
+  const context = {
+    projectId: project, catalog, snapshotContent: JSON.stringify(result.snapshot),
+    files: [...output.skills, output.coverage], currentBlobs: { ...blobs, ...witnesses },
+  }
+  expect(verifyHostContext(context).status).toBe("READY")
+  expect(verifyHostContext({ ...context, catalog: catalogFor("packages/**") }).status).toBe("HOLD")
+  expect(verifyHostContext({ ...context, currentBlobs: { ...blobs, [witness]: "0".repeat(40) } }).status).toBe("HOLD")
+  writeFileSync(join(tmp, witness), "export const a = 2\n")
+  commit()
+  expect(() => verifyHostReview(tmp, project, result.snapshot)).toThrow("witness")
+  writeFileSync(join(tmp, witness), "export const a = 1\n")
+  save("unrelated.json", { changed: true })
+  commit()
+  verifyHostReview(tmp, project, result.snapshot)
+  const altered = JSON.parse(JSON.stringify(result.snapshot))
+  altered.units[0].review.facts[0].contentHash = "b".repeat(64)
+  altered.snapshot = "atlas-own-reviewed:" + altered.sourceRevision + ":" + id({ payload: JSON.stringify(altered.units) })
+  expect(() => verifyHostReview(tmp, project, altered)).toThrow("changed fact evidence")
+  writeFileSync(join(tmp, path), "export const b = 2\n")
+  commit()
+  expect(() => verifyHostReview(tmp, project, result.snapshot)).toThrow("stale")
+  expect(buildOwnReviewPreparation(tmp, leg, [unit], project)).toMatchObject({
+    ok: true, preparation: { publication: "HOLD", units: [{ gaps: [expect.stringContaining("source differs from derivedAt")] }] },
+  })
+  expect(buildOwnExport(tmp, leg, [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("stale") })
+})
+
+it("reports the reciprocal lower bound without composing adjacent or disconnected units", () => {
+  const directory = "docs/atlas-ownership"
+  mkdirSync(join(tmp, directory), { recursive: true })
+  const requested = "packages/a"
+  const adjacent = "packages/b"
+  const disconnected = "packages/c"
+  mkdirSync(join(tmp, disconnected), { recursive: true })
+  writeFileSync(join(tmp, disconnected, "z.ts"), "export const z = 1\n")
+  const catalog = publishTerritoryCatalog("closure-fixture", [
+    { name: "fixture", owner: "test-seat", tier: "T1", globs: ["packages/**"] },
+  ])
+  writeFileSync(join(tmp, "TERRITORY-CATALOG.json"), JSON.stringify(catalog))
+  writeFileSync(join(tmp, directory, "inventory.json"), JSON.stringify({
+    version: 1, units: [
+      { id: requested, members: [requested + "/src/x.ts"], dependencies: [], relationScope: "partial" },
+      { id: adjacent, members: [adjacent + "/src/y.ts"], dependencies: [requested], relationScope: "partial" },
+      { id: disconnected, members: [disconnected + "/z.ts"], dependencies: [], relationScope: "partial" },
+    ],
+  }))
+  git("add", ".")
+  git("-c", "user.name=Own", "-c", "user.email=own@test.invalid", "commit", "-m", "fixture partition")
+  writeFileSync(join(tmp, "OWN-SNAPSHOT.json"), "untracked prior must not be read")
+  const calls: string[] = []
+  const preparation = buildOwnReviewPreparation(tmp, (unit) => {
+    calls.push(unit)
+    return legOf()(unit)
+  }, [requested], "closure-fixture")
+  expect(calls).toEqual([requested])
+  expect(preparation).toMatchObject({
+    ok: true, preparation: { minimumReciprocalReviewUnits: [requested, adjacent],
+      units: [{ id: requested, previouslyExported: false, minimumConsumers: [adjacent], gaps: ["missing store lineage: " + requested] }] },
   })
 })
