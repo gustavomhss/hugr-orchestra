@@ -386,7 +386,7 @@ jobs:
 
       - name: Upload Client generation qualification evidence
         if: always() && runner.os == 'Linux' && steps.request.outputs.client_generated == 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: client-generated-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: test-ci-evidence/client-generated/
@@ -396,7 +396,7 @@ jobs:
 
       - name: Upload Atlas boundary qualification evidence
         if: always() && runner.os == 'Linux' && steps.request.outputs.atlas_generated == 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: atlas-generated-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: test-ci-evidence/atlas-generated/
@@ -405,7 +405,7 @@ jobs:
 
       - name: Upload configuration schema qualification evidence
         if: always() && runner.os == 'Linux' && hashFiles('test-ci-evidence/config-generated/provenance.json') != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: config-generated-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: test-ci-evidence/config-generated/
@@ -415,7 +415,7 @@ jobs:
 
       - name: Upload Lean dashboard previews (extension)
         if: always() && hashFiles(format('{0}/e2e/test-results/lean-visual/*.png', steps.request.outputs.directory)) != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lean-visual-${{ runner.os }}
           path: |
