@@ -149,7 +149,16 @@ const layer = Layer.effectDiscard(
       if (input.archive_query !== undefined) return yield* search(context.sessionID, input.archive_query, input)
       if (input.archive_list) return yield* listed(context.sessionID, input)
       if (input.query !== undefined) return query(yield* history(context.sessionID), input.query, input.limit)
-      return lookup(yield* history(context.sessionID), input.message_id ?? "", input.part_id, input)
+      const messageID = input.message_id ?? ""
+      const exact = yield* database.db.transaction((tx) => Effect.gen(function* () {
+        const message = yield* SessionHistory.loadExact(tx, context.sessionID, messageID)
+        const historical = yield* Host.legacySummaryIDs(tx, context.sessionID)
+        // A typed/inactive marker is still not an original, and even a missing
+        // address must not bypass the existing marker inventory's refusal.
+        return message && (message.type !== "compaction" || historical.includes(message.id)) ? [message] : []
+      })).pipe(Effect.catchTag("SqlError", Effect.die),
+        Effect.mapError(() => new ToolFailure({ message: "The stored history could not be read" })))
+      return lookup(exact, messageID, input.part_id, input)
     })
 
     const recallTool = Tool.make({
