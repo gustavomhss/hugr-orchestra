@@ -9,7 +9,7 @@ const fixture=fileURLToPath(new URL("./fixture/board-native-reconcile-setup.ts",
 // Enter through prepare/finish's normal executable: the new scoped mode returns after actual HTTP start.
 const entry=fileURLToPath(new URL("./fixture/board-native-reconcile.ts",import.meta.url))
 
-async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"|"task-ready"|"task-unknown"|"task-review"|"task-review-unknown"|"task-grade"){
+async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"|"task-ready"|"task-unknown"|"task-review"|"task-review-unknown"|"task-grade"|"wp-start"|"wp-unknown"){
   const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"board-plan-start-")))
   const home=path.join(root,"home"),project=path.join(root,"project"),credential=path.join(root,"key")
   await Promise.all([fs.mkdir(home),fs.mkdir(project)])
@@ -24,10 +24,10 @@ async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"rev
     HUGR_OMNI_ADDON:process.env.HUGR_OMNI_ADDON??"",HUGR_OMNI_SUPERVISOR:process.env.HUGR_OMNI_SUPERVISOR??"",
     ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE:"1",ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE:"1",
     ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN:"1",
-    ...(mode==="task-ready"?{BOARD_NATIVE_TASK_START_FIXTURE:"ready",BOARD_NATIVE_TASK_RECONCILE_POSITIVE_FIXTURE:"1"}:mode==="task-unknown"?{BOARD_NATIVE_TASK_START_FIXTURE:"unknown",BOARD_NATIVE_TASK_RECONCILE_HELD_FIXTURE:"1"}:mode==="task-review"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"review",BOARD_NATIVE_TASK_REVIEW_PREPARE_POSITIVE_FIXTURE:"1"}:mode==="task-review-unknown"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"review-unknown",BOARD_NATIVE_TASK_REVIEW_PREPARE_POSITIVE_FIXTURE:"1"}:mode==="task-grade"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"grade",BOARD_NATIVE_TASK_ACCEPT_POSITIVE_FIXTURE:"1"}:{BOARD_NATIVE_START_PLANNING_FIXTURE:mode}),
+    ...(mode==="task-ready"?{BOARD_NATIVE_TASK_START_FIXTURE:"ready",BOARD_NATIVE_TASK_RECONCILE_POSITIVE_FIXTURE:"1"}:mode==="task-unknown"?{BOARD_NATIVE_TASK_START_FIXTURE:"unknown",BOARD_NATIVE_TASK_RECONCILE_HELD_FIXTURE:"1"}:mode==="task-review"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"review",BOARD_NATIVE_TASK_REVIEW_PREPARE_POSITIVE_FIXTURE:"1"}:mode==="task-review-unknown"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"review-unknown",BOARD_NATIVE_TASK_REVIEW_PREPARE_POSITIVE_FIXTURE:"1"}:mode==="task-grade"?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:"grade",BOARD_NATIVE_TASK_ACCEPT_POSITIVE_FIXTURE:"1"}:mode.startsWith("wp-")?{BOARD_NATIVE_TASK_REVIEW_START_FIXTURE:mode,BOARD_NATIVE_WP_CLOSE_POSITIVE_FIXTURE:"1"}:{BOARD_NATIVE_START_PLANNING_FIXTURE:mode}),
   }
   try{
-    const child=Bun.spawn([process.execPath,"--no-env-file",entry,project],{cwd:path.resolve(path.dirname(fixture),"../.."),env,stdin:"ignore",stdout:"pipe",stderr:"pipe",timeout:90_000})
+    const child=Bun.spawn([process.execPath,"--no-env-file",entry,project],{cwd:path.resolve(path.dirname(fixture),"../.."),env,stdin:"ignore",stdout:"pipe",stderr:"pipe",timeout:mode.startsWith("wp-")?180_000:90_000})
     const [out,err,exit]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])
     if(exit!==0)throw Error("Native planning start "+mode+" failed ("+exit+")\n"+err.slice(-10000)+"\n"+out.slice(-3500))
     const rows=out.split("\n").filter(x=>x.startsWith("BOARD_PLANNING_START "))
@@ -35,7 +35,7 @@ async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"rev
     const receipt=JSON.parse(rows[0]!.slice("BOARD_PLANNING_START ".length))
     expect(receipt.omni.spawns).toBeGreaterThan(0)
     expect(receipt.omni.delegations).toBe(0)
-    console.log('native Board start',JSON.stringify({mode,transportAttempts:receipt.transportAttempts,column:receipt.column,omni:receipt.omni,receiptKind:receipt.receipt?.kind,disposition:receipt.receipt?.disposition??receipt.receipt?.verdict??receipt.receipt?.outcome,...(receipt.realHostBlockers?{realHostBlockers:receipt.realHostBlockers}:{}),...(receipt.liveGradeHold?{liveGradeHold:receipt.liveGradeHold,pristine:receipt.pristine,controlledGrade:receipt.controlledGrade,accepted:receipt.accepted?.status}:{}),...(receipt.liveGrade?{liveGrade:receipt.liveGrade.outcome,accepted:receipt.acceptance?.status}:{})}))
+    console.log('native Board start',JSON.stringify({mode,transportAttempts:receipt.transportAttempts,column:receipt.column,omni:receipt.omni,receiptKind:receipt.receipt?.kind,disposition:receipt.receipt?.disposition??receipt.receipt?.verdict??receipt.receipt?.outcome,...(receipt.realHostBlockers?{realHostBlockers:receipt.realHostBlockers}:{}),...(receipt.liveGradeHold?{liveGradeHold:receipt.liveGradeHold,pristine:receipt.pristine,controlledGrade:receipt.controlledGrade,accepted:receipt.accepted?.status}:{}),...(receipt.liveGrade?{liveGrade:receipt.liveGrade.outcome,accepted:receipt.acceptance?.status}:{}),...(receipt.closed?{closure:receipt.closed.kind,controlledGrade:receipt.controlledGrade,actualPackageCommands:receipt.actualPackageCommands}:{}),...(receipt.hold?{hold:receipt.hold}:{}),...(receipt.generalCalls?{generalCalls:receipt.generalCalls}:{})}))
     return receipt
   } finally { await fs.rm(root,{recursive:true,force:true}) }
 }
@@ -83,3 +83,12 @@ test.skipIf(process.platform!=="linux")("explicit native Board HTTP Task grade u
  if(grade.liveGradeHold){expect(grade.liveGradeHold).toBeTruthy();if(grade.pristine){expect(grade.controlledGrade).toBe(true);expect(grade.receipt.kind).toBe("task-grade-recorded");expect(grade.accepted.status).toBe("accepted")}}
  else expect(grade.controlledGrade).toBe(false)
 },180_000)
+
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP General assessment requires retained signed chain and separate official closure",async()=>{
+ const ready=await pilot("wp-start")
+ expect(ready).toMatchObject({mode:"wp-start",actualHTTP:true,column:"finished",controlledGrade:true,controlledGeneral:true,actualPackageCommands:0,generalCalls:1,lostAcknowledgmentRecovered:true,receipt:{kind:"wp-assessment-recorded",verdict:"ready",coverage:"declared-controls-only"},closed:{kind:"wp-officially-closed",status:"officially-closed"}})
+},240_000)
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP General uncertainty never automatically redispatches",async()=>{
+ const unknown=await pilot("wp-unknown")
+ expect(unknown).toMatchObject({mode:"wp-unknown",actualHTTP:true,column:"integration",unknownNotRetried:true,controlledGrade:true,controlledGeneral:true,generalCalls:1})
+},240_000)

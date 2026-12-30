@@ -10,7 +10,7 @@ if(startMode!==undefined&&!['ready','clarify','cap-during','unknown','review','r
 const taskStartMode=process.env.BOARD_NATIVE_TASK_START_FIXTURE
 if(taskStartMode!==undefined&&!['ready','unknown'].includes(taskStartMode))throw Error('Explicit Task start fixture mode required')
 const taskReviewStartMode=process.env.BOARD_NATIVE_TASK_REVIEW_START_FIXTURE
-if(taskReviewStartMode!==undefined&&!['review','review-unknown','grade'].includes(taskReviewStartMode))throw Error('Explicit Task review/grade start fixture mode required')
+if(taskReviewStartMode!==undefined&&!['review','review-unknown','grade','wp-start','wp-unknown'].includes(taskReviewStartMode))throw Error('Explicit Task review/grade start fixture mode required')
 if(!root||(process.env.ORCHESTRA_LOCAL_TESTS!=='1'&&!((startMode||taskStartMode||taskReviewStartMode)&&process.env.CI==='true'))||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE!=='1'||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE!=='1')throw Error('Explicit reconcile fixture only')
 const readyStart=startMode==='ready'||startMode==='review'||startMode==='review-unknown'
 const coldMode=process.env.BOARD_NATIVE_TASK_PREPARE_COLD_FIXTURE
@@ -132,12 +132,13 @@ let taskSeed=false,taskCalls=0
 let taskLucySeed:{model:import('@orchestra/schema/model').Model.Ref;validationID:string;workCard:string;artifact:{baseSHA:string;headSHA:string;changedPaths:readonly string[];sha256:string;worktree:string}}|undefined,taskLucyCalls=0,taskLucyAnalyzerCalls=0,taskLucyRecordReturned=0
 const block=()=>{transportAttempts++;return Effect.die('Provider metadata or generation forbidden in reconcile fixture')}
 const client=Layer.succeed(LLMClient.Service,LLMClient.Service.of({prepare:block,generate:block,stream:request=>Stream.unwrap(Effect.gen(function*(){
- if(startMode||taskStartMode&&taskSeed||taskReviewStartMode&&taskLucySeed){const guard=yield* RequestAdmission.BeforeTransport;assert.ok(guard,'Explicit start transport guard missing');assert.equal(yield* RequestExecutor.NoRetry,true);yield* guard;guardedTransports++}
+ if(startMode||taskStartMode&&taskSeed||taskReviewStartMode&&taskLucySeed||taskReviewStartMode?.startsWith('wp-')&&generalSeed){const guard=yield* RequestAdmission.BeforeTransport;assert.ok(guard,'Explicit start transport guard missing');assert.equal(yield* RequestExecutor.NoRetry,true);yield* guard;guardedTransports++}
  return yield* Effect.sync(():import("effect").Stream.Stream<import("@orchestra/llm").LLMEvent,import("@orchestra/llm").LLMError>=>{
   transportAttempts++
 if(generalSeed){
  generalCalls++;assert.equal(generalCalls,1);assert.equal(request.model.id,generalSeed.model.id);assert.equal(request.model.provider,generalSeed.model.providerID);assert.equal(request.tools.length,0)
  const text=request.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n')??'';assert.equal(text,generalSeed.prompt)
+ if(taskReviewStartMode==='wp-unknown')return Stream.fail(new LLMError({module:'fixture',method:'transport',reason:new TransportReason({message:'Controlled uncertain General dispatch',kind:'connection'})}))
  return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.textStart({id:'general-reply'}),LLMEvent.textDelta({id:'general-reply',text:generalSeed.reply}),LLMEvent.textEnd({id:'general-reply'}),LLMEvent.stepFinish({index:0,reason:'stop'}),LLMEvent.finish({reason:'stop'})])
 }
 if(taskLucySeed){
@@ -352,7 +353,7 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  let dropKind:'task-review-outcome'|'admission-recorded'|'plan-ready'|'plan-review-recorded'|'task-queue-recorded'|'task-turn-recorded'|'task-turn-held'|'task-review-prepared'|'task-review-recorded'|'task-review-blocked'|'task-grade-recorded'|'task-accepted'|'wp-integration-queued'|'wp-assessment-recorded'|'wp-officially-closed'|undefined,dropped:unknown
  const server=yield* Effect.acquireRelease(Effect.sync(()=>Bun.serve({hostname:'127.0.0.1',port:0,fetch:async req=>{
   const response=await web.handler(req)
- if(dropKind&&req.method==='POST'&&(/\/(planning\/(?:reconcile|start|review\/start)|task\/(prepare|start|reconcile|review\/(prepare|start|reconcile)|grade\/(start|reconcile)|accept)|integration\/(prepare|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
+ if(dropKind&&req.method==='POST'&&(/\/(planning\/(?:reconcile|start|review\/start)|task\/(prepare|start|reconcile|review\/(prepare|start|reconcile)|grade\/(start|reconcile)|accept)|integration\/(prepare|start|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
    const body:unknown=await response.clone().json()
    if(typeof body==="object"&&body!==null&&"kind" in body&&(body.kind===dropKind||dropKind==='task-review-outcome'&&(body.kind==='task-review-recorded'||body.kind==='task-review-blocked'))){dropped=body;dropKind=undefined;return Response.json({message:'Controlled lost acknowledgment after actual commit'},{status:503})}
   }
