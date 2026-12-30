@@ -14,7 +14,9 @@ export interface Interface {
  startTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReconcileInput)=>Effect.Effect<Schema.NativeTaskReconcileReceipt,Board.Error>
  reconcileTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReconcileInput)=>Effect.Effect<Schema.NativeTaskReconcileReceipt,Board.Error>
  prepareTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewPrepareInput)=>Effect.Effect<Schema.NativeTaskReviewPrepareReceipt,Board.Error>
+ startTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewReconcileInput)=>Effect.Effect<Schema.NativeTaskReviewReconcileReceipt,Board.Error>
  reconcileTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewReconcileInput)=>Effect.Effect<Schema.NativeTaskReviewReconcileReceipt,Board.Error>
+ startTaskGrade:(coreProjectID:string,issueID:string,input:Schema.NativeTaskGradeReconcileInput)=>Effect.Effect<Schema.NativeTaskGradeReconcileReceipt,Board.Error>
  reconcileTaskGrade:(coreProjectID:string,issueID:string,input:Schema.NativeTaskGradeReconcileInput)=>Effect.Effect<Schema.NativeTaskGradeReconcileReceipt,Board.Error>
  acceptTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskAcceptInput)=>Effect.Effect<Schema.NativeTaskAcceptReceipt,Board.Error>
  prepareWPIntegration:(coreProjectID:string,issueID:string,input:Schema.NativeWPIntegrationPrepareInput)=>Effect.Effect<Schema.NativeWPIntegrationPrepareReceipt,Board.Error>
@@ -31,7 +33,9 @@ export const taskReconcileEnabled=()=>taskPrepareEnabled()&&process.env.ORCHESTR
 export const startTaskEnabled=()=>taskReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_TASK==='1'
 export const taskReviewPrepareEnabled=()=>taskReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_REVIEW_PREPARE==='1'
 export const taskReviewReconcileEnabled=()=>taskReviewPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_REVIEW_RECONCILE==='1'
+export const startTaskReviewEnabled=()=>taskReviewReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_TASK_REVIEW==='1'
 export const taskGradeReconcileEnabled=()=>taskReviewReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_GRADE_RECONCILE==='1'
+export const startTaskGradeEnabled=()=>taskGradeReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_TASK_GRADE==='1'
 export const taskAcceptEnabled=()=>taskGradeReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_ACCEPT==='1'
 export const wpIntegrationPrepareEnabled=()=>taskAcceptEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_INTEGRATION_PREPARE==='1'
 export const wpAssessmentReconcileEnabled=()=>wpIntegrationPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_ASSESSMENT_RECONCILE==='1'

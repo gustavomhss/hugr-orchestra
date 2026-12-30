@@ -1,5 +1,5 @@
 export * as BoardNativeTaskPreparation from './board-native-task-preparation'
-import {Effect,Exit} from 'effect'
+import {Effect,Exit,Option} from 'effect'
 import {ToolFailure} from '@orchestra/llm'
 import {BoardNative} from '@orchestra/core/board/native'
 import {BoardPlanningHost} from '@orchestra/core/board/planning-host'
@@ -12,6 +12,8 @@ import {isDeepStrictEqual as same} from 'node:util'
 import {KeyedMutex} from '@orchestra/core/effect/keyed-mutex'
 import type {Model} from '@orchestra/schema/model'
 import {Relay} from '@orchestra/core/relay'
+import {PermissionV2} from '@orchestra/core/permission'
+import {AppProcess} from '@orchestra/core/process'
 import {RelayWorkflowBinding} from '@orchestra/core/relay-workflow-binding'
 import {BoardArmV2} from './workflow/board-arm'
 import {WorkflowRelayV2} from './workflow/relay'
@@ -210,7 +212,7 @@ export type Ports=BoardNativeTaskMandate.Services&{
   sessions:Pick<SessionV2.Interface,'create'|'setPermission'|'prompt'>
   models:Pick<SessionSubagentModels.Interface,'assertChild'|'assert'>
   publication:(placement:Parameters<typeof WorkflowRelayV2.publication>[1])=>ReturnType<typeof WorkflowRelayV2.publication>
-  withChild:<A,E>(directory:string,use:(relay:Pick<Relay.Interface,'create'|'holder'|'currentStep'|'settledReceipt'>)=>Effect.Effect<A,E>,stored?:Location.Ref)=>Effect.Effect<A,E|unknown>
+  withChild:<A,E>(directory:string,use:(relay:Pick<Relay.Interface,'create'|'holder'|'currentStep'|'settledReceipt'>&Partial<Pick<Relay.Interface,'transition'>>)=>Effect.Effect<A,E>,stored?:Location.Ref)=>Effect.Effect<A,E|unknown>
 }
 const preparationLocks=KeyedMutex.makeUnsafe<string>()
 const held=(e:{readonly message:string})=>new RelayWorkflowBinding.Held({reason:'BOARD_TASK_PREPARATION_HELD',detail:e.message})
@@ -267,13 +269,18 @@ const taskOutcomeReceipt=Effect.fnUntraced(function*(x:Effect.Success<ReturnType
  const base={coreProjectID:x.coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,queueEventID:input.queueEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:observed.sessionID,eventID:observed.eventID}
  return (observed.status==='recorded-ungraded'?{...base,kind:'task-turn-recorded' as const,status:observed.status,promptID:observed.promptID,replyID:observed.replyID,stepEventID:observed.stepEventID}:{...base,kind:'task-turn-held' as const,status:observed.status}) satisfies S.NativeTaskReconcileReceipt
 })
+const storedTaskChild=Effect.fnUntraced(function*(s:Pick<ReconcilePorts,'store'>,x:{parent:Effect.Success<ReturnType<typeof reconcileSource>>['parent'];run:{sessionID?:string;model:Model.Ref};directory:string}){
+ if(!x.run.sessionID)return yield* refuse('Exact persisted backend Task child unavailable')
+ const child=yield* s.store.get(SessionV2.ID.make(x.run.sessionID))
+ if(!child||child.parentID!==x.parent.id||child.agent!=='backend'||child.projectID!==x.parent.projectID||child.time.archived!==undefined||child.location.workspaceID!==undefined||child.location.directory!==x.directory||!same(child.model,x.run.model))return yield* refuse('Exact persisted native Task child required')
+ return child
+})
 /** One explicit start of the exact queued local-tool Task. Same lock as preparation/reconciliation. */
 export const startTask=(s:ReconcilePorts,execution:SessionExecution.Interface,coreProjectID:string,issueID:string,input:S.NativeTaskReconcileInput,validateModel:(parent:Effect.Success<ReturnType<typeof reconcileSource>>['parent'],frozen:Model.Ref)=>Effect.Effect<Model.Ref,unknown>)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
  if(!BoardPlanningHost.startTaskEnabled())return yield* refuse('Native Task start is disabled.')
  const x=yield* reconcileSource(s,coreProjectID,issueID,input)
  if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory||!x.run.sessionID||!x.run.promptID)return yield* refuse('Exact parent/child Task location required')
- const child=yield* s.store.get(SessionV2.ID.make(x.run.sessionID))
- if(!child||child.parentID!==x.parent.id||child.agent!=='backend'||child.projectID!==x.parent.projectID||child.time.archived!==undefined||child.location.workspaceID!==undefined||child.location.directory!==x.directory||!same(child.model,x.run.model))return yield* refuse('Exact persisted native Task child required')
+ const child=yield* storedTaskChild(s,x)
  const before=Effect.gen(function*(){
   if(!BoardPlanningHost.startTaskEnabled())return yield* refuse('Native Task start disabled.')
   if(!(yield* BoardNativeProgression.prerequisites(s.db,x.issueID)))return yield* refuse('Required native WP dependency not officially closed.')
@@ -300,6 +307,7 @@ export const startTask=(s:ReconcilePorts,execution:SessionExecution.Interface,co
 export const prepareReview=(s:Ports,coreProjectID:string,issueID:string,input:S.NativeTaskReviewPrepareInput,chooseReviewModel:(frozen?:Model.Ref)=>Effect.Effect<Model.Ref,unknown>)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
  const x=yield* reviewPreparationSource(s,coreProjectID,issueID,input)
  if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory)return yield* refuse('Current parent Task review Location changed')
+ const child=yield* storedTaskChild(s,x)
  const prepared=yield* s.withChild(x.directory,relay=>Effect.gen(function*(){
   const op={...s,relay}
   let frozen:Effect.Success<ReturnType<typeof BoardNativeTaskMandate.verifyFrozenTaskCandidate>>
@@ -317,7 +325,7 @@ export const prepareReview=(s:Ports,coreProjectID:string,issueID:string,input:S.
   const bound=yield* BoardNativeTaskMandate.prepareTaskReview(op,{...current.request,reviewModel})
   if(bound.candidateEventID!==frozen.eventID||bound.reviewerSessionID!==BoardNative.taskReviewSessionID(frozen.eventID,reviewModel))return yield* refuse('Exact Task review binding differs')
   return {frozen,bound}
- })).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
+ }),child.location).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
  return {kind:'task-review-prepared' as const,status:'review-bound' as const,coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,turnEventID:input.turnEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:x.run.sessionID,candidateEventID:prepared.frozen.eventID,eventID:prepared.bound.eventID,reviewerSessionID:prepared.bound.reviewerSessionID} satisfies S.NativeTaskReviewPrepareReceipt
 }))
 
@@ -325,8 +333,38 @@ export const reconcileReview=(s:ReconcilePorts,coreProjectID:string,issueID:stri
  const x=yield* reviewReconcileSource(s,coreProjectID,issueID,input)
  if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory)return yield* refuse('Current parent Task review reconciliation Location changed')
  const result=yield* s.withChild(x.directory,relay=>BoardNativeTaskMandate.recordRetainedTaskReview({...s,relay},x.request)).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
- const base={coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,reviewBindEventID:input.reviewBindEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:x.run.sessionID,reviewerSessionID:x.run.review.reviewerSessionID,candidateEventID:x.run.review.candidateEventID,eventID:result.eventID}
-return (result.status==='review-blocked'?{...base,kind:'task-review-blocked' as const,status:result.status,sourceReplyID:result.sourceReplyID}:{...base,kind:'task-review-recorded' as const,status:result.status,receiptID:result.receiptID,verdict:result.verdict}) satisfies S.NativeTaskReviewReconcileReceipt
+ return taskReviewReceipt(x,input,result)
+}))
+const taskReviewReceipt=(x:Effect.Success<ReturnType<typeof reviewReconcileSource>>,input:S.NativeTaskReviewReconcileInput,result:Effect.Success<ReturnType<typeof BoardNativeTaskMandate.recordRetainedTaskReview>>)=>{
+ const base={coreProjectID:x.coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,reviewBindEventID:input.reviewBindEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:x.run.sessionID,reviewerSessionID:x.run.review.reviewerSessionID,candidateEventID:x.run.review.candidateEventID,eventID:result.eventID}
+ return (result.status==='review-blocked'?{...base,kind:'task-review-blocked' as const,status:result.status,sourceReplyID:result.sourceReplyID}:{...base,kind:'task-review-recorded' as const,status:result.status,receiptID:result.receiptID,verdict:result.verdict}) satisfies S.NativeTaskReviewReconcileReceipt
+}
+type ReviewStartRuntime=Pick<Parameters<typeof BoardNativeTaskMandate.reviewTaskCandidate>[0],'sessions'|'models'|'review'|'reviewHost'>
+export const startReview=(s:ReconcilePorts,runtime:ReviewStartRuntime|undefined,coreProjectID:string,issueID:string,input:S.NativeTaskReviewReconcileInput,validateModel:(parent:Effect.Success<ReturnType<typeof reviewReconcileSource>>['parent'],frozen:Model.Ref)=>Effect.Effect<Model.Ref,unknown>)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
+ if(!BoardPlanningHost.startTaskReviewEnabled())return yield* refuse('Native Task review start disabled')
+ const x=yield* reviewReconcileSource(s,coreProjectID,issueID,input)
+ if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory)return yield* refuse('Current parent Task review Location changed')
+ const child=yield* storedTaskChild(s,x)
+ const reviewer=yield* s.store.get(SessionV2.ID.make(x.run.review.reviewerSessionID))
+ if(!reviewer||reviewer.parentID!==x.parent.id||reviewer.agent!=='lucy'||reviewer.projectID!==x.parent.projectID||reviewer.time.archived!==undefined||!same(reviewer.location,x.parent.location)||!same(reviewer.model,x.run.review.model))return yield* refuse('Exact persisted independent Task reviewer required')
+ const before=Effect.gen(function*(){
+  if(!BoardPlanningHost.startTaskReviewEnabled())return yield* refuse('Native Task review start disabled')
+  if(!(yield* BoardNativeProgression.prerequisites(s.db,x.issueID)))return yield* refuse('Required native WP dependency not officially closed')
+  const live=yield* storedTaskChild(s,x),lead=yield* s.store.get(reviewer.id)
+  if(!same(live.location,child.location)||!lead||lead.time.archived!==undefined||lead.parentID!==x.parent.id||lead.agent!=='lucy'||lead.projectID!==x.parent.projectID||!same(lead.location,reviewer.location)||!same(lead.model,reviewer.model))return yield* refuse('Task child or independent reviewer placement changed')
+ }).pipe(Effect.asVoid,Effect.catchDefect(()=>Effect.fail(refuse('Task review authority held'))))
+ return yield* s.withChild(x.directory,relay=>Effect.gen(function*(){
+  const op={...s,relay}
+  const prior=yield* Effect.exit(BoardNativeTaskMandate.recordRetainedTaskReview(op,x.request));if(Exit.isSuccess(prior))return taskReviewReceipt(x,input,prior.value)
+  if(!runtime||x.run.phase!=='review-bound'||x.run.reviewBlocked||x.run.reviewResult)return yield* refuse('Exact unblocked Task review runtime required')
+  const chosen=yield* validateModel(x.parent,x.run.review.model).pipe(Effect.mapError(e=>refuse(String(e))));if(!same(chosen,x.run.review.model))return yield* refuse('Exact prepared Task reviewer model unavailable')
+  yield* before
+  const result=yield* Effect.exit(BoardNativeTaskMandate.reviewTaskCandidate({...op,...runtime},{...x.request,reviewModel:chosen},before))
+  const retained=yield* Effect.exit(BoardNativeTaskMandate.recordRetainedTaskReview(op,x.request))
+  if(Exit.isSuccess(retained))return taskReviewReceipt(x,input,retained.value)
+  if(Exit.isFailure(result))return yield* Effect.failCause(result.cause)
+  return yield* Effect.failCause(retained.cause)
+ }),child.location).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
 }))
 
 type GradeReconcilePorts=ReconcilePorts&Pick<Ports,'execution'|'publication'>
@@ -339,9 +377,36 @@ export const reconcileGrade=(s:GradeReconcilePorts,coreProjectID:string,issueID:
   const readRelay={holder:relay.holder,currentStep:relay.currentStep,settledReceipt:relay.settledReceipt}
   return BoardNativeTaskMandate.recordTaskGrade({...s,execution,relay:readRelay,publication},x.request)
  }).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
+ return yield* taskGradeReceipt(x,input,result)
+}))
+const taskGradeReceipt=Effect.fnUntraced(function*(x:Effect.Success<ReturnType<typeof gradeReconcileSource>>,input:S.NativeTaskGradeReconcileInput,result:Effect.Success<ReturnType<typeof BoardNativeTaskMandate.recordTaskGrade>>){
  const outcome=result.proof.evaluation.outcome
  if(outcome!=='complete'&&outcome!=='gate-fail')return yield* refuse('Exact signed grade outcome unavailable')
- return {kind:'task-grade-recorded' as const,status:result.status,coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,reviewEventID:input.reviewEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:x.run.sessionID,reviewReceiptID:x.request.reviewReceiptID,eventID:result.eventID,anchor:result.proof.anchor,outcome} satisfies S.NativeTaskGradeReconcileReceipt
+ return {kind:'task-grade-recorded' as const,status:result.status,coreProjectID:x.coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,reviewEventID:input.reviewEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:x.run.sessionID,reviewReceiptID:x.request.reviewReceiptID,eventID:result.eventID,anchor:result.proof.anchor,outcome} satisfies S.NativeTaskGradeReconcileReceipt
+})
+export const startGrade=(s:GradeReconcilePorts,coreProjectID:string,issueID:string,input:S.NativeTaskGradeReconcileInput)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
+ if(!BoardPlanningHost.startTaskGradeEnabled())return yield* refuse('Native Task grade start disabled')
+ const x=yield* gradeReconcileSource(s,coreProjectID,issueID,input)
+ if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory||!s.execution)return yield* refuse('Current parent Task grade custody unavailable')
+ const execution=s.execution,publication=yield* s.publication(x.parent).pipe(Effect.mapError(e=>refuse(e.reason))),child=yield* storedTaskChild(s,x)
+ const before=Effect.gen(function*(){
+  if(!BoardPlanningHost.startTaskGradeEnabled())return yield* refuse('Native Task grade start disabled')
+  if(!(yield* BoardNativeProgression.prerequisites(s.db,x.issueID)))return yield* refuse('Required native WP dependency not officially closed')
+  const live=yield* storedTaskChild(s,x);if(!same(live.location,child.location))return yield* refuse('Native Task grade child placement changed')
+ }).pipe(Effect.asVoid,Effect.mapError(held),Effect.catchDefect(()=>Effect.fail(new RelayWorkflowBinding.Held({reason:'BOARD_TASK_GRADE_START_HELD'}))))
+ return yield* s.withChild(x.directory,relay=>Effect.gen(function*(){
+  const readRelay={holder:relay.holder,currentStep:relay.currentStep,settledReceipt:relay.settledReceipt},op={...s,execution,relay:readRelay,publication}
+  const prior=yield* Effect.exit(BoardNativeTaskMandate.recordTaskGrade(op,x.request));if(Exit.isSuccess(prior))return yield* taskGradeReceipt(x,input,prior.value)
+  // These must be the actual installed child Location ports. A missing sandbox/permission remains HOLD.
+  const permission=yield* Effect.serviceOption(PermissionV2.Service),processes=yield* Effect.serviceOption(AppProcess.Service)
+  if(x.run.phase!=='review-recorded'||!relay.transition||Option.isNone(permission)||Option.isNone(processes))return yield* refuse('Actual native grade runtime unavailable')
+  yield* before.pipe(Effect.mapError(e=>refuse(e.detail??e.reason)))
+  const evaluated=yield* Effect.exit(BoardNativeTaskMandate.gradeTaskReview({...op,relay:{...readRelay,transition:relay.transition},permission:permission.value,processes:processes.value},x.request,before))
+  const signed=yield* Effect.exit(BoardNativeTaskMandate.recordTaskGrade(op,x.request))
+  if(Exit.isSuccess(signed))return yield* taskGradeReceipt(x,input,signed.value)
+  if(Exit.isFailure(evaluated))return yield* Effect.failCause(evaluated.cause)
+  return yield* Effect.failCause(signed.cause)
+ }),child.location).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
 }))
 
 export const acceptTask=(s:GradeReconcilePorts,coreProjectID:string,issueID:string,input:S.NativeTaskAcceptInput)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
