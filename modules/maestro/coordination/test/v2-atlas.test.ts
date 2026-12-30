@@ -220,6 +220,34 @@ function reset() {
 }
 
 describe("V2 atlas_context", () => {
+  test("exact fact and source references suggest a retry without verifying the wrong ID", async () => {
+    reset()
+    for (const id of [`${units[0]}:contract`, "src/alpha.ts"]) {
+      const missing = await call("maestro", { action: "unit", unit: id })
+      expect(missing.body).toMatchObject({ status: "held", notRun: true, retry: { action: "unit", unit: units[0] } })
+      expect(missing.body.content).toBeUndefined()
+      expect(missing.receipt).toMatchObject({ unit: id, sourceIdentity: null, coverage: { state: "held" } })
+      const retried = await call("maestro", missing.body.retry)
+      expect(retried.body).toMatchObject({ unit: units[0], coverage: { freshness: "FRESH" } })
+    }
+    const guessed = await call("maestro", { action: "unit", unit: "shared" })
+    expect(guessed.body.status).toBe("held")
+    expect(guessed.body.retry).toBeUndefined()
+  })
+
+  test("providers see a string unit ID while runtime validation keeps actions closed", () => {
+    const input = MaestroAtlasToolV2.Input
+    expect(Schema.toJsonSchemaDocument(input).schema).toMatchObject({
+      type: "object", properties: { unit: { type: "string" } },
+    })
+    const decode = Schema.decodeUnknownSync(input)
+    expect(decode({ action: "unit", unit: units[0] })).toEqual({ action: "unit", unit: units[0] })
+    expect(() => decode({ action: "unit", unit: {} })).toThrow()
+    expect(() => decode({ action: "unit" })).toThrow()
+    expect(() => decode({ action: "catalog", unit: units[0] })).toThrow()
+    expect(() => decode({ action: "anchor", units })).toThrow()
+  })
+
   test("a generated skill points directly to the right verified unit even with identical leaf names", async () => {
     reset()
     const snapshot = parseOwnSnapshot(await fs.readFile(path.join(directory, "OWN-SNAPSHOT.json"), "utf8"))
