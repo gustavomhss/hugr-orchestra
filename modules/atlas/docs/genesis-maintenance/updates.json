@@ -1341,7 +1341,6 @@
     ],
     "sources": {
       "modules/continuity/src/v2/strategy.ts": "100644:4e247d71fe11dc0f413c454e4263d1b19a0662cf",
-      "modules/continuity/src/v2/tools.ts": "100644:5a02ca05fcf28ef4b8fb4ce261c9c388c4867397",
       "modules/continuity/test/v2-maintenance.test.ts": "100644:1425deea122a9a7b5bbed8badd8d311b8817619c",
       "modules/continuity/test/v2-strategy.test.ts": "100644:2cf5a1973d68f87acdeda74f99e2348b008b4f96"
     },
@@ -1828,7 +1827,6 @@
       "packages/core/src/permission.ts": "100644:c21d1137169b8343b008481d782bdfa6dbb12add",
       "packages/core/src/session/compaction.ts": "100644:fd97814e84e08dd9ca7fd6b5cfc1b80eebfa07d7",
       "packages/core/src/session/context-budget.ts": "100644:35ab824e6672e5f6ede6ef6dabc78f10faae84c5",
-      "packages/core/src/session/history.ts": "100644:18f646985b87c95f8c6832fc25694dc8e8f3e665",
       "packages/core/src/session/message-updater.ts": "100644:56e5e2f9a1b3cada889e8880c5bae6b724a6188c",
       "packages/core/src/session/projector.ts": "100644:819e348bd11c1c9944c91997460f29088d330efe",
       "packages/core/src/session/run-coordinator.ts": "100644:85ccfae380b844466e14a7002219c1fb8df804d3",
@@ -3082,5 +3080,20 @@
       "packages/core/test/lsp-diagnostic-format.test.ts": "100644:7a8b5bad74da6f8020d0309811030b7e3cd3b905"
     },
     "note": "LSP 3.18.6 widens Diagnostic.message from string to string or MarkupContent; upstream provides Diagnostic.getMessageString which preserves the exact string or MarkupContent.value. Use that official helper at both existing string boundaries: diagnostic pretty/report output and read-only published diagnostic projection. Legacy string contract, severity, location, error filtering, report limits, protocol negotiation, raw transport and deduplication, host confinement, no-write/absence behavior, review/tool consumers all unchanged. New pure formatting regressions exercise strings, Markdown, plaintext and empty value plus report filtering, and existing real sandboxed diagnostic fixture adds Markdown/plaintext messages, exact published values/reason and unchanged file bytes. No Markdown execution/rendering or broadened server capabilities. This is the narrow compatibility correction for the previously excluded LSP update; actual hosted focused LSP tests and full Schema/Core typecheck remain required before integration. Existing Genesis runtime claims remain applicable; no authority or other owner changes."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.persistence",
+      "S1:s1.subslice01.session-state-completion",
+      "S4:S4:L1:continuity-rag",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "modules/continuity/src/v2/tools.ts": "100644:1ea9b0b64e1c4141964b1224bab58008cc931d77",
+      "packages/core/src/session/history.ts": "100644:7c753d6a2d0cf74f6bcac42feb013e7195d60bdb"
+    },
+    "note": "Rivet exact-ID recall successor on owner-approved private technical snapshot f4006abb6d0f077d334d8478fdfb202eec88edbb (tree 5a5fae5ecb3213ea5bb3a0afad9db73b43fb4cab). Only the existing explicitly authorized context_recall message_id and optional part_id path selects the exact physical Session row by primary key and verifies all other identifiable compaction markers and the unchanged legacy inventory in the same transaction. Unrelated ordinary object/schema corruption no longer poisons that addressed record; malformed target, unknown/non-object/unparseable or marker-like ambiguous copied rows, corrupted or mismatched marker, permission and foreign/missing identity retain refusal. Negative fork/import copies lack local Ended provenance; actual marker discriminator or top-level marker signature plus existing physical durable event addresses identify candidates without reclassifying authority; SQLite examines the indexed negative JSON range, so there is no constant-time or complete DB-forgery claim. The original alias, literal query, archive, model-facing context, active checkpoint, Session lifecycle, persistence writes and storage schema, Atlas/Facts and authorization remain unchanged. Exact controlled private evidence: 24/24 tests, 594 assertions and official Continuity package typecheck RC0; two independent cold source/evidence reviews approved R3 after 12 actual reproduced ambiguity counterexamples (six each real fork/import), old target/query refusal restored, known non-marker object isolation preserved, byte-identical four hashes and five pages. Native synthetic 10,100 rows / 66,402,974 bytes -> one raw row (prior 10,100), indexed negative shape inspection separately one raw row; historical original median 244.19 ms and fresh f2d14da9 rebound medians 6.53 ms native and 44.77 ms negative fixture with same hashes and new frozen LSP 3.18.6 dependency, not a deployment or disk-I/O SLA. Existing direct historical claims and downstream lifecycle, host boundaries, ownership/permissions and operational artifacts remain historically pinned and applicable; this source disposition records the narrow optimization without rewriting those earlier evidence bodies. No new API, guard, hosted qualification or native activation, no release, no paid inference, no Atlas/Facts handoff."
   }
 ]

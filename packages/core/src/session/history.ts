@@ -8,10 +8,15 @@ import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
 import { SessionContextEpochTable, SessionMessageTable } from "./sql"
 import { WorkingMemoryView } from "./working-memory-view"
+import { MARKER_LIMITS } from "./working-memory-rows"
 
 type DatabaseService = Database.Query
 
 const decode = Schema.decodeUnknownEffect(SessionMessage.Message)
+// The annotated union retains its literal members. Derive ordinary projected
+// types here without mutating the shared schema or maintaining a second enum.
+const ordinaryTypes = sql.join(SessionMessage.Message.members.map((member) => member.fields.type.literal)
+  .filter((type) => type !== "compaction").map((type) => sql`${type}`), sql`, `)
 
 // Epoch replacement is an old plain-summary behavior, never a typed marker.
 export const latestCompaction = Effect.fnUntraced(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
@@ -159,6 +164,62 @@ export const load = Effect.fn("SessionHistory.load")(function* (db: DatabaseServ
 /** Every stored message of the Session in order, compacted history included. */
 export const loadAll = Effect.fn("SessionHistory.loadAll")(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
   return yield* Effect.forEach(yield* messageRows(db, sessionID, undefined), decodeMessageRow)
+})
+
+/** Exact explicit recall reads the addressed Session row, not unrelated
+ * conversation payloads. Preserve the old decoder's integrity check for every
+ * compaction marker (including typed and stripped markers), without reading
+ * the addressed marker twice. Caller holds the same transaction as its marker
+ * inventory check. A malformed unrelated non-marker cannot poison this read. */
+export const loadExact = Effect.fn("SessionHistory.loadExact")(function* (
+  db: DatabaseService, sessionID: SessionSchema.ID, messageID: string,
+) {
+  const readRow = (id: string) => db.select().from(SessionMessageTable).where(and(
+    eq(SessionMessageTable.session_id, sessionID), sql`${SessionMessageTable.id} = ${id}`,
+  )).get().pipe(Effect.orDie)
+  const row = yield* readRow(messageID)
+  const message = row ? yield* decodeMessageRow(row) : undefined
+  const otherMarkers = yield* db.select().from(SessionMessageTable).where(and(
+    eq(SessionMessageTable.session_id, sessionID), eq(SessionMessageTable.type, "compaction"),
+    sql`${SessionMessageTable.id} <> ${messageID}`,
+  )).orderBy(asc(SessionMessageTable.seq)).all().pipe(Effect.orDie)
+  yield* Effect.forEach(otherMarkers, decodeMessageRow, { discard: true })
+  // A corrupted projected type must not turn a durable marker into an
+  // unrelated ordinary row. Use only scalar addresses from the actual terminal
+  // events, including both sequence and bounded message identity, and dedupe
+  // before reading. The original decoder and inventory still decide validity.
+  // Start from indexed terminal events, not a scan of all messages in the
+  // Session; CROSS JOIN fixes that order even on short, marker-free histories.
+  // Copied/imported negative rows have no local terminal event or original ID.
+  // Compaction's exclusive top-level schema fields conservatively identify
+  // possible retyped markers there. Unknown discriminators and non-object or
+  // unparseable copied payloads are ambiguous, not known ordinary messages.
+  // SQLite examines that indexed negative range, not the ordinary native
+  // history. The UNION materializes only scalar candidate IDs, never payloads.
+  const physicalMarkerIDs = sql`select m.id from event e indexed by event_aggregate_type_seq_idx
+    cross join session_message m indexed by session_message_session_seq_idx
+    where e.aggregate_id = ${sessionID} and e.type glob 'session.next.compaction.ended.*'
+      and m.session_id = e.aggregate_id and m.seq = e.seq and m.type <> 'compaction' and m.id <> ${messageID}
+    union select m.id from event e indexed by event_aggregate_type_seq_idx cross join session_message m
+    where e.aggregate_id = ${sessionID} and e.type glob 'session.next.compaction.ended.*'
+      and m.session_id = e.aggregate_id and m.type <> 'compaction' and m.id <> ${messageID}
+      and m.id = case when length(cast(e.data as blob)) <= ${MARKER_LIMITS.bytes} and json_valid(e.data)
+        then json_extract(e.data,'$.messageID') end
+    union select m.id from session_message m indexed by session_message_session_seq_idx
+    where m.session_id = ${sessionID} and m.seq < 0 and m.type <> 'compaction' and m.id <> ${messageID}
+      and case when m.type not in (${ordinaryTypes}) then 1
+        when json_valid(m.data) then json_type(m.data) <> 'object'
+          or json_type(m.data,'$.summary') is not null or json_type(m.data,'$.recent') is not null
+          or json_type(m.data,'$.reason') is not null or json_type(m.data,'$.workingMemory') is not null
+        else 1 end`
+  const misprojected = yield* db.select({ id: sql<string>`marker_ids.id` })
+    .from(sql`(${physicalMarkerIDs}) as marker_ids`).all().pipe(Effect.orDie)
+  yield* Effect.forEach(misprojected, ({ id }) => Effect.gen(function* () {
+    const marker = yield* readRow(id)
+    if (!marker) return yield* new MessageDecodeError({ sessionID, messageID: SessionMessage.ID.make(id) })
+    yield* decodeMessageRow(marker)
+  }), { discard: true })
+  return message
 })
 
 /** Explicit archive proof reads one scoped assistant row, never the
