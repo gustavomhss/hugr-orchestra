@@ -1,4 +1,5 @@
-import * as LSPClient from "./client"
+import { Diagnostic as VSCodeDiagnostic } from "vscode-languageserver-types"
+import type * as LSPClient from "./client"
 
 const MAX_PER_FILE = 20
 
@@ -14,7 +15,7 @@ export function pretty(diagnostic: LSPClient.Diagnostic) {
   const line = diagnostic.range.start.line + 1
   const col = diagnostic.range.start.character + 1
 
-  return `${severity} [${line}:${col}] ${diagnostic.message}`
+  return `${severity} [${line}:${col}] ${VSCodeDiagnostic.getMessageString(diagnostic)}`
 }
 
 export function report(file: string, issues: LSPClient.Diagnostic[]) {

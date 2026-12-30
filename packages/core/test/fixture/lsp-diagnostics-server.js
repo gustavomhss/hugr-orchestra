@@ -18,7 +18,11 @@ function handle(message) {
           {
             range: { start: { line: 0, character: 0 }, end: { line: 0, character: 1 } },
             severity: 1,
-            message: "fixture-diagnostic",
+            message: process.argv[2] === "markdown"
+              ? { kind: "markdown", value: "**fixture-diagnostic**\nsecond line" }
+              : process.argv[2] === "plaintext"
+                ? { kind: "plaintext", value: "fixture-diagnostic\nsecond line" }
+                : "fixture-diagnostic",
           },
         ],
       },

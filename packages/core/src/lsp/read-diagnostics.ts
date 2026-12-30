@@ -3,6 +3,7 @@ export * as LSPReadDiagnostics from "./read-diagnostics"
 import path from "path"
 import { lstat } from "fs/promises"
 import { Effect } from "effect"
+import { Diagnostic as VSCodeDiagnostic } from "vscode-languageserver-types"
 import { FSUtil } from "../fs-util"
 import { stop } from "./launch"
 import * as LSPClient from "./client"
@@ -76,7 +77,7 @@ async function readFiles(input: Input): Promise<Result> {
       diagnostics.push({
         path: entry.file,
         severity: item.severity ?? 1,
-        message: item.message,
+        message: VSCodeDiagnostic.getMessageString(item),
         line: item.range.start.line + 1,
         character: item.range.start.character + 1,
       })
