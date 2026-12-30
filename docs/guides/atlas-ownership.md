@@ -3,6 +3,10 @@
 **Responsibilities** brings together an object's declared responsibility, policy access and returned briefing.
 The object being read remains separate from the investigation's **Context target**.
 
+## Reviewed context in Maestro
+
+When a project uses a reviewed Own snapshot, Maestro checks the cited files against both the export commit and the current commit. If `atlas_context` returns `source-revision-blob-mismatch`, compare the reported file with both revisions. Restoring an old local copy alone cannot make a changed source current. If the committed change is intentional, have the project maintainer review the change and refresh the snapshot before retrying. Unrelated commits do not require a refresh.
+
 ## Choose a file or area
 
 From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.

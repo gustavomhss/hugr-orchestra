@@ -369,6 +369,23 @@ test("#2042: verify the CLI custody decision via atlas_context and withdraw it o
     expect(held.receipt?.sourceIdentity).toBe(null)
     await fs.writeFile(absolute, original)
   }
+  // An old local copy must not make committed source drift look fresh.
+  const source = path.join(directory, main)
+  const saved = await fs.readFile(source)
+  await fs.appendFile(source, "\n// changed after review\n")
+  await git(["add", "--", main])
+  await git(["commit", "-q", "-m", "change reviewed source"])
+  await fs.writeFile(source, saved)
+  for (const input of [request, { action: "catalog", file: main }]) {
+    const stale = await call("maestro", input)
+    expect(stale.body.reason).toBe("source-revision-blob-mismatch")
+    expect(stale.receipt?.sourceIdentity).toBe(null)
+    expect(stale.body.content).toBeUndefined()
+  }
+  await git(["add", "--", main])
+  await git(["commit", "-q", "-m", "restore reviewed source"])
+  expect((await call("maestro", request)).body.coverage.freshness).toBe("FRESH")
+
   // A working-copy rollback of the revoked decision must not hide the current committed bytes.
   await Bun.write(path.join(directory, decisionPath), "{}")
   await git(["add", "--", decisionPath])
