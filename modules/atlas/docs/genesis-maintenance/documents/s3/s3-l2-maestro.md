@@ -89,3 +89,9 @@ Consolidated native Board code slice, feature-gated; controlled host and local t
 ## Retained plan review currency — 2026-12-27
 
 Post-diagnostic source specialization qualifies only reserved native retained plan review. The existing initial actual clean Git identity matches the selected grounded context. Checked plan/validation/context equal the selected rows; merge base and existing native actor/origin/latest reviewed identity are retained; complete current Atlas/Git currency is independently observed after the read-only review checks, followed by exact retained row rereads before real artifact proof. Standalone, historical, legacy and code review paths preserve their own evidence acquisition. No source cache, new authority, changed dispatch, or claim of identical timing of every transient state observation. Actual dedicated adversarial fixture checks clean different branch, dirty file preserved, read-time context ABA and changed retained validation refusal, positive exact replay and unchanged journal/inputs. No new plan, Task, review or official closure authority is introduced; original scoped state and resource gates remain. Exact source dispositions and local controlled evidence are in [updates.json](../../updates.json).
+
+## Explicit opt-in native planning start — 2026-12-30
+
+Completed exact planning and admission receipts are reconciled before any new transport; concurrent duplicate requests serialize by project/WP. An outcome-unknown promoted input is not implicitly retried. The opt-in flag stays off by default, and preparation alone remains no-wake. This is local no-network qualification, not a real external-provider pilot.
+
+Local actual HTTP proof: ready 2 transports, clarification 1, cap hold/recovery 2 and unknown refusal 1; child Omni536/0 delegated, 4 isolated projects. No paid endpoint, browser or later review/Task proof.

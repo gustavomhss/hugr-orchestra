@@ -267,3 +267,9 @@ The actual exact official run 52323016912 ended 125 of 126 jobs successful, all 
 ## Native Board Workbench consolidation — 2026-12-29
 
 The Board Workbench presents the same canonical Task proof at the selected preview and first-level Workroom, not a parallel authority ledger. Per-Task review remains inside Execution even when WP backend state is unchanged. The compact legacy WP mandate projection excludes Task graphs. Blockers and accepted status are not duplicated; all additional reasons and native receipts remain inspectable. Actual focused local Core 5 cases / 34 assertions, App Shell Board 51 / 379, and native controlled v2/v3 2 cases / 517 assertions (74.37574 s root evidence, 3.57168 s v2 grant, 79.80 s total; Omni 2525 native, 0 delegated) passed on this source. Real sandbox preflight remained HOLD for missing socat; controlled signed grade/acceptance fixture is not a real package execution claim.
+
+## Explicit opt-in native planning start — 2026-12-30
+
+An explicit Start planning operator action is distinct from durable no-wake preparation. The host reuses the exact prepared admission and planner sessions and the selected project, WP, revision, original intention, authority, model and campaign claim. Live resource/dependency/pause/hold checks apply before provider transport and the native permit is rechecked. The action stops before independent Plan Review or at clarification, never dispatches Tasks or creates a parallel decision ledger.
+
+Local actual HTTP proof: ready 2 transports, clarification 1, cap hold/recovery 2 and unknown refusal 1; child Omni536/0 delegated, 4 isolated projects. No paid endpoint, browser or later review/Task proof.
