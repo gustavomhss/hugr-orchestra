@@ -2985,5 +2985,23 @@
       "apps/cli/script/test.ts": "100644:c7f18ae50025802466901bb1b107b69121108db0"
     },
     "note": "Local qualification fixture schedule only: seven existing Linux-only driver scenarios split mechanically into four disjoint files, each explicit dedicated CLI lane sharing the wrapper manifest; ordinary CLI excludes only those files, Windows unchanged, existing 8-minute test step/10-minute job envelopes and each test body/deadline retained. The actual CLI suite-wide native control remains unchanged: the trusted test parent launches via AppProcess, and each independently configured child asserts real Omni/no delegation. Explicit test-only Omni.configure uses the parent-selected exact binaries; no production child-environment scrub is relaxed. Local planner + actual Node entry regression 37 tests/563 assertions, repository Omni scope ledger and mutations 3/71 passed. Final exact CLI package wrapper with unchanged suite-wide Omni control: General positive PASS 103.65 s, actual parent Omni1/0 and child Omni8408/0, one General turn and existing official WP closure with the stated controlled signed proof, zero actual package commands. No hosted qualification. Refreshed exact sources: apps/cli/script/test.ts."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S2:s2.l1.design-tui",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry"
+    ],
+    "sources": {
+      ".github/workflows/storybook.yml": "100644:ad1635f99c61e5ee6678a37f592ea3382e841f0b"
+    },
+    "note": "Independent Storybook action modernization slice of historical #1906 and current #2131: replace only the immutable default checkout v4.3.1 reference with v7.0.1 commit 3d3c42e5aac5ba805825da76410c181273ba90b1. Parsed YAML matches after restoring that single uses value; all existing manual/epic admission, concurrency, permissions, Ubuntu runner, default checkout inputs, setup-bun and exact bun --cwd apps/storybook build command are unchanged. Repository owner approved equivalent functional qualification through the existing test:ci hosted entrypoint, not a claim that the named Storybook workflow was manually dispatched. Actual historical run 52758976524 demonstrated this exact new checkout action, Ubuntu 24.04, Node 24 and Bun 1.3.14, the real Storybook build and nonempty output, with disposable manifest and smoke fixture only and automatic cleanup. Board #2135 then landed relevant app-shell/generated-client changes; same authorized exact current-base test:ci proof snapshot 160300bc413ae2583e61c675339550b24e484486 must actually pass before integration; no reuse of stale product evidence. Existing Genesis design claims remain applicable; no source, trigger, authority, judge, release or Board implementation changes. This records the exact scope and evidence requirement, not current-host success."
   }
 ]
