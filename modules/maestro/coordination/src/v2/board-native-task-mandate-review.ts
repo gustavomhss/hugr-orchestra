@@ -72,7 +72,8 @@ export const prepareTaskReview=Effect.fn('BoardNativeTaskMandate.prepareTaskRevi
 // Carry the exact Task artifact through Lucy's existing governed fanout, never the WP's ambient worktree.
 type TaskReviewServices=CandidateServices&{sessions:SessionV2.Interface;models:Pick<SessionSubagentModels.Interface,'assertChild'|'assert'>;review:Pick<ReturnType<typeof MaestroReviewTools.runtime>,'governed'>;reviewHost:{sessions:SessionV2.Interface;execution:SessionExecution.Interface}}
 
-export const reviewTaskCandidate=Effect.fn('BoardNativeTaskMandate.reviewTaskCandidate')(function*(s:TaskReviewServices,input:ReservationInput&{reviewModel:Model.Ref}){
+export const reviewTaskCandidate=Effect.fn('BoardNativeTaskMandate.reviewTaskCandidate')(function*(s:TaskReviewServices,input:ReservationInput&{reviewModel:Model.Ref},before?:Effect.Effect<void,ToolFailure>){
+ if(before)yield* before
  const prepared=yield* prepareTaskReview(s,input)
  const load=Effect.gen(function*(){
   const c=yield* taskCandidateBody(s,input),{v,r,p,g}=c
@@ -91,6 +92,7 @@ export const reviewTaskCandidate=Effect.fn('BoardNativeTaskMandate.reviewTaskCan
  }).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(e.message)))
  const first=yield* load,{v,artifact}=first
  const guard=Effect.gen(function*(){
+  if(before)yield* before
   const fresh=yield* load
   if(!same(fresh.artifact,artifact)||!same(fresh.frozen,first.frozen)||fresh.v.parent.id!==v.parent.id||fresh.v.validation.id!==v.validation.id||fresh.v.validation.workCardHash!==v.validation.workCardHash||fresh.v.validation.reviewPolicyHash!==v.validation.reviewPolicyHash)return yield* refuse('Exact Task review authority changed')
  })

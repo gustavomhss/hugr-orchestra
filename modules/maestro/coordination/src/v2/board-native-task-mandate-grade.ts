@@ -57,8 +57,9 @@ export const gradeHeld=(e:unknown)=>e instanceof RelayWorkflowBinding.Held?e:new
 
 export const gradeProofFromSigned=(signed:Effect.Success<ReturnType<NonNullable<Relay.Interface['settledReceipt']>>>)=>Schema.decodeUnknownSync(BoardSchema.NativeTaskGradeProof)({anchor:signed.anchor,evaluation:signed.evaluation,checklist:signed.checklist.map(x=>({seq:x.seq,h:x.h,item:x.item,verdict:x.verdict,graded_by:x.graded_by,oracle:x.oracle,...(x.host_check!==undefined?{host_check:x.host_check}:{}),...(x.event_id!==undefined?{event_id:x.event_id}:{}),...(x.revision!==undefined?{revision:x.revision}:{})}))})
 
-const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(function*(s:TaskGradeReadServices,input:ReservationInput&{reviewReceiptID:string},live?:TaskGradeLivePorts){
+const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(function*(s:TaskGradeReadServices,input:ReservationInput&{reviewReceiptID:string},live?:TaskGradeLivePorts,before?:Effect.Effect<void,RelayWorkflowBinding.Held>){
  const read=Effect.gen(function*(){
+  if(before)yield* before.pipe(Effect.mapError(e=>refuse(e.detail??e.reason)))
   const checked=yield* readTaskReviewCheckpoint(s,input,'settlement'),{c,v,action,frozen}=checked,r=c.r
   if((r.phase!=='review-recorded'&&r.phase!=='grade-recorded')||!r.reviewResult||action.verdict!=='APPROVE')return yield* refuse('An approved recorded Task review is required; no grade for REJECT or unqualified rework')
   // Only frozen tracked input is qualified here; ignored dependencies require a separately verified grant.
@@ -141,7 +142,7 @@ const resolveTaskGrade=Effect.fn('BoardNativeTaskMandate.resolveTaskGrade')(func
  const {witness,...result}=acquired.value;return {result,checked:first.checked,witness}
 })
 
-export const gradeTaskReview=(s:TaskGradeServices,input:ReservationInput&{reviewReceiptID:string})=>resolveTaskGrade(s,input,{relay:s.relay,permission:s.permission,processes:s.processes}).pipe(Effect.map(x=>x.result))
+export const gradeTaskReview=(s:TaskGradeServices,input:ReservationInput&{reviewReceiptID:string},before?:Effect.Effect<void,RelayWorkflowBinding.Held>)=>resolveTaskGrade(s,input,{relay:s.relay,permission:s.permission,processes:s.processes},before).pipe(Effect.map(x=>x.result))
 
 // This checkpoint consumes only a read-only verified existing signed grade; never performs a grade.
 export const recordTaskGrade=Effect.fn('BoardNativeTaskMandate.recordTaskGrade')(function*(s:TaskGradeReadServices,input:ReservationInput&{reviewReceiptID:string}){

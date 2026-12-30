@@ -333,6 +333,8 @@ type RunPermit = Readonly<{
 }>
 const running = new WeakMap<Db, Map<string, RunPermit>>()
 const wpPhysical=new WeakMap<RunPermit,Effect.Effect<void,RelayWorkflowBinding.Held>>()
+// Explicit host-start runs additionally retain the exact live resource/scope guard.
+const planningTransport=new WeakMap<RunPermit,Effect.Effect<void,RelayWorkflowBinding.Held>>()
 export const requiresCheck = (db: Db, id: string, parentID?: string) =>
   BoardNative.isNoToolBoardSession(id) ||
   !!(parentID && BoardNative.isNoToolBoardSession(parentID)) ||
@@ -489,11 +491,13 @@ const withPermit = <A, E, R>(
   permit: Effect.Effect<RunPermit, RelayWorkflowBinding.Held>,
   work: Effect.Effect<A, E, R>,
   physical?:Effect.Effect<void,RelayWorkflowBinding.Held>,
+  transport?:Effect.Effect<void,RelayWorkflowBinding.Held>,
 ) =>
   Effect.acquireUseRelease(
     Effect.gen(function* () {
       const v = yield* permit
       if (v.promoted) return yield* held("BOARD_PLANNING_RECOVERY_HOLD")
+      if(transport){yield* transport;const now=yield* permit;if(now.promoted||!samePermit(now,v))return yield* held("BOARD_PLANNING_PERMIT_CHANGED")}
       if(v.kind==="general"){if(!physical)return yield* wpHeld("WP General physical proof missing");yield* physical;const now=yield* permit;if(now.promoted||!samePermit(now,v))return yield* wpHeld("WP General authority changed")}
       let map = running.get(db)
       if (!map) {
@@ -503,6 +507,7 @@ const withPermit = <A, E, R>(
       if (map.has(v.sessionID)) return yield* held("BOARD_PLANNING_BUSY")
       map.set(v.sessionID, Object.freeze(v))
       if(v.kind==="general"&&physical)wpPhysical.set(v,physical)
+      if(transport)planningTransport.set(v,transport)
       return { map, v }
     }),
     () => work,
@@ -510,18 +515,20 @@ const withPermit = <A, E, R>(
       Effect.sync(() => {
         if (map.get(v.sessionID) === v) map.delete(v.sessionID)
         wpPhysical.delete(v)
+        planningTransport.delete(v)
       }),
   )
-export const withRun = <A, E, R>(db: Db, id: string, receiptID: string, work: Effect.Effect<A, E, R>) =>
-  withPermit(db, planningWitness(db, id, receiptID), work)
-export const withFrameRun = <A, E, R>(db: Db, id: string, promptID: string, work: Effect.Effect<A, E, R>) =>
-  withPermit(db, frameWitness(db, id, promptID), work)
+export const withRun = <A, E, R>(db: Db, id: string, receiptID: string, work: Effect.Effect<A, E, R>,transport?:Effect.Effect<void,RelayWorkflowBinding.Held>) =>
+  withPermit(db, planningWitness(db, id, receiptID), work,undefined,transport)
+export const withFrameRun = <A, E, R>(db: Db, id: string, promptID: string, work: Effect.Effect<A, E, R>,transport?:Effect.Effect<void,RelayWorkflowBinding.Held>) =>
+  withPermit(db, frameWitness(db, id, promptID), work,undefined,transport)
 const samePermit = (a: RunPermit, b: RunPermit) => same({ ...a, promoted: false }, { ...b, promoted: false })
 /** Every provider turn must have an active host permit; ordinary Sessions remain untouched. */
 export const checkRun = Effect.fn("BoardPlanningSession.checkRun")(
   function* (db: Db, id: string) {
     const scoped = running.get(db)?.get(id)
     if (scoped) {
+      const transport=planningTransport.get(scoped);if(transport)yield* transport
       const current =
         scoped.kind === "frame"
           ? yield* frameWitness(db, id, scoped.promptID)
@@ -555,6 +562,7 @@ export const checkRun = Effect.fn("BoardPlanningSession.checkRun")(
   },
   Effect.catchDefect(() => Effect.fail(held())),
 )
+export const explicitStartActive=(db:Db,id:string)=>{const permit=running.get(db)?.get(id);return !!permit&&planningTransport.has(permit)}
 export const checkPromoted = Effect.fn("BoardPlanningSession.checkPromoted")(function* (db: Db, id: string) {
   const current = yield* checkRun(db, id)
   if (!current || !current.promoted) return yield* held("BOARD_PLANNING_PROMOTED_MISMATCH")

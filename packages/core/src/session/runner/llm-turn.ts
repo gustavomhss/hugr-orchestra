@@ -152,6 +152,8 @@ export function createTurnBody(dependencies: Dependencies) {
     }
     const reviewTurn=yield* BoardReviewSession.checkInbox(db,session.id).pipe(Effect.orDie)
     const taskReview=!!reviewTurn?.reservation.task,planReview=!!reviewTurn&&!taskReview&&reviewTurn.reservation.stage==="plan";boardNoAuxiliary=boardNoAuxiliary||taskReview
+    const explicitPlanning=!!boardPlanning&&BoardPlanningSession.explicitStartActive(db,session.id),explicitPlanReview=planReview&&BoardReviewSession.explicitStartActive(db,session.id)
+    boardNoAuxiliary=boardNoAuxiliary||explicitPlanReview
     if(reviewTurn&&attempt.terminal)return yield* Effect.die(new RelayWorkflowBinding.Held({reason:"BOARD_REVIEW_RECOVERY_HOLD"}))
     yield* (boardTask?governance.beforeTurn(session).pipe(Effect.mapError(error=>new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_GOVERNANCE",detail:String(error)})),Effect.orDie):governance.beforeTurn(session))
     const workflow = boardTask?.current??(attempt.terminal ? undefined
@@ -615,8 +617,8 @@ export function createTurnBody(dependencies: Dependencies) {
 
     return yield* Effect.uninterruptibleMask((restore) =>
       Effect.gen(function* () {
-        const guardedSource=boardTask||taskReview||boardPlanning?.kind==="general"?providerStream.pipe(Effect.provideService(RequestExecutor.NoRetry,true)):providerStream
-        const stream = yield* restore(boardTask||taskReview||planReview||boardPlanning?.kind==="general"?guardedSource.pipe(Effect.provideService(RequestAdmission.BeforeTransport,(boardTask?BoardTaskWorkflowMandate.checkTransport(db,session.id):taskReview?BoardReviewSession.checkTaskTransport(db,session.id):planReview?BoardReviewSession.checkPlanTransport(db,session.id):BoardPlanningSession.checkWPIntegrationTransport(db,session.id)).pipe(Effect.asVoid,Effect.mapError(e=>new LLMError({module:"BoardTask",method:"transport",reason:new TransportReason({message:e.reason,kind:"admission"})}))))):providerStream).pipe(Effect.exit)
+        const guardedSource=boardTask||taskReview||explicitPlanning||explicitPlanReview||boardPlanning?.kind==="general"?providerStream.pipe(Effect.provideService(RequestExecutor.NoRetry,true)):providerStream
+        const stream = yield* restore(boardTask||taskReview||planReview||explicitPlanning||boardPlanning?.kind==="general"?guardedSource.pipe(Effect.provideService(RequestAdmission.BeforeTransport,(boardTask?BoardTaskWorkflowMandate.checkTransport(db,session.id):taskReview?BoardReviewSession.checkTaskTransport(db,session.id):planReview?BoardReviewSession.checkPlanTransport(db,session.id):explicitPlanning?BoardPlanningSession.checkPromoted(db,session.id).pipe(Effect.asVoid):BoardPlanningSession.checkWPIntegrationTransport(db,session.id)).pipe(Effect.asVoid,Effect.mapError(e=>new LLMError({module:"BoardTask",method:"transport",reason:new TransportReason({message:e.reason,kind:"admission"})}))))):providerStream).pipe(Effect.exit)
         const needsContinuation = needsToolContinuation || liveSteers.size > 0
         const failure =
           stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined

@@ -510,6 +510,14 @@ jobs:
             echo "shard $PART tests lane packages: ${lane[*]}"
             filters=("${lane[@]/#/--filter=}")
           fi
+          # Native Board HTTP driver files each get a Linux clock. The selected test launches a
+          # disposable host through AppProcess and independently asserts real child Omni counters.
+          if [ -n "$CLI_BOARD_DRIVER_FILE" ]; then
+            [ "$RUNNER_OS" = "Linux" ] && [ -f "apps/cli/$CLI_BOARD_DRIVER_FILE" ] || { echo "::error::Invalid CLI Board driver file"; exit 1; }
+            echo "shard $PART runs $CLI_BOARD_DRIVER_FILE"
+            GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/cli --concurrency=1 --continue=dependencies-successful --log-order=stream -- "./$CLI_BOARD_DRIVER_FILE"
+            exit 0
+          fi
           # App's unit command and browser wrapper have separate clocks. Calling the wrapper
           # directly avoids test:browser's fixed ./test-browser argument expanding every file in every shard.
           if [ -n "$APP_MODE" ]; then
@@ -692,6 +700,7 @@ jobs:
         env:
           FILTERS: ${{ matrix.filters }}
           PART: ${{ matrix.part }}
+          CLI_BOARD_DRIVER_FILE: ${{ matrix.cliBoardDriverFile }}
           SHARD: ${{ matrix.shard }}
           DESKTOP: ${{ matrix.desktop }}
           DESKTOP_SHARD: ${{ matrix.desktopShard }}

@@ -310,22 +310,34 @@ import type {
   ServerBoardNativePlanningOutput,
   ServerBoardNativeStageInput,
   ServerBoardNativeStageOutput,
+  ServerBoardNativePlanningStartInput,
+  ServerBoardNativePlanningStartOutput,
+  ServerBoardNativePlanReviewStartInput,
+  ServerBoardNativePlanReviewStartOutput,
   ServerBoardNativePlanningReconcileInput,
   ServerBoardNativePlanningReconcileOutput,
   ServerBoardNativeTaskPrepareInput,
   ServerBoardNativeTaskPrepareOutput,
+  ServerBoardNativeTaskStartInput,
+  ServerBoardNativeTaskStartOutput,
   ServerBoardNativeTaskReconcileInput,
   ServerBoardNativeTaskReconcileOutput,
   ServerBoardNativeTaskReviewPrepareInput,
   ServerBoardNativeTaskReviewPrepareOutput,
+  ServerBoardNativeTaskReviewStartInput,
+  ServerBoardNativeTaskReviewStartOutput,
   ServerBoardNativeTaskReviewReconcileInput,
   ServerBoardNativeTaskReviewReconcileOutput,
+  ServerBoardNativeTaskGradeStartInput,
+  ServerBoardNativeTaskGradeStartOutput,
   ServerBoardNativeTaskGradeReconcileInput,
   ServerBoardNativeTaskGradeReconcileOutput,
   ServerBoardNativeTaskAcceptInput,
   ServerBoardNativeTaskAcceptOutput,
   ServerBoardNativeWPIntegrationPrepareInput,
   ServerBoardNativeWPIntegrationPrepareOutput,
+  ServerBoardNativeWPAssessmentStartInput,
+  ServerBoardNativeWPAssessmentStartOutput,
   ServerBoardNativeWPAssessmentReconcileInput,
   ServerBoardNativeWPAssessmentReconcileOutput,
   ServerBoardNativeWPCloseInput,
@@ -2775,6 +2787,39 @@ export function make(options: ClientOptions) {
           },
           requestOptions,
         ),
+      nativePlanningStart: (input: ServerBoardNativePlanningStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanningStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning/start`,
+            body: {
+              projectID: input["projectID"],
+              dispatchEventID: input["dispatchEventID"],
+              expectedRevision: input["expectedRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativePlanReviewStart: (input: ServerBoardNativePlanReviewStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanReviewStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning/review/start`,
+            body: {
+              projectID: input["projectID"],
+              dispatchEventID: input["dispatchEventID"],
+              expectedRevision: input["expectedRevision"],
+              planRef: input["planRef"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
       nativePlanningReconcile: (input: ServerBoardNativePlanningReconcileInput, requestOptions?: RequestOptions) =>
         request<ServerBoardNativePlanningReconcileOutput>(
           {
@@ -2801,6 +2846,23 @@ export function make(options: ClientOptions) {
               projectID: input["projectID"],
               taskID: input["taskID"],
               planReviewEventID: input["planReviewEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskStart: (input: ServerBoardNativeTaskStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/start`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              queueEventID: input["queueEventID"],
               expectedTaskRevision: input["expectedTaskRevision"],
             },
             successStatus: 200,
@@ -2843,6 +2905,23 @@ export function make(options: ClientOptions) {
           },
           requestOptions,
         ),
+      nativeTaskReviewStart: (input: ServerBoardNativeTaskReviewStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskReviewStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/review/start`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              reviewBindEventID: input["reviewBindEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
       nativeTaskReviewReconcile: (input: ServerBoardNativeTaskReviewReconcileInput, requestOptions?: RequestOptions) =>
         request<ServerBoardNativeTaskReviewReconcileOutput>(
           {
@@ -2852,6 +2931,23 @@ export function make(options: ClientOptions) {
               projectID: input["projectID"],
               taskID: input["taskID"],
               reviewBindEventID: input["reviewBindEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskGradeStart: (input: ServerBoardNativeTaskGradeStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskGradeStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/grade/start`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              reviewEventID: input["reviewEventID"],
               expectedTaskRevision: input["expectedTaskRevision"],
             },
             successStatus: 200,
@@ -2907,6 +3003,22 @@ export function make(options: ClientOptions) {
               taskID: input["taskID"],
               acceptanceEventID: input["acceptanceEventID"],
               expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeWPAssessmentStart: (input: ServerBoardNativeWPAssessmentStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeWPAssessmentStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/integration/start`,
+            body: {
+              projectID: input["projectID"],
+              queueEventID: input["queueEventID"],
+              expectedRevision: input["expectedRevision"],
             },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],

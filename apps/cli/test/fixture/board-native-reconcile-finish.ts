@@ -3,6 +3,8 @@ import { checkedBody, checkedHTTP, verifiedPlan } from "./board-native-reconcile
 import assert from "node:assert/strict"
 import {Effect} from "effect"
 import type {prepare} from "./board-native-reconcile-setup"
+import {proveTaskStart} from "./board-native-task-start-proof"
+import {proveTaskReviewStart,probeTaskGradeStart} from "./board-native-task-review-grade-proof"
 type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
 export const finish=(ctx:Prepared)=>Effect.gen(function*(){
 const {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controlledBoardPlanApproval,reviewerServices,sessions,exec,reviewModel,Context,context,AppProcess,BoardNativeReview,settled,SessionInputTable,post,reviewCheckpoint,board,cap,snap,request,singleTaskWP,preSealSeed,SessionV2,SessionStore,WorkflowRecordsV2,SessionInput,eq,Git,ProjectDirectories,parent,locations,Relay,Option,fs,coldPath,coldSeed,directory,ProjectV2,Location,assertTaskShape,other,taskOutcomePositive,taskOutcomeHeld,EventV2,atlas,loc,canonicalMemberId,lc,ProjectCopy,BoardNativeTaskMandate,Exit,path,BoardMetricFacts,taskReviewPreparePositive,BoardNative,cli,AgentV2,BoardReviewSession,taskReviewReconcilePositive,Tools,SkillV2,skills,AbsolutePath,MaestroReviewTools,Config,Database,Global,MaestroToolGate,MaestroSeats,PermissionV2,taskReviewReconcileBlocked,TaskGovernance,MaestroReviewRecords,taskGradeReconcilePositive,relay,pinnedFile,root,taskAcceptancePositive,BoardPlanningSession,wpAssessmentPositive,fenced,wpClosePositive,progressPositive,requiredCases,childID,dirty,admitted}=ctx
@@ -25,6 +27,8 @@ const {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controll
   const reviewed=yield* board.nativeState('REC',cap.issue.number);assert.equal(reviewed?.column,'backend');assert.equal(reviewed?.planReviewRef,review.receiptID);assert.equal(reviewed?.decisionID,undefined)
   const prepareRoute='/issue/'+cap.issue.id+'/task/prepare',prepareInput={projectID:snap.project.id,taskID:plan.body.tasks[0].id,planReviewEventID:approval.body.eventID,expectedTaskRevision:-1}
   const prepare=(body=prepareInput)=>request(prepareRoute,'POST',body)
+  if(ctx.taskStartMode){const r=yield* board.nativeProject(parent.projectID);assert.ok(r.kind==='bound');const projected=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+r.through)).body;assert.deepEqual(projected.tasks[0].taskPrepareCheckpoint,{planReviewEventID:prepareInput.planReviewEventID,expectedTaskRevision:-1});assert.equal(projected.tasks[0].taskStartCheckpoint,undefined);assert.equal(projected.tasks[1].taskPrepareCheckpoint,undefined)}
+
   assert.equal((yield* prepare({...prepareInput,planReviewEventID:settled.body.eventID})).status,409)
   assert.equal((yield* prepare({...prepareInput,expectedTaskRevision:0})).status,409)
   assert.equal((yield* prepare({...prepareInput,taskID:singleTaskWP?'btk_'+'0'.repeat(64):plan.body.tasks[1].id})).status,409)
@@ -114,6 +118,7 @@ assert.ok(queue)
    console.log('Actual CLI task outcome checkpoint refuses unpromoted exact queue without new work')
   }
   assert.deepEqual(seed.counts(),seedCounts);assert.equal(ctx.transportAttempts,2);assert.equal(ctx.calls,2)
+if(ctx.taskStartMode){yield* proveTaskStart(ctx,queue);return}
 if(taskOutcomePositive||taskOutcomeHeld){
  const outcomeKind=taskOutcomeHeld?'task-turn-held':'task-turn-recorded',outcomeStatus=taskOutcomeHeld?'outcome-unconfirmed':'recorded-ungraded',expectedTaskCalls=taskOutcomeHeld?1:2
  assert.ok(taskRun?.authorizationID&&taskRun.placement)
@@ -211,6 +216,7 @@ if(taskReviewPreparePositive){
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),beforeReviewInputs)
  assert.equal((yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory)).ledgerSeq,-1)
  assert.equal(ctx.taskCalls,2);assert.equal(ctx.transportAttempts,4);assert.deepEqual(seed.counts(),seedCounts)
+if(ctx.taskReviewStartMode==='review'||ctx.taskReviewStartMode==='review-unknown'){yield* proveTaskReviewStart(ctx,queue,value);return}
 if(taskReviewReconcilePositive){
  const reconcileRoute='/issue/'+cap.issue.id+'/task/review/reconcile',reconcileInput={projectID:snap.project.id,taskID:queue.taskID,reviewBindEventID:value.eventID,expectedTaskRevision:run.revision}
  const recReview=(body=reconcileInput)=>request(reconcileRoute,'POST',body)
@@ -345,6 +351,8 @@ if(taskGradeReconcilePositive){
  assert.deepEqual(yield* childRelay.currentStep(bound.token,bound.binding,taskChild.location.directory),preGrade)
  assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),journalBefore)
  assert.equal(ctx.transportAttempts,attemptsAfterSeed)
+ const liveGradeProbe=ctx.taskReviewStartMode==='grade'?yield* probeTaskGradeStart(ctx,queue,gradeInput):undefined
+ if(liveGradeProbe?.terminal)return
  // Controlled prior grade only in disposable fixture. Existing native HMAC evaluator and actual exact binding/settlement;
  // test-only GateShell responds to a single exact authored 'true' command without spawning it.
  const placement=taskChild.location.directory,settlement=runGrade.reviewResult.settlement
@@ -415,8 +423,9 @@ if(singleTaskWP){
  yield* Effect.promise(()=>fs.writeFile(ledgerPath,edited))
  yield* Effect.gen(function*(){assert.equal((yield* recGrade()).status,409)}).pipe(Effect.ensuring(Effect.promise(()=>fs.writeFile(ledgerPath,ledger))))
  yield* board.settings('REC',{budget_usd:0,reason:'Retained grade cap'},'owner');assert.equal((yield* recGrade()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore retained grade cap'},'owner')
- ctx.dropKind='task-grade-recorded';const lost=yield* recGrade();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedGrade=ctx.dropped
- const actual=checkedHTTP(yield* recGrade(),BoardSchema.NativeTaskGradeReconcileReceipt);assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedGrade)
+ const recordGrade=ctx.taskReviewStartMode==='grade'?()=>request('/issue/'+cap.issue.id+'/task/grade/start','POST',gradeInput):recGrade
+ ctx.dropKind='task-grade-recorded';const lost=yield* recordGrade();assert.equal(lost.status,503,JSON.stringify(lost.body));const droppedGrade=ctx.dropped
+ const actual=checkedHTTP(yield* recordGrade(),BoardSchema.NativeTaskGradeReconcileReceipt);assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedGrade)
  assert.equal(actual.body.kind,'task-grade-recorded');assert.equal(actual.body.status,'grade-recorded-not-accepted');assert.equal(actual.body.anchor,signed.anchor);assert.equal(actual.body.outcome,'complete');assert.equal(actual.body.reviewReceiptID,priorReview.receiptID);assert.equal(actual.body.reviewEventID,verified.body.eventID)
  assert.deepEqual((yield* recGrade()).body,actual.body)
  const finalJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
@@ -479,6 +488,7 @@ if(taskAcceptancePositive){
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),inputsAfterSeed);assert.deepEqual((yield* sessions.list()).map(s=>s.id).sort(),sessionsAfterSeed);assert.deepEqual(yield* BoardMetricFacts.read(db,[taskSession,reviewerID]),factsAfterSeed)
  assert.deepEqual(yield* childRelay.currentStep(bound.token,bound.binding,placement),signed.view)
  assert.deepEqual([seedPrepared,seedCommands,seedPackage,seedCold],[1,1,1,1]);assert.equal(ctx.taskLucyCalls,lucyAfterSeed);assert.equal(ctx.taskLucyAnalyzerCalls,analyzesAfterSeed);assert.equal(ctx.transportAttempts,attemptsAfterSeed)
+ if(ctx.taskReviewStartMode==='grade'){const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni')),omni=Omni.snapshot();console.log('BOARD_PLANNING_START',JSON.stringify({mode:'task-grade',actualHTTP:true,liveGradeHold:liveGradeProbe?.reason,pristine:liveGradeProbe?.pristine,controlledGrade:true,controlledReview:true,receipt:actual.body,accepted:official.body,transportAttempts:ctx.transportAttempts,column:'backend',omni}));return}
 if(singleTaskWP||process.env.BOARD_NATIVE_WP_INTEGRATION_PREPARE_NEGATIVE_FIXTURE==='1'){
  const integrationRoute='/issue/'+cap.issue.id+'/integration/prepare',acceptedRun=(yield* board.nativeState('REC',cap.issue.number))?.taskRuns?.[queue.taskID]
  assert.ok(acceptedRun?.acceptance&&acceptedRun.phase==='accepted')
@@ -499,6 +509,12 @@ if(singleTaskWP||process.env.BOARD_NATIVE_WP_INTEGRATION_PREPARE_NEGATIVE_FIXTUR
   const refused=yield* prepareWP();assert.equal(refused.status,409);assert.ok(JSON.stringify(refused.body).includes('All reviewed Tasks must be officially accepted'))
   assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),acceptedJournal);assert.deepEqual((yield* sessions.list()).map(s=>s.id).sort(),originalSessions);assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),originalInputs)
   assert.equal(ctx.transportAttempts,attemptsAfterSeed);console.log(JSON.stringify({actualHost:true,wpPreparationHeldMissingSibling:true,officialTaskAcceptance:official.body,dependentReady:true,dependentStarted:false}));return
+ }
+ if(ctx.taskReviewStartMode?.startsWith('wp-')){
+  process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_ASSESSMENT_RECONCILE='1';process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_WP_ASSESSMENT='1'
+  const actionRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+acceptedJournal.through))
+  assert.deepEqual(actionRead.body.wpAction,{kind:'prepare',taskID:wpInput.taskID,acceptanceEventID:wpInput.acceptanceEventID,expectedTaskRevision:wpInput.expectedTaskRevision})
+  delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_WP_ASSESSMENT;delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_ASSESSMENT_RECONCILE
  }
  ctx.dropKind='wp-integration-queued';const lostWP=yield* prepareWP();assert.equal(lostWP.status,503,JSON.stringify(lostWP.body));const droppedWP=ctx.dropped
  const prepared=checkedHTTP(yield* prepareWP(),BoardSchema.NativeWPIntegrationPrepareReceipt);assert.equal(prepared.status,200,JSON.stringify(prepared.body));assert.deepEqual(prepared.body,droppedWP);assert.equal(prepared.body.kind,'wp-integration-queued');assert.equal(prepared.body.status,'queued');assert.equal(prepared.body.wakeRequested,false);assert.equal(prepared.body.acceptanceEventID,official.body.eventID)
@@ -538,6 +554,53 @@ if(wpAssessmentPositive){
  assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),integratedJournal);assert.equal(ctx.transportAttempts,attemptsAfterSeed)
  const report={candidateRef:chain.chainRef,verdict:'ready' as const,axioms:BoardNative.wpAxioms.map(name=>({name,status:'satisfied' as const,evidence:[chain.chainRef,...chain.proof.acceptances.map(a=>a.acceptanceEventID)],note:'Controlled assessment of declared evidence.'})),notes:['Controlled advisory; actual named package tests were not run.']}
  const generalReq={planRef:chain.proof.planRef,validationRef:chain.proof.validationRef,model:bind.action.model}
+ if(ctx.taskReviewStartMode?.startsWith('wp-')){
+  const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni'))
+  const start=(body=assessmentInput)=>request('/issue/'+cap.issue.id+'/integration/start','POST',body)
+  assert.equal((yield* start()).status,409)
+  process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_WP_ASSESSMENT='1'
+  assert.equal((yield* start({...assessmentInput,queueEventID:prepared.body.bindEventID})).status,409)
+  assert.equal((yield* start({...assessmentInput,expectedRevision:assessmentInput.expectedRevision+1})).status,409)
+  assert.equal((yield* request('/issue/'+other.issue.id+'/integration/start','POST',assessmentInput)).status,409)
+  yield* board.settings('REC',{budget_usd:0,reason:'General start cap'},'owner');assert.equal((yield* start()).status,409);yield* board.settings('REC',{budget_usd:null,reason:'Restore General cap'},'owner')
+  assert.equal(ctx.generalCalls,0)
+  const actionRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+integratedJournal.through))
+  assert.deepEqual(actionRead.body.wpAction,{kind:'start',queueEventID:assessmentInput.queueEventID,expectedRevision:assessmentInput.expectedRevision,status:'queued'})
+  ctx.generalSeed={model:bind.action.model,prompt:exactGeneral.body,reply:fenced('integration-report',report)}
+  const beforeGuards=ctx.guardedTransports
+  if(ctx.taskReviewStartMode==='wp-unknown'){
+   const held=yield* start();assert.equal(held.status,409,JSON.stringify(held.body));assert.equal(ctx.generalCalls,1)
+   assert.equal(ctx.guardedTransports,beforeGuards+1)
+   assert.equal((yield* start()).status,409);assert.equal((yield* reconcileAssessment()).status,409)
+   assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1)
+   assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),integratedJournal)
+   assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'integration')
+   const retained=yield* SessionInput.find(db,exactGeneral.promptID);assert.ok(retained?.promotedSeq!==undefined)
+   console.log('BOARD_PLANNING_START',JSON.stringify({mode:'wp-unknown',actualHTTP:true,column:'integration',unknownNotRetried:true,controlledGrade:true,controlledGeneral:true,transportAttempts:ctx.transportAttempts,generalCalls:ctx.generalCalls,omni:Omni.snapshot(),hold:held.body}));return
+  }
+  ctx.dropKind='wp-assessment-recorded'
+  const lost=yield* start();assert.equal(lost.status,503,JSON.stringify(lost.body))
+  const assessment=checkedHTTP(yield* start(),BoardSchema.NativeWPAssessmentReconcileReceipt);assert.equal(assessment.status,200,JSON.stringify(assessment.body));assert.deepEqual(assessment.body,ctx.dropped)
+  assert.deepEqual((yield* reconcileAssessment()).body,assessment.body)
+  assert.equal(ctx.guardedTransports,beforeGuards+1);assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1)
+  ctx.generalSeed=undefined
+  const advisory=yield* board.nativeState('REC',cap.issue.number);assert.ok(advisory?.wpChainGeneral?.assessment);assert.equal(advisory.column,'integration');assert.equal(advisory.closureRef,undefined)
+  const assessmentJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id);assert.deepEqual(assessmentJournal.entries.slice(0,integratedJournal.entries.length),integratedJournal.entries)
+  assert.deepEqual(assessmentJournal.entries.slice(integratedJournal.entries.length).map(e=>[e.kind,e.id]),[['wp-chain-assessment',assessment.body.eventID]])
+  const closeInput={projectID:snap.project.id,assessmentEventID:assessment.body.eventID,expectedRevision:advisory.revision}
+  const close=()=>request('/issue/'+cap.issue.id+'/integration/close','POST',closeInput)
+  assert.equal((yield* close()).status,409);process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_CLOSE='1'
+  const closeRead=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+assessmentJournal.through))
+  assert.deepEqual(closeRead.body.wpAction,{kind:'close',assessmentEventID:closeInput.assessmentEventID,expectedRevision:closeInput.expectedRevision})
+  assert.equal(closeRead.body.wpAssessment?.report.verdict,'ready');assert.equal(closeRead.body.wpClosure,undefined)
+  const closed=checkedHTTP(yield* close(),BoardSchema.NativeWPCloseReceipt);assert.equal(closed.status,200,JSON.stringify(closed.body));assert.equal(closed.body.commitSHA,official.body.commitSHA);assert.equal(closed.body.packageObservationID,namedObservation?.id)
+  assert.deepEqual((yield* close()).body,closed.body);assert.deepEqual((yield* start()).body,assessment.body)
+  const finished=yield* board.nativeState('REC',cap.issue.number);assert.equal(finished?.column,'finished');assert.equal(finished?.closureRef,closed.body.receiptRef);assert.equal(finished?.integrationRef,closed.body.receiptRef)
+  const doneJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
+  const done=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+doneJournal.through));assert.equal(done.body.wpClosure?.eventID,closed.body.eventID);assert.equal(done.body.wpAction,undefined)
+  assert.equal(ctx.generalCalls,1);assert.equal(ctx.transportAttempts,attemptsAfterSeed+1);assert.deepEqual([seedPrepared,seedCommands,seedPackage,seedCold],[1,1,1,1])
+  console.log('BOARD_PLANNING_START',JSON.stringify({mode:'wp-start',actualHTTP:true,column:'finished',controlledGrade:true,controlledGeneral:true,actualPackageCommands:0,transportAttempts:ctx.transportAttempts,generalCalls:ctx.generalCalls,lostAcknowledgmentRecovered:true,receipt:assessment.body,closed:closed.body,omni:Omni.snapshot()}));return
+ }
  let assessmentSealLost=0
  const lostAssessment={...board,nativeCommandWithHost:(req:Parameters<typeof board.nativeCommandWithHost>[0],actor:Parameters<typeof board.nativeCommandWithHost>[1],ports:Parameters<typeof board.nativeCommandWithHost>[2])=>req.action.kind==='wp-chain-assessment'?Effect.sync(()=>{assessmentSealLost++}).pipe(Effect.andThen(Effect.die('Controlled lost General assessment seal'))):board.nativeCommandWithHost(req,actor,ports)}
  ctx.generalSeed={model:bind.action.model,prompt:exactGeneral.body,reply:fenced('integration-report',report)}

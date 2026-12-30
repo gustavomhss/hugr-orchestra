@@ -289,6 +289,7 @@ export const stage = Effect.fn("BoardNativePlanning.stage")(function* (s: Servic
 const runPrepared = Effect.fn("BoardNativePlanning.runPrepared")(function* (
   s: Services & { readonly execution: SessionExecution.Interface },
   prepared: Effect.Success<ReturnType<typeof stage>>,
+  transport?:Effect.Effect<void,import('@orchestra/core/relay-workflow-binding').RelayWorkflowBinding.Held>,
 ) {
   const { route, child } = prepared
   const admission = yield* BoardNativeAdmission.verifyForDispatch(s, route.intent.eventID)
@@ -300,7 +301,7 @@ const runPrepared = Effect.fn("BoardNativePlanning.runPrepared")(function* (
     .exclusive(
       child.id,
       s.execution.withRunner(child.id, (runner) =>
-        BoardPlanningSession.withRun(s.db, child.id, admission.id, runner.run({ sessionID: child.id, force: false })),
+        BoardPlanningSession.withRun(s.db, child.id, admission.id, runner.run({ sessionID: child.id, force: false }),transport),
       ),
       { discardPending: true },
     )
@@ -314,8 +315,9 @@ const runPrepared = Effect.fn("BoardNativePlanning.runPrepared")(function* (
   if (!reply) return yield* refuse("No exact completed planning reply")
   return { prepared, admission, reply }
 })
-export const run = Effect.fn("BoardNativePlanning.run")(function*(s:Services&{execution:SessionExecution.Interface},input:Input){
-  return yield* runPrepared(s,yield* stage(s,input))
+export const run = Effect.fn("BoardNativePlanning.run")(function*(s:Services&{execution:SessionExecution.Interface},input:Input,transport?:Effect.Effect<void,import('@orchestra/core/relay-workflow-binding').RelayWorkflowBinding.Held>){
+  if(transport)yield* transport.pipe(Effect.mapError(e=>refuse(e.reason)))
+  return yield* runPrepared(s,yield* stage(s,input),transport)
 })
 export const stageRework=Effect.fn("BoardNativePlanning.stageRework")(function*(s:Services,eventID:string){
  const row=yield* GovernanceRecordsV2.row(s.db,eventID)

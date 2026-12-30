@@ -412,6 +412,15 @@ const windowsBoardIntegrationBudgetFiles = new Set([
   "test/v2-board-legacy-revoke.test.ts",
 ])
 
+// These Linux-only HTTP fixtures own independent process/clock envelopes. The CLI wrapper
+// consumes this same list to exclude just these files from its default aggregate task.
+export function cliBoardDriverFiles(): string[] {
+  const files: unknown = JSON.parse(readFileSync(path.join(root, "apps/cli/script/board-driver-tests.json"), "utf8"))
+  if (!Array.isArray(files) || !files.length || files.some((file) => typeof file !== "string" || !/^test\/board-native-[a-z-]+\.test\.ts$/.test(file) || !existsSync(path.join(root, "apps/cli", file))) || new Set(files).size !== files.length)
+    throw new Error("Invalid CLI Board driver file partition")
+  return files
+}
+
 export function packageLanes(name: Platform, host: string) {
   const linux = name === "linux"
   const timings = readTimings()
@@ -438,6 +447,7 @@ export function packageLanes(name: Platform, host: string) {
       return lane(`app-browser-${index + 1}`, `app browser ${shard}`, filters(["app"]), { appMode: "browser", appBrowserShard: shard, ...(linux ? { electron: true } : {}) })
     }),
     lane("cli", "cli", filters(["cli"]), linux ? { electron: true } : {}),
+    ...(linux ? cliBoardDriverFiles().map((file, index) => lane("cli-board-" + (index + 1), "cli Board driver " + (index + 1), filters(["cli"]), { cliBoardDriverFile: file, electron: true })) : []),
     ...(linux ? [lane("server", "server", filters(["server"]), { electron: true })] :
       serverWindowsAnchors.map((_, index) => {
         const serverShard = `${index + 1}/${serverWindowsAnchors.length}`

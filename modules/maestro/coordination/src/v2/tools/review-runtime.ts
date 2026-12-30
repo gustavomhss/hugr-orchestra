@@ -189,7 +189,7 @@ const seatStages: ReviewFanoutV2.Stages = {
 
 type BoardRoundBinding={task?:MaestroReviewRecords.TaskReviewArtifact;guard:Effect.Effect<void,Tool.Failure>;authority:Omit<typeof MaestroEvent.Review.BoardOriginRecorded.data.Type,"sessionID"|"reviewReceiptID"|"validationRecordID"|"stage"|"assistantMessageID"|"toolCallID"|"promptID">}
 
-export type BoardReviewOrigin={readonly task?:{boardProjectID:string;artifact:MaestroReviewRecords.TaskReviewArtifact;guard:Effect.Effect<void,Tool.Failure>};readonly identity:string;readonly model:Model.Ref;readonly bindLead:(input:{readonly lead:SessionSchema.ID;readonly parentID:SessionSchema.ID;readonly validationRecordID:string;readonly stage:"plan"|"code";readonly artifact:{readonly baseSHA:string;readonly headSHA:string;readonly sha256:string;readonly changedPaths:readonly string[];readonly worktree:string}})=>Effect.Effect<BoardRoundBinding,Tool.Failure>}
+export type BoardReviewOrigin={readonly explicitStart?:true;readonly task?:{boardProjectID:string;artifact:MaestroReviewRecords.TaskReviewArtifact;guard:Effect.Effect<void,Tool.Failure>};readonly identity:string;readonly model:Model.Ref;readonly bindLead:(input:{readonly lead:SessionSchema.ID;readonly parentID:SessionSchema.ID;readonly validationRecordID:string;readonly stage:"plan"|"code";readonly artifact:{readonly baseSHA:string;readonly headSHA:string;readonly sha256:string;readonly changedPaths:readonly string[];readonly worktree:string}})=>Effect.Effect<BoardRoundBinding,Tool.Failure>}
 
 /** Validation, cold-review delegation and the review receipt, as the earlier runtime records them. */
 export function runtime(input: {
@@ -421,7 +421,7 @@ export function runtime(input: {
             finishAuthority.set(child, turn.authorization)
             if(boardBinding)finishBoardGuards.set(child,{...boardBinding,promptID})
           }
-          const resume=task&&physical?execution.exclusive(child,execution.withRunner(child,runner=>BoardReviewSession.withTurn(services.db,child,promptID,runner.run({sessionID:child,force:false}),physical)),{discardPending:true}).pipe(Effect.flatMap(result=>Option.isSome(result)?Effect.succeed(result.value):Effect.fail(new Tool.Failure({message:"Task reviewer runner is busy"})))):boardBinding?BoardReviewSession.withTurn(services.db,child,promptID,execution.resume(child,{interruptOnCancel:true})):execution.resume(child,{interruptOnCancel:true})
+          const resume=task&&physical?execution.exclusive(child,execution.withRunner(child,runner=>BoardReviewSession.withTurn(services.db,child,promptID,runner.run({sessionID:child,force:false}),physical)),{discardPending:true}).pipe(Effect.flatMap(result=>Option.isSome(result)?Effect.succeed(result.value):Effect.fail(new Tool.Failure({message:"Task reviewer runner is busy"})))):boardBinding?BoardReviewSession.withTurn(services.db,child,promptID,execution.resume(child,{interruptOnCancel:true}),stage==='plan'&&boardOrigin?.explicitStart?physical:undefined):execution.resume(child,{interruptOnCancel:true})
           const failed = yield* resume.pipe(
             Effect.as(undefined),
             Effect.catch((error) => Effect.succeed(error)),
