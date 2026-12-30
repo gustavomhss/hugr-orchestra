@@ -97,3 +97,12 @@ Em Linux, compara interpreter, RPATH e DT_NEEDED entre compilador/CLI e linker N
 O cmp do schema demonstra correspondência ao gerador chamado, não autoridade independente de sua semântica. `cliArtifacts` é a fronteira usada por P110 e `validationStatus` continua não validado. O controle estático expressa intenção de closure offline; não prova que todos os hooks respeitaram a rede nem que o produto iniciou.
 
 Evidência: L20–68 — default/alvo/plataforma e preparação; L71–107 — ambiente/build; L108–145 — loader e assinatura; L148–180 — export/wrapper/completions; L182–218 — checks e passthru.
+
+
+**Fabric integration source delta — private product candidate `6d77ae3b6c0d3217d7b5e7fb38250f74543ee771` on dev `6f47b6939a76798f6715cdc6d4bbbfb04f7ea74a`.** Prior source/evidence paragraphs, including the Board update, remain historical and unchanged.
+
+New CLI payload/producer/preflight and native companions use canonical `hugr_fabric.node` and `hugr-fabric-supervisor[.exe]`, existing `bin`/`omni` placement, target IDs and feature macros. The installer verifies descriptor/checksum/executable inventory and accepts the exact complete earlier Omni pair only for immutable historical distributions; mixed generations, extras and missing components fail. This does not establish old-version binary startup, DB upgrade/rollback, complete CLI builds, installers or promotion. Existing prior distribution receipts remain pinned. Full build was blocked before compilation by Node-gyp official Node24 header DNS EAI_AGAIN (no retry on this candidate); do not reinterpret as product failure or successful installation.
+
+The Nix recipe selects `hugr-fabric-node` and `fabric-supervisor`, includes the Runtime workspace closure in filtered Cargo source, stages/validates canonical filenames and checks the addon exposes `spawnWithOutput`; Desktop/CLI derivations and distribution probe/verify scripts use the exact matching names and executable checks. Existing host target selection, signing, ABI boundaries, package ownership and artifact IDs remain. This is source-contract reconciliation only: no actual Nix build, fixed-output hash refresh, hosted distribution, curl/npm, installer or platform matrix qualification.
+
+Source custody and exact observed Git stamps: [updates.json](../../updates.json). Documentary reconciliation only; no native Genesis activation, hosted release qualification, or merge decision.

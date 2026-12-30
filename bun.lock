@@ -78,7 +78,7 @@
         "electron-store": "11.0.2",
         "electron-updater": "6.8.9",
         "electron-window-state": "^5.0.3",
-        "hugr-omni": "workspace:*",
+        "hugr-fabric": "workspace:*",
       },
       "devDependencies": {
         "@actions/artifact": "4.0.0",
@@ -376,7 +376,7 @@
       },
     },
     "native/omni/bindings/node": {
-      "name": "hugr-omni",
+      "name": "hugr-fabric",
       "version": "0.1.0",
       "bin": {
         "omni": "cli/main.cjs",
@@ -576,7 +576,7 @@
         "gray-matter": "4.0.3",
         "htmlparser2": "8.0.2",
         "hugr-lean": "file:./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
-        "hugr-omni": "workspace:*",
+        "hugr-fabric": "workspace:*",
         "ignore": "7.0.18",
         "immer": "11.2.26",
         "jsonc-parser": "3.3.1",
@@ -3002,7 +3002,7 @@
 
     "hugr-lean": ["hugr-lean@./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz", { "bin": { "hugr-lean": "dist/cli/index.js", "hugr-lean-shell": "dist/cli/shell.js" } }, "sha512-z9RepgeFAhSJOXKKopDNVHeMGlViweEA0+hLVX9FXNH6nIXxMPJkmqSD4iNTazv7XjJvU2pkjoR/XQt8wEK9Mw=="],
 
-    "hugr-omni": ["hugr-omni@workspace:native/omni/bindings/node"],
+    "hugr-fabric": ["hugr-fabric@workspace:native/omni/bindings/node"],
 
     "human-signals": ["human-signals@5.0.0", "", {}, "sha512-AXcZb6vzzrFAUE61HnN4mpLqd/cSIwNQjtNWR0euPm6y0iqx3G4gOXaIDdtdDwZmhwe82LA6+zinmW4UBWVePQ=="],
 

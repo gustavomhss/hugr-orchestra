@@ -12,7 +12,7 @@ if (process.platform === "win32") throw new Error("the nsis installer is not unp
 const desktop = path.resolve(import.meta.dir, "../..")
 const target = nativeCliTarget(process.platform, process.arch)
 const built = provenance()
-const executables = [`cli/orchestra-${target}`, `cli/ripgrep-${target}/rg`, "omni/hugr-omni-supervisor"]
+const executables = [`cli/orchestra-${target}`, `cli/ripgrep-${target}/rg`, "omni/hugr-fabric-supervisor"]
 const app = process.platform === "darwin" ? path.resolve(built.resources, "../..") : path.dirname(built.resources)
 const targets = process.platform === "darwin" ? ["zip", "dmg"] : ["AppImage", "deb"]
 

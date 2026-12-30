@@ -1,4 +1,4 @@
-# hugr-omni — Acceptance
+# HuGR - Fabric — Acceptance
 
 Two layers. The **contract** (C-*) is a small set of deterministic promises, written once as shared
 scenarios and run through every language. The **KPIs** (K*) are measured by using the library for real
@@ -42,7 +42,7 @@ Owner = the work package that turns the item green. Contract tests are read-only
 | C-PTY-02 | Interactive exchange works (prompt → typed answer → reply) and `\x03` interrupts the foreground program on 3 OS | W12 |
 | C-PTY-03 | PTY output is UTF-8 safe, nothing printed before exit is lost, and the stream ends when the child exits — no hang, incl. Windows ConPTY | W12 |
 | C-PTY-04 | `stop()` on a PTY process ends its whole tree on 3 OS | W12 |
-| C-TS-01 | TS idioms and host: `for await`, `await using` (awaits `stop()`), `AbortSignal`, `OmniError.code`, `PipeChild`/`PtyChild` overloads, zero `any` in the d.ts; a live Child keeps the event loop alive; GC never kills a child; normal end / `process.exit()` / uncaught exception / SIGINT / SIGTERM / hard kill behave per GUARANTEES on Node, Bun, Deno | W13 |
+| C-TS-01 | TS idioms and host: `for await`, `await using` (awaits `stop()`), `AbortSignal`, `FabricError.code`, `PipeChild`/`PtyChild` overloads, zero `any` in the d.ts; a live Child keeps the event loop alive; GC never kills a child; normal end / `process.exit()` / uncaught exception / SIGINT / SIGTERM / hard kill behave per GUARANTEES on Node, Bun, Deno | W13 |
 | C-TS-02 | Every contract scenario passes through TS on Node 22/24, Bun and Deno for the current native release matrix; Deno is N/A on musl | W13 |
 | C-PY-01 (v0.2) | Python idioms and host: `with`/`async with`, KeyboardInterrupt and task cancel kill and re-raise, `CommandNotFoundError` is a `FileNotFoundError`, `.pyi` clean under `pyright --strict`, waits release the GIL; normal end / `sys.exit()` / uncaught exception / SIGINT / SIGTERM / hard kill behave per GUARANTEES | W15 |
 | C-PY-02 (v0.2) | Every contract scenario passes through Python sync and asyncio on CPython 3.10 and 3.14, 5 targets | W15 |

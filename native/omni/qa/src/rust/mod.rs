@@ -1,4 +1,4 @@
-//! The Rust runner, `omni-qa runner <workload> <arm>`: the workloads through `hugr_omni` (arm `omni`) or
+//! The Rust runner, `fabric-qa runner <workload> <arm>`: the workloads through `hugr_fabric` (arm `fabric`) or
 //! `std::process` (arm `std`), one JSON record per task on stdout, then `{"kind":"end"}`. This process is the host
 //! that K7 watches.
 
@@ -27,13 +27,13 @@ use crate::setup::Setup;
 
 pub fn main(args: &[String]) -> ExitCode {
     let (Some(workload), Some(arm)) = (args.first(), args.get(1).and_then(|a| Arm::parse(a))) else {
-        eprintln!("usage: omni-qa runner <QA-A|QA-B|QA-C|QA-D|QA-E|K4|K6> <omni|std>");
+        eprintln!("usage: fabric-qa runner <QA-A|QA-B|QA-C|QA-D|QA-E|K4|K6> <fabric|std>");
         return ExitCode::from(3);
     };
     let setup = match Setup::from_env() {
         Ok(setup) => Arc::new(setup),
         Err(e) => {
-            eprintln!("omni-qa runner: {e}");
+            eprintln!("fabric-qa runner: {e}");
             return ExitCode::from(3);
         }
     };
@@ -44,7 +44,7 @@ pub fn main(args: &[String]) -> ExitCode {
     {
         Ok(rt) => rt,
         Err(e) => {
-            eprintln!("omni-qa runner: no runtime: {e}");
+            eprintln!("fabric-qa runner: no runtime: {e}");
             return ExitCode::from(3);
         }
     };
@@ -74,7 +74,7 @@ pub fn main(args: &[String]) -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(e) => {
-            eprintln!("omni-qa runner {workload}: {e}");
+            eprintln!("fabric-qa runner {workload}: {e}");
             ExitCode::from(3)
         }
     }
@@ -84,7 +84,7 @@ async fn prepare_console(runner: &Runner) -> Result<(), String> {
     let ctx = runner.context(format!("{}-console-", runner.setup.run));
     let mut spec = ctx.fixture(&["ready", "read-line", "exit=0"]);
     spec.stdin_pipe = true;
-    let mut child = arm::spawn(Arm::Omni, spec, &ctx)?;
+    let mut child = arm::spawn(Arm::Fabric, spec, &ctx)?;
     let probe = ctx.probe();
     let [fixture] = probe.roots.as_slice() else {
         return Err("the console handshake did not record exactly one fixture identity".into());
@@ -154,7 +154,7 @@ pub struct Outcome {
     pub lost: u64,
     /// The task does not apply here (only for what the OS lacks).
     pub skip: Option<String>,
-    /// The child, kept until the OS has been asked about its tree: dropping an omni `Child` kills its tree, which
+    /// The child, kept until the OS has been asked about its tree: dropping a fabric `Child` kills its tree, which
     /// would hide a `stop()` that left it running.
     pub keep: Option<Proc>,
 }
@@ -212,18 +212,18 @@ impl Runner {
     /// a snapshot taken after that moment, so a short-lived leftover cannot outlive the batch unseen), which kills
     /// what it proves the task's. Then a record per task, in order.
     ///
-    /// On Windows the omni arm runs them one at a time: there a root of `run()` is known only as the supervisor's
+    /// On Windows the fabric arm runs them one at a time: there a root of `run()` is known only as the supervisor's
     /// child, which no concurrent task could be told apart from, so each such task is a batch of its own and is
     /// checked at once.
     pub async fn batch(&mut self, workload: &str, tasks: Vec<Task>) -> Result<(), String> {
-        if cfg!(windows) && self.arm == Arm::Omni && tasks.len() > 1 {
+        if cfg!(windows) && self.arm == Arm::Fabric && tasks.len() > 1 {
             for task in tasks {
                 Box::pin(self.batch(workload, vec![task])).await?;
             }
             return Ok(());
         }
         if self.setup.inject
-            && self.arm == Arm::Omni
+            && self.arm == Arm::Fabric
             && !self.injected
             && let Some(task) = tasks.first()
         {
@@ -328,7 +328,7 @@ pub fn hung(workload: &str, name: &str, bound: Duration) -> Record {
         kind: "task".into(),
         workload: workload.into(),
         name: name.into(),
-        arm: Arm::Omni.name().into(),
+        arm: Arm::Fabric.name().into(),
         ms: millis(bound),
         hung: true,
         fail: Some(format!("no result within {bound:?}")),
@@ -345,7 +345,7 @@ fn inject_orphan(ctx: &Ctx) -> Result<(), String> {
         .spawn()
         .map_err(|e| format!("--inject-orphan: {e}"))?;
     ctx.spawned(from, child.id());
-    eprintln!("omni-qa: --inject-orphan left pid {} behind", child.id());
+    eprintln!("fabric-qa: --inject-orphan left pid {} behind", child.id());
     Ok(())
 }
 

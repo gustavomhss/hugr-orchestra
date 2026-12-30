@@ -53,7 +53,7 @@ test("typed native errors on stderr survive the CLI boundary", async () => {
 });
 
 test("unavailable native preflight leaves the home and state untouched", async (t) => {
-  const home = await fs.mkdtemp(join(tmpdir(), "omni-cli-home-"));
+  const home = await fs.mkdtemp(join(tmpdir(), "fabric-cli-home-"));
   t.after(() => fs.rm(home, { recursive: true, force: true }));
   const stateDir = join(home, "state");
   await assert.rejects(sessions({ action: "enable", shell: "bash" }, {
@@ -63,22 +63,22 @@ test("unavailable native preflight leaves the home and state untouched", async (
 });
 
 test("status reports configuration drift even when the native binary is unavailable", async (t) => {
-  const home = await fs.mkdtemp(join(tmpdir(), "omni-cli-status-"));
+  const home = await fs.mkdtemp(join(tmpdir(), "fabric-cli-status-"));
   t.after(() => fs.rm(home, { recursive: true, force: true }));
-  await fs.writeFile(join(home, ".bashrc"), "# >>> hugr-omni bash sessions v1 >>>\nforeign\n", { mode: 0o600 });
+  await fs.writeFile(join(home, ".bashrc"), "# >>> hugr-fabric bash sessions v1 >>>\nforeign\n", { mode: 0o600 });
   const result = await configuredStatus({
     home, stateDir: join(home, "state"), binary: "/missing",
     run: async () => { throw Object.assign(new Error("native binary missing"), { code: "NOT_FOUND" }); },
   });
   assert.equal(result.enabled, false);
   assert.equal(result.healthy, false);
-  assert.match(result.diagnostics.join(" "), /Unowned Omni block/);
+  assert.match(result.diagnostics.join(" "), /Unowned Fabric block/);
   assert.equal(result.probe.exitCode, 20);
   assert.match(result.probe.reason, /native binary missing/);
 });
 
 test("list and stop route to bounded native commands and do not use process signals as session stop", async () => {
-  const receipt = { id, unit: "hugr-omni-session-" + id + ".service", invocationId: "1".repeat(32), root: { pid: 42, birth: "boot:123" }, cgroup: "/user.slice/unit" };
+  const receipt = { id, unit: "hugr-fabric-session-" + id + ".service", invocationId: "1".repeat(32), root: { pid: 42, birth: "boot:123" }, cgroup: "/user.slice/unit" };
   const calls = [];
   const options = { stateDir: "/state", binary: "/native", run: async (binary, args) => {
     calls.push([binary, ...args]);

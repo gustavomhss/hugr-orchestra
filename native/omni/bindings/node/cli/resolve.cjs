@@ -16,9 +16,9 @@ function linuxLibc() {
 }
 
 function serviceBinary() {
-  if (process.env.HUGR_OMNI_SERVICE) return executable(absolute(process.env.HUGR_OMNI_SERVICE, "HUGR_OMNI_SERVICE"));
+  if (process.env.HUGR_FABRIC_SERVICE) return executable(absolute(process.env.HUGR_FABRIC_SERVICE, "HUGR_FABRIC_SERVICE"));
   const suffix = process.platform === "win32" ? ".exe" : "";
-  const name = `hugr-omni-service${suffix}`;
+  const name = `hugr-fabric-service${suffix}`;
   const id = `${process.platform}-${process.arch}${process.platform === "linux" ? `-${linuxLibc()}` : process.platform === "win32" ? "-msvc" : ""}`;
   let installed;
   try {
@@ -30,13 +30,13 @@ function serviceBinary() {
   const target = process.env.CARGO_TARGET_DIR ? absolute(process.env.CARGO_TARGET_DIR, "CARGO_TARGET_DIR") : join(__dirname, "..", "..", "..", "target");
   const built = ["debug", "release"].map((profile) => join(target, profile, name)).find(existsSync);
   if (built) return executable(built);
-  throw Object.assign(new Error(`Omni service binary is missing for ${id}. Install hugr-omni with optional dependencies enabled, or build omni-service in a source checkout.`), { code: "BINARY_MISSING" });
+  throw Object.assign(new Error(`Fabric service binary is missing for ${id}. Install hugr-fabric with optional dependencies enabled, or build fabric-service in a source checkout.`), { code: "BINARY_MISSING" });
 }
 
 function executable(path) {
   const canonical = realpathSync(path);
   const info = statSync(canonical);
-  if (!info.isFile()) throw Object.assign(new Error(`Omni service binary is not a regular file: ${canonical}`), { code: "INVALID_BINARY" });
+  if (!info.isFile()) throw Object.assign(new Error(`Fabric service binary is not a regular file: ${canonical}`), { code: "INVALID_BINARY" });
   accessSync(canonical, constants.X_OK);
   return canonical;
 }

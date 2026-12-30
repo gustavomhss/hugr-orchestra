@@ -208,7 +208,7 @@ function truncated(bytes: Buffer) {
 
 async function omniFiles(directory: string) {
   await chmod(directory, 0o755)
-  return { addon: join(directory, "hugr_omni.node"), supervisor: join(directory, "hugr-omni-supervisor") }
+  return { addon: join(directory, "hugr_fabric.node"), supervisor: join(directory, "hugr-fabric-supervisor") }
 }
 
 async function coreBinding(bundle: string) {

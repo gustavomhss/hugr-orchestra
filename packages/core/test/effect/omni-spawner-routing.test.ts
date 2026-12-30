@@ -84,28 +84,31 @@ describe.skipIf(mode === "off")("omni spawner", () => {
   )
 
   fx.live(
-    "9. AGENT=1 set through process.env reaches the child, HUGR_OMNI_* does not",
+    "9. AGENT=1 reaches all child paths, neither Fabric nor legacy Omni overrides do",
     () =>
       Effect.gen(function* () {
         const svc = yield* Spawner
         const app = yield* AppProcess.Service
-        const saved = { agent: process.env.AGENT, probe: process.env.HUGR_OMNI_WP1_PROBE }
+        const saved = { agent: process.env.AGENT, probe: process.env.HUGR_OMNI_WP1_PROBE, fabric: process.env.HUGR_FABRIC_WP1_PROBE }
         yield* Effect.addFinalizer(() =>
           Effect.sync(() => {
             if (saved.agent === undefined) delete process.env.AGENT
             else process.env.AGENT = saved.agent
             if (saved.probe === undefined) delete process.env.HUGR_OMNI_WP1_PROBE
             else process.env.HUGR_OMNI_WP1_PROBE = saved.probe
+            if (saved.fabric === undefined) delete process.env.HUGR_FABRIC_WP1_PROBE
+            else process.env.HUGR_FABRIC_WP1_PROBE = saved.fabric
           }),
         )
         process.env.AGENT = "1"
         process.env.HUGR_OMNI_WP1_PROBE = "leak"
+        process.env.HUGR_FABRIC_WP1_PROBE = "leak"
         const probe = (opts?: ChildProcess.CommandOptions) =>
           ChildProcess.make(
             process.execPath,
             [
               "-e",
-              'process.stdout.write(JSON.stringify({ agent: process.env.AGENT, omni: Object.keys(process.env).filter((key) => key.toUpperCase().startsWith("HUGR_OMNI_")) }))',
+              'process.stdout.write(JSON.stringify({ agent: process.env.AGENT, omni: Object.keys(process.env).filter((key) => /^HUGR_(?:FABRIC|OMNI)_/i.test(key)) }))',
             ],
             opts,
           )
@@ -114,8 +117,11 @@ describe.skipIf(mode === "off")("omni spawner", () => {
         const streamed = JSON.parse(yield* svc.string(probe({ extendEnv: true, env: { EXTRA: "x" } })))
         const inherited = JSON.parse(yield* svc.string(probe()))
         const collected = JSON.parse((yield* app.run(probe())).stdout.toString())
-        expect(Omni.snapshot().spawns - before.spawns).toBe(3)
-        for (const seen of [streamed, inherited, collected]) expect(seen).toEqual({ agent: "1", omni: [] })
+        const explicit = JSON.parse(yield* svc.string(probe({ extendEnv: false, env: {
+          AGENT: "1", HUGR_FABRIC_WP1_PROBE: "explicit", HUGR_OMNI_WP1_PROBE: "explicit",
+        } })))
+        expect(Omni.snapshot().spawns - before.spawns).toBe(4)
+        for (const seen of [streamed, inherited, collected, explicit]) expect(seen).toEqual({ agent: "1", omni: [] })
       }),
     LONG,
   )

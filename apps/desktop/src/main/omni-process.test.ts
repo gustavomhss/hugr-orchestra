@@ -67,6 +67,27 @@ test.skipIf(!on)(
   30_000,
 )
 
+test.skipIf(!on)("explicit child environments exclude both native runtime variable namespaces", async () => {
+  expectSpawn(import.meta.path)
+  const env = {
+    PATH: process.env.PATH,
+    SYSTEMROOT: process.env.SYSTEMROOT,
+    WINDIR: process.env.WINDIR,
+    HUGR_FABRIC_ADDON: "synthetic-fabric-path",
+    HUGR_OMNI_ADDON: "synthetic-legacy-path",
+    hUgR_FaBrIc_PRIVATE_PATH: "must-not-inherit",
+    hUgR_oMnI_PRIVATE_PATH: "must-not-inherit",
+    ORCHESTRA_DESKTOP_ENV_CONTROL: "preserved",
+  }
+  const result = await DesktopOmni.execFile(process.execPath, ["-e", `
+    console.log(JSON.stringify({
+      native: Object.keys(process.env).filter((key) => /^HUGR_(FABRIC|OMNI)_/i.test(key)),
+      control: process.env.ORCHESTRA_DESKTOP_ENV_CONTROL
+    }))
+  `], { env })
+  expect(JSON.parse(result.stdout)).toEqual({ native: [], control: "preserved" })
+}, 30_000)
+
 test.skipIf(!on)(
   "execFile's timeout stops the whole tree",
   async () => {

@@ -1,12 +1,12 @@
 export * as OmniSpawner from "./omni-spawner"
 
-// The Effect ChildProcessSpawner over hugr-omni (integration plan WP1: D-L1, D-L3..D-L6, D-L12, R2-1..R2-4, R2-17).
+// The Effect ChildProcessSpawner over hugr-fabric (integration plan WP1: D-L1, D-L3..D-L6, D-L12, R2-1..R2-4, R2-17).
 // cross-spawn-spawner.ts builds it when ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER is 1 or strict and hands it the legacy
 // spawn function for what omni does not support: `1` delegates, `strict` refuses. A cmd.exe
 // shell runs through omni too, with Node's verbatim command line (WP8b).
 //
-// Output (D-L5, R2-1). Every child is spawned with `backpressure: true` and its single omni consumer is claimed at
-// spawn, so omni never drops. One pump per child moves omni's items into two host queues (stdout, stderr) and stops
+// Output (D-L5, R2-1). Each managed binary pipe child preclaims its single Fabric consumer before native readers
+// start, with backpressure while attached and live. One pump moves items into two host queues (stdout, stderr) and stops
 // pulling while a queue holds HIGH_WATER bytes nobody took: the omni queue fills, then the child blocks on its writes,
 // as with a legacy pipe nobody reads. A stream subscribed late replays from those queues; `all` merges both in the
 // pump's order. A gap (`lostBefore`) fails the stream with a PlatformError, or, under GapPolicy "marker", becomes a
@@ -18,9 +18,8 @@ export * as OmniSpawner from "./omni-spawner"
 // when the tree may still be adopted (OmniAdoption with policy "tool", R2-4), otherwise it discards. Kill and the scope
 // release stop the tree with `forceKillAfter ?? 2000` (bounded); the release adopts through OmniAdoption.release.
 
-import { Context, Deferred, Duration, Effect, Exit, Sink, Stream } from "effect"
+import { Context, Deferred, Duration, Effect, Exit, Scope, Sink, Stream } from "effect"
 import * as PlatformError from "effect/PlatformError"
-import type * as Scope from "effect/Scope"
 import type * as ChildProcess from "effect/unstable/process/ChildProcess"
 import { ExitCode, makeHandle, ProcessId, type ChildProcessHandle } from "effect/unstable/process/ChildProcessSpawner"
 import path from "node:path"
@@ -42,8 +41,8 @@ export const STOP_GRACE_MS = 2_000
 
 /**
  * What a reader gets at a gap in a pipe stream. `fail` (default): the stream fails with a PlatformError. `marker`: a
- * visible line saying how many bytes were lost, then the stream goes on (the shell tool, R2-2). With backpressure a
- * gap cannot happen; this is the second line of defence. Read at spawn.
+ * visible line saying how many bytes were lost, then the stream goes on (the shell tool, R2-2). Native backpressure
+ * is released on tree end, stop or detach; keep this second line of defence. Read at spawn.
  */
 export const GapPolicy = Context.Reference<"fail" | "marker">("@orchestra/OmniSpawner/GapPolicy", {
   defaultValue: () => "fail",
@@ -90,7 +89,7 @@ type Spawn = (
 ) => Effect.Effect<ChildProcessHandle, PlatformError.PlatformError, Scope.Scope>
 
 /**
- * Builds the omni spawn function. Loads hugr-omni now and fails loudly (a defect) when the addon or the supervisor is
+ * Builds the omni spawn function. Loads hugr-fabric now and fails loudly (a defect) when the addon or the supervisor is
  * missing: a caller that asked for omni never falls back silently (D-L2).
  */
 export const make = Effect.fnUntraced(function* (input: {
@@ -163,15 +162,12 @@ export function program(command: ChildProcess.StandardCommand): { file: string; 
 
 /**
  * The child's environment, always passed with inheritEnv:false (D-L3): process.env under `env` when the command
- * inherits (extendEnv, or no env at all, as Node does), otherwise `env` alone. HUGR_OMNI_* never reaches a child.
+ * inherits (extendEnv, or no env at all, as Node does), otherwise `env` alone. Neither native override prefix
+ * (HUGR_FABRIC_* or HUGR_OMNI_*) reaches a child.
  */
 export function environment(opts: ChildProcess.CommandOptions) {
   if (opts.extendEnv || opts.env === undefined) return Omni.childEnv(opts.env)
-  return Object.fromEntries(
-    Object.entries(opts.env).filter(
-      (entry): entry is [string, string] => entry[1] !== undefined && !entry[0].toUpperCase().startsWith("HUGR_OMNI_"),
-    ),
-  )
+  return Omni.childEnv(opts.env, {})
 }
 
 const start = Effect.fnUntraced(function* (
@@ -182,6 +178,27 @@ const start = Effect.fnUntraced(function* (
   enrollment?: ActivityStopOwnedCohort.SpawnEnrollment,
   cohort?: ActivityStopOwnedCohort.Service,
 ) {
+  const parent = yield* Scope.Scope
+  // A failed or interrupted admission must release its pair immediately, even if the caller catches the error
+  // and leaves the surrounding scope alive. Successful handles retain their ordinary parent-scope lifetime.
+  return yield* Effect.uninterruptibleMask((restore) => Effect.gen(function* () {
+    const scope = yield* Scope.fork(parent)
+    return yield* restore(startOwned(omni, command, cwd, isolate, parent, enrollment, cohort).pipe(Scope.provide(scope))).pipe(
+      Effect.onExit((result) => Exit.isFailure(result) ? Scope.close(scope, result) : Effect.void),
+    )
+  }))
+})
+
+const startOwned = Effect.fnUntraced(function* (
+  omni: Binding,
+  command: ChildProcess.StandardCommand,
+  cwd: string | undefined,
+  isolate: boolean,
+  parent: Scope.Scope,
+  enrollment?: ActivityStopOwnedCohort.SpawnEnrollment,
+  cohort?: ActivityStopOwnedCohort.Service,
+) {
+  const ownedScope = yield* Scope.Scope
   const opts = command.options
   const run = program(command)
   const provenance = yield* ProcessProvenance.Current
@@ -211,10 +228,13 @@ const start = Effect.fnUntraced(function* (
     Deferred.doneUnsafe(exit, Exit.succeed([state.root.exitCode, state.root.signal] as const))
   }
 
-  const [child, output] = yield* Effect.acquireRelease(
-    Effect.try({
-      try: () => {
-        const child = omni.spawn(run.file, run.args, {
+  // Only the pair acquisition is native and async. Mask the handoff until the scope owns it and the cohort has
+  // recorded the exact child. Neither monitoring nor pump construction belongs inside the resource acquisition.
+  const handoff: { output?: ReturnType<typeof drain>; closed?: boolean; committed: boolean } = { committed: false }
+  const pair = yield* Effect.uninterruptible(Effect.gen(function* () {
+    const pair = yield* Effect.acquireRelease(
+      Effect.tryPromise({
+        try: () => omni.spawnWithOutput(run.file, run.args, {
           windowsVerbatimArgs: run.verbatim,
           ...(isolate ? { memberIsolation: true } : {}),
           cwd,
@@ -224,51 +244,80 @@ const start = Effect.fnUntraced(function* (
           backpressure: true,
           maxRssBytes,
           stdin: kind(stdinCfg.stream) === "ignore" ? "closed" : "pipe",
-        })
-        enrollment?.spawned(child)
-        recordID = ActivityMonitor.observe(child, run.file, owner, provenance)
-        // Claimed now, synchronously, so no output is ever kept under omni's no-consumer budget.
-        const output = drain(child.output[Symbol.asyncIterator](), {
-          policy,
-          overflow:
-            adoptable._tag === "Some" && adoptable.value.policy === "tool"
-              ? () => OmniBackground.sink(child)
-              : undefined,
-          ignored: { stdout: kind(opts.stdout) === "ignore", stderr: kind(opts.stderr) === "ignore" },
-          gap: (stream, bytes) =>
-            log(
-              Effect.logWarning("omni gap", { event: "omni.gap", stream, bytes, policy, command: summarize(command) }),
-            ),
-          ended: () => {
-            state.ended = true
-            settle()
-          },
-        })
-        return [child, output] as const
-      },
-      catch: (err) => fromOmni("spawn", err, command),
-    }),
-    ([child, output], result) =>
-      Effect.gen(function* () {
-        const adoption = yield* Effect.serviceOption(OmniAdoption.Service)
-        const adopting = Exit.isSuccess(result) && adoption._tag === "Some" && adoption.value.policy === "tool"
-        output.close(adopting)
-        if (adopting)
-          yield* Effect.logInfo("omni adoption", { event: "omni.adoption", pid: child.pid, command: summarize(command) })
-        // Not adopted: stop here with the Effect-clock escalation; release()'s own stop is then a no-op.
-        else yield* Effect.ignore(stop(child, opts.forceKillAfter, command, immediate))
-        if (cohort) {
+        }),
+        catch: (err) => fromOmni("spawn", err, command),
+      }),
+      (pair, result) => {
+        const child = pair.child
+        const retire = Effect.gen(function* () {
           enrollment?.abort()
-          yield* Effect.promise(() => Promise.all([cohort.unregister(child), cohort.resolve(child)]))
-        }
-        yield* OmniAdoption.release(child, result, { title: describe(command), graceMs })
-      }).pipe(Effect.provide(context)),
-  )
+          if (cohort) yield* Effect.promise(() => Promise.all([cohort.unregister(child), cohort.resolve(child)]))
+        })
+        return Effect.gen(function* () {
+          handoff.closed = true
+          enrollment?.abort()
+          const adoption = yield* Effect.serviceOption(OmniAdoption.Service)
+          const adopting = handoff.committed && Exit.isSuccess(result) && adoption._tag === "Some" && adoption.value.policy === "tool"
+          handoff.output?.close(adopting)
+          if (adopting)
+            yield* Effect.logInfo("omni adoption", { event: "omni.adoption", pid: child.pid, command: summarize(command) })
+          // Not adopted: stop here with the Effect-clock escalation; release()'s own stop is then a no-op.
+          else yield* Effect.ignore(stop(child, opts.forceKillAfter, command, immediate))
+          // An incomplete handoff cannot be adopted, even when a surrounding scope closed successfully.
+          yield* OmniAdoption.release(child, handoff.committed ? result : Exit.fail(new Error("Incomplete process admission")), {
+            title: describe(command), graceMs,
+          })
+        }).pipe(
+          // If output closing or adoption itself fails, still attempt to stop the exact child.
+          Effect.onExit((result) => Exit.isFailure(result) ? Effect.ignore(stop(child, opts.forceKillAfter, command, immediate)) : Effect.void),
+          Effect.ensuring(Effect.gen(function* () {
+            // No pump took ownership: returning the preclaimed iterator also detaches it before its first next().
+            if (!handoff.output) yield* Effect.promise(() => Promise.resolve(pair.output.return?.()))
+          }).pipe(Effect.ensuring(retire))),
+          Effect.provide(context),
+        )
+      },
+    )
+    yield* Effect.try({
+      try: () => {
+        if (handoff.closed) throw new Error("Spawn scope closed during native handoff")
+        enrollment?.spawned(pair.child)
+      },
+      catch: (err) => fromOmni("activity stop cohort handoff", err, command),
+    })
+    return pair
+  }))
+  const child = pair.child
+  const output = yield* Effect.try({
+    try: () => {
+      if (handoff.closed) throw new Error("Spawn scope closed before output handoff")
+      recordID = ActivityMonitor.observe(child, run.file, owner, provenance)
+      // The returned iterator already owns the consumer; there is no second claim.
+      const output = drain(pair.output, {
+        policy,
+        overflow:
+          adoptable._tag === "Some" && adoptable.value.policy === "tool"
+            ? () => OmniBackground.sink(child)
+            : undefined,
+        ignored: { stdout: kind(opts.stdout) === "ignore", stderr: kind(opts.stderr) === "ignore" },
+        gap: (stream, bytes) =>
+          log(
+            Effect.logWarning("omni gap", { event: "omni.gap", stream, bytes, policy, command: summarize(command) }),
+          ),
+        ended: () => {
+          state.ended = true
+          settle()
+        },
+      })
+      handoff.output = output
+      return output
+    },
+    catch: (err) => fromOmni("spawn", err, command),
+  })
   if (enrollment) yield* Effect.tryPromise({
     try: () => enrollment.enroll(child, { recordID: recordID!, executable: run.file, owner, pid: child.pid }),
     catch: (error) => fromOmni("activity stop cohort enrollment", error, command),
   })
-  Omni.count("spawns")
   yield* Effect.logDebug("omni spawn", { event: "omni.spawn", pid: child.pid, command: summarize(command) })
 
   child.wait().then(
@@ -298,34 +347,47 @@ const start = Effect.fnUntraced(function* (
         )
   if (Stream.isStream(stdinCfg.stream)) yield* Effect.forkScoped(Stream.run(stdinCfg.stream, stdin))
 
-  return observeOutput(makeHandle({
-    pid: ProcessId(child.pid),
-    stdin,
-    stdout: transduce(output.stream(["stdout"]), opts.stdout),
-    stderr: transduce(output.stream(["stderr"]), opts.stderr),
-    all: output.stream(["stdout", "stderr"]),
-    getInputFd: () => Sink.drain,
-    getOutputFd: () => Stream.empty,
-    isRunning: Effect.map(Deferred.isDone(exit), (done) => !done),
-    exitCode: Effect.flatMap(Deferred.await(exit), ([code, signal]) => {
-      if (code !== null) return Effect.succeed(ExitCode(code))
-      return signalExitCode(signal, command)
-    }),
-    kill: (options?: ChildProcess.KillOptions) =>
-      Effect.sync(output.stopping).pipe(
-        Effect.andThen(stop(child, options?.forceKillAfter, command, immediate || options?.killSignal === "SIGKILL")),
-        Effect.andThen(Effect.sync(() => output.halt())),
-        Effect.andThen(Deferred.await(exit)),
-        Effect.asVoid,
-      ),
-    unref: Effect.fail(
-      PlatformError.badArgument({
-        module: "ChildProcess",
-        method: "unref",
-        description: "the omni spawner has no unref(): its children hold the host until they exit",
-      }),
-    ),
-  }), output.completion)
+  return yield* Effect.try({
+    try: () => {
+      const handle = observeOutput(makeHandle({
+        pid: ProcessId(child.pid),
+        stdin,
+        stdout: transduce(output.stream(["stdout"]), opts.stdout),
+        stderr: transduce(output.stream(["stderr"]), opts.stderr),
+        all: output.stream(["stdout", "stderr"]),
+        getInputFd: () => Sink.drain,
+        getOutputFd: () => Stream.empty,
+        isRunning: Effect.map(Deferred.isDone(exit), (done) => !done),
+        exitCode: Effect.flatMap(Deferred.await(exit), ([code, signal]) => {
+          if (code !== null) return Effect.succeed(ExitCode(code))
+          return signalExitCode(signal, command)
+        }),
+        kill: (options?: ChildProcess.KillOptions) =>
+          Effect.sync(output.stopping).pipe(
+            Effect.andThen(stop(child, options?.forceKillAfter, command, immediate || options?.killSignal === "SIGKILL")),
+            Effect.andThen(Effect.sync(() => output.halt())),
+            Effect.andThen(Deferred.await(exit)),
+            Effect.asVoid,
+          ),
+        unref: Effect.fail(
+          PlatformError.badArgument({
+            module: "ChildProcess",
+            method: "unref",
+            description: "the omni spawner has no unref(): its children hold the host until they exit",
+          }),
+        ),
+      }), output.completion)
+      // The iterator and pump may already be owned while admission is still pending. Only the final synchronous
+      // publication commits ownership and counts a managed spawn. A closing parent may still be running earlier
+      // finalizers before this child's release is reached, so check both real scopes as well as the handoff.
+      if (handoff.closed || parent.state._tag === "Closed" || ownedScope.state._tag === "Closed")
+        throw new Error("Spawn scope closed before handle publication")
+      handoff.committed = true
+      Omni.count("spawns")
+      return handle
+    },
+    catch: (err) => fromOmni("spawn", err, command),
+  })
 })
 
 /**
@@ -341,7 +403,7 @@ function stop(child: Omni.Child, after: Duration.Input | undefined, command: Chi
   return Effect.timeoutOrElse(ask(millis(after) ?? STOP_GRACE_MS), { duration: after, orElse: () => ask(0) })
 }
 
-/** OmniError code → PlatformError tag (plan WP1). */
+/** FabricError code → PlatformError tag (plan WP1). */
 function fromOmni(method: string, err: unknown, command: ChildProcess.Command) {
   const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : undefined
   const tag = (

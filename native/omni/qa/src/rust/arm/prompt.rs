@@ -7,7 +7,7 @@ use super::Proc;
 impl Proc {
     pub(in crate::rust) fn track_node_prompt(&mut self) -> Result<(), String> {
         match self {
-            Self::Omni(proc) => proc.terminal.as_deref_mut(),
+            Self::Fabric(proc) => proc.terminal.as_deref_mut(),
             Self::Std(_) => None,
         }
         .ok_or("rendered Node prompts require a terminal")?
@@ -17,7 +17,7 @@ impl Proc {
 
     pub(in crate::rust) fn prompt_checkpoint(&self) -> Option<u64> {
         match self {
-            Self::Omni(proc) => proc.terminal.as_deref()?.prompt_checkpoint(),
+            Self::Fabric(proc) => proc.terminal.as_deref()?.prompt_checkpoint(),
             Self::Std(_) => None,
         }
     }
@@ -31,7 +31,7 @@ impl Proc {
         let Some(after) = after else {
             return self.expect(needle, within).await;
         };
-        let Self::Omni(proc) = self else {
+        let Self::Fabric(proc) = self else {
             return Err("rendered Node prompts require a terminal".into());
         };
         let until = Instant::now() + within;

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { chmod, link, lstat, mkdir, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises"
+import { chmod, link, lstat, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join, parse, sep } from "node:path"
 import { prepareNpmDistribution } from "../script/distribution-npm"
@@ -153,7 +153,7 @@ test("npm wrapper preserves host-native executable flags and reuses exact public
   expect(await verifyDistribution(value.input.out)).toEqual(manifest)
 })
 
-for (const missing of ["hugr_omni.node", tuple.supervisor, `tree-sitter/tree-sitter/prebuilds/${tuple.os}-${tuple.arch}/tree-sitter.node`, "tree-sitter/tree-sitter-python/LICENSE"]) {
+for (const missing of ["hugr_fabric.node", tuple.supervisor, `tree-sitter/tree-sitter/prebuilds/${tuple.os}-${tuple.arch}/tree-sitter.node`, "tree-sitter/tree-sitter-python/LICENSE"]) {
   test(`missing mandatory companion refuses preparation: ${missing}`, async () => {
     const value = await fixture()
     // Removing the sole core prebuild file leaves empty ancestors, which capture
@@ -165,6 +165,22 @@ for (const missing of ["hugr_omni.node", tuple.supervisor, `tree-sitter/tree-sit
     expect(await Bun.file(join(value.source, "package.json")).exists()).toBe(true)
   })
 }
+
+test("producer admits only the new Fabric pair, never legacy or mixed companion inventory", async () => {
+  const legacySupervisor = `hugr-omni-supervisor${tuple.os === "win32" ? ".exe" : ""}`
+  for (const members of [["addon", "supervisor"], ["supervisor"], ["extra"]] as const) {
+    const value = await fixture()
+    if (members.some((member) => member === "addon"))
+      await rename(join(value.source, "bin/hugr_fabric.node"), join(value.source, "bin/hugr_omni.node"))
+    if (members.some((member) => member === "supervisor"))
+      await rename(join(value.source, "bin", tuple.supervisor), join(value.source, "bin", legacySupervisor))
+    if (members.some((member) => member === "extra"))
+      await writeFile(join(value.source, "bin/hugr_omni.node"), binding())
+    await expect(prepareDistribution(value.input)).rejects.toThrow(members.some((member) => member === "extra")
+      ? "Unexpected omni companion: bin/hugr_omni.node" : `Missing distribution companion: bin/${tuple.supervisor}`)
+    await expect(lstat(value.input.out)).rejects.toMatchObject({ code: "ENOENT" })
+  }
+})
 
 test("wrong version, package tuple and closed target refuse preparation", async () => {
   const value = await fixture()
@@ -178,17 +194,17 @@ test("wrong version, package tuple and closed target refuse preparation", async 
 
 test("native headers reject wrong CPU and wrong image format", async () => {
   const value = await fixture()
-  const path = join(value.source, "bin/hugr_omni.node")
+  const path = join(value.source, "bin/hugr_fabric.node")
   const manifest = await prepareDistribution(value.input)
   expect(await verifyDistribution(value.input.out)).toEqual(manifest)
   const out = join(value.root, "invalid-header", "prepared")
   await writeFile(path, binding(tuple.foreignMachine))
-  await expect(prepareDistribution({ ...value.input, out })).rejects.toThrow("Native binding target mismatch: bin/hugr_omni.node")
+  await expect(prepareDistribution({ ...value.input, out })).rejects.toThrow("Native binding target mismatch: bin/hugr_fabric.node")
   const bytes = Buffer.alloc(64)
   bytes.writeUInt32LE(0xfeedfacf)
   bytes.writeUInt32LE(tuple.machine, 4)
   await writeFile(path, tuple.os === "win32" ? binding(tuple.machine, "little", "linux") : bytes)
-  await expect(prepareDistribution({ ...value.input, out })).rejects.toThrow("Native binding target mismatch: bin/hugr_omni.node")
+  await expect(prepareDistribution({ ...value.input, out })).rejects.toThrow("Native binding target mismatch: bin/hugr_fabric.node")
   await expect(lstat(dirname(out))).rejects.toMatchObject({ code: "ENOENT" })
   await writeFile(path, binding())
   expect(await prepareDistribution(value.input)).toEqual(manifest)
@@ -198,13 +214,13 @@ test("native headers reject wrong CPU and wrong image format", async () => {
 // Linux tuple admission requires Unix executable flags; NTFS cannot qualify this target.
 test.skipIf(process.platform === "win32")("POSIX producer: Linux bindings accept ELF64 little-endian and reject matching-machine big-endian (requires Unix mode storage)", async () => {
   const value = await fixture()
-  const path = join(value.source, "bin/hugr_omni.node")
+  const path = join(value.source, "bin/hugr_fabric.node")
   const manifest = await prepareDistribution(value.input)
-  expect(await readFile(join(value.input.out, "bin/hugr_omni.node"))).toEqual(binding(62, "little"))
+  expect(await readFile(join(value.input.out, "bin/hugr_fabric.node"))).toEqual(binding(62, "little"))
   expect(await verifyDistribution(value.input.out)).toEqual(manifest)
   await writeFile(path, binding(62, "big"))
   const out = join(value.root, "big-endian", "prepared")
-  await expect(prepareDistribution({ ...value.input, out })).rejects.toThrow("Native binding target mismatch: bin/hugr_omni.node")
+  await expect(prepareDistribution({ ...value.input, out })).rejects.toThrow("Native binding target mismatch: bin/hugr_fabric.node")
   await expect(lstat(dirname(out))).rejects.toMatchObject({ code: "ENOENT" })
   expect(await verifyDistribution(value.input.out)).toEqual(manifest)
 })
@@ -315,8 +331,8 @@ for (const kind of ["companion", "missing", "extra", "mode", "table", "descripto
     const value = await fixture()
     const source = await payloadSnapshot(value.source)
     await prepareDistribution(value.input)
-    if (kind === "companion") await writeFile(join(value.input.out, "bin/hugr_omni.node"), "tampered")
-    if (kind === "missing") await rm(join(value.input.out, "bin/hugr_omni.node"))
+    if (kind === "companion") await writeFile(join(value.input.out, "bin/hugr_fabric.node"), "tampered")
+    if (kind === "missing") await rm(join(value.input.out, "bin/hugr_fabric.node"))
     if (kind === "extra") await writeFile(join(value.input.out, "unowned"), "extra")
     if (kind === "mode") {
       const path = `bin/${tuple.executable}`
@@ -338,8 +354,8 @@ for (const kind of ["companion", "missing", "extra", "mode", "table", "descripto
       await writeFile(join(value.input.out, "distribution.json"), JSON.stringify(manifest))
     }
     const error = kind === "mode" ? `Distribution file mismatch: bin/${tuple.executable}`
-      : kind === "companion" ? "Distribution file mismatch: bin/hugr_omni.node"
-      : kind === "missing" ? "Distribution file mismatch: bin/hugr_omni.node"
+      : kind === "companion" ? "Distribution file mismatch: bin/hugr_fabric.node"
+      : kind === "missing" ? "Distribution file mismatch: bin/hugr_fabric.node"
       : kind === "extra" ? "Distribution file set mismatch"
       : kind === "table" ? "Distribution checksum table mismatch"
       : "Unsafe distribution path"

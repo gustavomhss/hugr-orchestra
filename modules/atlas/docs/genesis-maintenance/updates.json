@@ -283,16 +283,16 @@
     "note": "Default packaged macOS startup can connect to a verified CLI owner after an exclusive database refusal. Explicit sidecar modes and activity custody remain separate. The existing Desktop startup and troubleshooting entries still apply."
   },
   {
-    "decision": "retained",
+    "decision": "updated",
     "documents": [
       "S5:platform200:a-02",
       "S5:platform200:a-03",
       "S5:platform200:manifest"
     ],
     "sources": {
-      ".github/workflows/omni-desktop-smoke.yml": "100644:00d4262c434d988f94cccf3b4d42ceb02ab0860c"
+      ".github/workflows/omni-desktop-smoke.yml": "100644:4fae984934345fb1d1c4acf8238051c63b3458f4"
     },
-    "note": "The optional macOS coexistence observer verifies a pre-existing CLI across Desktop launch and quit with separate product and observer identities. Normal release receipts remain independent."
+    "note": "The optional macOS coexistence observer verifies a pre-existing CLI across Desktop launch and quit with separate product and observer identities. Normal release receipts remain independent.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: .github/workflows/omni-desktop-smoke.yml [100644:00d4262c434d988f94cccf3b4d42ceb02ab0860c]. Current build (.github/workflows/omni-desktop-smoke.yml): Consumer action/workflow and root script now compile `hugr-fabric-node`/`fabric-supervisor`, stage `hugr_fabric.node` with `hugr-fabric-supervisor[.exe]`, and select the canonical build files and `fabric-qa*` QA glob while retaining target/artifact IDs, workflow names, cache custody and existing feature macros. Source identity/ABI and exact-pair checks remain; old env aliases are supplied only to frozen consumers with identical canonical values. Static selector control rejects the old QA glob; local locked Linux build and producer tests passed on ade670c621abcc28a55b319a09c732869a0caca2. No hosted CI/Windows/macOS/ARM execution or release acceptance is asserted. The final composition preserves the Board and seeded Windows test workflow changes from 6f47b6939a76798f6715cdc6d4bbbfb04f7ea74a; the sole replay overlap in test.yml is the explicit canonical env artifact source selector, not scheduling/cache policy."
   },
   {
     "decision": "retained",
@@ -340,9 +340,9 @@
       "S5:platform200:manifest"
     ],
     "sources": {
-      ".github/workflows/omni-artifacts.yml": "100644:bdec73e716126de6bc94a82e2b22088dc952eedf"
+      ".github/workflows/omni-artifacts.yml": "100644:0cbfee86294235ea2b83bf071c8ffe464a265658"
     },
-    "note": "Platform200 P030 runs the existing Windows ARM64 QA workload with pwsh. Desktop guest selection and consumer packaging remain unchanged."
+    "note": "Platform200 P030 runs the existing Windows ARM64 QA workload with pwsh. Desktop guest selection and consumer packaging remain unchanged.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: .github/workflows/omni-artifacts.yml [100644:bdec73e716126de6bc94a82e2b22088dc952eedf]. Current build (.github/workflows/omni-artifacts.yml): Consumer action/workflow and root script now compile `hugr-fabric-node`/`fabric-supervisor`, stage `hugr_fabric.node` with `hugr-fabric-supervisor[.exe]`, and select the canonical build files and `fabric-qa*` QA glob while retaining target/artifact IDs, workflow names, cache custody and existing feature macros. Source identity/ABI and exact-pair checks remain; old env aliases are supplied only to frozen consumers with identical canonical values. Static selector control rejects the old QA glob; local locked Linux build and producer tests passed on ade670c621abcc28a55b319a09c732869a0caca2. No hosted CI/Windows/macOS/ARM execution or release acceptance is asserted. The final composition preserves the Board and seeded Windows test workflow changes from 6f47b6939a76798f6715cdc6d4bbbfb04f7ea74a; the sole replay overlap in test.yml is the explicit canonical env artifact source selector, not scheduling/cache policy.\n\nThe previous stamp 100644:9c50bff88b168db56f65602f559b88c981bb7c38 for .github/workflows/omni-artifacts.yml is the tested predecessor. Authorized schema-only successor `5672bfd6e30906fd91580a7324235c55a853b6ae` (tree `f2eaa1f2d3de4aa279edad90fb0bd8fcae3fc2c1`; tested predecessor `6d77ae3b6c0d3217d7b5e7fb38250f74543ee771`). The two isolated one-line deletions remove invalid top-level `cache-mode: read` from `.github/workflows/omni.yml` (prior line 42) and `.github/workflows/omni-artifacts.yml` (prior line 43). The pinned actionlint 1.7.12 Linux archive SHA-256 `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` reproduced the unexpected workflow-root key on base 6f47 and the replayed files; after both exact corrections all fourteen compared final workflows returned RC0. No actual action input, cache mode/policy, key, matrix, workflow or artifact ID, signing, permission, native source, Board implementation, or execution changed relative to the tested predecessor. This is local schema validation, not hosted workflow execution or release qualification."
   },
   {
     "decision": "updated",
@@ -352,9 +352,9 @@
       "S5:omni393.surface.records-05"
     ],
     "sources": {
-      "native/omni/bindings/node/npm/pack.mjs": "100644:31fb685833dcde0e6c61bd7175e2bf49e3aaa7e9"
+      "native/omni/bindings/node/npm/pack.mjs": "100644:6ebe0077297f5aec81520c7556d2f4d80168fb2c"
     },
-    "note": "The packer reads exact tar member names with LF or CRLF, keeps the POSIX executable check and rejects unexpected files. The eight platform identities are unchanged."
+    "note": "The packer reads exact tar member names with LF or CRLF, keeps the POSIX executable check and rejects unexpected files. The eight platform identities are unchanged.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: native/omni/bindings/node/npm/pack.mjs [100644:31fb685833dcde0e6c61bd7175e2bf49e3aaa7e9]. Current vendor npm (native/omni/bindings/node/npm/pack.mjs): Upstream npm packaging/README now describe `hugr-fabric` and eight native optional package targets, canonical addon/supervisor names and inclusion of the preclaim JS helper. Pack/verify and example/test scripts name the Fabric assets and APIs; manifest integrity and executable checks remain explicit. References to published old Omni packages remain historical; source import and local binding smoke are not Fabric npm publication, Deno qualification, installer execution or registry acceptance."
   },
   {
     "decision": "updated",
@@ -364,12 +364,12 @@
       "S5:omni393.surface.records-05"
     ],
     "sources": {
-      "native/omni/bindings/node/README.md": "100644:4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
-      "native/omni/scripts/readme-check/blocks.mjs": "100644:49ea801e4917619eb46c70107411b826e32c93e8",
-      "native/omni/scripts/readme-check/check.mjs": "100644:df3b1aeaf90329400a8fdc0db74db8f7d2e0155a",
-      "native/omni/scripts/readme-check/run.mjs": "100644:b373b6a43c6b9785c72aa4c44788080e52b4e42c"
+      "native/omni/bindings/node/README.md": "100644:de3784e26eafa07952a6739baa256e04f55e4cb5",
+      "native/omni/scripts/readme-check/blocks.mjs": "100644:6ae740ddfc1f0c090a79003395845808acc1235e",
+      "native/omni/scripts/readme-check/check.mjs": "100644:218e368b4d6f0afd1ad7d6b307efb58497a56c78",
+      "native/omni/scripts/readme-check/run.mjs": "100644:0131bfa7a1f3d67b375505612acfcbe6460a5c91"
     },
-    "note": "The README checks exercise npm, Bun and Deno installs of published hugr-omni 0.1.0 in disposable projects. Service commands still require their Linux receipts."
+    "note": "The README checks exercise npm, Bun and Deno installs of published hugr-omni 0.1.0 in disposable projects. Service commands still require their Linux receipts.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: native/omni/bindings/node/README.md [100644:4cd3807144b0205918f168ccb3bb83d0aff4e1f7]; native/omni/scripts/readme-check/blocks.mjs [100644:49ea801e4917619eb46c70107411b826e32c93e8]; native/omni/scripts/readme-check/check.mjs [100644:df3b1aeaf90329400a8fdc0db74db8f7d2e0155a]; native/omni/scripts/readme-check/run.mjs [100644:b373b6a43c6b9785c72aa4c44788080e52b4e42c]. Current vendor napi (native/omni/bindings/node/README.md): The Node binding now exports `FabricError` and the additional asynchronous `spawnWithOutput` returning an owned binary pipe child and its already claimed iterator. `preclaimed.cjs` and the native reservation logic refuse invalid PTY/text/backpressure options and an incompatible addon, detach even upon return before first read, and clean failed handoff. Ordinary `spawn`/`run` and PTY retain distinct semantics. Loader/worker/setup/convert/run/teardown references use Fabric symbols. These are declarations and exact imported sources; upstream binding tests specify delayed output and cleanup, not a new hosted conformance run of every OS/runtime. Current vendor scripts (native/omni/scripts/readme-check/blocks.mjs, native/omni/scripts/readme-check/check.mjs, native/omni/scripts/readme-check/run.mjs): Fabric-owned build/artifact, source-size, CI, guarantees, README, surface-parity, skill and review scripts are imported at exact upstream bytes. They track current crate/binary/package identities and the expanded source tree; upstream release and qualification remain separately governed. Historical parity/guard results are not silently replayed. No publication, hosted qualification, or approval follows from source arrival."
   },
   {
     "decision": "updated",
@@ -453,9 +453,9 @@
       ".github/workflows/omni-session.yml": "deleted",
       "packages/script/test/omni-mirror.test.ts": "deleted",
       "script/omni-mirror.sh": "deleted",
-      "turbo.json": "100644:b97d2277abf0e3cb97806d89a4375b839abd254e"
+      "turbo.json": "100644:343c23d982bd38a0ba691c84ec3a29c7a2d928fe"
     },
-    "note": "Orchestra retired P034, its P192 exporter, replay tests and the associated Turbo input. The consumer workflow checks the source pin against Fabric main and proposes a downstream branch for review. Linux release qualification, service checks and session proofs now live in Fabric. The workflow inventory changes leave Atlas coverage policy intact."
+    "note": "Orchestra retired P034, its P192 exporter, replay tests and the associated Turbo input. The consumer workflow checks the source pin against Fabric main and proposes a downstream branch for review. Linux release qualification, service checks and session proofs now live in Fabric. The workflow inventory changes leave Atlas coverage policy intact.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: turbo.json [100644:b97d2277abf0e3cb97806d89a4375b839abd254e]. Current dependency (turbo.json): The two consumer manifests now point at `hugr-fabric: workspace:*`; the lock and module registry resolve the local binding at the existing native/omni path. Prior Core dependency bumps and Board exports remain intact. Turbo transit key changes package identity, adds the exact source pin as input and forwards canonical host-only variables along with equal legacy aliases. Existing artifact IDs, workspace path ownership, build targets and Orchestra macros stay unchanged. Frozen dependency installation on the reviewed prior candidate resolved 2,953 packages; npm publication, Nix fixed-output closure and full product build are not established."
   },
   {
     "decision": "updated",
@@ -470,13 +470,13 @@
       "S5:omni393.validation.records-04"
     ],
     "sources": {
-      "native/omni/.claude-plugin/plugin.json": "100644:a99be41b50ff64511e7e30a1e1966d734693cabc",
-      "native/omni/Cargo.toml": "100644:fef0b9f492ae56a1b21de82b87c3ec68415cae4a",
-      "native/omni/bindings/node/package.json": "100644:29af930212fba793f4e17496e98b9c9c71bb7529",
-      "native/omni/scripts/readme-check/check.test.mjs": "100644:19b220f443105f5e4d3ff51b99a6e12bbb26dbc7",
-      "native/omni/scripts/skill-check/foreign.txt": "100644:0cd704a0ee282d057b7044b3402c92bc23663ac3"
+      "native/omni/.claude-plugin/plugin.json": "100644:2bed1a932eca7d5861a58a5daf6407ce3fecb693",
+      "native/omni/Cargo.toml": "100644:8a64d7d6587a7498e5f7154ff0900e84646ad74e",
+      "native/omni/bindings/node/package.json": "100644:07d0c9983221be930ce81fdb59fc1485927b460c",
+      "native/omni/scripts/readme-check/check.test.mjs": "100644:4d792c1a0f5afa750ab7aaab4e37f6d905108f91",
+      "native/omni/scripts/skill-check/foreign.txt": "100644:7251c967635ac9ca141f5b28518ddac2eef0a474"
     },
-    "note": "Cargo, plugin and Node metadata identify gustavomhss/hugr-fabric. The README test uses that repository URL and the skills dictionary drops the retired mirror key. The crate graph, public package names and runtime APIs remain unchanged."
+    "note": "Cargo, plugin and Node metadata identify gustavomhss/hugr-fabric. The README test uses that repository URL and the skills dictionary drops the retired mirror key. The crate graph, public package names and runtime APIs remain unchanged.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: native/omni/.claude-plugin/plugin.json [100644:a99be41b50ff64511e7e30a1e1966d734693cabc]; native/omni/Cargo.toml [100644:fef0b9f492ae56a1b21de82b87c3ec68415cae4a]; native/omni/bindings/node/package.json [100644:29af930212fba793f4e17496e98b9c9c71bb7529]; native/omni/scripts/readme-check/check.test.mjs [100644:19b220f443105f5e4d3ff51b99a6e12bbb26dbc7]; native/omni/scripts/skill-check/foreign.txt [100644:0cd704a0ee282d057b7044b3402c92bc23663ac3]. Current vendor napi (native/omni/bindings/node/package.json): The Node binding now exports `FabricError` and the additional asynchronous `spawnWithOutput` returning an owned binary pipe child and its already claimed iterator. `preclaimed.cjs` and the native reservation logic refuse invalid PTY/text/backpressure options and an incompatible addon, detach even upon return before first read, and clean failed handoff. Ordinary `spawn`/`run` and PTY retain distinct semantics. Loader/worker/setup/convert/run/teardown references use Fabric symbols. These are declarations and exact imported sources; upstream binding tests specify delayed output and cleanup, not a new hosted conformance run of every OS/runtime. Current vendor scripts (native/omni/scripts/readme-check/check.test.mjs, native/omni/scripts/skill-check/foreign.txt): Fabric-owned build/artifact, source-size, CI, guarantees, README, surface-parity, skill and review scripts are imported at exact upstream bytes. They track current crate/binary/package identities and the expanded source tree; upstream release and qualification remain separately governed. Historical parity/guard results are not silently replayed. No publication, hosted qualification, or approval follows from source arrival. Current vendor workspace (native/omni/.claude-plugin/plugin.json, native/omni/Cargo.toml): The exact upstream Cargo graph uses `fabric-proto`, `hugr-fabric-node`, `fabric-supervisor` and expanded Runtime/ABI/CLI/Rust SDK/TypeScript SDK workspace members; the fixture crate name `omni-fixture` is retained. Node workspace and plugin/package metadata follow the Fabric repository and package names. Upstream SDK/runtime sources are part of custody, not selected Orchestra runtime APIs. A locked local Linux release addon+supervisor build succeeded on the earlier reviewed product tree; this is not upstream publication or platform-complete qualification."
   },
   {
     "decision": "updated",
@@ -490,20 +490,20 @@
       "S5:omni393.surface.records-10"
     ],
     "sources": {
-      "native/omni/.github/workflows/ci.yml": "100644:c2efc111e470892aed08c2beea532e7385a43661",
-      "native/omni/.github/workflows/release.yml": "100644:9d3c1d7d78a69b4e0d36175cc11197cc12a837c3",
-      "native/omni/AGENTS.md": "100644:14c005642264cf696aa0fb57e408ebbad90b7c13",
+      "native/omni/.github/workflows/ci.yml": "100644:67ac632ec23f69b1024066626bd4d3831d4d9ad6",
+      "native/omni/.github/workflows/release.yml": "100644:3ed046cb23355bf0f150d593a32ed3b15077d27b",
+      "native/omni/AGENTS.md": "100644:57bb7e101114dc82a3045a5821c4bb90b445fe78",
       "native/omni/HANDOFF.md": "100644:d48995dcb5bd6a168d6ae181760146b8f0f63c78",
-      "native/omni/PLAN.md": "100644:6f4cd7d12c032fe87fbd9c42a1d2d44d2e8836b8",
-      "native/omni/bindings/node/npm/README.md": "100644:593144915a5121a32909fcf4bcdb594dbf75040e",
-      "native/omni/skills/omni-core-change/SKILL.md": "100644:52494aede3c5bc02590d26ef3f35637cd588666b",
-      "native/omni/skills/omni-gates/SKILL.md": "100644:10e582d11fdd6aec4a41b3329670f414638fde93",
-      "native/omni/skills/omni-gates/references/ci-history.md": "100644:4b2635601edac19836ade40e5840cd535ceca930",
-      "native/omni/skills/omni-migrate/references/orchestra.md": "100644:bf8228e6f0f5a2d4aac5638a1a9f09b655fdaf5c",
-      "native/omni/skills/omni-release/SKILL.md": "100644:0981a7a8c656fd17eb8bf9c5651f09b85671b00b",
-      "native/omni/skills/omni-release/references/mirror.md": "100644:c531e6a63f8320bf9ece6ddfe62d0c738a309cfb"
+      "native/omni/PLAN.md": "100644:7096b0564949d7510a76da0e5c8541cc34bc91df",
+      "native/omni/bindings/node/npm/README.md": "100644:2154f3a5d9426b7affb857ed1f3b17bbda4f5c66",
+      "native/omni/skills/omni-core-change/SKILL.md": "deleted",
+      "native/omni/skills/omni-gates/SKILL.md": "deleted",
+      "native/omni/skills/omni-gates/references/ci-history.md": "deleted",
+      "native/omni/skills/omni-migrate/references/orchestra.md": "deleted",
+      "native/omni/skills/omni-release/SKILL.md": "deleted",
+      "native/omni/skills/omni-release/references/mirror.md": "deleted"
     },
-    "note": "Fabric a7eeae8fd6d251b0ff9c56b9aaaf165f3675da7b owns source review, PR checks and version tags. Fabric packaging reuses the same POSIX main archive across all eight native targets. The copied workflows under native/omni are reference files in Orchestra. The roadmap, handoff and release instructions preserve the nine published 0.1.0 archives and require separate approval and publisher verification for any future release."
+    "note": "Fabric a7eeae8fd6d251b0ff9c56b9aaaf165f3675da7b owns source review, PR checks and version tags. Fabric packaging reuses the same POSIX main archive across all eight native targets. The copied workflows under native/omni are reference files in Orchestra. The roadmap, handoff and release instructions preserve the nine published 0.1.0 archives and require separate approval and publisher verification for any future release.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: native/omni/.github/workflows/ci.yml [100644:c2efc111e470892aed08c2beea532e7385a43661]; native/omni/.github/workflows/release.yml [100644:9d3c1d7d78a69b4e0d36175cc11197cc12a837c3]; native/omni/AGENTS.md [100644:14c005642264cf696aa0fb57e408ebbad90b7c13]; native/omni/PLAN.md [100644:6f4cd7d12c032fe87fbd9c42a1d2d44d2e8836b8]; native/omni/bindings/node/npm/README.md [100644:593144915a5121a32909fcf4bcdb594dbf75040e]; native/omni/skills/omni-core-change/SKILL.md [100644:52494aede3c5bc02590d26ef3f35637cd588666b]; native/omni/skills/omni-gates/SKILL.md [100644:10e582d11fdd6aec4a41b3329670f414638fde93]; native/omni/skills/omni-gates/references/ci-history.md [100644:4b2635601edac19836ade40e5840cd535ceca930]; native/omni/skills/omni-migrate/references/orchestra.md [100644:bf8228e6f0f5a2d4aac5638a1a9f09b655fdaf5c]; native/omni/skills/omni-release/SKILL.md [100644:0981a7a8c656fd17eb8bf9c5651f09b85671b00b]; native/omni/skills/omni-release/references/mirror.md [100644:c531e6a63f8320bf9ece6ddfe62d0c738a309cfb]. Current deleted skills (native/omni/skills/omni-core-change/SKILL.md, native/omni/skills/omni-gates/SKILL.md, native/omni/skills/omni-gates/references/ci-history.md, native/omni/skills/omni-migrate/references/orchestra.md, native/omni/skills/omni-release/SKILL.md, native/omni/skills/omni-release/references/mirror.md): All 14 tracked old `native/omni/skills/omni-*` files are deleted, with corresponding `skills/fabric-*` replacements in the exact upstream tree, including gate, migration, lifecycle, process, terminal, release and platform references. These are native-maintenance guides owned by Fabric, not Orchestra seat instructions or approval records. Previous skills/CI receipts remain historical; no new native transport retirement, release authorization or activation. Current vendor governance (native/omni/.github/workflows/ci.yml, native/omni/.github/workflows/release.yml, native/omni/AGENTS.md, native/omni/PLAN.md): The copied upstream Fabric AGENTS/PLAN/CI/release workflow documents and roadmap update package/crate/companion names, SDK/runtime and qualification responsibilities. These files are owned inside the exact source pin; Orchestra runs its own consumer workflows. Earlier Omni release history stays tied to the original package; no tag, publication, hosted run, release or independent native binding decision is made by this Git maintenance. Current vendor npm (native/omni/bindings/node/npm/README.md): Upstream npm packaging/README now describe `hugr-fabric` and eight native optional package targets, canonical addon/supervisor names and inclusion of the preclaim JS helper. Pack/verify and example/test scripts name the Fabric assets and APIs; manifest integrity and executable checks remain explicit. References to published old Omni packages remain historical; source import and local binding smoke are not Fabric npm publication, Deno qualification, installer execution or registry acceptance."
   },
   {
     "decision": "updated",
@@ -774,13 +774,13 @@
     ],
     "sources": {
       ".github/actions/setup-bun/action.yml": "100644:ddb661b2562f1d73b6ddaaee3d929b520c7a72a6",
-      ".github/workflows/test.yml": "100644:dbbbfceb52c97dcd7d38a4d01ec92da28687be0f",
+      ".github/workflows/test.yml": "100644:0c956c12eb9e1ccad1573ad7d4ba3f71ae2356bf",
       "docs/architecture/monolith-map.md": "100644:4ade6f8678d693c9a300e16acfd2b4b186f80bd5",
       "godfile-waivers.json": "100644:d1d571d68a5ef6c8d6ad67f0ba9abb83d38cdb62",
       "packages/core/test/godfile-atlas.test.ts": "100644:b554df260a730352214de81aac4ccaab75e62589",
       "packages/core/test/godfile.test.ts": "100644:136823ffa23fa8e371cf3a60edbbaf18b273f8f9"
     },
-    "note": "The host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed.\n\nActual prior isolated Windows diagnostic 52171508044 on its previous exact candidate passed 14/20; six genuine original 30-second timeouts, one additional inter-test error. Native Omni 10365/0, 4016 assertions; actual previous accepted Git artifact refusal was resolved: continuous journey 449.046 s, owner-policy 455.870 s, root 372.731 s, admission 150.429 s passed individually, but the original official whole-job budget was not established. Current-run Windows dependency cache qualification is limited to exact epic-label PR workflow and explicitly opted-in ci-run-windows-seeded snapshot workflow, with verified exact source commit, frozen installs, matching pinned Node, scope, run and attempt, and actual tracked toolchain/install hash. Only the same-run producer may save that test-only dependency tree. Consumers require an exact restore hit and still validate frozen lock/manifests; a missing same-run cache or consumer-only rerun without same-attempt producer fails closed. No shared dev/release/signing cache is repurposed; ordinary release and diagnostic paths, permissions, native binary source proof, actual test runner, old case deadlines and official 8-minute step/10-minute unit job remain. The new seeded diagnostic producer has its own bounded 30-minute setup job, followed by the existing 45-minute focused test-ci consumer; no prior test-result replay is used to claim success. Actual local script static isolation/release/install/planner tests 34/515; no hosted producer/restore timing or Windows success on the new source claimed.  The actual seeded Windows-only diagnostic 52181635533 on the prior exact candidate passed 21 of 28 cases, seven original 30-second harness timeouts, one additional inter-test error; 3916 assertions, 2008.24 s, actual native Omni9752 and zero delegated. The exact same-run producer saved the cold install and the consumer restored the exact key, passed frozen validation and unchanged manifests; full Setup Bun approximately 47.15 s and pre-test setup approximately 148.45 s, not a performance guarantee. The actual repaired continuous journey passed 481.001 s, policy 446.263, root evidence 401.132 and admission 156.006; the original 480-second test step and 600-second full-job envelope were insufficient for the genuine integration path. Previously measured local 28/3956 remains historical local controlled evidence, not current Windows qualification. Existing 12-minute test step / 15-minute job carrier is now used only for exact Windows Maestro lanes selected by actual membership of formal plan, reservation, root-evidence, journey, policy or legacy complete/revoke files. Current unchanged planner produces the same 22 Windows bins/167 files and 11 Linux bins/167; actual extended lanes are Windows Maestro 2,3,5,6,7,19,22 (membership-based, not hard-coded ordinals). Other Windows and all Linux Maestro lanes keep original 8/10; existing Script/libs/E2E exceptions unchanged. Package default bun test --timeout 30000 and native Omni preloads, exact path selection, same-run frozen cache, runner, all tests and assertions remain. Source changes are explicitly documented in .orchestra/skills/ci-lanes-maintenance/SKILL.md and static planner tests validate exact case and lane scope. Actual local Script cache/release/install/planner tests 34/572 passed. No hosted pass/merge/release inferred. The prior no-deadline-change statements are historical; this is the newly authorized bounded exception and requires current official qualification.\n\nUpstream #2106 disposition retained at e12e82a8aaca9630da2721a0e2af8c586c359bd7:\nThe host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed.\n\nWindows Server dispatch now consumes three exact planned native-anchored shards with explicit nonempty file lists, existing package test command, owned native controls, and cold JUnit evidence; Linux Server remains unsharded. Four Windows Browser anchors and all existing step, job, test and setup limits remain unchanged. Scheduling and discovery only; no new runtime or policy authority. Current hosted Windows and outer setup qualification remains pending.\n\nReconciled one disposition per source: historical Board evidence and upstream evidence are retained as their respective observations; overlapping source stamps bind the merged tree, not either earlier standalone checkout. Local qualification fixture schedule only: seven existing Linux-only driver scenarios split mechanically into four disjoint files, each explicit dedicated CLI lane sharing the wrapper manifest; ordinary CLI excludes only those files, Windows unchanged, existing 8-minute test step/10-minute job envelopes and each test body/deadline retained. The actual CLI suite-wide native control remains unchanged: the trusted test parent launches via AppProcess, and each independently configured child asserts real Omni/no delegation. Explicit test-only Omni.configure uses the parent-selected exact binaries; no production child-environment scrub is relaxed. Local planner + actual Node entry regression 37 tests/563 assertions, repository Omni scope ledger and mutations 3/71 passed. Final exact CLI package wrapper with unchanged suite-wide Omni control: General positive PASS 103.65 s, actual parent Omni1/0 and child Omni8408/0, one General turn and existing official WP closure with the stated controlled signed proof, zero actual package commands. No hosted qualification. Refreshed exact sources: .github/workflows/test.yml."
+    "note": "The host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed.\n\nActual prior isolated Windows diagnostic 52171508044 on its previous exact candidate passed 14/20; six genuine original 30-second timeouts, one additional inter-test error. Native Omni 10365/0, 4016 assertions; actual previous accepted Git artifact refusal was resolved: continuous journey 449.046 s, owner-policy 455.870 s, root 372.731 s, admission 150.429 s passed individually, but the original official whole-job budget was not established. Current-run Windows dependency cache qualification is limited to exact epic-label PR workflow and explicitly opted-in ci-run-windows-seeded snapshot workflow, with verified exact source commit, frozen installs, matching pinned Node, scope, run and attempt, and actual tracked toolchain/install hash. Only the same-run producer may save that test-only dependency tree. Consumers require an exact restore hit and still validate frozen lock/manifests; a missing same-run cache or consumer-only rerun without same-attempt producer fails closed. No shared dev/release/signing cache is repurposed; ordinary release and diagnostic paths, permissions, native binary source proof, actual test runner, old case deadlines and official 8-minute step/10-minute unit job remain. The new seeded diagnostic producer has its own bounded 30-minute setup job, followed by the existing 45-minute focused test-ci consumer; no prior test-result replay is used to claim success. Actual local script static isolation/release/install/planner tests 34/515; no hosted producer/restore timing or Windows success on the new source claimed.  The actual seeded Windows-only diagnostic 52181635533 on the prior exact candidate passed 21 of 28 cases, seven original 30-second harness timeouts, one additional inter-test error; 3916 assertions, 2008.24 s, actual native Omni9752 and zero delegated. The exact same-run producer saved the cold install and the consumer restored the exact key, passed frozen validation and unchanged manifests; full Setup Bun approximately 47.15 s and pre-test setup approximately 148.45 s, not a performance guarantee. The actual repaired continuous journey passed 481.001 s, policy 446.263, root evidence 401.132 and admission 156.006; the original 480-second test step and 600-second full-job envelope were insufficient for the genuine integration path. Previously measured local 28/3956 remains historical local controlled evidence, not current Windows qualification. Existing 12-minute test step / 15-minute job carrier is now used only for exact Windows Maestro lanes selected by actual membership of formal plan, reservation, root-evidence, journey, policy or legacy complete/revoke files. Current unchanged planner produces the same 22 Windows bins/167 files and 11 Linux bins/167; actual extended lanes are Windows Maestro 2,3,5,6,7,19,22 (membership-based, not hard-coded ordinals). Other Windows and all Linux Maestro lanes keep original 8/10; existing Script/libs/E2E exceptions unchanged. Package default bun test --timeout 30000 and native Omni preloads, exact path selection, same-run frozen cache, runner, all tests and assertions remain. Source changes are explicitly documented in .orchestra/skills/ci-lanes-maintenance/SKILL.md and static planner tests validate exact case and lane scope. Actual local Script cache/release/install/planner tests 34/572 passed. No hosted pass/merge/release inferred. The prior no-deadline-change statements are historical; this is the newly authorized bounded exception and requires current official qualification.\n\nUpstream #2106 disposition retained at e12e82a8aaca9630da2721a0e2af8c586c359bd7:\nThe host Godfile gate now recognizes generated files by codegen manifests, *.gen.ts naming and only a top-level DESKTOP_NATIVE_LOCALES declaration, while delegated Atlas files still enforce those provenance checks and run the Atlas guard once. The Atlas path filters include docs, .gitattributes and .gitignore, and the architecture map names the delegation. Existing workflow limits, platform ownership and support guarantees remain accurate; no product behavior or authority changed.\n\nWindows Server dispatch now consumes three exact planned native-anchored shards with explicit nonempty file lists, existing package test command, owned native controls, and cold JUnit evidence; Linux Server remains unsharded. Four Windows Browser anchors and all existing step, job, test and setup limits remain unchanged. Scheduling and discovery only; no new runtime or policy authority. Current hosted Windows and outer setup qualification remains pending.\n\nReconciled one disposition per source: historical Board evidence and upstream evidence are retained as their respective observations; overlapping source stamps bind the merged tree, not either earlier standalone checkout. Local qualification fixture schedule only: seven existing Linux-only driver scenarios split mechanically into four disjoint files, each explicit dedicated CLI lane sharing the wrapper manifest; ordinary CLI excludes only those files, Windows unchanged, existing 8-minute test step/10-minute job envelopes and each test body/deadline retained. The actual CLI suite-wide native control remains unchanged: the trusted test parent launches via AppProcess, and each independently configured child asserts real Omni/no delegation. Explicit test-only Omni.configure uses the parent-selected exact binaries; no production child-environment scrub is relaxed. Local planner + actual Node entry regression 37 tests/563 assertions, repository Omni scope ledger and mutations 3/71 passed. Final exact CLI package wrapper with unchanged suite-wide Omni control: General positive PASS 103.65 s, actual parent Omni1/0 and child Omni8408/0, one General turn and existing official WP closure with the stated controlled signed proof, zero actual package commands. No hosted qualification. Refreshed exact sources: .github/workflows/test.yml.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: .github/workflows/test.yml [100644:dbbbfceb52c97dcd7d38a4d01ec92da28687be0f]. Current build (.github/workflows/test.yml): Consumer action/workflow and root script now compile `hugr-fabric-node`/`fabric-supervisor`, stage `hugr_fabric.node` with `hugr-fabric-supervisor[.exe]`, and select the canonical build files and `fabric-qa*` QA glob while retaining target/artifact IDs, workflow names, cache custody and existing feature macros. Source identity/ABI and exact-pair checks remain; old env aliases are supplied only to frozen consumers with identical canonical values. Static selector control rejects the old QA glob; local locked Linux build and producer tests passed on ade670c621abcc28a55b319a09c732869a0caca2. No hosted CI/Windows/macOS/ARM execution or release acceptance is asserted. The final composition preserves the Board and seeded Windows test workflow changes from 6f47b6939a76798f6715cdc6d4bbbfb04f7ea74a; the sole replay overlap in test.yml is the explicit canonical env artifact source selector, not scheduling/cache policy.\n\nBoard carry-forward observation on `6d77ae3b6c0d3217d7b5e7fb38250f74543ee771`: the actual planner passed 34 tests/520 assertions. The actual Linux native Board HTTP Task-start test passed 1/1 (8 assertions): `task-ready` recorded a Task turn with 4 transport attempts, 2,295 native spawns/0 delegations; `task-unknown` held the uncertain turn with 3 transport attempts, 2,333 native spawns/0 delegations. This is a bounded local observation, not additional Board authority, Windows coverage or a full product/hosted suite. All existing Board decisions, prior documentary bytes and original hosted receipts remain pinned. `5672bfd6e30906fd91580a7324235c55a853b6ae` changes only the two inherited workflow-root schema keys relative to that tested source."
   },
   {
     "decision": "updated",
@@ -1060,10 +1060,10 @@
     ],
     "sources": {
       "modules/atlas/docs/genesis-maintenance/transport-reviews/s5-omni-retirement.json": "100644:20eeb8adf35a5894e4375b5bbd4fe574e82cf298",
-      "native/omni-source.json": "100644:6b3295cb0fd3621466f6b9f8b23d9b3035d6036f",
+      "native/omni-source.json": "100644:05bd16f4bedfaa0207052017764cecfe40d958ac",
       "script/fabric-sync.sh": "100755:248ea42ce85cf7416c1c2359c5c0d4fc83248f8d"
     },
-    "note": "Explicit S5 transport retirement review for the pinned operator capture (historical prior candidate abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399), not an activation or native binding. Exactly six old paired P034/P148/P192 source/input bindings in the manifest, a-02 and b-04 are retired only with the exact reviewed source ref and separately identified last regular Git source/parent, deletion commit ancestry and literal target absence. The P034 historical exporter and P148/P192 replay test/script remain retired; the Fabric workflow, script and pin are current successor context, not recreation or proof of equivalent replay. The existing current Fabric workflow and Turbo disposition remains separate and unchanged. New exact watch routes retain current successor context freshness without altering any frozen historical map. Other bound tombstones retain the ordinary refusal; three unbound retired workflows remain documentary only. The historical prior transport and Platform200 records stay immutable; native candidate preparation and exact independent binding remain separate."
+    "note": "Explicit S5 transport retirement review for the pinned operator capture (historical prior candidate abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399), not an activation or native binding. Exactly six old paired P034/P148/P192 source/input bindings in the manifest, a-02 and b-04 are retired only with the exact reviewed source ref and separately identified last regular Git source/parent, deletion commit ancestry and literal target absence. The P034 historical exporter and P148/P192 replay test/script remain retired; the Fabric workflow, script and pin are current successor context, not recreation or proof of equivalent replay. The existing current Fabric workflow and Turbo disposition remains separate and unchanged. New exact watch routes retain current successor context freshness without altering any frozen historical map. Other bound tombstones retain the ordinary refusal; three unbound retired workflows remain documentary only. The historical prior transport and Platform200 records stay immutable; native candidate preparation and exact independent binding remain separate.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: native/omni-source.json [100644:6b3295cb0fd3621466f6b9f8b23d9b3035d6036f]. Current vendor pin (native/omni-source.json): The downstream source owner remains Fabric. The existing sync script verifies the immutable full upstream commit/tree, now b291ba1e6c5699399e4d52d54554a59ec3e53ede / 63878419eea06fe6180ffe14a60ccc30b0321b9a, and the exact native/omni subtree equals that tree. The complete upstream import includes renamed crate, binding, skill and SDK/runtime sources; the copied native workflows remain upstream reference files, not new Orchestra workflows. The earlier a7eeae8f pin and S5 reviewed six-source transport retirement stay historical. Do not infer that the new deleted paths are already transport-retired or authorized for native binding. No activation, publication, or runtime/SDK adoption by Orchestra is implied by the copied tree."
   },
   {
     "decision": "updated",
@@ -1105,10 +1105,10 @@
     "sources": {
       "modules/continuity/src/v2/index.ts": "100644:17a3f7f27be4160887544a1fc5f5a2fcca989247",
       "packages/core/src/board/queue-shared.ts": "100644:63214b26012761523b3f5a4d226d1a4dd491c147",
-      "packages/core/src/flag/flag.ts": "100644:0fdb13632c5d1bcedd6d5680f1c506f995aa1ad1",
+      "packages/core/src/flag/flag.ts": "100644:13d1326fbc1b571e1818a05168d199349953df1e",
       "packages/core/test/rivet-atlas-contract.test.ts": "100644:4e884112cc55ad492f755d223d66fa994b803c23"
     },
-    "note": "Rivet–Atlas private handoff: actual same-session archive and canonical native settled source, post-association input/attempt ownership, narrow host grant/current configured+live authorization, known private destination at record and marked settlement, actual staged/committed object proof, explicit origin checkpoint/immutable merged bundle proof, per-turn path unchanged and no new engine, tokens, provider or activation. Unavailable and partial refusal; source, private archive, preview, preparation, admission and delivery distinct. Exact generated boundary from official producer run 51671754617, artifact 17802772352, SHA f18ff3f0be746466fba9f69e83fb59074afd97caf3c8a5d9103c893e4fbb24e0; actual composed qualification remains distinct from generator. Direct changed sources outside formal historical watch: apps/cli/test/fixture/rivet-atlas-native-behavior.ts 100644:9dbd3f3e782a1351c530c8df5c2e009b3e50874d; apps/cli/test/rivet-atlas-native-behavior.test.ts 100644:7e8deb643c4725df765b422148354c18e1e56479; docs/guides/atlas.md 100644:117919f43b19c887d3dcef6b071e76585c8995aa; docs/guides/context.md 100644:785181fc1c31090d82918873b216fefbf3b0d304; docs/specs/rivet/atlas-handoff.md 100644:aa3999321fb41d4721e56e2a13e1a4ea8bf38079; modules/atlas/boundary/src/generated/context.d.ts 100644:7999d2b44b0c3df0ed9197922dc15f027d1c20f4; modules/atlas/boundary/src/generated/context.js 100644:a7289e475719fd2f745d0e4dcbffff9fbe35d81c; modules/atlas/boundary/src/generated/mine.js 100644:3bb5b0fdc89d73493bf2b3fd8710b4d7bf757b66; modules/atlas/packages/adapter-io/src/respawn-brief.ts 100644:24e908b42415e84e739dd32b42737058b58a99d1; modules/atlas/packages/adapter-io/test/context-log.test.ts 100644:e7d07a4edf5897f375c888695b9c630a26d69431; modules/atlas/packages/adapter-io/test/respawn-brief.test.ts 100644:fef250d831edfebfb98add335fc722058a28e41a; modules/continuity/src/v2/atlas-export.ts 100644:a6dbd63145b3246ae0a26b9a71777c8b80eb12a6; modules/continuity/test/rivet-atlas-export.test.ts 100644:655ae82c181f6d1b6c050301fe1952912aea6010; packages/core/src/atlas-host-memory.ts 100644:07df007d1b1f65d9e2e9caff5da8fa74c138674e; packages/core/test/atlas-host-memory.test.ts 100644:d68b69eab9cc92ca31371d3694c5bc69b7308e8a. R1 actual R0 hosted focused Core 73/0, Server 28/0, Atlas vendor job 4614 passed/17 skipped/3 todo, 18 Linux and 18 Windows Core shards passed; neutral S1/S3/S4/S5 preparation passed. R0 canonical typecheck, Continuity error-tag assertion, CLI strict actual delivered-wire assertion, and Godfile gate failed; R1 makes typed concrete fixture storage/absolute path validation, typed cause assertion, explicit isolated session names with exact admitted user ID and normalized + physical wire proof, and cohesive record preparation moved into existing queue-record owner. No new operational authority or skipped failure; requalification pending. R2 only narrows unknown tool-result content into verified text strings in the actual CLI fixture after the R1 corrected receipt run exposed two late TS7006 diagnostics; no product semantics or accepted wire predicates changed. R1 actual Core/Continuity/CLI and neutral prepare passed, exact CLI and canonical typecheck requalification pending. Epic corrective boundary classification: Core package exposes the precise test-only real host-store facade, used by isolated CLI fixtures. No public runtime API or new permission. Exact corrected code-only composed CLI 51735957635 passed all four cases after frozen install; integrated official guard remains pending."
+    "note": "Rivet–Atlas private handoff: actual same-session archive and canonical native settled source, post-association input/attempt ownership, narrow host grant/current configured+live authorization, known private destination at record and marked settlement, actual staged/committed object proof, explicit origin checkpoint/immutable merged bundle proof, per-turn path unchanged and no new engine, tokens, provider or activation. Unavailable and partial refusal; source, private archive, preview, preparation, admission and delivery distinct. Exact generated boundary from official producer run 51671754617, artifact 17802772352, SHA f18ff3f0be746466fba9f69e83fb59074afd97caf3c8a5d9103c893e4fbb24e0; actual composed qualification remains distinct from generator. Direct changed sources outside formal historical watch: apps/cli/test/fixture/rivet-atlas-native-behavior.ts 100644:9dbd3f3e782a1351c530c8df5c2e009b3e50874d; apps/cli/test/rivet-atlas-native-behavior.test.ts 100644:7e8deb643c4725df765b422148354c18e1e56479; docs/guides/atlas.md 100644:117919f43b19c887d3dcef6b071e76585c8995aa; docs/guides/context.md 100644:785181fc1c31090d82918873b216fefbf3b0d304; docs/specs/rivet/atlas-handoff.md 100644:aa3999321fb41d4721e56e2a13e1a4ea8bf38079; modules/atlas/boundary/src/generated/context.d.ts 100644:7999d2b44b0c3df0ed9197922dc15f027d1c20f4; modules/atlas/boundary/src/generated/context.js 100644:a7289e475719fd2f745d0e4dcbffff9fbe35d81c; modules/atlas/boundary/src/generated/mine.js 100644:3bb5b0fdc89d73493bf2b3fd8710b4d7bf757b66; modules/atlas/packages/adapter-io/src/respawn-brief.ts 100644:24e908b42415e84e739dd32b42737058b58a99d1; modules/atlas/packages/adapter-io/test/context-log.test.ts 100644:e7d07a4edf5897f375c888695b9c630a26d69431; modules/atlas/packages/adapter-io/test/respawn-brief.test.ts 100644:fef250d831edfebfb98add335fc722058a28e41a; modules/continuity/src/v2/atlas-export.ts 100644:a6dbd63145b3246ae0a26b9a71777c8b80eb12a6; modules/continuity/test/rivet-atlas-export.test.ts 100644:655ae82c181f6d1b6c050301fe1952912aea6010; packages/core/src/atlas-host-memory.ts 100644:07df007d1b1f65d9e2e9caff5da8fa74c138674e; packages/core/test/atlas-host-memory.test.ts 100644:d68b69eab9cc92ca31371d3694c5bc69b7308e8a. R1 actual R0 hosted focused Core 73/0, Server 28/0, Atlas vendor job 4614 passed/17 skipped/3 todo, 18 Linux and 18 Windows Core shards passed; neutral S1/S3/S4/S5 preparation passed. R0 canonical typecheck, Continuity error-tag assertion, CLI strict actual delivered-wire assertion, and Godfile gate failed; R1 makes typed concrete fixture storage/absolute path validation, typed cause assertion, explicit isolated session names with exact admitted user ID and normalized + physical wire proof, and cohesive record preparation moved into existing queue-record owner. No new operational authority or skipped failure; requalification pending. R2 only narrows unknown tool-result content into verified text strings in the actual CLI fixture after the R1 corrected receipt run exposed two late TS7006 diagnostics; no product semantics or accepted wire predicates changed. R1 actual Core/Continuity/CLI and neutral prepare passed, exact CLI and canonical typecheck requalification pending. Epic corrective boundary classification: Core package exposes the precise test-only real host-store facade, used by isolated CLI fixtures. No public runtime API or new permission. Exact corrected code-only composed CLI 51735957635 passed all four cases after frozen install; integrated official guard remains pending.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: packages/core/src/flag/flag.ts [100644:0fdb13632c5d1bcedd6d5680f1c506f995aa1ad1]. Current core other (packages/core/src/flag/flag.ts): Current direct MCP stdio and PTY adapters use the same Fabric loader, ordinary spawn and their original output/terminal/close rules. The flag warning names Fabric; the mode parser, explicit rollback, unsupported options and native-disabled behavior remain. No new async preclaim path for MCP, PTY, Desktop or native run/collector; no changed MCP or terminal authority. The backend/worker/Node fixtures follow canonical source/binary names and existing controls. Do not interpret historical runtime, project or support keys as requalified by comments/locator changes."
   },
   {
     "decision": "updated",
@@ -1233,9 +1233,9 @@
       "S5:platform200:manifest"
     ],
     "sources": {
-      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:12c73791050eda9d54984a43694cd54ac0d8a41b"
+      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:38abd60abaf96ad46c3a93d6b58074b8a7a285eb"
     },
-    "note": "Documentary source locator refreshed to the verified public code-and-body commit b1ee42b7aebe4c161f8e11cf7d1e39125f214126 for the existing environment guide, exact blob 423d724bc72876ce6eaf45e827f31886c39492cc. Other historical bindings and acceptance remain unchanged; no native activation. The same refresh updates the README.md locator to the public source-map commit."
+    "note": "Documentary source locator refreshed to the verified public code-and-body commit b1ee42b7aebe4c161f8e11cf7d1e39125f214126 for the existing environment guide, exact blob 423d724bc72876ce6eaf45e827f31886c39492cc. Other historical bindings and acceptance remain unchanged; no native activation. The same refresh updates the README.md locator to the public source-map commit.\n\nFabric source-locator successor at exact product candidate 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771: the prior overlay stamp 100644:12c73791050eda9d54984a43694cd54ac0d8a41b remains historical. Refresh only the four changed existing workflow locator commits/blobs (distribution-bundle, omni-artifacts, release-cli, release-desktop), preserving historical records/pointers, all other current locators, inventory and target history. These are source observations, not new hosted workflow receipts, native approvals, publication or activation.\n\nOverlay successor: 100644:add0f3fb3c52a4b707043de1bcdf8a71254f325f is the earlier candidate overlay stamp. Refresh only the four already changed existing current locator commits to 5672bfd6e30906fd91580a7324235c55a853b6ae (three same source blobs and the schema-corrected omni-artifacts blob). All other locators and historical fields are unchanged. Authorized schema-only successor `5672bfd6e30906fd91580a7324235c55a853b6ae` (tree `f2eaa1f2d3de4aa279edad90fb0bd8fcae3fc2c1`; tested predecessor `6d77ae3b6c0d3217d7b5e7fb38250f74543ee771`). The two isolated one-line deletions remove invalid top-level `cache-mode: read` from `.github/workflows/omni.yml` (prior line 42) and `.github/workflows/omni-artifacts.yml` (prior line 43). The pinned actionlint 1.7.12 Linux archive SHA-256 `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` reproduced the unexpected workflow-root key on base 6f47 and the replayed files; after both exact corrections all fourteen compared final workflows returned RC0. No actual action input, cache mode/policy, key, matrix, workflow or artifact ID, signing, permission, native source, Board implementation, or execution changed relative to the tested predecessor. This is local schema validation, not hosted workflow execution or release qualification."
   },
   {
     "decision": "updated",
@@ -1304,14 +1304,14 @@
     "note": "Memory member rows and controls keep their labels aligned and on one line in the revised Atlas layout. This is a presentation-only change; memory behavior, source authority and delivery guarantees are unchanged."
   },
   {
-    "decision": "retained",
+    "decision": "updated",
     "documents": [
       "S5:s5.platform-guard-policy.source-l1"
     ],
     "sources": {
-      ".github/workflows/guards.yml": "100644:62dd342c2e5cf2a7ce3bc4a6417d7e7f4d6ea2dc"
+      ".github/workflows/guards.yml": "100644:357b817ed004f5761b45513437a4cf0e56d8e518"
     },
-    "note": "The existing always-start PR guard is extended with exact base-owned affected selection, archived judge bytes, fixed native/JUnit proof and all 12 named clean/intended assertion failure/restore controls. The S5 direct key has no Git-maintained body: its historical evidence is retained, not fabricated or reactivated; the current source-backed contract is docs/specs/rivet/working-memory.md. Actual private pinned Bun silent no-execution was corrected and the exact D local-mutations driver passed 12/12 (36 native executions). Hosted Linux and Windows and the actual owner-required status policy remain unqualified; the existing protected-path gate intentionally requires separate approval. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S5:s5.platform-guard-policy.source-l1. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The first hosted Linux native Rivet gate actually passed all 433 cases and the twelve intended clean/red/restored mutation qualifications in job 160367476980. The Windows job failed before tests on the exact tracked checkout. Exact independent Git simulation reproduced 3106 dirty tracked paths and 84 changed CRLF-mismatched files; applying initial-checkout core.autocrlf=false yields zero dirty and exact 122 changed blobs. The correction persists the policy before setup and retains all exact tracked/index/raw evidence and fail-closed gates. Windows actual and complete corrected hosted qualification remain mandatory; no generic protected-path bypass."
+    "note": "The existing always-start PR guard is extended with exact base-owned affected selection, archived judge bytes, fixed native/JUnit proof and all 12 named clean/intended assertion failure/restore controls. The S5 direct key has no Git-maintained body: its historical evidence is retained, not fabricated or reactivated; the current source-backed contract is docs/specs/rivet/working-memory.md. Actual private pinned Bun silent no-execution was corrected and the exact D local-mutations driver passed 12/12 (36 native executions). Hosted Linux and Windows and the actual owner-required status policy remain unqualified; the existing protected-path gate intentionally requires separate approval. Exact reviewed source 14c6ac22ee40cc337d694001a4a7d74285a31344 (tree 95b15789e1e3242b9a4919decab1b777e57e2a6a); Git-maintained body successor 0135c9b2a174bc2c4d3b6431d9b12d36d42268cd. Unindexed historical direct keys retained as pinned evidence (no invented body/acceptance): S5:s5.platform-guard-policy.source-l1. All evidence is scoped private deterministic native behavior/static source; no paid provider inference, billing, hosted CI, publication, release or native activation.\n\nPR #2080 corrective qualification, exact reviewed source 71577f69a5a96bf0b306add4952648425c0c681f (tree 6b833dd5e6804a625fadd9d1826f63f0cd9f26ba). The first hosted Linux native Rivet gate actually passed all 433 cases and the twelve intended clean/red/restored mutation qualifications in job 160367476980. The Windows job failed before tests on the exact tracked checkout. Exact independent Git simulation reproduced 3106 dirty tracked paths and 84 changed CRLF-mismatched files; applying initial-checkout core.autocrlf=false yields zero dirty and exact 122 changed blobs. The correction persists the policy before setup and retains all exact tracked/index/raw evidence and fail-closed gates. Windows actual and complete corrected hosted qualification remain mandatory; no generic protected-path bypass.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: .github/workflows/guards.yml [100644:62dd342c2e5cf2a7ce3bc4a6417d7e7f4d6ea2dc]. Current guard env (.github/workflows/guards.yml): The guard workflow forwards canonical `HUGR_FABRIC_ADDON`/`HUGR_FABRIC_SUPERVISOR` and identical legacy aliases to the existing isolated judge process. The required rule selection, expected native proof, Board and Rivet decisions and protection policy are unchanged. This is environment plumbing, not a new guard waiver, judge approval or Windows qualification."
   },
   {
     "decision": "updated",
@@ -2830,7 +2830,7 @@
     "note": "Dependency-only subset of PR #2102: the LLM Bedrock event-stream codec and UTF-8 utility move from 4.2.14 and 4.2.2 to 4.5.2. Bun's pinned lock resolver retains the shared Smithy core and existing AWS/AI SDK consumer versions, nesting the new core/types under the two updated packages and the previous codec/utility under their pinned consumers. The frozen LLM install resolves both new versions and its package typecheck passes. No implementation, provider contract, workspace boundary, native runtime, policy, or ownership semantics change; the recorded transport and Platform200 historical claims remain historical. The prior bun.lock source stamp b30473a01faf3e3aa2027bc8cd5b20c1040f16d2 belongs to the earlier package-boundary correction, whose other source dispositions are retained. This Git maintenance entry does not assert live provider operation or native activation."
   },
   {
-    "decision": "retained",
+    "decision": "updated",
     "documents": [
       "S2:s2.l1.app-session",
       "S2:s2.l1.design-tui",
@@ -2854,24 +2854,24 @@
       "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      "package.json": "100644:6b5c1bb1d2b6e489e07880c6e286287c4723346d",
+      "package.json": "100644:1ced566b3d61d9eee4c2ca5a7c106f2ef240a1dd",
       "packages/session-ui/package.json": "100644:d49af62c3f56e69d3592299888971cf347d64330",
       "packages/ui/package.json": "100644:b32f7a04817504c826ac3da3f2685e0d13145df4"
     },
-    "note": "Dependency-only subset of PR #2102: DOMPurify moves coherently from 3.5.1 to 3.5.2 in the existing root catalog and explicit shared UI and Session UI declarations. The pinned Bun lock changes only those three version records and the resolved DOMPurify version/integrity; its optional trusted-types dependency range and all other resolved packages remain unchanged. Frozen installation resolves 3.5.2 from all three UI consumers. No Markdown or Board implementation, rendering configuration, package boundary, hosted workflow, authority, or native runtime changes. Existing renderer and Platform200 facts and historical locators remain applicable; no live/native activation or new security guarantee is asserted. The superseded UI-manifest and bun.lock stamps retain their historical source revisions in earlier Git commits; their other maintenance source dispositions are preserved."
+    "note": "Dependency-only subset of PR #2102: DOMPurify moves coherently from 3.5.1 to 3.5.2 in the existing root catalog and explicit shared UI and Session UI declarations. The pinned Bun lock changes only those three version records and the resolved DOMPurify version/integrity; its optional trusted-types dependency range and all other resolved packages remain unchanged. Frozen installation resolves 3.5.2 from all three UI consumers. No Markdown or Board implementation, rendering configuration, package boundary, hosted workflow, authority, or native runtime changes. Existing renderer and Platform200 facts and historical locators remain applicable; no live/native activation or new security guarantee is asserted. The superseded UI-manifest and bun.lock stamps retain their historical source revisions in earlier Git commits; their other maintenance source dispositions are preserved.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: package.json [100644:6b5c1bb1d2b6e489e07880c6e286287c4723346d]. Current build (package.json): Consumer action/workflow and root script now compile `hugr-fabric-node`/`fabric-supervisor`, stage `hugr_fabric.node` with `hugr-fabric-supervisor[.exe]`, and select the canonical build files and `fabric-qa*` QA glob while retaining target/artifact IDs, workflow names, cache custody and existing feature macros. Source identity/ABI and exact-pair checks remain; old env aliases are supplied only to frozen consumers with identical canonical values. Static selector control rejects the old QA glob; local locked Linux build and producer tests passed on ade670c621abcc28a55b319a09c732869a0caca2. No hosted CI/Windows/macOS/ARM execution or release acceptance is asserted. The final composition preserves the Board and seeded Windows test workflow changes from 6f47b6939a76798f6715cdc6d4bbbfb04f7ea74a; the sole replay overlap in test.yml is the explicit canonical env artifact source selector, not scheduling/cache policy."
   },
   {
-    "decision": "retained",
+    "decision": "updated",
     "documents": [
       "S5:s5.cli.source-l1.adopted"
     ],
     "sources": {
-      "apps/cli/test/fixture/distribution-native-curl.ts": "100644:a9544a5bdfc01ea90d8992b61f65943363df7fd5"
+      "apps/cli/test/fixture/distribution-native-curl.ts": "100644:96e4d804027a5de60ba9969f15a86e2d7ba470b4"
     },
-    "note": "The shared installed curl/npm qualification helper now carries the exact isolated custody-migration evidence through both native CLI reopens and the pinned restore check. The fixture correction independently derives the complete expected session table definitions from fresh Core and the registered migration, rejects incomplete or altered schema, and preserves non-custody state and backup identity. The old CLI delivery contract and existing source ownership remain applicable. The local focused source fixture qualifies actual Core reopen, restore and reapplication with synthetic data; a new hosted distribution-bundle and installed release matrix remain required. No production migration, launcher, runtime, guard, native binding, permission, provider or release change."
+    "note": "The shared installed curl/npm qualification helper now carries the exact isolated custody-migration evidence through both native CLI reopens and the pinned restore check. The fixture correction independently derives the complete expected session table definitions from fresh Core and the registered migration, rejects incomplete or altered schema, and preserves non-custody state and backup identity. The old CLI delivery contract and existing source ownership remain applicable. The local focused source fixture qualifies actual Core reopen, restore and reapplication with synthetic data; a new hosted distribution-bundle and installed release matrix remain required. No production migration, launcher, runtime, guard, native binding, permission, provider or release change.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: apps/cli/test/fixture/distribution-native-curl.ts [100644:a9544a5bdfc01ea90d8992b61f65943363df7fd5]. Current cli probes (apps/cli/test/fixture/distribution-native-curl.ts): The host distribution fixtures now name Fabric companions, preserve exact artifact identity and unchanged Node/Deno/musl/Windows/install preservation controls, including the Deno copy of `preclaimed.cjs`. The independent fresh-process extracted-pair helper passes explicit canonical matching paths to the actual Core scoped spawner; it captures two real preclaimed children, zero delegated/zero drops, exact exit 7 and stdout, separately demonstrates correct intentional 4 KiB per-stream collector truncation and both trees empty. The real host command cap proof preserves 16 MiB stdout / 256 KiB stderr, exact hashes, independent over-cap refusals, three native spawns, zero delegations/drops/remaining members. Evidence on earlier reviewed ade670c621abcc28a55b319a09c732869a0caca2, companion-only extracted archive, not packaged CLI execution. Full CLI typecheck and packaging/installer/curl/npm/musl/Deno/Windows/rollback matrix incomplete. Keep original Board and CLI release evidence pinned; no distribution authorization."
   },
   {
-    "decision": "retained",
+    "decision": "updated",
     "documents": [
       "S1:s1.l3.ownership-impact-map",
       "S1:s1.l3.session-provider-flow",
@@ -2925,10 +2925,10 @@
       "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      "bun.lock": "100644:5eba7a15ba085d2c1456564692d8070df42da34a",
-      "packages/core/package.json": "100644:c2efad370e3746b95a29b233b07a39fc48716ef9"
+      "bun.lock": "100644:4912e93272028106a4cc975051163d64e7c944d5",
+      "packages/core/package.json": "100644:3743b0ea2bb43cab6977cec0d617ba5243aecc29"
     },
-    "note": "The landed Board and #2116 Turndown dispositions remain historical at exact dev 83e1647a6d4634678361352ba2dc4f9c5f488210. All Board public Core exports, the Relay CLI workspace lock stanza, and Turndown 7.2.5/types 5.0.6 remain unchanged. This next narrow dependency-only subset of #2114 advances four existing Core declarations: ignore 7.0.5 to 7.0.18, immer 11.1.4 to 11.2.26, minimatch 11.0.12 to 11.0.26, and @types/which 3.0.4 to 3.0.5. Three existing isolated package records change; minimatch and its two required updated transitives are nested only beneath the Core direct dependency, preserving the shared historical minimatch, brace-expansion and nonrecursive glob resolution for other package consumers. The proposed vscode-languageserver-types 3.18.6 is excluded: hosted test-ci 52439759470 found its widened Diagnostic.message type incompatible with the existing string contract (TS2322 at read-diagnostics.ts:79), and both exact published declarations confirmed the change. The existing 3.17.5 LSP resolution and its consumers remain unchanged. No product implementation, host boundary, package boundary, authority, native runtime, tool behavior policy, test or other owner-specific source changes. Existing Genesis claims remain applicable; all other maintenance rows remain unchanged, and superseded source stamps and their precise dispositions remain in the immutable previous commits. No exhaustive product, native activation, or independent security certification is asserted."
+    "note": "The landed Board and #2116 Turndown dispositions remain historical at exact dev 83e1647a6d4634678361352ba2dc4f9c5f488210. All Board public Core exports, the Relay CLI workspace lock stanza, and Turndown 7.2.5/types 5.0.6 remain unchanged. This next narrow dependency-only subset of #2114 advances four existing Core declarations: ignore 7.0.5 to 7.0.18, immer 11.1.4 to 11.2.26, minimatch 11.0.12 to 11.0.26, and @types/which 3.0.4 to 3.0.5. Three existing isolated package records change; minimatch and its two required updated transitives are nested only beneath the Core direct dependency, preserving the shared historical minimatch, brace-expansion and nonrecursive glob resolution for other package consumers. The proposed vscode-languageserver-types 3.18.6 is excluded: hosted test-ci 52439759470 found its widened Diagnostic.message type incompatible with the existing string contract (TS2322 at read-diagnostics.ts:79), and both exact published declarations confirmed the change. The existing 3.17.5 LSP resolution and its consumers remain unchanged. No product implementation, host boundary, package boundary, authority, native runtime, tool behavior policy, test or other owner-specific source changes. Existing Genesis claims remain applicable; all other maintenance rows remain unchanged, and superseded source stamps and their precise dispositions remain in the immutable previous commits. No exhaustive product, native activation, or independent security certification is asserted.\n\nFabric integration successor at source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771. For the following overlapping source stamps only, the preceding disposition describes the prior revision, not the current imported bytes: bun.lock [100644:5eba7a15ba085d2c1456564692d8070df42da34a]; packages/core/package.json [100644:c2efad370e3746b95a29b233b07a39fc48716ef9]. Current dependency (bun.lock, packages/core/package.json): The two consumer manifests now point at `hugr-fabric: workspace:*`; the lock and module registry resolve the local binding at the existing native/omni path. Prior Core dependency bumps and Board exports remain intact. Turbo transit key changes package identity, adds the exact source pin as input and forwards canonical host-only variables along with equal legacy aliases. Existing artifact IDs, workspace path ownership, build targets and Orchestra macros stay unchanged. Frozen dependency installation on the reviewed prior candidate resolved 2,953 packages; npm publication, Nix fixed-output closure and full product build are not established."
   },
   {
     "decision": "retained",
@@ -3012,5 +3012,655 @@
       ".github/workflows/storybook.yml": "100644:ad1635f99c61e5ee6678a37f592ea3382e841f0b"
     },
     "note": "Independent Storybook action modernization slice of historical #1906 and current #2131: replace only the immutable default checkout v4.3.1 reference with v7.0.1 commit 3d3c42e5aac5ba805825da76410c181273ba90b1. Parsed YAML matches after restoring that single uses value; all existing manual/epic admission, concurrency, permissions, Ubuntu runner, default checkout inputs, setup-bun and exact bun --cwd apps/storybook build command are unchanged. Repository owner approved equivalent functional qualification through the existing test:ci hosted entrypoint, not a claim that the named Storybook workflow was manually dispatched. Actual historical run 52758976524 demonstrated this exact new checkout action, Ubuntu 24.04, Node 24 and Bun 1.3.14, the real Storybook build and nonempty output, with disposable manifest and smoke fixture only and automatic cleanup. Board #2135 then landed relevant app-shell/generated-client changes; same authorized exact current-base test:ci proof snapshot 160300bc413ae2583e61c675339550b24e484486 must actually pass before integration; no reuse of stale product evidence. Existing Genesis design claims remain applicable; no source, trigger, authority, judge, release or Board implementation changes. This records the exact scope and evidence requirement, not current-host success."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.desktop-web",
+      "S5:platform200:a-01",
+      "S5:platform200:a-02",
+      "S5:platform200:a-03",
+      "S5:platform200:a-04",
+      "S5:platform200:b-04",
+      "S5:platform200:manifest",
+      "S5:s5.operational.l2-cli",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance",
+      "S5:s5.platform.hosted-ci.source-l1"
+    ],
+    "sources": {
+      ".github/actions/omni-binaries/action.yml": "100644:67d5d22608492707554362b124d5cc5b92cd94b5",
+      ".github/workflows/distribution-bundle.yml": "100644:3ccef2e7aa52ddfcbe447c3563ed9b98566ac22d",
+      ".github/workflows/installed-linux-rehearsal.yml": "100644:40594187a6dbb4e0342c9a54a899c682e238f43c",
+      ".github/workflows/omni-cli-smoke.yml": "100644:eae1e016c6683e3d2d5460eb7232b05ed3fee8b8",
+      ".github/workflows/omni.yml": "100644:7778a9ee640dee1daa1782f1d442155a63e2a008",
+      ".github/workflows/release-cli.yml": "100644:78bed7d78e3d9792b00a9930b42b77e3d20b9db8",
+      ".github/workflows/release-desktop.yml": "100644:7b31d4a1d705a751622a92f4a7521f0da28bff5a",
+      ".github/workflows/runtime-products.yml": "100644:aebb920492af7e002bdbe35cc4aa2d4e18cf90a1",
+      ".github/workflows/toolkit-arm.yml": "100644:a259bec1d88aaf13482db17e2378884d2430f4cf",
+      "packages/script/src/omni.ts": "100644:4d25a968bd89a37e70228e79a94b601ece5ae580",
+      "packages/script/test/omni-artifact-exec-bit.test.ts": "100644:febef062d37417b025a9065da510ec113c61f782",
+      "script/README.md": "100644:9d9deec6d8da50ebbe1ea393df1a8aa018cb02a6"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (build). Consumer action/workflow and root script now compile `hugr-fabric-node`/`fabric-supervisor`, stage `hugr_fabric.node` with `hugr-fabric-supervisor[.exe]`, and select the canonical build files and `fabric-qa*` QA glob while retaining target/artifact IDs, workflow names, cache custody and existing feature macros. Source identity/ABI and exact-pair checks remain; old env aliases are supplied only to frozen consumers with identical canonical values. Static selector control rejects the old QA glob; local locked Linux build and producer tests passed on ade670c621abcc28a55b319a09c732869a0caca2. No hosted CI/Windows/macOS/ARM execution or release acceptance is asserted. The final composition preserves the Board and seeded Windows test workflow changes from 6f47b6939a76798f6715cdc6d4bbbfb04f7ea74a; the sole replay overlap in test.yml is the explicit canonical env artifact source selector, not scheduling/cache policy.\n\nThe previous stamp 100644:e6e0839cbe25ea3ca3cf0dfe6f1bab638bc3fa28 for .github/workflows/omni.yml is the tested predecessor. Authorized schema-only successor `5672bfd6e30906fd91580a7324235c55a853b6ae` (tree `f2eaa1f2d3de4aa279edad90fb0bd8fcae3fc2c1`; tested predecessor `6d77ae3b6c0d3217d7b5e7fb38250f74543ee771`). The two isolated one-line deletions remove invalid top-level `cache-mode: read` from `.github/workflows/omni.yml` (prior line 42) and `.github/workflows/omni-artifacts.yml` (prior line 43). The pinned actionlint 1.7.12 Linux archive SHA-256 `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` reproduced the unexpected workflow-root key on base 6f47 and the replayed files; after both exact corrections all fourteen compared final workflows returned RC0. No actual action input, cache mode/policy, key, matrix, workflow or artifact ID, signing, permission, native source, Board implementation, or execution changed relative to the tested predecessor. This is local schema validation, not hosted workflow execution or release qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance"
+    ],
+    "sources": {
+      "apps/cli/README.md": "100644:a87aacb15305126d1a4519245fc300fd2190e91d",
+      "apps/cli/distribution/install.sh": "100644:1482bde45e4328dde135a320332d00e887da28b0",
+      "apps/cli/script/distribution-payload.ts": "100644:0876acfb71174b7a6a171e58121fdd3c0ec779c7",
+      "apps/cli/script/ripgrep-proof.ts": "100644:141811a1ab500a8d14a2d5d108f5d44588620dea",
+      "apps/cli/src/omni-entry.ts": "100644:ce3ecd43f0d43ca19164460f372a95a4d9bbd6ec"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (cli installer). New CLI payload/producer/preflight and native companions use canonical `hugr_fabric.node` and `hugr-fabric-supervisor[.exe]`, existing `bin`/`omni` placement, target IDs and feature macros. The installer verifies descriptor/checksum/executable inventory and accepts the exact complete earlier Omni pair only for immutable historical distributions; mixed generations, extras and missing components fail. This does not establish old-version binary startup, DB upgrade/rollback, complete CLI builds, installers or promotion. Existing prior distribution receipts remain pinned. Full build was blocked before compilation by Node-gyp official Node24 header DNS EAI_AGAIN (no retry on this candidate); do not reinterpret as product failure or successful installation."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "sources": {
+      "apps/cli/distribution/test/fixture.ts": "100644:79fa26be675458db5b5ecde2c1341fe5a9f386df",
+      "apps/cli/test/build-runtime.test.ts": "100644:390d61ce923fecd9424aa142140542e03098377e",
+      "apps/cli/test/distribution-install-preservation.test.ts": "100644:c7c0f6557092a39828e81fc239892a0d8fdf570e",
+      "apps/cli/test/distribution-install.test.ts": "100644:e3882acbed799c8407529aa50c9e194de60e354c",
+      "apps/cli/test/distribution-musl.test.ts": "100644:e477afb202cdbb51ff323e21fd7567e14ddf68bb",
+      "apps/cli/test/distribution-npm.test.ts": "100644:4d006ad81d27a6571bfaacf379aac2a2925b9012",
+      "apps/cli/test/distribution-payload-integrity.test.ts": "100644:b1197c8757cda445c603959622ab4fbd22470455",
+      "apps/cli/test/distribution-payload.test.ts": "100644:21c76c4a9d9bac3a2a174ede7e9dc350d6b4c3a3",
+      "apps/cli/test/distribution-windows.test.ts": "100644:159a40ef8233f9dba0de660d3107c1e4c225caa2",
+      "apps/cli/test/fixture/distribution-musl-guest.test.ts": "100644:d8bf98ca9f462043ad23c95805dc3ae73b32540f",
+      "apps/cli/test/fixture/distribution-musl/abi.ts": "100644:f154c4acc1f6009528176a7c15ac77885c372869",
+      "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "100644:964a3cc32d9dba90287779b014d539cc8b32132d",
+      "apps/cli/test/fixture/distribution-native-deno.ts": "100644:36e92aa9ebe22fc5680d9dd463c63b35e2c94f5a",
+      "apps/cli/test/fixture/distribution-native-process.ts": "100644:85a314d0c3e9bec70ab3e974bb9d43523cec237f",
+      "apps/cli/test/fixture/distribution-native-proof.ts": "100644:e46e92d1c068e3725e7734df25e64b6a843cc669",
+      "apps/cli/test/fixture/distribution-native.ts": "100644:ea578a4f306614ca4fee7d3ae6c3eaa9c832a5c1",
+      "apps/cli/test/fixture/distribution-payload.ts": "100644:d7d6228e8be49aa5f006ed8f9a643eeb71253bfb"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (cli probes). The host distribution fixtures now name Fabric companions, preserve exact artifact identity and unchanged Node/Deno/musl/Windows/install preservation controls, including the Deno copy of `preclaimed.cjs`. The independent fresh-process extracted-pair helper passes explicit canonical matching paths to the actual Core scoped spawner; it captures two real preclaimed children, zero delegated/zero drops, exact exit 7 and stdout, separately demonstrates correct intentional 4 KiB per-stream collector truncation and both trees empty. The real host command cap proof preserves 16 MiB stdout / 256 KiB stderr, exact hashes, independent over-cap refusals, three native spawns, zero delegations/drops/remaining members. Evidence on earlier reviewed ade670c621abcc28a55b319a09c732869a0caca2, companion-only extracted archive, not packaged CLI execution. Full CLI typecheck and packaging/installer/curl/npm/musl/Deno/Windows/rollback matrix incomplete. Keep original Board and CLI release evidence pinned; no distribution authorization."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.runtime",
+      "S1:s1.subslice01.runtime-models-economy-completion"
+    ],
+    "sources": {
+      "packages/core/src/omni.ts": "100644:f379033ac937964f5d90fb566b8fa1a11589e1b1",
+      "packages/core/test/omni-loader.test.ts": "100644:c1b91b83aa5fc0755c30de6a866089bd653899cf"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (core loader). The sole Core asynchronous loader now imports local `hugr-fabric`; shipped/build names and lookup use the exact canonical addon/supervisor pair, with legacy HUGR_OMNI_* host aliases accepted only coherently with Fabric names. Explicit missing/mixed paths reject rather than silently falling back. Both variable prefixes are stripped from children; Windows name folding remains. Default/on/strict/off macro semantics, delegation, protected custody wrappers and loader counters retain their interface. Actual local loader selection and Node native smoke passed on the reviewed prior product tree. No old binary compatibility or native runtime/SDK service entitlement is asserted."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.extensions",
+      "S1:s1.core.research",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice03.support"
+    ],
+    "sources": {
+      "packages/core/src/mcp/stdio.ts": "100644:2c5796bee3aade557ecdfdbb3471a2cecf607cd7",
+      "packages/core/src/pty/omni.ts": "100644:9dee9118ba892076993bc2215154efffe47b810a",
+      "packages/core/test/backend-toolkit-process.test.ts": "100644:6cf5aa5b686eb602d91973fbf81d662e27107815",
+      "packages/core/test/omni-worker.probe.ts": "100644:0e1be9fae322fa0d604d035fcdfba9d0a1892ae8",
+      "packages/core/test/omni.node-smoke.mjs": "100644:6ae66b39bda0c7df1f6efce007da5fcc1fb8b7af"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (core other). Current direct MCP stdio and PTY adapters use the same Fabric loader, ordinary spawn and their original output/terminal/close rules. The flag warning names Fabric; the mode parser, explicit rollback, unsupported options and native-disabled behavior remain. No new async preclaim path for MCP, PTY, Desktop or native run/collector; no changed MCP or terminal authority. The backend/worker/Node fixtures follow canonical source/binary names and existing controls. Do not interpret historical runtime, project or support keys as requalified by comments/locator changes."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice01.runtime-models-economy-completion"
+    ],
+    "sources": {
+      "packages/core/src/omni-spawner.ts": "100644:27ebbc3378d43a7c905db2976c3a83ad1effa521",
+      "packages/core/test/effect/omni-spawner-output.test.ts": "100644:35fd1136e15691fceb173dfa108502e43b4a93e4",
+      "packages/core/test/effect/omni-spawner-routing.test.ts": "100644:21bbd88eb8af3416809c920df447ef4e23e2a882"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (core preclaim). Central eligible managed binary-pipe spawns now use `spawnWithOutput`, never claim `child.output` again, and reserve the exact child+iterator before native readers start. The acquired resource has an owned child scope; failure/interruption closes it even if the parent catches the error. Pump ownership and final publication are separate: only a successfully enrolled/built handle in a still-open parent+child scope is committed/counts and may be adopted; stop and iterator cleanup continue for an incomplete admission. Preserve existing 8 MiB host queues, native backpressure while live+attached, gap policy, stream ordering, drain grace, provenance, memory cap and strict refusal/legacy delegation; PTY, direct MCP/Desktop and collected run are outside this new route. On reviewed prior R2 ade670c621abcc28a55b319a09c732869a0caca2, Linux strict 34 passed/1 intentional skip/0 faults/175 assertions, 26 managed native spawns/0 delegation; default/on 7 passed/31 assertions/13 native + 1 intentional delegation. Both 44 MiB streams had exact hashes/EOF/zero loss; ordinary delayed 3 MiB wrote 1 MiB retained + 2 MiB accounted lost each. The real premature-close red adopted/published/counted 1; corrected green 0/false/0, exact tree and nonce gone and iterator EOF; successful-adoption tests 2/2 passed (14 assertions, 3 native). Failure/interruption and isolated-refusal pending intake were covered; protected isolated supervisor socket absent, so successful isolated cohort enrollment unqualified. Focused typecheck R2 passed, full Core R2 typecheck was interrupted by SIGKILL, not green. These are bounded local results on the earlier reviewed product tree; exact replay into 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 preserves those source bytes except the workflow artifact-selector overlap and is not a new run of the full integrated candidate.\n\nRebound local product evidence on tested predecessor `6d77ae3b6c0d3217d7b5e7fb38250f74543ee771` atop the exact Board dev base: the same five-file strict Core pack passed 34 tests, 1 intentional mode-1-only skip, 0 failures, 175 assertions and 26 managed native spawns/0 delegations. The final technical successor `5672bfd6e30906fd91580a7324235c55a853b6ae` differs from that tested predecessor only by the two workflow-root schema deletions; product/native bytes are unchanged. This does not transform the earlier local proof into hosted or platform-complete execution."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-01",
+      "S5:omni393.core.records-02",
+      "S5:omni393.core.records-03",
+      "S5:omni393.core.records-04",
+      "S5:omni393.core.records-05",
+      "S5:omni393.core.records-06",
+      "S5:omni393.core.records-07",
+      "S5:omni393.core.records-08",
+      "S5:omni393.core.records-09",
+      "S5:omni393.core.records-10",
+      "S5:omni393.core.records-13"
+    ],
+    "sources": {
+      "native/omni/crates/hugr-omni/Cargo.toml": "deleted",
+      "native/omni/crates/hugr-omni/README.md": "deleted",
+      "native/omni/crates/hugr-omni/src/api/command.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/api/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/binding.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/channel.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/channel/route.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/hold.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/keeper.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/start.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/channel.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/deadlines.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/frames.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/go.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/identity.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/ledger.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/lifetime.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/lookup.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/unix.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/tests/windows.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/unix.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/client/windows.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/w03.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/w04.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/w07.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/w09.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/w10.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/wp8b.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/messages/wp_h.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/error/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/collect.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/out.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/queue/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/queue/reader.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/stdin.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/tests/collect.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/tests/hold.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/tests/lines.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/tests/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/tests/output.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/io/tests/stdin.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/child.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/deadline.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/exit.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/life.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/memory.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/run.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/agent_loop.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/big.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/deadline.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/exit.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/host.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/host/lost.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/memory.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/scope.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/process/tests/tree.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/pty/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/pty/tests.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/env.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/path.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/resolve.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/sys.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/tests.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/tests/resolve.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/tests/verbatim.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/spawn/validate.rs": "deleted",
+      "native/omni/crates/hugr-omni/src/types.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/contract.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/command.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/expect.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/ledger.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/mod.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/names.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/os.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/pattern.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/read.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/scenario.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/schema.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/runner/suite.rs": "deleted",
+      "native/omni/crates/hugr-omni/tests/teeth.rs": "deleted"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (deleted core). The monitored historical `native/omni/crates/hugr-omni` paths are regular-source tombstones: all 87 have corresponding relative paths under `crates/hugr-fabric` in the exact pinned upstream tree, not hand-edited native replacements. The Rust package and imports are renamed, with additive preclaimed binary pipe ownership in upstream command/process/I/O/client layers. The old Omni393 record keys and prior exact observations remain historical; the new path is not evidence of replay equivalence. No current hosted full native conformance, native Genesis transport retirement, decision or activation is granted by these documentary tombstones."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-01",
+      "S5:omni393.core.records-02",
+      "S5:omni393.core.records-03",
+      "S5:omni393.core.records-04"
+    ],
+    "sources": {
+      "native/omni/crates/omni-proto/src/codec/mod.rs": "deleted",
+      "native/omni/crates/omni-proto/src/lib.rs": "deleted"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (deleted proto). Both watched `crates/omni-proto` paths are deleted in the exact upstream import and have same-relative-path counterparts under `crates/fabric-proto`. Cargo workspace dependencies use the new crate name. This is source-location reconciliation, not proof that every wire message or protocol scenario is equivalent; historical codec/protocol records and their receipts remain pinned. Do not infer transport retirement or native rebind from source deletion."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-06"
+    ],
+    "sources": {
+      "native/omni/skills/omni-conformance/SKILL.md": "deleted",
+      "native/omni/skills/omni-lifecycle/SKILL.md": "deleted",
+      "native/omni/skills/omni-migrate/SKILL.md": "deleted",
+      "native/omni/skills/omni-os-traps/SKILL.md": "deleted",
+      "native/omni/skills/omni-processes/SKILL.md": "deleted",
+      "native/omni/skills/omni-processes/references/windows.md": "deleted",
+      "native/omni/skills/omni-release/references/new-target.md": "deleted",
+      "native/omni/skills/omni-terminals/SKILL.md": "deleted"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (deleted skills). All 14 tracked old `native/omni/skills/omni-*` files are deleted, with corresponding `skills/fabric-*` replacements in the exact upstream tree, including gate, migration, lifecycle, process, terminal, release and platform references. These are native-maintenance guides owned by Fabric, not Orchestra seat instructions or approval records. Previous skills/CI receipts remain historical; no new native transport retirement, release authorization or activation."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-11",
+      "S5:omni393.core.records-12",
+      "S5:omni393.core.records-13",
+      "S5:omni393.core.records-14",
+      "S5:omni393.core.records-15",
+      "S5:omni393.core.records-16",
+      "S5:omni393.core.records-17",
+      "S5:omni393.core.records-18"
+    ],
+    "sources": {
+      "native/omni/crates/omni-supervisor/src/pty_unix/tests.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/pty_windows/mod.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/boot.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/channel.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/cmdline.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/acl.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/acl/dacl.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/acl/sid.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/broker.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/guard.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/mod.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/container/tests.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/create.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/diag.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/inventory.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/job.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/members.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/mod.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/queues.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/spawn.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/tests/job_lifetime.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/tests/members.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/tests/mod.rs": "deleted",
+      "native/omni/crates/omni-supervisor/src/windows/tree.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/common/cmd.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/common/host.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/common/host_role.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/common/mod.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/common/os.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/common/role.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/unix_host.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/unix_pid_reuse.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/unix_spawn.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/unix_stop/inventory.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/unix_stop/main.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/unix_stop/member_states.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_channel.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_child.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_host.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_host/spawn.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_os.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_pty.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_pty_term.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_pty_term/screen.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_spawn/main.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_spawn/root.rs": "deleted",
+      "native/omni/crates/omni-supervisor/tests/windows_tree.rs": "deleted"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (deleted supervisor). All 47 monitored historical `crates/omni-supervisor` source/test paths are absent; the exact upstream tree has corresponding relative files in `crates/fabric-supervisor`. The host consumer builds and ships the renamed supervisor and retains its existing wrapper boundaries; Unix and Windows supervisor implementation/tests belong to Fabric. Old OS-specific Omni393 receipts remain historical, particularly Windows Job/AppContainer/PTY/tree behavior: no new Windows/macOS execution or native binding follows from this import. The documentary deletion is not a reviewed transport-retirement authorization."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S5:s5.platform-workspace.source-l1"
+    ],
+    "sources": {
+      "script/module-registry.json": "100644:942851aefd4ecf02a5bfa411fef68e4d3a375534"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (dependency). The two consumer manifests now point at `hugr-fabric: workspace:*`; the lock and module registry resolve the local binding at the existing native/omni path. Prior Core dependency bumps and Board exports remain intact. Turbo transit key changes package identity, adds the exact source pin as input and forwards canonical host-only variables along with equal legacy aliases. Existing artifact IDs, workspace path ownership, build targets and Orchestra macros stay unchanged. Frozen dependency installation on the reviewed prior candidate resolved 2,953 packages; npm publication, Nix fixed-output closure and full product build are not established."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.desktop-web",
+      "S2:s2.l4.desktop-web"
+    ],
+    "sources": {
+      "apps/desktop/electron-builder.config.ts": "100644:4f0ee70770977e3767d56e6b8fddc7a0965dc549",
+      "apps/desktop/package.json": "100644:de83b5500c0b8d29d80eed37933d710075d04a42",
+      "apps/desktop/scripts/predev.ts": "100644:aba8308277fdb48f75986fb904317d9a2a2c68a8",
+      "apps/desktop/src/main/cli-artifacts.ts": "100644:034db03ad78d3126087becf226cd6b33a1d4e432",
+      "apps/desktop/src/main/omni-host.ts": "100644:6869968b2e1993e0e9844be84130301aafb3930f",
+      "apps/desktop/src/main/omni-process.ts": "100644:fc1c21e6deb228126c4072b6d5af894aec39f74b",
+      "apps/desktop/src/main/wsl/artifact.ts": "100644:9a4db8c274f80834fde198a5a5c58898af831102"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (desktop). Desktop dependency and main-process loader, predev staging, Electron builder/sign resources, installed CLI cache/WSL artifact closure and isolated host socket provisioning use Fabric names, canonical `Resources/omni` layout and same target/artifact IDs. Equal legacy env aliases keep frozen consumers compatible and both prefixes are scrubbed from child env; no mixed companion pair or copied stale name is accepted. Ordinary Desktop pipe spawn, exit/close/drain, PTY/execFile limits, ownership/adoption and host-only isolation retain their routes. Focused local Desktop cases (4/4 incl real spawn) and producer controls passed on earlier reviewed R2; no installed desktop matrix, Electron ABI, macOS signing, Windows WSL or release qualification follows."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.boundaries",
+      "S1:s1.api.codegen",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.boundaries",
+      "S1:s1.core.context",
+      "S1:s1.core.research",
+      "S1:s1.core.security",
+      "S1:s1.runtime.codemode.l1",
+      "S1:s1.runtime.codemode_openapi.l1",
+      "S1:s1.runtime.effect_sqlite.l1",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.runtime.http_recorder.l1",
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1",
+      "S1:s1.runtime.llm_turns.l1",
+      "S1:s1.runtime.maintenance_intent.l1",
+      "S1:s1.runtime.plugin.l1",
+      "S1:s1.subslice03.automation-flow",
+      "S1:s1.subslice03.automation-impact",
+      "S1:s1.subslice03.automation-maintenance",
+      "S1:s1.subslice03.boundary-flow",
+      "S1:s1.subslice03.entry",
+      "S1:s1.subslice03.research-flow",
+      "S1:s1.subslice03.research-impact",
+      "S1:s1.subslice03.research-maintenance",
+      "S1:s1.subslice03.support",
+      "S1:s1.subslice04.integrated-impact",
+      "S1:s1.subslice04.local-contracts",
+      "S1:s1.subslice04.maintenance",
+      "S2:s2.l1.app-session",
+      "S2:s2.l1.design-tui",
+      "S2:s2.l1.desktop-web",
+      "S2:s2.l2.app-session",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l2.desktop-web",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:atlas-engine",
+      "S4:S4:L1:atlas-host-genesis",
+      "S4:S4:L1:continuity-rag",
+      "S4:S4:L1:coverage-governance",
+      "S4:S4:L1:host-boundaries",
+      "S4:S4:L1:ownership-boundaries",
+      "S5:platform200:b-05",
+      "S5:platform200:manifest",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance",
+      "S5:s5.platform-guard-policy.source-l1"
+    ],
+    "sources": {
+      "AGENTS.md": "100644:6b482d0768355c278b6a9cc891f285f0ffc74780",
+      "packages/script/src/spawn-imports.ts": "100644:6f4a1e2dcb617bb974e425fb84a227d17c77f85f",
+      "packages/script/test/check-spawn-imports.test.ts": "100644:ead71aa03e280f9b0da092650087e43ee336f61d",
+      "script/check-spawn-imports.ts": "100644:619f5c33a29c4e1d3b62cfbdc95628532094b724",
+      "script/spawn-allowlist.json": "100644:20de716308a6fd4d1ca42f9f4cb49d8615795694"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (governance). The sole authorized importer remains `packages/core/src/omni.ts`: its single allowlist hit becomes `hugr-fabric`. The scanner detects both Fabric and former Omni package imports and rejects unauthorized sites; the existing allow-list cardinality is 66 (no new sites). Existing spawn interfaces, architecture permissions, agent ownership, and Board contracts unchanged. Local negative controls separately detected each unauthorized spelling; removing the temporary fixture restored a green scan of 4,902 files on the reviewed prior product revision. Protected-path approvals remain separate; no gate bypass or publication. AGENTS direct keys spanning S1–S4 are dependency routes, not evidence that those product contracts changed."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:a-03",
+      "S5:platform200:a-04",
+      "S5:platform200:a-05",
+      "S5:platform200:a-06",
+      "S5:platform200:manifest",
+      "S5:s5.nix.source-l1"
+    ],
+    "sources": {
+      "nix/desktop.nix": "100644:00e9ed1844a25a79e116d1aed48c25970025cdb2",
+      "nix/omni.nix": "100644:0354f9cc63bea2ff55bea3e05a03514f8dd2bcac",
+      "nix/orchestra.nix": "100644:e20c896a359f6a41018a0bc5a6fd0280306be920",
+      "nix/scripts/complete-distribution.py": "100644:a1b48aedf7ece5004b0a573390be0b13f8438260",
+      "nix/scripts/probe-distribution.ts": "100644:e02a72a6aa74f8853cf8d941b46401804816b73c",
+      "nix/scripts/verify-distribution.ts": "100644:b45b3377d42ab93864f7b725e8ec054da4bea300",
+      "nix/toolchain-sources.json": "100644:892a8a18fdd6b60e5e7a04d8ca75ac13feae26d1"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (nix). The Nix recipe selects `hugr-fabric-node` and `fabric-supervisor`, includes the Runtime workspace closure in filtered Cargo source, stages/validates canonical filenames and checks the addon exposes `spawnWithOutput`; Desktop/CLI derivations and distribution probe/verify scripts use the exact matching names and executable checks. Existing host target selection, signing, ABI boundaries, package ownership and artifact IDs remain. This is source-contract reconciliation only: no actual Nix build, fixed-output hash refresh, hosted distribution, curl/npm, installer or platform matrix qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S5:platform200:c-04",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "docs/guides/omni.md": "100644:f1662028aa803fc7924139663bf63348e399ba23",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/tools/terminal/SKILL.md": "100644:31d0509ec95c5409ce802a37931c8927c477d75b"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (user guide). The Omni facade is still the Orchestra process supervisor interface; current guide and terminal skill distinguish Fabric names and historical standalone Omni diagrams/package, and state the managed-pipe preclaim, live/attached backpressure, gap policy and stop/detach/tree-end release limits accurately. No blanket no-loss claim, no changed PTY rules, no direct MCP/Desktop adoption or standalone package/runtime migration, no new Maestro/agent permission or Board change."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.validation.records-01",
+      "S5:omni393.validation.records-02",
+      "S5:omni393.validation.records-03"
+    ],
+    "sources": {
+      "native/omni/campaign/lib.ts": "100644:faddd017bbd32897d4d2289de905954d9536231a",
+      "native/omni/campaign/matrix-build.ts": "100644:a8f181a0fba665888693c25bc24f04be422d1eaa",
+      "native/omni/campaign/protocol-fixtures.ts": "100644:d8b7928f714011c2489a00eb2bb0c322b0f81c4d",
+      "native/omni/campaign/pty-byte-probe.ts": "100644:51516930bebd3eaa0255ff7d16cc7f73dbf9097e",
+      "native/omni/campaign/test/omni-campaign-inventory.test.ts": "100644:73c488ac9d8ad9b98e96e378d6c6c1a5b692b1d9",
+      "native/omni/campaign/test/omni-delivery-campaign.hosted.ts": "100644:1ae373d13b79ee983e19589a5c3f4099018cecaf",
+      "native/omni/campaign/test/omni-overhead.hosted.ts": "100644:4912daddcaf8a5c05d265a990cfbdfb393dae4a9",
+      "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts": "100644:db1e346dfe393b548d9707e6624fa595161688a0",
+      "native/omni/campaign/v10-natural-exit.ts": "100644:6e7f54f11e748552be15e2c3fde3b494e4ff295c",
+      "native/omni/campaign/v7-attribution.ts": "100644:6735f15b73479c15b70cc48c128952a0b828e4d6",
+      "native/omni/campaign/v7-overhead.ts": "100644:4004c58d235fb6e25b49d773a1205f7c6ed5fe0c",
+      "native/omni/campaign/v8-windows.ts": "100644:91da4e15aa1a63b714e7e7fff431735348618665",
+      "native/omni/campaign/v9-broken-artifacts.ts": "100644:d5add71ce233746589142db1b2a2d2891bf9f3eb"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor campaign). Native campaign drivers and hosted inventory/delivery/overhead/Windows lifecycle probes now refer to the Fabric package, binaries and error/supervisor names or updated upstream interfaces. They remain source-side fixtures/procedures, not fresh executions of the historical Omni393 validation batches. Keep nonce, byte, timing and platform-specific prior receipts at their original revisions; new Linux consumer tests do not certify Windows/macOS/ARM campaigns."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-01",
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-02",
+      "S5:omni393.surface.records-03",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05",
+      "S5:omni393.surface.records-07",
+      "S5:omni393.surface.records-08",
+      "S5:omni393.validation.records-04",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance"
+    ],
+    "sources": {
+      "native/omni/GUARANTEES.md": "100644:67ad8afd2fcd18db052701d8fa24a53d0031c093",
+      "native/omni/conformance/SPEC.md": "100644:37585912642be79251ceba147d393a90cb10db04",
+      "native/omni/docs/acceptance.md": "100644:4adf65f2d75c45eae904b3abdcd7f465015432c0",
+      "native/omni/docs/adr/0001-process-model.md": "100644:46cf268994c40c5fe09f138409dfe9df5581b7e4",
+      "native/omni/docs/adr/0002-host-exit.md": "100644:b1f8acad8115336fe4883be93be5cbe212bd77c5",
+      "native/omni/docs/adr/0004-packaging.md": "100644:b4688d2bb7b8dcdd0a57133dee8f01a779ec3860",
+      "native/omni/docs/api-contract.md": "100644:bf4355fd560a5610fde8a6a0512213542b5dc72f",
+      "native/omni/docs/guide/recipes.md": "100644:5c0352fb5d22ae9cf0113421d04c3069a2e96f50"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor contract). The imported contract, guarantees, conformance, acceptance, ADR and recipe prose names Fabric and adds the preclaimed-pipe amendment: attach a single binary consumer before readers start, backpressure while live+attached, release on detach/stop/tree end, fail refused options rather than fallback. Existing historical ordinary-spawn, lifecycle, packaging and terminal claims retain their original proof scope; neither a prose update nor imported Rust/SDK source grants a current guarantee on unexecuted platforms."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-02",
+      "S5:omni393.surface.records-03",
+      "S5:omni393.surface.records-05"
+    ],
+    "sources": {
+      "native/omni/bindings/node/Cargo.toml": "100644:7063bbe849626ecbcc8ffcd1cedb3c6c5d8342f9",
+      "native/omni/bindings/node/build.rs": "100644:91f8352e4100a4bc81b77ebe8161b87ad00d23d4",
+      "native/omni/bindings/node/examples/quickstart.ts": "100644:34ca1ad70e7c2ea3713c55dc82c5e930f071d6d7",
+      "native/omni/bindings/node/index.d.ts": "100644:2c52eeb97a5877322066dfeb3a2796eb65d8cb6a",
+      "native/omni/bindings/node/index.js": "100644:30e7b2900e1821f0a6288c422d5594b4233ad86b",
+      "native/omni/bindings/node/src/child.rs": "100644:cfb9b96bbb7dfe3eeaa1d6d0362571a7667d91ff",
+      "native/omni/bindings/node/src/convert.rs": "100644:84a65812a27af284e7032f031bbd219e492510da",
+      "native/omni/bindings/node/src/error.rs": "100644:5dc4e2826ccbc35e05bb50ef260642ad2943663e",
+      "native/omni/bindings/node/src/exec.rs": "100644:85dbc0636909d387ac685a54bf516d41c46ce916",
+      "native/omni/bindings/node/src/run.rs": "100644:667b9d60b3ef6b1a0fc4a71c10444a2e7d56fdc8",
+      "native/omni/bindings/node/src/teardown.rs": "100644:c3600786d759b6ea317e685dd18680ae428e1888",
+      "native/omni/bindings/node/tsconfig.json": "100644:d41d1425e68e40d5b85d1ccb1e38fa0e453066b3"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor napi). The Node binding now exports `FabricError` and the additional asynchronous `spawnWithOutput` returning an owned binary pipe child and its already claimed iterator. `preclaimed.cjs` and the native reservation logic refuse invalid PTY/text/backpressure options and an incompatible addon, detach even upon return before first read, and clean failed handoff. Ordinary `spawn`/`run` and PTY retain distinct semantics. Loader/worker/setup/convert/run/teardown references use Fabric symbols. These are declarations and exact imported sources; upstream binding tests specify delayed output and cleanup, not a new hosted conformance run of every OS/runtime."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04"
+    ],
+    "sources": {
+      "native/omni/bindings/node/npm/verify.mjs": "100644:30631e631770b896564d49d6b8e3a1c9fac5869a"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor npm). Upstream npm packaging/README now describe `hugr-fabric` and eight native optional package targets, canonical addon/supervisor names and inclusion of the preclaim JS helper. Pack/verify and example/test scripts name the Fabric assets and APIs; manifest integrity and executable checks remain explicit. References to published old Omni packages remain historical; source import and local binding smoke are not Fabric npm publication, Deno qualification, installer execution or registry acceptance."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.validation.records-08",
+      "S5:omni393.validation.records-09.shard-01-delta",
+      "S5:omni393.validation.records-09.shard-01-unchanged",
+      "S5:omni393.validation.records-09.shard-02-delta",
+      "S5:omni393.validation.records-10.shard-01-delta",
+      "S5:omni393.validation.records-10.shard-01-unchanged",
+      "S5:omni393.validation.records-10.shard-02-delta"
+    ],
+    "sources": {
+      "native/omni/qa/Cargo.lock": "100644:dca364561aed6d6c5ca555aa536b083128e605b2",
+      "native/omni/qa/Cargo.toml": "100644:e98ee6253134b617189f99d953d36a09dd598e54",
+      "native/omni/qa/README.md": "100644:7f339e450e5c5ed14c9b454ce4c0e4cdeeea0c93",
+      "native/omni/qa/node/arm.mjs": "100644:53b2458c5694071306f9afc2ba38c2c20c28c16c",
+      "native/omni/qa/node/perf.mjs": "100644:64394b23fd0807e00f9536e6ad1ee9fdb4204980",
+      "native/omni/qa/node/qa.mjs": "100644:2da719a2672ac63b961c7cc6d0f90dc2cd5216ce",
+      "native/omni/qa/node/runner.mjs": "100644:8b2517015e31dd0a972b405f0e0e8a210b52e501",
+      "native/omni/qa/node/workloads.mjs": "100644:021c6df0ffef8749bd510cbde28d6528137734a4",
+      "native/omni/qa/run": "100755:0b285fe635f83df1c3b7092582642da3ff94acf3",
+      "native/omni/qa/run.ps1": "100644:d22a9ce9e017eb87bef7833635f107fc94b073ed",
+      "native/omni/qa/src/control.rs": "100644:14aa3488693044964e08c560fe77debfe72b8455",
+      "native/omni/qa/src/control/tests.rs": "100644:d53a6b0ffc99bf06aa0c9f49440c66fca65871a0",
+      "native/omni/qa/src/fetch.rs": "100644:951a6ecea92b828d464022d08544a834ac285857",
+      "native/omni/qa/src/invoke.rs": "100644:68b465b33bb8a1ca2751ac0bbefabab9364b952a",
+      "native/omni/qa/src/main.rs": "100644:128330f6b49395cac99b4bb4fc325ae492c44606",
+      "native/omni/qa/src/oracle/mod.rs": "100644:b5c43f09c74f62e04c8064cd98228d6384e3fc2b",
+      "native/omni/qa/src/oracle/rules.rs": "100644:e3b91719c25838f307e71f321f7539cac83d1b7a",
+      "native/omni/qa/src/oracle/tests.rs": "100644:6ee89bb70c786c49265510e5f76f2586bf7237cc",
+      "native/omni/qa/src/oracle/tests/parse.rs": "100644:b86bf2ab7b1a49ff4d3f4232234c47db9c0ad57d",
+      "native/omni/qa/src/oracle/watch.rs": "100644:a21a6fd642274e85e11e34b662445d0aaca54a0d",
+      "native/omni/qa/src/plan.rs": "100644:fd7a46c8881c0f2096ae6976a24f8c5c7481f15f",
+      "native/omni/qa/src/record.rs": "100644:737d19557d310e587aec5e3df115a7acf1f9ac45",
+      "native/omni/qa/src/report/kpis.rs": "100644:4868d8ff97f7e22eb44c872f548795798d3545cb",
+      "native/omni/qa/src/report/mod.rs": "100644:b36b4d0d452feb6aa3b990ed9ce6f96fbe8c623c",
+      "native/omni/qa/src/report/tests.rs": "100644:f116a91d31cd3dc23d22d891db30e1f195933f55",
+      "native/omni/qa/src/rust/agent.rs": "100644:681cdd1e24952e5168c91e744b16808e615e816a",
+      "native/omni/qa/src/rust/arm.rs": "100644:f8516d1dee1bc8ea3b9d668084d5aaa03cc2c2ee",
+      "native/omni/qa/src/rust/misbehave.rs": "100644:4e732fc55b35b31e6f4401c957f960d6e66d50e3",
+      "native/omni/qa/src/rust/mod.rs": "100644:e4c4cc93fc265fc0ba6db5df83a892180597a574",
+      "native/omni/qa/src/rust/perf.rs": "100644:0975834658a158bb9c6df7b90e4fa3c72e92e7af",
+      "native/omni/qa/src/rust/stdlib.rs": "100644:7aa0c708149791a572e46c1ca9607674f74dec84",
+      "native/omni/qa/src/rust/suites.rs": "100644:d084e0121e637fc072e2744dffa7199403b4adb8",
+      "native/omni/qa/src/rust/term.rs": "100644:e76db7e8970d89f258d10ff98c8835809374d3a6",
+      "native/omni/qa/src/setup.rs": "100644:035dfb40fec180ae33af91c3c034aa89ba030294",
+      "native/omni/qa/vite/README.md": "100644:10091b06d3d8de57f29ecb158f7557604e57783f",
+      "native/omni/qa/workloads/shells.json": "100644:038390e9a4bcbfc265b3f1da4e93daca3535a803"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor qa). The copied Fabric QA Cargo manifests, native and Node runners, control/plan/oracle/report/system/terminal/performance fixtures and workload descriptions use renamed Fabric native package/targets; `fabric-qa` is the declared QA binary. QA runner and receipt semantics are upstream source contracts. The current Orchestra artifact glob selects `fabric-qa*`; the old alias fails the static selector check. No QA campaigns, full upstream conformance, live terminal benchmark or cross-platform delivery run is inferred from these imported scripts."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05"
+    ],
+    "sources": {
+      "native/omni/scripts/artifacts.node-smoke.mjs": "100644:da49656b861bcafebaa6d33811831f1d81280e80",
+      "native/omni/scripts/build-artifacts.mjs": "100644:e2c9dbd8e72812ad8cfd640a9291aaa851fd518f",
+      "native/omni/scripts/ci.mjs": "100644:5bde08a4bfdc7259f647e5c572e40858b0576ef3",
+      "native/omni/scripts/file-size-guard.py": "100644:e3db0fb234e1e3c9de15321d3e039e8268e3a0bb",
+      "native/omni/scripts/guarantees-check/check.mjs": "100644:5dca64cf344a20c0e719834487ab6d4da6c2f4f4",
+      "native/omni/scripts/guarantees-check/check.test.mjs": "100644:bb0d7c59365908bad9f58eb3437329dc8f9987c0",
+      "native/omni/scripts/review-prompt.py": "100755:e6f26c1d493b341d5ff82965b1df78d04cd28b26",
+      "native/omni/scripts/skill-check/check.mjs": "100644:e250507bb5cd48ac894ebdfd0b547b3c2f9ec459",
+      "native/omni/scripts/skill-check/check.test.mjs": "100644:9d93bfb61dcff0c1d1244eb80c12878dcdee6c32",
+      "native/omni/scripts/surface-check/binding.mjs": "100644:d3bc282e0a6618c3d5585425f5079e74ebf7d2c0",
+      "native/omni/scripts/surface-check/parity.txt": "100644:bbd75ec97a5cd4fac2c7a80aba44976b056d208c",
+      "native/omni/scripts/surface-check/rust.mjs": "100644:8d383f7b6bc154e7ce6a86144fc958c4d9b67d82",
+      "native/omni/scripts/surface-check/surface.test.mjs": "100644:17d384e288c7373114692719d3c55e25ad851d3c",
+      "native/omni/scripts/test_file_size_guard.py": "100755:b7828555fafb042cfcbda2bdb4eed13ddfe312b5"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor scripts). Fabric-owned build/artifact, source-size, CI, guarantees, README, surface-parity, skill and review scripts are imported at exact upstream bytes. They track current crate/binary/package identities and the expanded source tree; upstream release and qualification remain separately governed. Historical parity/guard results are not silently replayed. No publication, hosted qualification, or approval follows from source arrival."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-02",
+      "S5:omni393.surface.records-03"
+    ],
+    "sources": {
+      "native/omni/bindings/node/test/configure-host.mjs": "100644:7977ed748d9279f7bb4ad86b36fd065367c47882",
+      "native/omni/bindings/node/test/contract.mjs": "100644:88b2c85944a2473bfc57373d9b784aff46146b2f",
+      "native/omni/bindings/node/test/hardening.mjs": "100644:e9b221dda258449d0eff9c95ded88f52d4173be6",
+      "native/omni/bindings/node/test/hosts.mjs": "100644:57735b520e2833a6215ddfb70344721a7f65ebc1",
+      "native/omni/bindings/node/test/idioms.mjs": "100644:c5ba5ac439b3d5b5b359568f89b4eb21b8d5923c",
+      "native/omni/bindings/node/test/overloads.ts": "100644:bdc8420037896b17d723707e012244fbbfc010bd",
+      "native/omni/bindings/node/test/runner/expect.mjs": "100644:0b4be56487a22494bbf7c27da14f75dd92af4dd5",
+      "native/omni/bindings/node/test/runner/os.mjs": "100644:c13a6aee2d0b95c3bbf2a9125c9a22b233716df7",
+      "native/omni/bindings/node/test/runner/steps.mjs": "100644:6bcc00d9532f729e1410820505b0e8c3469c2ff5",
+      "native/omni/bindings/node/test/support.mjs": "100644:6f80a282965d3d4bf5bf1f40829a3407cd79de7b",
+      "native/omni/bindings/node/test/teeth.mjs": "100644:699edd5ce22ea31b0ea43d499c7fb9607faafc2f",
+      "native/omni/bindings/node/test/tsconfig.json": "100644:21221a6e3e92d1a8572709c88b240b18214e6596"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor tests). Imported upstream Node contract/hardening/host/idiom/overload/runner/support tests follow Fabric names and cover the additive preclaimed output semantics (including ordinary delayed-claim control, pre-first-read detach, stop/abort, fast exit and refusal). Keep historical Omni393 scenario/receipt identities separate; importing these test bytes does not establish a newly executed upstream full suite or portable qualification."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-06",
+      "S5:omni393.validation.records-04"
+    ],
+    "sources": {
+      "native/omni/Cargo.lock": "100644:ad2cfb63a750a56a628d010299cf1d1c40765ab8",
+      "native/omni/crates/omni-fixture/Cargo.toml": "100644:ff176d0c0caf32d0f810d420147b94fe27fb9cb2"
+    },
+    "note": "Fabric integration source 6d77ae3b6c0d3217d7b5e7fb38250f74543ee771 (vendor workspace). The exact upstream Cargo graph uses `fabric-proto`, `hugr-fabric-node`, `fabric-supervisor` and expanded Runtime/ABI/CLI/Rust SDK/TypeScript SDK workspace members; the fixture crate name `omni-fixture` is retained. Node workspace and plugin/package metadata follow the Fabric repository and package names. Upstream SDK/runtime sources are part of custody, not selected Orchestra runtime APIs. A locked local Linux release addon+supervisor build succeeded on the earlier reviewed product tree; this is not upstream publication or platform-complete qualification."
   }
 ]

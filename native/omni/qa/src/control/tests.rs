@@ -63,7 +63,7 @@ fn alive(name: &str) -> Vec<u32> {
 /// nothing it started may be left when it returns.
 #[test]
 fn a_failed_identification_fails_the_control_and_leaves_nothing() {
-    let (named, setup) = named("omni-qa-ctl1");
+    let (named, setup) = named("fabric-qa-ctl1");
     let life = Duration::from_secs(2);
     let failing = |log: &Path, held: &Held| {
         if log.to_string_lossy().contains("stranger") {
@@ -75,7 +75,7 @@ fn a_failed_identification_fails_the_control_and_leaves_nothing() {
     };
     let result = control_with(&setup, life, &failing);
     assert!(matches!(&result, Err(e) if e.contains("probe")), "{result:?}");
-    let left = alive("omni-qa-ctl1");
+    let left = alive("fabric-qa-ctl1");
     let _ = std::fs::remove_file(&named);
     assert!(left.is_empty(), "left behind: {left:?}");
 }
@@ -85,7 +85,7 @@ fn a_failed_identification_fails_the_control_and_leaves_nothing() {
 /// the run), and the stranger is not killed.
 #[test]
 fn a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed() {
-    let (named, setup) = named("omni-qa-ctl2");
+    let (named, setup) = named("fabric-qa-ctl2");
     let stranger: Mutex<Option<Child>> = Mutex::new(None);
     let reused = |log: &Path, held: &Held| {
         if log.to_string_lossy().contains("tree") {
@@ -104,7 +104,7 @@ fn a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed() {
     let ended = ended(&mut other);
     let _ = other.kill();
     let _ = other.wait();
-    let left = alive("omni-qa-ctl2");
+    let left = alive("fabric-qa-ctl2");
     let _ = std::fs::remove_file(&named);
     assert_eq!(ended, None, "the stranger was killed");
     assert!(left.is_empty(), "left behind: {left:?}");
@@ -115,7 +115,7 @@ fn a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed() {
 /// the rest by identity. C outlives the lifetime, so the control fails (an error of the run) naming C, alive.
 #[test]
 fn a_wrongly_identified_stranger_is_never_signalled() {
-    let (named, setup) = named("omni-qa-ctl3");
+    let (named, setup) = named("fabric-qa-ctl3");
     let stranger: Mutex<Option<Child>> = Mutex::new(None);
     let fooled = |log: &Path, held: &Held| {
         let mut found = identify(log, held)?;
@@ -131,7 +131,7 @@ fn a_wrongly_identified_stranger_is_never_signalled() {
     let ended = ended(&mut other);
     let _ = other.kill();
     let _ = other.wait();
-    let left = alive("omni-qa-ctl3");
+    let left = alive("fabric-qa-ctl3");
     let _ = std::fs::remove_file(&named);
     assert_eq!(ended, None, "C was signalled");
     assert!(

@@ -2,9 +2,9 @@
 
 const path = require('node:path')
 
-const SIGNATURE = 'Managed by HuGR Omni user-service installer v1'
-const SYSTEMD_NAME = 'hugr-omni.service'
-const LAUNCHD_NAME = 'io.hugr.omni'
+const SIGNATURE = 'Managed by HuGR - Fabric user-service installer v1'
+const SYSTEMD_NAME = 'hugr-fabric.service'
+const LAUNCHD_NAME = 'io.hugr.fabric'
 
 function absolutePath(value, name) {
   if (typeof value !== 'string' || !path.posix.isAbsolute(value) || /[\x00-\x1f\x7f]/.test(value)) {
@@ -21,7 +21,7 @@ function systemdArgument(value) {
 
 function systemdUnit({ binary, stateDir }) {
   const args = [absolutePath(binary, 'binary'), 'serve', '--state-dir', absolutePath(stateDir, 'stateDir')]
-  return `# ${SIGNATURE}\n[Unit]\nDescription=HuGR Omni user process observer\n\n[Service]\nType=simple\nExecStart=:${args.map(systemdArgument).join(' ')}\nRestart=on-failure\nRestartSec=2\nUMask=0077\nNoNewPrivileges=yes\n\n[Install]\nWantedBy=default.target\n`
+  return `# ${SIGNATURE}\n[Unit]\nDescription=HuGR - Fabric user process observer\n\n[Service]\nType=simple\nExecStart=:${args.map(systemdArgument).join(' ')}\nRestart=on-failure\nRestartSec=2\nUMask=0077\nNoNewPrivileges=yes\n\n[Install]\nWantedBy=default.target\n`
 }
 
 function xml(value) {

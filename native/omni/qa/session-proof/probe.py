@@ -1,4 +1,4 @@
-"""Actions-only proof of user-systemd ownership; this does not qualify an Omni product entry point."""
+"""Actions-only proof of user-systemd ownership; this does not qualify a Fabric product entry point."""
 
 import argparse
 import hashlib
@@ -78,22 +78,22 @@ def check_active(fields, ready, kill_mode, sentinel):
 
 
 def case(name, mode, root, fixture, env, sentinel, outcomes):
-    unit = "hugr-omni-proof-" + uuid.uuid4().hex + ".service"
+    unit = "hugr-fabric-proof-" + uuid.uuid4().hex + ".service"
     if properties(unit, env)["LoadState"] != "not-found":
         raise AssertionError("Generated proof unit already exists; refusing to touch it")
     cwd = root / (name + " $% work")
     cwd.mkdir(mode=0o700)
     control = str(cwd / "control.sock")
-    local_env = {**env, "OMNI_PROOF_LITERAL": LITERAL_ENVIRONMENT, "OMNI_PROOF_CWD": str(cwd)}
+    local_env = {**env, "FABRIC_PROOF_LITERAL": LITERAL_ENVIRONMENT, "FABRIC_PROOF_CWD": str(cwd)}
     kill_mode = "process" if mode == "negative" else "control-group"
     command = ["/usr/bin/systemd-run", "--user", "--no-ask-password", "--wait",
                "--collect", "--pipe", "--service-type=exec", "--expand-environment=no",
-               "--unit=" + unit, "--description=Omni session ownership proof",
+               "--unit=" + unit, "--description=Fabric session ownership proof",
                "--working-directory=" + str(cwd), "--property=ExitType=main",
                "--property=KillMode=" + kill_mode, "--property=SendSIGKILL=yes",
                "--property=TimeoutStopSec=2s", "--property=Restart=no",
                "--property=RemainAfterExit=no", "--property=Delegate=no",
-               "--setenv=OMNI_PROOF_LITERAL", "--setenv=OMNI_PROOF_CWD", "--",
+               "--setenv=FABRIC_PROOF_LITERAL", "--setenv=FABRIC_PROOF_CWD", "--",
                sys.executable, str(fixture), "root", control, LITERAL_ARGUMENT]
     bridge = subprocess.Popen(command, env=local_env, cwd="/", stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -171,7 +171,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--receipt", required=True)
     options = parser.parse_args()
-    receipt = {"schema": "hugr-omni-session-mechanism-v1", "stage": "mechanism-only",
+    receipt = {"schema": "hugr-fabric-session-mechanism-v1", "stage": "mechanism-only",
                "productEntryPointQualified": False, "status": "failed",
                "sourceHead": os.environ.get("HUGR_PROOF_HEAD"), "cases": []}
     source = Path(__file__).resolve().parent
@@ -184,7 +184,7 @@ def main():
         receipt["runtime"] = preflight(env)
         receipt["sourceSha256"] = {name: hashlib.sha256((source / name).read_bytes()).hexdigest()
                                    for name in ("probe.py", "fixture.py", "support.py")}
-        root = Path(tempfile.mkdtemp(prefix="omni-session-", dir=env["HOME"]))
+        root = Path(tempfile.mkdtemp(prefix="fabric-session-", dir=env["HOME"]))
         files = root / "fixture $% with space"
         files.mkdir(mode=0o700)
         for name in ("fixture.py", "support.py"):
@@ -231,8 +231,8 @@ def main():
             receipt["status"] = "failed"
         receipt["cleanup"] = "pass" if not cleanup_errors else cleanup_errors
         Path(options.receipt).write_text(json.dumps(receipt, indent=2) + "\n")
-        print("OMNI_SESSION_MECHANISM_RECEIPT=" + json.dumps(receipt, sort_keys=True), flush=True)
-        print("Omni session mechanism proof: " + receipt["status"], flush=True)
+        print("FABRIC_SESSION_MECHANISM_RECEIPT=" + json.dumps(receipt, sort_keys=True), flush=True)
+        print("Fabric session mechanism proof: " + receipt["status"], flush=True)
         if cleanup_errors:
             raise RuntimeError("Proof cleanup failed: " + "; ".join(cleanup_errors))
 

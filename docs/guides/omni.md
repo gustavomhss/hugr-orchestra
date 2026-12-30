@@ -7,12 +7,12 @@ Agents start many processes: test runners, dev servers, language servers, packag
   <img src="../images/readme/omni-light.png" alt="Omni: the app or server, where one module imports the hugr_omni.node addon and output pumps pause at 8 MiB per stream, talks over a socketpair or named pipe to the hugr-omni-supervisor started with --host-pid, which owns up to 4,096 trees such as bun test with vite dev and esbuild, a language server with tsserver, and a zsh PTY running git log. On Unix a stop sends SIGTERM, SIGHUP for a PTY and SIGCONT, then SIGKILL every 10 ms after the grace; on Windows each tree is a Job object, stopped with CTRL_BREAK then TerminateJobObject. The supervisor watches the host with pidfd, kqueue, a process handle or getppid every 250 ms, plus channel EOF.">
 </picture>
 
-For practical examples in your own program, read [Use Omni in your own program](omni-standalone.md).
+The diagram and [standalone Omni examples](omni-standalone.md) describe the original Omni naming and package. Fabric source is not a new published package or an automatic standalone state migration.
 Release scope and remaining distribution work are tracked in the [standalone preparation](../specs/standalone/omni.md).
 
 ## How it works
 
-The app loads omni as a native addon (`hugr_omni.node`). On first use the addon starts a separate supervisor process with the app's process id (`--host-pid`) and talks to it over a private channel (length-prefixed frames of at most 1 MiB). Every spawn goes to the supervisor, which owns up to 4,096 process trees.
+Orchestra retains the Omni facade while loading the Fabric native addon (`hugr_fabric.node`) and its matching `hugr-fabric-supervisor`. On first use the addon starts a separate supervisor process with the app's process id (`--host-pid`) and talks to it over a private channel (length-prefixed frames of at most 1 MiB). Every spawn goes to the supervisor, which owns up to 4,096 process trees.
 
 | | Unix | Windows |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The app loads omni as a native addon (`hugr_omni.node`). On first use the addon 
 | Commands | No shell; npm shims resolve the same everywhere | No shell; `PATHEXT` honored; `.cmd` and `.bat` run through `cmd.exe` |
 
 - **Host death.** The supervisor stops every tree with its grace, then sweeps for up to 5 seconds. In a test of 25 host deaths it left no survivor and finished in 1.1–1.4 seconds.
-- **Output never blocks a child.** Pipes are always drained. A slow reader pauses the pump at 8 MiB per stream instead of dropping bytes; if bytes are lost anyway, the stream fails or shows a marker line saying where.
+- **Managed binary-pipe output.** The central Core spawner reserves the Fabric output consumer before native readers start. A slow reader pauses the host pump at 8 MiB per stream; while the consumer is attached and the tree is live, native backpressure can block the child instead of losing its starting output. Gaps still fail the stream or produce a visible marker. Stop, tree end or detach can release backpressure; this is not an unlimited collection guarantee. Direct MCP/Desktop spawns, PTY and collected runs retain their separate behavior.
 
 *Example:* the agent runs `bun test`, which starts a dev server on port 3000. Halfway through, the app crashes. The supervisor sees its host disappear, sends the test tree SIGTERM and SIGCONT, and two seconds later SIGKILL to what is left. Port 3000 is free on restart and no `vite` process remains.
 

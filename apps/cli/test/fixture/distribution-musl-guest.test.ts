@@ -89,7 +89,7 @@ test("MUSL-GUEST actual native musl compile and real curl/npm lifecycle with ful
   expect(producer.source.omniTreeHash).toBe(await successful(["git", "rev-parse", "HEAD:native/omni"], { ...box, cwd: "/proof/source" }))
   expect(producer.checks.existingMuslGuest.cpu).toBe(input.cpu)
   expect(producer.checks.existingMuslGuest.library).toBe(nativeLibc.library)
-  const producerFiles = ["hugr-omni-service", "hugr-omni-supervisor", "hugr_omni.node"]
+  const producerFiles = ["hugr-fabric-service", "hugr-fabric-supervisor", "hugr_fabric.node"]
   expect(Object.keys(producer.sha256).sort()).toEqual(producerFiles)
   for (const file of producerFiles) {
     expect(sha256(await readFile(`/proof/omni-artifacts/${producer.id}/${file}`))).toBe(producer.sha256[file])

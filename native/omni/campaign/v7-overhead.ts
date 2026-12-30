@@ -37,8 +37,8 @@ export async function run(options: { controlOnly?: boolean; quiet?: boolean; int
         ...deliveryEnv(scratch.env),
         ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: flag,
         OMNI_V7_TIMED_DELAY: flag === "1" && options.mutation === "slow-omni" ? "1" : "0",
-        ...(flag === "1" && process.env.HUGR_OMNI_ADDON ? { HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON } : {}),
-        ...(flag === "1" && process.env.HUGR_OMNI_SUPERVISOR ? { HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR } : {}),
+        ...(flag === "1" && process.env.HUGR_FABRIC_ADDON ? { HUGR_FABRIC_ADDON: process.env.HUGR_FABRIC_ADDON } : {}),
+        ...(flag === "1" && process.env.HUGR_FABRIC_SUPERVISOR ? { HUGR_FABRIC_SUPERVISOR: process.env.HUGR_FABRIC_SUPERVISOR } : {}),
       }, ROOT))
     const sample = async (arm: number) => {
       const response = await fetch(new URL(`/sample?cwd=${encodeURIComponent(ROOT)}`, hosts[arm].url), {

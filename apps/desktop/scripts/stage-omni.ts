@@ -1,4 +1,4 @@
-// Stages hugr-omni's addon and supervisor in resources/omni (D-L8); electron-builder ships that directory as
+// Stages hugr-fabric's addon and supervisor in resources/omni (D-L8); electron-builder ships that directory as
 // Resources/omni (extraResources), where core's loader finds it in the packaged app. Sources, in this order:
 //   1. OMNI_ARTIFACTS: a directory holding both files, directly or under <platform>-<arch>/ (release builds, CI);
 //   2. dev channel only: this checkout's native/omni/target/{release,debug} (`bun run omni:build`).
@@ -10,12 +10,12 @@ import { join, resolve } from "node:path"
 import type { Channel } from "./utils"
 import { ResourcePaths } from "./resource-paths"
 
-const SUPERVISOR = `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`
+const SUPERVISOR = `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`
 // The shipped name, then the name Cargo gives the addon.
 const ADDONS = [
-  "hugr_omni.node",
-  ({ darwin: "libhugr_omni_node.dylib", win32: "hugr_omni_node.dll" } as Record<string, string>)[process.platform] ??
-    "libhugr_omni_node.so",
+  "hugr_fabric.node",
+  ({ darwin: "libhugr_fabric_node.dylib", win32: "hugr_fabric_node.dll" } as Record<string, string>)[process.platform] ??
+    "libhugr_fabric_node.so",
 ]
 const destination = resolve(import.meta.dir, "..", "resources", "omni")
 
@@ -25,7 +25,7 @@ export async function stageOmni(channel: Channel) {
   const found = locate(channel)
   if (!found) return console.warn("stage-omni: no omni build in native/omni/target; run `bun run omni:build`")
   await mkdir(destination, { recursive: true })
-  await copyFile(found.addon, join(destination, "hugr_omni.node"))
+  await copyFile(found.addon, join(destination, "hugr_fabric.node"))
   await copyFile(found.supervisor, join(destination, SUPERVISOR))
   if (process.platform !== "win32") await chmod(join(destination, SUPERVISOR), 0o755)
   console.log(`stage-omni: ${found.addon} + ${found.supervisor} -> ${destination}`)

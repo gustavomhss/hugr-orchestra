@@ -1,5 +1,7 @@
 # ADR-0002 · Host-exit cleanup and host signals
 
+> Historical Omni decision and spike evidence. See the [Fabric migration notes](../migration.md) for current identifiers.
+
 > **Lead status (2026-10-02):** reviewed by Codex (`docs/research/adr-reviews-s1-s2.md`, verdict *reject as a product baseline*). The accepted parts and the replacement design are in **ADR-0005 (supervisor)**; where this ADR and ADR-0005 disagree, ADR-0005 wins.
 
 

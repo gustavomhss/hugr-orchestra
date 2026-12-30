@@ -123,8 +123,8 @@ async function image(file: string, code = "NATIVE_IMAGE_MISMATCH") {
 // Both shipped omni files must be real, native and live: the supervisor runs on this host, and the product loader
 // (native/omni/bindings/node/index.js, which calls process.dlopen) loads the addon inside the given runtime.
 async function omni(directory: string, runtime: string, env: Record<string, string>) {
-  const addon = join(directory, "hugr_omni.node")
-  const supervisor = join(directory, "hugr-omni-supervisor")
+  const addon = join(directory, "hugr_fabric.node")
+  const supervisor = join(directory, "hugr-fabric-supervisor")
   const present = async (file: string) => {
     const info = await stat(file).catch(() => undefined)
     return Boolean(info?.isFile() && info.size > 0)
@@ -135,10 +135,10 @@ async function omni(directory: string, runtime: string, env: Record<string, stri
   await image(supervisor, "OMNI_IMAGE_MISMATCH")
   // No --version/--help: with no arguments it must refuse its command line (exit 2), which only a native run can do.
   const started = captured(supervisor, [], { encoding: "utf8", timeout: 30_000 })
-  if (started.error || started.status !== 2 || !started.stderr.startsWith("hugr-omni-supervisor: missing --host-pid"))
+  if (started.error || started.status !== 2 || !started.stderr.startsWith("hugr-fabric-supervisor: missing --host-pid"))
     fail(`OMNI_SUPERVISOR_EXECUTION:${supervisor}:${started.error?.message ?? `${started.status}:${started.signal}:${started.stderr}`}`)
-  // Inherited HUGR_OMNI_* would let the native side pick another supervisor than the shipped one.
-  const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("HUGR_OMNI_")))
+  // Inherited Fabric or legacy Omni overrides must not pick another supervisor than the shipped one.
+  const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^HUGR_(?:FABRIC|OMNI)_/i.test(key)))
   const loaded = captured(runtime, ["-e", String.raw`
     const dlopen = process.dlopen
     const opened = []
@@ -156,7 +156,7 @@ async function omni(directory: string, runtime: string, env: Record<string, stri
   if (loaded.error || loaded.status !== 0 || !line.startsWith("OMNI_LOAD_OK {") || line.includes("\n"))
     fail(`OMNI_ADDON_LOAD:${addon}:${loaded.error?.message ?? `${loaded.status}:${loaded.signal}:${loaded.stderr}`}`)
   const evidence: { opened: string[]; exports: string[]; runtime: string } = JSON.parse(line.slice("OMNI_LOAD_OK ".length))
-  if (evidence.opened.length !== 1 || evidence.opened[0] !== addon || !evidence.exports.includes("configure"))
+  if (evidence.opened.length !== 1 || evidence.opened[0] !== addon || !evidence.exports.includes("configure") || !evidence.exports.includes("spawnWithOutput"))
     fail(`OMNI_ADDON_LOAD:${addon}:${line}`)
   return { addon, supervisor, supervisorExit: started.status, ...evidence, status: "OMNI_OK" }
 }

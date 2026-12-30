@@ -17,6 +17,8 @@ As 14 capacidades são propostas agrupadas por finalidade. A [prévia de sessõe
 ficam para o planejamento. O [plano de execução](../PLAN.md), o [contrato atual](api-contract.md)
 e as [garantias por sistema operacional](../GUARANTEES.md) continuam valendo. O nome público escolhido é **HuGR - Fabric**.
 
+A [base compartilhada C0](../contracts/README.md) define a integração das três frentes.
+
 ## C1 Runtime
 
 **Um ambiente de trabalho por sessão.** Oito agentes poderiam subir oito cópias do mesmo projeto,

@@ -30,7 +30,7 @@ test("the owned source CLI serves recorded Ready rows and refuses signed arm wit
   const entry = fileURLToPath(new URL("../../cli/src/index.ts", import.meta.url))
   const inherited = [
     "PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATHEXT",
-    "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER",
+    "HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER",
   ]
   const owned = await startOwnedServe({
     command: [process.execPath, entry],

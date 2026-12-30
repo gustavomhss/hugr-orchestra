@@ -22,7 +22,7 @@ const fixtureCLI = join(desktopRoot, "../cli/test/activity-stop-query-sidecar.fi
 let childStage = "entry"
 
 function requireHostedEnvironment() {
-  const required = ["ORCHESTRA_ACTIVITY_SIDECAR_CI", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID"]
+  const required = ["ORCHESTRA_ACTIVITY_SIDECAR_CI", "HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID"]
   const missing = required.filter((key) => !process.env[key])
   if (process.platform !== "linux" || missing.length || process.env.ORCHESTRA_ACTIVITY_SIDECAR_CI !== "1" || process.env.CI !== "true" ||
     process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER !== "strict" || process.getuid?.() !== 0 || !process.env.ACTIVITY_CUSTODY_CLI || !process.env.ACTIVITY_ARM_UID || !process.env.ACTIVITY_ARM_GID)
@@ -50,11 +50,11 @@ async function parent() {
   await mkdir(build, { mode: 0o755 })
   for (const dir of ["repositories", "worktrees", "quarantine", "omni"]) await mkdir(join(custodyRoot, dir), { mode: 0o700 })
   await writeFile(join(custodyRoot, "registrations.json"), "[]", { mode: 0o600 })
-  const addon = join(custodyRoot, "omni", "libhugr_omni_node.so")
-  const supervisor = join(custodyRoot, "omni", "hugr-omni-supervisor")
+  const addon = join(custodyRoot, "omni", "libhugr_fabric_node.so")
+  const supervisor = join(custodyRoot, "omni", "hugr-fabric-supervisor")
   const brokerPath = join(custodyRoot, "omni", "orchestra-activity-custody")
-  await copyFile(process.env.HUGR_OMNI_ADDON!, addon)
-  await copyFile(process.env.HUGR_OMNI_SUPERVISOR!, supervisor)
+  await copyFile(process.env.HUGR_FABRIC_ADDON!, addon)
+  await copyFile(process.env.HUGR_FABRIC_SUPERVISOR!, supervisor)
   await copyFile(process.env.ACTIVITY_CUSTODY_CLI!, brokerPath)
   await chmod(addon, 0o600)
   await chmod(supervisor, 0o700)
@@ -65,7 +65,7 @@ async function parent() {
   await writeFile(credential, frame, { mode: 0o600 })
   const broker = Bun.spawn([brokerPath, "--root", custodyRoot, "--socket", socket], {
     stdin: "pipe", stdout: "inherit", stderr: "inherit",
-    env: { PATH: process.env.PATH, HOME: custodyRoot, HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor },
+    env: { PATH: process.env.PATH, HOME: custodyRoot, HUGR_FABRIC_ADDON: addon, HUGR_FABRIC_SUPERVISOR: supervisor },
   })
   broker.stdin.write(frame)
   broker.stdin.end()

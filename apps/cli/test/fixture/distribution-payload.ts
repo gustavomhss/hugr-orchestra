@@ -5,9 +5,9 @@ import { dirname, join } from "node:path"
 
 export const tuple = process.platform === "win32"
   ? process.arch === "arm64"
-    ? { target: "windows-arm64", os: "win32" as const, arch: "arm64", machine: 0xaa64, foreignMachine: 0x8664, executable: "orchestra.exe", supervisor: "hugr-omni-supervisor.exe" }
-    : { target: "windows-x64", os: "win32" as const, arch: "x64", machine: 0x8664, foreignMachine: 0xaa64, executable: "orchestra.exe", supervisor: "hugr-omni-supervisor.exe" }
-  : { target: "linux-x64", os: "linux" as const, arch: "x64", machine: 62, foreignMachine: 183, executable: "orchestra", supervisor: "hugr-omni-supervisor" }
+    ? { target: "windows-arm64", os: "win32" as const, arch: "arm64", machine: 0xaa64, foreignMachine: 0x8664, executable: "orchestra.exe", supervisor: "hugr-fabric-supervisor.exe" }
+    : { target: "windows-x64", os: "win32" as const, arch: "x64", machine: 0x8664, foreignMachine: 0xaa64, executable: "orchestra.exe", supervisor: "hugr-fabric-supervisor.exe" }
+  : { target: "linux-x64", os: "linux" as const, arch: "x64", machine: 62, foreignMachine: 183, executable: "orchestra", supervisor: "hugr-fabric-supervisor" }
 
 // Independent contract pin for the compiled CLI's required path family. Do not
 // derive this fixture inventory from the producer's treeSitterBundle function.
@@ -60,7 +60,7 @@ export async function payloadFixture(roots: string[], parent = tmpdir()) {
   await mkdir(join(source, "bin"), { recursive: true })
   await writeFile(join(source, "package.json"), JSON.stringify({ name: `@humanguardrail/cli-${tuple.target}`, version: input.version, os: [tuple.os], cpu: [tuple.arch] }))
   if (process.platform !== "win32") await chmod(join(source, "package.json"), 0o644)
-  const files = [`bin/${tuple.executable}`, "bin/hugr_omni.node", `bin/${tuple.supervisor}`, "bin/extra/note.txt", "bin/licenses/hugr-lean/manifest.json", "bin/licenses/hugr-lean/LICENSE", ...treeSitterPaths]
+  const files = [`bin/${tuple.executable}`, "bin/hugr_fabric.node", `bin/${tuple.supervisor}`, "bin/extra/note.txt", "bin/licenses/hugr-lean/manifest.json", "bin/licenses/hugr-lean/LICENSE", ...treeSitterPaths]
   await Promise.all(files.map(async (file) => {
     const path = join(source, file)
     await mkdir(dirname(path), { recursive: true })

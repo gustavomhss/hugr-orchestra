@@ -20,31 +20,31 @@ export async function prepare() {
   if (sourceSHA !== process.env.GITHUB_SHA) throw new Error("checkout/GITHUB_SHA mismatch")
   const tracked = (await command(["git", "ls-files", "-z"])).split("\0").filter(Boolean)
   const nativeFiles = tracked.filter((file) => /^native\/omni\/(crates\/|Cargo\.(toml|lock)$|rust-toolchain\.toml$|\.cargo\/|bindings\/node\/(src\/|Cargo\.toml$|build\.rs$))/.test(file)).sort()
-  if (!nativeFiles.includes("native/omni/Cargo.lock") || !nativeFiles.some((file) => file.includes("crates/omni-supervisor/src/")))
+  if (!nativeFiles.includes("native/omni/Cargo.lock") || !nativeFiles.some((file) => file.includes("crates/fabric-supervisor/src/")))
     throw new Error("native provenance enumeration incomplete")
   const sources = tracked.filter((file) => /^packages\/(core|orchestra|server|protocol|schema|llm)\/(src\/|package\.json$)/.test(file))
     .concat("bun.lock", "apps/cli/script/build.ts", ".github/actions/omni-binaries/action.yml")
   const sourceHashes = Object.fromEntries(sources.map((file) => [file, digest(path.join(ROOT, file))]))
   const nativeSourceHashes = Object.fromEntries(nativeFiles.map((file) => [file, digest(path.join(ROOT, file))]))
   const nativeSourceDigest = createHash("sha256").update(Buffer.concat(nativeFiles.map((file) => Buffer.from(nativeSourceHashes[file]!, "hex")))).digest("hex")
-  const addon = process.env.HUGR_OMNI_ADDON
-  const supervisor = process.env.HUGR_OMNI_SUPERVISOR
+  const addon = process.env.HUGR_FABRIC_ADDON
+  const supervisor = process.env.HUGR_FABRIC_SUPERVISOR
   if (!addon || !supervisor || !existsSync(addon) || !existsSync(supervisor) ||
     [addon, supervisor].some((file) => !path.resolve(file).startsWith(path.join(ROOT, "native/omni/target/release") + path.sep)))
     throw new Error("matrix requires exact-source omni-binaries action release artifacts")
   const platform = win ? "win32-x64-msvc" : process.platform === "darwin" ? `darwin-${process.arch}` : `linux-${process.arch}-gnu`
   const artifacts = path.join(LOGS, "native", platform)
   mkdirSync(artifacts, { recursive: true })
-  copyFileSync(addon, path.join(artifacts, "hugr_omni.node"))
-  copyFileSync(supervisor, path.join(artifacts, win ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor"))
+  copyFileSync(addon, path.join(artifacts, "hugr_fabric.node"))
+  copyFileSync(supervisor, path.join(artifacts, win ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor"))
   const buildAt = new Date().toISOString()
   process.env.OMNI_ARTIFACTS = path.dirname(artifacts)
   console.log("MATRIX_BUILD_START " + JSON.stringify({ sourceSHA, buildAt, nativeSourceDigest, addonSha256: digest(addon), supervisorSha256: digest(supervisor) }))
   const build = await command([process.execPath, "script/build.ts", "--single", "--skip-install"], CLI_APP)
   writeFileSync(path.join(LOGS, "matrix-build.log"), build)
   const bin = cli()
-  if (digest(path.join(path.dirname(bin), "hugr_omni.node")) !== digest(addon) ||
-    digest(path.join(path.dirname(bin), win ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor")) !== digest(supervisor))
+  if (digest(path.join(path.dirname(bin), "hugr_fabric.node")) !== digest(addon) ||
+    digest(path.join(path.dirname(bin), win ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor")) !== digest(supervisor))
     throw new Error("compiled CLI native artifacts differ from exact-source release inputs")
   const provenance = { sourceSHA, at: buildAt, completedAt: new Date().toISOString(), cliSha256: digest(bin), sourceHashes,
     nativeSourceHashes, nativeSourceDigest, nativeProvenance: "omni-binaries exact-source cache key; release build on miss",

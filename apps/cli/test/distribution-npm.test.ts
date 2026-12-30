@@ -41,11 +41,11 @@ async function fixture(directory: string, version = versions[0]!, name = target,
     binding.writeUInt16LE(0x5a4d); binding.writeUInt32LE(64, 0x3c); binding.writeUInt32BE(0x50450000, 64); binding.writeUInt16LE(machine, 68)
   }
   const companions = [...treeSitterBundle(tuple).map((file) => `tree-sitter/${file}`),
-    ...(omniTargets[name]!.enabled ? ["hugr_omni.node", "hugr-omni-supervisor"] : [])]
+    ...(omniTargets[name]!.enabled ? ["hugr_fabric.node", "hugr-fabric-supervisor"] : [])]
   for (const file of [...companions, "marker", ...(special ? [special] : [])]) {
     await mkdir(dirname(join(source, "bin", file)), { recursive: true })
     await writeFile(join(source, "bin", file), file.endsWith(".node") ? binding : file.endsWith("package.json")
-      ? JSON.stringify({ name: "synthetic-fixture", version: "1.0.0" }) : `${version}\n`, { mode: file === "hugr-omni-supervisor" ? 0o755 : 0o644 })
+      ? JSON.stringify({ name: "synthetic-fixture", version: "1.0.0" }) : `${version}\n`, { mode: file === "hugr-fabric-supervisor" ? 0o755 : 0o644 })
   }
   await writeFile(join(source, "bin/orchestra"), `#!/bin/sh\nset -eu\nhere=\${0%/*}\n${["marker", ...companions].map((file) => `test -f "$here/${file}" || exit 73`).join("\n")}\nprintf '%s\\n' '${version}' "$here"\n`, { mode: 0o755 })
   await writeFile(join(source, "package.json"), JSON.stringify({ name: `@humanguardrail/cli-${name}`, version, os: [tuple.os], cpu: [tuple.arch] }))

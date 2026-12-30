@@ -353,9 +353,10 @@ await server.stop(true)
         {
           cwd: f.root,
           env: {
-            ...process.env,
+            ...Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+              !/^HUGR_(?:OMNI|FABRIC)_(?:ADDON|SUPERVISOR)$/i.test(key))),
             ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1",
-            HUGR_OMNI_ADDON: path.join(f.root, "missing-addon.node"),
+            HUGR_FABRIC_ADDON: path.join(f.root, "missing-addon.node"),
           },
           stdout: "pipe",
           stderr: "pipe",

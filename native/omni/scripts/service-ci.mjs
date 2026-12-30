@@ -15,17 +15,17 @@ assert.equal(process.platform, "linux", "the installation proof is Linux only");
 const [projectArg, proofArg] = process.argv.slice(2);
 assert(projectArg && proofArg, "usage: service-ci.mjs <installed-project> <proof.json>");
 const project = realpathSync(projectArg);
-const main = createRequire(join(project, "package.json")).resolve("hugr-omni");
-const addon = createRequire(main).resolve("hugr-omni-linux-x64-gnu");
-const service = join(dirname(addon), "hugr-omni-service");
+const main = createRequire(join(project, "package.json")).resolve("hugr-fabric");
+const addon = createRequire(main).resolve("hugr-fabric-linux-x64-gnu");
+const service = join(dirname(addon), "hugr-fabric-service");
 const sourceTest = resolve(dirname(fileURLToPath(import.meta.url)), "../bindings/node/cli/test/lifecycle.test.cjs");
 const account = userInfo();
 const uid = process.geteuid();
 assert(uid > 0 && uid === process.getuid() && uid === account.uid, "the proof must run as an ordinary non-root user");
 assert.match(account.username, /^[a-z_][a-z0-9_-]*[$]?$/i);
 const accountHome = realpathSync(account.homedir);
-const unitPath = join(accountHome, ".config/systemd/user/hugr-omni.service");
-const plistPath = join(accountHome, "Library/LaunchAgents/io.hugr.omni.plist");
+const unitPath = join(accountHome, ".config/systemd/user/hugr-fabric.service");
+const plistPath = join(accountHome, "Library/LaunchAgents/io.hugr.fabric.plist");
 for (const path of [unitPath, unitPath + ".d", plistPath]) assert(!present(path), "pre-existing service configuration: " + path);
 
 const manager = "user@" + uid + ".service";
@@ -79,7 +79,7 @@ function outsideManager() {
 function unitAbsent() {
   let output;
   try {
-    output = run("systemctl", ["--user", "show", "hugr-omni.service",
+    output = run("systemctl", ["--user", "show", "hugr-fabric.service",
       "--property=LoadState,FragmentPath,ActiveState"], { env: environment });
   } catch (error) {
     if (!error.stdout?.includes("LoadState=not-found")) throw error;
@@ -103,20 +103,20 @@ try {
   }
   assert.equal(managerState(), "active");
   unitAbsent();
-  proofRoot = mkdtempSync(join(accountHome, ".omni-service-proof-"));
+  proofRoot = mkdtempSync(join(accountHome, ".fabric-service-proof-"));
   const consumer = join(proofRoot, "consumer $% with space");
   const receipt = join(proofRoot, "service-proof.json");
   cpSync(project, consumer, { recursive: true, verbatimSymlinks: true });
   cpSync(sourceTest, join(proofRoot, "lifecycle.test.cjs"));
-  const installedMain = join(consumer, "node_modules", "hugr-omni");
-  const installedService = join(consumer, "node_modules", "hugr-omni-linux-x64-gnu", "hugr-omni-service");
-  const installedCli = join(consumer, "node_modules", ".bin", "omni");
+  const installedMain = join(consumer, "node_modules", "hugr-fabric");
+  const installedService = join(consumer, "node_modules", "hugr-fabric-linux-x64-gnu", "hugr-fabric-service");
+  const installedCli = join(consumer, "node_modules", ".bin", "hugr-fabric");
   assert.equal(hash(installedService), hash(service), "the proof must execute the verified installed binary");
   consumerReady = true;
   const output = run(node, ["--test", "--test-concurrency=1", join(proofRoot, "lifecycle.test.cjs")], {
     cwd: proofRoot, timeout: 120_000,
-    env: { ...environment, OMNI_SERVICE_CI: "1", OMNI_TEST_ROOT: proofRoot,
-      OMNI_TEST_CLI: installedCli, OMNI_TEST_SERVICE: installedService, OMNI_TEST_RECEIPT: receipt },
+    env: { ...environment, FABRIC_SERVICE_CI: "1", FABRIC_TEST_ROOT: proofRoot,
+      FABRIC_TEST_CLI: installedCli, FABRIC_TEST_SERVICE: installedService, FABRIC_TEST_RECEIPT: receipt },
   });
   process.stdout.write(output);
   const evidence = JSON.parse(readFileSync(receipt, "utf8"));
@@ -144,7 +144,7 @@ try {
   if (error.stdout) process.stdout.write(error.stdout);
   if (error.stderr) process.stderr.write(error.stderr);
   try {
-    process.stderr.write(run("journalctl", ["--user", "-u", "hugr-omni.service", "--no-pager", "-n", "100"], { env: environment }));
+    process.stderr.write(run("journalctl", ["--user", "-u", "hugr-fabric.service", "--no-pager", "-n", "100"], { env: environment }));
   } catch (diagnostic) {
     process.stderr.write("Could not read the test service journal: " + diagnostic.message + "\n");
   }
@@ -156,7 +156,7 @@ try {
   };
   let serviceClean = !consumerReady;
   if (consumerReady) serviceClean = attempt("service uninstall", () => {
-    run(node, [join(proofRoot, "consumer $% with space/node_modules/hugr-omni/cli/main.cjs"),
+    run(node, [join(proofRoot, "consumer $% with space/node_modules/hugr-fabric/cli/main.cjs"),
       "uninstall", "--state-dir", join(proofRoot, "installed state"), "--json"], { env: environment });
   });
   const unitGone = attempt("check removed service", () => {

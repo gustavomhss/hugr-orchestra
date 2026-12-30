@@ -6,7 +6,7 @@ import path from "node:path"
 const modules = [
   { alias: "orchestra", kind: "bun", scope: ".", name: "orchestra", path: "products/server" },
   { alias: "maestro-arsenal", kind: "bun", scope: ".", name: "@orchestra/maestro-arsenal", path: "tools/arsenal" },
-  { alias: "omni/bindings/node", kind: "bun", scope: ".", name: "hugr-omni", path: "bindings/node" },
+  { alias: "omni/bindings/node", kind: "bun", scope: ".", name: "hugr-fabric", path: "bindings/node" },
 ]
 const toolchain = {
   format: 1,
@@ -60,7 +60,7 @@ export function registerWorkspacePathContracts(register, WorkspacePaths) {
       strictEqual(workspace.root, root)
       strictEqual(workspace.module("maestro-arsenal"), path.join(root, "tools/arsenal"))
       strictEqual(workspace.module("@orchestra/maestro-arsenal"), workspace.module("maestro-arsenal"))
-      strictEqual(workspace.module("hugr-omni"), path.join(root, "bindings/node"))
+      strictEqual(workspace.module("hugr-fabric"), path.join(root, "bindings/node"))
       strictEqual(workspace.domain("omni"), path.join(root, "native/engine"))
       strictEqual(workspace.domain("atlas"), path.join(root, "domains/atlas"))
       deepStrictEqual(workspace.entries.map((entry) => entry.path), modules.map((entry) => path.join(root, entry.path)))
@@ -91,8 +91,8 @@ export function registerWorkspacePathContracts(register, WorkspacePaths) {
       throwsMessage(() => WorkspacePaths.make(root), "MODULE_REGISTRY_PATH_INVALID")
       writeFileSync(registry, JSON.stringify({ format: 1, modules: modules.map((entry) => entry.alias === "maestro-arsenal" ? { ...entry, alias: "orchestra" } : entry) }))
       throwsMessage(() => WorkspacePaths.make(root), "MODULE_REGISTRY_ALIAS_DUPLICATE")
-      writeFileSync(registry, JSON.stringify({ format: 1, modules: modules.map((entry) => entry.alias === "orchestra" ? { ...entry, alias: "hugr-omni" } : entry) }))
-      throwsMessage(() => WorkspacePaths.make(root), "WORKSPACE_SELECTOR_AMBIGUOUS:hugr-omni")
+      writeFileSync(registry, JSON.stringify({ format: 1, modules: modules.map((entry) => entry.alias === "orchestra" ? { ...entry, alias: "hugr-fabric" } : entry) }))
+      throwsMessage(() => WorkspacePaths.make(root), "WORKSPACE_SELECTOR_AMBIGUOUS:hugr-fabric")
       writeFileSync(registry, JSON.stringify({ format: 1, modules }))
       rmSync(path.join(root, "products/server"), { recursive: true })
       writeFileSync(path.join(outside, "package.json"), '{"name":"orchestra"}')

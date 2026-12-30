@@ -31,8 +31,8 @@ const restoreStatePath = ActivityPrivateChannel.restoreStatePath
 async function parent() {
   const uid = Number(process.env.ACTIVITY_ARM_UID)
   const gid = Number(process.env.ACTIVITY_ARM_GID)
-  const addon = process.env.HUGR_OMNI_ADDON
-  const supervisor = process.env.HUGR_OMNI_SUPERVISOR
+  const addon = process.env.HUGR_FABRIC_ADDON
+  const supervisor = process.env.HUGR_FABRIC_SUPERVISOR
   const compiledCli = process.env.ACTIVITY_CUSTODY_CLI
   const packaged = process.env.ACTIVITY_PACKAGED_EXECUTABLE
   const outerDisplay = process.env.DISPLAY
@@ -66,15 +66,15 @@ async function parent() {
   assert.ok(await Bun.file(installedCli).exists(), "installed Orchestra CLI must be built alongside custody")
   const omni = join(root, "omni")
   const custodyCli = join(omni, "orchestra-activity-custody")
-  const nativeAddon = join(omni, "libhugr_omni_node.so")
-  const nativeSupervisor = join(omni, "hugr-omni-supervisor")
+  const nativeAddon = join(omni, "libhugr_fabric_node.so")
+  const nativeSupervisor = join(omni, "hugr-fabric-supervisor")
   const secret = crypto.getRandomValues(new Uint8Array(32))
   const frame = ActivityPrivateChannel.frame(secret)
   const signer = await ActivityPrivateChannel.signer(secret).finally(() => secret.fill(0))
   const launchBroker = (credentialFrame: Uint8Array, address = socketPath) => {
     const broker = Bun.spawn([custodyCli, "--root", root, "--socket", address], {
       stdin: "pipe", stdout: "inherit", stderr: "inherit",
-      env: { PATH: process.env.PATH, HOME: root, HUGR_OMNI_ADDON: nativeAddon, HUGR_OMNI_SUPERVISOR: nativeSupervisor },
+      env: { PATH: process.env.PATH, HOME: root, HUGR_FABRIC_ADDON: nativeAddon, HUGR_FABRIC_SUPERVISOR: nativeSupervisor },
     })
     broker.stdin.write(credentialFrame)
     broker.stdin.end()
@@ -340,7 +340,7 @@ async function parent() {
     const producer = Bun.spawn(["setpriv", "--reuid", String(uid), "--regid", String(gid), "--clear-groups",
       process.execPath, join(desktop, "test/activity-sheet-producer.hosted.ts"), producerRoot, worktree, main,
       projectID, "installed-artifact", socketPath, String(uid)], { stdin: "pipe", stdout: "pipe", stderr: "pipe",
-      env: { PATH: process.env.PATH, HOME: producerRoot, CI: "true", HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor } })
+      env: { PATH: process.env.PATH, HOME: producerRoot, CI: "true", HUGR_FABRIC_ADDON: addon, HUGR_FABRIC_SUPERVISOR: supervisor } })
     producer.stdin.write(producerKey)
     producer.stdin.end()
     producerKey.fill(0)
@@ -440,7 +440,7 @@ os.execv(sys.argv[4], sys.argv[4:])
     const electronChild = Bun.spawn([python, "-c", launcher, credential, String(uid), String(gid), binary, "--ozone-platform=wayland", "--disable-gpu", entry, "--activity-arm-child"], {
       stdout: "inherit", stderr: "inherit", env: {
         PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
-        HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor,
+        HUGR_FABRIC_ADDON: addon, HUGR_FABRIC_SUPERVISOR: supervisor,
         HOME: session, ACTIVITY_ARM_UID: String(uid), ACTIVITY_ARM_SESSION: session, ACTIVITY_ARM_ROOT: root,
         ACTIVITY_MOVE_UI_FILE: process.env.ACTIVITY_MOVE_UI_FILE,
         ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_INSTALLED_CLI: installedCli,
@@ -934,7 +934,7 @@ async function child() {
       ORCHESTRA_CONFIG_DIR: join(session, "config"), ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true",
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
       ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES: JSON.stringify(["/usr/bin/cat"]),
-      HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON, HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR },
+      HUGR_FABRIC_ADDON: process.env.HUGR_FABRIC_ADDON, HUGR_FABRIC_SUPERVISOR: process.env.HUGR_FABRIC_SUPERVISOR },
     custody, privateActivityApproval: true, privateActivityHumanID: "desktop-fixture-user",
     privateActivityOwnerID: "desktop-fixture-user", onSpawn: (pid) => { sidecar.pid = pid },
     logger: { log() {}, error() {} }, write() {},

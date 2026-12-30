@@ -25,8 +25,8 @@ export async function run(trace = false) {
   const host = await startServer(trace ? "strace" : BUN,
     trace ? ["-f", "-ttt", "-T", "-o", traceFile, BUN, import.meta.filename, "--host"] : [import.meta.filename, "--host"],
     { ...deliveryEnv(scratch.env), ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1",
-      HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON ?? "",
-      HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR ?? "" }, ROOT)
+      HUGR_FABRIC_ADDON: process.env.HUGR_FABRIC_ADDON ?? "",
+      HUGR_FABRIC_SUPERVISOR: process.env.HUGR_FABRIC_SUPERVISOR ?? "" }, ROOT)
   try {
     const sample = async (arm: string): Promise<Sample> => {
       const response = await fetch(new URL(`/${arm}`, host.url), { signal: AbortSignal.timeout(20_000) })
@@ -60,7 +60,7 @@ export async function run(trace = false) {
     }))
     if (trace) {
       const lines = (await Bun.file(traceFile).text()).split("\n")
-      const start = lines.find((line) => line.includes("execve") && line.includes("hugr-omni-supervisor"))
+      const start = lines.find((line) => line.includes("execve") && line.includes("hugr-fabric-supervisor"))
       if (!start) throw new Error("strace did not observe the real native supervisor")
       const pid = start.trim().split(/\s+/)[0]
       const native = lines.filter((line) => line.trim().split(/\s+/)[0] === pid)

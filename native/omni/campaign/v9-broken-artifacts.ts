@@ -11,10 +11,10 @@ type Cell = Observation & { cell: string; bin: string; addon: string; supervisor
 
 /** Missing/corrupt artifact must be named, normal nonzero exit, <=2s, and no successful tree/fallback. */
 export function rejectsArtifact(result: Observation, artifact: string, kind: "addon" | "supervisor") {
-  const configured = result.stderr.includes(`hugr-omni is required (ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) but its ${kind} was not found.`)
-  const load = kind === "addon" && result.stderr.includes(`hugr-omni could not load its native addon ${artifact}:`)
+  const configured = result.stderr.includes(`hugr-fabric is required (ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) but its ${kind} was not found.`)
+  const load = kind === "addon" && result.stderr.includes(`hugr-fabric could not load its native addon ${artifact}:`)
   return !result.timedOut && !result.error && result.signal === null && result.code === 1 && result.ms <= 2000 &&
-    result.stdout === "" && result.stderr.startsWith("hugr-omni CLI preflight failed: ") && (configured || load) &&
+    result.stdout === "" && result.stderr.startsWith("hugr-fabric CLI preflight failed: ") && (configured || load) &&
     result.stderr.includes("Reinstall this CLI with its addon and supervisor")
 }
 
@@ -29,17 +29,17 @@ export async function run(options: { mutation?: boolean; diagnose?: boolean; qui
   const controls: { name: string; pass: boolean; result: Observation }[] = []
   try {
     const source = realpathSync(cli())
-    const names = { addon: "hugr_omni.node", supervisor: `hugr-omni-supervisor${win ? ".exe" : ""}` }
+    const names = { addon: "hugr_fabric.node", supervisor: `hugr-fabric-supervisor${win ? ".exe" : ""}` }
     const env: Record<string, string> = { ...deliveryEnv(scratch.env), ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1" }
     // Strip Bun mode and Node resolution escape hatches from the actual child environment.
     for (const key of Object.keys(env))
-      if (/^(BUN_BE_BUN|BUN_OPTIONS|NODE_OPTIONS|NODE_PATH|OMNI_|HUGR_OMNI_)/i.test(key)) delete env[key]
+      if (/^(BUN_BE_BUN|BUN_OPTIONS|NODE_OPTIONS|NODE_PATH|OMNI_|HUGR_FABRIC_)/i.test(key)) delete env[key]
     // Make the binding's real checkoutBuild() fallback usable, without touching a checkout or shipped artifact.
     const resources = path.join(scratch.home, "checkout-bait")
     const target = path.join(resources, "target")
     mkdirSync(path.join(target, "debug"), { recursive: true })
     const bait = {
-      addon: path.join(target, "debug", win ? "hugr_omni_node.dll" : process.platform === "darwin" ? "libhugr_omni_node.dylib" : "libhugr_omni_node.so"),
+      addon: path.join(target, "debug", win ? "hugr_fabric_node.dll" : process.platform === "darwin" ? "libhugr_fabric_node.dylib" : "libhugr_fabric_node.so"),
       supervisor: path.join(target, "debug", names.supervisor),
     }
     copyFileSync(path.join(path.dirname(source), names.addon), bait.addon)
@@ -92,14 +92,14 @@ export async function run(options: { mutation?: boolean; diagnose?: boolean; qui
       const result = await execute(corrupt.bin, ["--version"], off, scratch.project, 5000, [scratch.home])
       controls.push({ name: mode === "0" ? "legacy-0-stays-lazy" : "unset-default-preflights", result,
         pass: mode === "0" ? result.code === 0 && !result.timedOut &&
-          /^\d+\.\d+\.\d+/.test(result.stdout) && !result.stderr.includes("hugr-omni CLI preflight")
+          /^\d+\.\d+\.\d+/.test(result.stdout) && !result.stderr.includes("hugr-fabric CLI preflight")
           : rejectsArtifact(result, corrupt.addon, "addon") })
     }
     if (!quiet()) throw new Error(`V9 machine became busy before strict control: ${load()}`)
     const strict = await execute(missing.bin, ["debug", "omni"], { ...env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" }, scratch.project, 2000, [scratch.home])
     controls.push({ name: "strict-preflights", result: strict, pass: rejectsArtifact(strict, missing.addon, "addon") && quiet() })
     // Compile a fixture variant of the actual preflight with shipped configure() removed. Its loader really selects
-    // an implicit resources candidate. No HUGR_OMNI_* override: this exercises the forbidden fallback seam.
+    // an implicit resources candidate. No HUGR_FABRIC_* override: this exercises the forbidden fallback seam.
     const mutation = options.mutation ? await (async () => {
       const target = cells.find((cell) => cell.cell === "addon-missing")
       if (!target) throw new Error("V9 missing negative-control cell")
