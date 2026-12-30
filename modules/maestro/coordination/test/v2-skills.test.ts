@@ -74,6 +74,41 @@ test("Maestro lists every playbook, a same-name skill from another source cannot
   }
 })
 
+test("Orchestra area guides are discoverable alongside bundled skills and link to actual project paths", async () => {
+  const root = path.resolve(import.meta.dir, "../../../..")
+  const directory = AbsolutePath.make(path.join(root, ".orchestra/skills"))
+  const list = await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const skills = yield* SkillV2.Service
+        yield* skills.transform((draft) => draft.source({ type: "directory", path: directory }))
+        yield* skills.transform(MaestroSkillSourcesV2.playbooks(SeatSkillRoot.playbooks))
+        return yield* skills.list()
+      }),
+    ).pipe(
+      Effect.provide(
+        AppNodeBuilder.build(LayerNode.group([SkillV2.node]), [
+          [SkillDiscovery.node, discovery],
+        ]) as Layer.Layer<SkillV2.Service>,
+      ),
+    ),
+  )
+  for (const id of ["maestro", "backend", "archie"]) {
+    const available = SkillV2.available(list, agent(id))
+    for (const name of ["desktop-startup-map", "cli-service-identity", "core-session-admission", "maestro-tool-routing"]) {
+      const guide = available.find((entry) => entry.name === name)
+      if (!guide) throw new Error(`${id} cannot discover ${name}`)
+      expect(guide.location).toBe(AbsolutePath.make(path.join(directory, name, "SKILL.md")))
+      const unit = guide.content.match(/"unit":"([^"]+)"/)?.[1]
+      if (!unit) throw new Error(`Missing unit in ${name}`)
+      expect(await Bun.file(path.join(root, unit, "package.json")).exists()).toBe(true)
+      const link = guide.content.match(/\]\(([^)]+\.md)\)/)?.[1]
+      if (!link) throw new Error(`Missing Genesis source in ${name}`)
+      expect(await Bun.file(path.resolve(path.dirname(guide.location), link)).exists()).toBe(true)
+    }
+  }
+})
+
 test("every seat lists and loads its own skill tree, and no other agent sees it", async () => {
   const list = await Effect.runPromise(
     Effect.scoped(

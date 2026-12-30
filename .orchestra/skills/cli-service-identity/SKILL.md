@@ -1,0 +1,14 @@
+---
+name: cli-service-identity
+description: Diagnose CLI daemon reuse, a rejected same-database probe, or a terminal and Desktop connecting to different Orchestra servers.
+---
+
+# CLI service identity
+
+The default terminal command obtains a daemon transport. It can reuse a compatible service, so a new terminal does not imply a new server.
+
+For Desktop recovery, inspect `matchesDesktopOwner` and the status path in `apps/cli/src/services/daemon.ts`. Check the registration ID, version, exact absolute database path and loopback URL (`http://127.0.0.1` with a valid port) before authenticated health. A responding port alone cannot identify the right database. Keep passwords out of diagnostics.
+
+If the registration fails those checks, preserve the refusal. Investigate which binary and state directory Desktop selected with `desktop-startup-map`. If the connection succeeds but a prompt sits idle, continue with `core-session-admission`.
+
+For orientation, stop here. For current Atlas evidence use `atlas_context` with `{"action":"unit","unit":"apps/cli"}`. If held, report the gap. See the [Genesis CLI source map](../../../modules/atlas/docs/genesis-maintenance/documents/s5/s5.cli.source-l1.adopted.md) for command composition and transport.
