@@ -3,10 +3,10 @@
     "decision": "updated",
     "documents": ["S3:s3-l1-integrations", "S3:s3-l1-maestro", "S3:s3-l1-relay"],
     "sources": {
-      ".orchestra/skills/cli-service-identity/SKILL.md": "100644:607e5644fe54e25ade16824753b2820f3e2edf0a",
-      ".orchestra/skills/core-session-admission/SKILL.md": "100644:943d83fc0735ebe06cba1b7ad48d210f2b92ee51",
-      ".orchestra/skills/desktop-startup-map/SKILL.md": "100644:812a9f840ecc73db174225576424b8ce7bdc8d11",
-      ".orchestra/skills/maestro-tool-routing/SKILL.md": "100644:0e204752c52381398ee1d623e1967ee066e427ad",
+      ".orchestra/skills/cli-service-identity/SKILL.md": "100644:27fbd1e83d0ba59e1fbc71f378198868521bfaf0",
+      ".orchestra/skills/core-session-admission/SKILL.md": "100644:7d8bb0d6ff7c4df5b6982cd59e1c618d34d23861",
+      ".orchestra/skills/desktop-startup-map/SKILL.md": "100644:52e280a266d824eba536ba7e30b525337b592054",
+      ".orchestra/skills/maestro-tool-routing/SKILL.md": "100644:3001fdbc39749698b3a739c997602f2c664ae7a3",
       "modules/maestro/coordination/test/v2-skills.test.ts": "100644:66529c049e385fa5e5e63e43ac4d7d6f4f46e91f"
     },
     "note": "Four project skills connect Desktop startup, CLI registration, Core admission and Maestro routing to maintained Genesis documents. Unit lookups require a configured project snapshot. These orientation guides do not supply verified ownership or grant tools."
@@ -16,7 +16,7 @@
     "documents": ["S3:s3-l1-maestro", "S3:s3-l2-integrations", "S3:s3-l2-maestro", "S3:s3-l3-flows", "S3:s3-l4-entry", "S3:s3-l4-maintenance", "S3:s3-l4-operational", "S3:s3-l4-ownership"],
     "sources": {
       "modules/maestro/coordination/src/v2/atlas-source.ts": "100644:8dfe85b9e9292a1760c4f92286abe15b79ca0ce4",
-      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:901e8ac9c311425d4f0a6ed1d4e81bd95c0abe02"
+      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:a2807ceca06e48a6794ef5bc1f4058823028da48"
     },
     "note": "A held unit request may suggest an exact retry when a single complete unit cites the requested fact or source. The catalog is metadata only. The suggested request must pass normal validation and permissions before a verified briefing is returned."
   },
