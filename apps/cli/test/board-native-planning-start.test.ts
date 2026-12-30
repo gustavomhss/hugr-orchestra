@@ -9,7 +9,7 @@ const fixture=fileURLToPath(new URL("./fixture/board-native-reconcile-setup.ts",
 // Enter through prepare/finish's normal executable: the new scoped mode returns after actual HTTP start.
 const entry=fileURLToPath(new URL("./fixture/board-native-reconcile.ts",import.meta.url))
 
-async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"){
+async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"|"task-ready"|"task-unknown"){
   const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"board-plan-start-")))
   const home=path.join(root,"home"),project=path.join(root,"project"),credential=path.join(root,"key")
   await Promise.all([fs.mkdir(home),fs.mkdir(project)])
@@ -24,7 +24,7 @@ async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"rev
     HUGR_OMNI_ADDON:process.env.HUGR_OMNI_ADDON??"",HUGR_OMNI_SUPERVISOR:process.env.HUGR_OMNI_SUPERVISOR??"",
     ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE:"1",ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE:"1",
     ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN:"1",
-    BOARD_NATIVE_START_PLANNING_FIXTURE:mode,
+    ...(mode==="task-ready"?{BOARD_NATIVE_TASK_START_FIXTURE:"ready",BOARD_NATIVE_TASK_RECONCILE_POSITIVE_FIXTURE:"1"}:mode==="task-unknown"?{BOARD_NATIVE_TASK_START_FIXTURE:"unknown",BOARD_NATIVE_TASK_RECONCILE_HELD_FIXTURE:"1"}:{BOARD_NATIVE_START_PLANNING_FIXTURE:mode}),
   }
   try{
     const child=Bun.spawn([process.execPath,"--no-env-file",entry,project],{cwd:path.resolve(path.dirname(fixture),"../.."),env,stdin:"ignore",stdout:"pipe",stderr:"pipe",timeout:90_000})
@@ -59,4 +59,11 @@ test.skipIf(process.platform!=="linux")("explicit native Board HTTP Lucy start r
   else{expect(review.receipt.disposition).toBe("pass");expect(review.column).toBe("backend")}
   const unknown=await pilot("review-unknown")
   expect(unknown).toMatchObject({mode:"review-unknown",actualHTTP:true,transportAttempts:3,guardedTransports:3,unknownNotRetried:true,column:"lucy-plan"})
+},180_000)
+
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP Task start preserves delegated authority, local-tool scope and retained uncertainty",async()=>{
+  const ready=await pilot("task-ready")
+  expect(ready).toMatchObject({mode:"task-ready",actualHTTP:true,transportAttempts:4,guardedTransports:2,controlledPlanApproval:true,exactChildCustody:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,column:"backend",receipt:{kind:"task-turn-recorded",status:"recorded-ungraded"}})
+  const unknown=await pilot("task-unknown")
+  expect(unknown).toMatchObject({mode:"task-unknown",actualHTTP:true,transportAttempts:3,guardedTransports:1,controlledPlanApproval:true,exactChildCustody:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,column:"backend",receipt:{kind:"task-turn-held",status:"outcome-unconfirmed"}})
 },180_000)

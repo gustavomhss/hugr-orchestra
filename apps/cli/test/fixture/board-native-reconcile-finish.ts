@@ -3,6 +3,7 @@ import { checkedBody, checkedHTTP, verifiedPlan } from "./board-native-reconcile
 import assert from "node:assert/strict"
 import {Effect} from "effect"
 import type {prepare} from "./board-native-reconcile-setup"
+import {proveTaskStart} from "./board-native-task-start-proof"
 type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>
 export const finish=(ctx:Prepared)=>Effect.gen(function*(){
 const {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controlledBoardPlanApproval,reviewerServices,sessions,exec,reviewModel,Context,context,AppProcess,BoardNativeReview,settled,SessionInputTable,post,reviewCheckpoint,board,cap,snap,request,singleTaskWP,preSealSeed,SessionV2,SessionStore,WorkflowRecordsV2,SessionInput,eq,Git,ProjectDirectories,parent,locations,Relay,Option,fs,coldPath,coldSeed,directory,ProjectV2,Location,assertTaskShape,other,taskOutcomePositive,taskOutcomeHeld,EventV2,atlas,loc,canonicalMemberId,lc,ProjectCopy,BoardNativeTaskMandate,Exit,path,BoardMetricFacts,taskReviewPreparePositive,BoardNative,cli,AgentV2,BoardReviewSession,taskReviewReconcilePositive,Tools,SkillV2,skills,AbsolutePath,MaestroReviewTools,Config,Database,Global,MaestroToolGate,MaestroSeats,PermissionV2,taskReviewReconcileBlocked,TaskGovernance,MaestroReviewRecords,taskGradeReconcilePositive,relay,pinnedFile,root,taskAcceptancePositive,BoardPlanningSession,wpAssessmentPositive,fenced,wpClosePositive,progressPositive,requiredCases,childID,dirty,admitted}=ctx
@@ -25,6 +26,8 @@ const {preparePositive,ownerPolicy,campaign,GovernanceRecordsV2,db,plan,controll
   const reviewed=yield* board.nativeState('REC',cap.issue.number);assert.equal(reviewed?.column,'backend');assert.equal(reviewed?.planReviewRef,review.receiptID);assert.equal(reviewed?.decisionID,undefined)
   const prepareRoute='/issue/'+cap.issue.id+'/task/prepare',prepareInput={projectID:snap.project.id,taskID:plan.body.tasks[0].id,planReviewEventID:approval.body.eventID,expectedTaskRevision:-1}
   const prepare=(body=prepareInput)=>request(prepareRoute,'POST',body)
+  if(ctx.taskStartMode){const r=yield* board.nativeProject(parent.projectID);assert.ok(r.kind==='bound');const projected=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+r.through)).body;assert.deepEqual(projected.tasks[0].taskPrepareCheckpoint,{planReviewEventID:prepareInput.planReviewEventID,expectedTaskRevision:-1});assert.equal(projected.tasks[0].taskStartCheckpoint,undefined);assert.equal(projected.tasks[1].taskPrepareCheckpoint,undefined)}
+
   assert.equal((yield* prepare({...prepareInput,planReviewEventID:settled.body.eventID})).status,409)
   assert.equal((yield* prepare({...prepareInput,expectedTaskRevision:0})).status,409)
   assert.equal((yield* prepare({...prepareInput,taskID:singleTaskWP?'btk_'+'0'.repeat(64):plan.body.tasks[1].id})).status,409)
@@ -114,6 +117,7 @@ assert.ok(queue)
    console.log('Actual CLI task outcome checkpoint refuses unpromoted exact queue without new work')
   }
   assert.deepEqual(seed.counts(),seedCounts);assert.equal(ctx.transportAttempts,2);assert.equal(ctx.calls,2)
+if(ctx.taskStartMode){yield* proveTaskStart(ctx,queue);return}
 if(taskOutcomePositive||taskOutcomeHeld){
  const outcomeKind=taskOutcomeHeld?'task-turn-held':'task-turn-recorded',outcomeStatus=taskOutcomeHeld?'outcome-unconfirmed':'recorded-ungraded',expectedTaskCalls=taskOutcomeHeld?1:2
  assert.ok(taskRun?.authorizationID&&taskRun.placement)
