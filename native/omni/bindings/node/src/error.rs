@@ -1,4 +1,4 @@
-//! `OmniError` (contract §8, §11): every error of the core reaches JS as an instance of the `OmniError` class that
+//! `FabricError` (contract §8, §11): every error of the core reaches JS as an instance of the `FabricError` class that
 //! `index.js` defines and hands over at load (`setup`), with its `code`, its message and, from `run()`, its `result`.
 //! So does a JS value of a type `index.d.ts` does not allow (`refused`): only JS can pass one, so its text lives here.
 
@@ -12,46 +12,46 @@ use crate::convert::{self, RunResultJs};
 use crate::exec;
 use crate::teardown::Owned;
 
-/// `new OmniError(code, message, result)`.
+/// `new FabricError(code, message, result)`.
 type Args = FnArgs<(String, String, Option<RunResultJs>)>;
 type Ctor = FunctionRef<Args, ()>;
 
-/// What the binding keeps per JS environment (a worker has its own): its `OmniError` class and its children.
+/// What the binding keeps per JS environment (a worker has its own): its `FabricError` class and its children.
 pub(crate) struct Instance {
     ctor: Ctor,
     pub(crate) owned: Arc<Owned>,
 }
 
-/// Called once by `index.js` as it loads: keeps its `OmniError` class for this JS environment, starts the thread that
+/// Called once by `index.js` as it loads: keeps its `FabricError` class for this JS environment, starts the thread that
 /// polls the binding's futures, and arranges that the environment's trees are stopped when it goes away (H1).
 #[napi]
-pub fn setup(env: Env, omni_error: Function<'_, Args, ()>) -> napi::Result<()> {
-    exec::start().map_err(|e| napi::Error::from_reason(format!("hugr-omni: cannot start its thread: {e}")))?;
+pub fn setup(env: Env, fabric_error: Function<'_, Args, ()>) -> napi::Result<()> {
+    exec::start().map_err(|e| napi::Error::from_reason(format!("hugr-fabric: cannot start its thread: {e}")))?;
     let owned = Arc::new(Owned::default());
     env.add_env_cleanup_hook(Arc::clone(&owned), |owned| owned.stop_all())?;
     let instance = Instance {
-        ctor: omni_error.create_ref()?,
+        ctor: fabric_error.create_ref()?,
         owned,
     };
     env.set_instance_data(instance, (), |done| release(done.value))
 }
 
 /// `configure({ supervisor })` (WP-H): the supervisor binary for this process, which `index.js` passes before the
-/// first spawn (from `configure()`, else `HUGR_OMNI_SUPERVISOR` as JS sees it). `INVALID_ARGUMENT` once a supervisor
+/// first spawn (from `configure()`, else `HUGR_FABRIC_SUPERVISOR` as JS sees it). `INVALID_ARGUMENT` once a supervisor
 /// was started with another path.
 #[napi]
 pub fn configure(env: Env, supervisor: String) -> napi::Result<()> {
-    hugr_omni::binding::supervisor(supervisor).map_err(|e| omni(&env, &e))
+    hugr_fabric::binding::supervisor(supervisor).map_err(|e| fabric(&env, &e))
 }
 
 /// Internal loader hint from a resolved installed platform package. It cannot override another Env's explicit
 /// supervisor or change a process that has already started one. Public `configure()` remains explicit.
 #[napi]
 pub fn configure_default(env: Env, supervisor: String) -> napi::Result<()> {
-    hugr_omni::binding::supervisor_default(supervisor).map_err(|e| omni(&env, &e))
+    hugr_fabric::binding::supervisor_default(supervisor).map_err(|e| fabric(&env, &e))
 }
 
-/// The environment's data goes with it. Its `OmniError` reference is let go of, not deleted: the environment is being
+/// The environment's data goes with it. Its `FabricError` reference is let go of, not deleted: the environment is being
 /// torn down and frees it itself, and a dying environment may refuse the delete (Bun, with the termination of a Worker
 /// pending), which napi-rs would turn into a panic inside a finalizer.
 fn release(instance: Instance) {
@@ -68,8 +68,8 @@ pub(crate) fn owned(env: &Env) -> Option<Arc<Owned>> {
         .map(|i| Arc::clone(&i.owned))
 }
 
-/// The `OmniError` for `e`, ready to throw or to reject with (it keeps the JS object itself).
-pub(crate) fn omni(env: &Env, e: &hugr_omni::Error) -> napi::Error {
+/// The `FabricError` for `e`, ready to throw or to reject with (it keeps the JS object itself).
+pub(crate) fn fabric(env: &Env, e: &hugr_fabric::Error) -> napi::Error {
     let result = e.result().cloned().map(convert::run_result);
     make(env, e.code().as_str(), e.to_string(), result)
 }
@@ -87,7 +87,7 @@ fn make(env: &Env, code: &str, message: String, result: Option<RunResultJs>) -> 
     let made = || -> napi::Result<napi::Error> {
         let ctor = &env
             .get_instance_data::<Instance>()?
-            .ok_or_else(|| napi::Error::from_reason("hugr-omni: index.js did not call setup()"))?
+            .ok_or_else(|| napi::Error::from_reason("hugr-fabric: index.js did not call setup()"))?
             .ctor;
         let args = FnArgs::from((code.to_owned(), message, result));
         Ok(napi::Error::from(ctor.borrow_back(env)?.new_instance(args)?))

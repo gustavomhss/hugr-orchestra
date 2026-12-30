@@ -61,7 +61,7 @@ jobs:
               files = git("diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD").split(b"\0")
               changed = [path for path in map(os.fsdecode, files) if path and not metadata(path)]
               product = bool(changed)
-              service = any(path.startswith(("crates/omni-service/", "bindings/node/cli/", "bindings/node/npm/",
+              service = any(path.startswith(("crates/fabric-service/", "bindings/node/cli/", "bindings/node/npm/",
                                              "scripts/session-ci.", "qa/session-")) or
                             path in {"bindings/node/package.json", "scripts/service-ci.mjs", "scripts/build-artifacts.mjs",
                                      "scripts/artifacts.node-smoke.mjs", "scripts/ci.mjs"} for path in changed)

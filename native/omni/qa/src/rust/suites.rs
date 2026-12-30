@@ -26,8 +26,8 @@ pub async fn tests(runner: &mut Runner) -> Result<(), String> {
         ),
         ("npm-test", "npm", &["test"], Duration::from_millis(3000), "Tests:"),
     ];
-    // --quick runs the whole suites through omni only (they take most of its time); --full through both arms.
-    let both = runner.arm == Arm::Omni || runner.setup.mode == Mode::Full;
+    // --quick runs the whole suites through fabric only (they take most of its time); --full through both arms.
+    let both = runner.arm == Arm::Fabric || runner.setup.mode == Mode::Full;
     for _ in 0..runner.setup.mode.reps() {
         for (name, program, args, cut, passed) in suites {
             let dir = runner
@@ -80,7 +80,7 @@ pub async fn tests(runner: &mut Runner) -> Result<(), String> {
 }
 
 pub async fn dev_server(runner: &mut Runner) -> Result<(), String> {
-    let base: u16 = if runner.arm == super::Arm::Omni { 41100 } else { 41300 };
+    let base: u16 = if runner.arm == super::Arm::Fabric { 41100 } else { 41300 };
     for round in 0..runner.setup.mode.rounds() {
         let ctx = runner.ctx();
         let port = (base + u16::try_from(round).unwrap_or(0)).to_string();

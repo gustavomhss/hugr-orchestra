@@ -65,9 +65,9 @@ def main():
             signal.pause()
     if len(sys.argv) != 4 or sys.argv[1] != "root" or sys.argv[3] != LITERAL_ARGUMENT:
         raise AssertionError("Literal command arguments were changed")
-    if os.environ.get("OMNI_PROOF_LITERAL") != LITERAL_ENVIRONMENT:
+    if os.environ.get("FABRIC_PROOF_LITERAL") != LITERAL_ENVIRONMENT:
         raise AssertionError("Literal environment was changed")
-    if os.getcwd() != os.environ.get("OMNI_PROOF_CWD"):
+    if os.getcwd() != os.environ.get("FABRIC_PROOF_CWD"):
         raise AssertionError("Literal working directory was changed")
     with socket.socket(socket.AF_UNIX) as control:
         control.bind(sys.argv[2])

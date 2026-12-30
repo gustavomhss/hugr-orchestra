@@ -10,7 +10,7 @@ const pin = JSON.parse(readFileSync(new URL("../../../scripts/vendor-conpty.json
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const architectureFor = (id) => /^win32-(x64|arm64)-msvc$/.exec(id)?.[1];
 export const conptyFiles = ["conpty.dll", "OpenConsole.exe", pin.license.name];
-const stagedBinaries = ["hugr_omni.node", "hugr-omni-supervisor.exe", "hugr-omni-service.exe"];
+const stagedBinaries = ["hugr_fabric.node", "hugr-fabric-supervisor.exe", "hugr-fabric-service.exe"];
 
 export function conptyMode(id) {
   return architectureFor(id) !== undefined;

@@ -21,7 +21,7 @@ running **inside the host** (Node/Bun/Deno/Python) cannot be made safe:
 
 ## Decision (normative)
 
-1. **`hugr-omni-supervisor`** is a small executable shipped next to the native module for each target and started
+1. **`hugr-fabric-supervisor`** is a small executable shipped next to the native module for each target and started
    lazily, once per host process, by exec. On Linux it is a **static musl** binary, so its spawning capabilities do not
    depend on the host's libc.
 2. **The supervisor creates every managed process; the host never forks.**

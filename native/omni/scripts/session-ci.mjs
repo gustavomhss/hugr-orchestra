@@ -21,7 +21,7 @@ const uid = process.geteuid();
 assert(uid > 0 && uid === process.getuid() && uid === account.uid, "the proof requires an ordinary user");
 const miniPython = process.env.HUGR_SESSION_AGENT_PYTHON;
 assert(miniPython && isAbsolute(miniPython) && existsSync(miniPython), "the pinned QA agent venv is required");
-const root = mkdtempSync(join(realpathSync(account.homedir), ".omni-session-proof-"));
+const root = mkdtempSync(join(realpathSync(account.homedir), ".fabric-session-proof-"));
 const environment = {
   HOME: realpathSync(account.homedir), USER: account.username, LOGNAME: account.username,
   PATH: dirname(node) + ":/usr/local/bin:/usr/bin:/bin",
@@ -38,13 +38,13 @@ try {
   assert.equal(managerState(), "active", "the proof requires an already active user manager; none is provisioned");
   const consumer = join(root, "consumer $% with space");
   cpSync(project, consumer, { recursive: true, verbatimSymlinks: true });
-  const installed = createRequire(join(consumer, "package.json")).resolve("hugr-omni");
-  const addon = createRequire(installed).resolve("hugr-omni-linux-x64-gnu");
-  const binary = join(dirname(addon), "hugr-omni-service");
+  const installed = createRequire(join(consumer, "package.json")).resolve("hugr-fabric");
+  const addon = createRequire(installed).resolve("hugr-fabric-linux-x64-gnu");
+  const binary = join(dirname(addon), "hugr-fabric-service");
   const cli = join(dirname(installed), "cli/main.cjs");
-  const original = createRequire(join(project, "package.json")).resolve("hugr-omni");
-  const originalAddon = createRequire(original).resolve("hugr-omni-linux-x64-gnu");
-  assert.equal(hash(binary), hash(join(dirname(originalAddon), "hugr-omni-service")));
+  const original = createRequire(join(project, "package.json")).resolve("hugr-fabric");
+  const originalAddon = createRequire(original).resolve("hugr-fabric-linux-x64-gnu");
+  assert.equal(hash(binary), hash(join(dirname(originalAddon), "hugr-fabric-service")));
   assert.equal(hash(cli), hash(join(dirname(original), "cli/main.cjs")));
   const packageProof = JSON.parse(readFileSync(join(dirname(proofPath), "linux-x64-gnu-node.json"), "utf8"));
   const qa = join(root, "qa");
@@ -69,10 +69,10 @@ try {
 } catch (error) {
   failed = true;
   if (!existsSync(proofPath)) {
-    const receipt = { schema: "hugr-omni-installed-session-v1", status: "failed", stage: "installed-product",
+    const receipt = { schema: "hugr-fabric-installed-session-v1", status: "failed", stage: "installed-product",
       sourceHead: process.env.HUGR_PROOF_HEAD ?? null, error: error.message, cleanup: "unconfirmed" };
     writeFileSync(proofPath, JSON.stringify(receipt, null, 2) + "\n");
-    process.stdout.write("OMNI_SESSION_PRODUCT_RECEIPT=" + JSON.stringify(receipt) + "\n");
+    process.stdout.write("FABRIC_SESSION_PRODUCT_RECEIPT=" + JSON.stringify(receipt) + "\n");
   }
   throw error;
 } finally {

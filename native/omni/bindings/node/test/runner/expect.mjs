@@ -40,10 +40,10 @@ export const exitFields = (e) => ({ exitCode: e.exitCode, signal: e.signal, reas
 /** The fields of a `RunResult`. */
 export const runFields = (r) => ({ ...exitFields(r), stdout: r.stdout, stderr: r.stderr });
 
-/** `{ error }` for an `OmniError`, so a step can expect it; anything else thrown by the library is the product's failure. */
+/** `{ error }` for a `FabricError`, so a step can expect it; anything else thrown by the library is the product's failure. */
 export function failure(api, e) {
-  if (e instanceof api.OmniError) return { error: e };
-  throw product(`the library threw ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}, not an OmniError`);
+  if (e instanceof api.FabricError) return { error: e };
+  throw product(`the library threw ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}, not a FabricError`);
 }
 
 const describe = (e) => `${e.code} (${e.message})`;

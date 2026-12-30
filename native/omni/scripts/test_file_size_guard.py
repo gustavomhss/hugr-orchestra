@@ -12,8 +12,8 @@ from pathlib import Path
 GUARD = Path(__file__).resolve().parent / "file-size-guard.py"
 
 
-def repo(files: dict, omni: str = ""):
-    """A git repo holding `files`, with the guard copied (untracked) to `<omni>/scripts/`, as it sits in omni."""
+def repo(files: dict, fabric: str = ""):
+    """A git repo holding `files`, with the guard copied (untracked) to `<fabric>/scripts/`, as it sits in fabric."""
     root = Path(tempfile.mkdtemp(prefix="fsg-"))
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     for name, content in files.items():
@@ -22,7 +22,7 @@ def repo(files: dict, omni: str = ""):
         path.write_bytes(content if isinstance(content, bytes) else content.encode())
     if files:
         subprocess.run(["git", "add", "-A"], cwd=root, check=True)
-    guard = root / omni / "scripts" / GUARD.name
+    guard = root / fabric / "scripts" / GUARD.name
     guard.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(GUARD, guard)
     return root, guard
@@ -42,9 +42,12 @@ def lines(n: int, end_newline: bool = True) -> str:
 NESTED = "native/omni"
 
 CASES = [
-    # (name, files, expected exit code, text that must appear in the output[, omni root inside the repo])
+    # (name, files, expected exit code, text that must appear in the output[, fabric root inside the repo])
     ("400 lines passes", {"src/a.rs": lines(400)}, 0, "sweet 1"),
     ("401 lines fails and names the file", {"src/big.rs": lines(401)}, 1, "FAIL   401  src/big.rs"),
+    ("C is code", {"runtime/client.c": lines(401)}, 1, "FAIL   401  runtime/client.c"),
+    ("headers are code", {"runtime/api.h": lines(401)}, 1, "FAIL   401  runtime/api.h"),
+    ("SQL is code", {"runtime/schema.sql": lines(401)}, 1, "FAIL   401  runtime/schema.sql"),
     ("no trailing newline still counts the last line",
      {"src/a.py": lines(401, end_newline=False)}, 1, "FAIL   401  src/a.py"),
     ("documents are not checked",
@@ -56,19 +59,19 @@ CASES = [
     ("empty repo is broken, not a pass", {}, 2, "returned no files"),
     ("only documents is broken, not a pass", {"README.md": "hi\n"}, 2, "zero code files"),
     # Inside a host repo (Orchestra's native/omni) the guard scans its own subtree and nothing else.
-    ("nested: a big file outside the omni root is not ours",
+    ("nested: a big file outside the fabric root is not ours",
      {"src/huge.ts": lines(5000), "x.weird": "1\n", f"{NESTED}/src/a.rs": lines(10)}, 0, "1 code files checked", NESTED),
-    ("nested: a big file inside the omni root fails, named from the root",
+    ("nested: a big file inside the fabric root fails, named from the root",
      {"src/a.ts": lines(1), f"{NESTED}/src/big.rs": lines(401)}, 1, "FAIL   401  src/big.rs", NESTED),
-    ("nested: an empty omni root is broken, not a pass",
+    ("nested: an empty fabric root is broken, not a pass",
      {"src/a.ts": lines(1)}, 2, "returned no files", NESTED),
 ]
 
 
 def main() -> int:
     failures = 0
-    for name, files, want_code, want_text, *omni in CASES:
-        code, out = run(*repo(files, *omni))
+    for name, files, want_code, want_text, *fabric in CASES:
+        code, out = run(*repo(files, *fabric))
         ok = code == want_code and want_text in out
         failures += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name}" + ("" if ok else f"\n     exit={code} out={out!r}"))

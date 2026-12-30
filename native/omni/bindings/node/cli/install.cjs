@@ -8,17 +8,17 @@ const { createHash, randomUUID } = require('node:crypto')
 const { absolutePath, systemdUnit, launchAgent, SYSTEMD_NAME, LAUNCHD_NAME } = require('./units.cjs')
 const { query } = require('./client.cjs')
 
-const FORMAT = 'hugr-omni-user-service-v1'
+const FORMAT = 'hugr-fabric-user-service-v1'
 const fail = (code, message) => Object.assign(new Error(message), { code })
 const digest = value => createHash('sha256').update(value).digest('hex')
 
 function context(options) {
   const platform = options.platform || process.platform
   if (!['linux', 'darwin'].includes(platform)) throw fail('UNSUPPORTED_PLATFORM', 'User-service installation supports Linux systemd and macOS launchd; Windows service installation is not available.')
-  if (typeof options.run !== 'function') throw fail('MISSING_RUNNER', 'The installer requires the Omni process runner.')
+  if (typeof options.run !== 'function') throw fail('MISSING_RUNNER', 'The installer requires the Fabric process runner.')
   const home = absolutePath(options.home || os.homedir(), 'home')
   const stateDir = absolutePath(options.stateDir, 'stateDir')
-  if (stateDir === '/' || stateDir === home) throw fail('INVALID_PATH', 'stateDir must be a dedicated Omni directory.')
+  if (stateDir === '/' || stateDir === home) throw fail('INVALID_PATH', 'stateDir must be a dedicated Fabric directory.')
   const configHome = platform === 'linux' ? absolutePath(options.configHome || process.env.XDG_CONFIG_HOME || path.join(home, '.config'), 'configHome') : null
   const unitPath = platform === 'linux' ? path.join(configHome, 'systemd/user', SYSTEMD_NAME) : path.join(home, 'Library/LaunchAgents', `${LAUNCHD_NAME}.plist`)
   return { ...options, home, platform, stateDir, unitPath, uid: process.getuid(), manager: platform === 'linux' ? 'systemd-user' : 'launchd', serviceName: platform === 'linux' ? SYSTEMD_NAME : LAUNCHD_NAME, manifestPath: path.join(stateDir, 'install.json') }
@@ -104,7 +104,7 @@ async function checkListener(ctx, before, owned) {
     throw error
   })
   if (live && (!owned || !before.loaded || !before.active || !Number.isSafeInteger(before.pid) || before.pid <= 0 || live.service?.pid !== before.pid)) {
-    throw fail('SERVICE_CONFLICT', `A live Omni listener at ${ctx.stateDir} does not match this service manager's process identity. Inspect omni status, stop the existing Omni session, then retry installation.`)
+    throw fail('SERVICE_CONFLICT', `A live Fabric listener at ${ctx.stateDir} does not match this service manager's process identity. Inspect hugr-fabric status, stop the existing Fabric session, then retry installation.`)
   }
 }
 
@@ -129,7 +129,7 @@ async function restore(ctx, before, prior, current, managerTouched = true) {
     if (await readOwned(ctx.unitPath, ctx.uid) !== current.unit || await readOwned(ctx.manifestPath, ctx.uid) !== current.manifestText) throw fail('ARTIFACT_CHANGED', 'Rollback refused: service artifacts changed concurrently.')
   })
   if (errors.length) return errors
-  // Stop only this verified service, never any observed workload or Omni supervisor.
+  // Stop only this verified service, never any observed workload or Fabric supervisor.
   if (managerTouched && ctx.platform === 'linux' && !prior.unit) await attempt(() => command(ctx, ['--user', 'disable', '--now', SYSTEMD_NAME]))
   if (managerTouched && ctx.platform === 'darwin') {
     const live = await ctx.run('launchctl', ['print', `gui/${ctx.uid}/${LAUNCHD_NAME}`]).catch(() => ({ success: false }))
@@ -200,7 +200,7 @@ async function uninstall(options) {
   const ctx = context(options)
   const state = await fs.lstat(ctx.stateDir).catch(error => { if (error.code === 'ENOENT') return null; throw error })
   if (!state) return receipt(ctx, false)
-  if (!state.isDirectory() || state.uid !== ctx.uid || (state.mode & 0o077)) throw fail('UNSAFE_DIRECTORY', 'The Omni state directory must be owned, private, and not a symlink.')
+  if (!state.isDirectory() || state.uid !== ctx.uid || (state.mode & 0o077)) throw fail('UNSAFE_DIRECTORY', 'The Fabric state directory must be owned, private, and not a symlink.')
   return locked(ctx, async () => {
     const prior = await artifacts(ctx)
     if (!prior.unit) return receipt(ctx, false)

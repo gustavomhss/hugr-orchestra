@@ -5,9 +5,9 @@ const { query } = require("./client.cjs");
 const { resolveStateDir, resolveConfigHome } = require("./paths.cjs");
 const { serviceBinary } = require("./resolve.cjs");
 
-const HELP = `Omni — automatic discovery and Linux work sessions
+const HELP = `HuGR - Fabric — automatic discovery and Linux work sessions
 
-Usage: omni <command> [--state-dir /absolute/path] [--json]
+Usage: hugr-fabric <command> [--state-dir /absolute/path] [--json]
 
   install                 Activate the current user's background service
   uninstall               Remove that service; leave observed processes running
@@ -48,22 +48,22 @@ function parseArgs(argv) {
       parsed.stateDir = argv[++i];
       continue;
     }
-    if (arg.startsWith("-")) throw invalid(`Unknown option: ${arg}. Run omni --help.`);
+    if (arg.startsWith("-")) throw invalid(`Unknown option: ${arg}. Run hugr-fabric --help.`);
     if (!parsed.command) { parsed.command = arg; continue; }
     if (parsed.command === "sessions" && !parsed.action) { parsed.action = arg; continue; }
     if (parsed.command === "sessions" && parsed.action === "stop" && !parsed.sessionId) { parsed.sessionId = arg; continue; }
     if (parsed.command === "signal" && !parsed.identity) { parsed.identity = arg; continue; }
-    throw invalid(`Unexpected argument: ${arg}. Run omni --help.`);
+    throw invalid(`Unexpected argument: ${arg}. Run hugr-fabric --help.`);
   }
   if (!parsed.command) parsed.help = true;
-  if (parsed.command && !["install", "uninstall", "status", "ps", "doctor", "daemon", "signal", "sessions"].includes(parsed.command)) throw invalid(`Unknown command: ${parsed.command}. Run omni --help.`);
-  if (parsed.force && parsed.command !== "signal") throw invalid("--force is only accepted by omni signal.");
-  if (parsed.json && parsed.command === "daemon") throw invalid("omni daemon streams service output; use omni status --json in another terminal.");
-  if (parsed.shell !== undefined && (parsed.command !== "sessions" || !["enable", "disable", "status"].includes(parsed.action) || parsed.shell !== "bash")) throw invalid("--shell bash is accepted only by omni sessions enable, disable or status.");
+  if (parsed.command && !["install", "uninstall", "status", "ps", "doctor", "daemon", "signal", "sessions"].includes(parsed.command)) throw invalid(`Unknown command: ${parsed.command}. Run hugr-fabric --help.`);
+  if (parsed.force && parsed.command !== "signal") throw invalid("--force is only accepted by hugr-fabric signal.");
+  if (parsed.json && parsed.command === "daemon") throw invalid("hugr-fabric daemon streams service output; use hugr-fabric status --json in another terminal.");
+  if (parsed.shell !== undefined && (parsed.command !== "sessions" || !["enable", "disable", "status"].includes(parsed.action) || parsed.shell !== "bash")) throw invalid("--shell bash is accepted only by hugr-fabric sessions enable, disable or status.");
   if (parsed.command === "sessions" && !parsed.help) {
-    if (!["enable", "disable", "status", "list", "stop"].includes(parsed.action)) throw invalid("Use omni sessions enable|disable|status|list|stop.");
-    if (parsed.action === "enable" && parsed.shell !== "bash") throw invalid("Choose the supported startup integration explicitly: omni sessions enable --shell bash.");
-    if (parsed.action === "stop" && !/^[0-9a-f]{32}$/.test(parsed.sessionId ?? "")) throw invalid("omni sessions stop requires the full lowercase session ID from omni sessions list.");
+    if (!["enable", "disable", "status", "list", "stop"].includes(parsed.action)) throw invalid("Use hugr-fabric sessions enable|disable|status|list|stop.");
+    if (parsed.action === "enable" && parsed.shell !== "bash") throw invalid("Choose the supported startup integration explicitly: hugr-fabric sessions enable --shell bash.");
+    if (parsed.action === "stop" && !/^[0-9a-f]{32}$/.test(parsed.sessionId ?? "")) throw invalid("hugr-fabric sessions stop requires the full lowercase session ID from hugr-fabric sessions list.");
   }
   return parsed;
 }
@@ -87,10 +87,10 @@ async function main(argv = process.argv.slice(2)) {
     const result = args.command === "install" ? await install({ ...options, binary: serviceBinary() }) : await uninstall(options);
     if (args.command === "install") {
       const status = await ready(stateDir, result);
-      output({ ...result, status }, args.json, `Omni service is active. ${coverage(status)}\nRun omni ps to see processes.`);
+      output({ ...result, status }, args.json, `Fabric service is active. ${coverage(status)}\nRun hugr-fabric ps to see processes.`);
       return;
     }
-    output(result, args.json, "Omni service removed. Observed processes were left running.");
+    output(result, args.json, "Fabric service removed. Observed processes were left running.");
     return;
   }
   if (args.command === "signal") {
@@ -101,12 +101,12 @@ async function main(argv = process.argv.slice(2)) {
   }
   const result = await query(stateDir, { op: args.command === "ps" ? "list" : "status" });
   if (args.command === "ps") {
-    if (!Array.isArray(result.processes)) throw invalid("Omni service returned an incompatible process list. Reinstall matching packages.");
+    if (!Array.isArray(result.processes)) throw invalid("Fabric service returned an incompatible process list. Reinstall matching packages.");
     output(result, args.json, `${coverage(result)}\n\nPID\tPARENT\tMODE\tSESSION\tSIGNAL\tNAME\tIDENTITY\n${result.processes.map((p) => `${p.pid}\t${p.parentPid ?? "-"}\t${p.mode}\t${safe(p.sessionId ?? "-")}\t${p.capabilities?.signal ?? "none"}\t${safe(p.name ?? "?")}\t${p.pid}:${safe(p.birth)}`).join("\n")}`);
     if (!healthy(result)) process.exitCode = 1;
     return;
   }
-  output(result, args.json, `${healthy(result) ? "Omni service is healthy." : "Omni service is degraded."} ${coverage(result)}`);
+  output(result, args.json, `${healthy(result) ? "Fabric service is healthy." : "Fabric service is degraded."} ${coverage(result)}`);
   if (!healthy(result)) process.exitCode = 1;
 }
 
@@ -135,13 +135,13 @@ async function doctor(args) {
       if (result.sessions.diagnostics.length) {
         result.checks.push({ name: "bash integration", ok: false, message: result.sessions.diagnostics.join(" ") });
         result.healthy = false;
-      } else result.checks.push({ name: "bash integration", ok: true, message: result.sessions.enabled ? "configured; run omni sessions status for runtime health" : "disabled" });
+      } else result.checks.push({ name: "bash integration", ok: true, message: result.sessions.enabled ? "configured; run hugr-fabric sessions status for runtime health" : "disabled" });
     } catch (error) {
       result.checks.push({ name: "bash integration", ok: false, message: error.message });
       result.healthy = false;
     }
   }
-  output(result, args.json, `Omni doctor: ${result.healthy ? "healthy" : "needs attention"}\n${result.checks.map((check) => `${check.ok ? "OK" : "FAIL"} ${check.name}${check.message ? `: ${safe(check.message)}` : ""}`).join("\n")}\n${result.qualification}`);
+  output(result, args.json, `Fabric doctor: ${result.healthy ? "healthy" : "needs attention"}\n${result.checks.map((check) => `${check.ok ? "OK" : "FAIL"} ${check.name}${check.message ? `: ${safe(check.message)}` : ""}`).join("\n")}\n${result.qualification}`);
   if (!result.healthy) process.exitCode = 1;
 }
 
@@ -157,7 +157,7 @@ async function ready(stateDir, installation) {
     // Poll a real readiness predicate; expiry fails activation rather than reporting a healthy service.
     await setTimeout(100);
   }
-  throw Object.assign(new Error(`Omni was registered but did not become healthy: ${last?.message ?? "no reply"}. Run omni doctor and inspect the service-manager logs.`), { code: "SERVICE_UNHEALTHY" });
+  throw Object.assign(new Error(`Fabric was registered but did not become healthy: ${last?.message ?? "no reply"}. Run hugr-fabric doctor and inspect the service-manager logs.`), { code: "SERVICE_UNHEALTHY" });
 }
 
 async function registeredProcess(installation, pid) {
@@ -202,7 +202,7 @@ function coverage(status) {
 
 function parseIdentity(value) {
   const match = typeof value === "string" && /^([1-9][0-9]*):([^\s\x00-\x1f\x7f]{1,128})$/.exec(value);
-  if (!match || Number(match[1]) > 0x7fffffff) throw invalid("omni signal requires the full pid:birth identity from omni ps, not a bare PID.");
+  if (!match || Number(match[1]) > 0x7fffffff) throw invalid("hugr-fabric signal requires the full pid:birth identity from hugr-fabric ps, not a bare PID.");
   return { pid: Number(match[1]), birth: match[2] };
 }
 
@@ -213,7 +213,7 @@ function invalid(message) { return Object.assign(new Error(message), { code: "IN
 if (require.main === module) main().catch((error) => {
   const rollback = Array.isArray(error.rollbackErrors) && error.rollbackErrors.length ? error.rollbackErrors : undefined;
   if (process.argv.includes("--json")) process.stdout.write(`${JSON.stringify({ ok: false, error: { code: error.code ?? "IO", message: error.message, ...(error.status && { status: error.status }), ...(rollback && { rollbackErrors: rollback }) } })}\n`);
-  else process.stderr.write(`omni: ${safe(error.message)}${rollback ? `\nRollback needs attention: ${rollback.map(safe).join("; ")}` : ""}\n`);
+  else process.stderr.write(`hugr-fabric: ${safe(error.message)}${rollback ? `\nRollback needs attention: ${rollback.map(safe).join("; ")}` : ""}\n`);
   process.exitCode = 1;
 });
 

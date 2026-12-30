@@ -31,12 +31,12 @@ fn invocation(arm: &str, records: Vec<Record>) -> Invocation {
     }
 }
 
-/// A run where omni meets every target: a stop within its grace, K4 at std's speed, a soak with nothing grown.
+/// A run where fabric meets every target: a stop within its grace, K4 at std's speed, a soak with nothing grown.
 fn clean(soak: Record) -> Run {
     let stop = Record {
         stop_ms: Some(510),
         grace_ms: Some(500),
-        ..record("task", "omni")
+        ..record("task", "fabric")
     };
     let k4 = |arm| Record {
         pid_p50_us: Some(1000.0),
@@ -47,7 +47,7 @@ fn clean(soak: Record) -> Run {
         mode: Mode::Quick,
         langs: vec!["rust".into()],
         control: Ok("ok".into()),
-        invocations: vec![invocation("omni", vec![stop, k4("omni"), k4("std"), soak])],
+        invocations: vec![invocation("fabric", vec![stop, k4("fabric"), k4("std"), soak])],
         started: Instant::now(),
         deadline: Instant::now(),
         inject: false,
@@ -65,7 +65,7 @@ fn soak() -> Record {
     Record {
         before: Some(usage),
         after: Some(usage),
-        ..record("k6", "omni")
+        ..record("k6", "fabric")
     }
 }
 
@@ -128,11 +128,11 @@ fn a_skipped_task_still_counts_for_k1_and_its_failures() {
     let unobserved = skipped(Record {
         unobserved: true,
         fail: Some("K1 not observed: ps did not finish".into()),
-        ..record("task", "omni")
+        ..record("task", "fabric")
     });
     let orphaned = skipped(Record {
         orphans: 2,
-        ..record("task", "omni")
+        ..record("task", "fabric")
     });
     for (what, r) in [("unobserved", unobserved), ("orphans", orphaned)] {
         let mut run = clean(soak());

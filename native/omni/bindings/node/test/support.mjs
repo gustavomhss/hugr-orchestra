@@ -13,7 +13,7 @@ export const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..")
 
 /**
  * The fixture (`omni-fixture`) and, for the library, the supervisor, from this checkout's Cargo target dir
- * (`cargo build --workspace --bins`) unless `HUGR_OMNI_FIXTURE` / `HUGR_OMNI_SUPERVISOR` say otherwise. A missing
+ * (`cargo build --workspace --bins`) unless `HUGR_FABRIC_FIXTURE` / `HUGR_FABRIC_SUPERVISOR` say otherwise. A missing
  * binary throws: it is never skipped.
  */
 export function binaries() {
@@ -24,8 +24,8 @@ export function binaries() {
     if (!existsSync(path)) throw new Error(`${path} is missing: run \`cargo build --workspace --bins\` (or set ${variable})`);
     return path;
   };
-  process.env.HUGR_OMNI_SUPERVISOR = find("HUGR_OMNI_SUPERVISOR", "hugr-omni-supervisor");
-  return { fixture: find("HUGR_OMNI_FIXTURE", "omni-fixture") };
+  process.env.HUGR_FABRIC_SUPERVISOR = find("HUGR_FABRIC_SUPERVISOR", "hugr-fabric-supervisor");
+  return { fixture: find("HUGR_FABRIC_FIXTURE", "omni-fixture") };
 }
 
 /** The package under test: `bindings/node/index.js` (CommonJS; `createRequire` reads it the same on Node, Bun and Deno). */

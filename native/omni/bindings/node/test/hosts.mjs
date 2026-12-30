@@ -36,7 +36,7 @@ function until(watchers, ms, what, check) {
 
 /** `body(host, release)` with `host.mjs` started in `mode` (`release`: a file whose first line lets its child go). */
 export async function withHost(mode, body, { gc = false } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), "omni-host-"));
+  const dir = mkdtempSync(join(tmpdir(), "fabric-host-"));
   const release = join(dir, "release");
   writeFileSync(release, "");
   const [command, args] = hostCommand(script, [mode, release], { gc });

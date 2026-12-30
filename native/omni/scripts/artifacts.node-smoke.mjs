@@ -15,28 +15,28 @@ for (const [layout, prefix, tree] of [
   ["repository", "native/omni", "HEAD:native/omni"],
   ["standalone", "", "HEAD^{tree}"],
 ]) test(`ConPTY packaging resolves the same source and stage in the ${layout} layout`, () => {
-  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-conpty-layout-")));
-  const omni = join(tmp, prefix);
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "fabric-conpty-layout-")));
+  const fabric = join(tmp, prefix);
   try {
     const files = [
       "bindings/node/npm/vendor-conpty.mjs", "bindings/node/npm/pack.mjs", "bindings/node/npm/verify.mjs",
       "bindings/node/npm-names.cjs", "scripts/build-artifacts.mjs", "scripts/vendor-conpty.json",
     ];
     for (const file of files) {
-      mkdirSync(dirname(join(omni, file)), { recursive: true });
-      copyFileSync(join(root, file), join(omni, file));
+      mkdirSync(dirname(join(fabric, file)), { recursive: true });
+      copyFileSync(join(root, file), join(fabric, file));
     }
     const git = (...args) => execFileSync("git", ["-C", tmp, ...args], { encoding: "utf8" }).trim();
     git("init", "--quiet");
     git("add", "--", ...files.map((file) => join(prefix, file)));
-    git("-c", "user.name=Omni fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+    git("-c", "user.name=Fabric fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
       "commit", "--quiet", "-m", "packaging source fixture");
     const source = {
       headSHA: git("rev-parse", "HEAD"),
       treeHash: git("rev-parse", "HEAD^{tree}"),
       omniTreeHash: git("rev-parse", tree),
     };
-    const pin = JSON.parse(readFileSync(join(omni, "scripts/vendor-conpty.json"), "utf8"));
+    const pin = JSON.parse(readFileSync(join(fabric, "scripts/vendor-conpty.json"), "utf8"));
     const probe = `
       import assert from "node:assert/strict";
       import { join } from "node:path";
@@ -57,8 +57,8 @@ for (const [layout, prefix, tree] of [
       assert.equal(helper.conptyMode("linux-x64-gnu"), false);
     `;
     const args = ["--input-type=module", "-e", probe,
-      pathToFileURL(join(omni, "bindings/node/npm/vendor-conpty.mjs")).href,
-      pathToFileURL(join(omni, "bindings/node/npm/pack.mjs")).href, omni];
+      pathToFileURL(join(fabric, "bindings/node/npm/vendor-conpty.mjs")).href,
+      pathToFileURL(join(fabric, "bindings/node/npm/pack.mjs")).href, fabric];
     const pass = spawnSync(process.execPath, args, {
       cwd: tmp, encoding: "utf8", timeout: 10_000, env: { ...process.env, HUGR_PROOF_HEAD: source.headSHA },
     });
@@ -72,7 +72,7 @@ for (const [layout, prefix, tree] of [
       ["bindings/node/npm/verify.mjs", /usage: node verify\.mjs/],
       ["scripts/build-artifacts.mjs", /usage: node scripts\/build-artifacts\.mjs/],
     ]) {
-      const refused = spawnSync(process.execPath, [join(omni, file)], { cwd: tmp, encoding: "utf8", timeout: 10_000 });
+      const refused = spawnSync(process.execPath, [join(fabric, file)], { cwd: tmp, encoding: "utf8", timeout: 10_000 });
       assert.equal(refused.status, 1, refused.stderr);
       assert.match(refused.stderr, usage);
     }
@@ -94,8 +94,8 @@ test("platform schema matches shipped optional dependencies exactly", () => {
 
 for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""]]) {
   test(`source and public manifests retain the real main package in the ${layout} layout`, () => {
-    const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-main-package-")));
-    const omni = join(tmp, prefix);
+    const tmp = realpathSync(mkdtempSync(join(tmpdir(), "fabric-main-package-")));
+    const fabric = join(tmp, prefix);
     try {
       const main = JSON.parse(readFileSync(join(root, "bindings/node/npm/package.json"), "utf8"));
       const files = [
@@ -104,18 +104,18 @@ for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""
         "LICENSE-MIT", "LICENSE-APACHE", ...main.files.map((file) => `bindings/node/${file}`),
       ];
       for (const file of files) {
-        mkdirSync(dirname(join(omni, file)), { recursive: true });
-        copyFileSync(join(root, file), join(omni, file));
+        mkdirSync(dirname(join(fabric, file)), { recursive: true });
+        copyFileSync(join(root, file), join(fabric, file));
       }
-      const workspacePath = join(omni, "bindings/node/package.json");
-      const publicPath = join(omni, "bindings/node/npm/package.json");
+      const workspacePath = join(fabric, "bindings/node/package.json");
+      const publicPath = join(fabric, "bindings/node/npm/package.json");
       const workspaceBytes = readFileSync(workspacePath);
       const publicBytes = readFileSync(publicPath);
       const workspace = JSON.parse(workspaceBytes);
       assert.equal(workspace.private, true);
       assert.equal(workspace.optionalDependencies, undefined);
       assert.equal(main.private, undefined);
-      const pack = join(omni, "bindings/node/npm/pack.mjs");
+      const pack = join(fabric, "bindings/node/npm/pack.mjs");
       const probe = 'const { publicManifest } = await import(process.argv[1]); process.stdout.write(JSON.stringify(publicManifest()));';
       const read = () => spawnSync(process.execPath, ["--input-type=module", "-e", probe, pathToFileURL(pack).href], {
         cwd: tmp, encoding: "utf8", timeout: 10_000,
@@ -131,7 +131,7 @@ for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""
       const first = Object.keys(main.optionalDependencies)[0];
       for (const [name, file, mutate, diagnostic] of [
         ["missing optional", publicPath, (value) => { delete value.optionalDependencies[first]; }, /optionalDependencies must be/],
-        ["extra optional", publicPath, (value) => { value.optionalDependencies["hugr-omni-unknown"] = main.version; }, /optionalDependencies must be/],
+        ["extra optional", publicPath, (value) => { value.optionalDependencies["hugr-fabric-unknown"] = main.version; }, /optionalDependencies must be/],
         ["wrong optional version", publicPath, (value) => { value.optionalDependencies[first] = `${main.version}-wrong`; }, /optionalDependencies must be/],
         ["workspace metadata", workspacePath, (value) => { value.description += " drift"; }, /metadata must match/],
         ["public metadata", publicPath, (value) => { value.description += " drift"; }, /metadata must match/],
@@ -164,9 +164,9 @@ for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""
       const tar = (...args) => execFileSync(process.platform === "darwin" ? "/usr/bin/tar" : "tar", args, { cwd: join(out, "tarballs"), timeout: 10_000 });
       const listing = tar("-tvzf", archive).toString("utf8").trim().split("\n").map((line) => line.split(/\s+/));
       const payload = [
-        ...main.files.map((file) => [file, join(omni, "bindings/node", file)]),
-        ...["LICENSE-MIT", "LICENSE-APACHE"].map((file) => [file, join(omni, file)]),
-        ["README.md", join(omni, "bindings/node/README.md")],
+        ...main.files.map((file) => [file, join(fabric, "bindings/node", file)]),
+        ...["LICENSE-MIT", "LICENSE-APACHE"].map((file) => [file, join(fabric, file)]),
+        ["README.md", join(fabric, "bindings/node/README.md")],
         ["package.json", join(out, "stage", main.name, "package.json")],
       ];
       assert.deepEqual(listing.map((entry) => entry.at(-1)).sort(), payload.map(([name]) => `package/${name}`).sort());
@@ -186,7 +186,7 @@ for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""
 }
 
 test("empty, truncated, unknown and wrong-CPU artifact inputs fail closed", () => {
-  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-artifact-control-")));
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "fabric-artifact-control-")));
   try {
     const addon = join(tmp, "addon.node");
     const sup = join(tmp, "supervisor");
@@ -213,13 +213,13 @@ test("empty, truncated, unknown and wrong-CPU artifact inputs fail closed", () =
 });
 
 test("pack command rejects empty Cargo artifact directory", () => {
-  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-empty-pack-")));
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "fabric-empty-pack-")));
   try {
     const result = spawnSync(process.execPath, [join(root, "bindings/node/npm/pack.mjs"), join(tmp, "out"), "darwin-arm64"], {
       cwd: root, encoding: "utf8", env: { ...process.env, CARGO_TARGET_DIR: tmp },
     });
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /libhugr_omni_node\.dylib is missing/);
+    assert.match(result.stderr, /libhugr_fabric_node\.dylib is missing/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -251,10 +251,10 @@ if (process.env.HUGR_PROOF_REAL === "true") test("real shipped binaries pass; em
   const id = process.env.HUGR_PROOF_ID;
   assert(PLATFORMS[id], "HUGR_PROOF_ID must name the built target");
   const artifacts = process.env.HUGR_PROOF_ARTIFACTS ?? join(root, "dist/omni");
-  const addon = join(artifacts, id, "hugr_omni.node");
-  const supervisor = join(artifacts, id, `hugr-omni-supervisor${PLATFORMS[id].os === "win32" ? ".exe" : ""}`);
-  const service = join(artifacts, id, `hugr-omni-service${PLATFORMS[id].os === "win32" ? ".exe" : ""}`);
-  const tmp = mkdtempSync(join(tmpdir(), "omni-real-mutation-"));
+  const addon = join(artifacts, id, "hugr_fabric.node");
+  const supervisor = join(artifacts, id, `hugr-fabric-supervisor${PLATFORMS[id].os === "win32" ? ".exe" : ""}`);
+  const service = join(artifacts, id, `hugr-fabric-service${PLATFORMS[id].os === "win32" ? ".exe" : ""}`);
+  const tmp = mkdtempSync(join(tmpdir(), "fabric-real-mutation-"));
   try {
     validateBinaries(id, addon, supervisor, service);
     const broken = join(tmp, "mutant");

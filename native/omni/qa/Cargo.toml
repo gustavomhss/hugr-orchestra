@@ -1,6 +1,6 @@
 [package]
-name = "omni-qa"
-description = "The QA harness of hugr-omni: real workloads against omni and the stdlib, reported as KPIs (PLAN §4.2)."
+name = "fabric-qa"
+description = "The QA harness of hugr-fabric: real workloads against fabric and the stdlib, reported as KPIs (PLAN §4.2)."
 version = "0.0.0"
 edition = "2024"
 rust-version = "1.98"
@@ -11,7 +11,7 @@ publish = false
 [workspace]
 
 [dependencies]
-hugr-omni = { path = "../crates/hugr-omni" }
+hugr-fabric = { path = "../crates/hugr-fabric" }
 tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "time", "sync", "macros"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

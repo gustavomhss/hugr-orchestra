@@ -93,7 +93,7 @@ export async function expectLife(pids, wantAlive, withinMs) {
 
 /** A fresh, canonical directory for one scenario (macOS: `/private/var/...`; Windows: no `\\?\` prefix), so a child's `cwd` prints exactly `${TMP}`. */
 export function tmp(seq) {
-  const dir = join(tmpdir(), `omni-contract-${process.pid}-${seq}`);
+  const dir = join(tmpdir(), `fabric-contract-${process.pid}-${seq}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   return realpathSync(dir).replace(/^\\\\\?\\/, "");

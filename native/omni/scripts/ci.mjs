@@ -8,8 +8,9 @@
 //                                  docs block run for real, K4 on a release build and the npm packages (K9)
 //   --release --source-only       runs the source steps for native qualification, whose workflow owns K4 and K9
 //
-// A v* tag or RELEASE=1 means --release. TEST_FILTER is passed to `cargo test`. Stops at the first failing step and
-// prints how long each step took.
+// A v* tag or RELEASE=1 means --release. TEST_FILTER is passed to `cargo test`. Full manual runs collect independent
+// consumer and workspace failures together. Prerequisite failures always stop the gate immediately.
+import { workspaceTests } from "../runtime/qa/evidence/process-cut.mjs";
 import { spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -34,13 +35,40 @@ const npx = (...a) => ["npx", "-y", ...a];
 const bun = (...args) => npx(sourceOnly ? "bun@1.4.5" : "bun@1", ...args);
 const deno = (...args) => npx(sourceOnly ? "deno@2.9.6" : "deno@2", ...args);
 // The direct Bun suites do not call test/support.mjs. Windows checkout tests must explicitly select the built supervisor.
-const checkoutSupervisor = () => os === "windows" && !process.env.HUGR_OMNI_SUPERVISOR
-  ? { HUGR_OMNI_SUPERVISOR: resolve(target, "debug", "hugr-omni-supervisor.exe") }
+const checkoutSupervisor = () => os === "windows" && !process.env.HUGR_FABRIC_SUPERVISOR
+  ? { HUGR_FABRIC_SUPERVISOR: resolve(target, "debug", "hugr-fabric-supervisor.exe") }
   : {};
 const tsc = (p) => npx("-p", "typescript@5", "tsc", "-p", p);
 
 function host() {
   return spawnSync("rustc", ["-vV"], { encoding: "utf8" }).stdout.match(/^host: (.+)$/m)[1];
+}
+
+const qualification = process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && !filter.length;
+function consumers(profile) {
+  const opts = ["--profile", join(target, profile), "--require-complete", "--reuse"];
+  return [
+    { name: "Fabric Rust host " + profile, cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi",
+      "--example", "rust_host", ...(profile === "release" ? ["--release"] : [])] },
+    { name: "installed Fabric consumers " + profile, collect: qualification, cmd: ["node", "runtime/qa/qualification/installed.mjs", profile] },
+    ...["bun", "deno"].map(runtime => ({
+      name: "installed Fabric " + runtime + " " + profile, collect: qualification,
+      cmd: npx("-p", runtime === "bun" ? "bun@1" : "deno@2", "node", "runtime/sdk/typescript/qualify.mjs",
+        "--host", runtime, ...opts),
+    })),
+  ];
+}
+
+function prepareProtobuf() {
+  const installed = () => spawnSync("protoc", ["--version"], { stdio: "inherit" }).status === 0;
+  if (installed()) return null;
+  const [program, ...args] = {
+    linux: ["sudo", "apt-get", "install", "-y", "protobuf-compiler"],
+    darwin: ["brew", "install", "protobuf"],
+    windows: ["choco", "install", "protoc", "-y", "--no-progress"],
+  }[os];
+  const setup = spawnSync(program, args, { stdio: "inherit", env: { ...process.env, HOMEBREW_NO_AUTO_UPDATE: "1" } });
+  return setup.status === 0 && installed() ? null : "protoc is required to qualify the isolated provider";
 }
 
 // Each step: a name, a command (array, run without a shell) or a function, the OSes it runs on, and whether only a
@@ -62,6 +90,9 @@ const steps = [
   { name: "docs blocks (static)", on: lint, cmd: ["node", "scripts/readme-check/check.mjs", "--static"] },
   { name: "skills", on: lint, cmd: ["node", "scripts/skill-check/check.mjs"] },
   { name: "skill blocks (static)", on: lint, cmd: () => ["node", "scripts/readme-check/check.mjs", "--static", ...skillDocs()] },
+  { name: "Fabric contracts (types)", on: lint, cmd: tsc("contracts/tsconfig.json") },
+  { name: "Fabric contracts", cmd: ["node", "--experimental-strip-types", "--test", "contracts/v1.test.mjs"] },
+  { name: "Fabric runtime ABI catalog", cmd: ["node", "--test", "runtime/abi/catalog/catalog.test.mjs"] },
   { name: "tsc", on: lint, cmd: tsc("bindings/node/tsconfig.json") },
   { name: "tsc (tests)", on: lint, cmd: tsc("bindings/node/test/tsconfig.json") },
   { name: "service CLI", on: lint, cmd: ["node", "--test", "bindings/node/cli/test/args.test.cjs", "bindings/node/cli/test/client.test.cjs", "bindings/node/cli/test/install.test.cjs", "bindings/node/cli/test/shell.test.cjs", "bindings/node/cli/test/sessions.test.cjs", "bindings/node/cli/test/shell-guard.test.cjs"] },
@@ -71,11 +102,14 @@ const steps = [
 
   // The suite on this OS.
   { name: "build", cmd: ["cargo", "build", "--workspace", "--bins"] },
-  { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-omni-node"] },
+  { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
+  { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs", "runtime/sdk/agent/agent.test.mjs"] },
+  { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
+  ...consumers("debug"),
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
   { name: "readme-check teeth", on: lint, cmd: ["node", "--test", "scripts/readme-check/check.test.mjs"] },
-  { name: "cargo test", cmd: ["cargo", "test", "--workspace", "--no-fail-fast", "--", ...filter] },
+  { name: "cargo test", collect: qualification, run: () => workspaceTests("cargo", ["test", "--workspace", "--no-fail-fast", "--", ...filter], filter.length > 0) },
   { name: "TS runner teeth", cmd: ["node", "bindings/node/test/teeth.mjs"] },
   { name: "TS contract (node 22)", cmd: ["node", "bindings/node/test/contract.mjs"] },
   { name: "TS idioms (node 22)", cmd: ["node", "bindings/node/test/idioms.mjs"] },
@@ -88,21 +122,34 @@ const steps = [
   { name: "quarantine (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/quarantine-windows.test.ts"), env: checkoutSupervisor },
   { name: "selective stop (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/selective-stop-windows.test.ts"), env: checkoutSupervisor },
 
+  // Isolate the unpublished cryptographic provider from ordinary builds.
+  ...(qualification ? [
+    { name: "Fabric release candidates", cmd: ["cargo", "build", "--locked", "--release",
+      "-p", "fabric-runtime-cli", "-p", "omni-fixture", "-p", "fabric-supervisor",
+      "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
+    ...consumers("release"),
+    { name: "Fabric CLI origin continuity", collect: qualification, on: ["linux", "windows"], cmd: ["node", "runtime/qa/qualification/continuity.mjs"] },
+    { name: "Fabric LIB1 protobuf compiler", run: prepareProtobuf },
+    { name: "Fabric LIB1 isolated provider",
+      cmd: ["cargo", "test", "--locked", "--manifest-path", "runtime/transport/link/qualification/Cargo.toml",
+        "--target-dir", resolve(target, "link-qualification")] },
+  ] : []),
+
   // Release only.
-  { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", "x86_64-unknown-linux-musl"] },
+  { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", "x86_64-unknown-linux-musl"] },
   { name: "musl supervisor is static", on: ["linux"], release: true, run: () => {
-    const elf = spawnSync("readelf", ["-l", join(target, "x86_64-unknown-linux-musl/release/hugr-omni-supervisor")], { encoding: "utf8" });
+    const elf = spawnSync("readelf", ["-l", join(target, "x86_64-unknown-linux-musl/release/hugr-fabric-supervisor")], { encoding: "utf8" });
     return elf.status === 0 && !elf.stdout.includes("INTERP") ? null : "the supervisor is dynamically linked (or readelf failed)";
   } },
-  { name: "supervisor suite (musl)", on: ["linux"], release: true, cmd: ["cargo", "test", "-p", "omni-supervisor", "--no-fail-fast"],
-    env: () => ({ HUGR_OMNI_SUPERVISOR: join(process.cwd(), target, "x86_64-unknown-linux-musl/release/hugr-omni-supervisor") }) },
+  { name: "supervisor suite (musl)", on: ["linux"], release: true, cmd: ["cargo", "test", "-p", "fabric-supervisor", "--no-fail-fast"],
+    env: () => ({ HUGR_FABRIC_SUPERVISOR: join(process.cwd(), target, "x86_64-unknown-linux-musl/release/hugr-fabric-supervisor") }) },
   ...["contract", "idioms"].flatMap((t) => [
     { name: `TS ${t} (node 24)`, release: true, cmd: npx("node@24", `bindings/node/test/${t}.mjs`) },
     ...(t === "contract" ? [] : [{ name: `TS ${t} (bun)`, release: true, cmd: bun(`bindings/node/test/${t}.mjs`) }]),
     { name: `TS ${t} (deno)`, release: true, cmd: deno("run", "-A", `bindings/node/test/${t}.mjs`) },
   ]),
   { name: "release workspace binaries", release: true, cmd: ["cargo", "build", "--release", "--workspace", "--bins"] },
-  { name: "transport latency regression (echo supervisor)", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-omni", "--no-fail-fast", "--", "k4"] },
+  { name: "transport latency regression (echo supervisor)", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-fabric", "--no-fail-fast", "--", "k4"] },
   ...(sourceOnly ? [] : packageSteps()),
   { name: "docs blocks (run, service commands require their exact receipt)", release: true, cmd: ["node", "scripts/readme-check/check.mjs"],
     env: () => os === "linux" ? { HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {} },
@@ -134,7 +181,7 @@ function packageSteps() {
     { name: "K4 real spawn and exit with shipped binaries (Rust and Node)", on: ["linux"], release: true, cmd: ["node", "scripts/k4-ci.mjs"] },
     { name: "K9 artifact mutation controls", on: ["linux"], release: true, cmd: ["node", "--test", "scripts/artifacts.node-smoke.mjs"], env: () => ({ HUGR_PROOF_REAL: "true" }) },
     { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist/npm", "linux-x64-gnu"] },
-    { name: "K9 build", on: ["darwin"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },
+    { name: "K9 build", on: ["darwin"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-fabric-node", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", host()] },
     { name: "K9 pack", on: ["darwin"], release: true, cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist", macTarget()] },
     { name: "K9 build", on: ["windows"], release: true, cmd: () => ["node", "scripts/build-artifacts.mjs", windowsTarget()] },
     { name: "K9 pack", on: ["windows"], release: true, cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist/npm", windowsTarget()] },
@@ -145,6 +192,7 @@ function packageSteps() {
 const plan = steps.filter((s) => (!s.on || s.on.includes(os)) && (!s.release || release));
 console.log(`ci: ${plan.length} steps on ${os}${release ? " (release)" : ""}`);
 const times = [];
+const failures = [];
 for (const s of plan) {
   console.log(`\n=== ${s.name}`);
   const t0 = Date.now();
@@ -159,12 +207,18 @@ for (const s of plan) {
   }
   times.push([s.name, (Date.now() - t0) / 1000]);
   if (failure) {
-    report();
+    failures.push(s.name);
     console.error(`\nci: FAILED at "${s.name}": ${failure}`);
+    if (s.collect) continue;
+    report();
     process.exit(1);
   }
 }
 report();
+if (failures.length) {
+  console.error("ci: failed steps: " + failures.join(", "));
+  process.exit(1);
+}
 console.log("\nci: green");
 
 function report() {

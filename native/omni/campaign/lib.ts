@@ -233,7 +233,7 @@ export function members(nonce: string, rows = table()) {
   return { members: found, wrappers }
 }
 
-const SUPERVISOR = /(^|[\\/"])hugr-omni-supervisor(\.exe)?("|\s|$)/
+const SUPERVISOR = /(^|[\\/"])hugr-fabric-supervisor(\.exe)?("|\s|$)/
 
 /** Every exact member AND wrapper must have a supervisor under a pinned campaign host. */
 export function control(nonce: string, size: number, hosts: Identity[], rows = table()) {

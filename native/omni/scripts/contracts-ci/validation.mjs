@@ -93,7 +93,7 @@ export function judgeMatrix(id, receipts) {
   assert.deepEqual(receipts.map((receipt) => receipt.mode).sort(), [...modes].sort(), "missing/duplicate runtime");
   const first = receipts[0];
   for (const receipt of receipts) {
-    assert.equal(receipt.schema, "hugr-omni-linux-contracts-v1");
+    assert.equal(receipt.schema, "hugr-fabric-linux-contracts-v1");
     assert.equal(receipt.id, id);
     assert.equal(receipt.status, "pass", "runtime qualification did not finish");
     assert.deepEqual(receipt.source, first.source, "mixed source identities");
@@ -103,7 +103,7 @@ export function judgeMatrix(id, receipts) {
     assert(Number.isInteger(receipt.inputs.count) && receipt.inputs.count > 0, "empty harness identity");
     assert.deepEqual(receipt.artifact, first.artifact, "mixed staged binaries");
     sha256(receipt.artifact.buildReceiptSha256);
-    for (const file of ["hugr_omni.node", "hugr-omni-supervisor", "hugr-omni-service"]) sha256(receipt.artifact.sha256[file]);
+    for (const file of ["hugr_fabric.node", "hugr-fabric-supervisor", "hugr-fabric-service"]) sha256(receipt.artifact.sha256[file]);
     sha256(receipt.fixture.sha256);
     assert.equal(receipt.fixture.sha256, first.fixture.sha256, "mixed fixture binaries");
     for (const field of ["repository", "runId", "attempt", "job"]) {
@@ -115,7 +115,7 @@ export function judgeMatrix(id, receipts) {
     for (const [key, value] of Object.entries(host)) assert.equal(receipt.host[key], value, "wrong host " + key);
     judgeRuntime(id, receipt.mode, receipt.runtime);
     if (receipt.mode !== "rust") {
-      assert.equal(receipt.addonAlias.sha256, receipt.artifact.sha256["hugr_omni.node"], "alias is not the staged release addon");
+      assert.equal(receipt.addonAlias.sha256, receipt.artifact.sha256["hugr_fabric.node"], "alias is not the staged release addon");
       assert.equal(receipt.addonAlias.sha256After, receipt.addonAlias.sha256, "addon alias changed");
     }
     assert.deepEqual(receipt.suites.map((suite) => suite.name), requiredSuites(receipt.mode), "missing/duplicate/out-of-order suite");

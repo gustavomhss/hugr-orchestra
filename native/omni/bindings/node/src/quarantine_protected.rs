@@ -1,5 +1,5 @@
 //! Async adapter for the protected Linux quarantine primitive.
-use hugr_omni::binding::quarantine_protected_linux;
+use hugr_fabric::binding::quarantine_protected_linux;
 use napi::bindgen_prelude::{AsyncTask, Either, Null};
 use napi::{Env, Task};
 use napi_derive::napi;

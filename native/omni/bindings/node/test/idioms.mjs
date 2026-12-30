@@ -1,6 +1,6 @@
 // C-TS-01, the TS idiom tests (ACC-02): what is specific to TypeScript in the public API, through `bindings/node` and the
 // fixture, with no framework. RED until W13 replaces the W00 stub (every `spawn` throws `IO: not implemented yet`); they
-// cover `for await`, `await using` (disposal awaits `stop()`), `AbortSignal`, `OmniError.code`, the PipeChild/PtyChild
+// cover `for await`, `await using` (disposal awaits `stop()`), `AbortSignal`, `FabricError.code`, the PipeChild/PtyChild
 // split and zero `any`; and the host's lifecycle (`host.mjs`, run as a subprocess under this runtime): a live Child keeps
 // the event loop alive, the GC never kills a child, and a host that ends or dies in any way leaves no tree behind
 // (GUARANTEES.md). The overload types themselves are `overloads.ts`, checked by `tsc -p test/tsconfig.json`.
@@ -16,25 +16,25 @@ import { OS, expectLife, life } from "./runner/os.mjs";
 import { binaries, loadApi, root } from "./support.mjs";
 
 const { fixture } = binaries();
-const { run, spawn, OmniError } = loadApi();
+const { run, spawn, FabricError } = loadApi();
 
-/** What `fn` throws, which must be an `OmniError` with `code`. */
+/** What `fn` throws, which must be a `FabricError` with `code`. */
 const thrown = (fn, code) => {
   try {
     fn();
   } catch (e) {
-    return isOmni(e, code);
+    return isFabric(e, code);
   }
   throw new Error(`expected ${code} to be thrown, but nothing was`);
 };
-/** What a promise rejects with, which must be an `OmniError` with `code`. */
+/** What a promise rejects with, which must be a `FabricError` with `code`. */
 const rejects = (promise, code) =>
   promise.then(
     () => assert.fail(`expected ${code}, but it resolved`),
-    (e) => isOmni(e, code),
+    (e) => isFabric(e, code),
   );
-function isOmni(e, code) {
-  assert.ok(e instanceof OmniError && e instanceof Error, `want an OmniError, got ${e?.stack ?? e}`);
+function isFabric(e, code) {
+  assert.ok(e instanceof FabricError && e instanceof Error, `want a FabricError, got ${e?.stack ?? e}`);
   assert.ok(e.code === code, `want ${code}, got ${e.code}: ${e.message}`);
   return e;
 }
@@ -126,8 +126,8 @@ test("AbortSignal: aborting a `run` rejects it with ABORTED", async () => {
   await rejects(done, "ABORTED");
 });
 
-test("OmniError: an Error with a `code`, thrown synchronously by spawn and rejecting run", async () => {
-  const program = "omni-no-such-program-xyz";
+test("FabricError: an Error with a `code`, thrown synchronously by spawn and rejecting run", async () => {
+  const program = "fabric-no-such-program-xyz";
   const sync = thrown(() => spawn(program), "NOT_FOUND");
   assert.ok(sync.message.includes(program), sync.message);
   const rejected = await rejects(run(program), "NOT_FOUND");
@@ -150,7 +150,7 @@ test("a value index.d.ts does not allow is INVALID_ARGUMENT naming the field and
   const options = [
     [{ stdin: "bogus" }, 'stdin is "bogus"'],
     [{ timeoutMs: "x" }, 'timeoutMs is "x"'],
-    [{ env: { OMNI_K: 1 } }, "env.OMNI_K is 1"],
+    [{ env: { FABRIC_K: 1 } }, "env.FABRIC_K is 1"],
     [{ pty: { cols: "80" } }, 'pty.cols is "80"'],
     [{ signal: {} }, "signal is an object"],
   ];

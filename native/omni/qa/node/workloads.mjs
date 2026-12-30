@@ -20,8 +20,8 @@ export async function tests(runner) {
     ["cargo-test", "cargo", ["test", "--offline", "--locked", "-q"], 500, "test result: ok", "semver"],
     ["npm-test", "npm", ["test"], 3000, "Tests:", "commander"],
   ];
-  // --quick runs the whole suites through omni only (they take most of its time); --full through both arms.
-  const both = runner.arm === "omni" || process.env.HUGR_QA_MODE === "full";
+  // --quick runs the whole suites through fabric only (they take most of its time); --full through both arms.
+  const both = runner.arm === "fabric" || process.env.HUGR_QA_MODE === "full";
   for (let rep = 0; rep < setup.sizes.reps; rep++) {
     for (const [name, program, args, cut, passed, dir] of suites) {
       const runs = [[name, SUITE], [`${name}-cut`, cut]].filter(([, t]) => both || t !== SUITE);
@@ -44,7 +44,7 @@ export async function tests(runner) {
 
 /** QA-B: Vite through `npm run dev`, up until it serves, then stopped. */
 export async function devServer(runner) {
-  const base = runner.arm === "omni" ? 41500 : 41700;
+  const base = runner.arm === "fabric" ? 41500 : 41700;
   for (let round = 0; round < setup.sizes.rounds; round++) {
     const ctx = runner.ctx();
     const port = String(base + round);
@@ -63,9 +63,9 @@ export async function devServer(runner) {
   }
 }
 
-/** QA-C (omni only): shells and REPLs in a terminal: a command, Ctrl-C on a long one, `exit`. */
+/** QA-C (fabric only): shells and REPLs in a terminal: a command, Ctrl-C on a long one, `exit`. */
 export async function shells(runner) {
-  if (runner.arm !== "omni") throw new Error("QA-C has no std arm: the stdlib has no terminal");
+  if (runner.arm !== "fabric") throw new Error("QA-C has no std arm: the stdlib has no terminal");
   const STEP = 20_000;
   const all = JSON.parse(readFileSync(join(setup.root, "qa/workloads/shells.json"), "utf8")).shells;
   for (const shell of all.filter((s) => s.os.includes(setup.os))) {
@@ -108,12 +108,12 @@ export async function misbehave(runner) {
   const FLOOD = 32 << 20;
   const LINES = 100_000;
   const arm = runner.arm;
-  const omniEnds = (r) => {
-    if (arm === "omni" && r.how !== "exit") throw new Error(`ended as ${r.how}, not by the root's exit`);
+  const fabricEnds = (r) => {
+    if (arm === "fabric" && r.how !== "exit") throw new Error(`ended as ${r.how}, not by the root's exit`);
     return {};
   };
   const tasks = {
-    daemon: async (ctx) => omniEnds(await run(arm, ctx.fixture(["out=up\\n", "tree=1", "exit=0"], { timeoutMs: TIMEOUT, graceMs: GRACE }), ctx)),
+    daemon: async (ctx) => fabricEnds(await run(arm, ctx.fixture(["out=up\\n", "tree=1", "exit=0"], { timeoutMs: TIMEOUT, graceMs: GRACE }), ctx)),
     "ignore-term": async (ctx) => {
       const proc = spawn(arm, ctx.fixture(["ignore-term", "tree=2:resist", "hang"]), ctx);
       await proc.expect("PID 2 ", 10_000);
@@ -139,7 +139,7 @@ export async function misbehave(runner) {
       try {
         const fixture = setup.fixture.replaceAll("\\", "/"); // the editor goes through git's sh
         const env = { ...ctx.env, ...gitEnv(repo), GIT_EDITOR: `"${fixture}" read-line argv` };
-        return omniEnds(await run(arm, ctx.spec("git", ["commit"], { cwd: repo, env, timeoutMs: TIMEOUT, graceMs: GRACE }), ctx));
+        return fabricEnds(await run(arm, ctx.spec("git", ["commit"], { cwd: repo, env, timeoutMs: TIMEOUT, graceMs: GRACE }), ctx));
       } finally {
         rmSync(repo, { recursive: true, force: true });
       }
@@ -190,7 +190,7 @@ export async function misbehave(runner) {
 
 /** A repository with one staged file, configured only by its own files (no user or system git config). */
 function scratchRepo(tag) {
-  const repo = join(tmpdir(), `omni-qa-${tag}`);
+  const repo = join(tmpdir(), `fabric-qa-${tag}`);
   mkdirSync(repo, { recursive: true });
   writeFileSync(join(repo, "a.txt"), "a\n");
   for (const args of [["init", "-q"], ["add", "a.txt"]]) {
@@ -217,7 +217,7 @@ export async function agentLoop(runner) {
       const ctx = runner.ctx();
       let cwd = join(setup.cache, cmd.cwd);
       if (cmd.cwd === "@tmp") {
-        cwd = join(tmpdir(), `omni-qa-${ctx.tag}`);
+        cwd = join(tmpdir(), `fabric-qa-${ctx.tag}`);
         mkdirSync(cwd, { recursive: true });
         writeFileSync(join(cwd, "package.json"), "{}\n");
         scratch.push(cwd);
@@ -228,7 +228,7 @@ export async function agentLoop(runner) {
       const body = async () => {
         const r = await run(runner.arm, spec, ctx);
         if (!cancelled && !ok(r)) throw new Error(`${r.how} ${r.code}: ${tail(text(r))}`);
-        if (cancelled && runner.arm === "omni" && !(ok(r) || r.how === "aborted")) {
+        if (cancelled && runner.arm === "fabric" && !(ok(r) || r.how === "aborted")) {
           throw new Error(`cancelled, it ended as ${r.how} ${r.code}`);
         }
         return {};

@@ -57,14 +57,14 @@ pub const TOOL_BOUND: Duration = Duration::from_secs(30);
 /// Max setup time for the pipe fixture and its verified supervisor console identity.
 pub const CONSOLE_SETUP_WITHIN: Duration = Duration::from_secs(45);
 
-/// The Windows Omni workload runners that begin with a pipe-only console identity handshake.
+/// The Windows Fabric workload runners that begin with a pipe-only console identity handshake.
 pub fn prepares_console(workload: &str, arm: &str) -> bool {
-    cfg!(windows) && arm == "omni" && matches!(workload, "QA-A" | "QA-B" | "QA-C" | "QA-D" | "QA-E")
+    cfg!(windows) && arm == "fabric" && matches!(workload, "QA-A" | "QA-B" | "QA-C" | "QA-D" | "QA-E")
 }
 
 /// Windows K6 pins during its existing first pipe tree; QA-A–E pin before their workloads.
 pub fn requires_console(workload: &str, arm: &str) -> bool {
-    prepares_console(workload, arm) || (cfg!(windows) && workload == "K6" && arm == "omni")
+    prepares_console(workload, arm) || (cfg!(windows) && workload == "K6" && arm == "fabric")
 }
 
 /// One task to look for: its marker value, the roots it started, and when it started.
@@ -165,7 +165,7 @@ pub fn reap(victims: &[Victim]) -> Reaped {
         Ok(now) => now,
         Err(e) => {
             eprintln!(
-                "omni-qa: could not confirm the leftovers {:?} before a kill: {e}",
+                "fabric-qa: could not confirm the leftovers {:?} before a kill: {e}",
                 pids()
             );
             return Reaped::default();
@@ -173,7 +173,7 @@ pub fn reap(victims: &[Victim]) -> Reaped {
     };
     let (sure, left) = confirmed(victims, &now);
     if !left.is_empty() {
-        eprintln!("omni-qa: left running (link unconfirmable): {left:?}");
+        eprintln!("fabric-qa: left running (link unconfirmable): {left:?}");
     }
     let killed = if sure.is_empty() {
         Ok(Vec::new())
@@ -191,7 +191,7 @@ pub fn reap(victims: &[Victim]) -> Reaped {
         crate::bounded::run(&mut kill, TOOL_BOUND).map(|_| sure)
     };
     let killed = killed.unwrap_or_else(|e| {
-        eprintln!("omni-qa: could not kill the leftovers {:?}: {e}", pids());
+        eprintln!("fabric-qa: could not kill the leftovers {:?}: {e}", pids());
         Vec::new()
     });
     Reaped { killed, left }
@@ -239,7 +239,7 @@ pub struct Usage {
     pub rss_kb: u64,
 }
 
-/// K6's figures for a host and, once it has one, its supervisor (its child named `hugr-omni-supervisor`).
+/// K6's figures for a host and, once it has one, its supervisor (its child named `hugr-fabric-supervisor`).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct HostUsage {
     pub host: Usage,

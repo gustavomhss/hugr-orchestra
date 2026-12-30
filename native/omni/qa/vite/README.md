@@ -17,4 +17,4 @@ Both files are inputs, not code. Update the lock together with `package.json`; t
 
 Someone running `qa/run`. No workflow under `.github/workflows` runs the QA harness today.
 
-Back to [Omni](../../README.md) or the [QA harness](../README.md).
+Back to [Fabric](../../README.md) or the [QA harness](../README.md).

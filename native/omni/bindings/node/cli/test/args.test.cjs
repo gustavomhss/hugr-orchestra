@@ -14,10 +14,10 @@ test("an individual signal requires a birth identity and force cannot modify ins
 });
 
 test("state paths honor explicit and XDG locations and reject relative or injected values", () => {
-  assert.equal(resolveStateDir({ platform: "linux", env: {}, home: "/home/developer" }), "/home/developer/.local/state/hugr-omni");
-  assert.equal(resolveStateDir({ platform: "linux", env: { XDG_STATE_HOME: "/state" }, home: "/home/developer" }), "/state/hugr-omni");
-  assert.equal(resolveStateDir({ platform: "darwin", env: {}, home: "/Users/developer" }), "/Users/developer/Library/Application Support/hugr-omni");
-  assert.equal(resolveStateDir({ env: {}, override: "/private/omni" }), "/private/omni");
+  assert.equal(resolveStateDir({ platform: "linux", env: {}, home: "/home/developer" }), "/home/developer/.local/state/hugr-fabric");
+  assert.equal(resolveStateDir({ platform: "linux", env: { XDG_STATE_HOME: "/state" }, home: "/home/developer" }), "/state/hugr-fabric");
+  assert.equal(resolveStateDir({ platform: "darwin", env: {}, home: "/Users/developer" }), "/Users/developer/Library/Application Support/hugr-fabric");
+  assert.equal(resolveStateDir({ env: {}, override: "/private/fabric" }), "/private/fabric");
   assert.equal(resolveConfigHome({ XDG_CONFIG_HOME: "/configuration" }, "/home/developer"), "/configuration");
   for (const override of ["relative", "/tmp/injected\npath", ""]) assert.throws(() => resolveStateDir({ override }), { code: "INVALID_PATH" });
   assert.throws(() => resolveStateDir({ platform: "win32", env: {}, home: "/home/developer" }), { code: "UNSUPPORTED_PLATFORM" });
