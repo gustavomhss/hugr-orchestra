@@ -69,7 +69,7 @@ async function fixture() {
   const snapshot = parseOwnSnapshot(
     JSON.stringify({
       schemaVersion: 1,
-      snapshot: "genesis-fixture",
+      snapshot: `atlas-own-export:v2:${revision}`,
       sourceRevision: revision,
       units: units.map((unit, index) => ({
         unit: { level: "module", id: unit, grounding: null },
@@ -220,6 +220,22 @@ function reset() {
 }
 
 describe("V2 atlas_context", () => {
+  test("a generated skill points directly to the right verified unit even with identical leaf names", async () => {
+    reset()
+    const snapshot = parseOwnSnapshot(await fs.readFile(path.join(directory, "OWN-SNAPSHOT.json"), "utf8"))
+    if (!snapshot) throw new Error("missing Own fixture")
+    for (const [index, skill] of materializeStaticOwnSnapshot(snapshot).skills.entries()) {
+      const text = await fs.readFile(path.join(directory, skill.path), "utf8")
+      const request = text.match(/^```json\n(.+)\n```$/m)?.[1]
+      if (!request) throw new Error("missing direct Knowledge reference")
+      const result = await call("maestro", JSON.parse(request))
+      expect(result.body.unit).toBe(units[index])
+      expect(result.body.content).toContain(`${units[index]} stays deterministic.`)
+      expect(result.body.coverage.freshness).toBe("FRESH")
+    }
+    expect(state.assertions).toHaveLength(2)
+  })
+
   test("Maestro reads the verified catalog and an exact unit, asserting its own member", async () => {
     reset()
     const catalog = await call("maestro", { action: "catalog" })
