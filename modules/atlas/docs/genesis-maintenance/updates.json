@@ -1,6 +1,14 @@
 [
   {
     "decision": "updated",
+    "documents": ["S3:s3-l1-maestro"],
+    "sources": {
+      "modules/maestro/coordination/playbooks/maestro-orchestra/tools/atlas/SKILL.md": "100644:051c9ef51d8127cb5fec0683fd809c1c0987ce6a"
+    },
+    "note": "Maestro starts orientation with the relevant available project skill. When verified evidence is needed, follow its exact unit reference directly. Catalog lookup is for discovery. Freshness and coverage checks still govern verified claims."
+  },
+  {
+    "decision": "updated",
     "documents": [
       "S1:s1.api.session-contract",
       "S1:s1.api.surface-disposition",

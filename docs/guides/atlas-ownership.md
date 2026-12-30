@@ -3,6 +3,10 @@
 **Responsibilities** brings together an object's declared responsibility, policy access and returned briefing.
 The object being read remains separate from the investigation's **Context target**.
 
+## How Maestro uses project skills
+
+For orientation, Maestro starts with the relevant project skill when available. If the skill answers your question, no Atlas lookup is needed. For a verified responsibility, Maestro can follow the skill's exact unit ID directly. The catalog helps find missing IDs. A skill by itself does not establish that the responsibility is still current.
+
 ## Choose a file or area
 
 From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.

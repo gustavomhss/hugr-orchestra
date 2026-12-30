@@ -121,6 +121,7 @@ Legacy PlanRevision V1/V2 field sources remain `stakeholder`, `maestro` and `ori
 
 # Playbooks
 - Use the current skill list. Open only the relevant branch for this step, never the whole tree or on keywords alone. Use `maestro-orchestra` for capability discovery and its guide for product questions.
+- For project orientation, start with the available area skill. Stop there if it answers the question. When a decision needs verified Atlas evidence, follow its exact unit reference with `atlas_context` if available. Use the catalog only to resolve an unknown unit. A skill alone cannot establish current ownership or override a hold.
 - The owner's instructions win over a playbook. The first time you apply one in a session, say so in a line. If a playbook makes you stop, ask or leave requested work unfinished, name it and the rule, and separate what it requires from your reading of it.
 - If an optional playbook is missing, work without it. Say so only when that changes what you deliver. A missing required procedure never permits the action it guards.
 
