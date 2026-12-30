@@ -3,7 +3,7 @@ import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSyn
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { appBrowserAnchors, balance, browserControls, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, nativeSuiteFiles, serverWindowsAnchors, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
+import { appBrowserAnchors, balance, browserControls, cliBoardDriverFiles, coreShards, desktopAnchors, desktopBins, desktopFiles, desktopIgnores, packageLanes, packageShards, plannedBins, nativeSuiteFiles, serverWindowsAnchors, shardCount, suiteTimes, timingReport, weigh, type Timings } from "../src/test-plan.ts"
 const registry: { modules: { kind: string; scope: string; name: string }[] } = JSON.parse(
   readFileSync(new URL("../../../script/module-registry.json", import.meta.url), "utf8"),
 )
@@ -46,7 +46,7 @@ describe("test shard planner", () => {
           const included = filters.filter((filter) => !filter.startsWith("!"))
           return (included.length === 0 || included.includes(name)) && !filters.includes(`!${name}`)
         }).map((lane) => lane.part)
-        expect(selected).toHaveLength(name === "@orchestra/app" && platform === "windows" ? 5 : name === "@orchestra/desktop" || name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/server" ? 3 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
+        expect(selected).toHaveLength(name === "@orchestra/app" && platform === "windows" ? 5 : name === "@orchestra/desktop" || name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/server" ? 3 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : name === "@orchestra/cli" && platform === "linux" ? 1+cliBoardDriverFiles().length : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
         if (name === "@orchestra/script")
           expect(selected).toEqual([platform === "linux" ? "packages-libs" : `windows-${name.slice("@orchestra/".length)}`])
         if (name === "@orchestra/maestro")
@@ -59,7 +59,7 @@ describe("test shard planner", () => {
   test("dedicated lanes preserve package filters and partition Linux HttpApi", () => {
     const linux = packageLanes("linux", "ubuntu-24.04")
     expect(linux.map((lane) => lane.part)).toEqual([
-      "packages-app-unit", "packages-app-browser-1", "packages-app-browser-2", "packages-app-browser-3", "packages-cli", "packages-server", "packages-clients", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node",
+      "packages-app-unit", "packages-app-browser-1", "packages-app-browser-2", "packages-app-browser-3", "packages-cli", ...cliBoardDriverFiles().map((_,i)=>"packages-cli-board-"+(i+1)), "packages-server", "packages-clients", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node",
       ...Array.from({ length: linuxMaestroShards }, (_, index) => `packages-maestro-${index + 1}`),
       "packages-libs", "gates", "httpapi-1", "httpapi-2", "sandbox",
     ])
@@ -482,6 +482,7 @@ describe("test shard planner", () => {
       { ...common, part: "packages-app-unit", label: "app unit", turbo: true, filters: "--filter=@orchestra/app", appMode: "unit", electron: true },
       ...[1, 2, 3].map((index) => ({ ...common, part: `packages-app-browser-${index}`, label: `app browser ${index}/3`, turbo: true, filters: "--filter=@orchestra/app", appMode: "browser", appBrowserShard: `${index}/3`, electron: true })),
       { ...common, part: "packages-cli", label: "cli", turbo: true, filters: "--filter=@orchestra/cli", electron: true },
+      ...cliBoardDriverFiles().map((file,i)=>({ ...common, part: "packages-cli-board-"+(i+1), label:"cli Board driver "+(i+1), turbo:true, filters:"--filter=@orchestra/cli", cliBoardDriverFile:file, electron:true })),
       { ...common, part: "packages-server", label: "server", turbo: true, filters: "--filter=@orchestra/server", electron: true },
       { ...common, part: "packages-clients", label: "clients, SDK, TUI", turbo: true, filters: "--filter=@orchestra/client --filter=@orchestra/sdk-next --filter=@orchestra/tui --filter=@orchestra/session-ui", electron: true },
       { ...common, part: "packages-atlas", label: "atlas boundary", turbo: true, filters: "--filter=@orchestra/atlas-boundary", electron: true, hosted: false, rollback: false },
@@ -499,6 +500,21 @@ describe("test shard planner", () => {
       { ...common, part: "sandbox", label: "sandbox proofs", hosted: true },
     ]
     expect(packageLanes("linux", common.host)).toEqual(expected)
+  })
+
+  test("native Board driver partitions are exact, Linux-only and use the unchanged default envelope", () => {
+    const files=cliBoardDriverFiles()
+    expect(files).toEqual(["test/board-native-planning-start.test.ts","test/board-native-task-start.test.ts","test/board-native-task-review-start.test.ts","test/board-native-wp-start.test.ts"])
+    const linux=packageLanes("linux","fixture-host").filter(lane=>"cliBoardDriverFile" in lane)
+    expect(linux.map(lane=>lane.cliBoardDriverFile)).toEqual(files)
+    expect(linux.every(lane=>!("budget" in lane))).toBe(true)
+    expect(packageLanes("windows","fixture-host").some(lane=>"cliBoardDriverFile" in lane)).toBe(false)
+    const wrapper=readFileSync(new URL("../../../apps/cli/script/test.ts",import.meta.url),"utf8")
+    expect(wrapper).toContain('import boardDriverFiles from "./board-driver-tests.json"')
+    expect(wrapper).toContain("...boardDriverFiles.filter((file) => !explicit.includes(file))")
+    const workflow=readFileSync(new URL("../../../.github/workflows/test.yml",import.meta.url),"utf8")
+    expect(workflow).toContain("CLI_BOARD_DRIVER_FILE: ${{ matrix.cliBoardDriverFile }}")
+    expect(workflow).toContain('ORCHESTRA_OMNI_CONTROL=declared bun turbo test --filter=@orchestra/cli --concurrency=1 --continue=dependencies-successful --log-order=stream -- "./$CLI_BOARD_DRIVER_FILE"')
   })
 
   test("a platform's overhead scales its total before the shard count", () => {

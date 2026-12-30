@@ -1,0 +1,6 @@
+[
+  "test/board-native-planning-start.test.ts",
+  "test/board-native-task-start.test.ts",
+  "test/board-native-task-review-start.test.ts",
+  "test/board-native-wp-start.test.ts"
+]

@@ -2,7 +2,12 @@
 // `bun run test`, the CLI suite Turbo runs in test.yml's unit lane: every test file here except the ones below, which
 // belong to a dedicated native lane and refuse at load anywhere else. A new test file runs by default; leaving one out
 // takes an entry naming the lane that runs it.
+import boardDriverFiles from "./board-driver-tests.json"
+
+const explicit = process.argv.slice(2).map((arg) => arg.replace(/^\.\//, ""))
 const elsewhere = [
+  // test.yml: each long Linux native Board HTTP driver file has its own clock.
+  ...boardDriverFiles.filter((file) => !explicit.includes(file)),
   // distribution-bundle.yml: native POSIX lifecycle only.
   "test/distribution-native.test.ts",
   // distribution-bundle.yml: actual Windows npm only.
