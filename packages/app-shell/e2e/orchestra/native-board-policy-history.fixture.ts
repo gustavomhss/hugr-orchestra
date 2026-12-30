@@ -27,7 +27,7 @@ test("actual Workroom retains reviewed pin after current owner policy changes",a
   const panel=page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
   await expect(panel.getByRole("heading",{name:"Native formal plan",exact:true})).toBeVisible()
   await panel.locator(".native-view-tabs").getByRole("button",{name:"Execution",exact:true}).click()
-  await panel.locator('[data-native-lane="'+(closed?"finished":"integration")+'"] [data-native-card-id="'+fixture.issueID+'"]').click()
+  await panel.locator('[data-native-lane="'+(closed?"done":"integration")+'"] [data-native-card-id="'+fixture.issueID+'"][data-native-column="'+(closed?"finished":"integration")+'"]').click()
   const editor=panel.locator("[data-native-policy-editor]"),proof=panel.locator(".native-plan-proof")
   await expect(proof).toBeVisible()
   if(closed){

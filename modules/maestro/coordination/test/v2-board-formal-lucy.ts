@@ -151,7 +151,9 @@ const [runner,execution,ports]=__args
      expect(yield* denied(BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest))).toBe(true);expect(__incoming.nativeCalls).toBe(beforeReplay)
      yield* db.update(BoardProjectTable).set({review_accepted_unavailable:null}).where(eq(BoardProjectTable.id,snap.project.id)).run().pipe(Effect.orDie)
      expect(yield* BoardNativeTaskMandate.reviewTaskCandidate(taskReviewSvc,reviewRequest)).toEqual(taskReview)
-     expect((yield* board.nativeState('PLN',cap.issue!.number))?.taskRuns?.[base.taskID]?.phase).toBe('review-bound')
+     const reviewBoundState=(yield* board.nativeState('PLN',cap.issue!.number))!
+     expect(reviewBoundState.taskRuns?.[base.taskID]?.phase).toBe('review-bound')
+     expect(BoardNative.publicState(reviewBoundState).mandateWaiting).toBe(false)
      expect((yield* relay.currentStep(toolChild.bound.token,toolChild.bound.binding,toolDirectory)).ledgerSeq).toBe(-1)
      const recordRequest={...toolRequest,reviewReceiptID:taskReceipt.id}
      const beforeVerdict=(yield* board.nativeJournal(coreProjectID,cap.issue!.id)).through!
@@ -371,7 +373,9 @@ expect(yield* acceptFromHost()).toEqual(official)
      expect(yield* Effect.promise(()=>fs.readFile(indexPath))).toEqual(beforeIndex)
      const closedJournal=yield* board.nativeJournal(coreProjectID,cap.issue!.id)
      expect(closedJournal.entries.filter(e=>e.kind==='task-accepted')).toMatchObject([{id:accepted.eventID,receiptRef:accepted.commitSHA,taskID:base.taskID,from:'backend',to:'backend'}])
-     expect((yield* board.nativeState('PLN',cap.issue!.number))?.column).toBe('backend')
+     const acceptedTaskState=(yield* board.nativeState('PLN',cap.issue!.number))!
+     expect(acceptedTaskState.column).toBe('backend')
+     expect(BoardNative.publicState(acceptedTaskState).mandateWaiting).toBe(false)
      const closedPlan=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,closedJournal.through!)
      expect(closedPlan).toMatchObject({kind:'verified',tasks:[{taskMandateStatus:'accepted',taskAcceptance:{eventID:accepted.eventID,proof:{commitSHA:accepted.commitSHA,acceptedRef,gradeEventID:gradeRecorded.eventID}}},{executionReadiness:'dependencies-satisfied'}]})
      expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,gradeJournal.through!)).toEqual(beforeAcceptance)

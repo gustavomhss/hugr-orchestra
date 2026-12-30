@@ -7,7 +7,6 @@ import {ServerConnection} from "@/context/server"
 import type { ChapterPageProps } from "../../chapter-route"
 import { IssueTabs, type IssueArea } from "./issue-tabs"
 import { credential, refusal } from "./model"
-import BoardDocument from "./document"
 import NativeScopeForm from "./native-scope-form"
 import NativeWPPolicy from "./native-wp-policy"
 import NativeInsights from "./native-insights"
@@ -15,10 +14,15 @@ import "./discussion.css"
 import "./board.css"
 import "./issue-detail.css"
 import "./native-page.css"
+import "./native-workbench.css"
 
-import { type Card, type Snapshot, type Entry, type Lane, type View, views, laneOf, isClosed, showRefs } from "./native-model"
+import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, hasOpenOwnerDecision } from "./native-model"
 import { NativeCardRow, NativeKanban } from "./native-flow"
+import { NativeOverview } from "./native-overview"
+import { NativeDecisions, NativeOwnerQuestion } from "./native-decisions"
 import NativeVerifiedPlan from "./native-verified-plan"
+import NativeTasks from "./native-tasks"
+import { NativePlanNotice } from "./native-plan-notice"
 import NativePlanningStage from "./native-planning-stage"
 import NativeJournalRows from "./native-journal-rows"
 
@@ -35,8 +39,9 @@ export default function NativePage(props: ChapterPageProps) {
     sprint:undefined as string|undefined,
     scopeForm:undefined as {kind:"campaign"|"sprint";sprintID?:string}|undefined,
     selected: undefined as string | undefined,
+    preview: undefined as string | undefined,
     area: "overview" as IssueArea,
-    stage: "entry" as Lane,
+    stage: "entry" as FlowColumn,
     extra: [] as Entry[],
     extraKey: "",
     next: null as number | null,
@@ -45,7 +50,7 @@ export default function NativePage(props: ChapterPageProps) {
     captureOpen: false,
     intent: "",
     pendingIntent: undefined as
-      | { projectID: string; commandID: string; title: string; body: string; epic: number | null }
+      | { server: string; projectID: string; commandID: string; title: string; body: string; epic: number | null }
       | undefined,
     captureBusy: false,
     captureError: "",
@@ -59,6 +64,7 @@ export default function NativePage(props: ChapterPageProps) {
   let root: HTMLDivElement | undefined
   let scroller: HTMLDivElement | undefined
   let originScroll = 0
+  let scopeDisclosure: HTMLDetailsElement | undefined
 
   const [owner, ownerActions] = createResource(
     () => props.directory || false,
@@ -94,9 +100,10 @@ export default function NativePage(props: ChapterPageProps) {
   const scopeActive=()=>state.epic!==undefined||!!state.campaign||!!state.sprint
   const scopeTitle=()=>selectedCampaign()?.title??selectedSprint()?.title??(state.epic===null?t('orchestra.board.native.unassigned'):bound()?.epics.find(e=>e.number===state.epic)?.title)
   let lastProfile:string|undefined
-  createEffect(()=>{const project=bound();if(!project)return;const id=JSON.stringify([ServerConnection.key(props.server),project.project.id]);if(lastProfile&&lastProfile!==id)setState({epic:undefined,campaign:undefined,sprint:undefined,scopeForm:undefined,selected:undefined});lastProfile=id})
+  createEffect(()=>{const project=bound();if(!project)return;const id=JSON.stringify([ServerConnection.key(props.server),project.project.id]);if(lastProfile&&lastProfile!==id)setState({epic:undefined,campaign:undefined,sprint:undefined,scopeForm:undefined,selected:undefined,preview:undefined});lastProfile=id})
 
   const selected = createMemo(() => bound()?.cards.find((card) => card.issue.id === state.selected))
+  const preview = createMemo(() => cards().find(card => card.issue.id === state.preview && card.kind !== "legacy"))
   const journalSource = createMemo(() => {
     const board = bound(),
       card = selected()
@@ -128,9 +135,19 @@ export default function NativePage(props: ChapterPageProps) {
       throw new Error("Board journal identity mismatch")
     return result
   })
-  const planSource=createMemo(()=>{const scope=journalSource(),card=selected();return scope&&card?.native?.planRef&&state.area==='overview'?{...scope,planRef:card.native.planRef}:false})
-  const [planRead,planActions]=createResource(planSource,async scope=>{planAbort?.abort();const request=new AbortController();planAbort=request;const p=await api().nativePlan({coreProjectID:scope.coreProjectID,issueID:scope.issueID,through:scope.through},{signal:request.signal});if(p.coreProjectID!==scope.coreProjectID||p.issueID!==scope.issueID||p.through!==scope.through||(p.kind!=='unsupported'&&p.projectID!==scope.projectID)||(p.kind==='verified'&&p.planRef!==scope.planRef)||p.kind==='not-planned')throw Error('Recorded plan identity mismatch');return p})
-  const currentPlan=createMemo(()=>{const scope=planSource(),p=planRead.error||planRead.loading?undefined:planRead();return scope&&p&&p.coreProjectID===scope.coreProjectID&&p.issueID===scope.issueID&&p.through===scope.through&&(p.kind==='unsupported'||p.projectID===scope.projectID)&&(p.kind!=='verified'||p.planRef===scope.planRef)?p:undefined})
+  const planSource = createMemo(() => {
+    const board = bound()
+    const card = state.selected ? state.area === "overview" ? selected() : undefined : state.view === "overview" ? preview() : undefined
+    return board && board.through !== null && card?.native?.planRef
+      ? { server: ServerConnection.key(props.server), coreProjectID: board.coreProjectID, projectID: board.project.id, issueID: card.issue.id, through: board.through, planRef: card.native.planRef }
+      : false
+  })
+  createEffect(() => { if (!planSource()) planAbort?.abort() })
+  const [planRead,planActions]=createResource(planSource,async scope=>{planAbort?.abort();const request=new AbortController();planAbort=request;const p=await api().nativePlan({coreProjectID:scope.coreProjectID,issueID:scope.issueID,through:scope.through},{signal:request.signal});if(p.coreProjectID!==scope.coreProjectID||p.issueID!==scope.issueID||p.through!==scope.through||(p.kind!=='unsupported'&&p.projectID!==scope.projectID)||(p.kind==='verified'&&p.planRef!==scope.planRef)||p.kind==='not-planned')throw Error('Recorded plan identity mismatch');return {key:JSON.stringify(scope),result:p}})
+  const currentPlan = createMemo(() => {
+    const scope = planSource(), value = planRead.error || planRead.loading ? undefined : planRead()
+    return scope && value && value.key === JSON.stringify(scope) ? value.result : undefined
+  })
   const verifiedPlan=()=>{const p=currentPlan();return p?.kind==='verified'?p:undefined}
   const currentJournal = createMemo(() => {
     const scope = journalSource(),
@@ -206,7 +223,10 @@ export default function NativePage(props: ChapterPageProps) {
   )
 
   const open = (id: string) => {
-    if (!bound()?.cards.some((card) => card.issue.id === id)) return
+    const card = bound()?.cards.find(card => card.issue.id === id)
+    if (!card) return
+    const column = flowColumnOf(card)
+    if (state.view === "execution" && column) setState("stage", column)
     originScroll = scroller?.scrollTop ?? 0
     planAbort?.abort()
     moreAbort?.abort()
@@ -218,18 +238,27 @@ export default function NativePage(props: ChapterPageProps) {
   }
   const close = () => {
     const id = state.selected
+    const card = bound()?.cards.find(card => card.issue.id === id)
+    const column = card && flowColumnOf(card)
+    if (state.view === "execution" && column) setState("stage", column)
     planAbort?.abort()
     moreAbort?.abort()
     setState({ selected: undefined, extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
     requestAnimationFrame(() => {
       scroller?.scrollTo({ top: originScroll })
-      ;[...(root?.querySelectorAll<HTMLButtonElement>("[data-native-card-id]") ?? [])]
-        .find((element) => element.dataset.nativeCardId === id)
-        ?.focus({ preventScroll: true })
+      const target = [...(root?.querySelectorAll<HTMLButtonElement>("[data-native-card-id]") ?? [])]
+        .find(element => element.dataset.nativeCardId === id && element.getClientRects().length)
+      target?.focus({ preventScroll: true })
+      const track = target?.closest(".native-flow-scroll, .native-workbench-list")
+      if (target && track) {
+        const item = target.getBoundingClientRect(), viewport = track.getBoundingClientRect()
+        if (item.left < viewport.left || item.right > viewport.right || item.top < viewport.top || item.bottom > viewport.bottom)
+          target.scrollIntoView({ block: "nearest", inline: "nearest" })
+      }
     })
   }
   const title = (lane: Lane) => t(`orchestra.board.native.stage.${lane}`)
-  const CardRow = (p: { card: Card }) => <NativeCardRow card={p.card} board={bound()} campaign={state.campaign} onOpen={open} />
+  const CardRow = (p: { card: Card; overview?: boolean }) => <NativeCardRow card={p.card} board={bound()} campaign={state.campaign} onOpen={open} overview={p.overview} />
 
   const saveIntent = async () => {
     const board = bound()
@@ -241,13 +270,14 @@ export default function NativePage(props: ChapterPageProps) {
         ?.trim() ?? ""
     if (!title) return
     const pending = state.pendingIntent ?? {
+      server: ServerConnection.key(props.server),
       projectID: board.project.id,
       commandID: crypto.randomUUID(),
       title,
       body: state.intent,
       epic: state.epic ?? null,
     }
-    if (pending.projectID !== board.project.id) {
+    if (pending.projectID !== board.project.id || pending.server !== ServerConnection.key(props.server)) {
       setState("captureError", t("orchestra.board.native.captureUnconfirmed"))
       return
     }
@@ -259,11 +289,12 @@ export default function NativePage(props: ChapterPageProps) {
     const request = new AbortController()
     captureAbort = request
     try {
+      const { server, ...intent } = pending
       const result = await api().nativeCapture(
-        { coreProjectID: board.coreProjectID, ...pending },
+        { coreProjectID: board.coreProjectID, ...intent },
         { signal: request.signal },
       )
-      if (request.signal.aborted || bound()?.project.id !== pending.projectID) return
+      if (request.signal.aborted || ServerConnection.key(props.server) !== server || bound()?.project.id !== pending.projectID) return
       if (!result.issue || !result.activity) throw new Error("Native capture receipt missing")
       setState({
         captureSaved: result.issue.ref,
@@ -290,19 +321,44 @@ export default function NativePage(props: ChapterPageProps) {
   const PlanningStage = (p: { card: Card; board: Snapshot }) => <NativePlanningStage card={p.card} board={p.board} server={props.server} onRefresh={() => void readActions.refetch()} />
 
   const Kanban = () => <NativeKanban cards={cards()} stage={state.stage} onStage={lane => setState("stage", lane)} board={bound()} campaign={state.campaign} onOpen={open} />
-  const legacy = () => cards().filter((card) => card.kind === "legacy")
-  const nativeQuestions = () =>
-    (bound()?.questions ?? []).filter((question) =>
-      cards().some(
-        (card) => card.kind === "native" && card.native?.decisionID === question.id && question.status === "open",
-      ),
-    )
+  const legacy = () => cards().filter(card => card.kind === "legacy")
+  const selectScope = (scope: {epic?: number | null; campaign?: string; sprint?: string}) => {
+    setState({epic:scope.epic,campaign:scope.campaign,sprint:scope.sprint,preview:undefined})
+    if (scopeDisclosure) {
+      scopeDisclosure.open = false
+      scopeDisclosure.querySelector("summary")?.focus({ preventScroll: true })
+    }
+  }
+  const captureMatches = () => !state.pendingIntent || state.pendingIntent.projectID === bound()?.project.id && state.pendingIntent.server === ServerConnection.key(props.server)
+  const captureEpic = () => state.pendingIntent ? state.pendingIntent.epic : state.epic ?? null
+  const captureEpicTitle = () => bound()?.epics.find(epic => epic.number === captureEpic())?.title
+  const CaptureForm = () => (
+    <form onSubmit={event => { event.preventDefault(); void saveIntent() }}>
+      <label for="native-intent">{t("orchestra.board.native.captureLabel")}</label>
+      <textarea id="native-intent" rows={5} value={captureMatches() ? state.intent : ""} readOnly={!!state.pendingIntent}
+        onInput={event => setState("intent", event.currentTarget.value)} required />
+      <p class="board-quiet">{t("orchestra.board.native.captureHint")}</p>
+      <Show when={captureMatches()} fallback={<p role="alert">{t("orchestra.board.native.captureDifferentProject")}</p>}>
+        <p class="board-quiet">{t("orchestra.board.native.captureTarget", { project: bound()?.project.name ?? "", epic: captureEpicTitle() ?? (captureEpic() === null ? t("orchestra.board.native.unassigned") : String(captureEpic())) })}</p>
+      </Show>
+      <Show when={state.captureError}><p role="alert">{state.captureError}</p></Show>
+      <div class="native-board-tools">
+        <button type="button" class="mx-btn" disabled={state.captureBusy} onClick={() => {
+          setState("captureOpen", false)
+          requestAnimationFrame(() => root?.querySelector<HTMLButtonElement>("[data-native-capture-trigger]")?.focus({ preventScroll: true }))
+        }}>{t("orchestra.board.native.captureClose")}</button>
+        <button type="submit" class="mx-btn primary" disabled={state.captureBusy || !state.intent.trim() || !captureMatches()}>
+          {t(state.pendingIntent ? "orchestra.board.native.captureRetry" : "orchestra.board.native.captureSave")}
+        </button>
+      </div>
+    </form>
+  )
   const JournalRows = (p: { filter: (entry: Entry) => boolean }) => <NativeJournalRows kind={selected()?.kind} failed={!!journal.error} current={currentJournal()} entries={entries()} verifiedPlan={verifiedPlan()} moreFailed={state.moreFailed} next={next()} busy={state.busy} retry={() => void journalActions.refetch()} loadMore={() => void loadMore()} filter={p.filter} />
 
   return (
     <div class="board-root native-board-root" ref={root}>
       <div class="mx-page" ref={scroller}>
-        <section class="board-page native-board-page">
+        <section class="board-page native-board-page" classList={{ "native-board-wide-flow": state.view === "execution" && !state.selected }}>
           <Switch>
             <Match when={owner.error || read.error}>
               <div class="mx-empty">
@@ -345,9 +401,12 @@ export default function NativePage(props: ChapterPageProps) {
                         <button
                           type="button"
                           class="mx-btn"
+                          data-native-capture-trigger
+                          classList={{ primary: !state.captureOpen || state.view !== "backlog" }}
+                          disabled={state.captureOpen && state.view === "backlog"}
                           onClick={() => {
-                            setState("captureOpen", true)
-                            setState("captureSaved", "")
+                            setState({ captureOpen: true, captureSaved: "", view: "backlog" })
+                            requestAnimationFrame(() => { if (state.view === "backlog" && state.captureOpen) root?.querySelector<HTMLTextAreaElement>("#native-intent")?.focus() })
                           }}
                         >
                           {t("orchestra.board.native.captureOpen")}
@@ -367,123 +426,55 @@ export default function NativePage(props: ChapterPageProps) {
                         )}
                       </For>
                     </nav>
-                    <Show when={scopeActive()}>
-                      <div class="native-board-tools">
-                        <span>{scopeTitle()}</span>
-                        <button class="mx-btn" onClick={()=>setState({epic:undefined,campaign:undefined,sprint:undefined,view:'overview'})}>{t("orchestra.board.native.clearScope")}</button>
-                      </div>
-                    </Show>
+                    <details class="native-scope-disclosure" ref={scopeDisclosure}>
+                      <summary><span>{t("orchestra.board.native.scope")} · {scopeTitle() ?? t("orchestra.board.native.allWork")}</span><span class="board-quiet">{t("orchestra.board.native.scopeSelected", { count: String(cards().filter(card => card.kind !== "legacy").length) })}</span></summary>
+                      <Show when={scopeActive()}>
+                        <button class="mx-btn" type="button" onClick={() => selectScope({})}>{t("orchestra.board.native.clearScope")}</button>
+                      </Show>
+                              <section class="native-section native-scope-map">
+                                <h3>{t('orchestra.board.native.epics')}</h3>
+                                <For each={board().epics} fallback={<p class="board-quiet">{t('orchestra.board.native.noEpics')}</p>}>{epic=><button type="button" class="board-row native-scope-row" onClick={()=>selectScope({epic:epic.number})}><span class="board-row-title">{epic.title}</span><span class="board-quiet">{t('orchestra.board.native.closedCount',{closed:String(board().cards.filter(c=>c.issue.epic===epic.number&&isClosed(c)).length),total:String(board().cards.filter(c=>c.issue.epic===epic.number&&c.kind!=='legacy').length)})}</span></button>}</For>
+                                <Show when={board().cards.some(c=>c.issue.epic===null)}><button type="button" class="board-row native-scope-row" onClick={()=>selectScope({epic:null})}><span class="board-row-title">{t('orchestra.board.native.unassigned')}</span><span class="board-quiet">{board().cards.filter(c=>c.issue.epic===null).length}</span></button></Show>
+                                <div class="native-board-tools"><h3>{t('orchestra.board.native.campaigns')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'campaign'})}>{t('orchestra.board.native.newCampaign')}</button></Show></div>
+                                <For each={board().campaigns??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noCampaigns')}</p>}>{campaign=><button type="button" class="board-row native-scope-row" onClick={()=>selectScope({campaign:campaign.campaignID})}><span class="board-row-title">{campaign.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(campaign.memberWPIDs.length)})} · {t('orchestra.board.native.scopeActiveClaims',{count:String(campaign.activeWPIDs.length)})} · {t('orchestra.board.native.scopeAcquired',{count:String(campaign.acquiredWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(campaign.memberWPIDs.length-campaign.acquiredWPIDs.length)})}</span><Show when={campaign.budgetUsd!==null}><small class="board-quiet">{t('orchestra.board.native.scopeCap',{amount:String(campaign.budgetUsd)})}</small></Show></button>}</For>
+                                <div class="native-board-tools"><h3>{t('orchestra.board.native.sprints')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint'})}>{t('orchestra.board.native.newSprint')}</button></Show></div>
+                                <For each={board().sprints??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noSprints')}</p>}>{sprint=><div class="native-board-tools native-scope-sprint"><button type="button" class="board-row native-scope-row" onClick={()=>selectScope({sprint:sprint.sprintID})}><span class="board-row-title">{sprint.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(sprint.memberWPIDs.length)})}</span></button><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint',sprintID:sprint.sprintID})}>{t('orchestra.board.native.editSprint')}</button></Show></div>}</For>
+                              </section>
+                    </details>
+                    <Show when={selectedCampaign()}>{campaign => <p class="board-quiet">{t("orchestra.board.native.scopeAcquired", { count: String(campaign().acquiredWPIDs.length) })} · {t("orchestra.board.native.scopeActiveClaims", { count: String(campaign().activeWPIDs.length) })} · {t("orchestra.board.native.scopeRefCount", { count: String(campaign().memberWPIDs.length - campaign().acquiredWPIDs.length) })}</p>}</Show>
                     <Show when={state.captureSaved}>
                       <p role="status" class="native-accepted">
                         {t("orchestra.board.native.captureSaved", { ref: state.captureSaved })}
                       </p>
                     </Show>
-                    <Show when={state.captureOpen}>
-                      <form
-                        class="board-rail native-section"
-                        onSubmit={(event) => {
-                          event.preventDefault()
-                          void saveIntent()
-                        }}
-                      >
-                        <label for="native-intent">{t("orchestra.board.native.captureLabel")}</label>
-                        <textarea
-                          id="native-intent"
-                          rows={5}
-                          value={state.intent}
-                          readOnly={!!state.pendingIntent}
-                          onInput={(event) => setState("intent", event.currentTarget.value)}
-                          required
-                        />
-                        <p class="board-quiet">{t("orchestra.board.native.captureHint")}</p>
-                        <Show when={state.captureError}>
-                          <p role="alert">{state.captureError}</p>
-                        </Show>
-                        <div class="native-board-tools">
-                          <button
-                            type="button"
-                            class="mx-btn"
-                            disabled={state.captureBusy}
-                            onClick={() => setState("captureOpen", false)}
-                          >
-                            {t("orchestra.board.native.captureClose")}
-                          </button>
-                          <button type="submit" class="mx-btn" disabled={state.captureBusy || !state.intent.trim()}>
-                            {t(
-                              state.pendingIntent
-                                ? "orchestra.board.native.captureRetry"
-                                : "orchestra.board.native.captureSave",
-                            )}
-                          </button>
-                        </div>
-                      </form>
-                    </Show>
                     <Show when={state.scopeForm} keyed>{form=><NativeScopeForm server={ServerConnection.key(props.server)} board={board()} kind={form.kind} initialIDs={scopeActive()?cards().map(c=>c.issue.id):[]} sprint={form.sprintID?board().sprints?.find(s=>s.sprintID===form.sprintID):undefined} onClose={()=>setState('scopeForm',undefined)} onSaved={r=>{if(bound()?.project.id!==r.projectID)return;setState('scopeForm',undefined);void (async()=>{await readActions.refetch();if(bound()?.project.id!==r.projectID)return;setState({epic:undefined,campaign:r.kind==='campaign'?r.scopeID:undefined,sprint:r.kind==='sprint'?r.scopeID:undefined,view:'overview'})})()}}/>}</Show>
                     <Switch>
                       <Match when={state.view === "overview"}>
-                        <section class="board-rail native-section">
-                          <h2>{t(scopeActive()?"orchestra.board.native.scopeProgress":"orchestra.board.native.progress")}</h2>
-                          <b>
-                            {t("orchestra.board.native.closedCount", {
-                              closed: String(cards().filter(isClosed).length),
-                              total: String(cards().filter((card) => card.kind !== "legacy").length),
-                            })}
-                          </b>
-                          <p class="board-quiet">{t("orchestra.board.native.progressHint")}</p>
-                          <button class="mx-btn" onClick={() => setState("view", "execution")}>
-                            {t("orchestra.board.native.view.execution")}
-                          </button>
-                        </section>
-                        <Show when={scopeActive()} fallback={<>
-                        <section class="native-section native-scope-map">
-                          <h2>{t('orchestra.board.native.scope')}</h2><h3>{t('orchestra.board.native.epics')}</h3>
-                          <For each={board().epics} fallback={<p class="board-quiet">{t('orchestra.board.native.noEpics')}</p>}>{epic=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:epic.number,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{epic.title}</span><span class="board-quiet">{t('orchestra.board.native.closedCount',{closed:String(board().cards.filter(c=>c.issue.epic===epic.number&&isClosed(c)).length),total:String(board().cards.filter(c=>c.issue.epic===epic.number).length)})}</span></button>}</For>
-                          <Show when={board().cards.some(c=>c.issue.epic===null)}><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:null,campaign:undefined,sprint:undefined,view:'overview'})}><span class="board-row-title">{t('orchestra.board.native.unassigned')}</span><span class="board-quiet">{board().cards.filter(c=>c.issue.epic===null).length}</span></button></Show>
-                          <div class="native-board-tools"><h3>{t('orchestra.board.native.campaigns')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'campaign'})}>{t('orchestra.board.native.newCampaign')}</button></Show></div>
-                          <For each={board().campaigns??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noCampaigns')}</p>}>{campaign=><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:campaign.campaignID,sprint:undefined,view:'overview'})}><span class="board-row-title">{campaign.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(campaign.memberWPIDs.length)})} · {t('orchestra.board.native.scopeActiveClaims',{count:String(campaign.activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(campaign.memberWPIDs.length-campaign.acquiredWPIDs.length)})}</span><Show when={campaign.budgetUsd!==null}><small class="board-quiet">{t('orchestra.board.native.scopeCap',{amount:String(campaign.budgetUsd)})}</small></Show></button>}</For>
-                          <div class="native-board-tools"><h3>{t('orchestra.board.native.sprints')}</h3><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint'})}>{t('orchestra.board.native.newSprint')}</button></Show></div>
-                          <For each={board().sprints??[]} fallback={<p class="board-quiet">{t('orchestra.board.native.noSprints')}</p>}>{sprint=><div class="native-board-tools native-scope-sprint"><button type="button" class="board-row native-scope-row" onClick={()=>setState({epic:undefined,campaign:undefined,sprint:sprint.sprintID,view:'overview'})}><span class="board-row-title">{sprint.title}</span><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(sprint.memberWPIDs.length)})}</span></button><Show when={scopeWritable}><button type="button" class="mx-btn" onClick={()=>setState('scopeForm',{kind:'sprint',sprintID:sprint.sprintID})}>{t('orchestra.board.native.editSprint')}</button></Show></div>}</For>
-                        </section>
-                        </>}>
-                          <section class="native-section native-scope-overview">
-                            <div class="native-board-tools"><h2>{t("orchestra.board.native.workPackages")}</h2><span class="board-quiet">{t('orchestra.board.native.scopeSelected',{count:String(cards().length)})}</span></div>
-                            <Show when={selectedCampaign()}>{c=><p class="board-quiet">{t('orchestra.board.native.scopeActiveClaims',{count:String(c().activeWPIDs.length)})} · {t('orchestra.board.native.scopeRefCount',{count:String(c().memberWPIDs.length-c().acquiredWPIDs.length)})}</p>}</Show>
-                            <div class="native-row-list"><For each={cards()} fallback={<p class="board-quiet">{t('orchestra.board.col.empty')}</p>}>{card=><CardRow card={card}/>}</For></div>
-                          </section>
-                        </Show>
+                        <NativeOverview board={board()} cards={cards()} visible={!state.selected && state.view === "overview"}
+                          preview={preview()} onPreview={id => setState("preview", id)} onOpen={open}
+                          onExecution={() => setState("view", "execution")} plan={verifiedPlan()}
+                          planLoading={!!planRead.loading} planFailed={!!planRead.error}
+                          planUnavailable={currentPlan()?.kind === "unsupported"} onRetryPlan={() => void planActions.refetch()} />
                       </Match>
                       <Match when={state.view === "backlog"}>
-                        <div class="native-section">
-                          <h2>{title("entry")}</h2>
-                          <div class="native-row-list">
-                            <For
-                              each={cards().filter((card) => card.kind === "entry")}
-                              fallback={<p class="board-quiet">{t("orchestra.board.col.empty")}</p>}
-                            >
-                              {(card) => <CardRow card={card} />}
+                        <div class="native-capture-workbench" data-capture-open={state.captureOpen}>
+                          <div class="native-workbench-list">
+                            <header class="native-workbench-head"><h2>{title("entry")}</h2><span class="board-count">{cards().filter(card => card.kind === "entry").length}</span></header>
+                            <For each={cards().filter(card => card.kind === "entry")} fallback={<p class="board-quiet">{t("orchestra.board.col.empty")}</p>}>
+                              {card => <button type="button" class="native-workbench-row" data-native-card-id={card.issue.id} onClick={() => open(card.issue.id)}>
+                                <span class="native-workbench-identity"><b dir="auto">{card.issue.title}</b><span class="board-quiet">{t("orchestra.board.native.notAdmitted")}</span></span>
+                                <span class="native-workbench-row-meta"><span class="board-id">{card.issue.ref}</span></span>
+                              </button>}
                             </For>
                           </div>
+                          <Show when={state.captureOpen}><CaptureForm /></Show>
                         </div>
                       </Match>
                       <Match when={state.view === "execution"}>
                         <Kanban />
                       </Match>
                       <Match when={state.view === "decisions"}>
-                        <section class="board-rail native-section">
-                          <h2>{t("orchestra.board.native.view.decisions")}</h2>
-                          <For
-                            each={nativeQuestions()}
-                            fallback={<p class="board-quiet">{t("orchestra.board.native.noNativeDecisions")}</p>}
-                          >
-                            {(question) => (
-                              <article>
-                                <p>{question.text}</p>
-                                <p class="board-quiet">{t("orchestra.board.native.decisionPending")}</p>
-                              </article>
-                            )}
-                          </For>
-                          <p class="board-quiet">{t("orchestra.board.native.readOnly")}</p>
-                        </section>
+                        <NativeDecisions board={board()} cards={cards()} onOpen={open} />
                       </Match>
                       <Match when={state.view === "insights"}>
                           <NativeInsights project={board()} visible={!state.selected} server={ServerConnection.key(props.server)}
@@ -527,15 +518,17 @@ export default function NativePage(props: ChapterPageProps) {
                         >
                           <div class="board-detail-main">
                             <header class="board-issue-header">
-                              <button type="button" class="mx-btn" onClick={close}>
-                                {t("orchestra.board.backToBoard")}
-                              </button>
-                              <span class="board-id">{card().issue.ref}</span>
+                              <div class="board-detail-top native-workroom-nav">
+                                <button type="button" class="mx-btn" onClick={close}>
+                                  {t("orchestra.board.backToBoard")}
+                                </button>
+                                <span class="board-id">{card().issue.ref}</span>
+                              </div>
                               <h2 data-native-workroom-title tabindex={-1}>
                                 {card().issue.title}
                               </h2>
                               <span class="board-quiet">
-                                {laneOf(card()) ? title(laneOf(card())!) : t("orchestra.board.native.legacy")}
+                                {laneOf(card()) === "finished" && !isClosed(card()) ? t("orchestra.board.native.closureUnrecorded") : laneOf(card()) ? title(laneOf(card())!) : t("orchestra.board.native.legacy")}
                               </span>
                             </header>
                             <IssueTabs
@@ -551,6 +544,11 @@ export default function NativePage(props: ChapterPageProps) {
                             >
                               <Switch>
                                 <Match when={state.area === "overview"}>
+                                  <div class="native-workroom-layout">
+                                    <div class="native-workroom-main">
+                                      <Show when={hasOpenOwnerDecision(card(), board().questions ?? []) && board().questions.find(question => question.id === card().native?.decisionID && question.status === "open")}>
+                                        {question => <NativeOwnerQuestion question={question()} />}
+                                      </Show>
                                   <h3>{t("orchestra.board.workspace.description")}</h3>
                                   <p class="native-text">
                                     {card().issue.body || t("orchestra.board.workspace.unknown")}
@@ -566,31 +564,42 @@ export default function NativePage(props: ChapterPageProps) {
                                       <Match when={planRead.error}><p role="alert">{t('orchestra.board.native.planUnavailable')}</p><button class="mx-btn" onClick={()=>void planActions.refetch()}>{t('orchestra.board.retry')}</button></Match>
                                       <Match when={!currentPlan()}><p role="status">{t('orchestra.board.loading')}</p></Match>
                                       <Match when={currentPlan()?.kind==='unsupported'}><p class="board-quiet">{t('orchestra.board.native.planUnavailable')}</p></Match>
-                                      <Match when={verifiedPlan()}>{p=><VerifiedPlan plan={p()}/>}</Match>
+                                      <Match when={verifiedPlan()}>{p=><><NativePlanNotice plan={p()}/><NativeTasks plan={p()}/><VerifiedPlan plan={p()}/></>}</Match>
                                     </Switch>
                                   </Show>
-                                  <h3>{t("orchestra.board.native.tasks")}</h3>
-                                  <Show when={verifiedPlan()?.tasks} fallback={<p class="board-quiet">{t('orchestra.board.native.tasksUnavailable')}</p>}>{tasks=><div class="native-task-list"><p class="board-quiet">{t('orchestra.board.native.taskDefinitionHint')}</p><For each={tasks()}>{task=><details class="native-plan-part" data-native-task-id={task.id}><summary><span>{task.title}</span> · <span class="board-quiet">{t('orchestra.board.native.taskDefinition.'+(task.taskAcceptance&&task.taskMandateStatus==='accepted'?'accepted':task.definitionStatus))}</span></summary><Show when={task.executionReadiness}>{readiness=><p class="board-quiet">{t('orchestra.board.native.taskReadiness.'+readiness())}</p>}</Show><Show when={(task.taskMandateStatus==='review-recorded'&&task.taskReviewResult||task.taskMandateStatus==='grade-recorded'&&task.taskGradeResult||task.taskMandateStatus==='review-bound'&&task.taskReviewBlocked)?undefined:task.taskMandateStatus}>{status=><p class="native-task-status" data-status={status()}>{t('orchestra.board.native.taskMandate.'+status())}</p>}</Show><Show when={task.taskReviewBlocked}>{blocked=><><p class="native-task-status" data-status="turn-held">{t('orchestra.board.native.taskReviewBlocked')}</p><ul class="board-quiet"><For each={blocked().receipt.blockers}>{b=><li>{b.reason}{b.ref?' ('+b.ref+')':''}</li>}</For></ul></>}</Show><Show when={!task.taskGradeResult&&task.taskReviewResult}>{result=><p class="native-task-status" data-status="review-recorded">{t('orchestra.board.native.taskReviewVerdict.'+result().verdict)}</p>}</Show><Show when={task.taskMandateStatus==='grade-recorded'?task.taskGradeResult:undefined}>{result=><p class="native-task-status" data-status="grade-recorded">{t('orchestra.board.native.taskGradeOutcome.'+result().proof.evaluation.outcome)}</p>}</Show><BoardDocument text={task.goal} links={false}/><Show when={task.executionWorkflow}>{w=><div class="native-task-scope"><span class="board-quiet">{t('orchestra.board.native.taskWriteScope')}</span><Show when={w().writePaths.length} fallback={<span class="board-quiet">{t('orchestra.board.native.taskReadOnly')}</span>}><For each={w().writePaths}>{p=><code>{p}</code>}</For></Show></div>}</Show><details class="native-task-evidence"><summary>{t('orchestra.board.native.taskEvidence')}</summary><Show when={task.taskAdmission}>{admission=><p><span class="board-quiet">{t('orchestra.board.native.taskAdmissionReceipt',{seq:String(admission().admittedSeq)})}</span><span class="board-id">{admission().promptID}</span></p>}</Show><Show when={task.taskTurn}>{turn=><p><span class="board-quiet">{t('orchestra.board.native.taskTurnReceipt',{position:turn().position})}</span><span class="board-id">{turn().receipt.stepEndedEventID}</span></p>}</Show><Show when={task.taskHeld}>{held=><p><span class="board-quiet">{t('orchestra.board.native.taskHeldReceipt')}</span><span class="board-id">{held().receipt.executionAttemptID}</span></p>}</Show><Show when={task.taskCandidate}>{c=><p><span class="board-quiet">{t('orchestra.board.native.taskCandidateReceipt')}</span><span class="board-id">{c().receipt.tree} · {c().receipt.sha256}</span><span class="board-id">{c().receipt.artifactRef}</span></p>}</Show><Show when={task.taskReview}>{review=><p><span class="board-quiet">{t('orchestra.board.native.taskReviewReceipt')}</span><span class="board-id">{review().model.providerID}/{review().model.id} · {review().reviewerSessionID}</span></p>}</Show><Show when={task.taskReviewBlocked}>{blocked=><p><span class="board-quiet">{t('orchestra.board.native.taskReviewBlockedReceipt')}</span><span class="board-id">{blocked().receipt.replyID} · {blocked().eventID}</span></p>}</Show><Show when={task.taskReviewResult}>{result=><p><span class="board-quiet">{t('orchestra.board.native.taskReviewResultReceipt')}</span><span class="board-id">{result().reviewReceiptID}</span><span class="board-id">{result().receipt.successEventID}</span></p>}</Show><Show when={task.taskGradeResult}>{result=><><p><span class="board-quiet">{t('orchestra.board.native.taskGradeResultReceipt')}</span><span class="board-id">{result().proof.anchor}</span><span class="board-id">{result().eventID}</span></p><For each={result().proof.checklist}>{check=><p><span class="board-quiet">{check.item} · {t('orchestra.board.native.taskGradeCheck.'+check.verdict)}</span><span class="board-id">#{check.seq} · {check.oracle}</span></p>}</For></>}</Show><Show when={task.taskAcceptance}>{accepted=><p><span class="board-quiet">{t('orchestra.board.native.taskAcceptanceEvidence')}</span><span class="board-id">{accepted().proof.commitSHA}</span><span class="board-id">{accepted().proof.acceptedRef}</span></p>}</Show><Show when={task.taskDependencyBasis}>{basis=><p><span class="board-quiet">{t('orchestra.board.native.taskDependencyBasisEvidence')}</span><span class="board-id">{basis().commitSHA}</span><span class="board-id">{basis().acceptanceEventID}</span></p>}</Show><Show when={task.executionWorkflow}>{w=><p><span class="board-quiet">{t('orchestra.board.native.taskExecutionWorkflow')}</span><span class="board-id">{w().documentID} · {w().versionID}</span><span class="board-id">{w().materializationDigest}</span></p>}</Show><span class="board-id">{task.id}</span></details><Show when={task.dependsOn.length}><h4>{t('orchestra.board.native.dependencies')}</h4><ul><For each={task.dependsOn}>{id=><li>{tasks().find(other=>other.id===id)?.title??id}</li>}</For></ul></Show><For each={task.sections}>{section=><details class="native-plan-part"><summary>{t('orchestra.board.native.axiom.'+section.title)}</summary><BoardDocument text={section.body} links={false}/></details>}</For></details>}</For></div>}</Show>
-                                  <h3>{t("orchestra.board.native.refs")}</h3>
-                                  <dl class="native-refs">
-                                    <For
-                                      each={showRefs(card()).filter((ref) => !!ref.ref)}
-                                      fallback={<p class="board-quiet">{t("orchestra.board.workspace.unknown")}</p>}
-                                    >
-                                      {(ref) => (
-                                        <>
-                                          <dt>{t(`orchestra.board.native.ref.${ref.label}`)}</dt>
-                                          <dd>
-                                            <code>{ref.ref}</code>
-                                          </dd>
-                                        </>
-                                      )}
-                                    </For>
-                                  </dl>
+                                    </div>
+                                    <aside class="native-workroom-context">
+                                      <h3>{t("orchestra.board.native.workPackageContext")}</h3>
+                                      <Show when={card().native?.seat}>{seat => <p class="board-now">{t("orchestra.board.seat", { seat: seat() })}</p>}</Show>
+                                      <Show when={card().issue.paused || card().issue.holdBeforeMerge}><p class="board-held-note">{t("orchestra.board.paused.plain")}</p></Show>
+                                      <Show when={card().native?.mandateWaiting}><p class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</p></Show>
+                                      <Show when={isClosed(card())}><p class="native-accepted">{t("orchestra.board.native.officialClosure")}</p></Show>
+                                  <details class="native-evidence-refs">
+                                    <summary>{t("orchestra.board.native.refs")}</summary>
+                                    <dl class="native-refs">
+                                      <For
+                                        each={showRefs(card()).filter((ref) => !!ref.ref)}
+                                        fallback={<p class="board-quiet">{t("orchestra.board.workspace.unknown")}</p>}
+                                      >
+                                        {(ref) => (
+                                          <>
+                                            <dt>{t(`orchestra.board.native.ref.${ref.label}`)}</dt>
+                                            <dd>
+                                              <code>{ref.ref}</code>
+                                            </dd>
+                                          </>
+                                        )}
+                                      </For>
+                                    </dl>
+                                  </details>
                                   <Show when={card().issue.dependsOn.length}>
                                     <h3>{t("orchestra.board.native.dependencies")}</h3>
-                                    <For each={card().issue.dependsOn}>{(ref) => <p class="board-id">{ref}</p>}</For>
+                                    <For each={card().issue.dependsOn}>{ref => (
+                                      <p><Show when={board().cards.find(dependency => dependency.issue.ref === ref)}>{dependency => <>{dependency().issue.title} · </>}</Show><span class="board-id">{ref}</span></p>
+                                    )}</For>
                                   </Show>
+                                    </aside>
+                                  </div>
                                 </Match>
                                 <Match when={state.area === "conversation"}>
                                   <JournalRows

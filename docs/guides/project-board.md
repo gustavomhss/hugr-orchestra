@@ -8,6 +8,18 @@ When Maestro creates a card, the Board returns its full reference, such as `APP-
 Maestro uses that same reference to read the card before assigning it and to tell the
 teammate which card to work on. A project key and numeric issue number also work for reads.
 
+## Experimental native Board
+
+The native Board preview is scoped to the project selected in Orchestra. It remains an opt-in work in progress; the legacy Board described below is unchanged.
+
+- **Overview** groups canonical work packages (WPs) by open owner decisions, other work in delivery, Entry, and official closure. Select a WP for its verified preview, or open its Workroom.
+- **Backlog** shows captured intentions and work awaiting admission; Entry is outside work in progress.
+- **Execution** shows five equal visual phases: Entry, Planning, Execution, Integration, and Done. Discovery and Plan Review are native states within Planning. WP-level Delivery Review is a native state within Execution; Task-level independent review is shown in the WP's verified Tasks without moving that WP. Integration is distinct from official closure.
+- **Decisions** exposes actual recorded questions and decisions for this project. A missing analyzer or interrupted Task is not a request for owner approval. The preview does not add a new decision authority.
+- **Insights** shows recorded metrics and periods, not dates that gate dispatch.
+
+A WP has one canonical card. Its Workroom shows the description, verified Task states and blockers first, then the detailed plan and evidence on demand. Each Task retains the five contract sections and its actual dependencies. Task acceptance does not mean the WP is Done. Only the recorded Maestro closure receipt qualifies the official Done count. The compact Kanban uses WP-level native state; it does not guess Task review or acceptance from the column. A legacy WP-level mandate notice applies only to WPs using that authority model, not to Task graphs.
+
 ## The projects list
 
 The first screen lists your projects. Filter with **All**, **Running**, **Shipped** or **Archived**. Each project shows its health, "N of M shipped", its target date and a forecast. Health is one of **On track**, **At risk**, **Waiting on you** or **Paused**. **Archive** and **Unarchive** move a project in and out of the archived list; **Open** opens it.

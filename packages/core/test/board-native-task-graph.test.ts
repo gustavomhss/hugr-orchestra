@@ -1,5 +1,8 @@
 import {expect,test} from "bun:test"
 import {BoardNative as N} from "../src/board/native"
+import {activeMandate} from "../src/board/native-contracts"
+import {Model} from "@orchestra/schema/model"
+import {Provider} from "@orchestra/schema/provider"
 const p="project",w="wp",id=N.taskID(p,w,"first"),other=N.taskID(p,w,"second")
 const tasks=[{id,key:"first",title:"First",goal:"A",dependsOn:[] as string[],workCard:"Five axioms A"},{id:other,key:"second",title:"Second",goal:"B",dependsOn:[id],workCard:"Five axioms B"}]
 const heading="\n\n## Task decomposition (host-bound)\n```json\n", end="\n```\n"
@@ -50,4 +53,21 @@ test("WP composition accepts only one executable linear Task chain",()=>{
  expect(()=>N.linearTaskOrder({...exec,tasks:[...exec.tasks,t]})).toThrow("Branching Task integration is not qualified")
  expect(()=>N.linearTaskOrder({...exec,tasks:[...exec.tasks,{...t,dependsOn:[id,other]}]})).toThrow("Reviewed executable linear Task chain required")
  expect(()=>N.linearTaskOrder({...exec,tasks:[...exec.tasks,{...t,dependsOn:[]}]})).toThrow("Reviewed executable linear Task chain required")
+})
+
+test("Task graphs never inherit the legacy WP mandate waiting badge or grant legacy authority",()=>{
+ const legacy:N.NativeState={template:"standard",revision:0,column:"backend",authoritySessionID:"maestro",bindings:{},bindingModels:{},reservedSeats:{},planRef:"plan",planReviewRef:"review",mandateRequired:true}
+ expect(N.publicState(legacy).mandateWaiting).toBe(true)
+ expect(activeMandate(legacy)).toBe(false)
+ expect(N.publicState({...legacy,mandateRequired:false}).mandateWaiting).toBe(false)
+ const mandate={id:"mandate",revision:1,planRef:"plan",validationRef:"validation",reviewRef:"review",model:Model.Ref.make({id:Model.ID.make("fixture"),providerID:Provider.ID.make("fixture")}),prompt:"Fixture",authorizationID:"authorized",sessionID:"backend-session"}
+ const bound={...legacy,mandate,bindings:{backend:"backend-session"}}
+ expect(activeMandate(bound)).toBe(true)
+ expect(N.publicState(bound).mandateWaiting).toBe(false)
+ expect(N.publicState({...bound,mandate:{...mandate,revoked:true}}).mandateWaiting).toBe(true)
+ const graph=N.taskGraphFromWorkCard(p,w,"validation",work(tasks))!
+ const taskState={...legacy,taskGraph:graph,taskRuns:{}}
+ expect(N.publicState(taskState)).toMatchObject({column:"backend",mandateWaiting:false})
+ expect(activeMandate(taskState)).toBe(false)
+ expect(N.publicState({...legacy,column:"lucy-plan"}).mandateWaiting).toBe(false)
 })

@@ -1,0 +1,550 @@
+/* Board's reading plane reuses the chapter kit. Glass remains on the shell:
+   one quiet material frame, hairlines between regions, depth only on surfaces. */
+.native-board-root .native-project-summary,
+.native-board-root .native-workbench,
+.native-board-root .native-capture-workbench,
+.native-board-root .native-decisions-workbench {
+  min-inline-size: 0;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
+}
+
+.native-board-root .native-project-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: 14px;
+  align-items: start;
+}
+.native-board-root .native-project-summary > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-inline-size: 0;
+  padding-inline: 20px;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-project-summary > div + div {
+  border-inline-start: 1px solid var(--mx-line);
+}
+.native-board-root .native-project-summary > div :is(strong, b) {
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-3xl) / 1.15 var(--mx-emphasis);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.native-board-root .native-project-summary [data-tone="attention"] :is(strong, b) {
+  color: var(--orchestra-warm);
+}
+.native-board-root .native-project-summary [data-tone="closed"] :is(strong, b) {
+  color: var(--mx-good);
+}
+.native-board-root .native-project-summary > div :is(span, small) {
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.4;
+}
+
+.native-board-root :is(.native-workbench, .native-capture-workbench, .native-decisions-workbench, .native-workroom-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-inline-size: 0;
+}
+.native-board-root :is(.native-workbench-list, .native-workbench-reader, .native-workroom-main, .native-workroom-context) {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.native-board-root :is(.native-workbench-list, .native-workbench-reader) {
+  padding: 16px;
+}
+.native-board-root .native-workbench-reader {
+  border-block-start: 1px solid var(--mx-line);
+}
+.native-board-root .native-workbench-reader[hidden] {
+  display: none;
+}
+.native-board-root .native-workbench-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-inline-size: 0;
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--mx-line);
+}
+.native-board-root .native-workbench-head :is(h2, h3) {
+  margin: 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
+}
+.native-board-root .native-workbench-head :is(span, small) {
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.native-board-root .native-workbench-group {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.native-board-root .native-workbench-group + .native-workbench-group {
+  padding-block-start: 6px;
+}
+.native-board-root .native-workbench-group > :is(h2, h3, h4) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  margin: 0;
+  padding: 2px 6px 5px;
+  color: var(--orchestra-muted);
+  font: 600 var(--orchestra-font-size-xs) / 1.5 var(--mx-emphasis);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.native-board-root .native-workbench-row {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 5px 10px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-md);
+  background: transparent;
+  color: var(--mx-strong);
+  text-align: start;
+  font: var(--orchestra-font-size-md) / 1.45 var(--mx-sans);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.native-board-root .native-workbench-row:hover {
+  background: var(--mx-soft);
+  border-color: var(--mx-line);
+}
+.native-board-root .native-workbench-row[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--orchestra-accent) 11%, var(--mx-modal));
+  border-color: var(--mx-rim);
+}
+.native-board-root .native-workbench-row[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: var(--orchestra-radius-full);
+  background: var(--orchestra-accent);
+  pointer-events: none;
+}
+.native-board-root .native-workbench-row[data-attention="true"] {
+  background: color-mix(in srgb, var(--orchestra-warm) 8%, var(--mx-modal));
+  border-color: color-mix(in srgb, var(--orchestra-warm) 25%, var(--mx-line));
+}
+.native-board-root .native-workbench-row[data-attention="true"][aria-pressed="true"]::before {
+  background: var(--orchestra-warm);
+}
+.native-board-root .native-workbench-identity {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  display: grid;
+  gap: 3px;
+}
+.native-board-root .native-workbench-identity :is(b, strong),
+.native-board-root .native-workbench-row-title {
+  font: 600 var(--orchestra-font-size-lg) / 1.4 var(--mx-emphasis);
+  color: var(--mx-strong);
+}
+.native-board-root .native-workbench-identity :is(small, .board-quiet),
+.native-board-root .native-workbench-row-meta {
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.4;
+}
+.native-board-root .native-workbench-row-meta {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 3px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: end;
+}
+.native-board-root .native-workbench-row[data-attention="true"] :is(.native-workbench-status, .native-workbench-attention) {
+  color: var(--orchestra-warm);
+}
+
+.native-board-root .native-workbench-reader h2 {
+  margin: 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-2xl) / 1.2 var(--mx-emphasis);
+  letter-spacing: -0.02em;
+}
+.native-board-root .native-workbench-reader h3 {
+  margin: 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-lg) / 1.4 var(--mx-emphasis);
+}
+.native-board-root .native-workbench-reader p {
+  margin: 0;
+  max-inline-size: 64ch;
+}
+.native-board-root .native-workbench-reader .mx-btn {
+  justify-self: start;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.native-board-root .native-workbench-preview-tasks {
+  display: grid;
+  gap: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--mx-line);
+}
+.native-board-root .native-workbench-preview-tasks > * {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-block: 9px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-workbench-preview-tasks > * + * {
+  border-block-start: 1px solid var(--mx-line);
+}
+
+.native-board-root .native-scope-disclosure {
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--mx-line);
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-scope-disclosure > summary {
+  cursor: pointer;
+  padding-block: 8px;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-md) / 1.5 var(--mx-emphasis);
+}
+.native-board-root .native-scope-disclosure[open] > summary {
+  margin-block-end: 8px;
+  border-block-end: 1px solid var(--mx-line);
+}
+.native-board-root .native-scope-disclosure .native-scope-row {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.native-board-root .native-capture-workbench > form {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-inline-size: 0;
+  padding: 20px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.native-board-root .native-capture-workbench > form .native-board-tools {
+  margin-block: 0;
+}
+.native-board-root .native-capture-workbench > form :is(textarea, input) {
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.native-board-root .native-capture-workbench > form textarea {
+  padding: 12px 14px;
+  min-block-size: 10rem;
+  border: 1px solid var(--mx-rim);
+  border-radius: var(--orchestra-radius-md);
+  color: var(--mx-strong);
+  background: var(--mx-modal);
+  font: var(--orchestra-font-size-md) / 1.6 var(--mx-sans);
+  resize: vertical;
+}
+
+.native-board-root .native-workroom-layout {
+  gap: 20px;
+}
+.native-board-root .native-workroom-context {
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--issue-rule, var(--mx-line));
+}
+.native-board-root .native-workroom-layout :is(h2, h3, p) {
+  margin-block: 0;
+}
+.native-board-root .native-workroom-main > .native-text {
+  max-inline-size: var(--issue-reading-width, 64ch);
+}
+.native-board-root .native-workroom-context .native-refs {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.native-board-root .native-workroom-context .native-refs dd + dt {
+  margin-block-start: 6px;
+}
+
+.native-board-root :is(.native-workbench-row, .native-scope-disclosure > summary, .native-capture-workbench textarea):focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
+
+@container (min-width: 928px) {
+  .native-board-root .native-workbench {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  }
+  .native-board-root :is(.native-capture-workbench, .native-decisions-workbench) {
+    grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  }
+  .native-board-root .native-workbench-list {
+    padding: 16px 18px;
+  }
+  .native-board-root .native-workbench-reader,
+  .native-board-root .native-capture-workbench > form {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--mx-line);
+    padding: 18px 20px;
+  }
+  .native-board-root .native-workroom-layout {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    gap: 24px;
+  }
+  .native-board-root .native-workroom-context {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--issue-rule, var(--mx-line));
+    padding-block-start: 0;
+    padding-inline-start: 20px;
+  }
+}
+/* The compact Overview already opens the canonical Workroom directly.
+   Do not hide the selected reader of Decisions or the capture form. */
+@container (max-width: 927px) {
+  .native-board-root .native-workbench > .native-workbench-reader {
+    display: none;
+  }
+}
+@container (max-width: 560px) {
+  .native-board-root .native-project-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 0;
+  }
+  .native-board-root .native-project-summary > div {
+    padding: 12px 14px;
+  }
+  .native-board-root .native-project-summary > div + div {
+    border-inline-start: 0;
+  }
+  .native-board-root .native-project-summary > div:nth-child(even) {
+    border-inline-start: 1px solid var(--mx-line);
+  }
+  .native-board-root .native-project-summary > div:nth-child(n + 3) {
+    border-block-start: 1px solid var(--mx-line);
+  }
+  .native-board-root :is(.native-workbench-list, .native-workbench-reader, .native-capture-workbench > form) {
+    padding: 12px;
+  }
+  .native-board-root .native-workbench-row {
+    min-block-size: 44px;
+    padding: 10px;
+  }
+  .native-board-root .native-workbench-row-meta {
+    flex: 1 1 100%;
+    justify-items: start;
+    text-align: start;
+  }
+}
+
+/* Workbench occupies one reading plane regardless of old overview grid. */
+.native-board-root .native-overview-workbench {
+  display: grid;
+  gap: 14px;
+  margin-block: 14px 22px;
+  min-inline-size: 0;
+}
+.native-board-root .native-workbench[data-wide="false"] { grid-template-columns: minmax(0, 1fr); }
+.native-board-root .native-workbench[data-wide="true"] { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+/* Only the Overview has a leading stage ring. Decisions and Entry have a
+   direct title + subtitle; laying those out horizontally squeezed titles. */
+.native-board-root .native-overview-workbench .native-workbench-row .native-workbench-identity {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.native-board-root :is(.native-decisions-workbench, .native-capture-workbench) .native-workbench-identity {
+  flex: 1 1 0;
+  display: grid;
+  gap: 4px;
+}
+.native-board-root :is(.native-decisions-workbench, .native-capture-workbench) .native-workbench-row-meta {
+  flex: 0 1 auto;
+  max-inline-size: 35%;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-workbench-row-text { display: grid; gap: 3px; min-inline-size: 0; }
+.native-board-root .native-workbench-reader > h3 { font-size: var(--orchestra-font-size-2xl); }
+.native-board-root .native-workbench-preview-tasks > h4 { margin: 8px 0; }
+
+.native-board-root .native-workbench[data-has-preview="false"],
+.native-board-root .native-capture-workbench[data-capture-open="false"] { grid-template-columns: minmax(0, 1fr); }
+.native-board-root .native-scope-disclosure > summary .board-quiet { margin-inline-start: 10px; font-weight: 400; overflow-wrap: anywhere; }
+.native-board-root .native-workroom-nav > .mx-btn { inline-size: fit-content; }
+
+/* The selected preview is a summary, not a duplicate full document. */
+.native-board-root .native-workbench-reader > .native-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.native-board-root .native-overview-workbench .native-workbench-list > .mx-btn { justify-self: start; }
+
+/* Five 280px macrocolumns and four 12px gutters: keep the ruler, controls
+   and cards on the same centered measure instead of a wide empty rail. */
+.native-board-root .native-board-page.native-board-wide-flow {
+  inline-size: min(1448px, calc(100% - 48px));
+}
+
+/* Deep lists keep the selected reading plane in reach instead of sending the user
+   back to the top of the page to inspect a row. Compact layouts scroll naturally. */
+.native-board-root .native-workbench[data-wide="true"] > .native-workbench-list {
+  max-block-size: min(42rem, max(20rem, calc(100vh - 270px)));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Compact chapter rhythm. Preserve the existing header, navigation, and
+   disclosures; avoid the double margin and rule above the scope summary. */
+.native-board-root .board-head {
+  gap: 10px 20px;
+}
+.native-board-root .board-head .board-sub:empty {
+  display: none;
+}
+.native-board-root .board-head > .native-board-tools {
+  margin-block: 0;
+  gap: 8px;
+}
+.native-board-root .native-view-tabs {
+  margin-block: 12px 0;
+}
+.native-board-root .native-scope-disclosure {
+  border-block-start: 0;
+  padding-block: 4px;
+}
+.native-board-root .native-scope-disclosure > summary {
+  padding-block: 8px;
+}
+.native-board-root .native-scope-disclosure[open] > summary {
+  padding-block-end: 10px;
+}
+.native-board-root .native-scope-disclosure + .native-section {
+  margin-block-start: 10px;
+}
+@container (max-width: 560px) {
+  .native-board-root .board-head {
+    align-items: start;
+    gap: 10px;
+  }
+  .native-board-root .board-head h1 {
+    font-size: var(--orchestra-font-size-3xl);
+  }
+  .native-board-root .board-head .board-sub {
+    margin-block: 4px 0;
+  }
+  .native-board-root .board-head > .native-board-tools {
+    justify-content: flex-start;
+  }
+  .native-board-root .native-view-tabs {
+    margin-block-start: 8px;
+  }
+  .native-board-root .native-overview-workbench {
+    margin-block: 8px 16px;
+    gap: 10px;
+  }
+  .native-board-root .native-project-summary > div {
+    padding: 9px 12px;
+    gap: 3px;
+  }
+  .native-board-root .native-project-summary > div :is(strong, b) {
+    font-size: var(--orchestra-font-size-2xl);
+  }
+  .native-board-root .native-project-summary > div :is(span, small) {
+    font-size: var(--orchestra-font-size-xs);
+  }
+  .native-board-root .native-overview-workbench .native-workbench-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 10px;
+  }
+  .native-board-root :is(.native-decisions-workbench, .native-capture-workbench) .native-workbench-row-meta {
+    flex: 0 1 auto;
+    justify-items: end;
+    text-align: end;
+  }
+}
+
+/* Present verified impediments and canonical Tasks before detailed contracts.
+   These are not owner questions and do not alter the project's lane counts. */
+.native-board-root .native-plan-notice {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--orchestra-warm) 28%, var(--mx-line));
+  border-inline-start: 3px solid var(--orchestra-warm);
+  border-radius: var(--orchestra-radius-md);
+  background: color-mix(in srgb, var(--orchestra-warm) 7%, var(--mx-modal));
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-plan-notice > b { color: var(--orchestra-warm); }
+.native-board-root .native-workroom-tasks {
+  min-inline-size: 0;
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  padding: 14px;
+  background: var(--mx-modal);
+}
+.native-board-root .native-workroom-tasks > .native-board-tools { margin: 0; }
+.native-board-root .native-workroom-tasks .native-task-list > details:last-child { border-block-end: 0; }
+.native-board-root .native-workroom-tasks .native-task-list > details > summary {
+  padding-block: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-task-summary-status {
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-task-summary-status[data-tone="accepted"] { color: var(--mx-good); }
+.native-board-root .native-task-summary-status[data-tone="blocked"] { color: var(--orchestra-warm); }
+.native-board-root .native-task-summary-status[data-tone="review"] { color: var(--orchestra-accent); }
+
+.native-board-root .native-task-blocker {
+  display: block;
+  flex-basis: 100%;
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  overflow-wrap: anywhere;
+}
