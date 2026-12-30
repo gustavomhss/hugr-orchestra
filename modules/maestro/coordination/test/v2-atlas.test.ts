@@ -226,7 +226,7 @@ describe("V2 atlas_context", () => {
     const missing = await call("maestro", { action: "unit", unit: requested })
     expect(missing.body).toMatchObject({ status: "held", notRun: true, requestedUnit: requested, verification: "unverified" })
     expect(missing.body.retry).toBeUndefined()
-    expect(missing.receipt.sourceIdentity).toBeNull()
+    expect(missing.receipt).toMatchObject({ unit: requested, sourceIdentity: null, coverage: { state: "held" } })
     const catalog = await call("maestro", { action: "catalog" })
     expect(catalog.body.verification).toBe("metadata-only")
     const other = await call("maestro", { action: "unit", unit: units[0] })

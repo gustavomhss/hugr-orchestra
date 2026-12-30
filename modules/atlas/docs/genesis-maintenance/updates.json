@@ -42,7 +42,7 @@
     ],
     "sources": {
       "modules/atlas/packages/retrieval/src/own-artifact.ts": "100644:42fbcb6730c301176b9a916738ea64be465cb4ae",
-      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:b9dce1bf5c0f70a40699458b5aabe6e54a1acc8e"
+      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:6dd9903ccb99ce0106fef1f592afe0c3b999373a"
     },
     "note": "V3 Own skills distinguish orientation from exact unit verification. Earlier snapshots retain their original rendering. Maestro tests cover same-named leaves, strict tool inputs and a separate exact retry after a held fact or source reference. A suggestion carries no verified body."
   },

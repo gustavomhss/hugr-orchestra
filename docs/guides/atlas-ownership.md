@@ -13,7 +13,7 @@ Catalog entries show which units exist and who owns a territory. They do not con
 
 If you supply a fact ID or file path instead of a unit ID, Atlas can suggest a new request when exactly one unit references it. The original request stays on hold. Only a successful follow-up can verify the rule.
 
-When a unit read is held, the result names the requested unit and marks it `unverified`. For example, a successful Genesis lookup cannot confirm a rule about specialist memory. A catalog only helps locate units. Check the unit and revision on a successful read and confirm that the briefing actually addresses the question.
+When a unit read is held, the result names the requested unit and marks it `unverified`. A compact response that only reports a hold and its reason also leaves the claim unverified. For example, a successful Genesis lookup cannot confirm a rule about specialist memory. A catalog only helps locate units. Check the unit and revision on a successful read and confirm that the briefing actually addresses the question.
 
 ## Choose a file or area
 
