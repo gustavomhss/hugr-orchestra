@@ -342,7 +342,8 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     const file = path.join(temporary, "junit.xml")
     const args = ["test", "--timeout", "30000", "--reporter=junit", `--reporter-outfile=${file}`]
     yield* authorize([process.execPath, ...args].map((item) => JSON.stringify(item)).join(" "))
-    const wrapped=ToolSafetySandbox.wrap(ChildProcess.make(process.execPath,args,{cwd:directory,extendEnv:false}),taskConfinement?{acquire:false}:undefined)
+    // Match the pinned sandbox's trusted system toolchain (also used by Relay); never inherit the host PATH.
+    const wrapped=ToolSafetySandbox.wrap(ChildProcess.make(process.execPath,args,{cwd:directory,extendEnv:false,...(taskConfinement?{env:{PATH:"/usr/bin:/bin"}}:{})}),taskConfinement?{acquire:false}:undefined)
     const command=yield* (taskConfinement?wrapped.pipe(Effect.provideService(ToolSafety.NativeContext,{directory,projectID:taskConfinement.projectID}),Effect.provideService(ToolSafety.RuntimeProfile,{...taskConfinement.profile,writeRoots:[temporary]})):wrapped)
     const result = yield* processes.run(command, { timeout: "55 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 })
     const refused = (status: "missing" | "acquisition-error", reason: string) => ({ outcome: { status }, reason, report:undefined })
