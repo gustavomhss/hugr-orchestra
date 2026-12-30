@@ -198,6 +198,9 @@ export const read = Effect.fn("MaestroAtlasV2.read")(
     if (verified.status === "HOLD") return yield* held(verified.reason, verified.evidence)
     if (!verified.context.units.length) return yield* held("context-empty", [directory])
     yield* verifyRevision(services.git, repository, sourceDirectory, inspection.sourceRevision, batches, currentBlobs)
+    // Restoring old working files must not conceal a committed change to a reviewed source.
+    if (reviewed && inspection.sourceRevision !== head.text().trim())
+      yield* verifyRevision(services.git, repository, sourceDirectory, head.text().trim(), batches, currentBlobs)
     const staticFiles = [
       { path: "TERRITORY-CATALOG.json", content: catalogContent },
       { path: "OWN-SNAPSHOT.json", content: snapshotContent },
