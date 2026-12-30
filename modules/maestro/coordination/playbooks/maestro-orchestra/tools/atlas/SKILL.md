@@ -20,7 +20,13 @@ Atlas is Orchestra's knowledge layer for a codebase: short facts pinned to the c
 | `atlas_context` `{"action":"anchor", ...}` | `archie` only | Binds up to 8 verified units to proposed work (`target` kind `assignment` or `work-package`). Not an approval and not a promotion of knowledge. |
 | `atlas_memory_recall`, `atlas_memory_emit` | seats whose definition carries Atlas Memory: `backend`, `jimmy`, `archie`, `live` | Read and write the seat's own memory. Hidden from every other agent; each call re-checks the caller. Maestro does not hold them. |
 
-Load units one at a time: start with `catalog`, then load only the unit that covers the area at hand. Each call returns a receipt (project, source identity, unit, content hash, coverage).
+## Start with the area skill
+
+Open the relevant project skill from the available skills. Use its role, constraints and file pointers for orientation. If that answers the question, stop there.
+
+For a decision that depends on current ownership, freshness or a verified briefing, follow the skill's exact unit ID with `atlas_context` action `unit`. A generated Own skill records the ID in its receipt. Use `catalog` for discovery when the ID is missing or ambiguous. Never infer an ID from a skill name or file path.
+
+For example, a startup skill may already point to the file to inspect. If you need to verify a responsibility it attributes to unit `apps/desktop`, request `{"action":"unit","unit":"apps/desktop"}` directly. Check the returned receipt and coverage. A skill alone cannot establish freshness or substitute for held evidence.
 
 ## When it holds
 
