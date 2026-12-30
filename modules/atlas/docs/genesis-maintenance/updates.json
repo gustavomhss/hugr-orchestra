@@ -2906,9 +2906,9 @@
       "S5:s5.platform.hosted-ci.source-l1"
     ],
     "sources": {
-      ".github/workflows/test-ci.yml": "100644:d091d26bd2d8a1d22ae18c9bff5f80ff61650443"
+      ".github/workflows/test-ci.yml": "100644:5ddd10317b86c56222da6b05b2f2da179fc11027"
     },
-    "note": "The merged #2121 ordinary checkout v7.0.1 and request-validator setup-node v7.2.0 qualification remains recorded in its immutable historical Git revision (195 passing cases across Linux, Windows and macOS Intel; no ARM claim), and those pins remain unchanged. This next limited subset of historical #1906 advances only the existing optional test-ci Playwright Setup Node pin from v4.4.0 to v7.2.0, Playwright evidence upload from upload-artifact v4.6.2 to v7.0.2, and pytest Setup Python from v6.3.0 to v7.1.0. The new actions retain Node24 runtime, identical Node 24.15 and Python 3.12 inputs, unchanged pip cache dependency path, and default ZIP archive behavior. Setup-python v7 removed an unused pip-install input and migrated its internal cache dependency; actual scoped pytest install and cache observation are required separately from actual production Playwright and evidence upload. Parsed workflow equality after restoring only the three uses values confirms all triggers, permissions, credentials, runner branches, artifact names/layout, cache inputs, seeded Windows, Go/native, shared composite, generated evidence paths, releases and other owner-specific paths remain unchanged. Existing hosted CI contract remains applicable. Prior source stamp and disposition remain in the immutable #2121 revision; all other current Genesis rows, including #2122, remain unchanged. This records the scope, not hosted qualification."
+    "note": "The prior #2121 and #2125 checkout, validator Node, Playwright Node/artifact upload and Python setup updates remain unchanged, with actual historical hosted results and prior disposition in immutable merged dev 9abb202d357f35f38e821ab741f8e2a1e5caca8c. This further independent native CI slice of #1906 advances only the existing Setup Go pin in test-ci.yml from v6.2.0 to v7.1.0 (exact upstream commit d8cbb8045d7f43706b9177cceb36c1f91a6644d5, Node24 action runtime). The existing macOS-only condition, Go 1.26.x requirement, explicitly disabled cache, runner labels, test selector, all inputs and every other YAML field remain unchanged. The existing exact app-shell Lean native product request is accepted by validateRequest and selects this actual Go setup route; it builds the real local CI CLI, runs the synthetic Go package and the dashboard consumer tests, without releasing or signing a product. Actual macOS hosted execution and the declared Omni positive control must pass; no sandbox or Ownership activation qualification is requested. Existing hosted CI contract remains applicable. This records proposed candidate scope and required evidence, not actual hosted success."
   },
   {
     "decision": "retained",
@@ -2929,5 +2929,20 @@
       ".github/workflows/nix-toolchain.yml": "100644:10fc8f108154ee6ab07abf240ca4718dca271f57"
     },
     "note": "Independent Nix toolchain workflow qualification slice of historical Dependabot #1906: advance exactly three checkout pins from v6.0.2 to v7.0.1, three nix-quick-install-action pins from v34 to v36, and two terminal evidence upload pins from upload-artifact v4.6.2 to v7.0.2. The exact previous action defaults to Nix 2.29.2; the proposed v36 action defaults to Nix 2.36.0, for which upstream publishes no x86_64-darwin archive. Actual #1906 run 52585094553 on head c5c518d5585d534c59e7863a95bda23b09178687 completed Linux x64 and ARM64 and macOS ARM64 successfully but x86_64-darwin setup failed repeatedly with HTTP 404; independent completion rejected the incomplete matrix. Pin Nix 2.35.6 explicitly, consistently in prepare, native and completion, because the official v36 release includes the 2.35.6 archive for all four existing target systems. Parsed workflow equality after reverting only the eight uses values and the three explicit Nix version inputs confirms unchanged flake-derived matrix, runner labels, concurrency, triggers, permissions, scripts, artifact contract, independent completion and captured-metadata controls. No flake/lock, toolchain implementation, release, distribution, other owner path or policy change. Existing hosted CI contract still applies: all four actual native jobs, prepare and independent completion must pass, with real artifacts and captured-metadata controls; no skipped or cancelled lane is accepted as a successful four-host qualification. This records scope and the existing failure evidence, not qualified candidate success."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:a-02",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:manifest",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
+    ],
+    "sources": {
+      ".github/workflows/artifact-native.yml": "100644:67d59a610b1e60cf7520839299095467d06f4c06"
+    },
+    "note": "Independent native artifact ABI proof slice of historical #1906: replace exactly three immutable actions/checkout v4.3.1 pins in artifact-native.yml with v7.0.1 (3d3c42e5aac5ba805825da76410c181273ba90b1). The entire parsed YAML matches after restoring the three uses values; all permissions (contents read), official ci-artifact-* push/manual trigger, checkout persist-credentials false, six current runner lanes, fail-fast false, empty Bun configuration, APFS mount/SDK proof, pinned musl download SHA256 checks, isolated read-only source mounts, mixed-libc controls and timeouts remain intact. Existing modularity-contracts and Genesis P022 evidence describe this unchanged six-lane harness; their historical source locators are retained. The unique new branch will exercise exactly the existing documented push trigger, with no repurposed existing ref, no release, signing, artifact publication to registries, test harness change, toolchain policy, ownership change or other owner-specific path. All six actual native lanes and exact required checks must pass before integration. Existing Genesis claims remain applicable; this records scope, not hosted success."
   }
 ]
