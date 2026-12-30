@@ -20,6 +20,7 @@ export interface Interface {
  reconcileTaskGrade:(coreProjectID:string,issueID:string,input:Schema.NativeTaskGradeReconcileInput)=>Effect.Effect<Schema.NativeTaskGradeReconcileReceipt,Board.Error>
  acceptTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskAcceptInput)=>Effect.Effect<Schema.NativeTaskAcceptReceipt,Board.Error>
  prepareWPIntegration:(coreProjectID:string,issueID:string,input:Schema.NativeWPIntegrationPrepareInput)=>Effect.Effect<Schema.NativeWPIntegrationPrepareReceipt,Board.Error>
+ startWPAssessment:(coreProjectID:string,issueID:string,input:Schema.NativeWPAssessmentReconcileInput)=>Effect.Effect<Schema.NativeWPAssessmentReconcileReceipt,Board.Error>
  reconcileWPAssessment:(coreProjectID:string,issueID:string,input:Schema.NativeWPAssessmentReconcileInput)=>Effect.Effect<Schema.NativeWPAssessmentReconcileReceipt,Board.Error>
  closeWP:(coreProjectID:string,issueID:string,input:Schema.NativeWPCloseInput)=>Effect.Effect<Schema.NativeWPCloseReceipt,Board.Error>
 }
@@ -39,6 +40,7 @@ export const startTaskGradeEnabled=()=>taskGradeReconcileEnabled()&&process.env.
 export const taskAcceptEnabled=()=>taskGradeReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_ACCEPT==='1'
 export const wpIntegrationPrepareEnabled=()=>taskAcceptEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_INTEGRATION_PREPARE==='1'
 export const wpAssessmentReconcileEnabled=()=>wpIntegrationPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_ASSESSMENT_RECONCILE==='1'
+export const startWPAssessmentEnabled=()=>wpAssessmentReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_WP_ASSESSMENT==='1'
 export const wpCloseEnabled=()=>wpAssessmentReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_CLOSE==='1'
 export const noWakeProgressEnabled=()=>wpCloseEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_PROGRESS_NO_WAKE==='1'
 export const disabled=(coreProjectID:string,issueID:string):Schema.NativePlanningOptions=>({coreProjectID,projectID:null,issueID,availability:'disabled',reason:null,authorities:[],preparation:null})

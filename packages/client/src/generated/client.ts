@@ -336,6 +336,8 @@ import type {
   ServerBoardNativeTaskAcceptOutput,
   ServerBoardNativeWPIntegrationPrepareInput,
   ServerBoardNativeWPIntegrationPrepareOutput,
+  ServerBoardNativeWPAssessmentStartInput,
+  ServerBoardNativeWPAssessmentStartOutput,
   ServerBoardNativeWPAssessmentReconcileInput,
   ServerBoardNativeWPAssessmentReconcileOutput,
   ServerBoardNativeWPCloseInput,
@@ -3001,6 +3003,22 @@ export function make(options: ClientOptions) {
               taskID: input["taskID"],
               acceptanceEventID: input["acceptanceEventID"],
               expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeWPAssessmentStart: (input: ServerBoardNativeWPAssessmentStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeWPAssessmentStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/integration/start`,
+            body: {
+              projectID: input["projectID"],
+              queueEventID: input["queueEventID"],
+              expectedRevision: input["expectedRevision"],
             },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],

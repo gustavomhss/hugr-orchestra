@@ -453,8 +453,35 @@ export const reconcileWPAssessment=(s:Ports,coreProjectID:string,issueID:string,
   const publication=yield* s.publication(x.parent).pipe(Effect.mapError(e=>refuse(e.reason)))
   return yield* s.withChild(x.directory,relay=>BoardNativeTaskMandate.recordRetainedWPAssessment({...s,relay:{settledReceipt:relay.settledReceipt},publication},x.request)).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
  })
+ return yield* wpAssessmentReceipt(x,input,result)
+}))
+const wpAssessmentReceipt=Effect.fnUntraced(function*(x:Effect.Success<ReturnType<typeof wpAssessmentSource>>,input:S.NativeWPAssessmentReconcileInput,result:Effect.Success<ReturnType<typeof BoardNativeTaskMandate.readWPAssessment>>){
  if(!result||result.chainRef!==x.chainRef||result.sessionID!==x.sessionID)return yield* refuse('Exact retained General assessment missing')
- return {kind:'wp-assessment-recorded' as const,status:result.status,coreProjectID,projectID:x.projectID,issueID:x.issueID,queueEventID:input.queueEventID,expectedRevision:input.expectedRevision,chainRef:x.chainRef,sessionID:result.sessionID,eventID:result.eventID,replyID:result.replyID,reportHash:result.reportHash,verdict:result.report.verdict,coverage:'declared-controls-only' as const} satisfies S.NativeWPAssessmentReconcileReceipt
+ return {kind:'wp-assessment-recorded' as const,status:result.status,coreProjectID:x.coreProjectID,projectID:x.projectID,issueID:x.issueID,queueEventID:input.queueEventID,expectedRevision:input.expectedRevision,chainRef:x.chainRef,sessionID:result.sessionID,eventID:result.eventID,replyID:result.replyID,reportHash:result.reportHash,verdict:result.report.verdict,coverage:'declared-controls-only' as const} satisfies S.NativeWPAssessmentReconcileReceipt
+})
+export const startWPAssessment=(s:Ports,execution:SessionExecution.Interface,coreProjectID:string,issueID:string,input:S.NativeWPAssessmentReconcileInput,validateModel:(parent:Effect.Success<ReturnType<typeof wpAssessmentSource>>['parent'],frozen:Model.Ref)=>Effect.Effect<Model.Ref,unknown>)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
+ if(!BoardPlanningHost.startWPAssessmentEnabled())return yield* refuse('Native WP assessment start disabled')
+ const x=yield* wpAssessmentSource(s,coreProjectID,issueID,input)
+ if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory)return yield* refuse('Current parent WP assessment Location changed')
+ if(x.historical)return yield* wpAssessmentReceipt(x,input,yield* BoardNativeTaskMandate.readWPAssessment(s,x.request))
+ const publication=yield* s.publication(x.parent).pipe(Effect.mapError(e=>refuse(e.reason)))
+ return yield* s.withChild(x.directory,relay=>Effect.gen(function*(){
+  const op={...s,relay:{settledReceipt:relay.settledReceipt},publication}
+  const prior=yield* Effect.exit(BoardNativeTaskMandate.recordRetainedWPAssessment(op,x.request))
+  if(Exit.isSuccess(prior))return yield* wpAssessmentReceipt(x,input,prior.value)
+  const general=yield* s.store.get(SessionV2.ID.make(x.sessionID))
+  if(!general||general.agent!=='general'||general.parentID!==x.parent.id||general.projectID!==x.parent.projectID||general.time.archived!==undefined||!same(general.location,x.parent.location)||!same(general.model,x.request.model))return yield* refuse('Exact persisted General assessment child required')
+  const chosen=yield* validateModel(x.parent,x.request.model).pipe(Effect.mapError(e=>refuse(String(e))))
+  if(!same(chosen,x.request.model))return yield* refuse('Exact prepared General model unavailable')
+  const before=Effect.gen(function*(){
+   if(!BoardPlanningHost.startWPAssessmentEnabled())return yield* refuse('Native WP assessment start disabled')
+   const live=yield* s.store.get(general.id)
+   if(!live||live.time.archived!==undefined||live.agent!=='general'||live.parentID!==x.parent.id||live.projectID!==x.parent.projectID||!same(live.location,general.location)||!same(live.model,general.model))return yield* refuse('General assessment custody changed')
+  }).pipe(Effect.asVoid,Effect.catchDefect(()=>Effect.fail(refuse('General assessment custody held'))))
+  yield* before
+  const evaluated=yield* BoardNativeTaskMandate.runWPIntegration({...op,execution},x.request,before)
+  return yield* wpAssessmentReceipt(x,input,evaluated)
+ })).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
 }))
 export const closeWP=(s:Ports,coreProjectID:string,issueID:string,input:S.NativeWPCloseInput)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
  const x=yield* wpCloseSource(s,coreProjectID,issueID,input)

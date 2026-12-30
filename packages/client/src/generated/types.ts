@@ -8582,6 +8582,20 @@ export type ServerBoardNativePlanOutput =
       readonly planRef: string
       readonly planEventID: string
       readonly reviewStartCheckpoint?: { readonly dispatchEventID: string; readonly expectedRevision: number }
+      readonly wpAction?:
+        | {
+            readonly kind: "prepare"
+            readonly taskID: string
+            readonly acceptanceEventID: string
+            readonly expectedTaskRevision: number
+          }
+        | {
+            readonly kind: "start"
+            readonly queueEventID: string
+            readonly expectedRevision: number
+            readonly status: "queued" | "promoted"
+          }
+        | { readonly kind: "close"; readonly assessmentEventID: string; readonly expectedRevision: number }
       readonly revisionHash: string
       readonly goal: { readonly value: string; readonly source: "stakeholder" | "maestro" | "orientation" | "upstream" }
       readonly acceptance: ReadonlyArray<{
@@ -9729,6 +9743,43 @@ export type ServerBoardNativeWPIntegrationPrepareOutput = {
   readonly admittedSeq: number
   readonly eventID: string
   readonly wakeRequested: false
+}
+
+export type ServerBoardNativeWPAssessmentStartInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly queueEventID: string
+    readonly expectedRevision: number
+  }["projectID"]
+  readonly queueEventID: {
+    readonly projectID: string
+    readonly queueEventID: string
+    readonly expectedRevision: number
+  }["queueEventID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly queueEventID: string
+    readonly expectedRevision: number
+  }["expectedRevision"]
+}
+
+export type ServerBoardNativeWPAssessmentStartOutput = {
+  readonly kind: "wp-assessment-recorded"
+  readonly status: "assessment-recorded-not-accepted"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly queueEventID: string
+  readonly expectedRevision: number
+  readonly chainRef: string
+  readonly sessionID: string
+  readonly eventID: string
+  readonly replyID: string
+  readonly reportHash: string
+  readonly verdict: "ready" | "blocked"
+  readonly coverage: "declared-controls-only"
 }
 
 export type ServerBoardNativeWPAssessmentReconcileInput = {
