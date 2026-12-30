@@ -543,7 +543,7 @@
     {
       "id": "S1:s1.core.runtime",
       "path": "documents/s1/s1.core.runtime.md",
-      "git_blob": "44e0abcd9c32e537f94ad7bedb18609aa1804c5e",
+      "git_blob": "374a96d8e6595b5ea8acbd6d169b74e0cd16b719",
       "disposition": "updated_body"
     },
     {
@@ -717,7 +717,7 @@
     {
       "id": "S2:s2.l1.desktop-web",
       "path": "documents/s2/s2.l1.desktop-web.md",
-      "git_blob": "e68e9f9117ecaed7634fce098ba0dd6f919188c7",
+      "git_blob": "13e6f0075191472e35a21755e8b042e03380967a",
       "disposition": "updated_body"
     },
     {
@@ -771,7 +771,7 @@
     {
       "id": "S2:s2.l4.desktop-web",
       "path": "documents/s2/s2.l4.desktop-web.md",
-      "git_blob": "c52d71ea0a4f3441b4670ba36a26cd056f7ba391",
+      "git_blob": "789463c055cdf9b332f5601b3f9362408597cfcf",
       "disposition": "updated_body"
     },
     {
@@ -789,7 +789,7 @@
     {
       "id": "S3:s3-l1-maestro",
       "path": "documents/s3/s3-l1-maestro.md",
-      "git_blob": "6d803f19f54054e2a92285286085c89271caea2b",
+      "git_blob": "9be60d065e590241324485de558ee01427ad8bbe",
       "disposition": "updated_body"
     },
     {
@@ -855,7 +855,7 @@
     {
       "id": "S4:S4:L1:host-boundaries",
       "path": "documents/s4/S4-L1-host-boundaries.md",
-      "git_blob": "1371f7c1f81d74d254c6a53b230ced6b963df61e",
+      "git_blob": "cfcc73972dca1120e6c7597d95409d1eab28c24f",
       "disposition": "updated_body"
     },
     {
@@ -904,18 +904,18 @@
       "id": "S5:platform200:a-02",
       "path": "documents/s5/platform200-a-02.md",
       "disposition": "updated_body",
-      "git_blob": "8887c4384e0973a2f98a866c15143ee81cdbf4ba"
+      "git_blob": "c96b34fa6fa4feae7af7852e0e0746c7f6c5b959"
     },
     {
       "id": "S5:platform200:a-03",
       "path": "documents/s5/platform200-a-03.md",
-      "git_blob": "b51f6039be3886b5ad6dbde545d419c549a6bd94",
+      "git_blob": "e46e2180034a69f1f37519a780dfd637c1ff40e0",
       "disposition": "updated_body"
     },
     {
       "id": "S5:platform200:a-04",
       "path": "documents/s5/platform200-a-04.md",
-      "git_blob": "91afa7bbbfa0428a0d61fc6c9ce2e067eb34739b",
+      "git_blob": "7d8d50df1f34509852bf8f5c307e37620c1c2583",
       "disposition": "updated_body"
     },
     {
@@ -933,7 +933,7 @@
     {
       "id": "S5:platform200:manifest",
       "path": "documents/s5/platform200-manifest.json",
-      "git_blob": "12c73791050eda9d54984a43694cd54ac0d8a41b",
+      "git_blob": "38abd60abaf96ad46c3a93d6b58074b8a7a285eb",
       "disposition": "structured_overlay"
     },
     {
@@ -951,7 +951,7 @@
     {
       "id": "S5:s5.cli.source-l1.adopted",
       "path": "documents/s5/s5.cli.source-l1.adopted.md",
-      "git_blob": "cfadb079dbf48c86f856c7d3d33a1c224de13abe",
+      "git_blob": "d41a4a4e20451f52c71baad271c8606cea96c9f4",
       "disposition": "updated_body"
     }
   ]
