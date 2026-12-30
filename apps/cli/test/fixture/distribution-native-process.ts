@@ -115,6 +115,7 @@ export async function installedCompanionProbe(payload: string, box: Box) {
   const bin = await realpath(join(payload, "bin"))
   const paths = { addon: join(bin, "hugr_fabric.node"), supervisor: join(bin, `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`) }
   const script = `
+import { spyOn } from "bun:test"
 import { Effect } from ${JSON.stringify(effect)}
 import { ChildProcess } from ${JSON.stringify(childProcess)}
 import { Omni } from ${JSON.stringify(omni)}
@@ -126,25 +127,53 @@ try {
   const found = Omni.locate()
   if (found.addon !== paths.addon || found.supervisor !== paths.supervisor)
     throw new Error("INSTALLED_COMPANION_PATH_MISMATCH")
+  const binding = await Omni.load()
+  const native = binding.spawnWithOutput
+  if (typeof native !== "function") throw new Error("INSTALLED_PRECLAIM_API_MISSING")
+  const pairs = []
+  // Capture the exact native children that the real managed path acquires; no fake spawn or output is supplied.
+  const witness = spyOn(binding, "spawnWithOutput").mockImplementation(async (...args) => {
+    const pair = await native(...args)
+    pairs.push(pair)
+    return pair
+  })
   const before = Omni.snapshot()
   const result = await Effect.runPromise(Effect.gen(function* () {
     const service = yield* AppProcess.Service
-    return yield* service.run(ChildProcess.make(process.execPath,
-      ["--eval", "process.stdout.write('installed-companion-child\\\\n'); process.exitCode = 7"], {
-        cwd: process.cwd(), env: ${JSON.stringify(process.platform === "win32" ? Object.fromEntries(Object.entries(box.env)
-          .filter(([key]) => ["SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TMP", "TEMP"].includes(key.toUpperCase()))) : {})}, extendEnv: false,
-        stdin: "ignore", stdout: "pipe", stderr: "pipe", forceKillAfter: "2 seconds",
-      }), { timeout: "10 seconds", maxOutputBytes: 4096, maxErrorBytes: 4096 })
-  }).pipe(Effect.provide(LayerNode.compile(AppProcess.node)), Effect.timeout("20 seconds"), Effect.scoped))
+    const options = {
+      cwd: process.cwd(), env: ${JSON.stringify(process.platform === "win32" ? Object.fromEntries(Object.entries(box.env)
+        .filter(([key]) => ["SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TMP", "TEMP"].includes(key.toUpperCase()))) : {})}, extendEnv: false,
+      stdin: "ignore", stdout: "pipe", stderr: "pipe", forceKillAfter: "2 seconds",
+    }
+    const caps = { timeout: "10 seconds", maxOutputBytes: 4096, maxErrorBytes: 4096 }
+    // Unequal behavior from native run() is not hidden by the count: caps select the scoped streaming path.
+    const exact = yield* service.run(ChildProcess.make(process.execPath,
+      ["--eval", "process.stdout.write('installed-companion-child\\\\n'); process.exitCode = 7"], options), caps)
+    const limited = yield* service.run(ChildProcess.make(process.execPath,
+      ["--eval", "process.stdout.write(Buffer.alloc(8192, 165)); process.stderr.write(Buffer.alloc(16384, 28))"], options), caps)
+    return { exact, limited }
+  }).pipe(Effect.provide(LayerNode.compile(AppProcess.node)), Effect.timeout("20 seconds"), Effect.scoped)).finally(() => witness.mockRestore())
   const after = Omni.snapshot()
   const counters = { spawns: after.spawns - before.spawns, delegations: after.delegations - before.delegations }
-  if (result.exitCode !== 7 || result.stdout.toString("utf8") !== "installed-companion-child\\n" ||
-      result.stderr.length !== 0 || result.stdoutTruncated || result.stderrTruncated)
+  if (result.exact.exitCode !== 7 || result.exact.stdout.toString("utf8") !== "installed-companion-child\\n" ||
+      result.exact.stderr.length !== 0 || result.exact.stdoutTruncated || result.exact.stderrTruncated)
     throw new Error("INSTALLED_COMPANION_CHILD_RESULT_INVALID")
-  if (counters.spawns <= 0 || counters.delegations !== 0)
+  const limited = result.limited
+  if (limited.exitCode !== 0 || !limited.stdoutTruncated || !limited.stderrTruncated ||
+      !limited.stdout.equals(Buffer.alloc(4096, 165)) || !limited.stderr.equals(Buffer.alloc(4096, 28)))
+    throw new Error("INSTALLED_COMPANION_OUTPUT_CAP_INVALID")
+  if (counters.spawns !== 2 || counters.delegations !== 0 || pairs.length !== 2)
     throw new Error("INSTALLED_COMPANION_SPAWN_CONTROL_FAILED")
-  console.log(JSON.stringify({ oracle: "installed-companion", paths, counters, exitCode: result.exitCode,
-    stdout: result.stdout.toString("utf8") }))
+  for (const { child } of pairs) {
+    if (child.droppedBytes.stdout !== 0 || child.droppedBytes.stderr !== 0)
+      throw new Error("INSTALLED_COMPANION_NATIVE_OUTPUT_LOST")
+    if ((await child.processes()).length !== 0)
+      throw new Error("INSTALLED_COMPANION_TREE_NOT_EMPTY")
+  }
+  console.log(JSON.stringify({ oracle: "installed-companion", paths, counters, exitCode: result.exact.exitCode,
+    stdout: result.exact.stdout.toString("utf8"), preclaimedSpawns: pairs.length, cleaned: true,
+    caps: { stdoutBytes: limited.stdout.length, stderrBytes: limited.stderr.length,
+      stdoutTruncated: limited.stdoutTruncated, stderrTruncated: limited.stderrTruncated } }))
 } catch (error) {
   console.error("INSTALLED_COMPANION_PROBE_FAILED: supervisor=" + paths.supervisor + ": " + String(error))
   process.exitCode = 1

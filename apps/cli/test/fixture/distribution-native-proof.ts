@@ -276,7 +276,12 @@ async function companionSuccess(payload: string, box: Sandbox) {
   const result = await installedCompanionProbe(payload, box)
   expect(result.code, result.stderr).toBe(0)
   const receipt = JSON.parse(result.stdout)
-  expect(receipt).toMatchObject({ oracle: "installed-companion", exitCode: 7, stdout: "installed-companion-child\n" })
+  expect(receipt).toMatchObject({
+    oracle: "installed-companion", exitCode: 7, stdout: "installed-companion-child\n",
+    preclaimedSpawns: 2,
+    caps: { stdoutBytes: 4096, stderrBytes: 4096, stdoutTruncated: true, stderrTruncated: true },
+    cleaned: true,
+  })
   expect(receipt.paths).toEqual({
     addon: join(await realpath(payload), "bin/hugr_fabric.node"),
     supervisor: join(await realpath(payload), `bin/hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`),

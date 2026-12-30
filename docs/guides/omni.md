@@ -24,7 +24,7 @@ Orchestra retains the Omni facade while loading the Fabric native addon (`hugr_f
 | Commands | No shell; npm shims resolve the same everywhere | No shell; `PATHEXT` honored; `.cmd` and `.bat` run through `cmd.exe` |
 
 - **Host death.** The supervisor stops every tree with its grace, then sweeps for up to 5 seconds. In a test of 25 host deaths it left no survivor and finished in 1.1–1.4 seconds.
-- **Output never blocks a child.** Pipes are always drained. A slow reader pauses the pump at 8 MiB per stream instead of dropping bytes; if bytes are lost anyway, the stream fails or shows a marker line saying where.
+- **Managed binary-pipe output.** The central Core spawner reserves the Fabric output consumer before native readers start. A slow reader pauses the host pump at 8 MiB per stream; while the consumer is attached and the tree is live, native backpressure can block the child instead of losing its starting output. Gaps still fail the stream or produce a visible marker. Stop, tree end or detach can release backpressure; this is not an unlimited collection guarantee. Direct MCP/Desktop spawns, PTY and collected runs retain their separate behavior.
 
 *Example:* the agent runs `bun test`, which starts a dev server on port 3000. Halfway through, the app crashes. The supervisor sees its host disappear, sends the test tree SIGTERM and SIGCONT, and two seconds later SIGKILL to what is left. Port 3000 is free on restart and no `vite` process remains.
 
