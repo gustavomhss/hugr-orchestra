@@ -37,6 +37,24 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
       }catch(e){if(!controller.signal.aborted&&identity()===scope){setProblem(refusal(e)??t('orchestra.board.native.stageUnconfirmed'));p.onRefresh()}}
       finally{if(writeAbort===controller)setBusy(false)}
     }
+    // Only an exact server-observed checkpoint offers the separate, explicit cost-bearing start action.
+    const startCheckpoint=()=>{const a=current(),checkpoint=a?.preparation?.startCheckpoint,outcome=a?.preparation?.admissionOutcome;return a?.availability==='available'&&(!outcome||outcome==='READY_TO_DRAFT')&&checkpoint&&checkpoint.expectedRevision===p.card.native?.revision?checkpoint:undefined}
+    const [started,setStarted]=createSignal('')
+    const start=async()=>{
+      const checkpoint=startCheckpoint(),scope=identity()
+      if(busy()||!checkpoint)return
+      const {coreProjectID,project}=p.board,issueID=p.card.issue.id
+      setBusy(true);setProblem('');setStarted('')
+      const controller=new AbortController();writeAbort=controller
+      try{
+        const result=await api().nativePlanningStart({coreProjectID,issueID,projectID:project.id,...checkpoint},{signal:controller.signal})
+        if(controller.signal.aborted||identity()!==scope)return
+        if(result.coreProjectID!==coreProjectID||result.projectID!==project.id||result.issueID!==issueID||result.dispatchEventID!==checkpoint.dispatchEventID||result.revision!==checkpoint.expectedRevision||(result.kind!=='admission-recorded'&&result.kind!=='plan-ready'))throw Error('Planning start receipt mismatch')
+        if(result.kind==='plan-ready')setStarted(t('orchestra.board.native.startPlanReady'))
+        p.onRefresh();void actions.refetch()
+      }catch(e){if(!controller.signal.aborted&&identity()===scope){setProblem(refusal(e)??t('orchestra.board.native.startUnconfirmed'));p.onRefresh();void actions.refetch()}}
+      finally{if(writeAbort===controller)setBusy(false)}
+    }
     onCleanup(()=>{readAbort?.abort();writeAbort?.abort()})
     return <Show when={current()?.availability!=='disabled'&&(!current()||current()!.availability!=='disabled')}>
       <section class="native-section native-planning-stage">
@@ -52,7 +70,10 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
           <p class="board-quiet">{t('orchestra.board.native.stageHint')}</p>
           <Show when={problem()}><p role="alert">{problem()}</p></Show>
           <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
-        </>}><p role="status" class="native-accepted">{statusText()}</p><button type="button" class="mx-btn" onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button></Show>
+        </>}><p role="status" class="native-accepted">{started()||statusText()}</p>
+          <Show when={problem()}><p role="alert">{problem()}</p></Show>
+          <Show when={startCheckpoint()}><p class="board-quiet">{t('orchestra.board.native.startHint')}</p><button type="button" class="mx-btn" disabled={busy()} onClick={()=>void start()}>{t(busy()?'orchestra.board.native.startRunning':'orchestra.board.native.startPlanning')}</button></Show>
+          <button type="button" class="mx-btn" disabled={busy()} onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button></Show>
       </section>
     </Show>
   }

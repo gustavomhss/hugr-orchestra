@@ -310,6 +310,8 @@ import type {
   ServerBoardNativePlanningOutput,
   ServerBoardNativeStageInput,
   ServerBoardNativeStageOutput,
+  ServerBoardNativePlanningStartInput,
+  ServerBoardNativePlanningStartOutput,
   ServerBoardNativePlanningReconcileInput,
   ServerBoardNativePlanningReconcileOutput,
   ServerBoardNativeTaskPrepareInput,
@@ -2769,6 +2771,22 @@ export function make(options: ClientOptions) {
             method: "POST",
             path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning`,
             body: { projectID: input["projectID"], authoritySessionID: input["authoritySessionID"] },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativePlanningStart: (input: ServerBoardNativePlanningStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanningStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning/start`,
+            body: {
+              projectID: input["projectID"],
+              dispatchEventID: input["dispatchEventID"],
+              expectedRevision: input["expectedRevision"],
+            },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],
             empty: false,

@@ -18,6 +18,8 @@ The native Board preview is scoped to the project selected in Orchestra. It rema
 - **Decisions** exposes actual recorded questions and decisions for this project. A missing analyzer or interrupted Task is not a request for owner approval. The preview does not add a new decision authority.
 - **Insights** shows recorded metrics and periods, not dates that gate dispatch.
 
+The native preview can additionally opt into explicit planning start through `ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLANNING=1`, with the native staging and reconciliation flags enabled. Prepare the captured intention with its exact model, then explicitly choose **Start planning**. Preparing alone makes no model request. Starting may incur the configured provider's charges; it only runs the captured admission and planning frames, stops for clarification or independent Plan Review, and does not approve a plan or dispatch a Task. A resource, dependency or authority hold refuses new transport; a lost reply is recovered from its exact recorded checkpoint. An unknown transport is not automatically retried. The flag remains off by default.
+
 A WP has one canonical card. Its Workroom shows the description, verified Task states and blockers first, then the detailed plan and evidence on demand. Each Task retains the five contract sections and its actual dependencies. Task acceptance does not mean the WP is Done. Only the recorded Maestro closure receipt qualifies the official Done count. The compact Kanban uses WP-level native state; it does not guess Task review or acceptance from the column. A legacy WP-level mandate notice applies only to WPs using that authority model, not to Task graphs.
 
 ## The projects list

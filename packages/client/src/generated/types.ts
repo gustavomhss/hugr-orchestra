@@ -8951,6 +8951,7 @@ export type ServerBoardNativePlanningOutput = {
     readonly authorityInputID: string | null
     readonly authorityStatus: "not-prepared" | "request-recorded" | "queued" | "promoted"
     readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
+    readonly startCheckpoint?: { readonly dispatchEventID: string; readonly expectedRevision: number } | null
   } | null
 }
 
@@ -8974,6 +8975,72 @@ export type ServerBoardNativeStageOutput = {
   readonly authorityStatus: "queued" | "promoted"
   readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
 }
+
+export type ServerBoardNativePlanningStartInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+  }["projectID"]
+  readonly dispatchEventID: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+  }["dispatchEventID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+  }["expectedRevision"]
+}
+
+export type ServerBoardNativePlanningStartOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "admission-recorded"
+      readonly receiptID: string
+      readonly outcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-ready"
+      readonly planRef: string
+      readonly eventID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-review-recorded"
+      readonly planRef: string
+      readonly eventID: string
+      readonly disposition: "pass" | "repair" | "rejected"
+      readonly receiptID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-review-recorded"
+      readonly planRef: string
+      readonly eventID: string
+      readonly disposition: "blocked"
+      readonly sourceReplyID: string
+    }
 
 export type ServerBoardNativePlanningReconcileInput = {
   readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]

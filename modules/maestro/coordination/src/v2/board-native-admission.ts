@@ -306,7 +306,9 @@ export const inspectPreparation=Effect.fn("BoardNativeAdmission.inspectPreparati
 export const runAuthority = Effect.fn("BoardNativeAdmission.runAuthority")(function* (
   s: Writer & { readonly sessions: SessionV2.Interface; readonly execution: SessionExecution.Interface },
   eventID: string,
+  transport?:Effect.Effect<void,import('@orchestra/core/relay-workflow-binding').RelayWorkflowBinding.Held>,
 ) {
+  if(transport)yield* transport.pipe(Effect.mapError(e=>refuse(e.reason)))
   const staged = yield* stageAuthority(s, eventID)
   const prior = yield* settle(s, eventID).pipe(Effect.option)
   if (Option.isSome(prior)) return prior.value
@@ -320,6 +322,7 @@ export const runAuthority = Effect.fn("BoardNativeAdmission.runAuthority")(funct
           f.parent.id,
           staged.messageID,
           runner.run({ sessionID: f.parent.id, force: false }),
+          transport,
         ),
       ),
       { discardPending: false },
