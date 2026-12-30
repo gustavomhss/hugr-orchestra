@@ -63,7 +63,7 @@ describe("buildOwnExport", () => {
     if (!result.ok) throw new Error("expected ok")
     const head = git("rev-parse", "HEAD")
     expect(result.snapshot.sourceRevision).toBe(head)
-    expect(result.snapshot.snapshot).toBe(`atlas-own-export:v2:${head}`)
+    expect(result.snapshot.snapshot).toBe(`atlas-own-export:v3:${head}`)
     const unit = result.snapshot.units[0]
     if (unit === undefined) throw new Error("expected unit")
     expect(unit.unit).toEqual({ level: "module", id: "packages/a", grounding: git("rev-parse", "HEAD:packages/a") })

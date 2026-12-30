@@ -7,7 +7,7 @@ The object being read remains separate from the investigation's **Context target
 
 For orientation, Maestro starts with the relevant project skill when available. If the skill answers your question, no Atlas lookup is needed. For a verified responsibility, Maestro can follow the skill's exact unit ID directly. The catalog helps find missing IDs. A skill by itself does not establish that the responsibility is still current.
 
-New `atlas own-export` snapshots use `atlas-own-export:v2:<revision>`. Their generated skills include a ready-to-use `atlas_context` request with the full unit ID. Two folders named `shared` can therefore lead to different verified briefings. Upgrade the reader before refreshing a project's skills. Existing exports keep their original rendering.
+New `atlas own-export` snapshots use `atlas-own-export:v3:<revision>`. For example, a skill can explain the order of startup steps on its own. To confirm who should review a change, the agent can use the included `atlas_context` request with the full unit ID. Upgrade the reader before refreshing a project's skills. Existing exports, including v2, keep their original rendering.
 
 ## Choose a file or area
 

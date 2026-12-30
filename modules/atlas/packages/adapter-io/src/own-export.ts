@@ -75,7 +75,7 @@ export function buildOwnExport(
     return { ok: false, reason: "ownership export exceeds 999 units including carried units" }
   const all = [...rebuilt, ...carried].sort((a, b) => (a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0))
   try {
-    const snapshot = exportOwnSnapshot({ snapshot: `atlas-own-export:v2:${head}`, sourceRevision: head, units: all })
+    const snapshot = exportOwnSnapshot({ snapshot: `atlas-own-export:v3:${head}`, sourceRevision: head, units: all })
     return { ok: true, snapshot, rebuilt: named, carried: carried.map((entry) => entry.unit.id) }
   } catch (error) {
     return { ok: false, reason: error instanceof Error ? error.message : String(error) }

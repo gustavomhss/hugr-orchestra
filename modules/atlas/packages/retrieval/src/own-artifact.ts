@@ -103,17 +103,20 @@ function uniqueSorted(values: readonly string[]): readonly string[] {
 }
 
 // Older snapshots must reproduce the exact skill bytes that were reviewed.
-function linked(input: StaticOwnInput) {
-  return input.snapshot === `atlas-own-export:v2:${input.sourceRevision}`
+function guidance(input: StaticOwnInput) {
+  if (input.snapshot === `atlas-own-export:v3:${input.sourceRevision}`)
+    return "For orientation, answer from the role, files and rules below. If they answer the question, stop here. Only call `atlas_context` when the task needs current evidence, such as confirming ownership before routing work. A hold leaves the claim unverified."
+  if (input.snapshot === `atlas-own-export:v2:${input.sourceRevision}`)
+    return "Use the role, files and rules below for orientation. For current evidence, check this unit with `atlas_context` if available. A hold leaves the claim unverified."
 }
 
-function body(input: StaticOwnInput, skillName: string): string {
+function body(input: StaticOwnInput, skillName: string, instructions: string | undefined): string {
   const { pack } = input
   return [
     `# ${skillName}`,
     "",
-    ...(linked(input) ? [
-      "Use the role, files and rules below for orientation. For current evidence, check this unit with `atlas_context` if available. A hold leaves the claim unverified.",
+    ...(instructions ? [
+      instructions,
       "",
       "```json",
       JSON.stringify({ action: "unit", unit: input.unit.id }),
@@ -199,12 +202,13 @@ export function materializeStaticOwn(input: StaticOwnInput): StaticOwnArtifact {
   }
   if (hasStaleFact(input.pack)) throw new Error(`static Own materialization requires fresh facts: ${input.unit.id}`)
   const skillName = staticOwnSkillName(input.unit.id)
-  const rendered = body(input, skillName)
+  const instructions = guidance(input)
+  const rendered = body(input, skillName, instructions)
   const receipt = receiptOf(input, skillName, rendered)
   const content = `${[
     "---",
     `name: ${skillName}`,
-    linked(input)
+    instructions
       ? `description: ${JSON.stringify(`Use when working on ${input.unit.id}: responsibilities, files, rules and dependencies.`)}`
       : `description: Atlas ownership context for ${input.unit.id}.`,
     "---",
