@@ -514,7 +514,7 @@ describe("test shard planner", () => {
     expect(wrapper).toContain("...boardDriverFiles.filter((file) => !explicit.includes(file))")
     const workflow=readFileSync(new URL("../../../.github/workflows/test.yml",import.meta.url),"utf8")
     expect(workflow).toContain("CLI_BOARD_DRIVER_FILE: ${{ matrix.cliBoardDriverFile }}")
-    expect(workflow).toContain('ORCHESTRA_OMNI_CONTROL=declared bun turbo test --filter=@orchestra/cli --concurrency=1 --continue=dependencies-successful --log-order=stream -- "./$CLI_BOARD_DRIVER_FILE"')
+    expect(workflow).toContain('bun turbo test --filter=@orchestra/cli --concurrency=1 --continue=dependencies-successful --log-order=stream -- "./$CLI_BOARD_DRIVER_FILE"')
   })
 
   test("a platform's overhead scales its total before the shard count", () => {
