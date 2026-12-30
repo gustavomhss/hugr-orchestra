@@ -69,7 +69,7 @@ async function fixture() {
   const snapshot = parseOwnSnapshot(
     JSON.stringify({
       schemaVersion: 1,
-      snapshot: `atlas-own-export:v2:${revision}`,
+      snapshot: `atlas-own-export:v3:${revision}`,
       sourceRevision: revision,
       units: units.map((unit, index) => ({
         unit: { level: "module", id: unit, grounding: null },
