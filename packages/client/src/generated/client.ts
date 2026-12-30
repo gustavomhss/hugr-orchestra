@@ -318,6 +318,8 @@ import type {
   ServerBoardNativePlanningReconcileOutput,
   ServerBoardNativeTaskPrepareInput,
   ServerBoardNativeTaskPrepareOutput,
+  ServerBoardNativeTaskStartInput,
+  ServerBoardNativeTaskStartOutput,
   ServerBoardNativeTaskReconcileInput,
   ServerBoardNativeTaskReconcileOutput,
   ServerBoardNativeTaskReviewPrepareInput,
@@ -2838,6 +2840,23 @@ export function make(options: ClientOptions) {
               projectID: input["projectID"],
               taskID: input["taskID"],
               planReviewEventID: input["planReviewEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskStart: (input: ServerBoardNativeTaskStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/start`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              queueEventID: input["queueEventID"],
               expectedTaskRevision: input["expectedTaskRevision"],
             },
             successStatus: 200,

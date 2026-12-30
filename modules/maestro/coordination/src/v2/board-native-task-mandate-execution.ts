@@ -127,13 +127,15 @@ export const recordLocalExecution=Effect.fn('BoardNativeTaskMandate.recordLocalE
 })
 
 /** Existing internal qualification dispatcher; unchanged execution semantics. */
-export const runExecution=Effect.fn('BoardNativeTaskMandate.runExecution')(function*(s:Services&{execution:SessionExecution.Interface;relay:Pick<Relay.Interface,'holder'|'currentStep'>},input:ReservationInput,mode:BoardTaskWorkflowMandate.RunMode='qualification'){
+export const runExecution=Effect.fn('BoardNativeTaskMandate.runExecution')(function*(s:Services&{execution:SessionExecution.Interface;relay:Pick<Relay.Interface,'holder'|'currentStep'>},input:ReservationInput,mode:BoardTaskWorkflowMandate.RunMode='qualification',before?:Effect.Effect<void,RelayWorkflowBinding.Held>){
  const local=mode==='local-tools',c=yield* taskTurnCheckpoint(s,input,mode)
  if(c.kind==='held'){yield* observeTurnHeld(s,input);return yield* refuse('Task outcome unresolved; no automatic redispatch')}
  const {id,bound,guard,physical,result,seal}=c
  const previous=yield* Effect.exit(result);if(Exit.isFailure(previous)){const observed=yield* Effect.exit(observeTurnHeld(s,input));if(Exit.isSuccess(observed))return yield* refuse('Task outcome unresolved; no automatic redispatch');return yield* Effect.failCause(previous.cause)}if(previous.value)return yield* seal(previous.value)
  if(local)yield* grant(s,input) // Never adopt foreign dirty bytes at first admission.
- const ran=yield* Effect.exit(s.execution.exclusive(id,s.execution.withRunner(id,runner=>BoardTaskWorkflowMandate.withRun(s.db,bound,s.relay,physical,runner.run({sessionID:id,force:false}),mode,guard)),{discardPending:true}).pipe(Effect.mapError(e=>refuse(String(e)))))
+ // Only an explicit start adds a live request guard to physical/tool and transport checks.
+ const physicalGuard=before?before.pipe(Effect.andThen(physical)):physical,transportGuard=before?before.pipe(Effect.andThen(guard)):guard
+ const ran=yield* Effect.exit(s.execution.exclusive(id,s.execution.withRunner(id,runner=>BoardTaskWorkflowMandate.withRun(s.db,bound,s.relay,physicalGuard,runner.run({sessionID:id,force:false}),mode,transportGuard)),{discardPending:true}).pipe(Effect.mapError(e=>refuse(String(e)))))
  if(Exit.isFailure(ran)){yield* Effect.exit(observeTurnHeld(s,input));return yield* Effect.failCause(ran.cause)}
  if(Option.isNone(ran.value))return yield* refuse('Task execution busy')
  yield* guard.pipe(Effect.mapError(e=>refuse(e.reason)))
@@ -141,4 +143,4 @@ export const runExecution=Effect.fn('BoardNativeTaskMandate.runExecution')(funct
 })
 
 /** Explicit internal native local-tool qualifier. No general execution endpoint is enabled. */
-export const runLocalExecution=(s:Parameters<typeof runExecution>[0],input:ReservationInput)=>runExecution(s,input,'local-tools')
+export const runLocalExecution=(s:Parameters<typeof runExecution>[0],input:ReservationInput,before?:Effect.Effect<void,RelayWorkflowBinding.Held>)=>runExecution(s,input,'local-tools',before)

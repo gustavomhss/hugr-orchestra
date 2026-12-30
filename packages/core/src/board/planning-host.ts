@@ -11,6 +11,7 @@ export interface Interface {
  startPlanning:(coreProjectID:string,issueID:string,input:Schema.NativePlanningStartInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>
  reconcile:(coreProjectID:string,issueID:string,input:Schema.NativePlanningReconcileInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>
  prepareTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskPrepareInput)=>Effect.Effect<Schema.NativeTaskPrepareReceipt,Board.Error>
+ startTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReconcileInput)=>Effect.Effect<Schema.NativeTaskReconcileReceipt,Board.Error>
  reconcileTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReconcileInput)=>Effect.Effect<Schema.NativeTaskReconcileReceipt,Board.Error>
  prepareTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewPrepareInput)=>Effect.Effect<Schema.NativeTaskReviewPrepareReceipt,Board.Error>
  reconcileTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewReconcileInput)=>Effect.Effect<Schema.NativeTaskReviewReconcileReceipt,Board.Error>
@@ -27,6 +28,7 @@ export const startPlanningEnabled=()=>reconcileEnabled()&&process.env.ORCHESTRA_
 export const startPlanReviewEnabled=()=>reconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLAN_REVIEW==='1'
 export const taskPrepareEnabled=()=>reconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PREPARE==='1'
 export const taskReconcileEnabled=()=>taskPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_RECONCILE==='1'
+export const startTaskEnabled=()=>taskReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_TASK==='1'
 export const taskReviewPrepareEnabled=()=>taskReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_REVIEW_PREPARE==='1'
 export const taskReviewReconcileEnabled=()=>taskReviewPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_REVIEW_RECONCILE==='1'
 export const taskGradeReconcileEnabled=()=>taskReviewReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_GRADE_RECONCILE==='1'

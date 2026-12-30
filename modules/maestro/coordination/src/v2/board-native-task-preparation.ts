@@ -1,7 +1,11 @@
 export * as BoardNativeTaskPreparation from './board-native-task-preparation'
-import {Effect} from 'effect'
+import {Effect,Exit} from 'effect'
 import {ToolFailure} from '@orchestra/llm'
 import {BoardNative} from '@orchestra/core/board/native'
+import {BoardPlanningHost} from '@orchestra/core/board/planning-host'
+import type {Location} from '@orchestra/core/location'
+import {SessionMessage} from '@orchestra/schema/session-message'
+import {BoardNativeProgression} from './board-native-progression'
 import type {Board as S} from '@orchestra/schema/board'
 import {SessionInput,SessionV2,type SessionSubagentModels} from '@orchestra/core/session'
 import {isDeepStrictEqual as same} from 'node:util'
@@ -206,7 +210,7 @@ export type Ports=BoardNativeTaskMandate.Services&{
   sessions:Pick<SessionV2.Interface,'create'|'setPermission'|'prompt'>
   models:Pick<SessionSubagentModels.Interface,'assertChild'|'assert'>
   publication:(placement:Parameters<typeof WorkflowRelayV2.publication>[1])=>ReturnType<typeof WorkflowRelayV2.publication>
-  withChild:<A,E>(directory:string,use:(relay:Pick<Relay.Interface,'create'|'holder'|'currentStep'|'settledReceipt'>)=>Effect.Effect<A,E>)=>Effect.Effect<A,E|unknown>
+  withChild:<A,E>(directory:string,use:(relay:Pick<Relay.Interface,'create'|'holder'|'currentStep'|'settledReceipt'>)=>Effect.Effect<A,E>,stored?:Location.Ref)=>Effect.Effect<A,E|unknown>
 }
 const preparationLocks=KeyedMutex.makeUnsafe<string>()
 const held=(e:{readonly message:string})=>new RelayWorkflowBinding.Held({reason:'BOARD_TASK_PREPARATION_HELD',detail:e.message})
@@ -256,9 +260,41 @@ export const reconcileTask=(s:ReconcilePorts,coreProjectID:string,issueID:string
  const x=yield* reconcileSource(s,coreProjectID,issueID,input)
  if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory)return yield* refuse('Current parent Task reconciliation Location changed')
  const observed=yield* s.withChild(x.directory,relay=>BoardNativeTaskMandate.recordLocalExecution({...s,relay},x.request)).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
+ return yield* taskOutcomeReceipt(x,input,observed)
+}))
+const taskOutcomeReceipt=Effect.fnUntraced(function*(x:Effect.Success<ReturnType<typeof reconcileSource>>,input:S.NativeTaskReconcileInput,observed:Effect.Success<ReturnType<typeof BoardNativeTaskMandate.recordLocalExecution>>){
  if(observed.sessionID!==x.run.sessionID||observed.taskID!==x.taskID)return yield* refuse('Native recorded Task outcome identity differs')
- const base={coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,queueEventID:input.queueEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:observed.sessionID,eventID:observed.eventID}
+ const base={coreProjectID:x.coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,queueEventID:input.queueEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:observed.sessionID,eventID:observed.eventID}
  return (observed.status==='recorded-ungraded'?{...base,kind:'task-turn-recorded' as const,status:observed.status,promptID:observed.promptID,replyID:observed.replyID,stepEventID:observed.stepEventID}:{...base,kind:'task-turn-held' as const,status:observed.status}) satisfies S.NativeTaskReconcileReceipt
+})
+/** One explicit start of the exact queued local-tool Task. Same lock as preparation/reconciliation. */
+export const startTask=(s:ReconcilePorts,execution:SessionExecution.Interface,coreProjectID:string,issueID:string,input:S.NativeTaskReconcileInput,validateModel:(parent:Effect.Success<ReturnType<typeof reconcileSource>>['parent'],frozen:Model.Ref)=>Effect.Effect<Model.Ref,unknown>)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
+ if(!BoardPlanningHost.startTaskEnabled())return yield* refuse('Native Task start is disabled.')
+ const x=yield* reconcileSource(s,coreProjectID,issueID,input)
+ if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory||!x.run.sessionID||!x.run.promptID)return yield* refuse('Exact parent/child Task location required')
+ const child=yield* s.store.get(SessionV2.ID.make(x.run.sessionID))
+ if(!child||child.parentID!==x.parent.id||child.agent!=='backend'||child.projectID!==x.parent.projectID||child.time.archived!==undefined||child.location.workspaceID!==undefined||child.location.directory!==x.directory||!same(child.model,x.run.model))return yield* refuse('Exact persisted native Task child required')
+ const before=Effect.gen(function*(){
+  if(!BoardPlanningHost.startTaskEnabled())return yield* refuse('Native Task start disabled.')
+  if(!(yield* BoardNativeProgression.prerequisites(s.db,x.issueID)))return yield* refuse('Required native WP dependency not officially closed.')
+  const current=yield* s.store.get(child.id)
+  if(!current||current.time.archived!==undefined||current.parentID!==x.parent.id||current.agent!=='backend'||current.projectID!==x.parent.projectID||!same(current.location,child.location)||!same(current.model,child.model))return yield* refuse('Native Task child model or persisted placement changed')
+ }).pipe(Effect.asVoid,Effect.mapError(e=>held(e)),Effect.catchDefect(()=>Effect.fail(new RelayWorkflowBinding.Held({reason:'BOARD_TASK_START_HELD'}))))
+ return yield* s.withChild(x.directory,relay=>Effect.gen(function*(){
+  const op={...s,relay}
+  const prior=yield* Effect.exit(BoardNativeTaskMandate.recordLocalExecution(op,x.request));if(Exit.isSuccess(prior))return yield* taskOutcomeReceipt(x,input,prior.value)
+  const queued=yield* SessionInput.find(s.db,SessionMessage.ID.make(x.run.promptID!))
+  if(x.run.phase!=='queued'||!queued||queued.sessionID!==child.id||queued.admittedSeq!==x.run.admittedSeq||queued.promotedSeq!==undefined)return yield* refuse('Task outcome unresolved; no automatic redispatch')
+  const chosen=yield* validateModel(x.parent,x.run.model).pipe(Effect.mapError(e=>refuse(String(e))))
+  if(!same(chosen,x.run.model))return yield* refuse('Exact prepared Task model unavailable')
+  yield* before.pipe(Effect.mapError(e=>refuse(e.detail??e.reason)))
+  const run=yield* Effect.exit(BoardNativeTaskMandate.runLocalExecution({...op,execution},x.request,before))
+  if(Exit.isSuccess(run))return yield* taskOutcomeReceipt(x,input,run.value)
+  // Preserve an actual durable held receipt if available, never infer one from a transport error.
+  const observed=yield* Effect.exit(BoardNativeTaskMandate.recordLocalExecution(op,x.request))
+  if(Exit.isSuccess(observed))return yield* taskOutcomeReceipt(x,input,observed.value)
+  return yield* Effect.failCause(run.cause)
+ }),child.location).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
 }))
 
 export const prepareReview=(s:Ports,coreProjectID:string,issueID:string,input:S.NativeTaskReviewPrepareInput,chooseReviewModel:(frozen?:Model.Ref)=>Effect.Effect<Model.Ref,unknown>)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){

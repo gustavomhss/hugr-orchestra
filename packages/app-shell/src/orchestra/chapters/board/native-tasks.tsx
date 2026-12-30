@@ -1,9 +1,9 @@
-import { For, Show } from "solid-js"
+import { For, Show, type JSX } from "solid-js"
 import { useLanguage } from "@/context/language"
 import BoardDocument from "./document"
-import { activeTaskReviewBlockers, nativeTaskStatus, type VerifiedPlan } from "./native-model"
+import { activeTaskReviewBlockers, nativeTaskStatus, type VerifiedPlan, type NativeTask } from "./native-model"
 
-export default function NativeTasks(props: { plan: VerifiedPlan }) {
+export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task:NativeTask)=>JSX.Element }) {
   const t = useLanguage().t
   return (
     <section class="native-workroom-tasks" data-native-workroom-tasks aria-label={t("orchestra.board.native.tasks")}>
@@ -47,6 +47,7 @@ export default function NativeTasks(props: { plan: VerifiedPlan }) {
                       <For each={activeTaskReviewBlockers(task)?.slice(1)}>{(blocker) => <li>{blocker.reason}</li>}</For>
                     </ul>
                   </Show>
+                  {props.action?.(task)}
                   <BoardDocument text={task.goal} links={false} />
                   <Show when={task.executionWorkflow}>
                     {(w) => (

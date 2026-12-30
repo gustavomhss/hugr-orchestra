@@ -10,7 +10,9 @@ import {BoardTaskWorkflowMandate} from '@orchestra/core/board/task-workflow-mand
 import {EventV2} from '@orchestra/core/event'
 import type {MaestroChainTools} from './tools/chain'
 import {GovernanceRecordsV2} from './governance/records'
-import {SessionV2} from '@orchestra/core/session'
+import {SessionInput,SessionV2} from '@orchestra/core/session'
+import {SessionMessage} from '@orchestra/schema/session-message'
+import {BoardNativeProgression} from './board-native-progression'
 import {BoardNativeReviewBlocked} from './board-native-review-blocked'
 import {BoardNativeReview} from './board-native-review'
 import {BoardNativeValidation} from './board-native-validation'
@@ -80,17 +82,20 @@ export const read=Effect.fn('BoardNativePlanRead.read')(function*(s:Services,cor
  const expected=authored.tasks?BoardNative.taskGraphFromWorkCard(project.project.id,card.issue.id,validation.id,validation.workCard):undefined
  if(action.taskGraph&&(!expected||!same(action.taskGraph,expected)||!same(state.taskGraph,action.taskGraph)))return yield* refuse()
  if(!action.taskGraph&&state.taskGraph)return yield* refuse()
+ const claim=project.campaigns.find(c=>c.activeWPIDs.includes(card.issue.id))
+ const taskActions=BoardPlanningHost.taskPrepareEnabled()&&project.through===through&&project.project.status==='active'&&project.project.githubRepo===null&&project.project.budgetUsd===null&&!card.issue.paused&&!card.issue.holdBeforeMerge&&card.native?.planRef===candidate&&state.column==='backend'&&!state.decisionID&&!state.mandate&&!state.wpChain&&!!state.taskGraph&&!!plan.taskWorkflowBindings&&review.status==='recorded-approval'&&!!review.eventID&&!!claim&&claim.authoritySessionID===state.authoritySessionID&&claim.budgetUsd===null&&!!BoardNative.taskCampaignAuthority(projectHistory,card.issue.id,state.authoritySessionID,claim.campaignID)&&BoardNative.activeOwnerWPPolicyPin(BoardNative.projectedProject(projectHistory),card.issue.id,plan.wpAcceptancePin)&&(yield* BoardNativeProgression.prerequisites(s.db,card.issue.id))
  const tasks:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number][]|null=authored.tasks?[]:null
  for(const t of authored.tasks??[]){
   const {workCard:_,workflow:__,execution,...task}=t
   const publicTask={id:task.id,key:task.key,title:task.title,goal:task.goal,dependsOn:task.dependsOn,sections:task.sections}
   const executionWorkflow=execution?{documentID:execution.publication.documentID,versionID:execution.publication.activeVersionID,materializationDigest:execution.materialization.digest,writePaths:execution.writePaths}:undefined
   const run=action.taskGraph?state.taskRuns?.[task.id]:undefined
-  let taskAdmission: {eventID:string;promptID:string;admittedSeq:number}|undefined
+  let taskAdmission: {eventID:string;promptID:string;admittedSeq:number}|undefined,queuedRevision:number|undefined
   if(run?.promptID!==undefined&&run.admittedSeq!==undefined){
    const rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.action.kind==='task-queued'&&r.event.action.taskID===task.id&&r.event.action.mandateID===run.mandateID&&r.event.action.promptID===run.promptID&&r.event.action.admittedSeq===run.admittedSeq)
    if(rows.length!==1)return yield* refuse()
    taskAdmission={eventID:rows[0]!.id,promptID:run.promptID,admittedSeq:run.admittedSeq}
+   const queued=rows[0]!.event.action;if(queued.kind!=='task-queued')return yield* refuse();queuedRevision=queued.expectedTaskRevision+1
   }
   let taskTurn:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskTurn"]
   if(run?.turn){
@@ -161,7 +166,14 @@ if(run?.reviewBlocked){
    const basis=BoardNative.taskDependencyBasis(state,projectHistory,card.issue.id,task.id)
    if(!same(basis,taskDependencyBasis)||run?.placement&&run.placement.baseSHA!==basis?.commitSHA)return yield* refuse()
   }
-  tasks!.push({...publicTask,...(executionWorkflow?{executionWorkflow}:{}),...(run?{taskMandateStatus:run.phase}:{}),...(taskAdmission?{taskAdmission}:{}),...(taskTurn?{taskTurn}:{}),...(taskHeld?{taskHeld}:{}),...(taskCandidate?{taskCandidate}:{}),...(taskReview?{taskReview}:{}),...(taskReviewBlocked?{taskReviewBlocked}:{}),...(taskReviewResult?{taskReviewResult}:{}),...(taskGradeResult?{taskGradeResult}:{}),...(taskAcceptance?{taskAcceptance}:{}),...(taskDependencyBasis?{taskDependencyBasis}:{}),definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.every(id=>state.taskRuns?.[id]?.phase==='accepted')?'dependencies-satisfied' as const:'waiting-for-closure' as const})
+  const actionable=taskActions&&task.dependsOn.every(id=>state.taskRuns?.[id]?.phase==='accepted')
+  const taskPrepareCheckpoint=actionable&&(!run||['proposed','placement-reserved','placed','authorized','bound'].includes(run.phase))?{planReviewEventID:review.eventID!,expectedTaskRevision:run?run.mandateRevision-1:-1}:undefined
+  let taskStartCheckpoint:NonNullable<Extract<S.NativePlanRead,{kind:'verified'}>['tasks']>[number]['taskStartCheckpoint']
+  if(actionable&&BoardPlanningHost.startTaskEnabled()&&run?.phase==='queued'&&taskAdmission&&queuedRevision===run.revision&&run.sessionID){
+   const input=yield* SessionInput.find(s.db,SessionMessage.ID.make(taskAdmission.promptID))
+   if(input&&input.sessionID===run.sessionID&&input.admittedSeq===taskAdmission.admittedSeq&&input.delivery==='queue')taskStartCheckpoint={queueEventID:taskAdmission.eventID,expectedTaskRevision:queuedRevision,status:input.promotedSeq===undefined?'queued':'promoted'}
+  }
+  tasks!.push({...publicTask,...(executionWorkflow?{executionWorkflow}:{}),...(run?{taskMandateStatus:run.phase}:{}),...(taskAdmission?{taskAdmission}:{}),...(taskPrepareCheckpoint?{taskPrepareCheckpoint}:{}),...(taskStartCheckpoint?{taskStartCheckpoint}:{}),...(taskTurn?{taskTurn}:{}),...(taskHeld?{taskHeld}:{}),...(taskCandidate?{taskCandidate}:{}),...(taskReview?{taskReview}:{}),...(taskReviewBlocked?{taskReviewBlocked}:{}),...(taskReviewResult?{taskReviewResult}:{}),...(taskGradeResult?{taskGradeResult}:{}),...(taskAcceptance?{taskAcceptance}:{}),...(taskDependencyBasis?{taskDependencyBasis}:{}),definitionStatus:review.status==='recorded-approval'?'plan-approved' as const:review.status==='changes-requested'?'repair-requested' as const:'proposed' as const,executionReadiness:!action.taskGraph?'graph-unqualified' as const:review.status==='changes-requested'?'changes-required' as const:review.status!=='recorded-approval'?'awaiting-plan-review' as const:task.dependsOn.every(id=>state.taskRuns?.[id]?.phase==='accepted')?'dependencies-satisfied' as const:'waiting-for-closure' as const})
  }
  let wpAssessment:Extract<S.NativePlanRead,{kind:'verified'}>['wpAssessment'];const g=state.wpChainGeneral;
  if(g?.assessment){const a=g.assessment.action,c=state.wpChain,q=g.queued;if(!c||!q||c.proof.planRef!==plan.id||c.proof.validationRef!==validation.id||a.chainRef!==c.chainRef||a.sessionID!==g.action.sessionID||a.sessionID!==BoardNative.wpIntegrationSessionID(c.chainRef,g.action.model)||a.bindEventID!==q.action.bindEventID)return yield* refuse();const bind=history.find(r=>r.id===a.bindEventID&&r.event.issueID===card.issue.id&&r.event.revision===g.revision&&same(r.event.action,g.action)),queue=history.find(r=>r.id===a.queueEventID&&r.event.issueID===card.issue.id&&r.event.revision===q.revision&&same(r.event.action,q.action)),rows=history.filter(r=>r.event.issueID===card.issue.id&&r.event.revision===g.assessment!.revision&&same(r.event.action,a));if(!bind||!queue||rows.length!==1||bind.seq>=queue.seq||queue.seq>=rows[0]!.seq||rows[0]!.event.commandID!=='wp-chain-assessment-'+c.chainRef||rows[0]!.event.from!=='integration'||rows[0]!.event.to!=='integration'||rows[0]!.event.actor.kind!=='seat'||rows[0]!.event.actor.seat!=='general'||rows[0]!.event.actor.sessionID!==a.sessionID||rows[0]!.event.actor.messageID!==a.receipt.turn.replyID||rows[0]!.event.actor.callID!==null||!same(rows[0]!.event.actor.model,g.action.model))return yield* refuse();const proof=yield* BoardNative.wpIntegrationAssessmentProof(s.db,{sessionID:a.sessionID,promptID:q.action.promptID,admittedSeq:q.action.admittedSeq,prompt:BoardNative.wpChainPrompt(c.proof,g.action),model:g.action.model,chainRef:c.chainRef,chain:c.proof}).pipe(Effect.mapError(()=>refuse()));if(!same(proof,a.receipt))return yield* refuse();wpAssessment={eventID:rows[0]!.id,replyID:proof.turn.replyID,reportHash:proof.reportHash,report:proof.report,coverage:'declared-controls-only'} }

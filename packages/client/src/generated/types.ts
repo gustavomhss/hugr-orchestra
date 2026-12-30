@@ -8655,6 +8655,12 @@ export type ServerBoardNativePlanOutput =
           | "accepted"
           | "revoked"
         readonly taskAdmission?: { readonly eventID: string; readonly promptID: string; readonly admittedSeq: number }
+        readonly taskPrepareCheckpoint?: { readonly planReviewEventID: string; readonly expectedTaskRevision: number }
+        readonly taskStartCheckpoint?: {
+          readonly queueEventID: string
+          readonly expectedTaskRevision: number
+          readonly status: "queued" | "promoted"
+        }
         readonly taskTurn?: {
           readonly eventID: string
           readonly position: string
@@ -9240,6 +9246,66 @@ export type ServerBoardNativeTaskPrepareOutput = {
   readonly status: "queued"
   readonly wakeRequested: false
 }
+
+export type ServerBoardNativeTaskStartInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly queueEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["queueEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly queueEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskStartOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly taskID: string
+      readonly queueEventID: string
+      readonly expectedTaskRevision: number
+      readonly mandateID: string
+      readonly sessionID: string
+      readonly eventID: string
+      readonly kind: "task-turn-recorded"
+      readonly status: "recorded-ungraded"
+      readonly promptID: string
+      readonly replyID: string
+      readonly stepEventID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly taskID: string
+      readonly queueEventID: string
+      readonly expectedTaskRevision: number
+      readonly mandateID: string
+      readonly sessionID: string
+      readonly eventID: string
+      readonly kind: "task-turn-held"
+      readonly status: "outcome-unconfirmed"
+    }
 
 export type ServerBoardNativeTaskReconcileInput = {
   readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
