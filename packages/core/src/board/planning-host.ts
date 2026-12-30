@@ -7,6 +7,7 @@ export interface Interface {
  readPlan:(coreProjectID:string,issueID:string,through:number)=>Effect.Effect<Schema.NativePlanRead,Board.Error>
  options:(coreProjectID:string, issueID:string)=>Effect.Effect<Schema.NativePlanningOptions,Board.Error>
  stage:(coreProjectID:string,issueID:string,input:Schema.NativeStageInput)=>Effect.Effect<Schema.NativeStageReceipt,Board.Error>
+ startPlanReview:(coreProjectID:string,issueID:string,input:Schema.NativePlanReviewStartInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>
  startPlanning:(coreProjectID:string,issueID:string,input:Schema.NativePlanningStartInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>
  reconcile:(coreProjectID:string,issueID:string,input:Schema.NativePlanningReconcileInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>
  prepareTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskPrepareInput)=>Effect.Effect<Schema.NativeTaskPrepareReceipt,Board.Error>
@@ -23,6 +24,7 @@ export class Service extends Context.Service<Service,Interface>()('@orchestra/Bo
 export const enabled=()=>process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE==='1'
 export const reconcileEnabled=()=>enabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE==='1'
 export const startPlanningEnabled=()=>reconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLANNING==='1'
+export const startPlanReviewEnabled=()=>reconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLAN_REVIEW==='1'
 export const taskPrepareEnabled=()=>reconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PREPARE==='1'
 export const taskReconcileEnabled=()=>taskPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_RECONCILE==='1'
 export const taskReviewPrepareEnabled=()=>taskReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_REVIEW_PREPARE==='1'

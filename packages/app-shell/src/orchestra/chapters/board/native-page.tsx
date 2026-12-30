@@ -21,6 +21,7 @@ import { NativeCardRow, NativeKanban } from "./native-flow"
 import { NativeOverview } from "./native-overview"
 import { NativeDecisions, NativeOwnerQuestion } from "./native-decisions"
 import NativeVerifiedPlan from "./native-verified-plan"
+import NativePlanReviewStart from "./native-plan-review-start"
 import NativeTasks from "./native-tasks"
 import { NativePlanNotice } from "./native-plan-notice"
 import NativePlanningStage from "./native-planning-stage"
@@ -564,7 +565,7 @@ export default function NativePage(props: ChapterPageProps) {
                                       <Match when={planRead.error}><p role="alert">{t('orchestra.board.native.planUnavailable')}</p><button class="mx-btn" onClick={()=>void planActions.refetch()}>{t('orchestra.board.retry')}</button></Match>
                                       <Match when={!currentPlan()}><p role="status">{t('orchestra.board.loading')}</p></Match>
                                       <Match when={currentPlan()?.kind==='unsupported'}><p class="board-quiet">{t('orchestra.board.native.planUnavailable')}</p></Match>
-                                      <Match when={verifiedPlan()}>{p=><><NativePlanNotice plan={p()}/><NativeTasks plan={p()}/><VerifiedPlan plan={p()}/></>}</Match>
+                                      <Match when={verifiedPlan()}>{p=><><NativePlanNotice plan={p()}/><Show when={scopeWritable&&p().reviewStartCheckpoint}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativePlanReviewStart server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show><NativeTasks plan={p()}/><VerifiedPlan plan={p()}/></>}</Match>
                                     </Switch>
                                   </Show>
                                     </div>

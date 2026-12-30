@@ -420,6 +420,7 @@ export function withTurn<A, E, R>(db: Db, sessionID: string, id: string, work: E
     if(!q||q.session_id!==sessionID||q.promoted_seq!==null||q.wake_requested||q.prompt_context!==null||q.delivery!=='queue'||!samePrompt(Schema.decodeUnknownSync(Prompt)(q.prompt),t.prompt))return yield* held('BOARD_TASK_REVIEW_STAGED_INPUT_REQUIRED')
     yield* physical;yield* live(db,r.data)
    }
+   if(!r.data.task&&r.data.stage==='plan'&&physical){yield* physical;yield* live(db,r.data)}
    let map = running.get(db)
    if (!map) {map = new Map();running.set(db, map)}
    if (map.has(sessionID)) return yield* held("BOARD_REVIEW_BUSY")
@@ -566,4 +567,5 @@ export const checkTaskTransport=Effect.fnUntraced(function*(db:Db,id:string){
  yield* checkPromoted(db,id)
  yield* live(db,r.data)
 })
-export const checkPlanTransport=Effect.fnUntraced(function*(db:Db,id:string){const r=yield* reservation(db,id);if(!r||r.data.task||r.data.stage!=='plan')return yield* held('BOARD_PLAN_REVIEW_HOST_REQUIRED');yield* checkPromoted(db,id);yield* live(db,r.data)})
+export const explicitStartActive=(db:Db,id:string)=>!!running.get(db)?.get(id)?.physical
+export const checkPlanTransport=Effect.fnUntraced(function*(db:Db,id:string){const r=yield* reservation(db,id);if(!r||r.data.task||r.data.stage!=='plan')return yield* held('BOARD_PLAN_REVIEW_HOST_REQUIRED');const physical=running.get(db)?.get(id)?.physical;if(physical)yield* physical;yield* checkPromoted(db,id);yield* live(db,r.data)})

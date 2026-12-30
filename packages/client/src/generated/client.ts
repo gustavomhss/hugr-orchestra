@@ -312,6 +312,8 @@ import type {
   ServerBoardNativeStageOutput,
   ServerBoardNativePlanningStartInput,
   ServerBoardNativePlanningStartOutput,
+  ServerBoardNativePlanReviewStartInput,
+  ServerBoardNativePlanReviewStartOutput,
   ServerBoardNativePlanningReconcileInput,
   ServerBoardNativePlanningReconcileOutput,
   ServerBoardNativeTaskPrepareInput,
@@ -2786,6 +2788,23 @@ export function make(options: ClientOptions) {
               projectID: input["projectID"],
               dispatchEventID: input["dispatchEventID"],
               expectedRevision: input["expectedRevision"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativePlanReviewStart: (input: ServerBoardNativePlanReviewStartInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativePlanReviewStartOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning/review/start`,
+            body: {
+              projectID: input["projectID"],
+              dispatchEventID: input["dispatchEventID"],
+              expectedRevision: input["expectedRevision"],
+              planRef: input["planRef"],
             },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],

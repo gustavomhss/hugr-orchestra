@@ -49,7 +49,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
   services: RequestCore,
   input: ReviewInput,
   runtime?:ReviewRuntime,
-  before:Effect.Effect<void,ToolFailure>=Effect.void,
+  before?:Effect.Effect<void,ToolFailure>,
 ) {
   const row = yield* GovernanceRecordsV2.row(services.db, input.eventID)
   if (!row || row.type !== EventV2.versionedType(BoardSchema.Event.NativeEvent.type, 1))
@@ -81,7 +81,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
   if (!project || !issue || row.aggregate_id !== `board-native:${project.id}`)
     return yield* deny("Board review scope unavailable")
   const live = Effect.gen(function* () {
-    yield* before
+    if(before)yield* before
     const p = yield* services.db
         .select()
         .from(BoardProjectTable)
@@ -218,6 +218,7 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
   const origin: MaestroReviewTools.BoardReviewOrigin = {
     identity: GovernanceRecordsV2.hash([input.eventID, input.model]),
     model: input.model,
+    ...(before?{explicitStart:true as const}:{}),
     bindLead: ({ lead, parentID, validationRecordID, stage: roundStage, artifact }) =>
       Effect.gen(function* () {
         if(!runtime)return yield* deny("Recorded-only checkpoint cannot bind or create a reviewer")
@@ -534,13 +535,13 @@ const requestOnce = Effect.fn("BoardNativeReview.request")(function* (
   }
 })
 
-export const request = (services: Services, input: ReviewInput) =>
-  ReviewPRConcurrencyV2.withCandidate("board-review:" + input.eventID, () => requestOnce(services, input, services))
+export const request = (services: Services, input: ReviewInput, before?:Effect.Effect<void,ToolFailure>) =>
+  ReviewPRConcurrencyV2.withCandidate("board-review:" + input.eventID, () => requestOnce(services, input, services,before))
 export const requestRecordedPlan=(services:RequestCore,input:ReviewInput,before:Effect.Effect<void,ToolFailure>=Effect.void)=>
   ReviewPRConcurrencyV2.withCandidate("board-review:"+input.eventID,()=>requestOnce(services,input,undefined,before))
 
 type RecordedPlanReader=Pick<MaestroChainTools.Services,'db'|'events'|'store'>
-export const recordedPlanSource=Effect.fn('BoardNativeReview.recordedPlanSource')(function*(s:RecordedPlanReader,x:{coreProjectID:string;boardProjectID:BoardSchema.ProjectID;issueID:BoardSchema.IssueID;eventID:string;revision:number;through?:number}){
+export const planDispatchSource=Effect.fn('BoardNativeReview.planDispatchSource')(function*(s:RecordedPlanReader,x:{coreProjectID:string;boardProjectID:BoardSchema.ProjectID;issueID:BoardSchema.IssueID;eventID:string;revision:number;through?:number}){
   const history=yield* BoardNative.readJournalEntries(s.db,x.boardProjectID,x.through)
   const found=history.filter(r=>r.id===x.eventID)
   if(found.length!==1)return yield* deny('Exact plan-ready dispatch missing')
@@ -554,15 +555,21 @@ export const recordedPlanSource=Effect.fn('BoardNativeReview.recordedPlanSource'
   const validation=yield* BoardNativeValidation.verifyHistorical(s,plan.id,validationID)
   const later=history.filter(r=>r.seq>source.seq&&r.event.issueID===x.issueID),departure=later.find(r=>r.event.from==='lucy-plan'&&r.event.to!=='lucy-plan')
   const round=later.filter(r=>!departure||r.seq<departure.seq)
+  const parent=yield* s.store.get(SessionV2.ID.make(plan.sessionID))
+  if(!parent||parent.parentID||parent.agent!=='maestro'||parent.projectID!==x.coreProjectID)return yield* deny('Exact review authority required')
+  return {source,round,departure,plan,validation,parent}
+})
+
+export const recordedPlanSource=Effect.fn('BoardNativeReview.recordedPlanSource')(function*(s:RecordedPlanReader,x:Parameters<typeof planDispatchSource>[1]){
+  const dispatch=yield* planDispatchSource(s,x)
+  const {source,round,plan,validation}=dispatch
   const binds=round.filter(r=>r.event.action.kind==='bind'&&r.event.action.seat==='lucy')
   if(binds.length!==1)return yield* deny('Exact existing cold Lucy bind required')
   const binding=binds[0]!,be=binding.event,ba=be.action
   if(be.from!=='lucy-plan'||be.to!=='lucy-plan'||be.actor.kind!=='seat'||be.actor.seat!=='maestro'||be.actor.sessionID!==plan.sessionID||!be.actor.model||ba.kind!=='bind'||ba.seat!=='lucy')return yield* deny('Exact cold reviewer origin differs')
   const at=yield* BoardNative.readStateAt(s.db,x.boardProjectID,x.issueID,binding.seq)
   if(!at.state||at.state.column!=='lucy-plan'||at.state.authoritySessionID!==plan.sessionID||at.state.planRef!==plan.id||at.state.reviewCandidate!==plan.id||at.state.bindings.lucy!==ba.sessionID||!isDeepStrictEqual(at.state.bindingModels.lucy,ba.model))return yield* deny('Historical review binding differs')
-  const parent=yield* s.store.get(SessionV2.ID.make(plan.sessionID))
-  if(!parent||parent.parentID||parent.agent!=='maestro'||parent.projectID!==x.coreProjectID)return yield* deny('Exact review authority required')
-  return {source,round,departure,binding,plan,validation,parent,leadID:SessionV2.ID.make(ba.sessionID),model:ba.model,input:{eventID:source.id,validationRecordID:validation.id,model:ba.model} satisfies ReviewInput}
+  return {...dispatch,binding,leadID:SessionV2.ID.make(ba.sessionID),model:ba.model,input:{eventID:source.id,validationRecordID:validation.id,model:ba.model} satisfies ReviewInput}
 })
 
 type RecordedPlanSource=Effect.Success<ReturnType<typeof recordedPlanSource>>

@@ -562,6 +562,7 @@ export const checkRun = Effect.fn("BoardPlanningSession.checkRun")(
   },
   Effect.catchDefect(() => Effect.fail(held())),
 )
+export const explicitStartActive=(db:Db,id:string)=>{const permit=running.get(db)?.get(id);return !!permit&&planningTransport.has(permit)}
 export const checkPromoted = Effect.fn("BoardPlanningSession.checkPromoted")(function* (db: Db, id: string) {
   const current = yield* checkRun(db, id)
   if (!current || !current.promoted) return yield* held("BOARD_PLANNING_PROMOTED_MISMATCH")

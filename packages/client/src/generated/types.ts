@@ -8581,6 +8581,7 @@ export type ServerBoardNativePlanOutput =
       readonly kind: "verified"
       readonly planRef: string
       readonly planEventID: string
+      readonly reviewStartCheckpoint?: { readonly dispatchEventID: string; readonly expectedRevision: number }
       readonly revisionHash: string
       readonly goal: { readonly value: string; readonly source: "stakeholder" | "maestro" | "orientation" | "upstream" }
       readonly acceptance: ReadonlyArray<{
@@ -8997,6 +8998,81 @@ export type ServerBoardNativePlanningStartInput = {
 }
 
 export type ServerBoardNativePlanningStartOutput =
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "admission-recorded"
+      readonly receiptID: string
+      readonly outcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY"
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-ready"
+      readonly planRef: string
+      readonly eventID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-review-recorded"
+      readonly planRef: string
+      readonly eventID: string
+      readonly disposition: "pass" | "repair" | "rejected"
+      readonly receiptID: string
+    }
+  | {
+      readonly coreProjectID: string
+      readonly projectID: string
+      readonly issueID: string
+      readonly dispatchEventID: string
+      readonly revision: number
+      readonly kind: "plan-review-recorded"
+      readonly planRef: string
+      readonly eventID: string
+      readonly disposition: "blocked"
+      readonly sourceReplyID: string
+    }
+
+export type ServerBoardNativePlanReviewStartInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly planRef: string
+  }["projectID"]
+  readonly dispatchEventID: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly planRef: string
+  }["dispatchEventID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly planRef: string
+  }["expectedRevision"]
+  readonly planRef: {
+    readonly projectID: string
+    readonly dispatchEventID: string
+    readonly expectedRevision: number
+    readonly planRef: string
+  }["planRef"]
+}
+
+export type ServerBoardNativePlanReviewStartOutput =
   | {
       readonly coreProjectID: string
       readonly projectID: string

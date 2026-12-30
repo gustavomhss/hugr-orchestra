@@ -12,6 +12,7 @@ import {BoardPlanningHost} from '@orchestra/core/board/planning-host'
 import {BoardActivityTable,BoardProjectTable,BoardDecisionTable} from '@orchestra/core/board/sql'
 import {ToolFailure} from '@orchestra/llm'
 import {BoardNativeReview} from './board-native-review'
+import {MaestroToolsV2} from './tools'
 import {Catalog} from '@orchestra/core/catalog'
 import {Config} from '@orchestra/core/config'
 import {GitCli} from '@orchestra/core/git-cli'
@@ -273,6 +274,63 @@ export function make(s:Services):BoardPlanningHost.Interface {
    return yield* reconcile(coreProjectID,issueID,checkpoint('plan'))
   })).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native planning start held; refresh the exact checkpoint.'))))
  })
+ // Explicit independent plan review; no automatic review, verdict inference or Task dispatch.
+ const startPlanReview=Effect.fn('BoardPlanningHost.startPlanReview')(function*(coreProjectID:string,issueID:string,input:S.NativePlanReviewStartInput){
+  if(!BoardPlanningHost.startPlanReviewEnabled()||!s.execution||!s.withSettlement)return yield* refuse('Native plan review start is disabled or execution unavailable.')
+  const execution=s.execution,withSettlement=s.withSettlement
+  return yield* starts.withLock(JSON.stringify([coreProjectID,issueID]))(Effect.gen(function*(){
+   if(!BoardPlanningHost.startPlanReviewEnabled())return yield* refuse('Native plan review start is disabled.')
+   const selected=yield* s.board.nativeProject(coreProjectID)
+   if(selected.kind!=='bound'||selected.project.id!==input.projectID)return yield* refuse('Exact selected review project required.')
+   const card=selected.cards.find(c=>c.issue.id===issueID);if(!card)return yield* missing()
+   const source={coreProjectID,boardProjectID:selected.project.id,issueID:card.issue.id,eventID:input.dispatchEventID,revision:input.expectedRevision}
+   const x=yield* BoardNativeReview.planDispatchSource(s,source).pipe(Effect.mapError(e=>refuse(e.message)))
+   if(x.plan.id!==input.planRef)return yield* refuse('Exact retained review plan differs.')
+   const checkpoint={projectID:input.projectID,dispatchEventID:input.dispatchEventID,expectedRevision:input.expectedRevision,checkpoint:'plan-review' as const}
+   const prior=yield* reconcile(coreProjectID,issueID,checkpoint).pipe(Effect.option)
+   if(Option.isSome(prior))return prior.value
+   if(x.departure||x.parent.time.archived!==undefined)return yield* refuse('Review candidate already left its round.')
+   const initial=yield* s.board.nativeState(selected.project.key,card.issue.number)
+   if(!initial||initial.column!=='lucy-plan'||initial.planRef!==x.plan.id||initial.authoritySessionID!==x.parent.id)return yield* refuse('Exact current review candidate required.')
+   const bound=initial.reviewCandidate===x.plan.id?yield* BoardNativeReview.recordedPlanSource(s,source).pipe(Effect.mapError(e=>refuse(e.message))):undefined
+   if(!bound&&initial.revision!==input.expectedRevision)return yield* refuse('Initial review checkpoint changed.')
+   const chosen=yield* model(x.parent,bound?.model,'lucy')
+   if(bound&&!isDeepStrictEqual(chosen,bound.model))return yield* refuse('Prepared reviewer model differs.')
+   const initialClaim=selected.campaigns.find(c=>c.activeWPIDs.includes(card.issue.id))
+   const deny=(message:string)=>new ToolFailure({message})
+   const before=Effect.gen(function*(){
+    if(!BoardPlanningHost.startPlanReviewEnabled())return yield* deny('Native plan review start disabled.')
+    const p=yield* s.board.nativeProject(coreProjectID).pipe(Effect.mapError(e=>deny(e.message)))
+    if(p.kind!=='bound'||p.project.id!==input.projectID||p.project.status!=='active'||p.project.githubRepo!==null||p.project.budgetUsd!==null)return yield* deny('Selected review project or resource changed.')
+    const c=p.cards.find(c=>c.issue.id===card.issue.id)
+    if(!c||c.issue.paused||c.issue.holdBeforeMerge)return yield* deny('Selected review card held.')
+    const claim=p.campaigns.find(c=>c.activeWPIDs.includes(card.issue.id))
+    if(claim?.campaignID!==initialClaim?.campaignID||(claim&&(claim.authoritySessionID!==x.parent.id||claim.budgetUsd!==null)))return yield* deny('Review campaign authority or resource changed.')
+    if(!(yield* BoardNativeProgression.prerequisites(s.db,c.issue.id)))return yield* deny('Required native dependency not officially closed.')
+    const current=yield* s.board.nativeState(p.project.key,c.issue.number).pipe(Effect.mapError(e=>deny(e.message)))
+    if(!current||current.column!=='lucy-plan'||current.decisionID||current.authoritySessionID!==x.parent.id||current.planRef!==x.plan.id)return yield* deny('Review candidate no longer current.')
+    if(current.reviewCandidate===x.plan.id){
+     if(!current.bindings.lucy||!isDeepStrictEqual(current.bindingModels.lucy,chosen)||(bound&&current.bindings.lucy!==bound.leadID))return yield* deny('Cold reviewer binding differs.')
+    }else if(bound||current.revision!==input.expectedRevision)return yield* deny('Initial review dispatch changed.')
+    const projection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,p.project.id))
+    if(!BoardNative.ownerWPPolicyPinMatches(projection,c.issue.id,x.plan.wpAcceptancePin))return yield* deny('Exact current owner WP acceptance policy pin required.')
+    const reservation=current.reservedSeats.archie,cap=reservation?yield* s.db.select().from(BoardActivityTable).where(eq(BoardActivityTable.id,reservation.captureActivityID)).get().pipe(Effect.orDie):undefined
+    if(!cap||cap.project_id!==p.project.id||cap.issue_id!==c.issue.id||cap.actor!=='owner'||cap.action!=='issue.create'||cap.undone_by!==null||cap.after?.title!==c.issue.title||cap.after?.body!==c.issue.body)return yield* deny('Captured review intention changed.')
+    for(const id of [current.resolvedDecisionID,current.policyDecisionID]){if(!id)continue;const d=yield* s.db.select().from(BoardDecisionTable).where(eq(BoardDecisionTable.id,id)).get().pipe(Effect.orDie);if(!d||d.issue_id!==c.issue.id||d.project_id!==p.project.id||d.overturned_by_id!==null||d.answered_by!=='owner')return yield* deny('Review decision superseded.')}
+    const parent=yield* s.store.get(x.parent.id)
+    if(!parent||parent.time.archived!==undefined||parent.parentID||parent.agent!=='maestro'||parent.projectID!==coreProjectID||!isDeepStrictEqual(parent.model,x.parent.model)||!isDeepStrictEqual(parent.location,x.parent.location))return yield* deny('Maestro authority or placement changed.')
+   }).pipe(Effect.asVoid,Effect.catchDefect(()=>Effect.fail(deny('Review start authority held.'))))
+   yield* before.pipe(Effect.mapError(e=>refuse(e.message)))
+   yield* withSettlement(x.parent,services=>Effect.gen(function*(){
+    // withSettlement resolves the persisted parent.location. This is the same Location-scoped
+    // runtime that owns the registered finish tool, not a newly constructed reference.
+    const review=yield* Effect.serviceOption(MaestroToolsV2.ReviewRuntime)
+    if(Option.isNone(review))return yield* deny('Actual Lucy review runtime unavailable.')
+    yield* BoardNativeReview.request({db:services.db,events:services.events,store:services.store,atlas:services.atlas,board:services.board,review:review.value,sessions:s.sessions,models:s.models,host:{sessions:s.sessions,execution}},{eventID:x.source.id,validationRecordID:x.validation.id,model:chosen},before)
+   })).pipe(Effect.mapError(e=>e instanceof Board.RefusedError?e:refuse(e instanceof Error?e.message:typeof e==='object'&&e!==null&&'message' in e?String(e.message):'Native independent plan review held.')))
+   return yield* reconcile(coreProjectID,issueID,checkpoint)
+  })).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native plan review held; refresh the exact checkpoint.'))))
+ })
  const prepareTask=Effect.fn('BoardPlanningHost.prepareTask')(function*(coreProjectID:string,issueID:string,input:S.NativeTaskPrepareInput){
   if(!BoardPlanningHost.taskPrepareEnabled())return yield* refuse('Native Task preparation is disabled.')
   const x=yield* BoardNativeTaskPreparation.source(s,coreProjectID,issueID,input).pipe(Effect.mapError(e=>refuse(e.message)))
@@ -328,7 +386,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
  if(!s.withTaskPreparation)return yield* refuse('Actual WP closure Location unavailable.')
  return yield* s.withTaskPreparation(x.parent,ports=>BoardNativeTaskPreparation.closeWP(ports,coreProjectID,issueID,input)).pipe(Effect.mapError(e=>e instanceof Board.RefusedError?e:refuse(e instanceof Error?e.message:typeof e==='object'&&e!==null&&'message' in e?String(e.message):'Native WP closure held.')))
 })
- return {options,stage,startPlanning,reconcileWPAssessment:(coreProjectID,issueID,input)=>reconcileWPAssessment(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP assessment reconciliation held; retry the same General queue checkpoint.')))),closeWP:(coreProjectID,issueID,input)=>closeWP(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP closure held; retry the same General assessment checkpoint.')))),prepareWPIntegration:(coreProjectID,issueID,input)=>prepareWPIntegration(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP integration preparation held; retry the same Task acceptance checkpoint.')))),acceptTask:(coreProjectID,issueID,input)=>acceptTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task acceptance held; retry the same grade checkpoint.')))),reconcileTaskGrade:(coreProjectID,issueID,input)=>reconcileTaskGrade(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task grade reconciliation held; retry the same checkpoint.')))),reconcileTaskReview:(coreProjectID,issueID,input)=>reconcileTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review reconciliation held; retry the same checkpoint.')))),prepareTaskReview:(coreProjectID,issueID,input)=>prepareTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review preparation held; retry the same checkpoint.')))),reconcileTask:(coreProjectID,issueID,input)=>reconcileTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task reconciliation held; retry the same checkpoint.')))),prepareTask:(coreProjectID,issueID,input)=>prepareTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task preparation held; retry the same generation.')))),reconcile:(coreProjectID,issueID,input)=>reconcile(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Recorded planning reconciliation held; retry the same checkpoint.')))),readInsights:(coreProjectID,query)=>BoardNativeInsights.read(s,coreProjectID,query),readPlan:(coreProjectID,issueID,through)=>BoardNativePlanRead.read(s,coreProjectID,issueID,through)}
+ return {options,stage,startPlanning,startPlanReview,reconcileWPAssessment:(coreProjectID,issueID,input)=>reconcileWPAssessment(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP assessment reconciliation held; retry the same General queue checkpoint.')))),closeWP:(coreProjectID,issueID,input)=>closeWP(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP closure held; retry the same General assessment checkpoint.')))),prepareWPIntegration:(coreProjectID,issueID,input)=>prepareWPIntegration(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP integration preparation held; retry the same Task acceptance checkpoint.')))),acceptTask:(coreProjectID,issueID,input)=>acceptTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task acceptance held; retry the same grade checkpoint.')))),reconcileTaskGrade:(coreProjectID,issueID,input)=>reconcileTaskGrade(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task grade reconciliation held; retry the same checkpoint.')))),reconcileTaskReview:(coreProjectID,issueID,input)=>reconcileTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review reconciliation held; retry the same checkpoint.')))),prepareTaskReview:(coreProjectID,issueID,input)=>prepareTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review preparation held; retry the same checkpoint.')))),reconcileTask:(coreProjectID,issueID,input)=>reconcileTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task reconciliation held; retry the same checkpoint.')))),prepareTask:(coreProjectID,issueID,input)=>prepareTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task preparation held; retry the same generation.')))),reconcile:(coreProjectID,issueID,input)=>reconcile(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Recorded planning reconciliation held; retry the same checkpoint.')))),readInsights:(coreProjectID,query)=>BoardNativeInsights.read(s,coreProjectID,query),readPlan:(coreProjectID,issueID,through)=>BoardNativePlanRead.read(s,coreProjectID,issueID,through)}
 }
 const layer=Layer.effect(BoardPlanningHost.Service,Effect.gen(function*(){
  const {db}=yield* Database.Service;const events=yield* EventV2.Service;const store=yield* SessionStore.Service;const sessions=yield* SessionV2.Service;const models=yield* SessionSubagentModels.Service;const board=yield* Board.Service;const locations=yield* LocationServiceMap.Service
