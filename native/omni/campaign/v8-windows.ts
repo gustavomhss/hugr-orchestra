@@ -21,8 +21,8 @@ export async function run() {
   writeFileSync(descriptor, JSON.stringify(tree))
   try {
     const env = { ...deliveryEnv(scratch.env), ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1",
-      ...(process.env.HUGR_OMNI_ADDON ? { HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON } : {}),
-      ...(process.env.HUGR_OMNI_SUPERVISOR ? { HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR } : {}),
+      ...(process.env.HUGR_FABRIC_ADDON ? { HUGR_FABRIC_ADDON: process.env.HUGR_FABRIC_ADDON } : {}),
+      ...(process.env.HUGR_FABRIC_SUPERVISOR ? { HUGR_FABRIC_SUPERVISOR: process.env.HUGR_FABRIC_SUPERVISOR } : {}),
     }
     // Keep the nonce out of harness argv: the independent process-table oracle must see only the actual tree.
     const observed = await execute(BUN, [import.meta.filename, "--host", scratch.home, scratch.project, descriptor], env, ROOT, 180_000, [scratch.home, tree.nonce])
@@ -229,7 +229,7 @@ function typedRefusal(error: unknown): { code: "INVALID_ARGUMENT"; message: stri
   const visit = (value: unknown): { code: "INVALID_ARGUMENT"; message: string } | undefined => {
     if (!value || typeof value !== "object" || seen.has(value)) return
     seen.add(value)
-    if ("name" in value && value.name === "OmniError" && "code" in value && value.code === "INVALID_ARGUMENT" && "message" in value && typeof value.message === "string")
+    if ("name" in value && value.name === "FabricError" && "code" in value && value.code === "INVALID_ARGUMENT" && "message" in value && typeof value.message === "string")
       return { code: "INVALID_ARGUMENT", message: value.message }
     return ("cause" in value ? visit(value.cause) : undefined) ?? ("reason" in value ? visit(value.reason) : undefined)
   }

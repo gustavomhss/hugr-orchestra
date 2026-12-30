@@ -1,6 +1,6 @@
 //! From the core's futures to JS promises.
 //!
-//! One thread (`hugr-omni-node`) polls the futures of the binding. It is not a runtime (ADR-0004 Q4: the core owns the
+//! One thread (`hugr-fabric-node`) polls the futures of the binding. It is not a runtime (ADR-0004 Q4: the core owns the
 //! one tokio runtime): the futures are the core's, need no runtime, and are woken by the core's own runtime and reader
 //! threads; this thread only polls them when woken. Each result reaches JS through a napi `JsDeferred`, whose
 //! threadsafe function settles the promise on the JS thread. The JS thread polls a promise's future once, at the call
@@ -38,7 +38,7 @@ pub(crate) fn start() -> std::io::Result<()> {
     if QUEUE.get().is_none() {
         let (queue, tasks) = mpsc::channel();
         std::thread::Builder::new()
-            .name("hugr-omni-node".to_owned())
+            .name("hugr-fabric-node".to_owned())
             .spawn(move || run(tasks))?;
         let _ = QUEUE.set(queue);
     }
@@ -64,7 +64,7 @@ pub(crate) fn sleep(after: Duration) -> impl Future<Output = ()> {
     })
 }
 
-/// A promise settled by `work`: with `to_js` of its value, or with the `OmniError` of its error.
+/// A promise settled by `work`: with `to_js` of its value, or with the `FabricError` of its error.
 ///
 /// `work` is polled once right here, on the calling (JS) thread, before the executor thread takes over: what it does
 /// at once happens at the call and in call order, as with any JS API (`run()` has started its process when it returns,
@@ -73,7 +73,7 @@ pub(crate) fn promise<'env, V, D, W>(env: &'env Env, work: W, to_js: fn(V) -> D)
 where
     V: Send + 'static,
     D: ToNapiValue + 'static,
-    W: Future<Output = Result<V, hugr_omni::Error>> + Send + 'static,
+    W: Future<Output = Result<V, hugr_fabric::Error>> + Send + 'static,
 {
     let (deferred, promise) = env.create_deferred::<D, Resolver<D>>()?;
     let mut settle = Settle(Some(deferred));
@@ -82,7 +82,7 @@ where
         if let Some(deferred) = settle.0.take() {
             deferred.resolve(Box::new(move |env| match done {
                 Ok(value) => Ok(to_js(value)),
-                Err(e) => Err(error::omni(&env, &e)),
+                Err(e) => Err(error::fabric(&env, &e)),
             }));
         }
     };
@@ -99,7 +99,7 @@ impl<D: ToNapiValue> Drop for Settle<D> {
     fn drop(&mut self) {
         if let Some(deferred) = self.0.take() {
             deferred.reject(napi::Error::from_reason(
-                "hugr-omni: the operation ended without a result",
+                "hugr-fabric: the operation ended without a result",
             ));
         }
     }

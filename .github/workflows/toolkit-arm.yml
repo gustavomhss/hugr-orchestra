@@ -45,7 +45,7 @@ jobs:
       - name: ripgrep
         uses: ./.github/actions/ripgrep
 
-      # The toolkit's installers run through the hugr-omni spawner, which cargo builds here on a cache miss.
+      # The toolkit's installers run through the hugr-fabric spawner, which cargo builds here on a cache miss.
       - name: omni binaries
         uses: ./.github/actions/omni-binaries
 

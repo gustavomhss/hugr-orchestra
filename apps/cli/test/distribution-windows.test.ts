@@ -18,7 +18,7 @@ import { Schema } from "effect"
 // Requires Bun 1.3.14, native Node >=22.13 (stripTypeScriptTypes), PowerShell 7,
 // tar.exe, frozen workspace dependencies incl. native tree-sitter, and real
 // release omni DLL/supervisor from omni-binaries action. No unavailable skips.
-// Host HUGR_OMNI_* feeds harness only; sandbox removes all companion overrides.
+// Host HUGR_FABRIC_* feeds harness only; sandbox removes all companion overrides.
 // Source checkout stays readable; source CLI is never a launcher fallback.
 const state: { directory?: string; built?: Built } = {}
 const interrupt = () => { void stopServices().then(() => process.exit(1), () => process.exit(1)) }
@@ -45,7 +45,7 @@ beforeAll(async () => {
   state.built = await buildVersions(state.directory)
   for (const payload of state.built.payloads) {
     await assertWindowsPE(join(payload.payload, "bin/orchestra.exe"), false)
-    await assertWindowsPE(join(payload.payload, "bin/hugr-omni-supervisor.exe"), false)
+    await assertWindowsPE(join(payload.payload, "bin/hugr-fabric-supervisor.exe"), false)
     const bindings = payload.manifest.files.filter((file) => file.path.endsWith(".node"))
     expect(bindings.length).toBeGreaterThan(1)
     for (const binding of bindings) await assertWindowsPE(join(payload.payload, binding.path), true)
@@ -84,8 +84,8 @@ test("native Windows PE admission rejects wrong machine, PE32 and executable/DLL
   const PEIO = Schema.Struct({ imageBytes: Schema.Int, bytesRead: Schema.Int, readCalls: Schema.Int })
   for (const image of [
     { path: "bin/orchestra.exe", dll: false },
-    { path: "bin/hugr-omni-supervisor.exe", dll: false },
-    { path: "bin/hugr_omni.node", dll: true },
+    { path: "bin/hugr-fabric-supervisor.exe", dll: false },
+    { path: "bin/hugr_fabric.node", dll: true },
   ]) {
     budget.check("next PE image")
     const source = join(state.built.payloads[0].payload, image.path)

@@ -10,7 +10,7 @@ const [recipe, original, output, ...extra] = process.argv.slice(2);
 assert(recipe && original && output && extra.length === 0,
   "usage: restore-locked-tarballs.cjs <recipe.json> <original tarballs directory> <existing output directory>");
 
-const omniRoot = realpathSync(resolve(__dirname, ".."));
+const fabricRoot = realpathSync(resolve(__dirname, ".."));
 const originalRoot = realpathSync(original);
 const outputRoot = realpathSync(output);
 assert(statSync(outputRoot).isDirectory(), "output must be an existing directory");
@@ -39,11 +39,11 @@ function restoreSegment(segment, originalTar) {
   }
   if (Object.hasOwn(segment, "sourceFile")) {
     const prefix = "native/omni/";
-    assert(segment.sourceFile.startsWith(prefix), "recipe source file must belong to the Omni subtree");
+    assert(segment.sourceFile.startsWith(prefix), "recipe source file must belong to the Fabric subtree");
     const path = segment.sourceFile.slice(prefix.length);
     assert(path.split("/").every((part) => /^[\w.-]+$/.test(part) && part !== "." && part !== ".."),
       `invalid recipe source file: ${segment.sourceFile}`);
-    const bytes = readWithin(omniRoot, path);
+    const bytes = readWithin(fabricRoot, path);
     verify(bytes, segment.sha256, `wrong candidate bytes: ${segment.sourceFile}`);
     return bytes;
   }

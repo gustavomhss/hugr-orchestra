@@ -26,7 +26,7 @@ impl History {
             .ok_or_else(boot)?;
         let supervisors: Vec<_> = snap
             .iter()
-            .filter(|p| p.ppid == pinned.pid && p.name.starts_with("hugr-omni-sup") && p.created >= pinned.created)
+            .filter(|p| p.ppid == pinned.pid && p.name.starts_with("hugr-fabric-sup") && p.created >= pinned.created)
             .collect();
         let [supervisor] = supervisors.as_slice() else {
             return Err(boot());

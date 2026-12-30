@@ -44,8 +44,8 @@ const CLEAN = {
   "conformance/scenarios/C-RUN-01.result.json": "{}",
   "conformance/scenarios/C-IO-01.live.json": "{}",
   "conformance/scenarios/C-IO-02.paused.json": "{}",
-  "crates/hugr-omni/src/process/tests/host.rs": "// C-HOST-01 lives here\n",
-  "crates/hugr-omni/tests/contract.rs": "//! contract\n",
+  "crates/hugr-fabric/src/process/tests/host.rs": "// C-HOST-01 lives here\n",
+  "crates/hugr-fabric/tests/contract.rs": "//! contract\n",
   "bindings/node/test/idioms.mjs": "// C-TS-01\n",
 };
 
@@ -109,7 +109,7 @@ test("a KPI or work package that does not exist fails and names it", () => {
 });
 
 test("an idiom-test link needs a test source that names the item", () => {
-  expects(run({ "crates/hugr-omni/src/process/tests/host.rs": "// nothing\n" }), 1, "C-HOST-01 has no test source naming it");
+  expects(run({ "crates/hugr-fabric/src/process/tests/host.rs": "// nothing\n" }), 1, "C-HOST-01 has no test source naming it");
 });
 
 test("a scenario file whose item no row lists fails and names the file", () => {
@@ -133,7 +133,7 @@ test("an input that cannot be read exits 2 and names it", () => {
   expects(run({ "docs/acceptance.md": "no kpis\n" }), 2, "KPI");
   expects(run({ "PLAN.md": "nothing\n" }), 2, "PLAN.md");
   expects(run({ "conformance/scenarios/C-RUN-01.result.json": null, "conformance/scenarios/C-IO-01.live.json": null, "conformance/scenarios/C-IO-02.paused.json": null }), 2, "conformance/scenarios");
-  expects(run({ "bindings/node/test/idioms.mjs": null, "crates/hugr-omni/tests/contract.rs": null }), 2, "crates/hugr-omni/tests");
+  expects(run({ "bindings/node/test/idioms.mjs": null, "crates/hugr-fabric/tests/contract.rs": null }), 2, "crates/hugr-fabric/tests");
 });
 
 test("a row after a blank line is not silently dropped, in either table", () => {

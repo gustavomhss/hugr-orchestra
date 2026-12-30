@@ -49,7 +49,7 @@ run without filtering. A positive test count alone cannot replace a missing
 suite or missing applicable scenario.
 
 The unchanged H4 configure-host test resolves its addon through
-`CARGO_TARGET_DIR/debug/libhugr_omni_node.so`. Each JavaScript mode creates a
+`CARGO_TARGET_DIR/debug/libhugr_fabric_node.so`. Each JavaScript mode creates a
 private temporary alias containing a byte-for-byte copy of the staged release
 addon, checks its hash before and after all suites, and removes it in `finally`.
 The source fixture and release supervisor use explicit paths.

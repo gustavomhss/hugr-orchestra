@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Linux CI evidence only: the existing pwsh conversation on OS and staged Omni PTYs."""
+"""Linux CI evidence only: the existing pwsh conversation on OS and staged Fabric PTYs."""
 import errno
 import fcntl
 import hashlib
@@ -279,7 +279,7 @@ def main():
     root = Path(__file__).resolve().parent.parent
     out = Path(os.environ.get("HUGR_QA_PTY_OUT", root / "qa/out/pty-diagnostic")).resolve()
     out.mkdir(parents=True, exist_ok=False)
-    receipt = {"schema": "hugr-omni-pty-diagnostic-v1", "qualifying": False, "probes": [],
+    receipt = {"schema": "hugr-fabric-pty-diagnostic-v1", "qualifying": False, "probes": [],
                "scope": "One pwsh spec; traced diagnostics never qualify QA or K4", "stepSeconds": STEP,
                "probeSeconds": PROBE, "cleanupSeconds": CLEANUP, "terminalSize": [COLS, ROWS],
                "byteLimit": BYTE_LIMIT, "traceByteLimit": TRACE_LIMIT, "responder": "partial cursor model intervention"}
@@ -287,7 +287,7 @@ def main():
         git = lambda *args: checked(["git", *args], root)
         head, prefix = git("rev-parse", "HEAD"), git("rev-parse", "--show-prefix").rstrip("/")
         if git("status", "--porcelain", "--untracked-files=no", "--", "."):
-            raise ValueError("tracked Omni source is dirty")
+            raise ValueError("tracked Fabric source is dirty")
         proof_path = root / "dist/omni/linux-x64-gnu/proof.json"
         proof = json.loads(proof_path.read_text())
         expected = {"headSHA": head, "treeHash": git("rev-parse", "HEAD^{tree}"),
@@ -311,13 +311,13 @@ def main():
                  "previousQA": previous_path,
                  "previousFullReport": root / "qa/out/qa-ci/full/report.json",
                  "shells": root / "qa/workloads/shells.json", "binding": root / "bindings/node/index.js",
-                 "supervisor": proof_path.parent / "hugr-omni-supervisor", "addon": proof_path.parent / "hugr_omni.node",
+                 "supervisor": proof_path.parent / "hugr-fabric-supervisor", "addon": proof_path.parent / "hugr_fabric.node",
                  "node": Path(shutil.which("node")), "pwsh": Path(shutil.which("pwsh"))}
         receipt["source"], receipt["identityBefore"] = expected, {key: identity(path) for key, path in files.items()}
         recorded = next(output for output in full["outputs"] if output["name"] == "report.json")
         if recorded["sha256"] != receipt["identityBefore"]["previousFullReport"]["sha256"]:
             raise ValueError("the previous full report changed")
-        for key, filename in [("supervisor", "hugr-omni-supervisor"), ("addon", "hugr_omni.node")]:
+        for key, filename in [("supervisor", "hugr-fabric-supervisor"), ("addon", "hugr_fabric.node")]:
             if receipt["identityBefore"][key]["sha256"] != proof["sha256"][filename]:
                 raise ValueError("staged hash mismatch: " + key)
         for key in ["node", "supervisor", "addon"]:
@@ -326,8 +326,8 @@ def main():
         home = out / "home"
         home.mkdir()
         env = {key: os.environ[key] for key in ["PATH", "TERM", "LANG", "LC_ALL", "LC_CTYPE", "PSModulePath"] if key in os.environ}
-        env.update(GITHUB_ACTIONS="true", HOME=str(home), HUGR_OMNI_SUPERVISOR=str(files["supervisor"]),
-                   HUGR_OMNI_ADDON=str(files["addon"]), POWERSHELL_UPDATECHECK="Off", POWERSHELL_TELEMETRY_OPTOUT="1")
+        env.update(GITHUB_ACTIONS="true", HOME=str(home), HUGR_FABRIC_SUPERVISOR=str(files["supervisor"]),
+                   HUGR_FABRIC_ADDON=str(files["addon"]), POWERSHELL_UPDATECHECK="Off", POWERSHELL_TELEMETRY_OPTOUT="1")
         receipt["environment"] = {key: env.get(key) for key in ["TERM", "LANG", "LC_ALL", "LC_CTYPE"]}
         receipt["generatedEnvironment"] = env
         receipt["environmentPolicy"] = "Same generated allowlist for both transports; metadata HOME shown here, fresh empty HOME per probe recorded in config.json; no CI credentials; not a reproduction of the full inherited QA environment"
@@ -351,7 +351,7 @@ def main():
         shell = next(s for s in json.loads(files["shells"].read_text())["shells"] if s["name"] == "pwsh")
         config = {**shell, "program": str(files["pwsh"].resolve()), "env": {**env, **shell["env"]},
                   "cwd": str(root), "node": str(files["node"].resolve()), "root": str(root)}
-        for kind in ["plain", "omni"]:
+        for kind in ["plain", "fabric"]:
             baseline = probe(kind, False, config, out / (kind + "-no-response"), tracer)
             receipt["probes"].append(baseline)
             if baseline["queries"]:
@@ -366,7 +366,7 @@ def main():
         receipt.update(outcome="error", error=str(error))
     finally:
         save(out / "receipt.json", receipt)
-        emit({"OMNI_PTY_DIAGNOSTIC": str(out / "receipt.json"), "outcome": receipt["outcome"], "qualifying": False})
+        emit({"FABRIC_PTY_DIAGNOSTIC": str(out / "receipt.json"), "outcome": receipt["outcome"], "qualifying": False})
     if receipt["outcome"] == "error":
         raise SystemExit(1)
 

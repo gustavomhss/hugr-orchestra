@@ -12,16 +12,16 @@ export function qualifyJavaScript(ctx, receipt, out) {
   assert(typeof executable === "string" && isAbsolute(executable), "runtime must be a prepared absolute executable");
   const runtime = realpathSync(executable);
   const prefix = mode === "deno" ? ["run", "--allow-all"] : [];
-  const alias = mkdtempSync(join(tmpdir(), "omni-contracts-"));
+  const alias = mkdtempSync(join(tmpdir(), "fabric-contracts-"));
   try {
     mkdirSync(join(alias, "debug"));
-    const addon = join(alias, "debug/libhugr_omni_node.so");
+    const addon = join(alias, "debug/libhugr_fabric_node.so");
     copyFileSync(ctx.paths.addon, addon);
-    assert.equal(hash(addon), ctx.artifact.sha256["hugr_omni.node"]);
-    const env = { ...environment(), CARGO_TARGET_DIR: alias, HUGR_OMNI_ADDON: addon,
-      HUGR_OMNI_SUPERVISOR: ctx.paths.supervisor, HUGR_OMNI_FIXTURE: ctx.fixturePath };
-    receipt.selectedEnvironment = { CARGO_TARGET_DIR: alias, HUGR_OMNI_ADDON: addon,
-      HUGR_OMNI_SUPERVISOR: ctx.paths.supervisor, HUGR_OMNI_FIXTURE: ctx.fixturePath };
+    assert.equal(hash(addon), ctx.artifact.sha256["hugr_fabric.node"]);
+    const env = { ...environment(), CARGO_TARGET_DIR: alias, HUGR_FABRIC_ADDON: addon,
+      HUGR_FABRIC_SUPERVISOR: ctx.paths.supervisor, HUGR_FABRIC_FIXTURE: ctx.fixturePath };
+    receipt.selectedEnvironment = { CARGO_TARGET_DIR: alias, HUGR_FABRIC_ADDON: addon,
+      HUGR_FABRIC_SUPERVISOR: ctx.paths.supervisor, HUGR_FABRIC_FIXTURE: ctx.fixturePath };
     receipt.fixture = { ...fileIdentity(ctx.fixturePath), binary: inspectNative(ctx.fixturePath, ctx.platform, { executable: true }) };
     const probe = join(out, "runtime-identity.cjs");
     writeFileSync(probe, "const process=require('node:process');const deno=globalThis.Deno;console.log(JSON.stringify({name:deno?'deno':process.versions.bun?'bun':'node',os:process.platform,cpu:process.arch,version:deno?deno.version.deno:process.versions.bun||process.versions.node,execPath:deno?deno.execPath():process.execPath}));\n");

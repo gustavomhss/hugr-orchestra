@@ -96,7 +96,7 @@ function taskContext(tag) {
   };
 }
 
-/** Run a separate trusted pipe fixture before starting any Windows Omni workload task. */
+/** Run a separate trusted pipe fixture before starting any Windows Fabric workload task. */
 export async function prepareConsole() {
   const { spawn } = await import("./arm.mjs");
   const ctx = taskContext(`${setup.run}-console-`);
@@ -111,7 +111,7 @@ export async function prepareConsole() {
   }
 
   async function holdFixture() {
-    const child = spawn("omni", ctx.fixture(["ready", "read-line", "exit=0"], { stdinPipe: true }), ctx);
+    const child = spawn("fabric", ctx.fixture(["ready", "read-line", "exit=0"], { stdinPipe: true }), ctx);
     const { roots } = ctx.probe();
     if (roots.length !== 1) throw new Error("the console handshake did not record exactly one fixture identity");
     await child.expect("READY\n", 5000);
@@ -144,13 +144,13 @@ export class Runner {
    * it stopped) stays referenced until then: nothing may end its tree before the OS was asked.
    */
   async batch(workload, tasks) {
-    // On Windows the omni arm runs them one at a time: a root of `run()` is known there only as the supervisor's child,
+    // On Windows the fabric arm runs them one at a time: a root of `run()` is known there only as the supervisor's child,
     // which no concurrent task could be told apart from, so each such task is a batch of its own, checked at once.
-    if (setup.os === "windows" && this.arm === "omni" && tasks.length > 1) {
+    if (setup.os === "windows" && this.arm === "fabric" && tasks.length > 1) {
       for (const task of tasks) await this.batch(workload, [task]);
       return;
     }
-    if (setup.inject && this.arm === "omni" && !this.injected && tasks.length > 0) {
+    if (setup.inject && this.arm === "fabric" && !this.injected && tasks.length > 0) {
       this.injected = true;
       injectOrphan(tasks[0].ctx);
     }
@@ -209,7 +209,7 @@ export const hung = (workload, name, boundMs) => ({
   kind: "task",
   workload,
   name,
-  arm: "omni",
+  arm: "fabric",
   ms: boundMs,
   hung: true,
   orphans: 0,

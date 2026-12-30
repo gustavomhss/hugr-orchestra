@@ -11,12 +11,12 @@ function absolute(value, name) {
 
 function resolveStateDir({ platform = process.platform, env = process.env, home = homedir(), override } = {}) {
   if (override !== undefined) return absolute(override, "--state-dir");
-  if (env.HUGR_OMNI_STATE_DIR) return absolute(env.HUGR_OMNI_STATE_DIR, "HUGR_OMNI_STATE_DIR");
-  if (platform === "darwin") return join(absolute(home, "home"), "Library", "Application Support", "hugr-omni");
+  if (env.HUGR_FABRIC_STATE_DIR) return absolute(env.HUGR_FABRIC_STATE_DIR, "HUGR_FABRIC_STATE_DIR");
+  if (platform === "darwin") return join(absolute(home, "home"), "Library", "Application Support", "hugr-fabric");
   if (platform === "linux") {
-    return join(env.XDG_STATE_HOME ? absolute(env.XDG_STATE_HOME, "XDG_STATE_HOME") : join(absolute(home, "home"), ".local", "state"), "hugr-omni");
+    return join(env.XDG_STATE_HOME ? absolute(env.XDG_STATE_HOME, "XDG_STATE_HOME") : join(absolute(home, "home"), ".local", "state"), "hugr-fabric");
   }
-  throw Object.assign(new Error(`Omni service is unavailable on ${platform}. The process SDK remains independent of the service.`), { code: "UNSUPPORTED_PLATFORM" });
+  throw Object.assign(new Error(`Fabric service is unavailable on ${platform}. The process SDK remains independent of the service.`), { code: "UNSUPPORTED_PLATFORM" });
 }
 
 function resolveConfigHome(env = process.env, home = homedir()) {

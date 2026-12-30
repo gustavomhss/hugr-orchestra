@@ -73,7 +73,7 @@ pub async fn agent_loop(runner: &mut Runner) -> Result<(), String> {
                             ran.code,
                             super::suites::tail(&ran.text())
                         )),
-                        (true, Arm::Omni) if !(ran.ok() || ran.how == How::Aborted) => {
+                        (true, Arm::Fabric) if !(ran.ok() || ran.how == How::Aborted) => {
                             Err(format!("cancelled, it ended as {:?} {:?}", ran.how, ran.code))
                         }
                         _ => Ok(Outcome::default()),
@@ -103,7 +103,7 @@ pub fn spread(i: u64) -> u64 {
 
 /// A fresh directory holding an empty npm project.
 fn empty_project(tag: &str) -> Result<PathBuf, String> {
-    let dir = std::env::temp_dir().join(format!("omni-qa-{tag}"));
+    let dir = std::env::temp_dir().join(format!("fabric-qa-{tag}"));
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     std::fs::write(dir.join("package.json"), "{}\n").map_err(|e| format!("{}: {e}", dir.display()))?;
     Ok(dir)

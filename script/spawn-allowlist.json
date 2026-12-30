@@ -36,7 +36,7 @@
     "modules/engine-adapters/claude-code/src/sdk.ts": ["child_process"],
     "packages/core/src/cross-spawn-spawner.ts": ["child_process", "cross-spawn"],
     "packages/core/src/backend-toolkit/target.ts": ["child_process"],
-    "packages/core/src/omni.ts": ["hugr-omni"],
+    "packages/core/src/omni.ts": ["hugr-fabric"],
     "packages/core/src/pty/pty.bun.ts": ["bun-pty"],
     "packages/core/src/pty/pty.node.ts": ["@lydell/node-pty"],
     "packages/core/src/shell.ts": ["child_process"],

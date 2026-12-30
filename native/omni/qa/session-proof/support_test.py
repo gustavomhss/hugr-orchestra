@@ -13,7 +13,7 @@ import support
 
 class GroupOracleTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="omni-cgroup-oracle-")
+        temporary = tempfile.TemporaryDirectory(prefix="fabric-cgroup-oracle-")
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name) / "owned.service"
         self.events = self.directory / "cgroup.events"

@@ -16,7 +16,7 @@ const quarantine: {
 } = createRequire(import.meta.url)("../index.js")
 
 test.skipIf(process.platform !== "win32")("quarantine pins identity and refuses collisions and reparse components", async () => {
-  const root = await mkdtemp(join(tmpdir(), "omni-quarantine-"))
+  const root = await mkdtemp(join(tmpdir(), "fabric-quarantine-"))
   try {
     const source = join(root, "source")
     const target = join(root, "target")
@@ -51,7 +51,7 @@ test.skipIf(process.platform !== "win32")("quarantine pins identity and refuses 
 
 
 test.skipIf(process.platform !== "win32")("quarantine disposal pins identity and refuses reparse points and nonempty directories", async () => {
-  const root = await mkdtemp(join(tmpdir(), "omni-quarantine-dispose-"))
+  const root = await mkdtemp(join(tmpdir(), "fabric-quarantine-dispose-"))
   try {
     const file = join(root, "file")
     await writeFile(file, "preserve")
@@ -86,7 +86,7 @@ test.skipIf(process.platform !== "win32")("quarantine disposal pins identity and
 
 
 test.skipIf(process.platform !== "win32")("batch disposal reserves all identities before any deletion", async () => {
-  const root = await mkdtemp(join(tmpdir(), "omni-quarantine-batch-"))
+  const root = await mkdtemp(join(tmpdir(), "fabric-quarantine-batch-"))
   try {
     const first = join(root, "first")
     const second = join(root, "second")
@@ -128,7 +128,7 @@ test.skipIf(process.platform !== "win32")("batch disposal reserves all identitie
 
 
 test.skipIf(process.platform !== "win32")("exclusive rename refuses busy sources and moves an eligible file", async () => {
-  const root = await mkdtemp(join(tmpdir(), "omni-quarantine-exclusive-"))
+  const root = await mkdtemp(join(tmpdir(), "fabric-quarantine-exclusive-"))
   try {
     const source = join(root, "source")
     const target = join(root, "target")

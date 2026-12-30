@@ -29,7 +29,7 @@ function read(command, args, root) {
 
 export function sourceIdentity(root) {
   const git = (...args) => read("git", args, root);
-  assert.equal(git("status", "--porcelain", "--untracked-files=no", "--", "."), "", "tracked Omni source changed");
+  assert.equal(git("status", "--porcelain", "--untracked-files=no", "--", "."), "", "tracked Fabric source changed");
   const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
   const head = git("rev-parse", "HEAD");
   assert.match(process.env.HUGR_PROOF_HEAD ?? "", /^[a-f0-9]{40}$/, "HUGR_PROOF_HEAD is required");
@@ -39,7 +39,7 @@ export function sourceIdentity(root) {
 
 export function inputManifest(root) {
   const paths = read("git", ["ls-files", "-z", "--", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo",
-    "crates", "conformance", "bindings/node", "scripts/contracts-ci.mjs", "scripts/contracts-ci", "scripts/contracts-ci.test.mjs"], root)
+    "crates", "runtime", "conformance", "bindings/node", "scripts/contracts-ci.mjs", "scripts/contracts-ci", "scripts/contracts-ci.test.mjs"], root)
     .split("\0").filter(Boolean).sort();
   assert(paths.length > 0, "empty input manifest");
   const files = paths.map((path) => ({ path, sha256: hash(join(root, path)) }));
@@ -64,7 +64,7 @@ export function context(root, id) {
   const proof = json(proofPath);
   assert.equal(proof.id, id);
   assert.deepEqual(proof.source, { headSHA: source.head, treeHash: source.tree, omniTreeHash: source.omniTree });
-  const paths = { addon: join(staged, "hugr_omni.node"), supervisor: join(staged, "hugr-omni-supervisor"), service: join(staged, "hugr-omni-service") };
+  const paths = { addon: join(staged, "hugr_fabric.node"), supervisor: join(staged, "hugr-fabric-supervisor"), service: join(staged, "hugr-fabric-service") };
   const binaries = validateBinaries(id, paths.addon, paths.supervisor, paths.service);
   for (const path of Object.values(paths)) assert.equal(hash(path), proof.sha256[basename(path)], "staged binary differs from build proof");
   const pending = readFileSync(join(root, "conformance/pending.txt"), "utf8")
@@ -86,7 +86,7 @@ export function context(root, id) {
 export function environment() {
   const env = { ...process.env, CARGO_TERM_COLOR: "never" };
   for (const key of Object.keys(env)) {
-    if (key.startsWith("HUGR_OMNI_") || ["NODE_PATH", "TEST_FILTER", "RUST_TEST_THREADS", "RUST_TEST_NOCAPTURE",
+    if (key.startsWith("HUGR_FABRIC_") || ["NODE_PATH", "TEST_FILTER", "RUST_TEST_THREADS", "RUST_TEST_NOCAPTURE",
       "CARGO_BUILD_TARGET", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS"].includes(key)) delete env[key];
   }
   return env;

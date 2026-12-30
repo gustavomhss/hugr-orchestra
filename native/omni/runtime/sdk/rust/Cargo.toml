@@ -1,0 +1,22 @@
+[package]
+name = "fabric-runtime-sdk"
+description = "Internal Rust consumer for Fabric C ABI qualification"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[features]
+default = ["workspace"]
+workspace = ["dep:fabric-runtime-abi"]
+
+[dependencies]
+fabric-runtime-abi = { path = "../../abi", optional = true }
+
+[lints]
+workspace = true

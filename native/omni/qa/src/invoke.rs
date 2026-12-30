@@ -58,7 +58,7 @@ pub fn invoke(
     let asks = watch.clone();
     let windows_ts = cfg!(windows) && lang == "ts";
     let register_injection = windows_ts
-        && arm == "omni"
+        && arm == "fabric"
         && cmd
             .get_envs()
             .any(|(key, value)| key == INJECT && value == Some(OsStr::new("1")));
@@ -360,8 +360,8 @@ mod tests {
     fn a_blocked_runners_descendants_are_counted_and_killed_after_its_limit() {
         let tmp = std::env::temp_dir();
         let (log, pids) = (
-            tmp.join("omni-qa-invoke-test.log"),
-            tmp.join("omni-qa-invoke-test.pids"),
+            tmp.join("fabric-qa-invoke-test.log"),
+            tmp.join("fabric-qa-invoke-test.pids"),
         );
         let _ = std::fs::remove_file(&pids);
         let mut runner = Command::new(fixture());

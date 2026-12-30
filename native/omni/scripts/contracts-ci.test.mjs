@@ -1,4 +1,4 @@
-// Negative controls for qualification receipts; never launches Omni, a runtime or a compiler.
+// Negative controls for qualification receipts; never launches Fabric, a runtime or a compiler.
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -89,11 +89,11 @@ function receipts(id = "linux-arm64-gnu") {
   const libc = abi === "gnu" ? "glibc" : "musl";
   const source = { head: "a".repeat(40), tree: "b".repeat(40), omniTree: "c".repeat(40), prefix: "native/omni" };
   return requiredModes(id).map((mode) => ({
-    schema: "hugr-omni-linux-contracts-v1", id, mode, status: "pass", source, sourceAfter: clone(source),
-    actions: { repository: "example/omni", runId: "123", attempt: "1", job: "packages" },
+    schema: "hugr-fabric-linux-contracts-v1", id, mode, status: "pass", source, sourceAfter: clone(source),
+    actions: { repository: "example/fabric", runId: "123", attempt: "1", job: "packages" },
     inputs: { file: "inputs.json", sha256: sha("1"), count: 300 },
     artifact: { buildReceiptSha256: sha("2"), sha256: {
-      "hugr_omni.node": sha("3"), "hugr-omni-supervisor": sha("4"), "hugr-omni-service": sha("5"),
+      "hugr_fabric.node": sha("3"), "hugr-fabric-supervisor": sha("4"), "hugr-fabric-service": sha("5"),
     }, binaries: {} },
     fixture: { sha256: sha("6") }, host: { os: "linux", cpu, libc },
     runtime: { name: mode === "node24" ? "node" : mode, os: "linux", cpu, libc,
@@ -135,8 +135,8 @@ for (const [name, mutate] of [
   ["invalid source", (rows) => { rows.forEach((row) => { row.source.head = ""; }); }],
   ["mixed inputs", (rows) => { rows[2].inputs.sha256 = sha("8"); }],
   ["empty inputs", (rows) => { rows.forEach((row) => { row.inputs.count = 0; }); }],
-  ["mixed addon", (rows) => { rows[2].artifact.sha256["hugr_omni.node"] = sha("8"); }],
-  ["missing artifact hash", (rows) => { rows.forEach((row) => { delete row.artifact.sha256["hugr-omni-service"]; }); }],
+  ["mixed addon", (rows) => { rows[2].artifact.sha256["hugr_fabric.node"] = sha("8"); }],
+  ["missing artifact hash", (rows) => { rows.forEach((row) => { delete row.artifact.sha256["hugr-fabric-service"]; }); }],
   ["mixed fixture", (rows) => { rows[2].fixture.sha256 = sha("8"); }],
   ["different Actions run", (rows) => { rows[2].actions.runId = "456"; }],
   ["different attempt", (rows) => { rows[2].actions.attempt = "2"; }],

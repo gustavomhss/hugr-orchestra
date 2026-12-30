@@ -252,16 +252,16 @@ jobs:
           set -euo pipefail
           archive="$RUNNER_TEMP/release/archives/orchestra-$VERSION-$TARGET.tar.gz"
           extracted=$(mktemp -d "$RUNNER_TEMP/release-omni.XXXXXX")
-          tar -xzf "$archive" -C "$extracted" bin/hugr_omni.node bin/hugr-omni-supervisor
-          for file in hugr_omni.node hugr-omni-supervisor; do
+          tar -xzf "$archive" -C "$extracted" bin/hugr_fabric.node bin/hugr-fabric-supervisor
+          for file in hugr_fabric.node hugr-fabric-supervisor; do
             cmp "$OMNI_ARTIFACTS/$OMNI_ID/$file" "$extracted/bin/$file"
           done
-          floor=$(objdump -T "$extracted/bin/hugr_omni.node" | grep -Eo 'GLIBC_([0-9]+\.)+[0-9]+' | sort -V | tail -1)
+          floor=$(objdump -T "$extracted/bin/hugr_fabric.node" | grep -Eo 'GLIBC_([0-9]+\.)+[0-9]+' | sort -V | tail -1)
           if [[ "$floor" != GLIBC_2.17 ]]; then
             echo "RELEASE_GNU_OMNI_GLIBC_FLOOR_MISMATCH: $floor" >&2
             exit 1
           fi
-          supervisor=$(readelf --wide --program-headers --dynamic "$extracted/bin/hugr-omni-supervisor")
+          supervisor=$(readelf --wide --program-headers --dynamic "$extracted/bin/hugr-fabric-supervisor")
           if grep -Eq '^[[:space:]]*INTERP[[:space:]]|\(NEEDED\)' <<< "$supervisor"; then
             echo "RELEASE_GNU_OMNI_SUPERVISOR_NOT_STATIC" >&2
             exit 1

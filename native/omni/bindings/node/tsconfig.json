@@ -6,7 +6,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "lib": ["es2022", "esnext.disposable", "dom"],
-    "paths": { "hugr-omni": ["./index.d.ts"] },
+    "paths": { "hugr-fabric": ["./index.d.ts"] },
     "skipLibCheck": false
   },
   "files": ["index.d.ts", "examples/quickstart.ts"]

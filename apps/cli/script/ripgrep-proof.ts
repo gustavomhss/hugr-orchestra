@@ -30,7 +30,7 @@ const args = parseArgs({
     ripgrep: { type: "string" },
     target: { type: "string" },
     mutate: { type: "boolean" },
-    // Extra NAME=VALUE pairs for the CLI, e.g. HUGR_OMNI_* for a desktop's installed CLI copy.
+    // Extra NAME=VALUE pairs for the CLI, e.g. HUGR_FABRIC_* for a desktop's installed CLI copy.
     env: { type: "string", multiple: true },
   },
   strict: true,

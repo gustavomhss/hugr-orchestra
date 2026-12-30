@@ -4,11 +4,11 @@ Status: accepted for implementation by the technical lead, 2026-12-02.
 
 ## Product decision
 
-Omni is also a standalone tool that a developer activates once. It discovers the current user's observable
+Fabric is also a standalone tool that a developer activates once. It discovers the current user's observable
 processes without an agent adapter, command prefix, shell hook, injected library, or change to how an agent
 chooses tools. This service and the existing process SDK are distributed together and work independently.
 
-Installation is explicit: installing the npm package does not activate a background process. `omni install`
+Installation is explicit: installing the npm package does not activate a background process. `hugr-fabric install`
 registers and starts the service for the current user. The OS service manager starts it on subsequent logins.
 No registry publication, local-machine activation, privileged installation, or release tag is part of this change.
 
@@ -18,8 +18,8 @@ coverage. Those limitations appear in the CLI and user guide, not just in this d
 
 ## Architecture
 
-- `crates/omni-service` owns enumeration, native process identity, and capability checks. It builds the
-  `hugr-omni-service` executable. It does not depend on or replace `omni-supervisor`.
+- `crates/fabric-service` owns enumeration, native process identity, and capability checks. It builds the
+  `hugr-fabric-service` executable. It does not depend on or replace `fabric-supervisor`.
 - `bindings/node/cli` owns command parsing, installation, service-manager registration, IPC, and presentation.
   It uses the existing SDK when it needs to run a service-manager command or the foreground service.
 - The frozen SDK and host-to-supervisor protocol retain their existing semantics. A process created by the

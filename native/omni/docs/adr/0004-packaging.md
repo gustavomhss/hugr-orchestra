@@ -1,5 +1,7 @@
 # ADR 0004 — Packaging and runtimes for hugr-omni (npm · PyPI · crates.io)
 
+> Historical Omni decision and spike evidence. See the [Fabric migration notes](../migration.md) for current identifiers.
+
 - **Status:** proposed
 - **Date:** 2026-10-01
 - **Work package:** S3 (spike). Feeds W14 (packaging) and W21 (release). Contract items: C-PKG-01, C-REL-01.

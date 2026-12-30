@@ -45,7 +45,7 @@ export async function buildCliToResources(input: { targets?: readonly string[]; 
         const entitlements = kind !== "ripgrep" ? ["--entitlements", join(paths.desktop, "resources/entitlements.plist")] : []
         const options = identity === "-" ? [] : ["--options", "runtime", "--timestamp", ...entitlements]
         await $`codesign --force --sign ${identity} ${options} ${path}`
-        // hugr_omni.node and its supervisor need no JIT, so the staged pair is signed like the rg and the app's own
+        // hugr_fabric.node and its supervisor need no JIT, so the staged pair is signed like the rg and the app's own
         // Resources/omni pair (the empty entitlements.omni.plist); a signed build's deep verification then passes.
         if (kind === "cli") {
           for (const name of omniCompanions(target))

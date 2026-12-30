@@ -1,4 +1,4 @@
-// Probe (d), integration plan §7 / H1. Not a test: `bun test` does not pick up *.probe.ts. A Worker loads hugr-omni
+// Probe (d), integration plan §7 / H1. Not a test: `bun test` does not pick up *.probe.ts. A Worker loads hugr-fabric
 // through the core loader and starts a nonce tree, then the host terminates the Worker. The probe prints what it saw
 // and exits; the shell reports the host's exit code (Bun aborted with 134 when this was written).
 //

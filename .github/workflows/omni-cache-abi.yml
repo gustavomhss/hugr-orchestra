@@ -89,8 +89,8 @@ jobs:
               assert.ok(receipt.key.startsWith(prefix));
               assert.match(receipt.key.slice(prefix.length), /^[a-f0-9]{64}$/);
               const binaries = {
-                addon: process.env.HUGR_OMNI_ADDON,
-                supervisor: process.env.HUGR_OMNI_SUPERVISOR,
+                addon: process.env.HUGR_FABRIC_ADDON,
+                supervisor: process.env.HUGR_FABRIC_SUPERVISOR,
               };
               receipt.hashes = Object.fromEntries(Object.entries(binaries).map(([name, file]) => [
                 name, crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
@@ -162,11 +162,11 @@ jobs:
         id: remove
         run: |
           set -euo pipefail
-          test "$HUGR_OMNI_ADDON" = "$GITHUB_WORKSPACE/native/omni/target/release/libhugr_omni_node.so"
-          test "$HUGR_OMNI_SUPERVISOR" = "$GITHUB_WORKSPACE/native/omni/target/release/hugr-omni-supervisor"
-          rm -- "$HUGR_OMNI_ADDON" "$HUGR_OMNI_SUPERVISOR"
-          test ! -e "$HUGR_OMNI_ADDON"
-          test ! -e "$HUGR_OMNI_SUPERVISOR"
+          test "$HUGR_FABRIC_ADDON" = "$GITHUB_WORKSPACE/native/omni/target/release/libhugr_fabric_node.so"
+          test "$HUGR_FABRIC_SUPERVISOR" = "$GITHUB_WORKSPACE/native/omni/target/release/hugr-fabric-supervisor"
+          rm -- "$HUGR_FABRIC_ADDON" "$HUGR_FABRIC_SUPERVISOR"
+          test ! -e "$HUGR_FABRIC_ADDON"
+          test ! -e "$HUGR_FABRIC_SUPERVISOR"
           printf '{"status":"passed","addonAbsent":true,"supervisorAbsent":true}\n' > "$OMNI_ABI_EVIDENCE/removed.json"
 
       - name: Restore the exact host cache after removing the binaries

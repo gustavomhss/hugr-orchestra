@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { YAML } from "bun"
 import path from "node:path"
+import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
 
 // The omni producer admission refuses a supervisor without the Unix execute bit (packages/script/src/omni.ts),
@@ -78,7 +79,7 @@ type Position = { step: number; offset: number }
 
 function restoreOffset(step: Step) {
   const run = step.run
-  if (!run?.includes("chmod +x") || !run.includes("hugr-omni-supervisor")) return undefined
+  if (!run?.includes("chmod +x") || !run.includes("hugr-fabric-supervisor")) return undefined
   return run.indexOf("chmod +x")
 }
 
@@ -130,4 +131,29 @@ test("the restore the workflows use is the mode a download cannot carry", async 
   const action = await Bun.file(path.join(root, ".github/actions/omni-binaries/action.yml")).text()
   expect(action).toContain('chmod +x "$dir/$supervisor"')
   expect(action).toContain('[ -x "$dir/$supervisor" ]')
+  for (const prefix of ["HUGR_FABRIC", "HUGR_OMNI"]) {
+    expect(action).toContain(`echo "${prefix}_ADDON=$dir/$addon" >> "$GITHUB_ENV"`)
+    expect(action).toContain(`echo "${prefix}_SUPERVISOR=$dir/$supervisor" >> "$GITHUB_ENV"`)
+  }
+})
+
+test("the Fabric binding, not the same-named runtime candidate, owns Orchestra's workspace package and output helper", async () => {
+  const manifest = await Bun.file(path.join(root, "package.json")).json()
+  const bindingPath = "native/omni/bindings/node"
+  const runtimePath = "native/omni/runtime/sdk/typescript"
+  const workspaces: string[] = manifest.workspaces.packages
+  expect(workspaces.some((pattern) => new Bun.Glob(pattern).match(bindingPath))).toBe(true)
+  expect(workspaces.some((pattern) => new Bun.Glob(pattern).match(runtimePath))).toBe(false)
+  const binding = await Bun.file(path.join(root, bindingPath, "package.json")).json()
+  const runtime = await Bun.file(path.join(root, runtimePath, "package.json")).json()
+  const npm = await Bun.file(path.join(root, bindingPath, "npm/package.json")).json()
+  expect(binding.name).toBe("hugr-fabric")
+  expect(runtime.name).toBe(binding.name)
+  expect(npm.name).toBe(binding.name)
+  expect(binding.files).toContain("preclaimed.cjs")
+  expect(npm.files).toContain("preclaimed.cjs")
+  // The real lazy CommonJS entry loads the relative helper without a native
+  // addon. This refuses a missing helper rather than only matching its name.
+  const bindingEntry = createRequire(import.meta.url)(path.join(root, bindingPath, binding.main))
+  expect(typeof bindingEntry.spawnWithOutput).toBe("function")
 })

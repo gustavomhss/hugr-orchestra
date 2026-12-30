@@ -162,7 +162,7 @@ export async function run() {
   try {
     processTable()
     const bin = path.dirname(cli())
-    Omni.configure({ addon: path.join(bin, "hugr_omni.node"), supervisor: path.join(bin, "hugr-omni-supervisor") })
+    Omni.configure({ addon: path.join(bin, "hugr_fabric.node"), supervisor: path.join(bin, "hugr-fabric-supervisor") })
     const binding = await Omni.load()
     const native = async (mode: "cooked" | "raw") => {
       const files = byteFixture(scratch, nonce, mode, `native-${mode}`)

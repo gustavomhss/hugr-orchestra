@@ -1,4 +1,4 @@
-// Teeth of the contract runner itself (the TS counterpart of `crates/hugr-omni/tests/teeth.rs`, plus a positive
+// Teeth of the contract runner itself (the TS counterpart of `crates/hugr-fabric/tests/teeth.rs`, plus a positive
 // control): against the W00 stub every scenario is red, so only a fake library can show that the runner can also say
 // "ok", and that each way of being wrong is a failure of the right kind (`product` may be pending; `harness` never).
 //
@@ -66,7 +66,7 @@ function fakeChild({ chunks = CHUNKS, wait = async () => EXIT, lazy = false } = 
 
 /** The library: a `run` that checks how the runner mapped the options, a `spawn`, and what a test overrides. */
 const fakeApi = (over = {}, child = {}, made = []) => ({
-  OmniError: FakeError,
+  FabricError: FakeError,
   async run(_command, _args, opts) {
     if (opts.signal.aborted) throw new FakeError("ABORTED", "aborted");
     if (Number.isNaN(opts.timeoutMs)) throw new FakeError("INVALID_ARGUMENT", "timeout must be finite");
@@ -77,7 +77,7 @@ const fakeApi = (over = {}, child = {}, made = []) => ({
     return { ...EXIT, stdout: "hi\n", stderr: "" };
   },
   spawn(command) {
-    if (command.startsWith("/omni-no-such-dir")) throw new FakeError("NOT_FOUND", `${command} was not found`);
+    if (command.startsWith("/fabric-no-such-dir")) throw new FakeError("NOT_FOUND", `${command} was not found`);
     made.push(fakeChild(child));
     return made.at(-1);
   },
@@ -119,7 +119,7 @@ const MUTANTS = [
   ["an error that never comes", {}, [{ run: ["x"], expect: { error: "NOT_FOUND" } }], "expected error"],
   ["the wrong error code", { run: async () => { throw new FakeError("IO", "boom"); } }, [{ run: ["x"], expect: { error: "NOT_FOUND" } }], "expected error NOT_FOUND, got IO"],
   ["a message without the fix", { run: async () => { throw new FakeError("NOT_FOUND", "nope"); } }, [{ run: ["x"], expect: { error: "NOT_FOUND", message: ["Check the path"] } }], "lacks"],
-  ["an error that is not an OmniError", { run: async () => { throw new TypeError("x"); } }, [{ run: ["x"] }], "not an OmniError"],
+  ["an error that is not a FabricError", { run: async () => { throw new TypeError("x"); } }, [{ run: ["x"] }], "not a FabricError"],
   ["output that ends before the marker", {}, [{ spawn: ["x"], as: "c" }, { read: "c", until: { match: "^NEVER$" } }], "output ended after 0 of 1"],
   ["a marker found in half a line", {}, [{ spawn: ["x"], as: "c" }, { read: "c", until: { match: "^RE$" } }], "output ended after 0 of 1"],
   ["a process list with the wrong parent", {}, [{ spawn: ["x"], as: "c" }, { processes: "c", expect: { entries: [{ pid: 4242, parentPid: null }, { pid: 4243, parentPid: null }] } }], "entries: expected"],
@@ -209,14 +209,14 @@ test("harness failures are never pending: every scenario mistake fails the suite
   assert.ok(!scoped.applies("windows", "rust", "arm64"));
   for (const arch of ["x64", [], ["x86_64"], [null]]) assert.throws(() => load(steps, { arch }), /arch must/);
 
-  const dir = mkdtempSync(join(tmpdir(), "omni-teeth-"));
+  const dir = mkdtempSync(join(tmpdir(), "fabric-teeth-"));
   // The library cannot start this program: a product failure, so a pending item stops there as `pending`.
-  const fails = '{"spawn": ["/omni-no-such-dir/omni-nope"], "options": {"pty": true}, "as": "c"}';
+  const fails = '{"spawn": ["/fabric-no-such-dir/fabric-nope"], "options": {"pty": true}, "as": "c"}';
   const cases = {
     "broken-json": "{",
     "bad-regex": `{"steps": [${fails}, {"read": "c", "until": {"match": "(?!x)"}}]}`,
     "unknown-var": '{"steps": [{"spawn": ["${NOPE}"]}]}',
-    "bad-matcher": '{"steps": [{"run": ["/omni-no-such-dir/x"], "expect": {"exitCode": {"bogus": 0}}}]}',
+    "bad-matcher": '{"steps": [{"run": ["/fabric-no-such-dir/x"], "expect": {"exitCode": {"bogus": 0}}}]}',
     "late-no-rows": `{"steps": [${fails}, {"resize": "c", "cols": 80}]}`,
     "late-bad-files": `{"files": ["x"], "steps": [${fails}]}`,
     "late-no-handle": `{"steps": [${fails}, {"wait": "nope"}]}`,
@@ -242,7 +242,7 @@ test("harness failures are never pending: every scenario mistake fails the suite
 });
 
 test("the ledger: a pending item that passes, an unknown ID, a repeated ID and a malformed line fail the suite", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "omni-teeth-"));
+  const dir = mkdtempSync(join(tmpdir(), "fabric-teeth-"));
   try {
     writeFileSync(join(dir, "C-TEETH-01.t.json"), JSON.stringify({ id: "C-TEETH-01.t", steps: [{ run: ["x"], expect: { exitCode: 0 } }] }));
     const run = (ledgerText) => suite({ dir, ledgerText, fixture: "none", api: fakeApi(), log: () => {} });

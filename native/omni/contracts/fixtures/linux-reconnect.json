@@ -1,0 +1,14 @@
+{
+  "execution": {
+    "version": 1, "id": "run-linux",
+    "session": { "id": "checkout-2", "name": "Checkout", "owner": "host" },
+    "target": {
+      "id": "linux-1", "os": "linux", "arch": "arm64",
+      "capabilities": { "sessions": "host", "cpu": "unsupported", "memory": "unknown" }
+    }
+  },
+  "events": [
+    { "executionId": "run-linux", "seq": 1, "atMs": 1790000000000, "type": "started" },
+    { "executionId": "run-linux", "seq": 4, "atMs": 1790000000200, "type": "tree-stopped" }
+  ]
+}

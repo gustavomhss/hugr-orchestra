@@ -1,6 +1,6 @@
 ---
 name: omni-adoption-maintenance
-description: Guides Core adoption of hugr-omni process spawning, loader and test controls. Use when changing packages/core/src/omni.ts, ChildProcessSpawner/Process integration, omni flags or allowlist adoption; native-engine implementation has a separate owner.
+description: Guides Core adoption of hugr-fabric process spawning, loader and test controls. Use when changing packages/core/src/omni.ts, ChildProcessSpawner/Process integration, omni flags or allowlist adoption; native-engine implementation has a separate owner.
 ---
 
 # Omni adoption maintenance
@@ -9,7 +9,7 @@ description: Guides Core adoption of hugr-omni process spawning, loader and test
 
 | Surface | Owner | Boundary |
 | --- | --- | --- |
-| Core loader and helpers | `packages/core/src/omni.ts` | Only Core bridge importing `hugr-omni`; lazy load and binary pair location. |
+| Core loader and helpers | `packages/core/src/omni.ts` | Only Core bridge importing `hugr-fabric`; lazy load and binary pair location. |
 | Effect process bridge | `ChildProcessSpawner` / `Process` callers | Adoption into Core; consult actual implementation/callers. |
 | Exceptions | `script/spawn-allowlist.json` | Source of truth for sites still outside omni. |
 | Native engine | `native/omni` | Addon/supervisor implementation, build and platform guarantees. |
@@ -21,7 +21,7 @@ The test positive control is evidence of actual use, not a claim that a code pat
 
 ## Safe changes
 
-- Route Core integration through `packages/core/src/omni.ts`; do not import `hugr-omni` elsewhere in Core.
+- Route Core integration through `packages/core/src/omni.ts`; do not import `hugr-fabric` elsewhere in Core.
 - Check addon and supervisor together, including injected/explicit paths, before changing packaging assumptions.
 - Update `script/spawn-allowlist.json` only when the specific exception changes; use `bun run check:spawn-imports` guidance in the repo rules rather than inventing allowlist entries.
 - Distinguish core adoption from desktop main, app/Linux dock, MCP, and native engine work; hand off to their named owners rather than expanding this scope.

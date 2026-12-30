@@ -196,11 +196,11 @@ async function handedArtifacts() {
     Object.values(omniTargets)
       .filter((item) => item.enabled)
       .flatMap((item) =>
-        ["hugr_omni.node", `hugr-omni-supervisor${item.id.startsWith("win32-") ? ".exe" : ""}`].map(async (file) => {
+        ["hugr_fabric.node", `hugr-fabric-supervisor${item.id.startsWith("win32-") ? ".exe" : ""}`].map(async (file) => {
           const destination = path.join(omni, item.id, file)
           const os = item.id.split("-")[0]
           const arch = item.id.split("-")[1]
-          const supervisor = file.startsWith("hugr-omni-supervisor")
+          const supervisor = file.startsWith("hugr-fabric-supervisor")
           await Bun.write(destination, os === "linux" ? elfBinding(arch, supervisor ? undefined : item.id.endsWith("-musl") ? "musl" : "glibc") :
             omniHeader(os, arch))
           if (supervisor && os !== "win32" && process.platform !== "win32") await chmod(destination, 0o755)
@@ -309,8 +309,8 @@ test("all explicit targets produce correct executable format/architecture and pr
   for (const selected of localTargets) {
     const item = namedTargets.find((item) => item.target === selected)!
     const id = omniTargets[selected].id
-    const addon = path.join(release, item.os === "win32" ? "hugr_omni_node.dll" : "libhugr_omni_node.so")
-    const supervisor = path.join(release, `hugr-omni-supervisor${item.os === "win32" ? ".exe" : ""}`)
+    const addon = path.join(release, item.os === "win32" ? "hugr_fabric_node.dll" : "libhugr_fabric_node.so")
+    const supervisor = path.join(release, `hugr-fabric-supervisor${item.os === "win32" ? ".exe" : ""}`)
     const probe = [process.execPath, "--eval", `import { resolveOmni } from ${JSON.stringify(path.join(producer, "omni.ts"))};
       const result = resolveOmni(${JSON.stringify({ name: selected, target: selected, os: item.os, single: true })});
       if (!result.omni.enabled || !result.omniFiles) throw new Error("OMNI_LOCAL_ADMISSION_EMPTY"); console.log("admitted")`]
@@ -318,7 +318,7 @@ test("all explicit targets produce correct executable format/architecture and pr
     const missing = await run(probe, 30_000, { OMNI_ARTIFACTS: undefined })
     expect(missing.code).not.toBe(0)
     expect(missing.stderr).toContain("OMNI_LOCAL_COMPANIONS_MISSING")
-    await Bun.write(addon, Bun.file(path.join(handed.OMNI_ARTIFACTS, id, "hugr_omni.node")))
+    await Bun.write(addon, Bun.file(path.join(handed.OMNI_ARTIFACTS, id, "hugr_fabric.node")))
     const incomplete = await run(probe, 30_000, { OMNI_ARTIFACTS: undefined })
     expect(incomplete.code).not.toBe(0)
     expect(incomplete.stderr).toContain("OMNI_COMPANION_MISSING_OR_NOT_REGULAR")
@@ -402,7 +402,7 @@ test("all explicit targets produce correct executable format/architecture and pr
     const stale = path.join(root, `dist/cli-${target}/stale-output`)
     await Bun.write(stale, "selected target must replace this")
     const id = omniTargets[target].id
-    const handedAddon = path.join(handed.OMNI_ARTIFACTS, id, "hugr_omni.node")
+    const handedAddon = path.join(handed.OMNI_ARTIFACTS, id, "hugr_fabric.node")
     const originalAddon = await readFile(handedAddon)
     try {
       await rm(handedAddon)
@@ -457,12 +457,12 @@ test("all explicit targets produce correct executable format/architecture and pr
     expect(manifest.os).toEqual([target.startsWith("windows-") ? "win32" : target.split("-")[0]])
     expect(manifest.cpu).toEqual([arm ? "arm64" : "x64"])
     const omni = omniTargets[target]!
-    expect(await Bun.file(path.join(root, `dist/cli-${target}/bin/hugr_omni.node`)).exists()).toBe(omni.enabled)
+    expect(await Bun.file(path.join(root, `dist/cli-${target}/bin/hugr_fabric.node`)).exists()).toBe(omni.enabled)
     if (omni.enabled) {
       const source = path.join(handed.OMNI_ARTIFACTS, omni.id)
-      const supervisor = `hugr-omni-supervisor${item.os === "win32" ? ".exe" : ""}`
-      requireOmniFiles({ addon: path.join(source, "hugr_omni.node"), supervisor: path.join(source, supervisor) }, item)
-      for (const file of ["hugr_omni.node", supervisor])
+      const supervisor = `hugr-fabric-supervisor${item.os === "win32" ? ".exe" : ""}`
+      requireOmniFiles({ addon: path.join(source, "hugr_fabric.node"), supervisor: path.join(source, supervisor) }, item)
+      for (const file of ["hugr_fabric.node", supervisor])
         expect(await digest(path.join(root, `dist/cli-${target}/bin`, file))).toBe(await digest(path.join(source, file)))
     }
     // Every ABI ships the handed bundle with unchanged internal OS/CPU paths.

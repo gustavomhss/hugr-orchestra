@@ -28,7 +28,7 @@ pub fn stop_selected_batch<'env>(
             let pid = pid.parse::<u32>().ok()?;
             let birth = birth.parse::<u64>().ok()?;
             (pid != 0 && birth != 0 && token == format!("{pid}:{birth}"))
-                .then_some(hugr_omni::ControlMember { pid, birth })
+                .then_some(hugr_fabric::ControlMember { pid, birth })
         })
         .collect::<Option<Vec<_>>>()
         .ok_or_else(|| napi::Error::new(napi::Status::InvalidArg, "invalid control member token"))?;
@@ -41,14 +41,14 @@ pub fn stop_selected_batch<'env>(
                 .zip(members)
                 .map(|(kid, member)| (&***kid, member))
                 .collect::<Vec<_>>();
-            hugr_omni::Child::stop_selected_batch(&targets).await
+            hugr_fabric::Child::stop_selected_batch(&targets).await
         },
         |outcomes| {
             outcomes
                 .into_iter()
                 .map(|outcome| match outcome {
-                    hugr_omni::SelectiveStopOutcome::Exited => "exited".to_string(),
-                    hugr_omni::SelectiveStopOutcome::Unknown => "unknown".to_string(),
+                    hugr_fabric::SelectiveStopOutcome::Exited => "exited".to_string(),
+                    hugr_fabric::SelectiveStopOutcome::Unknown => "unknown".to_string(),
                 })
                 .collect::<Vec<_>>()
         },

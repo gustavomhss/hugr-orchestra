@@ -18,3 +18,16 @@ test("a mention in a comment, a string or prose is not a use", () => {
   expect(hits("a.ts", `export const label = "${name}"\nexport const t = \`${name}\`\n`)).toEqual([])
   expect(hits("a.ts", "export const x = 1\n")).toEqual([])
 })
+
+test("both the Fabric binding and the former Omni binding are guarded, by each import spelling", () => {
+  for (const name of ["hugr-fabric", "hugr-omni"]) {
+    expect(hits("a.ts", `import { run } from "${name}"`)).toEqual([name])
+    expect(hits("a.ts", `const binding = await import("${name}")`)).toEqual([name])
+    expect(hits("a.ts", `type Child = import("${name}").Child`)).toEqual([name])
+    expect(hits("a.cjs", `const binding = require("${name}")`)).toEqual([name])
+    expect(hits("a.ts", `export { run } from "${name}"`)).toEqual([name])
+  }
+  expect(hits("a.ts", 'const old = require("hugr-omni"); const current = await import("hugr-fabric")')).toEqual([
+    "hugr-fabric", "hugr-omni",
+  ])
+})

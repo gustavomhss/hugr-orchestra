@@ -6,7 +6,7 @@ import { environment, execute, fileIdentity, hash, inspectNative, success } from
 import { judgeRust, requiredSuites, rustInventory } from "./validation.mjs";
 
 export function qualifyRust(ctx, receipt, out) {
-  const env = { ...environment(), HUGR_OMNI_SUPERVISOR: ctx.paths.supervisor };
+  const env = { ...environment(), HUGR_FABRIC_SUPERVISOR: ctx.paths.supervisor };
   const command = (name, executable, args, boundMs = 900_000) => {
     const result = execute(ctx.root, out, name, executable, args, env, boundMs);
     receipt.preparation.push({ name, ...result.record });
@@ -24,12 +24,12 @@ export function qualifyRust(ctx, receipt, out) {
   assert.equal(fixture.length, 1, "fixture build must identify exactly one executable");
   assert.equal(realpathSync(fixture[0].executable), realpathSync(ctx.fixturePath), "fixture is outside the expected native target/profile");
   receipt.fixture = { ...fileIdentity(ctx.fixturePath), binary: inspectNative(ctx.fixturePath, ctx.platform, { executable: true }) };
-  const built = command("build-tests", "cargo", ["test", "--locked", "--target", ctx.triple, "-p", "hugr-omni",
+  const built = command("build-tests", "cargo", ["test", "--locked", "--target", ctx.triple, "-p", "hugr-fabric",
     "--lib", "--test", "contract", "--test", "teeth", "--no-run", "--message-format=json"]);
   const executables = artifacts(built).filter((item) => item.profile.test);
   assert.equal(executables.length, 3, "must build core, contract and teeth exactly once");
   const selected = Object.fromEntries(executables.map((item) => [
-    item.target.kind.includes("lib") && item.target.name === "hugr_omni" ? "core" : item.target.name, item.executable,
+    item.target.kind.includes("lib") && item.target.name === "hugr_fabric" ? "core" : item.target.name, item.executable,
   ]));
   assert.deepEqual(Object.keys(selected).sort(), [...requiredSuites("rust")].sort(), "missing/extra Rust executable");
   for (const name of requiredSuites("rust")) {

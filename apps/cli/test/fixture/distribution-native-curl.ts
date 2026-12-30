@@ -58,7 +58,7 @@ export async function curlChannel(directory: string, built: Built) {
     }
     const first = built.payloads[0]
     const published = join(prefix, "versions", `${first.version}-${target}`)
-    const addon = join(published, "bin/hugr_omni.node")
+    const addon = join(published, "bin/hugr_fabric.node")
     const bytes = await readFile(addon)
     const mode = (await lstat(addon)).mode & 0o777
     // Real published companion, not a fake executable or native-header fixture.

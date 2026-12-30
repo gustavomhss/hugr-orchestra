@@ -113,7 +113,7 @@ export async function installedCompanionProbe(payload: string, box: Box) {
   const layerNode = await realpath(join(core, "src/effect/layer-node.ts"))
   // Canonicalize parent, not the mutated supervisor (missing is a negative case).
   const bin = await realpath(join(payload, "bin"))
-  const paths = { addon: join(bin, "hugr_omni.node"), supervisor: join(bin, `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`) }
+  const paths = { addon: join(bin, "hugr_fabric.node"), supervisor: join(bin, `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`) }
   const script = `
 import { Effect } from ${JSON.stringify(effect)}
 import { ChildProcess } from ${JSON.stringify(childProcess)}

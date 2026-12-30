@@ -1,4 +1,4 @@
-"""Ordinary programs used by the installed-session acceptance, without an Omni adapter."""
+"""Ordinary programs used by the installed-session acceptance, without a Fabric adapter."""
 
 import json
 import os
@@ -10,7 +10,7 @@ import sys
 from support import identity
 
 
-PREFIX = "OMNI_SESSION_EVENT="
+PREFIX = "FABRIC_SESSION_EVENT="
 LITERAL = 'literal $HOME %h with space "quotes"\nsecond line'
 
 
@@ -56,18 +56,18 @@ def report(label):
     mask = os.umask(0)
     os.umask(mask)
     emit("report", label=label, process=identity(os.getpid()), root=identity(os.getppid()),
-         sessionId=os.environ.get("OMNI_SESSION_ID"), cwd=os.getcwd(), umask=mask,
-         startupCount=int(os.environ.get("OMNI_STARTUP_COUNT", "0")),
-         loginCount=int(os.environ.get("OMNI_LOGIN_COUNT", "0")),
+         sessionId=os.environ.get("FABRIC_SESSION_ID"), cwd=os.getcwd(), umask=mask,
+         startupCount=int(os.environ.get("FABRIC_STARTUP_COUNT", "0")),
+         loginCount=int(os.environ.get("FABRIC_LOGIN_COUNT", "0")),
          terminal=all(os.isatty(fd) for fd in (0, 1, 2)),
-         literalEnvironment=os.environ.get("OMNI_TEST_LITERAL") == LITERAL,
+         literalEnvironment=os.environ.get("FABRIC_TEST_LITERAL") == LITERAL,
          previousStatus=int(sys.argv[3]) if len(sys.argv) > 3 else None,
-         attemptMarkerExported="_HUGR_OMNI_ATTEMPT_PID" in os.environ)
+         attemptMarkerExported="_HUGR_FABRIC_ATTEMPT_PID" in os.environ)
 
 
 def root():
     control_path, expected_cwd, literal = sys.argv[2:]
-    if literal != LITERAL or os.environ.get("OMNI_TEST_LITERAL") != LITERAL:
+    if literal != LITERAL or os.environ.get("FABRIC_TEST_LITERAL") != LITERAL:
         raise AssertionError("Literal argv/environment did not survive session entry")
     if os.getcwd() != expected_cwd:
         raise AssertionError("The caller's working directory was not retained")
@@ -92,7 +92,7 @@ def root():
         own = identity(os.getpid())
         children = [detached_child("child"), detached_child("double-fork", True)]
         emit("root-ready", root=own, children=children,
-             sessionId=os.environ.get("OMNI_SESSION_ID"), literalArgv=True,
+             sessionId=os.environ.get("FABRIC_SESSION_ID"), literalArgv=True,
              literalEnvironment=True, absentEnvironment=True, activationMetadataAbsent=True,
              literalCwd=True, umask=mask, createdFileMode=0o600,
              terminal=all(os.isatty(fd) for fd in (0, 1, 2)),

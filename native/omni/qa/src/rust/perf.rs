@@ -1,5 +1,5 @@
 //! K4, spawn overhead: a trivial child (`omni-fixture exit=0`) through each arm, interleaved, measured from the call
-//! to the pid and to the exit seen. K6, the soak: 1000 omni tasks (run, spawn + stop of a tree, run in a terminal),
+//! to the pid and to the exit seen. K6, the soak: 1000 fabric tasks (run, spawn + stop of a tree, run in a terminal),
 //! then the host's and the supervisor's descriptors and memory compared with their values after a warm-up.
 
 use std::path::Path;
@@ -17,19 +17,19 @@ pub async fn spawn_overhead(runner: &Runner) -> Result<(), String> {
     let n = runner.setup.mode.samples();
     let handle = tokio::runtime::Handle::current();
     let (tx, rx) = tokio::sync::oneshot::channel();
-    // Timed on a thread of its own, outside the runtime's workers: std's calls block, omni's are driven to the end.
+    // Timed on a thread of its own, outside the runtime's workers: std's calls block, fabric's are driven to the end.
     std::thread::spawn(move || {
         let _ = tx.send(measure(&handle, &fixture, n));
     });
     let bound = own_bound();
-    let [omni, std] = match tokio::time::timeout(bound, rx).await {
+    let [fabric, std] = match tokio::time::timeout(bound, rx).await {
         Ok(measured) => measured.map_err(|e| e.to_string())??,
         Err(_) => {
             hung("K4", "spawn-exit", bound).emit();
             return Ok(());
         }
     };
-    for (arm, (mut pid, mut rt)) in [(Arm::Omni, omni), (Arm::Std, std)] {
+    for (arm, (mut pid, mut rt)) in [(Arm::Fabric, fabric), (Arm::Std, std)] {
         Record {
             kind: "k4".into(),
             workload: "K4".into(),
@@ -48,31 +48,31 @@ pub async fn spawn_overhead(runner: &Runner) -> Result<(), String> {
 type Samples = (Vec<f64>, Vec<f64>);
 
 fn measure(rt: &tokio::runtime::Handle, fixture: &Path, n: u32) -> Result<[Samples; 2], String> {
-    let (mut omni, mut std) = (Samples::default(), Samples::default());
+    let (mut fabric, mut std) = (Samples::default(), Samples::default());
     for i in 0..K4_WARM + n {
         let order = if i % 2 == 0 {
-            [Arm::Omni, Arm::Std]
+            [Arm::Fabric, Arm::Std]
         } else {
-            [Arm::Std, Arm::Omni]
+            [Arm::Std, Arm::Fabric]
         };
         for arm in order {
             let (pid, exit) = match arm {
-                Arm::Omni => rt.block_on(omni_once(fixture))?,
+                Arm::Fabric => rt.block_on(fabric_once(fixture))?,
                 Arm::Std => std_once(fixture)?,
             };
-            let into = if arm == Arm::Omni { &mut omni } else { &mut std };
+            let into = if arm == Arm::Fabric { &mut fabric } else { &mut std };
             if i >= K4_WARM {
                 into.0.push(pid.as_secs_f64() * 1e6);
                 into.1.push(exit.as_secs_f64() * 1e6);
             }
         }
     }
-    Ok([omni, std])
+    Ok([fabric, std])
 }
 
-async fn omni_once(fixture: &Path) -> Result<(Duration, Duration), String> {
+async fn fabric_once(fixture: &Path) -> Result<(Duration, Duration), String> {
     let t0 = Instant::now();
-    let child = hugr_omni::Command::new(fixture)
+    let child = hugr_fabric::Command::new(fixture)
         .arg("exit=0")
         .spawn()
         .map_err(|e| e.to_string())?;
@@ -80,12 +80,12 @@ async fn omni_once(fixture: &Path) -> Result<(Duration, Duration), String> {
     let status = child.wait().await.map_err(|e| e.to_string())?;
     let exit = t0.elapsed();
     if !status.success() {
-        return Err(format!("K4 omni fixture did not exit successfully: {status:?}"));
+        return Err(format!("K4 fabric fixture did not exit successfully: {status:?}"));
     }
     Ok((pid, exit))
 }
 
-/// std with its pipes, as omni has them (stdout and stderr captured, stdin at its end).
+/// std with its pipes, as fabric has them (stdout and stderr captured, stdin at its end).
 fn std_once(fixture: &Path) -> Result<(Duration, Duration), String> {
     use std::process::Stdio;
     let t0 = Instant::now();
@@ -111,8 +111,8 @@ fn p50(values: &mut [f64]) -> f64 {
 }
 
 pub async fn soak(runner: &mut Runner) -> Result<(), String> {
-    if runner.arm != Arm::Omni {
-        return Err("K6 measures the library: omni only".into());
+    if runner.arm != Arm::Fabric {
+        return Err("K6 measures the library: fabric only".into());
     }
     let ctx = runner.ctx();
     // Room is kept for the K1 check after the soak.
@@ -124,7 +124,7 @@ pub async fn soak(runner: &mut Runner) -> Result<(), String> {
             kind: "k6".into(),
             workload: "K6".into(),
             name: "soak".into(),
-            arm: Arm::Omni.name().into(),
+            arm: Arm::Fabric.name().into(),
             ms: millis(took),
             samples: Some(SOAK),
             before: Some(before),
@@ -194,11 +194,11 @@ async fn soak_tasks(ctx: &Ctx, oracle: &Oracle) -> Result<(HostUsage, HostUsage,
 async fn one(i: u32, ctx: &Ctx, pin: Option<(&Oracle, tokio::time::Instant)>) -> Result<(), String> {
     match i % 3 {
         0 => {
-            let ran = arm::run(Arm::Omni, ctx.fixture(&["out=x", "exit=0"]), ctx).await?;
+            let ran = arm::run(Arm::Fabric, ctx.fixture(&["out=x", "exit=0"]), ctx).await?;
             check(ran.ok() && ran.out == b"x", &ran)
         }
         1 => {
-            let mut proc = arm::spawn(Arm::Omni, ctx.fixture(&["tree=1", "hang"]), ctx)?;
+            let mut proc = arm::spawn(Arm::Fabric, ctx.fixture(&["tree=1", "hang"]), ctx)?;
             proc.expect("PID 1 ", ONE).await?;
             if let Some((oracle, deadline)) = pin {
                 let probe = ctx.probe();
@@ -213,7 +213,7 @@ async fn one(i: u32, ctx: &Ctx, pin: Option<(&Oracle, tokio::time::Instant)>) ->
         _ => {
             let mut spec = ctx.fixture(&["out=x", "exit=0"]);
             spec.pty = true;
-            let ran = arm::run(Arm::Omni, spec, ctx).await?;
+            let ran = arm::run(Arm::Fabric, spec, ctx).await?;
             check(ran.ok() && ran.out.contains(&b'x'), &ran)
         }
     }

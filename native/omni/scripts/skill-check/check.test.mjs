@@ -37,7 +37,7 @@ const CLEAN = {
   "bindings/node/index.d.ts": `export function run(command: string, options?: RunOptions): Promise<number>;
 export interface RunOptions { timeoutMs?: number; inheritEnv?: boolean; }
 export interface Child { readonly droppedBytes: { stdout: number }; stop(options?: { graceMs?: number }): Promise<void>; }
-export class OmniError extends Error {
+export class FabricError extends Error {
   readonly code: "NOT_FOUND" | "IO";
 }
 `,
@@ -127,17 +127,17 @@ test("a fence never closed is reported (the rest of the file would be code)", ()
   expects(run({ "skills/other/SKILL.md": (t) => `${t}\n\`\`\`ts\nconst x = 1;\n` }), 1, "never closed");
 });
 
-test("an option-shaped or code-shaped identifier omni does not have fails, unless declared foreign", () => {
+test("an option-shaped or code-shaped identifier fabric does not have fails, unless declared foreign", () => {
   expects(run(demo("`timeoutMs`", "`timeoutMS`")), 1, "`timeoutMS` is not a name of bindings/node/index.d.ts");
   expects(run(demo("`inheritEnv: false`", "`inheritEnvs: false`")), 1, "`inheritEnvs` is not a name");
-  expects(run(demo("`NOT_FOUND`", "`NOT_FUND`")), 1, "`NOT_FUND` is not an `OmniError` code");
+  expects(run(demo("`NOT_FOUND`", "`NOT_FUND`")), 1, "`NOT_FUND` is not a `FabricError` code");
   expects(run(demo("`killSignal`", "`killSignals`")), 1, "`killSignals` is not a name", "`killSignal` is used by no skill");
   expects(run({ "skills/demo/references/more.md": (t) => `${t}\nSee \`graceMS\`.\n` }), 1, "skills/demo/references/more.md:5", "`graceMS`");
 });
 
-test("the foreign ledger cannot rot: omni's own name, unused, duplicate, unshaped, or without a reason", () => {
+test("the foreign ledger cannot rot: fabric's own name, unused, duplicate, unshaped, or without a reason", () => {
   const ledger = (text) => ({ "scripts/skill-check/foreign.txt": (t) => `${t}${text}\n` });
-  expects(run(ledger("timeoutMs   # mine")), 1, "`timeoutMs` is omni's own");
+  expects(run(ledger("timeoutMs   # mine")), 1, "`timeoutMs` is fabric's own");
   expects(run(ledger("unusedThing   # nobody")), 1, "`unusedThing` is used by no skill");
   expects(run(ledger("killSignal   # again")), 1, "listed twice");
   expects(run(ledger("plain   # word")), 1, '"plain" has neither the option nor the code shape');
@@ -164,7 +164,7 @@ test("an input that cannot be read exits 2 and names it", () => {
   expects(run({ "skills/demo/SKILL.md": null, "skills/demo/references/more.md": null, "skills/other/SKILL.md": null, "skills/": "" }), 2, "EMPTY");
   expects(run({ "skills/demo/SKILL.md": null, "skills/demo/references/more.md": null, "skills/other/SKILL.md": null }), 2, "skills: cannot be listed");
   expects(run({ "bindings/node/index.d.ts": null }), 2, "bindings/node/index.d.ts");
-  expects(run({ "bindings/node/index.d.ts": (t) => t.replace(/export class OmniError[\s\S]*$/, "") }), 2, "OmniError");
+  expects(run({ "bindings/node/index.d.ts": (t) => t.replace(/export class FabricError[\s\S]*$/, "") }), 2, "FabricError");
   expects(run({ "scripts/skill-check/foreign.txt": null }), 2, "foreign.txt");
 });
 

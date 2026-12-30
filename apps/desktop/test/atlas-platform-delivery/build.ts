@@ -51,15 +51,15 @@ async function build() {
   if (prebuilt) await copyFile(path.join(prebuilt, "CLI-INPUT-RECEIPT.json"), path.join(evidence, "CLI-INPUT-RECEIPT.json"))
   await writeJSON(path.join(evidence, "build-inputs.json"), {
     source, tree: git("rev-parse", "HEAD^{tree}"), target, version: required("ORCHESTRA_VERSION"),
-    models, nativeInput: { addonSha256: await digest(required("HUGR_OMNI_ADDON")), supervisorSha256: await digest(required("HUGR_OMNI_SUPERVISOR")) },
+    models, nativeInput: { addonSha256: await digest(required("HUGR_FABRIC_ADDON")), supervisorSha256: await digest(required("HUGR_FABRIC_SUPERVISOR")) },
     prebuiltCliInput: prebuilt ? await fileReceipt(path.join(evidence, "CLI-INPUT-RECEIPT.json")) : null,
     signingMode: required("ATLAS_NATIVE_SIGNING_MODE"), runId: required("GITHUB_RUN_ID"), runAttempt: required("GITHUB_RUN_ATTEMPT"),
   })
   const omni = path.join(required("RUNNER_TEMP"), "atlas-native-omni")
   await mkdir(path.join(omni, target.omni), { recursive: true })
   for (const destination of [omni, path.join(omni, target.omni)]) {
-    await copyFile(required("HUGR_OMNI_ADDON"), path.join(destination, "hugr_omni.node"))
-    await copyFile(required("HUGR_OMNI_SUPERVISOR"), path.join(destination, path.basename(required("HUGR_OMNI_SUPERVISOR"))))
+    await copyFile(required("HUGR_FABRIC_ADDON"), path.join(destination, "hugr_fabric.node"))
+    await copyFile(required("HUGR_FABRIC_SUPERVISOR"), path.join(destination, path.basename(required("HUGR_FABRIC_SUPERVISOR"))))
   }
   const env = { ...process.env, RUST_TARGET: target.rust, OMNI_ARTIFACTS: omni, ORCHESTRA_FAST_BUILD: "1", NODE_OPTIONS: "--max-old-space-size=8192" }
   // prepare.ts stamps a tracked package version; prebuild performs the same staging without that mutation.

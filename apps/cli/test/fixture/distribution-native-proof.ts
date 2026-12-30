@@ -220,7 +220,7 @@ export async function symbols(launcher: string, box: Sandbox) {
 }
 
 async function companionFailures(launcher: string, payload: string, box: Sandbox, version: string) {
-  const addon = join(payload, "bin/hugr_omni.node")
+  const addon = join(payload, "bin/hugr_fabric.node")
   const original = await readFile(addon)
   const addonMode = (await lstat(addon)).mode & 0o777
   for (const kind of ["missing", "corrupt"] as const) {
@@ -230,11 +230,11 @@ async function companionFailures(launcher: string, payload: string, box: Sandbox
       // --version, --help and db path skip the preflight (omni-preflight.ts), so probe with a command that may spawn.
       const result = await command([launcher, "debug", "symbols", join(box.cwd, "sample.ts")], box, 15_000)
       expect(result.code).not.toBe(0)
-      expect(result.stderr).toContain("hugr-omni CLI preflight failed:")
+      expect(result.stderr).toContain("hugr-fabric CLI preflight failed:")
     } finally { await writeFile(addon, original); await chmod(addon, addonMode) }
     await assertVersion(launcher, version, box)
   }
-  const supervisor = join(payload, `bin/hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`)
+  const supervisor = join(payload, `bin/hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`)
   const supervisorBytes = await readFile(supervisor)
   const supervisorMode = (await lstat(supervisor)).mode & 0o777
   await companionSuccess(payload, box)
@@ -278,8 +278,8 @@ async function companionSuccess(payload: string, box: Sandbox) {
   const receipt = JSON.parse(result.stdout)
   expect(receipt).toMatchObject({ oracle: "installed-companion", exitCode: 7, stdout: "installed-companion-child\n" })
   expect(receipt.paths).toEqual({
-    addon: join(await realpath(payload), "bin/hugr_omni.node"),
-    supervisor: join(await realpath(payload), `bin/hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`),
+    addon: join(await realpath(payload), "bin/hugr_fabric.node"),
+    supervisor: join(await realpath(payload), `bin/hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`),
   })
   expect(receipt.counters.spawns).toBeGreaterThan(0)
   expect(receipt.counters.delegations).toBe(0)

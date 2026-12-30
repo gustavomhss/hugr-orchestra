@@ -112,7 +112,7 @@ jobs:
           set -euo pipefail
           # download-artifact transfers file bytes, not Unix execute bits; the CLI build refuses a non-executable supervisor.
           if [[ "$RUNNER_OS" != Windows ]]; then
-            supervisor="$OMNI_ARTIFACTS/${{ matrix.omni }}/hugr-omni-supervisor"
+            supervisor="$OMNI_ARTIFACTS/${{ matrix.omni }}/hugr-fabric-supervisor"
             chmod +x "$supervisor"
             [ -x "$supervisor" ] || { echo "::error::omni supervisor is not executable: $supervisor"; exit 1; }
           fi
@@ -200,8 +200,8 @@ jobs:
         with:
           name: windows-arm64-cli-companions
           path: |
-            apps/cli/dist/cli-windows-arm64/bin/hugr_omni.node
-            apps/cli/dist/cli-windows-arm64/bin/hugr-omni-supervisor.exe
+            apps/cli/dist/cli-windows-arm64/bin/hugr_fabric.node
+            apps/cli/dist/cli-windows-arm64/bin/hugr-fabric-supervisor.exe
             apps/cli/dist/cli-windows-arm64/bin/ripgrep/
           if-no-files-found: error
 

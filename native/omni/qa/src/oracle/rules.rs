@@ -18,13 +18,13 @@ pub struct Found {
     pub proven: Vec<u32>,
     /// Live processes tied to the task's roots by an unobserved link: counted apart, never killed.
     pub incomplete: Vec<u32>,
-    /// Windows, last check of a batch: live processes proven to descend from omni's supervisor during the batch
+    /// Windows, last check of a batch: live processes proven to descend from fabric's supervisor during the batch
     /// whose task cannot be told (`run()` does not tell a root's pid): counted (K1) and killed.
     pub batch: Vec<u32>,
 }
 
 /// The processes that are neither ever counted: the host (the process using the library), the asking process, and
-/// the host's supervisor (its child named `hugr-omni-supervisor`).
+/// the host's supervisor (its child named `hugr-fabric-supervisor`).
 #[derive(Debug, Clone, Copy)]
 pub struct Who {
     pub host: u32,
@@ -33,7 +33,7 @@ pub struct Who {
 
 pub fn supervisor(snap: &[Proc], host: u32) -> Option<&Proc> {
     snap.iter()
-        .find(|p| p.ppid == host && p.name.starts_with("hugr-omni-sup"))
+        .find(|p| p.ppid == host && p.name.starts_with("hugr-fabric-sup"))
 }
 
 /// Unix, one snapshot: proven = the task's marker in the environment (the only evidence that a process is the task's,
@@ -198,7 +198,7 @@ impl History {
                 self.console_generation_changed |= snap.iter().any(|p| {
                     p.ppid == host
                         && p.created >= pinned.created
-                        && p.name.starts_with("hugr-omni-sup")
+                        && p.name.starts_with("hugr-fabric-sup")
                         && Id::of(p) != expected
                 });
             }
@@ -254,7 +254,7 @@ enum Owner {
 /// Windows, one snapshot (already recorded in `hist`): each live process created during the batch is walked up the
 /// parent links the history observed. A *root* is a process seen as the host's or its supervisor's child; the walk
 /// ends there. Proven = the root is one of the task's (its pid, created within its spawn window). Batch (only on the
-/// `last` check) = an omni root (the supervisor's child) that is no root a check of this batch named. Incomplete =
+/// `last` check) = a fabric root (the supervisor's child) that is no root a check of this batch named. Incomplete =
 /// the walk ends at a link nobody observed, whose parent pid is one of the task's roots and whose child was born
 /// at or after that root's earliest accepted birth. Anything else is not ours.
 pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, &BTreeSet<u32>)>, who: Who) -> Found {
