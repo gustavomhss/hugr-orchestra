@@ -30,9 +30,9 @@
     "documents": ["S3:s3-l1-maestro", "S3:s3-l2-integrations", "S3:s3-l2-maestro", "S3:s3-l3-flows", "S3:s3-l4-entry", "S3:s3-l4-maintenance", "S3:s3-l4-operational", "S3:s3-l4-ownership"],
     "sources": {
       "modules/maestro/coordination/src/v2/atlas-source.ts": "100644:8dfe85b9e9292a1760c4f92286abe15b79ca0ce4",
-      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:a2807ceca06e48a6794ef5bc1f4058823028da48"
+      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:8cbf444e54880d5b50fb24a8144fb4c3bd0204e4"
     },
-    "note": "A held unit request may suggest an exact retry when a single complete unit cites the requested fact or source. The catalog is metadata only. The suggested request must pass normal validation and permissions before a verified briefing is returned."
+    "note": "A held unit request identifies the unverified unit and may suggest an exact retry for a unique fact or source reference. Catalog responses are metadata only. A successful read scopes verification to the returned unit and source revision."
   },
   {
     "decision": "updated",
@@ -42,7 +42,7 @@
     ],
     "sources": {
       "modules/atlas/packages/retrieval/src/own-artifact.ts": "100644:42fbcb6730c301176b9a916738ea64be465cb4ae",
-      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:bb624124114a7a5226bc1de4359a5a5ca197ff34"
+      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:b9dce1bf5c0f70a40699458b5aabe6e54a1acc8e"
     },
     "note": "V3 Own skills distinguish orientation from exact unit verification. Earlier snapshots retain their original rendering. Maestro tests cover same-named leaves, strict tool inputs and a separate exact retry after a held fact or source reference. A suggestion carries no verified body."
   },
