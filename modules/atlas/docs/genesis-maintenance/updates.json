@@ -1,15 +1,24 @@
 [
   {
     "decision": "updated",
+    "documents": ["S3:s3-l1-maestro", "S3:s3-l2-integrations", "S3:s3-l2-maestro", "S3:s3-l3-flows", "S3:s3-l4-entry", "S3:s3-l4-maintenance", "S3:s3-l4-operational", "S3:s3-l4-ownership"],
+    "sources": {
+      "modules/maestro/coordination/src/v2/atlas-source.ts": "100644:8dfe85b9e9292a1760c4f92286abe15b79ca0ce4",
+      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:901e8ac9c311425d4f0a6ed1d4e81bd95c0abe02"
+    },
+    "note": "A held unit request may suggest an exact retry when a single complete unit cites the requested fact or source. The catalog is metadata only. The suggested request must pass normal validation and permissions before a verified briefing is returned."
+  },
+  {
+    "decision": "updated",
     "documents": [
       "S4:S4:L1:atlas-engine",
       "S3:s3-l1-maestro"
     ],
     "sources": {
       "modules/atlas/packages/retrieval/src/own-artifact.ts": "100644:42fbcb6730c301176b9a916738ea64be465cb4ae",
-      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:bfb9f2589af5235763eb0d1b2af1e0d6eb6c1462"
+      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:bb624124114a7a5226bc1de4359a5a5ca197ff34"
     },
-    "note": "New v3 Own skills direct agents to stop after orientation when the skill answers the question, and use the exact atlas_context unit request for current evidence. Earlier snapshots retain their original rendering. Maestro integration exercises both requests for same-named leaves under different parents and verifies fresh content."
+    "note": "V3 Own skills distinguish orientation from exact unit verification. Earlier snapshots retain their original rendering. Maestro tests cover same-named leaves, strict tool inputs and a separate exact retry after a held fact or source reference. A suggestion carries no verified body."
   },
   {
     "decision": "updated",

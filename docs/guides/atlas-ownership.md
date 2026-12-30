@@ -9,6 +9,10 @@ For orientation, Maestro starts with the relevant project skill when available. 
 
 New `atlas own-export` snapshots use `atlas-own-export:v3:<revision>`. For example, a skill can explain the order of startup steps on its own. To confirm who should review a change, the agent can use the included `atlas_context` request with the full unit ID. Upgrade the reader before refreshing a project's skills. Existing exports, including v2, keep their original rendering.
 
+Catalog entries show which units exist and who owns a territory. They do not contain the rules themselves. For a verified rule, look for a successful unit read and its source revision. If that read fails, the rule remains unverified.
+
+If you supply a fact ID or file path instead of a unit ID, Atlas can suggest a new request when exactly one unit references it. The original request stays on hold. Only a successful follow-up can verify the rule.
+
 ## Choose a file or area
 
 From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.
