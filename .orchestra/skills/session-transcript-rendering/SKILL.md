@@ -7,10 +7,12 @@ description: Locate a missing or incorrectly rendered message part, Markdown blo
 
 ## Quick answer
 
-`packages/session-ui/src/components` renders message parts and diffs. When the view model already contains the part, a display problem alone does not justify resending the prompt. For a rendering location or resend question, answer here and stop without another tool call.
+Give both answers in one reply: `packages/session-ui/src/components` renders message parts and diffs. If the part already reached the view model, do not resend the prompt for a display problem. This is enough for orientation. Stop here.
 
 ## Only when asked to investigate the implementation
 
 When investigating, compare the received part and its ID with `packages/session-ui/src/transcript-model.ts`. If the part disappeared before rendering, trace the app projection and the server response first. If the part is present, inspect the corresponding renderer and its context.
 
-[Genesis session UI map](../../../modules/atlas/docs/genesis-maintenance/documents/s2/s2.l1.app-session.md). Only for current evidence: `{"action":"unit","unit":"packages/session-ui"}`. A hold leaves the claim unverified.
+## Only for an explicit request for evidence
+
+[Genesis session UI map](../../../modules/atlas/docs/genesis-maintenance/documents/s2/s2.l1.app-session.md). Atlas request: `{"action":"unit","unit":"packages/session-ui"}`. If held, report that verification is unavailable and stop. Do not infer that the code is missing.
