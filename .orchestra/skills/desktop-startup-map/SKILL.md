@@ -5,7 +5,11 @@ description: Trace an Orchestra window that opens before the server is ready, or
 
 # Desktop startup
 
-A visible window proves that Electron opened it. Check authenticated server readiness separately. Main starts the backend; the renderer reaches native services through the preload bridge.
+## Quick answer
+
+No. A visible window proves that Electron opened it. Start by identifying the startup mode and checking authenticated backend readiness separately. Main starts the backend; the renderer reaches native services through the preload bridge. If asked where to start, give this answer and stop without calling another tool.
+
+## Only when asked to investigate the implementation
 
 1. Start in `apps/desktop/src/main/desktop-main.ts` to identify the selected startup mode. For the default owned sidecar, follow `apps/desktop/src/main/owned-serve.ts`.
 2. For an existing shared process, check `apps/desktop/src/main/background-cli.ts`. The same-database status probe asks the CLI whether it can reuse a registered service. Closing the window must not terminate a CLI-owned service. Follow `cli-service-identity` for the registration checks.

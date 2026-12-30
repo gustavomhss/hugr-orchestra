@@ -5,9 +5,15 @@ description: Diagnose CLI daemon reuse, a rejected same-database probe, or a ter
 
 # CLI service identity
 
+## Quick answer
+
+Different database? Refuse reuse even if the port responds. The registered database must match the exact absolute path. For a reuse question, answer from this rule and stop without calling another tool.
+
+## Only when asked to investigate the implementation
+
 The default terminal command obtains a daemon transport. It can reuse a compatible service, so a new terminal does not imply a new server.
 
-For Desktop recovery, inspect `matchesDesktopOwner` and the status path in `apps/cli/src/services/daemon.ts`. Check the registration ID, version, exact absolute database path and loopback URL (`http://127.0.0.1` with a valid port) before authenticated health. A responding port alone cannot identify the right database. Keep passwords out of diagnostics.
+For Desktop recovery, `matchesDesktopOwner` in `apps/cli/src/services/daemon.ts` requires a nonempty registration ID, matching version, exact absolute database path and loopback URL (`http://127.0.0.1` with a valid port) before authenticated health. Keep passwords out of diagnostics.
 
 If the registration fails those checks, preserve the refusal. Investigate which binary and state directory Desktop selected with `desktop-startup-map`. If the connection succeeds but a prompt sits idle, continue with `core-session-admission`.
 
