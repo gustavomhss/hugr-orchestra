@@ -102,11 +102,24 @@ function uniqueSorted(values: readonly string[]): readonly string[] {
   return [...new Set(values)].sort()
 }
 
+// Older snapshots must reproduce the exact skill bytes that were reviewed.
+function linked(input: StaticOwnInput) {
+  return input.snapshot === `atlas-own-export:v2:${input.sourceRevision}`
+}
+
 function body(input: StaticOwnInput, skillName: string): string {
   const { pack } = input
   return [
     `# ${skillName}`,
     "",
+    ...(linked(input) ? [
+      "Use the role, files and rules below for orientation. For current evidence, check this unit with `atlas_context` if available. A hold leaves the claim unverified.",
+      "",
+      "```json",
+      JSON.stringify({ action: "unit", unit: input.unit.id }),
+      "```",
+      "",
+    ] : []),
     "## Role",
     "",
     pack.unit || "(no role filed)",
@@ -191,7 +204,9 @@ export function materializeStaticOwn(input: StaticOwnInput): StaticOwnArtifact {
   const content = `${[
     "---",
     `name: ${skillName}`,
-    `description: Atlas ownership context for ${input.unit.id}.`,
+    linked(input)
+      ? `description: ${JSON.stringify(`Use when working on ${input.unit.id}: responsibilities, files, rules and dependencies.`)}`
+      : `description: Atlas ownership context for ${input.unit.id}.`,
     "---",
     "",
     RECEIPT_BEGIN,
