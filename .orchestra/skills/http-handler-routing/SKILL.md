@@ -5,7 +5,11 @@ description: Trace an existing HTTP route from the Server handler to Core when r
 
 # HTTP handlers
 
-For a declared endpoint that returns the wrong HTTP error, start with the handler in `packages/server/src/handlers`. Server maps request context and domain outcomes onto the Protocol contract. Core implements the underlying domain operation. For orientation, stop here.
+## Quick answer
+
+`packages/server/src/handlers` maps domain outcomes onto the HTTP contract declared in Protocol. Core implements the domain operation. For a question about where the mapping lives, answer here and stop without another tool call.
+
+## Only when asked to investigate the implementation
 
 When investigating, confirm registration in `packages/server/src/handlers.ts`. Compare the handler's error mapping with the declared group and middleware. If the domain result itself is wrong, follow the invoked service. If the public contract changes, follow `api-route-contract` and regenerate the client.
 

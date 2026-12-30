@@ -5,7 +5,11 @@ description: Decide where to fix navigation, settings or a screen that behaves t
 
 # Shared application
 
-For a navigation issue reproduced in both hosts, start in `packages/app-shell` (`@orchestra/app`). Both hosts mount the same Solid application. A change to a shared route belongs there. For a location question, answer here and stop.
+## Quick answer
+
+Shared navigation lives in `packages/app-shell` (`@orchestra/app`). Both Desktop and the browser mount this Solid application. For a location question, give the package name and stop without another tool call.
+
+## Only when asked to investigate the implementation
 
 When investigating, trace route composition and providers in `packages/app-shell/src/app.tsx`. If only a message part looks wrong, follow `session-transcript-rendering`. If only native window behavior differs, inspect the Desktop bridge before changing shared routing.
 
