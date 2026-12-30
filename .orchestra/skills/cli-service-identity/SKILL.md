@@ -7,7 +7,7 @@ description: Diagnose CLI daemon reuse, a rejected same-database probe, or a ter
 
 ## Quick answer
 
-Different database? Refuse reuse even if the port responds. The registered database must match the exact absolute path. For a reuse question, answer from this rule and stop without calling another tool.
+During Desktop recovery, `service status --same-database` must refuse reuse if the registered database differs from the exact absolute path, even when the port responds. Ordinary CLI startup does not request this database check. For a question about that distinction, answer here without another tool call.
 
 ## Only when asked to investigate the implementation
 

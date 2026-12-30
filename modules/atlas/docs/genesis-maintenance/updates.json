@@ -3,7 +3,7 @@
     "decision": "updated",
     "documents": ["S3:s3-l1-integrations", "S3:s3-l1-maestro", "S3:s3-l1-relay"],
     "sources": {
-      ".orchestra/skills/cli-service-identity/SKILL.md": "100644:fa62c0ae7c5e0e7afa388a2985d4349aa990c8b3",
+      ".orchestra/skills/cli-service-identity/SKILL.md": "100644:27fbd1e83d0ba59e1fbc71f378198868521bfaf0",
       ".orchestra/skills/core-session-admission/SKILL.md": "100644:7d8bb0d6ff7c4df5b6982cd59e1c618d34d23861",
       ".orchestra/skills/desktop-startup-map/SKILL.md": "100644:52e280a266d824eba536ba7e30b525337b592054",
       ".orchestra/skills/maestro-tool-routing/SKILL.md": "100644:3001fdbc39749698b3a739c997602f2c664ae7a3",
