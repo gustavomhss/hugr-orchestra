@@ -10,6 +10,8 @@ import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { AppProcess } from "@orchestra/core/process"
 import { Credential } from "@orchestra/core/credential"
 import { EventV2 } from "@orchestra/core/event"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
 import { Project } from "@orchestra/core/project"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { SessionV2 } from "@orchestra/core/session"
@@ -159,6 +161,56 @@ await Effect.runPromise(
           writer,
         )
       }
+
+      // Use the same persisted Session and native command authority checks as ordinary Board planning.
+      // The question belongs to the other adopted WP so the canonical WP's 67-entry journal is unchanged.
+      const seat = SessionV2.ID.make("ses_native_ui_decision_archie")
+      const model = { providerID: ProviderV2.ID.make("fixture-provider"), id: ModelV2.ID.make("fixture-model") }
+      yield* db.insert(SessionTable).values({
+        id: seat,
+        parent_id: authority,
+        project_id: projA,
+        slug: seat,
+        directory: path.join(directory, "a"),
+        title: "Fixture planning seat",
+        version: "test",
+        agent: "archie",
+        model,
+      }).run().pipe(Effect.orDie)
+      yield* board.nativeCommand({
+        project: "NAT",
+        number: interleaved.number,
+        commandID: "read-bind-decision",
+        expectedRevision: 0,
+        action: { kind: "bind", seat: "archie", sessionID: seat, model },
+      }, writer)
+      yield* board.question({
+        action: "ask",
+        project: "NAT",
+        issue: interleaved.number,
+        text: "Which integration approach should this work package use?",
+        options: [
+          { id: "existing", label: "Use the existing service", consequence: "Keep the existing integration contract." },
+          { id: "new", label: "Create a new adapter", consequence: "Introduce a separate integration boundary." },
+        ],
+        recommended: "existing",
+        blocking: true,
+        reason: "Fixture owner decision",
+      })
+      const question = (yield* board.snapshot("NAT")).questions.find(q => q.issue === interleaved.number)
+      if (!question) return yield* Effect.die("Missing persisted Board question")
+      yield* board.nativeCommand({
+        project: "NAT",
+        number: interleaved.number,
+        commandID: "read-request-decision",
+        expectedRevision: 1,
+        action: { kind: "decision-request", questionID: question.id, text: question.text },
+      }, { ...writer, seat: "archie", sessionID: seat, model })
+      const snapshot = yield* board.nativeProject(projA)
+      if (snapshot.kind !== "bound" ||
+        snapshot.cards.find(c => c.issue.id === interleaved.id)?.native?.decisionID !== question.id ||
+        !snapshot.questions.some(q => q.id === question.id && q.status === "open" && q.blocking))
+        return yield* Effect.die("Missing actual native pending decision in selected snapshot")
 
       const server = yield* Effect.acquireRelease(
         Effect.sync(() =>

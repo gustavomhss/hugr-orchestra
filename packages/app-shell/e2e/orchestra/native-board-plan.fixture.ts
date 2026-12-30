@@ -15,18 +15,20 @@ test("native Workroom reads actual qualified historical plan and drops stale car
   const errors:string[]=[],seen:string[]=[],actual:unknown[]=[]
   let releaseResponse:()=>void=()=>{}
   const delayed=new Promise<void>(resolve=>{releaseResponse=resolve})
-  let delayFirst=true,firstReceived=false
+  let delayFirst=false,firstReceived=false
   page.on("pageerror",e=>errors.push(e.message))
   await page.route("**/api/board/native/**",async route=>{
     const u=new URL(route.request().url())
     if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers:{...cors,"access-control-allow-methods":"GET, OPTIONS","access-control-allow-headers":"*"}})
     expect(route.request().method()).toBe("GET")
     expect(u.pathname.startsWith("/api/board/native/project/"+fixture.coreID)).toBe(true)
+    const delay=delayFirst&&u.pathname.endsWith("/plan")
+    if(delay)delayFirst=false
     const response=await route.fetch({url:"http://127.0.0.1:"+fixture.port+u.pathname+u.search,headers:{...route.request().headers(),authorization:auth}})
     if(u.pathname.endsWith("/plan")){
       expect(response.status()).toBe(200);expect(u.searchParams.get("through")).toBe(String(fixture.through));seen.push(u.pathname+u.search)
       actual.push(await response.json())
-      if(delayFirst){delayFirst=false;firstReceived=true;await delayed}
+      if(delay){firstReceived=true;await delayed}
     }
     await route.fulfill({response,headers:{...response.headers(),"access-control-allow-origin":"*"}}).catch(error=>{
       if(u.pathname.endsWith("/plan")&&firstReceived)return
@@ -37,11 +39,28 @@ test("native Workroom reads actual qualified historical plan and drops stale car
   await page.locator('[data-component="orchestra-sidebar"]').getByRole("button",{name:"Project Board",exact:true}).click()
   const panel=page.locator('[data-component="orchestra-chapter"][data-chapter="board"]')
   await expect(panel.getByRole("heading",{name:"Native runner",exact:true})).toBeVisible()
+  const overview=panel.locator(".native-overview-workbench")
+  const reader=overview.locator(".native-workbench-reader")
+  await expect(reader).toBeVisible()
+  await overview.locator('[data-native-card-id="'+fixture.issueID+'"]').click()
+  await expect(reader.getByRole("heading",{name:"CSV plan",exact:true})).toBeVisible()
+  const previewTasks=reader.locator(".native-workbench-preview-tasks")
+  await expect(previewTasks.getByText("Specify CSV schema",{exact:true})).toBeVisible()
+  await expect(previewTasks.getByText("Implement CSV export",{exact:true})).toBeVisible()
+  await expect(reader.getByRole("button",{name:"Open workroom",exact:true})).toHaveAttribute("data-native-open-workroom",fixture.issueID)
+  await overview.locator("[data-native-card-id]").filter({hasText:"Blocked plan"}).click()
+  await expect(reader.getByRole("heading",{name:"Blocked plan",exact:true})).toBeVisible()
+  await expect(previewTasks).toHaveCount(0)
   await panel.locator(".native-view-tabs").getByRole("button",{name:"Execution",exact:true}).click()
-  const openPlan=()=>panel.locator('[data-native-lane="lucy-plan"]').getByRole("button").filter({hasText:"CSV plan"}).click()
+  delayFirst=true
+  const planCard=panel.locator('[data-native-lane="planning"] [data-native-card-id][data-native-column="lucy-plan"]').filter({hasText:"CSV plan"})
+  const openPlan=()=>planCard.click()
   await openPlan();await expect.poll(()=>firstReceived).toBe(true)
   await panel.getByRole("button",{name:"Back to the board"}).click()
-  await panel.locator('[data-native-lane="archie-plan"]').getByRole("button").filter({hasText:"Blocked plan"}).click()
+  const blocked=panel.locator('[data-native-lane="planning"] [data-native-card-id][data-native-column="archie-plan"]').filter({hasText:"Blocked plan"})
+  await expect(blocked.locator('[data-native-substatus="archie-plan"]')).toHaveText("Planning")
+  await expect(planCard.locator('[data-native-substatus="lucy-plan"]')).toHaveText("Plan review")
+  await blocked.click()
   releaseResponse()
   await expect(panel.locator("[data-native-workroom-title]")).toHaveText("Blocked plan")
   await expect(panel.locator(".native-plan-proof")).toHaveCount(0)
@@ -146,7 +165,9 @@ test("native Insights measures actual persisted step facts and does not charge s
   await panel.getByRole("button",{name:"Back to the board"}).click()
   await expect(grid).toBeVisible()
   await expect(insights.getByLabel("Reporting timezone")).toHaveValue("America/Sao_Paulo")
-  await view("Overview");await panel.locator(".native-scope-row").filter({hasText:"FIFO campaign"}).click()
+  await view("Overview");await panel.locator(".native-scope-disclosure > summary").click()
+  await panel.locator(".native-scope-row").filter({hasText:"FIFO campaign"}).click()
+  await expect(panel.locator(".native-scope-disclosure > summary")).toContainText("FIFO campaign")
   await view("Insights");await expect(grid).toBeVisible()
   expect(requests.at(-1)?.read).toMatchObject({scope:"campaign",memberCount:2,sharedWPCount:1,totals:{started:0,usd:null},unallocatedRootActivity:null})
   await expect(insights.getByText("2 references · 1 shared; only acquired WPs contribute metrics.",{exact:true})).toBeVisible()
@@ -185,10 +206,35 @@ test("native Workroom shows exact recorded Task response without implying accept
   await expect(panel.getByRole("heading",{name:"Native formal plan",exact:true})).toBeVisible()
   await panel.locator(".native-view-tabs").getByRole("button",{name:"Execution",exact:true}).click()
   const wpClosed=process.env.BOARD_NATIVE_EXPECT_WP_CLOSURE==="1",wpAssessment=process.env.BOARD_NATIVE_EXPECT_WP_ASSESSMENT==="1"||wpClosed,wpGeneral=process.env.BOARD_NATIVE_EXPECT_WP_GENERAL==="1"||wpAssessment,wpChain=process.env.BOARD_NATIVE_EXPECT_WP_CHAIN==="1"||wpGeneral,bothAccepted=process.env.BOARD_NATIVE_EXPECT_BOTH_TASKS==="1"||wpChain
-  if(bothAccepted)await expect(panel.locator('[data-native-lane="'+(wpClosed?"finished":wpChain?"integration":"backend")+'"] [data-native-card-id="'+fixture.issueID+'"]')).toHaveCount(1)
-  if(wpChain&&!wpClosed)await expect(panel.locator('[data-native-lane="finished"] [data-native-card-id="'+fixture.issueID+'"]')).toHaveCount(0)
-  await panel.locator('[data-native-card-id="'+fixture.issueID+'"]').click()
-  const proof=panel.locator(".native-plan-proof");await expect(proof).toBeVisible()
+  const card=panel.locator('[data-native-lane] [data-native-card-id="'+fixture.issueID+'"]')
+  const proof=panel.locator(".native-plan-proof")
+  if(wpChain&&!wpClosed)await expect(panel.locator('[data-native-lane="done"] [data-native-card-id="'+fixture.issueID+'"]')).toHaveCount(0)
+  if(bothAccepted){
+    const stage=wpClosed?"done":wpChain?"integration":"execution"
+    const nativeColumn=wpClosed?"finished":wpChain?"integration":"backend"
+    await expect(panel.locator('[data-native-lane="'+stage+'"] [data-native-card-id="'+fixture.issueID+'"][data-native-column="'+nativeColumn+'"]')).toHaveCount(1)
+    if(wpClosed)await expect(card).toContainText("Officially closed")
+    else await expect(card.locator('[data-native-substatus="'+nativeColumn+'"]')).toHaveText(wpChain?"Integration":"Execution")
+    const range=panel.locator(".native-flow-range"),flow=panel.locator(".native-flow-scroll")
+    const jump=panel.getByRole("combobox",{name:"Go to stage",exact:true})
+    await page.setViewportSize({width:390,height:844})
+    await jump.selectOption(stage)
+    const selectedRange="Stage "+(wpClosed?5:wpChain?4:3)+" of 5"
+    await expect(range).toHaveText(selectedRange)
+    await expect(card).toBeInViewport()
+    const scroll=await flow.evaluate(element=>element.scrollLeft)
+    await card.click();await expect(proof).toBeVisible()
+    await panel.getByRole("button",{name:"Back to the board"}).click()
+    await expect(card).toBeFocused()
+    await expect(range).toHaveText(selectedRange)
+    await expect(jump).toHaveValue(stage)
+    await expect.poll(()=>flow.evaluate(element=>Math.abs(element.scrollLeft-scroll)<=2)).toBe(true)
+    await expect(card).toBeInViewport()
+    await page.setViewportSize({width:1280,height:800})
+    await expect(range).toHaveText("Stages 1–5 of 5")
+  }
+  await card.click()
+  await expect(proof).toBeVisible()
   const policyPinned=process.env.BOARD_NATIVE_EXPECT_WP_POLICY_PIN==="1"
   if(policyPinned){
     const pin=responsePlan?.wpAcceptancePin;expect(pin?.policy.requiredCases).toHaveLength(2)
@@ -240,7 +286,8 @@ test("native Workroom shows exact recorded Task response without implying accept
   expect(root?.id).toBeDefined();expect(exported?.id).toBeDefined()
   const task=panel.locator('[data-native-task-id="'+root!.id+'"]');if(wpClosed)await expect(task.locator("summary").first()).toHaveText("Specify CSV schema · Accepted");await task.locator("summary").first().click()
   const dependentQueued=process.env.BOARD_NATIVE_EXPECT_TASK_DEPENDENT==="1",accepted=process.env.BOARD_NATIVE_EXPECT_TASK_ACCEPTANCE==="1"||dependentQueued||bothAccepted,graded=process.env.BOARD_NATIVE_EXPECT_TASK_GRADE==="1"||accepted,reviewed=process.env.BOARD_NATIVE_EXPECT_TASK_REVIEW==="1"||graded
-  await expect(task.getByText(accepted?"Officially accepted":graded?"Verification passed; official closure pending":reviewed?"Review approved; acceptance pending":"Response recorded; evaluation pending",{exact:true})).toBeVisible()
+  await expect(task.getByText(accepted?"Accepted":graded?"Verification passed; official closure pending":reviewed?"Review approved; acceptance pending":"Response recorded; evaluation pending",{exact:true})).toBeVisible()
+  if(accepted)await expect(task.locator("summary").first().locator(".native-task-summary-status")).toHaveAttribute("data-tone","accepted")
   await expect(task.getByText("Sibling dependencies satisfied",{exact:true})).toBeVisible()
   await expect(task.locator(".native-task-evidence")).not.toHaveAttribute("open","")
   await task.locator(".native-task-evidence summary").click()
@@ -271,7 +318,7 @@ test("native Workroom shows exact recorded Task response without implying accept
     expect(exported?.taskMandateStatus).toBe(bothAccepted?"accepted":"queued")
     expect(exported?.taskDependencyBasis?.commitSHA).toBe(record!.taskAcceptance!.proof.commitSHA)
     expect(exported?.taskDependencyBasis?.acceptanceEventID).toBe(record!.taskAcceptance!.eventID)
-    await expect(dependent.getByText(bothAccepted?"Officially accepted":"Input queued",{exact:true})).toBeVisible()
+    await expect(dependent.getByText(bothAccepted?"Accepted":"Input queued",{exact:true})).toBeVisible()
     await dependent.locator(".native-task-evidence summary").click()
     await expect(dependent.getByText(exported!.taskDependencyBasis!.commitSHA,{exact:false})).toBeVisible()
     await expect(dependent.getByText(exported!.taskDependencyBasis!.acceptanceEventID,{exact:false})).toBeVisible()

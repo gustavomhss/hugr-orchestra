@@ -108,6 +108,7 @@ if(!tasksV2||approvedPublic.kind!=="verified")return yield* Effect.die("Formal t
  expect(approvedPublic.tasks?.map(t=>t.definitionStatus)).toEqual(["plan-approved","plan-approved"])
  expect(approvedPublic.tasks?.map(t=>t.executionReadiness)).toEqual(["dependencies-satisfied","waiting-for-closure"])
  expect(approved.state.taskGraph).toEqual(nextPlan.state.taskGraph)
+ expect(BoardNative.publicState(approved.state).mandateWaiting).toBe(false)
  const authorityWriter:Writer={kind:"seat",seat:"maestro",sessionID:authority,messageID:null,callID:null,model}
  expect(Exit.isFailure(yield* Effect.exit(board.nativeCommandWithHost({project:"PLN",number:cap.issue!.number,commandID:"task-proof-unqualified",expectedRevision:approved.state.revision,action:{kind:"mandate",planRef:nextPlan.planRef,validationRef:newValidation.id,reviewRef:approved.receiptID,model,prompt:"Fixture execution not authorized"}},authorityWriter,{verify:()=>Effect.fail(new Board.RefusedError({message:"No result"}))})))).toBe(true)
  expect(yield* board.nativeState("PLN",cap.issue!.number)).toEqual(approved.state)

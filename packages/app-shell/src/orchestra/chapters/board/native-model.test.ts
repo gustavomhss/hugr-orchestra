@@ -1,0 +1,172 @@
+import { expect, test } from "bun:test"
+import { groupNativeOverview, cardDisplayLane, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, type NativeTask, type Card, type Snapshot } from "./native-model"
+
+function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
+  return {
+    kind,
+    issue: {
+      id, number: 1, ref: id, title: id, body: "", epic: null, type: "feature", stage: "backlog",
+      position: 0, estimate: null, seat: null, sessionID: null, branch: null, prNumber: null,
+      holdBeforeMerge: false, paused: false, stageEnteredAt: 0, githubNumber: null, steps: [], dependsOn: [],
+    },
+    native: kind === "native" ? {
+      column: "archie-plan", revision: 0, seat: null, decisionID: null, planRef: null,
+      candidateRef: null, planReviewRef: null, backendRef: null, reviewedRef: null, integrationRef: null,
+      closureRef: null, mandateWaiting: false, ...native,
+    } : null,
+  }
+}
+
+function question(id: string, status: Snapshot["questions"][number]["status"]): Snapshot["questions"][number] {
+  return {
+    id, status, issue: null, epic: null, text: id, options: [], recommended: "", costOfWaiting: null,
+    blocking: true, answerOption: null, answerText: null, answeredAt: null, timeCreated: 0,
+  }
+}
+
+test("Overview prioritizes only explicit open owner decisions and recorded closure", () => {
+  const input = [
+    card("old-work", "legacy"),
+    card("entry-a", "entry"),
+    card("answered", "native", { decisionID: "answered" }),
+    card("needs-a", "native", { decisionID: "active" }),
+    card("missing", "native", { decisionID: "missing" }),
+    card("withdrawn", "native", { decisionID: "withdrawn" }),
+    card("finished-unverified", "native", { column: "finished" }),
+    card("receipt-early", "native", { closureRef: "receipt" }),
+    card("finished", "native", { column: "finished", closureRef: "receipt", decisionID: "active" }),
+    card("entry-b", "entry"),
+    card("needs-b", "native", { decisionID: "active-b" }),
+  ]
+  const result = groupNativeOverview(input, [
+    question("active", "open"), question("active-b", "open"),
+    question("answered", "answered"), question("withdrawn", "withdrawn"), question("foreign", "open"),
+  ])
+  const ids = (group: readonly Card[]) => group.map(value => value.issue.id)
+  expect(ids(result.needsYou)).toEqual(["needs-a", "needs-b"])
+  expect(ids(result.entry)).toEqual(["entry-a", "entry-b"])
+  expect(ids(result.flow)).toEqual(["answered", "missing", "withdrawn", "finished-unverified", "receipt-early"])
+  expect(ids(result.closed)).toEqual(["finished"])
+  expect(ids(result.legacy)).toEqual(["old-work"])
+  expect(Object.values(result).flat().map(value => value.issue.id).sort()).toEqual(ids(input).sort())
+})
+
+test("Overview only groups its already scoped cards, never foreign question records", () => {
+  const scoped = [card("scoped", "entry"), card("shared", "native", { decisionID: "shared-decision" })]
+  const result = groupNativeOverview(scoped, [question("foreign", "open"), question("shared-decision", "open")])
+  expect(result.entry).toEqual([scoped[0]])
+  expect(result.needsYou).toEqual([scoped[1]])
+  expect(result.flow).toEqual([])
+  expect(result.closed).toEqual([])
+  expect(result.legacy).toEqual([])
+})
+
+test("Flow fits equal lane widths in a complete logical window", () => {
+  for (const width of [180, 228, 280, 390, 467, 468, 740, 956, 1024, 2048, 4000]) {
+    const layout = flowLayout(width)
+    expect(layout.visible).toBeGreaterThanOrEqual(1)
+    expect(layout.visible).toBeLessThanOrEqual(5)
+    expect(layout.laneWidth).toBeGreaterThanOrEqual(Math.min(width, 180))
+    expect(layout.laneWidth).toBeLessThanOrEqual(280)
+    expect(layout.windowWidth).toBeLessThanOrEqual(width)
+    expect(layout.windowWidth).toBe(layout.visible * layout.laneWidth + (layout.visible - 1) * flowGap)
+  }
+  expect(flowLayout(956).visible).toBe(5)
+  expect(flowLayout(956).laneWidth).toBe(181.6)
+  expect(flowLayout(947).visible).toBe(4)
+  expect(flowLayout(390).visible).toBe(1)
+  expect(flowLayout(4000).visible).toBe(5)
+  expect(lanes).toEqual(["entry", "archie-plan", "jimmy-discovery", "lucy-plan", "backend", "lucy-code", "integration", "finished"])
+})
+
+test("Flow jump and either scroll direction clamp the last complete window", () => {
+  for (let visible = 1; visible <= flowColumns.length; visible++) {
+    expect(flowWindowStart(0, visible)).toBe(0)
+    expect(flowWindowStart(4, visible)).toBe(5 - visible)
+    for (let index = 0; index < flowColumns.length; index++) {
+      const first = flowWindowStart(index, visible)
+      expect(first).toBeLessThanOrEqual(index)
+      expect(index).toBeLessThan(first + visible)
+      const offset = first * (240 + flowGap)
+      expect(flowScrollStart(offset, 240, visible)).toBe(first)
+      expect(flowScrollStart(-offset, 240, visible)).toBe(first)
+    }
+    expect(flowScrollStart(10000, 240, visible)).toBe(5 - visible)
+  }
+})
+
+test("A finished column without a closure receipt has no accepted ring; only matched open owner questions are pending", () => {
+  const incomplete = card("incomplete", "native", { column: "finished", decisionID: "waiting" })
+  const accepted = card("accepted", "native", { column: "finished", closureRef: "official", decisionID: "waiting" })
+  const active = card("active", "native", { column: "backend", closureRef: "early", decisionID: "waiting" })
+  expect(cardDisplayLane(incomplete)).toBeUndefined()
+  expect(cardDisplayLane(accepted)).toBe("finished")
+  expect(cardDisplayLane(active)).toBe("backend")
+  expect(cardDisplayLane(card("legacy", "legacy"))).toBeUndefined()
+  expect(hasOpenOwnerDecision(active, [question("waiting", "open")])).toBe(true)
+  expect(hasOpenOwnerDecision(active, [question("waiting", "answered")])).toBe(false)
+  expect(hasOpenOwnerDecision(active, [question("waiting", "withdrawn"), question("other", "open")])).toBe(false)
+  expect(hasOpenOwnerDecision(accepted, [question("waiting", "open")])).toBe(false)
+})
+
+test("Five visual macrocolumns exhaust the eight states without duplicating native WPs", () => {
+  expect(flowColumns).toEqual(["entry", "planning", "execution", "integration", "done"])
+  expect(lanes.map(lane => laneToFlow[lane])).toEqual(["entry", "planning", "planning", "planning", "execution", "execution", "integration", "done"])
+  const input = [
+    card("entry", "entry"),
+    ...lanes.filter(lane => lane !== "entry").map(lane => card(lane, "native", { column: lane })),
+    card("closed", "native", { column: "finished", closureRef: "receipt" }),
+    card("historical", "legacy"),
+  ]
+  const groups = groupFlowCards(input)
+  expect(groups.entry.map(wp => wp.issue.id)).toEqual(["entry"])
+  expect(groups.planning.map(wp => wp.issue.id)).toEqual(["archie-plan", "jimmy-discovery", "lucy-plan"])
+  expect(groups.execution.map(wp => wp.issue.id)).toEqual(["backend", "lucy-code"])
+  expect(groups.integration.map(wp => wp.issue.id)).toEqual(["integration"])
+  expect(groups.done.map(wp => wp.issue.id)).toEqual(["finished", "closed"])
+  expect(flowCount("done", groups.done)).toBe(1)
+  expect(flowCount("planning", groups.planning)).toBe(3)
+  expect(flowColumnOf(input.at(-1)!)).toBeUndefined()
+  expect(Object.values(groups).flat().map(wp => wp.issue.id).sort()).toEqual(input.slice(0, -1).map(wp => wp.issue.id).sort())
+})
+
+test("Task presentation reports only the current verified proof phase, never past receipts as current", () => {
+  const base = { definitionStatus: "plan-approved" } as const
+  const phases = ["proposed", "placement-reserved", "placed", "authorized", "bound", "queued", "turn-recorded", "turn-held", "candidate-recorded", "review-bound", "review-recorded", "grade-recorded", "revoked"] as const satisfies readonly NativeTask["taskMandateStatus"][]
+  for (const phase of phases) {
+    expect(nativeTaskStatus({ ...base, taskMandateStatus: phase }).label).toBe(`orchestra.board.native.taskMandate.${phase}` as const)
+  }
+  expect(nativeTaskStatus({ definitionStatus: "proposed" })).toEqual({ label: "orchestra.board.native.taskDefinition.proposed", tone: "quiet" })
+  expect(nativeTaskStatus({ ...base, taskMandateStatus: "accepted" })).toEqual({ label: "orchestra.board.native.taskDefinition.plan-approved", tone: "quiet" })
+  const blocked = { taskReviewBlocked: { eventID: "blocked-event" } }
+  expect(nativeTaskStatus({ ...base, ...blocked, taskMandateStatus: "review-bound" })).toEqual({ label: "orchestra.board.native.taskReviewBlocked", tone: "blocked" })
+  const acceptance = { taskAcceptance: { eventID: "acceptance-event" } }
+  expect(nativeTaskStatus({ ...base, ...acceptance, taskMandateStatus: "accepted" })).toEqual({ label: "orchestra.board.native.taskDefinition.accepted", tone: "accepted" })
+  expect(nativeTaskStatus({ ...base, ...acceptance, taskMandateStatus: "review-bound" }).tone).toBe("review")
+  for (const verdict of ["APPROVE", "FIX_FIRST", "REJECT"] as const) {
+    const historical = { ...blocked, ...acceptance, taskReviewResult: { verdict } }
+    expect(nativeTaskStatus({ ...base, ...historical, taskMandateStatus: "review-recorded" })).toEqual({
+      label: `orchestra.board.native.taskReviewVerdict.${verdict}` as const,
+      tone: verdict === "APPROVE" ? "review" : "blocked",
+    })
+    expect(nativeTaskStatus({ ...base, ...historical, taskMandateStatus: "revoked" }).label).toBe("orchestra.board.native.taskMandate.revoked")
+  }
+  for (const outcome of ["complete", "gate-fail"] as const) {
+    const grade = { taskGradeResult: { proof: { evaluation: { outcome } } } }
+    expect(nativeTaskStatus({ ...base, ...grade, taskMandateStatus: "grade-recorded" })).toEqual({
+      label: `orchestra.board.native.taskGradeOutcome.${outcome}` as const,
+      tone: outcome === "complete" ? "review" : "blocked",
+    })
+    expect(nativeTaskStatus({ ...base, ...grade, taskMandateStatus: "revoked" }).label).toBe("orchestra.board.native.taskMandate.revoked")
+  }
+})
+
+test("A retained blocked review reason is visible only while that Task is review-bound", () => {
+  const blockers = [{ kind: "check-unavailable", reason: "required scanner unavailable", ref: "scanner" }]
+  const taskReviewBlocked = { receipt: { blockers } }
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "review-bound", taskReviewBlocked })).toEqual(blockers)
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "review-bound" })).toBeUndefined()
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "revoked", taskReviewBlocked })).toBeUndefined()
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "review-recorded", taskReviewBlocked })).toBeUndefined()
+  expect(activeTaskReviewBlockers({ taskMandateStatus: "accepted", taskReviewBlocked })).toBeUndefined()
+})
