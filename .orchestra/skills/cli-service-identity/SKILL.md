@@ -11,4 +11,6 @@ For Desktop recovery, inspect `matchesDesktopOwner` and the status path in `apps
 
 If the registration fails those checks, preserve the refusal. Investigate which binary and state directory Desktop selected with `desktop-startup-map`. If the connection succeeds but a prompt sits idle, continue with `core-session-admission`.
 
-For orientation, stop here. For current Atlas evidence use `atlas_context` with `{"action":"unit","unit":"apps/cli"}`. If held, report the gap. See the [Genesis CLI source map](../../../modules/atlas/docs/genesis-maintenance/documents/s5/s5.cli.source-l1.adopted.md) for command composition and transport.
+For service reuse questions, answer from these checks and stop. See the [Genesis CLI source map](../../../modules/atlas/docs/genesis-maintenance/documents/s5/s5.cli.source-l1.adopted.md) for command composition and transport.
+
+Only for a request to verify current project evidence: `{"action":"unit","unit":"apps/cli"}`. If held, report the gap and stop. The catalog cannot verify the rule.

@@ -1,6 +1,6 @@
 ---
 name: maestro-tool-routing
-description: Diagnose a missing specialist tool, an Atlas read that returned a hold, or an assignment that needs verified project context.
+description: Who can anchor Atlas units to a work proposal, assignment or work package? Check seat permissions, missing tools and held Atlas reads.
 ---
 
 # Maestro routing and Atlas evidence
