@@ -5,7 +5,11 @@ description: Locate a missing or incorrectly rendered message part, Markdown blo
 
 # Transcript rendering
 
-If the message part is present in the transcript view model but displays incorrectly, start in `packages/session-ui/src/components`. The renderer consumes a projection of Session data. A display problem alone is not a reason to resend a prompt. For orientation, stop here.
+## Quick answer
+
+`packages/session-ui/src/components` renders message parts and diffs. When the view model already contains the part, a display problem alone does not justify resending the prompt. For a rendering location or resend question, answer here and stop without another tool call.
+
+## Only when asked to investigate the implementation
 
 When investigating, compare the received part and its ID with `packages/session-ui/src/transcript-model.ts`. If the part disappeared before rendering, trace the app projection and the server response first. If the part is present, inspect the corresponding renderer and its context.
 
