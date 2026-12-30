@@ -3012,5 +3012,21 @@
       ".github/workflows/storybook.yml": "100644:ad1635f99c61e5ee6678a37f592ea3382e841f0b"
     },
     "note": "Independent Storybook action modernization slice of historical #1906 and current #2131: replace only the immutable default checkout v4.3.1 reference with v7.0.1 commit 3d3c42e5aac5ba805825da76410c181273ba90b1. Parsed YAML matches after restoring that single uses value; all existing manual/epic admission, concurrency, permissions, Ubuntu runner, default checkout inputs, setup-bun and exact bun --cwd apps/storybook build command are unchanged. Repository owner approved equivalent functional qualification through the existing test:ci hosted entrypoint, not a claim that the named Storybook workflow was manually dispatched. Actual historical run 52758976524 demonstrated this exact new checkout action, Ubuntu 24.04, Node 24 and Bun 1.3.14, the real Storybook build and nonempty output, with disposable manifest and smoke fixture only and automatic cleanup. Board #2135 then landed relevant app-shell/generated-client changes; same authorized exact current-base test:ci proof snapshot 160300bc413ae2583e61c675339550b24e484486 must actually pass before integration; no reuse of stale product evidence. Existing Genesis design claims remain applicable; no source, trigger, authority, judge, release or Board implementation changes. This records the exact scope and evidence requirement, not current-host success."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:a-03",
+      "S5:platform200:a-04",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:manifest",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
+    ],
+    "sources": {
+      ".github/workflows/nix-eval.yml": "100644:c4b34c3f3385d3806adb5507c4c218bf1af8b54b"
+    },
+    "note": "Independent nix-eval action modernization slice of historical #1906 and successor #2131: replace exactly checkout v6.0.2 with immutable v7.0.1 (3d3c42e5aac5ba805825da76410c181273ba90b1) and nixbuild/nix-quick-install-action v34 with immutable v36 (e0ea8f6061c766e5c1d927cea8be769a1c5108a9), explicitly select Nix 2.35.6 as in the already qualifying native toolchain #2126. Parsed workflow equality after restoring two uses and removing only explicit nix_version confirms triggers, concurrency, permissions, host, timeout, full flake metadata/show and twelve drvPath evaluation commands are unchanged. Earlier actual v36/Nix2.35.6 four-native-host proof 52620767514 and 52620782795 remains independent action-install evidence. Owner approved an equivalent functional proof using the existing disposable Linux test:ci runner, checksum-verified official NixOS 2.35.6 x86_64 archive (SHA256 b12ab64a291e41846b9da37b7f56eafa7683deaa267bafb2ed43440ab2f45f13) with no daemon/channel/profile edits, exact original workflow shell body hash c36cc8d92aa2e29cdd17c71b33d0aab77cc1239733dffe1c5d066f2f2c6a5122 in a clean detached exact dev bca6a011113633069950a129c7ac98ee9836341c outside temporary fixture and manifest. Actual run 52782639103 successfully installed the verified Nix2.35.6 but linked shallow worktree metadata could not find its parent object; cleanup passed and no functional qualification is claimed for that run. Corrected disposable run 52784565218 on the same exact dev with standalone depth=1 checkout (actual Nix metadata shallow=1, exact locked revision) passed the original shell body: metadata and full flake show, eight package and four devShell drvPath evaluations, clean exact source before/after, node smoke 1/0 and automatic cleanup. Equivalent functional proof, not named manual workflow dispatch; separate actual v36 installation proof retained. No Nix distribution, release/signing, product, policy, authority or other owner changes. Existing Genesis platform claims remain applicable."
   }
 ]
