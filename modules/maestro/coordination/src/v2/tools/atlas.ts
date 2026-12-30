@@ -25,7 +25,9 @@ const closed = { parseOptions: { onExcessProperty: "error" } } as const
 const Catalog = Schema.Struct({ action: Schema.Literal("catalog") }).annotate(closed)
 const Unit = Schema.Struct({
   action: Schema.Literal("unit"),
-  unit: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(256)),
+  unit: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(256)).annotate({
+    description: "Exact unit ID as a string. Copy the value from the skill or catalog, not the whole object.",
+  }),
 }).annotate(closed)
 // Native upstream seat only: anchors exact verified units to proposed work (see `anchor`).
 const Anchor = Schema.Struct({
@@ -37,7 +39,14 @@ const Anchor = Schema.Struct({
     Schema.isUnique(),
   ),
 }).annotate(closed)
-export const Input = Schema.Union([Catalog, Unit, Anchor])
+// Some providers omit fields nested in a top-level union. Advertise the fields
+// directly but still decode against the closed, action-specific contracts.
+export const Input = Schema.Struct({
+  action: Schema.Literals(["unit", "catalog", "anchor"]),
+  unit: Schema.optionalKey(Unit.fields.unit),
+  target: Schema.optionalKey(Anchor.fields.target),
+  units: Schema.optionalKey(Anchor.fields.units),
+}).annotate(closed).pipe(Schema.decodeTo(Schema.Union([Catalog, Unit, Anchor])))
 
 export type Coverage =
   | Effect.Success<ReturnType<typeof MaestroAtlasSourceV2.catalog>>["coverage"]
@@ -60,7 +69,7 @@ export type Result = { readonly title: string; readonly output: string; readonly
 export const Output = Schema.Struct({ title: Schema.String, output: Schema.String, atlasContext: Schema.Unknown })
 
 export const description =
-  'Read verified Atlas Knowledge/Own context: {"action":"catalog"} returns bounded unit/territory metadata, not bodies; {"action":"unit","unit":"exact ID"} loads complete, fresh, current verified bytes. The native review seat may catalog and unit only. The upstream seat may anchor exact selected units to proposed work: {"action":"anchor","target":{"kind":"assignment|work-package","id":"work ID"},"units":["exact ID"]}. A hold is not-run with its reason, never an absence claim. Return reference binds verified bodies to this actual call; no approval or Knowledge promotion. No nearest-name selection or owner/root arguments. Holds block only claims dependent on missing context.'
+  'Verify Atlas Knowledge/Own claims with {"action":"unit","unit":"exact ID"}. Use the exact ID from the skill directly. Only if the ID is unknown, discover it with {"action":"catalog"}. Catalog returns bounded metadata, never rule evidence. Read the complete fresh unit before confirming a rule. The native review seat may catalog and unit only. The upstream seat may anchor exact selected units to proposed work: {"action":"anchor","target":{"kind":"assignment|work-package","id":"work ID"},"units":["exact ID"]}. A hold is not-run with its reason, never an absence claim. Return reference binds verified bodies to this actual call; no approval or Knowledge promotion. No nearest-name selection or owner/root arguments. Holds block only claims dependent on missing context.'
 
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
@@ -129,6 +138,10 @@ const layer = Layer.effectDiscard(
                     notRun: true,
                     reason: result.failure.reason,
                     evidence: result.failure.evidence,
+                    ...(input.action === "unit" && result.failure.retryUnit && {
+                      retry: { action: "unit", unit: result.failure.retryUnit },
+                      guidance: "No rule verified. For orientation use the skill. For verification call atlas_context with retry as the exact input.",
+                    }),
                   }),
                   atlasContext: {
                     projectID: session.projectID,
@@ -173,7 +186,10 @@ const layer = Layer.effectDiscard(
                 } satisfies Result
               return {
                 title: "unit" in value ? `Atlas Own: ${value.unit}` : "Atlas context catalog",
-                output: JSON.stringify(value),
+                output: JSON.stringify("unit" in value ? value : {
+                  ...value,
+                  guidance: "Metadata only. To verify a rule, call atlas_context with action unit and the exact unit string. If the read fails, report the rule as unverified.",
+                }),
                 atlasContext: {
                   projectID: value.projectID,
                   sourceIdentity: value.sourceIdentity,

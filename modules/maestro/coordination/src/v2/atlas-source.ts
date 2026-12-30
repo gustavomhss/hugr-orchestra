@@ -42,6 +42,7 @@ export function reader(id: string, seats: MaestroSeats.Interface): Owner | "maes
 export class Held extends Schema.TaggedErrorClass<Held>()("MaestroAtlasV2.Held", {
   reason: Schema.String,
   evidence: Schema.Array(Schema.String),
+  retryUnit: Schema.optionalKey(Schema.String),
 }) {}
 
 export type Placement = { readonly projectID: string; readonly directory: string }
@@ -104,6 +105,16 @@ export const catalog = Effect.fn("MaestroAtlasV2.catalog")(function* (services: 
 /** The complete, fresh, verified bytes of one exact unit. */
 export const unit = Effect.fn("MaestroAtlasV2.unit")(function* (services: Services, placement: Placement, id: string) {
   const source = yield* read(services, placement)
+  // A reference is not an authorization to load a different unit. Suggest a
+  // separate exact read only when the verified receipts agree on one target.
+  if (!source.context.units.some((entry) => entry.unit === id)) {
+    const matches = source.context.units.filter(({ receipt }) =>
+      receipt.factIds.includes(id) || Object.hasOwn(receipt.sourceBlobs, id),
+    )
+    if (matches.length === 1 && complete(matches[0]) && matches[0].unit.length <= 256)
+      return yield* new Held({ reason: "unit-missing-or-ambiguous", evidence: [id], retryUnit: matches[0].unit })
+    return yield* held("unit-missing-or-ambiguous", [id])
+  }
   const loaded = yield* loadSkill(services, placement, source, id)
   const selected = source.context.units.find((candidate) => candidate.unit === loaded.unit)
   if (!selected) return yield* held("unit-missing-or-ambiguous", [id])
