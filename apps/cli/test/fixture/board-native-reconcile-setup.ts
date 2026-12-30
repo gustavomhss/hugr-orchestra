@@ -5,7 +5,9 @@ import assert from "node:assert/strict"
 import fs from "node:fs/promises"
 import path from "node:path"
 const root=process.argv[2]
-if(!root||process.env.ORCHESTRA_LOCAL_TESTS!=='1'||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE!=='1'||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE!=='1')throw Error('Explicit local reconcile fixture only')
+const startMode=process.env.BOARD_NATIVE_START_PLANNING_FIXTURE
+if(startMode!==undefined&&!['ready','clarify','cap-during','unknown'].includes(startMode))throw Error('Explicit start planning fixture mode required')
+if(!root||(process.env.ORCHESTRA_LOCAL_TESTS!=='1'&&!(startMode&&process.env.CI==='true'))||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE!=='1'||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE!=='1')throw Error('Explicit reconcile fixture only')
 const coldMode=process.env.BOARD_NATIVE_TASK_PREPARE_COLD_FIXTURE
 if(coldMode!==undefined&&!['seed','recover','seed-preseal','recover-preseal'].includes(coldMode))throw Error('Explicit seed/recover fixture mode required')
 const preSealSeed=coldMode==='seed-preseal',preSealRecover=coldMode==='recover-preseal'
@@ -117,6 +119,7 @@ const {TaskGovernance}=await import("@orchestra/core/tool/task-governance")
 await Promise.all([directory,path.join(root,'data'),path.join(root,'config')].map(dir=>fs.mkdir(dir,{recursive:true})))
 let projectID:import('@orchestra/schema/project-id').ProjectID|undefined=(cold?.receipt??cold?.partial)?.coreProjectID,script:string[]=[]
 let calls=0,transportAttempts=0,reviewSeed=false,reviewCalls=0
+let afterFirstStartTransport:import('effect').Effect.Effect<void,unknown>|undefined
 let generalSeed:{model:import('@orchestra/schema/model').Model.Ref;prompt:string;reply:string}|undefined,generalCalls=0
 let taskSeed=false,taskCalls=0
 let taskLucySeed:{model:import('@orchestra/schema/model').Model.Ref;validationID:string;workCard:string;artifact:{baseSHA:string;headSHA:string;changedPaths:readonly string[];sha256:string;worktree:string}}|undefined,taskLucyCalls=0,taskLucyAnalyzerCalls=0,taskLucyRecordReturned=0
@@ -176,6 +179,7 @@ if(taskSeed){
  assert.ok(tools.find(t=>t.id==='schema-write'));assert.notEqual(tools.find(t=>t.id==='schema-write')?.result.type,'error');assert.equal(tools.find(t=>t.id==='foreign-write')?.result.type,'error')
  return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.textStart({id:'task-reply'}),LLMEvent.textDelta({id:'task-reply',text:'Controlled native Task wrote reviewed schema only.'}),LLMEvent.textEnd({id:'task-reply'}),LLMEvent.stepFinish({index:0,reason:'stop'}),LLMEvent.finish({reason:'stop'})])
 }
+  if(startMode==='unknown')return Stream.fail(new LLMError({module:'fixture',method:'transport',reason:new TransportReason({message:'Controlled uncertain admission dispatch',kind:'connection'})}))
   let text:string|undefined
   if(reviewSeed){
     const brief=request.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n')??''
@@ -193,7 +197,9 @@ if(taskSeed){
     text=script.shift();if(!text||request.tools.length)throw Error('Unexpected fixture provider invocation or offered tools')
     calls++
   }
-  return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.textStart({id:'reply'}),LLMEvent.textDelta({id:'reply',text}),LLMEvent.textEnd({id:'reply'}),LLMEvent.stepFinish({index:0,reason:'stop'}),LLMEvent.finish({reason:'stop'})])
+  const result=Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.textStart({id:'reply'}),LLMEvent.textDelta({id:'reply',text}),LLMEvent.textEnd({id:'reply'}),LLMEvent.stepFinish({index:0,reason:'stop'}),LLMEvent.finish({reason:'stop'})])
+  if(startMode==='cap-during'&&calls===1&&afterFirstStartTransport){const hook=afterFirstStartTransport;afterFirstStartTransport=undefined;return Stream.unwrap(hook.pipe(Effect.orDie,Effect.as(result)))}
+  return result
 }))}))
 const config=Layer.succeed(Config.Service,Config.Service.of({entries:()=>Effect.succeed(projectID?[new Config.Document({type:'document',info:new Config.Info({maestro:{atlas:{projectID,directory:'.'}}})})]:[])}))
 let lostPreSeal=0
@@ -321,7 +327,7 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  let dropKind:'admission-recorded'|'plan-ready'|'plan-review-recorded'|'task-queue-recorded'|'task-turn-recorded'|'task-turn-held'|'task-review-prepared'|'task-review-recorded'|'task-review-blocked'|'task-grade-recorded'|'task-accepted'|'wp-integration-queued'|'wp-assessment-recorded'|'wp-officially-closed'|undefined,dropped:unknown
  const server=yield* Effect.acquireRelease(Effect.sync(()=>Bun.serve({hostname:'127.0.0.1',port:0,fetch:async req=>{
   const response=await web.handler(req)
- if(dropKind&&req.method==='POST'&&(/\/(planning\/reconcile|task\/(prepare|reconcile|review\/(prepare|reconcile)|grade\/reconcile|accept)|integration\/(prepare|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
+ if(dropKind&&req.method==='POST'&&(/\/(planning\/(?:reconcile|start)|task\/(prepare|reconcile|review\/(prepare|reconcile)|grade\/reconcile|accept)|integration\/(prepare|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
    const body:unknown=await response.clone().json()
    if(typeof body==="object"&&body!==null&&"kind" in body&&body.kind===dropKind){dropped=body;dropKind=undefined;return Response.json({message:'Controlled lost acknowledgment after actual commit'},{status:503})}
   }
@@ -350,6 +356,86 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  assert.equal((yield* request('/issue/'+other.issue.id+'/planning/reconcile','POST',checkpoint)).status,409)
  assert.equal(calls,0)
  const readyAssessment={kind:'work',goal:singleTaskWP?'CSV schema contract':'CSV export',known:[{text:singleTaskWP?'CSV column order requested':'CSV requested',source:'stakeholder'}],proposals:[],unknowns:[],uncertainty:'Bounded fixture',activeWorkEffect:'none',reason:'Goal clear'}
+ const field=(value:string)=>({value,source:'upstream' as const})
+ const tasks=[
+  {key:'schema',title:'Specify CSV schema',goal:'Define accepted column order',workCard:'## Completeness Criteria\nSpecify every column.\n## Success Criteria\nColumn order exact.\n## Invariants\nExisting API preserved.\n## Quality Standards\nExplicit typed schema.\n## Definition of Done\nSchema reviewed.',dependsOn:[]},
+  {key:'export',title:'Implement CSV export',goal:'Export using accepted schema',workCard:'## Completeness Criteria\nExport all rows.\n## Success Criteria\nCSV matches schema.\n## Invariants\nNo API regressions.\n## Quality Standards\nDeterministic output.\n## Definition of Done\nExport tests pass.',dependsOn:['schema']}
+ ].slice(0,singleTaskWP?1:2).map(t=>({...t,...(preparePositive?{workflow:{documentID:saved.id,parameters:{},writePaths:[t.key==='schema'?'src/schema':'src/export']}}:{})}))
+ const proposal={tasks,workCard:singleTaskWP?'## Completeness Criteria\nDefine every CSV column in the schema contract.\n## Success Criteria\nExact accepted column order.\n## Invariants\nExisting API preserved; no export implementation changes.\n## Quality Standards\nExplicit deterministic schema contract.\n## Definition of Done\nNamed API-contract case and required receipts pass.':'## Completeness Criteria\nCSV export included.\n## Success Criteria\nCSV matches accepted columns.\n## Invariants\nExisting API preserved.\n## Quality Standards\nTyped deterministic output.\n## Definition of Done\nRequired tests and receipts pass.',methodVersion:'plan-v1',goal:field(singleTaskWP?'CSV schema contract':'CSV export'),acceptance:[field(singleTaskWP?'Named schema column contract satisfied':'CSV downloads')],scope:[field('backend')],units:[units[0]],constraints:[],reviewRequirement:field('cold review'),assumptions:[],risks:[],workflow:{documentID:saved.id,parameters:{},writePaths:singleTaskWP?['src/schema']:['src']}}
+ const planReply=['Draft only.','```board-plan',JSON.stringify(proposal),'```','```upstream-result',JSON.stringify({outcome:'done',artifacts:[{kind:'plan',path:'docs/plan.md'}],blockers:[],risks:[],nextActions:['Validate planned scope']}),'```'].join('\n')
+ if(startMode){
+  const startRoute=route+'/start'
+  const startInput={projectID:checkpoint.projectID,dispatchEventID:checkpoint.dispatchEventID,expectedRevision:checkpoint.expectedRevision}
+  const start=(body=startInput)=>request(startRoute,'POST',body)
+  const initialInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+  const initialJournal=yield* board.nativeJournal(parent.projectID,cap.issue.id)
+  delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLANNING
+  assert.equal((yield* start()).status,409);assert.equal(transportAttempts,0)
+  process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLANNING='1'
+  const options=checkedHTTP(yield* request(route),BoardSchema.NativePlanningOptions)
+  assert.equal(options.status,200);assert.deepEqual(options.body.preparation?.startCheckpoint,{dispatchEventID:startInput.dispatchEventID,expectedRevision:startInput.expectedRevision})
+  assert.equal((yield* start({...startInput,expectedRevision:startInput.expectedRevision+1})).status,409)
+  assert.equal((yield* start({...startInput,dispatchEventID:'evt_foreign'})).status,409)
+  assert.equal((yield* request('/issue/'+other.issue.id+'/planning/start','POST',startInput)).status,409)
+  assert.equal((yield* start({...startInput,projectID:'foreign-board' as typeof startInput.projectID})).status,409)
+  yield* board.settings('REC',{budget_usd:0,reason:'Exact start resource cap'},'owner')
+  assert.equal((yield* start()).status,409);assert.equal(transportAttempts,0)
+  yield* board.settings('REC',{budget_usd:null,reason:'Restore exact start resource gate'},'owner')
+  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),initialInputs)
+  assert.deepEqual(yield* board.nativeJournal(parent.projectID,cap.issue.id),initialJournal)
+  const assessment=startMode==='clarify'?{...readyAssessment,unknowns:['Missing required access'],reason:'Material blocker'}:readyAssessment
+  script=['```board-admission\n'+JSON.stringify(assessment)+'\n```',...(startMode==='clarify'?[]:[planReply])]
+  if(startMode==='unknown'){
+   assert.equal((yield* start()).status,409);assert.equal(transportAttempts,1)
+   const uncertain=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+   assert.ok(uncertain.find(x=>x.id===stage.body.authorityInputID)?.promoted_seq!=null)
+   assert.equal(uncertain.find(x=>x.id===stage.body.inputID)?.promoted_seq,null)
+   assert.equal((yield* start()).status,409);assert.equal(transportAttempts,1)
+   assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),uncertain)
+   const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni'));const omni=Omni.snapshot()
+   assert.ok(omni.spawns>0);assert.equal(omni.delegations,0)
+   console.log('BOARD_PLANNING_START',JSON.stringify({mode:startMode,actualHTTP:true,transportAttempts,planningPromoted:false,unknownNotRetried:true,omni}));return
+  }
+  if(startMode==='cap-during'){
+   afterFirstStartTransport=board.settings('REC',{budget_usd:0,reason:'Cap changed during admitted authority transport'},'owner').pipe(Effect.asVoid)
+   assert.equal((yield* start()).status,409);assert.equal(transportAttempts,1)
+   const now=yield* board.nativeState('REC',cap.issue.number);assert.equal(now?.column,'archie-plan')
+   const planInput=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,(yield* Effect.promise(()=>import('@orchestra/core/session/message'))).SessionMessage.ID.make(stage.body.inputID))).get().pipe(Effect.orDie)
+   assert.equal(planInput?.promoted_seq,null);assert.equal((yield* start()).status,409);assert.equal(transportAttempts,1)
+   // A completed authority reply is not unknown: once capacity is explicitly restored,
+   // the same checkpoint may resume planning without dispatching authority again.
+   yield* board.settings('REC',{budget_usd:null,reason:'Restore fixture resources after hold'},'owner')
+   const restored=checkedHTTP(yield* start(),BoardSchema.NativePlanningReconcileReceipt)
+   assert.equal(restored.status,200);assert.equal(restored.body.kind,'plan-ready');assert.equal(transportAttempts,2)
+   assert.equal((yield* board.nativeState('REC',cap.issue.number))?.column,'lucy-plan')
+   assert.deepEqual((yield* start()).body,restored.body);assert.equal(transportAttempts,2)
+   const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni'));const omni=Omni.snapshot()
+   assert.ok(omni.spawns>0);assert.equal(omni.delegations,0)
+   console.log('BOARD_PLANNING_START',JSON.stringify({mode:startMode,actualHTTP:true,transportAttempts,heldBeforePlanning:true,capHeld:true,retainedAuthorityRecovered:true,omni}));return
+  }
+  dropKind=startMode==='ready'?'plan-ready':'admission-recorded'
+  const pair=yield* Effect.all([start(),start()],{concurrency:2})
+  const lost=pair.find(x=>x.status===503),success=pair.find(x=>x.status===200);assert.ok(lost&&success,JSON.stringify(pair));const droppedStart=dropped
+  const actual=checkedHTTP(success,BoardSchema.NativePlanningReconcileReceipt)
+  assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedStart)
+  assert.equal(actual.body.kind,startMode==='ready'?'plan-ready':'admission-recorded')
+  const finalInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),facts=yield* BoardMetricFacts.read(db,[parent.id,stage.body.sessionID])
+  assert.deepEqual((yield* start()).body,actual.body);assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),finalInputs)
+  assert.deepEqual(yield* BoardMetricFacts.read(db,[parent.id,stage.body.sessionID]),facts)
+  const now=yield* board.nativeState('REC',cap.issue.number)
+  if(startMode==='ready'){
+   assert.equal(now?.column,'lucy-plan');assert.equal(transportAttempts,2);assert.ok(actual.body.kind==='plan-ready')
+   const read=yield* board.nativeProject(parent.projectID);assert.ok(read.kind==='bound')
+   const verified=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+read.through));assert.equal(verified.status,200);assert.equal(verified.body.tasks.length,2);assert.equal(verified.body.review.receiptID,null)
+   assert.equal(now?.planReviewRef,undefined);assert.equal(now?.mandate,undefined)
+  }else{
+   assert.ok(actual.body.kind==='admission-recorded');assert.equal(actual.body.outcome,'CLARIFY');assert.equal(now?.column,'archie-plan');assert.equal(transportAttempts,1)
+  }
+  const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni'));const omni=Omni.snapshot()
+  assert.ok(omni.spawns>0);assert.equal(omni.delegations,0)
+  console.log('BOARD_PLANNING_START',JSON.stringify({mode:startMode,actualHTTP:true,transportAttempts,receipt:actual.body,lostAcknowledgmentRecovered:true,concurrentDuplicateTransport:false,duplicateTransport:false,column:now?.column,omni}))
+  return
+ }
  script=['```board-admission\n'+JSON.stringify(readyAssessment)+'\n```']
  const authorityDrain=yield* exec.exclusive(parent.id,exec.withRunner(parent.id,r=>BoardPlanningSession.withFrameRun(db,parent.id,stage.body.authorityInputID,r.run({sessionID:parent.id,force:false}))),{discardPending:false})
  assert.ok(Option.isSome(authorityDrain));assert.equal(script.length,0);assert.equal(calls,1)
@@ -362,13 +448,7 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  assert.deepEqual((yield* post()).body,admitted.body)
  assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),noNewAdmission);assert.deepEqual(yield* BoardMetricFacts.read(db,[parent.id,stage.body.sessionID]),admissionFacts);assert.equal(calls,1)
  assert.equal((yield* post({...checkpoint,checkpoint:'plan'})).status,409)
- const field=(value:string)=>({value,source:'upstream' as const})
- const tasks=[
-  {key:'schema',title:'Specify CSV schema',goal:'Define accepted column order',workCard:'## Completeness Criteria\nSpecify every column.\n## Success Criteria\nColumn order exact.\n## Invariants\nExisting API preserved.\n## Quality Standards\nExplicit typed schema.\n## Definition of Done\nSchema reviewed.',dependsOn:[]},
-  {key:'export',title:'Implement CSV export',goal:'Export using accepted schema',workCard:'## Completeness Criteria\nExport all rows.\n## Success Criteria\nCSV matches schema.\n## Invariants\nNo API regressions.\n## Quality Standards\nDeterministic output.\n## Definition of Done\nExport tests pass.',dependsOn:['schema']}
- ].slice(0,singleTaskWP?1:2).map(t=>({...t,...(preparePositive?{workflow:{documentID:saved.id,parameters:{},writePaths:[t.key==='schema'?'src/schema':'src/export']}}:{})}))
- const proposal={tasks,workCard:singleTaskWP?'## Completeness Criteria\nDefine every CSV column in the schema contract.\n## Success Criteria\nExact accepted column order.\n## Invariants\nExisting API preserved; no export implementation changes.\n## Quality Standards\nExplicit deterministic schema contract.\n## Definition of Done\nNamed API-contract case and required receipts pass.':'## Completeness Criteria\nCSV export included.\n## Success Criteria\nCSV matches accepted columns.\n## Invariants\nExisting API preserved.\n## Quality Standards\nTyped deterministic output.\n## Definition of Done\nRequired tests and receipts pass.',methodVersion:'plan-v1',goal:field(singleTaskWP?'CSV schema contract':'CSV export'),acceptance:[field(singleTaskWP?'Named schema column contract satisfied':'CSV downloads')],scope:[field('backend')],units:[units[0]],constraints:[],reviewRequirement:field('cold review'),assumptions:[],risks:[],workflow:{documentID:saved.id,parameters:{},writePaths:singleTaskWP?['src/schema']:['src']}}
- script=[['Draft only.','```board-plan',JSON.stringify(proposal),'```','```upstream-result',JSON.stringify({outcome:'done',artifacts:[{kind:'plan',path:'docs/plan.md'}],blockers:[],risks:[],nextActions:['Validate planned scope']}),'```'].join('\n')]
+ script=[planReply]
  const childID=SessionV2.ID.make(stage.body.sessionID)
  const drained=yield* exec.exclusive(childID,exec.withRunner(childID,r=>BoardPlanningSession.withRun(db,childID,admitted.body.receiptID,r.run({sessionID:childID,force:false}))),{discardPending:false})
  assert.ok(Option.isSome(drained));assert.equal(script.length,0);assert.equal(calls,2)

@@ -1,0 +1,52 @@
+import { expect, test } from "bun:test"
+import { randomBytes } from "node:crypto"
+import fs from "node:fs/promises"
+import os from "node:os"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const fixture=fileURLToPath(new URL("./fixture/board-native-reconcile-setup.ts",import.meta.url))
+// Enter through prepare/finish's normal executable: the new scoped mode returns after actual HTTP start.
+const entry=fileURLToPath(new URL("./fixture/board-native-reconcile.ts",import.meta.url))
+
+async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"){
+  const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"board-plan-start-")))
+  const home=path.join(root,"home"),project=path.join(root,"project"),credential=path.join(root,"key")
+  await Promise.all([fs.mkdir(home),fs.mkdir(project)])
+  await fs.writeFile(credential,randomBytes(32).toString("base64"),{mode:0o600,flag:"wx"})
+  const env={
+    PATH:process.env.PATH??"",HOME:home,USERPROFILE:home,
+    XDG_CONFIG_HOME:path.join(home,"config"),XDG_CACHE_HOME:path.join(home,"cache"),XDG_DATA_HOME:path.join(project,"data"),XDG_STATE_HOME:path.join(home,"state"),
+    TMPDIR:root,TMP:root,TEMP:root,GIT_CONFIG_NOSYSTEM:"1",GIT_CONFIG_GLOBAL:path.join(home,".gitconfig"),
+    ORCHESTRA_TEST_HOME:home,ORCHESTRA_CREDENTIAL_KEY_FILE:credential,ORCHESTRA_INHERIT_CREDENTIALS:"0",
+    ORCHESTRA_DB:":memory:",ORCHESTRA_DISABLE_MODELS_FETCH:"true",ORCHESTRA_DISABLE_AUTOUPDATE:"true",ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD:"1",
+    ORCHESTRA_CHANNEL:"dev",CI:process.env.CI??"",ORCHESTRA_LOCAL_TESTS:process.env.ORCHESTRA_LOCAL_TESTS??"",ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER:"1",
+    HUGR_OMNI_ADDON:process.env.HUGR_OMNI_ADDON??"",HUGR_OMNI_SUPERVISOR:process.env.HUGR_OMNI_SUPERVISOR??"",
+    ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE:"1",ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE:"1",
+    ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_PLAN:"1",
+    BOARD_NATIVE_START_PLANNING_FIXTURE:mode,
+  }
+  try{
+    const child=Bun.spawn([process.execPath,"--no-env-file",entry,project],{cwd:path.resolve(path.dirname(fixture),"../.."),env,stdin:"ignore",stdout:"pipe",stderr:"pipe",timeout:90_000})
+    const [out,err,exit]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])
+    if(exit!==0)throw Error("Native planning start "+mode+" failed ("+exit+")\n"+err.slice(-10000)+"\n"+out.slice(-3500))
+    const rows=out.split("\n").filter(x=>x.startsWith("BOARD_PLANNING_START "))
+    expect(rows).toHaveLength(1)
+    const receipt=JSON.parse(rows[0]!.slice("BOARD_PLANNING_START ".length))
+    expect(receipt.omni.spawns).toBeGreaterThan(0)
+    expect(receipt.omni.delegations).toBe(0)
+    console.log('native planning start',JSON.stringify({mode,transportAttempts:receipt.transportAttempts,column:receipt.column,omni:receipt.omni}))
+    return receipt
+  } finally { await fs.rm(root,{recursive:true,force:true}) }
+}
+
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP start runs exact planning only once, returns retained outcomes and holds real cap changes",async()=>{
+  const ready=await pilot("ready")
+  expect(ready).toMatchObject({mode:"ready",actualHTTP:true,transportAttempts:2,receipt:{kind:"plan-ready"},lostAcknowledgmentRecovered:true,concurrentDuplicateTransport:false,duplicateTransport:false,column:"lucy-plan"})
+  const clarify=await pilot("clarify")
+  expect(clarify).toMatchObject({mode:"clarify",actualHTTP:true,transportAttempts:1,receipt:{kind:"admission-recorded",outcome:"CLARIFY"},lostAcknowledgmentRecovered:true,concurrentDuplicateTransport:false,duplicateTransport:false,column:"archie-plan"})
+  const cap=await pilot("cap-during")
+  expect(cap).toMatchObject({mode:"cap-during",actualHTTP:true,transportAttempts:2,heldBeforePlanning:true,capHeld:true,retainedAuthorityRecovered:true})
+  const unknown=await pilot("unknown")
+  expect(unknown).toMatchObject({mode:"unknown",actualHTTP:true,transportAttempts:1,planningPromoted:false,unknownNotRetried:true})
+}, 180_000)
