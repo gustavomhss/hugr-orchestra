@@ -93,14 +93,27 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
       ),
     ),
   )
+  const areas = {
+    "desktop-startup-map": "apps/desktop",
+    "cli-service-identity": "apps/cli",
+    "core-session-admission": "packages/core",
+    "maestro-tool-routing": "modules/maestro/coordination",
+    "shared-app-routing": "packages/app-shell",
+    "session-transcript-rendering": "packages/session-ui",
+    "tui-input-routing": "packages/tui",
+    "model-provider-adapters": "packages/llm",
+    "api-route-contract": "packages/protocol",
+    "http-handler-routing": "packages/server",
+    "client-api-generation": "packages/client",
+    "relay-acceptance": "modules/relay",
+  }
   for (const id of ["maestro", "backend", "archie"]) {
     const available = SkillV2.available(list, agent(id))
-    for (const name of ["desktop-startup-map", "cli-service-identity", "core-session-admission", "maestro-tool-routing"]) {
+    for (const [name, unit] of Object.entries(areas)) {
       const guide = available.find((entry) => entry.name === name)
       if (!guide) throw new Error(`${id} cannot discover ${name}`)
       expect(guide.location).toBe(AbsolutePath.make(path.join(directory, name, "SKILL.md")))
-      const unit = guide.content.match(/"unit":"([^"]+)"/)?.[1]
-      if (!unit) throw new Error(`Missing unit in ${name}`)
+      expect(guide.content).toContain(JSON.stringify({ action: "unit", unit }))
       expect(await Bun.file(path.join(root, unit, "package.json")).exists()).toBe(true)
       const link = guide.content.match(/\]\(([^)]+\.md)\)/)?.[1]
       if (!link) throw new Error(`Missing Genesis source in ${name}`)

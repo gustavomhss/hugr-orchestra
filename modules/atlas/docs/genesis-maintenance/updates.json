@@ -7,9 +7,17 @@
       ".orchestra/skills/core-session-admission/SKILL.md": "100644:7d8bb0d6ff7c4df5b6982cd59e1c618d34d23861",
       ".orchestra/skills/desktop-startup-map/SKILL.md": "100644:52e280a266d824eba536ba7e30b525337b592054",
       ".orchestra/skills/maestro-tool-routing/SKILL.md": "100644:3001fdbc39749698b3a739c997602f2c664ae7a3",
-      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:66529c049e385fa5e5e63e43ac4d7d6f4f46e91f"
+      ".orchestra/skills/api-route-contract/SKILL.md": "100644:5055d48d8261158f774c53b718f1bdee617f9610",
+      ".orchestra/skills/client-api-generation/SKILL.md": "100644:021719d28f997328485f6bf372f9f8d4e9f3d6bd",
+      ".orchestra/skills/http-handler-routing/SKILL.md": "100644:84f23e3912622b420025c14091a1fcaa021cb467",
+      ".orchestra/skills/model-provider-adapters/SKILL.md": "100644:99afde85af59cf988c58d3a7e0c28cd74662ad52",
+      ".orchestra/skills/relay-acceptance/SKILL.md": "100644:d95541024166b1318158d779ab8f736dfb52ee59",
+      ".orchestra/skills/session-transcript-rendering/SKILL.md": "100644:7a82e6546263c17c50dd378b78a82940405d4143",
+      ".orchestra/skills/shared-app-routing/SKILL.md": "100644:73cd62eead9e2b18b15361100abb11bb357253f4",
+      ".orchestra/skills/tui-input-routing/SKILL.md": "100644:193e5c740f0f9ce114a02b14c3c54343608f1d23",
+      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:d62429675461988e9a8a8a5c396ea8e8ae45497e"
     },
-    "note": "Four project skills connect Desktop startup, CLI registration, Core admission and Maestro routing to maintained Genesis documents. Unit lookups require a configured project snapshot. These orientation guides do not supply verified ownership or grant tools."
+    "note": "Twelve project skills link Desktop, CLI, Core, Maestro, shared UI, transcripts, TUI, LLM adapters, Protocol, Server, Client and Relay to maintained Genesis documents. The discovery test checks each expected unit request. Verification still requires a configured snapshot and tool permission."
   },
   {
     "decision": "updated",
