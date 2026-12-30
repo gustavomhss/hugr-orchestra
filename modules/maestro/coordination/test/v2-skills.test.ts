@@ -106,6 +106,12 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
     "http-handler-routing": "packages/server",
     "client-api-generation": "packages/client",
     "relay-acceptance": "modules/relay",
+    "genesis-proposal-review": "modules/atlas/packages/genesis",
+    "atlas-fact-freshness": "modules/atlas/packages/grounding",
+    "atlas-fact-approval": "modules/atlas/packages/knowledge",
+    "atlas-memory-scope": "modules/atlas/packages/memory",
+    "atlas-own-export": "modules/atlas/packages/adapter-io",
+    "atlas-briefing-checks": "modules/atlas/packages/retrieval",
   }
   for (const id of ["maestro", "backend", "archie"]) {
     const available = SkillV2.available(list, agent(id))
