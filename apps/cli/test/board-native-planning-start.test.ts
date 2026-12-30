@@ -9,7 +9,7 @@ const fixture=fileURLToPath(new URL("./fixture/board-native-reconcile-setup.ts",
 // Enter through prepare/finish's normal executable: the new scoped mode returns after actual HTTP start.
 const entry=fileURLToPath(new URL("./fixture/board-native-reconcile.ts",import.meta.url))
 
-async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"){
+async function pilot(mode:"ready"|"clarify"|"cap-during"|"unknown"|"review"|"review-unknown"){
   const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"board-plan-start-")))
   const home=path.join(root,"home"),project=path.join(root,"project"),credential=path.join(root,"key")
   await Promise.all([fs.mkdir(home),fs.mkdir(project)])
@@ -50,3 +50,13 @@ test.skipIf(process.platform!=="linux")("explicit native Board HTTP start runs e
   const unknown=await pilot("unknown")
   expect(unknown).toMatchObject({mode:"unknown",actualHTTP:true,transportAttempts:1,planningPromoted:false,unknownNotRetried:true})
 }, 180_000)
+
+test.skipIf(process.platform!=="linux")("explicit native Board HTTP Lucy start records only the independent retained verdict or a genuine host blocker",async()=>{
+  const review=await pilot("review")
+  expect(review).toMatchObject({mode:"review",actualHTTP:true,controlledReview:true,runtimeAligned:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,receipt:{kind:"plan-review-recorded"}})
+  expect(review.guardedTransports).toBe(review.transportAttempts)
+  if(review.receipt.disposition==="blocked"){expect(review.column).toBe("lucy-plan");expect(review.blockers.length).toBeGreaterThan(0)}
+  else{expect(review.receipt.disposition).toBe("pass");expect(review.column).toBe("backend")}
+  const unknown=await pilot("review-unknown")
+  expect(unknown).toMatchObject({mode:"review-unknown",actualHTTP:true,transportAttempts:3,guardedTransports:3,unknownNotRetried:true,column:"lucy-plan"})
+},180_000)

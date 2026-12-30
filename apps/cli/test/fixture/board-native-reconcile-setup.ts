@@ -6,8 +6,9 @@ import fs from "node:fs/promises"
 import path from "node:path"
 const root=process.argv[2]
 const startMode=process.env.BOARD_NATIVE_START_PLANNING_FIXTURE
-if(startMode!==undefined&&!['ready','clarify','cap-during','unknown'].includes(startMode))throw Error('Explicit start planning fixture mode required')
+if(startMode!==undefined&&!['ready','clarify','cap-during','unknown','review','review-unknown'].includes(startMode))throw Error('Explicit start planning fixture mode required')
 if(!root||(process.env.ORCHESTRA_LOCAL_TESTS!=='1'&&!(startMode&&process.env.CI==='true'))||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE!=='1'||process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE!=='1')throw Error('Explicit reconcile fixture only')
+const readyStart=startMode==='ready'||startMode==='review'||startMode==='review-unknown'
 const coldMode=process.env.BOARD_NATIVE_TASK_PREPARE_COLD_FIXTURE
 if(coldMode!==undefined&&!['seed','recover','seed-preseal','recover-preseal'].includes(coldMode))throw Error('Explicit seed/recover fixture mode required')
 const preSealSeed=coldMode==='seed-preseal',preSealRecover=coldMode==='recover-preseal'
@@ -74,6 +75,7 @@ const { Context, Effect, Exit, Layer, Option, Stream } = await import("effect")
 const { HttpRouter, HttpServer } = await import("effect/unstable/http")
 const { HttpApi, HttpApiBuilder } = await import("effect/unstable/httpapi")
 const { LLMClient,LLMEvent,LLMError,TransportReason } = await import("@orchestra/llm")
+const {RequestAdmission,RequestExecutor}=await import("@orchestra/llm/route")
 const { BoardGroup } = await import("@orchestra/protocol/groups/board")
 const { Authorization } = await import("@orchestra/protocol/middleware/authorization")
 const { SchemaErrorMiddleware } = await import("@orchestra/protocol/middleware/schema-error")
@@ -118,13 +120,16 @@ const {Tools}=await import("@orchestra/core/tool/tools")
 const {TaskGovernance}=await import("@orchestra/core/tool/task-governance")
 await Promise.all([directory,path.join(root,'data'),path.join(root,'config')].map(dir=>fs.mkdir(dir,{recursive:true})))
 let projectID:import('@orchestra/schema/project-id').ProjectID|undefined=(cold?.receipt??cold?.partial)?.coreProjectID,script:string[]=[]
-let calls=0,transportAttempts=0,reviewSeed=false,reviewCalls=0
+let calls=0,transportAttempts=0,reviewSeed=false,reviewCalls=0,guardedTransports=0
+let planReviewSeed:{validationID:string;workCard:string}|undefined,planRecordReturned=0
 let afterFirstStartTransport:import('effect').Effect.Effect<void,unknown>|undefined
 let generalSeed:{model:import('@orchestra/schema/model').Model.Ref;prompt:string;reply:string}|undefined,generalCalls=0
 let taskSeed=false,taskCalls=0
 let taskLucySeed:{model:import('@orchestra/schema/model').Model.Ref;validationID:string;workCard:string;artifact:{baseSHA:string;headSHA:string;changedPaths:readonly string[];sha256:string;worktree:string}}|undefined,taskLucyCalls=0,taskLucyAnalyzerCalls=0,taskLucyRecordReturned=0
 const block=()=>{transportAttempts++;return Effect.die('Provider metadata or generation forbidden in reconcile fixture')}
-const client=Layer.succeed(LLMClient.Service,LLMClient.Service.of({prepare:block,generate:block,stream:request=>Stream.unwrap(Effect.sync(():import("effect").Stream.Stream<import("@orchestra/llm").LLMEvent,import("@orchestra/llm").LLMError>=>{
+const client=Layer.succeed(LLMClient.Service,LLMClient.Service.of({prepare:block,generate:block,stream:request=>Stream.unwrap(Effect.gen(function*(){
+ if(startMode){const guard=yield* RequestAdmission.BeforeTransport;assert.ok(guard,'Explicit start transport guard missing');assert.equal(yield* RequestExecutor.NoRetry,true);yield* guard;guardedTransports++}
+ return yield* Effect.sync(():import("effect").Stream.Stream<import("@orchestra/llm").LLMEvent,import("@orchestra/llm").LLMError>=>{
   transportAttempts++
 if(generalSeed){
  generalCalls++;assert.equal(generalCalls,1);assert.equal(request.model.id,generalSeed.model.id);assert.equal(request.model.provider,generalSeed.model.providerID);assert.equal(request.tools.length,0)
@@ -182,12 +187,26 @@ if(taskSeed){
   if(startMode==='unknown')return Stream.fail(new LLMError({module:'fixture',method:'transport',reason:new TransportReason({message:'Controlled uncertain admission dispatch',kind:'connection'})}))
   let text:string|undefined
   if(reviewSeed){
+    if(startMode==='review-unknown'){reviewCalls++;return Stream.fail(new LLMError({module:'fixture',method:'transport',reason:new TransportReason({message:'Controlled uncertain independent review dispatch',kind:'connection'})}))}
+    const results=request.messages.flatMap(m=>m.role==='tool'?m.content:[]).filter(p=>p.type==='tool-result'),done=results.find(t=>t.id==='plan-lucy-record')
+    if(planReviewSeed&&done){assert.notEqual(done.result.type,'error',JSON.stringify(done.result));assert.ok(JSON.stringify(done.result).includes('APPROVE'));planRecordReturned++;reviewCalls++;return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.textStart({id:'plan-review-reply'}),LLMEvent.textDelta({id:'plan-review-reply',text:'Controlled native plan review receipt recorded.'}),LLMEvent.textEnd({id:'plan-review-reply'}),LLMEvent.stepFinish({index:0,reason:'stop'}),LLMEvent.finish({reason:'stop'})])}
     const brief=request.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n')??''
     if(brief.includes('Stage: entry.'))text=eligibleEntry()
+    else if(planReviewSeed&&brief.startsWith('Stage: hunt, lens ')){const lens=/Stage: hunt, lens ([^,]+),/.exec(brief)?.[1];assert.ok(lens);text=fenced('review-lens',{lens,candidates:[],observations:[],hunks:[],items:[]})}
     else if(brief.includes('artifact JSON:')&&!brief.includes('entry stage returned no eligible record')){
       const jsonAfter=(marker:string)=>{const n=brief.indexOf(marker);if(n<0)throw Error('Missing actual host facts '+marker);return JSON.parse(brief.slice(n+marker.length).split('\n')[0])}
       const facts=jsonAfter(HOST_FACTS)
-      if(!facts.blockers.length)throw Error('Unexpected sandbox availability: fixture cannot invent a blocked review')
+      if(!facts.blockers.length){
+       if(!planReviewSeed)throw Error('Unexpected sandbox availability: fixture cannot invent a blocked review')
+       // On an authorized healthy host only, a scripted semantic verdict enters the real native receipt tool.
+       const emit=(id:string,name:string,input:Record<string,unknown>)=>Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id,name,input}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
+       reviewCalls++
+       if(!request.tools.some(t=>t.name===MaestroReviewTools.names.review)){
+        if(request.tools.some(t=>t.name==='discover_tools')&&!results.some(t=>t.id==='plan-lucy-discover'))return emit('plan-lucy-discover','discover_tools',{path:MaestroReviewTools.names.review})
+        throw Error('Actual native plan finish record tool not advertised')
+       }
+       return emit('plan-lucy-record',MaestroReviewTools.names.review,{validationRecordID:planReviewSeed.validationID,workCard:planReviewSeed.workCard,stage:'plan',verdict:'APPROVE',findings:[],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:jsonAfter(HOST_OUTCOMES),artifact:JSON.parse(line(brief,'artifact JSON: ')!),checks:JSON.parse(line(brief,'checks JSON: ')!)})
+      }
       const routing=jsonAfter("Routing record (embed it verbatim as the card's routing):\n"),scope=JSON.parse(line(brief,'Scope: ')!)
       const coverage=brief.includes('Coverage the host recorded:\n')?jsonAfter('Coverage the host recorded:\n'):{examined:[],notExamined:[{item:'required scanner',reason:'check-unavailable'}]}
       text=fenced('review-result',{outcome:'blocked',profile:routing.profile.id,tier:routing.tier.raise?.id??routing.tier.id,overlays:[],routing,scope,findings:[],questions:[],checks:facts.checks,coverage,handoffs:[],blockers:facts.blockers,risks:[],nextActions:['Provide the required analyzer sandbox dependencies in the authorized host.']})
@@ -200,6 +219,7 @@ if(taskSeed){
   const result=Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.textStart({id:'reply'}),LLMEvent.textDelta({id:'reply',text}),LLMEvent.textEnd({id:'reply'}),LLMEvent.stepFinish({index:0,reason:'stop'}),LLMEvent.finish({reason:'stop'})])
   if(startMode==='cap-during'&&calls===1&&afterFirstStartTransport){const hook=afterFirstStartTransport;afterFirstStartTransport=undefined;return Stream.unwrap(hook.pipe(Effect.orDie,Effect.as(result)))}
   return result
+ })
 }))}))
 const config=Layer.succeed(Config.Service,Config.Service.of({entries:()=>Effect.succeed(projectID?[new Config.Document({type:'document',info:new Config.Info({maestro:{atlas:{projectID,directory:'.'}}})})]:[])}))
 let lostPreSeal=0
@@ -327,7 +347,7 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
  let dropKind:'admission-recorded'|'plan-ready'|'plan-review-recorded'|'task-queue-recorded'|'task-turn-recorded'|'task-turn-held'|'task-review-prepared'|'task-review-recorded'|'task-review-blocked'|'task-grade-recorded'|'task-accepted'|'wp-integration-queued'|'wp-assessment-recorded'|'wp-officially-closed'|undefined,dropped:unknown
  const server=yield* Effect.acquireRelease(Effect.sync(()=>Bun.serve({hostname:'127.0.0.1',port:0,fetch:async req=>{
   const response=await web.handler(req)
- if(dropKind&&req.method==='POST'&&(/\/(planning\/(?:reconcile|start)|task\/(prepare|reconcile|review\/(prepare|reconcile)|grade\/reconcile|accept)|integration\/(prepare|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
+ if(dropKind&&req.method==='POST'&&(/\/(planning\/(?:reconcile|start|review\/start)|task\/(prepare|reconcile|review\/(prepare|reconcile)|grade\/reconcile|accept)|integration\/(prepare|reconcile|close))$/.test(new URL(req.url).pathname))&&response.ok){
    const body:unknown=await response.clone().json()
    if(typeof body==="object"&&body!==null&&"kind" in body&&body.kind===dropKind){dropped=body;dropKind=undefined;return Response.json({message:'Controlled lost acknowledgment after actual commit'},{status:503})}
   }
@@ -413,21 +433,68 @@ test('accepted API contract',()=>{expect(readFileSync(new URL('../src/schema/con
    assert.ok(omni.spawns>0);assert.equal(omni.delegations,0)
    console.log('BOARD_PLANNING_START',JSON.stringify({mode:startMode,actualHTTP:true,transportAttempts,heldBeforePlanning:true,capHeld:true,retainedAuthorityRecovered:true,omni}));return
   }
-  dropKind=startMode==='ready'?'plan-ready':'admission-recorded'
+  dropKind=readyStart?'plan-ready':'admission-recorded'
   const pair=yield* Effect.all([start(),start()],{concurrency:2})
   const lost=pair.find(x=>x.status===503),success=pair.find(x=>x.status===200);assert.ok(lost&&success,JSON.stringify(pair));const droppedStart=dropped
   const actual=checkedHTTP(success,BoardSchema.NativePlanningReconcileReceipt)
   assert.equal(actual.status,200,JSON.stringify(actual.body));assert.deepEqual(actual.body,droppedStart)
-  assert.equal(actual.body.kind,startMode==='ready'?'plan-ready':'admission-recorded')
+  assert.equal(actual.body.kind,readyStart?'plan-ready':'admission-recorded')
   const finalInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),facts=yield* BoardMetricFacts.read(db,[parent.id,stage.body.sessionID])
   assert.deepEqual((yield* start()).body,actual.body);assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),finalInputs)
   assert.deepEqual(yield* BoardMetricFacts.read(db,[parent.id,stage.body.sessionID]),facts)
   const now=yield* board.nativeState('REC',cap.issue.number)
-  if(startMode==='ready'){
+  if(readyStart){
    assert.equal(now?.column,'lucy-plan');assert.equal(transportAttempts,2);assert.ok(actual.body.kind==='plan-ready')
    const read=yield* board.nativeProject(parent.projectID);assert.ok(read.kind==='bound')
    const verified=verifiedPlan(yield* request('/issue/'+cap.issue.id+'/plan?through='+read.through));assert.equal(verified.status,200);assert.equal(verified.body.tasks.length,2);assert.equal(verified.body.review.receiptID,null)
    assert.equal(now?.planReviewRef,undefined);assert.equal(now?.mandate,undefined)
+   if(startMode==='review'||startMode==='review-unknown'){
+    const reviewIssueID=cap.issue.id
+    const readPlan=()=>Effect.gen(function*(){const latest=yield* board.nativeProject(parent.projectID);assert.ok(latest.kind==='bound');return verifiedPlan(yield* request('/issue/'+reviewIssueID+'/plan?through='+latest.through)).body})
+    const reviewRoute=route+'/review/start',input={projectID:snap.project.id,dispatchEventID:actual.body.eventID,expectedRevision:now!.revision,planRef:verified.body.planRef}
+    const startReview=(body=input)=>request(reviewRoute,'POST',body)
+    delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLAN_REVIEW
+    assert.equal((yield* readPlan()).reviewStartCheckpoint,undefined);assert.equal((yield* startReview()).status,409);assert.equal(transportAttempts,2)
+    process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLAN_REVIEW='1'
+    assert.deepEqual((yield* readPlan()).reviewStartCheckpoint,{dispatchEventID:input.dispatchEventID,expectedRevision:input.expectedRevision})
+    const preInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),preSeats=yield* sessions.list()
+    for(const bad of [{...input,expectedRevision:input.expectedRevision+1},{...input,dispatchEventID:'evt_bad_review'},{...input,planRef:'evt_foreign_plan'},{...input,projectID:'foreign-board' as typeof input.projectID}])assert.equal((yield* startReview(bad)).status,409)
+    assert.equal((yield* request('/issue/'+other.issue.id+'/planning/review/start','POST',input)).status,409)
+    yield* board.settings('REC',{budget_usd:0,reason:'Exact review start resource cap'},'owner')
+    assert.equal((yield* startReview()).status,409);assert.equal(transportAttempts,2)
+    yield* board.settings('REC',{budget_usd:null,reason:'Restore exact review resources'},'owner')
+    assert.deepEqual(yield* sessions.list(),preSeats);assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),preInputs)
+    const parentLocation=yield* locations.contextEffect(parent.location),runtime=Context.getOption(parentLocation,MaestroToolsV2.ReviewRuntime)
+    assert.ok(Option.isSome(runtime),'Actual persisted parent Lucy runtime unavailable')
+    const skills=Context.get(parentLocation,SkillV2.Service)
+    yield* skills.transform(d=>d.source(SkillV2.DirectorySource.make({type:'directory',path:AbsolutePath.make(path.resolve(import.meta.dir,'../../../../modules/maestro/specialists/lucy/skills'))}),{first:true}))
+    const validation=yield* GovernanceRecordsV2.readValidation(db,verified.body.readiness.validationID);assert.ok(validation)
+    planReviewSeed={validationID:validation.id,workCard:validation.workCard};reviewSeed=true
+    if(startMode==='review-unknown'){
+     assert.equal((yield* startReview()).status,409);assert.equal(transportAttempts,3);assert.equal(reviewCalls,1)
+     const sameInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+     assert.equal((yield* startReview()).status,409);assert.equal(transportAttempts,3);assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),sameInputs)
+     const held=yield* board.nativeState('REC',cap.issue.number);assert.equal(held?.column,'lucy-plan');assert.equal(held?.planReviewRef,undefined);assert.equal(held?.mandate,undefined)
+     const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni'));const omni=Omni.snapshot();assert.ok(omni.spawns>0);assert.equal(omni.delegations,0);assert.equal(guardedTransports,transportAttempts)
+     console.log('BOARD_PLANNING_START',JSON.stringify({mode:startMode,actualHTTP:true,transportAttempts,guardedTransports,unknownNotRetried:true,column:held?.column,omni}));return
+    }
+    dropKind='plan-review-recorded'
+    const replies=yield* Effect.all([startReview(),startReview()],{concurrency:2})
+    const lostReview=replies.find(x=>x.status===503),ok=replies.find(x=>x.status===200);assert.ok(lostReview&&ok,JSON.stringify(replies))
+    const result=checkedHTTP(ok,BoardSchema.NativePlanningReconcileReceipt)
+    assert.ok(result.body.kind==='plan-review-recorded');assert.deepEqual(result.body,dropped);assert.ok(result.body.disposition==='blocked'||result.body.disposition==='pass')
+    const final=yield* board.nativeState('REC',cap.issue.number);assert.ok(final?.bindings.lucy);assert.equal(final.mandate,undefined);assert.equal(final.decisionID,undefined)
+    const lucy=yield* sessions.get(SessionV2.ID.make(final.bindings.lucy));assert.equal(lucy?.agent,'lucy');assert.equal(lucy?.parentID,parent.id);assert.deepEqual(lucy?.location,parent.location);assert.ok(lucy)
+    const childLocation=yield* locations.contextEffect(lucy.location),childRuntime=Context.getOption(childLocation,MaestroToolsV2.ReviewRuntime);assert.ok(Option.isSome(childRuntime));assert.strictEqual(childRuntime.value,runtime.value);assert.strictEqual(Context.get(childLocation,Tools.Service),Context.get(parentLocation,Tools.Service))
+    const projected=yield* readPlan()
+    if(result.body.disposition==='blocked'){assert.equal(final.column,'lucy-plan');assert.equal(final.planReviewRef,undefined);assert.equal(projected.review.status,'blocked');assert.equal(projected.review.receiptID,null);assert.ok(projected.review.blockers.length>0);assert.equal(planRecordReturned,0)}
+    else{assert.equal(final.column,'backend');assert.equal(final.planReviewRef,result.body.receiptID);assert.equal(projected.review.status,'recorded-approval');assert.equal(planRecordReturned,1)}
+    assert.equal(projected.reviewStartCheckpoint,undefined);assert.equal(projected.review.eventID,result.body.eventID)
+    const attempts=transportAttempts,inputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),seats=yield* sessions.list()
+    assert.deepEqual((yield* startReview()).body,result.body);assert.equal(transportAttempts,attempts);assert.deepEqual(yield* sessions.list(),seats);assert.deepEqual(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie),inputs);assert.equal(guardedTransports,attempts)
+    const {Omni}=yield* Effect.promise(()=>import('@orchestra/core/omni'));const omni=Omni.snapshot();assert.ok(omni.spawns>0);assert.equal(omni.delegations,0)
+    console.log('BOARD_PLANNING_START',JSON.stringify({mode:startMode,actualHTTP:true,transportAttempts,guardedTransports,receipt:result.body,blockers:projected.review.blockers,controlledReview:true,runtimeAligned:true,lostAcknowledgmentRecovered:true,duplicateTransport:false,column:final.column,omni}));return
+   }
   }else{
    assert.ok(actual.body.kind==='admission-recorded');assert.equal(actual.body.outcome,'CLARIFY');assert.equal(now?.column,'archie-plan');assert.equal(transportAttempts,1)
   }
