@@ -14,7 +14,7 @@ import { WORKING_MEMORY_PRODUCER_PROMPT, workingMemoryCorrectionPrompt } from ".
 import { model } from "./fixture"
 import {
   sessionID, target, rule, covered, tail, startedType, failedType, endedType,
-  ordinary, reply, carrier, accept, fixture, run, tags, checkpoint,
+  ordinary, reply, carrier, accept, fixture, run, tags, checkpoint, directedConsumerGolden,
 } from "./v2-maintenance-fixture"
 
 const protect = (f: ReturnType<typeof fixture>) => Effect.gen(function* () {
@@ -378,7 +378,6 @@ describe("Native Rivet maintenance", () => {
     const origin = "Prepare one report. Keep the report local. Select plain text for the report."
     const proposal = "I propose sorting entries by identifier."
     const agreement = "Agreed: sort entries by identifier."
-    const correction = `${scenario.withdrawal} ${scenario.replacement}`
     // Independent semantic gold is not constructed from the submitted producer operations.
     type GoldItem = { id: string; section: "objective" | "rules" | "decisions"; fields: Record<string, string> }
     const initialGold: GoldItem[] = [
@@ -422,7 +421,10 @@ describe("Native Rivet maintenance", () => {
         const before = yield* checkpoint(first), old = before.checkpoint.artifact
         expect(old.items.map(({ id, section, fields }) => ({ id, section, fields }))).toEqual(initialGold)
         expect(old.protectedIDs).toEqual(["m1", "m2", "m3", "m4"])
-        const decisionOwner = yield* first.prompt(correction)
+        const confirmation = `Retire ${scenario.id} ${Buffer.from(old.seal, "hex").toString("base64url")}`
+        const decisionOwner = yield* first.prompt(confirmation)
+        yield* first.runTurn(ordinary("Directed retirement recorded."))
+        const replacementOwner = yield* first.prompt(scenario.replacement)
         yield* first.runTurn(ordinary("Report choice change recorded."))
         first.respond((request) => {
           const input = carrier(request)
@@ -434,11 +436,11 @@ describe("Native Rivet maintenance", () => {
               candidate.fields.by === scenario.by && typeof candidate.id === "string"
           })
           expect(matches).toHaveLength(1)
-          const fresh = alias(input, correction)
+          const fresh = alias(input, confirmation), newChoice = alias(input, scenario.replacement)
           return reply(JSON.stringify({ now: { doing: "Choice changed", next: "Await further work", src: input.boundary.src },
             ops: [
-              { op: "retire", id: matches[0].id, reason: "Owner changed the choice", src: [fresh], quote: scenario.withdrawal },
-              add("decisions", { decision: scenario.choice, why: "Owner selected the new choice", by: "user", quote: scenario.replacement }, [fresh]),
+              { op: "retire", id: matches[0].id, reason: "Owner changed the choice", src: [fresh], quote: confirmation },
+              add("decisions", { decision: scenario.choice, why: "Owner selected the new choice", by: "user", quote: scenario.replacement }, [newChoice]),
             ],
           }))
         })
@@ -451,11 +453,11 @@ describe("Native Rivet maintenance", () => {
         expect(actual.retired).toHaveLength(1)
         const retired = actual.retired[0]
         expect(retired).toMatchObject({ id: scenario.id, guarded: true, afterSeq: old.boundary.seq,
-          quote: { source: { messageID: decisionOwner, kind: "human" }, field: "text", start: 0, end: scenario.withdrawal.length } })
+          quote: { source: { messageID: decisionOwner, kind: "human" }, field: "text", start: 0, end: confirmation.length } })
         expect(retired.src).toEqual([retired.quote!.source])
         expect(retired.quote!.source.seq).toBeGreaterThan(old.boundary.seq)
-        expect(actual.items.at(-1)?.exact.quote?.source.messageID).toBe(decisionOwner)
-        expect(actual.items.at(-1)?.exact.quote?.start).toBe(scenario.withdrawal.length + 1)
+        expect(actual.items.at(-1)?.exact.quote?.source.messageID).toBe(replacementOwner)
+        expect(actual.items.at(-1)?.exact.quote?.start).toBe(0)
         expect(first.producers).toHaveLength(2)
         expect(tags(yield* first.terminals)).toEqual([startedType, endedType, startedType, endedType])
         return after
@@ -490,7 +492,7 @@ describe("Native Rivet maintenance", () => {
           expect(lines.filter((line) => line.startsWith(`${item.id} · `))).toEqual([expected])
           expectedLines.set(legacy[0], expected)
         }
-        expect(memory[0].text).toBe(storedLines.map((line) => expectedLines.get(line) ?? line).join("\n"))
+        expect(memory[0].text).toBe(directedConsumerGolden(storedLines.map((line) => expectedLines.get(line) ?? line), stored.checkpoint.artifact))
         expect(Buffer.byteLength(memory[0].text)).toBeLessThan(Buffer.byteLength(stored.render))
         const allText = JSON.stringify({ system: request.system, messages: request.messages })
         for (const stale of [scenario.oldChoice, scenario.oldQuote, origin, ...(scenario.by === "agreed" ? [proposal] : [])])
@@ -670,4 +672,27 @@ describe("Native Rivet maintenance", () => {
     }, 30_000)
   }
 
+  test("native unrelated fresh owner text cannot retire guarded memory", () => {
+    const f = fixture({ auto: false })
+    return run(f, Effect.gen(function* () {
+      yield* f.initialize
+      yield* f.seed(false)
+      expect(yield* f.compact).toBe(true)
+      const before = yield* protect(f)
+      const current = yield* f.prompt("Continue the tests.")
+      yield* f.runTurn(ordinary("Tests continue."))
+      f.respond((request) => {
+        const input = carrier(request)
+        const source = input.sources.find((row) => row.text === "Continue the tests.")
+        expect(source?.alias).toBeDefined()
+        return reply(JSON.stringify({ now: { doing: "Tests continue", next: "Verify", src: input.boundary.src },
+          ops: [{ op: "retire", id: "m1", reason: "Alleged withdrawal", src: [source!.alias], quote: "Continue the tests." }] }))
+      })
+      expect(yield* f.compact).toBe(false)
+      expect((yield* checkpoint(f)).checkpoint).toEqual(before.checkpoint)
+      expect(tags(yield* f.terminals)).toEqual([startedType, endedType, startedType, failedType])
+      expect(f.normal[0].messages.filter((message) => message.id === current)).toHaveLength(1)
+      expect(JSON.stringify(f.normal[0].messages)).toContain("Continue the tests.")
+    }))
+  })
 })

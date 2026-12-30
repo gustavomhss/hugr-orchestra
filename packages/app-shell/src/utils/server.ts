@@ -10,6 +10,7 @@ import type {
   SessionStageInput,
 } from "@/server-api"
 import { decode64 } from "@/utils/base64"
+import { protectedContextSnapshot } from "./protected-context-snapshot"
 import { registerSessionModelExecution, trackSessionModelSelection } from "./session-model-execution"
 
 export function authTokenFromCredentials(input: { username?: string; password: string }) {
@@ -194,7 +195,7 @@ function buildServerApi(input: {
       },
       context: (value: Parameters<typeof orchestra.sessions.context>[0], requestOptions?: Parameters<typeof orchestra.sessions.context>[1]) =>
         orchestra.sessions.context(value, requestOptions)
-          .then((messages) => messages.map(adaptShellMessage)),
+          .then((messages) => messages.map((message) => adaptSessionMessage(message, value.sessionID))),
       history: (value: Parameters<typeof orchestra.sessions.history>[0], requestOptions?: Parameters<typeof orchestra.sessions.history>[1]) =>
         orchestra.sessions.history(value, requestOptions),
       events: (value: Parameters<typeof orchestra.sessions.events>[0], requestOptions?: Parameters<typeof orchestra.sessions.events>[1]) =>
@@ -202,7 +203,7 @@ function buildServerApi(input: {
       interrupt: (value: Parameters<typeof orchestra.sessions.interrupt>[0], requestOptions?: Parameters<typeof orchestra.sessions.interrupt>[1]) =>
         orchestra.sessions.interrupt(value, requestOptions),
       message: (value: Parameters<typeof orchestra.sessions.message>[0], requestOptions?: Parameters<typeof orchestra.sessions.message>[1]) =>
-        orchestra.sessions.message(value, requestOptions).then((message) => adaptShellMessage(message)),
+        orchestra.sessions.message(value, requestOptions).then((message) => adaptSessionMessage(message, value.sessionID)),
       processes: (value: Parameters<typeof orchestra.sessions.processes>[0], requestOptions?: Parameters<typeof orchestra.sessions.processes>[1]) =>
         orchestra.sessions.processes(value, requestOptions),
       getSubagentModels: (value: Parameters<typeof orchestra.sessions.getSubagentModels>[0], requestOptions?: Parameters<typeof orchestra.sessions.getSubagentModels>[1]) =>
@@ -220,7 +221,7 @@ function buildServerApi(input: {
       list: (value: Parameters<typeof orchestra.messages.list>[0], requestOptions?: Parameters<typeof orchestra.messages.list>[1]) =>
         orchestra.messages.list(value, requestOptions).then((page) => ({
           ...page,
-          data: page.data.map(adaptShellMessage),
+          data: page.data.map((message) => adaptSessionMessage(message, value.sessionID)),
         })),
     },
     model: {
@@ -386,7 +387,15 @@ function buildServerApi(input: {
 /** The adapter's own shape: the groups and inputs the current API client answers. */
 export type ServerAdapter = ReturnType<typeof buildServerApi>
 
-function adaptShellMessage(message: SessionsMessageOutput) {
+function adaptSessionMessage(message: SessionsMessageOutput, sessionID: string) {
+  if (message.type === "compaction") {
+    // Native persisted compaction rows are written only after Ended. Legacy
+    // running/failed message shapes, if present, never project a checkpoint.
+    const { workingMemory, protectedSnapshot: _untrusted, ...visible } = message as typeof message & { protectedSnapshot?: unknown }
+    if ("status" in visible && visible.status !== "completed") return visible
+    const snapshot = protectedContextSnapshot(sessionID, workingMemory)
+    return { ...visible, status: "completed" as const, ...(snapshot ? { protectedSnapshot: snapshot } : {}) }
+  }
   if (message.type !== "shell" || typeof message.output !== "string") return message
   const complete = message.time.completed !== undefined
   return {

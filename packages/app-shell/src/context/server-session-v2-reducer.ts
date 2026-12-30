@@ -392,19 +392,27 @@ export function createV2SessionReducer() {
           sessionID,
         )
       case "session.compaction.ended": {
-        const current = source.findLast(
+        // If the native terminal names its marker, never settle an unrelated
+        // running attempt or replace an already terminal/non-compaction row.
+        const marker = event.data.messageID
+        const named = marker ? source.find((item) => item.id === marker) : undefined
+        if (named && (named.type !== "compaction" || named.status !== "running")) return result([...source])
+        const current = marker ? named : source.findLast(
           (item): item is Extract<Compaction, { status: "running" }> =>
             item.type === "compaction" && item.status === "running",
         )
+        const snapshot = marker && event.durable?.version === 2 && event.durable.aggregateID === sessionID &&
+          Number.isSafeInteger(event.durable.seq) && event.durable.seq >= 0 ? event.data.protectedSnapshot : undefined
         if (!current)
           return append({
-            id: messageID(event.id),
+            id: marker ?? messageID(event.id),
             type: "compaction",
             status: "completed",
             metadata: event.metadata,
             reason: event.data.reason,
             summary: event.data.text,
             recent: event.data.recent,
+            ...(snapshot ? { protectedSnapshot: snapshot } : {}),
             time: { created: event.created },
           })
         return result(
@@ -414,6 +422,7 @@ export function createV2SessionReducer() {
             reason: event.data.reason,
             summary: event.data.text,
             recent: event.data.recent,
+            ...(snapshot ? { protectedSnapshot: snapshot } : {}),
           })),
           [current.id],
         )

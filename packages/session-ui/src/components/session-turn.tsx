@@ -394,7 +394,7 @@ export function SessionTurn(
               </div>
               <Show when={divider()}>
                 <div data-slot="session-turn-compaction">
-                  <MessageDivider label={divider()} />
+                  <MessageDivider label={divider()} snapshot={compaction()?.protectedSnapshot} />
                 </div>
               </Show>
               <Show when={assistantMessages().length > 0}>

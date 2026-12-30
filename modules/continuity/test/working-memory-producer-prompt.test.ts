@@ -9,8 +9,10 @@ import {
 
 test("the producer uses the pinned single static host instruction", () => {
   expect(WORKING_MEMORY_PRODUCER_PROMPT.split("\n")[0]).toBe("Rivet working memory producer v1")
+  expect(WORKING_MEMORY_PRODUCER_PROMPT).toContain("For owner.kind human only, the actual single native question answer")
+  expect(WORKING_MEMORY_PRODUCER_PROMPT).toContain("For owner.kind delegator, only the exact direct delegator action is eligible; never a human or question answer.")
   expect(createHash("sha256").update(WORKING_MEMORY_PRODUCER_PROMPT, "utf8").digest("hex"))
-    .toBe("7d4272cfc5b7c7071f77b2df4e414bacc5d18f0f2b2684a95ca7bad883fd7c59")
+    .toBe("ee9aa4024e0124a649efd61d45f0d8d8b43b49f7b0aeadf712724f2fe853d222")
 })
 
 test("correction text is exact and only accepts the closed response vocabulary", () => {

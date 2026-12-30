@@ -279,6 +279,27 @@ describe("current session timeline rows", () => {
     ])
     expect(failed({ name: "UnknownError", data: { message: "Boom" } })).toEqual([undefined])
   })
+  test("each historical compaction divider keeps its own typed snapshot across newer turns", () => {
+    const snapshot = (quote: string) => ({ ownerKind: "human" as const, items: [{ id: "m1", section: "rules" as const, quote }] })
+    const records = [
+      { id: "msg_old", type: "compaction", reason: "manual", status: "completed", summary: "old summary", recent: "", time: { created: 1 }, protectedSnapshot: snapshot("Old quote.") },
+      { id: "msg_new", type: "compaction", reason: "auto", status: "completed", summary: "new summary", recent: "", time: { created: 2 }, protectedSnapshot: snapshot("New quote.") },
+      { id: "msg_legacy", type: "compaction", reason: "auto", status: "completed", summary: "legacy", recent: "", time: { created: 3 } },
+      { id: "msg_current", type: "user", text: "Current", time: { created: 4 } },
+    ] satisfies SessionMessageInfo[]
+    const normalized = normalizeSessionMessages("ses_1", records)
+    const result = Timeline.constructSessionMessageRows(
+      records, (id) => normalized.messages.find((message) => message.id === id),
+      (id) => normalized.parts.get(id) ?? [], true, "idle",
+      normalized.messages.filter((message) => message.role === "user"), () => undefined,
+    )
+    expect(result.activeMessageID).toBe("msg_current")
+    const dividers = result.rows.filter((row) => row._tag === "TurnDivider")
+    expect(dividers.map((row) => row.userMessageID)).toEqual(["msg_old", "msg_new", "msg_legacy"])
+    expect(dividers.map((row) => normalized.parts.get(row.userMessageID)?.find((part) => part.type === "compaction")?.protectedSnapshot))
+      .toEqual([snapshot("Old quote."), snapshot("New quote."), undefined])
+  })
+
   test("renders a compaction turn as its divider without an empty user bubble", () => {
     const rows = Timeline.constructMessageRows(
       { id: "msg_compaction" } as UserMessage,

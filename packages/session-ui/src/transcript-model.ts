@@ -109,11 +109,21 @@ export type AgentPart = {
   source?: { value: string; start: number; end: number }
 }
 
+/** Display-only historical checkpoint data. No artifact, source payload, seal or action key. */
+export type ProtectedContextSnapshot = {
+  ownerKind: "human" | "delegator"
+  items: (
+    | { id: string; section: "rules"; quote: string }
+    | { id: string; section: "decisions"; by: "user" | "agreed"; quote: string }
+  )[]
+}
+
 export type CompactionPart = {
   id: string
   sessionID: string
   messageID: string
   type: "compaction"
+  protectedSnapshot?: ProtectedContextSnapshot
   auto: boolean
   overflow?: boolean
   tail_start_id?: string

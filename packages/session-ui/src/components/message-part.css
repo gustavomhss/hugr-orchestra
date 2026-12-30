@@ -303,6 +303,57 @@
     white-space: normal;
     text-align: center;
   }
+
+  [data-slot="protected-checkpoint"] {
+    align-self: center;
+    width: min(100%, 40rem);
+    color: var(--text-weak);
+    font-size: 12px;
+
+    > summary {
+      width: fit-content;
+      margin-inline: auto;
+      cursor: pointer;
+      padding: 4px 8px;
+      overflow-wrap: anywhere;
+    }
+
+    [data-slot="protected-checkpoint-body"] {
+      margin-block: 4px 8px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-weak-base);
+      border-radius: 8px;
+
+      > p { margin: 0 0 8px; }
+      ol { margin: 0; padding-inline-start: 20px; }
+      li + li { margin-top: 10px; }
+      blockquote {
+        margin: 4px 0 0;
+        color: var(--text-base);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    [data-slot="protected-checkpoint-item"] { font-weight: 500; }
+
+    [data-slot="protected-checkpoint-pages"] {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      button {
+        padding: 4px 8px;
+        border: 1px solid var(--border-weak-base);
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:disabled { opacity: .5; cursor: default; }
+    }
+    :is(summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  }
 }
 
 [data-component="reasoning-part"] {

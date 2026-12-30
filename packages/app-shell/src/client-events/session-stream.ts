@@ -1,3 +1,4 @@
+import type { ProtectedContextSnapshot } from "@orchestra/session-ui/transcript-model"
 import type {
   JsonValue,
 } from "./parts"
@@ -129,11 +130,13 @@ export type SessionCompactionEnded = {
     durable: {
         aggregateID: string;
         seq: number;
-        version: 1;
+        version: 1 | 2;
     };
     location?: LocationRef;
     data: {
         sessionID: string;
+        messageID?: string;
+        protectedSnapshot?: ProtectedContextSnapshot;
         reason: "auto" | "manual";
         text: string;
         recent: string;

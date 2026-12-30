@@ -97,3 +97,21 @@ test("Rivet requires exact guarded consumer projection cases on both hosts", () 
     expect(groups.flatMap((group) => group.passes).filter((entry) => entry.name === anchor.name)).toEqual([anchor])
   }
 })
+
+
+test("Rivet requires exact native directed retirement and three independent owner refusal/custody boundaries on both hosts", () => {
+  const continuity = groups.filter((group) => group.cwd === "modules/continuity" && !group.linuxOnly)
+  expect(continuity).toHaveLength(1)
+  const directed = [
+    { file: "test/v2-maintenance.test.ts", suite: "Native Rivet maintenance", name: "native unrelated fresh owner text cannot retire guarded memory" },
+    ...["directed owner selection", "owner keeps item", "unrelated question with same choice"].map((scenario) => ({
+      file: "test/working-memory-semantic-display-diagnostic.test.ts", suite: "Native Rivet directed retirement",
+      name: `native QuestionV2 ${scenario} binds actual durable retirement custody`,
+    })),
+  ]
+  for (const anchor of directed) {
+    expect(continuity[0].files.filter((file) => "test/" + file === anchor.file)).toHaveLength(1)
+    expect(continuity[0].passes.filter((entry) => entry.name === anchor.name)).toEqual([anchor])
+    expect(groups.flatMap((group) => group.passes).filter((entry) => entry.name === anchor.name)).toEqual([anchor])
+  }
+})

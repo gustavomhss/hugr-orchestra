@@ -148,7 +148,8 @@ export function normalizeSessionMessages(
       parent = user
       messages.push(user)
       parts.set(user.id, [
-        { id: `${message.id}:compaction`, sessionID, messageID: user.id, type: "compaction", auto: message.reason === "auto" },
+        { id: `${message.id}:compaction`, sessionID, messageID: user.id, type: "compaction", auto: message.reason === "auto",
+          ...(message.status === "completed" && message.protectedSnapshot ? { protectedSnapshot: message.protectedSnapshot } : {}) },
       ])
     }
     if (wants(assistant.id)) {
