@@ -19,7 +19,7 @@ If you supplied a fact ID or source path instead of a unit ID, `matchedAs` expla
 
 ## Refresh repository area guides
 
-Run `bun modules/maestro/coordination/scripts/area-skills.ts` from the repository root to check generated guides. To change a quick answer, review the package README and linked Genesis context, edit the corresponding card in that script, then run it with `--write`. Review the generated diff alongside the card. The Maestro skills test checks the inventory against first-level package manifests in `apps`, `modules` and `packages`, plus the Atlas package directory.
+Run `bun .orchestra/skills/atlas-usage/area-skills.ts` from the repository root to check generated guides. To change a quick answer, review the package README and linked Genesis context, edit the corresponding card in that script, then run it with `--write`. Review the generated diff alongside the card. The Maestro skills test checks the inventory against first-level package manifests in `apps`, `modules` and `packages`, plus the Atlas package directory.
 
 These cards provide maintained orientation. To publish verified Knowledge from the live store, use the reviewed `atlas own-export` flow described above.
 

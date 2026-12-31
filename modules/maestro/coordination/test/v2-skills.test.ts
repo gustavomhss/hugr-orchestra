@@ -9,7 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
-import { guides, syncGuides } from "../scripts/area-skills"
+import { guides, syncGuides } from "../../../../.orchestra/skills/atlas-usage/area-skills"
 import { PlaybookContent } from "../src/playbook-content"
 import { nativeProfiles } from "../src/roster"
 import { SeatSkillRoot } from "../src/seat-skill-root"
@@ -95,6 +95,8 @@ test("guide refresh rejects redirected roots and preserves handwritten skills", 
     expect(await fs.readdir(path.join(outside, "skills"))).toEqual([])
     await syncGuides(project, true)
     const file = path.join(skills, guides[0].name, "SKILL.md")
+    await fs.writeFile(file, guides[0].text.replaceAll("\n", "\r\n"))
+    await syncGuides(project, false)
     await fs.appendFile(file, "stale")
     await expect(syncGuides(project, false)).rejects.toThrow("stale skill")
     await syncGuides(project, true)
@@ -159,7 +161,7 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
   const packages = "modules/atlas/packages/"
   expect(new Set(guides.map((guide) => guide.name)).size).toBe(guides.length)
   for (const guide of guides) {
-    expect(await Bun.file(path.join(directory, guide.name, "SKILL.md")).text()).toBe(guide.text)
+    expect((await Bun.file(path.join(directory, guide.name, "SKILL.md")).text()).replaceAll("\r\n", "\n")).toBe(guide.text)
     expect(await Bun.file(path.join(root, guide.unit, "README.md")).exists()).toBe(true)
   }
   const top = [...new Bun.Glob("{apps,packages,modules}/*/package.json").scanSync({ cwd: root })]
