@@ -148,3 +148,7 @@ The blocked admission is retained without wake, retry or authorization, and Task
 ### Native admission clarification generation (2026-12-31)
 
 Exact current prior bind and genuine CLARIFY are mandatory; the old input must be pristine queued/no-wake with no transcript. Same-key exact replay returns the existing clarification event, conflicting text/foreign/stale receipt is refused. New reserve/bind and input IDs are deterministic; if a later evaluation is held, only its own explicit clarification round can advance preparation, never resurrect an old prompt.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+The host still fails closed on absent sandbox, package observation, unavailable signed negative grade, changed artifact or exhausted Relay budget. The corrected worktree remains confined to the same writePaths. No new deployment, paid provider or flag defaults. The directed local proof used genuine Omni and journal/Git/Relay with controlled checks/models, not actual live sandbox grade.

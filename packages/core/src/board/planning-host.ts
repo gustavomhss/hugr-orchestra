@@ -17,6 +17,7 @@ export interface Interface {
  prepareTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewPrepareInput)=>Effect.Effect<Schema.NativeTaskReviewPrepareReceipt,Board.Error>
  startTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewReconcileInput)=>Effect.Effect<Schema.NativeTaskReviewReconcileReceipt,Board.Error>
  reconcileTaskReview:(coreProjectID:string,issueID:string,input:Schema.NativeTaskReviewReconcileInput)=>Effect.Effect<Schema.NativeTaskReviewReconcileReceipt,Board.Error>
+ prepareTaskRepair:(coreProjectID:string,issueID:string,input:Schema.NativeTaskRepairPrepareInput)=>Effect.Effect<Schema.NativeTaskRepairPrepareReceipt,Board.Error>
  startTaskGrade:(coreProjectID:string,issueID:string,input:Schema.NativeTaskGradeReconcileInput)=>Effect.Effect<Schema.NativeTaskGradeReconcileReceipt,Board.Error>
  reconcileTaskGrade:(coreProjectID:string,issueID:string,input:Schema.NativeTaskGradeReconcileInput)=>Effect.Effect<Schema.NativeTaskGradeReconcileReceipt,Board.Error>
  acceptTask:(coreProjectID:string,issueID:string,input:Schema.NativeTaskAcceptInput)=>Effect.Effect<Schema.NativeTaskAcceptReceipt,Board.Error>
@@ -38,6 +39,8 @@ export const taskReviewReconcileEnabled=()=>taskReviewPrepareEnabled()&&process.
 export const startTaskReviewEnabled=()=>taskReviewReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_TASK_REVIEW==='1'
 export const taskGradeReconcileEnabled=()=>taskReviewReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_GRADE_RECONCILE==='1'
 export const startTaskGradeEnabled=()=>taskGradeReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_TASK_GRADE==='1'
+// Repair needs the same installed grade and Task execution opt-ins; staging never wakes the model.
+export const taskRepairPrepareEnabled=()=>startTaskGradeEnabled()&&startTaskEnabled()
 export const taskAcceptEnabled=()=>taskGradeReconcileEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_TASK_ACCEPT==='1'
 export const wpIntegrationPrepareEnabled=()=>taskAcceptEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_INTEGRATION_PREPARE==='1'
 export const wpAssessmentReconcileEnabled=()=>wpIntegrationPrepareEnabled()&&process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_WP_ASSESSMENT_RECONCILE==='1'

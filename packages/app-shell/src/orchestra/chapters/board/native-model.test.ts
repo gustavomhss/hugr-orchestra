@@ -314,3 +314,17 @@ test("only the current independent unaccepted Task review exposes correction fin
   expect(activeTaskReviewFindings({taskMandateStatus:"accepted",taskReviewResult:reviewed})).toBeUndefined()
   expect(activeTaskReviewFindings({taskMandateStatus:"review-recorded"})).toBeUndefined()
 })
+
+
+test("Task FIX_FIRST preparation uses only its exact current repair checkpoint", () => {
+  const checkpoint = { reviewEventID: "fix-review", expectedTaskRevision: 12 }
+  const current = { id: "task", taskMandateStatus: "review-recorded" as const, taskReviewResult: { eventID: "fix-review", verdict: "FIX_FIRST" as const } }
+  expect(nativeTaskActionStep(current)).toBeUndefined()
+  expect(nativeTaskActionStep({ ...current, taskRepairPrepareCheckpoint: checkpoint })).toEqual({ kind: "repair-prepare", checkpoint, label: "taskRepairPrepareAction", hint: "taskRepairPrepareHint" })
+  expect(nativeTaskActionStep({ ...current, taskRepairPrepareCheckpoint: { ...checkpoint, reviewEventID: "foreign-review" } })).toBeUndefined()
+  expect(nativeTaskActionStep({ ...current, taskReviewResult: { ...current.taskReviewResult, verdict: "REJECT" }, taskRepairPrepareCheckpoint: checkpoint })).toBeUndefined()
+  expect(nativeTaskActionStep({ ...current, taskReviewResult: { ...current.taskReviewResult, verdict: "APPROVE" }, taskRepairPrepareCheckpoint: checkpoint })).toBeUndefined()
+  expect(nativeTaskActionStep({ id: "task", taskMandateStatus: "repair-prepared", taskRepairPrepareCheckpoint: checkpoint })?.kind).toBe("repair-prepare")
+  expect(nativeTaskActionStep({ id: "task", taskMandateStatus: "queued", taskRepairPrepareCheckpoint: checkpoint })).toBeUndefined()
+  expect(nativeTaskActionStep({ id: "task", taskMandateStatus: "queued", taskStartCheckpoint: { queueEventID: "repair-queue", expectedTaskRevision: 14, status: "queued" } })?.kind).toBe("start")
+})

@@ -2667,6 +2667,26 @@ const Endpoint30_54 = (raw: RawClient["server.board"]) => (input: Endpoint30_54I
     },
   }).pipe(Effect.mapError(mapClientError))
 
+type Endpoint30_55Request = Parameters<RawClient["server.board"]["board.nativeTaskRepairPrepare"]>[0]
+type Endpoint30_55Input = {
+  readonly coreProjectID: Endpoint30_55Request["params"]["coreProjectID"]
+  readonly issueID: Endpoint30_55Request["params"]["issueID"]
+  readonly projectID: Endpoint30_55Request["payload"]["projectID"]
+  readonly taskID: Endpoint30_55Request["payload"]["taskID"]
+  readonly reviewEventID: Endpoint30_55Request["payload"]["reviewEventID"]
+  readonly expectedTaskRevision: Endpoint30_55Request["payload"]["expectedTaskRevision"]
+}
+const Endpoint30_55 = (raw: RawClient["server.board"]) => (input: Endpoint30_55Input) =>
+  raw["board.nativeTaskRepairPrepare"]({
+    params: { coreProjectID: input["coreProjectID"], issueID: input["issueID"] },
+    payload: {
+      projectID: input["projectID"],
+      taskID: input["taskID"],
+      reviewEventID: input["reviewEventID"],
+      expectedTaskRevision: input["expectedTaskRevision"],
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
 const adaptGroup30 = (raw: RawClient["server.board"]) => ({
   nativeScopeOptions: Endpoint30_0(raw),
   nativeScope: Endpoint30_1(raw),
@@ -2723,6 +2743,7 @@ const adaptGroup30 = (raw: RawClient["server.board"]) => ({
   decline: Endpoint30_52(raw),
   nativeAnswer: Endpoint30_53(raw),
   nativeAdmissionClarify: Endpoint30_54(raw),
+  nativeTaskRepairPrepare: Endpoint30_55(raw),
 })
 
 type Endpoint31_0Request = Parameters<RawClient["server.relay.document"]["relay.document.list"]>[0]
