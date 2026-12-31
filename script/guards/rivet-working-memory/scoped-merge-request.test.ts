@@ -30,7 +30,7 @@ const rule={id:identity.rulesetID,name:"dev-safety",target:"branch",source:ident
     {type:"required_status_checks",parameters:{strict_required_status_checks_policy:true,do_not_enforce_on_create:false,
       required_status_checks:[{context:atlasName,integration_id:15368},{context:guardName,integration_id:15368}]}},
     {type:"pull_request",parameters:{dismiss_stale_reviews_on_push:false,require_code_owner_review:false,require_last_push_approval:false,
-      required_approving_review_count:0,required_reviewers:[],require_review_thread_resolution:false,require_extra_approval_for_unattributed_changes:true,allowed_merge_methods:["merge","rebase","squash"]}}
+      required_approving_review_count:0,required_reviewers:[],required_review_thread_resolution:false,require_extra_approval_for_unattributed_changes:true,allowed_merge_methods:["merge","rebase","squash"]}}
   ]}
 const required=["AGENTS.md","bun.lock","package.json",guards.path,atlas.path,
   "script/guards/rules/protected-paths.toml","script/guards/rivet-working-memory/run.ts","script/guards/rivet-working-memory/contract.ts",
@@ -136,9 +136,18 @@ const jobs=(i:Mutable,runID=201)=>i.jobPages[runID][0].jobs
 
 fixtureTest("real Git-derived scope and complete synthetic REST/log observations yield only a frozen unauthorized descriptor",()=>fixture(f=>{
   const r=verifyScopedMergeRequest(f.git,f.input())
-  expect(r).toEqual({repository:identity.repo,pr:number,expectedHeadSHA:f.head,base:f.base,virtual:f.virtual,method:"merge",ownerEventID:f.owner.id,
-    checkIDs:[1405,1406],cutoff:"PROPOSAL_NOT_ACCEPTED",authorized:false})
-  expect(Object.isFrozen(r)).toBe(true);expect(Object.isFrozen(r.checkIDs)).toBe(true)
+  const expected={repository:identity.repo,repositoryID:identity.repoID,ownerID:identity.ownerID,
+    pr:number,prID:id,expectedHeadSHA:f.head,base:f.base,virtual:f.virtual,method:"merge",
+    decisionSHA256:f.proof.decisionSHA256,approvalHead:f.proof.approvalHead,ruleset:f.proof.ruleset,policy:f.proof.policy,
+    ownerEventID:f.owner.id,ownerTranscript:f.owner.transcript,activationRecordSHA256:f.final.activationRecordSHA256,
+    activationOwnerEventID:f.final.activationOwnerEventID,activationDigest:f.final.activationDigest,
+    ordinaryRuleDigest:f.final.ordinaryRuleDigest,ordinaryOwnerEventID:f.final.ordinaryOwnerEventID,
+    checkIDs:[1405,1406],runIDs:[201,202],cutoff:"OWNER_AUTHORIZED_FINAL_REQUEST_AFTER_FRESH_OBSERVATION",
+    revocationRace:"OBSERVATION_TO_SERVER_NOT_ATOMIC"}
+  expect(r).toEqual({...expected,requestSHA256:sha256(canonical(expected)),authorized:false})
+  expect(Object.isFrozen(r)).toBe(true);expect(Object.isFrozen(r.checkIDs)).toBe(true);expect(Object.isFrozen(r.runIDs)).toBe(true)
+  expect(()=>verifyScopedMergeRequest(f.git,{...f.input(),authorized:true} as never)).toThrow("unexpected JSON fields")
+  expect(()=>verifyScopedMergeRequest(f.git,{...f.input(),requestSHA256:r.requestSHA256} as never)).toThrow("unexpected JSON fields")
   expect(readFileSync(path.join(f.dir,ledgerPath),"utf8")).toBe("[]\n")
 }))
 fixtureTest("even an otherwise exact owner-scoped real Git authority workflow edit is refused",()=>fixture(f=>{

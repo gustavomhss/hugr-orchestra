@@ -65,11 +65,11 @@ export function rulesetDigest(value: unknown, requireStrict=false) {
     (rules.length===4)===!!prRule, "unknown required rules")
   if(prRule) {
     const pr=exactKeys(prRule.parameters,["required_approving_review_count","dismiss_stale_reviews_on_push","required_reviewers",
-      "require_code_owner_review","require_last_push_approval","require_review_thread_resolution",
+      "require_code_owner_review","require_last_push_approval","required_review_thread_resolution",
       "require_extra_approval_for_unattributed_changes","allowed_merge_methods"])
     requireScope(pr.required_approving_review_count===0 && pr.dismiss_stale_reviews_on_push===false &&
       canonical(pr.required_reviewers)==="[]" && pr.require_code_owner_review===false &&
-      pr.require_last_push_approval===false && pr.require_review_thread_resolution===false &&
+      pr.require_last_push_approval===false && pr.required_review_thread_resolution===false &&
       pr.require_extra_approval_for_unattributed_changes===true &&
       Array.isArray(pr.allowed_merge_methods) && canonical([...pr.allowed_merge_methods].sort())===canonical(["merge","rebase","squash"]),
       "unexpected required PR rule")
