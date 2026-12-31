@@ -151,6 +151,7 @@ function maestroWindowsBins(timings: Timings) {
     "test/v2-board-formal-root-evidence.test.ts",
     "test/v2-board-formal-journey.test.ts",
     "test/v2-board-formal-policy.test.ts",
+    "test/v2-board-formal-task-repair.test.ts",
   ]
   const fixed = isolatedNames.map((name) => {
     const entry = weights.find((weight) => weight.name === name)
