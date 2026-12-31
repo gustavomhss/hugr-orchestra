@@ -34,9 +34,52 @@ const cards = [
   ["packages/ui", "shared-ui-primitives", "Locate shared Solid controls, theme tokens, fonts and reusable component styles.", "For a visual defect shared by multiple screens, isolate the control and its theme here. If only a session message renders incorrectly, follow session-ui before changing the shared control.", "s2/s2.l1.design-tui"],
 ] as const
 
+const seats = "s3/s3-l1-maestro"
+const operations = "s5/platform200-maintenance"
+const native = "s5/s5.cli.source-l1.adopted"
+const scopes = [
+  [".", "workspace-entry", "Find repository-wide development commands.", "Start with the root scripts for workspace commands. Follow the package entry for a single component.", "package.json", operations],
+  [".claude", "design-reference-location", "Locate contributor design references under .claude.", "Use the design system reference for visual conventions. Look in the rendered component for actual behavior.", "skills/orchestra-design-system/SKILL.md", "s2/s2.l1.design-tui"],
+  [".github", "github-action-setup", "Find reusable CI setup shared by several jobs.", "Follow the workflow's local action reference to its action.yml. Check inputs there before debugging individual jobs.", "actions/setup-bun/action.yml", operations],
+  [".github/workflows", "workflow-trigger-map", "Explain why a GitHub Actions lane ran or skipped.", "Check the workflow event, path filters and job conditions at the tested revision. A skipped job supplies no test result.", "atlas-guard.yml", operations],
+  [".orchestra", "project-skill-sources", "Locate project-specific agent guidance.", "Look under .orchestra/skills for contributor guidance. Installed seats receive their declared packaged skill trees separately.", "skills/atlas-usage/SKILL.md", seats],
+  [".vscode", "vscode-launch-examples", "Find VS Code launch configuration examples.", "Compare local launch settings with launch.example.json and check the working directory before changing app startup.", "launch.example.json", operations],
+  [".zed", "zed-save-formatting", "Explain formatting changes on save in Zed.", "Check the workspace formatter command and buffer path passed to Prettier in settings.json.", "settings.json", operations],
+  ["assets", "brand-source-files", "Locate source artwork for Orchestra marks.", "Start with the brand guide and select the correct size and contrast variant before tracing packaging.", "brand/README.md", "s2/s2.l1.design-tui"],
+  ["benchmarks", "planning-rehearsal", "Distinguish public planning rehearsals from holdout results.", "Use synthetic refund examples for development. Exclude those examples and their variants from holdout scoring.", "upstream-planning/rehearsal/README.md", seats],
+  ["docs", "product-guide-navigation", "Find user-facing explanations of agent responsibilities.", "Start with the agents guide. Check its host enforcement section before treating a prompt instruction as a runtime guarantee.", "guides/agents.md", seats],
+  ["interview-kit", "demo-evidence", "Locate interview demonstrations and their supporting evidence.", "Use the demo script for the walkthrough and evidence.md to check which claims the demonstration supports.", "README.md", operations],
+  ["modules/atlas/harness", "atlas-gate-diagnostics", "Locate Atlas consistency checks and probes.", "Start at the harness gate named in the failure. Compare its inputs with the affected claim before updating documentation.", "README.md", "s4/S4-L4-maintenance"],
+  ["modules/relay/lib/orchestra_relay", "python-relay-gates", "Trace LangGraph node checks and retries in Python Relay.", "Review the pre-run approval and post-run check separately. Inspect the ledger for the actual attempt sequence.", "README.md", "s3/s3-l1-relay"],
+  ["modules/specialists/archie", "architecture-briefs", "Prepare a request for architecture and planning.", "Give archie the settled decisions and open questions. Ask for verifiable acceptance items and explicit file boundaries.", "README.md", seats],
+  ["modules/specialists/backend", "implementation-packets", "Determine what a backend assignment needs.", "Supply the behavior, acceptance criteria, allowed paths and checks. Resolve missing design decisions before implementation.", "README.md", seats],
+  ["modules/specialists/billy", "security-assessment-scope", "Route a review of documented security controls.", "Give billy the stated safeguard and its evidence. Record findings as advisory and keep approval separate.", "skills/billy-controls/SKILL.md", seats],
+  ["modules/specialists/frankie", "process-audit-scope", "Trace a decision through approvals and results.", "Give frankie the revision and decision record. Ask which receipts correspond to that exact change.", "skills/frankie-evidence/SKILL.md", seats],
+  ["modules/specialists/jimmy", "research-briefs", "Frame a read-only investigation with citations.", "Ask jimmy a bounded question. Specify the search scope and require cited observations and unresolved gaps.", "CHARTER.md", seats],
+  ["modules/specialists/lucy", "cold-review-inputs", "Choose inputs for an independent code review.", "Provide lucy the requirement, diff and acceptance criteria. Omit the author's reasoning to preserve independence.", "skills/lucy-audit/SKILL.md", seats],
+  ["modules/specialists/patty", "interface-briefs", "Frame a frontend implementation assignment.", "Give patty the interaction, affected states and allowed UI paths. Request observed behavior for each state.", "skills/patty-interface/SKILL.md", seats],
+  ["modules/specialists/rosie", "documentation-briefs", "Scope a documentation assignment to shipped behavior.", "Supply rosie the behavior, evidence and editable guide paths. Flag any claim that lacks supporting material.", "skills/rosie-document/SKILL.md", seats],
+  ["modules/specialists/team", "shared-seat-trees", "Explain how specialists receive shared stack guidance.", "Shared trees live under team. Check the seat's declared skill roots before assuming it can load a shared topic.", "README.md", seats],
+  ["native", "native-source-pin", "Find the upstream revision and tree for Omni.", "Compare the repository, commit and tree in omni-source.json with the imported sources before tracing build artifacts.", "omni-source.json", native],
+  ["native/omni", "omni-workspace", "Choose the Omni workspace entry for process and terminal behavior.", "Start with the workspace overview and identify the calling language binding before following the Rust implementation.", "README.md", native],
+  ["native/omni/crates/omni-fixture", "omni-contract-fixtures", "Identify the child program used in Omni contract tests.", "Check the fixture scenario and expected child behavior before attributing an observation to process supervision.", "Cargo.toml", native],
+  ["native/omni/crates/omni-service", "omni-user-service", "Locate per-user observation and managed Linux sessions.", "Trace requests through the service protocol and server. Inspect the inventory for session observations.", "Cargo.toml", native],
+  ["native/omni/crates/omni-supervisor", "omni-supervision", "Find the native supervisor process implementation.", "Follow a decoded command into the supervisor. For an incompatible message layout check omni-proto first.", "README.md", native],
+  ["native/omni/qa", "omni-workload-comparison", "Interpret comparisons between Omni and language runtimes.", "Compare the same workload, runtime, platform and measurement mode before drawing a performance conclusion.", "README.md", native],
+  ["native/omni/qa/vite", "vite-workload", "Identify the pinned Vite server used in Omni QA.", "Check the dev script and package lock here for the QA server. Product web startup belongs to apps/web.", "README.md", native],
+  ["nix", "nix-toolchain", "Locate Nix toolchain and distribution checks.", "Start with check-toolchain.sh for tool availability and check-distribution.sh for packaged outputs.", "check-toolchain.sh", operations],
+  ["packages/core/src/session", "session-turn-boundaries", "Explain when queued input enters a running session.", "Queued input waits until the session would go idle. A steer can enter at a safe continuation boundary. Admission alone does not establish execution.", "README.md", "s1/s1.core.session-execution"],
+  ["patches", "dependency-patches", "Locate version-specific dependency fixes.", "Match the installed version with the root patchedDependencies entry and inspect its patch before changing the upstream adapter.", "@ai-sdk%2Fanthropic@3.0.111.patch", "s1/s1.runtime.llm_providers.l1"],
+  ["perf", "performance-notes", "Find historical suite and weight investigations.", "Check the recorded workload and revision before comparing a historical measurement with current behavior.", "test-suite.md", operations],
+  ["schema", "configuration-schema-files", "Find JSON schemas for configuration, themes and TUI settings.", "Choose config.json, theme.json or tui.json by the file being validated. Trace runtime defaults to the consumer.", "config.json", "s1/s1.api.schema-contracts"],
+  ["script", "repository-automation", "Find the repository entry for an automation command.", "Follow the root command to its script and check the accepted arguments. Shared build helpers live in packages/script.", "README.md", operations],
+  ["script/guards", "guard-rule-navigation", "Locate the implementation behind a Guardrail finding.", "Use the rule ID to find its catalog entry. Check the changed path and reported line before deciding how to fix it.", "README.md", operations],
+  ["specs", "atlas-ui-lanes", "Locate the Atlas UI specification lane runners.", "Inspect the lane and task scripts under atlas-ui/build to understand their scope. Confirm product behavior separately in the application.", "atlas-ui/build/run-lane.sh", "s4/S4-L4-maintenance"],
+] as const
+
 const marker = "<!-- Generated by .orchestra/skills/atlas-usage/area-skills.ts -->"
-export const guides = cards.map(([unit, name, description, answer, source]) => ({
-  unit, name,
+const packages = cards.map(([unit, name, description, answer, source]) => ({
+  unit, name, entry: "README.md", manifest: unit.startsWith("native/omni/crates/") ? "Cargo.toml" : "package.json",
   text: `---
 name: ${name}
 description: ${JSON.stringify(description)}
@@ -51,6 +94,18 @@ For current evidence use \`atlas_context\` with \`${JSON.stringify({ action: "un
 [Genesis context](../../../modules/atlas/docs/genesis-maintenance/documents/${source}.md) · [Package guide](../../../${unit}/README.md)
 `,
 }))
+
+export const guides = [...packages, ...scopes.map(([unit, name, description, answer, entry, source]) => ({
+  unit, name, entry, manifest: entry,
+  text: `---
+name: ${name}
+description: ${JSON.stringify(description)}
+---
+${marker}
+${answer} For orientation, stop here. For current evidence use \`atlas_context\` with \`${JSON.stringify({ action: "unit", unit })}\`. Report a hold as unverified.
+[Genesis context](../../../modules/atlas/docs/genesis-maintenance/documents/${source}.md) · [Area entry](../../../${unit}/${encodeURI(entry)})
+`,
+}))]
 
 export async function syncGuides(project: string, write: boolean) {
   const orchestra = path.join(project, ".orchestra")
