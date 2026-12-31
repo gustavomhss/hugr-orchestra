@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { groupNativeOverview, cardDisplayLane, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, type NativeTask, type Card, type Snapshot } from "./native-model"
+import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, type NativeTask, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
   return {
@@ -62,12 +62,13 @@ test("Overview only groups its already scoped cards, never foreign question reco
 })
 
 test("Flow fits equal lane widths in a complete logical window", () => {
-  for (const width of [180, 228, 280, 390, 467, 468, 740, 956, 1024, 2048, 4000]) {
+  for (const width of [180, 228, 280, 390, 467, 468, 519, 520, 740, 956, 1024, 2048, 4000]) {
     const layout = flowLayout(width)
     expect(layout.visible).toBeGreaterThanOrEqual(1)
     expect(layout.visible).toBeLessThanOrEqual(5)
     expect(layout.laneWidth).toBeGreaterThanOrEqual(Math.min(width, 180))
-    expect(layout.laneWidth).toBeLessThanOrEqual(280)
+    if (width < 520) expect(layout.laneWidth).toBe(width)
+    else expect(layout.laneWidth).toBeLessThanOrEqual(280)
     expect(layout.windowWidth).toBeLessThanOrEqual(width)
     expect(layout.windowWidth).toBe(layout.visible * layout.laneWidth + (layout.visible - 1) * flowGap)
   }
@@ -128,6 +129,17 @@ test("Five visual macrocolumns exhaust the eight states without duplicating nati
   expect(flowCount("planning", groups.planning)).toBe(3)
   expect(flowColumnOf(input.at(-1)!)).toBeUndefined()
   expect(Object.values(groups).flat().map(wp => wp.issue.id).sort()).toEqual(input.slice(0, -1).map(wp => wp.issue.id).sort())
+})
+
+test("Flow hides only redundant macro labels while preserving native review and discovery subphases", () => {
+  for (const lane of lanes) {
+    const wp = lane === "entry" ? card(lane, "entry") : card(lane, "native", { column: lane })
+    const expected = lane === "entry" || lane === "finished" ? undefined : lane
+    expect(cardSubstatus(wp)).toBe(expected)
+    expect(cardSubstatus(wp, laneToFlow[lane])).toBe(lane === "jimmy-discovery" || lane === "lucy-plan" || lane === "lucy-code" ? lane : undefined)
+    expect(flowColumnOf(wp)).toBe(laneToFlow[lane])
+  }
+  expect(cardSubstatus(card("legacy", "legacy"))).toBeUndefined()
 })
 
 test("Task presentation reports only the current verified proof phase, never past receipts as current", () => {

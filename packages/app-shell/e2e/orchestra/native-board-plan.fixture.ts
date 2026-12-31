@@ -58,7 +58,9 @@ test("native Workroom reads actual qualified historical plan and drops stale car
   await openPlan();await expect.poll(()=>firstReceived).toBe(true)
   await panel.getByRole("button",{name:"Back to the board"}).click()
   const blocked=panel.locator('[data-native-lane="planning"] [data-native-card-id][data-native-column="archie-plan"]').filter({hasText:"Blocked plan"})
-  await expect(blocked.locator('[data-native-substatus="archie-plan"]')).toHaveText("Planning")
+  await expect(blocked).toHaveAttribute("data-native-column","archie-plan")
+  await expect(blocked.locator('[data-native-substatus="archie-plan"]')).toHaveCount(0)
+  await expect(panel.locator('[data-native-lane="planning"] .board-col-head b')).toHaveText("Planning")
   await expect(planCard.locator('[data-native-substatus="lucy-plan"]')).toHaveText("Plan review")
   await blocked.click()
   releaseResponse()
@@ -214,7 +216,11 @@ test("native Workroom shows exact recorded Task response without implying accept
     const nativeColumn=wpClosed?"finished":wpChain?"integration":"backend"
     await expect(panel.locator('[data-native-lane="'+stage+'"] [data-native-card-id="'+fixture.issueID+'"][data-native-column="'+nativeColumn+'"]')).toHaveCount(1)
     if(wpClosed)await expect(card).toContainText("Officially closed")
-    else await expect(card.locator('[data-native-substatus="'+nativeColumn+'"]')).toHaveText(wpChain?"Integration":"Execution")
+    else {
+      await expect(card).toHaveAttribute("data-native-column",nativeColumn)
+      await expect(card.locator('[data-native-substatus="'+nativeColumn+'"]')).toHaveCount(0)
+      await expect(panel.locator('[data-native-lane="'+stage+'"] .board-col-head b')).toHaveText(wpChain?"Integration":"Execution")
+    }
     const range=panel.locator(".native-flow-range"),flow=panel.locator(".native-flow-scroll")
     const jump=panel.getByRole("combobox",{name:"Go to stage",exact:true})
     await page.setViewportSize({width:390,height:844})

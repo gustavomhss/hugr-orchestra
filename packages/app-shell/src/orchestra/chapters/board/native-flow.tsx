@@ -4,9 +4,9 @@ import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
 import { Icon } from "@orchestra/ui/icon"
 import "./native-flow.css"
-import { type Card, type Snapshot, type FlowColumn, flowColumns, flowTitleLane, groupFlowCards, flowCount, laneOf, ringStage, isClosed, hasOpenOwnerDecision, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
+import { type Card, type Snapshot, type FlowColumn, flowColumns, flowTitleLane, groupFlowCards, flowCount, laneOf, cardSubstatus, ringStage, isClosed, hasOpenOwnerDecision, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
 
-export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void; overview?: boolean }) {
+export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void; overview?: boolean; column?: FlowColumn }) {
   const t = useLanguage().t
   const displayLane = () => cardDisplayLane(props.card)
   return (
@@ -23,7 +23,7 @@ export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; 
         <Show when={displayLane()}>{(lane) => <Ring stage={ringStage(lane())} />}</Show>
       </span>
       <span class="board-card-title">{props.card.issue.title}</span>
-      <Show when={props.card.kind === "native" && laneOf(props.card) !== "finished" && laneOf(props.card)}>
+      <Show when={cardSubstatus(props.card, props.column)}>
         {(lane) => <span class="native-flow-substatus" data-native-substatus={lane()}>{t(`orchestra.board.native.stage.${lane()}`)}</span>}
       </Show>
       <Show when={props.card.kind === "entry"}>
@@ -128,7 +128,7 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: FlowColumn;
       <div class="native-flow-navigation">
         <button type="button" class="mx-btn native-flow-step" aria-label={t("orchestra.board.native.previousStages")} disabled={state.first === 0} onClick={() => jump(flowColumns[state.first - 1]!)}><Icon name="arrow-left" size="small" /></button>
         <label class="native-stage-picker">
-          {t("orchestra.board.native.jump")}
+          <span class="native-stage-picker-label">{t("orchestra.board.native.jump")}</span>
           <select value={props.stage} onChange={event => {
             const lane = flowColumns.find(item => item === event.currentTarget.value)
             if (lane) jump(lane)
@@ -152,7 +152,7 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: FlowColumn;
                 </header>
                 <div class="board-list">
                   <For each={members()} fallback={<p class="board-quiet board-col-empty">{t("orchestra.board.col.empty")}</p>}>
-                    {card => <NativeCardRow card={card} board={props.board} campaign={props.campaign} onOpen={props.onOpen} />}
+                    {card => <NativeCardRow card={card} board={props.board} campaign={props.campaign} column={lane} onOpen={props.onOpen} />}
                   </For>
                 </div>
               </section>

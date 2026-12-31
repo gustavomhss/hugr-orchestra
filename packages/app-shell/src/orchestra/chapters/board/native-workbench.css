@@ -427,6 +427,11 @@
 .native-board-root .native-scope-disclosure + .native-section {
   margin-block-start: 10px;
 }
+@container (max-width: 520px) {
+  .native-board-root .native-board-page.native-board-wide-flow {
+    inline-size: calc(100% - 28px);
+  }
+}
 @container (max-width: 560px) {
   .native-board-root .board-head {
     align-items: start;

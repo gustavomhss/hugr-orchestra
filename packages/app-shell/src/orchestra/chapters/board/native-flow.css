@@ -139,7 +139,16 @@
   }
 }
 @container (max-width: 560px) {
+  .native-board-root .native-flow-workbench { --flow-gap: 8px; }
   .native-board-root .native-flow-workbench .native-flow-index { display: none; }
+  .native-board-root .native-flow-workbench .native-stage-picker-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .native-board-root .native-flow-workbench .native-flow-navigation {
     align-items: center;
   }
@@ -162,6 +171,6 @@
     min-block-size: var(--flow-touch);
   }
   .native-board-root .native-flow-workbench .native-flow-scroll {
-    margin-inline: auto;
+    margin-inline: 0;
   }
 }

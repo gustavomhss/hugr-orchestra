@@ -2,6 +2,7 @@ import { createEffect, createMemo, createResource, For, Match, onCleanup, Show, 
 import { createStore } from "solid-js/store"
 import { useGlobal } from "@/context/global"
 import { useLanguage } from "@/context/language"
+import { Icon } from "@orchestra/ui/icon"
 import { useServerSDK } from "@/context/server-sdk"
 import {ServerConnection} from "@/context/server"
 import type { ChapterPageProps } from "../../chapter-route"
@@ -523,7 +524,8 @@ export default function NativePage(props: ChapterPageProps) {
                           <div class="board-detail-main">
                             <header class="board-issue-header">
                               <div class="board-detail-top native-workroom-nav">
-                                <button type="button" class="mx-btn" onClick={close}>
+                                <button type="button" class="mx-btn native-workroom-back" onClick={close}>
+                                  <Icon name="arrow-left" size="small" />
                                   {t("orchestra.board.backToBoard")}
                                 </button>
                                 <span class="board-id">{card().issue.ref}</span>

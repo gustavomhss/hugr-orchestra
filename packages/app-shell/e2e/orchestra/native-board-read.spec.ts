@@ -277,10 +277,13 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     const planningCard = lane("planning").locator('[data-native-card-id][data-native-column="archie-plan"]').filter({ hasText: "Canonical native WP" })
     const owner = lane("planning").locator(`[data-native-card-id="${ownerID}"][data-native-column="archie-plan"]`)
     await expect(planningCard).toBeVisible()
-    await expect(planningCard.locator('[data-native-substatus="archie-plan"]')).toHaveText("Planning")
+    await expect(planningCard).toHaveAttribute("data-native-column", "archie-plan")
+    await expect(planningCard.locator('[data-native-substatus="archie-plan"]')).toHaveCount(0)
+    await expect(lane("planning").locator(".board-col-head b")).toHaveText("Planning")
     await expect(planningCard).toContainText("Seat archie")
     await expect(owner).toContainText("Awaiting an owner decision")
-    await expect(owner.locator('[data-native-substatus="archie-plan"]')).toHaveText("Planning")
+    await expect(owner).toHaveAttribute("data-native-column", "archie-plan")
+    await expect(owner.locator('[data-native-substatus="archie-plan"]')).toHaveCount(0)
     await expect(owner).toContainText("Seat archie")
     const entry = lane("entry").locator('[data-native-card-id][data-native-column="entry"]')
     await expect(entry.getByText("Waiting intention")).toBeVisible()
@@ -319,7 +322,11 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await expectWindow(1, 1)
     await expect(jump.locator("option")).toHaveText(["Entry", "Planning", "Execution", "Integration", "Done"])
     await expect(panel.locator(".native-flow-index")).toBeHidden()
-    await expect.poll(() => flow.evaluate(element => element.clientWidth <= 281)).toBe(true)
+    await expect.poll(() => flow.evaluate(element => {
+      const workbench = element.closest(".native-flow-workbench")!
+      return Math.abs(element.clientWidth - workbench.clientWidth) <= 2 && element.clientWidth > 281
+    })).toBe(true)
+    await expect.poll(() => jump.evaluate(element => element.getBoundingClientRect().height >= 44)).toBe(true)
     await expect.poll(() => panel.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
     await expect(previous).toBeDisabled()
     await next.click()

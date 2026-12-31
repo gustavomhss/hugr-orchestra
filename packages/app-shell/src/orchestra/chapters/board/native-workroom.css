@@ -3,8 +3,8 @@
    one secondary rail. All fills, depth, type and controls come from the kit. */
 .native-board-root .native-workroom {
   --room-edge: 20px;
-  --room-gap: 14px;
-  --room-tight: 10px;
+  --room-gap: 16px;
+  --room-tight: 8px;
   --room-row: 48px;
   --room-status: 42%;
   --room-touch: 44px;
@@ -12,7 +12,8 @@
   --room-indicator: 2px;
   --room-chevron: 1.5px;
   --room-maximum: 1160px;
-  --room-rail: clamp(240px, 30%, 320px);
+  --room-rail: clamp(240px, 28%, 320px);
+  --room-stage-measure: 18ch;
   --issue-edge: var(--room-edge);
   grid-template-columns: minmax(0, 1fr);
   inline-size: min(100%, var(--room-maximum));
@@ -25,31 +26,49 @@
   box-shadow: var(--mx-card-shadow);
 }
 .native-board-root .native-workroom .board-issue-header {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
   align-items: center;
   gap: var(--room-tight);
   padding: var(--room-tight) var(--room-edge) var(--room-gap);
   background: var(--mx-raised);
 }
 .native-board-root .native-workroom-nav {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  grid-row: 1;
   flex-wrap: wrap;
+  min-inline-size: 0;
 }
 .native-board-root .native-workroom-nav > .mx-btn {
   inline-size: fit-content;
   max-inline-size: 100%;
   white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: var(--room-tight);
+  background: transparent;
+  border-color: transparent;
+  justify-content: start;
 }
+.native-board-root .native-workroom-nav > .mx-btn:hover:not(:disabled) {
+  background: var(--orchestra-overlay-hover);
+  border-color: var(--mx-line);
+}
+.native-board-root .native-workroom-back:dir(rtl) > svg { transform: scaleX(-1); }
 .native-board-root .native-workroom .board-issue-header h2 {
+  grid-column: 1 / -1;
+  grid-row: 2;
   margin: 0;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-3xl);
   text-wrap: pretty;
 }
 .native-board-root .native-workroom-stage {
+  grid-column: 2;
+  grid-row: 1;
   justify-self: end;
   align-self: center;
   min-inline-size: 0;
+  max-inline-size: var(--room-stage-measure);
+  text-align: end;
   padding: var(--orchestra-radius-xs) var(--room-tight);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
@@ -186,15 +205,22 @@
   min-inline-size: 0;
   display: grid;
   gap: var(--room-tight);
-  padding: var(--room-gap);
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-raised);
+  padding: 0;
 }
 .native-board-root .native-workroom-tasks > .native-board-tools { margin: 0; }
-.native-board-root .native-task-list > details { padding-inline: var(--room-tight); }
+.native-board-root .native-workroom-main > .native-workroom-tasks:not(:first-child) {
+  padding-block-start: var(--room-gap);
+  border-block-start: 1px solid var(--mx-line);
+}
+.native-board-root .native-task-list > details { padding-inline: 0; }
 .native-board-root .native-task-list > details:last-child { border-block-end: 0; }
-.native-board-root .native-task-list > details[open] { background: var(--mx-soft); border-radius: var(--orchestra-radius-sm); }
+.native-board-root .native-task-list > details > .native-task-evidence {
+  padding-inline: 0;
+  border: 0;
+  border-block-start: 1px solid var(--mx-line);
+  border-radius: 0;
+}
+.native-board-root .native-task-list > details > .native-task-evidence[open] { padding-block-end: var(--room-tight); }
 .native-board-root .native-task-list > details > summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(0, var(--room-status));
@@ -238,7 +264,7 @@
   margin-block: var(--room-tight);
   padding: var(--room-tight);
   border-inline-start: var(--room-indicator) solid var(--mx-rim);
-  background: var(--mx-modal);
+  background: var(--mx-soft);
   border-radius: var(--orchestra-radius-sm);
 }
 .native-board-root .native-workroom-main > .native-plan-proof {
@@ -282,11 +308,26 @@
   }
 }
 @container (max-width: 560px) {
-  .native-board-root .native-workroom { --room-edge: 14px; }
-  .native-board-root .native-workroom .board-issue-header {
-    grid-template-columns: minmax(0, 1fr);
+  .native-board-root .native-workroom {
+    --room-edge: 12px;
+    --room-gap: 12px;
+    --room-stage-measure: 12ch;
   }
-  .native-board-root .native-workroom-stage { justify-self: start; }
+  .native-board-root .native-workroom .board-issue-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    padding-inline: var(--room-edge);
+  }
+  .native-board-root .native-workroom .board-issue-tabs button {
+    flex: 0 1 auto;
+    min-block-size: var(--room-touch);
+    min-inline-size: 0;
+    padding-inline: var(--orchestra-radius-xs);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .native-board-root .native-workroom :is(.native-checkpoint-action, .native-task-action, .native-workroom-nav) .mx-btn,
   .native-board-root .native-workroom .native-planning-stage select { min-block-size: var(--room-touch); }
   .native-board-root .native-task-list > details > summary {
