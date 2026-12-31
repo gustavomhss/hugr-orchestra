@@ -12,6 +12,7 @@ export interface Interface {
   readonly nativeScopeOptions:(coreProjectID:string)=>Effect.Effect<Board.NativeScopeOptions,Error>
   readonly nativeScope:(coreProjectID:string,input:Board.NativeScopeWriteInput)=>Effect.Effect<Board.NativeScopeReceipt,Error>
   readonly nativeCapture:(coreProjectID:string,input:Board.NativeCaptureInput)=>Effect.Effect<Board.WriteResult,Error>
+  readonly nativeAnswer: (coreProjectID: string, issueID: string, input: Board.NativeDecisionAnswerInput) => Effect.Effect<Board.NativeDecisionAnswerReceipt, Error>
   readonly nativeProject:(coreProjectID:string)=>Effect.Effect<Board.NativeProjectRead,Error>
   readonly nativeJournal:(coreProjectID:string,issueID:string,options?:{readonly after?:number;readonly through?:number})=>Effect.Effect<Board.NativeJournalPage,Error>
   readonly nativeState: (key: string, number: number) => Effect.Effect<BoardNative.NativeState | undefined, NotFoundError>

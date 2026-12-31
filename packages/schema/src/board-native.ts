@@ -149,6 +149,27 @@ export interface NativeJournalEntry extends Schema.Schema.Type<typeof NativeJour
 export const NativeJournalPage = Schema.Struct({coreProjectID:Schema.String,projectID:ProjectID,issueID:IssueID,through:Schema.NullOr(NonNegativeInt),next:Schema.NullOr(NonNegativeInt),entries:Schema.Array(NativeJournalEntry)}).annotate({identifier:'Board.NativeJournalPage'})
 export interface NativeJournalPage extends Schema.Schema.Type<typeof NativeJournalPage> {}
 
+export const NativeDecisionAnswerInput = Schema.Struct({
+  projectID: ProjectID,
+  questionID: QuestionID,
+  expectedRevision: NonNegativeInt,
+  option: Schema.NonEmptyString,
+  text: Schema.optional(Schema.String),
+}).annotate({ identifier: "Board.NativeDecisionAnswerInput" })
+export interface NativeDecisionAnswerInput extends Schema.Schema.Type<typeof NativeDecisionAnswerInput> {}
+export const NativeDecisionAnswerReceipt = Schema.Struct({
+  kind: Schema.Literal("decision-resolved"),
+  coreProjectID: Schema.String,
+  projectID: ProjectID,
+  issueID: IssueID,
+  questionID: QuestionID,
+  decisionID: DecisionID,
+  eventID: Schema.NonEmptyString,
+  revision: NonNegativeInt,
+  through: NonNegativeInt,
+}).annotate({ identifier: "Board.NativeDecisionAnswerReceipt" })
+export interface NativeDecisionAnswerReceipt extends Schema.Schema.Type<typeof NativeDecisionAnswerReceipt> {}
+
 export interface NativeCaptureInput extends Schema.Schema.Type<typeof NativeCaptureInput>{}
 export const NativeCaptureInput=Schema.Struct({projectID:ProjectID,commandID:Schema.String.check(Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)),title:Schema.Trim.check(Schema.isNonEmpty()),body:Schema.String,epic:Schema.NullOr(PositiveInt)}).annotate({identifier:'Board.NativeCaptureInput'})
 

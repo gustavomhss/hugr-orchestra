@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { BOARD_COPY } from "@/i18n/orchestra-chapters/board-en"
 import { BOARD_COPY_BR } from "@/i18n/orchestra-chapters/board-br"
-import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, nativeTaskActionStep, nativeTaskActionCurrent, nativeExpandedTask, nativeTaskReviewReceiptMatches, type NativeTask, type Card, type Snapshot } from "./native-model"
+import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, nativeTaskActionStep, nativeTaskActionCurrent, nativeExpandedTask, nativeTaskReviewReceiptMatches, pendingNativeOwnerQuestion, nativeOwnerDecisionAnswerable, type NativeTask, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
   return {
@@ -277,4 +277,28 @@ test("Task review dispatch acknowledges only the same frozen candidate, reviewer
   expect(nativeTaskReviewReceiptMatches(step, { ...approved, eventID: "" })).toBe(false)
   expect(nativeTaskReviewReceiptMatches(step, { ...approved, receiptID: "" })).toBe(false)
   expect(nativeTaskReviewReceiptMatches(step, { ...blocked, sourceReplyID: "" })).toBe(false)
+})
+
+
+test("native owner decision remains pending until the exact journal pointer is resolved", () => {
+  const wp = card("wp", "native", { decisionID: "question" })
+  const open = { ...question("question", "open"), issue: wp.issue.number, options: [{ id: "a", label: "A", consequence: "" }, { id: "b", label: "B", consequence: "" }], recommended: "a" }
+  const answered = { ...open, status: "answered" as const, answerOption: "b", answerText: "Owner choice" }
+  const board = { project: { status: "active" as const, githubRepo: null }, questions: [open] }
+  expect(pendingNativeOwnerQuestion(wp, [open])).toBe(open)
+  expect(pendingNativeOwnerQuestion(wp, [answered])).toBe(answered)
+  expect(hasOpenOwnerDecision(wp, [answered])).toBe(false)
+  expect(groupNativeOverview([wp], [answered]).flow).toEqual([wp])
+  expect(pendingNativeOwnerQuestion(card("wp", "native"), [answered])).toBeUndefined()
+  expect(pendingNativeOwnerQuestion(wp, [{ ...open, status: "withdrawn" }])).toBeUndefined()
+  expect(nativeOwnerDecisionAnswerable(board, wp, open)).toBe(true)
+  expect(nativeOwnerDecisionAnswerable({ ...board, questions: [answered] }, wp, answered)).toBe(true)
+  expect(nativeOwnerDecisionAnswerable({ ...board, project: { ...board.project, status: "paused" } }, wp, open)).toBe(false)
+  expect(nativeOwnerDecisionAnswerable({ ...board, project: { ...board.project, githubRepo: "org/repo" } }, wp, open)).toBe(false)
+  expect(nativeOwnerDecisionAnswerable(board, { ...wp, issue: { ...wp.issue, paused: true } }, open)).toBe(false)
+  expect(nativeOwnerDecisionAnswerable(board, { ...wp, issue: { ...wp.issue, holdBeforeMerge: true } }, open)).toBe(false)
+  const foreign = { ...open, issue: 99 }
+  expect(nativeOwnerDecisionAnswerable({ ...board, questions: [foreign] }, wp, foreign)).toBe(false)
+  const invalid = { ...answered, answerOption: "unoffered" }
+  expect(nativeOwnerDecisionAnswerable({ ...board, questions: [invalid] }, wp, invalid)).toBe(false)
 })

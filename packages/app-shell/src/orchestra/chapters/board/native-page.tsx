@@ -18,10 +18,10 @@ import "./native-page.css"
 import "./native-workbench.css"
 import "./native-workroom.css"
 
-import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, hasOpenOwnerDecision, nativeTaskActionCurrent } from "./native-model"
+import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, pendingNativeOwnerQuestion, nativeOwnerDecisionAnswerable, nativeTaskActionCurrent } from "./native-model"
 import { NativeCardRow, NativeKanban } from "./native-flow"
 import { NativeOverview } from "./native-overview"
-import { NativeDecisions, NativeOwnerQuestion } from "./native-decisions"
+import { NativeDecisions, NativeOwnerQuestion, type NativeDecisionAction } from "./native-decisions"
 import NativeVerifiedPlan from "./native-verified-plan"
 import NativePlanReviewStart from "./native-plan-review-start"
 import NativeTasks from "./native-tasks"
@@ -100,6 +100,12 @@ export default function NativePage(props: ChapterPageProps) {
     return result?.kind === "bound" && result.coreProjectID === coreID() ? result : undefined
   })
   const scopeWritable=import.meta.env.DEV&&import.meta.env.VITE_ORCHESTRA_NATIVE_BOARD_SCOPE==='1'
+  const decisionAction = (card: Card, question: Snapshot["questions"][number]): NativeDecisionAction | undefined => {
+    const board = bound()
+    return scopeWritable && board && nativeOwnerDecisionAnswerable(board, card, question)
+      ? { board, card, server: props.server, refreshing: read.loading, onRefresh: () => void readActions.refetch() }
+      : undefined
+  }
   const selectedCampaign=()=>bound()?.campaigns?.find(x=>x.campaignID===state.campaign)
   const selectedSprint=()=>bound()?.sprints?.find(x=>x.sprintID===state.sprint)
   const cards=createMemo(()=>(bound()?.cards??[]).filter(c=>(state.epic===undefined||c.issue.epic===state.epic)&&(!state.campaign||!!selectedCampaign()?.memberWPIDs.includes(c.issue.id))&&(!state.sprint||!!selectedSprint()?.memberWPIDs.includes(c.issue.id))))
@@ -480,7 +486,7 @@ export default function NativePage(props: ChapterPageProps) {
                         <Kanban />
                       </Match>
                       <Match when={state.view === "decisions"}>
-                        <NativeDecisions board={board()} cards={cards()} onOpen={open} />
+                        <NativeDecisions board={board()} cards={cards()} onOpen={open} actionFor={decisionAction} />
                       </Match>
                       <Match when={state.view === "insights"}>
                           <NativeInsights project={board()} visible={!state.selected} server={ServerConnection.key(props.server)}
@@ -552,8 +558,8 @@ export default function NativePage(props: ChapterPageProps) {
                               <Switch>
                                 <Match when={state.area === "overview"}>
                                   <div class="native-workroom-layout">
-                                    <Show when={hasOpenOwnerDecision(card(), board().questions ?? []) && board().questions.find(question => question.id === card().native?.decisionID && question.status === "open")}>
-                                      {question => <NativeOwnerQuestion question={question()} />}
+                                    <Show when={pendingNativeOwnerQuestion(card(), board().questions)}>
+                                      {question => <Show when={JSON.stringify([board().project.id, card().issue.id, card().native?.revision, question().id, question().status])} keyed>{_key => <NativeOwnerQuestion question={question()} action={decisionAction(card(), question())} />}</Show>}
                                     </Show>
                                     <div class="native-context-objective">
                                       <h3>{t("orchestra.board.workspace.description")}</h3>

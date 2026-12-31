@@ -70,6 +70,7 @@ import { BoardSnapshot } from "./snapshot"
 import { BoardExecution } from "./execution"
 import { BoardIssueContent } from "./issue-content"
 import { BoardNative } from "./native"
+import { makeNativeOwnerAnswer } from "./native-owner-decision"
 import type { Interface } from "./service-contract"
 export type { Error, Interface } from "./service-contract"
 
@@ -660,7 +661,50 @@ export const layerWith = (options: {
                 return yield* issueResult(tx, project, id, activity)
       })
 
+      const answer = Effect.fn("Board.answer")(function* (key: string, id: string, input: Board.AnswerInput) {
+        const done = yield* write((tx) =>
+          Effect.gen(function* () {
+            const project = yield* loadProject(tx, key)
+            const question = yield* tx
+              .select()
+              .from(BoardQuestionTable)
+              .where(and(eq(BoardQuestionTable.id, id as Board.QuestionID), eq(BoardQuestionTable.project_id, project.id)))
+              .get()
+            if (!question) return yield* new NotFoundError({ message: `Question ${id} is not on ${key}.` })
+            if (question.status !== "open") return yield* new RefusedError({ message: `That question is already ${question.status}.` })
+            if (!question.options.some((option) => option.id === input.option))
+              return yield* new RefusedError({
+                message: `Pick one of: ${question.options.map((option) => option.id).join(", ")}.`,
+              })
+            const now = yield* Clock.currentTimeMillis
+            yield* tx
+              .update(BoardQuestionTable)
+              .set({ status: "answered", answer_option: input.option, answer_text: input.text ?? null, answered_at: now })
+              .where(eq(BoardQuestionTable.id, question.id))
+              .run()
+            const decision = yield* BoardDecision.record(tx, project, question, input, now)
+            const activity = yield* log(tx, {
+              project: project.id,
+              issue: question.issue_id,
+              actor: "owner",
+              action: "question.answer",
+              before: { id: question.id, status: "open" },
+              after: {
+                id: question.id,
+                status: "answered",
+                answer_option: input.option,
+                answer_text: input.text ?? null,
+                decision,
+              },
+            })
+            return { result: { activity }, changed: changed(project.id, activity, question.issue_id) }
+          }),
+        )
+        return done.result
+      })
+
       return Service.of({
+        nativeAnswer: makeNativeOwnerAnswer(db, events, answer),
         nativeScope:native.scopeCommand,
         nativeScopeOptions:native.scopeOptions,
         nativeCapture: Effect.fn('Board.nativeCapture')(function* (coreProjectID,input){const checked=Schema.decodeUnknownOption(Board.NativeCaptureInput)(input);if(Option.isNone(checked))return yield* new RefusedError({message:'Invalid work intention.'});const payload=checked.value;const done=yield* quiet(tx=>Effect.gen(function*(){const projects=yield* nativeProjects(tx,coreProjectID);if(projects.length!==1)return yield* new RefusedError({message:'Select a uniquely associated Orchestra project.'});const project=projects[0]!;if(project.id!==payload.projectID)return yield* new RefusedError({message:'The selected Board association changed.'});const prior=yield* tx.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,project.id),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),sql`json_extract(${BoardActivityTable.after}, '$.nativeIntent.commandID') = ${payload.commandID}`)).limit(2).all();if(prior.length>1)return yield* new RefusedError({message:'Ambiguous intention command.'});if(prior.length===1){const recorded=prior[0]!,meta=recorded.after?.nativeIntent;if(!recorded.issue_id||recorded.after?.title!==payload.title||recorded.after?.body!==payload.body||typeof meta!=='object'||meta===null||!('epic' in meta)||meta.epic!==payload.epic)return yield* new RefusedError({message:'Intention command already exists with different content.'});const replay=yield* issueResult(tx,project,recorded.issue_id,recorded.id);if(!replay.result.issue)return yield* new RefusedError({message:'Previously captured intention is unavailable.'});return {...replay,replayed:true}}if(project.github_repo!==null)return yield* new RefusedError({message:'Native intention capture is not enabled for a mirrored Board.'});const owner:Board.Writer={kind:'owner',seat:null,sessionID:null,messageID:null,callID:null,model:null};yield* requireActive(project,undefined,owner);const epic=payload.epic===null?null:(yield* loadEpic(tx,project,payload.epic)).id;const now=yield* Clock.currentTimeMillis;const created=yield* createIssueRow(tx,project,{project:project.key,title:payload.title,body:payload.body,epic:payload.epic,reason:'Captured by the owner.'},owner,epic,now,{commandID:payload.commandID,epic:payload.epic});yield* BoardMoney.evaluate(tx,created.changed.project);return {...created,replayed:false}}));if(!done.replayed)yield* events.publish(Board.Event.Changed,done.changed);return done.result}),
@@ -1218,47 +1262,7 @@ export const layerWith = (options: {
           return done.result
         }),
 
-        answer: Effect.fn("Board.answer")(function* (key, id, input) {
-          const done = yield* write((tx) =>
-            Effect.gen(function* () {
-              const project = yield* loadProject(tx, key)
-              const question = yield* tx
-                .select()
-                .from(BoardQuestionTable)
-                .where(and(eq(BoardQuestionTable.id, id as Board.QuestionID), eq(BoardQuestionTable.project_id, project.id)))
-                .get()
-              if (!question) return yield* new NotFoundError({ message: `Question ${id} is not on ${key}.` })
-              if (question.status !== "open") return yield* new RefusedError({ message: `That question is already ${question.status}.` })
-              if (!question.options.some((option) => option.id === input.option))
-                return yield* new RefusedError({
-                  message: `Pick one of: ${question.options.map((option) => option.id).join(", ")}.`,
-                })
-              const now = yield* Clock.currentTimeMillis
-              yield* tx
-                .update(BoardQuestionTable)
-                .set({ status: "answered", answer_option: input.option, answer_text: input.text ?? null, answered_at: now })
-                .where(eq(BoardQuestionTable.id, question.id))
-                .run()
-              const decision = yield* BoardDecision.record(tx, project, question, input, now)
-              const activity = yield* log(tx, {
-                project: project.id,
-                issue: question.issue_id,
-                actor: "owner",
-                action: "question.answer",
-                before: { id: question.id, status: "open" },
-                after: {
-                  id: question.id,
-                  status: "answered",
-                  answer_option: input.option,
-                  answer_text: input.text ?? null,
-                  decision,
-                },
-              })
-              return { result: { activity }, changed: changed(project.id, activity, question.issue_id) }
-            }),
-          )
-          return done.result
-        }),
+        answer,
 
         changeDecision: Effect.fn("Board.changeDecision")(function* (key, id, input) {
           return (yield* write((tx) => BoardDecision.change(tx, key, id, input))).result

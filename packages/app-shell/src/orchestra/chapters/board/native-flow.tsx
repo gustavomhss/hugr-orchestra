@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
 import { Icon } from "@orchestra/ui/icon"
 import "./native-flow.css"
-import { type Card, type Snapshot, type FlowColumn, flowColumns, flowTitleLane, groupFlowCards, flowCount, laneOf, cardSubstatus, ringStage, isClosed, hasOpenOwnerDecision, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
+import { type Card, type Snapshot, type FlowColumn, flowColumns, flowTitleLane, groupFlowCards, flowCount, laneOf, cardSubstatus, ringStage, isClosed, pendingNativeOwnerQuestion, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
 
 export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; campaign: string | undefined; onOpen: (id: string) => void; overview?: boolean; column?: FlowColumn }) {
   const t = useLanguage().t
@@ -39,8 +39,8 @@ export function NativeCardRow(props: { card: Card; board: Snapshot | undefined; 
       <Show when={props.card.issue.paused || props.card.issue.holdBeforeMerge}>
         <span class="board-held-note">{t("orchestra.board.paused.plain")}</span>
       </Show>
-      <Show when={hasOpenOwnerDecision(props.card, props.board?.questions ?? [])}>
-        <span class="board-held-note">{t("orchestra.board.native.decisionPending")}</span>
+      <Show when={pendingNativeOwnerQuestion(props.card, props.board?.questions ?? [])}>
+        {question => <span class="board-held-note">{t(question().status === "answered" ? "orchestra.board.native.decisionRecordedPending" : "orchestra.board.native.decisionPending")}</span>}
       </Show>
       <Show when={props.card.native?.mandateWaiting}>
         <span class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</span>

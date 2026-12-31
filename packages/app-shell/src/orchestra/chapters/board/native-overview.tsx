@@ -2,7 +2,7 @@ import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show }
 import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
 import { NativePlanNotice } from "./native-plan-notice"
-import { type Card, type Snapshot, type VerifiedPlan, groupNativeOverview, hasOpenOwnerDecision, isClosed, laneOf, ringStage, nativeTaskStatus, activeTaskReviewBlockers } from "./native-model"
+import { type Card, type Snapshot, type VerifiedPlan, groupNativeOverview, pendingNativeOwnerQuestion, isClosed, laneOf, ringStage, nativeTaskStatus, activeTaskReviewBlockers } from "./native-model"
 
 export function NativeOverview(props: {
   board: Snapshot
@@ -86,9 +86,7 @@ export function NativeOverview(props: {
                     <div class="native-workbench-rows">
                       <For each={groups()[group.key]}>
                         {(card) => {
-                          const question = () => hasOpenOwnerDecision(card, props.board.questions ?? [])
-                            ? props.board.questions?.find((question) => question.id === card.native?.decisionID && question.status === "open")
-                            : undefined
+                          const question = () => pendingNativeOwnerQuestion(card, props.board.questions)
                           const lane = () => laneOf(card)
                           return (
                             <button
@@ -103,7 +101,7 @@ export function NativeOverview(props: {
                                 <Show when={lane() && (lane() !== "finished" || isClosed(card))}><Ring stage={ringStage(lane()!)} /></Show>
                                 <span class="native-workbench-row-text">
                                   <b dir="auto">{card.issue.title}</b>
-                                  <Show when={question()}>{q => <span class="board-quiet" dir="auto">{q().text}</span>}</Show>
+                                  <Show when={question()}>{q => <><span class="board-quiet" dir="auto">{q().text}</span><Show when={q().status === "answered"}><span class="board-held-note">{t("orchestra.board.native.decisionRecordedPending")}</span></Show></>}</Show>
                                   <Show when={!question() && card.kind === "entry"}><span class="board-quiet">{t("orchestra.board.native.notAdmitted")}</span></Show>
                                   <Show when={card.issue.paused || card.issue.holdBeforeMerge}><span class="board-held-note">{t("orchestra.board.paused.plain")}</span></Show>
                                   <Show when={card.native?.mandateWaiting}><span class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</span></Show>
@@ -137,8 +135,8 @@ export function NativeOverview(props: {
               <h3 dir="auto">{card().issue.title}</h3>
               <Show when={laneOf(card())}>{lane => <span class="board-quiet">{lane() === "finished" && !isClosed(card()) ? t("orchestra.board.native.closureUnrecorded") : t(`orchestra.board.native.stage.${lane()}`)}</span>}</Show>
               <Show when={card().native?.seat}>{seat => <span class="board-now">{t("orchestra.board.seat", { seat: seat() })}</span>}</Show>
-              <Show when={hasOpenOwnerDecision(card(), props.board.questions ?? []) && props.board.questions?.find(q => q.id === card().native?.decisionID && q.status === "open")}>
-                {question => <div class="native-workbench-attention"><b class="board-held-note">{t("orchestra.board.ask.title")}</b><p dir="auto">{question().text}</p></div>}
+              <Show when={pendingNativeOwnerQuestion(card(), props.board.questions)}>
+                {question => <div class="native-workbench-attention"><b class="board-held-note">{t(question().status === "answered" ? "orchestra.board.native.decisionRecordedPending" : "orchestra.board.ask.title")}</b><p dir="auto">{question().text}</p></div>}
               </Show>
               <p class="native-text" dir="auto">{card().issue.body || t("orchestra.board.workspace.unknown")}</p>
               <Show when={card().native?.planRef}>

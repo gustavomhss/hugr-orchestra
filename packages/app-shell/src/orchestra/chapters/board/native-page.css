@@ -229,6 +229,11 @@
   align-items: baseline;
   gap: 4px 8px;
 }
+.native-board-root .native-owner-answer { display: grid; gap: 10px; min-inline-size: 0; }
+.native-board-root .native-owner-option { display: flex; align-items: center; gap: 8px; min-block-size: 32px; cursor: pointer; }
+.native-board-root .native-owner-option input { accent-color: var(--orchestra-accent); }
+.native-board-root .native-owner-answer > label { display: grid; gap: 4px; }
+.native-board-root .native-owner-answer textarea { width: 100%; min-inline-size: 0; resize: vertical; }
 .native-board-root .native-workroom-content h3 {
   margin-block: 8px 0;
   color: var(--mx-strong);

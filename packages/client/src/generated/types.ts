@@ -11005,6 +11005,58 @@ export type ServerBoardDeclineInput = {
 
 export type ServerBoardDeclineOutput = { readonly activity: string }
 
+export type ServerBoardNativeAnswerInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly questionID: string
+    readonly expectedRevision: number
+    readonly option: string
+    readonly text?: string | undefined
+  }["projectID"]
+  readonly questionID: {
+    readonly projectID: string
+    readonly questionID: string
+    readonly expectedRevision: number
+    readonly option: string
+    readonly text?: string | undefined
+  }["questionID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly questionID: string
+    readonly expectedRevision: number
+    readonly option: string
+    readonly text?: string | undefined
+  }["expectedRevision"]
+  readonly option: {
+    readonly projectID: string
+    readonly questionID: string
+    readonly expectedRevision: number
+    readonly option: string
+    readonly text?: string | undefined
+  }["option"]
+  readonly text?: {
+    readonly projectID: string
+    readonly questionID: string
+    readonly expectedRevision: number
+    readonly option: string
+    readonly text?: string | undefined
+  }["text"]
+}
+
+export type ServerBoardNativeAnswerOutput = {
+  readonly kind: "decision-resolved"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly questionID: string
+  readonly decisionID: string
+  readonly eventID: string
+  readonly revision: number
+  readonly through: number
+}
+
 export type RelayDocumentsListInput = {
   readonly location?: {
     readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined

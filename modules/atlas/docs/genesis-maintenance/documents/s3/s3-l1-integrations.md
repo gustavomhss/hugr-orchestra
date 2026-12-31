@@ -259,3 +259,7 @@ The actual exact official run 52323016912 ended 125 of 126 jobs successful, all 
 ## Native Board Workbench consolidation — 2026-12-29
 
 Verified native Task and WP checkpoints remain distinct: Task review and acceptance occur within backend, Integration records the no-wake General queue, and only the exact official WP closure receipt enters Done. The read-only legacy WP mandate badge now excludes Task graphs, without changing authority, custody, execution, or settlement. Actual focused local Core 5 cases / 34 assertions, App Shell Board 51 / 379, and native controlled v2/v3 2 cases / 517 assertions (74.37574 s root evidence, 3.57168 s v2 grant, 79.80 s total; Omni 2525 native, 0 delegated) passed on this source. Real sandbox preflight remained HOLD for missing socat; controlled signed grade/acceptance fixture is not a real package execution claim.
+
+## Explicit native owner decision answer — 2026-12-31
+
+The explicit native owner decision handoff is now an actual scoped server route: the canonical answer activity/decision and corresponding native `decision-resolve` event commit together with exact selected scope and revision. Identical replay returns the same receipt, failed native command rolls back the answer, and a previously recorded answer can be applied without a duplicate decision. The verified native column does not advance; no Session/Input creation, model, wake, grade or acceptance is performed. HTTP test receipt is local in-process proof, not real-provider or browser qualification.

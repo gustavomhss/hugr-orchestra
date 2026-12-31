@@ -402,6 +402,8 @@ import type {
   ServerBoardAcceptOutput,
   ServerBoardDeclineInput,
   ServerBoardDeclineOutput,
+  ServerBoardNativeAnswerInput,
+  ServerBoardNativeAnswerOutput,
   RelayDocumentsListInput,
   RelayDocumentsListOutput,
   RelayDocumentsCreateInput,
@@ -3415,6 +3417,24 @@ export function make(options: ClientOptions) {
           {
             method: "POST",
             path: `/api/board/${encodeURIComponent(input.key)}/intake/${encodeURIComponent(input.number)}/decline`,
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeAnswer: (input: ServerBoardNativeAnswerInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeAnswerOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/decision`,
+            body: {
+              projectID: input["projectID"],
+              questionID: input["questionID"],
+              expectedRevision: input["expectedRevision"],
+              option: input["option"],
+              text: input["text"],
+            },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],
             empty: false,
