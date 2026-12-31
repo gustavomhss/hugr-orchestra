@@ -1,0 +1,30 @@
+{
+  "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+  "catalogVersion": "e1c59fe79a680aab0f32d89b360b0c61868aae9e54c9c9366a4badc07270ba9e",
+  "territories": [
+    {
+      "name": "packages/client",
+      "owner": "backend",
+      "tier": "T1",
+      "globs": [
+        "packages/client/**"
+      ]
+    },
+    {
+      "name": "tooling/http-recorder",
+      "owner": "backend",
+      "tier": "T1",
+      "globs": [
+        "tooling/http-recorder/**"
+      ]
+    },
+    {
+      "name": "tooling/httpapi-codegen",
+      "owner": "backend",
+      "tier": "T1",
+      "globs": [
+        "tooling/httpapi-codegen/**"
+      ]
+    }
+  ]
+}
