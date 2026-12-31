@@ -4,7 +4,7 @@ import { useServerSDK } from "@/context/server-sdk"
 import { ServerConnection } from "@/context/server"
 import type { ChapterPageProps } from "../../chapter-route"
 import { refusal } from "./model"
-import { nativeTaskActionCurrent, nativeTaskActionStep, type Card, type Snapshot, type VerifiedPlan, type NativeTask } from "./native-model"
+import { nativeTaskActionCurrent, nativeTaskActionStep, nativeTaskReviewReceiptMatches, type Card, type Snapshot, type VerifiedPlan, type NativeTask } from "./native-model"
 
 export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;task:NativeTask;primary?:boolean;refreshing:boolean;server:ChapterPageProps["server"];onRefresh:()=>void}) {
   const t=useLanguage().t,sdk=useServerSDK()
@@ -31,7 +31,7 @@ export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;t
       if(step.kind==="prepare"&&(result.kind!=="task-queue-recorded"||result.planRef!==p.plan.planRef||result.planReviewEventID!==step.checkpoint.planReviewEventID||result.status!=="queued"||result.wakeRequested!==false))throw Error("Task preparation receipt mismatch")
       if(step.kind==="start"&&((result.kind!=="task-turn-recorded"&&result.kind!=="task-turn-held")||result.queueEventID!==step.checkpoint.queueEventID))throw Error("Task execution receipt mismatch")
       if(step.kind==="review-prepare"&&(result.kind!=="task-review-prepared"||result.turnEventID!==step.checkpoint.turnEventID||result.status!=="review-bound"))throw Error("Immutable review preparation receipt mismatch")
-      if(step.kind==="review-start"&&((result.kind!=="task-review-recorded"&&result.kind!=="task-review-blocked")||result.reviewBindEventID!==step.checkpoint.reviewBindEventID))throw Error("Task review receipt mismatch")
+      if(step.kind==="review-start"&&((result.kind!=="task-review-recorded"&&result.kind!=="task-review-blocked")||!nativeTaskReviewReceiptMatches(step,result)))throw Error("Task review receipt mismatch")
       if(step.kind==="grade"&&(result.kind!=="task-grade-recorded"||result.reviewEventID!==step.checkpoint.reviewEventID))throw Error("Task grade receipt mismatch")
       if(step.kind==="accept"&&(result.kind!=="task-accepted"||result.gradeEventID!==step.checkpoint.gradeEventID||result.status!=="accepted"))throw Error("Task official acceptance receipt mismatch")
       p.onRefresh()

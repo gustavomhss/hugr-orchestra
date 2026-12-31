@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { BOARD_COPY } from "@/i18n/orchestra-chapters/board-en"
 import { BOARD_COPY_BR } from "@/i18n/orchestra-chapters/board-br"
-import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, nativeTaskActionStep, nativeTaskActionCurrent, nativeExpandedTask, type NativeTask, type Card, type Snapshot } from "./native-model"
+import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, nativeTaskActionStep, nativeTaskActionCurrent, nativeExpandedTask, nativeTaskReviewReceiptMatches, type NativeTask, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
   return {
@@ -210,7 +210,7 @@ test("A retained blocked review reason is visible only while that Task is review
 
 
 test("Workroom continuity reveals only one actual checkpoint and respects explicit disclosure", () => {
-  const review = { id: "review", taskReviewStartCheckpoint: { reviewBindEventID: "bind", expectedTaskRevision: 2 } }
+  const review = { id: "review", taskReviewStartCheckpoint: { reviewBindEventID: "bind", expectedTaskRevision: 2 }, taskCandidate: { eventID: "candidate" }, taskReview: { eventID: "bind", candidateEventID: "candidate", reviewerSessionID: "independent" } }
   const grade = { id: "review", taskGradeStartCheckpoint: { reviewEventID: "review", expectedTaskRevision: 3 } }
   const dependent = { id: "dependent" }
   expect(nativeTaskActionStep(review)?.kind).toBe("review-start")
@@ -243,4 +243,38 @@ test("Workroom continuity uses the unchanged exact Task action context", () => {
   expect(nativeTaskActionCurrent(board, { ...wp, issue: { ...wp.issue, paused: true } }, plan)).toBe(false)
   expect(nativeTaskActionCurrent(board, { ...wp, issue: { ...wp.issue, holdBeforeMerge: true } }, plan)).toBe(false)
   expect(nativeTaskActionCurrent(board, card("wp", "native", { column: "lucy-plan", planRef: "plan" }), plan)).toBe(false)
+})
+
+
+test("Task review dispatch requires the verified frozen candidate and independent reviewer binding", () => {
+  const checkpoint = { reviewBindEventID: "binding", expectedTaskRevision: 4 }
+  const candidate = { eventID: "frozen" }
+  const reviewer = { eventID: "binding", candidateEventID: "frozen", reviewerSessionID: "lucy" }
+  const task = { id: "task", taskReviewStartCheckpoint: checkpoint, taskCandidate: candidate, taskReview: reviewer }
+  expect(nativeTaskActionStep(task)).toEqual({ kind: "review-start", checkpoint, candidateEventID: "frozen", reviewerSessionID: "lucy", label: "taskReviewStartAction", hint: "taskReviewStartHint" })
+  expect(nativeTaskActionStep({ ...task, taskReview: undefined })).toBeUndefined()
+  expect(nativeTaskActionStep({ ...task, taskCandidate: undefined })).toBeUndefined()
+  expect(nativeTaskActionStep({ ...task, taskReview: { ...reviewer, eventID: "foreign-binding" } })).toBeUndefined()
+  expect(nativeTaskActionStep({ ...task, taskCandidate: { eventID: "foreign-candidate" } })).toBeUndefined()
+  expect(nativeTaskActionStep({ ...task, taskReview: { ...reviewer, reviewerSessionID: "" } })).toBeUndefined()
+})
+
+
+test("Task review dispatch acknowledges only the same frozen candidate, reviewer and genuine outcome", () => {
+  const task = { id: "task", taskReviewStartCheckpoint: { reviewBindEventID: "bind", expectedTaskRevision: 4 }, taskCandidate: { eventID: "candidate" }, taskReview: { eventID: "bind", candidateEventID: "candidate", reviewerSessionID: "independent" } }
+  const step = nativeTaskActionStep(task)
+  if (step?.kind !== "review-start") throw Error("Missing verified review checkpoint")
+  const scope = { coreProjectID: "core", projectID: "board", issueID: "wp", taskID: task.id, reviewBindEventID: "bind", expectedTaskRevision: 4, mandateID: "mandate", sessionID: "backend", reviewerSessionID: "independent", candidateEventID: "candidate", eventID: "receipt-event" }
+  const approved = { ...scope, kind: "task-review-recorded", status: "review-recorded-ungraded", receiptID: "receipt", verdict: "APPROVE" } as const
+  const blocked = { ...scope, kind: "task-review-blocked", status: "review-blocked", sourceReplyID: "reply" } as const
+  expect(nativeTaskReviewReceiptMatches(step, approved)).toBe(true)
+  expect(nativeTaskReviewReceiptMatches(step, { ...approved, verdict: "FIX_FIRST" })).toBe(true)
+  expect(nativeTaskReviewReceiptMatches(step, { ...approved, verdict: "REJECT" })).toBe(true)
+  expect(nativeTaskReviewReceiptMatches(step, blocked)).toBe(true)
+  expect(nativeTaskReviewReceiptMatches(step, { ...approved, candidateEventID: "foreign" })).toBe(false)
+  expect(nativeTaskReviewReceiptMatches(step, { ...blocked, reviewerSessionID: "foreign" })).toBe(false)
+  expect(nativeTaskReviewReceiptMatches(step, { ...approved, reviewBindEventID: "foreign" })).toBe(false)
+  expect(nativeTaskReviewReceiptMatches(step, { ...approved, eventID: "" })).toBe(false)
+  expect(nativeTaskReviewReceiptMatches(step, { ...approved, receiptID: "" })).toBe(false)
+  expect(nativeTaskReviewReceiptMatches(step, { ...blocked, sourceReplyID: "" })).toBe(false)
 })
