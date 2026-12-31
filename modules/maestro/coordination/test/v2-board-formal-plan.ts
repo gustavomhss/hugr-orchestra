@@ -631,6 +631,28 @@ if(!tasksV3){expect(Exit.isFailure(yield* Effect.exit(setPolicy(-1,ownerSelectio
 const passSeq=yield* pin(approved.eventID)
 const approvedPublic=yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,passSeq)
 expect(approvedPublic).toMatchObject({kind:"verified",planRef:nextPlan.planRef,review:{status:"recorded-approval",receiptID:approved.receiptID,findings:[]}})
+// Same existing focused, controlled fixture: a different captured WP needs
+// material clarification. The actual stored assessment, not a UI guess, is
+// returned by the read-only normal planning options and cannot authorize work.
+if(repairHost){
+ const clarifying=yield* board.nativeCapture(coreProjectID,{projectID:snap.project.id,commandID:crypto.randomUUID(),title:'CSV delivery requiring access',body:'CSV export requiring the destination schema',epic:null})
+ if(!clarifying.issue)return yield* Effect.die('Missing controlled clarification WP')
+ const staged=yield* BoardNativePlanning.stage(services,{boardProjectID:snap.project.id,issueID:clarifying.issue.id,captureActivityID:clarifying.activity,authoritySessionID:authority,model,planningMethod:'tasks-v2'})
+ const frame=yield* BoardNativeAdmission.stageAuthority(services,staged.route.intent.eventID)
+ expect(yield* SessionInput.promoteNextQueued(db,events,authority)).toBe(true)
+ const materialAssessment={...assessment,unknowns:['Missing destination schema','Missing API access'],reason:'Required destination information is absent'}
+ yield* insertReply(authority,frame.messageID,'maestro',['```board-admission',JSON.stringify(materialAssessment),'```'].join('\n'))
+ const admitted=yield* BoardNativeAdmission.settle(services,staged.route.intent.eventID)
+ expect(admitted.record.outcome).toBe('CLARIFY')
+ const prior=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+ const nativeOptions=yield* withRepairFlags(repairHost.options(coreProjectID,clarifying.issue.id))
+ expect(nativeOptions).toMatchObject({availability:'available',preparation:{authorityInputID:frame.messageID,authorityStatus:'promoted',admissionOutcome:'CLARIFY',admissionClarification:{receiptID:admitted.id,reason:'material-blocker',explanation:materialAssessment.reason,unknowns:materialAssessment.unknowns}}})
+ const held=yield* withRepairFlags(repairHost.startPlanning(coreProjectID,clarifying.issue.id,{projectID:snap.project.id,dispatchEventID:staged.route.intent.eventID,expectedRevision:staged.route.scope.revision}))
+ expect(held).toMatchObject({kind:'admission-recorded',outcome:'CLARIFY',receiptID:admitted.id});expect(repairRuns).toBe(1)
+ expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(prior)
+ expect((yield* SessionInput.find(db,NativeSession.promptID(staged.route.intent)))?.promotedSeq).toBeUndefined()
+ expect((yield* board.nativeState('PLN',clarifying.issue.number))?.column).toBe('archie-plan')
+}
 return {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,get repairDrains(){return repairDrains},set repairDrains(value){repairDrains=value},managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,qualification,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}
 })
 export type Prepared=NonNullable<Effect.Success<ReturnType<typeof prepare>>>

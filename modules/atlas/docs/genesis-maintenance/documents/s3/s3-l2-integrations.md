@@ -98,3 +98,7 @@ Post-diagnostic source specialization qualifies only reserved native retained pl
 ### Scoped native plan-repair continuation (2026-12-31)
 
 Read-only native planning options validate the committed repair event and retained input without mutation. Execution consumes only the exact milestone; a promoted unknown input is never automatically retried. Completed plan replay returns the exact retained result.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+Read-only planning options validate the real recorded admission before exposing clarification details; stale/forged authority still refuses. Task findings are read only after the existing review origin and native proof checks.

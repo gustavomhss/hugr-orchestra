@@ -40,6 +40,13 @@ export const activeTaskReviewBlockers = (task: Pick<NativeTask, "taskMandateStat
 }) =>
   task.taskMandateStatus === "review-bound" ? task.taskReviewBlocked?.receipt.blockers : undefined
 
+// Findings are actionable only for this current independently reviewed but
+// unaccepted generation; a revoked/accepted/approved Task cannot inherit them.
+export const activeTaskReviewFindings = (task: Pick<NativeTask, "taskMandateStatus"> & { taskReviewResult?: Pick<NonNullable<NativeTask["taskReviewResult"]>, "verdict" | "findings"> }) =>
+  task.taskMandateStatus === "review-recorded" && task.taskReviewResult?.verdict !== "APPROVE"
+    ? task.taskReviewResult?.findings
+    : undefined
+
 export type Snapshot = Extract<ServerBoardNativeProjectOutput, { kind: "bound" }>
 export type Card = Snapshot["cards"][number]
 export type Journal = ServerBoardNativeJournalOutput

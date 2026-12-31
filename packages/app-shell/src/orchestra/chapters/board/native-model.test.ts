@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { BOARD_COPY } from "@/i18n/orchestra-chapters/board-en"
 import { BOARD_COPY_BR } from "@/i18n/orchestra-chapters/board-br"
-import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, nativeTaskActionStep, nativeTaskActionCurrent, nativeExpandedTask, nativeTaskReviewReceiptMatches, pendingNativeOwnerQuestion, nativeOwnerDecisionAnswerable, type NativeTask, type Card, type Snapshot } from "./native-model"
+import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, activeTaskReviewFindings, nativeTaskActionStep, nativeTaskActionCurrent, nativeExpandedTask, nativeTaskReviewReceiptMatches, pendingNativeOwnerQuestion, nativeOwnerDecisionAnswerable, type NativeTask, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
   return {
@@ -301,4 +301,16 @@ test("native owner decision remains pending until the exact journal pointer is r
   expect(nativeOwnerDecisionAnswerable({ ...board, questions: [foreign] }, wp, foreign)).toBe(false)
   const invalid = { ...answered, answerOption: "unoffered" }
   expect(nativeOwnerDecisionAnswerable({ ...board, questions: [invalid] }, wp, invalid)).toBe(false)
+})
+
+
+test("only the current independent unaccepted Task review exposes correction findings", () => {
+  const findings = [{path:"src/export.ts",line:5,message:"Column order differs",severity:"P1" as const},{path:"test/export.test.ts",line:12,message:"Regression missing",severity:null}]
+  const reviewed = {verdict:"FIX_FIRST" as const,findings}
+  expect(activeTaskReviewFindings({taskMandateStatus:"review-recorded",taskReviewResult:reviewed})).toEqual(findings)
+  expect(activeTaskReviewFindings({taskMandateStatus:"review-recorded",taskReviewResult:{...reviewed,verdict:"REJECT"}})).toEqual(findings)
+  expect(activeTaskReviewFindings({taskMandateStatus:"review-recorded",taskReviewResult:{...reviewed,verdict:"APPROVE"}})).toBeUndefined()
+  expect(activeTaskReviewFindings({taskMandateStatus:"revoked",taskReviewResult:reviewed})).toBeUndefined()
+  expect(activeTaskReviewFindings({taskMandateStatus:"accepted",taskReviewResult:reviewed})).toBeUndefined()
+  expect(activeTaskReviewFindings({taskMandateStatus:"review-recorded"})).toBeUndefined()
 })

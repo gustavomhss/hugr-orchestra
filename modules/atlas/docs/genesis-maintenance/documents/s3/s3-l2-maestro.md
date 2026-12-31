@@ -119,3 +119,7 @@ Explicit opt-in General native assessment starts only from the exact sealed acce
 ### Scoped native plan-repair continuation (2026-12-31)
 
 Repair eligibility is restricted to the latest exact native review-fix event at the current card revision, unchanged selected project/campaign/capture/model, live budget/dependency gates, actual recorded FIX_FIRST review and current retained binding. Existing authority and transport guards remain fail-closed.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+No new admission generation is introduced; actual CLARIFY evidence cannot substitute for READY_TO_DRAFT. Task FIX_FIRST/REJECT findings are from the current verified receipt, not a direct owner override.

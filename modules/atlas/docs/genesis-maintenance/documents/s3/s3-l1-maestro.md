@@ -303,3 +303,7 @@ The exceptional owner-facing blocking question now has a scoped answer action ba
 ### Scoped native plan-repair continuation (2026-12-31)
 
 The exact persisted Plan Review FIX_FIRST receipt resumes the original planning seat and original admission, using existing verified repair staging and settlement. No new authority or automatic launch; explicit owner start only, fresh independent review required.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+A real CLARIFY outcome now projects the verified receipt reason and exact assessment explanation/unknowns; the original decision remains immutable and planning stays blocked. Task independent review findings stay bound to their already verified review receipt and candidate.

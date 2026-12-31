@@ -1,7 +1,7 @@
 import { For, Show, type JSX } from "solid-js"
 import { useLanguage } from "@/context/language"
 import BoardDocument from "./document"
-import { activeTaskReviewBlockers, nativeExpandedTask, nativeTaskStatus, type VerifiedPlan, type NativeTask } from "./native-model"
+import { activeTaskReviewBlockers, activeTaskReviewFindings, nativeExpandedTask, nativeTaskStatus, type VerifiedPlan, type NativeTask } from "./native-model"
 
 export default function NativeTasks(props: {
   plan: VerifiedPlan
@@ -42,6 +42,7 @@ export default function NativeTasks(props: {
                         </span>
                       )}
                     </Show>
+                    <Show when={activeTaskReviewFindings(task)?.[0]}>{finding=><span class="native-task-blocker" dir="auto">{finding().message}</span>}</Show>
                   </summary>
                   <Show when={task.taskMandateStatus && task.taskMandateStatus !== "accepted"}>
                     <p class="board-quiet">{t("orchestra.board.native.taskDefinition." + task.definitionStatus)}</p>
@@ -55,6 +56,15 @@ export default function NativeTasks(props: {
                     <ul class="board-quiet">
                       <For each={activeTaskReviewBlockers(task)?.slice(1)}>{(blocker) => <li>{blocker.reason}</li>}</For>
                     </ul>
+                  </Show>
+                  <Show when={activeTaskReviewFindings(task)?.length}>
+                    <div class="native-context-details" data-native-task-review-findings>
+                      <h4>{t("orchestra.board.native.taskReviewFindings")}</h4>
+                      <ul class="board-quiet"><For each={activeTaskReviewFindings(task)}>{(finding,index)=><li>
+                        <code dir="ltr">{finding.path}:{finding.line}</code><Show when={finding.severity}> · {finding.severity}</Show>
+                        <Show when={index()>0}><p dir="auto">{finding.message}</p></Show>
+                      </li>}</For></ul>
+                    </div>
                   </Show>
                   {props.action?.(task, () => highlighted() === task.id)}
                   <BoardDocument text={task.goal} links={false} />
