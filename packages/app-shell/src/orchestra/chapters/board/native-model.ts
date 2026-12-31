@@ -103,6 +103,14 @@ export const flowColumnOf = (card: Card): FlowColumn | undefined => {
   return lane ? laneToFlow[lane] : undefined
 }
 
+/** In a macrocolumn, only show the subphase when it adds information. Outside
+ * the flow, a card still needs its full native stage label. */
+export function cardSubstatus(card: Card, column?: FlowColumn): Lane | undefined {
+  const lane = laneOf(card)
+  if (card.kind !== "native" || !lane || lane === "finished") return undefined
+  return column && flowTitleLane[column] === lane ? undefined : lane
+}
+
 export function groupFlowCards(cards: readonly Card[]) {
   const groups: Record<FlowColumn, Card[]> = { entry: [], planning: [], execution: [], integration: [], done: [] }
   for (const card of cards) {
@@ -125,7 +133,7 @@ export function flowLayout(width: number) {
   const visible = available < flowMobile
     ? 1
     : Math.max(1, Math.min(flowColumns.length, Math.floor((available + flowGap) / (flowMin + flowGap))))
-  const laneWidth = Math.min(flowMax, (available - flowGap * (visible - 1)) / visible)
+  const laneWidth = available < flowMobile ? available : Math.min(flowMax, (available - flowGap * (visible - 1)) / visible)
   return { visible, laneWidth, windowWidth: laneWidth * visible + flowGap * (visible - 1) }
 }
 

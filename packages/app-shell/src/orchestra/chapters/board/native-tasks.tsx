@@ -1,10 +1,11 @@
-import { For, Show, type JSX } from "solid-js"
+import { createSignal, For, Show, type JSX } from "solid-js"
 import { useLanguage } from "@/context/language"
 import BoardDocument from "./document"
 import { activeTaskReviewBlockers, nativeTaskStatus, type VerifiedPlan, type NativeTask } from "./native-model"
 
-export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task:NativeTask)=>JSX.Element }) {
+export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task: NativeTask, highlighted: () => boolean) => JSX.Element }) {
   const t = useLanguage().t
+  const [highlighted, setHighlighted] = createSignal<string>()
   return (
     <section class="native-workroom-tasks" data-native-workroom-tasks aria-label={t("orchestra.board.native.tasks")}>
       <header class="native-board-tools">
@@ -17,12 +18,14 @@ export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task:
       >
         {(tasks) => (
           <div class="native-task-list">
-            <p class="board-quiet">{t("orchestra.board.native.taskDefinitionHint")}</p>
             <For each={tasks()}>
               {(task) => (
-                <details class="native-plan-part" data-native-task-id={task.id}>
+                <details class="native-plan-part" data-native-task-id={task.id} onToggle={event => {
+                  if (event.currentTarget.open) setHighlighted(task.id)
+                  else if (highlighted() === task.id) setHighlighted(undefined)
+                }}>
                   <summary>
-                    <span dir="auto">{task.title}</span> ·{" "}
+                    <span class="native-task-summary-title" dir="auto">{task.title}</span><span class="native-task-summary-divider" aria-hidden="true"> · </span>
                     <span class="native-task-summary-status" data-tone={nativeTaskStatus(task).tone}>
                       {t(nativeTaskStatus(task).label)}
                     </span>
@@ -47,7 +50,7 @@ export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task:
                       <For each={activeTaskReviewBlockers(task)?.slice(1)}>{(blocker) => <li>{blocker.reason}</li>}</For>
                     </ul>
                   </Show>
-                  {props.action?.(task)}
+                  {props.action?.(task, () => highlighted() === task.id)}
                   <BoardDocument text={task.goal} links={false} />
                   <Show when={task.executionWorkflow}>
                     {(w) => (

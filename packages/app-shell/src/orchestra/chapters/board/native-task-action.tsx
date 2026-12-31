@@ -6,7 +6,7 @@ import type { ChapterPageProps } from "../../chapter-route"
 import { refusal } from "./model"
 import type { Card, Snapshot, VerifiedPlan, NativeTask } from "./native-model"
 
-export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;task:NativeTask;server:ChapterPageProps["server"];onRefresh:()=>void}) {
+export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;task:NativeTask;primary?:boolean;server:ChapterPageProps["server"];onRefresh:()=>void}) {
   const t=useLanguage().t,sdk=useServerSDK()
   const [busy,setBusy]=createSignal(false),[problem,setProblem]=createSignal("")
   let active:AbortController|undefined
@@ -49,9 +49,12 @@ export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;t
     finally{if(active===controller)setBusy(false)}
   }
   onCleanup(()=>active?.abort())
-  return <Show when={action()}>{step=><section class="native-task-scope" data-native-task-action>
+  return <Show when={action()}>{step=><section class="native-task-action" data-native-task-action>
     <p class="board-quiet">{t("orchestra.board.native."+step().hint)}</p>
-    <Show when={problem()}><p role="alert">{problem()}</p><button type="button" class="mx-btn" disabled={busy()} onClick={()=>{setProblem("");p.onRefresh()}}>{t("orchestra.board.native.refresh")}</button></Show>
-    <button type="button" class="mx-btn" disabled={busy()||!!problem()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.taskActionWorking":"orchestra.board.native."+step().label)}</button>
+    <Show when={problem()}><p role="alert">{problem()}</p></Show>
+    <div class="native-action-buttons">
+      <Show when={problem()}><button type="button" class="mx-btn" classList={{primary:!!p.primary&&!busy()}} disabled={busy()} onClick={()=>{setProblem("");p.onRefresh()}}>{t("orchestra.board.native.refresh")}</button></Show>
+      <button type="button" class="mx-btn" classList={{primary:!!p.primary&&!busy()&&!problem()}} disabled={busy()||!!problem()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.taskActionWorking":"orchestra.board.native."+step().label)}</button>
+    </div>
   </section>}</Show>
 }
