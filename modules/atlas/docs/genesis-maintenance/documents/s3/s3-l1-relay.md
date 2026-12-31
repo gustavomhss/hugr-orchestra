@@ -179,3 +179,7 @@ Exact integrated source d7e7bcc01c60301e32a31235f7225ad363ba6c2d preserves all 2
 ## Native Board Workbench consolidation — 2026-12-29
 
 No change to Relay dispatch, placement, reservation, generation, execution, grading or custody predicates. The UI-facing WP mandate indicator applies only to legacy WPs without the canonical Task graph; Task-specific evidence and existing raw WP mandate refusal are unchanged. Actual focused local Core 5 cases / 34 assertions, App Shell Board 51 / 379, and native controlled v2/v3 2 cases / 517 assertions (74.37574 s root evidence, 3.57168 s v2 grant, 79.80 s total; Omni 2525 native, 0 delegated) passed on this source. Real sandbox preflight remained HOLD for missing socat; controlled signed grade/acceptance fixture is not a real package execution claim.
+
+## Explicit native owner decision answer — 2026-12-31
+
+Owner question resolution uses the existing Board event and canonical decision in one transaction, outside Relay. It introduces no Task mandate, holder, permission, worktree, package verification, grade, accepted artifact, integration or official closure authority and does not dispatch a Task. The existing Relay predicates and prior receipts remain unchanged.
