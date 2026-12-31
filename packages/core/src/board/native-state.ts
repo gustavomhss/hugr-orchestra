@@ -16,7 +16,7 @@ import type { Database } from "../database/database"
 
 import { EventV2 } from "../event"
 
-import { taskGradeProofValid, equal, taskAcceptedCommit, taskAcceptedRef, validateTaskGraph, taskPlacementDirectory, taskReviewSessionID, isTaskAction, wpIntegrationSessionID, wpChainPrompt, wpPromptID, validateWPAssessment, reviewTarget, wpCloseReceiptID, wpCloseStatic, refused, normalizeWPCoveragePolicy, packageObservationID, wpCoverageSatisfied, wpCoveragePolicyHash, isOwnerWPPolicyRef, ownerWPAcceptancePolicy, normalizeWPPolicySelection, wpPolicyEventID } from "./native-contracts"
+import { clarifiedPlanningPrompt, clarificationCommandID, admissionReceiptID, taskGradeProofValid, equal, taskAcceptedCommit, taskAcceptedRef, validateTaskGraph, taskPlacementDirectory, taskReviewSessionID, isTaskAction, wpIntegrationSessionID, wpChainPrompt, wpPromptID, validateWPAssessment, reviewTarget, wpCloseReceiptID, wpCloseStatic, refused, normalizeWPCoveragePolicy, packageObservationID, wpCoverageSatisfied, wpCoveragePolicyHash, isOwnerWPPolicyRef, ownerWPAcceptancePolicy, normalizeWPPolicySelection, wpPolicyEventID } from "./native-contracts"
 
 import type { TaskRun, NativeState, WPChainProof, TaskAction, VerifiedResult, WPCoveragePolicy, PackageObservation, WPChainClose, ProjectProjection, CampaignScope, SprintScope, WPPolicyScope } from "./native-contracts"
 
@@ -166,6 +166,13 @@ export const fold = (s: NativeState | undefined, e: Board.NativeEventData): Nati
       return {...next,wpChainGeneral:{...g,queued:{action:a,revision:e.revision}}}
     }
     case 'wp-chain-assessment':{const c=s.wpChain,g=s.wpChainGeneral,q=g?.queued;if(e.actor.kind!=='seat'||e.actor.seat!=='general'||e.actor.sessionID!==a.sessionID||!equal(e.actor.model,g?.action.model)||e.actor.messageID!==a.receipt.turn.replyID||e.actor.callID!==null||e.from!=='integration'||e.to!=='integration'||!c||c.chainRef!==a.chainRef||!g||!q||g.assessment||g.action.sessionID!==a.sessionID||q.action.bindEventID!==a.bindEventID||q.action.promptID!==a.receipt.turn.promptID||q.action.admittedSeq!==a.receipt.turn.admittedSeq||a.receipt.turn.continuations!==undefined)throw Error('Invalid native General assessment');validateWPAssessment(c.chainRef,c.proof,a.receipt.report);return {...next,wpChainGeneral:{...g,assessment:{action:a,revision:e.revision}}}}
+    case "admission-clarified": {
+      const reserved=s.reservedSeats.archie
+      if(e.actor.kind!=='owner'||e.from!=='archie-plan'||e.to!==e.from||s.template!=='standard'||s.planRef||s.decisionID||Object.keys(s.bindings).length!==1||Object.keys(s.reservedSeats).length!==1||!reserved||s.bindings.archie!==a.priorSessionID||reserved.sessionID!==a.priorSessionID||a.priorReceiptID!==admissionReceiptID(a.priorDispatchEventID)||e.commandID!==clarificationCommandID(e.projectID,e.issueID,s.revision,a.priorReceiptID)||!a.clarification.trim())throw Error('Invalid native clarification history')
+      const base=s.admissionReframe?.base??{captureActivityID:reserved.captureActivityID,model:reserved.model,prompt:reserved.prompt}
+      if(!equal(base,{captureActivityID:reserved.captureActivityID,model:reserved.model,prompt:reserved.prompt}))throw Error('Native clarification changed frozen planning reservation')
+      return {...next,bindings:{},bindingModels:{},reservedSeats:{},admissionReframe:{base,rounds:[...(s.admissionReframe?.rounds??[]),{commandID:e.commandID,priorDispatchEventID:a.priorDispatchEventID,priorReceiptID:a.priorReceiptID,clarification:a.clarification}]}}
+    }
     case "reserve-seat":
       return {...next,reservedSeats:{...s.reservedSeats,[a.seat]:{sessionID:a.sessionID,model:a.model,captureActivityID:a.captureActivityID,prompt:a.prompt}}}
     case "bind":
@@ -247,7 +254,7 @@ export const fold = (s: NativeState | undefined, e: Board.NativeEventData): Nati
 export function deliveryBody(eventID: string, event: Board.NativeEventData, state: NativeState) {
   const action = event.action
   if(action.kind==="wp-chain-bind"){if(!state.wpChain)throw Error("WP chain missing");return wpChainPrompt(state.wpChain.proof,action)}
-  if(action.kind==="bind"&&action.seat==="archie"&&state.reservedSeats.archie)return state.reservedSeats.archie.prompt
+  if(action.kind==="bind"&&action.seat==="archie"&&state.reservedSeats.archie)return clarifiedPlanningPrompt(state.reservedSeats.archie.prompt,state.admissionReframe?.rounds)
   if (action.kind === "bind" && action.seat === "backend" && state.mandateRequired) {
     if (!state.mandate) throw new Error("No current backend mandate")
     return state.mandate.prompt

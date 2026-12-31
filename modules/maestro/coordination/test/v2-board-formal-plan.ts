@@ -537,6 +537,7 @@ const hostRepair=qualification==='repair-proof'&&tasksV2&&!tasksV3&&!delegated
 const repairCheckpoint={projectID:snap.project.id,dispatchEventID:repair.eventID,expectedRevision:repair.state.revision}
 const withRepairFlags=<A,E>(use:Effect.Effect<A,E>)=>Effect.acquireUseRelease(Effect.sync(()=>{const names=['ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE','ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE','ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLANNING'] as const;const saved=names.map(n=>[n,process.env[n]] as const);for(const n of names)process.env[n]='1';return saved}),()=>use,saved=>Effect.sync(()=>{for(const [n,v] of saved){if(v===undefined)delete process.env[n];else process.env[n]=v}}))
 let repairReply:Effect.Success<ReturnType<typeof insertReply>>|undefined,repairRuns=0
+let clarifiedRun:{child:SessionV2.ID;framePrompt:SessionMessage.ID;planPrompt:SessionMessage.ID;ready:boolean}|undefined,clarifyRuns=0
 const repairHost=hostRepair?yield* Effect.gen(function*(){
  const agents=yield* AgentV2.Service
  yield* agents.transform(d=>{for(const id of ['maestro','archie'])d.update(AgentV2.ID.make(id),a=>{a.native=true;a.engine='orchestra'})})
@@ -544,7 +545,16 @@ const repairHost=hostRepair?yield* Effect.gen(function*(){
  const catalogModel=ModelV2.Info.make({...ModelV2.Info.empty(model.providerID,model.id),api:{type:'aisdk',package:'@ai-sdk/openai',id:model.id}})
  const catalog=Layer.mock(Catalog.Service,{provider:{get:()=>Effect.succeed(undefined),all:()=>Effect.succeed([]),available:()=>Effect.succeed([])},model:{get:()=>Effect.succeed(catalogModel),all:()=>Effect.succeed([catalogModel]),available:()=>Effect.succeed([catalogModel]),default:()=>Effect.succeed(catalogModel),small:()=>Effect.succeed(catalogModel)}})
  const withLocation:Parameters<typeof MaestroBoardPlanningHost.make>[0]['withLocation']=(ref,use)=>ref.directory!==location.directory?Effect.fail('Unexpected repair placement'):use.pipe(Effect.provideService(Location.Service,location),Effect.provideService(AgentV2.Service,agents),Effect.provideService(MaestroSeats.Service,MaestroSeats.make(['archie'])),Effect.provide(catalog))
- const execution:SessionExecution.Interface={...noExec,withRunner:(id,use)=>id!==child?Effect.die('Unexpected repair seat'):Effect.gen(function*(){const runner=yield* SessionRunner.Service;return yield* use(runner)}).pipe(Effect.provide(Layer.mock(SessionRunner.Service,{run:({sessionID,force})=>Effect.gen(function*(){
+ const execution:SessionExecution.Interface={...noExec,withRunner:(id,use)=>id!==child&&(!clarifiedRun||(id!==authority&&id!==clarifiedRun.child))?Effect.die('Unexpected planning seat'):Effect.gen(function*(){const runner=yield* SessionRunner.Service;return yield* use(runner)}).pipe(Effect.provide(Layer.mock(SessionRunner.Service,{run:({sessionID,force})=>Effect.gen(function*(){
+  if(clarifiedRun&&(sessionID===authority||sessionID===clarifiedRun.child)){
+   expect(force).toBe(false);clarifyRuns++
+   const permit=yield* BoardPlanningSession.checkRun(db,sessionID),isFrame=sessionID===authority
+   expect(permit?.promptID).toBe(isFrame?clarifiedRun.framePrompt:clarifiedRun.planPrompt)
+   expect(yield* SessionInput.promoteNextQueued(db,events,sessionID)).toBe(true)
+   yield* BoardPlanningSession.checkRun(db,sessionID)
+   yield* insertReply(sessionID,SessionMessage.ID.make(permit!.promptID),isFrame?'maestro':'archie',isFrame?['```board-admission',JSON.stringify(clarifiedRun.ready?assessment:{...assessment,unknowns:['Still missing confirmed access'],reason:'Access remains unconfirmed'}),'```'].join('\n'):planText(correctedProposal))
+   return
+  }
   expect(sessionID).toBe(child);expect(force).toBe(false);repairRuns++
   const permit=yield* BoardPlanningSession.checkRun(db,child);expect(permit?.promptID).toBe(NativeSession.promptID((yield* BoardNativePlanning.inspectRework(services,repair.eventID)).route.intent))
   expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
@@ -652,6 +662,67 @@ if(repairHost){
  expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(prior)
  expect((yield* SessionInput.find(db,NativeSession.promptID(staged.route.intent)))?.promotedSeq).toBeUndefined()
  expect((yield* board.nativeState('PLN',clarifying.issue.number))?.column).toBe('archie-plan')
+ const checkpoint=nativeOptions.preparation?.clarifyCheckpoint
+ if(!checkpoint)return yield* Effect.die('Exact owner clarification checkpoint missing')
+ const clarifyInput={projectID:snap.project.id,...checkpoint,clarification:'Destination schema: id,name in that order. The fixture access is confirmed.'}
+ const clarify=(input:typeof clarifyInput)=>withRepairFlags(repairHost.clarify(coreProjectID,clarifying.issue!.id,input))
+ expect(Exit.isFailure(yield* Effect.exit(clarify({...clarifyInput,priorReceiptID:admission.id})))).toBe(true)
+ expect(Exit.isFailure(yield* Effect.exit(clarify({...clarifyInput,expectedRevision:checkpoint.expectedRevision-1})))).toBe(true)
+ expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(prior)
+ const reframe=yield* clarify(clarifyInput)
+ expect(reframe).toMatchObject({kind:'admission-clarified',priorReceiptID:admitted.id,revision:checkpoint.expectedRevision+1})
+ expect(yield* clarify(clarifyInput)).toEqual(reframe)
+ expect(Exit.isFailure(yield* Effect.exit(clarify({...clarifyInput,clarification:'Different clarification'})))).toBe(true)
+ expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(prior)
+ const after=yield* board.nativeState('PLN',clarifying.issue.number)
+ expect(after).toMatchObject({column:'archie-plan',revision:reframe.revision,bindings:{},reservedSeats:{}})
+ expect(after?.planRef).toBeUndefined();expect(clarifyRuns).toBe(0)
+ expect((yield* board.nativeJournal(coreProjectID,clarifying.issue.id)).entries.filter(e=>e.kind==='admission-clarified')).toMatchObject([{id:reframe.eventID,text:clarifyInput.clarification,receiptRef:admitted.id}])
+ expect(yield* BoardNativeAdmission.readRecorded(services,staged.route.intent.eventID)).toEqual(admitted)
+ expect(Exit.isFailure(yield* Effect.exit(withRepairFlags(repairHost.startPlanning(coreProjectID,clarifying.issue.id,{projectID:snap.project.id,dispatchEventID:staged.route.intent.eventID,expectedRevision:staged.route.scope.revision}))))).toBe(true)
+ expect(Exit.isFailure(yield* Effect.exit(sessions.resume(staged.child.id)))).toBe(true)
+ expect(Exit.isFailure(yield* Effect.exit(BoardPlanningSession.checkPrompt(db,{sessionID:staged.child.id,messageID:NativeSession.promptID(staged.route.intent),prompt:Prompt.make({text:staged.route.intent.body}),delivery:'queue',resume:false})))).toBe(true)
+ const stageInput={projectID:snap.project.id,authoritySessionID:authority}
+ const fresh=yield* withRepairFlags(repairHost.stage(coreProjectID,clarifying.issue.id,stageInput))
+ expect(fresh.sessionID).not.toBe(staged.child.id);expect(fresh.dispatchEventID).not.toBe(staged.route.intent.eventID);expect(fresh.authorityInputID).not.toBe(frame.messageID);expect(fresh.status).toBe('queued');expect(fresh.admissionOutcome).toBeNull()
+ expect(yield* withRepairFlags(repairHost.stage(coreProjectID,clarifying.issue.id,stageInput))).toEqual(fresh)
+ for(const id of [fresh.inputID,fresh.authorityInputID]){
+  const row=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(id))).get().pipe(Effect.orDie)
+  expect(row?.wake_requested).toBe(false);expect(row?.promoted_seq).toBeNull();expect(JSON.stringify(row?.prompt)).toContain(clarifyInput.clarification)
+ }
+ expect(Exit.isFailure(yield* Effect.exit(BoardNativeAdmission.verifyForDispatch(services,fresh.dispatchEventID,admitted.id)))).toBe(true)
+ expect(clarifyRuns).toBe(0)
+ const current=yield* withRepairFlags(repairHost.options(coreProjectID,clarifying.issue.id)),start=current.preparation?.startCheckpoint
+ if(!start)return yield* Effect.die('Fresh prepared checkpoint missing')
+ clarifiedRun={child:SessionV2.ID.make(fresh.sessionID),framePrompt:SessionMessage.ID.make(fresh.authorityInputID),planPrompt:SessionMessage.ID.make(fresh.inputID),ready:false}
+ const runInput={projectID:snap.project.id,...start}
+ const heldAgain=yield* withRepairFlags(repairHost.startPlanning(coreProjectID,clarifying.issue.id,runInput))
+ expect(heldAgain).toMatchObject({kind:'admission-recorded',outcome:'CLARIFY',dispatchEventID:fresh.dispatchEventID})
+ expect(clarifyRuns).toBe(1);expect(yield* withRepairFlags(repairHost.startPlanning(coreProjectID,clarifying.issue.id,runInput))).toEqual(heldAgain);expect(clarifyRuns).toBe(1)
+ const round2=(yield* withRepairFlags(repairHost.options(coreProjectID,clarifying.issue.id))).preparation?.clarifyCheckpoint
+ if(!round2)return yield* Effect.die('Second exact CLARIFY missing')
+ const nextClarification={projectID:snap.project.id,...round2,clarification:'Access evidence is available in the fixture project.'}
+ const reframe2=yield* clarify(nextClarification);expect(reframe2.priorReceiptID).not.toBe(admitted.id)
+ expect(yield* clarify(clarifyInput)).toEqual(reframe);expect(yield* clarify(nextClarification)).toEqual(reframe2)
+ const next=yield* withRepairFlags(repairHost.stage(coreProjectID,clarifying.issue.id,stageInput))
+ expect(next.sessionID).not.toBe(fresh.sessionID);expect(next.dispatchEventID).not.toBe(fresh.dispatchEventID)
+ expect((yield* SessionInput.find(db,SessionMessage.ID.make(fresh.inputID)))?.promotedSeq).toBeUndefined()
+ for(const id of [next.inputID,next.authorityInputID]){
+  const row=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id,SessionMessage.ID.make(id))).get().pipe(Effect.orDie)
+  expect(row?.wake_requested).toBe(false);expect(row?.promoted_seq).toBeNull();expect(JSON.stringify(row?.prompt)).toContain(clarifyInput.clarification);expect(JSON.stringify(row?.prompt)).toContain(nextClarification.clarification)
+ }
+ const nextStart=(yield* withRepairFlags(repairHost.options(coreProjectID,clarifying.issue.id))).preparation?.startCheckpoint
+ if(!nextStart)return yield* Effect.die('Second prepared checkpoint missing')
+ clarifiedRun={child:SessionV2.ID.make(next.sessionID),framePrompt:SessionMessage.ID.make(next.authorityInputID),planPrompt:SessionMessage.ID.make(next.inputID),ready:true}
+ const nextRunInput={projectID:snap.project.id,...nextStart}
+ const planned=yield* withRepairFlags(repairHost.startPlanning(coreProjectID,clarifying.issue.id,nextRunInput))
+ expect(planned).toMatchObject({kind:'plan-ready',dispatchEventID:next.dispatchEventID})
+ expect(clarifyRuns).toBe(3);expect(yield* withRepairFlags(repairHost.startPlanning(coreProjectID,clarifying.issue.id,nextRunInput))).toEqual(planned);expect(clarifyRuns).toBe(3)
+ const latest=yield* BoardNativeAdmission.verifyForDispatch(services,next.dispatchEventID)
+ expect(latest.id).not.toBe(admitted.id);expect(latest.record.outcome).toBe('READY_TO_DRAFT')
+ expect((yield* SessionInput.find(db,NativeSession.promptID(staged.route.intent)))?.promotedSeq).toBeUndefined()
+ expect((yield* board.nativeState('PLN',clarifying.issue.number))?.column).toBe('lucy-plan')
+ expect((yield* board.nativeJournal(coreProjectID,clarifying.issue.id)).entries.filter(e=>e.kind==='result')).toHaveLength(1)
 }
 return {tasksV2,approvedPublic,approved,nextPlan,authority,board,cap,newValidation,full,models,placementPorts,directory,coreProjectID,authorityRace,tasksV3,delegated,ownerReceipt,campaignReceipt,db,get repairDrains(){return repairDrains},set repairDrains(value){repairDrains=value},managed,setPolicy,ownerSelection,requiredCases,events,sessions,store,planReader,passSeq,prepareOnly,qualification,nextRevision,snap,publication,initial,planServices,port,services,appendAssistant,database,entries,policyDrift,cli,reviewModel,processes,skills,pinnedFile,reviewedPolicy,firstSeq,firstPublic,fixSeq,fixedPublic,nextSeq,newPublic}
 })
