@@ -15,6 +15,8 @@ If you supply a fact ID or file path instead of a unit ID, Atlas can suggest a n
 
 When a unit read is held, the result names the requested unit and marks it `unverified`. A compact response that only reports a hold and its reason also leaves the claim unverified. For example, a successful Genesis lookup cannot confirm a rule about specialist memory. A catalog only helps locate units. Check the unit and revision on a successful read and confirm that the briefing actually addresses the question.
 
+If you supplied a fact ID or source path instead of a unit ID, `matchedAs` explains why Atlas suggested a `retry`. The hold applies to the lookup. It does not mean the fact is stale. If the retry succeeds, cite the returned unit and revision for claims the briefing supports.
+
 ## Choose a file or area
 
 From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.
