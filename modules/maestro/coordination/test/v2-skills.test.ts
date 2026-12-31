@@ -9,6 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
+import { guides, syncGuides } from "../../../../.orchestra/skills/atlas-usage/area-skills"
 import { PlaybookContent } from "../src/playbook-content"
 import { nativeProfiles } from "../src/roster"
 import { SeatSkillRoot } from "../src/seat-skill-root"
@@ -75,6 +76,39 @@ test("Maestro lists every playbook, a same-name skill from another source cannot
   }
 })
 
+test("guide refresh rejects redirected roots and preserves handwritten skills", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "area-guides-"))
+  const outside = path.join(root, "outside")
+  const project = path.join(root, "project")
+  const orchestra = path.join(project, ".orchestra")
+  const skills = path.join(orchestra, "skills")
+  try {
+    await fs.mkdir(project)
+    await fs.mkdir(path.join(outside, "skills"), { recursive: true })
+    for (const dir of [orchestra, skills]) {
+      await fs.symlink(outside, dir, "junction")
+      await expect(syncGuides(project, true)).rejects.toThrow("Unexpected skill directory")
+      await fs.unlink(dir)
+      await fs.mkdir(dir)
+    }
+    expect(await fs.readdir(outside)).toEqual(["skills"])
+    expect(await fs.readdir(path.join(outside, "skills"))).toEqual([])
+    await syncGuides(project, true)
+    const file = path.join(skills, guides[0].name, "SKILL.md")
+    await fs.writeFile(file, guides[0].text.replaceAll("\n", "\r\n"))
+    await syncGuides(project, false)
+    await fs.appendFile(file, "stale")
+    await expect(syncGuides(project, false)).rejects.toThrow("stale skill")
+    await syncGuides(project, true)
+    await syncGuides(project, false)
+    await fs.writeFile(file, "manual")
+    await expect(syncGuides(project, true)).rejects.toThrow("Handwritten skill")
+    expect(await fs.readFile(file, "utf8")).toBe("manual")
+  } finally {
+    await fs.rm(root, { recursive: true, force: true })
+  }
+})
+
 test("Orchestra area guides are discoverable alongside bundled skills and link to actual project paths", async () => {
   const root = path.resolve(import.meta.dir, "../../../..")
   const directory = AbsolutePath.make(path.join(root, ".orchestra/skills"))
@@ -95,6 +129,7 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
     ),
   )
   const areas = {
+    ...Object.fromEntries(guides.map(({ name, unit }) => [name, unit])),
     "desktop-startup-map": "apps/desktop",
     "cli-service-identity": "apps/cli",
     "core-session-admission": "packages/core",
@@ -124,6 +159,16 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
     "atlas-wire-stories": "modules/atlas/packages/e2e-blackbox",
   }
   const packages = "modules/atlas/packages/"
+  expect(new Set(guides.map((guide) => guide.name)).size).toBe(guides.length)
+  for (const guide of guides) {
+    expect((await Bun.file(path.join(directory, guide.name, "SKILL.md")).text()).replaceAll("\r\n", "\n")).toBe(guide.text)
+    expect(await Bun.file(path.join(root, guide.unit, "README.md")).exists()).toBe(true)
+  }
+  const top = [...new Bun.Glob("{apps,packages,modules}/*/package.json").scanSync({ cwd: root })]
+  expect(top.length).toBeGreaterThan(0)
+  expect(Object.values(areas).filter((unit) => unit.split("/").length === 2).sort()).toEqual(
+    top.map((file) => path.dirname(file).split(path.sep).join("/")).sort(),
+  )
   const workspace = await fs.readdir(path.join(root, packages), { withFileTypes: true })
   const units = workspace.filter((entry) => entry.isDirectory()).map((entry) => packages + entry.name)
   expect(Object.values(areas).filter((unit) => unit.startsWith(packages)).sort()).toEqual(units.sort())

@@ -17,6 +17,12 @@ When a unit read is held, the result names the requested unit and marks it `unve
 
 If you supplied a fact ID or source path instead of a unit ID, `matchedAs` explains why Atlas suggested a `retry`. The hold applies to the lookup. It does not mean the fact is stale. If the retry succeeds, cite the returned unit and revision for claims the briefing supports.
 
+## Refresh repository area guides
+
+Run `bun .orchestra/skills/atlas-usage/area-skills.ts` from the repository root to check generated guides. To change a quick answer, review the package README and linked Genesis context, edit the corresponding card in that script, then run it with `--write`. Review the generated diff alongside the card. The Maestro skills test checks the inventory against first-level package manifests in `apps`, `modules` and `packages`, plus the Atlas package directory.
+
+These cards provide maintained orientation. To publish verified Knowledge from the live store, use the reviewed `atlas own-export` flow described above.
+
 ## Choose a file or area
 
 Maestro starts with a project skill. For example, a question about missing consumers starts with `atlas-dependency-impact`. A request to verify index behavior uses the exact Atlas request in that skill. The presence of a guide does not mean its unit is published in your snapshot.
