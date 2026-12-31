@@ -1,0 +1,10 @@
+{
+  "t0Heuristic": { "keywords": [] },
+  "authz": {
+    "pathScopes": {
+      "packages/client": ["backend"],
+      "tooling/http-recorder": ["backend"],
+      "tooling/httpapi-codegen": ["backend"]
+    }
+  }
+}

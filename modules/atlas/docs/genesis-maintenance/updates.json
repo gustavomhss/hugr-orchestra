@@ -1,6 +1,12 @@
 [
   {
     "decision": "updated",
+    "documents": ["S4:S4:L1:atlas-host-genesis", "S4:S4:L1:native-runtime-delta"],
+    "sources": {"modules/atlas/packages/adapter-io/src/policy.ts": "100644:18a5e8d45392484af9b87d6b06f28ddd2587601c"},
+    "note": "The root uses exclusive pathScopes. For this policy the primary anchor must match the most specific declared path. Legacy scopes retain their existing semantics."
+  },
+  {
+    "decision": "updated",
     "documents": [
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
