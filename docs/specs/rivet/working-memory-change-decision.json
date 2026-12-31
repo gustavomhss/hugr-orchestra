@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "a5faeccaaf9b1054367d3b72a8223372bfcd3f97",
+  "base": "4496620780d2af24c73fd3cc7824c1e35c3a4f6f",
   "diffSHA256": "4df92f24bf90475b49c8bd1c5a8e8162fdfe87701241def1de7fef9049148af0",
   "invariants": [
     "WM01",
@@ -24,6 +24,7 @@
     "The final request descriptor is read-only and unauthorized. In the limited pilot, only previously authorized substantive scopes may proceed after fresh authenticated observations, current exact native and ordinary protections, real prior approval events, historical V1 activation and independent review. Revocation after the last observation is not transactionally bound to GitHub processing; no stronger guarantee or cancellation promise.",
     "Native V1 owner decision, ordinary owner label, both hosted platforms, frozen mutation pins and all 48 real triplets remain independently required on the exact candidate. Public hosted success and protected merge are not claimed by this proposal.",
     "PR #2175 advanced dev independently from 772b7cee1819f3661f090e5cbdedfa51a81df607 to a5faeccaaf9b1054367d3b72a8223372bfcd3f97. All 59 peer paths are retained from that parent, including its Genesis ledger, except this mutable V1 receipt as required by the V1 contract. The superseded peer receipt remains intact in that parent (Git blob 8fef6382ea26367319726f4a6a33450f08f51721; SHA256 4368ec6e254de9201644d50859b28bd3cf9ad5e7604021db96c56cc147c96f75). The seven activation paths outside this receipt have byte-identical source images and candidate blobs to the prior proposal; their binary diff remains 4df92f24bf90475b49c8bd1c5a8e8162fdfe87701241def1de7fef9049148af0.",
-    "Historical official Actions run 53013282128 passed all 13 jobs and 48/48 actual mutation triplets on the earlier pair 772b7cee1819f3661f090e5cbdedfa51a81df607/3e139be8fd9d35b3ee15acd8d89ff02ade49fdc8. It is not qualification of this replacement. Fresh owner events, ordinary protection and official strict checks on the updated pair are required."
+    "Historical official Actions run 53013282128 passed all 13 jobs and 48/48 actual mutation triplets on the earlier pair 772b7cee1819f3661f090e5cbdedfa51a81df607/3e139be8fd9d35b3ee15acd8d89ff02ade49fdc8. It is not qualification of this replacement. Fresh owner events, ordinary protection and official strict checks on the updated pair are required.",
+    "Atlas PR #2177 then added only TERRITORY-CATALOG.json on independent dev commit 4496620780d2af24c73fd3cc7824c1e35c3a4f6f; its complete file, the Board receipt in the new parent, Genesis ledger and all seven activation blobs are preserved. The previous pair a5faeccaaf9b1054367d3b72a8223372bfcd3f97/a70e3559169bf222ceb51cf47ee0d5b9bc8f76f4 was superseded while official run 53016288797 was in flight. No result on either earlier combination is used to authorize the new one."
   ]
 }
