@@ -138,9 +138,13 @@ const layer = Layer.effectDiscard(
                     notRun: true,
                     reason: result.failure.reason,
                     evidence: result.failure.evidence,
-                    ...(input.action === "unit" && result.failure.retryUnit && {
-                      retry: { action: "unit", unit: result.failure.retryUnit },
-                      guidance: "No rule verified. For orientation use the skill. For verification call atlas_context with retry as the exact input.",
+                    ...(input.action === "unit" && {
+                      requestedUnit: input.unit,
+                      verification: "unverified",
+                      ...(result.failure.retryUnit && { retry: { action: "unit", unit: result.failure.retryUnit } }),
+                      guidance: result.failure.retryUnit
+                        ? "No rule verified. For verification use the exact retry request and check the returned content."
+                        : "Stop this lookup. Report that Atlas could not verify the requested unit. A skill, catalog or unrelated unit cannot confirm this claim. A hold does not prove absence.",
                     }),
                   }),
                   atlasContext: {
@@ -186,8 +190,12 @@ const layer = Layer.effectDiscard(
                 } satisfies Result
               return {
                 title: "unit" in value ? `Atlas Own: ${value.unit}` : "Atlas context catalog",
-                output: JSON.stringify("unit" in value ? value : {
+                output: JSON.stringify("unit" in value ? {
                   ...value,
+                  verification: { scope: "unit-only", unit: value.unit, revision: value.sourceRevision },
+                } : {
+                  ...value,
+                  verification: "metadata-only",
                   guidance: "Metadata only. To verify a rule, call atlas_context with action unit and the exact unit string. If the read fails, report the rule as unverified.",
                 }),
                 atlasContext: {
