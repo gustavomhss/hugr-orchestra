@@ -220,6 +220,20 @@ function reset() {
 }
 
 describe("V2 atlas_context", () => {
+  test("a held unit stays unverified even when the catalog and a different unit are available", async () => {
+    reset()
+    const requested = "modules/atlas/packages/memory"
+    const missing = await call("maestro", { action: "unit", unit: requested })
+    expect(missing.body).toMatchObject({ status: "held", notRun: true, requestedUnit: requested, verification: "unverified" })
+    expect(missing.body.retry).toBeUndefined()
+    expect(missing.receipt).toMatchObject({ unit: requested, sourceIdentity: null, coverage: { state: "held" } })
+    const catalog = await call("maestro", { action: "catalog" })
+    expect(catalog.body.verification).toBe("metadata-only")
+    const other = await call("maestro", { action: "unit", unit: units[0] })
+    expect(other.body.verification).toEqual({ scope: "unit-only", unit: units[0], revision: other.body.sourceRevision })
+    expect(other.body.verification.unit).not.toBe(requested)
+  })
+
   test("exact fact and source references suggest a retry without verifying the wrong ID", async () => {
     reset()
     for (const id of [`${units[0]}:contract`, "src/alpha.ts"]) {
