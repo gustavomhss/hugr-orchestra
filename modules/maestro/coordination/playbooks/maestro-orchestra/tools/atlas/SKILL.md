@@ -24,6 +24,8 @@ Atlas is Orchestra's knowledge layer for a codebase: short facts pinned to the c
 
 Open the relevant project skill from the available skills. Use its role, constraints and file pointers for orientation. If that answers the question, stop there.
 
+For a handoff, give the specialist the relevant guidance in the packet, with the skill name as provenance. A restricted seat may not see that project skill. Include an exact unit request only if verification matters and the seat can make that read. Otherwise verify before dispatch or mark the gap. A citation does not replace a required anchor or widen the assignment.
+
 For a decision that depends on current ownership, freshness or a verified briefing, follow the skill's exact unit ID with `atlas_context` action `unit`. A generated Own skill records the ID in its receipt. Use `catalog` for discovery when the ID is missing or ambiguous. Never infer an ID from a skill name or file path.
 
 For example, a startup skill may already point to the file to inspect. If you need to verify a responsibility it attributes to unit `apps/desktop`, request `{"action":"unit","unit":"apps/desktop"}` directly. Check the returned receipt and coverage. A skill alone cannot establish freshness or substitute for held evidence.

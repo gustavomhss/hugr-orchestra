@@ -19,6 +19,10 @@ If you supplied a fact ID or source path instead of a unit ID, `matchedAs` expla
 
 ## Choose a file or area
 
+Maestro starts with a project skill. For example, a question about missing consumers starts with `atlas-dependency-impact`. A request to verify index behavior uses the exact Atlas request in that skill. The presence of a guide does not mean its unit is published in your snapshot.
+
+For a specialist with restricted skill access, Maestro includes the relevant guidance and its source in the task packet. Verified citations and open questions travel separately. The specialist still works within the assigned scope.
+
 From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.
 The header shows the object's type and name, followed by the object being read and the current context target. **Full scope path and settings** exposes their complete identities and territory actions. **Use as context target** explicitly changes the preparation target to this object, without changing the investigation scope or an already retained preview. Check that identity before reading its
 responsibility or briefing, particularly when several files have the same name.

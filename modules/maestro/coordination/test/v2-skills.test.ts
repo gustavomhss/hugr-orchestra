@@ -10,6 +10,7 @@ import { AbsolutePath } from "@orchestra/core/schema"
 import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
 import { PlaybookContent } from "../src/playbook-content"
+import { nativeProfiles } from "../src/roster"
 import { SeatSkillRoot } from "../src/seat-skill-root"
 import { SeatSkillContent } from "../src/seat-skill-content"
 import { Seats } from "../src/seats"
@@ -112,19 +113,41 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
     "atlas-memory-scope": "modules/atlas/packages/memory",
     "atlas-own-export": "modules/atlas/packages/adapter-io",
     "atlas-briefing-checks": "modules/atlas/packages/retrieval",
+    "atlas-status-fields": "modules/atlas/packages/contracts",
+    "atlas-object-identity": "modules/atlas/packages/kernel",
+    "atlas-portable-state": "modules/atlas/packages/persist",
+    "atlas-dependency-impact": "modules/atlas/packages/index",
+    "atlas-doctor-triage": "modules/atlas/packages/cli",
+    "atlas-write-verdicts": "modules/atlas/packages/tools",
+    "atlas-mcp-routing": "modules/atlas/packages/mcp-server",
+    "atlas-integration-stories": "modules/atlas/packages/e2e",
+    "atlas-wire-stories": "modules/atlas/packages/e2e-blackbox",
   }
-  for (const id of ["maestro", "backend", "archie"]) {
+  const packages = "modules/atlas/packages/"
+  const workspace = await fs.readdir(path.join(root, packages), { withFileTypes: true })
+  const units = workspace.filter((entry) => entry.isDirectory()).map((entry) => packages + entry.name)
+  expect(Object.values(areas).filter((unit) => unit.startsWith(packages)).sort()).toEqual(units.sort())
+  for (const id of ["maestro", "general", "backend", "archie"]) {
     const available = SkillV2.available(list, agent(id))
     for (const [name, unit] of Object.entries(areas)) {
       const guide = available.find((entry) => entry.name === name)
       if (!guide) throw new Error(`${id} cannot discover ${name}`)
       expect(guide.location).toBe(AbsolutePath.make(path.join(directory, name, "SKILL.md")))
-      expect(guide.content).toContain(JSON.stringify({ action: "unit", unit }))
+      const requests = [...guide.content.matchAll(/`(\{[^`]*\})`/g)].filter(([text]) => text.includes('"action"'))
+      expect(requests.map((match) => JSON.parse(match[1])).filter((input) => input.action === "unit")).toEqual([{ action: "unit", unit }])
       expect(await Bun.file(path.join(root, unit, "package.json")).exists()).toBe(true)
       const link = guide.content.match(/\]\(([^)]+\.md)\)/)?.[1]
       if (!link) throw new Error(`Missing Genesis source in ${name}`)
-      expect(await Bun.file(path.resolve(path.dirname(guide.location), link)).exists()).toBe(true)
+      const source = path.resolve(path.dirname(guide.location), link)
+      expect(source.startsWith(path.join(root, "modules/atlas/docs/genesis-maintenance/documents") + path.sep)).toBe(true)
+      expect(await Bun.file(source).exists()).toBe(true)
     }
+  }
+  for (const id of ["backend", "archie"]) {
+    const seat = agent(id)
+    const permissions = [...MaestroSeatsV2.floor(nativeProfiles[id]), ...MaestroSeatsV2.visibility(id)]
+    const names = SkillV2.available(list, { ...seat, permissions }).map((skill) => skill.name)
+    expect(names.filter((name) => Object.hasOwn(areas, name))).toEqual([])
   }
 })
 
