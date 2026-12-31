@@ -140,3 +140,7 @@ Native Task package verification explicitly binds the trusted system `PATH=/usr/
 ### Scoped native plan-repair continuation (2026-12-31)
 
 Exact existing review-repair input is staged without wake; start uses the existing native runner and transport permit, never automatically re-runs a promoted unknown outcome. Recovery reconciles only the exact retained reply.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+The blocked admission is retained without wake, retry or authorization, and Task finding display does not change the mandate, candidate, or next phase. Read-only evidence only.

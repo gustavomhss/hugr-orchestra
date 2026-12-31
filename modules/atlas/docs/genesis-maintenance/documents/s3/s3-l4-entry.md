@@ -116,3 +116,7 @@ Consolidated native Board code slice, feature-gated; controlled host and local t
 ### Scoped native plan-repair continuation (2026-12-31)
 
 The existing selected-project native planning start endpoint reuses the original admission and recorded repair checkpoint. No second staging request or new planning session; scope/revision/model checks precede the explicit model-bearing turn.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+The existing native planning GET provides additive exact CLARIFY details; the same start route can return the exact recorded CLARIFY without further provider transport or planning promotion.

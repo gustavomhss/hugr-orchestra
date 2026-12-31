@@ -96,3 +96,7 @@ Consolidated native Board code slice, feature-gated; controlled host and local t
 ### Scoped native plan-repair continuation (2026-12-31)
 
 The implementation uses existing owner-gated native start and the independently recorded review receipt, not a direct owner approval of the plan. No new authority, scheduler, model or cost policy; no change to default feature activation.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+Owner clarification and Task correction remain distinct from approval. These read projections reveal needed information and independent findings without granting execution or changing feature defaults.

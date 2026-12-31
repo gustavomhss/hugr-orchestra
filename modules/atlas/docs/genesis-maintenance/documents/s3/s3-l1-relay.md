@@ -183,3 +183,7 @@ No change to Relay dispatch, placement, reservation, generation, execution, grad
 ## Explicit native owner decision answer — 2026-12-31
 
 Owner question resolution uses the existing Board event and canonical decision in one transaction, outside Relay. It introduces no Task mandate, holder, permission, worktree, package verification, grade, accepted artifact, integration or official closure authority and does not dispatch a Task. The existing Relay predicates and prior receipts remain unchanged.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+The additive Board read exposes verified non-approval Task findings, not a new Relay generation, grant, candidate basis or grade. Existing Task authorization/custody remains unchanged.

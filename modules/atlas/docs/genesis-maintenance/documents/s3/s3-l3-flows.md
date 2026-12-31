@@ -135,3 +135,7 @@ Consolidated native Board code slice, feature-gated; controlled host and local t
 ### Scoped native plan-repair continuation (2026-12-31)
 
 After a recorded independent Plan Review requests changes, the Workroom offers one explicit Revise plan action in Planning. The revised immutable proposal moves back to Plan Review only after settlement; no direct progress to Execution.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+A blocked Workroom explains what information is missing and shows current independent Task finding text before deeper evidence. No new reframe or repair action is fabricated. No duplicate first finding in expanded details.

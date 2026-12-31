@@ -267,3 +267,7 @@ The explicit native owner decision handoff is now an actual scoped server route:
 ### Scoped native plan-repair continuation (2026-12-31)
 
 The existing native planning options/start boundary now recognizes an exact retained Plan Review FIX_FIRST receipt as a separate eligible repair checkpoint. No new HTTP route or public contract; the revised plan re-enters independent review.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+The current native Workroom read exposes the actual retained clarification and current Task non-approval findings. It does not stage a new admission or new Task attempt; no automatic retry or approval.

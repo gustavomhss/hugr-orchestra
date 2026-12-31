@@ -113,3 +113,7 @@ Consolidated native Board code slice, feature-gated; controlled host and local t
 ### Scoped native plan-repair continuation (2026-12-31)
 
 The focused controlled retained-plan fixture checks read-only options, stale revision refusal, the exact retained repair runner permit, one execution and replay, new validation/plan and independent subsequent review. Prior assertions retained, no real provider or Chromium claim.
+
+### Scoped actionable hold evidence (2026-12-31)
+
+Focused controlled retained-plan and clarification fixture 1/124, model 1/6, actual Solid/SDK controlled DOM and scoped compilers pass. No real Task FIX_FIRST runtime receipt or real Chromium/provider qualification claimed.
