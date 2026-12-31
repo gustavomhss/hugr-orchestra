@@ -8780,6 +8780,12 @@ export type ServerBoardNativePlanOutput =
             readonly finalStepStartedEventID: string
             readonly finalStepEndedEventID: string
           }
+          readonly findings?: ReadonlyArray<{
+            readonly path: string
+            readonly line: number
+            readonly message: string
+            readonly severity: "P0" | "P1" | "P2" | "P3" | null
+          }>
         }
         readonly taskGradeResult?: {
           readonly eventID: string
@@ -8979,6 +8985,12 @@ export type ServerBoardNativePlanningOutput = {
     readonly authorityInputID: string | null
     readonly authorityStatus: "not-prepared" | "request-recorded" | "queued" | "promoted"
     readonly admissionOutcome: "ORIENT" | "READY_TO_DRAFT" | "CLARIFY" | null
+    readonly admissionClarification?: {
+      readonly receiptID: string
+      readonly reason: "invalid-assessment" | "missing-usable-goal" | "material-blocker" | "active-work-conflict"
+      readonly explanation: string
+      readonly unknowns: ReadonlyArray<string>
+    }
     readonly startCheckpoint?: { readonly dispatchEventID: string; readonly expectedRevision: number } | null
   } | null
 }

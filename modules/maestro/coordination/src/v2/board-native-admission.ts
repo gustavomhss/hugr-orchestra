@@ -299,8 +299,16 @@ export const inspectPreparation=Effect.fn("BoardNativeAdmission.inspectPreparati
  if(!SessionInput.equivalent(input,{sessionID:f.parent.id,prompt:Prompt.make({text:f.body}),delivery:"queue"}))return yield* refuse("Original authority input differs")
  const stored=yield* s.db.select().from(SessionInputTable).where(eq(SessionInputTable.id,f.messageID)).get().pipe(Effect.orDie);if(!stored||stored.wake_requested)return yield* refuse("Authority input unexpectedly scheduled")
  let outcome:(typeof MaestroEvent.Admission.BoardDecided.data.Type)["outcome"]|null=null
- if(decision){const observed=yield* observe(s,eventID);if(decision.aggregate_id!==observed.wanted.sessionID||decision.type!==EventV2.versionedType(MaestroEvent.Admission.BoardDecided.type,1)||!same(decision.data,observed.wanted))return yield* refuse("Conflicting Board admission receipt");outcome=observed.wanted.outcome}
- return {inputID:f.messageID,status:input.promotedSeq===undefined?"queued" as const:"promoted" as const,outcome}
+ let clarification:BoardSchema.NativeAdmissionClarification|undefined
+ if(decision){
+  const observed=yield* observe(s,eventID);if(decision.aggregate_id!==observed.wanted.sessionID||decision.type!==EventV2.versionedType(MaestroEvent.Admission.BoardDecided.type,1)||!same(decision.data,observed.wanted))return yield* refuse("Conflicting Board admission receipt");outcome=observed.wanted.outcome
+  if(outcome==='CLARIFY'){
+   const {reason,assessment}=observed.wanted
+   if(!reason||!assessment)return yield* refuse("Exact retained clarification assessment missing")
+   clarification={receiptID:observed.id,reason,explanation:assessment.reason,unknowns:assessment.unknowns}
+  }
+ }
+ return {inputID:f.messageID,status:input.promotedSeq===undefined?"queued" as const:"promoted" as const,outcome,...(clarification?{clarification}:{})}
 })
 
 export const runAuthority = Effect.fn("BoardNativeAdmission.runAuthority")(function* (

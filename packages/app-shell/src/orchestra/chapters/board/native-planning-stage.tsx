@@ -25,6 +25,7 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
     const picked=()=>pending()||authority()||(current()?.authorities.length===1?current()!.authorities[0]!.sessionID:'')
     const preparation=()=>{const observed=current();if(!observed||observed.availability==='unavailable'||observed.availability==='disabled')return null;const p=observed?.preparation;return p?.authorityInputID?p:saved()??p}
     // A retained review repair reuses the existing admission and seat, not a new staging request.
+    const clarification=()=>{const a=current()?.preparation;return a?.admissionOutcome==='CLARIFY'?a.admissionClarification:undefined}
     const repair=()=>p.card.native?.column==='archie-plan'&&!!p.card.native.planRef&&!!current()?.preparation?.startCheckpoint
     const both=()=>{const p=preparation();return !!p?.authorityInputID&&(!!p.planningInputID&&p.planningStatus!=='not-prepared'||repair())&&(p.authorityStatus==='queued'||p.authorityStatus==='promoted')}
     const statusText=()=>{const p=preparation();if(!p)return '';if(repair())return t(p.planningStatus==='promoted'?'orchestra.board.native.repairRecoverHint':'orchestra.board.native.repairReady');return p.admissionOutcome==='READY_TO_DRAFT'?t('orchestra.board.native.admissionReady'):p.admissionOutcome==='CLARIFY'?t('orchestra.board.native.admissionClarify'):p.admissionOutcome==='ORIENT'?t('orchestra.board.native.admissionOrient'):p.authorityStatus==='promoted'?t('orchestra.board.native.admissionUnknown'):both()?t('orchestra.board.native.stageSaved'):p.planningInputID||p.authorityStatus==='request-recorded'?t('orchestra.board.native.stagePartial'):''}
@@ -73,7 +74,13 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
           <p class="board-quiet">{t('orchestra.board.native.stageHint')}</p>
           <Show when={problem()}><p role="alert">{problem()}</p></Show>
           <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" classList={{primary:!busy()&&!!picked()}} disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
-        </>}><p role="status" class="native-accepted">{started()||statusText()}</p>
+        </>}><p role="status" class={clarification()?"board-held-note":"native-accepted"}>{started()||statusText()}</p>
+          <Show when={clarification()}>{item=><div class="native-context-details" data-native-admission-clarification>
+            <h4>{t("orchestra.board.native.admissionReason."+item().reason)}</h4>
+            <p class="native-text" dir="auto">{item().explanation}</p>
+            <Show when={item().unknowns.length}><ul class="board-quiet"><For each={item().unknowns}>{unknown=><li dir="auto">{unknown}</li>}</For></ul></Show>
+            <p class="board-quiet">{t("orchestra.board.native.admissionClarificationHeld")}</p>
+          </div>}</Show>
           <Show when={problem()}><p role="alert">{problem()}</p></Show>
           <Show when={startCheckpoint()}><p class="board-quiet">{t(repair()?'orchestra.board.native.repairHint':'orchestra.board.native.startHint')}</p></Show>
           <div class="native-action-buttons">

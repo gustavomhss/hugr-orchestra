@@ -141,7 +141,7 @@ if(run?.reviewBlocked){
    yield* MaestroReviewRecords.verifyTaskOrigin(s,x.reviewReceiptID,{sessionID:plan.sessionID,projectID:coreProjectID,boardProjectID:project.project.id,issueID:card.issue.id,validationRecordID:validation.id,workCardHash:validation.workCardHash,reviewPolicyHash:validation.reviewPolicyHash,planRef:plan.id,bindEventID:taskReview.eventID,reviewerSessionID:taskReview.reviewerSessionID,model:taskReview.model,artifact:{scope:{taskID:task.id,mandateID:run.mandateID,definitionHash:run.definitionHash,candidateEventID:taskCandidate.eventID},leadSessionID:SessionV2.ID.make(taskReview.reviewerSessionID),reviewSettings:saved.taskOrigin.reviewSettings,artifactRef:c.artifactRef,worktree:run.placement.directory,baseSHA:c.baseSHA,headSHA:c.tree,sha256:c.sha256,changedPaths:c.changedPaths,writePaths:execution.writePaths,taskContract:{title:t.title,goal:t.goal,workCard:t.workCard}}}).pipe(Effect.mapError(()=>refuse()))
    const actual=yield* BoardNative.taskReviewNativeProof(s.db,x.reviewReceiptID).pipe(Effect.mapError(()=>refuse()))
    if(!same(actual,x.receipt))return yield* refuse()
-   taskReviewResult={eventID:rows[0]!.id,reviewReceiptID:x.reviewReceiptID,verdict:x.verdict,receipt:x.receipt}
+   taskReviewResult={eventID:rows[0]!.id,reviewReceiptID:x.reviewReceiptID,verdict:x.verdict,receipt:x.receipt,...(x.verdict!=='APPROVE'?{findings:saved.findings.map(f=>({path:f.path,line:f.line,message:f.message,severity:f.severity??null}))}:{})}
   }
   let taskGradeResult:NonNullable<Extract<S.NativePlanRead,{kind:"verified"}>["tasks"]>[number]["taskGradeResult"]
   if(run?.gradeResult){
