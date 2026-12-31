@@ -149,14 +149,18 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
   expect(new Set(guides.map((guide) => guide.name)).size).toBe(guides.length)
   for (const guide of guides) {
     expect((await Bun.file(path.join(directory, guide.name, "SKILL.md")).text()).replaceAll("\r\n", "\n")).toBe(guide.text)
-    expect(await Bun.file(path.join(root, guide.unit, "README.md")).exists()).toBe(true)
+    expect(await Bun.file(path.join(root, guide.unit, guide.entry)).exists()).toBe(true)
   }
   const top = [...new Bun.Glob("{apps,packages,modules,tooling}/*/package.json").scanSync({ cwd: root })]
   expect(top.length).toBeGreaterThan(0)
-  expect(Object.values(areas).filter((unit) => unit.split("/").length === 2).sort()).toEqual(
+  expect(Object.values(areas).filter((unit) => /^(apps|packages|modules|tooling)\/[^/]+$/.test(unit)).sort()).toEqual(
     top.map((file) => path.dirname(file).split(path.sep).join("/")).sort(),
   )
   const workspace = await fs.readdir(path.join(root, packages), { withFileTypes: true })
+  const specialists = await fs.readdir(path.join(root, "modules/specialists"), { withFileTypes: true })
+  expect(Object.values(areas).filter((unit) => unit.startsWith("modules/specialists/")).sort()).toEqual(
+    specialists.filter((entry) => entry.isDirectory()).map((entry) => `modules/specialists/${entry.name}`).sort(),
+  )
   const adapters = [...new Bun.Glob("modules/engine-adapters/*/package.json").scanSync({ cwd: root })]
   expect(adapters.length).toBeGreaterThan(0)
   expect(Object.values(areas).filter((unit) => unit.startsWith("modules/engine-adapters/")).sort()).toEqual(
@@ -172,7 +176,7 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
       expect(guide.location).toBe(AbsolutePath.make(path.join(directory, name, "SKILL.md")))
       const requests = [...guide.content.matchAll(/`(\{[^`]*\})`/g)].filter(([text]) => text.includes('"action"'))
       expect(requests.map((match) => JSON.parse(match[1])).filter((input) => input.action === "unit")).toEqual([{ action: "unit", unit }])
-      const manifest = unit.startsWith("native/omni/crates/") ? "Cargo.toml" : "package.json"
+      const manifest = guides.find((row) => row.unit === unit)?.manifest ?? "package.json"
       expect(await Bun.file(path.join(root, unit, manifest)).exists()).toBe(true)
       const link = guide.content.match(/\]\(([^)]+\.md)\)/)?.[1]
       if (!link) throw new Error(`Missing Genesis source in ${name}`)

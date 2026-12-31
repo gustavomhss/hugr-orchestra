@@ -3,6 +3,8 @@
 export const bootstrapBase = "a1bb13436bfaf9913c05671adfc93d8e9827077a"
 export const gateDirectory = "script/guards/rivet-working-memory"
 export const decisionPath = "docs/specs/rivet/working-memory-change-decision.json"
+export const scopedDecisionDir = "docs/specs/rivet/working-memory-decisions/"
+export const scopedActivationPath = "docs/specs/rivet/scoped-approval-activation.json"
 export const invariants = ["WM01", "WM02", "WM03", "WM04", "WM05", "WM06", "WM07", "WM08", "WM09", "WM10", "WM11", "WM12"] as const
 export type Invariant = typeof invariants[number]
 export type Host = "linux" | "win32"
@@ -54,25 +56,50 @@ export const groups: readonly Group[] = [
     passes: [{ file: "test/frontier-native-behavior.test.ts", suite: "", name: "native Maestro: paired restored working memory with optional canonical Facts, same task outcome" }], omni: true, linuxOnly: true },
 ]
 export const files = groups.flatMap((group) => group.files.map((file) => `${group.cwd}/test/${file}`))
-const protectedFiles = new Set([
-  ...files, decisionPath, "docs/specs/rivet/working-memory.md", "AGENTS.md", "CODEOWNERS", ".github/CODEOWNERS",
+const sharedAuthorityFiles = new Set([
+  decisionPath, scopedActivationPath, "docs/specs/rivet/working-memory.md", "AGENTS.md", "CODEOWNERS", ".github/CODEOWNERS",
   "package.json", "bun.lock", "bunfig.toml", "tsconfig.json", "turbo.json", ".npmrc", ".bun-version", ".gitattributes", ".gitmodules",
   "script/test-guard.ts", "script/test-omni-control.ts", "packages/script/src/test-guard.ts", "packages/core/test/omni-control.ts",
   "modules/continuity/test/fixture.ts", "modules/continuity/test/preload.ts", "packages/core/test/preload.ts", "packages/core/test/session-runner-harness.ts",
   "apps/cli/test/fixture/frontier-native-behavior.ts", "apps/cli/test/fixture/rivet-operator-flow.ts", "apps/cli/test/fixture/rivet-operator-positive.ts", "apps/cli/test/fixture/rivet-atlas-native-behavior.ts",
   ...groups.map((group) => `${group.cwd}/bunfig.toml`),
 ])
+const protectedFiles=new Set([...files,...sharedAuthorityFiles])
+/** V2 may change exact enumerated native test cases, never a shared premise. */
+export const scopedEvidencePath=(file:string)=>files.includes(file)&&!sharedAuthorityFiles.has(file)
 const protectedPrefixes = [".github/workflows/", ".github/actions/", "script/", "packages/script/", "native/", "patches/", "tooling/", ".husky/", ...groups.map((group) => `${group.cwd}/test/`)]
-export const protectedPath = (file: string) => protectedFiles.has(file) || protectedPrefixes.some((prefix) => file.startsWith(prefix)) ||
+const normalizedPath = (file:string) => file.split("/").map(part=>part.normalize("NFKC").toUpperCase().toLowerCase().split(":")[0]!.replace(/[. ]+$/u,"")).join("/")
+const scopedNamespace = (file:string) => {
+  const path=normalizedPath(file), expected=scopedDecisionDir.slice(0,-1).split("/"), parts=path.split("/")
+  for(let i=0;i<Math.min(parts.length,expected.length);i++) {
+    if(parts[i]===expected[i]) continue
+    // A DOS short-name sibling could alias a protected namespace component.
+    return /~[0-9]+(?:\.|$)/u.test(parts[i]!)
+  }
+  return parts.length<expected.length || path===scopedDecisionDir.slice(0,-1) || path.startsWith(scopedDecisionDir)
+}
+export const protectedPath = (file: string) => scopedNamespace(file) || normalizedPath(file)===scopedActivationPath || protectedFiles.has(file) || protectedPrefixes.some((prefix) => file.startsWith(prefix)) ||
   /(?:^|\/)(?:package\.json|bunfig\.toml|bun\.lock|tsconfig[^/]*\.json|\.npmrc|\.bun-version|\.gitattributes|\.gitmodules)$/u.test(file) || /(?:^|\/)(?:script|scripts|\.husky)\//u.test(file)
 /** No expansive path allow-list: unknown/unusual paths run the gate. Only
  * ordinary prose under the repo-only docs tree may prove N/A. */
 export type Change = { path: string; before: string; after: string; status: string }
+/** New records are append-only in every route, including ordinary V1.
+ * A malformed/modified/aliased namespace cannot downgrade to a V1 label. */
+export function scopedRoute(changes:readonly Change[]) {
+  const records=changes.filter(change=>scopedNamespace(change.path))
+  if(!records.length) return "legacy" as const
+  if(records.length!==1 || records[0]!.status!=="A" || records[0]!.before!=="000000" || records[0]!.after!=="100644" ||
+    !/^docs\/specs\/rivet\/working-memory-decisions\/[a-f0-9]{64}\.json$/u.test(records[0]!.path) ||
+    changes.some(x=>x.path===decisionPath))
+    throw new Error("Scoped approval namespace must be one new immutable exact record; no legacy fallback")
+  return "scoped" as const
+}
 export function select(changes: readonly Change[]) {
   const paths = changes.map((change) => change.path)
   if (!paths.length || new Set(paths).size !== paths.length || paths.some((file) => !file || file.startsWith("/") || file.includes("\\") ||
     file.split("/").some((part) => !part || part === "." || part === "..") || /[\x00-\x1f\x7f]/u.test(file)))
     throw new Error("Missing or ambiguous changed-path evidence")
+  scopedRoute(changes)
   const judge = paths.filter(protectedPath).sort()
   const na = !judge.length && changes.every(({ path: file, before, after, status }) => /^docs\/[A-Za-z0-9_./-]+\.md$/u.test(file) &&
     !file.startsWith("docs/specs/rivet/") && (status === "M" && before === "100644" && after === "100644" ||

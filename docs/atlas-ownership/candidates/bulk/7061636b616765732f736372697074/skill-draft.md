@@ -8,10 +8,10 @@ Documentary candidate, not an activated Ownership skill.
   Source: git "packages/script/README.md" @ 444c4e4f211746fdb7cc7585ce9bc4b6b52b3a6a L3–3
 
 - The package-local 'test' script maps to 'bun test --timeout 5000'. This is the declared recipe, not a recorded pass.
-  Source: git "packages/script/package.json" @ 2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b L7–7
+  Source: git "packages/script/package.json" @ ad9e925aceb829f5e5af4d70fac33af1786336a7 L7–7
 
 - The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.
-  Source: git "packages/script/package.json" @ 2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b L8–8
+  Source: git "packages/script/package.json" @ ad9e925aceb829f5e5af4d70fac33af1786336a7 L8–8
 
 - `src/index.ts` computes the release channel, version and team list (`Script`) for the build scripts in `apps/cli` and `apps/desktop`.
   Source: git "packages/script/README.md" @ 444c4e4f211746fdb7cc7585ce9bc4b6b52b3a6a L7–7

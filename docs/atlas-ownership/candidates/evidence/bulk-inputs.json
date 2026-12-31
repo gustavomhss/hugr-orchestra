@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "e12e82a8aaca9630da2721a0e2af8c586c359bd7",
+  "sourceRevision": "3d183a3d24a39e7211a8cc9e9768c13cfc3c7989",
   "units": [
     {
       "id": ".",
@@ -8,7 +8,7 @@
           "text": "The root uses Bun 1.3.14. Start the CLI with bun run dev; the separate desktop, web and Storybook scripts select different workspaces.",
           "sourceKind": "git",
           "sourcePath": "package.json",
-          "sourceBlob": "5675b69d884bec39d1d33a3c0a066e99d64122c4",
+          "sourceBlob": "d825e2a5c8b5636b136ebff5392083d6c9bab66f",
           "lineStart": 7,
           "lineEnd": 12
         },
@@ -16,7 +16,7 @@
           "text": "The package-local 'typecheck' script maps to 'bun turbo typecheck'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "package.json",
-          "sourceBlob": "5675b69d884bec39d1d33a3c0a066e99d64122c4",
+          "sourceBlob": "d825e2a5c8b5636b136ebff5392083d6c9bab66f",
           "lineStart": 19,
           "lineEnd": 19
         },
@@ -24,7 +24,7 @@
           "text": "The package-local 'test' script maps to \"echo 'do not run tests from root' && exit 1\". This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "package.json",
-          "sourceBlob": "5675b69d884bec39d1d33a3c0a066e99d64122c4",
+          "sourceBlob": "d825e2a5c8b5636b136ebff5392083d6c9bab66f",
           "lineStart": 25,
           "lineEnd": 25
         }
@@ -79,7 +79,7 @@
           "text": "artifact-native is change-scoped native ABI proof: each lane must exercise its entrypoint; it does not certify the whole CLI or Nix outputs.",
           "sourceKind": "git",
           "sourcePath": ".github/workflows/artifact-native.yml",
-          "sourceBlob": "52a992f10d41f6255669e74d72ce2f85dbbab268",
+          "sourceBlob": "67d59a610b1e60cf7520839299095467d06f4c06",
           "lineStart": 1,
           "lineEnd": 10
         }
@@ -171,7 +171,7 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "apps/cli/package.json",
-          "sourceBlob": "c4e77c9e5991e14d474a09ed5e2dcb5693787f66",
+          "sourceBlob": "01a2f4578ead2e08d9f63057be241c77ac0bbe39",
           "lineStart": 17,
           "lineEnd": 17
         },
@@ -179,7 +179,7 @@
           "text": "The package-local 'test' script maps to 'bun run script/test.ts'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "apps/cli/package.json",
-          "sourceBlob": "c4e77c9e5991e14d474a09ed5e2dcb5693787f66",
+          "sourceBlob": "01a2f4578ead2e08d9f63057be241c77ac0bbe39",
           "lineStart": 16,
           "lineEnd": 16
         }
@@ -1458,17 +1458,17 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "modules/maestro/coordination/package.json",
-          "sourceBlob": "c42534f84cab497a471bc257e53ade2ad2c4d90e",
-          "lineStart": 35,
-          "lineEnd": 35
+          "sourceBlob": "985c2f2c57b584c0303b2407915ead0c8a9bf3ac",
+          "lineStart": 36,
+          "lineEnd": 36
         },
         {
           "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "modules/maestro/coordination/package.json",
-          "sourceBlob": "c42534f84cab497a471bc257e53ade2ad2c4d90e",
-          "lineStart": 34,
-          "lineEnd": 34
+          "sourceBlob": "985c2f2c57b584c0303b2407915ead0c8a9bf3ac",
+          "lineStart": 35,
+          "lineEnd": 35
         }
       ]
     },
@@ -2347,7 +2347,7 @@
           "text": "Platform and domain services for Orchestra: v2 Session admission, storage and local execution; Location-scoped capabilities; provider, tool, configuration and plugin services; and the SQLite database with its migrations. Server exposes these services over HTTP, and the CLI, desktop app and product modules compose them. See [architecture](../../docs/guides/architecture.md) for the product-level picture.",
           "sourceKind": "git",
           "sourcePath": "packages/core/README.md",
-          "sourceBlob": "dba8ff2d233cefed0017019ab321acf7243861f3",
+          "sourceBlob": "981283fa4140437fbab9cc3f4f7ef58074928d21",
           "lineStart": 3,
           "lineEnd": 3
         },
@@ -2355,7 +2355,7 @@
           "text": "Dependencies run Schema -> Core and Protocol -> Server. Core never imports Client or Server.",
           "sourceKind": "git",
           "sourcePath": "packages/core/README.md",
-          "sourceBlob": "dba8ff2d233cefed0017019ab321acf7243861f3",
+          "sourceBlob": "981283fa4140437fbab9cc3f4f7ef58074928d21",
           "lineStart": 5,
           "lineEnd": 5
         },
@@ -2363,7 +2363,7 @@
           "text": "`packages/server` (handlers), `packages/app-shell`, `apps/cli`, `apps/desktop`, `packages/tui`, `packages/session-ui`, `packages/sdk-next`, and the `modules/maestro`, `modules/continuity` and `modules/engine-adapters` packages.",
           "sourceKind": "git",
           "sourcePath": "packages/core/README.md",
-          "sourceBlob": "dba8ff2d233cefed0017019ab321acf7243861f3",
+          "sourceBlob": "981283fa4140437fbab9cc3f4f7ef58074928d21",
           "lineStart": 9,
           "lineEnd": 9
         },
@@ -2371,7 +2371,7 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/core/package.json",
-          "sourceBlob": "b4f6acc57998322a05e4ac66a657288a64f52fc0",
+          "sourceBlob": "a4a696dabcf0c2e9dab1adabe50e8a0aa23dfb0b",
           "lineStart": 13,
           "lineEnd": 13
         },
@@ -2379,7 +2379,7 @@
           "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/core/package.json",
-          "sourceBlob": "b4f6acc57998322a05e4ac66a657288a64f52fc0",
+          "sourceBlob": "a4a696dabcf0c2e9dab1adabe50e8a0aa23dfb0b",
           "lineStart": 12,
           "lineEnd": 12
         }
@@ -2527,7 +2527,7 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/llm/package.json",
-          "sourceBlob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+          "sourceBlob": "aa590c509bc39ae39e2f7ad5e23eb68cb27341cd",
           "lineStart": 11,
           "lineEnd": 11
         },
@@ -2535,7 +2535,7 @@
           "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/llm/package.json",
-          "sourceBlob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+          "sourceBlob": "aa590c509bc39ae39e2f7ad5e23eb68cb27341cd",
           "lineStart": 10,
           "lineEnd": 10
         }
@@ -2662,17 +2662,17 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/schema/package.json",
-          "sourceBlob": "061e59262b05e0c5a7a9d04ee4229e579390ebf3",
-          "lineStart": 147,
-          "lineEnd": 147
+          "sourceBlob": "b0f46572e14a50a017ccaf498edaa40973f280ba",
+          "lineStart": 152,
+          "lineEnd": 152
         },
         {
           "text": "The package-local 'test' script maps to 'bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/schema/package.json",
-          "sourceBlob": "061e59262b05e0c5a7a9d04ee4229e579390ebf3",
-          "lineStart": 146,
-          "lineEnd": 146
+          "sourceBlob": "b0f46572e14a50a017ccaf498edaa40973f280ba",
+          "lineStart": 151,
+          "lineEnd": 151
         }
       ]
     },
@@ -2707,7 +2707,7 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/script/package.json",
-          "sourceBlob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+          "sourceBlob": "ad9e925aceb829f5e5af4d70fac33af1786336a7",
           "lineStart": 8,
           "lineEnd": 8
         },
@@ -2715,7 +2715,7 @@
           "text": "The package-local 'test' script maps to 'bun test --timeout 5000'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/script/package.json",
-          "sourceBlob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+          "sourceBlob": "ad9e925aceb829f5e5af4d70fac33af1786336a7",
           "lineStart": 7,
           "lineEnd": 7
         }
@@ -2842,7 +2842,7 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/session-ui/package.json",
-          "sourceBlob": "dc611664018c80d39589c7055dc33ee00b6dc4d6",
+          "sourceBlob": "d49af62c3f56e69d3592299888971cf347d64330",
           "lineStart": 45,
           "lineEnd": 45
         },
@@ -2850,7 +2850,7 @@
           "text": "The package-local 'test' script maps to 'bun test src --only-failures && bun run test:browser'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/session-ui/package.json",
-          "sourceBlob": "dc611664018c80d39589c7055dc33ee00b6dc4d6",
+          "sourceBlob": "d49af62c3f56e69d3592299888971cf347d64330",
           "lineStart": 46,
           "lineEnd": 46
         }
@@ -2932,7 +2932,7 @@
           "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/ui/package.json",
-          "sourceBlob": "906442efe73c7ad709dbd55f61b0ce8f272beade",
+          "sourceBlob": "b32f7a04817504c826ac3da3f2685e0d13145df4",
           "lineStart": 202,
           "lineEnd": 202
         },
@@ -2940,7 +2940,7 @@
           "text": "The package-local 'test' script maps to 'bun test src --only-failures'. This is the declared recipe, not a recorded pass.",
           "sourceKind": "git",
           "sourcePath": "packages/ui/package.json",
-          "sourceBlob": "906442efe73c7ad709dbd55f61b0ce8f272beade",
+          "sourceBlob": "b32f7a04817504c826ac3da3f2685e0d13145df4",
           "lineStart": 203,
           "lineEnd": 203
         }
