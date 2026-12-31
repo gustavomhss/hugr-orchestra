@@ -11,10 +11,10 @@ Documentary candidate, not an activated Ownership skill.
   Source: git "packages/session-ui/README.md" @ bd247353daaf42ca5ca586c5ffa77d6e09b1a793 L3–3
 
 - The package-local 'test' script maps to 'bun test src --only-failures && bun run test:browser'. This is the declared recipe, not a recorded pass.
-  Source: git "packages/session-ui/package.json" @ dc611664018c80d39589c7055dc33ee00b6dc4d6 L46–46
+  Source: git "packages/session-ui/package.json" @ d49af62c3f56e69d3592299888971cf347d64330 L46–46
 
 - The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.
-  Source: git "packages/session-ui/package.json" @ dc611664018c80d39589c7055dc33ee00b6dc4d6 L45–45
+  Source: git "packages/session-ui/package.json" @ d49af62c3f56e69d3592299888971cf347d64330 L45–45
 
 - The v2 components, including the prompt input, live in `packages/session-ui/src/v2/components`.
   Source: git "packages/session-ui/README.md" @ bd247353daaf42ca5ca586c5ffa77d6e09b1a793 L8–8

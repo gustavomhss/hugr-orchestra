@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "e12e82a8aaca9630da2721a0e2af8c586c359bd7",
+  "sourceRevision": "3d183a3d24a39e7211a8cc9e9768c13cfc3c7989",
   "status": "provisional documentary partition; not an active Own inventory or eligibility decision",
   "partitionPolicy": {
     "ref": "e4d7566d3ad59ed2620f9d8fa38ea832441142b2",
     "path": "modules/atlas/scripts/own-inventory-core.mjs"
   },
   "totals": {
-    "trackedFiles": 22949,
+    "trackedFiles": 23326,
     "eligibleUnits": 93,
-    "eligibleFiles": 11895,
-    "excludedFiles": 11054
+    "eligibleFiles": 12160,
+    "excludedFiles": 11166
   },
   "previousIds": 92,
   "addedIds": [
@@ -46,13 +46,7 @@
     }
   ],
   "baseRefresh": {
-    "previousSourceRevision": "202186b482bb7a983752518141ada18dae5b0f83",
-    "includedAddedFiles": [
-      "packages/core/test/board-timeout-custody-diagnostic.test.ts"
-    ],
-    "excludedAddedFiles": [
-      "packages/core/test/fixture/board-rivet-isolated-effect.ts"
-    ],
-    "note": "Two added paths, no removed paths or manifest/mode changes; the proposed partition retains the same unit IDs. The test source is eligible and the test fixture is excluded."
+    "previousSourceRevision": "e12e82a8aaca9630da2721a0e2af8c586c359bd7",
+    "note": "Recomputed the full partition from the pinned Git tree. The same 93 proposed IDs remain, including the interview-kit exception."
   }
 }
