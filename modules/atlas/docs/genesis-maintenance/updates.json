@@ -21,9 +21,18 @@
       ".orchestra/skills/atlas-memory-scope/SKILL.md": "100644:25fe45c275e758f8dff56e3e9899b1752c00a92e",
       ".orchestra/skills/atlas-own-export/SKILL.md": "100644:28fe7ef1a0423fabb8f18925628a12cf8d522088",
       ".orchestra/skills/genesis-proposal-review/SKILL.md": "100644:d6406e911ca568c43c94a8aedf1233a2f3c9c787",
-      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:b5a9bc7335116ae4a4fb9e355a355a87df1cda31"
+      ".orchestra/skills/atlas-dependency-impact/SKILL.md": "100644:81ca99116abcd6b350f6cf2972459ad5905c943c",
+      ".orchestra/skills/atlas-doctor-triage/SKILL.md": "100644:08e9538a7ca3312c5bcc1f3748d755fa716ed022",
+      ".orchestra/skills/atlas-integration-stories/SKILL.md": "100644:8c87e7ca9ffe8b708a6da9a70f0373d45898d6d0",
+      ".orchestra/skills/atlas-mcp-routing/SKILL.md": "100644:54c44c2be26e1a9252f986c94e366305098fac34",
+      ".orchestra/skills/atlas-object-identity/SKILL.md": "100644:3e3bbaca42824f889ace378d87953f797456832c",
+      ".orchestra/skills/atlas-portable-state/SKILL.md": "100644:23eb8f4ecde76f9f2aa3240a739ce8e9c8a75512",
+      ".orchestra/skills/atlas-status-fields/SKILL.md": "100644:293788e0f9284de0963b29f7fa2dd3cbd561b8fe",
+      ".orchestra/skills/atlas-wire-stories/SKILL.md": "100644:d00d5c1bdafc6be462fdb4f6daf95fc25caf0c7b",
+      ".orchestra/skills/atlas-write-verdicts/SKILL.md": "100644:e96dbe2b6031ed1323a9fc7d0abbf2df829a3bc9",
+      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:fd902d978f526b2e210b91dd4dc1740153c2d967"
     },
-    "note": "Eighteen project skills link to maintained Genesis documents, including six on proposals, freshness, approval, memory, export and briefing checks. The discovery test checks each expected unit request. Verification still requires a configured snapshot and tool permission."
+    "note": "Twenty-seven area guides link to Genesis, covering all fifteen Atlas packages. Maestro passes scoped guidance to restricted seats. The guide inventory checks requests, paths and visibility; actual verification requires a configured snapshot and permission."
   },
   {
     "decision": "updated",
@@ -52,7 +61,7 @@
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "modules/maestro/coordination/playbooks/maestro-orchestra/tools/atlas/SKILL.md": "100644:051c9ef51d8127cb5fec0683fd809c1c0987ce6a"
+      "modules/maestro/coordination/playbooks/maestro-orchestra/tools/atlas/SKILL.md": "100644:5a36140b89a197e69dccd904e9747ef4ac82d689"
     },
     "note": "Maestro starts orientation with the relevant available project skill. When verified evidence is needed, follow its exact unit reference directly. Catalog lookup is for discovery. Freshness and coverage checks still govern verified claims."
   },
