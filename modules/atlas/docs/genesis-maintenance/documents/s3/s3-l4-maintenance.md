@@ -121,3 +121,7 @@ Focused controlled retained-plan and clarification fixture 1/124, model 1/6, act
 ### Native admission clarification generation (2026-12-31)
 
 Exact local product tree 816ee876b5366ba047fb309c9f0f9ae788e483e2. One directly affected controlled native host case passed 189 assertions (two clarification rounds, exact old input/receipt retention, raw stale prompt refusal, no wake, new READY and plan, idempotent replay), final scoped App compiler EXIT0, actual generated SDK and controlled Solid/HTTP client DOM proof. Backend source compiler was resource-killed in earlier attempts; final bounded attempt ended by SIGTERM at 100.2s and 4282 MiB maximum RSS without TypeScript diagnostics. Backend and Server compiler qualification pending; no full suite, real browser, live model, production enablement or native Genesis activation.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+The durable repair checkpoint and round-specific command IDs make a lost response recoverable without charging another retry or waking the model. Exact old promoted inputs, turn receipts and prior signed review references remain journal evidence; the first generation remains compatible.

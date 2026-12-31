@@ -104,3 +104,7 @@ Owner clarification and Task correction remain distinct from approval. These rea
 ### Native admission clarification generation (2026-12-31)
 
 Owner clarification is an explicit statement of missing facts, not an admission outcome, owner approval, or direct permission to execute. The same canonical WP and Maestro retain ownership; only an unstarted no-wake Archie generation can be superseded, and native Maestro re-evaluation plus fresh independent review govern the next step. Prior history and all Task/Relay authority remain intact.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+The correction cannot originate from a human grade, generic revoke/new mandate, REJECT or missing analyzer. The current Maestro-scoped Task context and actual signed FIX_FIRST authorization remain authoritative, and neither repair nor independent APPROVE is official closure.

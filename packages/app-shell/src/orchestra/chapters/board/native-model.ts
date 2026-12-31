@@ -55,7 +55,8 @@ export type Preparation=NonNullable<ServerBoardNativePlanningOutput["preparation
 
 // The same server-issued checkpoint selector drives both the action and its
 // initial disclosure. Opening a row never grants or starts anything.
-type TaskActionFacts = Pick<NativeTask, "id" | "taskPrepareCheckpoint" | "taskStartCheckpoint" | "taskReviewPrepareCheckpoint" | "taskReviewStartCheckpoint" | "taskGradeStartCheckpoint" | "taskAcceptCheckpoint"> & {
+type TaskActionFacts = Pick<NativeTask, "id" | "taskPrepareCheckpoint" | "taskStartCheckpoint" | "taskReviewPrepareCheckpoint" | "taskReviewStartCheckpoint" | "taskRepairPrepareCheckpoint" | "taskGradeStartCheckpoint" | "taskAcceptCheckpoint" | "taskMandateStatus"> & {
+  taskReviewResult?: Pick<NonNullable<NativeTask["taskReviewResult"]>, "eventID" | "verdict">
   taskCandidate?: Pick<NonNullable<NativeTask["taskCandidate"]>, "eventID">
   taskReview?: Pick<NonNullable<NativeTask["taskReview"]>, "eventID" | "candidateEventID" | "reviewerSessionID">
 }
@@ -67,6 +68,15 @@ export function nativeTaskActionStep(task: TaskActionFacts) {
     const review = task.taskReview, candidate = task.taskCandidate
     if (!review?.eventID || !candidate?.eventID || review.eventID !== task.taskReviewStartCheckpoint.reviewBindEventID || review.candidateEventID !== candidate.eventID || !review.reviewerSessionID) return
     return { kind: "review-start" as const, checkpoint: task.taskReviewStartCheckpoint, candidateEventID: candidate.eventID, reviewerSessionID: review.reviewerSessionID, label: "taskReviewStartAction", hint: "taskReviewStartHint" }
+  }
+  if (task.taskRepairPrepareCheckpoint) {
+    const checkpoint = task.taskRepairPrepareCheckpoint
+    // A failed review alone is evidence, not permission to retry. The exact
+    // server checkpoint (or a retained partial preparation) is required.
+    if (task.taskMandateStatus === "review-recorded") {
+      if (task.taskReviewResult?.verdict !== "FIX_FIRST" || task.taskReviewResult.eventID !== checkpoint.reviewEventID) return
+    } else if (task.taskMandateStatus !== "repair-prepared" || task.taskReviewResult) return
+    return { kind: "repair-prepare" as const, checkpoint, label: "taskRepairPrepareAction", hint: "taskRepairPrepareHint" }
   }
   if (task.taskGradeStartCheckpoint) return { kind: "grade" as const, checkpoint: task.taskGradeStartCheckpoint, label: "taskGradeStartAction", hint: "taskGradeStartHint" }
   if (task.taskAcceptCheckpoint) return { kind: "accept" as const, checkpoint: task.taskAcceptCheckpoint, label: "taskAcceptAction", hint: "taskAcceptHint" }

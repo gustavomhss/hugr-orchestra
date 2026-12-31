@@ -1631,6 +1631,7 @@
       "test/v2-board-formal-root-evidence.test.ts": 143,
       "test/v2-board-formal-journey.test.ts": 135,
       "test/v2-board-formal-policy.test.ts": 135,
+      "test/v2-board-formal-task-repair.test.ts": 40,
       "test/v2-upstream-journey.test.ts": 1,
       "test/v2-board-native-upstream-journey.test.ts": 10
     },
@@ -1732,6 +1733,7 @@
       "test/v2-board-formal-root-evidence.test.ts": 143,
       "test/v2-board-formal-journey.test.ts": 190,
       "test/v2-board-formal-policy.test.ts": 190,
+      "test/v2-board-formal-task-repair.test.ts": 40,
       "test/v2-upstream-journey.test.ts": 1,
       "test/v2-board-native-upstream-journey.test.ts": 20
     },
@@ -1890,6 +1892,15 @@
       }
     },
     "modules/maestro/coordination": {
+      "boardNativeTaskRepair": {
+        "case": "tasks-v3 FIX_FIRST consumes same signed Relay arm retry, repairs exact candidate, and requires fresh Lucy approval",
+        "localDiagnosticSeconds": 39.569,
+        "localDiagnosticAssertions": 272,
+        "localOmniSpawns": 1922,
+        "localOmniDelegated": 0,
+        "declaredCaseBudgetSeconds": 600,
+        "method": "Ceil the completed local controlled native proof as a provisional scheduling floor on both platforms, not hosted measurements. Isolate the new Windows formal proof like existing formal proof files; leave the existing default step and job deadlines and all earlier case deadlines unchanged."
+      },
       "boardNativeRootEvidenceSplit": {
         "case": "tasks-v3 root native local result, candidate, cold review, signed grade and official acceptance adversarial matrix",
         "localDiagnosticSeconds": 142.31844,

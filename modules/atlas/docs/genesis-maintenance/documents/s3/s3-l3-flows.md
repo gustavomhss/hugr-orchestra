@@ -143,3 +143,7 @@ A blocked Workroom explains what information is missing and shows current indepe
 ### Native admission clarification generation (2026-12-31)
 
 Current CLARIFY → explicit owner clarification → same-WP new no-wake planning preparation → explicit new Maestro admission → READY_TO_DRAFT permits only the fresh Archie plan → fresh independent Lucy review. Another CLARIFY keeps it held; original queued generations stay unpromoted. Unknown promoted work is reconciled, not automatically retried.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+Task keeps the same canonical WP and Execution phase: verified FIX_FIRST → explicit signed correction preparation → queued without wake → explicit start → fresh immutable candidate → independent Lucy review → complete signed grade → official Task acceptance. Each round has its own prompt and command IDs, while all earlier receipts are retained. Integration/Done remain separate.

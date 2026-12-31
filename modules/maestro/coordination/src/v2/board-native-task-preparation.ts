@@ -54,6 +54,7 @@ const reviewedScope=Effect.fn('BoardNativeTaskPreparation.reviewedScope')(functi
 })
 export const source=Effect.fn('BoardNativeTaskPreparation.source')(function*(s:Reader,coreProjectID:string,issueID:string,input:S.NativeTaskPrepareInput){
  const x=yield* reviewedScope(s,coreProjectID,issueID,input),run=x.run
+ if(run?.repair)return yield* refuse('A Task correction can only use its exact native repair checkpoint')
  if(run&&run.phase!=='revoked'&&!['proposed','placement-reserved','placed','authorized','bound','queued'].includes(run.phase))return yield* refuse('Task already progressed; use its recorded history')
  const generation=run&&run.phase!=='revoked'?run.mandateRevision-1:run?.revision??-1
  if(generation!==input.expectedTaskRevision)return yield* refuse('Exact Task generation changed')
@@ -70,7 +71,7 @@ export const reconcileSource=Effect.fn('BoardNativeTaskPreparation.reconcileSour
  if(!at||at.planRef!==x.planRef||at.planReviewRef!==x.reviewRef||at.authoritySessionID!==x.parent.id||!prior||prior.phase!=='queued'||prior.revision!==input.expectedTaskRevision||prior.mandateID!==a.mandateID||prior.sessionID!==a.sessionID||prior.promptID!==a.promptID||prior.admittedSeq!==a.admittedSeq||prior.workflowEventID!==a.workflowEventID)return yield* refuse('Exact historical Task queue scope differs')
  if(!r||!r.placement||!r.sessionID||!r.authorizationID||!r.reservationID||!['queued','turn-recorded','turn-held'].includes(r.phase)||r.mandateID!==prior.mandateID||r.mandateRevision!==prior.mandateRevision||r.campaignID!==x.campaignID||r.campaignID!==prior.campaignID||r.planRef!==x.planRef||r.definitionHash!==x.definitionHash||r.authorizationID!==prior.authorizationID||r.reservationID!==prior.reservationID||r.sessionID!==prior.sessionID||r.promptID!==prior.promptID||r.admittedSeq!==prior.admittedSeq||r.workflowEventID!==prior.workflowEventID||!same(r.model,prior.model)||!same(r.placement,prior.placement))return yield* refuse('Current exact queued Task generation changed')
  const revision=r.phase==='queued'?r.revision:r.phase==='turn-recorded'?r.turnRevision!-1:r.heldRevision!-1
- if(revision!==input.expectedTaskRevision||r.revision!==(r.phase==='queued'?revision:revision+1)||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task queue revision or campaign authorization changed')
+ if(revision!==input.expectedTaskRevision||r.revision!==(r.phase==='queued'?revision:revision+1)||!same(r.repair,prior.repair)||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task queue revision or campaign authorization changed')
  return {...x,run:r,directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID}}
 })
 
@@ -82,7 +83,7 @@ export const reviewPreparationSource=Effect.fn('BoardNativeTaskPreparation.revie
  if(!at||at.planRef!==x.planRef||at.planReviewRef!==x.reviewRef||at.authoritySessionID!==x.parent.id||!prior||prior.phase!=='turn-recorded'||prior.revision!==input.expectedTaskRevision||prior.turnRevision!==prior.revision||prior.mandateID!==a.mandateID||prior.sessionID!==a.sessionID||!same(prior.turn,{position:a.position,receipt:a.receipt}))return yield* refuse('Exact historical recorded Task turn scope differs')
  if(!r||!r.placement||!r.sessionID||!r.authorizationID||!r.reservationID||!['turn-recorded','candidate-recorded','review-bound'].includes(r.phase)||r.turnRevision!==prior.turnRevision||!same(r.turn,prior.turn)||r.mandateID!==prior.mandateID||r.mandateRevision!==prior.mandateRevision||r.campaignID!==x.campaignID||r.campaignID!==prior.campaignID||r.planRef!==x.planRef||r.definitionHash!==x.definitionHash||r.authorizationID!==prior.authorizationID||r.reservationID!==prior.reservationID||r.sessionID!==prior.sessionID||r.promptID!==prior.promptID||r.admittedSeq!==prior.admittedSeq||r.workflowEventID!==prior.workflowEventID||!same(r.model,prior.model)||!same(r.placement,prior.placement)||!same(r.basis,prior.basis))return yield* refuse('Current exact Task turn generation changed')
  const expected=input.expectedTaskRevision
- if(r.revision!==expected+(r.phase==='turn-recorded'?0:r.phase==='candidate-recorded'?1:2)||(r.phase!=='turn-recorded'&&(!r.candidate||r.candidateRevision!==expected+1))||(r.phase==='review-bound'&&(!r.review||r.reviewRevision!==expected+2))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task review preparation revision or campaign changed')
+ if(r.revision!==expected+(r.phase==='turn-recorded'?0:r.phase==='candidate-recorded'?1:2)||!same(r.repair,prior.repair)||(r.phase!=='turn-recorded'&&(!r.candidate||r.candidateRevision!==expected+1))||(r.phase==='review-bound'&&(!r.review||r.reviewRevision!==expected+2))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task review preparation revision or campaign changed')
  return {...x,run:{...r,sessionID:r.sessionID},directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID}}
 })
 
@@ -95,10 +96,28 @@ export const reviewReconcileSource=Effect.fn('BoardNativeTaskPreparation.reviewR
  if(!r||!r.placement||!r.sessionID||!r.authorizationID||!r.reservationID||!r.review||!r.candidate||!r.turn||!['review-bound','review-recorded'].includes(r.phase)||r.reviewRevision!==prior.reviewRevision||!same(r.review,prior.review)||!same(r.candidate,prior.candidate)||r.candidateRevision!==prior.candidateRevision||!same(r.turn,prior.turn)||r.turnRevision!==prior.turnRevision||r.mandateID!==prior.mandateID||r.mandateRevision!==prior.mandateRevision||r.campaignID!==x.campaignID||r.campaignID!==prior.campaignID||r.planRef!==x.planRef||r.definitionHash!==x.definitionHash||r.authorizationID!==prior.authorizationID||r.reservationID!==prior.reservationID||r.sessionID!==prior.sessionID||r.promptID!==prior.promptID||r.admittedSeq!==prior.admittedSeq||r.workflowEventID!==prior.workflowEventID||!same(r.model,prior.model)||!same(r.placement,prior.placement)||!same(r.basis,prior.basis))return yield* refuse('Current exact Task reviewer generation changed')
  const expected=input.expectedTaskRevision
  const advanced=r.phase==='review-recorded'||!!r.reviewBlocked
-if(r.revision!==expected+(advanced?1:0)||(r.phase==='review-recorded'&&(!r.reviewResult||r.reviewResultRevision!==expected+1||r.reviewBlocked))||(r.reviewBlocked&&(r.phase!=='review-bound'||r.reviewBlockedRevision!==expected+1||r.reviewResult))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task review revision or campaign changed')
+if(r.revision!==expected+(advanced?1:0)||!same(r.repair,prior.repair)||(r.phase==='review-recorded'&&(!r.reviewResult||r.reviewResultRevision!==expected+1||r.reviewBlocked))||(r.reviewBlocked&&(r.phase!=='review-bound'||r.reviewBlockedRevision!==expected+1||r.reviewResult))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task review revision or campaign changed')
  return {...x,run:{...r,review:r.review,sessionID:r.sessionID},directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID}}
 })
 
+// The requested event is a specific current independent FIX_FIRST, not permission
+// to retry an arbitrary Task or to mint another mandate. Retained preparation
+// only reconciles the matching generation; advancing another round makes it stale.
+export const repairSource=Effect.fn('BoardNativeTaskPreparation.repairSource')(function*(s:Reader,coreProjectID:string,issueID:string,input:S.NativeTaskRepairPrepareInput){
+ const x=yield* reviewedScope(s,coreProjectID,issueID,input),r=x.run,rows=BoardNative.cardJournalEntries(x.history)
+ const b=rows.find(e=>e.id===input.reviewEventID)
+ if(!b||b.event.projectID!==x.projectID||b.event.issueID!==x.issueID||b.event.action.kind!=='task-review-recorded'||b.event.action.verdict!=='FIX_FIRST'||b.event.action.taskID!==x.taskID||b.event.action.expectedTaskRevision+1!==input.expectedTaskRevision||b.event.action.planRef!==x.planRef||b.event.actor.kind!=='seat'||b.event.actor.seat!=='maestro'||b.event.actor.sessionID!==x.parent.id||!same(b.event.actor.model,x.parent.model))return yield* refuse('Exact original native FIX_FIRST Task review required')
+ const a=b.event.action,at=BoardNative.projectedProject(x.history.filter(e=>e.seq<=b.seq)).cards.get(x.issueID),prior=at?.taskRuns?.[x.taskID]
+ if(!at||at.planRef!==x.planRef||at.planReviewRef!==x.reviewRef||at.authoritySessionID!==x.parent.id||!prior||prior.phase!=='review-recorded'||prior.revision!==input.expectedTaskRevision||prior.reviewResultRevision!==prior.revision||prior.mandateID!==a.mandateID||prior.sessionID!==a.sessionID||prior.reviewBlocked||!prior.review||!prior.candidate||!prior.turn?.receipt.continuations?.length||prior.review.candidateEventID!==a.candidateEventID||prior.review.reviewerSessionID!==a.reviewerSessionID||!same(prior.reviewResult,{reviewReceiptID:a.reviewReceiptID,verdict:a.verdict,settlement:a.settlement,receipt:a.receipt}))return yield* refuse('Exact historical FIX_FIRST Task checkpoint differs')
+ if(!r||!r.placement||!r.sessionID||!r.authorizationID||!r.reservationID||r.mandateID!==prior.mandateID||r.mandateRevision!==prior.mandateRevision||r.campaignID!==x.campaignID||r.campaignID!==prior.campaignID||r.planRef!==x.planRef||r.definitionHash!==x.definitionHash||r.definitionHash!==prior.definitionHash||r.authorizationID!==prior.authorizationID||r.sessionID!==prior.sessionID||r.reservationID!==prior.reservationID||!same(r.model,prior.model)||!same(r.placement,prior.placement)||!same(r.basis,prior.basis)||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Current exact Task correction scope differs')
+ const retained=r.repair?.action.reviewEventID===b.id?r.repair:undefined
+ if(retained){
+  const q=retained.action
+  const events=rows.filter(e=>e.seq>b.seq&&e.event.issueID===x.issueID&&e.event.commandID===BoardNative.taskRoundCommandID('task-repair-prepared',prior)&&same(e.event.action,q)&&e.event.actor.kind==='seat'&&e.event.actor.seat==='maestro'&&e.event.actor.sessionID===x.parent.id)
+  if(events.length!==1||q.expectedTaskRevision!==input.expectedTaskRevision||q.candidateEventID!==a.candidateEventID||q.reviewReceiptID!==a.reviewReceiptID||!same(q.settlement,a.settlement)||retained.revision!==input.expectedTaskRevision+1||(r.phase!=='repair-prepared'&&r.phase!=='queued')||r.revision!==retained.revision+(r.phase==='queued'?1:0)||!same(retained.history.slice(0,-1),prior.repair?.history??[])||!same(retained.history.at(-1),{prompt:BoardNative.taskRunPrompt(prior),receipt:prior.turn.receipt}))return yield* refuse('Retained Task repair generation differs or has already progressed')
+ }else if(!same(r,prior))return yield* refuse('Exact current FIX_FIRST Task generation changed')
+ return {...x,run:{...r,sessionID:r.sessionID},directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID,reviewReceiptID:a.reviewReceiptID,reviewEventID:b.id,expectedTaskRevision:input.expectedTaskRevision}}
+})
 export const gradeReconcileSource=Effect.fn('BoardNativeTaskPreparation.gradeReconcileSource')(function*(s:Reader,coreProjectID:string,issueID:string,input:S.NativeTaskGradeReconcileInput){
  const x=yield* reviewedScope(s,coreProjectID,issueID,input),r=x.run
  const b=BoardNative.cardJournalEntries(x.history).find(e=>e.id===input.reviewEventID)
@@ -107,7 +126,7 @@ export const gradeReconcileSource=Effect.fn('BoardNativeTaskPreparation.gradeRec
  if(!at||at.planRef!==x.planRef||at.planReviewRef!==x.reviewRef||at.authoritySessionID!==x.parent.id||!prior||prior.phase!=='review-recorded'||prior.revision!==input.expectedTaskRevision||prior.reviewResultRevision!==prior.revision||prior.mandateID!==a.mandateID||prior.sessionID!==a.sessionID||prior.reviewBlocked||!prior.review||prior.review.candidateEventID!==a.candidateEventID||prior.review.reviewerSessionID!==a.reviewerSessionID||!same(prior.reviewResult,{reviewReceiptID:a.reviewReceiptID,verdict:a.verdict,settlement:a.settlement,receipt:a.receipt}))return yield* refuse('Exact historical approved Task review differs')
  if(!r||!r.placement||!r.sessionID||!r.authorizationID||!r.reservationID||!r.review||!r.candidate||!r.turn||!r.reviewResult||r.reviewBlocked||!['review-recorded','grade-recorded'].includes(r.phase)||r.reviewResultRevision!==prior.reviewResultRevision||!same(r.reviewResult,prior.reviewResult)||r.reviewRevision!==prior.reviewRevision||!same(r.review,prior.review)||!same(r.candidate,prior.candidate)||r.candidateRevision!==prior.candidateRevision||!same(r.turn,prior.turn)||r.turnRevision!==prior.turnRevision||r.mandateID!==prior.mandateID||r.mandateRevision!==prior.mandateRevision||r.campaignID!==x.campaignID||r.campaignID!==prior.campaignID||r.planRef!==x.planRef||r.definitionHash!==x.definitionHash||r.authorizationID!==prior.authorizationID||r.reservationID!==prior.reservationID||r.sessionID!==prior.sessionID||r.promptID!==prior.promptID||r.admittedSeq!==prior.admittedSeq||r.workflowEventID!==prior.workflowEventID||!same(r.model,prior.model)||!same(r.placement,prior.placement)||!same(r.basis,prior.basis))return yield* refuse('Current exact Task signed grade generation changed')
  const expected=input.expectedTaskRevision
- if(r.revision!==expected+(r.phase==='grade-recorded'?1:0)||(r.phase==='grade-recorded'&&(!r.gradeResult||r.gradeResultRevision!==expected+1||r.gradeResult.reviewEventID!==b.id||r.gradeResult.reviewReceiptID!==a.reviewReceiptID||r.gradeResult.candidateEventID!==a.candidateEventID||!same(r.gradeResult.settlement,a.settlement)))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task grade revision or campaign changed')
+ if(r.revision!==expected+(r.phase==='grade-recorded'?1:0)||!same(r.repair,prior.repair)||(r.phase==='grade-recorded'&&(!r.gradeResult||r.gradeResultRevision!==expected+1||r.gradeResult.reviewEventID!==b.id||r.gradeResult.reviewReceiptID!==a.reviewReceiptID||r.gradeResult.candidateEventID!==a.candidateEventID||!same(r.gradeResult.settlement,a.settlement)))||r.authorizationID!==BoardNative.taskDelegatedAuthorizationID(r.mandateID,x.acquisitionID))return yield* refuse('Exact current Task grade revision or campaign changed')
  return {...x,run:{...r,reviewResult:r.reviewResult,sessionID:r.sessionID},directory:r.placement.directory,request:{taskID:x.taskID,planRef:x.planRef,validationRef:x.validationRef,model:r.model,mandateID:r.mandateID,authorizationID:r.authorizationID,reviewReceiptID:a.reviewReceiptID}}
 })
 
@@ -407,6 +426,44 @@ export const startGrade=(s:GradeReconcilePorts,coreProjectID:string,issueID:stri
   if(Exit.isFailure(evaluated))return yield* Effect.failCause(evaluated.cause)
   return yield* Effect.failCause(signed.cause)
  }),child.location).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
+}))
+
+/** Record the signed negative grade and queue exactly one repair, without a provider turn. */
+export const prepareRepair=(s:Ports,coreProjectID:string,issueID:string,input:S.NativeTaskRepairPrepareInput)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){
+ if(!BoardPlanningHost.taskRepairPrepareEnabled())return yield* refuse('Native Task correction preparation disabled')
+ const x=yield* repairSource(s,coreProjectID,issueID,input)
+ if(s.location.project.id!==x.parent.projectID||s.location.directory!==x.parent.location.directory||!s.execution)return yield* refuse('Current parent Task repair custody unavailable')
+ const execution=s.execution,child=yield* storedTaskChild(s,x),publication=yield* s.publication(x.parent).pipe(Effect.mapError(e=>refuse(e.reason)))
+ const before=Effect.gen(function*(){
+  if(!BoardPlanningHost.taskRepairPrepareEnabled())return yield* refuse('Native Task correction preparation disabled')
+  if(!(yield* BoardNativeProgression.prerequisites(s.db,x.issueID)))return yield* refuse('Required native WP dependency not officially closed')
+  const live=yield* storedTaskChild(s,x)
+  if(!same(live.location,child.location)||live.id!==child.id)return yield* refuse('Exact Task correction placement changed')
+ }).pipe(Effect.asVoid,Effect.mapError(held),Effect.catchDefect(()=>Effect.fail(new RelayWorkflowBinding.Held({reason:'BOARD_TASK_REPAIR_PREPARE_HELD'}))))
+ const queued=yield* s.withChild(x.directory,relay=>Effect.gen(function*(){
+  const op={...s,execution,publication,relay}
+  if(x.run.phase==='review-recorded'){
+   const permission=yield* Effect.serviceOption(PermissionV2.Service),processes=yield* Effect.serviceOption(AppProcess.Service)
+   if(!relay.transition||Option.isNone(permission)||Option.isNone(processes))return yield* refuse('Actual native repair grading runtime unavailable')
+   yield* before.pipe(Effect.mapError(e=>refuse(e.detail??e.reason)))
+   yield* BoardNativeTaskMandate.prepareTaskRepair({...op,relay:{...relay,transition:relay.transition},permission:permission.value,processes:processes.value},x.request,before)
+  }
+  yield* before.pipe(Effect.mapError(e=>refuse(e.detail??e.reason)))
+  const current=yield* repairSource(s,coreProjectID,issueID,input),run=current.run
+  if(run.repair?.action.reviewEventID!==input.reviewEventID)return yield* refuse('Exact signed native Task correction checkpoint required')
+  if(run.phase==='queued'){
+   // ACK replay after committed queue; never repeat negative grade, stage or wake.
+   const rows=BoardNative.cardJournalEntries(current.history).filter(e=>e.event.issueID===x.issueID&&e.event.commandID===BoardNative.taskRoundCommandID('task-queued',run)&&e.event.action.kind==='task-queued'&&e.event.action.taskID===x.taskID&&e.event.action.mandateID===run.mandateID&&e.event.action.expectedTaskRevision+1===run.revision&&e.event.action.promptID===run.promptID&&e.event.action.admittedSeq===run.admittedSeq&&e.event.action.sessionID===run.sessionID&&e.event.actor.kind==='seat'&&e.event.actor.seat==='maestro'&&e.event.actor.sessionID===x.parent.id)
+   if(rows.length!==1||!run.promptID||run.admittedSeq===undefined)return yield* refuse('Unique exact retained repair queue required')
+   const q=yield* SessionInput.find(s.db,SessionMessage.ID.make(run.promptID))
+   if(!q||q.sessionID!==run.sessionID||q.admittedSeq!==run.admittedSeq||q.delivery!=='queue')return yield* refuse('Retained repair input differs')
+   return {sessionID:run.sessionID,promptID:run.promptID,admittedSeq:run.admittedSeq,eventID:rows[0]!.id}
+  }
+  if(run.phase!=='repair-prepared')return yield* refuse('Exact prepared repair required')
+  return yield* BoardNativeTaskMandate.stageExecution({...s,relay},current.request)
+ }),child.location).pipe(Effect.mapError(e=>e instanceof ToolFailure?e:refuse(String(e))))
+ if(queued.sessionID!==x.run.sessionID)return yield* refuse('Task correction queue identity differs')
+ return {kind:'task-repair-queued' as const,status:'queued' as const,coreProjectID,projectID:x.projectID,issueID:x.issueID,taskID:x.taskID,reviewEventID:input.reviewEventID,expectedTaskRevision:input.expectedTaskRevision,mandateID:x.run.mandateID,sessionID:queued.sessionID,promptID:queued.promptID,admittedSeq:queued.admittedSeq,eventID:queued.eventID,wakeRequested:false as const} satisfies S.NativeTaskRepairPrepareReceipt
 }))
 
 export const acceptTask=(s:GradeReconcilePorts,coreProjectID:string,issueID:string,input:S.NativeTaskAcceptInput)=>preparationLocks.withLock(JSON.stringify([coreProjectID,input.projectID,issueID]))(Effect.gen(function*(){

@@ -17,6 +17,7 @@ const windowsMaestroIsolated = [
   "test/v2-board-formal-root-evidence.test.ts",
   "test/v2-board-formal-journey.test.ts",
   "test/v2-board-formal-policy.test.ts",
+  "test/v2-board-formal-task-repair.test.ts",
 ]
 
 describe("test shard planner", () => {
@@ -319,6 +320,7 @@ describe("test shard planner", () => {
     expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-reservation.test.ts")?.weight).toBeGreaterThanOrEqual(69)
     expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-adversarial.test.ts")?.weight).toBeGreaterThanOrEqual(69)
     expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-root-evidence.test.ts")?.weight).toBeGreaterThanOrEqual(143)
+    expect(linuxWeights.find((entry) => entry.name === "test/v2-board-formal-task-repair.test.ts")?.weight).toBeGreaterThanOrEqual(40)
     expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     for (const bin of linuxBins) {
       expect(bin.seconds * timings.overhead.linux * timings.margin).toBeLessThanOrEqual(timings.target.linux)

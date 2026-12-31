@@ -59,7 +59,7 @@ export const progressProject=(s:Services,host:BoardPlanningHost.Interface,corePr
      const approval=own.find(e=>e.event.action.kind==='result'&&e.event.action.outcome==='review-pass'&&e.event.action.candidateRef===state.planRef&&e.event.action.receiptRef===state.planReviewRef)
      if(approval){const x=yield* host.prepareTask(coreProjectID,issue.id,{...task,planReviewEventID:approval.id,expectedTaskRevision:r?r.mandateRevision-1:-1}).pipe(Effect.option);if(x._tag==='Some')return}
     }else if((r.phase==='turn-recorded'||r.phase==='candidate-recorded')&&r.turn?.receipt.continuations?.length&&r.turnRevision!==undefined){
-     const t=own.find(e=>e.event.action.kind==='task-turn-recorded'&&e.event.action.taskID===next.id&&e.event.action.mandateID===r.mandateID)
+     const t=own.find(e=>e.event.action.kind==='task-turn-recorded'&&e.event.action.taskID===next.id&&e.event.action.mandateID===r.mandateID&&e.event.action.expectedTaskRevision+1===r.turnRevision&&e.event.action.receipt.replyID===r.turn!.receipt.replyID)
      if(t){const x=yield* host.prepareTaskReview(coreProjectID,issue.id,{...task,turnEventID:t.id,expectedTaskRevision:r.turnRevision}).pipe(Effect.option);if(x._tag==='Some')return}
     }
     // Existing queued/held/review/grade/revoked work not dispatched, retried or accepted by staging-only signal.

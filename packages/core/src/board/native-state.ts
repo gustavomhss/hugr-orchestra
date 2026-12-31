@@ -16,7 +16,7 @@ import type { Database } from "../database/database"
 
 import { EventV2 } from "../event"
 
-import { clarifiedPlanningPrompt, clarificationCommandID, admissionReceiptID, taskGradeProofValid, equal, taskAcceptedCommit, taskAcceptedRef, validateTaskGraph, taskPlacementDirectory, taskReviewSessionID, isTaskAction, wpIntegrationSessionID, wpChainPrompt, wpPromptID, validateWPAssessment, reviewTarget, wpCloseReceiptID, wpCloseStatic, refused, normalizeWPCoveragePolicy, packageObservationID, wpCoverageSatisfied, wpCoveragePolicyHash, isOwnerWPPolicyRef, ownerWPAcceptancePolicy, normalizeWPPolicySelection, wpPolicyEventID } from "./native-contracts"
+import { clarifiedPlanningPrompt, clarificationCommandID, admissionReceiptID, taskGradeProofValid, taskRepairProofValid, taskRoundCommandID, taskRoundPosition, taskRunPrompt, equal, taskAcceptedCommit, taskAcceptedRef, validateTaskGraph, taskPlacementDirectory, taskReviewSessionID, isTaskAction, wpIntegrationSessionID, wpChainPrompt, wpPromptID, validateWPAssessment, reviewTarget, wpCloseReceiptID, wpCloseStatic, refused, normalizeWPCoveragePolicy, packageObservationID, wpCoverageSatisfied, wpCoveragePolicyHash, isOwnerWPPolicyRef, ownerWPAcceptancePolicy, normalizeWPPolicySelection, wpPolicyEventID } from "./native-contracts"
 
 import type { TaskRun, NativeState, WPChainProof, TaskAction, VerifiedResult, WPCoveragePolicy, PackageObservation, WPChainClose, ProjectProjection, CampaignScope, SprintScope, WPPolicyScope } from "./native-contracts"
 
@@ -79,6 +79,11 @@ export const taskTransition=(s:NativeState,a:TaskAction,commandID:string):TaskRu
   if(!old||old.phase!=='grade-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!taskAcceptanceValid(a.proof,old,s.authoritySessionID))throw Error('Stale Task official acceptance')
   return {...old,revision:old.revision+1,phase:'accepted',acceptance:a.proof,acceptanceRevision:old.revision+1}
  }
+ if(a.kind==='task-repair-prepared'){
+  if(!old||old.phase!=='review-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.turn?.receipt.continuations?.length||!old.placement||!old.candidate||!old.review||!old.reviewResult||old.reviewResult.verdict!=='FIX_FIRST'||old.review.candidateEventID!==a.candidateEventID||old.reviewResult.reviewReceiptID!==a.reviewReceiptID||!equal(old.reviewResult.settlement,a.settlement)||commandID!==taskRoundCommandID('task-repair-prepared',old)||!taskRepairProofValid(a.proof,old,s.authoritySessionID)||!equal(a.cursor,{position:a.settlement.expected.position,attempt:a.settlement.expected.attempt+1,ledgerSeq:a.proof.evaluation.ledgerSeq})||Buffer.byteLength(a.prompt)>256*1024)throw Error('Stale or unsigned Task FIX_FIRST repair')
+  // The same mandate, arm, grant, placement and original base remain current. Only the active round is reset.
+  return {...old,revision:old.revision+1,phase:'repair-prepared',repair:{action:a,revision:old.revision+1,candidate:old.candidate.receipt,history:[...(old.repair?.history??[]),{prompt:taskRunPrompt(old),receipt:old.turn.receipt}]},promptID:undefined,admittedSeq:undefined,workflowEventID:undefined,turn:undefined,turnRevision:undefined,held:undefined,heldRevision:undefined,candidate:undefined,candidateRevision:undefined,review:undefined,reviewRevision:undefined,reviewBlocked:undefined,reviewBlockedRevision:undefined,reviewResult:undefined,reviewResultRevision:undefined,gradeResult:undefined,gradeResultRevision:undefined}
+ }
  if(a.kind==='task-grade-recorded'){
   if(!old||old.phase!=='review-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!old.review||old.review.candidateEventID!==a.candidateEventID||!old.reviewResult||old.reviewResult.verdict!=='APPROVE'||old.reviewResult.reviewReceiptID!==a.reviewReceiptID||!equal(old.reviewResult.settlement,a.settlement)||!taskGradeProofValid(a.proof,old,s.authoritySessionID))throw Error('Stale Task signed grade')
   return {...old,revision:old.revision+1,phase:'grade-recorded',gradeResult:{candidateEventID:a.candidateEventID,reviewEventID:a.reviewEventID,reviewReceiptID:a.reviewReceiptID,settlement:a.settlement,proof:a.proof},gradeResultRevision:old.revision+1}
@@ -88,7 +93,7 @@ export const taskTransition=(s:NativeState,a:TaskAction,commandID:string):TaskRu
  return {...old,revision:old.revision+1,reviewBlocked:{candidateEventID:a.candidateEventID,reviewerSessionID:a.reviewerSessionID,receipt:a.receipt},reviewBlockedRevision:old.revision+1}
 }
  if(a.kind==='task-review-recorded'){
-  if(!old||old.phase!=='review-bound'||old.reviewBlocked||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.candidate||!old.review||!old.turn||old.review.candidateEventID!==a.candidateEventID||old.review.reviewerSessionID!==a.reviewerSessionID||!equal(a.settlement,{assistantMessageID:old.turn.receipt.replyID,expected:{position:old.candidate.position,attempt:0,ledgerSeq:-1}}))throw Error('Stale Task review result')
+  if(!old||old.phase!=='review-bound'||old.reviewBlocked||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.candidate||!old.review||!old.turn||old.review.candidateEventID!==a.candidateEventID||old.review.reviewerSessionID!==a.reviewerSessionID||!equal(a.settlement,{assistantMessageID:old.turn.receipt.replyID,expected:taskRoundPosition(old,old.candidate.position)}))throw Error('Stale Task review result')
   return {...old,revision:old.revision+1,phase:'review-recorded',reviewResult:{reviewReceiptID:a.reviewReceiptID,verdict:a.verdict,settlement:a.settlement,receipt:a.receipt},reviewResultRevision:old.revision+1}
  }
  if(a.kind==='task-review-bind'){
@@ -96,15 +101,15 @@ export const taskTransition=(s:NativeState,a:TaskAction,commandID:string):TaskRu
   return {...old,revision:old.revision+1,phase:'review-bound',review:{candidateEventID:a.candidateEventID,reviewerSessionID:a.reviewerSessionID,model:a.model},reviewRevision:old.revision+1}
  }
  if(a.kind==='task-candidate-recorded'){
-  if(!old||old.phase!=='turn-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!old.turn?.receipt.continuations?.length||!def.executionBindingHash||a.position!==old.turn.position||a.receipt.baseSHA!==old.placement.baseSHA)throw Error('Stale Task candidate receipt')
+  if(!old||old.phase!=='turn-recorded'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!old.turn?.receipt.continuations?.length||!def.executionBindingHash||a.position!==old.turn.position||a.receipt.baseSHA!==old.placement.baseSHA||old.repair?.candidate.tree===a.receipt.tree)throw Error('Stale or unchanged Task candidate receipt')
   return {...old,revision:old.revision+1,phase:'candidate-recorded',candidate:{position:a.position,receipt:a.receipt},candidateRevision:old.revision+1}
  }
  if(a.kind==='task-turn-recorded'||a.kind==='task-turn-held'){
-  if(!old||old.phase!=='queued'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!def.executionBindingHash||old.promptID!==a.receipt.promptID||old.admittedSeq!==a.receipt.admittedSeq||a.receipt.promotedSeq<=a.receipt.admittedSeq||!a.position.trim())throw Error('Stale Task turn receipt')
+  if(!old||old.phase!=='queued'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||!old.placement||!def.executionBindingHash||old.promptID!==a.receipt.promptID||old.admittedSeq!==a.receipt.admittedSeq||a.receipt.promotedSeq<=a.receipt.admittedSeq||!a.position.trim()||old.repair&&a.position!==old.repair.action.cursor.position)throw Error('Stale Task turn receipt')
   return a.kind==='task-turn-recorded'?{...old,revision:old.revision+1,phase:'turn-recorded',turn:{position:a.position,receipt:a.receipt},turnRevision:old.revision+1}:{...old,revision:old.revision+1,phase:'turn-held',held:{position:a.position,receipt:a.receipt},heldRevision:old.revision+1}
  }
  if(a.kind==='task-queued'){
-  if(!old||old.phase!=='bound'||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID)throw Error('Stale Task queue checkpoint')
+  if(!old||(old.phase!=='bound'&&old.phase!=='repair-prepared')||old.mandateID!==a.mandateID||old.sessionID!==a.sessionID||commandID!==taskRoundCommandID('task-queued',old))throw Error('Stale Task queue checkpoint')
   return {...old,revision:old.revision+1,phase:'queued',promptID:a.promptID,admittedSeq:a.admittedSeq,workflowEventID:a.workflowEventID}
  }
  if(a.kind==='task-bind'){
