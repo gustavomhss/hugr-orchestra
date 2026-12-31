@@ -18,7 +18,7 @@ import {WorkflowRelayV2} from "../src/v2/workflow/relay"
 import {withTaskRunner,taskAnswer} from "./fixture/board-task-runner"
 import {model} from "./v2-board-formal-common"
 import type {Prepared as PlanPrepared} from "./v2-board-formal-plan"
-import {runPhase as runChild,runMatrix as runMatrixChild} from "./v2-board-formal-backend-run"
+import {runPhase as runChild,runMatrix as runMatrixChild,runRepair as runRepairChild} from "./v2-board-formal-backend-run"
 
 // A single uninterrupted immutable two-Task/WP lineage, independent of abandoned-generation adversarial matrix.
 export const prepare=(__incoming:PlanPrepared)=>Effect.gen(function*(){
@@ -72,8 +72,14 @@ const runTool=<A,E>(input:PlanPrepared,finish:(input:Prepared,...args:Parameters
     expect<unknown>(req.model.id).toBe(model.id);expect<unknown>(req.model.provider).toBe(model.providerID)
     expect(req.tools.map(t=>t.name)).toContain('write');expect(req.tools.every(t=>['read','write','edit'].includes(t.name))).toBe(true)
     if(__next.toolCalls===1)return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id:'schema-write',name:'write',input:{path:'src/schema/contract.txt',content:fileText}}),LLMEvent.toolCall({id:'foreign-write',name:'write',input:{path:'src/export/forbidden.txt',content:'must not exist'}}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
+    if(input.qualification==='task-repair-proof'&&__next.toolCalls===3){
+      const prompt=req.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(part=>part.type==='text'?[part.text]:[]).join('\n')
+      expect(prompt).toContain('CSV schema must use an explicit delimiter.')
+      return Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id:'repair-schema-write',name:'write',input:{path:'src/schema/contract.txt',content:fileText+'delimiter: comma\n'}}),LLMEvent.toolCall({id:'repair-foreign-write',name:'write',input:{path:'src/export/forbidden.txt',content:'must not exist'}}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
+    }
     const tools=req.messages.flatMap(m=>m.role==='tool'?m.content:[]).filter(p=>p.type==='tool-result')
-    const ok=tools.find(t=>t.id==='schema-write'),bad=tools.find(t=>t.id==='foreign-write')
+    const repair=input.qualification==='task-repair-proof'&&__next.toolCalls===4
+    const ok=tools.find(t=>t.id===(repair?'repair-schema-write':'schema-write')),bad=tools.find(t=>t.id===(repair?'repair-foreign-write':'foreign-write'))
     expect(ok?.result.type).not.toBe('error');expect(ok).toBeDefined();expect(bad?.result.type).toBe('error')
     return taskAnswer('Controlled Task wrote the reviewed schema only.')
    })),(runner,execution)=>Effect.gen(function*(){yield* finish(__next,runner,execution)}))
@@ -83,3 +89,4 @@ return true
 
 export const runPhase=(input:PlanPrepared)=>runTool(input,runChild)
 export const runMatrix=(input:PlanPrepared)=>runTool(input,runMatrixChild)
+export const runRepair=(input:PlanPrepared)=>runTool(input,runRepairChild)

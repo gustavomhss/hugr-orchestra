@@ -105,7 +105,7 @@ import { governanceLayer, boardExecutionLayer, session, worktree } from "./fixtu
 import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-board-formal-common'
 import type {Prepared as PriorPrepared} from './v2-board-formal-outer'
 import {runPhase as runChild} from './v2-board-formal-task'
-import {runPhase as runFreshChain,runMatrix as runRootMatrix} from './v2-board-formal-chain'
+import {runPhase as runFreshChain,runMatrix as runRootMatrix,runRepair as runTaskRepair} from './v2-board-formal-chain'
 export const prepare=(__incoming:PriorPrepared)=>Effect.gen(function*(){
 const {directory,coreProjectID,tasksV3,delegated,tasksV2,rejectOnly,planDrift,authorityRace,managed,prepareOnly,qualification,approvalFixture,entries,policyDrift}=__incoming
  if(approvalFixture==='initial-approved'&&(!tasksV2||(!delegated&&tasksV3)||rejectOnly||planDrift||qualification==='repair-proof'))return yield* Effect.die('Initial approved fixture is only for downstream Task proofs')
@@ -732,6 +732,7 @@ export const runPhase=(...args:Parameters<typeof prepare>)=>Effect.gen(function*
  if(qualification!=='repair-proof'&&tasksV2&&approvedPublic.kind==="verified"){
  if(tasksV3&&delegated&&!authorityRace&&!prepareOnly&&qualification!=='admission-matrix'){
   if(qualification==='root-evidence-matrix'){if(!(yield* runRootMatrix(__next)))return}
+  else if(qualification==='task-repair-proof'){if(!(yield* runTaskRepair(__next)))return}
   else if(!(yield* runFreshChain(__next)))return
  }
  else if(!(yield* runChild(__next)))return

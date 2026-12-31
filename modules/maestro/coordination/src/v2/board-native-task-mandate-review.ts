@@ -53,7 +53,7 @@ export const prepareTaskReview=Effect.fn('BoardNativeTaskMandate.prepareTaskRevi
   const task={taskID:input.taskID,mandateID:r.mandateID,definitionHash:r.definitionHash,candidateEventID:frozen.eventID}
   const action={kind:'task-review-bind' as const,taskID:input.taskID,expectedTaskRevision:r.phase==='review-bound'?r.reviewRevision!-1:r.revision,planRef:input.planRef,mandateID:r.mandateID,sessionID:SessionV2.ID.make(r.sessionID),candidateEventID:frozen.eventID,reviewerSessionID:lead,model:input.reviewModel}
   const scope={sessionID:lead,leadSessionID:lead,parentSessionID:v.parent.id,authoritySessionID:v.parent.id,projectID:v.parent.projectID,boardProjectID:v.project.id,issueID:v.issue.id,dispatchEventID:frozen.eventID,validationRecordID:v.validation.id,candidateRef:frozen.receipt.artifactRef,stage:'code' as const,model:input.reviewModel,task}
-  return {g,v,r,frozen,lead,scope,action,commandID:'task-review-bind-'+r.mandateID}
+  return {g,v,r,frozen,lead,scope,action,commandID:BoardNative.taskRoundCommandID('task-review-bind',r)}
  })
  const first=yield* read
  yield* s.models.assertChild(first.v.parent.id,input.reviewModel).pipe(Effect.mapError(e=>refuse(String(e))))
@@ -129,7 +129,7 @@ const readTaskReviewScope=Effect.fn('BoardNativeTaskMandate.readTaskReviewScope'
   const c=yield* taskCandidateBody(s,input,undefined,mode),{v,r,p,g}=c,frozen=yield* frozenFromBody(s,c)
   const replay=r.phase==='review-recorded'||r.phase==='grade-recorded'
   if(!r.sessionID||!r.review||!r.turn||!r.candidate||(r.phase!=='review-bound'&&!replay)||r.review.candidateEventID!==frozen.eventID)return yield* refuse('Exact bound Task review required')
-  const binds=(yield* BoardNative.readJournalEntries(s.db,v.project.id)).filter(e=>e.event.issueID===v.issue.id&&e.event.commandID==='task-review-bind-'+r.mandateID&&e.event.action.kind==='task-review-bind'&&e.event.action.taskID===input.taskID&&e.event.action.mandateID===r.mandateID&&e.event.action.sessionID===r.sessionID&&e.event.action.candidateEventID===frozen.eventID&&e.event.action.reviewerSessionID===r.review!.reviewerSessionID&&same(e.event.action.model,r.review!.model))
+  const binds=(yield* BoardNative.readJournalEntries(s.db,v.project.id)).filter(e=>e.event.issueID===v.issue.id&&e.event.commandID===BoardNative.taskRoundCommandID('task-review-bind',r)&&e.event.action.kind==='task-review-bind'&&e.event.action.taskID===input.taskID&&e.event.action.mandateID===r.mandateID&&e.event.action.sessionID===r.sessionID&&e.event.action.candidateEventID===frozen.eventID&&e.event.action.reviewerSessionID===r.review!.reviewerSessionID&&same(e.event.action.model,r.review!.model))
   if(binds.length!==1)return yield* refuse('Exact Task review bind checkpoint missing')
   if(v.revision.revision!=='v4')return yield* refuse('Exact approved Task plan required')
   const definition=yield* MaestroPlanningTools.readBoardDefinition(s,v.revision),task=definition.tasks?.find(x=>x.id===input.taskID)
@@ -146,10 +146,10 @@ export const readTaskReviewCheckpoint=Effect.fn('BoardNativeTaskMandate.readTask
  if(input.reviewReceiptID!==receiptID)return yield* refuse('Exact deterministic Task review receipt identity required')
   yield* MaestroReviewRecords.requireTaskReviewIdentity(s.db,v.parent.id,frozen.eventID,input.reviewReceiptID)
   const review=yield* MaestroReviewRecords.verifyTaskOrigin(s,input.reviewReceiptID,expected),proof=yield* BoardNative.taskReviewNativeProof(s.db,input.reviewReceiptID).pipe(Effect.mapError(e=>refuse(e.message)))
-  const result={reviewReceiptID:review.id,verdict:review.verdict,settlement:{assistantMessageID:SessionMessage.ID.make(r.turn.receipt.replyID),expected:{position:r.candidate.position,attempt:0,ledgerSeq:-1}},receipt:proof}
+  const result={reviewReceiptID:review.id,verdict:review.verdict,settlement:{assistantMessageID:SessionMessage.ID.make(r.turn.receipt.replyID),expected:BoardNative.taskRoundPosition(r,r.candidate.position)},receipt:proof}
   if(replay&&!same(r.reviewResult,result))return yield* refuse('Recorded Task review result differs')
   const action={kind:'task-review-recorded' as const,taskID:input.taskID,expectedTaskRevision:replay?r.reviewResultRevision!-1:r.revision,planRef:input.planRef,mandateID:r.mandateID,sessionID:SessionV2.ID.make(r.sessionID),candidateEventID:frozen.eventID,reviewerSessionID:reviewer,...result}
-  return {c,v,frozen,action,commandID:'task-review-recorded-'+r.mandateID}
+  return {c,v,frozen,action,review,commandID:BoardNative.taskRoundCommandID('task-review-recorded',r)}
 })
 
 export const recordTaskReview=Effect.fn('BoardNativeTaskMandate.recordTaskReview')(function*(s:CandidateServices,input:ReservationInput&{reviewReceiptID:string}){
@@ -177,7 +177,7 @@ const recordBlockedTaskReview=Effect.fn('BoardNativeTaskMandate.recordBlockedTas
   const result={candidateEventID:frozen.eventID,reviewerSessionID:reviewer,receipt:proof}
   if(r.reviewBlocked&&!same(r.reviewBlocked,result))return yield* refuse('Recorded blocked Task review differs')
   const action={kind:'task-review-blocked' as const,taskID:input.taskID,expectedTaskRevision:r.reviewBlocked?r.reviewBlockedRevision!-1:r.revision,planRef:input.planRef,mandateID:r.mandateID,sessionID:SessionV2.ID.make(r.sessionID),...result}
-  return {c,v,r,frozen,action,commandID:'task-review-blocked-'+r.mandateID}
+  return {c,v,r,frozen,action,commandID:BoardNative.taskRoundCommandID('task-review-blocked',r)}
  })
  const first=yield* read
  if(!first.r.reviewBlocked){

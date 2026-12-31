@@ -5,7 +5,7 @@ export { propose, revoke, verifyPresentation, reserve, prepareExecution, verifyA
 export { stageExecution, observeTurnHeld, recordLocalExecution, runExecution, runLocalExecution } from "./board-native-task-mandate-execution"
 export { inspectTaskCandidate, freezeTaskCandidate, verifyFrozenTaskCandidate } from "./board-native-task-mandate-candidate"
 export { prepareTaskReview, reviewTaskCandidate, recordTaskReview, recordRetainedTaskReview } from "./board-native-task-mandate-review"
-export { gradeTaskReview, recordTaskGrade } from "./board-native-task-mandate-grade"
+export { gradeTaskReview, recordTaskGrade, prepareTaskRepair } from "./board-native-task-mandate-grade"
 export { readAcceptedTask, acceptTask } from "./board-native-task-mandate-acceptance"
 export { composeWPChain, prepareWPIntegration, stageWPIntegration, readWPAssessment, runWPIntegration, recordRetainedWPAssessment, readWPClosure, closeWPChain } from "./board-native-task-mandate-wp-chain"
 export type { WPGeneralServices, WPGeneralInput, WPGeneralRunServices } from "./board-native-task-mandate-wp-chain"

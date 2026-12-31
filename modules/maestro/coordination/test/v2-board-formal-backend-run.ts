@@ -102,6 +102,7 @@ import {reviewSkills,processNode,model,time,upstreamCard,fixtureGit} from './v2-
 import type {Prepared as PriorPrepared} from './v2-board-formal-chain'
 import {runMatrix as runMatrixRoot} from './v2-board-formal-lucy'
 import {runPhase as runHappyRoot} from './v2-board-formal-lucy-happy'
+import {recordReview,repairRound,acceptRepair} from './v2-board-formal-task-repair'
 export const prepare=(__incoming:PriorPrepared,...__args:Parameters<Parameters<typeof withTaskRunner>[2]>)=>Effect.gen(function*(){
 const {stageSvc,denied,toolChild,toolRequest,board,cap,base,coreProjectID,db,toolDirectory,relay,snap,dependent,planReader,approvedFile,fileText,foreignFile,directory,placementPorts,toolPlacement,toolMandate,cli,authorityWriter,reviewModel,sessions,models,authority,store,events,processes,newValidation,runInput,toolReserved,full,skills,database,approved,policyDrift,env,arm,port,svcTask,managed,taskExec,armServices,pinnedFile,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__incoming
 const [runner,execution]=__args
@@ -324,12 +325,12 @@ const [runner,execution]=__args
  const emit=(id:string,name:string,input:Record<string,unknown>)=>Stream.fromIterable([LLMEvent.stepStart({index:0}),LLMEvent.toolCall({id,name,input}),LLMEvent.stepFinish({index:0,reason:'tool-calls'}),LLMEvent.finish({reason:'tool-calls'})])
 return {runInput,reviewLead,toolReserved,get nativeCalls(){return nativeCalls},set nativeCalls(value){nativeCalls=value},reviewModel,get recordReturned(){return recordReturned},set recordReturned(value){recordReturned=value},frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,get analyzes(){return analyzes},set analyzes(value){analyzes=value},reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}
 })
-const runNativeLucy=<A,E>(__next:Prepared,finish:(p:Prepared,...args:Parameters<Parameters<typeof withTaskRunner>[2]>)=>Effect.Effect<A,E,Scope.Scope>)=>Effect.gen(function*(){const {runInput,reviewLead,toolReserved,reviewModel,frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__next
+const runNativeLucy=<A,E>(__next:Prepared,finish:(p:Prepared,...args:Parameters<Parameters<typeof withTaskRunner>[2]>)=>Effect.Effect<A,E,Scope.Scope>,verdict:'APPROVE'|'FIX_FIRST'='APPROVE')=>Effect.gen(function*(){const {runInput,reviewLead,toolReserved,reviewModel,frozen,toolDirectory,emit,newValidation,full,skills,sessions,database,reviewOp,reviewRequest,lead,db,taskScope,review,store,denied,authority,approved,snap,board,cap,base,relay,toolChild,toolRequest,coreProjectID,planReader,op,policyDrift,env,arm,processes,port,dependent,approvedFile,fileText,svcTask,toolMandate,targetGit,cli,indexPath,beforeIndex,directory,managed,taskExec,armServices,stageSvc,models,pinnedFile,events,authorityWriter,reviewedPolicy,services,ownerSelection,requiredCases,setPolicy,ownerReceipt,campaignReceipt}=__next
 
-    yield* withTaskRunner({...runInput,child:reviewLead,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(():Stream.Stream<LLMEvent,LLMError>=>{
+    return yield* withTaskRunner({...runInput,child:reviewLead,commonDirectory:toolReserved.reservation.boardOrigin.placement!.commonDirectory},req=>Stream.unwrap(Effect.sync(():Stream.Stream<LLMEvent,LLMError>=>{
      __next.nativeCalls++;expect<unknown>(req.model.id).toBe(reviewModel.id);expect<unknown>(req.model.provider).toBe(reviewModel.providerID);expect(req.tools.every(t=>['code_locate','code_query','code_search','review_history','review_analyze','review_probe','maestro_record_review','skill','discover_tools'].includes(t.name))).toBe(true)
      const results=req.messages.flatMap(m=>m.role==='tool'?m.content:[]).filter(p=>p.type==='tool-result'),done=results.find(t=>t.id==='task-lucy-record')
-     if(done){expect(done.result.type).not.toBe('error');expect(JSON.stringify(done.result)).toContain('APPROVE');__next.recordReturned++;return taskAnswer('Native Task review receipt recorded.')}
+     if(done){expect(done.result.type).not.toBe('error');expect(JSON.stringify(done.result)).toContain(verdict);__next.recordReturned++;return taskAnswer('Native Task review receipt recorded.')}
      const brief=req.messages.filter(m=>m.role==='user').at(-1)?.content.flatMap(p=>p.type==='text'?[p.text]:[]).join('\n')??''
      if(brief.includes('Stage: entry.'))return taskAnswer(eligibleEntry())
      if(!brief.includes('artifact JSON:')||brief.includes('entry stage returned no eligible record'))throw Error('Unexpected native Task review stage: '+brief.slice(0,240))
@@ -338,8 +339,8 @@ const runNativeLucy=<A,E>(__next:Prepared,finish:(p:Prepared,...args:Parameters<
      const marker=brief.indexOf(HOST_FACTS);if(marker<0)throw Error('Native host checks absent');expect(JSON.parse(brief.slice(marker+HOST_FACTS.length).split('\n')[0]).blockers).toEqual([])
      if(!req.tools.some(t=>t.name===MaestroReviewTools.names.review)){if(req.tools.some(t=>t.name==='discover_tools')&&!results.some(t=>t.id==='task-lucy-discover'))return emit('task-lucy-discover','discover_tools',{path:MaestroReviewTools.names.review});throw Error('Actual native finish record tool not advertised')}
      const outcomes=brief.indexOf(HOST_OUTCOMES);if(outcomes<0)throw Error('Host outcomes absent')
-     return emit('task-lucy-record',MaestroReviewTools.names.review,{validationRecordID:newValidation.id,workCard:newValidation.workCard,stage:'code',verdict:'APPROVE',findings:[],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(outcomes+HOST_OUTCOMES.length).split('\n')[0]),artifact,checks:JSON.parse(line(brief,'checks JSON: ')!)})
-    })),(runner,execution,ports)=>Effect.scoped(Effect.gen(function*(){yield* finish(__next,runner,execution,ports)})),'task-review')
+     return emit('task-lucy-record',MaestroReviewTools.names.review,{validationRecordID:newValidation.id,workCard:newValidation.workCard,stage:'code',verdict,findings:verdict==='APPROVE'?[]:[{id:'FIX1',path:'src/schema/contract.txt',line:1,message:'CSV schema must use an explicit delimiter.',severity:'P1',confidence:'high',lens:'correctness-logic',class:'logic.invariant',node:'lucy-review-prove-quote',rule:'logic.invariant',trigger:'Delimiter is not specified in the CSV schema contract',rungs:['quote'],evidence:{kind:'quote',path:'src/schema/contract.txt',startLine:1,endLine:1},status:'open'}],reviewMethodVersion:line(brief,'reviewMethodVersion: '),routingDigest:line(brief,'routingDigest: '),catalogDigest:line(brief,'catalogDigest: '),items:JSON.parse(brief.slice(outcomes+HOST_OUTCOMES.length).split('\n')[0]),artifact,checks:JSON.parse(line(brief,'checks JSON: ')!)})
+    })),(runner,execution,ports)=>Effect.scoped(Effect.gen(function*(){return yield* finish(__next,runner,execution,ports)})),'task-review')
 
 
 
@@ -355,4 +356,20 @@ export const runMatrix=(...args:Parameters<typeof prepare>)=>Effect.gen(function
  const prepared=yield* prepare(...args)
  if(!prepared)return
  yield* runNativeLucy(prepared,runMatrixRoot)
+})
+
+export const runRepair=(...args:Parameters<typeof prepare>)=>Effect.gen(function*(){
+ const first:Prepared=yield* prepareHappy(...args)
+ const reviewed=yield* runNativeLucy(first,recordReview,'FIX_FIRST')
+ const flags=['STAGE','RECONCILE','TASK_PREPARE','TASK_RECONCILE','START_TASK','TASK_REVIEW_PREPARE','TASK_REVIEW_RECONCILE','TASK_GRADE_RECONCILE','START_TASK_GRADE','TASK_ACCEPT'].map(key=>'ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_'+key)
+ yield* Effect.acquireUseRelease(Effect.sync(()=>{
+  const prior=flags.map(key=>process.env[key])
+  flags.forEach(key=>{process.env[key]='1'})
+  return prior
+ }),()=>Effect.gen(function*(){
+  const {second,repair}=yield* repairRound(first,reviewed)
+  const approved=yield* runNativeLucy(second,recordReview)
+  yield* acceptRepair(second,approved,repair)
+  expect(args[0].toolCalls).toBe(4)
+ }),prior=>Effect.sync(()=>flags.forEach((key,i)=>{if(prior[i]===undefined)delete process.env[key];else process.env[key]=prior[i]})))
 })

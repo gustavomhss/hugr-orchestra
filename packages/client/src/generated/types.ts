@@ -8665,6 +8665,7 @@ export type ServerBoardNativePlanOutput =
           | "candidate-recorded"
           | "review-bound"
           | "review-recorded"
+          | "repair-prepared"
           | "grade-recorded"
           | "accepted"
           | "revoked"
@@ -8680,6 +8681,7 @@ export type ServerBoardNativePlanOutput =
           readonly reviewBindEventID: string
           readonly expectedTaskRevision: number
         }
+        readonly taskRepairPrepareCheckpoint?: { readonly reviewEventID: string; readonly expectedTaskRevision: number }
         readonly taskGradeStartCheckpoint?: { readonly reviewEventID: string; readonly expectedTaskRevision: number }
         readonly taskAcceptCheckpoint?: { readonly gradeEventID: string; readonly expectedTaskRevision: number }
         readonly taskTurn?: {
@@ -10039,6 +10041,7 @@ export type ServerBoardNativeJournalOutput = {
       | "task-review-bind"
       | "task-review-blocked"
       | "task-review-recorded"
+      | "task-repair-prepared"
       | "task-grade-recorded"
       | "task-accepted"
       | "wp-chain-ready"
@@ -11123,6 +11126,52 @@ export type ServerBoardNativeAdmissionClarifyOutput = {
   readonly eventID: string
   readonly priorReceiptID: string
   readonly revision: number
+}
+
+export type ServerBoardNativeTaskRepairPrepareInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["projectID"]
+  readonly taskID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["taskID"]
+  readonly reviewEventID: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["reviewEventID"]
+  readonly expectedTaskRevision: {
+    readonly projectID: string
+    readonly taskID: string
+    readonly reviewEventID: string
+    readonly expectedTaskRevision: number
+  }["expectedTaskRevision"]
+}
+
+export type ServerBoardNativeTaskRepairPrepareOutput = {
+  readonly kind: "task-repair-queued"
+  readonly status: "queued"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly taskID: string
+  readonly reviewEventID: string
+  readonly expectedTaskRevision: number
+  readonly mandateID: string
+  readonly sessionID: string
+  readonly eventID: string
+  readonly promptID: string
+  readonly admittedSeq: number
+  readonly wakeRequested: false
 }
 
 export type RelayDocumentsListInput = {

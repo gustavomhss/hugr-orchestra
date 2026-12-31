@@ -406,6 +406,8 @@ import type {
   ServerBoardNativeAnswerOutput,
   ServerBoardNativeAdmissionClarifyInput,
   ServerBoardNativeAdmissionClarifyOutput,
+  ServerBoardNativeTaskRepairPrepareInput,
+  ServerBoardNativeTaskRepairPrepareOutput,
   RelayDocumentsListInput,
   RelayDocumentsListOutput,
   RelayDocumentsCreateInput,
@@ -3454,6 +3456,23 @@ export function make(options: ClientOptions) {
               priorDispatchEventID: input["priorDispatchEventID"],
               priorReceiptID: input["priorReceiptID"],
               clarification: input["clarification"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeTaskRepairPrepare: (input: ServerBoardNativeTaskRepairPrepareInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeTaskRepairPrepareOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/task/repair/prepare`,
+            body: {
+              projectID: input["projectID"],
+              taskID: input["taskID"],
+              reviewEventID: input["reviewEventID"],
+              expectedTaskRevision: input["expectedTaskRevision"],
             },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],
