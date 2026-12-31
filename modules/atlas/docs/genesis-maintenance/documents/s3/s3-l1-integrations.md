@@ -263,3 +263,7 @@ Verified native Task and WP checkpoints remain distinct: Task review and accepta
 ## Explicit native owner decision answer — 2026-12-31
 
 The explicit native owner decision handoff is now an actual scoped server route: the canonical answer activity/decision and corresponding native `decision-resolve` event commit together with exact selected scope and revision. Identical replay returns the same receipt, failed native command rolls back the answer, and a previously recorded answer can be applied without a duplicate decision. The verified native column does not advance; no Session/Input creation, model, wake, grade or acceptance is performed. HTTP test receipt is local in-process proof, not real-provider or browser qualification.
+
+### Scoped native plan-repair continuation (2026-12-31)
+
+The existing native planning options/start boundary now recognizes an exact retained Plan Review FIX_FIRST receipt as a separate eligible repair checkpoint. No new HTTP route or public contract; the revised plan re-enters independent review.

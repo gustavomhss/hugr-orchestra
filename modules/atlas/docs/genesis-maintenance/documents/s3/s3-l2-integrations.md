@@ -94,3 +94,7 @@ Consolidated native Board code slice, feature-gated; controlled host and local t
 ## Retained plan review currency — 2026-12-27
 
 Post-diagnostic source specialization qualifies only reserved native retained plan review. The existing initial actual clean Git identity matches the selected grounded context. Checked plan/validation/context equal the selected rows; merge base and existing native actor/origin/latest reviewed identity are retained; complete current Atlas/Git currency is independently observed after the read-only review checks, followed by exact retained row rereads before real artifact proof. Standalone, historical, legacy and code review paths preserve their own evidence acquisition. No source cache, new authority, changed dispatch, or claim of identical timing of every transient state observation. Actual dedicated adversarial fixture checks clean different branch, dirty file preserved, read-time context ABA and changed retained validation refusal, positive exact replay and unchanged journal/inputs. No new plan, Task, review or official closure authority is introduced; original scoped state and resource gates remain. Exact source dispositions and local controlled evidence are in [updates.json](../../updates.json).
+
+### Scoped native plan-repair continuation (2026-12-31)
+
+Read-only native planning options validate the committed repair event and retained input without mutation. Execution consumes only the exact milestone; a promoted unknown input is never automatically retried. Completed plan replay returns the exact retained result.
