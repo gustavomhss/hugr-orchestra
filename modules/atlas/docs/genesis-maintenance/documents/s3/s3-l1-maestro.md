@@ -299,3 +299,7 @@ Local qualification fixture schedule only: seven existing Linux-only driver scen
 ## Explicit native owner decision answer — 2026-12-31
 
 The exceptional owner-facing blocking question now has a scoped answer action backed by the existing owner authority and `decision-resolve` journal command, never a human code-review/grade/closure shortcut. The current WP stays in its canonical column; an already recorded answer is applied only if its standing decision still matches. The next authorized Maestro/seat action remains a separate operation. Opt-in and cap/authority predicates are retained; no model or wake from answering.
+
+### Scoped native plan-repair continuation (2026-12-31)
+
+The exact persisted Plan Review FIX_FIRST receipt resumes the original planning seat and original admission, using existing verified repair staging and settlement. No new authority or automatic launch; explicit owner start only, fresh independent review required.

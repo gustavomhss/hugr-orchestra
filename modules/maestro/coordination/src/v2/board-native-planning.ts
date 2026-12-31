@@ -27,7 +27,7 @@ import {
   BoardQuestionTable,
   BoardDecisionTable,
 } from "@orchestra/core/board/sql"
-import { SessionV2, SessionSubagentModels } from "@orchestra/core/session"
+import { SessionV2, SessionSubagentModels, SessionInput } from "@orchestra/core/session"
 import { SessionInputTable, SessionMessageTable } from "@orchestra/core/session/sql"
 import { AgentV2 } from "@orchestra/core/agent"
 import { LogicalTaskV2 } from "./governance/logical-task"
@@ -319,7 +319,7 @@ export const run = Effect.fn("BoardNativePlanning.run")(function*(s:Services&{ex
   if(transport)yield* transport.pipe(Effect.mapError(e=>refuse(e.reason)))
   return yield* runPrepared(s,yield* stage(s,input),transport)
 })
-export const stageRework=Effect.fn("BoardNativePlanning.stageRework")(function*(s:Services,eventID:string){
+export const inspectRework=Effect.fn("BoardNativePlanning.inspectRework")(function*(s:Services,eventID:string){
  const row=yield* GovernanceRecordsV2.row(s.db,eventID)
  if(!row||row.type!==EventV2.versionedType(BoardSchema.Event.NativeEvent.type,1))return yield* refuse("Missing plan repair dispatch")
  const e=Schema.decodeUnknownSync(BoardSchema.Event.NativeEvent.data)(row.data),a=e.action
@@ -333,16 +333,26 @@ export const stageRework=Effect.fn("BoardNativePlanning.stageRework")(function*(
  const origin=yield* MaestroReviewRecords.verifyBoardOrigin(s,a.receiptRef,{sessionID:b.parentID,boardProjectID:e.projectID,issueID:e.issueID,stage:"plan",validationRecordID:review.validationRecordID,candidateRef:a.candidateRef,reviewerSessionID:e.actor.sessionID,model:e.actor.model})
  if(origin.assistantMessageID!==e.actor.messageID||origin.toolCallID!==e.actor.callID)return yield* refuse("Review actor differs")
  yield* WorkflowAdmissionV2.upstream(s,previousPlan)
- yield* BoardNativeAdmission.verifyForDispatch(s,eventID,previousPlan.admissionMessageID)
+ const admission=yield* BoardNativeAdmission.verifyForDispatch(s,eventID,previousPlan.admissionMessageID)
  const child=yield* s.store.get(b.id);if(!child)return yield* refuse("Retained seat missing; no context recreation")
  yield* s.models.assert(child.id,b.model).pipe(Effect.mapError(x=>refuse(String(x))))
+ yield* route.guard
+ return {child,route,admission}
+})
+export const stageRework=Effect.fn("BoardNativePlanning.stageRework")(function*(s:Services,eventID:string,before?:Effect.Effect<void>){
+ const {child,route}=yield* inspectRework(s,eventID)
+ if(before)yield* before
  const logical=yield* UpstreamProvenanceV2.prepareBoardAuthor(s,eventID).pipe(Effect.mapError(x=>refuse(x.message)))
  yield* route.guard
- const admitted=yield* NativeSession.admit(s.sessions,s.store,route.intent,route.guard,{resume:false}).pipe(Effect.mapError(x=>refuse(String(x))))
+ const admitted=yield* NativeSession.admit(s.sessions,s.store,route.intent,route.guard,{resume:false,before}).pipe(Effect.mapError(x=>refuse(String(x))))
  return {child,route,logical,admitted}
 })
-export const resumeRework=Effect.fn("BoardNativePlanning.resumeRework")(function*(s:Services&{execution:SessionExecution.Interface},eventID:string){
-  return yield* runPrepared(s,yield* stageRework(s,eventID))
+export const resumeRework=Effect.fn("BoardNativePlanning.resumeRework")(function*(s:Services&{execution:SessionExecution.Interface},eventID:string,transport?:Effect.Effect<void,import('@orchestra/core/relay-workflow-binding').RelayWorkflowBinding.Held>){
+ if(transport)yield* transport.pipe(Effect.mapError(e=>refuse(e.reason)))
+ const prepared=yield* stageRework(s,eventID,transport?.pipe(Effect.orDie))
+ const input=yield* SessionInput.find(s.db,NativeSession.promptID(prepared.route.intent))
+ if(!input||input.promotedSeq!==undefined)return yield* refuse("Repair outcome is unknown; recover the exact recorded reply without automatic retry.")
+ return yield* runPrepared(s,prepared,transport)
 })
 type SettleServices = BoardNativeEvidence.Services & {
   readonly board: Pick<Board.Interface, "nativeState" | "nativeCommandWithHost">

@@ -13,6 +13,10 @@ import { RelayWorkflowTransition } from "@orchestra/core/relay-workflow-transiti
 import { RelayWorkflowEvaluator } from "@orchestra/core/relay-workflow-evaluator"
 import type { Requirements } from "@orchestra/relay/test/arm-harness"
 import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionRunner } from "@orchestra/core/session/runner"
+import { Location } from "@orchestra/core/location"
+import { Catalog } from "@orchestra/core/catalog"
+import { MaestroSeats } from "../src/v2/seats-service"
 import { MaestroReviewTools } from "../src/v2/tools/review"
 import { BoardReviewReceipts } from "@orchestra/core/board/review-receipts"
 import { BoardNativeIntegration } from "../src/v2/board-native-integration"
@@ -526,6 +530,36 @@ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fi
 const beforeReworkDrains=repairDrains
 const againReview=yield* reconcileReview(initial)
 expect(againReview).toEqual(repairDTO);expect(repairDrains).toBe(beforeReworkDrains)
+// Verify the actual retained repair through the normal planning-start host on
+// this existing focused controlled FIX_FIRST fixture. No model/network or
+// sandbox claim; all revision, journal, admission and permit checks are real.
+const hostRepair=qualification==='repair-proof'&&tasksV2&&!tasksV3&&!delegated
+const repairCheckpoint={projectID:snap.project.id,dispatchEventID:repair.eventID,expectedRevision:repair.state.revision}
+const withRepairFlags=<A,E>(use:Effect.Effect<A,E>)=>Effect.acquireUseRelease(Effect.sync(()=>{const names=['ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_STAGE','ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_RECONCILE','ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_START_PLANNING'] as const;const saved=names.map(n=>[n,process.env[n]] as const);for(const n of names)process.env[n]='1';return saved}),()=>use,saved=>Effect.sync(()=>{for(const [n,v] of saved){if(v===undefined)delete process.env[n];else process.env[n]=v}}))
+let repairReply:Effect.Success<ReturnType<typeof insertReply>>|undefined,repairRuns=0
+const repairHost=hostRepair?yield* Effect.gen(function*(){
+ const agents=yield* AgentV2.Service
+ yield* agents.transform(d=>{for(const id of ['maestro','archie'])d.update(AgentV2.ID.make(id),a=>{a.native=true;a.engine='orchestra'})})
+ const location=Location.Service.of({directory:AbsolutePath.make(directory),project:{id:coreProjectID,directory:AbsolutePath.make(directory)}})
+ const catalogModel=ModelV2.Info.make({...ModelV2.Info.empty(model.providerID,model.id),api:{type:'aisdk',package:'@ai-sdk/openai',id:model.id}})
+ const catalog=Layer.mock(Catalog.Service,{provider:{get:()=>Effect.succeed(undefined),all:()=>Effect.succeed([]),available:()=>Effect.succeed([])},model:{get:()=>Effect.succeed(catalogModel),all:()=>Effect.succeed([catalogModel]),available:()=>Effect.succeed([catalogModel]),default:()=>Effect.succeed(catalogModel),small:()=>Effect.succeed(catalogModel)}})
+ const withLocation:Parameters<typeof MaestroBoardPlanningHost.make>[0]['withLocation']=(ref,use)=>ref.directory!==location.directory?Effect.fail('Unexpected repair placement'):use.pipe(Effect.provideService(Location.Service,location),Effect.provideService(AgentV2.Service,agents),Effect.provideService(MaestroSeats.Service,MaestroSeats.make(['archie'])),Effect.provide(catalog))
+ const execution:SessionExecution.Interface={...noExec,withRunner:(id,use)=>id!==child?Effect.die('Unexpected repair seat'):Effect.gen(function*(){const runner=yield* SessionRunner.Service;return yield* use(runner)}).pipe(Effect.provide(Layer.mock(SessionRunner.Service,{run:({sessionID,force})=>Effect.gen(function*(){
+  expect(sessionID).toBe(child);expect(force).toBe(false);repairRuns++
+  const permit=yield* BoardPlanningSession.checkRun(db,child);expect(permit?.promptID).toBe(NativeSession.promptID((yield* BoardNativePlanning.inspectRework(services,repair.eventID)).route.intent))
+  expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
+  yield* BoardPlanningSession.checkRun(db,child)
+  repairReply=yield* insertReply(child,SessionMessage.ID.make(permit!.promptID),'archie',planText(correctedProposal))
+ }).pipe(Effect.orDie)})))}
+ return MaestroBoardPlanningHost.make({...services,execution,withLocation,withSettlement:(parent,use)=>parent.id===authority?use(full,publication):Effect.fail('Wrong repair authority')})
+}):undefined
+if(repairHost){
+ const priorInputs=yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)
+ const options=yield* withRepairFlags(repairHost.options(coreProjectID,cap.issue!.id))
+ expect(options).toMatchObject({availability:'available',preparation:{planningStatus:'not-prepared',authorityStatus:'promoted',admissionOutcome:'READY_TO_DRAFT',startCheckpoint:{dispatchEventID:repair.eventID,expectedRevision:repair.state.revision}}})
+ expect(Exit.isFailure(yield* Effect.exit(withRepairFlags(repairHost.startPlanning(coreProjectID,cap.issue!.id,{...repairCheckpoint,expectedRevision:repairCheckpoint.expectedRevision-1}))))).toBe(true)
+ expect(yield* db.select().from(SessionInputTable).all().pipe(Effect.orDie)).toEqual(priorInputs);expect(repairRuns).toBe(0)
+}
 const repairStage=yield* BoardNativePlanning.stageRework(services,repair.eventID)
 expect(repairStage.child.id).toBe(child);expect(repairStage.child.model).toEqual(prepared.child.model);expect(repairStage.logical).toEqual(prepared.logical);expect(repairStage.route.intent.body).toContain(repair.receiptID);expect(repairStage.route.intent.body).toContain('Column ordering not specified')
 const oldPrompt=NativeSession.promptID(prepared.route.intent),newPrompt=NativeSession.promptID(repairStage.route.intent)
@@ -534,9 +568,14 @@ expect((yield* BoardNativePlanning.stageRework(services,repair.eventID)).admitte
 expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:oldPrompt,prompt:{text:prepared.route.intent.body},delivery:'queue',resume:false})))).toBe(true)
 expect(Exit.isFailure(yield* Effect.exit(sessions.prompt({sessionID:child,id:newPrompt,prompt:{text:'forged feedback'},delivery:'queue',resume:false})))).toBe(true)
 expect(Exit.isFailure(yield* Effect.exit(sessions.resume(child)))).toBe(true)
-expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true)
 const repairedProposal=correctedProposal
-const repaired=yield* insertReply(child,newPrompt,'archie',planText(repairedProposal))
+const repaired=repairHost?yield* Effect.gen(function*(){
+ const result=yield* withRepairFlags(repairHost.startPlanning(coreProjectID,cap.issue!.id,repairCheckpoint))
+ expect(result).toMatchObject({kind:'plan-ready',dispatchEventID:repair.eventID,revision:repair.state.revision});expect(repairRuns).toBe(1)
+ expect(yield* withRepairFlags(repairHost.startPlanning(coreProjectID,cap.issue!.id,repairCheckpoint))).toEqual(result);expect(repairRuns).toBe(1)
+ if(!repairReply)return yield* Effect.die('Controlled repair reply missing')
+ return repairReply
+}):yield* Effect.gen(function*(){expect(yield* SessionInput.promoteNextQueued(db,events,child)).toBe(true);return yield* insertReply(child,newPrompt,'archie',planText(repairedProposal))})
 const nextPlan=yield* BoardNativePlanning.settlePlanning(full,publication,repair.eventID)
 expect(nextPlan.state.column).toBe('lucy-plan');expect(nextPlan.planRef).not.toBe(initial.planRef)
 const nextRevision=yield* GovernanceRecordsV2.readWorkflowRevision(db,nextPlan.planRef)
@@ -567,8 +606,13 @@ expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fi
 expect(yield* BoardNativePlanRead.read(planReader,coreProjectID,cap.issue!.id,fixSeq)).toEqual(fixedPublic)
 
 // Controlled second reviewer/analyzer only: actual native APPROVE receipt in fixture, not real sandbox qualification.
-if(!("validationRef" in nextPlan)||!nextPlan.validationRef)return yield* Effect.die("Exact repaired plan validation reference missing")
- const newValidation=yield* GovernanceRecordsV2.readValidation(db,nextPlan.validationRef)
+// The real host already committed plan-ready; its exact replay deliberately
+// omits the fresh-only validationRef. The independently verified plan read
+// and immutable Task graph both bind the same actual validation.
+const repairValidationRef="validationRef" in nextPlan?nextPlan.validationRef:repairHost?newPublic.readiness.validationID:undefined
+if(!repairValidationRef)return yield* Effect.die("Exact repaired plan validation reference missing")
+if(repairHost)expect(nextPlan.state.taskGraph?.validationRef===repairValidationRef).toBe(true)
+const newValidation=yield* GovernanceRecordsV2.readValidation(db,EventV2.ID.make(repairValidationRef))
 if(!newValidation)return yield* Effect.die("Second exact validation missing")
 if(tasksV3){if(nextRevision.revision!=='v4')return yield* Effect.die('Expected actual repaired V4 revision');expect(nextRevision.wpAcceptancePin).toEqual(BoardNative.makeWPAcceptancePin(reviewedPolicy));expect(newPublic.wpAcceptancePin).toEqual(nextRevision.wpAcceptancePin);expect(newValidation.checks.map(c=>c.id).join(',')).toBe(BoardNative.boardPlanGateCheckIDs('tasks-v3',nextRevision.wpAcceptancePin));expect(BoardNative.wpAcceptanceValidationMatches(nextRevision,newValidation)).toBe(true)}
 

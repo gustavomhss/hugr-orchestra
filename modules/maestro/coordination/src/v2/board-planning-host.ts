@@ -56,7 +56,7 @@ type Publication=Parameters<typeof BoardNativePlanning.settlePlanning>[1]
 type Services=Omit<BoardNativePlanning.Services,'board'>&{board:Board.Interface;execution?:SessionExecution.Interface;withLocation:<A,E>(ref:Location.Ref,use:Effect.Effect<A,E,Location.Service|AgentV2.Service|Catalog.Service>)=>Effect.Effect<A,E|unknown>;withSettlement?:<A,E>(parent:Parent,use:(services:SettlementServices,publication:Publication)=>Effect.Effect<A,E>)=>Effect.Effect<A,E|unknown>;withTaskPreparation?:<A,E>(parent:Parent,use:(ports:BoardNativeTaskPreparation.Ports)=>Effect.Effect<A,E>)=>Effect.Effect<A,E|unknown>}
 export function make(s:Services):BoardPlanningHost.Interface {
  const starts=KeyedMutex.makeUnsafe<string>()
- const scope=Effect.fn('BoardPlanningHost.scope')(function*(coreProjectID:string,issueID:string){
+ const scope=Effect.fn('BoardPlanningHost.scope')(function*(coreProjectID:string,issueID:string,allowRepair=false){
   const read=yield* s.board.nativeProject(coreProjectID)
   if(read.kind==='conflict')return yield* refuse('Selected Board association is ambiguous.')
   if(read.kind!=='bound')return yield* missing()
@@ -64,12 +64,15 @@ export function make(s:Services):BoardPlanningHost.Interface {
   const current=yield* s.board.nativeState(read.project.key,card.issue.number)
   const claim=read.campaigns.find(c=>c.activeWPIDs.includes(card.issue.id))
   if(current&&claim&&current.authoritySessionID!==claim.authoritySessionID)return yield* refuse('Current campaign authority differs from card')
-  const unavailable=(reason:string)=>({read,card,current,claim,reason,capture:undefined,method:undefined})
+  const unavailable=(reason:string)=>({read,card,current,claim,reason,capture:undefined,method:undefined,repair:undefined})
   if(read.project.status!=='active'||read.project.githubRepo!==null||card.issue.paused||card.issue.holdBeforeMerge)return unavailable('Project or work package is held.')
   if(claim&&claim.budgetUsd!==null)return unavailable('Campaign resource accounting is not yet qualified for this cap.')
   if(read.project.budgetUsd!==null)return unavailable('Native budget accounting is not yet qualified for this capped project.')
   if(!(yield* BoardNativeProgression.prerequisites(s.db,card.issue.id)))return unavailable('Required native dependency not officially closed.')
-  if(card.kind==='legacy'||(current&&(current.column!=='archie-plan'||current.template!=='standard'||current.decisionID||current.revision>2)))return unavailable('This work package is not in initial native planning.')
+  if(card.kind==='legacy'||(current&&(current.column!=='archie-plan'||current.template!=='standard'||current.decisionID)))return unavailable('This work package is not in native planning.')
+  const latest=allowRepair&&current&&current.revision>2?(yield* BoardNative.readJournalEntries(s.db,read.project.id)).findLast(r=>r.event.issueID===card.issue.id):undefined
+  const repair=current&&latest&&latest.event.revision===current.revision&&latest.event.from==='lucy-plan'&&latest.event.to==='archie-plan'&&latest.event.action.kind==='result'&&latest.event.action.outcome==='review-fix'&&latest.event.action.candidateRef===current.planRef?latest.id:undefined
+  if(current&&current.revision>2&&!repair)return unavailable('This work package is not in initial native planning or an exact retained review repair.')
   const captures=(yield* s.db.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,read.project.id),eq(BoardActivityTable.issue_id,card.issue.id),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),isNull(BoardActivityTable.undone_by))).all().pipe(Effect.orDie)).filter(r=>{const m=r.after?.nativeIntent;return typeof m==='object'&&m!==null&&'commandID' in m&&typeof m.commandID==='string'})
   if(captures.length!==1)return unavailable('Exact captured native intention required.')
   const capture=captures[0]!
@@ -79,11 +82,17 @@ export function make(s:Services):BoardPlanningHost.Interface {
   if(!method)return unavailable('Original planning method differs.')
   const projection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,read.project.id))
   if(method!=='tasks-v3'&&BoardNative.ownerWPAcceptancePolicy(projection,card.issue.id))return unavailable('Owner WP acceptance policy requires the tasks-v3 planning method.')
-  return {read,card,current,claim,capture,method,reason:null}
+  return {read,card,current,claim,capture,method,repair,reason:null}
  })
  const progress=Effect.fn('BoardPlanningHost.progress')(function*(x:Effect.Success<ReturnType<typeof scope>>){
   const blank:S.NativePlanningPreparation={planningInputID:null,planningStatus:'not-prepared',authorityInputID:null,authorityStatus:'not-prepared',admissionOutcome:null}
   if(!x.current?.bindings.archie)return blank
+  if(x.repair){
+   const {route,admission}=yield* BoardNativePlanning.inspectRework(s,x.repair).pipe(Effect.mapError(e=>refuse(e.message)))
+   const id=NativeSession.promptID(route.intent),source=yield* SessionInput.find(s.db,id)
+   if(source){if(!SessionInput.equivalent(source,{sessionID:route.intent.binding.id,prompt:Prompt.make({text:route.intent.body}),delivery:'queue'}))return yield* refuse('Prepared repair input differs.');const raw=yield* s.db.select().from(SessionInputTable).where(eq(SessionInputTable.id,id)).get().pipe(Effect.orDie);if(!raw||raw.wake_requested)return yield* refuse('Repair input unexpectedly scheduled.')}
+   return {planningInputID:source?id:null,planningStatus:source?(source.promotedSeq===undefined?'queued':'promoted'):'not-prepared',authorityInputID:admission.record.messageID,authorityStatus:'promoted',admissionOutcome:'READY_TO_DRAFT',...(BoardPlanningHost.startPlanningEnabled()&&s.execution?{startCheckpoint:{dispatchEventID:x.repair,expectedRevision:x.current.revision}}:{})} satisfies S.NativePlanningPreparation
+  }
   const entries=yield* BoardNative.readJournalEntries(s.db,x.read.project.id)
   const bind=entries.filter(r=>r.event.issueID===x.card.issue.id&&r.event.action.kind==='bind'&&r.event.action.seat==='archie'&&r.event.action.sessionID===x.current!.bindings.archie)
   if(bind.length!==1)return yield* refuse('Exact original planning bind missing.')
@@ -115,9 +124,10 @@ export function make(s:Services):BoardPlanningHost.Interface {
  })
  const options=Effect.fn('BoardPlanningHost.options')(function*(coreProjectID:string,issueID:string){
   if(!BoardPlanningHost.enabled())return BoardPlanningHost.disabled(coreProjectID,issueID)
-  const x=yield* scope(coreProjectID,issueID)
+  const x=yield* scope(coreProjectID,issueID,true)
   const base={coreProjectID,projectID:x.read.project.id,issueID}
   if(x.reason)return {...base,availability:'unavailable' as const,reason:x.reason,authorities:[],preparation:null}
+  if(x.repair&&(!BoardPlanningHost.startPlanningEnabled()||!s.execution))return {...base,availability:'unavailable' as const,reason:'Native plan repair is disabled.',authorities:[],preparation:null}
   const rows=yield* s.db.select({id:SessionTable.id}).from(SessionTable).where(and(eq(SessionTable.project_id,ProjectV2.ID.make(coreProjectID)),eq(SessionTable.agent,'maestro'),isNull(SessionTable.parent_id),isNull(SessionTable.time_archived))).orderBy(asc(SessionTable.id)).all().pipe(Effect.orDie)
   const authorities:Array<S.NativePlanningOptions['authorities'][number]>=[]
   const initial=x.current?(yield* BoardNative.readJournalEntries(s.db,x.read.project.id)).find(r=>r.event.issueID===x.card.issue.id&&r.event.action.kind==='adopt'):undefined
@@ -240,7 +250,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
    // Lost response after completed plan must return the same exact native receipt, with no transport.
    const completed=yield* retained('plan')
    if(Option.isSome(completed))return completed.value
-   const x=yield* scope(coreProjectID,issueID)
+   const x=yield* scope(coreProjectID,issueID,true)
    if(x.reason||!x.capture||!x.method||x.read.project.id!==input.projectID||!x.current||x.current.revision!==input.expectedRevision||!x.current.reservedSeats.archie||!x.current.bindings.archie)return yield* refuse(x.reason??'Exact prepared planning checkpoint required.')
    const prepared=yield* progress(x)
    if(!prepared.startCheckpoint||prepared.startCheckpoint.dispatchEventID!==input.dispatchEventID||prepared.startCheckpoint.expectedRevision!==input.expectedRevision)return yield* refuse('Exact prepared planning dispatch differs.')
@@ -251,12 +261,19 @@ export function make(s:Services):BoardPlanningHost.Interface {
    const transport=Effect.gen(function*(){
     // Evaluated by the native runner before every provider turn, not only by the HTTP handler.
     if(!BoardPlanningHost.startPlanningEnabled())return yield* refuse('Native planning start disabled.')
-    const live=yield* scope(coreProjectID,issueID)
-    if(live.reason||live.read.project.id!==input.projectID||!live.current||live.current.revision!==input.expectedRevision||live.current.authoritySessionID!==parent.id||live.current.bindings.archie!==x.current!.bindings.archie||!isDeepStrictEqual(live.current.reservedSeats.archie,x.current!.reservedSeats.archie)||live.capture?.id!==x.capture!.id||live.method!==x.method||live.claim?.campaignID!==x.claim?.campaignID)return yield* refuse(live.reason??'Planning start authority changed.')
+    const live=yield* scope(coreProjectID,issueID,true)
+    if(live.reason||live.repair!==x.repair||live.read.project.id!==input.projectID||!live.current||live.current.revision!==input.expectedRevision||live.current.authoritySessionID!==parent.id||live.current.bindings.archie!==x.current!.bindings.archie||!isDeepStrictEqual(live.current.reservedSeats.archie,x.current!.reservedSeats.archie)||live.capture?.id!==x.capture!.id||live.method!==x.method||live.claim?.campaignID!==x.claim?.campaignID)return yield* refuse(live.reason??'Planning start authority changed.')
     const currentParent=yield* s.store.get(parent.id)
     if(!currentParent||currentParent.time.archived!==undefined||currentParent.parentID||currentParent.agent!=='maestro'||currentParent.projectID!==coreProjectID||!isDeepStrictEqual(currentParent.location,parent.location)||!isDeepStrictEqual(currentParent.model,parent.model))return yield* refuse('Maestro model or placement changed.')
    }).pipe(Effect.asVoid,Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'BOARD_PLANNING_START_HELD',detail:e.message})),Effect.catchDefect(()=>Effect.fail(new RelayWorkflowBinding.Held({reason:'BOARD_PLANNING_START_HELD'}))))
    yield* transport.pipe(Effect.mapError(e=>refuse(e.detail??e.reason)))
+   // The existing Lucy FIX_FIRST event is the only eligible retained repair.
+   // No new owner admission, planning seat, authority or provider retry.
+   if(x.repair){
+    if(prepared.planningStatus==='promoted')return yield* refuse('Archie repair outcome is unknown; no automatic retry.')
+    yield* BoardNativePlanning.resumeRework({...s,execution},x.repair,transport).pipe(Effect.mapError(e=>refuse(e.message)))
+    return yield* reconcile(coreProjectID,issueID,checkpoint('plan'))
+   }
    // Recover exact prior admission where possible. Never re-run a promoted/unknown frame.
    let admission=yield* retained('admission')
    if(Option.isNone(admission)){

@@ -24,8 +24,10 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
     const current=()=>{if(available.loading||available.error)return undefined;const a=available();return a?.coreProjectID===p.board.coreProjectID&&a.issueID===p.card.issue.id&&(a.projectID===p.board.project.id||a.availability==='disabled')?a:undefined}
     const picked=()=>pending()||authority()||(current()?.authorities.length===1?current()!.authorities[0]!.sessionID:'')
     const preparation=()=>{const observed=current();if(!observed||observed.availability==='unavailable'||observed.availability==='disabled')return null;const p=observed?.preparation;return p?.authorityInputID?p:saved()??p}
-    const both=()=>{const p=preparation();return !!p?.planningInputID&&!!p.authorityInputID&&p.planningStatus!=='not-prepared'&&(p.authorityStatus==='queued'||p.authorityStatus==='promoted')}
-    const statusText=()=>{const p=preparation();if(!p)return '';return p.admissionOutcome==='READY_TO_DRAFT'?t('orchestra.board.native.admissionReady'):p.admissionOutcome==='CLARIFY'?t('orchestra.board.native.admissionClarify'):p.admissionOutcome==='ORIENT'?t('orchestra.board.native.admissionOrient'):p.authorityStatus==='promoted'?t('orchestra.board.native.admissionUnknown'):both()?t('orchestra.board.native.stageSaved'):p.planningInputID||p.authorityStatus==='request-recorded'?t('orchestra.board.native.stagePartial'):''}
+    // A retained review repair reuses the existing admission and seat, not a new staging request.
+    const repair=()=>p.card.native?.column==='archie-plan'&&!!p.card.native.planRef&&!!current()?.preparation?.startCheckpoint
+    const both=()=>{const p=preparation();return !!p?.authorityInputID&&(!!p.planningInputID&&p.planningStatus!=='not-prepared'||repair())&&(p.authorityStatus==='queued'||p.authorityStatus==='promoted')}
+    const statusText=()=>{const p=preparation();if(!p)return '';if(repair())return t(p.planningStatus==='promoted'?'orchestra.board.native.repairRecoverHint':'orchestra.board.native.repairReady');return p.admissionOutcome==='READY_TO_DRAFT'?t('orchestra.board.native.admissionReady'):p.admissionOutcome==='CLARIFY'?t('orchestra.board.native.admissionClarify'):p.admissionOutcome==='ORIENT'?t('orchestra.board.native.admissionOrient'):p.authorityStatus==='promoted'?t('orchestra.board.native.admissionUnknown'):both()?t('orchestra.board.native.stageSaved'):p.planningInputID||p.authorityStatus==='request-recorded'?t('orchestra.board.native.stagePartial'):''}
 
     const submit=async()=>{
       const choice=picked(),a=current(),scope=identity();if(busy()||!choice||(!pending()&&!a?.authorities.some(item=>item.sessionID===choice)))return
@@ -38,19 +40,20 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
       finally{if(writeAbort===controller)setBusy(false)}
     }
     // Only an exact server-observed checkpoint offers the separate, explicit cost-bearing start action.
-    const startCheckpoint=()=>{const a=current(),checkpoint=a?.preparation?.startCheckpoint,outcome=a?.preparation?.admissionOutcome;return a?.availability==='available'&&(!outcome||outcome==='READY_TO_DRAFT')&&checkpoint&&checkpoint.expectedRevision===p.card.native?.revision?checkpoint:undefined}
-    const [started,setStarted]=createSignal('')
+    const [started,setStarted]=createSignal(''),[confirmedRepair,setConfirmedRepair]=createSignal('')
+    const checkpointKey=(c:{dispatchEventID:string;expectedRevision:number})=>JSON.stringify([c.dispatchEventID,c.expectedRevision])
+    const startCheckpoint=()=>{const a=current(),checkpoint=a?.preparation?.startCheckpoint,outcome=a?.preparation?.admissionOutcome;return a?.availability==='available'&&(!outcome||outcome==='READY_TO_DRAFT')&&checkpoint&&checkpoint.expectedRevision===p.card.native?.revision&&(!repair()||confirmedRepair()!==checkpointKey(checkpoint))?checkpoint:undefined}
     const start=async()=>{
       const checkpoint=startCheckpoint(),scope=identity()
       if(busy()||!checkpoint)return
-      const {coreProjectID,project}=p.board,issueID=p.card.issue.id
+      const {coreProjectID,project}=p.board,issueID=p.card.issue.id,previousPlan=repair()?p.card.native?.planRef:undefined
       setBusy(true);setProblem('');setStarted('')
       const controller=new AbortController();writeAbort=controller
       try{
         const result=await api().nativePlanningStart({coreProjectID,issueID,projectID:project.id,...checkpoint},{signal:controller.signal})
         if(controller.signal.aborted||identity()!==scope)return
-        if(result.coreProjectID!==coreProjectID||result.projectID!==project.id||result.issueID!==issueID||result.dispatchEventID!==checkpoint.dispatchEventID||result.revision!==checkpoint.expectedRevision||(result.kind!=='admission-recorded'&&result.kind!=='plan-ready'))throw Error('Planning start receipt mismatch')
-        if(result.kind==='plan-ready')setStarted(t('orchestra.board.native.startPlanReady'))
+        if(result.coreProjectID!==coreProjectID||result.projectID!==project.id||result.issueID!==issueID||result.dispatchEventID!==checkpoint.dispatchEventID||result.revision!==checkpoint.expectedRevision||(result.kind!=='admission-recorded'&&result.kind!=='plan-ready')||(previousPlan&&(result.kind!=='plan-ready'||!result.planRef||result.planRef===previousPlan||!result.eventID)))throw Error('Planning start receipt mismatch')
+        if(result.kind==='plan-ready'){setStarted(t('orchestra.board.native.startPlanReady'));if(previousPlan)setConfirmedRepair(checkpointKey(checkpoint))}
         p.onRefresh();void actions.refetch()
       }catch(e){if(!controller.signal.aborted&&identity()===scope){setProblem(refusal(e)??t('orchestra.board.native.startUnconfirmed'));p.onRefresh();void actions.refetch()}}
       finally{if(writeAbort===controller)setBusy(false)}
@@ -72,9 +75,9 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
           <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" classList={{primary:!busy()&&!!picked()}} disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
         </>}><p role="status" class="native-accepted">{started()||statusText()}</p>
           <Show when={problem()}><p role="alert">{problem()}</p></Show>
-          <Show when={startCheckpoint()}><p class="board-quiet">{t('orchestra.board.native.startHint')}</p></Show>
+          <Show when={startCheckpoint()}><p class="board-quiet">{t(repair()?'orchestra.board.native.repairHint':'orchestra.board.native.startHint')}</p></Show>
           <div class="native-action-buttons">
-            <Show when={startCheckpoint()}><button type="button" class="mx-btn" classList={{primary:!busy()}} disabled={busy()} onClick={()=>void start()}>{t(busy()?'orchestra.board.native.startRunning':'orchestra.board.native.startPlanning')}</button></Show>
+            <Show when={startCheckpoint()}><button type="button" class="mx-btn" classList={{primary:!busy()}} disabled={busy()} onClick={()=>void start()}>{t(busy()?'orchestra.board.native.startRunning':repair()?(preparation()?.planningStatus==='promoted'?'orchestra.board.native.repairRecover':'orchestra.board.native.repairStart'):'orchestra.board.native.startPlanning')}</button></Show>
             <button type="button" class="mx-btn" disabled={busy()} onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button>
           </div></Show>
       </section>
