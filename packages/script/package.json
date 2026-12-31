@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@orchestra/schema": "workspace:*",
-    "semver": "^7.6.3",
+    "semver": "catalog:",
     "typescript": "catalog:"
   },
   "devDependencies": {
