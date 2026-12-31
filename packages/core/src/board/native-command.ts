@@ -414,6 +414,7 @@ if(created.sessionID!==child.id||created.parentID!==x.parent.id||created.project
             case 'task-candidate-recorded':
             case 'task-accepted':
             case 'task-grade-recorded':
+            case 'task-repair-prepared':
             case 'task-review-blocked':
             case 'task-review-recorded':
             case 'task-review-bind':

@@ -42,20 +42,43 @@ import type { ProjectJournalEntry } from "./native-state"
 
 
 
-type FirstTaskInput={sessionID:string;promptID:string;admittedSeq:number;prompt:string;model:Model.Ref}
+export type TaskRoundHistory=readonly {readonly prompt:string;readonly receipt:typeof Board.NativeTaskTurnProof.Type}[]
+type FirstTaskInput={sessionID:string;promptID:string;admittedSeq:number;prompt:string;model:Model.Ref;history?:TaskRoundHistory}
+type TaskInputRow=typeof SessionInputTable.$inferSelect
+type TaskMessageRow=typeof SessionMessageTable.$inferSelect
+type TaskAttemptRow=typeof SessionExecutionAttemptTable.$inferSelect
 
-const taskPromotedInput=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,all=false){
- const inputs=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionSchema.ID.make(x.sessionID))).limit(2).all().pipe(Effect.orDie);const q=inputs[0],encoded=Schema.encodeSync(Prompt)(Prompt.make({text:x.prompt}))
- if(inputs.length!==1||!q||q.id!==x.promptID||q.admitted_seq!==x.admittedSeq||q.promoted_seq===null||q.promoted_seq<=q.admitted_seq||q.delivery!=='queue'||q.wake_requested||q.prompt_context!==null||!equal(q.prompt,encoded))return yield* refused('Exact promoted Task input missing')
- const at=(seq:number)=>db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.seq,seq))).get().pipe(Effect.orDie)
- const a=yield* at(q.admitted_seq),p=yield* at(q.promoted_seq)
- if(!a||a.type!==EventV2.versionedType(SessionEvent.PromptAdmitted.type,SessionEvent.PromptAdmitted.durable!.version)||!p||p.type!==EventV2.versionedType(SessionEvent.Prompted.type,SessionEvent.Prompted.durable!.version))return yield* refused('Exact durable Task input missing')
- for(const v of [Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(a.data),Schema.decodeUnknownSync(SessionEvent.Prompted.data)(p.data)])if(v.sessionID!==x.sessionID||v.messageID!==x.promptID||v.delivery!=='queue'||v.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(v.prompt),encoded))return yield* refused('Exact durable Task input differs')
- const selection=db.select().from(SessionMessageTable).where(eq(SessionMessageTable.session_id,SessionSchema.ID.make(x.sessionID))).orderBy(asc(SessionMessageTable.seq))
- const messages=yield* (all?selection:selection.limit(3)).all().pipe(Effect.orDie)
+const proveTaskAdmitted=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,q:TaskInputRow,admissionCommit=false){
+ const encoded=Schema.encodeSync(Prompt)(Prompt.make({text:x.prompt}))
+ if(q.session_id!==x.sessionID||q.id!==x.promptID||q.admitted_seq!==x.admittedSeq||q.delivery!=='queue'||q.wake_requested||q.prompt_context!==null||!equal(q.prompt,encoded))return yield* refused('Exact admitted Task input missing')
+ const a=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.seq,q.admitted_seq))).get().pipe(Effect.orDie)
+ // EventV2 runs the input projector before the private admission commit hook,
+ // and inserts the sealed event immediately after. Only that hook can inspect
+ // the exact next unpromoted projection; all other reads require the event.
+ if(!a&&admissionCommit&&q.promoted_seq===null&&q.admitted_seq===(yield* EventV2.latestSequence(db,x.sessionID))+1)return encoded
+ if(!a||a.type!==EventV2.versionedType(SessionEvent.PromptAdmitted.type,SessionEvent.PromptAdmitted.durable!.version))return yield* refused('Exact durable Task input missing')
+ const v=Schema.decodeUnknownSync(SessionEvent.PromptAdmitted.data)(a.data)
+ if(v.sessionID!==x.sessionID||v.messageID!==x.promptID||v.delivery!=='queue'||v.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(v.prompt),encoded))return yield* refused('Exact durable Task input differs')
+ return encoded
+})
+const proveTaskPromoted=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,q:TaskInputRow,messages:readonly TaskMessageRow[]){
+ const encoded=yield* proveTaskAdmitted(db,x,q)
+ if(q.promoted_seq===null||q.promoted_seq<=q.admitted_seq)return yield* refused('Exact promoted Task input missing')
+ const p=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,x.sessionID),eq(EventV2.EventTable.seq,q.promoted_seq))).get().pipe(Effect.orDie)
+ if(!p||p.type!==EventV2.versionedType(SessionEvent.Prompted.type,SessionEvent.Prompted.durable!.version))return yield* refused('Exact durable Task input missing')
+ const v=Schema.decodeUnknownSync(SessionEvent.Prompted.data)(p.data)
+ if(v.sessionID!==x.sessionID||v.messageID!==x.promptID||v.delivery!=='queue'||v.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(v.prompt),encoded))return yield* refused('Exact durable Task input differs')
  if(!messages[0]||messages[0].type!=='user'||messages[0].id!==q.id||messages[0].seq!==q.promoted_seq)return yield* refused('Exact Task promoted projection missing')
  const user=Schema.decodeUnknownSync(SessionMessage.User)({...messages[0].data,id:messages[0].id,type:'user'})
  if(user.promptContext!==undefined||!equal(Schema.encodeSync(Prompt)(Prompt.fromUserMessage(user)),encoded))return yield* refused('Exact Task promoted projection differs')
+ return DateTime.toEpochMillis(v.timestamp)
+})
+const taskPromotedInput=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,all=false){
+ const inputs=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,SessionSchema.ID.make(x.sessionID))).limit(2).all().pipe(Effect.orDie);const q=inputs[0]
+ if(inputs.length!==1||!q)return yield* refused('Exact promoted Task input missing')
+ const selection=db.select().from(SessionMessageTable).where(eq(SessionMessageTable.session_id,SessionSchema.ID.make(x.sessionID))).orderBy(asc(SessionMessageTable.seq))
+ const messages=yield* (all?selection:selection.limit(3)).all().pipe(Effect.orDie)
+ yield* proveTaskPromoted(db,x,q,messages)
  return {q,messages}
 },Effect.catchDefect(()=>Effect.fail(refused('Task promoted input acquisition failed'))))
 
@@ -88,10 +111,10 @@ export const wpIntegrationAssessmentProof=Effect.fnUntraced(function*(db:Databas
 
 export const taskQualifiedLocalTools=['read','write','edit'] as const
 
-export const taskLocalTranscript=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,complete:boolean){
- const {q,messages}=yield* taskPromotedInput(db,x,true),assistants=messages.slice(1)
+const proveTaskLocalTranscript=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,q:TaskInputRow,messages:readonly TaskMessageRow[],attempts:readonly TaskAttemptRow[],complete:boolean,boundary?:{promotedAt:number;nextAdmittedSeq?:number}){
+ const assistants=messages.slice(1)
  if(complete&&assistants.length<2||assistants.some(m=>m.type!=='assistant'))return yield* refused('Exact native Tool continuation transcript missing')
- const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).orderBy(asc(SessionExecutionAttemptTable.step)).all().pipe(Effect.orDie)
+ if(boundary&&attempts.some(a=>a.dispatched_at===null||a.dispatched_at<boundary.promotedAt))return yield* refused('Task dispatch predates its generation')
  const previous=attempts.filter(a=>a.phase==='settled'),active=attempts.filter(a=>a.phase!=='settled')
  if(previous.length!==assistants.length||active.length>(complete?0:1)||active.some(a=>a.phase!=='dispatching'||a.step!==assistants.length+1||a.terminal)||previous.some((a,i)=>a.step!==i+1||a.terminal||a.reason!==null||a.finished_at===null||a.dispatched_at===null))return yield* refused('Native Tool continuation attempt differs')
  const prior:Array<typeof Board.NativeTaskLocalStep.Type>=[];let final:Omit<typeof Board.NativeTaskTurnProof.Type,'continuations'>|undefined,previousSeq=q.promoted_seq!
@@ -102,6 +125,7 @@ export const taskLocalTranscript=Effect.fnUntraced(function*(db:Database.Interfa
   const starts=yield* steps(SessionEvent.Step.Started),ends=yield* steps(SessionEvent.Step.Ended),failed=yield* steps(SessionEvent.Step.Failed)
   if(starts.length!==1||ends.length!==1||failed.length||starts[0]!.seq<=previousSeq||ends[0]!.seq<=starts[0]!.seq)return yield* refused('Native continuation accounting missing')
   const start=Schema.decodeUnknownSync(SessionEvent.Step.Started.data)(starts[0]!.data),end=Schema.decodeUnknownSync(SessionEvent.Step.Ended.data)(ends[0]!.data)
+  if(boundary&&(attempt.dispatched_at!>DateTime.toEpochMillis(start.timestamp)||attempt.finished_at!<DateTime.toEpochMillis(end.timestamp)||boundary.nextAdmittedSeq!==undefined&&ends[0]!.seq>=boundary.nextAdmittedSeq))return yield* refused('Task continuation crosses its generation boundary')
   if(start.sessionID!==x.sessionID||start.assistantMessageID!==reply.id||start.agent!=='backend'||start.model.providerID!==x.model.providerID||start.model.id!==x.model.id||start.model.variant!==x.model.variant||end.sessionID!==x.sessionID||end.assistantMessageID!==reply.id||end.finish!==reply.finish)return yield* refused('Native continuation accounting identity differs');previousSeq=ends[0]!.seq
   for(const part of reply.content){
    if(part.type==='tool')continue
@@ -140,6 +164,71 @@ export const taskLocalTranscript=Effect.fnUntraced(function*(db:Database.Interfa
  }
  if(complete&&!final)return yield* refused('Exact final native Task reply absent')
  return {prior,final}
+},Effect.catchDefect(()=>Effect.fail(refused('Native Tool transcript acquisition failed'))))
+
+/**
+ * For a repair, all earlier prompt and native turn receipts are a closed prefix of
+ * the same Session, not additional inputs eligible for promotion. Recovery step
+ * counters restart at 1 after each new queued prompt; attempts are partitioned
+ * by the exact retained receipt identifiers, never by an ambiguous step number.
+ */
+type TaskRoundScope={sessionID:string;promptID:string;prompt:string;model:Model.Ref;history:TaskRoundHistory;admittedSeq?:number}
+const readTaskRoundCustody=Effect.fnUntraced(function*(db:Database.Interface['db'],x:TaskRoundScope,admissionCommit:boolean){
+ if(!x.history.length||x.history.length>99)return yield* refused('Exact Task repair history required')
+ const sid=SessionSchema.ID.make(x.sessionID)
+ const inputs=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,sid)).orderBy(asc(SessionInputTable.admitted_seq)).limit(x.history.length+2).all().pipe(Effect.orDie)
+ const messages=yield* db.select().from(SessionMessageTable).where(eq(SessionMessageTable.session_id,sid)).orderBy(asc(SessionMessageTable.seq)).all().pipe(Effect.orDie)
+ const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,sid),isNotNull(SessionExecutionAttemptTable.dispatched_at))).all().pipe(Effect.orDie)
+ if(inputs.length!==x.history.length&&inputs.length!==x.history.length+1||new Set([...x.history.map(h=>h.receipt.promptID),x.promptID]).size!==x.history.length+1)return yield* refused('Exact Task generation input history differs')
+ const used=new Set<string>()
+ let offset=0,priorSeq=-1
+ for(const [i,h] of x.history.entries()){
+  const r=h.receipt,q=inputs[i]
+  if(!q||q.id!==r.promptID||q.admitted_seq!==r.admittedSeq||q.promoted_seq!==r.promotedSeq||q.admitted_seq<=priorSeq||!r.continuations?.length)return yield* refused('Exact prior Task round missing')
+  const prev={sessionID:x.sessionID,promptID:r.promptID,prompt:h.prompt,admittedSeq:r.admittedSeq,model:x.model},count=r.continuations.length+2
+  const roundMessages=messages.slice(offset,offset+count),promotedAt=yield* proveTaskPromoted(db,prev,q,roundMessages)
+  const ids=[...r.continuations.map(c=>c.executionAttemptID),r.executionAttemptID]
+  const roundAttempts=ids.map(id=>attempts.find(a=>a.id===id))
+  if(new Set(ids).size!==ids.length||ids.some(id=>used.has(id))||roundAttempts.some(a=>!a))return yield* refused('Exact prior Task attempt identity differs')
+  const proof=yield* proveTaskLocalTranscript(db,prev,q,roundMessages,roundAttempts.filter((a):a is TaskAttemptRow=>a!==undefined),true,{promotedAt,nextAdmittedSeq:inputs[i+1]?.admitted_seq})
+  if(!proof.final||!equal({...proof.final,continuations:proof.prior},r))return yield* refused('Exact prior Task turn receipt changed')
+  for(const id of ids)used.add(id)
+  const end=yield* db.select().from(EventV2.EventTable).where(eq(EventV2.EventTable.id,EventV2.ID.make(r.stepEndedEventID))).get().pipe(Effect.orDie)
+  if(!end||end.aggregate_id!==sid||end.seq<=q.promoted_seq!)return yield* refused('Exact prior Task terminal sequence missing')
+  priorSeq=end.seq;offset+=count
+ }
+ const q=inputs[x.history.length],roundMessages=messages.slice(offset),roundAttempts=attempts.filter(a=>!used.has(a.id)).sort((a,b)=>a.step-b.step)
+ if(!q){
+  if(admissionCommit||x.admittedSeq!==undefined||roundMessages.length||roundAttempts.length)return yield* refused('Task repair has unaccounted execution before admission')
+  return {q, messages:roundMessages, attempts:roundAttempts}
+ }
+ if(q.id!==x.promptID||q.admitted_seq<=priorSeq||x.admittedSeq!==undefined&&x.admittedSeq!==q.admitted_seq)return yield* refused('Exact active Task repair input differs')
+ const active={...x,admittedSeq:q.admitted_seq}
+ if(q.promoted_seq===null){
+  yield* proveTaskAdmitted(db,active,q,admissionCommit)
+  if(roundMessages.length||roundAttempts.length)return yield* refused('Unpromoted Task repair has unaccounted execution')
+  return {q,messages:roundMessages,attempts:roundAttempts}
+ }
+ if(admissionCommit)return yield* refused('Task admission commit cannot inspect a promoted input')
+ const promotedAt=yield* proveTaskPromoted(db,active,q,roundMessages)
+ if(roundMessages.slice(1).some(m=>m.type!=='assistant'))return yield* refused('Unexpected additional Task repair message')
+ if(roundAttempts.some(a=>a.dispatched_at===null||a.dispatched_at<promotedAt))return yield* refused('Task repair dispatch predates active promotion')
+ return {q,messages:roundMessages,attempts:roundAttempts,promotedAt}
+},Effect.catchDefect(()=>Effect.fail(refused('Task repair history acquisition failed'))))
+
+export const taskRoundCustody=(db:Database.Interface['db'],x:TaskRoundScope)=>readTaskRoundCustody(db,x,false)
+/** For the host's private PromptAdmitted beforeCommit callback only; not a durable queue proof. */
+export const taskRoundAdmissionCommit=(db:Database.Interface['db'],x:TaskRoundScope)=>readTaskRoundCustody(db,x,true)
+
+export const taskLocalTranscript=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput,complete:boolean){
+ if(x.history?.length){
+  const w=yield* taskRoundCustody(db,{...x,history:x.history})
+  if(!w.q||w.promotedAt===undefined)return yield* refused('Exact active promoted Task repair input missing')
+  return yield* proveTaskLocalTranscript(db,x,w.q,w.messages,w.attempts,complete,{promotedAt:w.promotedAt})
+ }
+ const {q,messages}=yield* taskPromotedInput(db,x,true)
+ const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).orderBy(asc(SessionExecutionAttemptTable.step)).all().pipe(Effect.orDie)
+ return yield* proveTaskLocalTranscript(db,x,q,messages,attempts,complete)
 },Effect.catchDefect(()=>Effect.fail(refused('Native Tool transcript acquisition failed'))))
 
 export const taskLocalTurnProof=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput){const p=yield* taskLocalTranscript(db,x,true);if(!p.final||!p.prior.length)return yield* refused('Exact native Tool turn missing');return {...p.final,continuations:p.prior} satisfies typeof Board.NativeTaskTurnProof.Type})
@@ -259,12 +348,22 @@ export const taskReviewBlockedNativeProof=Effect.fnUntraced(function*(db:Databas
 
 /** A terminal native interrupted dispatch is an observed uncertainty, never a successful outcome. */
 export const taskTurnHeldProof=Effect.fnUntraced(function*(db:Database.Interface['db'],x:FirstTaskInput){
- const {q,messages}=yield* taskPromotedInput(db,x)
- if(messages.length>2||messages.length===2&&messages[1]!.type!=='assistant')return yield* refused('Unexpected Task interrupted transcript')
- const attempts=yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).limit(2).all().pipe(Effect.orDie)
- const a=attempts[0]
- if(attempts.length!==1||!a||(a.phase!=='settled'&&a.phase!=='held')||a.terminal||a.step!==1||a.dispatched_at===null||a.finished_at===null||!(a.reason==='failed'||a.reason==='interrupted'||a.reason==='provider-outcome-unknown'||a.reason==='tool-outcome-unknown'))return yield* refused('No exact interrupted Task dispatch evidence')
- if(messages[1]){const reply=Schema.decodeUnknownSync(SessionMessage.Assistant)({...messages[1].data,id:messages[1].id,type:'assistant'});if(reply.agent!=='backend'||reply.model.providerID!==x.model.providerID||reply.model.id!==x.model.id||reply.model.variant!==x.model.variant)return yield* refused('Interrupted Task transcript differs')}
+ const w=x.history?.length?yield* taskRoundCustody(db,{...x,history:x.history}):undefined
+ if(w&&(!w.q||w.promotedAt===undefined))return yield* refused('Exact active promoted Task repair input missing')
+ const {q,messages}=w?.q?{q:w.q,messages:w.messages}:yield* taskPromotedInput(db,x)
+ const attempts=w?.attempts??(yield* db.select().from(SessionExecutionAttemptTable).where(and(eq(SessionExecutionAttemptTable.session_id,SessionSchema.ID.make(x.sessionID)),isNotNull(SessionExecutionAttemptTable.dispatched_at))).limit(2).all().pipe(Effect.orDie))
+ const completed=w?attempts.length-1:0,a=attempts[completed]
+ if(completed<0||!w&&attempts.length!==1||!a||(a.phase!=='settled'&&a.phase!=='held')||a.terminal||a.step!==completed+1||a.dispatched_at===null||a.finished_at===null||!(a.reason==='failed'||a.reason==='interrupted'||a.reason==='provider-outcome-unknown'||a.reason==='tool-outcome-unknown'))return yield* refused('No exact interrupted Task dispatch evidence')
+ if(messages.length<completed+1||messages.length>completed+2||messages.slice(1).some(m=>m.type!=='assistant'))return yield* refused('Unexpected Task interrupted transcript')
+ // A repair may stop after settled local continuations. They are still exact
+ // prior effects of this round, not a license to resend its promoted input.
+ if(w&&completed>0){
+  const before=attempts.slice(0,completed)
+  yield* proveTaskLocalTranscript(db,x,q,messages.slice(0,completed+1),before,false,{promotedAt:w.promotedAt!})
+  if(before.some(p=>p.finished_at===null||p.finished_at>a.dispatched_at!))return yield* refused('Interrupted Task repair overlaps settled continuation')
+ }
+ const interrupted=messages[completed+1]
+ if(interrupted){const reply=Schema.decodeUnknownSync(SessionMessage.Assistant)({...interrupted.data,id:interrupted.id,type:'assistant'});if(reply.agent!=='backend'||reply.model.providerID!==x.model.providerID||reply.model.id!==x.model.id||reply.model.variant!==x.model.variant)return yield* refused('Interrupted Task transcript differs')}
  return {promptID:x.promptID,admittedSeq:q.admitted_seq,promotedSeq:q.promoted_seq!,executionAttemptID:a.id,attemptPhase:a.phase,nativeReason:a.reason} satisfies typeof Board.NativeTaskTurnHeldProof.Type
 },Effect.catchDefect(()=>Effect.fail(refused('Interrupted Task evidence acquisition failed'))))
 
@@ -299,7 +398,7 @@ export function publicScopes(p:ProjectProjection){return {campaigns:[...p.campai
 // Task graph uses its own verified Task receipts; this read flag is not a gate.
 export function publicState(s:NativeState):Board.NativeReadState {if(s.column==='finished'&&!s.closureRef)throw new Error('Native closure receipt is missing');return {column:s.column,revision:s.revision,seat:seatForColumn(s.column)??null,decisionID:s.decisionID??null,planRef:s.planRef??null,candidateRef:s.candidateRef??null,planReviewRef:s.planReviewRef??null,backendRef:s.backendRef??null,reviewedRef:s.reviewedRef??null,integrationRef:s.integrationRef??null,closureRef:s.closureRef??null,mandateWaiting:!s.taskGraph&&executionColumn(s)&&!(s.column==='integration'&&s.wpChain)&&!activeMandate(s)}}
 
-export function publicJournalEntry(row:{readonly id:string;readonly seq:number;readonly event:Board.NativeEventData}):Board.NativeJournalEntry{const e=row.event,a=e.action;return {id:row.id,seq:row.seq,revision:e.revision,occurredAt:e.occurredAt??null,actor:{kind:e.actor.kind,seat:e.actor.seat},kind:a.kind,taskID:isTaskAction(a)?a.taskID:null,from:e.from,to:e.to,outcome:a.kind==='result'?a.outcome:null,text:a.kind==='admission-clarified'?a.clarification:a.kind==='message'||a.kind==='decision-request'||a.kind==='decision-resolve'?a.text:(a.kind==='mandate-revoke'||a.kind==='task-revoke')?a.reason:a.kind==='result'?a.feedback??null:null,toSeat:a.kind==='message'?a.toSeat:null,receiptRef:a.kind==='admission-clarified'?a.priorReceiptID:a.kind==='wp-chain-close'?a.receiptRef:a.kind==='wp-chain-assessment'?a.receipt.turn.replyID:a.kind==='wp-chain-bind'?a.sessionID:a.kind==='wp-chain-queued'?a.promptID:a.kind==='wp-chain-ready'?a.proof.headSHA:a.kind==='task-accepted'?a.proof.commitSHA:a.kind==='task-grade-recorded'?a.proof.anchor:a.kind==='task-review-blocked'?a.receipt.replyID:a.kind==='task-review-recorded'?a.reviewReceiptID:a.kind==='task-review-bind'?a.reviewerSessionID:a.kind==='task-candidate-recorded'?a.receipt.turnEventID:a.kind==='task-turn-held'?a.receipt.executionAttemptID:a.kind==='task-turn-recorded'?a.receipt.stepEndedEventID:a.kind==='task-placed'?a.placement.registrationID:a.kind==='task-authorize'?a.reservationID:a.kind==='task-queued'?a.promptID:a.kind==='result'||a.kind==='close'?a.receiptRef:null,candidateRef:a.kind==='wp-chain-ready'||a.kind==='wp-chain-bind'||a.kind==='wp-chain-queued'||a.kind==='wp-chain-assessment'||a.kind==='wp-chain-close'?a.chainRef:a.kind==='task-candidate-recorded'?a.receipt.tree:a.kind==='result'||a.kind==='close'?a.candidateRef??null:null,questionID:a.kind==='decision-request'||a.kind==='decision-resolve'?a.questionID:null,decisionID:a.kind==='decision-resolve'?a.decisionID:null,...(a.kind==='wp-chain-assessment'?{assessmentVerdict:a.receipt.report.verdict}:{})}}
+export function publicJournalEntry(row:{readonly id:string;readonly seq:number;readonly event:Board.NativeEventData}):Board.NativeJournalEntry{const e=row.event,a=e.action;return {id:row.id,seq:row.seq,revision:e.revision,occurredAt:e.occurredAt??null,actor:{kind:e.actor.kind,seat:e.actor.seat},kind:a.kind,taskID:isTaskAction(a)?a.taskID:null,from:e.from,to:e.to,outcome:a.kind==='result'?a.outcome:null,text:a.kind==='admission-clarified'?a.clarification:a.kind==='message'||a.kind==='decision-request'||a.kind==='decision-resolve'?a.text:(a.kind==='mandate-revoke'||a.kind==='task-revoke')?a.reason:a.kind==='result'?a.feedback??null:null,toSeat:a.kind==='message'?a.toSeat:null,receiptRef:a.kind==='admission-clarified'?a.priorReceiptID:a.kind==='wp-chain-close'?a.receiptRef:a.kind==='wp-chain-assessment'?a.receipt.turn.replyID:a.kind==='wp-chain-bind'?a.sessionID:a.kind==='wp-chain-queued'?a.promptID:a.kind==='wp-chain-ready'?a.proof.headSHA:a.kind==='task-accepted'?a.proof.commitSHA:(a.kind==='task-grade-recorded'||a.kind==='task-repair-prepared')?a.proof.anchor:a.kind==='task-review-blocked'?a.receipt.replyID:a.kind==='task-review-recorded'?a.reviewReceiptID:a.kind==='task-review-bind'?a.reviewerSessionID:a.kind==='task-candidate-recorded'?a.receipt.turnEventID:a.kind==='task-turn-held'?a.receipt.executionAttemptID:a.kind==='task-turn-recorded'?a.receipt.stepEndedEventID:a.kind==='task-placed'?a.placement.registrationID:a.kind==='task-authorize'?a.reservationID:a.kind==='task-queued'?a.promptID:a.kind==='result'||a.kind==='close'?a.receiptRef:null,candidateRef:a.kind==='wp-chain-ready'||a.kind==='wp-chain-bind'||a.kind==='wp-chain-queued'||a.kind==='wp-chain-assessment'||a.kind==='wp-chain-close'?a.chainRef:a.kind==='task-candidate-recorded'?a.receipt.tree:a.kind==='task-repair-prepared'?a.candidateEventID:a.kind==='result'||a.kind==='close'?a.candidateRef??null:null,questionID:a.kind==='decision-request'||a.kind==='decision-resolve'?a.questionID:null,decisionID:a.kind==='decision-resolve'?a.decisionID:null,...(a.kind==='wp-chain-assessment'?{assessmentVerdict:a.receipt.report.verdict}:{})}}
 
 export const readStateAt = Effect.fnUntraced(function* (
   db: Database.Interface["db"],

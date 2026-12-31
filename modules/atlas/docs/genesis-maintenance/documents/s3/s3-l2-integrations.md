@@ -106,3 +106,7 @@ Read-only planning options validate the real recorded admission before exposing 
 ### Native admission clarification generation (2026-12-31)
 
 The new generation is a native owner clarification journal action (not a second card or question). Old no-wake queued input remains immutable and is fenced by the current binding; explicit deterministic reserve/bind and frame staging reuse the existing authority, session and logical attribution mechanisms. No feature default changes.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+The explicit native Task correction reuses the recorded child and Relay identity and rechecks the previously reviewed tree, delta digest, direct Git ref, physical placement and approved write scope through first transport. Only the active round can acquire the private run capability; past inputs, candidates and reviews cannot grant another tool or accept action.

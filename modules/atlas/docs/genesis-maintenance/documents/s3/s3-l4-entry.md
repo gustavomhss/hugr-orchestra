@@ -124,3 +124,7 @@ The existing native planning GET provides additive exact CLARIFY details; the sa
 ### Native admission clarification generation (2026-12-31)
 
 Workroom exposes only the current exact recorded clarification and a bounded owner text field. Registering clarification has no model call; the separate prepare action queues the fresh generation and Start planning is explicit. Refresh after uncertain ACK observes the new generation rather than repeating the POST.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+The native repair preparation entry is enabled only by existing Task start and grade opt-ins and exact current reviewed scope. It queues without model transport; the current Task start endpoint consumes the new exact queue, not the older review or an arbitrary prompt.

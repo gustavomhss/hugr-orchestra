@@ -191,3 +191,7 @@ The additive Board read exposes verified non-approval Task findings, not a new R
 ### Native admission clarification generation (2026-12-31)
 
 This admission-only continuation is before a plan or Task exists. No Relay grant, Task correction generation, workflow reservation, execution, grade, candidate acceptance, WP integration or official closure predicate changes. Existing independent Task findings remain read-only and bound to their actual review.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+A verified Task FIX_FIRST must grade cold-review FAIL on the existing exact Relay arm, with its real checklist and package/permission/sandbox requirements, before another queue can be recorded. The actual signed gate-fail advances attempt/ledger exactly once; exhausted or unavailable evaluation stays held. No rearm, retry-budget reset or cold-review pass substitution. The later signed grade binds the fresh independent review and actual cursor; official accepted Git parent remains the original authorized base.

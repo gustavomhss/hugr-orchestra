@@ -311,3 +311,7 @@ A real CLARIFY outcome now projects the verified receipt reason and exact assess
 ### Native admission clarification generation (2026-12-31)
 
 A clarification generation preserves the captured intention, original planning method/model, exact Maestro root, recorded receipt and ordered owner clarification lineage. The fresh request/receipt is bound to its new dispatch; only its own READY_TO_DRAFT permits planning, followed by independent Lucy review. CLARIFY again remains held, not approval.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+Maestro can prepare a correction only from the current independently verified FIX_FIRST receipt and real signed Relay failure. The same mandate, grant, Charlie execution context, approved plan, active owner policy, campaign/resource gates and accepted predecessor stay fixed. The retry cursor and prior immutable artifact/read evidence bind the new prompt. Fresh candidate review and positive grade remain separate from unique official Task acceptance and WP closure.

@@ -34,15 +34,19 @@ const inspectCandidateWithGrant=Effect.fn('BoardNativeTaskMandate.inspectCandida
  if(!run||(run.phase!=='turn-recorded'&&run.phase!=='candidate-recorded'&&run.phase!=='review-bound'&&run.phase!=='review-recorded'&&!(mode==='settlement'&&run.phase==='grade-recorded'))||!run.turn?.receipt.continuations||!placement||!run.sessionID||!run.promptID||run.admittedSeq===undefined)return yield* refuse('Exact local Task turn candidate required')
  const id=SessionV2.ID.make(run.sessionID),bound=yield* BoardTaskWorkflowMandate.readTaskBound(s.db,id).pipe(Effect.mapError(e=>refuse(e.reason)))
  yield* BoardTaskWorkflowMandate.current(s.db,bound).pipe(Effect.mapError(e=>refuse(e.reason)))
- const received=yield* BoardNative.taskLocalTurnProof(s.db,{sessionID:id,promptID:run.promptID,admittedSeq:run.admittedSeq,prompt:run.prompt,model:run.model}).pipe(Effect.mapError(e=>refuse(e.message)))
+ const received=yield* BoardNative.taskLocalTurnProof(s.db,{sessionID:id,promptID:run.promptID,admittedSeq:run.admittedSeq,prompt:BoardNative.taskRunPrompt(run),model:run.model,history:run.repair?.history}).pipe(Effect.mapError(e=>refuse(e.message)))
  if(!same(received,run.turn.receipt))return yield* refuse('Task candidate turn proof changed')
- const rows=(yield* BoardNative.readJournalEntries(s.db,g.d.v.project.id)).filter(r=>r.event.issueID===g.d.v.issue.id&&r.event.commandID==='task-turn-recorded-'+run.mandateID&&r.event.action.kind==='task-turn-recorded'&&same(r.event.action.receipt,run.turn!.receipt))
+ const rows=(yield* BoardNative.readJournalEntries(s.db,g.d.v.project.id)).filter(r=>r.event.issueID===g.d.v.issue.id&&r.event.commandID===BoardNative.taskRoundCommandID('task-turn-recorded',run)&&r.event.action.kind==='task-turn-recorded'&&same(r.event.action.receipt,run.turn!.receipt))
  if(rows.length!==1)return yield* refuse('Task candidate checkpoint missing')
  const holder=yield* s.relay.holder(bound.token).pipe(Effect.mapError(e=>refuse(String(e))));if(Option.getOrUndefined(holder)!==id)return yield* refuse('Task candidate holder changed')
  const view=yield* s.relay.currentStep(bound.token,bound.binding,placement.directory).pipe(Effect.mapError(e=>refuse(String(e))))
- if(mode==='pristine'&&(view.state!=='active'||view.pending||view.human||view.ledgerSeq!==-1||view.attempt!==0||view.position!==run.turn.position)||mode==='settlement'&&((run.phase!=='review-recorded'&&run.phase!=='grade-recorded')||!run.reviewResult||!run.candidate))return yield* refuse('Task candidate Relay cursor changed')
+ if(mode==='pristine'&&(view.state!=='active'||view.pending||view.human||!same({position:view.position,attempt:view.attempt,ledgerSeq:view.ledgerSeq},BoardNative.taskRoundPosition(run,run.turn.position)))||mode==='settlement'&&((run.phase!=='review-recorded'&&run.phase!=='grade-recorded')||!run.reviewResult||!run.candidate))return yield* refuse('Task candidate Relay cursor changed')
  const candidate=yield* WorkflowReviewV2.result(s.atlas.git,{worktree:placement.directory,base:placement.baseSHA,writePaths:g.d.workflow.writePaths,maxOutputBytes:2*1024*1024,strictWritePaths:true})
  if(candidate.status!=='ready')return yield* refuse('Task candidate '+candidate.status)
+ if(run.repair){
+  yield* verifyTaskCandidateRef(s,placement.directory,run.repair.candidate)
+  if(candidate.tree===run.repair.candidate.tree)return yield* refuse('Task repair did not change the reviewed candidate')
+ }
  return {taskID:input.taskID,mandateID:run.mandateID,definitionHash:run.definitionHash,planRef:run.planRef,validationRef:g.d.v.validation.id,reviewRef:g.d.v.review.id,turnEventID:rows[0]!.id,position:mode==='settlement'?run.turn.position:view.position,baseSHA:placement.baseSHA,tree:candidate.tree,sha256:candidate.sha256,changedPaths:candidate.changedPaths.slice().sort(),worktree:placement.directory}
 })
 
@@ -57,18 +61,32 @@ export const taskCandidateBody=Effect.fn('BoardNativeTaskMandate.taskCandidateBo
  const receipt:CandidateProof={turnEventID:c.turnEventID,placementEventID:p.placementEventID,baseSHA:c.baseSHA,tree:c.tree,sha256:c.sha256,changedPaths:c.changedPaths.slice().sort(),artifactRef:BoardNative.taskCandidateRef({boardProjectID:v.project.id,issueID:v.issue.id,taskID:input.taskID,mandateID:r.mandateID,turnEventID:c.turnEventID})}
  if(r.candidate&&(!same(r.candidate.receipt,receipt)||r.candidate.position!==c.position))return yield* refuse('Recorded Task candidate changed; preserve original artifact')
  const action={kind:'task-candidate-recorded' as const,taskID:input.taskID,expectedTaskRevision:r.candidate? r.candidateRevision!-1:r.revision,planRef:input.planRef,mandateID:r.mandateID,sessionID:SessionV2.ID.make(r.sessionID),position:c.position,receipt}
- return {g,v,p,r,action,commandID:'task-candidate-recorded-'+r.mandateID}
+ return {g,v,p,r,action,commandID:BoardNative.taskRoundCommandID('task-candidate-recorded',r)}
 })
 
-const requireTaskDirectRef=Effect.fn('BoardNativeTaskMandate.requireTaskDirectRef')(function*(s:CandidateServices,worktree:string,ref:string){
+const requireTaskDirectRef=Effect.fn('BoardNativeTaskMandate.requireTaskDirectRef')(function*(s:Pick<CandidateServices,'atlas'>,worktree:string,ref:string){
  const symbolic=yield* s.atlas.git.run(['symbolic-ref','-q',ref],{cwd:worktree})
  if(symbolic.exitCode!==1||symbolic.truncated)return yield* refuse('Task artifact ref must not be symbolic')
 })
 
-const verifyTaskCandidateRef=Effect.fn('BoardNativeTaskMandate.verifyTaskCandidateRef')(function*(s:CandidateServices,worktree:string,r:CandidateProof){
+const verifyTaskCandidateRef=Effect.fn('BoardNativeTaskMandate.verifyTaskCandidateRef')(function*(s:Pick<CandidateServices,'atlas'>,worktree:string,r:CandidateProof){
  yield* requireTaskDirectRef(s,worktree,r.artifactRef)
  const git=s.atlas.git,ref=yield* git.run(['--no-replace-objects','rev-parse','--verify',r.artifactRef],{cwd:worktree}),kind=yield* git.run(['--no-replace-objects','cat-file','-t',r.tree],{cwd:worktree})
  if(ref.exitCode||ref.truncated||ref.text().trim()!==r.tree||kind.exitCode||kind.truncated||kind.text().trim()!=='tree')return yield* refuse('Exact immutable Task candidate ref differs')
+})
+
+// Only a repair generation can start from this dirty worktree. Its bytes must still be the exact
+// immutable FIX_FIRST artifact; do not check out, reset, or import arbitrary changes.
+export const verifyTaskRepairSeed=Effect.fn('BoardNativeTaskMandate.verifyTaskRepairSeed')(function*(s:Services,input:ReservationInput,reviewEventID:string){
+ const g=yield* grant(s,input,true),r=g.d.v.state.taskRuns?.[input.taskID],p=g.origin.placement
+ if(!r?.repair||r.repair.action.reviewEventID!==reviewEventID||!p||(r.phase!=='repair-prepared'&&r.phase!=='queued'))return yield* refuse('Exact prepared Task repair required')
+ const prior=r.repair.candidate
+ if(prior.baseSHA!==p.baseSHA||prior.placementEventID!==p.placementEventID)return yield* refuse('Task repair placement differs from reviewed candidate')
+ yield* verifyTaskCandidateRef(s,p.directory,prior)
+ const ignored=yield* WorkflowReviewV2.literalGit(s.atlas.git).run(['ls-files','--others','--ignored','--exclude-standard','-z'],{cwd:p.directory})
+ if(ignored.exitCode!==0||ignored.truncated||ignored.stdout.length)return yield* refuse('Unreviewed ignored Task repair inputs require a verified dependency grant')
+ const observed=yield* WorkflowReviewV2.result(s.atlas.git,{worktree:p.directory,base:p.baseSHA,writePaths:g.d.workflow.writePaths,maxOutputBytes:2*1024*1024,strictWritePaths:true})
+ if(observed.status!=='ready'||observed.tree!==prior.tree||observed.sha256!==prior.sha256||!same(observed.changedPaths.slice().sort(),prior.changedPaths))return yield* refuse('Task repair seed differs from the exact immutable reviewed candidate')
 })
 
 export const freezeTaskCandidate=Effect.fn('BoardNativeTaskMandate.freezeTaskCandidate')(function*(s:CandidateServices&{execution:Pick<SessionExecution.Interface,'exclusive'>},input:ReservationInput){

@@ -18,6 +18,8 @@ import type {Database} from "../database/database"
 import {EventV2} from "../event"
 import {RelayWorkflowBinding} from "../relay-workflow-binding"
 import {BoardNative} from "./native"
+import {taskRoundCustody,taskRoundAdmissionCommit} from "./native-proof"
+import type {TaskRun} from "./native-contracts"
 import {BoardProjectTable,BoardIssueTable,BoardDependencyTable,BoardQuestionTable,BoardDecisionTable} from "./sql"
 
 export type Bound=typeof MaestroEvent.Task.WorkflowBoundV3.data.Type
@@ -36,9 +38,9 @@ export const current=Effect.fn("BoardTaskWorkflowMandate.current")(function*(db:
  const issue=yield* db.select().from(BoardIssueTable).where(and(eq(BoardIssueTable.project_id,projectID),eq(BoardIssueTable.id,issueID))).get().pipe(Effect.orDie)
  if(!issue||issue.paused||issue.hold_before_merge||["intake","queue","shipped","cut"].includes(issue.stage))return yield* held("CARD_HELD")
  const history=yield* BoardNative.readProjectJournalEntries(db,projectID),projection=BoardNative.projectedProject(history),state=projection.cards.get(issueID),run=state?.taskRuns?.[o.taskID],def=state?.taskGraph?.tasks.find(t=>t.id===o.taskID),claim=projection.claims.get(issueID),campaign=claim?projection.campaigns.get(claim):undefined
- if(!state||state.column!=="backend"||state.authoritySessionID!==b.authoritySessionID||state.planRef!==b.planRevisionID||state.planReviewRef===undefined||state.decisionID||state.taskGraph?.validationRef!==o.validationRecordID||!def||def.definitionHash!==o.definitionHash||!run||(run.phase!=="bound"&&run.phase!=="queued"&&run.phase!=="turn-recorded"&&run.phase!=="turn-held"&&run.phase!=="candidate-recorded"&&run.phase!=="review-bound"&&run.phase!=="review-recorded"&&run.phase!=="grade-recorded")||run.planRef!==b.planRevisionID||run.mandateID!==o.mandateID||run.mandateRevision!==o.taskMandateRevision||run.definitionHash!==o.definitionHash||run.authorizationID!==o.authorizationID||run.reservationID!==o.reservationID||run.sessionID!==bound.executionSessionID||bound.executionSessionID!==b.executionSessionID||run.campaignID!==o.campaignID||(claim??null)!==o.campaignID||(campaign&&(campaign.authoritySessionID!==state.authoritySessionID||campaign.budgetUsd!==null)))return yield* held("MANDATE_STALE")
+ if(!state||state.column!=="backend"||state.authoritySessionID!==b.authoritySessionID||state.planRef!==b.planRevisionID||state.planReviewRef===undefined||state.decisionID||state.taskGraph?.validationRef!==o.validationRecordID||!def||def.definitionHash!==o.definitionHash||!run||(run.phase!=="bound"&&run.phase!=="repair-prepared"&&run.phase!=="queued"&&run.phase!=="turn-recorded"&&run.phase!=="turn-held"&&run.phase!=="candidate-recorded"&&run.phase!=="review-bound"&&run.phase!=="review-recorded"&&run.phase!=="grade-recorded")||run.planRef!==b.planRevisionID||run.mandateID!==o.mandateID||run.mandateRevision!==o.taskMandateRevision||run.definitionHash!==o.definitionHash||run.authorizationID!==o.authorizationID||run.reservationID!==o.reservationID||run.sessionID!==bound.executionSessionID||bound.executionSessionID!==b.executionSessionID||run.campaignID!==o.campaignID||(claim??null)!==o.campaignID||(campaign&&(campaign.authoritySessionID!==state.authoritySessionID||campaign.budgetUsd!==null)))return yield* held("MANDATE_STALE")
  const ids=identity({taskID:o.taskID,mandateID:o.mandateID,authorizationID:o.authorizationID,sessionID:bound.executionSessionID,bindEventID:o.bindEventID})
- if(ids.token!==bound.token||ids.promptID!==o.promptID||((run.phase==="queued"||run.phase==="turn-recorded"||run.phase==="turn-held"||run.phase==="candidate-recorded"||run.phase==="review-bound"||run.phase==="review-recorded"||run.phase==="grade-recorded")&&(run.promptID!==o.promptID||run.workflowEventID!=="evt_maestro_workflow_bound_"+hash(bound.executionSessionID))))return yield* held("IDENTITY_MISMATCH")
+ if(ids.token!==bound.token||ids.promptID!==o.promptID||((run.phase==="queued"||run.phase==="turn-recorded"||run.phase==="turn-held"||run.phase==="candidate-recorded"||run.phase==="review-bound"||run.phase==="review-recorded"||run.phase==="grade-recorded")&&(run.promptID!==BoardNative.taskRoundPromptID(o.promptID,run)||run.workflowEventID!=="evt_maestro_workflow_bound_"+hash(bound.executionSessionID))))return yield* held("IDENTITY_MISMATCH")
  const bind=history.find(r=>r.id===o.bindEventID)
  if(!bind||bind.kind!=="card"||bind.event.issueID!==issueID||bind.event.action.kind!=="task-bind"||bind.event.action.taskID!==o.taskID||bind.event.action.mandateID!==o.mandateID||bind.event.action.sessionID!==bound.executionSessionID||!same(bind.event.action.model,run.model))return yield* held("BIND_MISMATCH")
  const historical=BoardNative.projectedProject(history.filter(r=>r.seq<=bind.seq)).cards.get(issueID)?.taskRuns?.[o.taskID]
@@ -87,7 +89,7 @@ export const readTaskBound=Effect.fn("BoardTaskWorkflowMandate.readTaskBound")(f
 export const verifyAcceptedWPLeaf=Effect.fnUntraced(function*(db:Db,x:Effect.Success<ReturnType<typeof BoardNative.currentWPChain>>,bound:Bound){
  const r=x.leaf,p=x.chain.proof,taskID=p.acceptances.at(-1)!.taskID,o=bound.origin,b=bound.binding;
  if(r.phase!=='accepted'||!r.placement||!r.sessionID||!r.reservationID||!r.authorizationID||!r.promptID||o.boardProjectID!==x.project.id||o.issueID!==x.issue.id||o.taskID!==taskID||o.mandateID!==r.mandateID||o.authorizationID!==r.authorizationID||o.reservationID!==r.reservationID||o.validationRecordID!==p.validationRef||o.definitionHash!==r.definitionHash||o.taskMandateRevision!==r.mandateRevision||o.campaignID!==r.campaignID||b.planRevisionID!==p.planRef||b.authoritySessionID!==x.parent.id||b.executionSessionID!==r.sessionID||bound.executionSessionID!==r.sessionID||!same(b.definition,x.leafDefinition))return yield* held('ACCEPTED_WP_LEAF_BINDING_MISMATCH');
- const ids=identity({taskID,mandateID:r.mandateID,authorizationID:r.authorizationID,sessionID:r.sessionID,bindEventID:o.bindEventID});if(ids.token!==bound.token||ids.promptID!==o.promptID||o.promptID!==r.promptID||r.workflowEventID!==bindingsEventID(r.sessionID)||r.reservationID!=='evt_maestro_dispatch_'+hash(r.authorizationID)||r.sessionID!=='ses_maestro_dispatch_'+hash(r.authorizationID)||b.logicalTaskID!=='tsk_'+hash(r.authorizationID))return yield* held('ACCEPTED_WP_LEAF_IDENTITY');
+ const ids=identity({taskID,mandateID:r.mandateID,authorizationID:r.authorizationID,sessionID:r.sessionID,bindEventID:o.bindEventID});if(ids.token!==bound.token||ids.promptID!==o.promptID||BoardNative.taskRoundPromptID(o.promptID,r)!==r.promptID||r.workflowEventID!==bindingsEventID(r.sessionID)||r.reservationID!=='evt_maestro_dispatch_'+hash(r.authorizationID)||r.sessionID!=='ses_maestro_dispatch_'+hash(r.authorizationID)||b.logicalTaskID!=='tsk_'+hash(r.authorizationID))return yield* held('ACCEPTED_WP_LEAF_IDENTITY');
  const bind=BoardNative.cardJournalEntries(x.history).find(e=>e.id===o.bindEventID);if(!bind||bind.event.issueID!==x.issue.id||bind.event.action.kind!=='task-bind'||bind.event.action.taskID!==taskID||bind.event.action.mandateID!==r.mandateID||bind.event.action.sessionID!==r.sessionID||!same(bind.event.action.model,r.model)||bind.event.actor.kind!=='seat'||bind.event.actor.seat!=='maestro'||bind.event.actor.sessionID!==x.parent.id)return yield* held('ACCEPTED_WP_LEAF_BIND_HISTORY');
  const at=BoardNative.projectedProject(x.history.filter(e=>e.seq<=bind.seq)).cards.get(x.issue.id)?.taskRuns?.[taskID];if(!at||at.phase!=='bound'||at.mandateID!==r.mandateID||at.authorizationID!==r.authorizationID||at.reservationID!==r.reservationID||at.sessionID!==r.sessionID)return yield* held('ACCEPTED_WP_LEAF_BIND_HISTORY');
  const placement=BoardNative.taskPlacementOrigin(x.history,x.issue.id,taskID,r);if(!placement||placement.baseSHA!==r.acceptance?.baseSHA||!same(at.placement,r.placement))return yield* held('ACCEPTED_WP_LEAF_PLACEMENT');
@@ -98,55 +100,82 @@ export const verifyAcceptedWPLeaf=Effect.fnUntraced(function*(db:Db,x:Effect.Suc
 
 type ExactInput={sessionID:string;messageID:string;prompt:Prompt;delivery:string}
 type StageOptions=SessionInput.PromptCommitOptions
-const staged=new WeakMap<StageOptions,{bound:Bound}>()
+const staged=new WeakMap<StageOptions,{bound:Bound;input:ExactInput;beforeStage:Effect.Effect<void,RelayWorkflowBinding.Held>}>()
 export const isStageOptions=(o:StageOptions|undefined):boolean=>!!o&&staged.has(o)
-const checkQueued=Effect.fn("BoardTaskWorkflowMandate.checkQueued")(function*(db:Db,bound:Bound,input:ExactInput){
+const activeInput=(bound:Bound,run:TaskRun):ExactInput=>({sessionID:bound.executionSessionID,messageID:BoardNative.taskRoundPromptID(bound.origin.promptID,run),prompt:Prompt.make({text:BoardNative.taskRunPrompt(run)}),delivery:"queue"})
+const cursorMatches=(run:TaskRun,view:RelayWorkflowCurrentStep.View)=>
+ view.state==='active'&&!view.pending&&!view.human&&(!run.repair||view.position===run.repair.action.cursor.position)&&same({position:view.position,attempt:view.attempt,ledgerSeq:view.ledgerSeq},BoardNative.taskRoundPosition(run,view.position))
+const checkQueued=Effect.fn("BoardTaskWorkflowMandate.checkQueued")(function*(db:Db,bound:Bound,input:ExactInput,admissionCommit=false){
  const stored=yield* readTaskBound(db,bound.executionSessionID)
- if(!same(stored,bound)||input.sessionID!==bound.executionSessionID||input.messageID!==bound.origin.promptID||input.delivery!=="queue")return yield* held("PROMPT_SCOPE_MISMATCH")
- const witness=yield* current(db,bound),expected=Prompt.make({text:witness.run.prompt})
- if(witness.child.revert!==null)return yield* held("TRANSCRIPT_NOT_PRISTINE")
+ if(!same(stored,bound)||input.sessionID!==bound.executionSessionID||input.delivery!=="queue")return yield* held("PROMPT_SCOPE_MISMATCH")
+ const witness=yield* current(db,bound),run=witness.run,exact=activeInput(bound,run),expected=exact.prompt
+ if(!['bound','repair-prepared','queued'].includes(run.phase)||input.messageID!==exact.messageID||witness.child.revert!==null)return yield* held("TRANSCRIPT_NOT_PRISTINE")
  if(!same(Schema.encodeSync(Prompt)(input.prompt),Schema.encodeSync(Prompt)(expected)))return yield* held("PROMPT_BODY_MISMATCH")
- const rows=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,bound.executionSessionID)).limit(2).all().pipe(Effect.orDie)
- if(rows.length>1||(witness.run.phase==="queued"&&(rows.length!==1||rows[0]!.id!==witness.run.promptID||rows[0]!.admitted_seq!==witness.run.admittedSeq)))return yield* held("INBOX_MISMATCH")
- if(rows.length){const r=rows[0]!;if(r.id!==bound.origin.promptID||r.delivery!=="queue"||r.wake_requested||r.promoted_seq!==null||r.prompt_context!==null||!same(Schema.encodeSync(Prompt)(Schema.decodeUnknownSync(Prompt)(r.prompt)),Schema.encodeSync(Prompt)(expected)))return yield* held("QUEUED_INPUT_MISMATCH")}
- const message=yield* db.select({id:SessionMessageTable.id}).from(SessionMessageTable).where(eq(SessionMessageTable.session_id,bound.executionSessionID)).limit(1).get().pipe(Effect.orDie)
- if(message)return yield* held("TRANSCRIPT_NOT_PRISTINE")
+ if(run.repair){
+  const proof=admissionCommit&&run.phase==='repair-prepared'?taskRoundAdmissionCommit:taskRoundCustody
+  const w=yield* proof(db,{sessionID:bound.executionSessionID,promptID:exact.messageID,prompt:BoardNative.taskRunPrompt(run),model:run.model,history:run.repair.history,...(run.phase==='queued'?{admittedSeq:run.admittedSeq}: {})}).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:"WORKFLOW_BOARD_TASK_REPAIR_HISTORY_MISMATCH",detail:e.message})))
+  if(run.phase==='queued'&&(!w.q||w.q.id!==run.promptID||w.q.admitted_seq!==run.admittedSeq)||w.q&&w.q.promoted_seq!==null)return yield* held("QUEUED_INPUT_MISMATCH")
+ }else{
+  const rows=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,bound.executionSessionID)).limit(2).all().pipe(Effect.orDie)
+  if(rows.length>1||(run.phase==="queued"&&(rows.length!==1||rows[0]!.id!==run.promptID||rows[0]!.admitted_seq!==run.admittedSeq)))return yield* held("INBOX_MISMATCH")
+  if(rows.length){const r=rows[0]!;if(r.id!==bound.origin.promptID||r.delivery!=="queue"||r.wake_requested||r.promoted_seq!==null||r.prompt_context!==null||!same(Schema.encodeSync(Prompt)(Schema.decodeUnknownSync(Prompt)(r.prompt)),Schema.encodeSync(Prompt)(expected)))return yield* held("QUEUED_INPUT_MISMATCH")}
+  const message=yield* db.select({id:SessionMessageTable.id}).from(SessionMessageTable).where(eq(SessionMessageTable.session_id,bound.executionSessionID)).limit(1).get().pipe(Effect.orDie)
+  if(message)return yield* held("TRANSCRIPT_NOT_PRISTINE")
+ }
  return {bound:stored,witness,expected}
 })
 export const checkStage=Effect.fn("BoardTaskWorkflowMandate.checkStage")(function*(db:Db,input:ExactInput,options:StageOptions|undefined){
  const authority=options?staged.get(options):undefined
- if(!authority)return yield* held("HOST_STAGE_CAPABILITY_REQUIRED")
- yield* checkQueued(db,authority.bound,input)
+ if(!authority||input.sessionID!==authority.input.sessionID||input.messageID!==authority.input.messageID||input.delivery!==authority.input.delivery||!same(Schema.encodeSync(Prompt)(input.prompt),Schema.encodeSync(Prompt)(authority.input.prompt)))return yield* held("HOST_STAGE_CAPABILITY_REQUIRED")
+ yield* authority.beforeStage;yield* checkQueued(db,authority.bound,input)
 })
-/** Physical pristine arm evidence authorizes staging only. Ordinary API cannot forge WeakMap capability. */
-export const authorizeStage=Effect.fn("BoardTaskWorkflowMandate.authorizeStage")(function*(db:Db,bound:Bound,relay:Pick<Relay.Interface,"holder"|"currentStep">){
+/** Physical current-arm evidence authorizes staging only. A repair must also bind the reviewed worktree seed. */
+export const authorizeStage=Effect.fn("BoardTaskWorkflowMandate.authorizeStage")(function*(db:Db,bound:Bound,relay:Pick<Relay.Interface,"holder"|"currentStep">,beforeStage?:Effect.Effect<void,RelayWorkflowBinding.Held>){
  const snapshot=Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(JSON.parse(JSON.stringify(bound)))
- const exact=(w:Effect.Success<ReturnType<typeof current>>):ExactInput=>({sessionID:snapshot.executionSessionID,messageID:snapshot.origin.promptID,prompt:Prompt.make({text:w.run.prompt}),delivery:"queue"})
- const check=Effect.gen(function*(){
-  const witness=yield* current(db,snapshot);yield* checkQueued(db,snapshot,exact(witness))
+ const initial=yield* current(db,snapshot),exact=activeInput(snapshot,initial.run)
+ if(initial.run.repair&&!beforeStage)return yield* held("REPAIR_SEED_REQUIRED")
+ const physical=beforeStage??Effect.void
+ const check=(admissionCommit=false)=>Effect.gen(function*(){
+  yield* physical
+  const {witness}=yield* checkQueued(db,snapshot,exact,admissionCommit)
   const holder=yield* relay.holder(snapshot.token).pipe(Effect.mapError(()=>held("ARM_HOLDER_MISMATCH")))
   if(Option.getOrUndefined(holder)!==snapshot.executionSessionID)return yield* held("ARM_HOLDER_MISMATCH")
   const view=yield* relay.currentStep(snapshot.token,snapshot.binding,witness.child.directory).pipe(Effect.mapError(()=>held("ARM_CURSOR_MISMATCH")))
-  if(view.state!=="active"||view.pending||view.attempt!==0||view.ledgerSeq!==-1)return yield* held("ARM_NOT_PRISTINE")
+  if(!cursorMatches(witness.run,view))return yield* held("ARM_NOT_PRISTINE")
   return {witness,view}
- })
- const {witness,view}=yield* check
- const guard=check.pipe(Effect.asVoid,Effect.orDie)
- const options:StageOptions=Object.freeze({beforeCommit:guard,beforeReconcile:guard})
- staged.set(options,{bound:snapshot})
- return {messageID:snapshot.origin.promptID,prompt:exact(witness).prompt,options,view}
+ }).pipe(Effect.catchDefect(()=>Effect.fail(held("ARM_CURSOR_MISMATCH"))))
+ const {view}=yield* check()
+ const options:StageOptions=Object.freeze({beforeCommit:check(true).pipe(Effect.asVoid,Effect.orDie),beforeReconcile:check().pipe(Effect.asVoid,Effect.orDie)})
+ staged.set(options,{bound:snapshot,input:exact,beforeStage:physical})
+ return {messageID:SessionMessage.ID.make(exact.messageID),prompt:exact.prompt,options,view}
 })
 
 /** Scoped first-turn qualification; the durable queue is the sole admissible input. */
 export type RunMode='qualification'|'local-tools'
-type RunPermit={readonly mode:RunMode;readonly bound:Bound;readonly view:RelayWorkflowCurrentStep.View;readonly relay:Pick<Relay.Interface,'holder'|'currentStep'>;readonly physical:Effect.Effect<void,RelayWorkflowBinding.Held>;readonly transport:Effect.Effect<void,RelayWorkflowBinding.Held>}
+type RunPermit={readonly mode:RunMode;readonly bound:Bound;readonly view:RelayWorkflowCurrentStep.View;readonly relay:Pick<Relay.Interface,'holder'|'currentStep'>;readonly promptID:string;readonly physical:Effect.Effect<void,RelayWorkflowBinding.Held>;readonly transport:Effect.Effect<void,RelayWorkflowBinding.Held>;readonly beforePromotion?:Effect.Effect<void,RelayWorkflowBinding.Held>}
 const runPermits=new WeakMap<Db,Map<string,RunPermit>>()
 const runWitness=Effect.fn('BoardTaskWorkflowMandate.runWitness')(function*(db:Db,bound:Bound,replyID?:string,mode:RunMode='qualification'){
  const stored=yield* readTaskBound(db,bound.executionSessionID);if(!same(stored,bound))return yield* held('RUN_BINDING_CHANGED')
  const w=yield* current(db,bound),id=bound.executionSessionID,run=w.run
  if((run.phase!=='queued'&&!(replyID&&run.phase==='turn-recorded'))||!run.placement||!w.plan.taskWorkflowBindings||!run.promptID||run.admittedSeq===undefined||run.workflowEventID!==bindingsEventID(id)||w.child.revert!==null)return yield* held('RUN_PLACEMENT_OR_QUEUE_UNQUALIFIED')
- const history=yield* BoardNative.readProjectJournalEntries(db,Board.ProjectID.make(bound.origin.boardProjectID)),queue=history.filter(r=>r.kind==='card'&&r.event.issueID===bound.origin.issueID&&r.event.commandID==='task-queued-'+run.mandateID&&r.event.action.kind==='task-queued'&&r.event.action.taskID===bound.origin.taskID&&r.event.action.promptID===run.promptID&&r.event.action.admittedSeq===run.admittedSeq&&r.event.action.workflowEventID===run.workflowEventID&&r.event.action.sessionID===id)
+ const history=yield* BoardNative.readProjectJournalEntries(db,Board.ProjectID.make(bound.origin.boardProjectID)),queue=history.filter(r=>r.kind==='card'&&r.event.issueID===bound.origin.issueID&&r.event.commandID===BoardNative.taskRoundCommandID('task-queued',run)&&r.event.action.kind==='task-queued'&&r.event.action.taskID===bound.origin.taskID&&r.event.action.promptID===run.promptID&&r.event.action.admittedSeq===run.admittedSeq&&r.event.action.workflowEventID===run.workflowEventID&&r.event.action.sessionID===id)
  if(queue.length!==1)return yield* held('RUN_QUEUE_CHECKPOINT_MISSING')
+ if(run.repair){
+  const prompt=BoardNative.taskRunPrompt(run),promptID=BoardNative.taskRoundPromptID(bound.origin.promptID,run)
+  if(run.promptID!==promptID)return yield* held('RUN_REPAIR_INPUT_MISMATCH')
+  const round=yield* taskRoundCustody(db,{sessionID:id,promptID,prompt,model:run.model,history:run.repair.history,admittedSeq:run.admittedSeq}).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_REPAIR_HISTORY_MISMATCH',detail:e.message})))
+  const q=round.q
+  if(!q)return yield* held('RUN_REPAIR_INBOX_MISSING')
+  if(q.promoted_seq!==null){
+   const proofInput={sessionID:id,promptID,admittedSeq:q.admitted_seq,prompt,model:run.model,history:run.repair.history}
+   if(replyID){
+    const receipt=yield* BoardNative.taskLocalTurnProof(db,proofInput).pipe(Effect.mapError(()=>held('RUN_REPAIR_TURN_PROOF')))
+    if(receipt.replyID!==replyID)return yield* held('RUN_REPAIR_REPLY_MISMATCH')
+   }else yield* BoardNative.taskLocalTranscript(db,proofInput,false).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_LOCAL_CONTINUATION_PROOF',detail:e.message})))
+  }
+  return {...w,bound,queueEventID:queue[0]!.id,promptID:q.id,promoted:q.promoted_seq!==null,firstRepairDispatch:!round.attempts.some(a=>a.phase==='settled')}
+ }
+
  const rows=yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.session_id,id)).limit(2).all().pipe(Effect.orDie),q=rows[0],encoded=Schema.encodeSync(Prompt)(Prompt.make({text:run.prompt}))
  if(rows.length!==1||!q||q.id!==run.promptID||q.admitted_seq!==run.admittedSeq||q.delivery!=='queue'||q.wake_requested||q.prompt_context!==null||!same(q.prompt,encoded))return yield* held('RUN_INBOX_CHANGED')
  const durable=yield* db.select().from(EventV2.EventTable).where(and(eq(EventV2.EventTable.aggregate_id,id),eq(EventV2.EventTable.seq,q.admitted_seq),eq(EventV2.EventTable.type,EventV2.versionedType(SessionEvent.PromptAdmitted.type,1)))).get().pipe(Effect.orDie)
@@ -163,27 +192,33 @@ const runWitness=Effect.fn('BoardTaskWorkflowMandate.runWitness')(function*(db:D
   if(p.sessionID!==id||p.messageID!==q.id||p.delivery!=='queue'||p.promptContext!==undefined||!same(Schema.encodeSync(Prompt)(p.prompt),encoded))return yield* held('RUN_PROMOTION_CHANGED')
   if(mode==='local-tools'&&!replyID)yield* BoardNative.taskLocalTranscript(db,{sessionID:id,promptID:q.id,admittedSeq:q.admitted_seq,prompt:run.prompt,model:run.model},false).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_LOCAL_CONTINUATION_PROOF',detail:e.message})))
  }
- return {...w,bound,queueEventID:queue[0]!.id,promptID:q.id,promoted:q.promoted_seq!==null}
+ return {...w,bound,queueEventID:queue[0]!.id,promptID:q.id,promoted:q.promoted_seq!==null,firstRepairDispatch:false}
 },Effect.catchDefect(()=>Effect.fail(held('RUN_EVIDENCE_ACQUISITION'))))
 export const verifyRecordedInput=Effect.fnUntraced(function*(db:Db,bound:Bound,replyID:string){const w=yield* runWitness(db,bound,replyID);if(!w.promoted)return yield* held('RUN_PROMOTION_MISSING');return w})
-const runView=Effect.fnUntraced(function*(relay:RunPermit['relay'],bound:Bound,directory:string){
+const runView=Effect.fnUntraced(function*(relay:RunPermit['relay'],bound:Bound,directory:string,run:TaskRun){
  const holder=yield* relay.holder(bound.token).pipe(Effect.mapError(()=>held('RUN_ARM_HOLDER')));if(Option.getOrUndefined(holder)!==bound.executionSessionID)return yield* held('RUN_ARM_HOLDER')
  const view=yield* relay.currentStep(bound.token,bound.binding,directory).pipe(Effect.mapError(()=>held('RUN_ARM_CURSOR')))
- if(view.state!=='active'||view.pending||view.human||view.attempt!==0||view.ledgerSeq!==-1)return yield* held('RUN_ARM_NOT_PRISTINE')
+ if(!cursorMatches(run,view))return yield* held('RUN_ARM_NOT_PRISTINE')
  return view
 })
-export const withRun=<A,E,R>(db:Db,bound:Bound,relay:RunPermit['relay'],physical:RunPermit['physical'],work:Effect.Effect<A,E,R>,mode:RunMode='qualification',transport=physical)=>Effect.acquireUseRelease(Effect.gen(function*(){
+export const withRun=<A,E,R>(db:Db,bound:Bound,relay:RunPermit['relay'],physical:RunPermit['physical'],work:Effect.Effect<A,E,R>,mode:RunMode='qualification',transport=physical,beforePromotion?:Effect.Effect<void,RelayWorkflowBinding.Held>)=>Effect.acquireUseRelease(Effect.gen(function*(){
  const snapshot=Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(JSON.parse(JSON.stringify(bound))),w=yield* runWitness(db,snapshot,undefined,mode)
  if(w.promoted)return yield* held('RUN_OUTCOME_UNKNOWN')
- yield* physical;const view=yield* runView(relay,snapshot,w.child.directory)
+ if(w.run.repair&&(!beforePromotion||mode!=='local-tools'))return yield* held('RUN_REPAIR_SEED_REQUIRED')
+ if(beforePromotion)yield* beforePromotion
+ yield* physical;const view=yield* runView(relay,snapshot,w.child.directory,w.run)
  let map=runPermits.get(db);if(!map){map=new Map();runPermits.set(db,map)}
  if(map.has(snapshot.executionSessionID))return yield* held('RUN_BUSY')
- const permit:RunPermit=Object.freeze({bound:snapshot,view,relay,physical,mode,transport});map.set(snapshot.executionSessionID,permit);return {map,permit}
+ const permit:RunPermit=Object.freeze({bound:snapshot,view,relay,physical,mode,transport,promptID:w.promptID,beforePromotion});map.set(snapshot.executionSessionID,permit);return {map,permit}
 }),()=>work,({map,permit})=>Effect.sync(()=>{if(map.get(permit.bound.executionSessionID)===permit)map.delete(permit.bound.executionSessionID)}))
 export const checkRun=Effect.fn('BoardTaskWorkflowMandate.checkRun')(function*(db:Db,id:string){
  const permit=runPermits.get(db)?.get(id);if(!permit)return yield* held('RUN_HOST_REQUIRED')
- const w=yield* runWitness(db,permit.bound,undefined,permit.mode);yield* permit.physical
- const view=yield* runView(permit.relay,permit.bound,w.child.directory);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
+ const w=yield* runWitness(db,permit.bound,undefined,permit.mode)
+ if(w.promptID!==permit.promptID)return yield* held('RUN_GENERATION_CHANGED')
+ // The reviewed seed remains exact through promotion and the first provider admission.
+ if(permit.beforePromotion&&(!w.promoted||w.firstRepairDispatch))yield* permit.beforePromotion
+ yield* permit.physical
+ const view=yield* runView(permit.relay,permit.bound,w.child.directory,w.run);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
  return {...w,mode:permit.mode,current:{token:permit.bound.token,binding:permit.bound.binding,view}}
 })
 export const checkPromoted=Effect.fnUntraced(function*(db:Db,id:string){const w=yield* checkRun(db,id);if(!w.promoted)return yield* held('RUN_PROMOTION_MISSING');return w})
@@ -193,27 +228,37 @@ export const checkLocalTool=Effect.fnUntraced(function*(db:Db,id:string,name:str
  const permit=runPermits.get(db)?.get(id)
  if(!permit||permit.mode!=='local-tools'||!(BoardNative.taskQualifiedLocalTools as readonly string[]).includes(name))return yield* held('RUN_LOCAL_TOOL_UNQUALIFIED')
  const w=yield* current(db,permit.bound);if(w.run.phase!=='queued')return yield* held('RUN_SCOPE_CHANGED')
- const q=yield* SessionInput.find(db,permit.bound.origin.promptID);if(!q||q.sessionID!==id||q.promotedSeq===undefined||q.admittedSeq!==w.run.admittedSeq||q.delivery!=='queue'||!same(Schema.encodeSync(Prompt)(q.prompt),Schema.encodeSync(Prompt)(Prompt.make({text:w.run.prompt}))))return yield* held('RUN_INPUT_CHANGED')
- const users=yield* db.select().from(SessionMessageTable).where(and(eq(SessionMessageTable.session_id,q.sessionID),eq(SessionMessageTable.type,'user'))).limit(2).all().pipe(Effect.orDie)
- if(users.length!==1||users[0]!.id!==q.id||users[0]!.seq!==q.promotedSeq)return yield* held('RUN_USER_CHANGED')
- yield* permit.physical;const view=yield* runView(permit.relay,permit.bound,w.child.directory);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
+ const run=w.run,promptID=BoardNative.taskRoundPromptID(permit.bound.origin.promptID,run),prompt=BoardNative.taskRunPrompt(run)
+ if(promptID!==permit.promptID||run.promptID!==promptID)return yield* held('RUN_GENERATION_CHANGED')
+ if(run.repair){
+  const round=yield* taskRoundCustody(db,{sessionID:id,promptID,prompt,model:run.model,history:run.repair.history,admittedSeq:run.admittedSeq}).pipe(Effect.mapError(e=>new RelayWorkflowBinding.Held({reason:'WORKFLOW_BOARD_TASK_RUN_REPAIR_HISTORY_MISMATCH',detail:e.message})))
+  if(!round.q||round.q.promoted_seq===null)return yield* held('RUN_PROMOTION_MISSING')
+ }else{
+  const q=yield* SessionInput.find(db,permit.bound.origin.promptID);if(!q||q.sessionID!==id||q.promotedSeq===undefined||q.admittedSeq!==run.admittedSeq||q.delivery!=='queue'||!same(Schema.encodeSync(Prompt)(q.prompt),Schema.encodeSync(Prompt)(Prompt.make({text:run.prompt}))))return yield* held('RUN_INPUT_CHANGED')
+  const users=yield* db.select().from(SessionMessageTable).where(and(eq(SessionMessageTable.session_id,q.sessionID),eq(SessionMessageTable.type,'user'))).limit(2).all().pipe(Effect.orDie)
+  if(users.length!==1||users[0]!.id!==q.id||users[0]!.seq!==q.promotedSeq)return yield* held('RUN_USER_CHANGED')
+ }
+ yield* permit.physical;const view=yield* runView(permit.relay,permit.bound,w.child.directory,run);if(!same(view,permit.view))return yield* held('RUN_CURSOR_CHANGED')
  yield* current(db,permit.bound)
 })
 
 // Only a host holding this exact current Task proof can mutate its reserved native Relay arm.
 export const GradeCapability=Context.Reference<object|undefined>('@orchestra/BoardTaskGradeCapability',{defaultValue:()=>undefined})
-const gradeCapabilities=new WeakMap<object,{db:Db;bound:Bound;settlement:RelayArm.WorkflowSettlement;guard:Effect.Effect<void,RelayWorkflowBinding.Held>}>()
-const gradeAuthority=Effect.fnUntraced(function*(x:{db:Db;bound:Bound;settlement:RelayArm.WorkflowSettlement;guard:Effect.Effect<void,RelayWorkflowBinding.Held>}){
+const gradeCapabilities=new WeakMap<object,{db:Db;bound:Bound;settlement:RelayArm.WorkflowSettlement;verdict:'APPROVE'|'FIX_FIRST';guard:Effect.Effect<void,RelayWorkflowBinding.Held>}>()
+const gradeAuthority=Effect.fnUntraced(function*(x:{db:Db;bound:Bound;settlement:RelayArm.WorkflowSettlement;verdict:'APPROVE'|'FIX_FIRST';guard:Effect.Effect<void,RelayWorkflowBinding.Held>}){
  const w=yield* current(x.db,x.bound),r=w.run
- if(r.phase!=='review-recorded'||!r.reviewResult||r.reviewResult.verdict!=='APPROVE'||!same(r.reviewResult.settlement,x.settlement))return yield* held('GRADE_SCOPE_CHANGED')
+ if(r.phase!=='review-recorded'||!r.reviewResult||r.reviewResult.verdict!==x.verdict||!same(r.reviewResult.settlement,x.settlement))return yield* held('GRADE_SCOPE_CHANGED')
  const proof=yield* BoardNative.taskReviewNativeProof(x.db,r.reviewResult.reviewReceiptID).pipe(Effect.mapError(()=>held('GRADE_REVIEW_PROOF_CHANGED')))
  if(!same(proof,r.reviewResult.receipt))return yield* held('GRADE_REVIEW_PROOF_CHANGED')
  yield* x.guard
 })
-export const withGrade=<A,E,R>(db:Db,bound:Bound,settlement:RelayArm.WorkflowSettlement,guard:Effect.Effect<void,RelayWorkflowBinding.Held>,operation:Effect.Effect<A,E,R>)=>Effect.gen(function*(){
- const scope={db,bound:Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(JSON.parse(JSON.stringify(bound))),settlement:Schema.decodeUnknownSync(RelayArm.WorkflowSettlement)(JSON.parse(JSON.stringify(settlement))),guard},cap={};yield* gradeAuthority(scope);gradeCapabilities.set(cap,scope)
+const withGradeVerdict=<A,E,R>(db:Db,bound:Bound,settlement:RelayArm.WorkflowSettlement,guard:Effect.Effect<void,RelayWorkflowBinding.Held>,operation:Effect.Effect<A,E,R>,verdict:'APPROVE'|'FIX_FIRST')=>Effect.gen(function*(){
+ const scope={db,bound:Schema.decodeUnknownSync(MaestroEvent.Task.WorkflowBoundV3.data)(JSON.parse(JSON.stringify(bound))),settlement:Schema.decodeUnknownSync(RelayArm.WorkflowSettlement)(JSON.parse(JSON.stringify(settlement))),guard,verdict},cap={};yield* gradeAuthority(scope);gradeCapabilities.set(cap,scope)
  return yield* operation.pipe(Effect.provideService(GradeCapability,cap),Effect.ensuring(Effect.sync(()=>{gradeCapabilities.delete(cap)})))
 })
+export const withGrade=<A,E,R>(db:Db,bound:Bound,settlement:RelayArm.WorkflowSettlement,guard:Effect.Effect<void,RelayWorkflowBinding.Held>,operation:Effect.Effect<A,E,R>)=>withGradeVerdict(db,bound,settlement,guard,operation,'APPROVE')
+/** Host-only negative grade consumes the existing Relay retry budget; never grants acceptance. */
+export const withRepairGrade=<A,E,R>(db:Db,bound:Bound,settlement:RelayArm.WorkflowSettlement,guard:Effect.Effect<void,RelayWorkflowBinding.Held>,operation:Effect.Effect<A,E,R>)=>withGradeVerdict(db,bound,settlement,guard,operation,'FIX_FIRST')
 export const requireGrade=Effect.fnUntraced(function*(input:{token:RelayArm.Token;binding:RelayArm.WorkflowBinding;settlement:RelayArm.WorkflowSettlement|RelayArm.WorkflowApproval;agentID?:string}){
  if(!input.token.startsWith('board-task-'))return
  const cap=yield* GradeCapability,scope=cap?gradeCapabilities.get(cap):undefined

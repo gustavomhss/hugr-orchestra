@@ -1,4 +1,8 @@
 import {expect,test} from "bun:test"
+import {Schema} from "effect"
+import {Board} from "@orchestra/schema/board"
+import {BoardTaskPlacement} from "@orchestra/schema/board-task-placement"
+import {taskTransition} from "../src/board/native-state"
 import {BoardNative as N} from "../src/board/native"
 import {activeMandate} from "../src/board/native-contracts"
 import {Model} from "@orchestra/schema/model"
@@ -70,4 +74,45 @@ test("Task graphs never inherit the legacy WP mandate waiting badge or grant leg
  expect(N.publicState(taskState)).toMatchObject({column:"backend",mandateWaiting:false})
  expect(activeMandate(taskState)).toBe(false)
  expect(N.publicState({...legacy,column:"lucy-plan"}).mandateWaiting).toBe(false)
+})
+
+
+// Structural projection only: nativeCommand separately requires an actual host-issued signed Relay witness.
+test("FIX_FIRST repair projection preserves the Task grant and immutable basis while advancing only the round",()=>{
+ const graph=N.taskGraphFromWorkCard(p,w,"validation",work(tasks))!,baseSHA="a".repeat(40)
+ const placement=Schema.decodeUnknownSync(BoardTaskPlacement.Receipt)({sourceDirectory:"/repo",directory:"/repo/.worktrees/mandate",commonDirectory:"/repo/.git",baseSHA,registrationID:"registration",requestEventID:"place",workspaceID:null})
+ const turn=Schema.decodeUnknownSync(Board.NativeTaskTurnProof)({promptID:"msg_original",admittedSeq:10,promotedSeq:11,replyID:"msg_original_reply",stepStartedEventID:"started",stepEndedEventID:"ended",executionAttemptID:"attempt",continuations:[{replyID:"msg_tool",stepStartedEventID:"tool-start",stepEndedEventID:"tool-end",executionAttemptID:"tool-attempt",tools:[{callID:"call",name:"write",calledEventID:"call-start",settledEventID:"call-end",outcome:"succeeded"}]}]})
+ const candidate=Schema.decodeUnknownSync(Board.NativeTaskCandidateProof)({turnEventID:"turn",placementEventID:"placement",baseSHA,tree:"b".repeat(40),sha256:"c".repeat(64),changedPaths:["src/file.ts"],artifactRef:"refs/orchestra/board/task-candidate/old"})
+ const reviewer=Schema.decodeUnknownSync(Board.NativeTaskReviewNativeProof)({promptID:"msg_lucy",admittedSeq:20,promotedSeq:21,assistantMessageID:"msg_lucy_review",toolCallID:"review-tool",stepStartedEventID:"review-start",stepEndedEventID:"review-end",calledEventID:"review-called",successEventID:"review-success",executionAttemptID:"review-attempt",finalReplyID:"msg_lucy_final",finalStepStartedEventID:"final-start",finalStepEndedEventID:"final-end"})
+ const settlement=Schema.decodeUnknownSync(Board.NativeTaskReviewRecorded.fields.settlement)({assistantMessageID:turn.replyID,expected:{position:"task",attempt:0,ledgerSeq:-1}})
+ const model=Model.Ref.make({id:Model.ID.make("fixture"),providerID:Provider.ID.make("fixture")})
+ const run:N.TaskRun={revision:10,phase:"review-recorded",mandateID:"mandate",mandateRevision:0,planRef:"plan",definitionHash:graph.tasks[0]!.definitionHash,campaignID:"campaign",model,prompt:"Original approved Task",authorizationID:"authorization",reservationID:"reservation",sessionID:"ses_backend",placement,placementRevision:2,promptID:turn.promptID,admittedSeq:turn.admittedSeq,workflowEventID:"workflow",turn:{position:"task",receipt:turn},turnRevision:7,candidate:{position:"task",receipt:candidate},candidateRevision:8,review:{candidateEventID:"candidate",reviewerSessionID:"ses_lucy",model},reviewRevision:9,reviewResult:{reviewReceiptID:"review-receipt",verdict:"FIX_FIRST",settlement,receipt:reviewer},reviewResultRevision:10}
+ const state:N.NativeState={template:"standard",revision:15,column:"backend",authoritySessionID:"maestro",bindings:{},bindingModels:{},reservedSeats:{},planRef:"plan",planReviewRef:"plan-review",taskGraph:graph,taskRuns:{[id]:run}}
+ const provenance=(eventID:string)=>({source:"host-check",projectID:"project",sessionID:"maestro",eventID,revision:baseSHA,revisionKind:"git"})
+ const proof=Schema.decodeUnknownSync(Board.NativeTaskGradeProof)({anchor:"d".repeat(64),evaluation:{outcome:"gate-fail",wp:"task",failing:["cold","package"],ledgerSeq:4,capture:{complete:true,results:[{name:"cold",status:"fail",provenance:provenance("review-receipt")},{name:"package",status:"fail",provenance:provenance("package-failed")}]}},checklist:[{seq:1,h:"e".repeat(64),item:"cold",verdict:"fail",graded_by:"deterministic",oracle:"e".repeat(64),host_check:"cold-review",event_id:"review-receipt",revision:baseSHA},{seq:2,h:"f".repeat(64),item:"package",verdict:"fail",graded_by:"deterministic",oracle:"f".repeat(64),host_check:"package-verification",event_id:"package-failed",revision:baseSHA}]})
+ const cursor={position:"task",attempt:1,ledgerSeq:4}
+ const action=Board.NativeTaskRepairPrepared.make({kind:"task-repair-prepared",taskID:id,expectedTaskRevision:10,planRef:"plan",mandateID:run.mandateID,sessionID:run.sessionID!,candidateEventID:"candidate",reviewEventID:"review-event",reviewReceiptID:"review-receipt",settlement,proof,cursor,prompt:N.taskRepairPrompt(run.prompt,candidate,"review-receipt",[{message:"correct the verified finding"}],cursor)})
+ const command=N.taskRoundCommandID(action.kind,run)
+ expect(N.taskRepairProofValid(proof,run,"maestro","project")).toBe(true)
+ expect(N.taskGradeProofValid(proof,run,"maestro","project")).toBe(false)
+ expect(()=>taskTransition(state,{...action,cursor:{...cursor,attempt:0}},command)).toThrow("Stale or unsigned")
+ expect(()=>taskTransition(state,{...action,proof:{...proof,evaluation:{...proof.evaluation,outcome:"escalate"}}},command)).toThrow("Stale or unsigned")
+ expect(()=>taskTransition({...state,taskRuns:{[id]:{...run,reviewResult:{...run.reviewResult!,verdict:"REJECT"}}}},action,command)).toThrow("Stale or unsigned")
+ expect(()=>taskTransition(state,{...action,kind:"task-grade-recorded"},N.taskRoundCommandID("task-grade-recorded",run))).toThrow("Stale Task signed grade")
+ const next=taskTransition(state,action,command)
+ expect(run.phase).toBe("review-recorded")
+ expect(next).toMatchObject({revision:11,phase:"repair-prepared",mandateID:run.mandateID,authorizationID:run.authorizationID,reservationID:run.reservationID,sessionID:run.sessionID,placement,prompt:run.prompt,repair:{action,candidate,history:[{prompt:run.prompt,receipt:turn}]}})
+ expect(next.candidate).toBeUndefined()
+ expect(next.reviewResult).toBeUndefined()
+ expect(next.acceptance).toBeUndefined()
+ expect(N.taskRunPrompt(next)).toBe(action.prompt)
+ expect(N.taskRoundPosition(next,"task")).toEqual(cursor)
+ expect(N.taskRoundCommandID("task-queued",next)).toBe("task-queued-mandate-round-1")
+ expect(N.taskRoundCommandID("task-accepted",next)).toBe("task-accepted-mandate")
+ const promptID=N.taskRoundPromptID(turn.promptID,next)
+ expect(promptID).not.toBe(turn.promptID)
+ const queue=Board.NativeTaskQueued.make({kind:"task-queued",taskID:id,expectedTaskRevision:11,planRef:"plan",mandateID:run.mandateID,sessionID:run.sessionID!,workflowEventID:"workflow",promptID,admittedSeq:50})
+ const scoped={...state,taskRuns:{[id]:next}}
+ expect(()=>taskTransition(scoped,queue,"task-queued-mandate")).toThrow("Stale Task queue")
+ expect(taskTransition(scoped,queue,N.taskRoundCommandID("task-queued",next))).toMatchObject({phase:"queued",revision:12,promptID,repair:next.repair})
 })
