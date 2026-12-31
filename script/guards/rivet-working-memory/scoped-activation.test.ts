@@ -23,7 +23,7 @@ const strictRule={id:identity.rulesetID,name:"dev-safety",target:"branch",source
     {type:"required_status_checks",parameters:{strict_required_status_checks_policy:true,do_not_enforce_on_create:false,
       required_status_checks:[{context:"Atlas Genesis freshness",integration_id:15368},{context:"rivet-working-memory-conformance",integration_id:15368}]}},
     {type:"pull_request",parameters:{required_approving_review_count:0,dismiss_stale_reviews_on_push:false,required_reviewers:[],
-      require_code_owner_review:false,require_last_push_approval:false,require_review_thread_resolution:false,
+      require_code_owner_review:false,require_last_push_approval:false,required_review_thread_resolution:false,
       require_extra_approval_for_unattributed_changes:true,allowed_merge_methods:["merge","rebase","squash"]}}]}
 const ruleset=strictRulesetDigest(strictRule)
 type Mutable=Record<string,any> // deliberately adversarial fixture mutations only

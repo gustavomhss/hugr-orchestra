@@ -64,7 +64,7 @@ test("migration: actual base contract permits only the four literal directed-ret
 const ruleBase={id:identity.rulesetID,name:"dev-safety",target:"branch",source:identity.repo,source_type:"Repository",node_id:"synthetic-rule",current_user_can_bypass:"never",enforcement:"active",bypass_actors:[],conditions:{ref_name:{include:["refs/heads/dev"],exclude:[]}}}
 const status={type:"required_status_checks",parameters:{strict_required_status_checks_policy:true,do_not_enforce_on_create:false,
   required_status_checks:[{context:"Atlas Genesis freshness",integration_id:15368},{context:"rivet-working-memory-conformance",integration_id:15368}]}}
-const prRule={type:"pull_request",parameters:{required_approving_review_count:0,dismiss_stale_reviews_on_push:false,required_reviewers:[],require_code_owner_review:false,require_last_push_approval:false,require_review_thread_resolution:false,require_extra_approval_for_unattributed_changes:true,allowed_merge_methods:["merge","squash","rebase"]}}
+const prRule={type:"pull_request",parameters:{required_approving_review_count:0,dismiss_stale_reviews_on_push:false,required_reviewers:[],require_code_owner_review:false,require_last_push_approval:false,required_review_thread_resolution:false,require_extra_approval_for_unattributed_changes:true,allowed_merge_methods:["merge","squash","rebase"]}}
 const strict={...ruleBase,rules:[{type:"deletion"},{type:"non_fast_forward"},status,prRule]}
 const ruleHash=strictRulesetDigest(strict)
 test("migration: V2 stays OFF until strict no-bypass required PR protection actually observed",()=>{
@@ -73,6 +73,15 @@ test("migration: V2 stays OFF until strict no-bypass required PR protection actu
   expect(()=>strictRulesetDigest({...strict,rules:[...strict.rules.slice(0,2),{...status,parameters:{...status.parameters,strict_required_status_checks_policy:false}},prRule]})).toThrow("strict protected PR")
   expect(()=>strictRulesetDigest({...strict,bypass_actors:[{actor_id:1}]})).toThrow("bypass")
   expect(()=>strictRulesetDigest({...strict,rules:[...strict.rules.slice(0,3),{...prRule,parameters:{...prRule.parameters,require_extra_approval_for_unattributed_changes:false}}]})).toThrow("PR rule")
+})
+test("strict PR rules require the exact GitHub thread-resolution field, never a guessed alias",()=>{
+  const {required_review_thread_resolution,...other}=prRule.parameters
+  const hash=(parameters:Record<string,unknown>)=>strictRulesetDigest({...strict,rules:[...strict.rules.slice(0,3),{type:"pull_request",parameters}]})
+  expect(hash({...other,required_review_thread_resolution,allowed_merge_methods:["rebase","merge","squash"]})).toBe(ruleHash)
+  expect(()=>hash({...other,required_review_thread_resolution:true})).toThrow("PR rule")
+  for(const forbidden of [other,{...other,require_review_thread_resolution:false},
+    {...prRule.parameters,require_review_thread_resolution:false},{...prRule.parameters,unexpected:false}])
+    expect(()=>hash(forbidden)).toThrow("unexpected JSON fields")
 })
 test("migration: authentic workflow identity must be exact, even for a homonymous check",()=>{
   const p:PullSnapshot={number:42,id:123,node:"node",base:"b".repeat(40),head:"h".replace("h","a").repeat(40),headRef:"scope-test",virtual:"c".repeat(40)}

@@ -1,6 +1,7 @@
 /** Assisted, read-only final proposal. Only an authenticated operator may collect
  * the raw REST pages and job logs. This module cannot confer authorization,
- * accept the final owner cutoff, contact GitHub, or execute a merge. */
+ * ratify a cutoff policy, contact GitHub, or execute a merge. An immutable
+ * historical activation can identify the agreed policy, never grant a request. */
 import { ScopedGit, canonical, equal, exactKeys, oid, requireScope,sha256,utf8 } from "./scoped-git"
 import { approvalReceipt, checkRepository, identity, readPull, readRef, strictRulesetDigest } from "./scoped-owner"
 import { verifyScopedCombination } from "./scoped-contract"
@@ -74,8 +75,13 @@ export type ScopedMergeSnapshot = Readonly<{
 }>
 export type ScopedMergeInput = Readonly<{before:ScopedMergeSnapshot;after:ScopedMergeSnapshot;logs:Readonly<Record<string,string>>}>
 export type ScopedMergeRequest = Readonly<{
-  repository:typeof identity.repo; pr:number; expectedHeadSHA:string; base:string; virtual:string; method:"merge"
-  ownerEventID:number; checkIDs:readonly number[]; cutoff:"PROPOSAL_NOT_ACCEPTED";authorized:false
+  repository:typeof identity.repo; repositoryID:typeof identity.repoID; ownerID:typeof identity.ownerID
+  pr:number; prID:number; expectedHeadSHA:string; base:string; virtual:string; method:"merge"
+  decisionSHA256:string; approvalHead:string; ruleset:string; policy:string
+  ownerEventID:number; ownerTranscript:string; activationRecordSHA256:string; activationOwnerEventID:number
+  activationDigest:string; ordinaryRuleDigest:string; ordinaryOwnerEventID:number
+  checkIDs:readonly number[]; runIDs:readonly number[]; cutoff:ActivationReceipt["cutoff"]
+  revocationRace:"OBSERVATION_TO_SERVER_NOT_ATOMIC"; requestSHA256:string; authorized:false
 }>
 
 function verifyWorkflows(git:ScopedGit,pr:Pull,raw:unknown) {
@@ -253,8 +259,11 @@ function verifyLogs(o:Verified,logs:unknown) {
 }
 /** No caller-provided workflow/check label or normalized success flag. Strictly
  * rederive the Git scope, verify the raw API receipts and immutable job logs.
- * Even a positive structural result is NOT an accepted owner cutoff; a race
- * remains after re-observation and requires the external authorized operator. */
+ * Even a positive result is not a final-request authorization. Historical
+ * activation authenticates the cutoff policy, not permission to dispatch.
+ * The external operator needs genuine owner authority for this exact request
+ * and must re-observe immediately before dispatch; label revocation remains
+ * non-atomic between the latest observation and server processing. */
 export function verifyScopedMergeRequest(git:ScopedGit,input:ScopedMergeInput):ScopedMergeRequest {
   exactKeys(input,["before","after","logs"])
   // Structural byte-equivalence of both complete read-only observations is
@@ -262,6 +271,15 @@ export function verifyScopedMergeRequest(git:ScopedGit,input:ScopedMergeInput):S
   requireScope(canonical(input.before)===canonical(input.after),"final observation drift")
   const o=observe(git,input.before)
   verifyLogs(o,input.logs)
-  return Object.freeze({repository:identity.repo,pr:o.pr.number,expectedHeadSHA:o.pr.head,base:o.pr.base,virtual:o.pr.virtual,method:"merge",
-    ownerEventID:o.owner.id,checkIDs:Object.freeze(o.selected.map(x=>x.job.check)),cutoff:"PROPOSAL_NOT_ACCEPTED",authorized:false})
+  const material={repository:identity.repo,repositoryID:identity.repoID,ownerID:identity.ownerID,
+    pr:o.pr.number,prID:o.pr.id,expectedHeadSHA:o.pr.head,base:o.pr.base,virtual:o.pr.virtual,method:"merge",
+    decisionSHA256:o.proof.decisionSHA256,approvalHead:o.proof.approvalHead,ruleset:o.proof.ruleset,policy:o.proof.policy,
+    ownerEventID:o.owner.id,ownerTranscript:o.owner.transcript,activationRecordSHA256:o.activation.recordSHA256,
+    activationOwnerEventID:o.activation.ownerEventID,activationDigest:sha256(canonical(o.activation)),
+    ordinaryRuleDigest:o.ordinary.ordinaryRuleDigest,ordinaryOwnerEventID:o.ordinary.ordinaryOwnerEventID,
+    checkIDs:Object.freeze(o.selected.map(x=>x.job.check)),runIDs:Object.freeze(o.selected.map(x=>x.run.id)),
+    cutoff:o.activation.cutoff,revocationRace:"OBSERVATION_TO_SERVER_NOT_ATOMIC"} as const
+  // The digest binds the precise read-only proposal, with no caller-provided
+  // approval bit. It is not a capability or an authorization receipt.
+  return Object.freeze({...material,requestSHA256:sha256(canonical(material)),authorized:false})
 }
