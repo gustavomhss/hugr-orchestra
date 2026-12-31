@@ -359,8 +359,16 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await page.setViewportSize({ width: 1280, height: 800 })
     await expectWindow(1, 5)
     await expect(stage("entry")).toHaveAttribute("aria-current", "true")
-    await expect(previous).toBeDisabled()
-    await expect(next).toBeDisabled()
+    const workbench = panel.locator(".native-flow-workbench")
+    await expect(workbench).toHaveAttribute("data-fit", "true")
+    // Fit mode hides the arrows from the accessibility tree. Inspect the real buttons
+    // to prove they remain disabled rather than accepting an absent locator.
+    for (const name of ["Previous stages", "Next stages"]) {
+      const arrow = workbench.locator(`button[aria-label="${name}"]`)
+      await expect(arrow).toHaveCount(1)
+      await expect(arrow).toBeHidden()
+      await expect(arrow).toBeDisabled()
+    }
   })
   const card = panel
     .locator('[data-native-lane="planning"] [data-native-card-id][data-native-column="archie-plan"]')
