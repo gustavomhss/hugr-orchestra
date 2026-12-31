@@ -275,3 +275,7 @@ The current native Workroom read exposes the actual retained clarification and c
 ### Native admission clarification generation (2026-12-31)
 
 The owner may clarify an actual current CLARIFY in the same canonical WP and Maestro. The exact verified predecessor admission and pristine no-wake input are required. The old planning session/input remains historical, no work is deleted or promoted, and the replacement generation uses a deterministic new reserved Archie session because the original seat never ran.
+
+### Native Task FIX_FIRST repair — 2026-12-31
+
+An exact native Task FIX_FIRST now prepares the next round on the same Task mandate, executor Session, isolated worktree, accepted dependency base and existing Relay arm. Actual local directed native integration passed 1 case / 272 assertions in 39.56949 s, with 1922 genuine Omni spawns and zero delegation. The real signed negative settlement consumed retry 1, lost ACK recovered the same queue, scoped repair write succeeded and foreign write failed, old immutable candidate ref was preserved, a new independent Lucy approved the corrected candidate, and official accepted Git commit used the original base; the dependent Task receives that commit. Models, analyzer outputs and deterministic/sandbox check outcomes were controlled; this is not actual healthy sandbox, live model, Chromium, complete WP-closure or hosted platform qualification. Core structural 1/18 and UI 1/8, direct UI compiler passed. Local changed backend compiler was SIGKILL without diagnostics and requires compiler qualification.
