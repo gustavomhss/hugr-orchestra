@@ -39,25 +39,49 @@ For current evidence use \`atlas_context\` with \`${JSON.stringify({ action: "un
 `,
 }))
 
-if (import.meta.main) {
-  const root = path.resolve(import.meta.dir, "../.orchestra/skills")
-  const write = Bun.argv[2] === "--write"
+export async function syncGuides(project: string, write: boolean) {
+  const orchestra = path.join(project, ".orchestra")
+  const root = path.join(orchestra, "skills")
+  for (const dir of [orchestra, root]) {
+    if (!(await fs.lstat(dir)).isDirectory()) throw new Error(`Unexpected skill directory: ${dir}`)
+  }
   for (const guide of guides) {
+    if (!/^[a-z0-9-]+$/.test(guide.name)) throw new Error(`Invalid skill name: ${guide.name}`)
     const dir = path.join(root, guide.name)
-    const file = Bun.file(path.join(dir, "SKILL.md"))
-    const stat = await fs.lstat(dir).catch((error) => {
-      if (error.code !== "ENOENT") throw error
-    })
+    const file = path.join(dir, "SKILL.md")
+    const stat = await inspect(dir)
     if (stat && !stat.isDirectory()) throw new Error(`Unexpected skill directory: ${dir}`)
-    if (await file.exists()) {
-      if (!(await fs.lstat(file.name!)).isFile()) throw new Error(`Unexpected file: ${file.name}`)
-      const current = await file.text()
+    const existing = await inspect(file)
+    if (existing) {
+      if (!existing.isFile() || existing.nlink !== 1) throw new Error(`Unexpected file: ${file}`)
+      const current = await fs.readFile(file, "utf8")
       if (current === guide.text) continue
-      if (!current.includes(marker)) throw new Error(`Handwritten skill: ${guide.name}`)
+      if (current.split("\n")[4] !== marker) throw new Error(`Handwritten skill: ${guide.name}`)
     }
     if (!write) throw new Error(`Missing or stale skill: ${guide.name}`)
-    await fs.mkdir(dir, { recursive: true })
-    await fs.writeFile(file.name!, guide.text, { flag: (await file.exists()) ? "w" : "wx" })
+    if (!stat) await fs.mkdir(dir)
+    if (!existing) await fs.writeFile(file, guide.text, { flag: "wx" })
+    else {
+      const temp = await fs.mkdtemp(path.join(dir, ".refresh-"))
+      try {
+        const next = path.join(temp, "next")
+        await fs.writeFile(next, guide.text, { flag: "wx" })
+        await fs.rename(next, file)
+      } finally {
+        await fs.rm(temp, { recursive: true, force: true })
+      }
+    }
   }
+}
+
+function inspect(file: string) {
+  return fs.lstat(file).catch((error) => {
+    if (error.code !== "ENOENT") throw error
+  })
+}
+
+if (import.meta.main) {
+  const write = Bun.argv[2] === "--write"
+  await syncGuides(path.resolve(import.meta.dir, ".."), write)
   console.log(`${guides.length} generated project skills ${write ? "synchronized" : "checked"}`)
 }

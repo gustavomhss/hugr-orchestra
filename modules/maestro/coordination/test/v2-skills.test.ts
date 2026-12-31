@@ -9,7 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
-import { guides } from "../../../../script/area-skills"
+import { guides, syncGuides } from "../../../../script/area-skills"
 import { PlaybookContent } from "../src/playbook-content"
 import { nativeProfiles } from "../src/roster"
 import { SeatSkillRoot } from "../src/seat-skill-root"
@@ -73,6 +73,37 @@ test("Maestro lists every playbook, a same-name skill from another source cannot
     const names = SkillV2.available(result.list, agent(id)).map((skill) => skill.name)
     expect(names).toContain("my-skill")
     for (const name of PlaybookContent.names) expect(names).not.toContain(name)
+  }
+})
+
+test("guide refresh rejects redirected roots and preserves handwritten skills", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "area-guides-"))
+  const outside = path.join(root, "outside")
+  const project = path.join(root, "project")
+  const orchestra = path.join(project, ".orchestra")
+  const skills = path.join(orchestra, "skills")
+  try {
+    await fs.mkdir(project)
+    await fs.mkdir(path.join(outside, "skills"), { recursive: true })
+    for (const dir of [orchestra, skills]) {
+      await fs.symlink(outside, dir, "junction")
+      await expect(syncGuides(project, true)).rejects.toThrow("Unexpected skill directory")
+      await fs.unlink(dir)
+      await fs.mkdir(dir)
+    }
+    expect(await fs.readdir(outside)).toEqual(["skills"])
+    expect(await fs.readdir(path.join(outside, "skills"))).toEqual([])
+    await syncGuides(project, true)
+    const file = path.join(skills, guides[0].name, "SKILL.md")
+    await fs.appendFile(file, "stale")
+    await expect(syncGuides(project, false)).rejects.toThrow("stale skill")
+    await syncGuides(project, true)
+    await syncGuides(project, false)
+    await fs.writeFile(file, "manual")
+    await expect(syncGuides(project, true)).rejects.toThrow("Handwritten skill")
+    expect(await fs.readFile(file, "utf8")).toBe("manual")
+  } finally {
+    await fs.rm(root, { recursive: true, force: true })
   }
 })
 
