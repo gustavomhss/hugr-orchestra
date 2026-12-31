@@ -141,9 +141,12 @@ const layer = Layer.effectDiscard(
                     ...(input.action === "unit" && {
                       requestedUnit: input.unit,
                       verification: "unverified",
-                      ...(result.failure.retryUnit && { retry: { action: "unit", unit: result.failure.retryUnit } }),
+                      ...(result.failure.retryUnit && {
+                        matchedAs: result.failure.matchedAs,
+                        retry: { action: "unit", unit: result.failure.retryUnit },
+                      }),
                       guidance: result.failure.retryUnit
-                        ? "No rule verified. For verification use the exact retry request and check the returned content."
+                        ? "This hold concerns the supplied ID only. It is a reference, not a unit. Use the exact retry request and assess its content. This lookup says nothing about source freshness or fact validity."
                         : "Stop this lookup. Report that Atlas could not verify the requested unit. A skill, catalog or unrelated unit cannot confirm this claim. A hold does not prove absence.",
                     }),
                   }),
@@ -193,6 +196,7 @@ const layer = Layer.effectDiscard(
                 output: JSON.stringify("unit" in value ? {
                   ...value,
                   verification: { scope: "unit-only", unit: value.unit, revision: value.sourceRevision },
+                  guidance: "Use this unit and revision for claims supported by its content. If this was the suggested retry, the earlier ID mismatch is resolved for this lookup.",
                 } : {
                   ...value,
                   verification: "metadata-only",

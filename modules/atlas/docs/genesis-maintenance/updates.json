@@ -18,7 +18,7 @@
       ".orchestra/skills/atlas-briefing-checks/SKILL.md": "100644:82a34d277e1c5c1c1c089c53ff200f0167237655",
       ".orchestra/skills/atlas-fact-approval/SKILL.md": "100644:aa9fcd650f1a6603a8ba81b6149ba6cfbd9e9684",
       ".orchestra/skills/atlas-fact-freshness/SKILL.md": "100644:00dd5947bd89971399615339102d790b36262443",
-      ".orchestra/skills/atlas-memory-scope/SKILL.md": "100644:b34cce1daa71aa7ef997cf4616b52c2bc467499d",
+      ".orchestra/skills/atlas-memory-scope/SKILL.md": "100644:25fe45c275e758f8dff56e3e9899b1752c00a92e",
       ".orchestra/skills/atlas-own-export/SKILL.md": "100644:28fe7ef1a0423fabb8f18925628a12cf8d522088",
       ".orchestra/skills/genesis-proposal-review/SKILL.md": "100644:d6406e911ca568c43c94a8aedf1233a2f3c9c787",
       "modules/maestro/coordination/test/v2-skills.test.ts": "100644:b5a9bc7335116ae4a4fb9e355a355a87df1cda31"
@@ -29,10 +29,10 @@
     "decision": "updated",
     "documents": ["S3:s3-l1-maestro", "S3:s3-l2-integrations", "S3:s3-l2-maestro", "S3:s3-l3-flows", "S3:s3-l4-entry", "S3:s3-l4-maintenance", "S3:s3-l4-operational", "S3:s3-l4-ownership"],
     "sources": {
-      "modules/maestro/coordination/src/v2/atlas-source.ts": "100644:8dfe85b9e9292a1760c4f92286abe15b79ca0ce4",
-      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:8cbf444e54880d5b50fb24a8144fb4c3bd0204e4"
+      "modules/maestro/coordination/src/v2/atlas-source.ts": "100644:9aae5e41938c99248e52ff220d7edb073548d954",
+      "modules/maestro/coordination/src/v2/tools/atlas.ts": "100644:c336bb8a78a62a7a9283fb7f321122de5dcc57d3"
     },
-    "note": "A held unit request identifies the unverified unit and may suggest an exact retry for a unique fact or source reference. Catalog responses are metadata only. A successful read scopes verification to the returned unit and source revision."
+    "note": "A held unit request can label an exact reference as a fact ID, source path or both when suggesting a unique retry. The ID mismatch says nothing about the fact's validity. Catalog responses are metadata only. A successful read scopes verification to the returned unit and source revision."
   },
   {
     "decision": "updated",
@@ -42,7 +42,7 @@
     ],
     "sources": {
       "modules/atlas/packages/retrieval/src/own-artifact.ts": "100644:42fbcb6730c301176b9a916738ea64be465cb4ae",
-      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:6dd9903ccb99ce0106fef1f592afe0c3b999373a"
+      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:a07bd8f72d8c2d674e4315c9ed0eec17a04072f1"
     },
     "note": "V3 Own skills distinguish orientation from exact unit verification. Earlier snapshots retain their original rendering. Maestro tests cover same-named leaves, strict tool inputs and a separate exact retry after a held fact or source reference. A suggestion carries no verified body."
   },

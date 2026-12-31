@@ -236,17 +236,23 @@ describe("V2 atlas_context", () => {
 
   test("exact fact and source references suggest a retry without verifying the wrong ID", async () => {
     reset()
-    for (const id of [`${units[0]}:contract`, "src/alpha.ts"]) {
+    for (const [id, kind] of [[`${units[0]}:contract`, "fact-id"], ["src/alpha.ts", "source-path"]]) {
       const missing = await call("maestro", { action: "unit", unit: id })
       expect(missing.body).toMatchObject({ status: "held", notRun: true, retry: { action: "unit", unit: units[0] } })
+      expect(missing.body.matchedAs).toEqual([kind])
       expect(missing.body.content).toBeUndefined()
       expect(missing.receipt).toMatchObject({ unit: id, sourceIdentity: null, coverage: { state: "held" } })
       const retried = await call("maestro", missing.body.retry)
-      expect(retried.body).toMatchObject({ unit: units[0], coverage: { freshness: "FRESH" } })
+      expect(retried.body).toMatchObject({
+        unit: units[0],
+        verification: { scope: "unit-only", unit: units[0], revision: retried.body.sourceRevision },
+        coverage: { freshness: "FRESH", currentBlobsChecked: true },
+      })
     }
     const guessed = await call("maestro", { action: "unit", unit: "shared" })
     expect(guessed.body.status).toBe("held")
     expect(guessed.body.retry).toBeUndefined()
+    expect(guessed.body.matchedAs).toBeUndefined()
   })
 
   test("providers see a string unit ID while runtime validation keeps actions closed", () => {
