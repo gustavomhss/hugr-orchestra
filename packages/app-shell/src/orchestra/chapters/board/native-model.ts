@@ -187,10 +187,23 @@ export const flowWindowStart = (index: number, visible: number) =>
 export const flowScrollStart = (offset: number, laneWidth: number, visible: number) =>
   flowWindowStart(Math.round(Math.abs(offset) / (laneWidth + flowGap)), visible)
 
+/** The journal owns the blocking pointer. An already-recorded owner answer
+ * may still need to be applied; it is not an official native resolution. */
+export const pendingNativeOwnerQuestion = (card: Card, questions: Snapshot["questions"]) =>
+  card.kind === "native" && !isClosed(card)
+    ? questions.find(question => question.blocking && question.id === card.native?.decisionID && (question.status === "open" || question.status === "answered"))
+    : undefined
+
 export const hasOpenOwnerDecision = (card: Card, questions: Snapshot["questions"]) =>
-  card.kind === "native" && !isClosed(card) && questions.some((question) =>
-    question.status === "open" && question.id === card.native?.decisionID,
-  )
+  pendingNativeOwnerQuestion(card, questions)?.status === "open"
+
+export function nativeOwnerDecisionAnswerable(board: Pick<Snapshot, "questions"> & { project: Pick<Snapshot["project"], "status" | "githubRepo"> }, card: Card, question: Snapshot["questions"][number]) {
+  const current = pendingNativeOwnerQuestion(card, board.questions)
+  return !!current && current.id === question.id && current.status === question.status && current.issue === card.issue.number &&
+    board.project.status === "active" && board.project.githubRepo === null && !card.issue.paused && !card.issue.holdBeforeMerge &&
+    !["intake", "queue", "shipped", "cut"].includes(card.issue.stage) &&
+    (current.status === "open" || (current.answerOption !== null && current.options.some(option => option.id === current.answerOption) && (current.answerText === null || !!current.answerText.trim())))
+}
 
 /** Group the already scoped WPs by their next visible action, not inferred execution or acceptance. */
 export function groupNativeOverview(cards: readonly Card[], questions: Snapshot["questions"]) {

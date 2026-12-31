@@ -2623,6 +2623,28 @@ type Endpoint30_52Input = {
 const Endpoint30_52 = (raw: RawClient["server.board"]) => (input: Endpoint30_52Input) =>
   raw["board.decline"]({ params: { key: input["key"], number: input["number"] } }).pipe(Effect.mapError(mapClientError))
 
+type Endpoint30_53Request = Parameters<RawClient["server.board"]["board.nativeAnswer"]>[0]
+type Endpoint30_53Input = {
+  readonly coreProjectID: Endpoint30_53Request["params"]["coreProjectID"]
+  readonly issueID: Endpoint30_53Request["params"]["issueID"]
+  readonly projectID: Endpoint30_53Request["payload"]["projectID"]
+  readonly questionID: Endpoint30_53Request["payload"]["questionID"]
+  readonly expectedRevision: Endpoint30_53Request["payload"]["expectedRevision"]
+  readonly option: Endpoint30_53Request["payload"]["option"]
+  readonly text?: Endpoint30_53Request["payload"]["text"]
+}
+const Endpoint30_53 = (raw: RawClient["server.board"]) => (input: Endpoint30_53Input) =>
+  raw["board.nativeAnswer"]({
+    params: { coreProjectID: input["coreProjectID"], issueID: input["issueID"] },
+    payload: {
+      projectID: input["projectID"],
+      questionID: input["questionID"],
+      expectedRevision: input["expectedRevision"],
+      option: input["option"],
+      ...(input["text"] === undefined ? {} : { text: input["text"] }),
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
 const adaptGroup30 = (raw: RawClient["server.board"]) => ({
   nativeScopeOptions: Endpoint30_0(raw),
   nativeScope: Endpoint30_1(raw),
@@ -2677,6 +2699,7 @@ const adaptGroup30 = (raw: RawClient["server.board"]) => ({
   hold: Endpoint30_50(raw),
   accept: Endpoint30_51(raw),
   decline: Endpoint30_52(raw),
+  nativeAnswer: Endpoint30_53(raw),
 })
 
 type Endpoint31_0Request = Parameters<RawClient["server.relay.document"]["relay.document.list"]>[0]

@@ -18,7 +18,7 @@ import { EventV2 } from "@orchestra/core/event"
 import { Project } from "@orchestra/core/project"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { SessionV2 } from "@orchestra/core/session"
-import { SessionTable } from "@orchestra/core/session/sql"
+import { SessionInputTable, SessionTable } from "@orchestra/core/session/sql"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { eq } from "drizzle-orm"
 import { BoardIssueTable } from "@orchestra/core/board/sql"
@@ -26,7 +26,7 @@ import { BoardIssueTable } from "@orchestra/core/board/sql"
 import { BoardGroup } from "@orchestra/protocol/groups/board"
 import { Authorization } from "@orchestra/protocol/middleware/authorization"
 import { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
-import { Context, Effect, Layer, Option, Stream } from "effect"
+import { Context, Effect, Layer, Option, Schema, Stream } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { HttpApi, HttpApiBuilder } from "effect/unstable/httpapi"
 import { ServerAuth } from "../src/auth"
@@ -363,3 +363,78 @@ describe("board routes", () => {
       ),
     ))
 })
+
+
+test("native owner answer records and resolves the exact blocking question atomically", () => Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+  const directory = yield* Effect.acquireRelease(Effect.promise(() => fs.mkdtemp(path.join(os.tmpdir(), "native-owner-answer-"))), directory => Effect.promise(() => fs.rm(directory, { recursive: true, force: true })))
+  const oldFlag = process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE
+  yield* Effect.acquireRelease(Effect.void, () => Effect.sync(() => { if (oldFlag === undefined) delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE; else process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE = oldFlag }))
+  const context = yield* Layer.build(AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node]), [[Database.node, Database.layerFromPath(":memory:")], [Global.node, Global.layerWith({ config: directory })], [Board.node, testBoard], [AppProcess.node, processNode]]))
+  const routes = HttpApiBuilder.layer(api).pipe(Layer.provide(BoardHandler), Layer.provide(Layer.succeedContext(context)), Layer.provide(authorizationLayer), Layer.provide(schemaErrorLayer), Layer.provide(ServerAuth.Config.configLayer({ username: "orchestra", password: Option.some("secret") })), Layer.provide(HttpServer.layerServices))
+  const web = yield* Effect.acquireRelease(Effect.sync(() => HttpRouter.toWebHandler(routes, { disableLogger: true })), web => Effect.promise(() => web.dispose()))
+  const request = (pathname: string, body?: object, authenticated = true) => Effect.promise(async () => {
+    const response = await web.handler(new Request(new URL(pathname, "http://orchestra.test"), { method: body ? "POST" : "GET", ...(body ? { body: JSON.stringify(body) } : {}), headers: { ...(authenticated ? auth : {}), "content-type": "application/json" } }))
+    return { status: response.status, body: await response.json().catch(() => null) }
+  })
+  const board = Context.get(context, Board.Service), db = Context.get(context, Database.Service).db
+  const coreID = Project.ID.make("native-answer-core"), otherCoreID = Project.ID.make("native-answer-other")
+  yield* db.insert(ProjectTable).values([{ id: coreID, worktree: AbsolutePath.make(path.join(directory, "a")), sandboxes: [] }, { id: otherCoreID, worktree: AbsolutePath.make(path.join(directory, "b")), sandboxes: [] }]).run().pipe(Effect.orDie)
+  yield* board.project({ key: "NAT", name: "Native", repo: coreID, reason: "Fixture" })
+  yield* board.project({ key: "OTH", name: "Other", repo: otherCoreID, reason: "Fixture" })
+  const authority = SessionV2.ID.make("ses_native_answer_authority"), model = { providerID: ProviderV2.ID.make("fixture-provider"), id: ModelV2.ID.make("fixture-model") }
+  yield* db.insert(SessionTable).values({ id: authority, project_id: coreID, slug: authority, directory: path.join(directory, "a"), title: "Authority", version: "test", agent: "maestro", model }).run().pipe(Effect.orDie)
+  const writer = { kind: "seat", seat: "maestro", sessionID: authority, messageID: null, callID: null, model } as const
+  const setup = (suffix: string) => Effect.gen(function* () {
+    const card = (yield* board.issue({ project: "NAT", title: "Decision " + suffix, reason: "Fixture" })).issue!
+    const seat = SessionV2.ID.make("ses_native_answer_" + suffix)
+    yield* db.insert(SessionTable).values({ id: seat, parent_id: authority, project_id: coreID, slug: seat, directory: path.join(directory, "a"), title: "Planning seat", version: "test", agent: "archie", model }).run().pipe(Effect.orDie)
+    yield* board.nativeCommand({ project: "NAT", number: card.number, commandID: "adopt-" + suffix, expectedRevision: -1, action: { kind: "adopt" } }, writer)
+    yield* board.nativeCommand({ project: "NAT", number: card.number, commandID: "bind-" + suffix, expectedRevision: 0, action: { kind: "bind", seat: "archie", sessionID: seat, model } }, writer)
+    yield* board.question({ action: "ask", project: "NAT", issue: card.number, text: "Choose delivery path " + suffix, options: [{ id: "a", label: "A", consequence: "Use A" }, { id: "b", label: "B", consequence: "Use B" }], recommended: "a", blocking: true, reason: "Explicit exception" })
+    const snapshot = yield* board.snapshot("NAT"), question = snapshot.questions.find(q => q.issue === card.number)!
+    yield* board.nativeCommand({ project: "NAT", number: card.number, commandID: "question-" + suffix, expectedRevision: 1, action: { kind: "decision-request", questionID: question.id, text: question.text } }, { ...writer, seat: "archie", sessionID: seat })
+    return { card, question, input: { projectID: snapshot.project.id, questionID: question.id, expectedRevision: 2, option: "b", text: "Owner choice B" }, route: "/api/board/native/project/" + coreID + "/issue/" + card.id + "/decision" }
+  })
+  const first = yield* setup("first"), second = yield* setup("second")
+  const snapshotBefore = yield* board.nativeProject(coreID), journalBefore = yield* board.nativeJournal(coreID, first.card.id)
+  const sessionsBefore = yield* db.select().from(SessionTable).all(), inputsBefore = yield* db.select().from(SessionInputTable).all()
+  delete process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE
+  expect((yield* request(first.route, first.input)).status).toBe(409)
+  process.env.ORCHESTRA_EXPERIMENTAL_NATIVE_BOARD_SCOPE = "1"
+  expect((yield* request(first.route, first.input, false)).status).toBe(401)
+  expect((yield* request(first.route, { ...first.input, projectID: "foreign" })).status).toBe(409)
+  expect((yield* request(first.route, { ...first.input, questionID: second.question.id })).status).toBe(409)
+  expect((yield* request(first.route, { ...first.input, expectedRevision: 1 })).status).toBe(409)
+  expect((yield* request(first.route, { ...first.input, option: "unoffered" })).status).toBe(409)
+  expect((yield* request(first.route.replace(coreID, otherCoreID), first.input)).status).toBe(409)
+  // Force the existing native command to refuse after the canonical answer write would occur. The outer event transaction must roll it all back.
+  yield* db.update(BoardIssueTable).set({ stage: "shipped" }).where(eq(BoardIssueTable.id, first.card.id)).run().pipe(Effect.orDie)
+  expect((yield* request(first.route, first.input)).status).toBe(409)
+  yield* db.update(BoardIssueTable).set({ stage: first.card.stage }).where(eq(BoardIssueTable.id, first.card.id)).run().pipe(Effect.orDie)
+  expect(yield* board.nativeProject(coreID)).toEqual(snapshotBefore)
+  expect(yield* board.nativeJournal(coreID, first.card.id)).toEqual(journalBefore)
+  expect(yield* board.decisions("NAT")).toHaveLength(0)
+  const answer = yield* request(first.route, first.input)
+  expect(answer.status).toBe(200)
+  const receipt = Schema.decodeUnknownSync(BoardSchema.NativeDecisionAnswerReceipt)(answer.body)
+  expect(receipt).toMatchObject({ kind: "decision-resolved", coreProjectID: coreID, projectID: first.input.projectID, issueID: first.card.id, questionID: first.question.id, revision: 3 })
+  expect((yield* board.nativeState("NAT", first.card.number))).toMatchObject({ column: "archie-plan", revision: 3, resolvedDecisionID: receipt.decisionID })
+  expect((yield* board.nativeState("NAT", first.card.number))?.decisionID).toBeUndefined()
+  const journalAfter = yield* board.nativeJournal(coreID, first.card.id)
+  expect(journalAfter.entries.slice(0, -1)).toEqual([...journalBefore.entries])
+  expect(journalAfter.entries.at(-1)).toMatchObject({ id: receipt.eventID, seq: receipt.through, kind: "decision-resolve", from: "archie-plan", to: "archie-plan", actor: { kind: "owner", seat: null }, questionID: first.question.id, decisionID: receipt.decisionID, text: "Owner choice B" })
+  expect((yield* board.decisions("NAT"))).toHaveLength(1)
+  expect(yield* request(first.route, first.input)).toEqual(answer)
+  expect((yield* request(first.route, { ...first.input, option: "a" })).status).toBe(409)
+  expect(yield* board.nativeJournal(coreID, first.card.id)).toEqual(journalAfter)
+  // Recover an answer already recorded by the existing owner endpoint, without a second answer or an invented verdict.
+  yield* board.answer("NAT", second.question.id, { option: second.input.option, text: second.input.text })
+  const legacyDecision = (yield* board.decisions("NAT")).find(d => d.issue === second.card.number)!
+  expect((yield* board.nativeState("NAT", second.card.number))?.decisionID).toBe(second.question.id)
+  const recovered = yield* request(second.route, second.input)
+  expect(recovered).toMatchObject({ status: 200, body: { kind: "decision-resolved", decisionID: legacyDecision.id, questionID: second.question.id } })
+  expect(yield* board.decisions("NAT")).toHaveLength(2)
+  expect((yield* board.nativeState("NAT", second.card.number))?.decisionID).toBeUndefined()
+  expect(yield* db.select().from(SessionTable).all()).toEqual(sessionsBefore)
+  expect(yield* db.select().from(SessionInputTable).all()).toEqual(inputsBefore)
+}))))

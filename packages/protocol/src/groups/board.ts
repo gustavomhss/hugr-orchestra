@@ -321,6 +321,7 @@ export const BoardGroup = HttpApiGroup.make("server.board")
       error: errors,
     }).annotateMerge(doc("decline", "Decline an intake issue", "Mark a GitHub-born issue cut.")),
   )
+  .add(HttpApiEndpoint.post('board.nativeAnswer','/api/board/native/project/:coreProjectID/issue/:issueID/decision',{params:{coreProjectID:Schema.String,issueID:Schema.String},payload:Board.NativeDecisionAnswerInput,success:Board.NativeDecisionAnswerReceipt,error:errors}).annotateMerge(doc('nativeAnswer','Record exact native owner decision','Records the explicit owner answer and resolves only its current native blocking question in one transaction. No inference, dispatch, Task acceptance or WP closure.')))
   .annotateMerge(
     OpenApi.annotations({
       title: "board",
