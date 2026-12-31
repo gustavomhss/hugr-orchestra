@@ -690,7 +690,7 @@
     "npm-package-arg": "13.0.2",
     "pdf-lib": "1.17.1",
     "saxes": "6.0.0",
-    "semver": "^7.6.3",
+    "semver": "catalog:",
     "toml": "5.0.1",
     "tree-sitter-go": "0.25.0",
     "tree-sitter-javascript": "0.23.1",
