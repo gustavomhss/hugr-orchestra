@@ -47,7 +47,8 @@
       ".orchestra/skills/storage-growth-reports/SKILL.md": "100644:391471dbf1dbe33d1917f0f3594f06beafbce0bb",
       ".orchestra/skills/transcript-continuity/SKILL.md": "100644:16d592bd53ed4e898d9ad0d8e6bfea5537994cff",
       ".orchestra/skills/atlas-usage/area-skills.ts": "100644:9e2fc5195979ff7d40fca479e3ddd3576c307e25",
-      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:4b002032dbee3840e49cb048e6ae561ed276d25e"
+      "modules/maestro/coordination/guide-coverage.ts": "100644:1e42696a5ca89785fe88c219ba39965fa01decaa",
+      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:2b903238f9b756b46e6881405b35b03956eb7971"
     },
     "note": "Forty-three area guides link to Genesis, including sixteen generated from curated cards. The inventory covers first-level apps, packages and modules, all fifteen Atlas packages and Maestro coordination. Maestro passes scoped guidance to restricted seats. The guide inventory checks requests, paths and visibility; actual verification requires a configured snapshot and permission."
   },
