@@ -11,10 +11,10 @@ Documentary candidate, not an activated Ownership skill.
   Source: git "modules/maestro/coordination/README.md" @ 6e5c80ad400e4aa811a90605a98b50a34600b542 L7–7
 
 - The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.
-  Source: git "modules/maestro/coordination/package.json" @ c42534f84cab497a471bc257e53ade2ad2c4d90e L34–34
+  Source: git "modules/maestro/coordination/package.json" @ 985c2f2c57b584c0303b2407915ead0c8a9bf3ac L35–35
 
 - The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.
-  Source: git "modules/maestro/coordination/package.json" @ c42534f84cab497a471bc257e53ade2ad2c4d90e L35–35
+  Source: git "modules/maestro/coordination/package.json" @ 985c2f2c57b584c0303b2407915ead0c8a9bf3ac L36–36
 
 - `src/v2` holds the V2 tools, seats service, workflow and governance code; `src/arsenal-*.ts` is the Arsenal contribution; `src/governed-task.ts`, `src/approval.ts` and `src/work-contract.ts` define governed work.
   Source: git "modules/maestro/coordination/README.md" @ 6e5c80ad400e4aa811a90605a98b50a34600b542 L8–8

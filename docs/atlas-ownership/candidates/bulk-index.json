@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "e12e82a8aaca9630da2721a0e2af8c586c359bd7",
+  "sourceRevision": "3d183a3d24a39e7211a8cc9e9768c13cfc3c7989",
   "publication": "HOLD",
   "ratified": false,
   "consumption": "NOT_MEASURED",
@@ -15,7 +15,7 @@
       "id": ".",
       "status": "generated",
       "path": "bulk/2e/skill-draft.md",
-      "sha256": "3f32d09cf9fe22b1f44ae10ccc464a01d88b4dcacc05927a0a3fdfc4ffae920c",
+      "sha256": "d6a12e06772c2580cc050cc149b05e03dba37954bcce128e2e0db3bea6370cba",
       "facts": 3
     },
     {
@@ -36,7 +36,7 @@
       "id": ".github/workflows",
       "status": "generated",
       "path": "bulk/2e6769746875622f776f726b666c6f7773/skill-draft.md",
-      "sha256": "ea0e2824330e6b04f8cbcca96875e8ae7149e0b122db3862a75e0ea2176d72bb",
+      "sha256": "3672b6beb44400d38c362513b8b8280b55af5369d335c4fa3afe1b53a8a3079f",
       "facts": 1
     },
     {
@@ -305,7 +305,7 @@
       "id": "modules/maestro/coordination",
       "status": "generated",
       "path": "bulk/6d6f64756c65732f6d61657374726f2f636f6f7264696e6174696f6e/skill-draft.md",
-      "sha256": "1b4e050b53d154423357f6d8bac3a787a5ec34e4cbeee32a4155797d2199bb39",
+      "sha256": "392312da228e7b0b50c5b3cb9a456065d0c1cae9a0eb1a3a5964aa7ef1b876ee",
       "facts": 5
     },
     {
@@ -506,7 +506,7 @@
       "id": "packages/core",
       "status": "generated",
       "path": "bulk/7061636b616765732f636f7265/skill-draft.md",
-      "sha256": "2a9a271cb300b483c70c28b3e6983a698fc5dfb36ce2f7f9a05a6879ab84f37b",
+      "sha256": "a4645aff969975e34d71d3287443aacd4ef5624d783be5cd933c50daefcefb3d",
       "facts": 5
     },
     {
@@ -534,7 +534,7 @@
       "id": "packages/llm",
       "status": "generated",
       "path": "bulk/7061636b616765732f6c6c6d/skill-draft.md",
-      "sha256": "f595fb52c2cfc427f04ee56fb728dadf646687538bf8fe446ac841394d79872b",
+      "sha256": "c463d291985773dce2e82796e6231ab2f521bbb6c0ad7f6128dd607f99bc174a",
       "facts": 5
     },
     {
@@ -561,7 +561,7 @@
       "id": "packages/script",
       "status": "generated",
       "path": "bulk/7061636b616765732f736372697074/skill-draft.md",
-      "sha256": "8b763a83d49ab2e97b30addd9795d504bb39fb3a95df791bf2c26fad27fdcd20",
+      "sha256": "f195e87a0d2cdea6e04d1cf08a8ec0f1d6f397989d4f4948f87b4d01eec5617f",
       "facts": 5
     },
     {
@@ -581,7 +581,7 @@
       "id": "packages/session-ui",
       "status": "generated",
       "path": "bulk/7061636b616765732f73657373696f6e2d7569/skill-draft.md",
-      "sha256": "68144ac61e00867b13f5c1a0fef5f4ede9ab0528fcc3c808905de2b5426ace73",
+      "sha256": "c3b19a51e99bbd1790793770634d779e8ad55a0d07fa2dcb0651c8335410ef7b",
       "facts": 5
     },
     {
@@ -595,7 +595,7 @@
       "id": "packages/ui",
       "status": "generated",
       "path": "bulk/7061636b616765732f7569/skill-draft.md",
-      "sha256": "be6b71e961a18a61f4728a1c6e4e1ca5cdf5415efceeb5ce5f3da33ad4be6df4",
+      "sha256": "7be7cffb8a05cca597af68b6a3423f37947b66a2fecc0e6424c557353b8fdab1",
       "facts": 5
     },
     {

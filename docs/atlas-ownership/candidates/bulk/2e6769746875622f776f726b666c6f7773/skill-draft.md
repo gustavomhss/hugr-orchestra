@@ -5,7 +5,7 @@ Documentary candidate, not an activated Ownership skill.
 ## Working in this territory
 
 - artifact-native is change-scoped native ABI proof: each lane must exercise its entrypoint; it does not certify the whole CLI or Nix outputs.
-  Source: git ".github/workflows/artifact-native.yml" @ 52a992f10d41f6255669e74d72ce2f85dbbab268 L1–10
+  Source: git ".github/workflows/artifact-native.yml" @ 67d59a610b1e60cf7520839299095467d06f4c06 L1–10
 
 ## Before relying on these claims
 

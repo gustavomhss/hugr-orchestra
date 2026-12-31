@@ -8,10 +8,10 @@ Documentary candidate, not an activated Ownership skill.
   Source: git "packages/llm/README.md" @ a3ccf1f4a07fac6d567bcd35e131e590987b984a L3–3
 
 - The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.
-  Source: git "packages/llm/package.json" @ 44778fe89942ba8a70dbd6b97c3da656e1e22ac0 L10–10
+  Source: git "packages/llm/package.json" @ aa590c509bc39ae39e2f7ad5e23eb68cb27341cd L10–10
 
 - The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.
-  Source: git "packages/llm/package.json" @ 44778fe89942ba8a70dbd6b97c3da656e1e22ac0 L11–11
+  Source: git "packages/llm/package.json" @ aa590c509bc39ae39e2f7ad5e23eb68cb27341cd L11–11
 
 - Use `LLMClient.stream(request)` for incremental `LLMEvent`s; the event shape is the same across all protocols. Provide `WebSocketExecutor.layer` as well for WebSocket routes. `example/tutorial.ts` is a longer walkthrough.
   Source: git "packages/llm/README.md" @ a3ccf1f4a07fac6d567bcd35e131e590987b984a L27–27
