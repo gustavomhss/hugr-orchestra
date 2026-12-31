@@ -78,6 +78,8 @@ async function fixture() {
           unit: `${unit} owns bounded behavior.`,
           invariants: [
             { nodeId: `${unit}:contract`, tier: "T1", claim: `${unit} stays deterministic.`, freshness: "FRESH" },
+            { nodeId: "common:rule", tier: "T1", claim: "Both units share a rule.", freshness: "FRESH" },
+            ...(index === 1 ? [{ nodeId: "src/beta.ts", tier: "T1", claim: "Beta has a rule.", freshness: "FRESH" }] : []),
           ],
           shape: { contents: [["src/alpha.ts", "src/beta.ts"][index]], owner: "atlas", tier: "T1" },
           edges: { dependents: [], dependencies: [] },
@@ -236,17 +238,30 @@ describe("V2 atlas_context", () => {
 
   test("exact fact and source references suggest a retry without verifying the wrong ID", async () => {
     reset()
-    for (const id of [`${units[0]}:contract`, "src/alpha.ts"]) {
+    for (const [id, kind] of [[`${units[0]}:contract`, "fact-id"], ["src/alpha.ts", "source-path"]]) {
       const missing = await call("maestro", { action: "unit", unit: id })
       expect(missing.body).toMatchObject({ status: "held", notRun: true, retry: { action: "unit", unit: units[0] } })
+      expect(missing.body.matchedAs).toEqual([kind])
       expect(missing.body.content).toBeUndefined()
       expect(missing.receipt).toMatchObject({ unit: id, sourceIdentity: null, coverage: { state: "held" } })
       const retried = await call("maestro", missing.body.retry)
-      expect(retried.body).toMatchObject({ unit: units[0], coverage: { freshness: "FRESH" } })
+      expect(retried.body).toMatchObject({
+        unit: units[0],
+        verification: { scope: "unit-only", unit: units[0], revision: retried.body.sourceRevision },
+        coverage: { freshness: "FRESH", currentBlobsChecked: true },
+      })
     }
-    const guessed = await call("maestro", { action: "unit", unit: "shared" })
-    expect(guessed.body.status).toBe("held")
-    expect(guessed.body.retry).toBeUndefined()
+    const both = await call("maestro", { action: "unit", unit: "src/beta.ts" })
+    expect(both.body).toMatchObject({
+      status: "held", verification: "unverified", matchedAs: ["fact-id", "source-path"],
+      retry: { action: "unit", unit: units[1] },
+    })
+    for (const unit of ["shared", "common:rule"]) {
+      const guessed = await call("maestro", { action: "unit", unit })
+      expect(guessed.body.status).toBe("held")
+      expect(guessed.body.retry).toBeUndefined()
+      expect(guessed.body.matchedAs).toBeUndefined()
+    }
   })
 
   test("providers see a string unit ID while runtime validation keeps actions closed", () => {

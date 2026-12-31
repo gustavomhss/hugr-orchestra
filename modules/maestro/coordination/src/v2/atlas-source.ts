@@ -43,6 +43,7 @@ export class Held extends Schema.TaggedErrorClass<Held>()("MaestroAtlasV2.Held",
   reason: Schema.String,
   evidence: Schema.Array(Schema.String),
   retryUnit: Schema.optionalKey(Schema.String),
+  matchedAs: Schema.optionalKey(Schema.Array(Schema.Literals(["fact-id", "source-path"]))),
 }) {}
 
 export type Placement = { readonly projectID: string; readonly directory: string }
@@ -108,11 +109,17 @@ export const unit = Effect.fn("MaestroAtlasV2.unit")(function* (services: Servic
   // A reference is not an authorization to load a different unit. Suggest a
   // separate exact read only when the verified receipts agree on one target.
   if (!source.context.units.some((entry) => entry.unit === id)) {
-    const matches = source.context.units.filter(({ receipt }) =>
-      receipt.factIds.includes(id) || Object.hasOwn(receipt.sourceBlobs, id),
-    )
-    if (matches.length === 1 && complete(matches[0]) && matches[0].unit.length <= 256)
-      return yield* new Held({ reason: "unit-missing-or-ambiguous", evidence: [id], retryUnit: matches[0].unit })
+    const matches = source.context.units.flatMap((entry) => {
+      const matchedAs = [
+        ...(entry.receipt.factIds.includes(id) ? ["fact-id" as const] : []),
+        ...(Object.hasOwn(entry.receipt.sourceBlobs, id) ? ["source-path" as const] : []),
+      ]
+      return matchedAs.length ? [{ entry, matchedAs }] : []
+    })
+    if (matches.length === 1 && complete(matches[0].entry) && matches[0].entry.unit.length <= 256)
+      return yield* new Held({
+        reason: "unit-missing-or-ambiguous", evidence: [id], retryUnit: matches[0].entry.unit, matchedAs: matches[0].matchedAs,
+      })
     return yield* held("unit-missing-or-ambiguous", [id])
   }
   const loaded = yield* loadSkill(services, placement, source, id)
