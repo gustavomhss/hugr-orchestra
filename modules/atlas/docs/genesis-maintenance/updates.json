@@ -3227,7 +3227,7 @@
       "modules/maestro/coordination/test/v2-board-formal-outer.ts": "100644:77d0e9799b29fde3e895b01949db6a6f4a3445ca",
       "modules/maestro/coordination/test/v2-board-formal-plan.ts": "100644:2e843adcccf22521ac5198ab28e211f1399a495e",
       "modules/maestro/coordination/test/v2-board-formal-task-repair.test.ts": "100644:04938fead77c2db501e367f92d999856fa9c7c61",
-      "modules/maestro/coordination/test/v2-board-formal-task-repair.ts": "100644:d4e5feb655550a560a97c0f537ccd7dad3aead0f",
+      "modules/maestro/coordination/test/v2-board-formal-task-repair.ts": "100644:4b9f81cc18348be14ded8607779def2d36039bbb",
       "packages/client/src/generated-effect/client.ts": "100644:628e00f6dd523f848055649fc18c2848c94a8250",
       "packages/client/src/generated/client.ts": "100644:b6bab21f6334ef0124ba5c69022920600aec9edf",
       "packages/client/src/generated/types.ts": "100644:0ea94afbcc58da694a619057584e845b42b69875",
@@ -3246,6 +3246,6 @@
       "packages/script/test/test-plan.test.ts": "100644:b0f48c04a27631f50e0dd34f0a70d5cb09c55efa",
       "packages/server/src/handlers/board.ts": "100644:bdf0f1c21d2aa1b8a52e490a65263b522f5275d1"
     },
-    "note": "Native Task FIX_FIRST continuation binds current independent review and signed negative Relay retry to the same mandate, executor, worktree and dependency base; exact historic input prefix, immutable candidate, fresh Lucy review and official next Task/WP authority. The indexed maintained documents have explicit additions; remaining directly routed historical topics are retained without claiming changed model economy, provider, rollout or authority. Actual controlled native local 1/272 in 39.56949 s, real Omni1922/0; structural1/18, UI1/8 and direct App compiler, planner2/122. Changed backend compiler SIGKILL, remains to qualify. New formal proof reserved 40 s, Windows singleton default deadline; no previous deadline changes."
+    "note": "Native Task FIX_FIRST continuation binds current independent review and signed negative Relay retry to the same mandate, executor, worktree and dependency base; exact historic input prefix, immutable candidate, fresh Lucy review and official next Task/WP authority. The indexed maintained documents have explicit additions; remaining directly routed historical topics are retained without claiming changed model economy, provider, rollout or authority. Actual controlled native local 1/272 in 39.56949 s, real Omni1922/0; structural1/18, UI1/8 and direct App compiler, planner2/122. Focused hosted compiler diagnostic 52914571406: actual Core EXIT0 (26706 ms), Server EXIT0 (41100 ms); Maestro reported only fixture queue-ID brand TS2322. Corrected that assertion with canonical EventV2.ID.make, preserving the exact old queue identity. Follow-up compiler-only run 52916157738: actual Maestro EXIT0 (29682 ms), Node1/0; no repeated Core/Server/product suite. Both diagnostic branches cleaned up. No product runtime bytes changed by the fixture correction. New formal proof reserved 40 s, Windows singleton default deadline; no previous deadline changes."
   }
 ]
