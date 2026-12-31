@@ -9,6 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
+import { guides } from "../../../../script/area-skills"
 import { PlaybookContent } from "../src/playbook-content"
 import { nativeProfiles } from "../src/roster"
 import { SeatSkillRoot } from "../src/seat-skill-root"
@@ -95,6 +96,7 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
     ),
   )
   const areas = {
+    ...Object.fromEntries(guides.map(({ name, unit }) => [name, unit])),
     "desktop-startup-map": "apps/desktop",
     "cli-service-identity": "apps/cli",
     "core-session-admission": "packages/core",
@@ -124,6 +126,16 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
     "atlas-wire-stories": "modules/atlas/packages/e2e-blackbox",
   }
   const packages = "modules/atlas/packages/"
+  expect(new Set(guides.map((guide) => guide.name)).size).toBe(guides.length)
+  for (const guide of guides) {
+    expect(await Bun.file(path.join(directory, guide.name, "SKILL.md")).text()).toBe(guide.text)
+    expect(await Bun.file(path.join(root, guide.unit, "README.md")).exists()).toBe(true)
+  }
+  const top = [...new Bun.Glob("{apps,packages,modules}/*/package.json").scanSync({ cwd: root })]
+  expect(top.length).toBeGreaterThan(0)
+  expect(Object.values(areas).filter((unit) => unit.split("/").length === 2).sort()).toEqual(
+    top.map((file) => path.dirname(file).split(path.sep).join("/")).sort(),
+  )
   const workspace = await fs.readdir(path.join(root, packages), { withFileTypes: true })
   const units = workspace.filter((entry) => entry.isDirectory()).map((entry) => packages + entry.name)
   expect(Object.values(areas).filter((unit) => unit.startsWith(packages)).sort()).toEqual(units.sort())
