@@ -1,10 +1,11 @@
 import { describe, expect, test } from "bun:test"
 import { applyWorkingMemory, renderWorkingMemory, validateWorkingMemory, type SourceWitness } from "../../src/v2/working-memory"
-import { seal } from "../../src/v2/working-memory/artifact"
+import { renderConsumerWorkingMemory, seal } from "../../src/v2/working-memory/artifact"
+import { canonical } from "../../src/v2/working-memory/protocol"
 import { sourceRef } from "../../src/v2/working-memory/witness"
 import {
   sessionID, witness, human, assistant, tool, invisible, initial, caps, host,
-  add, payload, apply, ok, initialOps, baseSource, baseRows, baseline, later, nextHost,
+  add, payload, apply, ok, initialOps, baseSource, baseRows, baseline, later, nextHost, retireText,
 } from "./fixture"
 
 describe("working memory domain", () => {
@@ -36,17 +37,26 @@ describe("working memory domain", () => {
     const third = host([...nextHost().sources, assistant(3, 31)], "user-2")
     expect(JSON.stringify(ok(apply(third, [], carried, "a3")).items)).toBe(JSON.stringify(prior.items))
   })
+  test("unrelated fresh owner text cannot retire guarded memory", () => {
+    const prior = baseline(), before = JSON.stringify(prior)
+    const h = host([...baseRows, human(2, 13, "Continue the tests."), assistant(2, 24)], "user-2")
+    const retire = { op: "retire", id: "m2", reason: "Alleged withdrawal", src: ["u2"], quote: "Continue the tests." }
+    expect(apply(h, [retire], prior, "a2")).toEqual({ ok: false, reason: "protected-item" })
+    expect(JSON.stringify(prior)).toBe(before)
+    expect(ok(apply(h, [], prior, "a2")).items).toEqual(prior.items)
+  })
   test("new actual human retirement and replacement keep new exact quote and never reuse IDs", () => {
     const prior = baseline()
-    const h = { ...nextHost(), protectedIDs: ["m2"] }
-    const retired = ok(apply(h, [{ op: "retire", id: "m2", reason: "Owner withdrew restriction", src: ["u2"], quote: "Withdraw the publishing restriction." },
-      add("rules", { kind: "prefer", rule: "Use isolated branch", quote: "Use the isolated branch." }, ["u2"])], prior, "a2"))
+    const confirmation = retireText(prior, "m2")
+    const h = { ...host([...baseRows, human(2, 13, confirmation), human(3, 16, "Use the isolated branch."), ...later.slice(1)], "user-3"), protectedIDs: ["m2"] }
+    const retired = ok(apply(h, [{ op: "retire", id: "m2", reason: "Owner withdrew restriction", src: ["u2"], quote: confirmation },
+      add("rules", { kind: "prefer", rule: "Use isolated branch", quote: "Use the isolated branch." }, ["u3"])], prior, "a2"))
     expect(retired.items.find((item) => item.id === "m2")).toBeUndefined()
     expect(retired.items.at(-1)?.id).toBe("m9")
     expect(retired.retired[0].quote?.source.alias).toBe("u2")
     expect(validateWorkingMemory(retired, h).ok).toBe(true)
     expect(renderWorkingMemory(retired)).not.toContain("Owner withdrew restriction")
-    const more = host([...h.sources, assistant(3, 31)], "user-2")
+    const more = host([...h.sources, assistant(3, 31)], "user-3")
     const result = ok(apply(more, [add("plan", { task: "New check", status: "todo" }, ["a3"])], retired, "a3"))
     expect(result.items.at(-1)?.id).toBe("m10")
     expect(result.retired).toEqual([])
@@ -54,8 +64,11 @@ describe("working memory domain", () => {
   })
   test("explicit withdrawal without replacement is valid; stale or forged revoking source and update refuse atomically", () => {
     const prior = baseline(), before = JSON.stringify(prior)
-    const op = { op: "retire", id: "m2", reason: "withdrawal", src: ["u2"], quote: "Withdraw the publishing restriction." }
-    expect(apply(nextHost(), [op], prior, "a2").ok).toBe(true)
+    const action = retireText(prior, "m2")
+    const op = { op: "retire", id: "m2", reason: "withdrawal", src: ["u2"], quote: action }
+    const directedHost = host([...baseRows, human(2, 13, action), ...later.slice(1)], "user-2")
+    expect(apply(directedHost, [op], prior, "a2").ok).toBe(true)
+    expect(apply(nextHost(), [{ ...op, quote: "Withdraw the publishing restriction." }], prior, "a2")).toEqual({ ok: false, reason: "protected-item" })
     for (const invalid of [
       { ...op, src: ["u1"], quote: "Do not publish." },
       { ...op, src: ["a2"], quote: "Inspection complete." },
@@ -65,7 +78,7 @@ describe("working memory domain", () => {
       { op: "update", id: "m2", fields: { rule: "Publish now" }, src: ["u2"] },
       { op: "update", id: "m1", fields: { goal: "Different goal" }, src: ["u2"] },
       { op: "update", id: "m3", fields: { by: "agent" }, src: ["u2"] },
-    ]) expect(apply(nextHost(), [invalid], prior, "a2").ok).toBe(false)
+    ]) expect(apply(directedHost, [invalid], prior, "a2").ok).toBe(false)
     expect(JSON.stringify(prior)).toBe(before)
   })
 
@@ -84,9 +97,12 @@ describe("working memory domain", () => {
     const before = JSON.stringify(prior)
     expect(prior.items.find((item) => item.id === scenario.id)?.fields.by).toBe(scenario.by)
     expect(prior.protectedIDs).toEqual(["m1", "m2", "m3", "m6", "m9"])
-    const h = host([...rows, human(3, 31, `${scenario.withdrawal} ${scenario.replacement}`), assistant(4, 42)], "user-3")
-    const retire = { op: "retire", id: scenario.id, reason: "Owner changed the choice", src: ["u3"], quote: scenario.withdrawal }
-    const newDecision = add("decisions", { decision: scenario.decision, why: "Owner selected it", by: "user", quote: scenario.replacement }, ["u3"])
+    const confirmation = retireText(prior, scenario.id)
+    const h = host([...rows, human(3, 31, confirmation), human(4, 35, scenario.replacement), assistant(4, 42)], "user-4")
+    const retire = { op: "retire", id: scenario.id, reason: "Owner changed the choice", src: ["u3"], quote: confirmation }
+    const newDecision = add("decisions", { decision: scenario.decision, why: "Owner selected it", by: "user", quote: scenario.replacement }, ["u4"])
+    const oldInterpretation = host([...rows, human(3, 31, scenario.withdrawal), human(4, 35, scenario.replacement), assistant(4, 42)], "user-4")
+    expect(apply(oldInterpretation, [{ ...retire, quote: scenario.withdrawal }, newDecision], prior, "a4")).toEqual({ ok: false, reason: "protected-item" })
     const actual = ok(apply(h, [retire, newDecision], prior, "a4"))
     expect(actual.items.some((item) => item.id === scenario.id)).toBe(false)
     expect(actual.items.slice(0, -1)).toEqual(prior.items.filter((item) => item.id !== scenario.id))
@@ -95,7 +111,7 @@ describe("working memory domain", () => {
     expect(actual.protectedIDs).toEqual(scenario.protectedIDs)
     expect(actual.retired).toHaveLength(1)
     expect(actual.retired[0]).toMatchObject({ id: scenario.id, guarded: true, afterSeq: prior.boundary.seq,
-      quote: { source: { alias: "u3", seq: 31 }, field: "text", start: 0, end: scenario.withdrawal.length } })
+      quote: { source: { alias: "u3", seq: 31 }, field: "text", start: 0, end: confirmation.length } })
     expect(actual.retired[0].src).toEqual([actual.retired[0].quote!.source])
     expect(validateWorkingMemory(actual, h).ok).toBe(true)
     expect(renderWorkingMemory(actual)).not.toContain(`${scenario.id} ·`)
@@ -106,6 +122,132 @@ describe("working memory domain", () => {
       { op: "update", id: scenario.id, fields: { decision: "Use a different choice", by: "agent" }, src: ["u3"] },
     ]) expect(apply(h, [invalid], prior, "a4")).toEqual({ ok: false, reason: "protected-item" })
     expect(JSON.stringify(prior)).toBe(before)
+  })
+
+  test("directed retirement refuses wrong item, stale/replayed checkpoint, narration, wrong owner and foreign session", () => {
+    const prior = baseline(), before = JSON.stringify(prior)
+    const action = retireText(prior, "m2")
+    const run = (text: string, kind: "human" | "delegator" = "human", session = sessionID) => {
+      const row = witness({ alias: "u2", kind, messageID: "user-2", seq: 13, status: "closed", text }, session)
+      const h = host([...baseRows, row, assistant(2, 24)], "user-2")
+      return apply(h, [{ op: "retire", id: "m2", src: ["u2"], reason: "Retirement", quote: action }], prior, "a2")
+    }
+    expect(run(action).ok).toBe(true)
+    for (const other of [retireText(prior, "m3"), `Retire m2 ${"A".repeat(43)}`,
+      `Do not ${action}`, `${action}. I changed my mind.`, `I was asked: ${action}`, `${action}\nKeep the restriction.`])
+      expect(run(other).ok).toBe(false)
+    expect(run(action, "delegator").ok).toBe(false)
+    expect(run(action, "human", "foreign-session").ok).toBe(false)
+    const carried = ok(apply(nextHost(), [], prior, "a2"))
+    const replay = host([...nextHost().sources, human(3, 30, action), assistant(3, 35)], "user-3")
+    expect(apply(replay, [{ op: "retire", id: "m2", src: ["u3"], reason: "Replay", quote: action }], carried, "a3"))
+      .toEqual({ ok: false, reason: "protected-item" })
+    expect(JSON.stringify(prior)).toBe(before)
+    // Objective retirement remains the existing separate guarded contract.
+    expect(apply(nextHost(), [{ op: "retire", id: "m1", src: ["u2"], reason: "Goal changed", quote: "Withdraw the publishing restriction." }], prior, "a2").ok).toBe(true)
+  })
+
+  test("directed action remains noncitable outside the cut and cannot cross valid sessions or owner kinds", () => {
+    const prior = baseline(), action = retireText(prior, "m2")
+    const current = human(2, 30, action)
+    const outside = { ...host([...baseRows, assistant(2, 24)], "user-2"), currentInput: current }
+    const retire = (id: string, text: string, alias = "u2") => ({ op: "retire", id, reason: "Explicit retirement", src: [alias], quote: text })
+    expect(apply(outside, [retire("m2", action)], prior, "a2")).toEqual({ ok: false, reason: "invalid-source" })
+    expect(ok(apply(outside, [], prior, "a2")).items).toEqual(prior.items)
+
+    const foreign = "other-valid-session"
+    const foreignRows = baseRows.map((row) => witness({ ...row, custodyDigest: undefined }, foreign))
+    const foreignHost = { ...host(foreignRows), sessionID: foreign }
+    const other = ok(apply(foreignHost, initialOps))
+    expect(other.seal).not.toBe(prior.seal)
+    const foreignNext = (text: string) => ({ ...host([
+      ...foreignRows, witness({ ...human(2, 13, text), custodyDigest: undefined }, foreign),
+      witness({ ...assistant(2, 24), custodyDigest: undefined }, foreign),
+    ], "user-2"), sessionID: foreign })
+    expect(apply(foreignNext(action), [retire("m2", action)], other, "a2")).toEqual({ ok: false, reason: "protected-item" })
+    const otherAction = retireText(other, "m2")
+    expect(apply(foreignNext(otherAction), [retire("m2", otherAction)], other, "a2").ok).toBe(true)
+
+    const delegator = witness({ alias: "u1", kind: "delegator", messageID: "user-1", seq: 3, status: "closed", text: "Keep the branch." })
+    const delegatedRows = [delegator, baseSource, assistant(1, 10)]
+    const member = ok(apply({ ...host(delegatedRows), ownerKind: "delegator" as const },
+      [add("rules", { kind: "must", rule: "Keep branch", quote: "Keep the branch." }, ["u1"])]))
+    const memberAction = retireText(member, "m1")
+    const guide = renderConsumerWorkingMemory(member)
+    expect(guide).toContain(`exact delegator "${retireText(member, "mN")}" only; no human answer or question.`)
+    expect(guide).not.toContain("or single question")
+    expect(Buffer.byteLength(guide)).toBeLessThanOrEqual(Buffer.byteLength(renderWorkingMemory(member)))
+    const actualDelegator = witness({ alias: "u2", kind: "delegator", messageID: "user-2", seq: 13, status: "closed", text: memberAction })
+    const memberHost = { ...host([...delegatedRows, actualDelegator, assistant(2, 24)], "user-2"), ownerKind: "delegator" as const }
+    expect(apply(memberHost, [retire("m1", memberAction)], member, "a2").ok).toBe(true)
+    const humanImplication = human(2, 13, memberAction)
+    const continuingDelegator = witness({ alias: "u3", kind: "delegator", messageID: "user-3", seq: 16, status: "closed", text: "Continue." })
+    const wrongOwner = { ...host([...delegatedRows, humanImplication, continuingDelegator, assistant(2, 24)], "user-3"), ownerKind: "delegator" as const }
+    expect(apply(wrongOwner, [retire("m1", memberAction)], member, "a2")).toEqual({ ok: false, reason: "protected-item" })
+    expect(ok(apply(wrongOwner, [], member, "a2")).items).toEqual(member.items)
+  })
+
+  test("only a native question directed at the exact old item and checkpoint can retire through an answer", () => {
+    const prior = baseline()
+    const action = retireText(prior, "m2")
+    const wanted = { header: "Rivet", question: `${action}? Do not publish.`,
+      options: [{ label: "Retire m2", description: "Retire" }, { label: "Keep m2", description: "Keep" }], multiple: false }
+    const run = (input: unknown, selected = "Retire m2", payload = true) => {
+      const q = witness({ alias: "t2", kind: "tool", toolName: "question", messageID: "directed-question", partID: "part", seq: 19,
+        status: "completed", output: "Question answered.", answerText: selected, ...(payload ? { payloads: [canonical(input)] } : {}) })
+      const a = witness({ alias: "u3", kind: "answer", answerOf: "t2", messageID: q.messageID, partID: q.partID, seq: q.seq,
+        status: "closed", text: selected, custodyDigest: q.custodyDigest })
+      const h = host([...baseRows, human(2, 13, "Continue work."), q, a, assistant(2, 24)], "user-2")
+      const result = apply(h, [{ op: "retire", id: "m2", reason: "Owner selected", src: ["u3"], quote: selected }], prior, "a2")
+      return { result, h }
+    }
+    for (const prompt of [wanted, { header: wanted.header, question: wanted.question, options: wanted.options }]) {
+      const { result, h } = run({ questions: [prompt] })
+      const artifact = ok(result)
+      expect(artifact.items.some((item) => item.id === "m2")).toBe(false)
+      expect(artifact.retired[0].quote?.source.kind).toBe("answer")
+      expect(artifact.proofRefs).toContainEqual(expect.objectContaining({ alias: "t2", kind: "tool" }))
+      expect(validateWorkingMemory(artifact, h).ok).toBe(true)
+    }
+    for (const input of [
+      { questions: [{ ...wanted, question: `${action}? Keep the branch.` }] },
+      { questions: [{ ...wanted, question: `${retireText(prior, "m3")}? Do not publish.` }] },
+      { questions: [{ ...wanted, question: `Retire m2 ${"A".repeat(43)}? Do not publish.` }] },
+      { questions: [{ ...wanted, multiple: true }] },
+      { questions: [{ ...wanted, options: [{ label: "Retire m2", description: "Keep instead" }, wanted.options[1]] }] },
+      { questions: [{ ...wanted, options: [...wanted.options, wanted.options[0]] }] },
+      { questions: [wanted, wanted] }, { questions: [{ ...wanted, header: "Unrelated question" }] },
+    ]) expect(run(input).result).toEqual({ ok: false, reason: "protected-item" })
+    expect(run({ questions: [wanted] }, "Keep m2").result).toEqual({ ok: false, reason: "protected-item" })
+    expect(run({ questions: [wanted] }, "Retire m2", false).result).toEqual({ ok: false, reason: "protected-item" })
+    const confirmation = human(2, 13, action)
+    const keep = witness({ alias: "t2", kind: "tool", toolName: "question", messageID: "later-keep", partID: "keep", seq: 19,
+      status: "completed", output: "Question answered.", answerText: "Keep m2", payloads: [canonical({ questions: [wanted] })] })
+    const answer = witness({ alias: "u3", kind: "answer", answerOf: "t2", messageID: keep.messageID, partID: keep.partID, seq: keep.seq,
+      status: "closed", text: "Keep m2", custodyDigest: keep.custodyDigest })
+    const denied = host([...baseRows, confirmation, keep, answer, assistant(2, 24)], "user-2")
+    expect(apply(denied, [{ op: "retire", id: "m2", reason: "Ignored later denial", src: ["u2"], quote: action }], prior, "a2"))
+      .toEqual({ ok: false, reason: "protected-item" })
+  })
+
+  test("native directed guidance fits even the minimum single guarded item and leaves canonical receipt unchanged", () => {
+    const h = host([human(1, 3, "x"), assistant(1, 10)])
+    for (const op of [
+      add("rules", { kind: "may", rule: "x", quote: "x" }, ["u1"]),
+      add("decisions", { by: "user", decision: "x", why: "x", quote: "x" }, ["u1"]),
+      add("decisions", { by: "agreed", decision: "x", why: "x", quote: "x" }, ["u1"]),
+    ]) {
+      const artifact = ok(apply(h, [op]))
+      const stored = renderWorkingMemory(artifact)
+      const native = renderConsumerWorkingMemory(artifact)
+      expect(native).toContain(retireText(artifact, "mN"))
+      expect(native).toContain('quote: "x"')
+      expect(Buffer.byteLength(native)).toBeLessThanOrEqual(Buffer.byteLength(stored))
+      expect(renderWorkingMemory(artifact)).toBe(stored)
+      expect(validateWorkingMemory(artifact, h).ok).toBe(true)
+    }
+    const objective = ok(apply(h, [add("objective", { goal: "x", why: "x", done_when: "x" }, ["u1"])]))
+    expect(renderConsumerWorkingMemory(objective)).toBe(renderWorkingMemory(objective))
   })
 
   test("host critical exact values require new evidence, extra prior critical IDs persist without re-designation", () => {
@@ -291,8 +433,9 @@ describe("working memory domain", () => {
     const empty = ok(apply(host(baseRows)))
     expect(apply(h, [add("objective", { goal: "Old goal", why: "Old", done_when: "Done" }, ["u1", "a2"])], empty, "a2").ok).toBe(false)
     expect(apply(h, [add("objective", { goal: "New goal", why: "New", done_when: "Done" }, ["u2"])], empty, "a2").ok).toBe(true)
-    const withdraw = { op: "retire", id: "m2", reason: "Withdraw restriction", src: ["u2"], quote: "Withdraw the publishing restriction." }
-    const independently = host([...baseRows, later[0], human(3, 16, "Keep diagnostics concise."), ...later.slice(1)], "user-3")
+    const confirmation = retireText(prior, "m2")
+    const withdraw = { op: "retire", id: "m2", reason: "Withdraw restriction", src: ["u2"], quote: confirmation }
+    const independently = host([...baseRows, human(2, 13, confirmation), human(3, 16, "Keep diagnostics concise."), ...later.slice(1)], "user-3")
     const result = ok(apply(independently, [withdraw, add("rules", { kind: "prefer", rule: "Concise diagnostics", quote: "Keep diagnostics concise." }, ["u3"])], prior, "a2"))
     expect(result.items.at(-1)?.fields.quote).toBe("Keep diagnostics concise.")
     expect(result.items.at(-1)?.id).toBe("m9")
@@ -386,11 +529,12 @@ describe("working memory domain", () => {
     const impossible = seal({ ...body, items: [{ ...artifact.items[0], src: [sourceRef(first), sourceRef(second)] }] })
     expect(validateWorkingMemory(impossible, h)).toEqual({ ok: false, reason: "invalid-evidence" })
     expect(apply(host([...h.sources, assistant(2, 24)], "user-2"), [], impossible, "a2")).toEqual({ ok: false, reason: "invalid-evidence" })
-    const newer = human(3, 16, "Withdraw the publishing restriction.")
-    const retirementHost = { ...host([...baseRows, later[0], newer, ...later.slice(1)], "user-3"), protectedIDs: ["m2"] }
-    const retired = ok(apply(retirementHost, [{ op: "retire", id: "m2", reason: "Withdrawal", src: ["u2"], quote: "Withdraw the publishing restriction." }], baseline(), "a2"))
+    const prior = baseline(), confirmation = retireText(prior, "m2")
+    const directed = human(2, 13, confirmation), newer = human(3, 16, confirmation)
+    const retirementHost = { ...host([...baseRows, directed, newer, ...later.slice(1)], "user-3"), protectedIDs: ["m2"] }
+    const retired = ok(apply(retirementHost, [{ op: "retire", id: "m2", reason: "Withdrawal", src: ["u2"], quote: confirmation }], prior, "a2"))
     const { seal: _retiredSeal, ...retiredBody } = retired
-    const ambiguousReceipt = seal({ ...retiredBody, retired: [{ ...retired.retired[0], src: [sourceRef(later[0]), sourceRef(newer)] }] })
+    const ambiguousReceipt = seal({ ...retiredBody, retired: [{ ...retired.retired[0], src: [sourceRef(directed), sourceRef(newer)] }] })
     expect(validateWorkingMemory(ambiguousReceipt, retirementHost)).toEqual({ ok: false, reason: "invalid-evidence" })
   })
   test("mutable old exact spans survive accumulated refs and value update to later duplicate", () => {

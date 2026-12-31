@@ -2,7 +2,7 @@ import { VERSION, type ApplyInput, type ExactField, type ExactLocation, type Fie
   type Result, type RetainedValidationInput, type Retirement, type SourceRef, type WorkingMemoryArtifact } from "./types"
 import { exactField, fieldsShape, itemID, parseEnvelope, Rejected, require, unique } from "./protocol"
 import { checkArtifact, seal } from "./artifact"
-import { checkNewEvidence, displayedExact, guarded, locate, protectedItem } from "./evidence"
+import { checkNewEvidence, directedRetirement, displayedExact, guarded, locate, protectedItem, requireDirectedRetirement } from "./evidence"
 import { boundarySource, canonicalRefs, evidenceSource, inventory, ownerSource, refs, resolveRef, sourceRef, type Context } from "./witness"
 import { prepareIncremental, prepareReference, referenceValidation, retainedValidation } from "./context"
 import { proofReferences } from "./retention"
@@ -112,6 +112,7 @@ function reduce(context: Context, response: string, previous?: WorkingMemoryArti
           require(op.quote !== undefined && source.some((ref) => ownerSource(resolveRef(ref, context), host.ownerKind)), "protected-item")
           const quote = locate("quote", op.quote, source, context, priorBoundary)
           require(quote.text === op.quote, "protected-item")
+          if (directedRetirement(base!)) requireDirectedRetirement(previous!, base!, quote.location, context)
           retired.push({ id: op.id, guarded: true, afterSeq: priorBoundary, src: source, quote: quote.location })
         } else {
           require(source.some((ref) => evidenceSource(ref, context)) && op.quote === undefined, "protected-item")
