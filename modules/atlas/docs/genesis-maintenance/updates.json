@@ -46,11 +46,24 @@
       ".orchestra/skills/shared-wire-shapes/SKILL.md": "100644:a30b77ea4bfe929c91a150cb457fef42677a4a7c",
       ".orchestra/skills/storage-growth-reports/SKILL.md": "100644:391471dbf1dbe33d1917f0f3594f06beafbce0bb",
       ".orchestra/skills/transcript-continuity/SKILL.md": "100644:16d592bd53ed4e898d9ad0d8e6bfea5537994cff",
-      ".orchestra/skills/atlas-usage/area-skills.ts": "100644:9e2fc5195979ff7d40fca479e3ddd3576c307e25",
+      ".orchestra/skills/atlas-usage/area-skills.ts": "100644:4a9238b013e13fe29d06d00f155d3aa79e7eee28",
       "modules/maestro/coordination/guide-coverage.ts": "100644:1e42696a5ca89785fe88c219ba39965fa01decaa",
-      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:2b903238f9b756b46e6881405b35b03956eb7971"
+      ".orchestra/skills/acp-session-transport/SKILL.md": "100644:e7c7032dce2e6c358f117ab9900de340d112b313",
+      ".orchestra/skills/atlas-host-bundles/SKILL.md": "100644:44f58650ed16995b2e7f954a6d78e77d6d118a9d",
+      ".orchestra/skills/claude-host-turns/SKILL.md": "100644:d2e7a96b13d5da358ce156684ae00bb246decd5c",
+      ".orchestra/skills/gemini-plugin-runtime/SKILL.md": "100644:2da2065dfbfc8d9cfa052ebd54fe291c2a01bf25",
+      ".orchestra/skills/glm-plugin-runtime/SKILL.md": "100644:c5a14d242f4493920fec0a5bf05604574398c21e",
+      ".orchestra/skills/http-cassette-replay/SKILL.md": "100644:5a04e60575261e9db18b7e1fdc793ccdf2872346",
+      ".orchestra/skills/httpapi-generator/SKILL.md": "100644:92a8382575efc16d6797fc2fa087c3adacb8d9b1",
+      ".orchestra/skills/omni-integration-evidence/SKILL.md": "100644:34dbf7235a7898c021c84eb9f0362c272ccc8840",
+      ".orchestra/skills/omni-node-binding/SKILL.md": "100644:c15df2fa8892b39321957d113158a70652dcf48a",
+      ".orchestra/skills/omni-platform-packages/SKILL.md": "100644:1b9c9a0ab3936e2af46b5e42fd035a92b3a0458e",
+      ".orchestra/skills/omni-rust-processes/SKILL.md": "100644:dce61e52f30fc6f07a8e66387110210d784fa658",
+      ".orchestra/skills/omni-supervisor-wire/SKILL.md": "100644:67c537edd34e7639e922ba701b4d6c61ef1f03f7",
+      ".orchestra/skills/planning-tool-catalog/SKILL.md": "100644:4e739c96b05ebf2c68b40365ee0efc2f092fdcfc",
+      "modules/maestro/coordination/test/v2-skills.test.ts": "100644:cdc57a2371e754461f35987206178ad60856f728"
     },
-    "note": "Forty-three area guides link to Genesis, including sixteen generated from curated cards. The inventory covers first-level apps, packages and modules, all fifteen Atlas packages and Maestro coordination. Maestro passes scoped guidance to restricted seats. The guide inventory checks requests, paths and visibility; actual verification requires a configured snapshot and permission."
+    "note": "Fifty-six area guides link to Genesis, including twenty-nine generated from curated cards. These now include CLI and desktop dependencies in tooling, Omni, engine adapters, Atlas boundary and Arsenal. The inventory covers first-level apps, packages and modules, all fifteen Atlas packages and Maestro coordination. Maestro passes scoped guidance to restricted seats. The guide inventory checks requests, paths and visibility; actual verification requires a configured snapshot and permission."
   },
   {
     "decision": "updated",
