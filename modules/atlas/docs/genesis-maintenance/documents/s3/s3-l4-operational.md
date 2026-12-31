@@ -144,3 +144,7 @@ Exact existing review-repair input is staged without wake; start uses the existi
 ### Scoped actionable hold evidence (2026-12-31)
 
 The blocked admission is retained without wake, retry or authorization, and Task finding display does not change the mandate, candidate, or next phase. Read-only evidence only.
+
+### Native admission clarification generation (2026-12-31)
+
+Exact current prior bind and genuine CLARIFY are mandatory; the old input must be pristine queued/no-wake with no transcript. Same-key exact replay returns the existing clarification event, conflicting text/foreign/stale receipt is refused. New reserve/bind and input IDs are deterministic; if a later evaluation is held, only its own explicit clarification round can advance preparation, never resurrect an old prompt.

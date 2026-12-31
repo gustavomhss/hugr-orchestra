@@ -123,3 +123,7 @@ Repair eligibility is restricted to the latest exact native review-fix event at 
 ### Scoped actionable hold evidence (2026-12-31)
 
 No new admission generation is introduced; actual CLARIFY evidence cannot substitute for READY_TO_DRAFT. Task FIX_FIRST/REJECT findings are from the current verified receipt, not a direct owner override.
+
+### Native admission clarification generation (2026-12-31)
+
+Native command, independent Core prompt/permit witness, historical frame verification and requested receipt validate the same current generation. Exact owner text and prior recorded CLARIFY are required, with unchanged scope, parent, model, capture, resource/dependency and hold gates; old receipts cannot authorize a new plan.
