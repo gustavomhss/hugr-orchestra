@@ -1,11 +1,13 @@
-# Rivet scoped owner approval V2 — guarded migration, activation pending
+# Rivet scoped owner approval V2 — limited assisted pilot
 
 The migration is reviewed and admitted by the **existing V1** judge and
 ordinary guards. It adds a base-owned V2 route to the existing required
 workflow, but the route refuses until both the exact strict/protected-PR
 ruleset and an immutable, historically V1-authorized activation record
-are present and verified. Strict alone cannot activate the route. Neither
-configuration nor an actual activation record is created by this migration.
+are present and verified. Strict alone cannot activate the route. The initial
+migration (#2165) supplied neither. The separate V1 activation PR (#2176)
+proposes the record for the limited pilot; it has no effect in a draft or
+on a candidate branch. Eligibility requires verified history on the trusted base.
 The standalone R3 preview still exits nonzero. No automated merge,
 external authorization of a final request, or reuse of native proof is implemented.
 
@@ -78,9 +80,9 @@ owner ID. Later force-push/ABA or PR lifecycle events invalidate that
 approval observed in that transcript. The owner event authenticates the
 scope digest, not a historical head SHA at label time (a label event need
 not expose that SHA). The structural receipt identifies the actual original
-head by its verified raw ancestry. The current actual policy remains
-strict=false/no bypass, and the new admission route requires strict=true
-plus the explicit protected PR rule. A second
+head by its verified raw ancestry. The preview ran with strict=false and no
+bypass. Pilot admission requires strict=true, no bypass and the exact
+protected PR rule as returned by GitHub. A second
 observation compares identity/ruleset and active approval/event transcript
 after structural verification. This catches observable changes during
 the preview but cannot guarantee changes after that observation.
@@ -89,7 +91,7 @@ The private unit tests use synthetic transcripts, and the real Git
 history replay exercises structural verification only. Neither creates
 or claims an actual V2 owner approval. The hosted adapter cannot
 authenticate the platform itself from a forged local environment; genuine
-check provenance requires a future trusted base-owned workflow and
+check provenance requires the actual trusted base-owned workflow and
 server-enforced required App identity.
 
 ## Fast-forward carriers (private R3)
@@ -130,7 +132,7 @@ the sandbox was deleted. The production V1 rules and workflows are intact.
 A personal-account public repository cannot be assumed to have a merge
 queue; strict protection is the demonstrated server mechanism.
 
-**Bounded assisted final-request cutoff — preparation ratified, deployment pending.**
+**Bounded assisted final-request cutoff for the limited pilot.**
 The synthetic owner label removal caused the next merge request, issued
 approximately 2 seconds after the authenticated event, to be refused
 (HTTP 405; required check queued), followed by the intended red check.
@@ -162,7 +164,7 @@ actual outcome. The owner accepted this specific residual interval, not
 a weakening of the authority check, nor any guarantee of atomic label
 revocation. Anyone requiring instantaneous revocation must keep this
 assisted route OFF until a stronger trusted server transaction exists.
-No automatic merge or actual deployment is implemented here.
+The descriptor does not execute or authorize a merge.
 
 ## Actual transition inside the existing guard
 
@@ -244,7 +246,8 @@ final-request cutoff. It requires a genuine historical normal V1 merge,
 exact canonical V1 decision and binary nondecision diff, active owner
 label prior to the merge event, exact historical/current record blob,
 authenticated ancestry and no intervening path rewrite. Unsupported or
-unavailable history refuses. No record is supplied by this migration.
+unavailable history refuses. The foundation supplied no record; a V1-governed
+activation PR must introduce it.
 
 The selected exact base's ordinary protected-path rule is evaluated on
 the actual combination. If it requires approval, independently demand
@@ -262,9 +265,9 @@ bytes from authenticated live observations, and reject all unknown or
 ambiguous receipts. We do not run PR candidate code in privileged
 pull_request_target jobs. A universal automatic enforcement boundary
 against arbitrary repository writers would require separate trusted
-workflow/app authority; this migration makes no such claim. The owner has
-accepted preparation of the bounded cutoff, but actual configuration and
-historical activation remain separately unauthorized. The single operator
+workflow/app authority; this implementation makes no such claim. The owner
+authorized the strict rule, a separate V1-governed activation and a limited
+pilot, not general rollout. The single operator
 must still obtain explicit external authority for that exact request or
 the precise conditional standing contract, recheck live state, and use
 normal strict protected PR merge with expected head, then verify actual
@@ -315,8 +318,9 @@ qualification, but no new scope seal when scope and judge premises match.
 5. Adversarial qualification on two concurrent independent PRs and a
    conflicting PR, actual base/head changes during qualification,
    revoked authority, policy/lock/prompt changes and Genesis conflicts.
-   Require fresh owner confirmation of actual implementation and server
-   configuration. Until this occurs, V1 remains the only active admission path.
+   Capture actual production behavior when such changes occur; do not infer
+   concurrent qualification from a quiet run. Until historical activation is
+   verified, only V1 admits changes. Beyond the authorized pilot, remain on V1.
 
 A temporary final-integration window remains the only safe way to finish
 a V1-bound change whose base keeps moving. Do not use V2 preview to merge
