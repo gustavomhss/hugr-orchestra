@@ -5,7 +5,9 @@ import { createHash, randomBytes } from "node:crypto"
 import { appendFileSync, lstatSync, readFileSync, realpathSync, readdirSync } from "node:fs"
 import path from "node:path"
 import type { Anchor } from "./contract"
-import { bootstrapBase, decisionPath, files, gateDirectory, groups, invariants, parseChanges, select } from "./contract"
+import { bootstrapBase, decisionPath, files, gateDirectory, groups, invariants, parseChanges, scopedRoute, select } from "./contract"
+import { ScopedGit } from "./scoped-git"
+import { verifyScopedReceipt } from "./scoped-admission"
 
 const sha256 = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex")
 const sha = (value: string | undefined) => {
@@ -54,7 +56,7 @@ const hasBase = Bun.spawnSync([gitBin, "cat-file", "-e", `${base}:${gateDirector
 const bootstrap = !hasBase && base === bootstrapBase
 if (!hasBase && !bootstrap) throw new Error("Base-owned Rivet judge unavailable; no candidate fallback")
 const replacement = process.env.WM_REPLACEMENT === "1"
-if (replacement && (bootstrap || process.argv[2] === "select" || process.env.WM_POLICY !== "owner-decision")) throw new Error("Unapproved candidate replacement judge")
+if (replacement && (bootstrap || process.argv[2] === "select" || !["owner-decision","owner-scoped-v2"].includes(process.env.WM_POLICY??""))) throw new Error("Unapproved candidate replacement judge")
 const judgeRevision = bootstrap || replacement ? candidate : base
 const judgeTree = sha(git(["rev-parse", `${judgeRevision}:${gateDirectory}`]).trim())
 // Verify the actual extracted bytes at use, not just the archive's Git tree name.
@@ -80,6 +82,8 @@ verifyExtractedJudge()
 const changes = parseChanges(git(["diff", "--raw", "--abbrev=40", "-z", "--no-renames", base, candidate]))
 const paths = changes.map((change) => change.path)
 const selection = select(changes)
+const route=scopedRoute(changes)
+if(bootstrap && route==="scoped") throw new Error("No scoped authorization in bootstrap")
 // Directly verify the tracked changed regular files used for this candidate,
 // in addition to the full tracked-clean and protected test receipts. The
 // immutable Git tree is independent from the candidate checkout/index flags.
@@ -138,13 +142,33 @@ function verifyOwner() {
   const last = get("events").filter((item) => item.label?.name === label && ["labeled", "unlabeled"].includes(item.event ?? "")).at(-1)
   if (!active || last?.event !== "labeled" || last.actor?.login !== owner) throw new Error(`Explicit owner approval required: ${label}`)
 }
+function scopedStructural(raw:string) {
+  const receipt=verifyScopedReceipt(new ScopedGit(cwd,gitBin),{base,head,virtual:candidate},raw)
+  if(process.env.GITHUB_ACTIONS==="true" && (String(receipt.workflowRunID)!==process.env.GITHUB_RUN_ID ||
+    String(receipt.pr)!==process.env.WM_PR)) throw new Error("Scoped receipt differs from actual hosted run")
+  return raw
+}
+function authorizeScoped() {
+  // Dedicated base-owned child receives actual GitHub context, never V1
+  // caller-selected refs/owner or candidate dependencies.
+  const keys=["PATH","HOME","TMPDIR","RUNNER_TEMP","GITHUB_WORKSPACE","GITHUB_ACTIONS","CI","GITHUB_EVENT_NAME",
+    "GITHUB_EVENT_PATH","GITHUB_REPOSITORY","GITHUB_REPOSITORY_ID","GITHUB_REPOSITORY_OWNER_ID","GITHUB_SERVER_URL",
+    "GITHUB_API_URL","GITHUB_SHA","GITHUB_REF","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_WORKFLOW_REF","GITHUB_WORKFLOW_SHA",
+    "WM_BUN","WM_GIT","WM_GH","WM_PYTHON","WM_TRUSTED_PATH","GH_TOKEN"]
+  const env=Object.fromEntries(keys.flatMap(k=>process.env[k]===undefined?[]:[[k,process.env[k]!]]))
+  const result=Bun.spawnSync([process.execPath,"--config="+path.join(trusted,"bunfig.toml"),path.join(import.meta.dir,"scoped-admission.ts"),"authorize"],{cwd:trusted,env})
+  if(result.exitCode!==0) throw new Error("Scoped authority refused: "+result.stderr.toString().trim())
+  return scopedStructural(result.stdout.toString().trimEnd())
+}
 const mode = process.argv[2]
 if (mode === "select") {
   trackedClean()
-  if (selection.judge.length && !bootstrap) verifyOwner()
-  const policy = bootstrap ? "bootstrap" : selection.judge.length ? "owner-decision" : "unchanged"
+  const scope=route==="scoped"?authorizeScoped():""
+  if (selection.judge.length && !bootstrap && route==="legacy") verifyOwner()
+  const policy = bootstrap ? "bootstrap" : route==="scoped" ? "owner-scoped-v2" : selection.judge.length ? "owner-decision" : "unchanged"
   if (!process.env.GITHUB_OUTPUT) throw new Error("Missing CI selection output")
   appendFileSync(process.env.GITHUB_OUTPUT, `mode=${selection.mode}\npolicy=${policy}\njudge_tree=${judgeTree}\n`)
+  if(scope) appendFileSync(process.env.GITHUB_OUTPUT,"scope="+scope+"\n")
   console.log(JSON.stringify({ gate: "rivet-working-memory-conformance", base, head, candidate, judgeRevision, judgeTree, policy, ...selection }))
   process.exit(0)
 }
@@ -155,9 +179,15 @@ const executionScope = local ? process.env.ORCHESTRA_LOCAL_TESTS === "1" && proc
   process.env.GITHUB_ACTIONS === "false" && !process.env.GITHUB_OUTPUT : process.env.CI === "true" && process.env.GITHUB_ACTIONS === "true"
 if (!executionScope || selection.mode !== "affected" ||
   process.env.WM_JUDGE_TREE !== judgeTree || process.env.WM_SELECTION !== selection.mode ||
-  process.env.WM_POLICY !== (bootstrap ? "bootstrap" : selection.judge.length ? "owner-decision" : "unchanged"))
+  process.env.WM_POLICY !== (bootstrap ? "bootstrap" : route==="scoped" ? "owner-scoped-v2" : selection.judge.length ? "owner-decision" : "unchanged"))
   throw new Error("Missing actual base-owned selection receipt for this affected CI run")
-if (selection.judge.length && !bootstrap) decisionLabel() // the read-only selector authenticated the exact decision
+if (route==="scoped") scopedStructural(process.env.WM_SCOPE??"")
+else {
+  if(process.env.WM_SCOPE) throw new Error("Unexpected scoped receipt on legacy route")
+  if(selection.judge.length && !bootstrap) decisionLabel() // actual V1 selector authenticated the decision
+}
+if(["GH_TOKEN","GITHUB_TOKEN","GH_ENTERPRISE_TOKEN","GITHUB_ENTERPRISE_TOKEN"].some(key=>process.env[key]!==undefined))
+  throw new Error("Credential-bearing native judge environment refused")
 if (replacement && !selection.judge.length) throw new Error("Replacement judge lacks an exact deliberate-change receipt")
 if (process.platform !== "linux" && process.platform !== "win32") throw new Error("Unqualified Rivet native host")
 function filePath(file: string) {
@@ -226,12 +256,12 @@ if (mode === "replacement-contract") {
   if (!replacement) throw new Error("Replacement contract requires approved exact candidate judge")
   trackedClean()
   const report = path.join(trusted, `rivet-replacement-contract-${randomBytes(16).toString("hex")}.xml`)
-  const test = path.join(import.meta.dir, "contract.test.ts")
-  const result = Bun.spawnSync([process.execPath, `--config=${path.join(trusted, "bunfig.toml")}`, "test", "--reporter=junit", `--reporter-outfile=${report}`, test], { cwd: trusted })
+  const tests=["contract.test.ts","scoped-governance.test.ts","scoped-genesis.test.ts","scoped-admission.test.ts","scoped-merge-request.test.ts","scoped-activation.test.ts","scoped-native-topology.test.ts"].map(file=>path.join(import.meta.dir,file))
+  const result = Bun.spawnSync([process.execPath, "--config="+path.join(trusted,"bunfig.toml"), "test", "--reporter=junit", "--reporter-outfile="+report, ...tests], { cwd: trusted })
   console.log(result.stdout.toString(), result.stderr.toString())
   const cases = readCases(report)
-  if (result.exitCode !== 0 || !cases.length || !cases.every((item) => item.status === "pass" && item.assertions > 0 &&
-      path.resolve(trusted, item.file) === test))
+  if (result.exitCode !== 0 || !cases.length || !cases.every(item=>item.status==="pass" && item.assertions>0 &&
+      tests.includes(path.resolve(trusted,item.file))) || !tests.every(file=>cases.some(item=>path.resolve(trusted,item.file)===file)))
     throw new Error("Replacement judge's own exact contract cases did not pass")
   trackedClean()
   console.log(`Supplemental replacement contract passed, exact ${candidate}`)

@@ -57,7 +57,9 @@ jobs:
   rivet-working-memory-selection:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions: { contents: read, issues: read, pull-requests: read, actions: read }
     outputs:
+      scope: ${{ steps.selection.outputs.scope }}
       mode: ${{ steps.selection.outputs.mode }}
       policy: ${{ steps.selection.outputs.policy }}
       judge_tree: ${{ steps.selection.outputs.judge_tree }}
@@ -111,7 +113,7 @@ jobs:
             echo "Initial exact-base bootstrap; requires independent owner qualification"
           fi
           dir=$(mktemp -d "$RUNNER_TEMP/rivet-wm-judge.XXXXXX")
-          GIT_NO_REPLACE_OBJECTS=1 "$WM_GIT" archive "$judge" script/guards/rivet-working-memory | tar -x -C "$dir"
+          GIT_NO_REPLACE_OBJECTS=1 "$WM_GIT" archive "$judge" script/guards | tar -x -C "$dir"
           : > "$dir/bunfig.toml"
           echo "WM_TRUSTED=$dir" >> "$GITHUB_ENV"
       - name: Select exact candidate evidence and authorize deliberate judge change
@@ -142,19 +144,26 @@ jobs:
           # The selector receives only its actual read-only approval and Git receipt.
           trusted_env=(env -i "PATH=$WM_TRUSTED_PATH" "HOME=$HOME" "TMPDIR=$RUNNER_TEMP" "GITHUB_OUTPUT=$GITHUB_OUTPUT"
             "GITHUB_SHA=$GITHUB_SHA" "GITHUB_REPOSITORY=$GITHUB_REPOSITORY" "WM_REPO=$GITHUB_WORKSPACE"
+            "GITHUB_ACTIONS=true" "CI=true" "GITHUB_WORKSPACE=$GITHUB_WORKSPACE" "RUNNER_TEMP=$RUNNER_TEMP" "GITHUB_EVENT_NAME=$GITHUB_EVENT_NAME"
+            "GITHUB_EVENT_PATH=$GITHUB_EVENT_PATH" "GITHUB_REPOSITORY_ID=$GITHUB_REPOSITORY_ID" "GITHUB_REPOSITORY_OWNER_ID=$GITHUB_REPOSITORY_OWNER_ID"
+            "GITHUB_SERVER_URL=$GITHUB_SERVER_URL" "GITHUB_API_URL=$GITHUB_API_URL" "GITHUB_REF=$GITHUB_REF" "GITHUB_RUN_ID=$GITHUB_RUN_ID"
+            "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT" "GITHUB_WORKFLOW_REF=$GITHUB_WORKFLOW_REF" "GITHUB_WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA"
             "WM_BASE=$WM_BASE" "WM_HEAD=$WM_HEAD" "WM_PR=$WM_PR" "WM_OWNER=$WM_OWNER" "GH_TOKEN=$GH_TOKEN"
-            "WM_BUN=$WM_BUN" "WM_GIT=$WM_GIT" "WM_PYTHON=$WM_PYTHON" "WM_GH=$WM_GH")
+            "WM_BUN=$WM_BUN" "WM_GIT=$WM_GIT" "WM_PYTHON=$WM_PYTHON" "WM_GH=$WM_GH" "WM_TRUSTED_PATH=$WM_TRUSTED_PATH")
           "${trusted_env[@]}" "$WM_BUN" "--config=$WM_TRUSTED/bunfig.toml" test "$WM_TRUSTED/script/guards/rivet-working-memory/contract.test.ts" --reporter=junit "--reporter-outfile=$WM_TRUSTED/contract.xml"
           test -s "$WM_TRUSTED/contract.xml"
           "${trusted_env[@]}" "$WM_BUN" "--config=$WM_TRUSTED/bunfig.toml" "$WM_TRUSTED/script/guards/rivet-working-memory/run.ts" select
 
   rivet-working-memory-native:
+    name: rivet-working-memory-native (${{ matrix.host }}, ${{ matrix.phase }})
     needs: rivet-working-memory-selection
+    permissions: { contents: read }
     if: needs.rivet-working-memory-selection.result == 'success' && needs.rivet-working-memory-selection.outputs.mode == 'affected'
     strategy:
       fail-fast: false
       matrix:
         host: [ubuntu-24.04, windows-latest]
+        phase: ${{ fromJSON((needs.rivet-working-memory-selection.outputs.policy == 'owner-decision' || needs.rivet-working-memory-selection.outputs.policy == 'owner-scoped-v2') && '["base-run","base-mutations","replacement-contract","replacement-run","replacement-mutations"]' || '["base-run","base-mutations"]') }}
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     defaults:
@@ -244,11 +253,15 @@ jobs:
         run: ./script/windows-core-runtime.ps1
       - name: Actual native Rivet conformance and required mutation receipts
         env:
+          WM_HOST: ${{ matrix.host }}
+          WM_PHASE: ${{ matrix.phase }}
           WM_BASE: ${{ github.event.pull_request.base.sha }}
           WM_HEAD: ${{ github.event.pull_request.head.sha }}
           WM_JUDGE_TREE: ${{ needs.rivet-working-memory-selection.outputs.judge_tree }}
           WM_SELECTION: ${{ needs.rivet-working-memory-selection.outputs.mode }}
           WM_POLICY: ${{ needs.rivet-working-memory-selection.outputs.policy }}
+          WM_SCOPE: ${{ needs.rivet-working-memory-selection.outputs.scope }}
+          WM_PR: ${{ github.event.pull_request.number }}
           WM_BUN: ${{ steps.wm_tools.outputs.bun }}
           WM_GIT: ${{ steps.wm_tools.outputs.git }}
           WM_PYTHON: ${{ steps.wm_tools.outputs.python }}
@@ -288,7 +301,7 @@ jobs:
             if [ "$RUNNER_OS" = Windows ]; then temp=$(cygpath -u "$RUNNER_TEMP"); fi
             dir=$(mktemp -d "$temp/rivet-wm-judge.XXXXXX")
             # Fresh exact bytes at every use, after candidate dependency setup.
-            "$WM_GIT" -C "$GITHUB_WORKSPACE" archive "$revision" script/guards/rivet-working-memory | tar -x -C "$dir"
+            "$WM_GIT" -C "$GITHUB_WORKSPACE" archive "$revision" script/guards | tar -x -C "$dir"
             : > "$dir/bunfig.toml"
             cd "$dir"
             if [ "$RUNNER_OS" = Windows ]; then dir=$(cygpath -m "$dir"); fi
@@ -300,6 +313,7 @@ jobs:
               "RUNNER_TEMP=$RUNNER_TEMP" "RUNNER_OS=$RUNNER_OS" "RUNNER_ARCH=$RUNNER_ARCH" "HUGR_OMNI_ADDON=$HUGR_OMNI_ADDON"
               "HUGR_OMNI_SUPERVISOR=$HUGR_OMNI_SUPERVISOR" "ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD=${ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD:-1}"
               "WM_BASE=$WM_BASE" "WM_HEAD=$WM_HEAD" "WM_REPO=$GITHUB_WORKSPACE" "WM_SELECTION=$WM_SELECTION" "WM_POLICY=$WM_POLICY"
+              "WM_SCOPE=$WM_SCOPE" "WM_PR=$WM_PR" "GITHUB_RUN_ID=$GITHUB_RUN_ID"
               "WM_JUDGE_TREE=$tree" "WM_REPLACEMENT=$replacement" "WM_BUN=$WM_BUN" "WM_GIT=$WM_GIT" "WM_PYTHON=$WM_PYTHON")
             # Pinned Bun 1.3.14 requires the single --config=<path> argument:
             # the two-argument form may exit zero without executing the script.
@@ -313,29 +327,50 @@ jobs:
               *) exit 1 ;;
             esac
           )
-          invoke "$judge" "$WM_JUDGE_TREE" run 0
-          invoke "$judge" "$WM_JUDGE_TREE" mutations 0
-          # Supplemental replacement qualification after the base judge passes.
-          # It never substitutes candidate self-judgement for the base receipt.
-          if [ "$WM_POLICY" = owner-decision ]; then
-            replacement=$("$WM_GIT" rev-parse "$GITHUB_SHA:script/guards/rivet-working-memory")
-            invoke "$GITHUB_SHA" "$replacement" replacement-contract 1
-            invoke "$GITHUB_SHA" "$replacement" run 1
-            invoke "$GITHUB_SHA" "$replacement" mutations 1
-          fi
+          # BEGIN independent phase dispatch
+          # Each phase runs on its own fresh runner/checkout. Replacement is
+          # supplemental: success is forbidden until all base and required
+          # replacement phases on both hosts have been independently verified.
+          case "$WM_HOST/$RUNNER_OS" in
+            ubuntu-24.04/Linux|windows-latest/Windows) ;;
+            *) exit 1 ;;
+          esac
+          case "$WM_POLICY" in
+            unchanged|bootstrap|owner-decision|owner-scoped-v2) ;;
+            *) exit 1 ;;
+          esac
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          phase_tree="$WM_JUDGE_TREE"
+          case "$WM_PHASE" in
+            base-run) invoke "$judge" "$phase_tree" run 0 ;;
+            base-mutations) invoke "$judge" "$phase_tree" mutations 0 ;;
+            replacement-contract|replacement-run|replacement-mutations)
+              case "$WM_POLICY" in owner-decision|owner-scoped-v2) ;; *) exit 1 ;; esac
+              phase_tree=$("$WM_GIT" rev-parse "$GITHUB_SHA:script/guards/rivet-working-memory")
+              case "$WM_PHASE" in
+                replacement-contract) invoke "$GITHUB_SHA" "$phase_tree" replacement-contract 1 ;;
+                replacement-run) invoke "$GITHUB_SHA" "$phase_tree" run 1 ;;
+                replacement-mutations) invoke "$GITHUB_SHA" "$phase_tree" mutations 1 ;;
+              esac ;;
+            *) exit 1 ;;
+          esac
+          printf 'RIVET_NATIVE_PHASE_FINAL %s %s %s %s %s %s %s %s %s\n' "$WM_HOST" "$WM_PHASE" "$WM_BASE" "$WM_HEAD" "$GITHUB_SHA" "$phase_tree" "$WM_POLICY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          # END independent phase dispatch
 
   # This is the single stable status to require on dev. A skipped matrix is
   # never evidence unless the independently selected scope was explicitly N/A.
   rivet-working-memory-conformance:
     name: rivet-working-memory-conformance
-    needs: [rivet-working-memory-selection, rivet-working-memory-native]
+    needs: [guards, rivet-working-memory-selection, rivet-working-memory-native]
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
+    permissions: { contents: read, issues: read, pull-requests: read, actions: read }
     steps:
       - name: Require actual selected host results
         env:
           SELECT_RESULT: ${{ needs.rivet-working-memory-selection.result }}
+          GUARD_RESULT: ${{ needs.guards.result }}
           NATIVE_RESULT: ${{ needs.rivet-working-memory-native.result }}
           WM_MODE: ${{ needs.rivet-working-memory-selection.outputs.mode }}
           WM_POLICY: ${{ needs.rivet-working-memory-selection.outputs.policy }}
@@ -343,9 +378,168 @@ jobs:
         run: |
           set -euo pipefail
           test "$SELECT_RESULT" = success
+          test "$GUARD_RESULT" = success
           [[ "$WM_JUDGE_TREE" =~ ^[a-f0-9]{40}$ ]]
           case "$WM_MODE/$WM_POLICY/$NATIVE_RESULT" in
             na/unchanged/skipped) echo "Base-owned scope N/A: only ordinary repo-only prose changed" ;;
-            affected/unchanged/success|affected/bootstrap/success|affected/owner-decision/success) echo "Both actual native host lanes passed" ;;
+            affected/unchanged/success|affected/bootstrap/success|affected/owner-decision/success|affected/owner-scoped-v2/success) echo "Matrix returned success; require exact phase receipts" ;;
             *) echo "Rivet conformance incomplete: $WM_MODE/$WM_POLICY/$NATIVE_RESULT"; exit 1 ;;
           esac
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        if: needs.rivet-working-memory-selection.outputs.mode == 'affected'
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        if: needs.rivet-working-memory-selection.outputs.mode == 'affected'
+        with:
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip
+      - name: Collect actual official native phase job receipts
+        if: needs.rivet-working-memory-selection.outputs.mode == 'affected'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WM_POLICY: ${{ needs.rivet-working-memory-selection.outputs.policy }}
+          BASH_ENV: ""
+          BUN_OPTIONS: ""
+          NODE_OPTIONS: ""
+          LD_PRELOAD: ""
+          LD_LIBRARY_PATH: ""
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          case "$WM_POLICY" in
+            unchanged|bootstrap) phases='["base-run","base-mutations"]' ;;
+            owner-decision|owner-scoped-v2) phases='["base-run","base-mutations","replacement-contract","replacement-run","replacement-mutations"]' ;;
+            *) exit 1 ;;
+          esac
+          umask 077
+          receipts=$(mktemp -d "$RUNNER_TEMP/rivet-native-phase.XXXXXX")
+          chmod 700 "$receipts"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" --paginate --slurp > "$receipts/jobs.json"
+          # Independent structural census before reading any lane log. The
+          # aggregate itself is the only unfinished job in this exact run.
+          ids=$(jq -er --argjson phases "$phases" '
+            (["ubuntu-24.04","windows-latest"] | map(. as $h | $phases[] | "rivet-working-memory-native (" + $h + ", " + . + ")")) as $native
+            | ($native + ["guards","rivet-working-memory-selection","rivet-working-memory-conformance"]) as $expected
+            | if length == 1 and .[0].total_count == ($expected|length)
+                and ((.[0].jobs | map(.name)|sort) == ($expected|sort))
+                and (.[0].jobs | all(.id | type=="number" and .>0 and .==floor))
+                and ((.[0].jobs|map(.id)|unique|length)==($expected|length))
+                and (.[0].jobs | all(if .name=="rivet-working-memory-conformance" then .status=="in_progress" else .status=="completed" and .conclusion=="success" end))
+              then .[0].jobs[] | select(.name as $n | $native | index($n)) | .id
+              else error("incomplete native Cartesian job receipt") end
+          ' "$receipts/jobs.json")
+          while IFS= read -r job; do
+            [[ "$job" =~ ^[1-9][0-9]*$ ]]
+            # Raw official job logs include ANSI bytes. Permit them only in
+            # this redirected private-file download, never in terminal output.
+            gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$receipts/job-$job.log"
+            test -s "$receipts/job-$job.log"
+          done <<< "$ids"
+          printf 'WM_PHASE_RECEIPTS=%s\n' "$receipts" >> "$GITHUB_ENV"
+      - name: Independently verify exact Cartesian native phase receipts
+        if: needs.rivet-working-memory-selection.outputs.mode == 'affected'
+        env:
+          WM_BASE: ${{ github.event.pull_request.base.sha }}
+          WM_HEAD: ${{ github.event.pull_request.head.sha }}
+          WM_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          WM_POLICY: ${{ needs.rivet-working-memory-selection.outputs.policy }}
+          WM_JUDGE_TREE: ${{ needs.rivet-working-memory-selection.outputs.judge_tree }}
+          BASH_ENV: ""
+          BUN_OPTIONS: ""
+          NODE_OPTIONS: ""
+          LD_PRELOAD: ""
+          LD_LIBRARY_PATH: ""
+        run: |
+          set -euo pipefail
+          # Credential-free verifier invocation. Archive the exact base-owned
+          # parser when installed; the first fan-out migration alone supplies
+          # the explicitly V1-approved supplemental parser after base evidence.
+          unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN
+          [[ "$WM_BASE" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$WM_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$WM_BASE" "$GITHUB_SHA")" = "$WM_BASE"
+          test "$(git merge-base "$WM_HEAD" "$GITHUB_SHA")" = "$WM_HEAD"
+          judge="$WM_BASE"
+          if ! git cat-file -e "$judge:script/guards/rivet-working-memory/scoped-native-topology.ts" 2>/dev/null; then
+            if [ "$WM_POLICY" = bootstrap ]; then
+              test "$WM_BASE" = a1bb13436bfaf9913c05671adfc93d8e9827077a
+            else
+              test "$WM_POLICY" = owner-decision
+            fi
+            judge="$GITHUB_SHA"
+          fi
+          base_judge="$WM_BASE"
+          if [ "$WM_POLICY" = bootstrap ]; then base_judge="$GITHUB_SHA"; fi
+          test "$(git rev-parse "$base_judge:script/guards/rivet-working-memory")" = "$WM_JUDGE_TREE"
+          replacement_tree=$(git rev-parse "$GITHUB_SHA:script/guards/rivet-working-memory")
+          dir=$(mktemp -d "$RUNNER_TEMP/rivet-topology-judge.XXXXXX")
+          git -c core.autocrlf=false archive "$judge" script/guards | tar -x -C "$dir"
+          : > "$dir/bunfig.toml"
+          git ls-tree -rz "$judge" -- script/guards/rivet-working-memory | python3 -I -S -c '
+          import hashlib, pathlib, stat, sys
+          root=pathlib.Path(sys.argv[1]); expected=set()
+          for row in sys.stdin.buffer.read().split(b"\0"):
+              if not row: continue
+              meta,p=row.split(b"\t",1); mode,typ,oid=meta.split(b" ")
+              assert typ==b"blob" and mode in (b"100644",b"100755")
+              rel=p.decode("utf-8"); f=root/rel; st=f.lstat()
+              assert f.resolve().is_relative_to(root.resolve()) and stat.S_ISREG(st.st_mode) and bool(st.st_mode&0o111)==(mode==b"100755")
+              raw=f.read_bytes(); assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest().encode()==oid
+              expected.add(rel)
+          actual={str(f.relative_to(root)) for f in (root/"script/guards/rivet-working-memory").rglob("*") if not f.is_dir()}
+          assert expected and actual==expected
+          ' "$dir"
+          python3 -I -S - "$WM_PHASE_RECEIPTS" "$WM_BASE" "$WM_HEAD" "$GITHUB_SHA" "$WM_JUDGE_TREE" "$replacement_tree" "$WM_POLICY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$WM_HEAD_REF" <<'PYTHON'
+          import json,pathlib,re,sys
+          p=pathlib.Path(sys.argv[1]); base,head,virtual,bj,rj,policy,run,attempt,branch=sys.argv[2:]
+          jobs=json.loads((p/"jobs.json").read_text(encoding="utf-8"))
+          logs={}
+          for f in p.glob("job-*.log"):
+              m=re.fullmatch(r"job-([1-9][0-9]*)\.log",f.name)
+              assert m and f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=64*1024*1024
+              assert m[1] not in logs
+              logs[m[1]]=f.read_bytes().decode("utf-8")
+          context=dict(base=base,head=head,virtual=virtual,baseJudgeTree=bj,replacementJudgeTree=rj,policy=policy,runID=int(run),attempt=int(attempt),headBranch=branch)
+          (p/"input.json").write_text(json.dumps(dict(context=context,jobs=jobs,logs=logs),ensure_ascii=False),encoding="utf-8")
+          PYTHON
+          module="$dir/script/guards/rivet-working-memory/scoped-native-topology.ts"
+          env -i "PATH=$PATH" "HOME=$HOME" "TMPDIR=$RUNNER_TEMP" "$(realpath "$(command -v bun)")" "--config=$dir/bunfig.toml" -e '
+            import { readFileSync } from "node:fs";
+            const {verifyNativePhaseReceipts}=await import(process.argv[1]);
+            const {context,jobs,logs}=JSON.parse(readFileSync(process.argv[2],"utf8"));
+            const receipts=verifyNativePhaseReceipts(context,jobs,logs,false);
+            const count=context.policy==="owner-decision"||context.policy==="owner-scoped-v2"?10:4;
+            if(!Array.isArray(receipts)||receipts.length!==count)throw Error("incomplete native phase receipts");
+            console.log("RIVET_NATIVE_PHASE_SET "+JSON.stringify(receipts));
+          ' "$module" "$WM_PHASE_RECEIPTS/input.json"
+          echo "Both actual native host lanes passed"
+      - name: Reobserve exact base-owned scoped authority after actual native and ordinary guards
+        if: needs.rivet-working-memory-selection.outputs.policy == 'owner-scoped-v2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WM_BASE: ${{ github.event.pull_request.base.sha }}
+          WM_SCOPE: ${{ needs.rivet-working-memory-selection.outputs.scope }}
+          BASH_ENV: ""
+          BUN_OPTIONS: ""
+          NODE_OPTIONS: ""
+          LD_PRELOAD: ""
+          LD_LIBRARY_PATH: ""
+        run: |
+          set -euo pipefail
+          [[ "$WM_BASE" =~ ^[a-f0-9]{40}$ ]]
+          test -n "$WM_SCOPE"
+          WM_BUN=$(realpath "$(command -v bun)")
+          WM_GIT=$(realpath "$(command -v git)")
+          WM_GH=$(realpath "$(command -v gh)")
+          WM_PYTHON=$(realpath "$(command -v python3)")
+          dir=$(mktemp -d "$RUNNER_TEMP/rivet-wm-final.XXXXXX")
+          GIT_NO_REPLACE_OBJECTS=1 "$WM_GIT" archive "$WM_BASE" script/guards | tar -x -C "$dir"
+          : > "$dir/bunfig.toml"
+          cd "$dir"
+          env -i "PATH=$PATH" "HOME=$HOME" "TMPDIR=$RUNNER_TEMP" "RUNNER_TEMP=$RUNNER_TEMP" "GH_TOKEN=$GH_TOKEN" "WM_SCOPE=$WM_SCOPE" "GITHUB_ACTIONS=true" "CI=true" "GITHUB_WORKSPACE=$GITHUB_WORKSPACE" \
+            "GITHUB_REPOSITORY=$GITHUB_REPOSITORY" "GITHUB_REPOSITORY_ID=$GITHUB_REPOSITORY_ID" "GITHUB_REPOSITORY_OWNER_ID=$GITHUB_REPOSITORY_OWNER_ID" "GITHUB_EVENT_NAME=$GITHUB_EVENT_NAME" "GITHUB_EVENT_PATH=$GITHUB_EVENT_PATH" \
+            "GITHUB_SERVER_URL=$GITHUB_SERVER_URL" "GITHUB_API_URL=$GITHUB_API_URL" "GITHUB_SHA=$GITHUB_SHA" "GITHUB_REF=$GITHUB_REF" "GITHUB_RUN_ID=$GITHUB_RUN_ID" "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT" \
+            "GITHUB_WORKFLOW_REF=$GITHUB_WORKFLOW_REF" "GITHUB_WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA" "WM_TRUSTED_PATH=$PATH" "WM_BUN=$WM_BUN" "WM_GIT=$WM_GIT" "WM_GH=$WM_GH" "WM_PYTHON=$WM_PYTHON" \
+            "$WM_BUN" "--config=$dir/bunfig.toml" "$dir/script/guards/rivet-working-memory/scoped-admission.ts" final
