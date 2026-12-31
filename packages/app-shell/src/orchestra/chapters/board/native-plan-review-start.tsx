@@ -26,10 +26,10 @@ export default function NativePlanReviewStart(p:{card:Card;board:Snapshot;plan:V
     finally{if(active===controller)setBusy(false)}
   }
   onCleanup(()=>active?.abort())
-  return <Show when={checkpoint()}><section class="native-section native-planning-stage" data-native-plan-review-start>
+  return <Show when={checkpoint()}><section class="native-checkpoint-action native-planning-stage" data-native-plan-review-start>
     <h3>{t("orchestra.board.native.planReview.pending")}</h3>
     <p class="board-quiet">{t("orchestra.board.native.reviewStartHint")}</p>
     <Show when={problem()}><p role="alert">{problem()}</p></Show>
-    <button type="button" class="mx-btn" disabled={busy()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.reviewStarting":"orchestra.board.native.reviewStart")}</button>
+    <button type="button" class="mx-btn" classList={{primary:!busy()}} disabled={busy()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.reviewStarting":"orchestra.board.native.reviewStart")}</button>
   </section></Show>
 }

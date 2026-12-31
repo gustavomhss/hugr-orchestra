@@ -57,8 +57,8 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
     }
     onCleanup(()=>{readAbort?.abort();writeAbort?.abort()})
     return <Show when={current()?.availability!=='disabled'&&(!current()||current()!.availability!=='disabled')}>
-      <section class="native-section native-planning-stage">
-        <h3>{t('orchestra.board.native.stageTitle')}</h3>
+      <section class="native-checkpoint-action native-planning-stage">
+        <h3>{t('orchestra.board.native.stage.archie-plan')}</h3>
         <Show when={available.loading&&!current()}><p role="status" class="board-quiet">{t('orchestra.board.loading')}</p></Show>
         <Show when={available.error}><button type="button" class="mx-btn" onClick={()=>void actions.refetch()}>{t('orchestra.board.retry')}</button></Show>
         <Show when={both()&&!pending()} fallback={<>
@@ -69,11 +69,14 @@ export default function NativePlanningStage(p: { card: Card; board: Snapshot; se
           </Show>
           <p class="board-quiet">{t('orchestra.board.native.stageHint')}</p>
           <Show when={problem()}><p role="alert">{problem()}</p></Show>
-          <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
+          <Show when={current()?.availability==='available'||pending()}><button type="button" class="mx-btn" classList={{primary:!busy()&&!!picked()}} disabled={busy()||!picked()} onClick={()=>void submit()}>{t(pending()?'orchestra.board.native.stageRetry':'orchestra.board.native.stagePrepare')}</button></Show>
         </>}><p role="status" class="native-accepted">{started()||statusText()}</p>
           <Show when={problem()}><p role="alert">{problem()}</p></Show>
-          <Show when={startCheckpoint()}><p class="board-quiet">{t('orchestra.board.native.startHint')}</p><button type="button" class="mx-btn" disabled={busy()} onClick={()=>void start()}>{t(busy()?'orchestra.board.native.startRunning':'orchestra.board.native.startPlanning')}</button></Show>
-          <button type="button" class="mx-btn" disabled={busy()} onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button></Show>
+          <Show when={startCheckpoint()}><p class="board-quiet">{t('orchestra.board.native.startHint')}</p></Show>
+          <div class="native-action-buttons">
+            <Show when={startCheckpoint()}><button type="button" class="mx-btn" classList={{primary:!busy()}} disabled={busy()} onClick={()=>void start()}>{t(busy()?'orchestra.board.native.startRunning':'orchestra.board.native.startPlanning')}</button></Show>
+            <button type="button" class="mx-btn" disabled={busy()} onClick={()=>void actions.refetch()}>{t('orchestra.board.native.refresh')}</button>
+          </div></Show>
       </section>
     </Show>
   }
