@@ -18,7 +18,7 @@ import "./native-page.css"
 import "./native-workbench.css"
 import "./native-workroom.css"
 
-import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, hasOpenOwnerDecision } from "./native-model"
+import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, hasOpenOwnerDecision, nativeTaskActionCurrent } from "./native-model"
 import { NativeCardRow, NativeKanban } from "./native-flow"
 import { NativeOverview } from "./native-overview"
 import { NativeDecisions, NativeOwnerQuestion } from "./native-decisions"
@@ -44,6 +44,7 @@ export default function NativePage(props: ChapterPageProps) {
     sprint:undefined as string|undefined,
     scopeForm:undefined as {kind:"campaign"|"sprint";sprintID?:string}|undefined,
     selected: undefined as string | undefined,
+    expandedTask: undefined as string | null | undefined,
     preview: undefined as string | undefined,
     area: "overview" as IssueArea,
     stage: "entry" as FlowColumn,
@@ -105,7 +106,7 @@ export default function NativePage(props: ChapterPageProps) {
   const scopeActive=()=>state.epic!==undefined||!!state.campaign||!!state.sprint
   const scopeTitle=()=>selectedCampaign()?.title??selectedSprint()?.title??(state.epic===null?t('orchestra.board.native.unassigned'):bound()?.epics.find(e=>e.number===state.epic)?.title)
   let lastProfile:string|undefined
-  createEffect(()=>{const project=bound();if(!project)return;const id=JSON.stringify([ServerConnection.key(props.server),project.project.id]);if(lastProfile&&lastProfile!==id)setState({epic:undefined,campaign:undefined,sprint:undefined,scopeForm:undefined,selected:undefined,preview:undefined});lastProfile=id})
+  createEffect(()=>{const project=bound();if(!project)return;const id=JSON.stringify([ServerConnection.key(props.server),project.project.id]);if(lastProfile&&lastProfile!==id)setState({epic:undefined,campaign:undefined,sprint:undefined,scopeForm:undefined,selected:undefined,expandedTask:undefined,preview:undefined});lastProfile=id})
 
   const selected = createMemo(() => bound()?.cards.find((card) => card.issue.id === state.selected))
   const preview = createMemo(() => cards().find(card => card.issue.id === state.preview && card.kind !== "legacy"))
@@ -235,7 +236,7 @@ export default function NativePage(props: ChapterPageProps) {
     originScroll = scroller?.scrollTop ?? 0
     planAbort?.abort()
     moreAbort?.abort()
-    setState({ selected: id, area: "overview", extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
+    setState({ selected: id, expandedTask: undefined, area: "overview", extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
     requestAnimationFrame(() => {
       scroller?.scrollTo({ top: 0 })
       root?.querySelector<HTMLElement>("[data-native-workroom-title]")?.focus({ preventScroll: true })
@@ -248,7 +249,7 @@ export default function NativePage(props: ChapterPageProps) {
     if (state.view === "execution" && column) setState("stage", column)
     planAbort?.abort()
     moreAbort?.abort()
-    setState({ selected: undefined, extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
+    setState({ selected: undefined, expandedTask: undefined, extra: [], extraKey: "", next: null, busy: false, moreFailed: false })
     requestAnimationFrame(() => {
       scroller?.scrollTo({ top: originScroll })
       const target = [...(root?.querySelectorAll<HTMLButtonElement>("[data-native-card-id]") ?? [])]
@@ -572,7 +573,7 @@ export default function NativePage(props: ChapterPageProps) {
                                           <Match when={verifiedPlan()}>{p=><>
                                             <NativePlanNotice plan={p()}/><Show when={scopeWritable&&p().reviewStartCheckpoint}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativePlanReviewStart server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show>
                                             <Show when={scopeWritable&&p().wpAction}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativeWPAction server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show>
-                                            <NativeTasks plan={p()} action={scopeWritable?(task, highlighted)=><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef,task.id])} keyed>{_key=><NativeTaskAction server={props.server} board={board()} card={card()} plan={p()} task={task} primary={highlighted()&&!p().wpAction&&!p().reviewStartCheckpoint} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show>:undefined}/>
+                                            <NativeTasks plan={p()} expanded={state.expandedTask} onExpanded={id=>setState("expandedTask",id)} revealAction={scopeWritable&&!p().wpAction&&!p().reviewStartCheckpoint&&nativeTaskActionCurrent(board(),card(),p())} action={scopeWritable?(task, highlighted)=><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef,task.id])} keyed>{_key=><NativeTaskAction server={props.server} board={board()} card={card()} plan={p()} task={task} primary={highlighted()&&!p().wpAction&&!p().reviewStartCheckpoint} refreshing={read.loading} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show>:undefined}/>
                                             <VerifiedPlan plan={p()}/>
                                           </>}</Match>
                                         </Switch>

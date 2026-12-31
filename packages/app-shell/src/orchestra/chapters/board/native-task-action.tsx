@@ -4,26 +4,16 @@ import { useServerSDK } from "@/context/server-sdk"
 import { ServerConnection } from "@/context/server"
 import type { ChapterPageProps } from "../../chapter-route"
 import { refusal } from "./model"
-import type { Card, Snapshot, VerifiedPlan, NativeTask } from "./native-model"
+import { nativeTaskActionCurrent, nativeTaskActionStep, type Card, type Snapshot, type VerifiedPlan, type NativeTask } from "./native-model"
 
-export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;task:NativeTask;primary?:boolean;server:ChapterPageProps["server"];onRefresh:()=>void}) {
+export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;task:NativeTask;primary?:boolean;refreshing:boolean;server:ChapterPageProps["server"];onRefresh:()=>void}) {
   const t=useLanguage().t,sdk=useServerSDK()
   const [busy,setBusy]=createSignal(false),[problem,setProblem]=createSignal("")
   let active:AbortController|undefined
   const identity=()=>JSON.stringify([ServerConnection.key(p.server),p.board.coreProjectID,p.board.project.id,p.card.issue.id,p.plan.planRef,p.task.id])
-  const current=()=>p.plan.through===p.board.through&&p.card.native?.column==="backend"&&p.card.native.planRef===p.plan.planRef&&!p.card.issue.paused&&!p.card.issue.holdBeforeMerge&&p.plan.review.status==="recorded-approval"
-  const action=()=>{
-    if(!current())return
-    const task=p.task
-    if(task.taskPrepareCheckpoint)return {kind:"prepare" as const,checkpoint:task.taskPrepareCheckpoint,label:"taskPrepareAction",hint:"taskPrepareHint"}
-    if(task.taskStartCheckpoint)return {kind:"start" as const,checkpoint:task.taskStartCheckpoint,label:task.taskStartCheckpoint.status==="promoted"?"taskRecoverAction":"taskStartAction",hint:task.taskStartCheckpoint.status==="promoted"?"taskRecoverHint":"taskStartHint"}
-    if(task.taskReviewPrepareCheckpoint)return {kind:"review-prepare" as const,checkpoint:task.taskReviewPrepareCheckpoint,label:"taskReviewPrepareAction",hint:"taskReviewPrepareHint"}
-    if(task.taskReviewStartCheckpoint)return {kind:"review-start" as const,checkpoint:task.taskReviewStartCheckpoint,label:"taskReviewStartAction",hint:"taskReviewStartHint"}
-    if(task.taskGradeStartCheckpoint)return {kind:"grade" as const,checkpoint:task.taskGradeStartCheckpoint,label:"taskGradeStartAction",hint:"taskGradeStartHint"}
-    if(task.taskAcceptCheckpoint)return {kind:"accept" as const,checkpoint:task.taskAcceptCheckpoint,label:"taskAcceptAction",hint:"taskAcceptHint"}
-  }
+  const action=()=>nativeTaskActionCurrent(p.board,p.card,p.plan)?nativeTaskActionStep(p.task):undefined
   const submit=async()=>{
-    const step=action();if(!step||busy())return
+    const step=action();if(!step||busy()||p.refreshing)return
     const scope=identity(),{coreProjectID,project}=p.board,issueID=p.card.issue.id,taskID=p.task.id,checkpoint=step.checkpoint
     const input={coreProjectID,projectID:project.id,issueID,taskID}
     setBusy(true);setProblem("")
@@ -53,8 +43,8 @@ export function NativeTaskAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;t
     <p class="board-quiet">{t("orchestra.board.native."+step().hint)}</p>
     <Show when={problem()}><p role="alert">{problem()}</p></Show>
     <div class="native-action-buttons">
-      <Show when={problem()}><button type="button" class="mx-btn" classList={{primary:!!p.primary&&!busy()}} disabled={busy()} onClick={()=>{setProblem("");p.onRefresh()}}>{t("orchestra.board.native.refresh")}</button></Show>
-      <button type="button" class="mx-btn" classList={{primary:!!p.primary&&!busy()&&!problem()}} disabled={busy()||!!problem()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.taskActionWorking":"orchestra.board.native."+step().label)}</button>
+      <Show when={problem()}><button type="button" class="mx-btn" classList={{primary:!!p.primary&&!busy()&&!p.refreshing}} disabled={busy()||p.refreshing} onClick={()=>{setProblem("");p.onRefresh()}}>{t("orchestra.board.native.refresh")}</button></Show>
+      <button type="button" class="mx-btn" classList={{primary:!!p.primary&&!busy()&&!p.refreshing&&!problem()}} disabled={busy()||p.refreshing||!!problem()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.taskActionWorking":"orchestra.board.native."+step().label)}</button>
     </div>
   </section>}</Show>
 }

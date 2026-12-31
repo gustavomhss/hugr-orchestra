@@ -1,11 +1,17 @@
-import { createSignal, For, Show, type JSX } from "solid-js"
+import { For, Show, type JSX } from "solid-js"
 import { useLanguage } from "@/context/language"
 import BoardDocument from "./document"
-import { activeTaskReviewBlockers, nativeTaskStatus, type VerifiedPlan, type NativeTask } from "./native-model"
+import { activeTaskReviewBlockers, nativeExpandedTask, nativeTaskStatus, type VerifiedPlan, type NativeTask } from "./native-model"
 
-export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task: NativeTask, highlighted: () => boolean) => JSX.Element }) {
+export default function NativeTasks(props: {
+  plan: VerifiedPlan
+  expanded: string | null | undefined
+  revealAction: boolean
+  onExpanded: (id: string | null) => void
+  action?: (task: NativeTask, highlighted: () => boolean) => JSX.Element
+}) {
   const t = useLanguage().t
-  const [highlighted, setHighlighted] = createSignal<string>()
+  const highlighted = () => nativeExpandedTask(props.plan.tasks ?? [], props.expanded, props.revealAction)
   return (
     <section class="native-workroom-tasks" data-native-workroom-tasks aria-label={t("orchestra.board.native.tasks")}>
       <header class="native-board-tools">
@@ -20,9 +26,9 @@ export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task:
           <div class="native-task-list">
             <For each={tasks()}>
               {(task) => (
-                <details class="native-plan-part" data-native-task-id={task.id} onToggle={event => {
-                  if (event.currentTarget.open) setHighlighted(task.id)
-                  else if (highlighted() === task.id) setHighlighted(undefined)
+                <details class="native-plan-part" data-native-task-id={task.id} open={highlighted() === task.id} onToggle={event => {
+                  if (event.currentTarget.open && highlighted() !== task.id) props.onExpanded(task.id)
+                  else if (!event.currentTarget.open && highlighted() === task.id) props.onExpanded(null)
                 }}>
                   <summary>
                     <span class="native-task-summary-title" dir="auto">{task.title}</span><span class="native-task-summary-divider" aria-hidden="true"> · </span>

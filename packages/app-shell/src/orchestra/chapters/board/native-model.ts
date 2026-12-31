@@ -45,6 +45,31 @@ export type Card = Snapshot["cards"][number]
 export type Journal = ServerBoardNativeJournalOutput
 export type Entry = Journal["entries"][number]
 export type Preparation=NonNullable<ServerBoardNativePlanningOutput["preparation"]>
+
+// The same server-issued checkpoint selector drives both the action and its
+// initial disclosure. Opening a row never grants or starts anything.
+type TaskActionFacts = Pick<NativeTask, "id" | "taskPrepareCheckpoint" | "taskStartCheckpoint" | "taskReviewPrepareCheckpoint" | "taskReviewStartCheckpoint" | "taskGradeStartCheckpoint" | "taskAcceptCheckpoint">
+export function nativeTaskActionStep(task: TaskActionFacts) {
+  if (task.taskPrepareCheckpoint) return { kind: "prepare" as const, checkpoint: task.taskPrepareCheckpoint, label: "taskPrepareAction", hint: "taskPrepareHint" }
+  if (task.taskStartCheckpoint) return { kind: "start" as const, checkpoint: task.taskStartCheckpoint, label: task.taskStartCheckpoint.status === "promoted" ? "taskRecoverAction" : "taskStartAction", hint: task.taskStartCheckpoint.status === "promoted" ? "taskRecoverHint" : "taskStartHint" }
+  if (task.taskReviewPrepareCheckpoint) return { kind: "review-prepare" as const, checkpoint: task.taskReviewPrepareCheckpoint, label: "taskReviewPrepareAction", hint: "taskReviewPrepareHint" }
+  if (task.taskReviewStartCheckpoint) return { kind: "review-start" as const, checkpoint: task.taskReviewStartCheckpoint, label: "taskReviewStartAction", hint: "taskReviewStartHint" }
+  if (task.taskGradeStartCheckpoint) return { kind: "grade" as const, checkpoint: task.taskGradeStartCheckpoint, label: "taskGradeStartAction", hint: "taskGradeStartHint" }
+  if (task.taskAcceptCheckpoint) return { kind: "accept" as const, checkpoint: task.taskAcceptCheckpoint, label: "taskAcceptAction", hint: "taskAcceptHint" }
+}
+
+export const nativeTaskActionCurrent = (board: Pick<Snapshot, "through">, card: Card, plan: Pick<VerifiedPlan, "through" | "planRef"> & { review: Pick<VerifiedPlan["review"], "status"> }) =>
+  plan.through === board.through && card.native?.column === "backend" && card.native.planRef === plan.planRef && !card.issue.paused && !card.issue.holdBeforeMerge && plan.review.status === "recorded-approval"
+
+/** Preserve the user's choice across projection refreshes. Only an unambiguous
+ * current action may open automatically; null is an explicit user collapse. */
+export function nativeExpandedTask(tasks: readonly TaskActionFacts[], requested: string | null | undefined, revealAction: boolean) {
+  if (requested === null) return undefined
+  if (requested !== undefined && tasks.some(task => task.id === requested)) return requested
+  if (!revealAction) return undefined
+  const actionable = tasks.filter(task => nativeTaskActionStep(task))
+  return actionable.length === 1 ? actionable[0]!.id : undefined
+}
 export const lanes = [
   "entry",
   "archie-plan",
