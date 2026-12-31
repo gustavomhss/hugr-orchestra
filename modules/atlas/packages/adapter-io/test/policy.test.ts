@@ -13,10 +13,25 @@ import { describe, it, expect, afterEach } from "vitest"
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { loadPolicy, defaultPolicy, actorInScope, type AtlasPolicy } from "../src/policy.js"
+import { loadPolicy, defaultPolicy, actorInScope, scopeOwnsAnchor, type AtlasPolicy } from "../src/policy.js"
 
 // A throwaway repo dir with an optional `.atlas/policy.json` body (raw string ⇒ can be malformed).
 let repoPath: string | undefined
+it("pathScopes bind writes to the most specific declared path and deny unbound anchors", () => {
+  const authz = { pathScopes: { "packages/client": ["backend"], "packages/client/private": ["other"] } }
+  const policy = loadPolicy(makeRepo(JSON.stringify({ t0Heuristic: { keywords: [] }, authz })))
+  expect(actorInScope(policy, "backend", "packages/client")).toBe(true)
+  expect(actorInScope(policy, "other", "packages/client")).toBe(false)
+  expect(scopeOwnsAnchor(policy, "packages/client", "packages/client/a.ts::f")).toBe(true)
+  for (const path of [undefined, "packages/client2", "packages/core/a.ts", "packages/client/../core", "packages/client/private/a"]) {
+    expect(scopeOwnsAnchor(policy, "packages/client", path)).toBe(false)
+  }
+})
+
+it("refuses mixing pathScopes with legacy grants", () => {
+  const authz = { pathScopes: { client: ["backend"] }, scopes: { other: ["backend"] } }
+  expect(loadPolicy(makeRepo(JSON.stringify({ t0Heuristic: { keywords: [] }, authz })))).toEqual(defaultPolicy())
+})
 function makeRepo(policyBody?: string): string {
   const dir = mkdtempSync(join(tmpdir(), "atlas-policy-"))
   if (policyBody !== undefined) {
