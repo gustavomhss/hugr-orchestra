@@ -42,8 +42,11 @@ const baseRows = [initial[0], invisible, baseSource, initial[3]]
 const baseline = () => ok(apply(host(baseRows), initialOps))
 const later = [human(2, 13, "Withdraw the publishing restriction. Use the isolated branch."), tool(2, 19, "CI succeeded."), assistant(2, 24)]
 const nextHost = () => host([...baseRows, ...later], "user-2")
+// Independent gold from the full stored checkpoint seal, not the product action helper.
+const retireText = (prior: WorkingMemoryArtifact, id: string) => `Retire ${id} ${Buffer.from(prior.seal, "hex").toString("base64url")}`
+
 
 export {
   sessionID, witness, human, assistant, tool, invisible, initial, caps, host, now,
-  add, payload, apply, ok, initialOps, baseSource, baseRows, baseline, later, nextHost,
+  add, payload, apply, ok, initialOps, baseSource, baseRows, baseline, later, nextHost, retireText,
 }

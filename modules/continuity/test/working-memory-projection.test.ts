@@ -26,7 +26,7 @@ import { ContinuityStrategy } from "../src/v2/strategy"
 import { ContinuityTools } from "../src/v2/tools"
 import { prepareNativeWorkingMemory } from "../src/v2/working-memory/native-adapter"
 import { NATIVE_CAPS } from "../src/v2/working-memory/native-projection"
-
+import { directedConsumerGolden } from "./v2-maintenance-fixture"
 const model = Model.make({ id: "real-rivet-projection-fixture", provider: "fixture",
   route: route.with({ limits: { context: 100_000, input: 80_000, output: 8000 } }) })
 const nativeModel = { id: ModelV2.ID.make(model.id), providerID: ProviderV2.ID.make(model.provider) }
@@ -661,7 +661,7 @@ test("native guarded quote-only projection preserves canonical receipt across co
     expect(state.native.stats()).toMatchObject({ entries: 1, hits: 0, misses: 1 })
     const cold = advisory(f.requests[0]!)
     expect(cold).toHaveLength(1)
-    const golden = seeded.bound.render.replace(legacyLine, projectedLine)
+    const golden = directedConsumerGolden(seeded.bound.render.replace(legacyLine, projectedLine).split("\n"), seeded.bound.checkpoint.artifact)
     expect(cold[0].text).toBe(golden)
     expect(Buffer.byteLength(cold[0].text)).toBeLessThan(Buffer.byteLength(seeded.bound.render))
     expect(cold[0].text).not.toContain(guardedGist)
