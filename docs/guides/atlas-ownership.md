@@ -23,6 +23,12 @@ Run `bun .orchestra/skills/atlas-usage/area-skills.ts` from the repository root 
 
 These cards provide maintained orientation. To publish verified Knowledge from the live store, use the reviewed `atlas own-export` flow described above.
 
+### Check which guide targets appear in a snapshot
+
+Run `bun modules/maestro/coordination/guide-coverage.ts` at the repository root. Optionally pass a snapshot file as the last argument to inspect a candidate. The default is the root `OWN-SNAPSHOT.json`. The JSON report lists the exact request for each guide and any additional snapshot units. `packages/genesis` and `modules/atlas/packages/genesis` are different IDs.
+
+Exit 2 means some targets are unlisted or the snapshot is missing or invalid. In the latter cases every target is `unknown`. Exit 0 means all requested IDs are listed. For current evidence, read the relevant unit with `atlas_context` and check the briefing and revision.
+
 ## Choose a file or area
 
 Maestro starts with a project skill. For example, a question about missing consumers starts with `atlas-dependency-impact`. A request to verify index behavior uses the exact Atlas request in that skill. The presence of a guide does not mean its unit is published in your snapshot.

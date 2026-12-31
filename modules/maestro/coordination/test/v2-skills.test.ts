@@ -10,6 +10,7 @@ import { AbsolutePath } from "@orchestra/core/schema"
 import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
 import { guides, syncGuides } from "../../../../.orchestra/skills/atlas-usage/area-skills"
+import { areas, inventory } from "../guide-coverage"
 import { PlaybookContent } from "../src/playbook-content"
 import { nativeProfiles } from "../src/roster"
 import { SeatSkillRoot } from "../src/seat-skill-root"
@@ -76,6 +77,22 @@ test("Maestro lists every playbook, a same-name skill from another source cannot
   }
 })
 
+test("coverage requires exact snapshot IDs and distinguishes unreadable inventory from missing rows", async () => {
+  const content = await Bun.file(path.resolve(import.meta.dir, "../../../atlas/OWN-SNAPSHOT.json")).text()
+  const ids = { nested: "modules/atlas/packages/genesis", exact: "packages/genesis" }
+  const report = inventory(content, ids)
+  expect(report).toMatchObject({ verification: "metadata-only", snapshot: "parsed", guides: 2, listed: 1 })
+  expect(report.rows.map((row) => [row.skill, row.status])).toEqual([["exact", "listed"], ["nested", "unlisted"]])
+  expect(inventory(content, { nested: ids.nested }).additionalUnits).toContain(ids.exact)
+  for (const input of [undefined, "{}", ""]) {
+    const held = inventory(input, ids)
+    expect(held.snapshot).toBe(input === undefined ? "missing" : "invalid")
+    expect(held.listed).toBeNull()
+    expect(held.rows.map((row) => row.status)).toEqual(["unknown", "unknown"])
+  }
+  expect(() => inventory(content, {})).toThrow("Empty guide inventory")
+})
+
 test("guide refresh rejects redirected roots and preserves handwritten skills", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "area-guides-"))
   const outside = path.join(root, "outside")
@@ -128,36 +145,6 @@ test("Orchestra area guides are discoverable alongside bundled skills and link t
       ),
     ),
   )
-  const areas = {
-    ...Object.fromEntries(guides.map(({ name, unit }) => [name, unit])),
-    "desktop-startup-map": "apps/desktop",
-    "cli-service-identity": "apps/cli",
-    "core-session-admission": "packages/core",
-    "maestro-tool-routing": "modules/maestro/coordination",
-    "shared-app-routing": "packages/app-shell",
-    "session-transcript-rendering": "packages/session-ui",
-    "tui-input-routing": "packages/tui",
-    "model-provider-adapters": "packages/llm",
-    "api-route-contract": "packages/protocol",
-    "http-handler-routing": "packages/server",
-    "client-api-generation": "packages/client",
-    "relay-acceptance": "modules/relay",
-    "genesis-proposal-review": "modules/atlas/packages/genesis",
-    "atlas-fact-freshness": "modules/atlas/packages/grounding",
-    "atlas-fact-approval": "modules/atlas/packages/knowledge",
-    "atlas-memory-scope": "modules/atlas/packages/memory",
-    "atlas-own-export": "modules/atlas/packages/adapter-io",
-    "atlas-briefing-checks": "modules/atlas/packages/retrieval",
-    "atlas-status-fields": "modules/atlas/packages/contracts",
-    "atlas-object-identity": "modules/atlas/packages/kernel",
-    "atlas-portable-state": "modules/atlas/packages/persist",
-    "atlas-dependency-impact": "modules/atlas/packages/index",
-    "atlas-doctor-triage": "modules/atlas/packages/cli",
-    "atlas-write-verdicts": "modules/atlas/packages/tools",
-    "atlas-mcp-routing": "modules/atlas/packages/mcp-server",
-    "atlas-integration-stories": "modules/atlas/packages/e2e",
-    "atlas-wire-stories": "modules/atlas/packages/e2e-blackbox",
-  }
   const packages = "modules/atlas/packages/"
   expect(new Set(guides.map((guide) => guide.name)).size).toBe(guides.length)
   for (const guide of guides) {
