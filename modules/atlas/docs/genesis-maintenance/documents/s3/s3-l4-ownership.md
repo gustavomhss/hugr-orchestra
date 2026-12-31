@@ -100,3 +100,7 @@ The implementation uses existing owner-gated native start and the independently 
 ### Scoped actionable hold evidence (2026-12-31)
 
 Owner clarification and Task correction remain distinct from approval. These read projections reveal needed information and independent findings without granting execution or changing feature defaults.
+
+### Native admission clarification generation (2026-12-31)
+
+Owner clarification is an explicit statement of missing facts, not an admission outcome, owner approval, or direct permission to execute. The same canonical WP and Maestro retain ownership; only an unstarted no-wake Archie generation can be superseded, and native Maestro re-evaluation plus fresh independent review govern the next step. Prior history and all Task/Relay authority remain intact.

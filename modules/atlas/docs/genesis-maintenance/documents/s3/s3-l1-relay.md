@@ -187,3 +187,7 @@ Owner question resolution uses the existing Board event and canonical decision i
 ### Scoped actionable hold evidence (2026-12-31)
 
 The additive Board read exposes verified non-approval Task findings, not a new Relay generation, grant, candidate basis or grade. Existing Task authorization/custody remains unchanged.
+
+### Native admission clarification generation (2026-12-31)
+
+This admission-only continuation is before a plan or Task exists. No Relay grant, Task correction generation, workflow reservation, execution, grade, candidate acceptance, WP integration or official closure predicate changes. Existing independent Task findings remain read-only and bound to their actual review.

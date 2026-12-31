@@ -307,3 +307,7 @@ The exact persisted Plan Review FIX_FIRST receipt resumes the original planning 
 ### Scoped actionable hold evidence (2026-12-31)
 
 A real CLARIFY outcome now projects the verified receipt reason and exact assessment explanation/unknowns; the original decision remains immutable and planning stays blocked. Task independent review findings stay bound to their already verified review receipt and candidate.
+
+### Native admission clarification generation (2026-12-31)
+
+A clarification generation preserves the captured intention, original planning method/model, exact Maestro root, recorded receipt and ordered owner clarification lineage. The fresh request/receipt is bound to its new dispatch; only its own READY_TO_DRAFT permits planning, followed by independent Lucy review. CLARIFY again remains held, not approval.

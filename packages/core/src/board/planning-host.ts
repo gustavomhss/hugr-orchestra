@@ -6,6 +6,7 @@ export interface Interface {
  readInsights:(coreProjectID:string,query:Schema.NativeInsightsQuery)=>Effect.Effect<Schema.NativeInsightsRead,Board.Error>
  readPlan:(coreProjectID:string,issueID:string,through:number)=>Effect.Effect<Schema.NativePlanRead,Board.Error>
  options:(coreProjectID:string, issueID:string)=>Effect.Effect<Schema.NativePlanningOptions,Board.Error>
+ clarify:(coreProjectID:string,issueID:string,input:Schema.NativeAdmissionClarifyInput)=>Effect.Effect<Schema.NativeAdmissionClarifyReceipt,Board.Error>
  stage:(coreProjectID:string,issueID:string,input:Schema.NativeStageInput)=>Effect.Effect<Schema.NativeStageReceipt,Board.Error>
  startPlanReview:(coreProjectID:string,issueID:string,input:Schema.NativePlanReviewStartInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>
  startPlanning:(coreProjectID:string,issueID:string,input:Schema.NativePlanningStartInput)=>Effect.Effect<Schema.NativePlanningReconcileReceipt,Board.Error>

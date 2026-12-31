@@ -103,7 +103,7 @@ const exact = Effect.fn("BoardPlanningSession.exact")(function* (db: Db, id: str
     candidate.captureActivityID !== reserve.action.captureActivityID ||
     candidate.prompt !== reserve.action.prompt ||
     !same(state.bindingModels.archie, candidate.model) ||
-    id !== BoardNative.planningSessionID(p.id, i.id, state.authoritySessionID) ||
+    id !== BoardNative.planningSessionID(p.id, i.id, state.authoritySessionID,state.admissionReframe?.rounds.at(-1)?.commandID) ||
     latest.event.revision !== state.revision
   )
     return yield* held()
@@ -202,7 +202,7 @@ const exact = Effect.fn("BoardPlanningSession.exact")(function* (db: Db, id: str
     dispatchEventID: dispatch.eventID,
     initialDispatchID: initial.eventID,
     dispatches,
-    frame: BoardNative.admissionFrame({eventID:initial.eventID,authoritySessionID:parent.id,boardProjectID:p.id,issueID:i.id,captureActivityID:candidate.captureActivityID,title:cap.after.title,body:cap.after.body}),
+    frame: BoardNative.admissionFrame({eventID:initial.eventID,authoritySessionID:parent.id,boardProjectID:p.id,issueID:i.id,captureActivityID:candidate.captureActivityID,title:cap.after.title,body:cap.after.body,rounds:state.admissionReframe?.rounds}),
     projectID: p.id,
     issueID: i.id,
     captureActivityID: candidate.captureActivityID,
@@ -296,22 +296,7 @@ export const checkFramePrompt = Effect.fn("BoardPlanningSession.checkFramePrompt
       !same(live.parentModel, r.model)
     )
       return yield* held()
-    const cap = yield* db
-      .select()
-      .from(BoardActivityTable)
-      .where(eq(BoardActivityTable.id, Board.ActivityID.make(r.captureActivityID)))
-      .get()
-      .pipe(Effect.orDie)
-    if (!cap || typeof cap.after?.title !== "string" || typeof cap.after.body !== "string") return yield* held()
-    const f = BoardNative.admissionFrame({
-      eventID: dispatch.id,
-      authoritySessionID: r.sessionID,
-      boardProjectID: r.boardProjectID,
-      issueID: r.issueID,
-      captureActivityID: r.captureActivityID,
-      title: cap.after.title,
-      body: cap.after.body,
-    })
+    const f = live.frame
     if (
       f.messageID !== r.messageID ||
       f.intentionHash !== r.intentionHash ||

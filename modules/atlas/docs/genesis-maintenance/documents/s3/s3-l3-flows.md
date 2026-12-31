@@ -139,3 +139,7 @@ After a recorded independent Plan Review requests changes, the Workroom offers o
 ### Scoped actionable hold evidence (2026-12-31)
 
 A blocked Workroom explains what information is missing and shows current independent Task finding text before deeper evidence. No new reframe or repair action is fabricated. No duplicate first finding in expanded details.
+
+### Native admission clarification generation (2026-12-31)
+
+Current CLARIFY → explicit owner clarification → same-WP new no-wake planning preparation → explicit new Maestro admission → READY_TO_DRAFT permits only the fresh Archie plan → fresh independent Lucy review. Another CLARIFY keeps it held; original queued generations stay unpromoted. Unknown promoted work is reconciled, not automatically retried.

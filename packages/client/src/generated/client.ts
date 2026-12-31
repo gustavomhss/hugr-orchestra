@@ -404,6 +404,8 @@ import type {
   ServerBoardDeclineOutput,
   ServerBoardNativeAnswerInput,
   ServerBoardNativeAnswerOutput,
+  ServerBoardNativeAdmissionClarifyInput,
+  ServerBoardNativeAdmissionClarifyOutput,
   RelayDocumentsListInput,
   RelayDocumentsListOutput,
   RelayDocumentsCreateInput,
@@ -3434,6 +3436,24 @@ export function make(options: ClientOptions) {
               expectedRevision: input["expectedRevision"],
               option: input["option"],
               text: input["text"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 401, 400],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      nativeAdmissionClarify: (input: ServerBoardNativeAdmissionClarifyInput, requestOptions?: RequestOptions) =>
+        request<ServerBoardNativeAdmissionClarifyOutput>(
+          {
+            method: "POST",
+            path: `/api/board/native/project/${encodeURIComponent(input.coreProjectID)}/issue/${encodeURIComponent(input.issueID)}/planning/clarify`,
+            body: {
+              projectID: input["projectID"],
+              expectedRevision: input["expectedRevision"],
+              priorDispatchEventID: input["priorDispatchEventID"],
+              priorReceiptID: input["priorReceiptID"],
+              clarification: input["clarification"],
             },
             successStatus: 200,
             declaredStatuses: [404, 409, 401, 400],

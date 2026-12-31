@@ -120,3 +120,7 @@ The existing selected-project native planning start endpoint reuses the original
 ### Scoped actionable hold evidence (2026-12-31)
 
 The existing native planning GET provides additive exact CLARIFY details; the same start route can return the exact recorded CLARIFY without further provider transport or planning promotion.
+
+### Native admission clarification generation (2026-12-31)
+
+Workroom exposes only the current exact recorded clarification and a bounded owner text field. Registering clarification has no model call; the separate prepare action queues the fresh generation and Start planning is explicit. Refresh after uncertain ACK observes the new generation rather than repeating the POST.

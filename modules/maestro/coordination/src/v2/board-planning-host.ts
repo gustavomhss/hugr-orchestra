@@ -70,15 +70,18 @@ export function make(s:Services):BoardPlanningHost.Interface {
   if(read.project.budgetUsd!==null)return unavailable('Native budget accounting is not yet qualified for this capped project.')
   if(!(yield* BoardNativeProgression.prerequisites(s.db,card.issue.id)))return unavailable('Required native dependency not officially closed.')
   if(card.kind==='legacy'||(current&&(current.column!=='archie-plan'||current.template!=='standard'||current.decisionID)))return unavailable('This work package is not in native planning.')
-  const latest=allowRepair&&current&&current.revision>2?(yield* BoardNative.readJournalEntries(s.db,read.project.id)).findLast(r=>r.event.issueID===card.issue.id):undefined
-  const repair=current&&latest&&latest.event.revision===current.revision&&latest.event.from==='lucy-plan'&&latest.event.to==='archie-plan'&&latest.event.action.kind==='result'&&latest.event.action.outcome==='review-fix'&&latest.event.action.candidateRef===current.planRef?latest.id:undefined
-  if(current&&current.revision>2&&!repair)return unavailable('This work package is not in initial native planning or an exact retained review repair.')
+  const latest=current&&current.revision>2?(yield* BoardNative.readJournalEntries(s.db,read.project.id)).findLast(r=>r.event.issueID===card.issue.id):undefined
+  const repair=allowRepair&&current&&latest&&latest.event.revision===current.revision&&latest.event.from==='lucy-plan'&&latest.event.to==='archie-plan'&&latest.event.action.kind==='result'&&latest.event.action.outcome==='review-fix'&&latest.event.action.candidateRef===current.planRef?latest.id:undefined
+  const round=current?.admissionReframe?.rounds.at(-1)
+  const currentRound=!!(round&&current&&!current.planRef&&latest?.event.revision===current.revision&&((latest.event.action.kind==='admission-clarified'&&latest.event.commandID===round.commandID)||(latest.event.action.kind==='reserve-seat'&&latest.event.action.sessionID===current.reservedSeats.archie?.sessionID)||(latest.event.action.kind==='bind'&&latest.event.action.seat==='archie'&&latest.event.action.sessionID===current.bindings.archie)))
+  if(current&&current.revision>2&&!repair&&!currentRound)return unavailable('This work package is not in initial native planning or an exact retained review repair.')
   const captures=(yield* s.db.select().from(BoardActivityTable).where(and(eq(BoardActivityTable.project_id,read.project.id),eq(BoardActivityTable.issue_id,card.issue.id),eq(BoardActivityTable.actor,'owner'),eq(BoardActivityTable.action,'issue.create'),isNull(BoardActivityTable.undone_by))).all().pipe(Effect.orDie)).filter(r=>{const m=r.after?.nativeIntent;return typeof m==='object'&&m!==null&&'commandID' in m&&typeof m.commandID==='string'})
   if(captures.length!==1)return unavailable('Exact captured native intention required.')
   const capture=captures[0]!
   if(typeof capture.after?.title!=='string'||typeof capture.after?.body!=='string'||capture.after.title!==card.issue.title||capture.after.body!==card.issue.body)return unavailable('Current work package differs from original captured intention.')
-  if(current?.reservedSeats.archie&&current.reservedSeats.archie.captureActivityID!==capture.id)return unavailable('Original planning capture differs.')
-  const method=current?.reservedSeats.archie?BoardNative.planningMethod(capture.after.title,capture.after.body,current.reservedSeats.archie.prompt):configuredPlanningMethod()
+  const reserved=current?.reservedSeats.archie??current?.admissionReframe?.base
+  if(reserved&&reserved.captureActivityID!==capture.id)return unavailable('Original planning capture differs.')
+  const method=reserved?BoardNative.planningMethod(capture.after.title,capture.after.body,reserved.prompt):configuredPlanningMethod()
   if(!method)return unavailable('Original planning method differs.')
   const projection=BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,read.project.id))
   if(method!=='tasks-v3'&&BoardNative.ownerWPAcceptancePolicy(projection,card.issue.id))return unavailable('Owner WP acceptance policy requires the tasks-v3 planning method.')
@@ -103,7 +106,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
   let planningStatus:S.NativePlanningPreparation['planningStatus']='not-prepared'
   if(source){if(!SessionInput.equivalent(source,{sessionID:route.intent.binding.id,prompt:Prompt.make({text:route.intent.body}),delivery:'queue'}))return yield* refuse('Prepared planning input differs.');const raw=yield* s.db.select().from(SessionInputTable).where(eq(SessionInputTable.id,id)).get().pipe(Effect.orDie);if(!raw||raw.wake_requested)return yield* refuse('Planning input unexpectedly scheduled.');planningStatus=source.promotedSeq===undefined?'queued':'promoted'}
   const a=yield* BoardNativeAdmission.inspectPreparation(s,eventID).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Admission preparation no longer current.'))))
-  return {planningInputID:source?id:null,planningStatus,authorityInputID:a.inputID,authorityStatus:a.status,admissionOutcome:a.outcome,...("clarification" in a&&a.clarification?{admissionClarification:a.clarification}:{}),...(BoardPlanningHost.startPlanningEnabled()&&s.execution&&source&&a.inputID&&(a.status==='queued'||a.status==='promoted')?{startCheckpoint:{dispatchEventID:eventID,expectedRevision:x.current.revision}}:{})} satisfies S.NativePlanningPreparation
+  return {planningInputID:source?id:null,planningStatus,authorityInputID:a.inputID,authorityStatus:a.status,admissionOutcome:a.outcome,...("clarification" in a&&a.clarification?{admissionClarification:a.clarification,...(BoardPlanningHost.startPlanningEnabled()&&planningStatus==='queued'&&a.status==='promoted'&&(x.current.admissionReframe?.rounds.length??0)<16?{clarifyCheckpoint:{priorDispatchEventID:eventID,priorReceiptID:a.clarification.receiptID,expectedRevision:x.current.revision}}:{})}:{}),...(BoardPlanningHost.startPlanningEnabled()&&s.execution&&source&&a.inputID&&(a.status==='queued'||a.status==='promoted')?{startCheckpoint:{dispatchEventID:eventID,expectedRevision:x.current.revision}}:{})} satisfies S.NativePlanningPreparation
  })
  const model=Effect.fn('BoardPlanningHost.model')(function*(parent:NonNullable<Effect.Success<ReturnType<SessionStore.Interface['get']>>>,frozen?:Model.Ref,seat:'archie'|'backend'|'lucy'|'general'='archie'){
   const result=yield* s.withLocation(parent.location,Effect.gen(function*(){
@@ -136,7 +139,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
    if(x.current&&row.id!==x.current.authoritySessionID)continue
    const parent=yield* s.store.get(row.id);if(!parent||parent.parentID||parent.agent!=='maestro'||parent.time.archived!==undefined||parent.projectID!==coreProjectID)continue
    if(initial&&(initial.event.actor.sessionID!==parent.id||!isDeepStrictEqual(initial.event.actor.model,parent.model)))continue
-   const chosen=yield* model(parent,x.current?.reservedSeats.archie?.model).pipe(Effect.option)
+   const chosen=yield* model(parent,x.current?.reservedSeats.archie?.model??x.current?.admissionReframe?.base.model).pipe(Effect.option)
    if(Option.isSome(chosen))authorities.push({sessionID:parent.id,title:parent.title,model:chosen.value})
   }
   return {...base,availability:authorities.length?'available' as const:'unavailable' as const,reason:authorities.length?null:'No active eligible Maestro authority and planning model in the selected project.',authorities,preparation:authorities.length?yield* progress(x).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Prepared input verification failed.')))):null}
@@ -147,7 +150,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
   if(input.projectID!==x.read.project.id)return yield* refuse('Selected Board association changed.')
   const parent=yield* s.store.get(SessionV2.ID.make(input.authoritySessionID))
   if(!parent||parent.parentID||parent.agent!=='maestro'||parent.time.archived!==undefined||parent.projectID!==coreProjectID||(x.current&&x.current.authoritySessionID!==parent.id)||(x.claim&&x.claim.authoritySessionID!==parent.id))return yield* refuse('Choose the exact active Maestro authority of this project.')
-  const chosen=yield* model(parent,x.current?.reservedSeats.archie?.model)
+  const chosen=yield* model(parent,x.current?.reservedSeats.archie?.model??x.current?.admissionReframe?.base.model)
   const y=yield* scope(coreProjectID,issueID);if(y.reason||!y.method||y.method!==x.method||y.read.project.id!==x.read.project.id||y.capture?.id!==x.capture.id||(y.current&&y.current.authoritySessionID!==parent.id)||y.claim?.campaignID!==x.claim?.campaignID)return yield* refuse(y.reason??'Planning scope changed.')
   const prepared=yield* BoardNativePlanning.stage(s,{boardProjectID:x.read.project.id,issueID:x.card.issue.id,captureActivityID:x.capture.id,authoritySessionID:parent.id,model:chosen,experimentalStage:true,expectedCampaignID:x.claim?.campaignID??null,planningMethod:y.method}).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Planning scope changed before input admission.'))))
   const inputID=NativeSession.promptID(prepared.route.intent)
@@ -166,6 +169,45 @@ export function make(s:Services):BoardPlanningHost.Interface {
   const assessment=yield* BoardNativeAdmission.inspectPreparation(s,prepared.route.intent.eventID).pipe(Effect.mapError(e=>refuse(e.message)),Effect.catchDefect(()=>Effect.fail(refuse('Admission preparation verification failed.'))))
   if(assessment.inputID!==frame.messageID||(assessment.status!=='queued'&&assessment.status!=='promoted'))return yield* refuse('Exact authority preparation receipt missing.')
   return {coreProjectID,projectID:x.read.project.id,issueID:x.card.issue.id,authoritySessionID:parent.id,sessionID:prepared.child.id,dispatchEventID:prepared.route.intent.eventID,inputID,status:admitted.promoted_seq===null?'queued' as const:'promoted' as const,authorityInputID:assessment.inputID,authorityStatus:assessment.status,admissionOutcome:assessment.outcome}
+ })
+ const clarify=Effect.fn('BoardPlanningHost.clarify')(function*(coreProjectID:string,issueID:string,input:S.NativeAdmissionClarifyInput){
+  if(!BoardPlanningHost.startPlanningEnabled())return yield* refuse('Native admission clarification is disabled.')
+  return yield* starts.withLock(JSON.stringify([coreProjectID,issueID]))(Effect.gen(function*(){
+   const selected=yield* s.board.nativeProject(coreProjectID)
+   if(selected.kind!=='bound'||selected.project.id!==input.projectID)return yield* refuse('Exact selected Board association required.')
+   const card=selected.cards.find(c=>c.issue.id===issueID);if(!card)return yield* missing()
+   if(!input.clarification.trim()||input.clarification!==input.clarification.trim()||input.clarification.length>4096||!Number.isSafeInteger(input.expectedRevision+1))return yield* refuse('Exact owner clarification required.')
+   const commandID=BoardNative.clarificationCommandID(selected.project.id,issueID,input.expectedRevision,input.priorReceiptID)
+   const owner:S.Writer={kind:'owner',seat:null,sessionID:null,messageID:null,callID:null,model:null}
+   const history=yield* BoardNative.readJournalEntries(s.db,selected.project.id)
+   const oldBind=history.find(r=>r.id===input.priorDispatchEventID&&r.event.issueID===card.issue.id)
+   if(!oldBind||oldBind.event.action.kind!=='bind'||oldBind.event.action.seat!=='archie')return yield* refuse('Exact prior planning bind required.')
+   const action={kind:'admission-clarified',priorDispatchEventID:input.priorDispatchEventID,priorReceiptID:input.priorReceiptID,priorSessionID:oldBind.event.action.sessionID,clarification:input.clarification} as const
+   const receipt=(r:typeof history[number]):S.NativeAdmissionClarifyReceipt=>({kind:'admission-clarified',coreProjectID,projectID:selected.project.id,issueID:card.issue.id,eventID:r.id,priorReceiptID:input.priorReceiptID,revision:r.event.revision})
+   const prior=history.find(r=>r.event.commandID===commandID)
+   if(prior){
+    if(prior.event.issueID!==card.issue.id||prior.event.revision!==input.expectedRevision+1||!isDeepStrictEqual(prior.event.actor,owner)||!isDeepStrictEqual(prior.event.action,action))return yield* refuse('Conflicting clarification command.')
+    return receipt(prior)
+   }
+   const x=yield* scope(coreProjectID,issueID)
+   if(x.reason||!x.current||x.current.revision!==input.expectedRevision||x.current.planRef||!x.capture||!x.method)return yield* refuse(x.reason??'Exact current CLARIFY checkpoint required.')
+   const checkpoint=(yield* progress(x)).clarifyCheckpoint
+   if(!checkpoint||checkpoint.priorDispatchEventID!==input.priorDispatchEventID||checkpoint.priorReceiptID!==input.priorReceiptID||checkpoint.expectedRevision!==input.expectedRevision)return yield* refuse('Exact current unstarted CLARIFY checkpoint required.')
+   const parent=yield* s.store.get(SessionV2.ID.make(x.current.authoritySessionID));if(!parent||!x.current.reservedSeats.archie)return yield* refuse('Exact retained Maestro and planning reservation required.')
+   const frozen=x.current.reservedSeats.archie.model
+   if(!isDeepStrictEqual(yield* model(parent,frozen),frozen))return yield* refuse('Exact frozen planning model differs.')
+   const state=yield* s.board.nativeCommandWithHost({project:selected.project.key,number:card.issue.number,expectedRevision:input.expectedRevision,commandID,action},owner,{
+    verify:()=>Effect.fail(refuse('Clarification cannot settle results.')),
+    verifyAdmissionClarification:()=>Effect.gen(function*(){
+     if(!BoardPlanningHost.startPlanningEnabled())return yield* refuse('Native admission clarification is disabled.')
+     const verified=yield* BoardNativeAdmission.readRecorded(s,input.priorDispatchEventID).pipe(Effect.mapError(e=>refuse(e.message)))
+     if(!verified||verified.id!==input.priorReceiptID||verified.record.outcome!=='CLARIFY')return yield* refuse('Exact recorded CLARIFY receipt required.')
+    })
+   })
+   const committed=(yield* BoardNative.readJournalEntries(s.db,selected.project.id)).find(r=>r.event.commandID===commandID)
+   if(!committed||committed.event.issueID!==card.issue.id||committed.event.revision!==input.expectedRevision+1||state.column!=='archie-plan'||state.revision!==committed.event.revision||state.bindings.archie||!isDeepStrictEqual(committed.event.action,action))return yield* refuse('Exact clarification receipt missing.')
+   return receipt(committed)
+  })).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Admission clarification held; refresh the exact checkpoint.'))))
  })
  const reconcile=Effect.fn('BoardPlanningHost.reconcile')(function*(coreProjectID:string,issueID:string,input:S.NativePlanningReconcileInput){
   if(!BoardPlanningHost.reconcileEnabled())return yield* refuse('Native planning reconciliation is disabled.')
@@ -428,7 +470,7 @@ export function make(s:Services):BoardPlanningHost.Interface {
  if(!s.withTaskPreparation)return yield* refuse('Actual WP closure Location unavailable.')
  return yield* s.withTaskPreparation(x.parent,ports=>BoardNativeTaskPreparation.closeWP(ports,coreProjectID,issueID,input)).pipe(Effect.mapError(e=>e instanceof Board.RefusedError?e:refuse(e instanceof Error?e.message:typeof e==='object'&&e!==null&&'message' in e?String(e.message):'Native WP closure held.')))
 })
- return {options,stage,startPlanning,startPlanReview,startTask,startTaskReview,startTaskGrade,startWPAssessment,reconcileWPAssessment:(coreProjectID,issueID,input)=>reconcileWPAssessment(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP assessment reconciliation held; retry the same General queue checkpoint.')))),closeWP:(coreProjectID,issueID,input)=>closeWP(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP closure held; retry the same General assessment checkpoint.')))),prepareWPIntegration:(coreProjectID,issueID,input)=>prepareWPIntegration(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP integration preparation held; retry the same Task acceptance checkpoint.')))),acceptTask:(coreProjectID,issueID,input)=>acceptTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task acceptance held; retry the same grade checkpoint.')))),reconcileTaskGrade:(coreProjectID,issueID,input)=>reconcileTaskGrade(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task grade reconciliation held; retry the same checkpoint.')))),reconcileTaskReview:(coreProjectID,issueID,input)=>reconcileTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review reconciliation held; retry the same checkpoint.')))),prepareTaskReview:(coreProjectID,issueID,input)=>prepareTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review preparation held; retry the same checkpoint.')))),reconcileTask:(coreProjectID,issueID,input)=>reconcileTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task reconciliation held; retry the same checkpoint.')))),prepareTask:(coreProjectID,issueID,input)=>prepareTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task preparation held; retry the same generation.')))),reconcile:(coreProjectID,issueID,input)=>reconcile(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Recorded planning reconciliation held; retry the same checkpoint.')))),readInsights:(coreProjectID,query)=>BoardNativeInsights.read(s,coreProjectID,query),readPlan:(coreProjectID,issueID,through)=>BoardNativePlanRead.read(s,coreProjectID,issueID,through)}
+ return {options,stage,clarify,startPlanning,startPlanReview,startTask,startTaskReview,startTaskGrade,startWPAssessment,reconcileWPAssessment:(coreProjectID,issueID,input)=>reconcileWPAssessment(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP assessment reconciliation held; retry the same General queue checkpoint.')))),closeWP:(coreProjectID,issueID,input)=>closeWP(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP closure held; retry the same General assessment checkpoint.')))),prepareWPIntegration:(coreProjectID,issueID,input)=>prepareWPIntegration(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native WP integration preparation held; retry the same Task acceptance checkpoint.')))),acceptTask:(coreProjectID,issueID,input)=>acceptTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task acceptance held; retry the same grade checkpoint.')))),reconcileTaskGrade:(coreProjectID,issueID,input)=>reconcileTaskGrade(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task grade reconciliation held; retry the same checkpoint.')))),reconcileTaskReview:(coreProjectID,issueID,input)=>reconcileTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review reconciliation held; retry the same checkpoint.')))),prepareTaskReview:(coreProjectID,issueID,input)=>prepareTaskReview(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task review preparation held; retry the same checkpoint.')))),reconcileTask:(coreProjectID,issueID,input)=>reconcileTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task reconciliation held; retry the same checkpoint.')))),prepareTask:(coreProjectID,issueID,input)=>prepareTask(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Native Task preparation held; retry the same generation.')))),reconcile:(coreProjectID,issueID,input)=>reconcile(coreProjectID,issueID,input).pipe(Effect.catchDefect(()=>Effect.fail(refuse('Recorded planning reconciliation held; retry the same checkpoint.')))),readInsights:(coreProjectID,query)=>BoardNativeInsights.read(s,coreProjectID,query),readPlan:(coreProjectID,issueID,through)=>BoardNativePlanRead.read(s,coreProjectID,issueID,through)}
 }
 const layer=Layer.effect(BoardPlanningHost.Service,Effect.gen(function*(){
  const {db}=yield* Database.Service;const events=yield* EventV2.Service;const store=yield* SessionStore.Service;const sessions=yield* SessionV2.Service;const models=yield* SessionSubagentModels.Service;const board=yield* Board.Service;const locations=yield* LocationServiceMap.Service

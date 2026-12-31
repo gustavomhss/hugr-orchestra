@@ -117,3 +117,7 @@ The focused controlled retained-plan fixture checks read-only options, stale rev
 ### Scoped actionable hold evidence (2026-12-31)
 
 Focused controlled retained-plan and clarification fixture 1/124, model 1/6, actual Solid/SDK controlled DOM and scoped compilers pass. No real Task FIX_FIRST runtime receipt or real Chromium/provider qualification claimed.
+
+### Native admission clarification generation (2026-12-31)
+
+Exact local product tree 816ee876b5366ba047fb309c9f0f9ae788e483e2. One directly affected controlled native host case passed 189 assertions (two clarification rounds, exact old input/receipt retention, raw stale prompt refusal, no wake, new READY and plan, idempotent replay), final scoped App compiler EXIT0, actual generated SDK and controlled Solid/HTTP client DOM proof. Backend source compiler was resource-killed in earlier attempts; final bounded attempt ended by SIGTERM at 100.2s and 4282 MiB maximum RSS without TypeScript diagnostics. Backend and Server compiler qualification pending; no full suite, real browser, live model, production enablement or native Genesis activation.

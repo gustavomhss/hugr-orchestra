@@ -271,3 +271,7 @@ The existing native planning options/start boundary now recognizes an exact reta
 ### Scoped actionable hold evidence (2026-12-31)
 
 The current native Workroom read exposes the actual retained clarification and current Task non-approval findings. It does not stage a new admission or new Task attempt; no automatic retry or approval.
+
+### Native admission clarification generation (2026-12-31)
+
+The owner may clarify an actual current CLARIFY in the same canonical WP and Maestro. The exact verified predecessor admission and pristine no-wake input are required. The old planning session/input remains historical, no work is deleted or promoted, and the replacement generation uses a deterministic new reserved Archie session because the original seat never ran.

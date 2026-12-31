@@ -100,6 +100,7 @@ const frame = Effect.fn("BoardNativeAdmission.frame")(function* (s: Reader, even
     captureActivityID: cap.id,
     title: cap.after.title,
     body: cap.after.body,
+    rounds:state.admissionReframe?.rounds,
   })
   return {
     event: e,

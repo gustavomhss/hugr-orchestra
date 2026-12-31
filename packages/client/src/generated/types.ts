@@ -8991,6 +8991,11 @@ export type ServerBoardNativePlanningOutput = {
       readonly explanation: string
       readonly unknowns: ReadonlyArray<string>
     }
+    readonly clarifyCheckpoint?: {
+      readonly priorDispatchEventID: string
+      readonly priorReceiptID: string
+      readonly expectedRevision: number
+    } | null
     readonly startCheckpoint?: { readonly dispatchEventID: string; readonly expectedRevision: number } | null
   } | null
 }
@@ -10046,6 +10051,7 @@ export type ServerBoardNativeJournalOutput = {
       | "result"
       | "decision-request"
       | "decision-resolve"
+      | "admission-clarified"
       | "close"
     readonly taskID: string | null
     readonly from:
@@ -11067,6 +11073,56 @@ export type ServerBoardNativeAnswerOutput = {
   readonly eventID: string
   readonly revision: number
   readonly through: number
+}
+
+export type ServerBoardNativeAdmissionClarifyInput = {
+  readonly coreProjectID: { readonly coreProjectID: string; readonly issueID: string }["coreProjectID"]
+  readonly issueID: { readonly coreProjectID: string; readonly issueID: string }["issueID"]
+  readonly projectID: {
+    readonly projectID: string
+    readonly expectedRevision: number
+    readonly priorDispatchEventID: string
+    readonly priorReceiptID: string
+    readonly clarification: string
+  }["projectID"]
+  readonly expectedRevision: {
+    readonly projectID: string
+    readonly expectedRevision: number
+    readonly priorDispatchEventID: string
+    readonly priorReceiptID: string
+    readonly clarification: string
+  }["expectedRevision"]
+  readonly priorDispatchEventID: {
+    readonly projectID: string
+    readonly expectedRevision: number
+    readonly priorDispatchEventID: string
+    readonly priorReceiptID: string
+    readonly clarification: string
+  }["priorDispatchEventID"]
+  readonly priorReceiptID: {
+    readonly projectID: string
+    readonly expectedRevision: number
+    readonly priorDispatchEventID: string
+    readonly priorReceiptID: string
+    readonly clarification: string
+  }["priorReceiptID"]
+  readonly clarification: {
+    readonly projectID: string
+    readonly expectedRevision: number
+    readonly priorDispatchEventID: string
+    readonly priorReceiptID: string
+    readonly clarification: string
+  }["clarification"]
+}
+
+export type ServerBoardNativeAdmissionClarifyOutput = {
+  readonly kind: "admission-clarified"
+  readonly coreProjectID: string
+  readonly projectID: string
+  readonly issueID: string
+  readonly eventID: string
+  readonly priorReceiptID: string
+  readonly revision: number
 }
 
 export type RelayDocumentsListInput = {

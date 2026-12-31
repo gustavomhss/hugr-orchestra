@@ -35,6 +35,7 @@ import { readJournal, readProjectJournalEntries, fold, cardJournalEntries, proje
 import { currentWPChain, verifyWPIntegrationModel, wpIntegrationAssessmentProof, ownerWPPolicyPinMatches, activeOwnerWPPolicyPin } from "./native-proof"
 
 import { validateTaskCommand } from "./native-task-command"
+import { validateAdmissionClarification } from "./native-admission-clarification"
 
 import { makeScopeCommands } from "./native-scope"
 
@@ -53,6 +54,7 @@ export function make(
   wpChainWitness?:object,
   verifyWPChain?:NativeHostPorts['verifyWPChain'],
   verifyRecordedPlanReview?:NativeHostPorts['verifyRecordedPlanReview'],
+  verifyAdmissionClarification?:NativeHostPorts['verifyAdmissionClarification'],
 ) {
   const journal = (projectID: Board.ProjectID) => readJournal(db, projectID)
   const hasProject = (projectID: Board.ProjectID) =>
@@ -99,6 +101,7 @@ export function make(
   })
   const command = Effect.fnUntraced(function* (input: NativeInput, writer: Board.Writer) {
     if (!verify) return yield* refused("Board-native host's verified-result adapter is not installed")
+    if(input.action.kind==='admission-clarified'&&!verifyAdmissionClarification)return yield* refused('Dedicated owner clarification adapter required')
     if(isTaskAction(input.action)&&!verifyTask)return yield* refused("Task-specific command adapter not installed")
     // Immutable host evidence is checked outside the write lock; current preconditions are checked again in the commit.
     const previous = yield* load(input.project, input.number)
@@ -203,7 +206,7 @@ export function make(
           return yield* refused("Board project/card is not eligible for native execution")
         if (
           a.kind === "adopt" ||
-          a.kind === "reserve-seat" ||
+          a.kind === "reserve-seat" || a.kind === "admission-clarified" ||
           (a.kind === "bind" && isPlanningSession(a.sessionID)) ||
           a.kind === "result" ||
           a.kind === "close" ||
@@ -476,12 +479,16 @@ if(created.sessionID!==child.id||created.parentID!==x.parent.id||created.project
               to = "backend"
               break
             }
-            case 'reserve-seat': {const parent=yield* session(s.authoritySessionID);const capture=yield* db.select().from(BoardActivityTable).where(eq(BoardActivityTable.id,a.captureActivityID)).get().pipe(Effect.orDie);if(!capture||capture.project_id!==project.id||capture.issue_id!==issue.id||capture.actor!=='owner'||capture.action!=='issue.create'||capture.undone_by!==null||typeof capture.after?.title!=='string'||typeof capture.after?.body!=='string'||typeof capture.after.nativeIntent!=='object'||capture.after.nativeIntent===null||!('commandID' in capture.after.nativeIntent)||typeof capture.after.nativeIntent.commandID!=='string'||!planningMethod(capture.after.title,capture.after.body,a.prompt))return yield* refused('Invalid native planning intention');if(ownerWPAcceptancePolicy(projection,issue.id)&&planningMethod(capture.after.title,capture.after.body,a.prompt)!=='tasks-v3')return yield* refused('Owner WP policy requires exact Task execution plan');if(!authority||writer.kind!=='seat'||writer.seat!=='maestro'||s.column!=='archie-plan'||a.seat!=='archie'||s.bindings.archie||s.reservedSeats.archie||!parent||parent.agent!=='maestro'||parent.time_archived!==null||!project.repo_project_id||parent.project_id!==project.repo_project_id||a.sessionID!==planningSessionID(project.id,issue.id,parent.id)||!a.model.id||!a.model.providerID||(yield* session(a.sessionID)))return yield* refused('Invalid native planning seat reservation');break}
+            case 'admission-clarified':
+              if(!verifyAdmissionClarification)return yield* refused('Dedicated owner clarification adapter required')
+              yield* validateAdmissionClarification({db,input,writer,state:s,project,issue,history:projectHistory,verify:verifyAdmissionClarification})
+              break
+            case 'reserve-seat': {const parent=yield* session(s.authoritySessionID);const capture=yield* db.select().from(BoardActivityTable).where(eq(BoardActivityTable.id,a.captureActivityID)).get().pipe(Effect.orDie);if(!capture||capture.project_id!==project.id||capture.issue_id!==issue.id||capture.actor!=='owner'||capture.action!=='issue.create'||capture.undone_by!==null||typeof capture.after?.title!=='string'||typeof capture.after?.body!=='string'||typeof capture.after.nativeIntent!=='object'||capture.after.nativeIntent===null||!('commandID' in capture.after.nativeIntent)||typeof capture.after.nativeIntent.commandID!=='string'||!planningMethod(capture.after.title,capture.after.body,a.prompt))return yield* refused('Invalid native planning intention');if(ownerWPAcceptancePolicy(projection,issue.id)&&planningMethod(capture.after.title,capture.after.body,a.prompt)!=='tasks-v3')return yield* refused('Owner WP policy requires exact Task execution plan');if(!authority||writer.kind!=='seat'||writer.seat!=='maestro'||s.column!=='archie-plan'||a.seat!=='archie'||s.bindings.archie||s.reservedSeats.archie||!parent||parent.agent!=='maestro'||parent.time_archived!==null||!project.repo_project_id||parent.project_id!==project.repo_project_id||a.sessionID!==planningSessionID(project.id,issue.id,parent.id,s.admissionReframe?.rounds.at(-1)?.commandID)||(s.admissionReframe&&(!planningStage||!equal(s.admissionReframe.base,{captureActivityID:a.captureActivityID,model:a.model,prompt:a.prompt})))||!a.model.id||!a.model.providerID||(yield* session(a.sessionID)))return yield* refused('Invalid native planning seat reservation');break}
             case "bind": {
               if(isWPIntegrationSession(a.sessionID)||(s.wpChain&&a.seat==="general"))return yield* refused("Dedicated WP chain integration stage required")
               if (!authority || !a.sessionID || isTaskReviewSession(a.sessionID) || !knownSeats.has(a.seat) || seats[s.column] !== a.seat)
                 return yield* refused("Invalid binding authority or destination")
-              const reserved=s.reservedSeats[a.seat]; if((reserved||isPlanningSession(a.sessionID))&&(!reserved||reserved.sessionID!==a.sessionID||!equal(reserved.model,a.model))) return yield* refused('Native seat binding requires its exact reservation')
+              if(s.admissionReframe&&a.seat==='archie'&&!planningStage)return yield* refused('Dedicated reframe planning stage required');const reserved=s.reservedSeats[a.seat]; if((reserved||isPlanningSession(a.sessionID))&&(!reserved||reserved.sessionID!==a.sessionID||!equal(reserved.model,a.model))) return yield* refused('Native seat binding requires its exact reservation')
               if(a.seat==='archie'&&ownerWPAcceptancePolicy(projection,issue.id)){
                 const r=s.reservedSeats.archie,cap=r?yield* db.select().from(BoardActivityTable).where(eq(BoardActivityTable.id,r.captureActivityID)).get().pipe(Effect.orDie):undefined
                 if(!r||r.sessionID!==a.sessionID||!isPlanningSession(a.sessionID)||typeof cap?.after?.title!=='string'||typeof cap.after?.body!=='string'||planningMethod(cap.after.title,cap.after.body,r.prompt)!=='tasks-v3')return yield* refused('Owner WP acceptance policy requires tasks-v3 binding')

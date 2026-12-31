@@ -141,14 +141,19 @@ export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Se
   const original = yield* capture(s, input)
   if(input.experimentalStage&&(original.title!==issue.title||original.body!==issue.body))return yield* refuse("Current work package differs from original captured intention")
   yield* s.models.assertChild(parent.id, input.model).pipe(Effect.mapError((e) => refuse(String(e))))
-  const id = SessionV2.ID.make(BoardNative.planningSessionID(project.id, issue.id, parent.id))
-  const existing=(yield* s.board.nativeState(project.key,issue.number).pipe(Effect.mapError(e=>refuse(e.message))))?.reservedSeats.archie
+  const initial=yield* s.board.nativeState(project.key,issue.number).pipe(Effect.mapError(e=>refuse(e.message)))
+  const reframe=initial?.admissionReframe
+  if(reframe&&!input.experimentalStage)return yield* refuse('Dedicated reframe planning stage required')
+  const id = SessionV2.ID.make(BoardNative.planningSessionID(project.id, issue.id, parent.id,reframe?.rounds.at(-1)?.commandID))
+  const existing=initial?.reservedSeats.archie??reframe?.base
   const frozenMethod=existing?BoardNative.planningMethod(original.title,original.body,existing.prompt):undefined
   if(existing&&(!frozenMethod||(input.planningMethod!==undefined&&frozenMethod!==input.planningMethod)))return yield* refuse("Original planning method differs")
   const method=frozenMethod??input.planningMethod??"legacy-v1"
   if(method!=='tasks-v3'&&BoardNative.ownerWPAcceptancePolicy(BoardNative.projectedProject(yield* BoardNative.readProjectJournalEntries(s.db,project.id)),issue.id))return yield* refuse('Owner WP acceptance policy requires tasks-v3 planning')
   const prompt = BoardNative.planningPrompt(original.title, original.body, method)
   const reservation = { sessionID: id, model: input.model, captureActivityID: input.captureActivityID, prompt }
+  if(reframe&&!same(reframe.base,{model:input.model,captureActivityID:input.captureActivityID,prompt}))return yield* refuse('Clarified planning reservation differs')
+  const delivery=BoardNative.clarifiedPlanningPrompt(prompt,reframe?.rounds)
   const writer: BoardSchema.Writer = {
     kind: "seat",
     seat: "maestro",
@@ -193,6 +198,7 @@ export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Se
       now.template !== "standard" ||
       now.authoritySessionID !== parent.id ||
       now.decisionID ||
+      !same(now.admissionReframe,reframe) ||
       !same(now.reservedSeats.archie, reservation) ||
       (now.bindings.archie && now.bindings.archie !== id)
     )
@@ -270,7 +276,7 @@ export const prepare = Effect.fn("BoardNativePlanning.prepare")(function* (s: Se
   const route = yield* NativeSession.committedDelivery(s.db, s.board, s.store, binds[0]!.id).pipe(
     Effect.catchDefect(() => Effect.fail(refuse("Original planning bind is stale"))),
   )
-  if (route.intent.binding.id !== id || route.intent.body !== prompt)
+  if (route.intent.binding.id !== id || route.intent.body !== delivery)
     return yield* refuse("Frozen Board dispatch differs")
   const logical = yield* UpstreamProvenanceV2.prepareBoardAuthor(s, binds[0]!.id).pipe(
     Effect.mapError((e) => refuse(e.message)),
@@ -281,7 +287,7 @@ export const stage = Effect.fn("BoardNativePlanning.stage")(function* (s: Servic
   const prepared = yield* prepare(s, input)
   const admitted = yield* NativeSession.admit(s.sessions, s.store, prepared.route.intent, prepared.route.guard, {
     resume: false,
-    before:input.experimentalStage?Effect.gen(function*(){const live=yield* scope(s,input);const cap=yield* capture(s,input);if(cap.title!==live.issue.title||cap.body!==live.issue.body||!BoardNative.planningMethod(cap.title,cap.body,prepared.route.intent.body))return yield* refuse("Captured intention changed before input admission")}).pipe(Effect.asVoid,Effect.orDie):undefined,
+    before:input.experimentalStage?Effect.gen(function*(){const live=yield* scope(s,input);const cap=yield* capture(s,input);const native=yield* s.board.nativeState(live.project.key,live.issue.number);const r=native?.reservedSeats.archie;if(cap.title!==live.issue.title||cap.body!==live.issue.body||!r||!BoardNative.planningMethod(cap.title,cap.body,r.prompt)||prepared.route.intent.body!==BoardNative.clarifiedPlanningPrompt(r.prompt,native?.admissionReframe?.rounds))return yield* refuse("Captured intention changed before input admission")}).pipe(Effect.asVoid,Effect.orDie):undefined,
   }).pipe(Effect.mapError((e) => refuse(String(e))))
   return { ...prepared, admitted }
 })
