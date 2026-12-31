@@ -226,7 +226,7 @@
   grid-template-columns: auto minmax(0, 1fr) minmax(0, var(--room-status));
   gap: var(--orchestra-radius-md);
   align-items: center;
-  min-block-size: var(--room-row);
+  min-block-size: var(--room-touch);
   padding-block: var(--room-tight);
   box-sizing: border-box;
   list-style: none;

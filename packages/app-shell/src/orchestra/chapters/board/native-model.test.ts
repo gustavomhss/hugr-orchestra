@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test"
+import { BOARD_COPY } from "@/i18n/orchestra-chapters/board-en"
+import { BOARD_COPY_BR } from "@/i18n/orchestra-chapters/board-br"
 import { groupNativeOverview, cardDisplayLane, cardSubstatus, hasOpenOwnerDecision, lanes, flowLayout, flowWindowStart, flowScrollStart, flowGap, flowColumns, laneToFlow, groupFlowCards, flowCount, flowColumnOf, nativeTaskStatus, activeTaskReviewBlockers, type NativeTask, type Card, type Snapshot } from "./native-model"
 
 function card(id: string, kind: Card["kind"], native?: Partial<NonNullable<Card["native"]>>): Card {
@@ -171,6 +173,29 @@ test("Task presentation reports only the current verified proof phase, never pas
     })
     expect(nativeTaskStatus({ ...base, ...grade, taskMandateStatus: "revoked" }).label).toBe("orchestra.board.native.taskMandate.revoked")
   }
+})
+
+test("Native Task checkpoint copy distinguishes review, verification, official acceptance and WP closure in both locales", () => {
+  const base = { definitionStatus: "plan-approved" } as const
+  const hasCopy = (key: string): key is keyof typeof BOARD_COPY => Object.hasOwn(BOARD_COPY, key)
+  const check = (task: Parameters<typeof nativeTaskStatus>[0], en: string, br: string) => {
+    const label = nativeTaskStatus(task).label
+    // The generated Relay outcome type is wider than native Board's admitted
+    // complete/gate-fail grade proofs. Assert that every tested checkpoint has copy.
+    if (!hasCopy(label)) throw Error("Missing Board checkpoint copy: " + label)
+    expect(BOARD_COPY[label]).toBe(en)
+    expect(BOARD_COPY_BR[label]).toBe(br)
+  }
+  check({ ...base, taskMandateStatus: "review-recorded" }, "Review recorded", "Parecer registrado")
+  check({ ...base, taskMandateStatus: "review-recorded", taskReviewResult: { verdict: "APPROVE" } }, "Review approved; verification pending", "Revisão aprovada; verificação pendente")
+  check({ ...base, taskMandateStatus: "review-recorded", taskReviewResult: { verdict: "FIX_FIRST" } }, "Changes requested; correction pending", "Ajustes solicitados; correção pendente")
+  check({ ...base, taskMandateStatus: "review-recorded", taskReviewResult: { verdict: "REJECT" } }, "Review rejected; not accepted", "Revisão rejeitada; sem aceite")
+  check({ ...base, taskMandateStatus: "grade-recorded" }, "Verification recorded", "Verificação registrada")
+  check({ ...base, taskMandateStatus: "grade-recorded", taskGradeResult: { proof: { evaluation: { outcome: "complete" } } } }, "Verification passed; official acceptance pending", "Verificação aprovada; aceitação oficial pendente")
+  check({ ...base, taskMandateStatus: "grade-recorded", taskGradeResult: { proof: { evaluation: { outcome: "gate-fail" } } } }, "Verification failed; correction pending", "Verificação falhou; correção pendente")
+  check({ ...base, taskMandateStatus: "accepted", taskAcceptance: { eventID: "receipt" } }, "Accepted", "Aceita")
+  expect(BOARD_COPY["orchestra.board.native.wpAction.close"]).toBe("Register verified closure")
+  expect(BOARD_COPY_BR["orchestra.board.native.wpAction.close"]).toBe("Registrar fechamento verificado")
 })
 
 test("A retained blocked review reason is visible only while that Task is review-bound", () => {

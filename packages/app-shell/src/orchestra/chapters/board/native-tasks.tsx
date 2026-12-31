@@ -18,7 +18,6 @@ export default function NativeTasks(props: { plan: VerifiedPlan; action?: (task:
       >
         {(tasks) => (
           <div class="native-task-list">
-            <p class="board-quiet">{t("orchestra.board.native.taskDefinitionHint")}</p>
             <For each={tasks()}>
               {(task) => (
                 <details class="native-plan-part" data-native-task-id={task.id} onToggle={event => {
