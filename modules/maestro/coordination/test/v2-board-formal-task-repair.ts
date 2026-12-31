@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import {Effect,Option} from 'effect'
 import {AppProcess} from '@orchestra/core/process'
 import {BoardNative} from '@orchestra/core/board/native'
+import {EventV2} from '@orchestra/core/event'
 import {BoardTaskWorkflowMandate} from '@orchestra/core/board/task-workflow-mandate'
 import {PermissionV2} from '@orchestra/core/permission'
 import {RelayWorkflowBinding} from '@orchestra/core/relay-workflow-binding'
@@ -135,7 +136,7 @@ export const repairRound=(p:Prepared,first:Reviewed)=>Effect.gen(function*(){
  if(queuedPlan.kind==='verified')expect(queuedPlan.tasks?.[0]?.taskRepairPrepareCheckpoint).toBeUndefined()
  const startInput={projectID:snap.project.id,taskID:base.taskID,queueEventID:queued.eventID,expectedTaskRevision:queuedState.revision}
  const start=(input=startInput)=>BoardNativeTaskPreparation.startTask(repair.ports,p.op.execution,coreProjectID,cap.issue!.id,input,(_parent,model)=>Effect.succeed(model))
- expect(yield* denied(start({...startInput,queueEventID:oldQueue.id,expectedTaskRevision:previous.revision}))).toBe(true)
+ expect(yield* denied(start({...startInput,queueEventID:EventV2.ID.make(oldQueue.id),expectedTaskRevision:previous.revision}))).toBe(true)
  const turn=yield* start()
  if(turn.kind!=='task-turn-recorded')return yield* Effect.die('Exact native repair turn required')
  expect(turn.promptID).toBe(queued.promptID);expect(yield* start()).toEqual(turn)
