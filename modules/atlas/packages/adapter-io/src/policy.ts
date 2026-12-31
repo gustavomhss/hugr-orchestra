@@ -56,6 +56,7 @@ export interface T0HeuristicPolicy {
  *  KNOW-11 gate {@link actorInScope}. `scopes[scope]` is the list of actor ids authorized to write that
  *  scope. An UNLISTED scope (or an absent actor) is fail-closed: no write. */
 export interface AuthzPolicy {
+  readonly requirePathMatch?: true
   readonly scopes: Record<string, readonly string[]>
   /**
    * [ARCH-9 · ADR-0010 open item 3] The scope↔ANCHOR binding: which governance scope OWNS which anchor
@@ -165,13 +166,18 @@ function parseT0(v: unknown): T0HeuristicPolicy | undefined {
  *  binding", because a typo'd binding that silently disappears is a control that was never there. */
 function parseAuthz(v: unknown): AuthzPolicy | undefined {
   if (!isRecord(v)) return undefined
-  const s = v.scopes
+  // Exclusive syntax: older loaders see no `scopes` and deny all writes.
+  const bound = v.pathScopes !== undefined
+  if (bound && (v.scopes !== undefined || v.anchors !== undefined)) return undefined
+  const s = bound ? v.pathScopes : v.scopes
   if (!isRecord(s)) return undefined
   const scopes = emptyScopes() // null-proto: untrusted keys land as own props, never invoke the __proto__ setter
   for (const [scope, actors] of Object.entries(s)) {
+    if (bound && !validPath(scope)) return undefined
     if (!Array.isArray(actors) || !actors.every((a): a is string => typeof a === "string")) return undefined
     scopes[scope] = [...actors]
   }
+  if (bound) return { scopes, anchors: Object.fromEntries(Object.keys(scopes).map(key => [key, key])), requirePathMatch: true }
   if (v.anchors === undefined) return { scopes } // ABSENT ⇒ no binding declared (the pre-ADR-0010 shape)
   if (!isRecord(v.anchors)) return undefined
   const anchors = Object.create(null) as Record<string, string> // null-proto, same reason as `emptyScopes`
@@ -259,7 +265,14 @@ export function anchorOwner(policy: AtlasPolicy, primaryAnchor: string | undefin
  */
 export function scopeOwnsAnchor(policy: AtlasPolicy, scope: string, primaryAnchor: string | undefined): boolean {
   const owner = anchorOwner(policy, primaryAnchor)
+  if (policy.authz.requirePathMatch) {
+    return owner === scope && primaryAnchor !== undefined && validPath(primaryAnchor.split("::")[0] ?? "")
+  }
   return owner === undefined || owner === scope
+}
+
+function validPath(value: string): boolean {
+  return !/[\\:\x00-\x1f]/.test(value) && value.split("/").every(part => !["", ".", "..", "__proto__"].includes(part))
 }
 
 export function actorInScope(policy: AtlasPolicy, actor: string, scope: string | undefined): boolean {
