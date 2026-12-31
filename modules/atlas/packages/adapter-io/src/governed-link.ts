@@ -106,7 +106,7 @@ import {
 } from "@atlas/knowledge"
 import type { Candidate, CurrentNode, GroundedFact } from "@atlas/knowledge"
 import type { LinkOut } from "@atlas/tools"
-import { actorInScope } from "./policy.js"
+import { actorInScope, scopeOwnsAnchor } from "./policy.js"
 import type { AtlasPolicy } from "./policy.js"
 import type { DiskStore } from "./store.js"
 import {
@@ -210,7 +210,8 @@ function storedFact(deps: GovernedLinkDeps, node: CurrentNode): GroundedFact | u
  */
 function rowAuthorized(deps: GovernedLinkDeps, node: CurrentNode, fact: GroundedFact | undefined): boolean {
   const authorityScope = node.scope === undefined ? fact?.scope : node.scope
-  return isScope(authorityScope) && actorInScope(deps.policy, deps.actor, authorityScope)
+  return isScope(authorityScope) && actorInScope(deps.policy, deps.actor, authorityScope) &&
+    (!deps.policy.authz.requirePathMatch || scopeOwnsAnchor(deps.policy, authorityScope, node.primaryAnchor))
 }
 
 /** Do a node's stored bytes CONTRADICT the governance its row advertises? Only meaningful for a CARRIED row
