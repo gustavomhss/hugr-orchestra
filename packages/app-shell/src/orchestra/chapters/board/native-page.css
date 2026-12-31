@@ -196,32 +196,6 @@
   justify-content: space-between;
   align-items: center;
 }
-.native-board-root .native-workroom {
-  grid-template-columns: minmax(0, 1fr);
-  min-inline-size: 0;
-}
-.native-board-root .native-workroom-nav {
-  flex-wrap: wrap;
-}
-.native-board-root .native-workroom-nav > .mx-btn {
-  max-inline-size: 100%;
-  white-space: normal;
-}
-.native-board-root .native-workroom-content > .native-text {
-  max-inline-size: var(--issue-reading-width);
-}
-@container (min-width: 900px) {
-  .native-board-root .native-workroom {
-    inline-size: min(100%, 920px);
-    margin-inline: auto;
-  }
-}
-.native-board-root .native-workroom-content {
-  display: grid;
-  gap: 12px;
-  padding: 20px 24px 30px;
-  min-inline-size: 0;
-}
 .native-board-root .native-owner-question {
   display: grid;
   gap: 8px;

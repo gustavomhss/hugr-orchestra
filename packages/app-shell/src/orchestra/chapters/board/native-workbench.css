@@ -46,13 +46,13 @@
   line-height: 1.4;
 }
 
-.native-board-root :is(.native-workbench, .native-capture-workbench, .native-decisions-workbench, .native-workroom-layout) {
+.native-board-root :is(.native-workbench, .native-capture-workbench, .native-decisions-workbench) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   min-inline-size: 0;
 }
-.native-board-root :is(.native-workbench-list, .native-workbench-reader, .native-workroom-main, .native-workroom-context) {
+.native-board-root :is(.native-workbench-list, .native-workbench-reader) {
   display: grid;
   align-content: start;
   gap: 12px;
@@ -281,27 +281,6 @@
   resize: vertical;
 }
 
-.native-board-root .native-workroom-layout {
-  gap: 20px;
-}
-.native-board-root .native-workroom-context {
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--issue-rule, var(--mx-line));
-}
-.native-board-root .native-workroom-layout :is(h2, h3, p) {
-  margin-block: 0;
-}
-.native-board-root .native-workroom-main > .native-text {
-  max-inline-size: var(--issue-reading-width, 64ch);
-}
-.native-board-root .native-workroom-context .native-refs {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
-}
-.native-board-root .native-workroom-context .native-refs dd + dt {
-  margin-block-start: 6px;
-}
-
 .native-board-root :is(.native-workbench-row, .native-scope-disclosure > summary, .native-capture-workbench textarea):focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
@@ -322,16 +301,6 @@
     border-block-start: 0;
     border-inline-start: 1px solid var(--mx-line);
     padding: 18px 20px;
-  }
-  .native-board-root .native-workroom-layout {
-    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
-    gap: 24px;
-  }
-  .native-board-root .native-workroom-context {
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--issue-rule, var(--mx-line));
-    padding-block-start: 0;
-    padding-inline-start: 20px;
   }
 }
 /* The compact Overview already opens the canonical Workroom directly.
@@ -405,7 +374,6 @@
 .native-board-root .native-workbench[data-has-preview="false"],
 .native-board-root .native-capture-workbench[data-capture-open="false"] { grid-template-columns: minmax(0, 1fr); }
 .native-board-root .native-scope-disclosure > summary .board-quiet { margin-inline-start: 10px; font-weight: 400; overflow-wrap: anywhere; }
-.native-board-root .native-workroom-nav > .mx-btn { inline-size: fit-content; }
 
 /* The selected preview is a summary, not a duplicate full document. */
 .native-board-root .native-workbench-reader > .native-text {
@@ -516,22 +484,6 @@
   overflow-wrap: anywhere;
 }
 .native-board-root .native-plan-notice > b { color: var(--orchestra-warm); }
-.native-board-root .native-workroom-tasks {
-  min-inline-size: 0;
-  display: grid;
-  gap: 8px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  padding: 14px;
-  background: var(--mx-modal);
-}
-.native-board-root .native-workroom-tasks > .native-board-tools { margin: 0; }
-.native-board-root .native-workroom-tasks .native-task-list > details:last-child { border-block-end: 0; }
-.native-board-root .native-workroom-tasks .native-task-list > details > summary {
-  padding-block: 11px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
 .native-board-root .native-task-summary-status {
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-sm);

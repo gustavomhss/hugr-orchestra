@@ -15,6 +15,7 @@ import "./board.css"
 import "./issue-detail.css"
 import "./native-page.css"
 import "./native-workbench.css"
+import "./native-workroom.css"
 
 import { type Card, type Snapshot, type Entry, type Lane, type FlowColumn, type View, views, laneOf, flowColumnOf, isClosed, showRefs, hasOpenOwnerDecision } from "./native-model"
 import { NativeCardRow, NativeKanban } from "./native-flow"
@@ -530,7 +531,7 @@ export default function NativePage(props: ChapterPageProps) {
                               <h2 data-native-workroom-title tabindex={-1}>
                                 {card().issue.title}
                               </h2>
-                              <span class="board-quiet">
+                              <span class="board-quiet native-workroom-stage" data-tone={isClosed(card()) ? "closed" : card().issue.paused || card().issue.holdBeforeMerge ? "held" : "current"}>
                                 {laneOf(card()) === "finished" && !isClosed(card()) ? t("orchestra.board.native.closureUnrecorded") : laneOf(card()) ? title(laneOf(card())!) : t("orchestra.board.native.legacy")}
                               </span>
                             </header>
@@ -548,59 +549,66 @@ export default function NativePage(props: ChapterPageProps) {
                               <Switch>
                                 <Match when={state.area === "overview"}>
                                   <div class="native-workroom-layout">
-                                    <div class="native-workroom-main">
-                                      <Show when={hasOpenOwnerDecision(card(), board().questions ?? []) && board().questions.find(question => question.id === card().native?.decisionID && question.status === "open")}>
-                                        {question => <NativeOwnerQuestion question={question()} />}
-                                      </Show>
-                                  <h3>{t("orchestra.board.workspace.description")}</h3>
-                                  <p class="native-text">
-                                    {card().issue.body || t("orchestra.board.workspace.unknown")}
-                                  </p>
-                                  <Show when={scopeWritable&&card().kind!=='legacy'&&!isClosed(card())}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id])} keyed>{_key=><NativeWPPolicy server={ServerConnection.key(props.server)} board={board()} card={card()} plan={verifiedPlan()} onSaved={r=>{const server=ServerConnection.key(props.server),sameScope=()=>ServerConnection.key(props.server)===server&&bound()?.project.id===r.projectID&&bound()?.coreProjectID===r.coreProjectID&&selected()?.issue.id===r.scopeID&&state.area==='overview';if(!sameScope())return;void (async()=>{try{await readActions.refetch()}catch{return}requestAnimationFrame(()=>{const target=root?.querySelector<HTMLElement>('[data-native-policy-editor] > summary');if(sameScope()&&(document.activeElement===document.body||document.activeElement===target))target?.focus({preventScroll:true})})})()}}/>}</Show></Show>
-                                  <Show when={card().kind==="entry"||card().native?.column==="archie-plan"}>
-                                    <Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id])} keyed>
-                                      {(_key)=> <PlanningStage card={card()} board={board()}/>}
+                                    <Show when={hasOpenOwnerDecision(card(), board().questions ?? []) && board().questions.find(question => question.id === card().native?.decisionID && question.status === "open")}>
+                                      {question => <NativeOwnerQuestion question={question()} />}
                                     </Show>
-                                  </Show>
-                                  <Show when={card().native?.planRef}>
-                                    <Switch>
-                                      <Match when={planRead.error}><p role="alert">{t('orchestra.board.native.planUnavailable')}</p><button class="mx-btn" onClick={()=>void planActions.refetch()}>{t('orchestra.board.retry')}</button></Match>
-                                      <Match when={!currentPlan()}><p role="status">{t('orchestra.board.loading')}</p></Match>
-                                      <Match when={currentPlan()?.kind==='unsupported'}><p class="board-quiet">{t('orchestra.board.native.planUnavailable')}</p></Match>
-                                      <Match when={verifiedPlan()}>{p=><><NativePlanNotice plan={p()}/><Show when={scopeWritable&&p().reviewStartCheckpoint}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativePlanReviewStart server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show><NativeTasks plan={p()} action={scopeWritable?task=><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef,task.id])} keyed>{_key=><NativeTaskAction server={props.server} board={board()} card={card()} plan={p()} task={task} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show>:undefined}/><Show when={scopeWritable&&p().wpAction}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativeWPAction server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show><VerifiedPlan plan={p()}/></>}</Match>
-                                    </Switch>
-                                  </Show>
+                                    <div class="native-context-objective">
+                                      <h3>{t("orchestra.board.workspace.description")}</h3>
+                                      <p class="native-text" dir="auto">{card().issue.body || t("orchestra.board.workspace.unknown")}</p>
+                                    </div>
+                                    <div class="native-workroom-main">
+                                      <Show when={card().kind==="entry"||card().native?.column==="archie-plan"}>
+                                        <Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id])} keyed>
+                                          {(_key)=> <PlanningStage card={card()} board={board()}/>}
+                                        </Show>
+                                      </Show>
+                                      <Show when={card().native?.planRef}>
+                                        <Switch>
+                                          <Match when={planRead.error}><p role="alert">{t('orchestra.board.native.planUnavailable')}</p><button class="mx-btn" onClick={()=>void planActions.refetch()}>{t('orchestra.board.retry')}</button></Match>
+                                          <Match when={!currentPlan()}><p role="status">{t('orchestra.board.loading')}</p></Match>
+                                          <Match when={currentPlan()?.kind==='unsupported'}><p class="board-quiet">{t('orchestra.board.native.planUnavailable')}</p></Match>
+                                          <Match when={verifiedPlan()}>{p=><>
+                                            <NativePlanNotice plan={p()}/><Show when={scopeWritable&&p().reviewStartCheckpoint}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativePlanReviewStart server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show>
+                                            <Show when={scopeWritable&&p().wpAction}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef])} keyed>{_key=><NativeWPAction server={props.server} board={board()} card={card()} plan={p()} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show></Show>
+                                            <NativeTasks plan={p()} action={scopeWritable?(task, highlighted)=><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id,p().planRef,task.id])} keyed>{_key=><NativeTaskAction server={props.server} board={board()} card={card()} plan={p()} task={task} primary={highlighted()&&!p().wpAction&&!p().reviewStartCheckpoint} onRefresh={()=>{void readActions.refetch();void planActions.refetch()}}/>}</Show>:undefined}/>
+                                            <VerifiedPlan plan={p()}/>
+                                          </>}</Match>
+                                        </Switch>
+                                      </Show>
                                     </div>
                                     <aside class="native-workroom-context">
-                                      <h3>{t("orchestra.board.native.workPackageContext")}</h3>
-                                      <Show when={card().native?.seat}>{seat => <p class="board-now">{t("orchestra.board.seat", { seat: seat() })}</p>}</Show>
-                                      <Show when={card().issue.paused || card().issue.holdBeforeMerge}><p class="board-held-note">{t("orchestra.board.paused.plain")}</p></Show>
-                                      <Show when={card().native?.mandateWaiting}><p class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</p></Show>
-                                      <Show when={isClosed(card())}><p class="native-accepted">{t("orchestra.board.native.officialClosure")}</p></Show>
-                                  <details class="native-evidence-refs">
-                                    <summary>{t("orchestra.board.native.refs")}</summary>
-                                    <dl class="native-refs">
-                                      <For
-                                        each={showRefs(card()).filter((ref) => !!ref.ref)}
-                                        fallback={<p class="board-quiet">{t("orchestra.board.workspace.unknown")}</p>}
-                                      >
-                                        {(ref) => (
-                                          <>
-                                            <dt>{t(`orchestra.board.native.ref.${ref.label}`)}</dt>
-                                            <dd>
-                                              <code>{ref.ref}</code>
-                                            </dd>
-                                          </>
-                                        )}
-                                      </For>
-                                    </dl>
-                                  </details>
-                                  <Show when={card().issue.dependsOn.length}>
-                                    <h3>{t("orchestra.board.native.dependencies")}</h3>
-                                    <For each={card().issue.dependsOn}>{ref => (
-                                      <p><Show when={board().cards.find(dependency => dependency.issue.ref === ref)}>{dependency => <>{dependency().issue.title} · </>}</Show><span class="board-id">{ref}</span></p>
-                                    )}</For>
-                                  </Show>
+                                      <div class="native-context-details">
+                                        <h3>{t("orchestra.board.native.workPackageContext")}</h3>
+                                        <Show when={card().native?.seat}>{seat => <p class="board-now">{t("orchestra.board.seat", { seat: seat() })}</p>}</Show>
+                                        <Show when={card().issue.paused || card().issue.holdBeforeMerge}><p class="board-held-note">{t("orchestra.board.paused.plain")}</p></Show>
+                                        <Show when={card().native?.mandateWaiting}><p class="board-quiet">{t("orchestra.board.native.mandateWaiting")}</p></Show>
+                                        <Show when={isClosed(card())}><p class="native-accepted">{t("orchestra.board.native.officialClosure")}</p></Show>
+                                          <details class="native-evidence-refs">
+                                            <summary>{t("orchestra.board.native.refs")}</summary>
+                                            <dl class="native-refs">
+                                              <For
+                                                each={showRefs(card()).filter((ref) => !!ref.ref)}
+                                                fallback={<p class="board-quiet">{t("orchestra.board.workspace.unknown")}</p>}
+                                              >
+                                                {(ref) => (
+                                                  <>
+                                                    <dt>{t(`orchestra.board.native.ref.${ref.label}`)}</dt>
+                                                    <dd>
+                                                      <code>{ref.ref}</code>
+                                                    </dd>
+                                                  </>
+                                                )}
+                                              </For>
+                                            </dl>
+                                          </details>
+                                          <Show when={card().issue.dependsOn.length}>
+                                            <h3>{t("orchestra.board.native.dependencies")}</h3>
+                                            <For each={card().issue.dependsOn}>{ref => (
+                                              <p><Show when={board().cards.find(dependency => dependency.issue.ref === ref)}>{dependency => <>{dependency().issue.title} · </>}</Show><span class="board-id">{ref}</span></p>
+                                            )}</For>
+                                          </Show>
+                                      </div>
+                                      <Show when={scopeWritable&&card().kind!=='legacy'&&!isClosed(card())}><Show when={JSON.stringify([ServerConnection.key(props.server),board().coreProjectID,board().project.id,card().issue.id])} keyed>{_key=><NativeWPPolicy server={ServerConnection.key(props.server)} board={board()} card={card()} plan={verifiedPlan()} onSaved={r=>{const server=ServerConnection.key(props.server),sameScope=()=>ServerConnection.key(props.server)===server&&bound()?.project.id===r.projectID&&bound()?.coreProjectID===r.coreProjectID&&selected()?.issue.id===r.scopeID&&state.area==='overview';if(!sameScope())return;void (async()=>{try{await readActions.refetch()}catch{return}requestAnimationFrame(()=>{const target=root?.querySelector<HTMLElement>('[data-native-policy-editor] > summary');if(sameScope()&&(document.activeElement===document.body||document.activeElement===target))target?.focus({preventScroll:true})})})()}}/>}</Show></Show>
                                     </aside>
                                   </div>
                                 </Match>

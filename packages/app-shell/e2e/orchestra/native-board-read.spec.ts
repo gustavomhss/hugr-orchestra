@@ -146,6 +146,11 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
       return !!nav && !!back && back.width < nav.width / 2 && Math.abs(back.x - nav.x) < 2
     }).toBe(true)
     const evidence = panel.locator(".native-evidence-refs")
+    await expect(panel.locator(".native-context-objective")).toBeVisible()
+    await expect.poll(async () => {
+      const header = await panel.locator(".native-workroom .board-issue-header").boundingBox()
+      return !!header && header.height < 124
+    }).toBe(true)
     await expect(evidence).toHaveJSProperty("open", false)
     await test.info().attach("board-workroom-desktop", {
       body: await page.screenshot({ animations: "disabled" }),
@@ -283,14 +288,15 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     await expect(lane("done").locator("[data-native-card-id]")).toHaveCount(0)
     await expect(lane("done").locator(".board-count")).toHaveText("0")
     await expect(panel.getByText("Never shown in NAT")).toHaveCount(0)
-    await expect(previous).toBeDisabled()
-    await expect(next).toBeDisabled()
+    await expect(previous).toBeHidden()
+    await expect(next).toBeHidden()
     await expect.poll(() => flow.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
-    await stage("done").click()
+    await expect(panel.locator(".native-flow-index")).toBeHidden()
+    await jump.selectOption("done")
     await expect(stage("done")).toHaveAttribute("aria-current", "true")
     await expect(jump).toHaveValue("done")
     await expectWindow(1, 5)
-    await stage("entry").press("Enter")
+    await jump.selectOption("entry")
     await expect(stage("entry")).toHaveAttribute("aria-current", "true")
     await expectWindow(1, 5)
     await test.info().attach("board-execution-five-desktop", {
@@ -301,8 +307,8 @@ test("selected native Board reads actual HTTP and journal", async ({ page }) => 
     // Wide desktop retains all five work surfaces, with meaningful widths.
     await page.setViewportSize({ width: 2560, height: 900 })
     await expectWindow(1, 5)
-    await expect(previous).toBeDisabled()
-    await expect(next).toBeDisabled()
+    await expect(previous).toBeHidden()
+    await expect(next).toBeHidden()
     await expect.poll(() => flow.evaluate(element => element.scrollWidth <= element.clientWidth + 2)).toBe(true)
     await test.info().attach("board-execution-panorama-desktop", {
       body: await page.screenshot({ animations: "disabled" }),

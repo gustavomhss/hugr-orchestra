@@ -36,9 +36,12 @@ export function NativeWPAction(p:{card:Card;board:Snapshot;plan:VerifiedPlan;ser
     finally{if(active===controller)setBusy(false)}
   }
   onCleanup(()=>active?.abort())
-  return <Show when={action()}><section class="native-task-scope" data-native-wp-action>
+  return <Show when={action()}><section class="native-checkpoint-action" data-native-wp-action>
     <p class="board-quiet">{t("orchestra.board.native.wpAction."+label()+".hint")}</p>
-    <Show when={problem()}><p role="alert">{problem()}</p><button type="button" class="mx-btn" disabled={busy()} onClick={()=>{setProblem("");p.onRefresh()}}>{t("orchestra.board.native.refresh")}</button></Show>
-    <button type="button" class="mx-btn" disabled={busy()||!!problem()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.taskActionWorking":"orchestra.board.native.wpAction."+label())}</button>
+    <Show when={problem()}><p role="alert">{problem()}</p></Show>
+    <div class="native-action-buttons">
+      <Show when={problem()}><button type="button" class="mx-btn" classList={{primary:!busy()}} disabled={busy()} onClick={()=>{setProblem("");p.onRefresh()}}>{t("orchestra.board.native.refresh")}</button></Show>
+      <button type="button" class="mx-btn" classList={{primary:!busy()&&!problem()}} disabled={busy()||!!problem()} onClick={()=>void submit()}>{t(busy()?"orchestra.board.native.taskActionWorking":"orchestra.board.native.wpAction."+label())}</button>
+    </div>
   </section></Show>
 }

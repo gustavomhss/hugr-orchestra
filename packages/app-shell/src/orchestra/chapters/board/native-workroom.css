@@ -1,0 +1,300 @@
+/* The Workroom is a reading plane, not a form. The next authorized checkpoint,
+   Tasks and receipts form the main reading order; objective/policy/context share
+   one secondary rail. All fills, depth, type and controls come from the kit. */
+.native-board-root .native-workroom {
+  --room-edge: 20px;
+  --room-gap: 14px;
+  --room-tight: 10px;
+  --room-row: 48px;
+  --room-status: 42%;
+  --room-touch: 44px;
+  --room-button: 36px;
+  --room-indicator: 2px;
+  --room-chevron: 1.5px;
+  --room-maximum: 1160px;
+  --room-rail: clamp(240px, 30%, 320px);
+  --issue-edge: var(--room-edge);
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: min(100%, var(--room-maximum));
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+.native-board-root .native-workroom[data-full="true"] > .board-detail-main {
+  background: var(--mx-modal);
+  border: 1px solid var(--mx-line);
+  box-shadow: var(--mx-card-shadow);
+}
+.native-board-root .native-workroom .board-issue-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--room-tight);
+  padding: var(--room-tight) var(--room-edge) var(--room-gap);
+  background: var(--mx-raised);
+}
+.native-board-root .native-workroom-nav {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+.native-board-root .native-workroom-nav > .mx-btn {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.native-board-root .native-workroom .board-issue-header h2 {
+  margin: 0;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-3xl);
+  text-wrap: pretty;
+}
+.native-board-root .native-workroom-stage {
+  justify-self: end;
+  align-self: center;
+  min-inline-size: 0;
+  padding: var(--orchestra-radius-xs) var(--room-tight);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-sm)/1.4 var(--mx-emphasis);
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-workroom-stage[data-tone="closed"] {
+  color: var(--mx-good);
+  border-color: color-mix(in srgb, var(--mx-good) 28%, var(--mx-line));
+}
+.native-board-root .native-workroom-stage[data-tone="held"] { color: var(--orchestra-warm); }
+.native-board-root .native-workroom-content {
+  display: grid;
+  gap: var(--room-gap);
+  min-inline-size: 0;
+  padding: var(--room-edge);
+}
+.native-board-root .native-workroom-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--room-edge);
+  min-inline-size: 0;
+}
+.native-board-root .native-workroom-layout > .native-owner-question { grid-column: 1 / -1; }
+.native-board-root :is(.native-workroom-main, .native-workroom-context, .native-context-objective, .native-context-details) {
+  display: grid;
+  align-content: start;
+  gap: var(--room-tight);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-workroom-main { gap: var(--room-gap); }
+.native-board-root .native-workroom-main:empty { display: none; }
+.native-board-root .native-workroom-context {
+  gap: var(--room-gap);
+  padding-block-start: var(--room-gap);
+  border-block-start: 1px solid var(--mx-line);
+}
+.native-board-root .native-context-objective { grid-area: objective; }
+.native-board-root .native-workroom-main { grid-area: main; }
+.native-board-root .native-workroom-context { grid-area: context; }
+.native-board-root .native-workroom-layout > .native-owner-question { grid-area: attention; }
+.native-board-root .native-workroom-layout { grid-template-areas: "objective" "main" "context"; }
+.native-board-root .native-workroom-layout:has(> .native-owner-question) { grid-template-areas: "attention" "objective" "main" "context"; }
+.native-board-root .native-workroom-layout:not(:has(.native-workroom-main > *)) { grid-template-areas: "objective" "context"; }
+.native-board-root .native-workroom-layout:not(:has(.native-workroom-main > *)):has(> .native-owner-question) { grid-template-areas: "attention" "objective" "context"; }
+.native-board-root .native-workroom-context > * + * {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: var(--room-gap);
+}
+.native-board-root .native-workroom-layout :is(h2, h3, h4, p) { margin-block: 0; }
+.native-board-root .native-workroom-main h3 {
+  font: 600 var(--orchestra-font-size-xl)/1.4 var(--mx-emphasis);
+  color: var(--mx-strong);
+}
+.native-board-root :is(.native-workroom-context, .native-context-objective) h3 {
+  font: 600 var(--orchestra-font-size-lg)/1.4 var(--mx-emphasis);
+  color: var(--mx-strong);
+}
+.native-board-root .native-context-objective p { max-inline-size: var(--issue-reading-width); color: var(--orchestra-body); }
+.native-board-root .native-workroom-context .native-refs {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--orchestra-radius-xs);
+}
+.native-board-root .native-workroom-context .native-refs dd + dt { margin-block-start: var(--orchestra-radius-sm); }
+.native-board-root .native-workroom-context .native-policy-editor {
+  margin: 0;
+  border-block-end: 0;
+}
+.native-board-root .native-workroom-context .native-policy-row { grid-template-columns: minmax(0, 1fr); }
+.native-board-root .native-workroom-context .native-policy-editor > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--orchestra-radius-xs) var(--orchestra-radius-md);
+}
+.native-board-root .native-workroom-context .native-policy-editor > summary::before {
+  grid-row: 1 / 3;
+  align-self: start;
+  margin-block-start: var(--orchestra-radius-sm);
+}
+.native-board-root .native-workroom-context .native-policy-editor > summary > span { grid-column: 2; }
+.native-board-root .native-workroom .native-checkpoint-action {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--room-tight);
+  min-inline-size: 0;
+  padding: var(--room-gap);
+  border: 1px solid var(--mx-rim);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--orchestra-surface);
+  box-shadow: var(--mx-card-shadow);
+}
+.native-board-root .native-workroom .native-planning-stage label {
+  inline-size: min(100%, var(--issue-reading-width));
+  color: var(--orchestra-body);
+  font-size: var(--orchestra-font-size-sm);
+}
+.native-board-root .native-workroom .native-planning-stage select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--room-row);
+  padding-inline: var(--room-tight);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-strong);
+  background: var(--mx-modal);
+  font: inherit;
+}
+.native-board-root .native-workroom :is(.native-checkpoint-action, .native-task-action) > p { max-inline-size: var(--issue-reading-width); }
+.native-board-root .native-workroom :is(.native-checkpoint-action, .native-task-action) > [role="alert"] {
+  border-inline-start: var(--room-indicator) solid var(--orchestra-warm);
+  padding-inline-start: var(--room-tight);
+  color: var(--orchestra-warm);
+}
+.native-board-root .native-workroom .native-action-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--orchestra-radius-md);
+  min-inline-size: 0;
+}
+.native-board-root .native-workroom :is(.native-checkpoint-action, .native-task-action) .mx-btn {
+  inline-size: fit-content;
+  min-block-size: var(--room-button);
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-workroom-tasks {
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--room-tight);
+  padding: var(--room-gap);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+}
+.native-board-root .native-workroom-tasks > .native-board-tools { margin: 0; }
+.native-board-root .native-task-list > details { padding-inline: var(--room-tight); }
+.native-board-root .native-task-list > details:last-child { border-block-end: 0; }
+.native-board-root .native-task-list > details[open] { background: var(--mx-soft); border-radius: var(--orchestra-radius-sm); }
+.native-board-root .native-task-list > details > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, var(--room-status));
+  gap: var(--orchestra-radius-md);
+  align-items: center;
+  min-block-size: var(--room-row);
+  padding-block: var(--room-tight);
+  box-sizing: border-box;
+  list-style: none;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.native-board-root .native-task-list > details > summary::-webkit-details-marker { display: none; }
+.native-board-root .native-task-list > details > summary::before {
+  content: " ";
+  inline-size: var(--orchestra-radius-sm);
+  block-size: var(--orchestra-radius-sm);
+  border-inline-end: var(--room-chevron) solid currentColor;
+  border-block-end: var(--room-chevron) solid currentColor;
+  transform: rotate(-45deg);
+}
+.native-board-root .native-task-list > details > summary:dir(rtl)::before { transform: rotate(135deg); }
+.native-board-root .native-task-list > details[open] > summary::before { transform: rotate(45deg); }
+.native-board-root .native-task-summary-title {
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-lg)/1.4 var(--mx-emphasis);
+}
+.native-board-root .native-task-summary-divider { display: none; }
+.native-board-root .native-task-list > details > summary .native-task-summary-status {
+  padding: var(--orchestra-radius-xs) var(--orchestra-radius-sm);
+  border-radius: var(--orchestra-radius-xs);
+  background: var(--mx-soft);
+  font-weight: 500;
+  justify-self: end;
+  text-align: end;
+}
+.native-board-root .native-task-list > details > summary .native-task-blocker { grid-column: 2 / -1; }
+.native-board-root .native-task-action {
+  display: grid;
+  gap: var(--room-tight);
+  margin-block: var(--room-tight);
+  padding: var(--room-tight);
+  border-inline-start: var(--room-indicator) solid var(--mx-rim);
+  background: var(--mx-modal);
+  border-radius: var(--orchestra-radius-sm);
+}
+.native-board-root .native-workroom-main > .native-plan-proof {
+  margin: 0;
+  padding-block-start: var(--room-gap);
+  border-block-start: 1px solid var(--mx-line);
+}
+.native-board-root .native-workroom-main > .native-plan-proof > header { margin: 0; }
+.native-board-root .native-workroom .native-wp-closure,
+.native-board-root .native-workroom .native-wp-assessment {
+  margin: 0;
+  padding: var(--room-gap);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+}
+.native-board-root .native-workroom .native-wp-closure {
+  border-color: color-mix(in srgb, var(--mx-good) 28%, var(--mx-line));
+  background: color-mix(in srgb, var(--mx-good) 6%, var(--mx-modal));
+}
+.native-board-root .native-workroom :is(.native-wp-closure, .native-wp-assessment) > header { margin: 0; }
+.native-board-root .native-workroom :is(.native-wp-closure, .native-wp-assessment) h4 {
+  font: 600 var(--orchestra-font-size-lg)/1.4 var(--mx-emphasis);
+}
+@container (min-width: 860px) {
+  .native-board-root .native-workroom-layout:has(.native-workroom-main > *) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--room-rail));
+    grid-template-areas: "main objective" "main context";
+    grid-template-rows: auto 1fr;
+  }
+  .native-board-root .native-workroom-layout:has(.native-workroom-main > *):has(> .native-owner-question) {
+    grid-template-areas: "attention attention" "main objective" "main context";
+    grid-template-rows: auto auto 1fr;
+  }
+  .native-board-root .native-workroom-layout:has(.native-workroom-main > *) :is(.native-context-objective, .native-workroom-context) {
+    border-inline-start: 1px solid var(--mx-line);
+    padding-inline-start: var(--room-gap);
+  }
+  .native-board-root .native-workroom-layout:has(.native-workroom-main > *) .native-workroom-context {
+    padding-block-start: var(--room-tight);
+  }
+}
+@container (max-width: 560px) {
+  .native-board-root .native-workroom { --room-edge: 14px; }
+  .native-board-root .native-workroom .board-issue-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .native-board-root .native-workroom-stage { justify-self: start; }
+  .native-board-root .native-workroom :is(.native-checkpoint-action, .native-task-action, .native-workroom-nav) .mx-btn,
+  .native-board-root .native-workroom .native-planning-stage select { min-block-size: var(--room-touch); }
+  .native-board-root .native-task-list > details > summary {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .native-board-root .native-task-list > details > summary .native-task-summary-status {
+    grid-column: 2;
+    justify-self: start;
+    text-align: start;
+  }
+}

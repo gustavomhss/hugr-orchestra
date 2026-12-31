@@ -32,6 +32,15 @@
   gap: var(--flow-index-gap);
   min-inline-size: 0;
 }
+.native-board-root .native-flow-workbench[data-fit="true"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.native-board-root .native-flow-workbench[data-fit="true"] .native-flow-index,
+.native-board-root .native-flow-workbench[data-fit="true"] .native-flow-step { display: none; }
+.native-board-root .native-flow-workbench[data-fit="true"] .native-flow-scroll { grid-column: 1 / -1; }
+.native-board-root .native-flow-workbench .native-flow-step { aspect-ratio: 1; }
+.native-board-root .native-flow-workbench .native-flow-step:dir(rtl) > svg { transform: scaleX(-1); }
 .native-board-root .native-flow-workbench .native-flow-index button {
   display: grid;
   justify-items: start;
@@ -137,9 +146,20 @@
   .native-board-root .native-flow-workbench .native-flow-navigation > button {
     min-block-size: var(--flow-touch);
   }
+  .native-board-root .native-flow-workbench .native-flow-navigation {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--flow-index-gap);
+  }
   .native-board-root .native-flow-workbench .native-flow-navigation > label {
-    order: 1;
-    flex-basis: 100%;
+    display: grid;
+    gap: var(--flow-index-gap);
+    min-inline-size: 0;
+  }
+  .native-board-root .native-flow-workbench .native-flow-navigation > label > select {
+    min-inline-size: 0;
+    inline-size: 100%;
+    min-block-size: var(--flow-touch);
   }
   .native-board-root .native-flow-workbench .native-flow-scroll {
     margin-inline: auto;

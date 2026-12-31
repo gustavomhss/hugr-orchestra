@@ -2,6 +2,7 @@ import { For, Show, createEffect, createMemo, on, onMount, onCleanup } from "sol
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { Ring } from "./parts"
+import { Icon } from "@orchestra/ui/icon"
 import "./native-flow.css"
 import { type Card, type Snapshot, type FlowColumn, flowColumns, flowTitleLane, groupFlowCards, flowCount, laneOf, ringStage, isClosed, hasOpenOwnerDecision, cardDisplayLane, flowLayout, flowGap, flowWindowStart, flowScrollStart } from "./native-model"
 
@@ -109,7 +110,7 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: FlowColumn;
   })
 
   return (
-    <div class="native-flow-workbench" ref={container}>
+    <div class="native-flow-workbench" data-fit={state.visible === flowColumns.length} ref={container}>
       <div class="native-flow-heading">
         <h2>{t("orchestra.board.native.flow")}</h2>
         <span class="native-flow-range" role="status">{state.visible === 1 ? t("orchestra.board.native.stageSingle", { stage: String(state.first + 1), total: String(flowColumns.length) }) : t("orchestra.board.native.stageRange", { first: String(state.first + 1), last: String(state.first + state.visible), total: String(flowColumns.length) })}</span>
@@ -125,7 +126,7 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: FlowColumn;
         )}</For>
       </nav>
       <div class="native-flow-navigation">
-        <button type="button" class="mx-btn" disabled={state.first === 0} onClick={() => jump(flowColumns[state.first - 1]!)}>{t("orchestra.board.native.previousStages")}</button>
+        <button type="button" class="mx-btn native-flow-step" aria-label={t("orchestra.board.native.previousStages")} disabled={state.first === 0} onClick={() => jump(flowColumns[state.first - 1]!)}><Icon name="arrow-left" size="small" /></button>
         <label class="native-stage-picker">
           {t("orchestra.board.native.jump")}
           <select value={props.stage} onChange={event => {
@@ -135,7 +136,7 @@ export function NativeKanban(props: { cards: readonly Card[]; stage: FlowColumn;
             <For each={flowColumns}>{lane => <option value={lane}>{title(lane)}</option>}</For>
           </select>
         </label>
-        <button type="button" class="mx-btn" disabled={state.first + state.visible === flowColumns.length} onClick={() => jump(flowColumns[state.first + 1]!)}>{t("orchestra.board.native.nextStages")}</button>
+        <button type="button" class="mx-btn native-flow-step" aria-label={t("orchestra.board.native.nextStages")} disabled={state.first + state.visible === flowColumns.length} onClick={() => jump(flowColumns[state.first + 1]!)}><Icon name="arrow-right" size="small" /></button>
       </div>
       <div class="native-flow-scroll" ref={viewport} tabindex={0} aria-label={t("orchestra.board.grid")} onScroll={syncScroll}
         style={{ "--native-lane": state.laneWidth ? `${state.laneWidth}px` : "180px", "--native-window": state.windowWidth ? `${state.windowWidth}px` : "100%", "--native-gap": `${flowGap}px` }}>
