@@ -18,7 +18,7 @@
     "@tsconfig/bun": "catalog:",
     "@typescript/native-preview": "catalog:",
     "@types/bun": "catalog:",
-    "@types/semver": "^7.5.8"
+    "@types/semver": "^7.8.0"
   },
   "exports": {
     ".": "./src/index.ts",
